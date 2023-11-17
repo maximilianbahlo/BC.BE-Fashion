@@ -18,15 +18,14 @@ page 5407555 "BET FN Item Search Mobile"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'Filter Fields';
                 field("Item No. Filter"; ItemSearch_GT."Item No. Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No. Filter.';
+                    ToolTip = 'Specifies the Item No. Filter.';
                     Caption = 'Item No. Filter';
                     Importance = Promoted;
 
@@ -43,8 +42,7 @@ page 5407555 "BET FN Item Search Mobile"
                 }
                 field("Item No. 2 Filter"; ItemSearch_GT."Item No. 2 Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No. 2 Filter.';
+                    ToolTip = 'Specifies the Item No. 2 Filter.';
                     Caption = 'Item No. 2 Filter';
                     Importance = Additional;
 
@@ -61,14 +59,12 @@ page 5407555 "BET FN Item Search Mobile"
                 }
                 field("Item Description Filter"; ItemSearch_GT."Item Description Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Description Filter.';
+                    ToolTip = 'Specifies the Item Description Filter.';
                     Caption = 'Item Description Filter';
                 }
                 field("Item Category Filter"; ItemSearch_GT."Item Category Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Category Filter.';
+                    ToolTip = 'Specifies the Item Category Filter.';
                     Caption = 'Item Category Filter';
                     Importance = Promoted;
 
@@ -85,8 +81,7 @@ page 5407555 "BET FN Item Search Mobile"
                 }
                 field("Main Waregroup Filter"; ItemSearch_GT."Main Waregroup Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Main Waregroup Filter.';
+                    ToolTip = 'Specifies the Main Waregroup Filter.';
                     Caption = 'Main Waregroup Filter';
                     Visible = MainWaregroupVisible;
 
@@ -103,8 +98,7 @@ page 5407555 "BET FN Item Search Mobile"
                 }
                 field("Brand Filter"; ItemSearch_GT."Brand Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Brand Filter.';
+                    ToolTip = 'Specifies the Brand Filter.';
                     Caption = 'Brand Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -120,8 +114,7 @@ page 5407555 "BET FN Item Search Mobile"
                 }
                 field("Vendor No. Filter"; ItemSearch_GT."Vendor No. Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor No. Filter.';
+                    ToolTip = 'Specifies the Vendor No. Filter.';
                     Caption = 'Vendor No. Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -137,8 +130,7 @@ page 5407555 "BET FN Item Search Mobile"
                 }
                 field("Season Code Filter"; ItemSearch_GT."Season Code Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Season Code Filter.';
+                    ToolTip = 'Specifies the Season Code Filter.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -153,8 +145,7 @@ page 5407555 "BET FN Item Search Mobile"
                 }
                 field("Collection No. Filter"; ItemSearch_GT."Collection No. Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Collection No. Filter.';
+                    ToolTip = 'Specifies the Collection No. Filter.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -169,8 +160,7 @@ page 5407555 "BET FN Item Search Mobile"
                 }
                 field("Size Filter"; ItemSearch_GT."Size Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Filter.';
+                    ToolTip = 'Specifies the Size Filter.';
                     Caption = 'Size Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -186,8 +176,7 @@ page 5407555 "BET FN Item Search Mobile"
                 }
                 field("Size Run Filter"; ItemSearch_GT."Size Run Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run Filter.';
+                    ToolTip = 'Specifies the Size Run Filter.';
                     Caption = 'Size Run Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -203,8 +192,7 @@ page 5407555 "BET FN Item Search Mobile"
                 }
                 field("Colour Filter"; ItemSearch_GT."Colour Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Filter.';
+                    ToolTip = 'Specifies the Colour Filter.';
                     Caption = 'Colour Code Filter';
                     Importance = Promoted;
 
@@ -222,14 +210,12 @@ page 5407555 "BET FN Item Search Mobile"
                 }
                 field("Sales Price Filter"; ItemSearch_GT."Sales Price Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Price Filter.';
+                    ToolTip = 'Specifies the Sales Price Filter.';
                     Caption = 'Sales Price Filter';
                 }
                 field("Vendor Item No. Filter"; ItemSearch_GT."Vendor Item No. Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Item No. Filter.';
+                    ToolTip = 'Specifies the Vendor Item No. Filter.';
                     Caption = 'Vendor Item No. Filter';
                     Visible = false;
                     Enabled = false;
@@ -247,8 +233,7 @@ page 5407555 "BET FN Item Search Mobile"
                 }
                 field("Customer No. Filter"; ItemSearch_GT."Customer No. Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer No. Filter.';
+                    ToolTip = 'Specifies the Customer No. Filter.';
                     Caption = 'Customer No. Filter';
                     Visible = false;
                     Enabled = false;
@@ -278,8 +263,7 @@ page 5407555 "BET FN Item Search Mobile"
 
                 field("Location Filter"; ItemSearch_GT."Location Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Filter.';
+                    ToolTip = 'Specifies the Location Filter.';
                     Caption = 'Location Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -295,21 +279,18 @@ page 5407555 "BET FN Item Search Mobile"
                 }
                 field("Only With Inventory"; OnlyWithInventory_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if only items with inventory will be shown.';
+                    ToolTip = 'Specifies if only items with inventory will be shown.';
                     Caption = 'Only With Stock';
                 }
                 field("Max. No. Of Entries"; MaxNoOfEntries_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the maximum number of search results.';
+                    ToolTip = 'Specifies the maximum number of search results.';
                     BlankZero = true;
                     Caption = 'Max. No. of Search Results';
                 }
                 field("Purchase Order No. Filter"; ItemSearch_GT."Purchase Order No. Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchase Order No. Filter.';
+                    ToolTip = 'Specifies the Purchase Order No. Filter.';
                     Caption = 'Purchase Order No. Filter';
                     Visible = false;
                     Enabled = false;
@@ -327,8 +308,7 @@ page 5407555 "BET FN Item Search Mobile"
                 }
                 field("Sales Order No. Filter"; ItemSearch_GT."Sales Order No. Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Order No. Filter.';
+                    ToolTip = 'Specifies the Sales Order No. Filter.';
                     Caption = 'Sales Order No. Filter';
                     Visible = false;
                     Enabled = false;
@@ -346,8 +326,7 @@ page 5407555 "BET FN Item Search Mobile"
                 }
                 field("Calc. Inventory"; CalcInventory_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the inventory will be calculated.';
+                    ToolTip = 'Specifies if the inventory will be calculated.';
                     Caption = 'Calculate Stock';
                     Visible = false;
                     Enabled = false;
@@ -360,8 +339,7 @@ page 5407555 "BET FN Item Search Mobile"
                 }
                 field("<CalcAvailability_G>"; CalcAvailability_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the availability will be calculated.';
+                    ToolTip = 'Specifies if the availability will be calculated.';
                     Caption = 'Calc Availability';
                     Visible = false;
 
@@ -379,96 +357,80 @@ page 5407555 "BET FN Item Search Mobile"
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                 }
                 field("No. 2"; Rec."No. 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No. 2.';
+                    ToolTip = 'Specifies the No. 2.';
                     Visible = false;
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Description.';
+                    ToolTip = 'Specifies the Item Description.';
                 }
                 field("Division Code"; Rec."Division Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Division Code.';
+                    ToolTip = 'Specifies the Division Code.';
                     Visible = DivisionVisible;
                 }
                 field("Main Waregroup Code"; Rec."Main Waregroup Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Main Waregroup Code.';
+                    ToolTip = 'Specifies the Main Waregroup Code.';
                     Visible = MainWaregroupVisible;
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Category Code.';
+                    ToolTip = 'Specifies the Item Category Code.';
                     Visible = false;
                 }
                 field("Item Category Description"; Rec."Item Category Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Category Description.';
+                    ToolTip = 'Specifies the Item Category Description.';
                     Visible = true;
                 }
                 field("Vendor Item No."; Rec."Vendor Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Item No.';
+                    ToolTip = 'Specifies the Vendor Item No.';
                     Visible = false;
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor No.';
+                    ToolTip = 'Specifies the Vendor No.';
                     Visible = false;
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Name.';
+                    ToolTip = 'Specifies the Vendor Name.';
                     Visible = false;
                 }
                 field(Brand; Rec.Brand)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Brand.';
+                    ToolTip = 'Specifies the Brand.';
                     Visible = false;
                 }
                 field("Brand Description"; Rec."Brand Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Brand Description.';
+                    ToolTip = 'Specifies the Brand Description.';
                     Visible = true;
                 }
                 field("Season Code"; Rec."Season Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Season Code.';
+                    ToolTip = 'Specifies the Season Code.';
                     Visible = false;
                 }
                 field("Season Description"; Rec."Season Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Season Description.';
+                    ToolTip = 'Specifies the Season Description.';
                     Visible = true;
                 }
                 field("Collection No."; Rec."Collection No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Collection No..';
+                    ToolTip = 'Specifies the Collection No..';
                     Visible = false;
                 }
                 field("Collection Description"; Rec."Collection Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Collection Description.';
+                    ToolTip = 'Specifies the Collection Description.';
                     Visible = true;
                 }
             }
@@ -479,8 +441,7 @@ page 5407555 "BET FN Item Search Mobile"
                 Visible = false;
                 field("Search Option"; SearchOption_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Search Option.';
+                    ToolTip = 'Specifies the Search Option.';
                     Caption = 'Find What';
                     OptionCaption = 'Whole Field,Beginning of Field,Any Part of Field';
                     Enabled = false;
@@ -488,8 +449,7 @@ page 5407555 "BET FN Item Search Mobile"
                 }
                 field("Respect Tall Small"; RespectTallSmall_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the search is case-sensitive.';
+                    ToolTip = 'Specifies if the search is case-sensitive.';
                     Caption = 'Match Case';
                     Enabled = false;
                     Visible = false;
@@ -504,8 +464,7 @@ page 5407555 "BET FN Item Search Mobile"
                 }
                 field("No. Of Items"; NoOfItems_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of items.';
+                    ToolTip = 'Specifies the number of items.';
                     Caption = 'No. Of Items';
                     Editable = false;
                     Importance = Promoted;
@@ -514,16 +473,14 @@ page 5407555 "BET FN Item Search Mobile"
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control5079203; "BET FN Item Picture Part")
             {
-                ApplicationArea = All;
                 SubPageLink = "No." = field("Item No.");
             }
             part(Variant_Ctrl; "BET FN Item Search Vrnts FactB")
             {
-                ApplicationArea = All;
                 SubPageLink = "Item No." = field("Item No.");
                 SubPageView = sorting("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
                 Visible = false;
@@ -531,14 +488,12 @@ page 5407555 "BET FN Item Search Mobile"
             }
             part(EAN_Ctrl; "BET FN Item Search EAN FactBox")
             {
-                ApplicationArea = All;
                 SubPageLink = "Item No." = field("Item No.");
                 Visible = false;
                 Enabled = false;
             }
             part(ItemDetailPart; "BET FN Mobile Item Dtl. FactB")
             {
-                ApplicationArea = All;
                 SubPageLink = "No." = field("Item No. Filter"),
                               "Location Filter" = field("Location Filter");
             }
@@ -547,13 +502,12 @@ page 5407555 "BET FN Item Search Mobile"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             action("Item Card")
             {
-                ApplicationArea = All;
                 Caption = 'Item Card';
-                Tooltip = 'Item Card';
+                ToolTip = 'Item Card';
                 Visible = false;
                 Image = Card;
 
@@ -568,9 +522,8 @@ page 5407555 "BET FN Item Search Mobile"
             }
             action("Item Information")
             {
-                ApplicationArea = All;
                 Caption = 'Item Information';
-                Tooltip = 'Item Information';
+                ToolTip = 'Item Information';
                 Image = ShowList;
 
                 trigger OnAction()
@@ -586,9 +539,8 @@ page 5407555 "BET FN Item Search Mobile"
             }
             action("Item Variants")
             {
-                ApplicationArea = All;
                 Caption = 'Item Variants';
-                Tooltip = 'Item Variants';
+                ToolTip = 'Item Variants';
                 Image = ShowList;
                 // RunObject = Page "BET FN Item Search Vrnts FactB";
                 // RunPageLink = "Item No." = FIELD("Item No.");
@@ -606,7 +558,6 @@ page 5407555 "BET FN Item Search Mobile"
             }
             action("Items b&y colours and sizes")
             {
-                ApplicationArea = All;
                 Caption = 'Items by colours and sizes';
                 ToolTip = 'Items by colours and sizes';
                 Image = ItemTrackingLines;
@@ -634,9 +585,8 @@ page 5407555 "BET FN Item Search Mobile"
             }
             action("BET FN Items b&y Colours And Sizes")
             {
-                ApplicationArea = All;
                 Caption = 'Inventory Matrix';
-                Tooltip = 'Inventory Matrix';
+                ToolTip = 'Inventory Matrix';
                 Image = ShowList;
 
                 trigger OnAction()
@@ -660,9 +610,8 @@ page 5407555 "BET FN Item Search Mobile"
             }
             action(Availabilitymatrix)
             {
-                ApplicationArea = All;
                 Caption = 'Item Availability Matrix';
-                Tooltip = 'Item Availability Matrix';
+                ToolTip = 'Item Availability Matrix';
                 Image = CalculateLines;
                 Visible = false;
 
@@ -681,9 +630,8 @@ page 5407555 "BET FN Item Search Mobile"
             }
             action(Customer)
             {
-                ApplicationArea = All;
                 Caption = 'Customers';
-                Tooltip = 'Customers';
+                ToolTip = 'Customers';
                 Image = CustomerList;
 
                 trigger OnAction()
@@ -696,9 +644,8 @@ page 5407555 "BET FN Item Search Mobile"
             }
             action("Sales Orders")
             {
-                ApplicationArea = All;
                 Caption = 'Sales Orders';
-                Tooltip = 'Sales Orders';
+                ToolTip = 'Sales Orders';
                 Image = Documents;
 
                 trigger OnAction()
@@ -712,9 +659,8 @@ page 5407555 "BET FN Item Search Mobile"
             #region [item-request]
             action(CreateItemRequestSelection)
             {
-                ApplicationArea = All;
                 Caption = 'Create Item Request (Selection)';
-                Tooltip = 'Create an Item Request based on the found items.';
+                ToolTip = 'Create an Item Request based on the found items.';
                 Image = CreateDocument;
                 Visible = false;
                 Enabled = false;
@@ -733,30 +679,27 @@ page 5407555 "BET FN Item Search Mobile"
             #endregion [item-request]
             action("EAN List")
             {
-                ApplicationArea = All;
                 Caption = 'GTINs';
-                Tooltip = 'Open the list of GTIN.';
-                RunObject = Page "BET FN EAN List";
+                ToolTip = 'Open the list of GTIN.';
+                RunObject = page "BET FN EAN List";
                 RunPageLink = "Item No." = field("Item No.");
                 Image = BarCode;
             }
             action("Washing Labels")
             {
-                ApplicationArea = All;
                 Caption = 'Washing Labels';
-                Tooltip = 'Washing Labels';
+                ToolTip = 'Washing Labels';
                 Image = Picture;
-                RunObject = Page "BET FN Assigned Washing Labels";
+                RunObject = page "BET FN Assigned Washing Labels";
                 RunPageLink = "Item No." = field("Item No.");
             }
         }
-        area(processing)
+        area(Processing)
         {
             action(Search)
             {
-                ApplicationArea = All;
                 Caption = 'Search';
-                Tooltip = 'Search';
+                ToolTip = 'Search';
                 Image = Find;
                 Gesture = RightSwipe;
 
@@ -768,9 +711,8 @@ page 5407555 "BET FN Item Search Mobile"
             }
             action("Clear Filters")
             {
-                ApplicationArea = All;
                 Caption = 'Clear Filters';
-                Tooltip = 'Clear Filters';
+                ToolTip = 'Clear Filters';
                 Image = ClearFilter;
                 Gesture = LeftSwipe;
 
@@ -779,11 +721,10 @@ page 5407555 "BET FN Item Search Mobile"
                     ReleaseFilters();
                 end;
             }
-            action("CreateItemRequestSelection2")
+            action(CreateItemRequestSelection2)
             {
-                ApplicationArea = All;
                 Caption = 'Create Item Request (Selection)';
-                Tooltip = 'Create an Item Request based on the found items.';
+                ToolTip = 'Create an Item Request based on the found items.';
                 Image = CreateDocument;
 
                 trigger OnAction()
@@ -796,9 +737,8 @@ page 5407555 "BET FN Item Search Mobile"
             }
             action("Create Transfer Order")
             {
-                ApplicationArea = All;
                 Caption = 'Create Transfer Order (Selection)';
-                Tooltip = 'Create a transfer order for the selected items.';
+                ToolTip = 'Create a transfer order for the selected items.';
                 Image = CreateDocument;
 
                 trigger OnAction()
@@ -818,9 +758,8 @@ page 5407555 "BET FN Item Search Mobile"
             }
             action("Create Label Print Job")
             {
-                ApplicationArea = All;
                 Caption = 'Create Label Print Job';
-                Tooltip = 'Creates a label print job for all item variants of the item.';
+                ToolTip = 'Creates a label print job for all item variants of the item.';
                 Image = CreateSerialNo;
 
                 trigger OnAction()
@@ -851,13 +790,13 @@ page 5407555 "BET FN Item Search Mobile"
                 actionref("Clear Filters_Promoted"; "Clear Filters")
                 {
                 }
-                actionref("Create_Item_Request_Selection"; "CreateItemRequestSelection2")
+                actionref(Create_Item_Request_Selection; CreateItemRequestSelection2)
                 {
                 }
                 actionref("Create Transfer Order_Promoted"; "Create Transfer Order")
                 {
                 }
-                actionref("CreateLabelPrintJob_Promoted"; "Create Label Print Job")
+                actionref(CreateLabelPrintJob_Promoted; "Create Label Print Job")
                 {
                 }
             }
@@ -867,10 +806,10 @@ page 5407555 "BET FN Item Search Mobile"
                 actionref(Card_Promoted; "Item Card")
                 {
                 }
-                actionref("Show_ItemVariants"; "Item Variants")
+                actionref(Show_ItemVariants; "Item Variants")
                 {
                 }
-                actionref("Show_ItemInformation"; "Item Information")
+                actionref(Show_ItemInformation; "Item Information")
                 {
                 }
                 actionref("EAN List_Promoted"; "EAN List")
@@ -925,16 +864,16 @@ page 5407555 "BET FN Item Search Mobile"
         BETFNItemSearchMgt: Codeunit "BET FN Item Search Mgt.";
         CalcAvailability_G: Boolean;
         CalcInventory_G: Boolean;
+        DivisionVisible: Boolean;
+        MainWaregroupVisible: Boolean;
         OnlyWithInventory_G: Boolean;
         RespectTallSmall_G: Boolean;
-        ParaTallSmall_G: Code[10];
         LocationCode: Code[10];
+        ParaTallSmall_G: Code[10];
         MaxNoOfEntries_G: Integer;
         NoOfItems_G: Integer;
         ItemSearchLbl: Label 'Item Search';
         SearchOption_G: Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen";
-        DivisionVisible: Boolean;
-        MainWaregroupVisible: Boolean;
 
     local procedure CopyFiltersFromPage()
     begin

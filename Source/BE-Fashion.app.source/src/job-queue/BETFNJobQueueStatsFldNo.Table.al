@@ -15,11 +15,9 @@ table 5079232 "BET FN Job Queue Stats Fld No"
     {
         field(1; "Queue Code"; Code[10])
         {
-            DataClassification = CustomerContent;
         }
         field(2; "Field No."; Integer)
         {
-            DataClassification = CustomerContent;
         }
     }
 

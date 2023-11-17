@@ -36,13 +36,13 @@ page 5407562 "BET FN Mobile Contact Card"
                     ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the salutation description.';
                 }
-                field("SystemCreatedAt"; Rec.SystemCreatedAt)
+                field(SystemCreatedAt; Rec.SystemCreatedAt)
                 {
                     ApplicationArea = Basic, Suite;
                     Importance = Additional;
                     ToolTip = 'Specifies the creation date.';
                 }
-                field("SystemCreatedBy"; Rec.SystemCreatedBy)
+                field(SystemCreatedBy; Rec.SystemCreatedBy)
                 {
                     ApplicationArea = Basic, Suite;
                     Importance = Additional;
@@ -195,7 +195,7 @@ page 5407562 "BET FN Mobile Contact Card"
             part("Help And Chart Wrapper"; "Help And Chart Wrapper")
             {
                 ApplicationArea = All;
-                AccessByPermission = TableData "Acc. Schedule Name" = R;
+                AccessByPermission = tabledata "Acc. Schedule Name" = R;
                 Caption = 'Key Performance Indicators';
             }
 

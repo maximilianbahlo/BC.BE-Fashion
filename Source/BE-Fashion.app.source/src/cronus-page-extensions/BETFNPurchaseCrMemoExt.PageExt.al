@@ -16,7 +16,7 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
             field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Payment Terms Description.';
+                ToolTip = 'Specifies the Payment Terms Description.';
             }
         }
 
@@ -28,7 +28,7 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
                 field("BET FN ScanField"; Barcode_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Scanfield.';
+                    ToolTip = 'Specifies the Scanfield.';
                     Caption = 'Scan';
 
                     trigger OnValidate()
@@ -49,7 +49,7 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
                 field("BET FN Cancel"; Cancel_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if the scanned item will be cancelled.';
+                    ToolTip = 'Specifies if the scanned item will be cancelled.';
                     Caption = 'Cancel';
                 }
             }
@@ -89,7 +89,7 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
             {
                 ApplicationArea = All;
                 Caption = 'Get Return Shipments';
-                Tooltip = 'Get Return Shipments';
+                ToolTip = 'Get Return Shipments';
                 Image = GetOrder;
 
                 trigger OnAction()
@@ -106,7 +106,7 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
             {
                 ApplicationArea = All;
                 Caption = 'Get OUT SLSRPT Entries';
-                Tooltip = 'Get OUT SLSRPT Entries';
+                ToolTip = 'Get OUT SLSRPT Entries';
                 Image = GetEntries;
 
                 trigger OnAction()
@@ -170,7 +170,7 @@ pageextension 5407872 "BET FN Purchase Cr Memo Ext" extends "Purchase Credit Mem
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        Barcode_G: Code[20];
         Cancel_G: Boolean;
         UseAssignedColours: Boolean;
+        Barcode_G: Code[20];
 }

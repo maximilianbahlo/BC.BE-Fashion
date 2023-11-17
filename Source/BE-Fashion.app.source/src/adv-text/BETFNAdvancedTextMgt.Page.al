@@ -15,15 +15,14 @@ page 5232638 "BET FN Advanced Text Mgt"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Control5079202)
             {
                 ShowCaption = false;
                 field("OptionValueCaption_G[1]"; OptionValueCaption_G[1])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Option.';
+                    ToolTip = 'Specifies the Option.';
                     CaptionClass = SourceArray_G[1] [2];
                     Caption = 'Source No. 1';
                     Editable = false;
@@ -31,8 +30,7 @@ page 5232638 "BET FN Advanced Text Mgt"
                 }
                 field("OptionValueCaption_G[2]"; OptionValueCaption_G[2])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Option.';
+                    ToolTip = 'Specifies the Option.';
                     CaptionClass = SourceArray_G[2] [2];
                     Caption = 'Source No. 2';
                     Editable = false;
@@ -40,8 +38,7 @@ page 5232638 "BET FN Advanced Text Mgt"
                 }
                 field("OptionValueCaption_G[3]"; OptionValueCaption_G[3])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Option.';
+                    ToolTip = 'Specifies the Option.';
                     CaptionClass = SourceArray_G[3] [2];
                     Caption = 'Source No. 3';
                     Editable = false;
@@ -49,8 +46,7 @@ page 5232638 "BET FN Advanced Text Mgt"
                 }
                 field("OptionValueCaption_G[4]"; OptionValueCaption_G[4])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Option.';
+                    ToolTip = 'Specifies the Option.';
                     CaptionClass = SourceArray_G[4] [2];
                     Caption = 'Source No. 4';
                     Editable = false;
@@ -63,28 +59,23 @@ page 5232638 "BET FN Advanced Text Mgt"
                 FreezeColumn = "Section Type";
                 field("Language Code"; Rec."Language Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Language Code.';
+                    ToolTip = 'Specifies the Language Code.';
                 }
                 field("Starting Date"; Rec."Starting Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Starting Date.';
+                    ToolTip = 'Specifies the Starting Date.';
                 }
                 field("Ending Date"; Rec."Ending Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ending Date.';
+                    ToolTip = 'Specifies the Ending Date.';
                 }
                 field("All Language Codes"; Rec."All Language Codes")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the All Language Codes.';
+                    ToolTip = 'Specifies the All Language Codes.';
                 }
                 field("Text Category Code"; Rec."Text Category Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Text Category Code.';
+                    ToolTip = 'Specifies the Text Category Code.';
 
                     trigger OnValidate()
                     begin
@@ -93,132 +84,110 @@ page 5232638 "BET FN Advanced Text Mgt"
                 }
                 field("Text Category Description"; Rec."Text Category Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Text Category Description.';
+                    ToolTip = 'Specifies the Text Category Description.';
                 }
                 field("Opt. Description"; Rec."Opt. Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Opt. Description.';
+                    ToolTip = 'Specifies the Opt. Description.';
                 }
                 field("Section Type"; Rec."Section Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Section Type.';
+                    ToolTip = 'Specifies the Section Type.';
                 }
                 field("Sales Quote"; Rec."Sales Quote")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Quote.';
+                    ToolTip = 'Specifies the Sales Quote.';
                     Visible = Sale_G;
                 }
                 field("Sales Order"; Rec."Sales Order")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Order.';
+                    ToolTip = 'Specifies the Sales Order.';
                     Visible = Sale_G;
                 }
                 field("Sales Invoice"; Rec."Sales Invoice")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Invoice.';
+                    ToolTip = 'Specifies the Sales Invoice.';
                     Visible = Sale_G;
                 }
                 field("Sales Credit Memo"; Rec."Sales Credit Memo")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Credit Memo.';
+                    ToolTip = 'Specifies the Sales Credit Memo.';
                     Visible = Sale_G;
                 }
                 field("Sales Blanket Order"; Rec."Sales Blanket Order")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Blanket Order.';
+                    ToolTip = 'Specifies the Sales Blanket Order.';
                     Visible = Sale_G;
                 }
                 field("Sales Return Order"; Rec."Sales Return Order")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Return Order.';
+                    ToolTip = 'Specifies the Sales Return Order.';
                     Visible = Sale_G;
                 }
                 field("Prepmt. Sales Invoice"; Rec."Prepmt. Sales Invoice")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Prepmt. Sales Invoice.';
+                    ToolTip = 'Specifies the Prepmt. Sales Invoice.';
                     Visible = Sale_G;
                 }
                 field("Prepmt. Sales Credit Memo"; Rec."Prepmt. Sales Credit Memo")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Prepmt. Sales Credit Memo.';
+                    ToolTip = 'Specifies the Prepmt. Sales Credit Memo.';
                     Visible = Sale_G;
                 }
                 field("Purchase Quote"; Rec."Purchase Quote")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchase Quote.';
+                    ToolTip = 'Specifies the Purchase Quote.';
                     Visible = Purchase_G;
                 }
                 field("Purchase Order"; Rec."Purchase Order")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchase Order.';
+                    ToolTip = 'Specifies the Purchase Order.';
                     Visible = Purchase_G;
                 }
                 field("Purchase Invoice"; Rec."Purchase Invoice")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchase Invoice.';
+                    ToolTip = 'Specifies the Purchase Invoice.';
                     Visible = Purchase_G;
                 }
                 field("Purchase Credit Memo"; Rec."Purchase Credit Memo")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchase Credit Memo.';
+                    ToolTip = 'Specifies the Purchase Credit Memo.';
                     Visible = Purchase_G;
                 }
                 field("Purchase Blanket Order"; Rec."Purchase Blanket Order")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchase Blanket Order.';
+                    ToolTip = 'Specifies the Purchase Blanket Order.';
                     Visible = Purchase_G;
                 }
                 field("Purchase Return Order"; Rec."Purchase Return Order")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchase Return Order.';
+                    ToolTip = 'Specifies the Purchase Return Order.';
                     Visible = Purchase_G;
                 }
                 field("Prepmt. Purchase Invoice"; Rec."Prepmt. Purchase Invoice")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Prepmt. Purchase Invoice.';
+                    ToolTip = 'Specifies the Prepmt. Purchase Invoice.';
                     Visible = Purchase_G;
                 }
                 field("Prepmt. Purchase Credit Memo"; Rec."Prepmt. Purchase Credit Memo")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Prepmt. Purchase Credit Memo.';
+                    ToolTip = 'Specifies the Prepmt. Purchase Credit Memo.';
                     Visible = Purchase_G;
                 }
             }
             part(FashionExtendedTextLines; "BET FN Advanced Text Mgt Lns")
             {
-                ApplicationArea = All;
                 SubPageLink = "Advanced Text Mgt. No." = field("Entry No.");
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -226,15 +195,14 @@ page 5232638 "BET FN Advanced Text Mgt"
 
     actions
     {
-        area(creation)
+        area(Creation)
         {
             action(EditText)
             {
-                ApplicationArea = All;
                 Caption = 'Edit Text';
-                Tooltip = 'Edit Text';
+                ToolTip = 'Edit Text';
                 Image = EditLines;
-                ShortCutKey = 'Ctrl+E';
+                ShortcutKey = 'Ctrl+E';
 
                 trigger OnAction()
                 begin
@@ -270,19 +238,19 @@ page 5232638 "BET FN Advanced Text Mgt"
     end;
 
     var
-        SourceArray_G: array[4, 3] of Text;
-        TableNo_G: Integer;
-        TableCaption_G: Text;
+        DocumentColumnsVisible_G: Boolean;
+        Purchase_G: Boolean;
+        Sale_G: Boolean;
+        Service_G: Boolean;
         Source1Visible_G: Boolean;
         Source2Visible_G: Boolean;
         Source3Visible_G: Boolean;
         Source4Visible_G: Boolean;
+        TableNo_G: Integer;
         Caption_G: Text;
-        DocumentColumnsVisible_G: Boolean;
-        Sale_G: Boolean;
-        Purchase_G: Boolean;
-        Service_G: Boolean;
         OptionValueCaption_G: array[4] of Text;
+        SourceArray_G: array[4, 3] of Text;
+        TableCaption_G: Text;
 
     local procedure Caption(): Text
     var

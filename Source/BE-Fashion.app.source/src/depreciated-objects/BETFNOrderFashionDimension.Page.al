@@ -9,23 +9,22 @@ page 5079360 "BET FN Order Fashion Dimension"
     PageType = Card;
     SourceTable = "Purchase Line";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 label(Control1117300042)
                 {
-                    ApplicationArea = All;
                     Caption = 'Properties:';
                 }
                 field(No1; DimNo_G[1])
                 {
                     Caption = 'No1';
-                    ApplicationArea = All;
                     BlankZero = true;
                     Editable = false;
                     Visible = No1Visible;
@@ -34,7 +33,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Code1; FashDimCode_G[1])
                 {
                     Caption = 'Code1';
-                    ApplicationArea = All;
                     Editable = false;
                     Visible = Code1Visible;
                     ToolTip = 'Specifies the value of the fashion dimension code.';
@@ -42,7 +40,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Name1; FashDimName_G[1])
                 {
                     Caption = 'Name1';
-                    ApplicationArea = All;
                     Editable = false;
                     Visible = Name1Visible;
                     ToolTip = 'Specifies the value of the fashion dimension name';
@@ -50,7 +47,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(No2; DimNo_G[2])
                 {
                     Caption = 'No2';
-                    ApplicationArea = All;
                     BlankZero = true;
                     Editable = false;
                     Visible = No2Visible;
@@ -59,7 +55,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Code2; FashDimCode_G[2])
                 {
                     Caption = 'Code2';
-                    ApplicationArea = All;
                     Editable = false;
                     Visible = Code2Visible;
                     ToolTip = 'Specifies the value of the fashion dimension code.';
@@ -67,7 +62,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Name2; FashDimName_G[2])
                 {
                     Caption = 'Name2';
-                    ApplicationArea = All;
                     Editable = false;
                     Visible = Name2Visible;
                     ToolTip = 'Specifies the value of the fashion dimension name.';
@@ -75,7 +69,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(No3; DimNo_G[3])
                 {
                     Caption = 'No3';
-                    ApplicationArea = All;
                     BlankZero = true;
                     Editable = false;
                     Visible = No3Visible;
@@ -84,7 +77,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Code3; FashDimCode_G[3])
                 {
                     Caption = 'Code3';
-                    ApplicationArea = All;
                     Editable = false;
                     Visible = Code3Visible;
                     ToolTip = 'Specifies the value of the fashion dimension code.';
@@ -92,7 +84,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Name3; FashDimName_G[3])
                 {
                     Caption = 'Name3';
-                    ApplicationArea = All;
                     Editable = false;
                     Visible = Name3Visible;
                     ToolTip = 'Specifies the value of the fashion dimension name.';
@@ -100,7 +91,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(No4; DimNo_G[4])
                 {
                     Caption = 'No4';
-                    ApplicationArea = All;
                     BlankZero = true;
                     Editable = false;
                     Visible = No4Visible;
@@ -109,7 +99,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Code4; FashDimCode_G[4])
                 {
                     Caption = 'Code4';
-                    ApplicationArea = All;
                     Editable = false;
                     Visible = Code4Visible;
                     ToolTip = 'Specifies the value of the fashion dimension code.';
@@ -117,7 +106,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Name4; FashDimName_G[4])
                 {
                     Caption = 'Name4';
-                    ApplicationArea = All;
                     Editable = false;
                     Visible = Name4Visible;
                     ToolTip = 'Specifies the value of the fashion dimension name.';
@@ -125,7 +113,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(No5; DimNo_G[5])
                 {
                     Caption = 'No5';
-                    ApplicationArea = All;
                     BlankZero = true;
                     Editable = false;
                     Visible = No5Visible;
@@ -134,7 +121,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Code5; FashDimCode_G[5])
                 {
                     Caption = 'Code5';
-                    ApplicationArea = All;
                     Editable = false;
                     Visible = Code5Visible;
                     ToolTip = 'Specifies the value of the fashion dimension code.';
@@ -142,7 +128,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Name5; FashDimName_G[5])
                 {
                     Caption = 'Name5';
-                    ApplicationArea = All;
                     Editable = false;
                     Visible = Name5Visible;
                     ToolTip = 'Specifies the value of the fashion dimension name.';
@@ -150,7 +135,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(No6; DimNo_G[6])
                 {
                     Caption = 'No6';
-                    ApplicationArea = All;
                     BlankZero = true;
                     Editable = false;
                     Visible = No6Visible;
@@ -159,7 +143,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Code6; FashDimCode_G[6])
                 {
                     Caption = 'Code6';
-                    ApplicationArea = All;
                     Editable = false;
                     Visible = Code6Visible;
                     ToolTip = 'Specifies the value of the fashion dimension code.';
@@ -167,7 +150,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Name6; FashDimName_G[6])
                 {
                     Caption = 'Name6';
-                    ApplicationArea = All;
                     Editable = false;
                     Visible = Name6Visible;
                     ToolTip = 'Specifies the value of the fashion dimension name.';
@@ -175,7 +157,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(No7; DimNo_G[7])
                 {
                     Caption = 'No7';
-                    ApplicationArea = All;
                     BlankZero = true;
                     Editable = false;
                     Visible = No7Visible;
@@ -184,7 +165,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Code7; FashDimCode_G[7])
                 {
                     Caption = 'Code7';
-                    ApplicationArea = All;
                     Editable = false;
                     Visible = Code7Visible;
                     ToolTip = 'Specifies the value of the fashion dimension code.';
@@ -192,7 +172,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Name7; FashDimName_G[7])
                 {
                     Caption = 'Name7';
-                    ApplicationArea = All;
                     Editable = false;
                     Visible = Name7Visible;
                     ToolTip = 'Specifies the value of the fashion dimension name.';
@@ -200,7 +179,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(No8; DimNo_G[8])
                 {
                     Caption = 'No8';
-                    ApplicationArea = All;
                     BlankZero = true;
                     Editable = false;
                     Visible = No8Visible;
@@ -209,7 +187,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Code8; FashDimCode_G[8])
                 {
                     Caption = 'Code8';
-                    ApplicationArea = All;
                     Editable = false;
                     Visible = Code8Visible;
                     ToolTip = 'Specifies the value of the fashion dimension code.';
@@ -217,7 +194,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Name8; FashDimName_G[8])
                 {
                     Caption = 'Name8';
-                    ApplicationArea = All;
                     Editable = false;
                     Visible = Name8Visible;
                     ToolTip = 'Specifies the value of the fashion dimension name.';
@@ -225,7 +201,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(No9; DimNo_G[9])
                 {
                     Caption = 'No9';
-                    ApplicationArea = All;
                     BlankZero = true;
                     Editable = false;
                     Visible = No9Visible;
@@ -234,7 +209,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Code9; FashDimCode_G[9])
                 {
                     Caption = 'Code9';
-                    ApplicationArea = All;
                     Editable = false;
                     Visible = Code9Visible;
                     ToolTip = 'Specifies the value of the fashion dimension code.';
@@ -242,7 +216,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Name9; FashDimName_G[9])
                 {
                     Caption = 'Name9';
-                    ApplicationArea = All;
                     Editable = false;
                     Visible = Name9Visible;
                     ToolTip = 'Specifies the value of the fashion dimension name.';
@@ -250,7 +223,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(No10; DimNo_G[10])
                 {
                     Caption = 'No10';
-                    ApplicationArea = All;
                     BlankZero = true;
                     Editable = false;
                     Visible = No10Visible;
@@ -259,7 +231,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Code10; FashDimCode_G[10])
                 {
                     Caption = 'Code10';
-                    ApplicationArea = All;
                     Editable = false;
                     Visible = Code10Visible;
                     ToolTip = 'Specifies the value of the fashion dimension code';
@@ -267,7 +238,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Name10; FashDimName_G[10])
                 {
                     Caption = 'Name10';
-                    ApplicationArea = All;
                     Editable = false;
                     Visible = Name10Visible;
                     ToolTip = 'Specifies the value of the fashion dimension name.';
@@ -275,7 +245,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Value1; FashDimValue_G[1])
                 {
                     Caption = 'Value1';
-                    ApplicationArea = All;
                     Enabled = Value1Enable;
                     Visible = Value1Visible;
                     ToolTip = 'Specifies the value of the fashion dimension value.';
@@ -299,7 +268,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Value2; FashDimValue_G[2])
                 {
                     Caption = 'Value2';
-                    ApplicationArea = All;
                     Enabled = Value2Enable;
                     Visible = Value2Visible;
                     ToolTip = 'Specifies the value of the fashion dimension value.';
@@ -323,7 +291,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Value3; FashDimValue_G[3])
                 {
                     Caption = 'Value3';
-                    ApplicationArea = All;
                     Enabled = Value3Enable;
                     Visible = Value3Visible;
                     ToolTip = 'Specifies the value of the fashion dimension value.';
@@ -347,7 +314,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Value4; FashDimValue_G[4])
                 {
                     Caption = 'Value4';
-                    ApplicationArea = All;
                     Enabled = Value4Enable;
                     Visible = Value4Visible;
                     ToolTip = 'Specifies the value of the fashion dimension value.';
@@ -371,7 +337,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Value5; FashDimValue_G[5])
                 {
                     Caption = 'Value5';
-                    ApplicationArea = All;
                     Enabled = Value5Enable;
                     Visible = Value5Visible;
                     ToolTip = 'Specifies the value of the fashion dimension value.';
@@ -395,7 +360,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Value6; FashDimValue_G[6])
                 {
                     Caption = 'Value6';
-                    ApplicationArea = All;
                     Enabled = Value6Enable;
                     Visible = Value6Visible;
                     ToolTip = 'Specifies the value of the fashion dimension value.';
@@ -419,7 +383,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Value7; FashDimValue_G[7])
                 {
                     Caption = 'Value7';
-                    ApplicationArea = All;
                     Enabled = Value7Enable;
                     Visible = Value7Visible;
                     ToolTip = 'Specifies the value of the fashion dimension value.';
@@ -443,7 +406,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Value8; FashDimValue_G[8])
                 {
                     Caption = 'Value8';
-                    ApplicationArea = All;
                     Enabled = Value8Enable;
                     Visible = Value8Visible;
                     ToolTip = 'Specifies the value of the fashion dimension value.';
@@ -467,7 +429,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Value9; FashDimValue_G[9])
                 {
                     Caption = 'Value9';
-                    ApplicationArea = All;
                     Enabled = Value9Enable;
                     Visible = Value9Visible;
                     ToolTip = 'Specifies the value of the fashion dimension value.';
@@ -491,7 +452,6 @@ page 5079360 "BET FN Order Fashion Dimension"
                 field(Value10; FashDimValue_G[10])
                 {
                     Caption = 'Value10';
-                    ApplicationArea = All;
                     Enabled = Value10Enable;
                     Visible = Value10Visible;
                     ToolTip = 'Specifies the value of the fashion dimension value.';
@@ -596,7 +556,6 @@ page 5079360 "BET FN Order Fashion Dimension"
     end;
 
     var
-        FashionSetup_GT: Record "BET FN Fashion Setup";
         FashDim1_GT: Record "BET FN Fashion Dimension 1";
         FashDim2_GT: Record "BET FN Fashion Dimension 2";
         FashDim3_GT: Record "BET FN Fashion Dimension 3";
@@ -607,62 +566,63 @@ page 5079360 "BET FN Order Fashion Dimension"
         FashDim8_GT: Record "BET FN Fashion Dimension 8";
         FashDim9_GT: Record "BET FN Fashion Dimension 9";
         FashDim10_GT: Record "BET FN Fashion Dimension 10";
+        FashionSetup_GT: Record "BET FN Fashion Setup";
         PurchLine_GT: Record "Purchase Line";
+        Code1Visible: Boolean;
+        Code2Visible: Boolean;
+        Code3Visible: Boolean;
+        Code4Visible: Boolean;
+        Code5Visible: Boolean;
+        Code6Visible: Boolean;
+        Code7Visible: Boolean;
+        Code8Visible: Boolean;
+        Code9Visible: Boolean;
+        Code10Visible: Boolean;
+        DefaultDim_G: array[10] of Boolean;
+        Name1Visible: Boolean;
+        Name2Visible: Boolean;
+        Name3Visible: Boolean;
+        Name4Visible: Boolean;
+        Name5Visible: Boolean;
+        Name6Visible: Boolean;
+        Name7Visible: Boolean;
+        Name8Visible: Boolean;
+        Name9Visible: Boolean;
+        Name10Visible: Boolean;
+        No1Visible: Boolean;
+        No2Visible: Boolean;
+        No3Visible: Boolean;
+        No4Visible: Boolean;
+        No5Visible: Boolean;
+        No6Visible: Boolean;
+        No7Visible: Boolean;
+        No8Visible: Boolean;
+        No9Visible: Boolean;
+        No10Visible: Boolean;
+        Value1Enable: Boolean;
+        Value1Visible: Boolean;
+        Value2Enable: Boolean;
+        Value2Visible: Boolean;
+        Value3Enable: Boolean;
+        Value3Visible: Boolean;
+        Value4Enable: Boolean;
+        Value4Visible: Boolean;
+        Value5Enable: Boolean;
+        Value5Visible: Boolean;
+        Value6Enable: Boolean;
+        Value6Visible: Boolean;
+        Value7Enable: Boolean;
+        Value7Visible: Boolean;
+        Value8Enable: Boolean;
+        Value8Visible: Boolean;
+        Value9Enable: Boolean;
+        Value9Visible: Boolean;
+        Value10Enable: Boolean;
+        Value10Visible: Boolean;
         FashDimCode_G: array[10] of Code[20];
-        FashDimName_G: array[10] of Text[30];
         FashDimValue_G: array[10] of Code[20];
         DimNo_G: array[10] of Integer;
-        DefaultDim_G: array[10] of Boolean;
-        No1Visible: Boolean;
-        Code1Visible: Boolean;
-        Name1Visible: Boolean;
-        Value1Visible: Boolean;
-        No2Visible: Boolean;
-        Code2Visible: Boolean;
-        Name2Visible: Boolean;
-        Value2Visible: Boolean;
-        No3Visible: Boolean;
-        Code3Visible: Boolean;
-        Name3Visible: Boolean;
-        Value3Visible: Boolean;
-        No4Visible: Boolean;
-        Code4Visible: Boolean;
-        Name4Visible: Boolean;
-        Value4Visible: Boolean;
-        No5Visible: Boolean;
-        Code5Visible: Boolean;
-        Name5Visible: Boolean;
-        Value5Visible: Boolean;
-        No6Visible: Boolean;
-        Code6Visible: Boolean;
-        Name6Visible: Boolean;
-        Value6Visible: Boolean;
-        No7Visible: Boolean;
-        Code7Visible: Boolean;
-        Name7Visible: Boolean;
-        Value7Visible: Boolean;
-        No8Visible: Boolean;
-        Code8Visible: Boolean;
-        Name8Visible: Boolean;
-        Value8Visible: Boolean;
-        No9Visible: Boolean;
-        Code9Visible: Boolean;
-        Name9Visible: Boolean;
-        Value9Visible: Boolean;
-        No10Visible: Boolean;
-        Code10Visible: Boolean;
-        Name10Visible: Boolean;
-        Value10Visible: Boolean;
-        Value1Enable: Boolean;
-        Value2Enable: Boolean;
-        Value3Enable: Boolean;
-        Value4Enable: Boolean;
-        Value5Enable: Boolean;
-        Value6Enable: Boolean;
-        Value7Enable: Boolean;
-        Value8Enable: Boolean;
-        Value9Enable: Boolean;
-        Value10Enable: Boolean;
+        FashDimName_G: array[10] of Text[30];
 
     procedure DefFashDim(PurchLine_PT: Record "Purchase Line") DimExists_P: Boolean
     var

@@ -4,13 +4,7 @@
 /// </summary>
 codeunit 5232588 "BET FN Return Shpt Ln Funcs"
 {
-    // beterna KWE 02.09.2019 - angelegt
-    // beterna KWE 07.01.2020 - Events aus bc15cu2 übernommen
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure SetVendorItemNoToUppercase(var ReturnShipmentLine_PT: Record "Return Shipment Line"; var xReturnShipmentLine_PT: Record "Return Shipment Line"; CurrFieldNo_P: Integer)
     begin

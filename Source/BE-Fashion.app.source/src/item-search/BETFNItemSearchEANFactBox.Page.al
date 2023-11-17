@@ -10,55 +10,48 @@ page 5407521 "BET FN Item Search EAN FactBox"
     Caption = 'EAN';
     PageType = ListPart;
     SourceTable = "BET FN EAN";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control5079210)
             {
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Variant Code.';
+                    ToolTip = 'Specifies the Variant Code.';
                     Visible = false;
                 }
                 field("Lot Code"; Rec."Lot Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Lot Code.';
+                    ToolTip = 'Specifies the Lot Code.';
                     Visible = false;
                 }
                 field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Statistic Colour Code.';
+                    ToolTip = 'Specifies the Statistic Colour Code.';
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Size; Rec.Size)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size.';
+                    ToolTip = 'Specifies the Size.';
                 }
                 field(Avail_Ctrl; Availability_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Availability.';
+                    ToolTip = 'Specifies the Availability.';
                     Caption = 'Availability';
                     DecimalPlaces = 0 : 5;
                     Editable = false;
@@ -66,8 +59,7 @@ page 5407521 "BET FN Item Search EAN FactBox"
                 }
                 field(TotalInv_Ctrl; TotalInv_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Total Inventory.';
+                    ToolTip = 'Specifies the Total Inventory.';
                     BlankZero = true;
                     Caption = 'Total Inventory';
                     DecimalPlaces = 0 : 5;
@@ -76,8 +68,7 @@ page 5407521 "BET FN Item Search EAN FactBox"
                 }
                 field(CentralWhseInv_Ctrl; CentralWhseInv_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Central Warehouse Inventory.';
+                    ToolTip = 'Specifies the Central Warehouse Inventory.';
                     BlankZero = true;
                     Caption = 'Central Warehouse Inventory';
                     DecimalPlaces = 0 : 5;
@@ -90,13 +81,12 @@ page 5407521 "BET FN Item Search EAN FactBox"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("EAN Card")
             {
-                ApplicationArea = All;
                 Caption = 'EAN Card';
-                Tooltip = 'EAN Card';
+                ToolTip = 'EAN Card';
                 Image = Card;
 
                 trigger OnAction()
@@ -121,14 +111,14 @@ page 5407521 "BET FN Item Search EAN FactBox"
     end;
 
     var
-        CentralWhseInv_G: Decimal;
-        Availability_G: Decimal;
-        TotalInv_G: Decimal;
-        CalcInventory_G: Boolean;
-        CalcAvailability_G: Boolean;
-        TotalInv_CtrlVisible: Boolean;
-        CentralWhseInv_CtrlVisible: Boolean;
         Avail_CtrlVisible: Boolean;
+        CalcAvailability_G: Boolean;
+        CalcInventory_G: Boolean;
+        CentralWhseInv_CtrlVisible: Boolean;
+        TotalInv_CtrlVisible: Boolean;
+        Availability_G: Decimal;
+        CentralWhseInv_G: Decimal;
+        TotalInv_G: Decimal;
 
     procedure UpdateFilters(var SearchTable_PT: Record "BET FN Item Search")
     begin

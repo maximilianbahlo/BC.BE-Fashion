@@ -7,10 +7,11 @@ page 5407683 "BET FN Scan Check Sub"
     Caption = 'Lines';
     PageType = ListPart;
     SourceTable = "BET FN Scan Check Line";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -19,109 +20,92 @@ page 5407683 "BET FN Scan Check Sub"
                 ShowAsTree = true;
                 field("Item No."; Rec."Item No.")
                 {
-                    Tooltip = 'Specifies the value of the Item No. field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Item No. field.';
                     StyleExpr = StyleNormalField_G;
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    Tooltip = 'Specifies the value of the Item Description field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Item Description field.';
                     StyleExpr = StyleNormalField_G;
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    Tooltip = 'Specifies the value of the Variant Code field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Variant Code field.';
                     StyleExpr = StyleNormalField_G;
                     Visible = false;
                 }
                 field(Colour; Rec.Colour)
                 {
-                    Tooltip = 'Specifies the value of the Colour field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Colour field.';
                     StyleExpr = StyleNormalField_G;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    Tooltip = 'Specifies the value of the Size Run field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Size Run field.';
                     StyleExpr = StyleNormalField_G;
                 }
                 field(Size; Rec.Size)
                 {
-                    Tooltip = 'Specifies the value of the Size field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Size field.';
                     StyleExpr = StyleNormalField_G;
                 }
                 field("Qty. Expected"; Rec."Qty. Expected")
                 {
-                    Tooltip = 'Specifies the value of the Qty. Expected field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Qty. Expected field.';
                     StyleExpr = StyleQtyField_G;
                 }
                 field("Qty. Recorded"; Rec."Qty. Recorded")
                 {
-                    Tooltip = 'Specifies the value of the Qty. Recorded field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Qty. Recorded field.';
                     StyleExpr = StyleQtyField_G;
                 }
                 field("Qty. Difference"; Rec."Qty. Difference")
                 {
-                    Tooltip = 'Specifies the value of the Qty. Difference field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Qty. Difference field.';
                     StyleExpr = StyleQtyField_G;
                 }
                 field("Has Difference"; Rec."Has Difference")
                 {
-                    Tooltip = 'Specifies the value of the Has Difference field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Has Difference field.';
                     StyleExpr = StyleQtyField_G;
                 }
                 field("Serial No."; Rec."Serial No.")
                 {
-                    Tooltip = 'Specifies the value of the Serial No. field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Serial No. field.';
                     StyleExpr = StyleNormalField_G;
                     Visible = false;
                 }
                 field("Lot No."; Rec."Lot No.")
                 {
-                    Tooltip = 'Specifies the value of the Lot No. field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Lot No. field.';
                     StyleExpr = StyleNormalField_G;
                     Visible = false;
                 }
                 field("EAN-Code"; Rec."EAN-Code")
                 {
-                    Tooltip = 'Specifies the value of the EAN-Code field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the EAN-Code field.';
                     StyleExpr = StyleNormalField_G;
                 }
                 field(Comment; Rec.Comment)
                 {
-                    Tooltip = 'Specifies the value of the Comment field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Comment field.';
                     StyleExpr = StyleNormalField_G;
                     Visible = false;
                 }
                 field("Line Type"; Rec."Line Type")
                 {
-                    Tooltip = 'Specifies the value of the Line Type field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Line Type field.';
                     StyleExpr = StyleNormalField_G;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    Tooltip = 'Specifies the value of the Location Code field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Location Code field.';
                     StyleExpr = StyleNormalField_G;
                     Visible = false;
                 }
                 field("New Location Code"; Rec."New Location Code")
                 {
-                    Tooltip = 'Specifies the value of the New Location Code field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the New Location Code field.';
                     StyleExpr = StyleNormalField_G;
                     Visible = false;
                 }
@@ -131,13 +115,12 @@ page 5407683 "BET FN Scan Check Sub"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(FilterItem)
             {
-                ApplicationArea = All;
                 Caption = 'Artikelsummen';
-                Tooltip = 'Artikelsummen';
+                ToolTip = 'Artikelsummen';
                 Visible = SumItem_G;
                 Image = Filter;
 
@@ -148,9 +131,8 @@ page 5407683 "BET FN Scan Check Sub"
             }
             action(FilterColour)
             {
-                ApplicationArea = All;
                 Caption = 'Farbsummen';
-                Tooltip = 'Farbsummen';
+                ToolTip = 'Farbsummen';
                 Visible = SumColour_G;
                 Image = Filter;
 
@@ -161,9 +143,8 @@ page 5407683 "BET FN Scan Check Sub"
             }
             action(FilterVariant)
             {
-                ApplicationArea = All;
                 Caption = 'Variantensumme';
-                Tooltip = 'Variantensumme';
+                ToolTip = 'Variantensumme';
                 Visible = SumVariant_G;
                 Image = Filter;
 
@@ -174,9 +155,8 @@ page 5407683 "BET FN Scan Check Sub"
             }
             action(FilterIdent)
             {
-                ApplicationArea = All;
                 Caption = 'SKU';
-                Tooltip = 'SKU';
+                ToolTip = 'SKU';
                 Visible = ShowTree_G;
                 Image = Filter;
 
@@ -187,9 +167,8 @@ page 5407683 "BET FN Scan Check Sub"
             }
             action(FilterTree)
             {
-                ApplicationArea = All;
                 Caption = 'Baumansicht';
-                Tooltip = 'Baumansicht';
+                ToolTip = 'Baumansicht';
                 Visible = ShowTree_G;
                 Image = Filter;
 
@@ -200,9 +179,8 @@ page 5407683 "BET FN Scan Check Sub"
             }
             action(ShowOnlyDifference)
             {
-                ApplicationArea = All;
                 Caption = 'Show only differences';
-                Tooltip = 'Show only differences';
+                ToolTip = 'Show only differences';
                 Visible = ShowDifferenceFct_G;
                 Image = ShowSelected;
 
@@ -213,9 +191,8 @@ page 5407683 "BET FN Scan Check Sub"
             }
             action(ShowAll)
             {
-                ApplicationArea = All;
                 Caption = 'Show all';
-                Tooltip = 'Show all';
+                ToolTip = 'Show all';
                 Visible = ShowAllFct_G;
                 Image = FilterLines;
 
@@ -233,15 +210,15 @@ page 5407683 "BET FN Scan Check Sub"
     end;
 
     var
-        SumItem_G: Boolean;
-        SumColour_G: Boolean;
-        SumVariant_G: Boolean;
-        ShowTree_G: Boolean;
-        StyleQtyField_G: Text;
-        StyleNormalField_G: Text;
-        LineView_G: Option Tree,Item,Colour,Variant,SKU;
-        ShowDifferenceFct_G: Boolean;
         ShowAllFct_G: Boolean;
+        ShowDifferenceFct_G: Boolean;
+        ShowTree_G: Boolean;
+        SumColour_G: Boolean;
+        SumItem_G: Boolean;
+        SumVariant_G: Boolean;
+        LineView_G: Option Tree,Item,Colour,Variant,SKU;
+        StyleNormalField_G: Text;
+        StyleQtyField_G: Text;
 
     local procedure FilterLines(LineType_P: Option Tree,Item,Colour,Variant,SKU; Update_P: Boolean)
     begin

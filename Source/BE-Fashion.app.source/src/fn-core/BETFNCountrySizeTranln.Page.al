@@ -13,34 +13,29 @@ page 5079464 "BET FN Country Size Tranln"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Size Run"; Rec."Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Size; Rec.Size)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size.';
+                    ToolTip = 'Specifies the Size.';
                 }
                 field("Country Code"; Rec."Country Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Country Code.';
+                    ToolTip = 'Specifies the Country Code.';
                 }
                 field("Reference Size"; Rec."Reference Size")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Reference Size.';
+                    ToolTip = 'Specifies the Reference Size.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
             }
         }

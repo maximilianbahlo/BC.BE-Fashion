@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5138682 "BET FN Undo Ret Rcpt Ln Funcs"
 {
-    // beterna SKe 15.07.2019 - erstellt.
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure FillFNFieldsInPostItemJnlLine(var ItemJournalLine_PT: Record "Item Journal Line"; ReturnReceiptLine_PT: Record "Return Receipt Line")
     begin

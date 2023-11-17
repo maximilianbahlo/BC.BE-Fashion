@@ -14,73 +14,61 @@ page 5232658 "BET FN Item Journal Bat Invt"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field(Name; Rec.Name)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Name.';
+                    ToolTip = 'Specifies the Name.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("No. Series"; Rec."No. Series")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No. Series.';
+                    ToolTip = 'Specifies the No. Series.';
                 }
                 field("Posting No. Series"; Rec."Posting No. Series")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the posting number series.';
+                    ToolTip = 'Specifies the posting number series.';
                 }
                 field("Reason Code"; Rec."Reason Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Reason Code.';
+                    ToolTip = 'Specifies the Reason Code.';
                 }
                 field("Stockout Warning"; Rec."BET FN Stockout Warning")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Stockout Warning.';
+                    ToolTip = 'Specifies the Stockout Warning.';
                 }
                 field("Location Code"; Rec."BET FN Location Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Code.';
+                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Posting Date"; Rec."BET FN Posting Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Posting Date.';
+                    ToolTip = 'Specifies the Posting Date.';
                 }
                 field("Inventory To Date"; Rec."BET FN Inventory To Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Inventory To Date.';
+                    ToolTip = 'Specifies the Inventory To Date.';
                 }
                 field("Document No."; Rec."BET FN Document No")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No.';
+                    ToolTip = 'Specifies the Document No.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -88,15 +76,14 @@ page 5232658 "BET FN Item Journal Bat Invt"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Edit Journal")
             {
-                ApplicationArea = All;
                 Caption = 'Edit Journal';
-                Tooltip = 'Edit Journal';
+                ToolTip = 'Edit Journal';
                 Image = OpenJournal;
-                ShortCutKey = 'Return';
+                ShortcutKey = 'Return';
 
                 trigger OnAction()
                 begin
@@ -109,9 +96,8 @@ page 5232658 "BET FN Item Journal Bat Invt"
                 Image = Post;
                 action("Test Report")
                 {
-                    ApplicationArea = All;
                     Caption = 'Test Report';
-                    Tooltip = 'Test Report';
+                    ToolTip = 'Test Report';
                     Ellipsis = true;
                     Image = TestReport;
 
@@ -122,21 +108,19 @@ page 5232658 "BET FN Item Journal Bat Invt"
                 }
                 action("P&ost")
                 {
-                    ApplicationArea = All;
                     Caption = 'Post';
                     ToolTip = 'Post';
                     Image = Post;
-                    RunObject = Codeunit "Item Jnl.-B.Post";
-                    ShortCutKey = 'F9';
+                    RunObject = codeunit "Item Jnl.-B.Post";
+                    ShortcutKey = 'F9';
                 }
                 action("Post and &Print")
                 {
-                    ApplicationArea = All;
                     Caption = 'Post and Print';
                     ToolTip = 'Post and Print';
                     Image = PostPrint;
-                    RunObject = Codeunit "Item Jnl.-B.Post+Print";
-                    ShortCutKey = 'Shift+F9';
+                    RunObject = codeunit "Item Jnl.-B.Post+Print";
+                    ShortcutKey = 'Shift+F9';
                 }
             }
         }
@@ -175,8 +159,8 @@ page 5232658 "BET FN Item Journal Bat Invt"
     end;
 
     var
-        ReportPrint: Codeunit "Test Report-Print";
         ItemJnlMgt: Codeunit ItemJnlManagement;
+        ReportPrint: Codeunit "Test Report-Print";
 
     local procedure DataCaption(): Text[250]
     var

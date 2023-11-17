@@ -11,37 +11,37 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Colour.';
+                ToolTip = 'Specifies the Colour.';
             }
             field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Colour Description.';
+                ToolTip = 'Specifies the Colour Description.';
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size Run.';
+                ToolTip = 'Specifies the Size Run.';
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size.';
+                ToolTip = 'Specifies the Size.';
             }
             field("BET FN Statistic Colour Code"; Rec."BET FN Statistic Colour Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Statistic Colour Code.';
+                ToolTip = 'Specifies the Statistic Colour Code.';
             }
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the EAN Code.';
+                ToolTip = 'Specifies the EAN Code.';
             }
             field("BET FN Item No. 2"; Rec."BET FN Item No 2")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Item No. 2';
+                ToolTip = 'Specifies the Item No. 2';
             }
         }
 
@@ -50,17 +50,17 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
             field("BET FN Gross Sales Price LCY"; Rec."BET FN Gross Sales Price LCY")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Gross Sales Price (LCY).';
+                ToolTip = 'Specifies the Gross Sales Price (LCY).';
             }
             field("BET FN Real Gs Sales Pr LCY"; Rec."BET FN Real Gs Sales Pr LCY")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Realized Gross Sales Price (LCY).';
+                ToolTip = 'Specifies the Realized Gross Sales Price (LCY).';
             }
             field("BET FN Valuation Price"; Rec."BET FN Valuation Price")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Valuation Price.';
+                ToolTip = 'Specifies the Valuation Price.';
             }
         }
 
@@ -72,45 +72,45 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
                 field("BET FN PostingDate"; PostingDate_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Posting Date.';
+                    ToolTip = 'Specifies the Posting Date.';
                     Caption = 'Posting Date';
                 }
                 field("BET FN DocumentNo"; DocumentNo_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No.';
+                    ToolTip = 'Specifies the Document No.';
                     Caption = 'Document No.';
                 }
                 field("BET FN EntryType"; EntryType_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Entry Type.';
+                    ToolTip = 'Specifies the Entry Type.';
                     Caption = 'Entry Type';
                     OptionCaption = 'Purchase,Sale,Positive Adjmt.,Negative Adjmt.,Transfer,Consumption,Output, ,Assembly Consumption,Assembly Output';
                 }
                 field("BET FN LocationCode"; LocationCode_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Code.';
+                    ToolTip = 'Specifies the Location Code.';
                     Caption = 'Location Code';
                     TableRelation = Location;
                 }
                 field("BET FN ScanField"; Barcode_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Scanfield.';
+                    ToolTip = 'Specifies the Scanfield.';
                     Caption = 'Scan Field';
 
                     trigger OnValidate()
                     var
-                        EAN_LT: Record "BET FN EAN";
                         ColoursAssigned_LT: Record "BET FN Colours Assigned";
-                        ItemJournalLine_LT: Record "Item Journal Line";
+                        EAN_LT: Record "BET FN EAN";
                         IdentCard_LT: Record "BET FN Identification Card";
+                        ItemJournalLine_LT: Record "Item Journal Line";
                         BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
-                        ItemNo_L: Code[20];
                         VariantCode_L: Code[10];
                         Barcode_L: Code[20];
+                        ItemNo_L: Code[20];
                         SourceTable_L: Integer;
                     begin
                         Clear(LastScanItemNo_G);
@@ -196,7 +196,7 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
                 field("BET FN Cancel"; Cancel_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if item is cancelled.';
+                    ToolTip = 'Specifies if item is cancelled.';
                     Caption = 'Cancel';
                 }
                 group("BET FN Information")
@@ -205,42 +205,42 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
                     field("BET FN LastScanItemNo"; LastScanItemNo_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Item No.';
+                        ToolTip = 'Specifies the Item No.';
                         Caption = 'Item No.';
                         Editable = false;
                     }
                     field("BET FN LastScanItemDescription"; LastScanItemDescription_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Item Description.';
+                        ToolTip = 'Specifies the Item Description.';
                         Caption = 'Item Description';
                         Editable = false;
                     }
                     field("BET FN LastScanColour"; LastScanColour_G + '  ' + LastScanColourText_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Colour.';
+                        ToolTip = 'Specifies the Colour.';
                         Caption = 'Colour';
                         Editable = false;
                     }
                     field("BET FN LastScanSize"; LastScanSize_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Size.';
+                        ToolTip = 'Specifies the Size.';
                         Caption = 'Size';
                         Editable = false;
                     }
                     field("BET FN LastEAN"; LastEAN_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the EAN.';
+                        ToolTip = 'Specifies the EAN.';
                         Caption = 'Barcode';
                         Editable = false;
                     }
                     field("BET FN QtyScannedLastSKU"; QtyScannedLastSKU_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the quantity.';
+                        ToolTip = 'Specifies the quantity.';
                         BlankZero = true;
                         Caption = 'Qty. last SKU scanned from User';
                         DecimalPlaces = 0 : 2;
@@ -249,7 +249,7 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
                     field("BET FN QtyTotalScanned"; QtyTotalScanned_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the total scanned quantity.';
+                        ToolTip = 'Specifies the total scanned quantity.';
                         BlankZero = true;
                         Caption = 'Total Qty. scanned';
                         DecimalPlaces = 0 : 2;
@@ -278,18 +278,18 @@ pageextension 5407709 "BET FN Item Journal Ext" extends "Item Journal"
     end;
 
     var
-        Barcode_G: Code[20];
         Cancel_G: Boolean;
-        LastScanItemNo_G: Code[20];
-        LastScanItemDescription_G: Text[50];
         LastScanSize_G: Code[10];
-        LastScanColour_G: Code[35];
-        LastScanColourText_G: Text[50];
+        LocationCode_G: Code[10];
+        Barcode_G: Code[20];
+        DocumentNo_G: Code[20];
         LastEAN_G: Code[20];
+        LastScanItemNo_G: Code[20];
+        LastScanColour_G: Code[35];
+        PostingDate_G: Date;
         QtyScannedLastSKU_G: Decimal;
         QtyTotalScanned_G: Decimal;
-        LocationCode_G: Code[10];
-        PostingDate_G: Date;
-        DocumentNo_G: Code[20];
         EntryType_G: Option;
+        LastScanColourText_G: Text[50];
+        LastScanItemDescription_G: Text[50];
 }

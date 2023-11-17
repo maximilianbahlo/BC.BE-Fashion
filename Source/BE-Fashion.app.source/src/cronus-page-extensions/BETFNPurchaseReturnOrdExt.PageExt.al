@@ -49,7 +49,7 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
                 field("BET FN ScanField"; Barcode_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Scanfield.';
+                    ToolTip = 'Specifies the Scanfield.';
                     Caption = 'Scan';
                     Visible = false;
                     ObsoleteReason = 'Replaced by field "BET ADD ScanField"';
@@ -73,13 +73,13 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
                 field("BET FN Cancel"; Cancel_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if the item will be cancelled.';
+                    ToolTip = 'Specifies if the item will be cancelled.';
                     Caption = 'Cancel';
                 }
                 field("BET FN Return Reason"; ReturnReason_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Return Reason.';
+                    ToolTip = 'Specifies the Return Reason.';
                     Caption = 'Returnreason';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -110,7 +110,7 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
                 {
                     ApplicationArea = All;
                     Caption = 'Return Reason Description';
-                    Tooltip = 'Specifies the Return ReasonText.';
+                    ToolTip = 'Specifies the Return ReasonText.';
                     Editable = false;
                 }
             }
@@ -123,20 +123,20 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
                 field("BET FN Source No"; Rec."BET FN Source No")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Source No.';
+                    ToolTip = 'Specifies the Source No.';
                     Caption = 'Source No.';
                 }
                 field("BET FN Freight Charge Code"; Rec."BET FN Freight Charge Code")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Freight Charge Code.';
+                    ToolTip = 'Specifies the Freight Charge Code.';
                     Caption = 'Freight Charge Code';
                 }
                 field("BET FN Freight Charge"; Rec."BET FN Freight Charge")
                 {
                     ApplicationArea = All;
                     Editable = false;
-                    Tooltip = 'Specifies the Freight Charge.';
+                    ToolTip = 'Specifies the Freight Charge.';
                     Caption = 'Freight Charge';
                 }
             }
@@ -169,7 +169,7 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
             {
                 ApplicationArea = All;
                 Caption = 'External Documents';
-                Tooltip = 'Open the list of attached external documents.';
+                ToolTip = 'Open the list of attached external documents.';
                 Image = NewSparkle;
                 Visible = ExtDocsNewVisible_G;
 
@@ -189,7 +189,7 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
             {
                 ApplicationArea = All;
                 Caption = 'External Documents';
-                Tooltip = 'Open the list of attached external documents.';
+                ToolTip = 'Open the list of attached external documents.';
                 Image = Approve;
                 Visible = ExtDocsVisible_G;
 
@@ -297,15 +297,15 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        [Obsolete('Pending removal - replaced by field "BET ADD ScanField"', '20.2')]
-        Barcode_G: Code[20];
         Cancel_G: Boolean;
-        ExtDocsVisible_G: Boolean;
         ExtDocsNewVisible_G: Boolean;
-        ReturnReason_G: Code[10];
-        ReturnReasonText_G: Text[100];
+        ExtDocsVisible_G: Boolean;
         PullBackVisible_G: Boolean;
         UseAssignedColours: Boolean;
+        ReturnReason_G: Code[10];
+        [Obsolete('Pending removal - replaced by field "BET ADD ScanField"', '20.2')]
+        Barcode_G: Code[20];
+        ReturnReasonText_G: Text[100];
 
     local procedure SetActionsVisible()
     var

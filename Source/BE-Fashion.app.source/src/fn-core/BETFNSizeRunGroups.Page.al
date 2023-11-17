@@ -12,20 +12,18 @@ page 5079372 "BET FN Size Run Groups"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
             }
         }

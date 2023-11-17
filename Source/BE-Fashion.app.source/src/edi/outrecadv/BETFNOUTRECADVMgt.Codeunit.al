@@ -32,9 +32,9 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
         RecRef_LTR: RecordRef;
         Window_L: Dialog;
-        NextLineNo_L: Integer;
         Count_L: Integer;
         Index_L: Integer;
+        NextLineNo_L: Integer;
         CreatingOutRecadvLbl: Label 'Creating OUT RECADV';
     begin
         RecRef_LTR.GetTable(PostedWhseReceiptHeader_PT);
@@ -63,9 +63,9 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
     procedure CreateRECADVHeader(var OUTRECADVHeader_PT: Record "BET FN OUT RECADV Header"; Description_P: Text[250]; IDReceiver_P: Text[35]; IDSender_P: Text[35]; SourceType_P: Integer; SourceNo_P: Code[20])
     var
         EDISetup_LT: Record "BET FN EDI Setup";
-        ConstMessageName_L: Text[6];
-        ConstKeyInformation_L: Text[6];
         ConstKeyHeader_L: Text[6];
+        ConstKeyInformation_L: Text[6];
+        ConstMessageName_L: Text[6];
     begin
         EDISetup_LT.Get();
         EDISetup_LT.TestField(EDISetup_LT."RECADV Message name");
@@ -99,12 +99,12 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
 
     procedure CreateRECADVLine(OUTRECADVHeader_PT: Record "BET FN OUT RECADV Header"; NextLineNo_P: Integer; PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line")
     var
-        OUTRECADVLine_LT: Record "BET FN OUT RECADV Line";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        Item_LT: Record Item;
         EAN_LT: Record "BET FN EAN";
-        PurchaseLine_LT: Record "Purchase Line";
+        OUTRECADVLine_LT: Record "BET FN OUT RECADV Line";
         RECADVDiffinQtyCause_LT: Record "BET FN RECADV Diff IN Qty Cse";
+        Item_LT: Record Item;
+        PurchaseLine_LT: Record "Purchase Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         ConstKeyLine_L: Text[6];
     begin

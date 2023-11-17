@@ -15,7 +15,7 @@ page 5594122 "BET FN Restacking Scan Reqs."
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -23,28 +23,23 @@ page 5594122 "BET FN Restacking Scan Reqs."
                 {
                     Visible = false;
                     ToolTip = 'Specifies the Document No..';
-                    ApplicationArea = All;
                 }
                 field(SubDocumentNo; Rec."Sub Document No.")
                 {
                     ToolTip = 'Specifies the Sub Document No..';
-                    ApplicationArea = All;
                 }
                 field(FromLocationCode; Rec."From Location Code")
                 {
                     ToolTip = 'Specifies the From Location Code.';
-                    ApplicationArea = All;
                 }
                 field(ToLocationCode; Rec."To Location Code")
                 {
                     ToolTip = 'Specifies the To Location Code.';
-                    ApplicationArea = All;
                 }
                 field(RequestCreatedUser; Rec."Request Created User")
                 {
                     Visible = false;
                     ToolTip = 'Specifies the Request Created User.';
-                    ApplicationArea = All;
                 }
                 field("Shipped Quantity"; Rec."Shipped Quantity")
                 {
@@ -53,81 +48,68 @@ page 5594122 "BET FN Restacking Scan Reqs."
                 field(RequestCreatedDate; Rec."Request Created Date")
                 {
                     ToolTip = 'Specifies the Request Created Date.';
-                    ApplicationArea = All;
                 }
                 field(RequestCreatedTime; Rec."Request Created Time")
                 {
                     Visible = false;
                     ToolTip = 'Specifies the Request Created Time.';
-                    ApplicationArea = All;
                 }
                 field(RequestlistPrinted; Rec."Requestlist Printed")
                 {
                     ToolTip = 'Specifies the Requestlist Printed.';
-                    ApplicationArea = All;
                 }
                 field(ScanStarted; Rec."Scan started")
                 {
                     ToolTip = 'Specifies the Scan started.';
-                    ApplicationArea = All;
                 }
                 field(ScanStartedFromUser; Rec."Scan started from User")
                 {
                     Visible = false;
                     ToolTip = 'Specifies the Scan started from User.';
-                    ApplicationArea = All;
                 }
                 field(ScanStartedDate; Rec."Scan started Date")
                 {
                     ToolTip = 'Specifies the Scan started Date.';
-                    ApplicationArea = All;
                 }
                 field(ScanStartedTime; Rec."Scan started Time")
                 {
                     Visible = false;
                     ToolTip = 'Specifies the Scan started Time.';
-                    ApplicationArea = All;
                 }
                 field(ScanFinished; Rec."Scan finished")
                 {
                     ToolTip = 'Specifies the Scan finished.';
-                    ApplicationArea = All;
                 }
                 field(ScanFinishedFromUser; Rec."Scan finished from User")
                 {
                     Visible = false;
                     ToolTip = 'Specifies the Scan finished from User.';
-                    ApplicationArea = All;
                 }
                 field(ScanFinishedDate; Rec."Scan finished Date")
                 {
                     ToolTip = 'Specifies the Scan finished Date.';
-                    ApplicationArea = All;
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079201; Notes)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079200; Links)
             {
-                ApplicationArea = All;
             }
         }
     }
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             action(ScanRequestForLocation)
             {
                 Caption = 'Scan Request for Location';
                 Image = "Report";
-                ApplicationArea = All;
                 ToolTip = 'Scan Request for Location.';
 
                 trigger OnAction()
@@ -144,7 +126,6 @@ page 5594122 "BET FN Restacking Scan Reqs."
             {
                 Caption = 'Outbound Quantity';
                 Image = Open;
-                ApplicationArea = All;
                 ToolTip = 'Outbound Quantity.';
 
                 trigger OnAction()
@@ -167,7 +148,6 @@ page 5594122 "BET FN Restacking Scan Reqs."
         {
             action(StartScan)
             {
-                ApplicationArea = All;
                 Caption = 'Start Transfer Scan';
                 ToolTip = 'Start Transfer Scan';
                 Image = TransferOrder;
@@ -186,7 +166,6 @@ page 5594122 "BET FN Restacking Scan Reqs."
             }
             action("BET FN Scan Document")
             {
-                ApplicationArea = All;
                 Caption = 'Scan';
                 ToolTip = 'Creates a new scan document.';
                 Image = BarCode;
@@ -206,8 +185,6 @@ page 5594122 "BET FN Restacking Scan Reqs."
                 ObsoleteState = Pending;
                 ObsoleteTag = '22.1';
                 ObsoleteReason = '#26273 Pending removal - action will be removed in future updates.';
-
-                ApplicationArea = All;
                 Caption = 'Scan Documents';
                 ToolTip = 'Show all scan documents for the current transfer order.';
                 Visible = false;
@@ -216,8 +193,8 @@ page 5594122 "BET FN Restacking Scan Reqs."
 
                 trigger OnAction()
                 var
-                    TransferHeader: Record "Transfer Header";
                     BETFNScanCheckHeader: Record "BET FN Scan Check Header";
+                    TransferHeader: Record "Transfer Header";
                     BETFNScanCheckList: Page "BET FN Scan Check List";
                 begin
                     TransferHeader.Reset();
@@ -236,7 +213,6 @@ page 5594122 "BET FN Restacking Scan Reqs."
             }
             action("Finish Restacking Scan Request")
             {
-                ApplicationArea = All;
                 Caption = 'Finish Restacking Scan Request';
                 ToolTip = 'Finish the Restacking Scan Request';
                 Image = Approval;

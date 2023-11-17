@@ -16,17 +16,14 @@ table 5594071 "BET FN Value Added Serv. Ass."
         field(1; "Entry No."; Integer)
         {
             Caption = 'Entry No.';
-            DataClassification = CustomerContent;
         }
         field(7; "Origin Master Table No."; Integer)
         {
             Caption = 'Origin Master Table No.';
-            DataClassification = CustomerContent;
         }
         field(10; "Value Added Service Code"; Code[20])
         {
             Caption = 'Value Added Service Code';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Value Added Service";
 
             trigger OnValidate()
@@ -54,34 +51,28 @@ table 5594071 "BET FN Value Added Serv. Ass."
         field(12; "VAS Applies-To"; Option)
         {
             Caption = 'VAS Applies-to';
-            DataClassification = CustomerContent;
             OptionCaption = 'Document,Position';
             OptionMembers = Document,Position;
         }
         field(13; Disabled; Boolean)
         {
             Caption = 'Disabled';
-            DataClassification = CustomerContent;
         }
         field(14; Sequence; Integer)
         {
             Caption = 'Sequence';
-            DataClassification = CustomerContent;
         }
         field(15; "VAS Group Code"; Code[20])
         {
             Caption = 'VAS Group Code';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Value Added Serv. Group";
         }
         field(16; "Master Data"; Boolean)
         {
             Caption = 'Master Data';
-            DataClassification = CustomerContent;
         }
         field(200; "Source Table"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Table';
             Editable = false;
             TableRelation = AllObj."Object ID" where("Object Type" = const(Table));
@@ -89,30 +80,25 @@ table 5594071 "BET FN Value Added Serv. Ass."
         field(201; "Source SystemId"; Guid)
         {
             Caption = 'Source SystemId';
-            DataClassification = CustomerContent;
         }
         field(202; "Origin Source SystemId"; Guid)
         {
             Caption = 'Origin Source SystemId';
-            DataClassification = CustomerContent;
         }
 
         field(203; "Source Subtype"; Integer)
         {
             Caption = 'Source Subtype';
-            DataClassification = CustomerContent;
         }
 
         field(204; "Source No. 1"; Code[20])
         {
             Caption = 'Source No. 1';
-            DataClassification = CustomerContent;
         }
 
         field(205; "Source No. 2"; Code[20])
         {
             Caption = 'Source No. 2';
-            DataClassification = CustomerContent;
         }
 
 
@@ -126,15 +112,15 @@ table 5594071 "BET FN Value Added Serv. Ass."
         }
         key(Key2; "Source Table", "Source SystemId")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
         key(Key3; "Origin Source SystemId", "Origin Master Table No.")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
         key(Key4; Sequence)
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
         key(Key5; "Source Table", "Source Subtype", "Source No. 1", "Source No. 2")
         {
@@ -205,7 +191,7 @@ table 5594071 "BET FN Value Added Serv. Ass."
             LocalFieldRef := LocalKeyRef.FieldIndex(i);
             if LocalFieldRef.Type = LocalFieldRef.Type::Option then begin
                 OptionBuffer := LocalFieldRef.Value;
-                Pk[i] := Format(OptionBuffer);
+                PK[i] := Format(OptionBuffer);
             end else
                 PK[i] := Format(LocalFieldRef.Value());
         end;

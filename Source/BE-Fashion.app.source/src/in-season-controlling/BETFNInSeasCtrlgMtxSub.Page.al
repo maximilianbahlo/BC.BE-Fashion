@@ -12,10 +12,11 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
     ModifyAllowed = true;
     SourceTable = "BET FN In Season Ctrlg Mtx";
     SourceTableTemporary = true;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -26,8 +27,7 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
                     ShowCaption = false;
                     field("Ignore Item"; Rec."Ignore Item")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if the item will be ignored.';
+                        ToolTip = 'Specifies if the item will be ignored.';
                         Editable = false;
                         Visible = false;
 
@@ -39,165 +39,137 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
                     }
                     field("In Gross Sales Price Reduction"; Rec."In Gross Sales Price Reduction")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if the item is in a Price Management.';
+                        ToolTip = 'Specifies if the item is in a Price Management.';
                     }
                     field("In Inventory Restacking"; Rec."In Inventory Restacking")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if the item is in an Inventory Restacking.';
+                        ToolTip = 'Specifies if the item is in an Inventory Restacking.';
                         Visible = false;
                     }
                     field("Item No."; Rec."Item No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Item No.';
+                        ToolTip = 'Specifies the Item No.';
                         Visible = ItemNoVisible_G;
                     }
                     field("No. 2"; Rec."No. 2")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the No. 2.';
+                        ToolTip = 'Specifies the No. 2.';
                         Visible = false;
                     }
                     field(Description; Rec.Description)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Description.';
+                        ToolTip = 'Specifies the Description.';
                     }
                     field("Colour Code"; Rec."Colour Code")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Colour Code.';
+                        ToolTip = 'Specifies the Colour Code.';
                         Visible = ColourCodeVisible_G;
                     }
                     field("Colour Text"; Rec."Colour Text")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Colour Text.';
+                        ToolTip = 'Specifies the Colour Text.';
                         Visible = ColourTextVisible_G;
                     }
                     field(Year; Rec.Year)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Year.';
+                        ToolTip = 'Specifies the Year.';
                     }
                     field("Calendar Week"; Rec."Calendar Week")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Calendar Week.';
+                        ToolTip = 'Specifies the Calendar Week.';
                     }
                     field("Week No."; Rec."Week No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Week No.';
+                        ToolTip = 'Specifies the Week No.';
                         Visible = false;
                     }
                     field("From Date"; Rec."From Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Starting Date.';
+                        ToolTip = 'Specifies the Starting Date.';
                     }
                     field("To Date"; Rec."To Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Ending Date.';
+                        ToolTip = 'Specifies the Ending Date.';
                     }
                     field("Vendor No."; Rec."Vendor No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Vendor No.';
+                        ToolTip = 'Specifies the Vendor No.';
                         Editable = false;
                         Visible = false;
                     }
                     field("Vendor Name"; Rec."Vendor Name")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Vendor Name.';
+                        ToolTip = 'Specifies the Vendor Name.';
                         Visible = false;
                     }
                     field("Vendor Country/Region Code"; Rec."Vendor Country/Region Code")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Country/Region Code of the vendor.';
+                        ToolTip = 'Specifies the Country/Region Code of the vendor.';
                         Visible = false;
                     }
                     field("Vendor Item No."; Rec."Vendor Item No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Vendor Item No.';
+                        ToolTip = 'Specifies the Vendor Item No.';
                         Editable = false;
                         Visible = false;
                     }
                     field("Vendor Item Description"; Rec."Vendor Item Description")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Vendor Item Description.';
+                        ToolTip = 'Specifies the Vendor Item Description.';
                         Editable = false;
                         Visible = false;
                     }
                     field("Main Waregroup"; Rec."Main Waregroup")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Main Waregroup.';
+                        ToolTip = 'Specifies the Main Waregroup.';
                         Visible = false;
                     }
                     field("Item Category Code"; Rec."Item Category Code")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Item Category Code.';
+                        ToolTip = 'Specifies the Item Category Code.';
                         Editable = false;
                         Visible = false;
                     }
                     field(Brand; Rec.Brand)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Brand.';
+                        ToolTip = 'Specifies the Brand.';
                         Visible = false;
                     }
                     field("Season Code"; Rec."Season Code")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Season Code.';
+                        ToolTip = 'Specifies the Season Code.';
                         Editable = false;
                         Visible = false;
                     }
                     field("Season Type"; Rec."Season Type")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Season Type.';
+                        ToolTip = 'Specifies the Season Type.';
                         Visible = false;
                     }
                     field("Campaign No."; Rec."Campaign No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Campaign No.';
+                        ToolTip = 'Specifies the Campaign No.';
                         Visible = false;
                     }
                     field("Campaign Description"; Rec."Campaign Description")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Campaign Description.';
+                        ToolTip = 'Specifies the Campaign Description.';
                     }
                     field("Weekly Stock Turnover"; Rec."Weekly Stock Turnover")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Weekly Stock Turnover.';
+                        ToolTip = 'Specifies the Weekly Stock Turnover.';
                     }
                     field("Total Stock Turnover"; Rec."Total Stock Turnover")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Total Stock Turnover.';
+                        ToolTip = 'Specifies the Total Stock Turnover.';
                     }
                     field("Weekly Sales Rate"; Rec."Weekly Sales Rate")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Weekly Sales Rate.';
+                        ToolTip = 'Specifies the Weekly Sales Rate.';
                     }
                     field("Total Sales Rate"; Rec."Total Sales Rate")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Total Sales Rate.';
+                        ToolTip = 'Specifies the Total Sales Rate.';
                         BlankZero = true;
                         DrillDown = true;
                         Editable = false;
@@ -209,8 +181,7 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
                     }
                     field("Total Sales Quantity"; Rec."Total Sales Quantity")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Total Sales Quantity.';
+                        ToolTip = 'Specifies the Total Sales Quantity.';
 
                         trigger OnDrillDown()
                         begin
@@ -219,8 +190,7 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
                     }
                     field("Cumulated Sales Qty."; Rec."Cumulated Sales Qty.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Cumulated Sales Quantity.';
+                        ToolTip = 'Specifies the Cumulated Sales Quantity.';
 
                         trigger OnDrillDown()
                         begin
@@ -229,18 +199,15 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
                     }
                     field("Total Sales Quantity (IC)"; Rec."Total Sales Quantity (IC)")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Total Sales Quantity (Intercompany).';
+                        ToolTip = 'Specifies the Total Sales Quantity (Intercompany).';
                     }
                     field("Total Starting Inventory"; Rec."Total Starting Inventory")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Total Starting Inventory.';
+                        ToolTip = 'Specifies the Total Starting Inventory.';
                     }
                     field("Total Ending Inventory"; Rec."Total Ending Inventory")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Total Ending Inventory.';
+                        ToolTip = 'Specifies the Total Ending Inventory.';
 
                         trigger OnDrillDown()
                         begin
@@ -249,73 +216,61 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
                     }
                     field("Transfer Receipt Qty. Whse."; Rec."Transfer Receipt Qty. Whse.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the total quantity in transfer receipts for the warehouse"';
+                        ToolTip = 'Specifies the total quantity in transfer receipts for the warehouse"';
                         Editable = false;
                     }
                     field("Transfer Receipt Qty. Branch"; Rec."Transfer Receipt Qty. Branch")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the total quantity in transfer receipts for shops.';
+                        ToolTip = 'Specifies the total quantity in transfer receipts for shops.';
                         Editable = false;
                     }
                     field("No. of Branches with Inventory"; Rec."No. of Branches with Inventory")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the number of Branches with Inventory.';
+                        ToolTip = 'Specifies the number of Branches with Inventory.';
                         Visible = CalcNoOfBranches_G;
                     }
                     field("Warehouse Ending Iventory"; Rec."Warehouse Ending Iventory")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the ending inventory of the warehouse.';
+                        ToolTip = 'Specifies the ending inventory of the warehouse.';
                         Enabled = false;
                         Visible = false;
                     }
                     field("Branch Ending Inventory"; Rec."Branch Ending Inventory")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the ending inventory of the shop.';
+                        ToolTip = 'Specifies the ending inventory of the shop.';
                     }
                     field("Item Runtime Since"; Rec."Item Runtime Since")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the runtime of the item in weeks.';
+                        ToolTip = 'Specifies the runtime of the item in weeks.';
                         Visible = false;
                     }
                     field("Realized Calculation"; Rec."Realized Calculation")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Realized Calculation.';
+                        ToolTip = 'Specifies the Realized Calculation.';
                     }
                     field("Cumul. Realized Calculation"; Rec."Cumul. Realized Calculation")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Cumulated Realized Calculation.';
+                        ToolTip = 'Specifies the Cumulated Realized Calculation.';
                         BlankZero = true;
                     }
                     field("Current Rest Range in Weeks"; Rec."Current Rest Range in Weeks")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Current Rest Range in Weeks.';
+                        ToolTip = 'Specifies the Current Rest Range in Weeks.';
                         DecimalPlaces = 0 : 0;
                         Editable = false;
                     }
                     field("Current Gr. Sales Price"; Rec."Current Gr. Sales Price")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Current Gross Sales Price.';
+                        ToolTip = 'Specifies the Current Gross Sales Price.';
                     }
                     field("Av. Gr. SalesPr. (all colours)"; Rec."Av. Gr. SalesPr. (all colours)")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the average Gross Sales Price for all colours.';
+                        ToolTip = 'Specifies the average Gross Sales Price for all colours.';
                         Visible = false;
                     }
                     field("New Gr. Sales Price"; Rec."New Gr. Sales Price")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the New Gross Sales Price.';
+                        ToolTip = 'Specifies the New Gross Sales Price.';
                         Editable = Rec."Is Current Line";
                         Style = Attention;
                         StyleExpr = true;
@@ -355,8 +310,7 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
                     }
                     field("Total Reduction Amount"; Rec."Total Reduction Amount")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Total Reduction Amount.';
+                        ToolTip = 'Specifies the Total Reduction Amount.';
                         BlankZero = true;
                         Editable = false;
                         Style = AttentionAccent;
@@ -364,23 +318,19 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
                     }
                     field(Restacked; Rec.Restacked)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if the item is Restacked.';
+                        ToolTip = 'Specifies if the item is Restacked.';
                     }
                     field(Reduced; Rec.Reduced)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if the item is Reduced.';
+                        ToolTip = 'Specifies if the item is Reduced.';
                     }
                     field(Ordered; Rec.Ordered)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if the item is Ordered.';
+                        ToolTip = 'Specifies if the item is Ordered.';
                     }
                     field("Average Inventory"; AverageInventory_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Average Inventory per Location.';
+                        ToolTip = 'Specifies the Average Inventory per Location.';
                         BlankZero = true;
                         Caption = 'Ø-Inventory per Location';
                         Editable = false;
@@ -395,21 +345,20 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
         {
             action("Create Reductions")
             {
-                ApplicationArea = All;
                 Caption = 'Create New Reductions';
-                Tooltip = 'Create New Reductions';
+                ToolTip = 'Create New Reductions';
                 Image = Discount;
 
                 trigger OnAction()
                 var
-                    TempControllingMatrix_LTT: Record "BET FN In Season Ctrlg Mtx" temporary;
                     TempControllingMatrix2_LTT: Record "BET FN In Season Ctrlg Mtx" temporary;
+                    TempControllingMatrix_LTT: Record "BET FN In Season Ctrlg Mtx" temporary;
                     GrossSalesPriceRedLine_LT: Record "BET FN Price Mgt Line";
                     DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
                     ControllingMatrixMgt_LC: Codeunit "BET FN In Season Ctrlg Mgt";
-                    ProposeGrossSalesPriceValue_L: Decimal;
                     CreateReduction_L: Boolean;
                     UpdateReduction_L: Boolean;
+                    ProposeGrossSalesPriceValue_L: Decimal;
                     CalculateLbl: Label 'Calculate';
                     ContinueQst: Label 'There are %1 with value 0. Continue?', Comment = '%1';
                     UpdateItemReductionQst: Label 'There is already a reduction for item %1 in colour %2 with reduction value %3 Euro. Do you want to update them up to/down to %4 Euro?', Comment = '%1 %2 %3 %4';
@@ -475,11 +424,10 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
             }
             action("Price Managements")
             {
-                ApplicationArea = All;
                 Caption = 'Price Managements';
-                Tooltip = 'Price Managements';
+                ToolTip = 'Price Managements';
                 Image = SalesPrices;
-                RunObject = Page "BET FN Price Mgt List";
+                RunObject = page "BET FN Price Mgt List";
                 RunPageLink = "From In-Season Controlling" = const(true);
             }
         }
@@ -500,14 +448,14 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
 
     var
         ControllingMatrixMgt_GC: Codeunit "BET FN In Season Ctrlg Mgt";
-        AverageInventory_G: Decimal;
-        ItemNoVisible_G: Boolean;
+        CalcNoOfBranches_G: Boolean;
         ColourCodeVisible_G: Boolean;
         ColourTextVisible_G: Boolean;
         EntriesModified_G: Boolean;
+        ItemNoVisible_G: Boolean;
+        AverageInventory_G: Decimal;
         ReductionSum_G: Decimal;
-        CalcNoOfBranches_G: Boolean;
-        CompressionType_G: Option "Item Category","Item","Item Colour";
+        CompressionType_G: Option "Item Category",Item,"Item Colour";
 
     procedure DrillDownMovement(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; FieldNo_P: Integer)
     var
@@ -577,8 +525,8 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
 
     procedure OpenInSeasonContLocationMatrix()
     var
-        TempInSeasonLocContMatrix_LTT: Record "BET FN In Season Loc Cont Mtx" temporary;
         InSeasonControllingMatrix_LT: Record "BET FN In Season Ctrlg Mtx";
+        TempInSeasonLocContMatrix_LTT: Record "BET FN In Season Loc Cont Mtx" temporary;
         InSeasonControllingMgt_LC: Codeunit "BET FN In Season Ctrlg Mgt";
     begin
         // beterna FD 04.09.18
@@ -606,7 +554,7 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
         CalcNoOfBranches_G := CalcNoOfBranches;
     end;
 
-    procedure SetCompressionType(CompressionType: Option "Item Category","Item","Item Colour")
+    procedure SetCompressionType(CompressionType: Option "Item Category",Item,"Item Colour")
     begin
         CompressionType_G := CompressionType;
         UpdateColumnsVisible();

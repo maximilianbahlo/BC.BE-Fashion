@@ -12,26 +12,24 @@ page 5407702 "BET FN MDE Packages"
     PageType = List;
     SourceTable = "BET FN Package Header";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Package Number.';
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Quantity in Package.';
                 }
                 field("Picking Container Picture"; Rec."Picking Container Picture")
                 {
-                    ApplicationArea = All;
                     Editable = false;
                     ToolTip = 'Specifies the Picture for the Container.';
                 }
@@ -41,13 +39,12 @@ page 5407702 "BET FN MDE Packages"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Package Details")
             {
-                ApplicationArea = All;
                 Caption = 'Package Details';
-                Tooltip = 'Package Details';
+                ToolTip = 'Package Details';
                 Gesture = LeftSwipe;
                 Image = DateRange;
                 Scope = Repeater;

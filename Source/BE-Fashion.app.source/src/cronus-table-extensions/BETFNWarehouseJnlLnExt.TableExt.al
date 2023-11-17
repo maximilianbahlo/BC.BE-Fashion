@@ -111,7 +111,7 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var

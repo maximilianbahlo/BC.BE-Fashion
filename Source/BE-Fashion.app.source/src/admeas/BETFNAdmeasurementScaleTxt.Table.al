@@ -15,7 +15,6 @@ table 5138691 "BET FN Admeasurement Scale Txt"
     {
         field(1; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -27,24 +26,20 @@ table 5138691 "BET FN Admeasurement Scale Txt"
         }
         field(2; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(3; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(4; Description; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
             Description = 'beterna FD 21.06.17 Length 30->80';
         }
         field(5; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
             Description = 'beterna FD 21.06.17';
             TableRelation = "BET FN Admeasurement Scale"."No.";
@@ -59,7 +54,7 @@ table 5138691 "BET FN Admeasurement Scale Txt"
         }
         key(Key2; "Item No.", "Size Run", "Line No.")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
     }
 
@@ -72,8 +67,8 @@ table 5138691 "BET FN Admeasurement Scale Txt"
 
     procedure EditTextLines()
     var
-        TempCommentLine_LTT: Record "Comment Line" temporary;
         AdmeasurementScaleText_LT: Record "BET FN Admeasurement Scale Txt";
+        TempCommentLine_LTT: Record "Comment Line" temporary;
         BigtextDialog_LP: Page "BET FN BigText Dialog";
         LineDistance_L: Integer;
     begin

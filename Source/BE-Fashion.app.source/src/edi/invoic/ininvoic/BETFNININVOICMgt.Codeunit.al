@@ -12,10 +12,10 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
 
     trigger OnRun()
     var
-        ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
         BETFNEDISetup: Record "BET FN EDI Setup";
-        RecordVariant: Variant;
+        ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+        RecordVariant: Variant;
     begin
         //BatchProcessInINVOIC(ININVOICHeader_LT, true);
         BETFNEDISetup.Get();
@@ -35,32 +35,32 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
 
     procedure ImportFromFile2(FileName_P: Text[2048])
     var
-        ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
-        ININVOICHeaderBuffer_LT: Record "BET FN IN INVOIC Header";
-        ININVOICLine_LT: Record "BET FN IN INVOIC Line";
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";
         EDISetup_LT: Record "BET FN EDI Setup";
+        ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
+        ININVOICHeaderBuffer_LT: Record "BET FN IN INVOIC Header";
         TempININVOICHeaderTemp_LTT: Record "BET FN IN INVOIC Header" temporary;
         ININVOICHeaderExtension_LT: Record "BET FN IN INVOIC Header Ext";
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        ININVOICLine_LT: Record "BET FN IN INVOIC Line";
         DialogMgt_L: Codeunit "BET FN Dialog Mgt";
-        BETFNEDIStorage: Interface "BET FN EDI Storage";
-        ImportFileList: List of [Text];
-        ConstSeparator_L: Text[1];
-        ConstKeyInformation_L: Text[6];
-        ConstKeyHeader_L: Text[6];
-        ConstKeyLine_L: Text[6];
-        ConstKeySum_L: Text[6];
-        Line_L: Text[1024];
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         LineIndex_L: Integer;
-        RecordKey_L: Text[6];
         NextLineNo_L: Integer;
-        PreviousRecordKey_L: Text[6];
-        ConstKeyHeaderExtension_L: Text[6];
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
         CouldNotBeOpenedErr: Label 'Could not be opened.';
         ImportFromFileLbl: Label 'Import from file';
         UnexpectedRecordKeyErr: Label 'Unexpected Record Key on line %1', Comment = '%1';
         UnknownRecordKeyErr: Label 'Unknown Record Key on line %1', Comment = '%1';
+        ImportFileList: List of [Text];
+        ConstSeparator_L: Text[1];
+        ConstKeyHeader_L: Text[6];
+        ConstKeyHeaderExtension_L: Text[6];
+        ConstKeyInformation_L: Text[6];
+        ConstKeyLine_L: Text[6];
+        ConstKeySum_L: Text[6];
+        PreviousRecordKey_L: Text[6];
+        RecordKey_L: Text[6];
+        Line_L: Text[1024];
     begin
         EDISetup_LT.Get();
         EDISetup_LT.TestField(Separator);
@@ -403,12 +403,12 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
 
     procedure AddInvDiscountToPurchInvCrM(var ININVOICHeader_PT: Record "BET FN IN INVOIC Header")
     var
-        PurchaseHeader_LT: Record "Purchase Header";
-        EDISetup_LT: Record "BET FN EDI Setup";
-        TempVATAmountLine_LTT: Record "VAT Amount Line" temporary;
-        PurchaseSetup_LT: Record "Purchases & Payables Setup";
-        PurchaseLine_LT: Record "Purchase Line";
         EDIChargeSign_LT: Record "BET FN EDI Charge Sign";
+        EDISetup_LT: Record "BET FN EDI Setup";
+        PurchaseHeader_LT: Record "Purchase Header";
+        PurchaseLine_LT: Record "Purchase Line";
+        PurchaseSetup_LT: Record "Purchases & Payables Setup";
+        TempVATAmountLine_LTT: Record "VAT Amount Line" temporary;
         DiscountPercent1_L: Decimal;
         DiscountPercent2_L: Decimal;
         DiscountPercent3_L: Decimal;
@@ -455,8 +455,8 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
 
     procedure CalculateSumLineDiscount(var ININVOICLine_PT: Record "BET FN IN INVOIC Line"): Decimal
     var
-        EDISetup_LT: Record "BET FN EDI Setup";
         EDIChargeSign_LT: Record "BET FN EDI Charge Sign";
+        EDISetup_LT: Record "BET FN EDI Setup";
         DiscountPercent1_L: Decimal;
         DiscountPercent2_L: Decimal;
         DiscountPercent3_L: Decimal;
@@ -499,8 +499,8 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
     procedure BatchCheckININVOIC(var ININVOICHeader_PT: Record "BET FN IN INVOIC Header")
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        CheckLbl: Label 'Checking: ';
         HideDialog_L: Boolean;
+        CheckLbl: Label 'Checking: ';
     begin
         // BEDAV OL CZ 14.01.15
         HideDialog_L := HideDialog_G;
@@ -523,33 +523,33 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
 
     procedure CheckININVOIC(var ININVOICHeader_PT: Record "BET FN IN INVOIC Header"): Boolean
     var
-        Vendor_LT: Record Vendor;
-        PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseInvoiceHeader_LT: Record "Purch. Inv. Header";
-        PurchaseCrMemoHeader_LT: Record "Purch. Cr. Memo Hdr.";
-        ININVOICLine_LT: Record "BET FN IN INVOIC Line";
-        GLSetup_LT: Record "General Ledger Setup";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
-        ININVOICHeaderExtension_LT: Record "BET FN IN INVOIC Header Ext";
-        OUTSLSRPTHeader_LT: Record "BET FN OUT SLSRPT Header";
         EDIPartner_LT: Record "BET FN EDI Partner";
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        ININVOICHeaderExtension_LT: Record "BET FN IN INVOIC Header Ext";
+        ININVOICLine_LT: Record "BET FN IN INVOIC Line";
+        OUTSLSRPTHeader_LT: Record "BET FN OUT SLSRPT Header";
+        GLSetup_LT: Record "General Ledger Setup";
+        PurchaseCrMemoHeader_LT: Record "Purch. Cr. Memo Hdr.";
+        PurchaseInvoiceHeader_LT: Record "Purch. Inv. Header";
+        PurchaseHeader_LT: Record "Purchase Header";
+        Vendor_LT: Record Vendor;
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        DateBuffer_L: Date;
-        ErrorText_L: Text;
-        InternalParticipantNo_L: Code[20];
+        HasAtLeastOneError_L: Boolean;
         CodeBuffer_L: Code[10];
         CompanyDepartment_L: Code[10];
+        InternalParticipantNo_L: Code[20];
+        DateBuffer_L: Date;
         DecimalBuffer_L: Decimal;
-        HasAtLeastOneError_L: Boolean;
-        NoLinesFoundErr: Label 'No lines found';
         ErrorInLineErr: Label 'Error in line %1', Comment = '%1';
         ExistingLbl: Label ' existing';
         FieldNotValidErr: Label 'Field %1 is not valid.', Comment = '%1';
+        NoLinesFoundErr: Label 'No lines found';
+        NoReferenceToSlsrptErr: Label 'Vendor %1 is a consignment vendor, but there is no reference to a SLSRPT in the INVOIC.', Comment = '%1';
         NoSlsrptExistsErr: Label 'No SLSRPT exists for %1 %2.', Comment = '%1 %2';
         SlsrptMustBeAssignedToVendorErr: Label 'SLSRPT %1 is assigned to vendor %2. It should be assigned to vendor %3.', Comment = '%1 %2 %3';
-        NoReferenceToSlsrptErr: Label 'Vendor %1 is a consignment vendor, but there is no reference to a SLSRPT in the INVOIC.', Comment = '%1';
+        ErrorText_L: Text;
     begin
         // BEDAV OL CZ 14.01.15
         // Neue Funktion zur Überprüfung des IN INVOIC Beleges
@@ -884,19 +884,19 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
 
     procedure CheckININVOICLine(ININVOICHeader_PT: Record "BET FN IN INVOIC Header"; var ININVOICLine_PT: Record "BET FN IN INVOIC Line"): Boolean
     var
-        Vendor_LT: Record Vendor;
         EAN_LT: Record "BET FN EAN";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
+        Vendor_LT: Record Vendor;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
-        ErrorText_L: Text;
         DecimalBuffer_L: Decimal;
-        ValueInFieldNotValidErr: Label 'Value %2 in Field %1 is not valid.', Comment = '%1 %2';
         DoesNotExistErr: Label '%1 %2 does not exist.', Comment = '%1 %2';
         NoPositionInDeliveryReceiptErr: Label 'For EAN %1 there is no Position in Delivery Receipt %2.', Comment = '%1 %2';
         OUTSLSRPTHasNoEANErr: Label 'EAN %2 is not included in OUT SLSRPT %1.', Comment = '%1 %2';
+        ValueInFieldNotValidErr: Label 'Value %2 in Field %1 is not valid.', Comment = '%1 %2';
         WrongValuesErr: Label 'Wrong Values for %1 and %2 %3 %4.', Comment = '%1 %2 %3 %4';
+        ErrorText_L: Text;
     begin
         // beterna BL 30.07.2018 ...
         if ININVOICLine_PT."Ignore Line" then
@@ -1335,9 +1335,9 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
 
     procedure ProcessInINVOIC(var ININVOICHeader_PT: Record "BET FN IN INVOIC Header"; FileImport_P: Boolean): Boolean
     var
+        TempININVOICLine_LTT: Record "BET FN IN INVOIC Line" temporary;
         PurchaseHeader_LT: Record "Purchase Header";
         TempPurchaseHeader_LTT: Record "Purchase Header" temporary;
-        TempININVOICLine_LTT: Record "BET FN IN INVOIC Line" temporary;
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         InInvoicDocumentCouldNotBeProcessedMsg: Label 'IN INVOIC Document %1 could not be processed, because errors occured in the checking process.', Comment = '%1';
         NoProcessOnFileImportMsg: Label 'No Process on File Import.';
@@ -1535,10 +1535,10 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
     procedure CreatePurchInvLinesFromININVOIC(var ININVOICHeader_PT: Record "BET FN IN INVOIC Header"; var ININVOICLine_PT: Record "BET FN IN INVOIC Line" temporary; var PurchaseHeader_PT: Record "Purchase Header")
     var
         EDIPartner_LT: Record "BET FN EDI Partner";
-        PurchRcptLines_LT: Record "Purch. Rcpt. Line";
-        PurchaseLine_LT: Record "Purchase Line";
         Currency_LT: Record Currency;
         GeneralLedgerSetup_LT: Record "General Ledger Setup";
+        PurchRcptLines_LT: Record "Purch. Rcpt. Line";
+        PurchaseLine_LT: Record "Purchase Line";
         PurchGetReceipt_LC: Codeunit "Purch.-Get Receipt";
         ININVOICCountDelRcptNo_LQ: Query "BET FN IN INVOIC Ct Del RcptNo";
         LineAmount_L: Decimal;
@@ -1644,10 +1644,10 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
     procedure CreatePurchCrMemoLinesFromININVOIC(var ININVOICHeader_PT: Record "BET FN IN INVOIC Header"; var ININVOICLine_PT: Record "BET FN IN INVOIC Line" temporary; var PurchaseHeader_PT: Record "Purchase Header")
     var
         EDIPartner_LT: Record "BET FN EDI Partner";
-        ReturnShipmentLine_LT: Record "Return Shipment Line";
-        PurchaseLine_LT: Record "Purchase Line";
         Currency_LT: Record Currency;
         GeneralLedgerSetup_LT: Record "General Ledger Setup";
+        PurchaseLine_LT: Record "Purchase Line";
+        ReturnShipmentLine_LT: Record "Return Shipment Line";
         PurchGetReturnShipments_LC: Codeunit "Purch.-Get Return Shipments";
         ININVOICCountRetShipNo_LQ: Query "BET FN IN INVOIC Ct Ret Shpt";
         LineAmount_L: Decimal;
@@ -1754,18 +1754,18 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
 
     procedure CreatePurchLinesConsignmentFromININVOIC(var ININVOICHeader_PT: Record "BET FN IN INVOIC Header"; var ININVOICLine_PT: Record "BET FN IN INVOIC Line" temporary; var PurchaseHeader_PT: Record "Purchase Header")
     var
-        PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseLine_LT: Record "Purchase Line";
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
         EDIPartner_LT: Record "BET FN EDI Partner";
         Currency_LT: Record Currency;
         GeneralLedgerSetup_LT: Record "General Ledger Setup";
+        PurchaseHeader_LT: Record "Purchase Header";
+        PurchaseLine_LT: Record "Purchase Line";
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
-        LineAmount_L: Decimal;
-        QtyBuffer_L: Decimal;
-        PayableAmount_L: Decimal;
-        ININVOICELineDiscountAmount_L: Decimal;
         ININVOICELineAmount_L: Decimal;
+        ININVOICELineDiscountAmount_L: Decimal;
+        LineAmount_L: Decimal;
+        PayableAmount_L: Decimal;
+        QtyBuffer_L: Decimal;
         RoundingPrecision_L: Decimal;
     begin
         // [consignment] BEDAV MR CZ 21.09.2015
@@ -1977,8 +1977,8 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
     var
         EDIPartner_LT: Record "BET FN EDI Partner";
         PurchaseHeader_LT: Record "Purchase Header";
-        PurchPost_LC: Codeunit "Purch.-Post";
         BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
+        PurchPost_LC: Codeunit "Purch.-Post";
     begin
         // MR CZ 21.07.15
         EDIPartner_LT.Get(ININVOICHeader_PT."EDI Partner Code");
@@ -2010,9 +2010,9 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
     procedure OpenDocuments(ININVOICHeader_PT: Record "BET FN IN INVOIC Header"; DocType_P: Enum "Purchase Document Type")
     var
         PurchaseHeader_LT: Record "Purchase Header";
+        PurchaseCreditMemo_LP: Page "Purchase Credit Memo";
         FashionPurchaseInvoice_LP: Page "Purchase Invoice";
         PurchaseList_LP: Page "Purchase List";
-        PurchaseCreditMemo_LP: Page "Purchase Credit Memo";
     begin
         PurchaseHeader_LT.Reset();
         PurchaseHeader_LT.SetRange(PurchaseHeader_LT."Document Type", DocType_P);
@@ -2063,8 +2063,8 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
 
     procedure UpdateEAN(var ININVOICLine_PT: Record "BET FN IN INVOIC Line")
     var
-        ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
         EAN_LT: Record "BET FN EAN";
+        ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
     begin
         //beterna BL 10.05.2017
 
@@ -2080,8 +2080,8 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
 
     procedure UpdateINVOICOnPurchHeaderDelete(PurchaseHeader_PT: Record "Purchase Header")
     var
-        PurchaseHeader_LT: Record "Purchase Header";
         ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
+        PurchaseHeader_LT: Record "Purchase Header";
     begin
         // beterna SKe 12.08.2019
         // Verknüpfung zu IN INVOIC (Ursprungsbeleg) aufheben.
@@ -2108,11 +2108,11 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
 
     procedure UpdateININVOICEAmount_FN(Purchaseline_PT: Record "Purchase Line")
     var
+        Currency_LT: Record Currency;
         PurchaseHeader_LT: Record "Purchase Header";
-        Currency_LT: Record "Currency";
         ININVOICELineDiscountAmount_L: Decimal;
-        ToInvoiceDiscountAmount_L: Decimal;
         InvoiceLineAmount_L: Decimal;
+        ToInvoiceDiscountAmount_L: Decimal;
     begin
         // MR CZ 06.07.15 aus OL
         if not (Purchaseline_PT."Document Type" in [Purchaseline_PT."Document Type"::Invoice, Purchaseline_PT."Document Type"::"Credit Memo"]) or (Purchaseline_PT.Type <> Purchaseline_PT.Type::Item) then

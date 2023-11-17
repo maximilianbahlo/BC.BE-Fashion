@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079377 "BET FN C5991SalesWhseMgtEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Warehouse Mgt.", "OnAfterInitNewWhseShptLine", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Warehouse Mgt.", OnAfterInitNewWhseShptLine, '', false, false)]
     local procedure OnAfterInitNewWhseShptLine_FN(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; WarehouseShipmentHeader: Record "Warehouse Shipment Header"; SalesLine: Record "Sales Line"; AssembleToOrder: Boolean; WhseShptLineQty: Decimal; WhseShptLineQtyBase: Decimal; var IsHandled: Boolean; var Return: Boolean)
     var
         BETFNWarehouseShptLnFuncs: Codeunit "BET FN Warehouse Shpt Ln Funcs";
@@ -13,7 +13,7 @@ codeunit 5079377 "BET FN C5991SalesWhseMgtEH"
         BETFNWarehouseShptLnFuncs.FillFNFieldsFromSalesLine(WarehouseShipmentLine, SalesLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Warehouse Mgt.", "OnBeforeCreateShptLineFromSalesLine", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Warehouse Mgt.", OnBeforeCreateShptLineFromSalesLine, '', false, false)]
     local procedure OnBeforeCreateShptLineFromSalesLine_FN(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; WarehouseShipmentHeader: Record "Warehouse Shipment Header"; SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header")
     var
         BETFNWarehouseShptLnFuncs: Codeunit "BET FN Warehouse Shpt Ln Funcs";
@@ -22,7 +22,7 @@ codeunit 5079377 "BET FN C5991SalesWhseMgtEH"
         BETFNWarehouseShptLnFuncs.FillFNFieldsFromSalesLine2(WarehouseShipmentLine, SalesLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Warehouse Mgt.", "OnSalesLine2ReceiptLineOnAfterInitNewLine", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Warehouse Mgt.", OnSalesLine2ReceiptLineOnAfterInitNewLine, '', false, false)]
     local procedure OnSalesLine2ReceiptLineOnAfterInitNewLine_FN(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; WarehouseReceiptHeader: Record "Warehouse Receipt Header"; SalesLine: Record "Sales Line")
     var
         BETFNWarehouseRcptLnFuncs: Codeunit "BET FN Warehouse Rcpt Ln Funcs";
@@ -31,7 +31,7 @@ codeunit 5079377 "BET FN C5991SalesWhseMgtEH"
         BETFNWarehouseRcptLnFuncs.FillFNFieldsInSalesLine2ReceiptLine(WarehouseReceiptLine, SalesLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Warehouse Mgt.", "OnAfterCreateShptLineFromSalesLine", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Warehouse Mgt.", OnAfterCreateShptLineFromSalesLine, '', false, false)]
     local procedure OnAfterCreateShptLineFromSalesLine_FN(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; WarehouseShipmentHeader: Record "Warehouse Shipment Header"; SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header")
     var
         BETFNValueAddedServMgt: Codeunit "BET FN Value Added Serv. Mgt.";

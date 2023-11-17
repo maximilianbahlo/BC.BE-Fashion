@@ -10,8 +10,8 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
 
     trigger OnRun()
     var
-        PostItemJnlLine_L: Boolean;
         IsHandled_L: Boolean;
+        PostItemJnlLine_L: Boolean;
     begin
         // FN Buchungsfunktion - Buchung einer Item Journal Line mit zugehöriger Warehouse Journal Line
         PostItemJnlLine_L := IsNotInternalWhseMovementBETFN(Rec);
@@ -68,8 +68,8 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
     procedure PostOnlyInternalWarehouse_FN(ItemJnlLine_PT: Record "Item Journal Line"; WhseDocumentType_P: Option Shipment,Receipt)
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
-        WhseJournalLine_LT: Record "Warehouse Journal Line";
         Location_LT: Record Location;
+        WhseJournalLine_LT: Record "Warehouse Journal Line";
     begin
         // beterna SKe 30.04.2019
         // aus CU 22: Umlagerung innerhalb eines Lagerorts über Logistikbuchblatt
@@ -202,11 +202,11 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
     procedure CreateWarehouseLine_FN(ItemLedgEntryNo_P: Integer; ItemJnlLine_PT: Record "Item Journal Line")
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
-        WhseJournalLine_LT: Record "Warehouse Journal Line";
-        Location_LT: Record Location;
-        Location2_LT: Record Location;
         Bin_LT: Record Bin;
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
+        Location2_LT: Record Location;
+        Location_LT: Record Location;
+        WhseJournalLine_LT: Record "Warehouse Journal Line";
         NotAllowedErr: Label '%1 %2 no allowed.', Comment = '%1 %2';
     begin
         // beterna SKe 30.04.2019

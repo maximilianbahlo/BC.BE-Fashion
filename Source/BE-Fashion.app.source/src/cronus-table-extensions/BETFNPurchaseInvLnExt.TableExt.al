@@ -294,7 +294,7 @@ tableextension 5232565 "BET FN Purchase Inv Ln Ext" extends "Purch. Inv. Line"
             BlankZero = true;
             CalcFormula = count("BET FN Posted Document Comm Ln" where(Type = const(Purchase),
                                                                      "Posted Document No." = field("Document No."),
-                                                                     "Posted Document Line No." = FIELD("Line No.")));
+                                                                     "Posted Document Line No." = field("Line No.")));
             Caption = 'No. of Commission Lines';
             Editable = false;
             FieldClass = FlowField;

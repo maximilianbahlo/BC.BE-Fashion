@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5138673 "BET FN IC Inbx Outbx Mgt Funcs"
 {
-    // beterna SKe 27.06.2019 - erstellt.
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure DisableCreateOutboxSalesInvTrans(var SalesInvHdr: Record "Sales Invoice Header"; var IsHandled: Boolean)
     var
@@ -50,8 +45,8 @@ codeunit 5138673 "BET FN IC Inbx Outbx Mgt Funcs"
 
     procedure MoveItemChargeOutboxToInbox(ICOutboxTransaction_PT: Record "IC Outbox Transaction")
     var
-        ICOutboxItemChargeAs_LT: Record "BET FN IC Outbx Item Chrg";
         ICInboxItemChargeAs_LT: Record "BET FN IC Inbox Item Chrg";
+        ICOutboxItemChargeAs_LT: Record "BET FN IC Outbx Item Chrg";
         ICPartner_LT: Record "IC Partner";
     begin
         // BEDAV THK 17.02.17

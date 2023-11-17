@@ -5,19 +5,16 @@
 codeunit 5138642 "BET FN Planning Analysis Mgt"
 {
 
-    trigger OnRun()
-    begin
-    end;
 
     procedure CreateTempPlanningEntryTable(var PlanEntryInfoTemp_RTT: Record "BET FN Planning Ent Info Temp" temporary; FilterArray_P: array[100] of Text; HideEmptyLines_P: Boolean; CreateByQuery_P: Boolean)
     var
         TempPlanEntryInfo_LTT: Record "BET FN Planning Ent Info Temp" temporary;
-        TempValueTable_LTT: Record "BET FN Planning Ent Info Temp" temporary;
         TempTotalLines_LTT: Record "BET FN Planning Ent Info Temp" temporary;
-        LineNo_L: Integer;
+        TempValueTable_LTT: Record "BET FN Planning Ent Info Temp" temporary;
         Window_L: Dialog;
-        TotalTxt: Label 'Total';
+        LineNo_L: Integer;
         CalculateLinesTxt: Label 'Calculate lines...';
+        TotalTxt: Label 'Total';
     begin
         //### BEDAV OL ASH 151221... : Aufbau der Planungspostenanalyse
 
@@ -106,8 +103,8 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
 
     procedure FillDetailTableByQuery(var PlanEntryInfoTemp_RTT: Record "BET FN Planning Ent Info Temp" temporary; var TempValueTable_RTT: Record "BET FN Planning Ent Info Temp" temporary; FilterArray_P: array[100] of Text; var LineNo_R: Integer; HideEmptyLines_P: Boolean)
     var
-        Location_LT: Record Location;
         ItemCat_LT: Record "Item Category";
+        Location_LT: Record Location;
         PlanningEntry_LQ: Query "BET FN Planning Entry";
     begin
         //### Erstellung der Detailtabelle mit Hilfe von QUERY:
@@ -184,11 +181,11 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
 
     procedure FillDetailTableCustomized(var PlanEntryInfoTemp_RTT: Record "BET FN Planning Ent Info Temp" temporary; var TempValueTable_RTT: Record "BET FN Planning Ent Info Temp" temporary; FilterArray_P: array[100] of Text; var LineNo_R: Integer; HideEmptyLines_P: Boolean)
     var
-        PlanSetup_LT: Record "BET FN Planning Setup";
         PlanEntry_LT: Record "BET FN Planning Entry (DWH)";
+        PlanSetup_LT: Record "BET FN Planning Setup";
+        UseEntry_L: Boolean;
         LevelCodeArray_L: array[10] of Code[20];
         DescriptionArray_L: array[10] of Text;
-        UseEntry_L: Boolean;
     begin
         //### flexible
 
@@ -297,10 +294,10 @@ codeunit 5138642 "BET FN Planning Analysis Mgt"
     procedure GetLevelCode(PlanEntry_PT: Record "BET FN Planning Entry (DWH)"; LevelCode_P: Code[20]; var Description_R: Text): Code[20]
     var
         PlanLevel_LT: Record "BET FN Planning Level";
-        RecRef_LRR: RecordRef;
-        FieldRef_LFR: FieldRef;
         RecRef2_LRR: RecordRef;
+        RecRef_LRR: RecordRef;
         FieldRef2_LFR: FieldRef;
+        FieldRef_LFR: FieldRef;
     begin
         //### Matching der Postenfelder laut Setup und Ebenentabelle: jeweils Code und Beschreibung zurückgeben
         Description_R := '';

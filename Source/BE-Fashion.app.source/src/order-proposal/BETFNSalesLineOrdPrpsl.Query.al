@@ -11,7 +11,7 @@ query 5232710 "BET FN Sales Line Ord Prpsl"
     {
         dataitem(Sales_Line; "Sales Line")
         {
-            DataItemTableFilter = "Document Type" = CONST(Order), Type = CONST(Item), "Variant Code" = FILTER(<> ''), "No." = FILTER(<> '');
+            DataItemTableFilter = "Document Type" = const(Order), Type = const(Item), "Variant Code" = filter(<> ''), "No." = filter(<> '');
             filter(NoFilter; "No.")
             {
             }

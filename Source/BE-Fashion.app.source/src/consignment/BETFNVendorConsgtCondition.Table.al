@@ -7,19 +7,16 @@ table 5079318 "BET FN Vendor Consgt Condition"
     {
         field(1; "Vendor No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             NotBlank = true;
         }
         field(2; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
             NotBlank = true;
         }
         field(3; "Starting Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Starting Date';
 
             trigger OnValidate()
@@ -34,7 +31,6 @@ table 5079318 "BET FN Vendor Consgt Condition"
         }
         field(4; "Ending Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ending Date';
 
             trigger OnValidate()
@@ -49,7 +45,6 @@ table 5079318 "BET FN Vendor Consgt Condition"
         }
         field(5; "Margin  %"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Margin %';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
@@ -62,7 +57,6 @@ table 5079318 "BET FN Vendor Consgt Condition"
         }
         field(6; "Margin incl. VAT"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Margin including VAT';
 
             trigger OnValidate()
@@ -72,7 +66,6 @@ table 5079318 "BET FN Vendor Consgt Condition"
         }
         field(7; "Exclude Discounts"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Exclude Discounts';
 
             trigger OnValidate()
@@ -82,7 +75,6 @@ table 5079318 "BET FN Vendor Consgt Condition"
         }
         field(8; "Process End Cust. Returns as"; Enum "BET FN Procs End Cust Rets as")
         {
-            DataClassification = CustomerContent;
             Caption = 'Process End Customer Returns as';
 
             trigger OnValidate()
@@ -107,9 +99,9 @@ table 5079318 "BET FN Vendor Consgt Condition"
     var
         BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition";
         Vendor: Record Vendor;
-        NotConsignmentVendorErr: Label 'Vendor must be a consignment Vendor.';
-        InsertErr: Label 'There must not be 2 records with the same Vendor No., Starting and Ending Date.';
         FutureValidityErr: Label 'New records must always have validity in the future.';
+        InsertErr: Label 'There must not be 2 records with the same Vendor No., Starting and Ending Date.';
+        NotConsignmentVendorErr: Label 'Vendor must be a consignment Vendor.';
     begin
         Vendor.Get("Vendor No.");
         if (Vendor."BET FN Retail Consignment Type" = Vendor."BET FN Retail Consignment Type"::" ") then
@@ -153,8 +145,8 @@ table 5079318 "BET FN Vendor Consgt Condition"
     var
         BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition";
         ActiveConditionErr: Label 'Field cannot be modified because condition is active.';
-        PastConditionErr: Label 'Field cannot be modified because condition is in the past.';
         EndingDateErr: Label 'The field ending date for currently valid records can be changed only to an ending date in the future or it can be cleared.';
+        PastConditionErr: Label 'Field cannot be modified because condition is in the past.';
     begin
         if PastCondition() then
             Error(PastConditionErr);

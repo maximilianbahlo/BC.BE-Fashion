@@ -19,7 +19,6 @@ page 5407572 "BET FN Mob Return Order Card"
             {
                 usercontrol(BETFNScanField; "BET ADD ScanField")
                 {
-                    ApplicationArea = All;
 
                     trigger OnReady()
                     begin
@@ -57,7 +56,6 @@ page 5407572 "BET FN Mob Return Order Card"
 
                 field(Cancel; Cancel)
                 {
-                    ApplicationArea = All;
                     Caption = 'Cancel';
                     trigger OnValidate()
                     begin
@@ -67,7 +65,6 @@ page 5407572 "BET FN Mob Return Order Card"
 
                 usercontrol(PrintShippingLabel; "BET ADD Button")
                 {
-                    ApplicationArea = All;
                     Visible = AllowPrintShippingLabel;
 
                     trigger OnReady()
@@ -95,7 +92,6 @@ page 5407572 "BET FN Mob Return Order Card"
 
                 usercontrol(PostAndPrint; "BET ADD Button")
                 {
-                    ApplicationArea = All;
 
                     trigger OnReady()
                     var
@@ -118,7 +114,6 @@ page 5407572 "BET FN Mob Return Order Card"
 
                 usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
                 {
-                    ApplicationArea = All;
                 }
             }
             group(Information)
@@ -177,8 +172,8 @@ page 5407572 "BET FN Mob Return Order Card"
 
     var
         AllowPrintShippingLabel: Boolean;
-        DeactivateScan: Boolean;
         Cancel: Boolean;
+        DeactivateScan: Boolean;
         ReturnReason: Code[10];
 
     trigger OnOpenPage()

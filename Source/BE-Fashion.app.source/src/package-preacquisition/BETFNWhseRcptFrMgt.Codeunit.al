@@ -2,12 +2,12 @@ codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
 {
     procedure SelectWhseRcptPackages(BETFNWhseRcptFreightH: Record "BET FN Whse. Rcpt. Freight H.")
     var
+        BETFNWhseRcptFreightL: Record "BET FN Whse. Rcpt. Freight L.";
         BETFNWhseReceiptPHeader: Record "BET FN Whse. Receipt P. Header";
         BETFNWhseReceiptPHeader2: Record "BET FN Whse. Receipt P. Header";
-        BETFNWhseRcptFreightL: Record "BET FN Whse. Rcpt. Freight L.";
         BETFNWhseReceiptPackages: Page "BET FN Whse. Receipt Packages";
-        NextLineNo: Integer;
         Selected: Boolean;
+        NextLineNo: Integer;
     begin
         BETFNWhseRcptFreightH.TestField(Status, BETFNWhseRcptFreightH.Status::Open);
 
@@ -82,10 +82,10 @@ codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
 
     procedure ScanPackageNo(BETFNWhseRcptFreightH: Record "BET FN Whse. Rcpt. Freight H."; var ScanField: Code[20])
     var
-        BETFNWhseReceiptPHeader: Record "BET FN Whse. Receipt P. Header";
         BETFNWhseRcptFreightL: Record "BET FN Whse. Rcpt. Freight L.";
-        NextLineNo: Integer;
+        BETFNWhseReceiptPHeader: Record "BET FN Whse. Receipt P. Header";
         IsHandled: Boolean;
+        NextLineNo: Integer;
         WhseRcptPackageExistMsg: Label 'The Warehouse Receipt Package %1 does not exist.', Comment = '%1 No. of the whse. receipt package';
     begin
         OnBeforeScanPackageNo(BETFNWhseRcptFreightH, ScanField, IsHandled);
@@ -141,12 +141,12 @@ codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
 
     procedure ReOpen(var BETFNWhseRcptFreightH: Record "BET FN Whse. Rcpt. Freight H.")
     var
-        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header";
+        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         BETFNWhseReceiptPStatus: Enum "BET FN Whse. Receipt P. Status";
+        PostedWhseRcptsExistsErr: Label 'The status cannot be reset because there are already posted warehouse receipts for the document.';
         ReOpenQst: Label 'Do you really want to reopen the document %1?', Comment = '%1 Freight Doc. No.';
         WhseRcptsExistsErr: Label 'The status cannot be reset because there are still unposted warehouse receipts for the document.';
-        PostedWhseRcptsExistsErr: Label 'The status cannot be reset because there are already posted warehouse receipts for the document.';
     begin
         OnBeforeReOpen(BETFNWhseRcptFreightH);
 
@@ -186,9 +186,9 @@ codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
 
     local procedure SetStatus(BETFNWhseRcptFreightH: Record "BET FN Whse. Rcpt. Freight H."; BETFNWhseReceiptPStatus: Enum "BET FN Whse. Receipt P. Status")
     var
+        BETFNWhseRcptFreightL: Record "BET FN Whse. Rcpt. Freight L.";
         BETFNWhseReceiptPHeader: Record "BET FN Whse. Receipt P. Header";
         BETFNWhseReceiptPLine: Record "BET FN Whse. Receipt P. Line";
-        BETFNWhseRcptFreightL: Record "BET FN Whse. Rcpt. Freight L.";
     begin
         BETFNWhseRcptFreightL.Reset();
         BETFNWhseRcptFreightL.SetRange("Document No.", BETFNWhseRcptFreightH."No.");
@@ -212,32 +212,32 @@ codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
 
     procedure CreateWhseReceipt(var BETFNWhseRcptFreightH: Record "BET FN Whse. Rcpt. Freight H.")
     var
+        TempBETFNPackagePreVariant: Record "BET FN Package Pre. Variant" temporary;
+        BETFNWhseRcptFreightL: Record "BET FN Whse. Rcpt. Freight L.";
+        BETFNWhseReceiptPHeader: Record "BET FN Whse. Receipt P. Header";
+        BETFNWhseReceiptPLine: Record "BET FN Whse. Receipt P. Line";
         PurchaseHeader: Record "Purchase Header";
         TempPurchaseHeader: Record "Purchase Header" temporary;
         PurchaseLine: Record "Purchase Line";
         TempPurchaseLine: Record "Purchase Line" temporary;
         TempPurchaseLine2: Record "Purchase Line" temporary;
-        WarehouseRequest: Record "Warehouse Request";
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
-        BETFNWhseRcptFreightL: Record "BET FN Whse. Rcpt. Freight L.";
-        BETFNWhseReceiptPHeader: Record "BET FN Whse. Receipt P. Header";
-        BETFNWhseReceiptPLine: Record "BET FN Whse. Receipt P. Line";
-        TempBETFNPackagePreVariant: Record "BET FN Package Pre. Variant" temporary;
-        WhsePurchRelease: Codeunit "Whse.-Purch. Release";
+        WarehouseRequest: Record "Warehouse Request";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         PurchasesWarehouseMgt: Codeunit "Purchases Warehouse Mgt.";
-        WhseRcptPackageQty: Decimal;
-        Quantity: Decimal;
+        WhsePurchRelease: Codeunit "Whse.-Purch. Release";
         HideDialog: Boolean;
         IsHandled: Boolean;
-        SkipQtyCheck: Boolean;
         ShowWhseReceipt: Boolean;
+        SkipQtyCheck: Boolean;
+        Quantity: Decimal;
+        WhseRcptPackageQty: Decimal;
         CreateWhseRcptQst: Label 'Do you really want to create the warehouse receipts for warehouse receipt freight list %1?', Comment = '%1 Whse. Receipt Freight List No.';
-        OvershipErr: Label 'For item %1, color %2, size %3 and size %4 there is not enough remaining quantity in purchase order %5.', Comment = '%1 Item No., %2 Colour Code, %3 Size Run Code, %4 Size Code, %5 Purchase Order No.';
-        NoOvershipErr: Label 'Item %1 cannot be overshipped for order %2 because the receipt packages do not allow overship.', Comment = '%1 Item No., %2 Purchase Order';
-        WhseRcptQtyErr: Label 'The total quantity of the warehouse receipt freight list (%1) must match the total quantity of warehouse receipts (%2).', Comment = '%1 Total Qty. Freight List, %2 Total Qty. in Whse. Receipt';
         CreateWhseReceiptsMsg: Label 'Create Warehouse Receipts';
+        NoOvershipErr: Label 'Item %1 cannot be overshipped for order %2 because the receipt packages do not allow overship.', Comment = '%1 Item No., %2 Purchase Order';
+        OvershipErr: Label 'For item %1, color %2, size %3 and size %4 there is not enough remaining quantity in purchase order %5.', Comment = '%1 Item No., %2 Colour Code, %3 Size Run Code, %4 Size Code, %5 Purchase Order No.';
+        WhseRcptQtyErr: Label 'The total quantity of the warehouse receipt freight list (%1) must match the total quantity of warehouse receipts (%2).', Comment = '%1 Total Qty. Freight List, %2 Total Qty. in Whse. Receipt';
     begin
         OnBeforeCreateWhseReceipt(BETFNWhseRcptFreightH, IsHandled, HideDialog);
         if IsHandled then

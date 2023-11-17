@@ -8,7 +8,7 @@ page 5079452 "BET FN IN PRICAT List"
 
     ApplicationArea = All;
     Caption = 'IN PRICATs';
-    CardPageID = "BET FN IN PRICAT";
+    CardPageId = "BET FN IN PRICAT";
     Editable = false;
     InsertAllowed = false;
     ModifyAllowed = false;
@@ -18,93 +18,77 @@ page 5079452 "BET FN IN PRICAT List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                 }
                 field("Has Error"; Rec."Has Error")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the document has an error.';
+                    ToolTip = 'Specifies if the document has an error.';
                 }
                 field("Error Text"; Rec."Error Text")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Error Text.';
+                    ToolTip = 'Specifies the Error Text.';
                 }
                 field("Import Date"; Rec."Import Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Import Date.';
+                    ToolTip = 'Specifies the Import Date.';
                 }
                 field("Import Time"; Rec."Import Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Import Time.';
+                    ToolTip = 'Specifies the Import Time.';
                 }
                 field("File Name"; Rec."File Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the File Name.';
+                    ToolTip = 'Specifies the File Name.';
                 }
                 field("Event No."; Rec."Event No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Event No.';
+                    ToolTip = 'Specifies the Event No.';
                 }
                 field("Record Key"; Rec."Record Key")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Record Key.';
+                    ToolTip = 'Specifies the Record Key.';
                 }
                 field("Message Name"; Rec."Message Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Message Name.';
+                    ToolTip = 'Specifies the Message Name.';
                 }
                 field("ID Receiver"; Rec."ID Receiver")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Receiver ID.';
+                    ToolTip = 'Specifies the Receiver ID.';
                 }
                 field("Receiver Name"; Rec."Receiver Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Receiver Name.';
+                    ToolTip = 'Specifies the Receiver Name.';
                 }
                 field("ID Sender"; Rec."ID Sender")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sender ID.';
+                    ToolTip = 'Specifies the Sender ID.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor No.';
+                    ToolTip = 'Specifies the Vendor No.';
                 }
                 field("GLN Participant Name"; Rec."GLN Participant Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the GLN Participant Name.';
+                    ToolTip = 'Specifies the GLN Participant Name.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -112,24 +96,23 @@ page 5079452 "BET FN IN PRICAT List"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("1 - Check &PRICAT (Selection)")
             {
-                ApplicationArea = All;
                 Caption = '1 - Check PRICAT (Selection)';
                 ToolTip = '1 - Check PRICAT (Selection)';
                 Image = Approve;
-                ShortCutKey = 'Ctrl+1';
+                ShortcutKey = 'Ctrl+1';
 
                 trigger OnAction()
                 var
-                    INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
                     //INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
                     BETFNEDISetup: Record "BET FN EDI Setup";
+                    INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
                     BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                    RecordVariant: Variant;
                     CreateConversionsQst: Label 'Check %1 IN PRICAT Documents and create possible conversions?', Comment = '%1';
+                    RecordVariant: Variant;
                 begin
                     INPRICATHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(INPRICATHeader_LT);
@@ -145,20 +128,19 @@ page 5079452 "BET FN IN PRICAT List"
             }
             action("2 - Process IN PRICAT (Selection)")
             {
-                ApplicationArea = All;
                 Caption = '2 - Process IN PRICAT (Selection)';
-                Tooltip = '2 - Process IN PRICAT (Selection)';
+                ToolTip = '2 - Process IN PRICAT (Selection)';
                 Image = New;
-                ShortCutKey = 'Ctrl+2';
+                ShortcutKey = 'Ctrl+2';
 
                 trigger OnAction()
                 var
-                    INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
                     BETFNEDISetup: Record "BET FN EDI Setup";
+                    INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
                     //INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
                     BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                    RecordVariant: Variant;
                     ProcessInPricatDocQst: Label 'Do you want to process %1 IN PRICAT Documents?', Comment = '%1';
+                    RecordVariant: Variant;
                 begin
                     INPRICATHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(INPRICATHeader_LT);
@@ -174,7 +156,6 @@ page 5079452 "BET FN IN PRICAT List"
             }
             action("&Belege manuell archivieren")
             {
-                ApplicationArea = All;
                 Caption = 'Belege manuell archivieren';
                 ToolTip = 'Belege manuell archivieren';
                 Image = DeleteAllBreakpoints;
@@ -197,9 +178,8 @@ page 5079452 "BET FN IN PRICAT List"
             }
             action("Archive Documents Manually")
             {
-                ApplicationArea = All;
                 Caption = 'Archive Documents Manually';
-                Tooltip = 'Archive Documents Manually';
+                ToolTip = 'Archive Documents Manually';
                 Image = DeleteAllBreakpoints;
 
                 trigger OnAction()
@@ -214,62 +194,57 @@ page 5079452 "BET FN IN PRICAT List"
                 end;
             }
         }
-        area(navigation)
+        area(Navigation)
         {
             action("&Item Categories")
             {
-                ApplicationArea = All;
                 Caption = 'Item Categories';
                 ToolTip = 'Item Categories';
                 Image = ItemGroup;
-                RunObject = Page "BET FN EDI Item Category Conv";
+                RunObject = page "BET FN EDI Item Category Conv";
                 RunPageLink = "Vendor No. internal" = field("Vendor No.");
                 RunPageView = sorting("Vendor No. internal", "Vendor Item Category Code", "BTE Item Category Code", "MODA Item Category Code");
-                ShortCutKey = 'Ctrl+3';
+                ShortcutKey = 'Ctrl+3';
             }
             action("&Sizes")
             {
-                ApplicationArea = All;
                 Caption = 'Sizes';
                 ToolTip = 'Sizes';
                 Image = Segment;
-                RunObject = Page "BET FN EDI Size Conversion";
+                RunObject = page "BET FN EDI Size Conversion";
                 RunPageLink = "Vendor No. internal" = field("Vendor No.");
                 RunPageView = sorting("Vendor No. internal", "Vendor Size Run", "Vendor Size");
-                ShortCutKey = 'Ctrl+4';
+                ShortcutKey = 'Ctrl+4';
             }
             action("&Brands")
             {
-                ApplicationArea = All;
                 Caption = 'Brands';
                 ToolTip = 'Brands';
                 Image = Relationship;
-                RunObject = Page "BET FN EDI Brand Conversion";
+                RunObject = page "BET FN EDI Brand Conversion";
                 RunPageLink = "Vendor No. internal" = field("Vendor No.");
                 RunPageView = sorting("Vendor No. internal", "Vendor Brand");
-                ShortCutKey = 'Ctrl+5';
+                ShortcutKey = 'Ctrl+5';
             }
             action("Seas&ons")
             {
-                ApplicationArea = All;
                 Caption = 'Seasons';
                 ToolTip = 'Seasons';
                 Image = Calendar;
-                RunObject = Page "BET FN EDI Season Conversion";
+                RunObject = page "BET FN EDI Season Conversion";
                 RunPageLink = "Vendor No. internal" = field("Vendor No.");
                 RunPageView = sorting("Vendor No. internal", "Vendor Season");
-                ShortCutKey = 'Ctrl+6';
+                ShortcutKey = 'Ctrl+6';
             }
             action("&Colours")
             {
-                ApplicationArea = All;
                 Caption = 'Colours';
                 ToolTip = 'Colours';
                 Image = Category;
-                RunObject = Page "BET FN EDI Colour Conversion";
+                RunObject = page "BET FN EDI Colour Conversion";
                 RunPageLink = "Vendor No. internal" = field("Vendor No.");
                 RunPageView = sorting("Vendor No. internal", "Vendor Colour", "Vendor Colour Text");
-                ShortCutKey = 'Ctrl+7';
+                ShortcutKey = 'Ctrl+7';
             }
         }
         area(Promoted)

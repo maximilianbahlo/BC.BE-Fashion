@@ -9,36 +9,33 @@ codeunit 5407705 "BET FN Consignment Mgt"
     // beterna SKe 08.04.2019 - SetProcessedOnEDIExportEntry() (EPIC #12679).
     // beterna CLI 23.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
 
-    Permissions = TableData "Item Ledger Entry" = rm,
-                  TableData "Sales Shipment Header" = rm,
-                  TableData "Sales Shipment Line" = rm,
-                  TableData "Sales Invoice Header" = rm,
-                  TableData "Sales Invoice Line" = rm,
-                  TableData "Sales Cr.Memo Header" = rm,
-                  TableData "Sales Cr.Memo Line" = rm,
-                  TableData "Purch. Rcpt. Header" = rm,
-                  TableData "Purch. Rcpt. Line" = rm,
-                  TableData "Purch. Inv. Header" = rm,
-                  TableData "Purch. Inv. Line" = rm,
-                  TableData "Purch. Cr. Memo Hdr." = rm,
-                  TableData "Purch. Cr. Memo Line" = rm,
-                  TableData "Value Entry" = rm,
-                  TableData "Return Shipment Header" = rm,
-                  TableData "Return Shipment Line" = rm,
-                  TableData "Return Receipt Header" = rm,
-                  TableData "Return Receipt Line" = rm,
-                  TableData "Warehouse Receipt Header" = rm,
-                  TableData "Warehouse Receipt Line" = rm,
-                  TableData "Posted Whse. Receipt Header" = rm,
-                  TableData "Posted Whse. Receipt Line" = rm,
-                  TableData "Warehouse Shipment Header" = rm,
-                  TableData "Warehouse Shipment Line" = rm,
-                  TableData "Posted Whse. Shipment Header" = rm,
-                  TableData "Posted Whse. Shipment Line" = rm;
+    Permissions = tabledata "Item Ledger Entry" = rm,
+                  tabledata "Sales Shipment Header" = rm,
+                  tabledata "Sales Shipment Line" = rm,
+                  tabledata "Sales Invoice Header" = rm,
+                  tabledata "Sales Invoice Line" = rm,
+                  tabledata "Sales Cr.Memo Header" = rm,
+                  tabledata "Sales Cr.Memo Line" = rm,
+                  tabledata "Purch. Rcpt. Header" = rm,
+                  tabledata "Purch. Rcpt. Line" = rm,
+                  tabledata "Purch. Inv. Header" = rm,
+                  tabledata "Purch. Inv. Line" = rm,
+                  tabledata "Purch. Cr. Memo Hdr." = rm,
+                  tabledata "Purch. Cr. Memo Line" = rm,
+                  tabledata "Value Entry" = rm,
+                  tabledata "Return Shipment Header" = rm,
+                  tabledata "Return Shipment Line" = rm,
+                  tabledata "Return Receipt Header" = rm,
+                  tabledata "Return Receipt Line" = rm,
+                  tabledata "Warehouse Receipt Header" = rm,
+                  tabledata "Warehouse Receipt Line" = rm,
+                  tabledata "Posted Whse. Receipt Header" = rm,
+                  tabledata "Posted Whse. Receipt Line" = rm,
+                  tabledata "Warehouse Shipment Header" = rm,
+                  tabledata "Warehouse Shipment Line" = rm,
+                  tabledata "Posted Whse. Shipment Header" = rm,
+                  tabledata "Posted Whse. Shipment Line" = rm;
 
-    trigger OnRun()
-    begin
-    end;
 
     procedure ChangePostingGroupsForItemConsignment(var Item_PT: Record Item; CheckExistingEntries_P: Boolean)
     var
@@ -100,14 +97,14 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     procedure CheckEntriesForItemExists(var Item_PT: Record Item; ShowError_P: Boolean): Boolean
     var
-        PurchaseLine_LT: Record "Purchase Line";
+        ItemJournalLine_LT: Record "Item Journal Line";
+        ItemLedgerEntry_LT: Record "Item Ledger Entry";
+        PhysInventoryOrderLine_LT: Record "Phys. Invt. Order Line";
         PurchRcptLine_LT: Record "Purch. Rcpt. Line";
+        PurchaseLine_LT: Record "Purchase Line";
         SalesLine_LT: Record "Sales Line";
         SalesShipmentLine_LT: Record "Sales Shipment Line";
         TransferLine_LT: Record "Transfer Line";
-        ItemLedgerEntry_LT: Record "Item Ledger Entry";
-        ItemJournalLine_LT: Record "Item Journal Line";
-        PhysInventoryOrderLine_LT: Record "Phys. Invt. Order Line";
         ExistingEntriesErr: Label 'The following entries exist for this item: %1.', Comment = '%1';
     begin
         PurchaseLine_LT.Reset();
@@ -218,9 +215,9 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     procedure SetConsignmentValuesOnPurchLine(var PurchaseLine_PT: Record "Purchase Line"; CurrFieldNo_P: Integer)
     var
-        RetailConsignmentType_L: Enum "BET FN Retail Consignment Type";
         GenProdPostingGroup_L: Code[20];
         InventoryPostingGroup_L: Code[20];
+        RetailConsignmentType_L: Enum "BET FN Retail Consignment Type";
     begin
         if PurchaseLine_PT.Type <> PurchaseLine_PT.Type::Item then
             exit;
@@ -246,9 +243,9 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     procedure SetConsignmentValuesOnSalesLine(var SalesLine_PT: Record "Sales Line"; CurrFieldNo_P: Integer)
     var
-        RetailConsignmentType_L: Enum "BET FN Retail Consignment Type";
         GenProdPostingGroup_L: Code[20];
         InventoryPostingGroup_L: Code[20];
+        RetailConsignmentType_L: Enum "BET FN Retail Consignment Type";
     begin
         if SalesLine_PT.Type <> SalesLine_PT.Type::Item then
             exit;
@@ -274,9 +271,9 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     procedure SetConsignmentValuesOnItemJnlLine(var ItemJournalLine_PT: Record "Item Journal Line"; CurrFieldNo_P: Integer)
     var
-        RetailConsignmentType_L: Enum "BET FN Retail Consignment Type";
         GenProdPostingGroup_L: Code[20];
         InventoryPostingGroup_L: Code[20];
+        RetailConsignmentType_L: Enum "BET FN Retail Consignment Type";
     begin
         if ItemJournalLine_PT."Item No." = '' then
             exit;
@@ -299,10 +296,10 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     procedure SetConsignmentValuesOnTransferLine(var TransferLine_PT: Record "Transfer Line"; CurrFieldNo_P: Integer)
     var
-        RetailConsignmentType_L: Enum "BET FN Retail Consignment Type";
+        LocationCode_L: Code[10];
         GenProdPostingGroup_L: Code[20];
         InventoryPostingGroup_L: Code[20];
-        LocationCode_L: Code[10];
+        RetailConsignmentType_L: Enum "BET FN Retail Consignment Type";
     begin
         if TransferLine_PT."Item No." = '' then
             exit;
@@ -327,9 +324,9 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     procedure SetConsignmentValuesOnPhyInventoryOrderLine(var PhysInventoryOrderLine_PT: Record "Phys. Invt. Order Line"; CurrFieldNo_P: Integer)
     var
-        RetailConsignmentType_L: Enum "BET FN Retail Consignment Type";
         GenProdPostingGroup_L: Code[20];
         InventoryPostingGroup_L: Code[20];
+        RetailConsignmentType_L: Enum "BET FN Retail Consignment Type";
         ItemWithConsignmentTypeNotAvailableErr: Label 'Item %1 with Consign type "%2" cannot be used in inventory order.', Comment = '%1 %2';
     begin
         if PhysInventoryOrderLine_PT."Item No." = '' then
@@ -357,9 +354,9 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     procedure SetConsignmentValuesOnPhyInventoryRecordingOrderLine(var PhysInvtRecordingLine_PT: Record "Phys. Invt. Record Line"; CurrFieldNo_P: Integer)
     var
-        RetailConsignmentType_L: Enum "BET FN Retail Consignment Type";
         GenProdPostingGroup_L: Code[20];
         InventoryPostingGroup_L: Code[20];
+        RetailConsignmentType_L: Enum "BET FN Retail Consignment Type";
         CouldNotUseItemWithConsignmentTypeErr: Label 'Item %1 with consignment type "%2" cannot be used in inventory order.', Comment = '%1 %2';
     begin
         if PhysInvtRecordingLine_PT."Item No." = '' then
@@ -384,8 +381,8 @@ codeunit 5407705 "BET FN Consignment Mgt"
     procedure CheckProcessPOSReturnSale(VendorNo_P: Code[20]; ThrowError_P: Boolean): Integer
     var
         Vendor_LT: Record Vendor;
-        ErrorText_L: Text;
         ValueForXShouldBeYErr: Label 'Value for %1 should be %2 or %3. Current Value is %4.', Comment = '%1 %2 %3 %4';
+        ErrorText_L: Text;
     begin
         // BEDAV CZ 08.02.16
         // Exit Parameter:
@@ -472,9 +469,9 @@ codeunit 5407705 "BET FN Consignment Mgt"
     procedure CheckVendorConsignmentVendor(VendorNo_P: Code[20]; ThrowError_P: Boolean): Boolean
     var
         Vendor_LT: Record Vendor;
-        ErrorText_L: Text;
-        VendorTxt: Label 'Vendor %1-%2. %3 %4 %5 %6', Comment = '%1 %2 %3 %4 %5 %6';
         NotAvailableErr: Label '%1 ''%2'' is not available. Identifiying fields and values: %3 = ''%4''', Comment = '%1 %2 %3 %4';
+        VendorTxt: Label 'Vendor %1-%2. %3 %4 %5 %6', Comment = '%1 %2 %3 %4 %5 %6';
+        ErrorText_L: Text;
     begin
         // Prüfung, ob es sich um einen Konsignationswarelieferanten handelt
         // beterna CLI 17.10.2018...
@@ -559,8 +556,8 @@ codeunit 5407705 "BET FN Consignment Mgt"
     [Obsolete('#22038', '21.1')]
     procedure SetExpDirectUnitCostFormula(VendorNo_P: Code[20]; VatBusPostingGrPrice_P: Code[10]; VatProdPostingGr_P: Code[10]; RealGrSalesPrice_P: Decimal; var ExpDirectUnitCost_P: Decimal)
     var
-        Vendor_LT: Record Vendor;
         VATPostingSetup_LT: Record "VAT Posting Setup";
+        Vendor_LT: Record Vendor;
         VatFactor_L: Decimal;
     begin
         // Berechnet den EK-Preis für den OUT SLSRPT Posten in Abhängigkeit vom Real. VK-Preis
@@ -777,8 +774,8 @@ codeunit 5407705 "BET FN Consignment Mgt"
     procedure CalcSlsrptEntries(PurchaseHeader_PT: Record "Purchase Header"; var EDIExportEntry_PT: Record "BET FN EDI Export Entry")
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
-        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         BETFNConsgtCalcMgtDef: Codeunit "BET FN Consgt Calc Mgt Def";
+        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         CalculateEntriesTxt: Label 'Calculate Entries: ';
         DocTypeInvalidErr: Label 'Doc. Type has to be %1 or %2. Current Value is %3.', Comment = '%1 %2 %3';
     begin
@@ -857,13 +854,13 @@ codeunit 5407705 "BET FN Consignment Mgt"
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
         TempEDIExportEntry_LTT: Record "BET FN EDI Export Entry" temporary;
-        TempReturnShipmentLine_LTT: Record "Return Shipment Line" temporary;
-        TempPurchRcptLine_LTT: Record "Purch. Rcpt. Line" temporary;
-        Vendor_LT: Record Vendor;
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        TempPurchRcptLine_LTT: Record "Purch. Rcpt. Line" temporary;
+        TempReturnShipmentLine_LTT: Record "Return Shipment Line" temporary;
+        Vendor_LT: Record Vendor;
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         NextLineNo_L: Integer;
     begin
         // Start der Konsignationsabrechnung über OUT SLSRPT Posten
@@ -976,10 +973,10 @@ codeunit 5407705 "BET FN Consignment Mgt"
     var
         PurchRcptLine_LT: Record "Purch. Rcpt. Line";
         GetPurRcptOUTSLSRPTEntry_LQ: Query "BET FN Purch Rcpt OUT SLSRPT";
-        QuantityBuffer_L: Integer;
         NextLineNo_L: Integer;
-        NotEnoughPostedPurchaseLinesErr: Label 'There are not enough posted purchase receipt lines for item %1, colour %2, size %3. Please check whether all return orders have been processed and all warehouse receipts for vendor no. %4 are posted.', Comment = '%1 %2 %3 %4';
+        QuantityBuffer_L: Integer;
         CreatePurchaseLinesQst: Label 'There are not enough posted purchase receipt lines for item %1, colour %2, size %3. Perhaps not all return orders have been processed. Create purchase receipt lines anyway?', Comment = '%1 %2 %3';
+        NotEnoughPostedPurchaseLinesErr: Label 'There are not enough posted purchase receipt lines for item %1, colour %2, size %3. Please check whether all return orders have been processed and all warehouse receipts for vendor no. %4 are posted.', Comment = '%1 %2 %3 %4';
     begin
         // Temp. OUT SLSRPT Posten abarbeiten um EK-Rechnungszeilen zu erzeugen
 
@@ -1063,10 +1060,10 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     local procedure CreateInvoiceLinesFromSLSRPTEntryEx(PurchaseHeader: Record "Purchase Header"; EDIExportEntry: Record "BET FN EDI Export Entry")
     var
-        BETFNConsgtInvMgtDef: Codeunit "BET FN Consgt. Inv. Mgt. Def";
         PurchRcptLine: Record "Purch. Rcpt. Line";
         TempPurchRcptLine: Record "Purch. Rcpt. Line" temporary;
         TempReturnShipmentLine: Record "Return Shipment Line" temporary;
+        BETFNConsgtInvMgtDef: Codeunit "BET FN Consgt. Inv. Mgt. Def";
         NextLineNo: Integer;
     begin
         BETFNConsgtInvMgtDef.FindPurchRcptLinesFromEDIExportEntry(PurchaseHeader, EDIExportEntry, TempPurchRcptLine, TempReturnShipmentLine);
@@ -1079,8 +1076,8 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     procedure CreatePurchInvLine(PurchaseHeader_PT: Record "Purchase Header"; var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; Quantity_P: Decimal; DirectUnitCost_P: Decimal; var LineNo_P: Integer; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; InsertFromRcptLine_P: Boolean; InsertGLAccount_P: Boolean)
     var
-        PurchaseLine_LT: Record "Purchase Line";
         PurchaseLine2_LT: Record "Purchase Line";
+        PurchaseLine_LT: Record "Purchase Line";
     begin
         // Erstellt eine EK-Rechnungszeile
         PurchaseLine2_LT.Reset();
@@ -1142,10 +1139,10 @@ codeunit 5407705 "BET FN Consignment Mgt"
     var
         ReturnShipmentLine_LT: Record "Return Shipment Line";
         GetRetShptOUTSLSRPTEntry_LQ: Query "BET FN Return Rcpt OUT SLSRPT";
-        QuantityBuffer_L: Integer;
         NextLineNo_L: Integer;
-        NotEnoughPostedPurchaseLinesErr: Label 'There are not enough posted purchase receipt lines for item %1, colour %2, size %3. Please check whether all return orders have been processed and all warehouse receipts for vendor no. %4 are posted.', Comment = '%1 %2 %3 %4';
+        QuantityBuffer_L: Integer;
         CreatePurchaseLinesQst: Label 'There are not enough posted purchase receipt lines for item %1, colour %2, size %3. Perhaps not all return orders have been processed. Create purchase receipt lines anyway?', Comment = '%1 %2 %3';
+        NotEnoughPostedPurchaseLinesErr: Label 'There are not enough posted purchase receipt lines for item %1, colour %2, size %3. Please check whether all return orders have been processed and all warehouse receipts for vendor no. %4 are posted.', Comment = '%1 %2 %3 %4';
     begin
         // Temp. OUT SLSRPT Posten abarbeiten um EK-Rechnungszeilen zu erzeugen
 
@@ -1214,10 +1211,10 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     local procedure CreateCrMemoLinesFromSLSRPTEntryEx(PurchaseHeader: Record "Purchase Header"; EDIExportEntry: Record "BET FN EDI Export Entry")
     var
-        BETFNConsgtInvMgtDef: Codeunit "BET FN Consgt. Inv. Mgt. Def";
-        ReturnShipmentLine: Record "Return Shipment Line";
         TempPurchRcptLine: Record "Purch. Rcpt. Line" temporary;
+        ReturnShipmentLine: Record "Return Shipment Line";
         TempReturnShipmentLine: Record "Return Shipment Line" temporary;
+        BETFNConsgtInvMgtDef: Codeunit "BET FN Consgt. Inv. Mgt. Def";
         NextLineNo: Integer;
     begin
         BETFNConsgtInvMgtDef.FindPurchRcptLinesFromEDIExportEntry(PurchaseHeader, EDIExportEntry, TempPurchRcptLine, TempReturnShipmentLine);
@@ -1230,8 +1227,8 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     procedure CreatePurchCrMemoLine(PurchaseHeader_PT: Record "Purchase Header"; var ReturnShipmentLine_PT: Record "Return Shipment Line"; Quantity_P: Decimal; DirectUnitCost_P: Decimal; var LineNo_P: Integer; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; InsertFromRcptLine_P: Boolean; InsertGLAccount_P: Boolean)
     var
-        PurchaseLine_LT: Record "Purchase Line";
         PurchaseLine2_LT: Record "Purchase Line";
+        PurchaseLine_LT: Record "Purchase Line";
     begin
         // Erstellt eine EK-Rechnungszeile
         PurchaseLine2_LT.Reset();
@@ -1274,9 +1271,9 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     procedure CreateAndPostShipReceivePurchHeader(var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; EntryNoFilter_P: Text; VendorNoFilter_P: Text; LocationCodeFilter_P: Text; PostingDateFilter_P: Text)
     var
-        TempRetPurchOrdHeader_LTT: Record "Purchase Header" temporary;
-        TempPurchOrdHeader_LTT: Record "Purchase Header" temporary;
         EDISetup_LT: Record "BET FN EDI Setup";
+        TempPurchOrdHeader_LTT: Record "Purchase Header" temporary;
+        TempRetPurchOrdHeader_LTT: Record "Purchase Header" temporary;
         BETFNConsgtCalcMgtDef: Codeunit "BET FN Consgt Calc Mgt Def";
         LineNo_L: Integer;
     begin
@@ -1366,8 +1363,8 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     procedure CreatePurchLine(var PurchaseHeader_PT: Record "Purchase Header"; var NextLineNo_P: Integer; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; ReturnReasonCode_P: Code[10])
     var
-        PurchaseLine_LT: Record "Purchase Line";
         ItemLedgerEntry: Record "Item Ledger Entry";
+        PurchaseLine_LT: Record "Purchase Line";
         BETFNConsgtCalcMgtDef: Codeunit "BET FN Consgt Calc Mgt Def";
     begin
         PurchaseHeader_PT.Reset();
@@ -1484,11 +1481,11 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     procedure CheckApplToItemLedgEntry(var PurchaseLine: Record "Purchase Line") Result: Code[10]
     var
-        ItemLedgEntry: Record "Item Ledger Entry";
         ApplyRec: Record "Item Application Entry";
+        ItemLedgEntry: Record "Item Ledger Entry";
         UOMMgt: Codeunit "Unit of Measure Management";
-        ReturnedQty: Decimal;
         RemainingtobeReturnedQty: Decimal;
+        ReturnedQty: Decimal;
         Text001: Label 'must be positive.';
         Text002: Label 'must be negative.';
         Text003: Label '%1 units for %2 %3 have already been returned or transferred. Therefore, only %4 units can be returned.';
@@ -1637,10 +1634,10 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     procedure PurchDiffOrderEntryNoOnBETFNEDIExportEntry(ItemLedgerEntry: Record "Item Ledger Entry")
     var
-        PurchRcptLine: Record "Purch. Rcpt. Line";
-        ReturnShipmentLine: Record "Return Shipment Line";
-        PurchaseLine: Record "Purchase Line";
         BETFNEDIExportEntry: Record "BET FN EDI Export Entry";
+        PurchRcptLine: Record "Purch. Rcpt. Line";
+        PurchaseLine: Record "Purchase Line";
+        ReturnShipmentLine: Record "Return Shipment Line";
     begin
         if ItemLedgerEntry.Positive and (ItemLedgerEntry."Document Type" = ItemLedgerEntry."Document Type"::"Purchase Receipt") then begin
             PurchRcptLine.Get(ItemLedgerEntry."Document No.", ItemLedgerEntry."Document Line No.");
@@ -1724,12 +1721,12 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     procedure CreatePurchRcptFromPhysInventory(PstdPhysInvtOrderHdr: Record "Pstd. Phys. Invt. Order Hdr"; var TempPurchaseLine: Record "Purchase Line" temporary)
     var
+        BETFNEDISetup: Record "BET FN EDI Setup";
         PurchaseHeader: Record "Purchase Header";
         TempPurchaseHeader: Record "Purchase Header" temporary;
         PurchaseLine: Record "Purchase Line";
-        BETFNEDISetup: Record "BET FN EDI Setup";
-        ReleasePurchaseDocument: Codeunit "Release Purchase Document";
         BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
+        ReleasePurchaseDocument: Codeunit "Release Purchase Document";
         LineNo: Integer;
     begin
         // Erstellt nach verbuchen des Inventurauftrages eine EK-Bestellung und verbucht diese ...
@@ -1738,7 +1735,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         if TempPurchaseLine.IsEmpty() then
             exit;
 
-        BETFNEDISetup.GET;
+        BETFNEDISetup.Get();
         BETFNEDISetup.TestField("Def. Order Type Purch. Diff");
 
         if not TempPurchaseLine.Find('-') then

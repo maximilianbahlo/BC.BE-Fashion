@@ -17,26 +17,22 @@ table 5079279 "BET FN Price Mgt Location"
     {
         field(1; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
             Description = 'BEDAV USC 18.12.14 Code10 => Code20';
             TableRelation = "BET FN Posted Price Mgt Header";
         }
         field(2; "Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(3; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
             TableRelation = Item;
         }
         field(4; "Colour Code"; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
@@ -50,26 +46,22 @@ table 5079279 "BET FN Price Mgt Location"
         }
         field(6; Inventory; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Inventory';
             DecimalPlaces = 0 : 5;
         }
         field(7; "Transfer Inventory"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Transfer Inventory';
             DecimalPlaces = 0 : 5;
         }
         field(8; "Current Gross Sales Price"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Current Gross Sales Price';
         }
         field(9; "New Gross Sales Price"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'New Gross Sales Price';
         }
         field(20; "Colour Description"; Text[50])
@@ -84,27 +76,22 @@ table 5079279 "BET FN Price Mgt Location"
         }
         field(21; Indentation; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Indentation';
         }
         field(22; "Line Type"; Enum "BET FN Price Mgt Line Type")
         {
-            DataClassification = CustomerContent;
             Caption = 'Line Type';
         }
         field(23; "Entry No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Entry No.';
         }
         field(24; Status; Enum "BET FN Price Mgt Status")
         {
-            DataClassification = CustomerContent;
             Caption = 'Status';
         }
         field(25; Description; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
     }

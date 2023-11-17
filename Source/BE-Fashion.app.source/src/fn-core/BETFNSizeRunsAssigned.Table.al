@@ -13,21 +13,19 @@ table 5079206 "BET FN Size Runs Assigned"
 
     Caption = 'Size Runs Assigned';
     DataCaptionFields = "Item No.", "Size Run";
-    DrillDownPageID = "BET FN Assigned Size Runs";
-    LookupPageID = "BET FN Assigned Size Runs";
+    DrillDownPageId = "BET FN Assigned Size Runs";
+    LookupPageId = "BET FN Assigned Size Runs";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(2; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             NotBlank = true;
             TableRelation = "BET FN Size Runs Total";
@@ -44,7 +42,6 @@ table 5079206 "BET FN Size Runs Assigned"
         }
         field(3; Description; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(4; "Size Run Group"; Code[10])
@@ -58,7 +55,6 @@ table 5079206 "BET FN Size Runs Assigned"
         }
         field(5; "Size Run Group Sequence"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Group Sequence';
             Description = 'BEDAV USC 11.06.13';
             MinValue = 0;
@@ -73,11 +69,11 @@ table 5079206 "BET FN Size Runs Assigned"
         }
         key(Key2; "Item No.", "Size Run")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
         key(Key3; "Item No.", "Size Run Group Sequence")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
     }
 
@@ -113,13 +109,13 @@ table 5079206 "BET FN Size Runs Assigned"
 
     procedure ValidateSizeRun(var SizeRunsAssigned_PT: Record "BET FN Size Runs Assigned"; OnlyLookup_P: Boolean)
     var
-        Item_LT: Record Item;
-        SizeRunsTotal_LT: Record "BET FN Size Runs Total";
         ItemCategorySizeRun_LT: Record "BET FN Item Category Size Run";
+        SizeRunsTotal_LT: Record "BET FN Size Runs Total";
+        Item_LT: Record Item;
         ItemCategory_LT: Record "Item Category";
         ShowItemCategorySizeRunsAssigned_L: Boolean;
-        SizeRunNotFoundErr: Label 'Size Run %1 not found.', Comment = '%1';
         SizeRunDoesNotExistErr: Label 'Size Run %1 not existing.', Comment = '%1';
+        SizeRunNotFoundErr: Label 'Size Run %1 not found.', Comment = '%1';
     begin
         ShowItemCategorySizeRunsAssigned_L := false;
 

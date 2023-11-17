@@ -13,20 +13,20 @@ page 5232653 "BET FN BE Warehouse Activities"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             cuegroup("Orders & Advices")
             {
                 Caption = 'Orders & Advices';
                 field("Purchase Orders"; Rec."Purchase Orders")
                 {
-                    Tooltip = 'Specifies the value of the Purchase Orders field.';
+                    ToolTip = 'Specifies the value of the Purchase Orders field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "Purchase Order List";
+                    DrillDownPageId = "Purchase Order List";
                 }
                 field(Advices; Rec.Advices)
                 {
-                    Tooltip = 'Specifies the value of the Advices field.';
+                    ToolTip = 'Specifies the value of the Advices field.';
                     ApplicationArea = All;
                 }
             }
@@ -35,9 +35,9 @@ page 5232653 "BET FN BE Warehouse Activities"
                 Caption = 'Warehouse Receipt';
                 field("Whse. Receipt Documents"; Rec."Whse. Receipt Documents")
                 {
-                    Tooltip = 'Specifies the value of the Whse. Receipt Documents field.';
+                    ToolTip = 'Specifies the value of the Whse. Receipt Documents field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "Warehouse Receipts";
+                    DrillDownPageId = "Warehouse Receipts";
                 }
             }
             cuegroup("Warehouse Shipment")
@@ -45,9 +45,9 @@ page 5232653 "BET FN BE Warehouse Activities"
                 Caption = 'Warehouse Shipment';
                 field("Whse. Shipments Documents"; Rec."Whse. Shipments Documents")
                 {
-                    Tooltip = 'Specifies the value of the Whse. Shipments Documents field.';
+                    ToolTip = 'Specifies the value of the Whse. Shipments Documents field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "Warehouse Shipment List";
+                    DrillDownPageId = "Warehouse Shipment List";
                 }
             }
             cuegroup(Transfers)
@@ -55,21 +55,21 @@ page 5232653 "BET FN BE Warehouse Activities"
                 Caption = 'Transfers';
                 field("From Transfer Orders"; Rec."From Transfer Orders")
                 {
-                    Tooltip = 'Specifies the value of the Transfer Orders field.';
+                    ToolTip = 'Specifies the value of the Transfer Orders field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "Transfer Orders";
+                    DrillDownPageId = "Transfer Orders";
                 }
                 field("To Transfer Orders"; Rec."To Transfer Orders")
                 {
-                    Tooltip = 'Specifies the value of the Transfer Orders field.';
+                    ToolTip = 'Specifies the value of the Transfer Orders field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "Transfer Orders";
+                    DrillDownPageId = "Transfer Orders";
                 }
                 field("Whse. Activities"; Rec."Whse. Activities")
                 {
-                    Tooltip = 'Specifies the value of the Whse. Activities field.';
+                    ToolTip = 'Specifies the value of the Whse. Activities field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "Warehouse Movements";
+                    DrillDownPageId = "Warehouse Movements";
                 }
             }
             cuegroup(Others)
@@ -81,7 +81,7 @@ page 5232653 "BET FN BE Warehouse Activities"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Set Up Cues")
             {
@@ -103,27 +103,27 @@ page 5232653 "BET FN BE Warehouse Activities"
             {
                 ApplicationArea = All;
                 Caption = 'New Advic';
-                Tooltip = 'New Advic';
+                ToolTip = 'New Advic';
                 Image = New;
-                RunObject = Page "BET FN Advice";
+                RunObject = page "BET FN Advice";
                 RunPageMode = Create;
             }
             action(NewTransfer)
             {
                 ApplicationArea = All;
                 Caption = 'New Transfer Document';
-                Tooltip = 'New Transfer Document';
+                ToolTip = 'New Transfer Document';
                 Image = NewTransferOrder;
-                RunObject = Page "Transfer Order";
+                RunObject = page "Transfer Order";
                 RunPageMode = Create;
             }
             action(NewAcitivity)
             {
                 ApplicationArea = All;
                 Caption = 'New Activity Document';
-                Tooltip = 'New Activity Document';
+                ToolTip = 'New Activity Document';
                 Image = New;
-                RunObject = Page "Warehouse Movement";
+                RunObject = page "Warehouse Movement";
                 RunPageMode = Create;
             }
         }

@@ -10,57 +10,49 @@ page 5581079 "BET FN Whse. Rcpt. Fr. Lists"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(General)
             {
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the number of the document.';
                 }
 
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the no. of the vendor that sent the packages.';
                 }
 
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the name of the vendor that sent the packages.';
                 }
 
                 field(Status; Rec.Status)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the status of the document.';
                 }
 
                 field("Created Date"; Rec."Created Date")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the date the document was created.';
                 }
 
                 field("Finished Date"; Rec."Finished Date")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the date the document was finished.';
                 }
             }
         }
 
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
             }
         }
     }

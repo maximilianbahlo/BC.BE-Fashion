@@ -8,27 +8,24 @@ table 5079281 "BET FN Main Waregroup"
     // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 5079312 Def. No. Series
 
     Caption = 'Main Waregroup';
-    DrillDownPageID = "BET FN Main Waregroup";
-    LookupPageID = "BET FN Main Waregroup";
+    DrillDownPageId = "BET FN Main Waregroup";
+    LookupPageId = "BET FN Main Waregroup";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
             Description = 'BEDAV USC 30.04.2013 Property NotBlank YES';
             NotBlank = true;
         }
         field(2; Description; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; Division; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Divison Code';
             TableRelation = "BET FN Division";
         }
@@ -42,7 +39,6 @@ table 5079281 "BET FN Main Waregroup"
         }
         field(5079312; "Def. No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Def. No. Series';
             Description = 'PDM, beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";

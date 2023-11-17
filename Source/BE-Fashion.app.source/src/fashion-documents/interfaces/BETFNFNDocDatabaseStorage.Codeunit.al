@@ -24,10 +24,10 @@ codeunit 5079269 "BET FN FN Doc Database Storage" implements "BET FN Fashion Doc
         DataCompression: Codeunit "Data Compression";
         TempBlob: Codeunit "Temp Blob";
         PicInStream, ZipInStream : InStream;
-        ZipOutStream: OutStream;
-        ZipFileName: Text;
         PicCount: Integer;
         DialogTitleTxt: Label 'Download zip file';
+        ZipOutStream: OutStream;
+        ZipFileName: Text;
     begin
         ZipFileName := BETFNFashionDocument."File Name" + '.zip';
         DataCompression.CreateZipArchive();
@@ -37,7 +37,7 @@ codeunit 5079269 "BET FN FN Doc Database Storage" implements "BET FN Fashion Doc
             if TenantMedia.Get(BETFNFashionDocument.Media.Item(1)) then begin
                 TenantMedia.CalcFields(Content);
                 if TenantMedia.Content.HasValue() then begin
-                    TenantMedia.Content.CreateInStream(PicInstream);
+                    TenantMedia.Content.CreateInStream(PicInStream);
                     DataCompression.AddEntry(PicInStream, BETFNFashionDocument."File Name");
                 end;
             end;
@@ -71,10 +71,10 @@ codeunit 5079269 "BET FN FN Doc Database Storage" implements "BET FN Fashion Doc
 
     procedure UploadBase64(var BETFNFashionDocument: Record "BET FN Fashion Document"; Data: Text; FileName: Text)
     var
-        TempBlob: Codeunit "Temp Blob";
         Base64Convert: Codeunit "Base64 Convert";
-        FileOutStream: OutStream;
+        TempBlob: Codeunit "Temp Blob";
         FileInStream: InStream;
+        FileOutStream: OutStream;
     begin
         Clear(BETFNFashionDocument.Media);
         TempBlob.CreateOutStream(FileOutStream);

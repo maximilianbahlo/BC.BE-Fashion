@@ -15,8 +15,8 @@ tableextension 5232686 "BET FN Unit Of Measure Ext" extends "Unit of Measure"
             trigger OnValidate()
             var
                 UnitOfMeasure_LT: Record "Unit of Measure";
-                IsAlreadyInUseErr: Label '%1 %2 is already in use for %3 %4.', Comment = '%1, %2, %3, %4';
                 IsHandled: Boolean;
+                IsAlreadyInUseErr: Label '%1 %2 is already in use for %3 %4.', Comment = '%1, %2, %3, %4';
             begin
                 IsHandled := false;
 #pragma warning disable AL0432
@@ -41,7 +41,7 @@ tableextension 5232686 "BET FN Unit Of Measure Ext" extends "Unit of Measure"
     {
         key("BET FN Key4"; "BET FN EDI Unit Of Meas Code")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
     }
     [Obsolete('#25904 Pending removal - replaced by procedure BETFNOnBeforeValidate_EDIUnitOfMeasure_FN', '22.1')]

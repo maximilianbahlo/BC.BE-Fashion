@@ -12,12 +12,9 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     // beterna CLI 06.08.2019 - Code-Isolierung: FN-Funktionen aus TAB39 "Purchase Line" ausgelagert
     // beterna CLI 07.08.2019 - Code-Isolierung: FN-Funktionen aus TAB39 "Purchase Line" ausgelagert
 
-    Permissions = TableData "Purch. Rcpt. Line" = rm,
-                  TableData "Return Shipment Line" = rm;
+    Permissions = tabledata "Purch. Rcpt. Line" = rm,
+                  tabledata "Return Shipment Line" = rm;
 
-    trigger OnRun()
-    begin
-    end;
 
     procedure BeforeUpdateDirectUnitCost_FN(var PurchaseLine_PT: Record "Purchase Line")
     begin
@@ -142,7 +139,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     begin
         // beterna SKe 16.01.2020
         // Calc Gross Sales Profit for No.
-        if PurchaseLine_PT.Type <> PurchaseLine_PT.type::" " then
+        if PurchaseLine_PT.Type <> PurchaseLine_PT.Type::" " then
             CalculateProfit_FN(PurchaseLine_PT);
     end;
 
@@ -194,11 +191,11 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     procedure ExplodeLot_FN(var PurchLine_PT: Record "Purchase Line")
     var
+        LotDetailLine_LT: Record "BET FN Lot Detail Line";
         LotHead_LT: Record "BET FN Lot Header";
         NewPurchLine_LT: Record "Purchase Line";
-        TempPurchLine_LT: Record "Purchase Line" temporary;
         PurchaseLineCopy_LT: Record "Purchase Line";
-        LotDetailLine_LT: Record "BET FN Lot Detail Line";
+        TempPurchLine_LT: Record "Purchase Line" temporary;
         FirstLineUpdate_L: Boolean;
         LineNo_L: Integer;
     begin
@@ -246,8 +243,8 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     procedure RemoveLotCode_FN(var PurchLine_PT: Record "Purchase Line")
     var
-        PurchLine_LT: Record "Purchase Line";
         PurchLine2_LT: Record "Purchase Line";
+        PurchLine_LT: Record "Purchase Line";
     begin
         // beterna CLI 06.08.2019 aus TAB39 Purchase Line
         PurchLine_LT.Reset();
@@ -299,8 +296,8 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     procedure DeleteReservEntryLine_FN(PurchLine_PT: Record "Purchase Line")
     var
-        ReservLine_LT: Record "Reservation Entry";
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        ReservLine_LT: Record "Reservation Entry";
     begin
         // beterna CLI 06.08.2019 aus TAB39 Purchase Line
         if FashionSetup_LT.CheckIfReservationIsDisabled() then
@@ -321,8 +318,8 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     procedure CheckItemVariantExists_FN(var ItemVariant_PT: Record "Item Variant"; ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]; ThrowError_P: Boolean): Boolean
     var
-        MultipleVariantsExistErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1 %2 %3 %4 %5 %6 %7 %8';
         ItemVariantNotExistErr: Label 'Item Variant %1 %2 %3 %4 not existing.', Comment = '%1 %2 %3 %4';
+        MultipleVariantsExistErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1 %2 %3 %4 %5 %6 %7 %8';
     begin
         // beterna CLI 07.08.2019 aus TAB39 Purchase Line
         // Fashion BEDAV FD 29.04.16 Colour_P Code10 -> Code35
@@ -365,8 +362,8 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
-        ItemVariant_LT: Record "Item Variant";
         SizesAssi_LT: Record "BET FN Sizes Assigned";
+        ItemVariant_LT: Record "Item Variant";
     begin
         // beterna CLI 07.08.2019 aus TAB39 Purchase Line
         if (PurchLine_PT.Type <> PurchLine_PT.Type::Item) or (PurchLine_PT."No." = '') then
@@ -399,16 +396,16 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     procedure ColourMgmt_FN(var PurchLine_PT: Record "Purchase Line")
     var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        ColourAss_LT: Record "BET FN Colours Assigned";
         Colours_LT: Record "BET FN Colour";
-        VendorColour_LT: Record "BET FN Vendor Colour";
+        ColourAss_LT: Record "BET FN Colours Assigned";
+        FashionSetup_LT: Record "BET FN Fashion Setup";
         StatisticColour_LT: Record "BET FN Statistic Colour";
-        Vendor_LT: Record Vendor;
+        VendorColour_LT: Record "BET FN Vendor Colour";
         VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
+        Vendor_LT: Record Vendor;
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
-        VendorColourDoesNotExistErr: Label 'Vendor Colour %1 does not exist. Please create Vendor Colour first.', Comment = '%1';
         PurchaseExistingItemVariantsErr: Label 'You are only allowed to purchase existing item variants. Please add new colours on item card.';
+        VendorColourDoesNotExistErr: Label 'Vendor Colour %1 does not exist. Please create Vendor Colour first.', Comment = '%1';
     begin
         // beterna CLI 07.08.2019 aus TAB39 Purchase Line
         // BEDAV USC 26.10.15 überarbeitet
@@ -513,13 +510,13 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     procedure VendorColourMgmt_FN(var PurchLine_PT: Record "Purchase Line"; var CurrFieldNo_P: Integer)
     var
+        Colours_LT: Record "BET FN Colour";
+        ColourAss_LT: Record "BET FN Colours Assigned";
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        Vendor_LT: Record Vendor;
+        StatisticColour_LT: Record "BET FN Statistic Colour";
         VendorColour_LT: Record "BET FN Vendor Colour";
         VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
-        ColourAss_LT: Record "BET FN Colours Assigned";
-        Colours_LT: Record "BET FN Colour";
-        StatisticColour_LT: Record "BET FN Statistic Colour";
+        Vendor_LT: Record Vendor;
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
         xCurrFieldNo_L: Integer;
         VendorColourDoesNotExistErr: Label 'Vendor Colour %1 does not exist. Please create Vendor Colour first.', Comment = '%1';
@@ -626,8 +623,8 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     procedure SetNOSInHeader_FN(PurchLine_PT: Record "Purchase Line")
     var
-        PurchHeader_LT: Record "Purchase Header";
         ColourAssi_LT: Record "BET FN Colours Assigned";
+        PurchHeader_LT: Record "Purchase Header";
     begin
         // beterna CLI 07.08.2019 aus TAB39 Purchase Line
         // Fashion EKM..
@@ -807,9 +804,9 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     procedure CheckItemNo(var PurchLine_PT: Record "Purchase Line"; var xPurchLine_PT: Record "Purchase Line"; CurrentFieldNo_P: Integer)
     var
+        FashionSetup_LT: Record "BET FN Fashion Setup";
         Item_LT: Record Item;
         PurchHeader_LT: Record "Purchase Header";
-        FashionSetup_LT: Record "BET FN Fashion Setup";
         ItemNoIsConnectedWithVendorMsg: Label 'Attention. Item No. %1 is connected with Vendor %2 Vendor Item %3.', Comment = '%1 %2 %3';
     begin
         // beterna SKe 16.01.2020
@@ -923,13 +920,13 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     procedure ValidateItemCategoryCode_FN(var PurchaseLine_PT: Record "Purchase Line"; xPurchaseLine_PT: Record "Purchase Line"; CurrFieldNo_P: Integer)
     var
-        ItemCat_LT: Record "Item Category";
-        Item_LT: Record Item;
         FashSetup_LT: Record "BET FN Fashion Setup";
         FashItemCatVendor_LT: Record "BET FN Item Category Vendor";
         SizesAssi_LT: Record "BET FN Sizes Assigned";
-        PurchHeader_LT: Record "Purchase Header";
         Currency_LT: Record Currency;
+        Item_LT: Record Item;
+        ItemCat_LT: Record "Item Category";
+        PurchHeader_LT: Record "Purchase Header";
     begin
         if ItemCat_LT.Get(PurchaseLine_PT."Item Category Code") then begin
             if PurchaseLine_PT.Description = '' then
@@ -1075,8 +1072,8 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     procedure CalcCanceledAmountLCY_FN(PurchaseLineSave_PT: Record "Purchase Line"): Decimal
     var
         Currency_LT: Record Currency;
-        PurchHeader_LT: Record "Purchase Header";
         CurrExchRate_LT: Record "Currency Exchange Rate";
+        PurchHeader_LT: Record "Purchase Header";
     begin
         if PurchaseLineSave_PT.Quantity <> 0 then begin
             Currency_LT.InitRoundingPrecision();
@@ -1152,8 +1149,8 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     procedure CalcQtyToOvership(var PurchaseLine: Record "Purchase Line"; CallingFieldNo: Integer)
     var
         PurchaseLineFlags_LC: Codeunit "BET FN Purchase Line Flags";
-        OverShipQty_L: Decimal;
         NowToShip_L: Decimal;
+        OverShipQty_L: Decimal;
     begin
         if PurchaseLineFlags_LC.GetWhseAllowOvership() then
             if Abs(PurchaseLine."Qty. to Receive") > Abs(PurchaseLine."Outstanding Quantity") then begin
@@ -1204,8 +1201,8 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     procedure SetIsHandledOnOnValidateLineDiscountPercentOnAfterTestStatusOpen(var PurchaseLine_PT: Record "Purchase Line"; var IsHandled: Boolean)
     var
-        PurchHeader_LT: Record "Purchase Header";
         CurrExchangeRate_LT: Record "Currency Exchange Rate";
+        PurchHeader_LT: Record "Purchase Header";
         DiscountAmountPerQty: Decimal;
         OverheadRateFCY: Decimal;
     begin
@@ -1244,10 +1241,10 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     procedure CalcUnitCostConsignment(var PurchaseLine: Record "Purchase Line")
     var
-        PurchaseHeader: Record "Purchase Header";
         Currency: Record Currency;
         CurrExchRate: Record "Currency Exchange Rate";
         GeneralLedgerSetup: Record "General Ledger Setup";
+        PurchaseHeader: Record "Purchase Header";
         BETFNConsgtCalcMgtDef: Codeunit "BET FN Consgt Calc Mgt Def";
         UnitCost: Decimal;
     begin

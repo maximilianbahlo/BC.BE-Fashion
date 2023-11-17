@@ -20,7 +20,7 @@ report 5079234 "BET FN Copy Document Transfer"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 field(DocType; DocType_G)
                 {
@@ -104,19 +104,19 @@ report 5079234 "BET FN Copy Document Transfer"
     end;
 
     var
-        TransferShptHeader_GT: Record "Transfer Shipment Header";
-        TransferRcptHeader_GT: Record "Transfer Receipt Header";
-        TransferHeader_GT: Record "Transfer Header";
         FromTransferHeader: Record "Transfer Header";
-        FromTransferShptHeader_GT: Record "Transfer Shipment Header";
+        TransferHeader_GT: Record "Transfer Header";
         FromTransferRcptHeader_GT: Record "Transfer Receipt Header";
+        TransferRcptHeader_GT: Record "Transfer Receipt Header";
+        FromTransferShptHeader_GT: Record "Transfer Shipment Header";
+        TransferShptHeader_GT: Record "Transfer Shipment Header";
         CopyDocMgt: Codeunit "Copy Document Mgt.";
-        DocNo: Code[20];
         IncludeHeader: Boolean;
         LinesWithQuantity_G: Boolean;
-        DocType_G: Option "Transfer Order","Posted Transfer Shpt.","Posted Transfer Rcpt.";
         TransferFromCode_G: Code[10];
         TransferToCode_G: Code[10];
+        DocNo: Code[20];
+        DocType_G: Option "Transfer Order","Posted Transfer Shpt.","Posted Transfer Rcpt.";
         TransferFromName_G: Text[50];
         TransferToName_G: Text[50];
 

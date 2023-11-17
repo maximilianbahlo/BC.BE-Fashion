@@ -11,30 +11,25 @@ table 5079319 "BET FN Price Notif. Entry"
     {
         field(1; "Entry No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Entry No.';
         }
         field(2; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
             TableRelation = "BET FN Posted Price Mgt Header";
         }
         field(3; "Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(4; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(5; "Colour Code"; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
@@ -47,26 +42,22 @@ table 5079319 "BET FN Price Notif. Entry"
         }
         field(7; Inventory; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Inventory';
             DecimalPlaces = 0 : 5;
         }
         field(8; "Transfer Inventory"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Transfer Inventory';
             DecimalPlaces = 0 : 5;
         }
         field(9; "Current Gross Sales Price"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Current Gross Sales Price';
         }
         field(10; "New Gross Sales Price"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'New Gross Sales Price';
         }
         field(11; "Colour Description"; Text[50])
@@ -80,12 +71,10 @@ table 5079319 "BET FN Price Notif. Entry"
         }
         field(12; Status; Enum "BET FN Price Mgt Status")
         {
-            DataClassification = CustomerContent;
             Caption = 'Status';
         }
         field(13; "Reduction Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Reduction Date';
         }
     }

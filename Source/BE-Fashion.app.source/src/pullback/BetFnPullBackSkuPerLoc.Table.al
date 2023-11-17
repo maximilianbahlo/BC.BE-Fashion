@@ -11,18 +11,15 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         field(1; "Document No."; Code[20])
         {
             Caption = 'Document No.';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Pull Back Header";
         }
         field(2; "Line No."; Integer)
         {
             Caption = 'Line No.';
-            DataClassification = CustomerContent;
         }
         field(10; "Item No."; Code[20])
         {
             Caption = 'Item No.';
-            DataClassification = CustomerContent;
             TableRelation = Item;
 
             trigger OnValidate()
@@ -46,13 +43,12 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         field(11; "Variant Code"; Code[10])
         {
             Caption = 'Variant Code';
-            DataClassification = CustomerContent;
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
-                ItemVariant: Record "Item Variant";
                 SizesAssigned_LT: Record "BET FN Sizes Assigned";
+                ItemVariant: Record "Item Variant";
             begin
                 if ItemVariant.Get("Item No.", "Variant Code") then begin
                     Colour := ItemVariant."BET FN Colour";
@@ -70,7 +66,6 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         field(12; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
 
             trigger OnValidate()
@@ -81,7 +76,6 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         field(13; Size; Code[10])
         {
             Caption = 'Size';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
 
             trigger OnValidate()
@@ -92,7 +86,6 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         field(14; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
 
             trigger OnValidate()
@@ -103,7 +96,6 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         field(15; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
-            DataClassification = CustomerContent;
 
             trigger OnLookup()
             var
@@ -135,26 +127,22 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         field(16; "From Location Code"; Code[10])
         {
             Caption = 'From Location Code';
-            DataClassification = CustomerContent;
             TableRelation = Location;
         }
         field(17; "To Location Code"; Code[10])
         {
             Caption = 'To Location Code';
-            DataClassification = CustomerContent;
             TableRelation = Location;
         }
         field(18; "Inventory Quantity"; Decimal)
         {
             BlankZero = true;
             Caption = 'Inventory Quantity';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 2;
         }
         field(19; "Size Sequence"; Integer)
         {
             Caption = 'Size Sequence';
-            DataClassification = CustomerContent;
         }
         field(20; "From Location Name"; Text[100])
         {
@@ -188,7 +176,6 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         field(110; "Vendor No."; Code[20])
         {
             Caption = 'Vendor No.';
-            DataClassification = CustomerContent;
             TableRelation = Vendor;
             ValidateTableRelation = true;
         }
@@ -202,12 +189,10 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         field(120; "Vendor Item No."; Text[50])
         {
             Caption = 'Vendor Item No.';
-            DataClassification = CustomerContent;
         }
         field(121; "Ignore Size"; Boolean)
         {
             Caption = 'Ignore Size';
-            DataClassification = CustomerContent;
         }
     }
 
@@ -222,7 +207,7 @@ table 5594103 "BET FN Pull Back SKU per Loc."
         }
         key(Key3; "Document No.", "From Location Code")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
             SumIndexFields = "Inventory Quantity";
         }
     }
@@ -257,9 +242,9 @@ table 5594103 "BET FN Pull Back SKU per Loc."
     procedure CheckHeaderStatus(PullBackHeader_PT: Record "BET FN Pull Back Header")
     var
         Vendor: Record Vendor;
-        VendorBlocked_Err: Label 'Vendor %1 is blocked for all actions.', Comment = '%1 = Vendor No.';
-        StatusNotOpenOrPrepared_Err: Label 'Status not open or prepared!';
         InsertFields_Err: Label 'Please insert one of the fields: %1, %2!', Comment = '%1 = PullBackHeader_PT.FieldCaption("Pull Back to Location"); %2 =PullBackHeader_PT.FieldCaption("Pull Back to all. Block. Loc.")';
+        StatusNotOpenOrPrepared_Err: Label 'Status not open or prepared!';
+        VendorBlocked_Err: Label 'Vendor %1 is blocked for all actions.', Comment = '%1 = Vendor No.';
     begin
         if not (PullBackHeader_PT.Status in [PullBackHeader_PT.Status::Open, PullBackHeader_PT.Status::Prepared, PullBackHeader_PT.Status::"SKU per Location calculated"]) then
             Error(StatusNotOpenOrPrepared_Err);
@@ -304,7 +289,7 @@ table 5594103 "BET FN Pull Back SKU per Loc."
                 Variant_LT.SetRange("BET FN Colour", PullBackSKUPerLocation_PT.Colour);
                 Variant_LT.SetRange("BET FN Size Run", PullBackSKUPerLocation_PT."Size Run");
                 Variant_LT.SetRange("BET FN Size", PullBackSKUPerLocation_PT.Size);
-                if Variant_LT.Findfirst() then
+                if Variant_LT.FindFirst() then
                     PullBackSKUPerLocation_PT."Variant Code" := Variant_LT.Code
                 else
                     Error(UnknownVariant_Err);

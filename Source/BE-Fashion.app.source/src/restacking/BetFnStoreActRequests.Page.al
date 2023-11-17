@@ -6,10 +6,11 @@ page 5594125 "BET FN Store Act. Requests"
     Caption = 'Store Activities';
     PageType = CardPart;
     SourceTable = "BET FN Sales Area Mgt Cue";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Control62511)
             {
@@ -24,7 +25,6 @@ page 5594125 "BET FN Store Act. Requests"
                         DrillDownPageId = "BET FN Pull Back Scan Req.s";
                         LookupPageId = "BET FN Pull Back Scan Req.s";
                         ToolTip = 'Specifies the Loc. Scan not started.';
-                        ApplicationArea = All;
                     }
                     field(NoOfLocScanStartnotFin; Rec."No. of Loc. Scan startnot fin")
                     {
@@ -32,7 +32,6 @@ page 5594125 "BET FN Store Act. Requests"
                         DrillDownPageId = "BET FN Pull Back Scan Req.s";
                         LookupPageId = "BET FN Pull Back Scan Req.s";
                         ToolTip = 'Specifies the Loc. Scan started and not finished.';
-                        ApplicationArea = All;
                     }
                     field(NoOfLocScanFinished; Rec."No. of Loc. Scan finished")
                     {
@@ -40,7 +39,6 @@ page 5594125 "BET FN Store Act. Requests"
                         DrillDownPageId = "BET FN Pull Back Scan Req.s";
                         LookupPageId = "BET FN Pull Back Scan Req.s";
                         ToolTip = 'Specifies the Loc. Scan finished.';
-                        ApplicationArea = All;
                     }
                 }
                 cuegroup(PullBackActions)
@@ -53,7 +51,6 @@ page 5594125 "BET FN Store Act. Requests"
                         {
                             Caption = 'Print open Pull Back Documents';
                             Image = TileReport;
-                            ApplicationArea = All;
                             ToolTip = 'Print open Pull Back Documents.';
 
                             trigger OnAction()
@@ -72,7 +69,6 @@ page 5594125 "BET FN Store Act. Requests"
                         {
                             Caption = 'Scan Pull Back Transfer Document';
                             Image = TileNew;
-                            ApplicationArea = All;
                             ToolTip = 'Scan Pull Back Transfer Document.';
 
                             trigger OnAction()
@@ -89,7 +85,6 @@ page 5594125 "BET FN Store Act. Requests"
                         {
                             Caption = 'Complete Pull Back';
                             Image = TileTeal;
-                            ApplicationArea = All;
                             ToolTip = 'Complete Pull Back.';
 
                             trigger OnAction()
@@ -117,7 +112,6 @@ page 5594125 "BET FN Store Act. Requests"
                         DrillDownPageId = "BET FN Restacking Scan Reqs.";
                         LookupPageId = "BET FN Restacking Scan Reqs.";
                         ToolTip = 'Specifies the Loc. Scan not started.';
-                        ApplicationArea = All;
                     }
                     field(RestNoOfLScanStartNfin; Rec."Rest. No of L Scan start nfin")
                     {
@@ -125,7 +119,6 @@ page 5594125 "BET FN Store Act. Requests"
                         DrillDownPageId = "BET FN Restacking Scan Reqs.";
                         LookupPageId = "BET FN Restacking Scan Reqs.";
                         ToolTip = 'Specifies the Loc. Scan started and not finished.';
-                        ApplicationArea = All;
                     }
                     field(RestNoOfLScanFinished; Rec."Rest. No of L Scan finished")
                     {
@@ -133,7 +126,6 @@ page 5594125 "BET FN Store Act. Requests"
                         DrillDownPageId = "BET FN Restacking Scan Reqs.";
                         LookupPageId = "BET FN Restacking Scan Reqs.";
                         ToolTip = 'Specifies the Loc. Scan finished.';
-                        ApplicationArea = All;
                     }
                 }
                 cuegroup(RestackingActions)
@@ -146,7 +138,6 @@ page 5594125 "BET FN Store Act. Requests"
                         {
                             Caption = 'Print open Restacking Documents';
                             Image = TileReport;
-                            ApplicationArea = All;
                             ToolTip = 'Print open Restacking Documents.';
 
                             trigger OnAction()
@@ -170,7 +161,6 @@ page 5594125 "BET FN Store Act. Requests"
                         {
                             Caption = 'Scan Restacking Transfer Document';
                             Image = TileNew;
-                            ApplicationArea = All;
                             ToolTip = 'Scan Restacking Transfer Document.';
 
                             trigger OnAction()
@@ -187,7 +177,6 @@ page 5594125 "BET FN Store Act. Requests"
                         {
                             Caption = 'Complete Restacking';
                             Image = TileTeal;
-                            ApplicationArea = All;
                             ToolTip = 'Complete Restacking.';
 
                             trigger OnAction()

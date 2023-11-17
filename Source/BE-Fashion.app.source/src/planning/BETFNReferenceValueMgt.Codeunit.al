@@ -5,50 +5,35 @@
 #pragma warning disable AL0432
 codeunit 5138637 "BET FN Reference Value Mgt"
 {
-    // 090612 : Hochrechnung der Anfangsbestände, wenn Plansaison noch nicht angefangen hat
-    // 090615 : EB ermitteln
-    // 090618 : beim Berechnen der Ist-Werte für den Kontrollbeleg darf der Vergleichs-Index nicht verwendet werden.
-    //           Hier wird wieder der 'echte' Index verwendet
-    // 090708 : Aktualisierung der ursprünglichen Planwerte
-    // 
-    // BEDAV LINK 110330 : Ist-Bestand in Kontrollbelegen für kommende Monate auf 0 setzen
-    // 
-    // BEDAV ASH 160107 : Umsatzanteiligkeiten VJ/Plan
-    // BEDAV ASH 160307 : direkt nach dem ersten Berechnen der VJ-Werte wird eine Top-Down-Verteilung zur Berechnung der 'Mikrowert-Anteile' durchgeführt.
-    //                    Somit stehen auf allen Ebenen und für alle Elemente schonmal Basis-Planwerte für weitere Verteilungen zur Verfügung
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure CalcReferenceValueCube(var PlanDoc_RT: Record "BET FN Planning Document")
     var
+        FashionStatEntry_LT: Record "BET FN Fashion Statistic Entry";
+        PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
         PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
-        RefCube_LT: Record "BET FN Reference Value Cube";
-        PlanStat_LT: Record "BET FN Planning Statistic";
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanLevel_LT: Record "BET FN Planning Level";
-        Date_LT: Record Date;
         PlanSetup_LT: Record "BET FN Planning Setup";
-        PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
-        FashionStatEntry_LT: Record "BET FN Fashion Statistic Entry";
-        PlanFunctions_LC: Codeunit "BET FN Planning Functions";
+        PlanStat_LT: Record "BET FN Planning Statistic";
+        RefCube_LT: Record "BET FN Reference Value Cube";
+        Date_LT: Record Date;
         CalcTopDown_LC: Codeunit "BET FN Calculate Top Down";
+        PlanFunctions_LC: Codeunit "BET FN Planning Functions";
         RecRef_L: RecordRef;
         FieldRef_L: FieldRef;
-        Filtertext_L: Text[1024];
-        FiltertextTemp_L: Text[1024];
+        CalcInitialTopDown_L: Boolean;
+        IsHandled: Boolean;
+        IndexFilterCode_L: Code[20];
+        datetime_L: DateTime;
+        DecVar_L: Decimal;
         Window_L: Dialog;
         i_L: Integer;
-        total_L: Integer;
-        datetime_L: DateTime;
         pos_L: Integer;
-        IndexFilterCode_L: Code[20];
-        DecVar_L: Decimal;
-        CalcInitialTopDown_L: Boolean;
+        total_L: Integer;
         CalculateReferenceValuesLbl: Label 'Calculate reference values\@1@@@@@@@@@@@@@@@@@@@@@@@';
-        IsHandled: Boolean;
+        Filtertext_L: Text[1024];
+        FiltertextTemp_L: Text[1024];
     begin
         OnBeforeCalcReferenceValueCube(PlanDoc_RT, IsHandled);
         if IsHandled then
@@ -437,12 +422,12 @@ codeunit 5138637 "BET FN Reference Value Mgt"
     procedure GetPeriodWithValues(var Date_RT: Record Date; PlanDoc_PT: Record "BET FN Planning Document")
     var
         Date_LT: Record Date;
+        PlanDate_L: Date;
+        RefDate_L: Date;
         Day_L: Integer;
         Month_L: Integer;
         PlanYear_L: Integer;
         PrevYear_L: Integer;
-        RefDate_L: Date;
-        PlanDate_L: Date;
     begin
         //### bei fehlenden Vorjahreswerten: Vorvorjahr nehmen
         //if CALCDATE('<-CM>', WORKDATE) <= Date_RT."Period Start" then begin
@@ -482,10 +467,10 @@ codeunit 5138637 "BET FN Reference Value Mgt"
     procedure UpdateRefViewData(PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanView_LT: Record "BET FN Planning View";
-        total_L: Integer;
-        i_L: Integer;
-        Window_L: Dialog;
         TotalSalesAmount_L: Decimal;
+        Window_L: Dialog;
+        i_L: Integer;
+        total_L: Integer;
         UpdatePlanningLevelsLbl: Label 'Update planning levels\@1@@@@@@@@@@@@@@@@@@@@@@@@';
     begin
         //### Aktualisierung der Viewzeilen bei Neuberechnung der VJ-Werte
@@ -513,11 +498,11 @@ codeunit 5138637 "BET FN Reference Value Mgt"
     procedure CalcRefViewData(PlanView_PT: Record "BET FN Planning View"; TotalSalesAmount_P: Decimal)
     var
         PlanDoc_LT: Record "BET FN Planning Document";
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
-        PlanView2_LT: Record "BET FN Planning View";
-        PlanStat_LT: Record "BET FN Planning Statistic";
-        PlanSetup_LT: Record "BET FN Planning Setup";
         PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
+        PlanDocLevel_LT: Record "BET FN Planning Document Level";
+        PlanSetup_LT: Record "BET FN Planning Setup";
+        PlanStat_LT: Record "BET FN Planning Statistic";
+        PlanView2_LT: Record "BET FN Planning View";
         CalcPlanValues_LC: Codeunit "BET FN Calculate Planning Vals";
     begin
         if not PlanStat_LT.Get() then begin
@@ -800,31 +785,31 @@ codeunit 5138637 "BET FN Reference Value Mgt"
 
     procedure GetStartInventory(var PlanDoc_RT: Record "BET FN Planning Document")
     var
-        PlanCube_LT: Record "BET FN Planning Value Cube";
+        LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
+        PlanDocLevel_LT: Record "BET FN Planning Document Level";
+        PlanLevel_LT: Record "BET FN Planning Level";
         // DateRef_LT: Record "Planning Doc. Date Reference";
         PlanStat_LT: Record "BET FN Planning Statistic";
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
-        LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
-        PlanLevel_LT: Record "BET FN Planning Level";
+        PlanCube_LT: Record "BET FN Planning Value Cube";
         RecRef_L: RecordRef;
         FieldRef_L: FieldRef;
         IndexFilterCode_L: Code[20];
-        Window_L: Dialog;
-        total_L: Integer;
-        i_L: Integer;
         datetime_L: DateTime;
-        Filtertext_L: Text[1024];
-        FilterWithoutDate_L: Text[1024];
         ActualInventory_L: Decimal;
         ActualInventoryCost_L: Decimal;
         ActualInventoryQuantity_L: Decimal;
         OpenOrders_L: Decimal;
-        OpenOrdersQuantity_L: Decimal;
         OpenOrdersCost_L: Decimal;
+        OpenOrdersQuantity_L: Decimal;
         Sales_L: Decimal;
         SalesCost_L: Decimal;
         SalesQuantity_L: Decimal;
+        Window_L: Dialog;
+        i_L: Integer;
+        total_L: Integer;
         CalculateInitialInventoryLbl: Label 'Calculate initial inventory: \@1@@@@@@@@@@@@@@@@@@@@@';
+        Filtertext_L: Text[1024];
+        FilterWithoutDate_L: Text[1024];
     begin
         //### 090612
         //### Hochrechnung der Anfangsbestände: akt. Bestand - Umsatz (Vorjahreszeitraum)
@@ -1087,15 +1072,15 @@ codeunit 5138637 "BET FN Reference Value Mgt"
 
     procedure CalculateTotalView(PlanDoc_PT: Record "BET FN Planning Document"; var PlanView_RTT: Record "BET FN Planning View" temporary; PlanView_PT: Record "BET FN Planning View"; IndexFilter1_P: Text; IndexFilter2_P: Text; IndexFilter3_P: Text; IndexFilter4_P: Text; IndexFilter5_P: Text; IndexFilter6_P: Text; DateFilter_P: Text; DateFilterActivated_P: Boolean)
     var
+        PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
         PlanStat_LT: Record "BET FN Planning Statistic";
         PlanView_LT: Record "BET FN Planning View";
-        PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
         LineNo_L: Integer;
-        DateFilter_L: Text;
-        RefValuesLbl: Label 'Ref. Values';
-        PlanValuesLbl: Label 'Plan values';
-        SavedPlanValuesLbl: Label 'Plan values (saved)';
         ActualLbl: Label 'Actual';
+        PlanValuesLbl: Label 'Plan values';
+        RefValuesLbl: Label 'Ref. Values';
+        SavedPlanValuesLbl: Label 'Plan values (saved)';
+        DateFilter_L: Text;
     begin
         //### Berechnung der Summenzeilen in Tabellenansicht (SubPage)
 

@@ -21,69 +21,57 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
     {
         field(1; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
         }
         field(2; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(3; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(4; "Line Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line Type';
             OptionCaption = 'Size,Receipt,Outstanding,Ordered,To Receive';
             OptionMembers = Size,Receipt,Outstanding,Ordered,"To Receive";
         }
         field(5; Date; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Date';
         }
         field(6; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(7; "Item Category Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
         }
         field(8; "Location Filter Text"; Text[150])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Filter';
         }
         field(9; "Item Description"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item Description';
             Description = 'BEDAV USC 22.07.15 Text30 => Text50';
         }
         field(10; Text; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Text';
         }
         field(11; "Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(12; "Warehouse Receipt No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
         }
         field(13; "Location Name"; Text[100])
@@ -96,12 +84,10 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(14; "Colour Description"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Description';
         }
         field(15; "Vendor Colour Code"; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor Colour Code';
             NotBlank = true;
             //This property is currently not supported
@@ -111,55 +97,46 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(16; "Vendor Colour Description"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor Colour Description';
         }
         field(53; "Assigned Receipt Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Assigned Order Line No.';
             Editable = false;
         }
         field(90; Total; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Total';
             Editable = false;
         }
         field(91; "Total Quantity"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Total Quantity';
             DecimalPlaces = 0 : 3;
             Editable = false;
         }
         field(94; "Attached to"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Attached to';
         }
         field(100; "Document Class"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Document Class';
             OptionCaption = 'Outbound,Inbound';
             OptionMembers = Outbound,Inbound;
         }
         field(101; "Document Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Document Type';
             OptionCaption = '0,1,2,3,4,5,6';
             OptionMembers = "0","1","2","3","4","5","6";
         }
         field(102; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Doument No.';
         }
         field(200; "Field 1"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 1';
 
             trigger OnValidate()
@@ -169,7 +146,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(201; "Field 2"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 2';
 
             trigger OnValidate()
@@ -179,7 +155,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(202; "Field 3"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 3';
 
             trigger OnValidate()
@@ -189,7 +164,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(203; "Field 4"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 4';
 
             trigger OnValidate()
@@ -199,7 +173,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(204; "Field 5"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 5';
 
             trigger OnValidate()
@@ -209,7 +182,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(205; "Field 6"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 6';
 
             trigger OnValidate()
@@ -219,7 +191,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(206; "Field 7"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 7';
 
             trigger OnValidate()
@@ -229,7 +200,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(207; "Field 8"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 8';
 
             trigger OnValidate()
@@ -239,7 +209,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(208; "Field 9"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 9';
 
             trigger OnValidate()
@@ -249,7 +218,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(209; "Field 10"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 10';
 
             trigger OnValidate()
@@ -259,7 +227,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(210; "Field 11"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 11';
 
             trigger OnValidate()
@@ -269,7 +236,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(211; "Field 12"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 12';
 
             trigger OnValidate()
@@ -279,7 +245,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(212; "Field 13"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 13';
 
             trigger OnValidate()
@@ -289,7 +254,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(213; "Field 14"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 14';
 
             trigger OnValidate()
@@ -299,7 +263,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(214; "Field 15"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 15';
 
             trigger OnValidate()
@@ -309,7 +272,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(215; "Field 16"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 16';
 
             trigger OnValidate()
@@ -319,7 +281,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(216; "Field 17"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 17';
 
             trigger OnValidate()
@@ -329,7 +290,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(217; "Field 18"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 18';
 
             trigger OnValidate()
@@ -339,7 +299,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(218; "Field 19"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 19';
 
             trigger OnValidate()
@@ -349,7 +308,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(219; "Field 20"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 20';
 
             trigger OnValidate()
@@ -359,7 +317,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(220; "Field 21"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 21';
 
             trigger OnValidate()
@@ -369,7 +326,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(221; "Field 22"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 22';
 
             trigger OnValidate()
@@ -379,7 +335,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(222; "Field 23"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 23';
 
             trigger OnValidate()
@@ -389,7 +344,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(223; "Field 24"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 24';
 
             trigger OnValidate()
@@ -399,7 +353,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(224; "Field 25"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 25';
 
             trigger OnValidate()
@@ -409,7 +362,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(225; "Field 26"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 26';
 
             trigger OnValidate()
@@ -419,7 +371,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(226; "Field 27"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 27';
 
             trigger OnValidate()
@@ -429,7 +380,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(227; "Field 28"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 28';
 
             trigger OnValidate()
@@ -439,7 +389,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(228; "Field 29"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 29';
 
             trigger OnValidate()
@@ -449,7 +398,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(229; "Field 30"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 30';
 
             trigger OnValidate()
@@ -459,7 +407,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(230; "Field 31"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 31';
 
             trigger OnValidate()
@@ -469,7 +416,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(231; "Field 32"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 32';
 
             trigger OnValidate()
@@ -479,7 +425,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(232; "Field 33"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 33';
 
             trigger OnValidate()
@@ -489,7 +434,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(233; "Field 34"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 34';
 
             trigger OnValidate()
@@ -499,7 +443,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(234; "Field 35"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 35';
 
             trigger OnValidate()
@@ -509,7 +452,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(235; "Field 36"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 36';
 
             trigger OnValidate()
@@ -519,7 +461,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(236; "Field 37"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 37';
 
             trigger OnValidate()
@@ -529,7 +470,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(237; "Field 38"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 38';
 
             trigger OnValidate()
@@ -539,7 +479,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(238; "Field 39"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 39';
 
             trigger OnValidate()
@@ -549,7 +488,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(239; "Field 40"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 40';
 
             trigger OnValidate()
@@ -559,7 +497,6 @@ table 5079280 "BET FN Warehouse Rcpt Ln Mtx"
         }
         field(500; "Skip Line"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Skip Line';
         }
     }

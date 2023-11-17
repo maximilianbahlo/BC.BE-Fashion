@@ -11,47 +11,43 @@ page 5138674 "BET FN Calculation Lines Subp"
     DeleteAllowed = false;
     PageType = ListPart;
     SourceTable = "BET FN Calculation Line";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1000000000)
             {
                 ShowCaption = false;
                 field("Row No."; Rec."Row No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Row No.';
+                    ToolTip = 'Specifies the Row No.';
                     Style = Strong;
                     StyleExpr = "Row No.Emphasize";
                 }
                 field("Row Description"; Rec."Row Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Row Description.';
+                    ToolTip = 'Specifies the Row Description.';
                     Style = Strong;
                     StyleExpr = "Row DescriptionEmphasize";
                 }
                 field(Totaling; Rec.Totaling)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Totaling.';
+                    ToolTip = 'Specifies the Totaling.';
                     Caption = 'Summary';
                     Style = Strong;
                     StyleExpr = TotalingEmphasize;
                 }
                 field("Comment from Template"; Rec."Comment from Template")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Comment from Template.';
+                    ToolTip = 'Specifies the Comment from Template.';
                     Caption = 'Comment from template';
                     Visible = false;
                 }
                 field("Calculation 1"; Rec."Calculation 1")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Calculation 1.';
+                    ToolTip = 'Specifies the Calculation 1.';
                     BlankZero = true;
                     CaptionClass = CalculationCaption[1];
                     Editable = "Calculation 1Editable";
@@ -65,8 +61,7 @@ page 5138674 "BET FN Calculation Lines Subp"
                 }
                 field("Calculation 2"; Rec."Calculation 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Calculation 2.';
+                    ToolTip = 'Specifies the Calculation 2.';
                     BlankZero = true;
                     CaptionClass = CalculationCaption[2];
                     Editable = "Calculation 2Editable";
@@ -80,8 +75,7 @@ page 5138674 "BET FN Calculation Lines Subp"
                 }
                 field("Calculation 3"; Rec."Calculation 3")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Calculation 3.';
+                    ToolTip = 'Specifies the Calculation 3.';
                     BlankZero = true;
                     CaptionClass = CalculationCaption[3];
                     Editable = "Calculation 3Editable";
@@ -95,8 +89,7 @@ page 5138674 "BET FN Calculation Lines Subp"
                 }
                 field("Calculation 4"; Rec."Calculation 4")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Calculation 4.';
+                    ToolTip = 'Specifies the Calculation 4.';
                     BlankZero = true;
                     CaptionClass = CalculationCaption[4];
                     Editable = "Calculation 4Editable";
@@ -111,8 +104,7 @@ page 5138674 "BET FN Calculation Lines Subp"
                 }
                 field("Calculation 5"; Rec."Calculation 5")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Calculation 5.';
+                    ToolTip = 'Specifies the Calculation 5.';
                     BlankZero = true;
                     CaptionClass = CalculationCaption[5];
                     Editable = "Calculation 5Editable";
@@ -127,22 +119,19 @@ page 5138674 "BET FN Calculation Lines Subp"
                 }
                 field(Uncalculated; Rec.Uncalculated)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Uncalculated.';
+                    ToolTip = 'Specifies the Uncalculated.';
                     Caption = 'Warning';
                     Editable = false;
                 }
                 field("Line Type"; Rec."Line Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Line Type.';
+                    ToolTip = 'Specifies the Line Type.';
                     Style = Strong;
                     StyleExpr = "Line TypeEmphasize";
                 }
                 field("Amount / %"; Rec."Amount / %")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Amount / %.';
+                    ToolTip = 'Specifies the Amount / %.';
                     BlankZero = true;
                     Caption = 'Amount / %';
                     Style = Strong;
@@ -150,8 +139,7 @@ page 5138674 "BET FN Calculation Lines Subp"
                 }
                 field(Currency; Rec.Currency)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Currency.';
+                    ToolTip = 'Specifies the Currency.';
                     Caption = 'Currency';
 
                     trigger OnValidate()
@@ -161,8 +149,7 @@ page 5138674 "BET FN Calculation Lines Subp"
                 }
                 field("Currency Factor"; Rec."Currency Factor")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Currency Factor.';
+                    ToolTip = 'Specifies the Currency Factor.';
                     BlankZero = true;
                     Caption = 'Currency rate';
 
@@ -173,46 +160,38 @@ page 5138674 "BET FN Calculation Lines Subp"
                 }
                 field("Target Value"; Rec."Target Value")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Target Value.';
+                    ToolTip = 'Specifies the Target Value.';
                     BlankZero = true;
                 }
                 field("Target Value Comment"; Rec."Target Value Comment")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Target Value Comment.';
+                    ToolTip = 'Specifies the Target Value Comment.';
                     Style = Strong;
                     StyleExpr = "Target Value CommentEmphasize";
                 }
                 field("Sales Type"; Rec."Sales Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Type.';
+                    ToolTip = 'Specifies the Sales Type.';
                 }
                 field("Sales Code"; Rec."Sales Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Code.';
+                    ToolTip = 'Specifies the Sales Code.';
                 }
                 field("For Calc.List is Purch Price"; Rec."For Calc.List is Purch Price")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the For Calc.List is Purch Price.';
+                    ToolTip = 'Specifies the For Calc.List is Purch Price.';
                 }
                 field("For Calc.List is Sales Price"; Rec."For Calc.List is Sales Price")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the For Calc.List is Sales Price.';
+                    ToolTip = 'Specifies the For Calc.List is Sales Price.';
                 }
                 field("For Calc.List is GrSales Price"; Rec."For Calc.List is GrSales Price")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the For Calc.List is GrSales Price.';
+                    ToolTip = 'Specifies the For Calc.List is GrSales Price.';
                 }
                 field("For Calc.List is Margin"; Rec."For Calc.List is Margin")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the For Calc.List is Margin.';
+                    ToolTip = 'Specifies the For Calc.List is Margin.';
                 }
             }
         }
@@ -270,29 +249,29 @@ page 5138674 "BET FN Calculation Lines Subp"
     end;
 
     var
-        CalculationCaption: array[5] of Text[30];
-        "Calculation 1Editable": Boolean;
-        "Calculation 2Editable": Boolean;
-        "Calculation 3Editable": Boolean;
-        "Calculation 4Editable": Boolean;
-        "Calculation 5Editable": Boolean;
-        "Row No.Attention": Boolean;
-        "Row No.Emphasize": Boolean;
-        "Row DescriptionAttention": Boolean;
-        "Row DescriptionEmphasize": Boolean;
-        TotalingAttention: Boolean;
-        TotalingEmphasize: Boolean;
-        "Calculation 1Attention": Boolean;
-        "Calculation 2Attention": Boolean;
-        "Calculation 3Attention": Boolean;
-        "Calculation 4Attention": Boolean;
-        "Calculation 5Attention": Boolean;
-        "Line TypeAttention": Boolean;
-        "Line TypeEmphasize": Boolean;
         "Amount / %Attention": Boolean;
         "Amount / %Emphasize": Boolean;
+        "Calculation 1Attention": Boolean;
+        "Calculation 1Editable": Boolean;
+        "Calculation 2Attention": Boolean;
+        "Calculation 2Editable": Boolean;
+        "Calculation 3Attention": Boolean;
+        "Calculation 3Editable": Boolean;
+        "Calculation 4Attention": Boolean;
+        "Calculation 4Editable": Boolean;
+        "Calculation 5Attention": Boolean;
+        "Calculation 5Editable": Boolean;
+        "Line TypeAttention": Boolean;
+        "Line TypeEmphasize": Boolean;
+        "Row DescriptionAttention": Boolean;
+        "Row DescriptionEmphasize": Boolean;
+        "Row No.Attention": Boolean;
+        "Row No.Emphasize": Boolean;
         "Target Value CommentAttention": Boolean;
         "Target Value CommentEmphasize": Boolean;
+        TotalingAttention: Boolean;
+        TotalingEmphasize: Boolean;
+        CalculationCaption: array[5] of Text[30];
 
     procedure ShowCaption()
     var

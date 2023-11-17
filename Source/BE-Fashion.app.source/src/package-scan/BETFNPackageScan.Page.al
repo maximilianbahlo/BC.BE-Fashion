@@ -8,10 +8,11 @@ page 5232575 "BET FN Package Scan"
     PageType = Card;
     SourceTable = "BET FN Package Scan Header";
     InsertAllowed = false;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group("Scan Input")
             {
@@ -19,7 +20,6 @@ page 5232575 "BET FN Package Scan"
 
                 usercontrol("BET FN ScanField"; "BET ADD ScanField")
                 {
-                    ApplicationArea = All;
 
                     trigger OnReady()
                     var
@@ -45,14 +45,12 @@ page 5232575 "BET FN Package Scan"
                 }
                 field(Cancel; Cancel)
                 {
-                    ApplicationArea = All;
                     Caption = 'Cancel';
                     ToolTip = 'Specifies if the next scanned package will be cancelled.';
                 }
             }
             part(Packages; "BET FN Package Scan Sub")
             {
-                ApplicationArea = All;
                 Editable = false;
                 SubPageLink = "Document No." = field("No."), "Document Type" = field("Document Type");
             }
@@ -64,23 +62,19 @@ page 5232575 "BET FN Package Scan"
                 field("Document Type"; Rec."Document Type")
                 {
                     ToolTip = 'Specifies the value of the Document Type field.';
-                    ApplicationArea = All;
                     Editable = false;
                 }
                 field("Created Date"; Rec."Created Date")
                 {
                     ToolTip = 'Specifies the value of the Created Date field.';
-                    ApplicationArea = All;
                 }
                 field("Created Time"; Rec."Created Time")
                 {
                     ToolTip = 'Specifies the value of the Created Time field.';
-                    ApplicationArea = All;
                 }
                 field("Created by user"; Rec."Created by user")
                 {
                     ToolTip = 'Specifies the value of the Created by user field.';
-                    ApplicationArea = All;
                 }
             }
         }
@@ -92,7 +86,6 @@ page 5232575 "BET FN Package Scan"
         {
             action(FinishScan)
             {
-                ApplicationArea = All;
                 Caption = 'Finish Scan';
                 Image = Completed;
                 ToolTip = 'Finish the scan and process the scanned packages.';

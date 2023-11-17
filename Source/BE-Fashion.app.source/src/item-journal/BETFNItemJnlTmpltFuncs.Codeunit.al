@@ -4,13 +4,7 @@
 /// </summary>
 codeunit 5232570 "BET FN Item Jnl Tmplt Funcs"
 {
-    // beterna KWE 30.08.2019 - angelegt
-    // beterna KWE 06.01.2020 - Event angepasst
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure OnAfterValidateType(ItemJournalTemplate_PT: Record "Item Journal Template"; SourceCodeSetup_PT: Record "Source Code Setup")
     begin

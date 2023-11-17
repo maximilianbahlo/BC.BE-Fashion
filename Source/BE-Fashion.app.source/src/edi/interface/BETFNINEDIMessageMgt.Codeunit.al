@@ -1,8 +1,6 @@
 codeunit 5079332 "BET FN IN EDI Message Mgt."
 {
-    trigger OnRun()
-    begin
-    end;
+
 
     procedure Import(MessageName: Text[6]; FileName: Text; HideDialog: Boolean)
     var

@@ -14,7 +14,7 @@ page 5232708 "BET FN Mobile Inventory Matrix"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -24,8 +24,7 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                     Caption = 'Item Filter';
                     field("Item No. Filter"; ItemNoFilter_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Item No. Filter.';
+                        ToolTip = 'Specifies the Item No. Filter.';
                         Caption = 'Item No. Filter';
                         QuickEntry = false;
                         ShowMandatory = true;
@@ -49,8 +48,7 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                     }
                     field("Item No.2 Filter"; ItemNo2Filter_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Item No. 2 Filter.';
+                        ToolTip = 'Specifies the Item No. 2 Filter.';
                         Caption = 'Item No. 2 Filter';
                         QuickEntry = false;
                         Importance = Additional;
@@ -81,17 +79,16 @@ page 5232708 "BET FN Mobile Inventory Matrix"
 
                     field("Colour Filter"; ColourFilter_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Colour Filter.';
+                        ToolTip = 'Specifies the Colour Filter.';
                         Caption = 'Colour Filter';
                         QuickEntry = false;
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
-                            Item: Record Item;
                             BETFNColoursAssigned: Record "BET FN Colours Assigned";
-                            BETFNModelAssignedColours: Page "BET FN Model Assigned Colours";
+                            Item: Record Item;
                             BETFNColours: Page "BET FN Colours";
+                            BETFNModelAssignedColours: Page "BET FN Model Assigned Colours";
                         begin
                             if Item.Get(ItemNoFilter_G) then begin // only if one item is specified
                                 BETFNColoursAssigned.Reset();
@@ -122,15 +119,14 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                     }
                     field("Size Run Filter"; SizeRunFilter_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Size Run Filter.';
+                        ToolTip = 'Specifies the Size Run Filter.';
                         Caption = 'Size Run Filter';
                         QuickEntry = false;
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
-                            Item: Record Item;
                             BETFNSizeRunAssigend: Record "BET FN Size Runs Assigned";
+                            Item: Record Item;
                             BETFNAssigendSizeRuns: Page "BET FN Assigned Size Runs";
                             BETFNSizeRunList: Page "BET FN Size Run List";
                         begin
@@ -162,8 +158,7 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                     }
                     field("Location Filter"; LocationFilter_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Location Filter.';
+                        ToolTip = 'Specifies the Location Filter.';
                         Caption = 'Location Filter';
                         QuickEntry = false;
                         Importance = Additional;
@@ -187,9 +182,8 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                     }
                     field("Items With Inventory Only"; ItemsWithInventoryOnly_G)
                     {
-                        ApplicationArea = All;
                         Caption = 'Only show Items with Inventory';
-                        Tooltip = 'Specifies if only items with inventory will be shown.';
+                        ToolTip = 'Specifies if only items with inventory will be shown.';
                         QuickEntry = false;
 
                         trigger OnValidate()
@@ -199,8 +193,7 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                     }
                     field("Show Sale"; ShowSale_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if the sales will be shown.';
+                        ToolTip = 'Specifies if the sales will be shown.';
                         Caption = 'Show Sales';
                         QuickEntry = false;
 
@@ -216,8 +209,7 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                     Caption = 'Item';
                     field(ScanField; Barcode_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Scanfield.';
+                        ToolTip = 'Specifies the Scanfield.';
                         Caption = 'Scan';
 
 
@@ -225,8 +217,8 @@ page 5232708 "BET FN Mobile Inventory Matrix"
                         var
                             ItemVariant_LT: Record "Item Variant";
                             BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
-                            ItemNo_L: Code[20];
                             VarCode_L: Code[10];
+                            ItemNo_L: Code[20];
                         begin
 
                             Clear(BarcodeScanMgt_LC);
@@ -256,21 +248,18 @@ page 5232708 "BET FN Mobile Inventory Matrix"
             }
             part(SubForm; "BET FN Mobile Inv Matrix Subp")
             {
-                ApplicationArea = All;
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control1902175407; "BET FN Item Picture Part")
             {
-                ApplicationArea = All;
                 Provider = SubForm;
                 SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
-                ApplicationArea = All;
                 Provider = SubForm;
                 Visible = UseAssignedColours;
                 SubPageLink = "Item No." = field("Item No."),
@@ -281,13 +270,12 @@ page 5232708 "BET FN Mobile Inventory Matrix"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Create Inventory Matrix")
             {
-                ApplicationArea = All;
                 Caption = 'Create Inventory Matrix';
-                Tooltip = 'Create Inventory Matrix';
+                ToolTip = 'Create Inventory Matrix';
                 Image = Refresh;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -353,7 +341,6 @@ page 5232708 "BET FN Mobile Inventory Matrix"
             // }
             action("&Print")
             {
-                ApplicationArea = All;
                 Caption = 'Print';
                 ToolTip = 'Print';
                 Image = Print;
@@ -369,9 +356,8 @@ page 5232708 "BET FN Mobile Inventory Matrix"
             }
             action("Clear Filters")
             {
-                ApplicationArea = All;
                 Caption = 'Clear Filters';
-                Tooltip = 'Clear Filters';
+                ToolTip = 'Clear Filters';
                 Image = ClearFilter;
                 Promoted = true;
                 PromotedOnly = true;
@@ -474,32 +460,32 @@ page 5232708 "BET FN Mobile Inventory Matrix"
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        ShowInventory_G: Boolean;
-        ShowSale_G: Boolean;
-        ShowPurchase_G: Boolean;
-        ShowSalesOrder_G: Boolean;
-        ShowPurchaseOrder_G: Boolean;
-        ShowKeepInStockQty_G: Boolean;
-        SetFilter_G: Boolean;
-        SkipSales_G: Boolean;
-        SkipPurchases_G: Boolean;
-        ItemsWithInventoryOnly_G: Boolean;
-        ItemNoFilter_G: Code[250];
-        ItemNo2Filter_G: Code[250];
-        ColourFilter_G: Code[250];
-        SizeRunFilter_G: Code[250];
-        LocationFilter_G: Code[250];
-        DateFilterInventory_G: Text[30];
-        DateFilterSales_G: Text[30];
-        DateFilterPurchase_G: Text[30];
-        DateFilterSalesOrder_G: Text[30];
-        DateFilterPurchaseOrder_G: Text[30];
-        ShowWhsShipment_G: Boolean;
-        Barcode_G: Code[20];
-        MainWaregroupVisible: Boolean;
         DivisionVisible: Boolean;
+        ItemsWithInventoryOnly_G: Boolean;
+        MainWaregroupVisible: Boolean;
         ScanVisible: Boolean;
+        SetFilter_G: Boolean;
+        ShowInventory_G: Boolean;
+        ShowKeepInStockQty_G: Boolean;
+        ShowPurchase_G: Boolean;
+        ShowPurchaseOrder_G: Boolean;
+        ShowSale_G: Boolean;
+        ShowSalesOrder_G: Boolean;
+        ShowWhsShipment_G: Boolean;
+        SkipPurchases_G: Boolean;
+        SkipSales_G: Boolean;
         UseAssignedColours: Boolean;
+        Barcode_G: Code[20];
+        ColourFilter_G: Code[250];
+        ItemNo2Filter_G: Code[250];
+        ItemNoFilter_G: Code[250];
+        LocationFilter_G: Code[250];
+        SizeRunFilter_G: Code[250];
+        DateFilterInventory_G: Text[30];
+        DateFilterPurchase_G: Text[30];
+        DateFilterPurchaseOrder_G: Text[30];
+        DateFilterSales_G: Text[30];
+        DateFilterSalesOrder_G: Text[30];
 
     procedure StartCalcualtion()
     var

@@ -12,14 +12,14 @@ page 5232614 "BET FN Brand Picture Part"
     LinksAllowed = false;
     PageType = CardPart;
     SourceTable = "BET FN Brand";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             field(Picture2; Rec.Picture2)
             {
-                ApplicationArea = All;
                 ShowCaption = false;
             }
         }
@@ -31,7 +31,6 @@ page 5232614 "BET FN Brand Picture Part"
         {
             action("Upload Picture")
             {
-                ApplicationArea = All;
                 Caption = 'Upload Picture';
                 Ellipsis = true;
                 Image = Import;
@@ -47,7 +46,6 @@ page 5232614 "BET FN Brand Picture Part"
             }
             action("Download Picture")
             {
-                ApplicationArea = All;
                 Caption = 'Download Picture';
                 Image = ExportAttachment;
                 ToolTip = 'Download Picture';

@@ -16,60 +16,51 @@ page 5079230 "BET FN Season"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Season To Compare"; Rec."Season To Compare")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Season To Compare.';
+                    ToolTip = 'Specifies the Season To Compare.';
                 }
                 field("Season Type"; Rec."Season Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Season Type.';
+                    ToolTip = 'Specifies the Season Type.';
                 }
                 field("Starting Date"; Rec."Starting Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Starting Date.';
+                    ToolTip = 'Specifies the Starting Date.';
                 }
                 field("End Date"; Rec."End Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ending Date.';
+                    ToolTip = 'Specifies the Ending Date.';
                 }
                 #region [inventory-valuation]
                 field(AgingSequence; Rec."Aging Sequence")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Aging Sequence.';
+                    ToolTip = 'Specifies the Aging Sequence.';
                 }
                 #endregion [inventory-valuation]
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }

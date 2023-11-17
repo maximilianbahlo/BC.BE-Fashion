@@ -4,21 +4,7 @@
 /// </summary>
 codeunit 5079463 "BET FN IN INVRPT Mgt"
 {
-    // CZ  14.03.2016 - RemoveBom.
-    //                - FinishEventJournalEntry um Parameter erweitert.
-    //                - UTF-8 Files ergänzt.
-    //                -  ArchiveFile.
-    //                - Commit nach Dateitransaktion.
-    // YB  30.11.2016 - Benutzung von Dialog Mgt. statt Dialog ("if GUIALLOWED then" gelöscht)  (Ticket 758).
-    // BL  17.01.2017 - Fkt. ProcessININVRPT & CheckININVRPTLine bearbeitet (#815).
-    //                - Fehlermeldung ergänzt (sonst "Standardfehlercode" als Fehlermeldung) (#819).
-    // SKe 26.08.2021 - FN Ticket 1587 #15263 Batch Processing.
-    // SKe 27.08.2021 - FN Ticket 1577 #15269 Inventory Movement Quantity can be empty.
 
-
-    trigger OnRun()
-    begin
-    end;
 
     var
         HideDialog_G: Boolean;
@@ -31,29 +17,29 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
     procedure ImportFromFile2(FileName_P: Text[2048])
     var
-        ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
-        ININVRPTHeaderBuffer_LT: Record "BET FN IN INVRPT Header";
-        ININVRPTLine_LT: Record "BET FN IN INVRPT Line";
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";
         EDISetup_LT: Record "BET FN EDI Setup";
+        ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
+        ININVRPTHeaderBuffer_LT: Record "BET FN IN INVRPT Header";
         TempININVRPTHeader_LTT: Record "BET FN IN INVRPT Header" temporary;
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        ININVRPTLine_LT: Record "BET FN IN INVRPT Line";
         DialogMgt_L: Codeunit "BET FN Dialog Mgt";
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        LineIndex_L: Integer;
+        NextLineNo_L: Integer;
         BETFNEDIStorage: Interface "BET FN EDI Storage";
+        CouldNotBeOpenedErr: Label 'Could not be opened.';
+        ImportFromFileTxt: Label 'Import from file';
+        UnexpectedRecordKeyErr: Label 'Unexpected Record Key on line %1', Comment = '%1';
+        UnknownRecordKeyErr: Label 'Unknown Record Key on line %1', Comment = '%1';
         ImportFileList: List of [Text];
         ConstSeparator_L: Text[1];
-        ConstKeyInformation_L: Text[6];
         ConstKeyHeader_L: Text[6];
+        ConstKeyInformation_L: Text[6];
         ConstKeyLine_L: Text[6];
-        Line_L: Text[1024];
-        LineIndex_L: Integer;
-        RecordKey_L: Text[6];
-        NextLineNo_L: Integer;
         PreviousRecordKey_L: Text[6];
-        CouldNotBeOpenedErr: Label 'Could not be opened.';
-        UnexpectedRecordKeyErr: Label 'Unexpected Record Key on line %1', Comment = '%1';
-        ImportFromFileTxt: Label 'Import from file';
-        UnknownRecordKeyErr: Label 'Unknown Record Key on line %1', Comment = '%1';
+        RecordKey_L: Text[6];
+        Line_L: Text[1024];
     begin
         EDISetup_LT.Get();
         EDISetup_LT.TestField(Separator);
@@ -234,13 +220,13 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         ININVRPTLine_LT: Record "BET FN IN INVRPT Line";
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        ErrorText_L: Text;
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         HasAtLeastOneError_L: Boolean;
         CheckLinesTxt: Label 'Check Lines: ';
-        NoLinesFoundErr: Label 'No lines found';
         ErrorInLineErr: Label 'Error in line %1', Comment = '%1';
+        NoLinesFoundErr: Label 'No lines found';
+        ErrorText_L: Text;
     begin
         if ININVRPTHeader_PT."Document created" then
             exit(true);
@@ -298,9 +284,9 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         GenJnlCheckLine_LC: Codeunit "Gen. Jnl.-Check Line";
         DateBuffer_L: Date;
-        ErrorText_L: Text;
         IncorrectErr: Label '%1/%2 incorrect', Comment = '%1, %2';
         PostingDateNotAllowedErr: Label 'Posting Date not allowed';
+        ErrorText_L: Text;
     begin
         EDISetup_LT.Get();
 
@@ -406,13 +392,13 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
     local procedure CheckININVRPTLine(var ININVRPTLine_PT: Record "BET FN IN INVRPT Line"; ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"): Boolean
     var
+        EAN_LT: Record "BET FN EAN";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         EDISetup_LT: Record "BET FN EDI Setup";
-        EAN_LT: Record "BET FN EAN";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         DecimalBuffer_L: Decimal;
-        ErrorText_L: Text;
         IncorrectErr: Label '%1/%2 incorrect', Comment = '%1 %2';
+        ErrorText_L: Text;
     begin
         //BEDAV BL 17.01.2017 ... (#815)
         if ININVRPTLine_PT."Ignore Line" then
@@ -564,16 +550,16 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
     procedure CheckININVRPTGLN(var ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"): Boolean
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
-        EDIPartnerINVRPTDocType_LT: Record "BET FN EDI Ptnr INVRPT Doc Typ";
         EDIPartner_LT: Record "BET FN EDI Partner";
+        EDIPartnerINVRPTDocType_LT: Record "BET FN EDI Ptnr INVRPT Doc Typ";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        CustomerNo_L: Code[20];
-        LocationCode_L: Code[10];
-        EDIPartner_L: Code[10];
         LocationMandatory_L: Boolean;
-        ErrorText_L: Text;
-        DoesNotExistErr: Label '%1 %2 does not exist', Comment = '%1, %2';
+        EDIPartner_L: Code[10];
+        LocationCode_L: Code[10];
+        CustomerNo_L: Code[20];
         CouldNotFindErr: Label 'Could not find %1', Comment = '%1';
+        DoesNotExistErr: Label '%1 %2 does not exist', Comment = '%1, %2';
+        ErrorText_L: Text;
     begin
         //EDI Partner -> GLN Berichterstatter / GLN Verkäufer
         //Verk. an -> GLN Bestandsmeldung + Abteilung, Abteilung ist Optional
@@ -687,8 +673,8 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
     var
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        InternalParticipantNo_L: Code[20];
         Parameter_L: Code[10];
+        InternalParticipantNo_L: Code[20];
         ErrorText_L: Text;
     begin
         Clear(EDIMgt_LC);
@@ -707,8 +693,8 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
     var
         Customer_LT: Record Customer;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        InternalParticipantNo_L: Code[20];
         Parameter_L: Code[10];
+        InternalParticipantNo_L: Code[20];
         CouldNotFindErr: Label 'Could not find %1 in %2 %3', Comment = '%1 %2 %3';
     begin
 
@@ -982,9 +968,9 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
     var
         ININVRPTLine_LT: Record "BET FN IN INVRPT Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        TransferQty_L: Decimal;
         TransferFromLocation_L: Code[10];
         TransferToLocation_L: Code[10];
+        TransferQty_L: Decimal;
         ProcessTransferTxt: Label 'Process Transfer';
     begin
         ININVRPTHeader_PT.TestField("Process Transit Transfer");
@@ -1097,14 +1083,14 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
     procedure ProcessInventoryWithdraw(var ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; UpdateHeader_P: Boolean; ShowDialog_P: Boolean)
     var
         ININVRPTLine_LT: Record "BET FN IN INVRPT Line";
-        SalesHeader_LT: Record "Sales Header";
         ReturnSalesHeader_LT: Record "Sales Header";
+        SalesHeader_LT: Record "Sales Header";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
-        NextLineNo_L: Integer;
-        NextReturnLineNo_L: Integer;
         HeaderCreated_L: Boolean;
         ReturnHeaderCreated_L: Boolean;
+        NextLineNo_L: Integer;
+        NextReturnLineNo_L: Integer;
         ProcessInventoryWithdrawTxt: Label 'Process Inventory Withdraw';
     begin
         ININVRPTHeader_PT.TestField("Process Inventory Withdraw");
@@ -1297,18 +1283,18 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
     procedure ProcessInventoryCorrection(var ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; UpdateHeader_P: Boolean; ShowDialog_P: Boolean)
     var
         ININVRPTLine_LT: Record "BET FN IN INVRPT Line";
-        SalesHeader_LT: Record "Sales Header";
-        ReturnSalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
         ItemJournalLine_LT: Record "Item Journal Line";
-        ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
+        ReturnSalesHeader_LT: Record "Sales Header";
+        SalesHeader_LT: Record "Sales Header";
+        SalesLine_LT: Record "Sales Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
-        NextLineNo_L: Integer;
+        ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
         HeaderCreated_L: Boolean;
-        NextReturnLineNo_L: Integer;
         ReturnHeaderCreated_L: Boolean;
         PostingDate_L: Date;
+        NextLineNo_L: Integer;
+        NextReturnLineNo_L: Integer;
         ProcessInventoryCorrectionTxt: Label 'Process Inventory Correction';
     begin
         ININVRPTHeader_PT.TestField("Process Inventory Correction");
@@ -1417,8 +1403,8 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         SalesHeader_LT: Record "Sales Header";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
-        NextLineNo_L: Integer;
         HeaderCreated_L: Boolean;
+        NextLineNo_L: Integer;
         ProcessReturnToVendorTxt: Label 'Process Return to Vendor';
     begin
         ININVRPTHeader_PT.TestField("Process Returned Quantity");
@@ -1466,11 +1452,11 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         PhysInventoryOrderHeader_LT: Record "Phys. Invt. Order Header";
         PhysInvtRecordingHeader_LT: Record "Phys. Invt. Record Header";
         PhysInvtRecordingLine_LT: Record "Phys. Invt. Record Line";
-        PhysInvtRecFinish_LC: Codeunit "Phys. Invt. Rec.-Finish";
+        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        PhysInvtOrderPostFunct_LC: Codeunit "BET FN Phys Invt Ord Post Func";
         PhysInvtOrderFinish_LC: Codeunit "Phys. Invt. Order-Finish";
         PhysInvtOrderPost_LC: Codeunit "Phys. Invt. Order-Post";
-        PhysInvtOrderPostFunct_LC: Codeunit "BET FN Phys Invt Ord Post Func";
-        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        PhysInvtRecFinish_LC: Codeunit "Phys. Invt. Rec.-Finish";
         NextLineNo_L: Integer;
         ProcessPhysicalInventoryLbl: Label 'Process Physical Inventory';
     begin
@@ -1674,8 +1660,8 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
     procedure UpdateEAN(ININVRPTLine_PT: Record "BET FN IN INVRPT Line")
     var
         EAN_LT: Record "BET FN EAN";
-        ININVRPTLine_LT: Record "BET FN IN INVRPT Line";
         ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
+        ININVRPTLine_LT: Record "BET FN IN INVRPT Line";
     begin
         ININVRPTLine_LT.Get(ININVRPTLine_PT."Document No.", ININVRPTLine_PT."Line No.");
         ININVRPTHeader_LT.Get(ININVRPTLine_PT."Document No.");

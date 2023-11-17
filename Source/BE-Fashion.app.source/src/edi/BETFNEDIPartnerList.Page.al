@@ -10,85 +10,73 @@ page 5407750 "BET FN EDI Partner List"
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'EDI Partners';
-    CardPageID = "BET FN EDI Partner Card";
+    CardPageId = "BET FN EDI Partner Card";
     Editable = false;
     PageType = List;
     SourceTable = "BET FN EDI Partner";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("No. of Vendors Assigned"; Rec."No. of Vendors Assigned")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Vendors Assigned.';
+                    ToolTip = 'Specifies the number of Vendors Assigned.';
                 }
                 field("No. of Customer Assigned"; Rec."No. of Customer Assigned")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Customer Assigned.';
+                    ToolTip = 'Specifies the number of Customer Assigned.';
                 }
                 field("Process Type IN PRICAT"; Rec."Process Type IN PRICAT")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the IN PRICAT Process Type.';
+                    ToolTip = 'Specifies the IN PRICAT Process Type.';
                 }
                 field("Process Type IN ORDRSP"; Rec."Process Type IN ORDRSP")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the IN ORDRSP Process Type.';
+                    ToolTip = 'Specifies the IN ORDRSP Process Type.';
                 }
                 field("Process Type IN DESADV"; Rec."Process Type IN DESADV")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the IN DESADV Process Type.';
+                    ToolTip = 'Specifies the IN DESADV Process Type.';
                 }
                 field("Process Type IN INVOIC"; Rec."Process Type IN INVOIC")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the IN INVOIC Process Type.';
+                    ToolTip = 'Specifies the IN INVOIC Process Type.';
                 }
                 field("Message Sender Type"; Rec."Message Sender Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Message Sender Type.';
+                    ToolTip = 'Specifies the Message Sender Type.';
                 }
                 field("Message Sender"; Rec."Message Sender")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Message Sender.';
+                    ToolTip = 'Specifies the Message Sender.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079201; Notes)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079200; Links)
             {
-                ApplicationArea = All;
             }
         }
     }
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("Verarbeitungsarten (ausgehend)")
             {
@@ -98,16 +86,15 @@ page 5407750 "BET FN EDI Partner List"
                 ObsoleteTag = '21.3';
                 action("Order Types")
                 {
-                    ApplicationArea = All;
                     Caption = 'Order Types';
-                    Tooltip = 'Order Types';
+                    ToolTip = 'Order Types';
                     Image = Category;
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22608 Pending removal - action will be replaced by new action Order Types (out)';
                     ObsoleteTag = '21.3';
-                    RunObject = Page "BET FN EDI Partner Order Type";
+                    RunObject = page "BET FN EDI Partner Order Type";
                     RunPageLink = "EDI Partner Code" = field(Code);
                 }
             }
@@ -116,11 +103,10 @@ page 5407750 "BET FN EDI Partner List"
                 Caption = 'Order Types (out)';
                 action("Order Types(out)")
                 {
-                    ApplicationArea = All;
                     Caption = 'Order Types (out)';
-                    Tooltip = 'Order Types (out)';
+                    ToolTip = 'Order Types (out)';
                     Image = Category;
-                    RunObject = Page "BET FN EDI Partner Order Type";
+                    RunObject = page "BET FN EDI Partner Order Type";
                     RunPageLink = "EDI Partner Code" = field(Code);
                 }
             }
@@ -129,30 +115,27 @@ page 5407750 "BET FN EDI Partner List"
                 Caption = 'Conversions';
                 action("Item Hierarchy Conversion")
                 {
-                    ApplicationArea = All;
                     Caption = 'Item Hierarchy Conversion';
-                    Tooltip = 'Item Hierarchy Conversion';
+                    ToolTip = 'Item Hierarchy Conversion';
                     Image = Category;
-                    RunObject = Page "BET FN EDI Ptnr ItemHrchy Conv";
-                    RunPageLink = "EDI Partner Code" = FIELD(Code);
+                    RunObject = page "BET FN EDI Ptnr ItemHrchy Conv";
+                    RunPageLink = "EDI Partner Code" = field(Code);
                 }
                 action("Product Group")
                 {
-                    ApplicationArea = All;
                     Caption = 'Product Group';
-                    Tooltip = 'Product Group';
+                    ToolTip = 'Product Group';
                     Image = Category;
-                    RunObject = Page "BET FN EDI Ptnr Prod Gr Convs";
-                    RunPageLink = "EDI Partner Code" = FIELD(Code);
+                    RunObject = page "BET FN EDI Ptnr Prod Gr Convs";
+                    RunPageLink = "EDI Partner Code" = field(Code);
                 }
                 action(Season)
                 {
-                    ApplicationArea = All;
                     Caption = 'Season';
-                    Tooltip = 'Season';
+                    ToolTip = 'Season';
                     Image = Category;
-                    RunObject = Page "BET FN EDI Partner Seas Convs";
-                    RunPageLink = "EDI Partner Code" = FIELD(Code);
+                    RunObject = page "BET FN EDI Partner Seas Convs";
+                    RunPageLink = "EDI Partner Code" = field(Code);
                 }
             }
             group("Process Types (in)")
@@ -160,49 +143,45 @@ page 5407750 "BET FN EDI Partner List"
                 Caption = 'Process Types (in)';
                 action("Auftragsarten (IN ORDERS)")
                 {
-                    ApplicationArea = All;
                     Caption = 'Auftragsarten (IN ORDERS)';
-                    Tooltip = 'Process Types (IN ORDERS)';
+                    ToolTip = 'Process Types (IN ORDERS)';
                     Image = Category;
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22608 Pending removal - action will be replaced by new action Process Types (IN ORDERS)';
                     ObsoleteTag = '21.3';
-                    RunObject = Page "BET FN EDI Partner IN Ords Typ";
-                    RunPageLink = "EDI Partner Code" = FIELD(Code);
+                    RunObject = page "BET FN EDI Partner IN Ords Typ";
+                    RunPageLink = "EDI Partner Code" = field(Code);
                 }
                 action("Process Types (IN ORDERS)")
                 {
-                    ApplicationArea = All;
                     Caption = 'Process Types (IN ORDERS)';
-                    Tooltip = 'Process Types (IN ORDERS)';
+                    ToolTip = 'Process Types (IN ORDERS)';
                     Image = Category;
-                    RunObject = Page "BET FN EDI Partner IN Ords Typ";
-                    RunPageLink = "EDI Partner Code" = FIELD(Code);
+                    RunObject = page "BET FN EDI Partner IN Ords Typ";
+                    RunPageLink = "EDI Partner Code" = field(Code);
                 }
                 action("Dokumentenarten (IN INVRPT)")
                 {
-                    ApplicationArea = All;
                     Caption = 'Dokumentenarten (IN INVRPT)';
-                    Tooltip = 'Document Types (IN INVRPT)';
+                    ToolTip = 'Document Types (IN INVRPT)';
                     Image = Category;
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#22608 Pending removal - action will be replaced by new action Document Types (IN INVRPT)';
                     ObsoleteTag = '21.3';
-                    RunObject = Page "BET FN EDI Ptnr INVRPT Doc Typ";
+                    RunObject = page "BET FN EDI Ptnr INVRPT Doc Typ";
                     RunPageLink = "EDI Partner Code" = field(Code);
                 }
                 action("Document Types (IN INVRPT)")
                 {
-                    ApplicationArea = All;
                     Caption = 'Document Types (IN INVRPT)';
-                    Tooltip = 'Document Types (IN INVRPT)';
+                    ToolTip = 'Document Types (IN INVRPT)';
                     Image = Category;
-                    RunObject = Page "BET FN EDI Ptnr INVRPT Doc Typ";
-                    RunPageLink = "EDI Partner Code" = FIELD(Code);
+                    RunObject = page "BET FN EDI Ptnr INVRPT Doc Typ";
+                    RunPageLink = "EDI Partner Code" = field(Code);
                 }
             }
         }

@@ -11,7 +11,6 @@ page 5407599 "BET FN ICDS Factbox"
         {
             field("Final Cust. Sales Order No."; SalesHeader."No.")
             {
-                ApplicationArea = All;
                 Caption = 'Final Cust. Sales Order No.';
                 ToolTip = 'Specifies the sales order no. of the final customer.';
                 trigger OnDrillDown()
@@ -24,7 +23,6 @@ page 5407599 "BET FN ICDS Factbox"
 
             field("IC Purchase Order No."; PurchaseHeader."No.")
             {
-                ApplicationArea = All;
                 Caption = 'IC Purchase Order No.';
                 ToolTip = 'Specifies the purchase order no. of the intercompany process.';
                 trigger OnDrillDown()
@@ -37,7 +35,6 @@ page 5407599 "BET FN ICDS Factbox"
 
             field("IC Sales Order No."; SalesHeader2."No.")
             {
-                ApplicationArea = All;
                 Caption = 'IC Sales Order No.';
                 ToolTip = 'Specifies the sales order no. of the intercompany process.';
                 trigger OnDrillDown()
@@ -51,9 +48,9 @@ page 5407599 "BET FN ICDS Factbox"
     }
 
     var
+        PurchaseHeader: Record "Purchase Header";
         SalesHeader: Record "Sales Header";
         SalesHeader2: Record "Sales Header";
-        PurchaseHeader: Record "Purchase Header";
         SourceRecordVariant: Variant;
 
     procedure SetSourceRecord(SourceRecordVariant2: Variant)

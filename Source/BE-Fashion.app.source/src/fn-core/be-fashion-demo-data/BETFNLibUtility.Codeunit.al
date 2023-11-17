@@ -1,10 +1,6 @@
 codeunit 5079249 "BET FN Lib. Utility"
 {
-    //Permissions = TableData "FA Setup" = m;
 
-    trigger OnRun()
-    begin
-    end;
 
     var
         KeyNotFoundErr: Label 'Field "%1" must be part of the primary key in the Table "%2".', Comment = '%1: field, %2: table';
@@ -84,9 +80,9 @@ codeunit 5079249 "BET FN Lib. Utility"
         RecRef2: RecordRef;
         FieldRef: FieldRef;
         FieldRef2: FieldRef;
-        KeyRef: KeyRef;
-        FieldCount: Integer;
         LineNumberFound: Boolean;
+        FieldCount: Integer;
+        KeyRef: KeyRef;
     begin
         // Find the value of Line No. for a new line in the Record passed as Record Ref.
         // 1. It is assumed that the field passed is part of the primary key.
@@ -103,7 +99,7 @@ codeunit 5079249 "BET FN Lib. Utility"
         end;
         if not LineNumberFound then begin
             FieldRef := RecRef2.Field(FieldNo);
-            Error(StrSubstNo(KeyNotFoundErr, FieldRef.Name, RecRef2.Name));
+            Error(KeyNotFoundErr, FieldRef.Name, RecRef2.Name);
         end;
 
         if RecRef2.FindLast() then begin

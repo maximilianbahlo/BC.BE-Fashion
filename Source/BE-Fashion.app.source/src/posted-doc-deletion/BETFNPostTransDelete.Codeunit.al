@@ -4,10 +4,7 @@
 /// </summary>
 codeunit 5407598 "BET FN Post Trans Delete"
 {
-    trigger OnRun()
-    begin
 
-    end;
 
     var
         TransRcptDeletionErr: Label 'You cannot delete posted transfer receipt documents that are posted after %1. \\The date is defined by the Allow Trans. Rcpt. Del. Before field in the Fashion Setup window.', Comment = '%1 - Posting Date';

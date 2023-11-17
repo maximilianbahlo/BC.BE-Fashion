@@ -61,7 +61,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
             field("BET FN Source Type"; Rec."BET FN Source Type")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Source Type.';
+                ToolTip = 'Specifies the Source Type.';
                 Editable = false;
                 QuickEntry = false;
                 Visible = false;
@@ -69,27 +69,27 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
             field("BET FN Source No"; Rec."BET FN Source No")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Source No.';
+                ToolTip = 'Specifies the Source No.';
                 Editable = false;
                 QuickEntry = false;
             }
             field("BET FN Inventory Zone"; Rec."BET FN Inventory Zone")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Inventory Zone.';
+                ToolTip = 'Specifies the Inventory Zone.';
                 QuickEntry = false;
             }
             field("BET FN MDE Recording Completed"; Rec."BET FN MDE Recording Completed")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies if the MDE Recording is completed.';
+                ToolTip = 'Specifies if the MDE Recording is completed.';
                 Editable = false;
                 QuickEntry = false;
             }
             field("BET FN User Recorded"; Rec."BET FN User Recorded")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the User.';
+                ToolTip = 'Specifies the User.';
                 Editable = false;
                 Importance = Additional;
                 QuickEntry = false;
@@ -97,14 +97,14 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
             field("BET FN Is Cancel Recording"; Rec."BET FN Is Cancel Recording")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies if the Recording is used for Canceling.';
+                ToolTip = 'Specifies if the Recording is used for Canceling.';
                 Editable = false;
                 QuickEntry = false;
             }
             field("BET FN Canceled By Rcdg No"; Rec."BET FN Canceled By Rcdg No")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Recording No. that has cancelled the document.';
+                ToolTip = 'Specifies the Recording No. that has cancelled the document.';
                 Editable = false;
                 QuickEntry = false;
             }
@@ -118,7 +118,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                 field("BET FN ScannField"; Barcode_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Scanfield.';
+                    ToolTip = 'Specifies the Scanfield.';
                     Caption = 'Scanfield';
 
                     trigger OnValidate()
@@ -161,14 +161,14 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                 field("BET FN Cancel"; Cancel_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if the item should be canceled.';
+                    ToolTip = 'Specifies if the item should be canceled.';
                     Caption = 'Cancel';
                     QuickEntry = false;
                 }
                 field("BET FN Factor"; Factor_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Scan Factor.';
+                    ToolTip = 'Specifies the Scan Factor.';
                     Caption = 'Scan Factor';
                     Enabled = EnabledScanFactor_G;
                     QuickEntry = false;
@@ -179,7 +179,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                     field("BET FN LastScanItemNo"; LastScanItemNo_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Item No.';
+                        ToolTip = 'Specifies the Item No.';
                         Caption = 'Item No.';
                         Editable = false;
                         QuickEntry = false;
@@ -187,7 +187,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                     field("BET FN LastScanItemDescription"; LastScanItemDescription_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Item Description.';
+                        ToolTip = 'Specifies the Item Description.';
                         Caption = 'Item Description';
                         Editable = false;
                         QuickEntry = false;
@@ -195,7 +195,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                     field("BET FN LastScanColour"; LastScanColour_G + '  ' + LastScanColourText_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Colour.';
+                        ToolTip = 'Specifies the Colour.';
                         Caption = 'Colour';
                         Editable = false;
                         QuickEntry = false;
@@ -203,7 +203,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                     field("BET FN LastScanSize"; LastScanSize_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Size.';
+                        ToolTip = 'Specifies the Size.';
                         Caption = 'Size';
                         Editable = false;
                         QuickEntry = false;
@@ -211,7 +211,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                     field("BET FN LastEAN"; LastEAN_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Barcode.';
+                        ToolTip = 'Specifies the Barcode.';
                         Caption = 'Barcode';
                         Editable = false;
                         QuickEntry = false;
@@ -219,7 +219,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                     field("BET FN QtyScannedLastSKU"; QtyScannedLastSKU_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Quantity.';
+                        ToolTip = 'Specifies the Quantity.';
                         BlankZero = true;
                         Caption = 'Qty. last SKU scanned from User';
                         DecimalPlaces = 0 : 2;
@@ -229,7 +229,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                     field("BET FN QtyTotalScanned"; QtyTotalScanned_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the total scanned Quantity.';
+                        ToolTip = 'Specifies the total scanned Quantity.';
                         BlankZero = true;
                         Caption = 'Total Qty. scanned';
                         DecimalPlaces = 0 : 2;
@@ -302,7 +302,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
             {
                 ApplicationArea = All;
                 Caption = 'Check Document';
-                Tooltip = 'Check Document';
+                ToolTip = 'Check Document';
                 Image = CheckList;
                 Visible = false;
 
@@ -322,7 +322,7 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
             {
                 ApplicationArea = All;
                 Caption = 'Record Phys. Inventory';
-                Tooltip = 'Record Phys. Inventory';
+                ToolTip = 'Record Phys. Inventory';
                 Image = PhysicalInventory;
                 Visible = false;
 
@@ -355,8 +355,8 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
     trigger OnOpenPage()
     var
         UserSetup_LT: Record "User Setup";
-        PhysInvtRecordHeaderFunc_LC: Codeunit "BET FN Phys Invt Rec Hdr Func";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        PhysInvtRecordHeaderFunc_LC: Codeunit "BET FN Phys Invt Rec Hdr Func";
     begin
         EnabledScanFactor_G := UserSetup_LT.Get(UserId()); //AND UserSetup_LT."Inv. Change Scan Qty. allowed";
         Factor_G := 1;
@@ -373,18 +373,18 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
     end;
 
     var
-        BETFNFashionSetup: rECORD "BET FN Fashion Setup";
-        Barcode_G: Code[20];
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         Cancel_G: Boolean;
-        Factor_G: Integer;
         EnabledScanFactor_G: Boolean;
-        LastScanItemNo_G: Code[20];
-        LastScanItemDescription_G: Text[50];
+        UseAssignedColours: Boolean;
         LastScanSize_G: Code[10];
-        LastScanColour_G: Code[35];
-        LastScanColourText_G: Text[50];
+        Barcode_G: Code[20];
         LastEAN_G: Code[20];
+        LastScanItemNo_G: Code[20];
+        LastScanColour_G: Code[35];
         QtyScannedLastSKU_G: Decimal;
         QtyTotalScanned_G: Decimal;
-        UseAssignedColours: Boolean;
+        Factor_G: Integer;
+        LastScanColourText_G: Text[50];
+        LastScanItemDescription_G: Text[50];
 }

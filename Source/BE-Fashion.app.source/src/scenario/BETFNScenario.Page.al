@@ -12,99 +12,83 @@ page 5138654 "BET FN Scenario"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Start Date"; Rec."Start Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Start Date.';
+                    ToolTip = 'Specifies the Start Date.';
                 }
                 field("End Date"; Rec."End Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the End Date.';
+                    ToolTip = 'Specifies the End Date.';
                 }
                 field("Opening Stock"; Rec."Opening Stock")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Opening Stock.';
+                    ToolTip = 'Specifies the Opening Stock.';
                     DecimalPlaces = 0 : 0;
                 }
                 field("Real. Sal. Am. per Year"; Rec."Real. Sal. Am. per Year")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Real. Sal. Am. per Year.';
+                    ToolTip = 'Specifies the Real. Sal. Am. per Year.';
                     DecimalPlaces = 0 : 0;
                 }
                 field(Deduction; Rec.Deduction)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Deduction.';
+                    ToolTip = 'Specifies the Deduction.';
                     DecimalPlaces = 0 : 0;
                 }
                 field(Discount; Rec.Discount)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Discount.';
+                    ToolTip = 'Specifies the Discount.';
                     DecimalPlaces = 0 : 0;
                 }
                 field("Purchase Value Gross"; Rec."Purchase Value Gross")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchase Value Gross.';
+                    ToolTip = 'Specifies the Purchase Value Gross.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                 }
                 field("Closing Stock"; Rec."Closing Stock")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Closing Stock.';
+                    ToolTip = 'Specifies the Closing Stock.';
                     DecimalPlaces = 0 : 0;
                 }
                 field(Active; Rec.Active)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Active.';
+                    ToolTip = 'Specifies the Active.';
                     Editable = false;
                 }
                 field("Closing Stock Rate"; Rec."Closing Stock Rate")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Closing Stock Rate.';
+                    ToolTip = 'Specifies the Closing Stock Rate.';
                 }
                 field("Calculation (act.)"; Rec."Calculation (act.)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Calculation (act.).';
+                    ToolTip = 'Specifies the Calculation (act.).';
                     Caption = 'Kalkulation (WE)';
                 }
                 field(Fluctuation; Rec.Fluctuation)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Fluctuation.';
+                    ToolTip = 'Specifies the Fluctuation.';
                 }
                 field("Purch. Val. in Purch. Order %"; Rec."Purch. Val. in Purch. Order %")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purch. Val. in Purch. Order %.';
+                    ToolTip = 'Specifies the Purch. Val. in Purch. Order %.';
                 }
                 field("VAT %"; Rec."VAT %")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the VAT %.';
+                    ToolTip = 'Specifies the VAT %.';
                 }
             }
             group(Dimensions)
@@ -112,7 +96,6 @@ page 5138654 "BET FN Scenario"
                 Caption = 'Dimensions';
                 part(Subform1; "BET FN Scenario Dimension")
                 {
-                    ApplicationArea = All;
                     SubPageLink = "Scenario Code" = field(Code);
                 }
             }
@@ -121,16 +104,15 @@ page 5138654 "BET FN Scenario"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action(CreateStatistic)
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Statistic Entries';
-                    Tooltip = 'Create Statistic Entries';
+                    ToolTip = 'Create Statistic Entries';
                     Image = Statistics;
 
                     trigger OnAction()
@@ -140,9 +122,8 @@ page 5138654 "BET FN Scenario"
                 }
                 action(CreatePurchStatistic)
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Purchase Entries';
-                    Tooltip = 'Create Purchase Entries';
+                    ToolTip = 'Create Purchase Entries';
                     Image = Purchase;
 
                     trigger OnAction()
@@ -155,9 +136,8 @@ page 5138654 "BET FN Scenario"
                 }
                 action(CopyScenarioAction)
                 {
-                    ApplicationArea = All;
                     Caption = 'Copy scenario';
-                    Tooltip = 'Copy scenario';
+                    ToolTip = 'Copy scenario';
                     Image = CopyDocument;
 
                     trigger OnAction()

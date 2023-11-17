@@ -193,12 +193,12 @@ report 5079414 "BET FN Package Content List"
                 var
                     BETFNFashionSetup: Record "BET FN Fashion Setup";
                     BETFNSizesAssigned: Record "BET FN Sizes Assigned";
-                    FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                     BETCODFunctions: Codeunit "BET COD Functions";
                     BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
+                    FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                     RecRef_LTR: RecordRef;
-                    OutStream_L: OutStream;
                     InStream_L: InStream;
+                    OutStream_L: OutStream;
                 begin
                     if Number = 1 then
                         TempPackageLine_GTT.FindSet()
@@ -558,8 +558,8 @@ report 5079414 "BET FN Package Content List"
                 var
                     FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                     RecRef_LTR: RecordRef;
-                    OutStream_L: OutStream;
                     InStream_L: InStream;
+                    OutStream_L: OutStream;
                 begin
                     if Number = 1 then
                         TempPrintMatrixContainer_GTT.FindSet()
@@ -607,11 +607,11 @@ report 5079414 "BET FN Package Content List"
             trigger OnAfterGetRecord()
             var
                 BETFNFashionSetup: Record "BET FN Fashion Setup";
-                FormatAddr_LC: Codeunit "Format Address";
-                FormatAddressFunctions_LC: Codeunit "BET FN Format Address Funcs";
-                Language_LC: Codeunit Language;
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
+                FormatAddressFunctions_LC: Codeunit "BET FN Format Address Funcs";
+                FormatAddr_LC: Codeunit "Format Address";
+                Language_LC: Codeunit Language;
             begin
                 WhsShipHeader_GT.Get("Shipment No.");
 
@@ -664,7 +664,7 @@ report 5079414 "BET FN Package Content List"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -693,14 +693,14 @@ report 5079414 "BET FN Package Content List"
                     {
                         ApplicationArea = All;
                         Caption = 'Print Item Picture';
-                        Tooltip = 'Print Item Picture';
+                        ToolTip = 'Print Item Picture';
                     }
                     field(PrintAllSizes; PrintAllSizes_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Print all Sizes';
                         Enabled = PrintMatrix_G;
-                        Tooltip = 'Print all Sizes';
+                        ToolTip = 'Print all Sizes';
 
                         trigger OnValidate()
                         begin
@@ -715,7 +715,7 @@ report 5079414 "BET FN Package Content List"
                         ApplicationArea = All;
                         Caption = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
-                        Tooltip = 'Compress Sizes.';
+                        ToolTip = 'Compress Sizes.';
 
                         trigger OnValidate()
                         begin
@@ -748,47 +748,47 @@ report 5079414 "BET FN Package Content List"
     end;
 
     var
-        CompanyInf_GT: Record "Company Information";
-        SalesSetup_GT: Record "Sales & Receivables Setup";
-        Customer_GT: Record Customer;
-        Item_GT: Record Item;
         TempPackageLine_GTT: Record "BET FN Package Line" temporary;
-        WhsShipHeader_GT: Record "Warehouse Shipment Header";
         TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
         TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
+        CompanyInf_GT: Record "Company Information";
+        Customer_GT: Record Customer;
+        Item_GT: Record Item;
+        SalesSetup_GT: Record "Sales & Receivables Setup";
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
+        WhsShipHeader_GT: Record "Warehouse Shipment Header";
         TempBlob_GC: Codeunit "Temp Blob";
-        ShipToAddr: array[8] of Text[50];
-        CompanyAddr_G: array[8] of Text[50];
-        DocNoBarcode_G: Text[30];
-        EANBarcode_G: Text[30];
-        TotalQty_G: Decimal;
-        PageLbl: Label 'Page';
-        Recipient_CaptionLbl: Label 'Recipient:';
-        Sender_CaptionLbl: Label 'Sender:';
-        Package_ContentCaptionLbl: Label 'Package Content';
-        BarcodeCaptionLbl: Label 'Barcode';
-        Quant_CaptionLbl: Label 'Quant.';
-        SizeCaptionLbl: Label 'Size';
-        ColourCaptionLbl: Label 'Colour';
-        DescriptionCaptionLbl: Label 'Description';
-        article_numberCaptionLbl: Label 'Item No.';
-        BoxCaptionLbl: Label 'Box';
-        WeightCaptionLbl: Label 'Weight';
-        kgCaptionLbl: Label 'kg';
-        Total_CaptionLbl: Label 'Total:';
+        CompressSizes_G: Boolean;
+        PrintAllSizes_G: Boolean;
         PrintCompanyLogo_G: Boolean;
+        PrintFourthMatrixLine_G: Boolean;
+        PrintItemPicture_G: Boolean;
         PrintMatrix_G: Boolean;
         PrintSecondMatrixLine_G: Boolean;
-        PrintItemPicture_G: Boolean;
-        SrLbl: Label 'SR';
-        PrintAllSizes_G: Boolean;
-        ReportNo_G: Code[20];
-        CompressSizes_G: Boolean;
         PrintThirdMatrixLine_G: Boolean;
-        PrintFourthMatrixLine_G: Boolean;
+        ReportNo_G: Code[20];
+        TotalQty_G: Decimal;
+        article_numberCaptionLbl: Label 'Item No.';
+        BarcodeCaptionLbl: Label 'Barcode';
+        BoxCaptionLbl: Label 'Box';
+        ColourCaptionLbl: Label 'Colour';
+        DescriptionCaptionLbl: Label 'Description';
+        kgCaptionLbl: Label 'kg';
+        Package_ContentCaptionLbl: Label 'Package Content';
+        PageLbl: Label 'Page';
+        Quant_CaptionLbl: Label 'Quant.';
+        Recipient_CaptionLbl: Label 'Recipient:';
+        Sender_CaptionLbl: Label 'Sender:';
+        SizeCaptionLbl: Label 'Size';
+        SrLbl: Label 'SR';
+        Total_CaptionLbl: Label 'Total:';
+        WeightCaptionLbl: Label 'Weight';
         DocNoBarcodeBase64: Text;
         EANBarcodeBase64: Text;
+        DocNoBarcode_G: Text[30];
+        EANBarcode_G: Text[30];
+        CompanyAddr_G: array[8] of Text[50];
+        ShipToAddr: array[8] of Text[50];
 
     procedure FillTempPackageLines(var PackageLine_PT: Record "BET FN Package Line"; PackageHeaderNo_P: Code[20])
     var

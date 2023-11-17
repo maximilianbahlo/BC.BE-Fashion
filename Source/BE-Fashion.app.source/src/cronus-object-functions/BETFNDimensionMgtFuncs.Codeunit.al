@@ -4,14 +4,7 @@
 /// </summary>
 codeunit 5079409 "BET FN Dimension Mgt Funcs"
 {
-    // beterna USC 07.02.2018 - Objekt angelegt
-    //                        - Quellcode aus CU 408 ausgelagert
-    // beterna CLI 28.06.2019 - Code-Isolierung: FN-Code ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure SetupObjectNoList_FN(var TempAllObjWithCaption_PTT: Record AllObjWithCaption temporary)
     var
@@ -27,8 +20,8 @@ codeunit 5079409 "BET FN Dimension Mgt Funcs"
     procedure CheckDimValuePostingForTransferOrderPost_FN(TransferHeader_PT: Record "Transfer Header"; TransferLine_PT: Record "Transfer Line"; var IsHandled_P: Boolean)
     var
         DimMgt_LC: Codeunit DimensionManagement;
-        TableIDArr_L: array[10] of Integer;
         NumberArr_L: array[10] of Code[20];
+        TableIDArr_L: array[10] of Integer;
         DimensionsAreNotValidErr: Label 'The dimensions that are used in transfer order %1, line no. %2 are not valid. %3.', Comment = '%1 %2 %3';
     begin
         // beterna CLI 28.06.2019

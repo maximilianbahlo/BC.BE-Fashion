@@ -178,7 +178,7 @@ report 5407611 "BET FN Sales Analysis Dynamic"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group("Evaluation Period")
                 {
@@ -361,8 +361,8 @@ report 5407611 "BET FN Sales Analysis Dynamic"
     trigger OnPreReport()
     var
         CompanyTxt: Label 'Company';
-        TopTxt: Label 'Top';
         ObjectIdTxt: Label '5407611';
+        TopTxt: Label 'Top';
     begin
         RequestID := 0;
         ReportName := StrSubstNo('%1 %2', TopTxt, TopVar);
@@ -418,22 +418,22 @@ report 5407611 "BET FN Sales Analysis Dynamic"
         Apostrophe: Char;
         EndDate: Date;
         StartDate: Date;
-        ListID: Integer;
-        TopVar: Integer;
-        SortOrder: Enum "BET FN Sort Order";
-        SortKey: Enum "BET FN Sales Any Dyn Sort Key";
-        ReportName: Text;
-        ServerName: Text;
-        CompanyName: Text;
-        DetailFilter: Text[250];
         Detail: Enum "BET FN Sales Any Dyn Grouping";
         Filter1: Enum "BET FN Sales Any Dyn Grouping";
-        FilterSelection1: Text[250];
         Filter2: Enum "BET FN Sales Any Dyn Grouping";
-        FilterSelection2: Text[250];
-        TopText: Text;
+        SortKey: Enum "BET FN Sales Any Dyn Sort Key";
+        SortOrder: Enum "BET FN Sort Order";
+        ListID: Integer;
         RequestID: Integer;
+        TopVar: Integer;
+        CompanyName: Text;
         ObjectID: Text;
+        ReportName: Text;
+        ServerName: Text;
+        TopText: Text;
+        DetailFilter: Text[250];
+        FilterSelection1: Text[250];
+        FilterSelection2: Text[250];
 
     local procedure CheckFilter(FilterType: Enum "BET FN Filter Types")
     begin
@@ -506,14 +506,14 @@ report 5407611 "BET FN Sales Analysis Dynamic"
 
     local procedure GetLookupText(LookupFrom: Enum "BET FN Filter Types") LookupText: Text
     var
-        BrandsList: Page "BET FN Brands List";
-        ItemList: Page "Item List";
-        ItemCategories: Page "Item Categories";
-        MainWaregroup: Page "BET FN Main Waregroup";
-        VendorList: Page "Vendor List";
-        LocationList: Page "Location List";
-        CustomerList: Page "Customer List";
         AgentList: Page "BET FN Agent List";
+        BrandsList: Page "BET FN Brands List";
+        MainWaregroup: Page "BET FN Main Waregroup";
+        CustomerList: Page "Customer List";
+        ItemCategories: Page "Item Categories";
+        ItemList: Page "Item List";
+        LocationList: Page "Location List";
+        VendorList: Page "Vendor List";
         LookupType: Enum "BET FN Sales Any Dyn Grouping";
     begin
         case LookupFrom of
@@ -535,7 +535,7 @@ report 5407611 "BET FN Sales Analysis Dynamic"
                         LookupText := ItemList.GetSelectionFilter();
                 end;
 
-            LookupType::"Waregroup":
+            LookupType::Waregroup:
                 begin
                     ItemCategories.LookupMode(true);
                     if ItemCategories.RunModal() = Action::LookupOK then

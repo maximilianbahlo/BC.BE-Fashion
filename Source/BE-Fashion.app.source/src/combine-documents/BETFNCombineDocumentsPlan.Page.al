@@ -9,10 +9,11 @@ page 5079275 "BET FN Combine Documents Plan."
     Caption = 'Combine Documents Planning';
     PageType = Card;
     SourceTable = "BET FN Combine Documents Plan.";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -20,22 +21,18 @@ page 5079275 "BET FN Combine Documents Plan."
 
                 field("Customer No."; Rec."Customer No.")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Customer No. field.';
                 }
                 field("Customer Name"; Rec."Customer Name")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Customer Name field.';
                 }
                 field("Document Type"; Rec."Document Type")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies what type of documents will be combined.';
                 }
                 field("Automatic Document Posting"; Rec."Automatic Document Posting")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies if the resulting document will be posted automatically, without a visual check.';
                 }
             }
@@ -45,7 +42,6 @@ page 5079275 "BET FN Combine Documents Plan."
 
                 field(Interval; Rec.Interval)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Interval field.';
 
                     trigger OnValidate()
@@ -55,7 +51,6 @@ page 5079275 "BET FN Combine Documents Plan."
                 }
                 field("Monthly Interval"; Rec."Monthly Interval")
                 {
-                    ApplicationArea = All;
                     Editable = MonthlyEdit;
                     ToolTip = 'Specifies the value of the Monthly Interval field.';
 
@@ -66,13 +61,11 @@ page 5079275 "BET FN Combine Documents Plan."
                 }
                 field("Specific Day"; Rec."Specific Day")
                 {
-                    ApplicationArea = All;
                     Editable = SpecificDayEdit;
                     ToolTip = 'Specifies the value of the Specific Day field.';
                 }
                 field("Next Execution Date"; Rec."Next Execution Date")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Next Execution Date field.';
                 }
                 group(Group)
@@ -82,37 +75,30 @@ page 5079275 "BET FN Combine Documents Plan."
 
                     field(Monday; Rec.Monday)
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies if the Combine Documents task will be executed on Modays.';
                     }
                     field(Tuesday; Rec.Tuesday)
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies if the Combine Documents task will be executed on Tuesdays.';
                     }
                     field(Wednesday; Rec.Wednesday)
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies if the Combine Documents task will be executed on Wednesdays.';
                     }
                     field(Thursday; Rec.Thursday)
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies if the Combine Documents task will be executed on Thursdays.';
                     }
                     field(Friday; Rec.Friday)
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies if the Combine Documents task will be executed on Fridays.';
                     }
                     field(Saturday; Rec.Saturday)
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies if the Combine Documents task will be executed on Saturdays.';
                     }
                     field(Sunday; Rec.Sunday)
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies if the Combine Documents task will be executed on Sundays.';
                     }
                 }
@@ -123,17 +109,14 @@ page 5079275 "BET FN Combine Documents Plan."
 
                 field("Filter Date On"; Rec."Filter Date On")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the field that will be used to filter the date on.';
                 }
                 field("Filter Date Until"; Rec."Filter Date Until")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Filter Date Until field.';
                 }
                 field("Calculation Until"; Rec."Calculation Until")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the maximum date of the documents to be combined.';
                 }
             }
@@ -143,7 +126,6 @@ page 5079275 "BET FN Combine Documents Plan."
 
                 field("Last Execution Date"; Rec."Last Execution")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Last Execution field.';
                 }
             }
@@ -161,7 +143,6 @@ page 5079275 "BET FN Combine Documents Plan."
 
                 action("&Increase Next Execution Date")
                 {
-                    ApplicationArea = All;
                     Caption = 'Increase Next Execution Date';
                     Image = Add;
                     ToolTip = 'Increase the Next Execution Date by one iteration.';
@@ -174,7 +155,6 @@ page 5079275 "BET FN Combine Documents Plan."
                 }
                 action("&Reset Next Execution Date")
                 {
-                    ApplicationArea = All;
                     Caption = 'Reset Next Execution Date';
                     Image = Restore;
                     ToolTip = 'Reset the Next Execution Date to the closest date calculated for the current workdate.';
@@ -208,9 +188,9 @@ page 5079275 "BET FN Combine Documents Plan."
     end;
 
     var
-        WeeklyEdit: Boolean;
         MonthlyEdit: Boolean;
         SpecificDayEdit: Boolean;
+        WeeklyEdit: Boolean;
 
     /// <summary>
     /// Sets the Editable property of Interval-specific fields on the page.

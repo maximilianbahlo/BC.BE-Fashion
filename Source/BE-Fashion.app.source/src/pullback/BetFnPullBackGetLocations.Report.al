@@ -16,7 +16,7 @@ report 5594103 "BET FN Pull Back Get Locations"
             trigger OnAfterGetRecord()
             begin
                 RunOk_G := true;
-                CurrReport.break();
+                CurrReport.Break();
             end;
         }
     }

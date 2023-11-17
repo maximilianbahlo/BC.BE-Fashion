@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5138711 "BET FN Currency Functions"
 {
-    // beterna KWE 26.07.2019 - angelegt
-    // beterna KWE 07.08.2019 - Fkt. "ValidateISOCode_FN" angelegt
 
-    trigger OnRun()
-    begin
-    end;
 
     procedure CheckCurrency_FN(Currency_PT: Record Currency)
     var

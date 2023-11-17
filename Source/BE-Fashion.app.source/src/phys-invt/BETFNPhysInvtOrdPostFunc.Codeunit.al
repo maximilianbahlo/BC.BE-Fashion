@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5138699 "BET FN Phys Invt Ord Post Func"
 {
-    // SKe 19.07.2019 - erstellt.
-    // FD  16.07.2021 - #14998 Anpassung FillFNFieldsOnItemJnlPostLine() Mengenvalidierung.
 
-    trigger OnRun()
-    begin
-    end;
 
     procedure UpdatePhysInventoryManagement(PhysInvtOrderHeader_PT: Record "Phys. Invt. Order Header"; PstdPhysInvtOrderHdr_PT: Record "Pstd. Phys. Invt. Order Hdr")
     var

@@ -8,10 +8,11 @@ page 5407689 "BET FN MDE Whse Pick Activs"
     Editable = false;
     SourceTable = "BET FN MDE Cue";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Control5079208)
             {
@@ -21,7 +22,6 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                     Caption = 'Single';
                     field("Whse. Single Picks (unsigned)"; Rec."Whse. Single Picks (unsigned)")
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the Picking Documents for Single Orders, which are unsigned.';
 
                         trigger OnDrillDown()
@@ -32,7 +32,6 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                     }
                     field("Whse. Single Picks (assigned)"; Rec."Whse. Single Picks (assigned)")
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the Picking Documents for Single Orders, which are signed.';
 
                         trigger OnDrillDown()
@@ -47,7 +46,6 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                     Caption = 'Multi';
                     field("Whse. Multi Picks (unsigned)"; Rec."Whse. Multi Picks (unsigned)")
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the Picking Documents for Multi Orders, which are unsigned.';
 
                         trigger OnDrillDown()
@@ -58,7 +56,6 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                     }
                     field("Whse. Multi Picks (assigned)"; Rec."Whse. Multi Picks (assigned)")
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the Picking Documents for Multi Orders, which are signed.';
 
                         trigger OnDrillDown()
@@ -73,7 +70,6 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                     Caption = 'Multi';
                     field("Whse.OneItemPicks (unsigned)"; Rec."Whse.OneItemPicks (unsigned)")
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the Picking Documents for One Item Orders, which are unsigned.';
 
                         trigger OnDrillDown()
@@ -84,7 +80,6 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                     }
                     field("Whse.OneItem Picks (assigned)"; Rec."Whse.OneItem Picks (assigned)")
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the Picking Documents for One Item Orders, which are signed.';
 
                         trigger OnDrillDown()
@@ -103,9 +98,8 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                     {
                         action(Action5079210)
                         {
-                            ApplicationArea = All;
                             Caption = 'Picking';
-                            RunObject = Page "BET FN MDE Pick Whse Activity";
+                            RunObject = page "BET FN MDE Pick Whse Activity";
                             RunPageMode = View;
                             ToolTip = 'Start the Picking Process for Single Orders.';
                             Image = TileBlue;
@@ -117,18 +111,16 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                         }
                         action("Picking Single Orders")
                         {
-                            ApplicationArea = All;
                             Caption = 'Picking';
                             ToolTip = 'Picking.';
-                            RunObject = Page "BET FN MDE Pick Whse Activity";
+                            RunObject = page "BET FN MDE Pick Whse Activity";
                             RunPageMode = View;
                             Image = TileBlue;
                         }
                         action(Action5079212)
                         {
-                            ApplicationArea = All;
                             Caption = 'Multi';
-                            RunObject = Page "BET FN MDE Multi Ord WhseActiv";
+                            RunObject = page "BET FN MDE Multi Ord WhseActiv";
                             RunPageMode = View;
                             ToolTip = 'Start the Picking Process for Multi Orders.';
                             Image = TileGreen;
@@ -140,18 +132,16 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                         }
                         action("Picking Multi Orders")
                         {
-                            ApplicationArea = All;
                             Caption = 'Multi';
                             ToolTip = 'Multi.';
-                            RunObject = Page "BET FN MDE Multi Ord WhseActiv";
+                            RunObject = page "BET FN MDE Multi Ord WhseActiv";
                             RunPageMode = View;
                             Image = TileGreen;
                         }
                         action("One Item")
                         {
-                            ApplicationArea = All;
                             Caption = 'One Item';
-                            RunObject = Page "BET FN MDE One Item WhseActivs";
+                            RunObject = page "BET FN MDE One Item WhseActivs";
                             RunPageMode = View;
                             ToolTip = 'Start the Picking Process for One Item Orders.';
                             Image = TileYellow;
@@ -164,15 +154,14 @@ page 5407689 "BET FN MDE Whse Pick Activs"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(Picking)
             {
-                ApplicationArea = All;
                 Caption = 'Picking';
-                Tooltip = 'Picking';
+                ToolTip = 'Picking';
                 Image = FaultDefault;
-                RunObject = Page "BET FN MDE Pick Whse Activity";
+                RunObject = page "BET FN MDE Pick Whse Activity";
             }
         }
         area(Promoted)

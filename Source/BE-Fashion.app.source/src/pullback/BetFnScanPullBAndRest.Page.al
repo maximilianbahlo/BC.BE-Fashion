@@ -9,7 +9,7 @@ page 5594109 "BET FN Scan Pull B. and Rest."
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Scan)
             {
@@ -22,7 +22,6 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                     Enabled = false;
                     Style = StrongAccent;
                     StyleExpr = true;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Source Document Type.';
                 }
                 field(ActionType_G2; ActionType_G)
@@ -32,15 +31,13 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                     Enabled = false;
                     Style = Favorable;
                     StyleExpr = true;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Action Type.';
                 }
                 field(ForLocation; FromLocation_GT.Code)
                 {
                     Caption = 'From Location';
-                    Editable = fromLocationEditable_G;
-                    Enabled = fromLocationEditable_G;
-                    ApplicationArea = All;
+                    Editable = FromLocationEditable_G;
+                    Enabled = FromLocationEditable_G;
                     ToolTip = 'Specifies the From Location.';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -61,14 +58,12 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                     Caption = 'From Location Name';
                     Editable = IsEditable_G;
                     Enabled = IsEditable_G;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the From Location Name.';
                 }
                 field(SourceDocumentNo_G2; SourceDocumentNo_G)
                 {
                     Caption = 'Scan field Vendor Shipment No.';
                     Importance = Promoted;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Scan field Vendor Shipment No..';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -122,7 +117,6 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                     Caption = 'Document No.';
                     Editable = false;
                     Enabled = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Document No..';
                 }
                 field(PullBackScanRequest_GTFromLocationCode; PullBackScanRequest_GT."From Location Code")
@@ -130,7 +124,6 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                     Caption = 'From Location Code';
                     Editable = false;
                     Enabled = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the From Location Code.';
                 }
                 field(FromLocation_GTName2; FromLocation_GT.Name)
@@ -138,7 +131,6 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                     Caption = 'From Location Name';
                     Editable = false;
                     Enabled = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the From Location Name.';
                 }
                 field(PullBackScanRequest_GTToLocationCode; PullBackScanRequest_GT."To Location Code")
@@ -146,7 +138,6 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                     Caption = 'To Location Code';
                     Editable = false;
                     Enabled = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the To Location Code.';
                 }
                 field(ToLocation_GTName; ToLocation_GT.Name)
@@ -154,7 +145,6 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                     Caption = 'To Location Name';
                     Editable = false;
                     Enabled = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the To Location Name.';
                 }
                 field(PullBackScanRequest_GTRequestCreatedDate; PullBackScanRequest_GT."Request Created Date")
@@ -162,7 +152,6 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                     Caption = 'Request Created Date';
                     Editable = false;
                     Enabled = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Request Created Date.';
                 }
             }
@@ -175,7 +164,6 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                     Caption = 'Document No.';
                     Editable = false;
                     Enabled = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Document No..';
                 }
                 field(RestackingScanRequest_GTFromLocationCode; RestackingScanRequest_GT."From Location Code")
@@ -183,7 +171,6 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                     Caption = 'From Location Code';
                     Editable = false;
                     Enabled = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the From Location Code.';
                 }
                 field(FromLocationName; FromLocation_GT.Name)
@@ -191,7 +178,6 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                     Caption = 'From Location Name';
                     Editable = false;
                     Enabled = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the From Location Name.';
                 }
                 field(RestackingScanRequest_GTToLocationCode; RestackingScanRequest_GT."To Location Code")
@@ -199,7 +185,6 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                     Caption = 'To Location Code';
                     Editable = false;
                     Enabled = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the To Location Code.';
                 }
                 field(ToLocation_GTName2; ToLocation_GT.Name)
@@ -207,7 +192,6 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                     Caption = 'To Location Name';
                     Editable = false;
                     Enabled = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the To Location Name.';
                 }
                 field(RestackingScanRequest_GTRequestCreatedDate; RestackingScanRequest_GT."Request Created Date")
@@ -215,7 +199,6 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                     Caption = 'Request Created Date';
                     Editable = false;
                     Enabled = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Request Created Date.';
                 }
             }
@@ -224,13 +207,13 @@ page 5594109 "BET FN Scan Pull B. and Rest."
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
         }
-        area(reporting)
+        area(Reporting)
         {
         }
-        area(processing)
+        area(Processing)
         {
             group(Functions)
             {
@@ -241,7 +224,6 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                     Caption = 'Start Transfer Scan';
                     Ellipsis = true;
                     Image = NewReceipt;
-                    ApplicationArea = All;
                     ToolTip = 'Start Transfer Scan.';
 
                     trigger OnAction()
@@ -253,7 +235,6 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                 {
                     Caption = 'Finish Document';
                     Image = Calculate;
-                    ApplicationArea = All;
                     ToolTip = 'Finish Document.';
 
                     trigger OnAction()
@@ -298,17 +279,17 @@ page 5594109 "BET FN Scan Pull B. and Rest."
     end;
 
     var
-        FromLocation_GT: Record Location;
-        ToLocation_GT: Record Location;
         PullBackScanRequest_GT: Record "BET FN Pull Back Scan Request";
         RestackingScanRequest_GT: Record "BET FN Restacking Scan Request";
-        ActionType_G: Enum "BET FN Pull Back Action Types";
-        SourceDocumentType_G: Option " ","Pull Back Document","Restacking Document","Price Labeling";
-        SourceDocumentNo_G: Code[35];
-        IsEditable_G: Boolean;
+        FromLocation_GT: Record Location;
+        ToLocation_GT: Record Location;
         FromLocationEditable_G: Boolean;
+        IsEditable_G: Boolean;
         PullBackVis_G: Boolean;
         RestackVis_G: Boolean;
+        SourceDocumentNo_G: Code[35];
+        ActionType_G: Enum "BET FN Pull Back Action Types";
+        SourceDocumentType_G: Option " ","Pull Back Document","Restacking Document","Price Labeling";
 
     procedure SetActionType(SourceDocumentType_P: Option " ","Pull Back Document","Restacking Document","Price Labeling"; ActionType_P: Enum "BET FN Pull Back Action Types")
     begin
@@ -375,8 +356,8 @@ page 5594109 "BET FN Scan Pull B. and Rest."
 
     procedure ValidateSourcDocumentNo()
     var
-        BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";
         BETFNPullBackHeader: Record "BET FN Pull Back Header";
+        BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";
     begin
         SetIsEditable();
 

@@ -17,15 +17,14 @@ page 5407529 "BET FN Customer Structure List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("Customer No. Filter"; CustNoFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer No. Filter.';
+                    ToolTip = 'Specifies the Customer No. Filter.';
                     Caption = 'Customer No. Filter';
                     TableRelation = Customer;
 
@@ -41,84 +40,71 @@ page 5407529 "BET FN Customer Structure List"
                 }
                 field("Customer Name Filter"; CustNameFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer Name Filter.';
+                    ToolTip = 'Specifies the Customer Name Filter.';
                     Caption = 'Customer Name Filter';
                 }
                 field("Customer Search Name Filter"; CustSearchNameFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer Search Name Filter.';
+                    ToolTip = 'Specifies the Customer Search Name Filter.';
                     Caption = 'Customer Search Name Filter';
                 }
                 field("Cust. EDI Partner Code Filter"; CustEDIPartnerCodeFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cust. EDI Partner Code Filter.';
+                    ToolTip = 'Specifies the Cust. EDI Partner Code Filter.';
                     Caption = 'EDI Partner Code Filter';
                 }
                 field("<Division No.2>"; DivisionNoFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Division No. Filter.';
+                    ToolTip = 'Specifies the Division No. Filter.';
                     Caption = 'Division No. Filter';
                 }
                 field("<Branch No.2>"; BranchNoFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Branch No. Filter.';
+                    ToolTip = 'Specifies the Branch No. Filter.';
                     Caption = 'Branch No. Filter';
                 }
                 field("Post Code Filter"; PostCodeFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Post Code Filter.';
+                    ToolTip = 'Specifies the Post Code Filter.';
                     Caption = 'Post Code Filter';
                 }
                 field("City Filter"; CityFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the City Filter.';
+                    ToolTip = 'Specifies the City Filter.';
                     Caption = 'City Filter:';
                 }
                 field("Country Region Code Filter"; CountryRegionCodeFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Country/Region Code Filter.';
+                    ToolTip = 'Country/Region Code Filter.';
                     Caption = 'Country/Region Code Filter';
                 }
                 field("<Inactive2>"; InactiveFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Activity.';
+                    ToolTip = 'Specifies the Activity.';
                     Caption = 'Activity';
                     OptionCaption = 'All,Active,Inactive';
                     Visible = false;
                 }
                 field("Show Ship To Adresses"; ShowShipToAdresses_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if Ship-to Adresses will be shown.';
+                    ToolTip = 'Specifies if Ship-to Adresses will be shown.';
                     Caption = 'Show Ship-to Adresses';
                 }
                 field("Show Complete Structure"; ShowCompleteStructure_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the complete customer structure will be shown.';
+                    ToolTip = 'Specifies if the complete customer structure will be shown.';
                     Caption = 'Show Structure';
                 }
                 field("CompanyFilter_GT.Name"; CompanyFilter_GT.Name)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the assigned Company.';
+                    ToolTip = 'Specifies the assigned Company.';
                     Caption = 'Company assigned';
                     TableRelation = Company;
                     Visible = false;
                 }
                 field("Insert Counter"; InsertCounter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Customers found.';
+                    ToolTip = 'Specifies the number of Customers found.';
                     Caption = 'Customer Lines found';
                     Editable = false;
                     Enabled = false;
@@ -133,230 +119,196 @@ page 5407529 "BET FN Customer Structure List"
                 ShowAsTree = true;
                 field("Line Type"; Rec."Line Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Line Type.';
+                    ToolTip = 'Specifies the Line Type.';
                     Editable = false;
                     Enabled = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Customer No."; Rec."Customer No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer No.';
+                    ToolTip = 'Specifies the Customer No.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                     Visible = true;
                 }
                 field(Name; Rec.Name)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Name.';
+                    ToolTip = 'Specifies the Name.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Name 2"; Rec."Name 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Name 2.';
+                    ToolTip = 'Specifies the Name 2.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Search Name"; Rec."Search Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Search Name.';
+                    ToolTip = 'Specifies the Search Name.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field(Address; Rec.Address)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Address.';
+                    ToolTip = 'Specifies the Address.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Address 2"; Rec."Address 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Address 2.';
+                    ToolTip = 'Specifies the Address 2.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field(City; Rec.City)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the City.';
+                    ToolTip = 'Specifies the City.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Post Code"; Rec."Post Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Post Code.';
+                    ToolTip = 'Specifies the Post Code.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Country/Region Code"; Rec."Country/Region Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Country/Region Code.';
+                    ToolTip = 'Specifies the Country/Region Code.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Code.';
+                    ToolTip = 'Specifies the Location Code.';
                     StyleExpr = StyleExpression_G;
                     Visible = false;
                 }
                 field("Phone No."; Rec."Phone No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Phone No.';
+                    ToolTip = 'Specifies the Phone No.';
                     StyleExpr = StyleExpression_G;
                 }
                 field(Contact; Rec.Contact)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Contact No.';
+                    ToolTip = 'Specifies the Contact No.';
                     StyleExpr = StyleExpression_G;
                     Visible = false;
                 }
                 field("Branch No."; Rec."Branch No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Branch No.';
+                    ToolTip = 'Specifies the Branch No.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Division No."; Rec."Division No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Division No.';
+                    ToolTip = 'Specifies the Division No.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the EDI Partner Code.';
+                    ToolTip = 'Specifies the EDI Partner Code.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Bill-to Customer No."; Rec."Bill-to Customer No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Bill-to Customer No.';
+                    ToolTip = 'Specifies the Bill-to Customer No.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Ship-to Adress Code"; Rec."Ship-to Adress Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ship-to Adress Code.';
+                    ToolTip = 'Specifies the Ship-to Adress Code.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                     Visible = false;
                 }
                 field("Distribution Center"; Rec."Distribution Center")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Distribution Center.';
+                    ToolTip = 'Specifies the Distribution Center.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Source Ship-to-Addr. Cust. No."; Rec."Source Ship-to-Addr. Cust. No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Ship-to-Addr. Cust. No.';
+                    ToolTip = 'Specifies the Source Ship-to-Addr. Cust. No.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Source Ship-to Code"; Rec."Source Ship-to Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Ship-to Code.';
+                    ToolTip = 'Specifies the Source Ship-to Code.';
                     Editable = false;
                     StyleExpr = StyleExpression_G;
                 }
                 field("Payment Method Code"; Rec."Payment Method Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Payment Method Code.';
+                    ToolTip = 'Specifies the Payment Method Code.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Payment Terms Code"; Rec."Payment Terms Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Payment Terms Code.';
+                    ToolTip = 'Specifies the Payment Terms Code.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Planning Dimension Value 1"; Rec."Planning Dimension Value 1")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Planning Dimension Value 1.';
+                    ToolTip = 'Specifies the Planning Dimension Value 1.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Planning Dimension Value 2"; Rec."Planning Dimension Value 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Planning Dimension Value 2.';
+                    ToolTip = 'Specifies the Planning Dimension Value 2.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Agent No."; Rec."Agent No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Agent No.';
+                    ToolTip = 'Specifies the Agent No.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Agent Name"; Rec."Agent Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Agent Name.';
+                    ToolTip = 'Specifies the Agent Name.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Basic Gen. Bus. Posting Group"; Rec."Basic Gen. Bus. Posting Group")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Basic Gen. Bus. Posting Group.';
+                    ToolTip = 'Specifies the Basic Gen. Bus. Posting Group.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Source Type"; Rec."Source Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Type.';
+                    ToolTip = 'Specifies the Source Type.';
                     StyleExpr = StyleExpression_G;
                     Visible = false;
                 }
                 field("VAT Registration No."; Rec."VAT Registration No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the VAT Registration No.';
+                    ToolTip = 'Specifies the VAT Registration No.';
                     StyleExpr = StyleExpression_G;
                     Visible = false;
                 }
                 field("Responsibility Center"; Rec."Responsibility Center")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Responsibility Center.';
+                    ToolTip = 'Specifies the Responsibility Center.';
                     StyleExpr = StyleExpression_G;
                     Visible = false;
                 }
                 field("Customer Price Group"; Rec."Customer Price Group")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer Price Group.';
+                    ToolTip = 'Specifies the Customer Price Group.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Salesperson Code"; Rec."Salesperson Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Salesperson Code.';
+                    ToolTip = 'Specifies the Salesperson Code.';
                     StyleExpr = StyleExpression_G;
                 }
                 field("Currency Code"; Rec."Currency Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Currency Code.';
+                    ToolTip = 'Specifies the Currency Code.';
                     StyleExpr = StyleExpression_G;
                 }
             }
@@ -365,15 +317,13 @@ page 5407529 "BET FN Customer Structure List"
                 Caption = 'Search Settings';
                 field("Search Option"; SearchOption_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Search Option.';
+                    ToolTip = 'Specifies the Search Option.';
                     Caption = 'Find What';
                     OptionCaption = 'Any Part of Field,Whole Field,Beginning of Field';
                 }
                 field("Respect Tall Small"; RespectTallSmall_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if a case-sensitive search should be performed.';
+                    ToolTip = 'Specifies if a case-sensitive search should be performed.';
                     Caption = 'Match Case';
 
                     trigger OnValidate()
@@ -383,43 +333,38 @@ page 5407529 "BET FN Customer Structure List"
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control71017; "Customer Statistics FactBox")
             {
-                ApplicationArea = All;
                 SubPageLink = "No." = field("Customer No.");
                 SubPageView = sorting("No.");
                 Visible = true;
             }
             part(Control71016; "Customer Details FactBox")
             {
-                ApplicationArea = All;
                 SubPageLink = "No." = field("Customer No.");
                 SubPageView = sorting("No.");
             }
             systempart(Control71010; Links)
             {
-                ApplicationArea = All;
             }
             systempart(Control71011; Notes)
             {
-                ApplicationArea = All;
             }
         }
     }
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Refresh Cust. Struct. List")
             {
-                ApplicationArea = All;
                 Caption = 'Refresh Cust. Struct. List';
-                Tooltip = 'Refresh Customer Structure List';
+                ToolTip = 'Refresh Customer Structure List';
                 Image = RefreshLines;
-                ShortCutKey = 'F7';
+                ShortcutKey = 'F7';
 
                 trigger OnAction()
                 var
@@ -476,9 +421,8 @@ page 5407529 "BET FN Customer Structure List"
             // }
             action("Insert new Customer in Structure")
             {
-                ApplicationArea = All;
                 Caption = 'Insert new Customer in Structure';
-                Tooltip = 'Insert new Customer in Structure';
+                ToolTip = 'Insert new Customer in Structure';
                 Image = Insert;
 
                 trigger OnAction()
@@ -492,9 +436,8 @@ page 5407529 "BET FN Customer Structure List"
             }
             action("Update inherited distribution center")
             {
-                ApplicationArea = All;
                 Caption = 'Update inherited distribution center address.';
-                Tooltip = 'Update inherited distribution center address.';
+                ToolTip = 'Update inherited distribution center address.';
                 Image = ShipAddress;
 
                 trigger OnAction()
@@ -519,9 +462,8 @@ page 5407529 "BET FN Customer Structure List"
             }
             action("Create Order")
             {
-                ApplicationArea = All;
                 Caption = 'Create Order';
-                Tooltip = 'Create Order';
+                ToolTip = 'Create Order';
                 Image = CreateDocument;
 
                 trigger OnAction()
@@ -532,13 +474,12 @@ page 5407529 "BET FN Customer Structure List"
                 end;
             }
         }
-        area(navigation)
+        area(Navigation)
         {
             action(Card)
             {
-                ApplicationArea = All;
                 Caption = 'Card';
-                Tooltip = 'Show Customer Card';
+                ToolTip = 'Show Customer Card';
                 Enabled = true;
                 Image = Customer;
 
@@ -552,15 +493,14 @@ page 5407529 "BET FN Customer Structure List"
             }
             action("Ship-to Addresses")
             {
-                ApplicationArea = All;
                 Caption = 'Ship-to Addresses';
-                Tooltip = 'Show Ship-to Addresses';
+                ToolTip = 'Show Ship-to Addresses';
                 Image = ShipAddress;
 
                 trigger OnAction()
                 var
-                    ShipToAdress_LT: Record "Ship-to Address";
                     Customer_LT: Record Customer;
+                    ShipToAdress_LT: Record "Ship-to Address";
                 begin
                     if Customer_LT.Get(Rec."Customer No.") then begin
                         ShipToAdress_LT.Reset();
@@ -601,24 +541,24 @@ page 5407529 "BET FN Customer Structure List"
 
     var
         CompanyFilter_GT: Record Company;
-        StyleExpression_G: Text[30];
-        CustNoFilter_G: Text[100];
-        CustNameFilter_G: Text[250];
-        CustSearchNameFilter_G: Text[100];
-        CustEDIPartnerCodeFilter_G: Text[100];
+        RespectTallSmall_G: Boolean;
+        ShowCase0InSingleLine_G: Boolean;
         ShowCompleteStructure_G: Boolean;
         ShowShipToAdresses_G: Boolean;
-        DivisionNoFilter_G: Text[100];
-        InactiveFilter_G: Option All,Active,Inactive;
-        BranchNoFilter_G: Text[100];
-        PostCodeFilter_G: Text[100];
-        CountryRegionCodeFilter_G: Text[100];
-        ShowCase0InSingleLine_G: Boolean;
-        SearchOption_G: Option "Teil des Feldinhaltes suchen","Nur ganzes Feld suchen","Am Beginn des Feldes";
-        RespectTallSmall_G: Boolean;
         ParaTallSmall_G: Code[10];
-        CityFilter_G: Text[100];
         InsertCounter_G: Integer;
+        InactiveFilter_G: Option All,Active,Inactive;
+        SearchOption_G: Option "Teil des Feldinhaltes suchen","Nur ganzes Feld suchen","Am Beginn des Feldes";
+        StyleExpression_G: Text[30];
+        BranchNoFilter_G: Text[100];
+        CityFilter_G: Text[100];
+        CountryRegionCodeFilter_G: Text[100];
+        CustEDIPartnerCodeFilter_G: Text[100];
+        CustNoFilter_G: Text[100];
+        CustSearchNameFilter_G: Text[100];
+        DivisionNoFilter_G: Text[100];
+        PostCodeFilter_G: Text[100];
+        CustNameFilter_G: Text[250];
 
     procedure SetStyleExpression(CustStructBuffer_PT: Record "BET FN Customer Structure Buf"): Text[30]
     var

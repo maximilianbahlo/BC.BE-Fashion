@@ -2,9 +2,9 @@ codeunit 5079307 "BET FN Save Label Impl" implements "BET SAL Save Label"
 {
     procedure SaveLabel(var BETSALRequestShippingLabel: Record "BET SAL Request Shipping Label")
     var
+        BETFNFashionDocument: Record "BET FN Fashion Document";
         BETSALRequestLog: Record "BET SAL Request Log";
         BETSALShippingLabelSetup: Record "BET SAL Shipping Label Setup";
-        BETFNFashionDocument: Record "BET FN Fashion Document";
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
         RecordRef: RecordRef;
         InStream: InStream;

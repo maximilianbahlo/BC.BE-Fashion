@@ -4,9 +4,7 @@
 /// </summary>
 codeunit 5232573 "BET FN Zone Functions"
 {
-    trigger OnRun()
-    begin
-    end;
+
 
     procedure BinIsMultiPicking_FN(LocationCode_P: Code[10]; Bin_P: Code[20]; ShowError_P: Boolean): Boolean
     var

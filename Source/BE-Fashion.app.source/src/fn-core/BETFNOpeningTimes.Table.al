@@ -6,33 +6,29 @@ table 5079265 "BET FN Opening Times"
 {
     Caption = 'Opening Times';
     DataCaptionFields = "Location Code";
-    DrillDownPageID = "BET FN Opening Times";
-    LookupPageID = "BET FN Opening Times";
+    DrillDownPageId = "BET FN Opening Times";
+    LookupPageId = "BET FN Opening Times";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(2; Weekday; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Weekday';
             OptionCaption = 'Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday';
             OptionMembers = Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday;
         }
         field(3; "Start Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Start Date';
         }
         field(4; "Open from"; Time)
         {
-            DataClassification = CustomerContent;
             Caption = 'Open from';
 
             trigger OnValidate()
@@ -42,7 +38,6 @@ table 5079265 "BET FN Opening Times"
         }
         field(5; "Open till"; Time)
         {
-            DataClassification = CustomerContent;
             Caption = 'Open till';
 
             trigger OnValidate()
@@ -52,7 +47,6 @@ table 5079265 "BET FN Opening Times"
         }
         field(6; "Open from (2)"; Time)
         {
-            DataClassification = CustomerContent;
             Caption = 'Open from (2)';
 
             trigger OnValidate()
@@ -62,7 +56,6 @@ table 5079265 "BET FN Opening Times"
         }
         field(7; "Open till (2)"; Time)
         {
-            DataClassification = CustomerContent;
             Caption = 'Open till (2)';
 
             trigger OnValidate()
@@ -72,7 +65,6 @@ table 5079265 "BET FN Opening Times"
         }
         field(10; Hours; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Hours';
         }
     }

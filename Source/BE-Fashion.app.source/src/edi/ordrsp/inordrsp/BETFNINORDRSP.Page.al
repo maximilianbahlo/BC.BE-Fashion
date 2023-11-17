@@ -13,10 +13,11 @@ page 5079478 "BET FN IN ORDRSP"
     PageType = Document;
     SourceTable = "BET FN IN ORDRSP Header";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -26,24 +27,20 @@ page 5079478 "BET FN IN ORDRSP"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the No.';
+                        ToolTip = 'Specifies the No.';
                     }
                     field(Description; Rec.Description)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Description.';
+                        ToolTip = 'Specifies the Description.';
                     }
                     field("Has Error"; Rec."Has Error")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if the document has an error.';
+                        ToolTip = 'Specifies if the document has an error.';
                         Editable = false;
                     }
                     field("Error Text"; Rec."Error Text")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Error Text.';
+                        ToolTip = 'Specifies the Error Text.';
                     }
                 }
                 group(Control5079211)
@@ -51,28 +48,23 @@ page 5079478 "BET FN IN ORDRSP"
                     ShowCaption = false;
                     field("Document created"; Rec."Document created")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if the Document has been created.';
+                        ToolTip = 'Specifies if the Document has been created.';
                     }
                     field("Document Creation Date"; Rec."Document Creation Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Document Creation Date.';
+                        ToolTip = 'Specifies the Document Creation Date.';
                     }
                     field("Document Creation Time"; Rec."Document Creation Time")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Document Creation Time.';
+                        ToolTip = 'Specifies the Document Creation Time.';
                     }
                     field("Document Type"; Rec."Document Type")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Document Type.';
+                        ToolTip = 'Specifies the Document Type.';
                     }
                     field("Document No."; Rec."Document No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Document No.';
+                        ToolTip = 'Specifies the Document No.';
                     }
                 }
                 group(Control5079204)
@@ -80,36 +72,30 @@ page 5079478 "BET FN IN ORDRSP"
                     ShowCaption = false;
                     field("Record Key"; Rec."Record Key")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Record Key.';
+                        ToolTip = 'Specifies the Record Key.';
                         Editable = false;
                     }
                     field("Message Name"; Rec."Message Name")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Message Name.';
+                        ToolTip = 'Specifies the Message Name.';
                         Editable = false;
                     }
                     field("ID Receiver"; Rec."ID Receiver")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Receiver ID.';
+                        ToolTip = 'Specifies the Receiver ID.';
                     }
                     field("Receiver Name"; Rec."Receiver Name")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Receiver Name.';
+                        ToolTip = 'Specifies the Receiver Name.';
                     }
                     field("ID Sender"; Rec."ID Sender")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Sender ID.';
+                        ToolTip = 'Specifies the Sender ID.';
                     }
                 }
             }
             part(Control1000000042; "BET FN IN ORDRSP Subpage")
             {
-                ApplicationArea = All;
                 SubPageLink = "Document No." = field("No.");
             }
             group("Internal Fields")
@@ -117,64 +103,52 @@ page 5079478 "BET FN IN ORDRSP"
                 Caption = 'Internal Fields';
                 field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the EDI Partner Code.';
+                    ToolTip = 'Specifies the EDI Partner Code.';
                     Editable = false;
                 }
                 field("EDI Partner Description"; Rec."EDI Partner Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the EDI Partner Description.';
+                    ToolTip = 'Specifies the EDI Partner Description.';
                 }
                 field("GLN Participant Name"; Rec."GLN Participant Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the GLN Participant Name.';
+                    ToolTip = 'Specifies the GLN Participant Name.';
                 }
                 field("<EDI Partner Description>"; Rec."GLN Vendor (internal)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the EDI Partner Description.';
+                    ToolTip = 'Specifies the EDI Partner Description.';
                 }
                 field("Buy-from Vendor No."; Rec."Buy-from Vendor No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Buy-from Vendor No.';
+                    ToolTip = 'Specifies the Buy-from Vendor No.';
                 }
                 field("Pay-to Vendor No."; Rec."Pay-to Vendor No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Pay-to Vendor No.';
+                    ToolTip = 'Specifies the Pay-to Vendor No.';
                 }
                 field("Currency Code (internal)"; Rec."Currency Code (internal)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Currency Code (internal).';
+                    ToolTip = 'Specifies the Currency Code (internal).';
                 }
                 field("Currency Factor (internal)"; Rec."Currency Factor (internal)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Currency Factor (internal).';
+                    ToolTip = 'Specifies the Currency Factor (internal).';
                 }
                 field("Order Response No. (internal)"; Rec."Order Response No. (internal)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Response No. (internal).';
+                    ToolTip = 'Specifies the Order Response No. (internal).';
                 }
                 field("Order Response Date (internal)"; Rec."Order Response Date (internal)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Response Date (internal).';
+                    ToolTip = 'Specifies the Order Response Date (internal).';
                 }
                 field("Vendor Order No. (internal)"; Rec."Vendor Order No. (internal)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Order No. (internal).';
+                    ToolTip = 'Specifies the Vendor Order No. (internal).';
                 }
                 field("Customer Order No. (internal)"; Rec."Customer Order No. (internal)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer Order No. (internal).';
+                    ToolTip = 'Specifies the Customer Order No. (internal).';
                 }
             }
             group(Processing)
@@ -182,8 +156,7 @@ page 5079478 "BET FN IN ORDRSP"
                 Caption = 'Processing';
                 field("Create Purch. Order"; Rec."Create Purch. Order")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if a purchase order should be created.';
+                    ToolTip = 'Specifies if a purchase order should be created.';
                     Editable = CreatePurchOrderEditable_G;
                 }
             }
@@ -193,35 +166,30 @@ page 5079478 "BET FN IN ORDRSP"
                 Editable = false;
                 field("File Name"; Rec."File Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the File Name.';
+                    ToolTip = 'Specifies the File Name.';
                     Editable = false;
                 }
                 field("Import Date"; Rec."Import Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Import Date.';
+                    ToolTip = 'Specifies the Import Date.';
                     Editable = false;
                 }
                 field("Import Time"; Rec."Import Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Import Time.';
+                    ToolTip = 'Specifies the Import Time.';
                     Editable = false;
                 }
                 field("Event No."; Rec."Event No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Event No.';
+                    ToolTip = 'Specifies the Event No.';
                     Editable = false;
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part("EDI Sender Information"; "BET FN EDI Participant FactBox")
             {
-                ApplicationArea = All;
                 Caption = 'EDI Sender Information';
                 Provider = Control1000000042;
                 SubPageLink = GLN = field("GLN Vendor"),
@@ -229,7 +197,6 @@ page 5079478 "BET FN IN ORDRSP"
             }
             part("EDI Error Code Header FactBox"; "BET FN EDI Error Codes Assgd")
             {
-                ApplicationArea = All;
                 Caption = 'EDI Error Code Header FactBox';
                 SubPageLink = "Source Type" = const(5079469),
                               "Source No." = field("No."),
@@ -237,7 +204,6 @@ page 5079478 "BET FN IN ORDRSP"
             }
             part("EDI Error Code Subfrom FactBox"; "BET FN EDI Error Codes Assgd")
             {
-                ApplicationArea = All;
                 Caption = 'EDI Error Code Lines FactBox';
                 Provider = Control1000000042;
                 SubPageLink = "Source Type" = const(5079470),
@@ -246,19 +212,16 @@ page 5079478 "BET FN IN ORDRSP"
             }
             part("EDI Item Information"; "BET FN EDI Item Information")
             {
-                ApplicationArea = All;
                 Caption = 'EDI Item Information';
                 Provider = Control1000000042;
                 SubPageLink = Code = field("EAN (internal)");
             }
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -266,26 +229,25 @@ page 5079478 "BET FN IN ORDRSP"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("Check &IN ORDRSP")
                 {
-                    ApplicationArea = All;
                     Caption = 'Check IN ORDRSP';
                     ToolTip = 'Check IN ORDRSP';
                     Image = Approve;
-                    ShortCutKey = 'Ctrl+1';
+                    ShortcutKey = 'Ctrl+1';
 
                     trigger OnAction()
                     var
                         BETFNEDISetup: Record "BET FN EDI Setup";
                         BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header";
                         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                        RecordVariant: Variant;
                         CreateConversionsQst: Label 'Check %1 %2 and create possible conversions?', Comment = '%1 %2';
+                        RecordVariant: Variant;
                     begin
                         if Confirm(CreateConversionsQst, false, Rec.TableCaption(), Rec."No.") then begin
                             //INORDRSPMgt_LC.CheckINORDRSP(Rec);
@@ -304,11 +266,10 @@ page 5079478 "BET FN IN ORDRSP"
                 }
                 action("&Verarbeite IN ORDRSP")
                 {
-                    ApplicationArea = All;
                     Caption = 'Verarbeite IN ORDRSP';
                     ToolTip = 'Verarbeite IN ORDRSP';
                     Image = New;
-                    ShortCutKey = 'Ctrl+2';
+                    ShortcutKey = 'Ctrl+2';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -336,11 +297,10 @@ page 5079478 "BET FN IN ORDRSP"
                 }
                 action("&Process IN ORDRSP")
                 {
-                    ApplicationArea = All;
                     Caption = 'Process IN ORDRSP';
                     ToolTip = 'Process IN ORDRSP';
                     Image = New;
-                    ShortCutKey = 'Ctrl+2';
+                    ShortcutKey = 'Ctrl+2';
 
                     trigger OnAction()
                     var
@@ -363,7 +323,6 @@ page 5079478 "BET FN IN ORDRSP"
                 }
                 action("&Beleg manuell archivieren")
                 {
-                    ApplicationArea = All;
                     Caption = 'Beleg manuell archivieren';
                     ToolTip = 'Beleg manuell archivieren';
                     Image = DeleteAllBreakpoints;
@@ -386,9 +345,8 @@ page 5079478 "BET FN IN ORDRSP"
                 }
                 action("Archive Document manually")
                 {
-                    ApplicationArea = All;
                     Caption = 'Archive Document manually';
-                    Tooltip = 'Archive Document manually.';
+                    ToolTip = 'Archive Document manually.';
                     Image = DeleteAllBreakpoints;
 
                     trigger OnAction()
@@ -405,7 +363,6 @@ page 5079478 "BET FN IN ORDRSP"
             }
             action(DownloadFile)
             {
-                ApplicationArea = All;
                 Caption = 'Download file';
                 ToolTip = 'Downloads the file';
                 Image = Export;

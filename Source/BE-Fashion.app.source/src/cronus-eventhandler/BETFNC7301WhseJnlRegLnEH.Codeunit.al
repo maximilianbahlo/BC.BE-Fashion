@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407752 "BET FN C7301WhseJnlRegLnEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse. Jnl.-Register Line", "OnInitWhseEntryCopyFromWhseJnlLine", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse. Jnl.-Register Line", OnInitWhseEntryCopyFromWhseJnlLine, '', false, false)]
     local procedure OnInitWhseEntryCopyFromWhseJnlLine(var WarehouseEntry: Record "Warehouse Entry"; WarehouseJournalLine: Record "Warehouse Journal Line"; OnMovement: Boolean)
     var
         WarehouseEntryFunctions_LC: Codeunit "BET FN Warehouse Entry Funcs";
@@ -16,7 +16,7 @@ codeunit 5407752 "BET FN C7301WhseJnlRegLnEH"
         WarehouseEntryFunctions_LC.CloseEntry(WarehouseEntry);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse. Jnl.-Register Line", "OnBeforeBinContentInsert", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse. Jnl.-Register Line", OnBeforeBinContentInsert, '', false, false)]
     local procedure OnBeforeBinContentInsert(var BinContent: Record "Bin Content"; WarehouseEntry: Record "Warehouse Entry")
     var
         WarehouseEntryFunctions_LC: Codeunit "BET FN Warehouse Entry Funcs";
@@ -25,7 +25,7 @@ codeunit 5407752 "BET FN C7301WhseJnlRegLnEH"
         WarehouseEntryFunctions_LC.FillFNFieldsInInsertToBinContent(BinContent, WarehouseEntry);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse. Jnl.-Register Line", "OnBeforeUpdateBinEmpty", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse. Jnl.-Register Line", OnBeforeUpdateBinEmpty, '', false, false)]
     local procedure OnBeforeModifyBin_FN(WarehouseEntry: Record "Warehouse Entry"; var Bin: Record Bin; var IsHandled: Boolean)
     var
         WarehouseEntryFunctions_LC: Codeunit "BET FN Warehouse Entry Funcs";

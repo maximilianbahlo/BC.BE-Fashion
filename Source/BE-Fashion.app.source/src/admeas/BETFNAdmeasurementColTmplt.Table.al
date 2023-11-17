@@ -5,21 +5,19 @@
 table 5138695 "BET FN Admeasurement Col Tmplt"
 {
     Caption = 'Admeas. Column Template';
-    DrillDownPageID = "BET FN Admeasurement Col Tmplt";
-    LookupPageID = "BET FN Admeasurement Col Tmplt";
+    DrillDownPageId = "BET FN Admeasurement Col Tmplt";
+    LookupPageId = "BET FN Admeasurement Col Tmplt";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
         }
         field(2; Description; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
     }

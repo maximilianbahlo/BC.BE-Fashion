@@ -77,8 +77,4 @@ query 5079205 "BET FN Purch Comp Ord Prps"
         }
     }
 
-    trigger OnBeforeOpen()
-    begin
-
-    end;
 }

@@ -14,18 +14,18 @@ page 5232688 "BET FN In Season Subpage"
     PageType = CardPart;
     SourceTable = "BET FN In Season Ctrlg Mtx";
     SourceTableTemporary = true;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Artikel)
             {
                 Caption = 'Artikel';
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                     DrillDown = true;
 
                     trigger OnDrillDown()
@@ -35,43 +35,35 @@ page 5232688 "BET FN In Season Subpage"
                 }
                 field("Vendor Item No."; Rec."Vendor Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Item No.';
+                    ToolTip = 'Specifies the Vendor Item No.';
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Name.';
+                    ToolTip = 'Specifies the Vendor Name.';
                 }
                 field("Vendor Country/Region Code"; Rec."Vendor Country/Region Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Country/Region Code of the vendor.';
+                    ToolTip = 'Specifies the Country/Region Code of the vendor.';
                 }
                 field(NOS; Rec.NOS)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the Item is a "Never Out of Stock"-Item.';
+                    ToolTip = 'Specifies if the Item is a "Never Out of Stock"-Item.';
                 }
                 field("Season Code"; Rec."Season Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Season Code.';
+                    ToolTip = 'Specifies the Season Code.';
                 }
                 field("Season Type"; Rec."Season Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Season Type.';
+                    ToolTip = 'Specifies the Season Type.';
                 }
                 field(Brand; Rec.Brand)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Brand.';
+                    ToolTip = 'Specifies the Brand.';
                 }
                 field("Reference Price"; Rec."Reference Price")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Reference Price.';
+                    ToolTip = 'Specifies the Reference Price.';
                     Caption = 'Reference Price';
                     Style = Strong;
                     StyleExpr = true;
@@ -82,13 +74,11 @@ page 5232688 "BET FN In Season Subpage"
                 Caption = 'Statistics';
                 field("Last Reduction Date"; Rec."Last Reduction Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Last Reduction Date.';
+                    ToolTip = 'Specifies the Last Reduction Date.';
                 }
                 field("Last Restacking Date"; Rec."Last Restacking Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Last Restacking Date.';
+                    ToolTip = 'Specifies the Last Restacking Date.';
                 }
             }
             group("Whse. Receipts")
@@ -96,18 +86,15 @@ page 5232688 "BET FN In Season Subpage"
                 Caption = 'Whse. Receipts';
                 field("First Receipt Date"; Rec."First Receipt Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the First Receipt Date.';
+                    ToolTip = 'Specifies the First Receipt Date.';
                 }
                 field("Last Receipt Date"; Rec."Last Receipt Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Last Receipt Date.';
+                    ToolTip = 'Specifies the Last Receipt Date.';
                 }
                 field("Last Receipt Quantity"; Rec."Last Receipt Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Last Receipt Quantity.';
+                    ToolTip = 'Specifies the Last Receipt Quantity.';
                     DecimalPlaces = 0 : 5;
                 }
             }
@@ -116,33 +103,27 @@ page 5232688 "BET FN In Season Subpage"
                 Caption = 'Price History';
                 field("First Gross Sales Price"; Rec."First Gross Sales Price")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the First Gross Sales Price.';
+                    ToolTip = 'Specifies the First Gross Sales Price.';
                 }
                 field("First Reduction Date"; Rec."First Reduction Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the First Reduction Date.';
+                    ToolTip = 'Specifies the First Reduction Date.';
                 }
                 field("Gr. Sales Pr. after first Red."; Rec."Gr. Sales Pr. after first Red.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Gross Sales Price after the first reduction.';
+                    ToolTip = 'Specifies the Gross Sales Price after the first reduction.';
                 }
                 field("Second Reduction Date"; Rec."Second Reduction Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Second Reduction Date.';
+                    ToolTip = 'Specifies the Second Reduction Date.';
                 }
                 field("Gr. Sales Pr. after sec. Red."; Rec."Gr. Sales Pr. after sec. Red.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Gross Sales Price after the second reduction.';
+                    ToolTip = 'Specifies the Gross Sales Price after the second reduction.';
                 }
                 field("Realized Calculation"; Rec."Realized Calculation")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Realized Calculation.';
+                    ToolTip = 'Specifies the Realized Calculation.';
                     Caption = 'Realized Calculation Calendar Week';
                 }
             }

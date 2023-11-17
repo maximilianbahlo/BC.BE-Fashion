@@ -10,27 +10,25 @@ page 5407546 "BET FN Notification Tmplt Crd"
     PageType = Card;
     SourceTable = "BET FN Notification Tmplt Hdr";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Allgemein)
             {
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("No. of Receipents"; Rec."No. of Receipents")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Receipents.';
+                    ToolTip = 'Specifies the number of Receipents.';
                     Importance = Additional;
                 }
             }
@@ -39,30 +37,27 @@ page 5407546 "BET FN Notification Tmplt Crd"
                 Caption = 'Informations assigned';
                 part(Receiver; "BET FN Notif Temp Rcpt Assgd")
                 {
-                    ApplicationArea = All;
                     Caption = 'Receiver';
                     SubPageLink = "Notification Template Code" = field(Code);
                     SubPageView = sorting("Notification Template Code", "Line No.");
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079201; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
-                ApplicationArea = All;
             }
         }
     }
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group(Documents)
             {

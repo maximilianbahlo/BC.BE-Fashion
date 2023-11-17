@@ -1,8 +1,6 @@
 codeunit 5079329 "BET FN IN EDI Msg. Def. Impl." implements "BET FN IN EDI Message"
 {
-    trigger OnRun()
-    begin
-    end;
+
 
     procedure Import(FileName: Text; HideDialog: Boolean)
     begin

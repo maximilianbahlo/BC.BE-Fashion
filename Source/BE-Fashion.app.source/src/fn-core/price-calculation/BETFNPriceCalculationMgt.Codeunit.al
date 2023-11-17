@@ -35,8 +35,8 @@ codeunit 5079244 "BET FN Price Calculation Mgt"
     procedure CheckIfCurrencyBelongsToCustPrGroup(var PriceListHeader: Record "Price List Header"; var xPriceListHeader: Record "Price List Header")
     var
         CustomerPriceGroup: Record "Customer Price Group";
-        CurrencyNotCorrErr: Label 'The currency code %1 is not allowed. The customer price group %2 uses currency code %3 as default.', Comment = '%1, %2, %3';
         IsHandled: Boolean;
+        CurrencyNotCorrErr: Label 'The currency code %1 is not allowed. The customer price group %2 uses currency code %3 as default.', Comment = '%1, %2, %3';
     begin
         IsHandled := false;
         OnBeforeCheckIfCurrencyBelongsToCustPrGroup(PriceListHeader, xPriceListHeader, IsHandled);

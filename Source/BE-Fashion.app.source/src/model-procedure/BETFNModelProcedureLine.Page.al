@@ -15,80 +15,68 @@ page 5138686 "BET FN Model Procedure Line"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("Task Code"; Rec."Task Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Task Code.';
+                    ToolTip = 'Specifies the Task Code.';
                     Style = Strong;
                     StyleExpr = "Task CodeEmphasize";
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                     Style = Strong;
                     StyleExpr = DescriptionEmphasize;
                 }
                 field("Description 2"; Rec."Description 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description 2.';
+                    ToolTip = 'Specifies the Description 2.';
                     Visible = false;
                 }
                 field(Dependency; Rec.Dependency)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Dependency.';
+                    ToolTip = 'Specifies the Dependency.';
                 }
                 field("Start Date"; Rec."Start Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Start Date.';
+                    ToolTip = 'Specifies the Start Date.';
                     Style = Strong;
                     StyleExpr = "Start DateEmphasize";
                 }
                 field(Duration; Rec.Duration)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Duration.';
+                    ToolTip = 'Specifies the Duration.';
                 }
                 field("Due Date"; Rec."Due Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Due Date.';
+                    ToolTip = 'Specifies the Due Date.';
                     Style = Strong;
                     StyleExpr = "Due DateEmphasize";
                 }
                 field(Responsibility; Rec.Responsibility)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Responsibility.';
+                    ToolTip = 'Specifies the Responsibility.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Status.';
+                    ToolTip = 'Specifies the Status.';
                 }
                 field("Sample Type"; Rec."Sample Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sample Type.';
+                    ToolTip = 'Specifies the Sample Type.';
                 }
                 field("Document Type"; Rec."Document Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Type.';
+                    ToolTip = 'Specifies the Document Type.';
                     Visible = false;
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No.';
+                    ToolTip = 'Specifies the Document No.';
                     Visible = false;
 
                     trigger OnAssistEdit()
@@ -99,31 +87,26 @@ page 5138686 "BET FN Model Procedure Line"
                 }
                 field("Kind of receiver"; Rec."Kind of receiver")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Kind of receiver.';
+                    ToolTip = 'Specifies the Kind of receiver.';
                 }
                 field(Receiver; Rec.Receiver)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Receiver.';
+                    ToolTip = 'Specifies the Receiver.';
                 }
                 field("Receiver Name"; Rec."Receiver Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Receiver Name.';
+                    ToolTip = 'Specifies the Receiver Name.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -131,7 +114,7 @@ page 5138686 "BET FN Model Procedure Line"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Task")
             {
@@ -139,25 +122,23 @@ page 5138686 "BET FN Model Procedure Line"
                 Visible = true;
                 action("Employee Card")
                 {
-                    ApplicationArea = All;
                     Caption = 'Employee Card';
-                    Tooltip = 'Employee Card';
+                    ToolTip = 'Employee Card';
                     Image = Employee;
-                    RunObject = Page "Salesperson/Purchaser Card";
-                    RunPageLink = Code = FIELD(Responsibility);
+                    RunObject = page "Salesperson/Purchaser Card";
+                    RunPageLink = Code = field(Responsibility);
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("Use Template")
                 {
-                    ApplicationArea = All;
                     Caption = 'Use Template';
-                    Tooltip = 'Use Template';
+                    ToolTip = 'Use Template';
                     Image = ApplyTemplate;
 
                     trigger OnAction()
@@ -179,7 +160,6 @@ page 5138686 "BET FN Model Procedure Line"
                     Image = CalculateCalendar;
                     action("&Delete Startdate and Due Date")
                     {
-                        ApplicationArea = All;
                         Caption = 'Delete Startdate and Due Date';
                         ToolTip = 'Delete Startdate and Due Date';
                         Image = Delete;
@@ -191,7 +171,6 @@ page 5138686 "BET FN Model Procedure Line"
                     }
                     action("Calc &forward from Start Date")
                     {
-                        ApplicationArea = All;
                         Caption = 'Calc forward from Start Date';
                         ToolTip = 'Calc forward from Start Date';
                         Image = CalculateCalendar;
@@ -206,9 +185,8 @@ page 5138686 "BET FN Model Procedure Line"
                     }
                     action("Calc backward from Due Date")
                     {
-                        ApplicationArea = All;
                         Caption = 'Calc backward from Due Date';
-                        Tooltip = 'Calc backward from Due Date';
+                        ToolTip = 'Calc backward from Due Date';
                         Image = CalculateCalendar;
 
                         trigger OnAction()
@@ -222,12 +200,11 @@ page 5138686 "BET FN Model Procedure Line"
                 }
                 action("Create &Order")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Order';
                     ToolTip = 'Create Order';
                     Image = CreateDocument;
-                    RunObject = Page "BET FN Model Procedure Card";
-                    RunPageLink = "Item No." = FIELD("Item No."),
+                    RunObject = page "BET FN Model Procedure Card";
+                    RunPageLink = "Item No." = field("Item No."),
                                   "Line No." = field("Line No.");
                     RunPageView = sorting("Item No.", "Line No.");
                 }
@@ -244,14 +221,14 @@ page 5138686 "BET FN Model Procedure Line"
     end;
 
     var
-        "Task CodeAttention": Boolean;
-        "Task CodeEmphasize": Boolean;
         DescriptionAttention: Boolean;
         DescriptionEmphasize: Boolean;
-        "Start DateAttention": Boolean;
-        "Start DateEmphasize": Boolean;
         "Due DateAttention": Boolean;
         "Due DateEmphasize": Boolean;
+        "Start DateAttention": Boolean;
+        "Start DateEmphasize": Boolean;
+        "Task CodeAttention": Boolean;
+        "Task CodeEmphasize": Boolean;
 
     local procedure TaskCodeOnFormat()
     begin

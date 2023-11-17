@@ -15,10 +15,11 @@ page 5079481 "BET FN IN ORDRSP Archive"
     PageType = Document;
     SourceTable = "BET FN IN ORDRSP Hdr Archive";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -28,23 +29,19 @@ page 5079481 "BET FN IN ORDRSP Archive"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the No.';
+                        ToolTip = 'Specifies the No.';
                     }
                     field(Description; Rec.Description)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Description.';
+                        ToolTip = 'Specifies the Description.';
                     }
                     field("Has Error"; Rec."Has Error")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if the document has an error.';
+                        ToolTip = 'Specifies if the document has an error.';
                     }
                     field("Error Text"; Rec."Error Text")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Error Text.';
+                        ToolTip = 'Specifies the Error Text.';
                     }
                 }
                 group(Control5079204)
@@ -52,28 +49,23 @@ page 5079481 "BET FN IN ORDRSP Archive"
                     ShowCaption = false;
                     field("Manual Archived"; Rec."Manual Archived")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if the document was manually archived.';
+                        ToolTip = 'Specifies if the document was manually archived.';
                     }
                     field("Date Archived"; Rec."Date Archived")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Archive Date.';
+                        ToolTip = 'Specifies the Archive Date.';
                     }
                     field("Time Archived"; Rec."Time Archived")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Archive Time.';
+                        ToolTip = 'Specifies the Archive Time.';
                     }
                     field("Archived By"; Rec."Archived By")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the user that has archived the document.';
+                        ToolTip = 'Specifies the user that has archived the document.';
                     }
                     field("Version No."; Rec."Version No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Version No.';
+                        ToolTip = 'Specifies the Version No.';
                     }
                 }
                 group(Control5079205)
@@ -81,28 +73,23 @@ page 5079481 "BET FN IN ORDRSP Archive"
                     ShowCaption = false;
                     field("Document created"; Rec."Document created")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if the Document has been created.';
+                        ToolTip = 'Specifies if the Document has been created.';
                     }
                     field("Document Creation Date"; Rec."Document Creation Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Document Creation Date.';
+                        ToolTip = 'Specifies the Document Creation Date.';
                     }
                     field("Document Creation Time"; Rec."Document Creation Time")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Document Creation Time.';
+                        ToolTip = 'Specifies the Document Creation Time.';
                     }
                     field("Document Type"; Rec."Document Type")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Document Type.';
+                        ToolTip = 'Specifies the Document Type.';
                     }
                     field("Document No."; Rec."Document No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Document No.';
+                        ToolTip = 'Specifies the Document No.';
                     }
                 }
                 group(Control5079206)
@@ -110,34 +97,28 @@ page 5079481 "BET FN IN ORDRSP Archive"
                     ShowCaption = false;
                     field("Record Key"; Rec."Record Key")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Record Key.';
+                        ToolTip = 'Specifies the Record Key.';
                     }
                     field("Message Name"; Rec."Message Name")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Message Name.';
+                        ToolTip = 'Specifies the Message Name.';
                     }
                     field("ID Receiver"; Rec."ID Receiver")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Receiver ID.';
+                        ToolTip = 'Specifies the Receiver ID.';
                     }
                     field("Receiver Name"; Rec."Receiver Name")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Receiver Name.';
+                        ToolTip = 'Specifies the Receiver Name.';
                     }
                     field("ID Sender"; Rec."ID Sender")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Sender ID.';
+                        ToolTip = 'Specifies the Sender ID.';
                     }
                 }
             }
             part(Control1000000042; "BET FN IN ORDRSP Arch Subpage")
             {
-                ApplicationArea = All;
                 Editable = false;
                 SubPageLink = "Document No." = field("No."),
                               "Version No." = field("Version No.");
@@ -147,64 +128,52 @@ page 5079481 "BET FN IN ORDRSP Archive"
                 Caption = 'Internal Fields';
                 field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the EDI Partner Code.';
+                    ToolTip = 'Specifies the EDI Partner Code.';
                     Editable = false;
                 }
                 field("EDI Partner Description"; Rec."EDI Partner Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the EDI Partner Description.';
+                    ToolTip = 'Specifies the EDI Partner Description.';
                 }
                 field("GLN Participant Name"; Rec."GLN Participant Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the GLN Participant Name.';
+                    ToolTip = 'Specifies the GLN Participant Name.';
                 }
                 field("GLN Vendor (internal)"; Rec."GLN Vendor (internal)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the GLN Vendor (internal).';
+                    ToolTip = 'Specifies the GLN Vendor (internal).';
                 }
                 field("Buy-from Vendor No."; Rec."Buy-from Vendor No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Buy-from Vendor No.';
+                    ToolTip = 'Specifies the Buy-from Vendor No.';
                 }
                 field("Pay-to Vendor No."; Rec."Pay-to Vendor No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Pay-to Vendor No.';
+                    ToolTip = 'Specifies the Pay-to Vendor No.';
                 }
                 field("Currency Code (internal)"; Rec."Currency Code (internal)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Currency Code (internal).';
+                    ToolTip = 'Specifies the Currency Code (internal).';
                 }
                 field("Currency Factor (internal)"; Rec."Currency Factor (internal)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Currency Factor (internal).';
+                    ToolTip = 'Specifies the Currency Factor (internal).';
                 }
                 field("Order Response No. (internal)"; Rec."Order Response No. (internal)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Response No. (internal).';
+                    ToolTip = 'Specifies the Order Response No. (internal).';
                 }
                 field("Order Response Date (internal)"; Rec."Order Response Date (internal)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Response Date (internal).';
+                    ToolTip = 'Specifies the Order Response Date (internal).';
                 }
                 field("Vendor Order No. (internal)"; Rec."Vendor Order No. (internal)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Order No. (internal).';
+                    ToolTip = 'Specifies the Vendor Order No. (internal).';
                 }
                 field("Customer Order No. (internal)"; Rec."Customer Order No. (internal)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer Order No. (internal).';
+                    ToolTip = 'Specifies the Customer Order No. (internal).';
                 }
             }
             group(Processing)
@@ -212,8 +181,7 @@ page 5079481 "BET FN IN ORDRSP Archive"
                 Caption = 'Processing';
                 field("Create Purch. Order"; Rec."Create Purch. Order")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if a purchase order should be created.';
+                    ToolTip = 'Specifies if a purchase order should be created.';
                 }
             }
             group("Datei Informationen")
@@ -222,23 +190,19 @@ page 5079481 "BET FN IN ORDRSP Archive"
                 Editable = false;
                 field("File Name"; Rec."File Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the File Name.';
+                    ToolTip = 'Specifies the File Name.';
                 }
                 field("Import Date"; Rec."Import Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Import Date.';
+                    ToolTip = 'Specifies the Import Date.';
                 }
                 field("Import Time"; Rec."Import Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Import Time.';
+                    ToolTip = 'Specifies the Import Time.';
                 }
                 field("Event No."; Rec."Event No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Event No.';
+                    ToolTip = 'Specifies the Event No.';
                 }
             }
             group(Information)
@@ -246,16 +210,14 @@ page 5079481 "BET FN IN ORDRSP Archive"
                 Caption = 'Information';
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -263,13 +225,12 @@ page 5079481 "BET FN IN ORDRSP Archive"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Open Document")
             {
-                ApplicationArea = All;
                 Caption = 'Open Document';
-                Tooltip = 'Open Document';
+                ToolTip = 'Open Document';
                 Image = OpenJournal;
 
                 trigger OnAction()
@@ -291,7 +252,6 @@ page 5079481 "BET FN IN ORDRSP Archive"
             }
             action(DownloadFile)
             {
-                ApplicationArea = All;
                 Caption = 'Download file';
                 ToolTip = 'Downloads the file';
                 Image = Export;

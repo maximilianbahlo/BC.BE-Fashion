@@ -5,8 +5,8 @@
 table 5407674 "BET FN Warehouse Activity Rqst"
 {
     Caption = 'Warehouse Activity Request';
-    DrillDownPageID = 5407711;
-    LookupPageID = 5407711;
+    DrillDownPageId = "BET FN MDE Bin Content PI";
+    LookupPageId = "BET FN MDE Bin Content PI";
     PasteIsValid = false;
     DataClassification = CustomerContent;
 
@@ -14,57 +14,48 @@ table 5407674 "BET FN Warehouse Activity Rqst"
     {
         field(1; "Activity Type"; Enum "Warehouse Activity Type")
         {
-            DataClassification = CustomerContent;
             Caption = 'Activity Type';
             Editable = false;
         }
         field(2; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
             Editable = false;
         }
         field(3; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
             Editable = false;
         }
         field(4; "Source Type"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Type';
             Editable = false;
         }
         field(5; "Source Subtype"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Subtype';
             Editable = false;
         }
         field(6; "Source No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source No.';
             Editable = false;
         }
         field(7; "Source Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Source Line No.';
             Editable = false;
         }
         field(8; "Source Subline No."; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Source Subline No.';
             Editable = false;
         }
         field(9; "Source Document"; Option)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Source Document';
             Editable = false;
@@ -73,20 +64,17 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         }
         field(11; "Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Code';
             Editable = false;
             TableRelation = Location;
         }
         field(13; "Sorting Sequence No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Sorting Sequence No.';
             Editable = false;
         }
         field(14; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             Editable = false;
             TableRelation = Item;
@@ -116,7 +104,6 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         }
         field(15; "Variant Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             Editable = false;
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
@@ -136,7 +123,6 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         }
         field(16; "Unit of Measure Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Unit of Measure Code';
             Editable = false;
             TableRelation = "Item Unit of Measure".Code where("Item No." = field("Item No."));
@@ -155,7 +141,6 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         }
         field(17; "Qty. per Unit of Measure"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Qty. per Unit of Measure';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -163,19 +148,16 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         }
         field(18; Description; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
             Editable = false;
         }
         field(19; "Description 2"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description 2';
             Editable = false;
         }
         field(20; Quantity; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -187,92 +169,79 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         }
         field(24; "Qty. Outstanding"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Qty. Outstanding';
             DecimalPlaces = 0 : 5;
             Editable = false;
         }
         field(28; "Qty. Handled"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Qty. Handled';
             DecimalPlaces = 0 : 5;
             Editable = false;
         }
         field(29; "Canceled Quantity"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Canceled Quantity';
             DecimalPlaces = 0 : 2;
         }
         field(40; "Min. Qty."; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Min. Qty.';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
         }
         field(41; "Max. Qty."; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Max. Qty.';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
         }
         field(50; "Inventory Quantity"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Inventory Quantity';
             DecimalPlaces = 0 : 2;
         }
         field(51; "Max. Replenisment Quantity"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Max. Replenisment Quantity';
             DecimalPlaces = 0 : 2;
         }
         field(52; "Quantity in Transit from Bin"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity in Transit from Bin';
             DecimalPlaces = 0 : 2;
         }
         field(53; "Quantity in Transit to Bin"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity in Transit to Bin';
             DecimalPlaces = 0 : 2;
         }
         field(54; "Available Inv. From Repl. Zone"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Available Inventory From Replenishment Zone';
             DecimalPlaces = 0 : 2;
         }
         field(55; "Quantity in Whse. Act. Req. L."; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity in Whse. Act. Req. L.';
             DecimalPlaces = 0 : 2;
         }
         field(56; "Init. Replenisment Quantity"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Initial Replenisment Quantity';
             DecimalPlaces = 0 : 2;
         }
         field(7300; "Bin Code"; Code[20])
         {
-            DataClassification = CustomerContent;
-            AccessByPermission = TableData "Warehouse Source Filter" = R;
+            AccessByPermission = tabledata "Warehouse Source Filter" = R;
             Caption = 'Bin Code';
             TableRelation = if ("Zone Code" = filter('')) Bin.Code where("Location Code" = field("Location Code"))
             else
@@ -297,7 +266,6 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         }
         field(7301; "Zone Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Zone Code';
             TableRelation = Zone.Code where("Location Code" = field("Location Code"));
 
@@ -322,7 +290,7 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         field(7311; "Zone Description"; Text[100])
         {
 
-            CalcFormula = lookup(Zone.Description where("Location Code" = FIELD("Location Code"),
+            CalcFormula = lookup(Zone.Description where("Location Code" = field("Location Code"),
                                                          Code = field("Zone Code")));
             Caption = 'Target Zone Description';
             Editable = false;
@@ -331,7 +299,7 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         field(7312; "Bin Description"; Text[100])
         {
 
-            CalcFormula = lookup(Bin.Description WHERE("Location Code" = FIELD("Location Code"),
+            CalcFormula = lookup(Bin.Description where("Location Code" = field("Location Code"),
                                                         Code = field("Bin Code")));
             Caption = 'Target Bin Description';
             Editable = false;
@@ -339,7 +307,6 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         }
         field(5232650; "Item No. 2"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No. 2';
 
             trigger OnLookup()
@@ -365,7 +332,6 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         }
         field(5232651; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
 
@@ -376,7 +342,6 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         }
         field(5232652; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
 
@@ -387,7 +352,6 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         }
         field(5232653; Size; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
 
@@ -407,7 +371,6 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         }
         field(5232655; "EAN-Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
@@ -415,8 +378,8 @@ table 5407674 "BET FN Warehouse Activity Rqst"
             trigger OnValidate()
             var
                 EAN_LT: Record "BET FN EAN";
-                ItemVariant_LT: Record "Item Variant";
                 WarehouseActivityRequestBuffer_LT: Record "BET FN Warehouse Activity Rqst";
+                ItemVariant_LT: Record "Item Variant";
                 FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
             begin
                 if ("EAN-Code" <> '') and ("EAN-Code" <> xRec."EAN-Code") then begin
@@ -437,29 +400,24 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         }
         field(5232656; "Create from user"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Create from user';
             TableRelation = User."User Name";
         }
         field(5232657; "Create Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Create Date';
         }
         field(5232658; "Create Time"; Time)
         {
-            DataClassification = CustomerContent;
             Caption = 'Create Time';
         }
         field(5232659; "Whse. Replenishment from Zone"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Whse. Replenishment from Zone';
             TableRelation = Zone.Code where("Location Code" = field("Location Code"));
         }
         field(5232660; "Manuell created"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Manuell created';
         }
     }
@@ -469,7 +427,7 @@ table 5407674 "BET FN Warehouse Activity Rqst"
         key(Key1; "Activity Type", "No.", "Line No.")
         {
             Clustered = true;
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
         key(Key2; "No.", "Item No.", "Variant Code", "Location Code", "Bin Code")
         {
@@ -483,8 +441,8 @@ table 5407674 "BET FN Warehouse Activity Rqst"
 
     trigger OnInsert()
     var
-        WarehouseActivityHeader_LT: Record "Warehouse Activity Header";
         User: Record User;
+        WarehouseActivityHeader_LT: Record "Warehouse Activity Header";
     begin
         User.Get(UserSecurityId());
         "Create from user" := User."User Name";
@@ -505,10 +463,10 @@ table 5407674 "BET FN Warehouse Activity Rqst"
     end;
 
     var
-        Location: Record Location;
-        Item: Record Item;
         Bin: Record Bin;
+        Item: Record Item;
         ItemUnitOfMeasure: Record "Item Unit of Measure";
+        Location: Record Location;
         WMSMgt: Codeunit "WMS Management";
 
     local procedure GetItem()
@@ -574,8 +532,8 @@ table 5407674 "BET FN Warehouse Activity Rqst"
 
     procedure VerifyFashionAttributes_FN(var WarehouseActivityRequest_PT: Record "BET FN Warehouse Activity Rqst"; CalledByFieldNo_P: Integer)
     var
-        ItemVariant_LT: Record "Item Variant";
         EAN_LT: Record "BET FN EAN";
+        ItemVariant_LT: Record "Item Variant";
     begin
         if WarehouseActivityRequest_PT."Item No." = '' then
             exit;
@@ -650,8 +608,8 @@ table 5407674 "BET FN Warehouse Activity Rqst"
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
-        ItemVariant_LT: Record "Item Variant";
         SizesAss_LT: Record "BET FN Sizes Assigned";
+        ItemVariant_LT: Record "Item Variant";
     begin
         if WarehouseActivityRequest_PT."Item No." = '' then
             exit;

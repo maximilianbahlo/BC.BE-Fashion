@@ -8,95 +8,82 @@ page 5407771 "BET FN EDI Export Subpage"
     InsertAllowed = false;
     PageType = ListPart;
     SourceTable = "BET FN EDI Export Line";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Variant Code.';
+                    ToolTip = 'Specifies the Item Variant Code.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Vendor Item No."; Rec."Vendor Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Item No.';
+                    ToolTip = 'Specifies the Vendor Item No.';
                     Editable = false;
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Description.';
+                    ToolTip = 'Specifies the Item Description.';
                     Visible = false;
                 }
                 field(Brand; Rec.Brand)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Brand.';
+                    ToolTip = 'Specifies the Brand.';
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
                     Editable = false;
                 }
                 field(Size; Rec.Size)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size.';
+                    ToolTip = 'Specifies the Size.';
                     Editable = false;
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour.';
+                    ToolTip = 'Specifies the Colour.';
                     Editable = false;
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Description.';
+                    ToolTip = 'Specifies the Colour Description.';
                     Visible = false;
                 }
                 field(EAN; Rec.EAN)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the EAN.';
+                    ToolTip = 'Specifies the EAN.';
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity.';
+                    ToolTip = 'Specifies the Quantity.';
                     Editable = false;
                 }
                 field("Realized Gross Sales Price"; Rec."Realized Gross Sales Price")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Realized Gross Sales Price.';
+                    ToolTip = 'Specifies the Realized Gross Sales Price.';
                     Editable = false;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Code.';
+                    ToolTip = 'Specifies the Location Code.';
                     Editable = false;
                 }
                 field("Location Name"; Rec."Location Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Name.';
+                    ToolTip = 'Specifies the Location Name.';
                     Visible = false;
                 }
             }

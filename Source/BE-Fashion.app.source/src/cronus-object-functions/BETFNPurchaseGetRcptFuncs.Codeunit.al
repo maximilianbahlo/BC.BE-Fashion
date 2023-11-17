@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5138674 "BET FN Purchase Get Rcpt Funcs"
 {
-    // beterna SKe 17.07.2019 - created.
 
-
-    trigger OnRun()
-    begin
-    end;
 
     /// <summary>
     /// Set filter on "Purch. Rcpt. Line" for field "Complete in Invoice".

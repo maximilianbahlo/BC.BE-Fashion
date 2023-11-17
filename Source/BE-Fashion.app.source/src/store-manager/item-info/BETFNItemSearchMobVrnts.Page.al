@@ -14,10 +14,11 @@ page 5407558 "BET FN Item Search Mob. Vrnts."
     SourceTable = "Item Variant";
     SourceTableView = sorting("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size")
                       order(ascending);
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control5079210)
             {
@@ -27,69 +28,60 @@ page 5407558 "BET FN Item Search Mob. Vrnts."
                 ShowCaption = false;
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                     Style = Strong;
                     StyleExpr = ExprEmphasize_G;
                     Visible = false;
                 }
                 field(ColourText_Ctrl; ColourText_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Description.';
+                    ToolTip = 'Specifies the Colour Description.';
                     Caption = 'Colour Description';
                     Style = Strong;
                     StyleExpr = ExprEmphasize_G;
                 }
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                     Style = Strong;
                     StyleExpr = ExprEmphasize_G;
                     Visible = false;
                 }
                 field(Colour; Rec."BET FN Colour")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour.';
+                    ToolTip = 'Specifies the Colour.';
                     Style = Strong;
                     StyleExpr = ExprEmphasize_G;
                 }
                 field("Statistic Colour Code"; Rec."BET FN Statistic Colour Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Statistic Colour Code.';
+                    ToolTip = 'Specifies the Statistic Colour Code.';
                     Style = Strong;
                     StyleExpr = ExprEmphasize_G;
                     Visible = false;
                 }
                 field("Size Run"; Rec."BET FN Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
                     Style = Strong;
                     StyleExpr = ExprEmphasize_G;
                 }
                 field(Size; Rec."BET FN Size")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size.';
+                    ToolTip = 'Specifies the Size.';
                     Style = Strong;
                     StyleExpr = ExprEmphasize_G;
                 }
                 field(UnitPriceLCY_Ctrl; UnitPrice_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Unit Price (LCY).';
+                    ToolTip = 'Specifies the Unit Price (LCY).';
                     Caption = 'Unit Price (LCY)';
                     Style = Strong;
                     StyleExpr = ExprEmphasize_G;
                 }
                 field(Avail_Ctrl; Availability_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Availability.';
+                    ToolTip = 'Specifies the Availability.';
                     Caption = 'Availability';
                     DecimalPlaces = 0 : 5;
                     Editable = false;
@@ -100,15 +92,13 @@ page 5407558 "BET FN Item Search Mob. Vrnts."
                 field("Inventory on Store"; InventoryOnStore)
                 {
                     Caption = 'Inventory on Store';
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the quantity of the Inventory on your Store.';
                     DecimalPlaces = 0 : 5;
                 }
                 field(Inventory; Rec."BET FN Inventory")
                 {
-                    ApplicationArea = All;
                     Caption = 'Total Inventory';
-                    Tooltip = 'Specifies the Inventory.';
+                    ToolTip = 'Specifies the Inventory.';
                     DecimalPlaces = 0 : 5;
                     Style = Strong;
                     StyleExpr = ExprEmphasize_G;
@@ -123,7 +113,6 @@ page 5407558 "BET FN Item Search Mob. Vrnts."
         {
             action("Create New Print Job")
             {
-                ApplicationArea = All;
                 Caption = 'Print Label Print Job';
                 ToolTip = 'Create print a new label print job that lets you print price labels.';
                 Image = PrintForm;
@@ -178,21 +167,21 @@ page 5407558 "BET FN Item Search Mob. Vrnts."
         ColoursAssigned_GT: Record "BET FN Colours Assigned";
         TempItemVariantStatsBuf: Record "BET FN Item Variant Stats Buf" temporary;
         BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
-        UnitPrice_G: Decimal;
-        SuggestedRetailPrice_G: Decimal;
-        Availability_G: Decimal;
-        ColourText_G: Text[60];
-        InventoryOnStore: Decimal;
-        CalcAvailability_G: Boolean;
-        InventoryVisible_G: Boolean;
         AvailCtrlVisible_G: Boolean;
+        CalcAvailability_G: Boolean;
         ExprEmphasize_G: Boolean;
+        InventoryVisible_G: Boolean;
+        Availability_G: Decimal;
+        InventoryOnStore: Decimal;
+        SuggestedRetailPrice_G: Decimal;
+        UnitPrice_G: Decimal;
+        ColourText_G: Text[60];
 
     procedure UpdateFilters(var BETFNItemSearch: Record "BET FN Item Search")
     var
         SeasonColour: Record "BET FN Season Colour";
-        SeasonColourFilter: Text[1024];
         First_L: Boolean;
+        SeasonColourFilter: Text[1024];
     begin
         Rec.Reset();
         Rec.SetCurrentKey("Item No.", "BET FN Colour");
@@ -250,8 +239,8 @@ page 5407558 "BET FN Item Search Mob. Vrnts."
 
     procedure CalcPrice(var ItemVariant: Record "Item Variant")
     var
-        TempSalesLine: Record "Sales Line" temporary;
         FashionSetup: Record "BET FN Fashion Setup";
+        TempSalesLine: Record "Sales Line" temporary;
     begin
         Clear(TempSalesLine);
         Clear(BETFNSalesPriceCalcFuncs);

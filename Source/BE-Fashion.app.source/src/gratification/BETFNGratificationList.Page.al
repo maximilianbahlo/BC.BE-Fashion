@@ -8,7 +8,7 @@ page 5079247 "BET FN Gratification List"
 
     ApplicationArea = All;
     Caption = 'Gratifications';
-    CardPageID = "BET FN Gratification Document";
+    CardPageId = "BET FN Gratification Document";
     DataCaptionFields = "No.", Description;
     ModifyAllowed = false;
     PageType = List;
@@ -17,65 +17,55 @@ page 5079247 "BET FN Gratification List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Status.';
+                    ToolTip = 'Specifies the Status.';
                 }
                 field("Evaluation Period"; Rec."Evaluation Period")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Evaluation Period.';
+                    ToolTip = 'Specifies the Evaluation Period.';
                     Enabled = false;
                     Visible = false;
                 }
                 field("Calculated Grat. Amount (LCY)"; Rec."Calculated Grat. Amount (LCY)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Calculated Grat. Amount (LCY).';
+                    ToolTip = 'Specifies the Calculated Grat. Amount (LCY).';
                 }
                 field("Starting Date"; Rec."Starting Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Starting Date.';
+                    ToolTip = 'Specifies the Starting Date.';
                 }
                 field("Ending Date"; Rec."Ending Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ending Date.';
+                    ToolTip = 'Specifies the Ending Date.';
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Creation Date.';
+                    ToolTip = 'Specifies the Creation Date.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }

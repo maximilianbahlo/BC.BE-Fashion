@@ -12,13 +12,11 @@ table 5079287 "BET FN Stock Shlf Prot Ln"
     {
         field(1; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
             TableRelation = "BET FN Stock Shlf Prot Hdr"."No.";
         }
         field(2; "Shelf/Bin No."; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Shelf/Bin No.';
         }
         field(11; Quantity; Decimal)
@@ -91,7 +89,7 @@ table 5079287 "BET FN Stock Shlf Prot Ln"
     end;
 
     var
-        StocktakingAreaHeader_GT: Record "BET FN Stock Shlf Prot Hdr";
         StocktakingAreaEntries_GT: Record "BET FN Stock Shlf Prot Ent";
+        StocktakingAreaHeader_GT: Record "BET FN Stock Shlf Prot Hdr";
 }
 

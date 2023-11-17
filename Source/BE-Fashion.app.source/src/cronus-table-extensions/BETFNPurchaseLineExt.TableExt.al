@@ -105,8 +105,8 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
             trigger OnValidate()
             var
-                ItemCat_LT: Record "Item Category";
                 Item_LT: Record Item;
+                ItemCat_LT: Record "Item Category";
             begin
                 if (Type = Type::Item) then
                     if ("No." <> '') then begin
@@ -136,8 +136,8 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             trigger OnValidate()
             var
                 PurchaseHeader_LT: Record "Purchase Header";
-                PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
                 BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
+                PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
                 xVarCode_L: Code[10];
             begin
                 if (xRec."BET FN Size Run" <> "BET FN Size Run") and ("BET FN Size Run" <> '') then
@@ -164,9 +164,9 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
             trigger OnLookup()
             var
+                SizesAssigned_LT: Record "BET FN Sizes Assigned";
                 ItemVariant_LT: Record "Item Variant";
                 Vendor_LT: Record Vendor;
-                SizesAssigned_LT: Record "BET FN Sizes Assigned";
             begin
                 // BEDAV CLI 14.08.15 ..
                 Vendor_LT.Get("Buy-from Vendor No.");   // BEDAV USC 08.11.15
@@ -196,8 +196,8 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             trigger OnValidate()
             var
                 PurchaseHeader_LT: Record "Purchase Header";
-                PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
                 BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
+                PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
                 xVarCode_L: Code[10];
             begin
                 // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
@@ -221,8 +221,8 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
             trigger OnValidate()
             var
-                StatisticColour_LT: Record "BET FN Statistic Colour";
                 FashSetup_LT: Record "BET FN Fashion Setup";
+                StatisticColour_LT: Record "BET FN Statistic Colour";
             begin
 
                 //beterna MTH 15.02.17...
@@ -250,8 +250,8 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             trigger OnValidate()
             var
                 PurchaseHeader_LT: Record "Purchase Header";
-                PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
                 BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
+                PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
                 xVarCode_L: Code[10];
             begin
                 if (CurrFieldNo = FieldNo("BET FN Colour")) and ("BET FN Colour" <> xRec."BET FN Colour") then
@@ -761,7 +761,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
 
             BlankZero = true;
-            CalcFormula = Count("BET FN Document Commission Ln" where(Type = const(Purchase),
+            CalcFormula = count("BET FN Document Commission Ln" where(Type = const(Purchase),
                                                                   "Document Type" = field("Document Type"),
                                                                   "Document No." = field("Document No."),
                                                                   "Document Line No." = field("Line No.")));
@@ -803,8 +803,8 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             trigger OnValidate()
             var
                 Currency2: Record Currency;
-                PurchaseHeader_LT: Record "Purchase Header";
                 CurrExchRate_LT: Record "Currency Exchange Rate";
+                PurchaseHeader_LT: Record "Purchase Header";
             begin
                 GetPurchHeader_BETFN(PurchaseHeader_LT, Rec);
                 Currency2.InitRoundingPrecision();                // BEDAV DAN 19.10.16 eigene lokale Variable statt Currency
@@ -958,8 +958,8 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
             trigger OnValidate()
             var
-                PurchasesWarehouseMgt: Codeunit "Purchases Warehouse Mgt.";
                 ReservePurchLine_LC: Codeunit "Purch. Line-Reserve";
+                PurchasesWarehouseMgt: Codeunit "Purchases Warehouse Mgt.";
             begin
                 if (xRec."Sales Order No." <> "Sales Order No.") and (Quantity <> 0) then begin
                     ReservePurchLine_LC.VerifyChange(Rec, xRec);
@@ -977,8 +977,8 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
             trigger OnValidate()
             var
-                PurchasesWarehouseMgt: Codeunit "Purchases Warehouse Mgt.";
                 ReservePurchLine_LC: Codeunit "Purch. Line-Reserve";
+                PurchasesWarehouseMgt: Codeunit "Purchases Warehouse Mgt.";
             begin
                 if (xRec."Sales Order Line No." <> "Sales Order Line No.") and (Quantity <> 0) then begin
                     ReservePurchLine_LC.VerifyChange(Rec, xRec);
@@ -1035,9 +1035,9 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
             trigger OnValidate()
             var
-                Vendor_LT: Record Vendor;
                 VendorColour_LT: Record "BET FN Vendor Colour";
                 VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
+                Vendor_LT: Record Vendor;
                 PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
             begin
                 // BEDAV USC 06.11.15
@@ -1068,13 +1068,13 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
             trigger OnValidate()
             var
-                Item_LT: Record Item;
                 FashionSetup_LT: Record "BET FN Fashion Setup";
+                Item_LT: Record Item;
                 PurchHeader_LT: Record "Purchase Header";
                 PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
                 FNValidate_L: Boolean;
+                VendorItemNoAlreadyUsedMsg: Label 'Vendor Item No. %1 is used by another Vendor.', Comment = '%1: Vendor item no.';
                 WrongVendorItemNoErr: Label 'Vendor Item No. of Item No. %1 is %2, not %3.', Comment = '%1: Item no., %2: Vendor item no., %3: Vendor item no.';
-                VendorItemNoAlreadyUsedMsg: label 'Vendor Item No. %1 is used by another Vendor.', Comment = '%1: Vendor item no.';
             begin
                 // Fashion...
 
@@ -1142,7 +1142,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
 
 
-            trigger onlookup()
+            trigger OnLookup()
             var
                 Item_LT: Record Item;
                 PurchHeader_LT: Record "Purchase Header";
@@ -1170,7 +1170,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                 end else begin
                     PurchHeader_LT.Get("Document Type", "Document No.");
                     if "Buy-from Vendor No." = '' then
-                        "Buy-from Vendor No." := PurchHeader_lt."Buy-from Vendor No.";
+                        "Buy-from Vendor No." := PurchHeader_LT."Buy-from Vendor No.";
                     Item_LT.SetCurrentKey(Item_LT."Vendor No.");
                     Item_LT.SetRange("Vendor No.", PurchHeader_LT."Buy-from Vendor No.");
                     if Item_LT.FindFirst() then
@@ -1183,7 +1183,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                         end;
                 end;
                 if "Vendor Item No." <> "BET FN Vendor Item No." then
-                    validate("Vendor Item No.", "BET FN Vendor Item No.");
+                    Validate("Vendor Item No.", "BET FN Vendor Item No.");
                 // ...Fashion
 
             end;
@@ -1361,7 +1361,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
             trigger OnValidate()
             var
-                Currency_LT: Record "Currency";
+                Currency_LT: Record Currency;
             begin
                 TestStatusOpen();
                 GetPurchHeader();
@@ -1447,7 +1447,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         }
         key("BET FN Key2"; "Document No.", "Line No.", "Document Type")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
         key("BET FN Key3"; "No.", "Variant Code", "Drop Shipment", "Location Code", "Expected Receipt Date", Type, "Document Type", "Document No.", "Line No.")
         {
@@ -1459,8 +1459,8 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         key("BET FN Key5"; "Pay-to Vendor No.", "Currency Code", "Document Type", "Document No.", "Line No.")
         {
             Enabled = false;
-            MaintainSIFTIndex = false;
-            MaintainSQLIndex = true;
+            MaintainSiftIndex = false;
+            MaintainSqlIndex = true;
             SumIndexFields = "Outstanding Amount", "Amt. Rcd. Not Invoiced", "Outstanding Amount (LCY)", "Amt. Rcd. Not Invoiced (LCY)";
         }
 
@@ -1476,7 +1476,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         }
         key("BET FN Key13"; "Job No.", "Job Task No.", "Document Type", "Document No.", "Line No.")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
             SumIndexFields = "Outstanding Amt. Ex. VAT (LCY)", "A. Rcd. Not Inv. Ex. VAT (LCY)";
         }
 
@@ -1487,23 +1487,23 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
 
         key("BET FN Key22"; "Buy-from Vendor No.", "Vendor Item No.", "Location Code", "Document Type", Type, "Document No.", "Line No.")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
 
 
         key("BET FN Key25"; "Receipt No.", "Receipt Line No.", "Document Type", "Document No.", "Line No.")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
             SumIndexFields = "Outstanding Qty. (Base)";
         }
 
         key("BET FN Key27"; "Document Type", Type, "Expected Receipt Date", "Document No.", "Line No.")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
         key("BET FN Key28"; "BET FN EAN Code")
         {
-            MaintainSIFTIndex = true;
+            MaintainSiftIndex = true;
             //SumIndexFields = "Quantity Received", "Outstanding Quantity";
         }
 
@@ -1519,7 +1519,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         //     MaintainSQLIndex = false;
         //     SumIndexFields = "Outstanding Quantity";
         // }
-        key("BET FN Key33"; "bet fn Order Season", "bet fn Status", "BET FN Main Waregroup", "BET FN Brand")
+        key("BET FN Key33"; "BET FN Order Season", "BET FN Status", "BET FN Main Waregroup", "BET FN Brand")
         {
         }
         key("BET FN Key34"; "Receipt No.", "Receipt Line No.")

@@ -13,39 +13,33 @@ page 5232666 "BET FN RECADV Diff IN Qty Cse"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Reason Code"; Rec."Reason Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Reason Code.';
+                    ToolTip = 'Specifies the Reason Code.';
                 }
                 field(Type; Rec.Type)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Type.';
+                    ToolTip = 'Specifies the Type.';
                 }
                 field("Reason Description"; Rec."Reason Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Reason Description.';
+                    ToolTip = 'Specifies the Reason Description.';
                 }
                 field("Type Description"; Rec."Type Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Type Description.';
+                    ToolTip = 'Specifies the Type Description.';
                 }
             }
         }

@@ -8,7 +8,7 @@ page 5138724 "BET FN Collections List"
 
     ApplicationArea = All;
     Caption = 'Collections';
-    CardPageID = "BET FN Collection";
+    CardPageId = "BET FN Collection";
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Collection Header";
@@ -16,63 +16,53 @@ page 5138724 "BET FN Collections List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field(Season; Rec.Season)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Season.';
+                    ToolTip = 'Specifies the Season.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Status.';
+                    ToolTip = 'Specifies the Status.';
                 }
                 field(Producer; Rec.Producer)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Producer.';
+                    ToolTip = 'Specifies the Producer.';
                 }
                 field("Producer Name"; Rec."Producer Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Producer Name.';
+                    ToolTip = 'Specifies the Producer Name.';
                 }
                 field(Theme; Rec.Theme)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Theme.';
+                    ToolTip = 'Specifies the Theme.';
                 }
                 field("Theme Description"; Rec."Theme Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Theme Description.';
+                    ToolTip = 'Specifies the Theme Description.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -80,25 +70,23 @@ page 5138724 "BET FN Collections List"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Collection")
             {
                 Caption = 'Collection';
                 action("Delivery Date")
                 {
-                    ApplicationArea = All;
                     Caption = 'Delivery Date';
-                    Tooltip = 'Delivery Date';
+                    ToolTip = 'Delivery Date';
                     Image = Calendar;
-                    RunObject = Page "BET FN Collection Delivery Tms";
+                    RunObject = page "BET FN Collection Delivery Tms";
                     RunPageLink = "Collection Code" = field("No.");
                 }
                 action("Status Controlling")
                 {
-                    ApplicationArea = All;
                     Caption = 'Status Controlling';
-                    Tooltip = 'Status Controlling';
+                    ToolTip = 'Status Controlling';
                     Image = Status;
 
                     trigger OnAction()

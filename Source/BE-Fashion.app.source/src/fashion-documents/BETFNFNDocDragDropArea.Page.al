@@ -16,7 +16,6 @@ page 5079270 "BET FN FNDoc DragDrop Area"
         {
             usercontrol(BETADDDragDrop; "BET ADD Drag Drop")
             {
-                ApplicationArea = All;
 
                 trigger OnInitializeTransfer(FileName: Text)
                 begin

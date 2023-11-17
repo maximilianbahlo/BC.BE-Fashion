@@ -18,9 +18,6 @@ codeunit 5138635 "BET FN Control Document Mgt"
     ObsoleteTag = '22.3';
     ObsoleteReason = '#19247 Pending removal - codeunit will be removed in future updates';
 
-    trigger OnRun()
-    begin
-    end;
 
     var
         ImportingPlanningDataLbl: Label 'Importing planning data\@1@@@@@@@@@@@@@@@@@@';
@@ -30,11 +27,11 @@ codeunit 5138635 "BET FN Control Document Mgt"
         ControlDoc_LT: Record "BET FN Planning Document";
         PlanSetup_LT: Record "BET FN Planning Setup";
         PlanView_LT: Record "BET FN Planning View";
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
         RefValueMgmt_LC: Codeunit "BET FN Reference Value Mgt";
+        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
         NewDocNo_L: Code[20];
-        ShowNewDocumentQst: Label 'Show new document %1 ?', Comment = '%1';
         CreateControlDocumentQst: Label 'Create control document?';
+        ShowNewDocumentQst: Label 'Show new document %1 ?', Comment = '%1';
     begin
         if not Confirm(CreateControlDocumentQst) then
             exit;
@@ -77,25 +74,25 @@ codeunit 5138635 "BET FN Control Document Mgt"
 
     procedure CreateControlDocument(OldDocNo_P: Code[20]; NewDocNo_P: Code[20])
     var
+        LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
+        LevelBufferNew_LT: Record "BET FN Planning Doc Lvl Buf";
         PlanDoc_LT: Record "BET FN Planning Document";
         PlanDocNew_LT: Record "BET FN Planning Document";
+        DateRef_LT: Record "BET FN Planning Document D Ref";
+        DateRefNew_LT: Record "BET FN Planning Document D Ref";
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanDocLevelNew_LT: Record "BET FN Planning Document Level";
         PlanCube_LT: Record "BET FN Planning Value Cube";
         PlanCubeNew_LT: Record "BET FN Planning Value Cube";
-        RefCube_LT: Record "BET FN Reference Value Cube";
-        RefCubeNew_LT: Record "BET FN Reference Value Cube";
         PlanView_LT: Record "BET FN Planning View";
         PlanViewNew_LT: Record "BET FN Planning View";
-        DateRef_LT: Record "BET FN Planning Document D Ref";
-        DateRefNew_LT: Record "BET FN Planning Document D Ref";
-        LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
-        LevelBufferNew_LT: Record "BET FN Planning Doc Lvl Buf";
+        RefCube_LT: Record "BET FN Reference Value Cube";
+        RefCubeNew_LT: Record "BET FN Reference Value Cube";
         Window_L: Dialog;
         i_L: Integer;
         total_L: Integer;
-        CreateControlDocumentLbl: Label 'Create control document...\@1@@@@@@@@@@@@@@@@@@@@@@@@@';
         ControlDocumentForLbl: Label 'Control document for ';
+        CreateControlDocumentLbl: Label 'Create control document...\@1@@@@@@@@@@@@@@@@@@@@@@@@@';
     begin
         //### leeren Kontrollbeleg erstellen:
         total_L := 0;
@@ -291,10 +288,10 @@ codeunit 5138635 "BET FN Control Document Mgt"
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
         OTBEntry_LT: Record "BET FN Planning Entry (DWH)";
         PlanCube_LT: Record "BET FN Planning Value Cube";
-        total_L: Integer;
-        i_L: Integer;
-        Window_L: Dialog;
         datetime1_L: DateTime;
+        Window_L: Dialog;
+        i_L: Integer;
+        total_L: Integer;
     begin
         //### Planwerte aus Planungsposten in Beleg einlesen
         if PlanDoc_PT."Document Type" <> PlanDoc_PT."Document Type"::"Control Document" then
@@ -805,28 +802,28 @@ codeunit 5138635 "BET FN Control Document Mgt"
 
     procedure CalcActualValues(PlanDoc_PT: Record "BET FN Planning Document"; UpdateView_P: Boolean)
     var
-        PlanStat_LT: Record "BET FN Planning Statistic";
+        DateRef_LT: Record "BET FN Planning Document D Ref";
+        TempDateRef_LTT: Record "BET FN Planning Document D Ref" temporary;
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanLevel_LT: Record "BET FN Planning Level";
         PlanSetup_LT: Record "BET FN Planning Setup";
-        DateRef_LT: Record "BET FN Planning Document D Ref";
-        TempDateRef_LTT: Record "BET FN Planning Document D Ref" temporary;
+        PlanStat_LT: Record "BET FN Planning Statistic";
         RefCube_LT: Record "BET FN Reference Value Cube";
         Date_LT: Record Date;
         RecRef_L: RecordRef;
         FieldRef_L: FieldRef;
-        total_L: Integer;
-        i_L: Integer;
-        Window_L: Dialog;
-        StartDateRef_L: Date;
+        IndexFilterCode_L: Code[20];
+        EndDate_L: Date;
         EndDateRef_L: Date;
         StartDate_L: Date;
-        EndDate_L: Date;
+        StartDateRef_L: Date;
+        Window_L: Dialog;
+        i_L: Integer;
+        total_L: Integer;
+        CalculateActualValuesTxt: Label 'Calculate actual values...\@1@@@@@@@@@@@@@@@@@@@@@@@@@';
         SeasonFilter_L: Text[250];
-        IndexFilterCode_L: Code[20];
         Filtertext_L: Text[1024];
         FilterWithoutDate_L: Text[1024];
-        CalculateActualValuesTxt: Label 'Calculate actual values...\@1@@@@@@@@@@@@@@@@@@@@@@@@@';
     begin
         //### Berechnung der IST-Werte
         PlanSetup_LT.Get();
@@ -1176,11 +1173,11 @@ codeunit 5138635 "BET FN Control Document Mgt"
         PlanCube_LT: Record "BET FN Planning Value Cube";
         RefCube_LT: Record "BET FN Reference Value Cube";
         Date_LT: Record Date;
-        TotalDays_L: Decimal;
-        RestDays_L: Decimal;
-        ProjSalesClosingInv_L: Decimal;
         ProjCostClosingInv_L: Decimal;
         ProjQtyClosingInv_L: Decimal;
+        ProjSalesClosingInv_L: Decimal;
+        RestDays_L: Decimal;
+        TotalDays_L: Decimal;
     begin
         //### Definition der PlanCubezeilen als Ist- oder Planzeilen + befüllen der entsprechenden Werte aus RefCube (Ist) oder Planvorgaben (Plan)
 
@@ -1309,11 +1306,11 @@ codeunit 5138635 "BET FN Control Document Mgt"
 
     procedure UpdatePlanningViewComplete(PlanDoc_PT: Record "BET FN Planning Document")
     var
-        PlanView_LT: Record "BET FN Planning View";
-        PlanStat_LT: Record "BET FN Planning Statistic";
         DateRef_LT: Record "BET FN Planning Document D Ref";
-        RefStartDate_L: Date;
+        PlanStat_LT: Record "BET FN Planning Statistic";
+        PlanView_LT: Record "BET FN Planning View";
         RefEndDate_L: Date;
+        RefStartDate_L: Date;
     begin
         //### alle Viewzeilen des Beleg neu berechnen (Ist-Werte, Hochrechnungswerte, freies Limit)
 
@@ -1448,17 +1445,17 @@ codeunit 5138635 "BET FN Control Document Mgt"
 
     procedure CreateStatisticLines(PurchHeader_PT: Record "Purchase Header"; Filtertext_P: array[10] of Text[250]; LevelCode_P: array[10] of Code[10]; var OTBStatLine_RTT: Record "BET FN OTB Statistic Line" temporary; UntilReceiptDate_P: Boolean)
     var
-        Season_LT: Record "BET FN Season";
-        PlanStat_LT: Record "BET FN Planning Statistic";
-        PurchLine_LT: Record "Purchase Line";
         PlanLevel_LT: Record "BET FN Planning Level";
+        PlanStat_LT: Record "BET FN Planning Statistic";
         PurchStatEntry_LT: Record "BET FN Purchase Statistic Ent";
-        i_L: Integer;
+        Season_LT: Record "BET FN Season";
+        PurchLine_LT: Record "Purchase Line";
         Window_L: Dialog;
-        total_L: Integer;
         Counter_L: Integer;
-        LevelDoesNotExistErr: Label 'Level %1 does not exist.', Comment = '%1';
+        i_L: Integer;
+        total_L: Integer;
         CalculateLimitTxt: Label 'Calculate limit\@1@@@@@@@@@@@@';
+        LevelDoesNotExistErr: Label 'Level %1 does not exist.', Comment = '%1';
     begin
 
         Season_LT.Get(PurchHeader_PT."BET FN Order Season");
@@ -1662,12 +1659,12 @@ codeunit 5138635 "BET FN Control Document Mgt"
 
     procedure OpenSourceTableForm(TableNo_P: Integer; Code_P: Code[10])
     var
+        Brand_LT: Record "BET FN Brand";
+        Division_LT: Record "BET FN Division";
+        MainWG_LT: Record "BET FN Main Waregroup";
+        ItemCat_LT: Record "Item Category";
         Location_LT: Record Location;
         Vendor_LT: Record Vendor;
-        ItemCat_LT: Record "Item Category";
-        Division_LT: Record "BET FN Division";
-        Brand_LT: Record "BET FN Brand";
-        MainWG_LT: Record "BET FN Main Waregroup";
     begin
 
         case TableNo_P of

@@ -31,8 +31,8 @@ codeunit 5407734 "BET FN NAS Picking Prpsl Mgt"
 
     procedure FinishPickPropHeadersWithBatchSetupCode(SetupCode_PT: Code[10])
     var
-        PickPropHeader_LT: Record "BET FN Picking Proposal Header";
         PickPropHeader2_LT: Record "BET FN Picking Proposal Header";
+        PickPropHeader_LT: Record "BET FN Picking Proposal Header";
         PickingProposalMgt_LC: Codeunit "BET FN Picking Proposal Mgt";
     begin
         //schliesst vorhandene Picking Proposal Belege für Setup Code ab.
@@ -51,12 +51,12 @@ codeunit 5407734 "BET FN NAS Picking Prpsl Mgt"
     procedure CreateProcessPickingProposal(PickPropBatchSetup_PT: Record "BET FN Picking Prpsl Bat Setup"; FromNAS_P: Boolean)
     var
         PickPropHeader_LT: Record "BET FN Picking Proposal Header";
-        PickingProposalPresFilter_LT: Record "BET FN Picking Prpsl Pres Fltr";
         PickPropPreselection_LT: Record "BET FN Picking Proposal Presel";
+        PickingProposalPresFilter_LT: Record "BET FN Picking Prpsl Pres Fltr";
         PickingProposalMgt_LC: Codeunit "BET FN Picking Proposal Mgt";
-        StartBatchFunctionManuallyQst: Label 'Do you want to start the batch function for type %1 manually?\Continue?', Comment = '%1';
-        CancelledByUserErr: Label 'Canceled by user.';
         AutomaticRunTxt: Label 'Automatic run %1', Comment = '%1';
+        CancelledByUserErr: Label 'Canceled by user.';
+        StartBatchFunctionManuallyQst: Label 'Do you want to start the batch function for type %1 manually?\Continue?', Comment = '%1';
     begin
         if not FromNAS_P then
             if not Confirm(StartBatchFunctionManuallyQst, true, PickPropBatchSetup_PT.Code) then

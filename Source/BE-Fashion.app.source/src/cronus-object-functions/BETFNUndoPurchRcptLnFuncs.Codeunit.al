@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5138681 "BET FN Undo PurchRcpt Ln Funcs"
 {
-    // beterna SKe 12.07.2019 - erstellt.
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure FillFNFieldsInPostItemJnlLine(var ItemJournalLine_PT: Record "Item Journal Line"; PurchRcptHeader_PT: Record "Purch. Rcpt. Header"; PurchRcptLine_PT: Record "Purch. Rcpt. Line")
     var

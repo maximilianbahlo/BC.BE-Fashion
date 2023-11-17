@@ -21,22 +21,22 @@ pageextension 5407705 "BET FN IC Inbox Transacs Ext" extends "IC Inbox Transacti
             field("BET FN Has Error"; Rec."BET FN Has Error")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies if the IC Inbox Transaction has an Error.';
+                ToolTip = 'Specifies if the IC Inbox Transaction has an Error.';
             }
             field("BET FN Error Date"; Rec."BET FN Error Date")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Error Date.';
+                ToolTip = 'Specifies the Error Date.';
             }
             field("BET FN Error Time"; Rec."BET FN Error Time")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Error Time.';
+                ToolTip = 'Specifies the Error Time.';
             }
             field("BET FN Park"; Rec."BET FN Park")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies if the IC Inbox Transaction is suspended.';
+                ToolTip = 'Specifies if the IC Inbox Transaction is suspended.';
             }
             field("BET FN ReOpen Sales Document"; Rec."BET FN ReOpen Sales Document")
             {
@@ -105,7 +105,7 @@ pageextension 5407705 "BET FN IC Inbox Transacs Ext" extends "IC Inbox Transacti
             {
                 ApplicationArea = All;
                 Caption = 'Process Transaction';
-                Tooltip = 'Process Transaction';
+                ToolTip = 'Process Transaction';
                 Image = CompleteLine;
 
                 trigger OnAction()

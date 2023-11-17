@@ -10,6 +10,7 @@ page 5079417 "BET FN TextEditor Demo"
     ObsoleteState = Pending;
     ObsoleteReason = 'Replaced by wiki demo pages.';
     ObsoleteTag = '21.4';
+    ApplicationArea = All;
 
     layout
     {
@@ -19,7 +20,6 @@ page 5079417 "BET FN TextEditor Demo"
             {
                 usercontrol(BETADDTextEditor; "BET ADD TextEditor")
                 {
-                    ApplicationArea = All;
 
                     trigger OnReady()
                     var

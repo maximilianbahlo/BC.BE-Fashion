@@ -5,28 +5,25 @@
 table 5232655 "BET FN Zone Assigned"
 {
     Caption = 'Zone assigned';
-    DrillDownPageID = "BET FN Zone Assigned";
-    LookupPageID = "BET FN Zone Assigned";
+    DrillDownPageId = "BET FN Zone Assigned";
+    LookupPageId = "BET FN Zone Assigned";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Zone Group"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Zone Group';
             TableRelation = "BET FN Zone Group";
         }
         field(2; "Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Code';
             NotBlank = true;
             TableRelation = Location;
         }
         field(3; "Zone Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Zone Code';
             NotBlank = true;
             TableRelation = Zone.Code where("Location Code" = field("Location Code"));

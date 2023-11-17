@@ -7,28 +7,25 @@ table 5407703 "BET FN EDI Error Codes"
     // BEDAV BL 05.04.2016 : Message Name: "IN ORDERS" ergänzt
 
     Caption = 'EDI Error Codes';
-    DrillDownPageID = "BET FN EDI Error Codes";
-    LookupPageID = "BET FN EDI Error Codes";
+    DrillDownPageId = "BET FN EDI Error Codes";
+    LookupPageId = "BET FN EDI Error Codes";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Error Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Error Code';
             NotBlank = true;
         }
         field(2; "Message Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Message Type';
             OptionCaption = ' ,IN PRICAT,IN ORDRSP,IN DESADV,IN SLSRPT,IN INVRPT,IN ORDERS';
             OptionMembers = " ","IN PRICAT","IN ORDRSP","IN DESADV","IN SLSRPT","IN INVRPT","IN ORDERS";
         }
         field(3; "Error Description"; Text[250])
         {
-            DataClassification = CustomerContent;
             Caption = 'Error Description';
         }
     }
@@ -41,13 +38,13 @@ table 5407703 "BET FN EDI Error Codes"
         }
         key(Key2; "Error Description")
         {
-            MaintainSIFTIndex = false;
-            MaintainSQLIndex = false;
+            MaintainSiftIndex = false;
+            MaintainSqlIndex = false;
         }
         key(Key3; "Message Type")
         {
-            MaintainSIFTIndex = false;
-            MaintainSQLIndex = false;
+            MaintainSiftIndex = false;
+            MaintainSqlIndex = false;
         }
     }
 

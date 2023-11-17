@@ -17,7 +17,6 @@ table 5407590 "BET FN Quality Check Header"
     {
         field(1; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -31,7 +30,6 @@ table 5407590 "BET FN Quality Check Header"
         }
         field(2; "Order No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Purchase Order No.';
             TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
 
@@ -50,7 +48,6 @@ table 5407590 "BET FN Quality Check Header"
         }
         field(3; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -64,75 +61,61 @@ table 5407590 "BET FN Quality Check Header"
         }
         field(4; "Creation Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Creation Date';
         }
         field(5; "Creation Time"; Time)
         {
-            DataClassification = CustomerContent;
             Caption = 'Creation Time';
         }
         field(6; "Created By User"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Created By User';
         }
         field(7; Finished; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Finished';
         }
         field(8; "No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
         }
         field(9; "Finishing Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Finishing Date';
         }
         field(10; "Finishing Time"; Time)
         {
-            DataClassification = CustomerContent;
             Caption = 'Finishing Time';
         }
         field(11; "Finished by User"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Finished by User';
         }
         field(15; "First Shipment Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'First Shipment Date';
         }
         field(16; "Buy-from Vendor No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Buy-from Vendor No.';
             TableRelation = Vendor;
         }
         field(18; "Posted Whse. Receipt No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Posted Whse. Receipt No.';
         }
         field(19; "Whse. Receipt No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Whse. Receipt No.';
         }
         field(20; "Pre Measured"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Pre Measured';
         }
         field(21; "Pre Measured by Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Pre Measured by Code';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
@@ -140,32 +123,28 @@ table 5407590 "BET FN Quality Check Header"
         field(22; "Pre Measured by Name"; Text[50])
         {
 
-            CalcFormula = lookup("Salesperson/Purchaser".Name where(Code = FIELD("Pre Measured by Code")));
+            CalcFormula = lookup("Salesperson/Purchaser".Name where(Code = field("Pre Measured by Code")));
             Caption = 'Pre Measured by Name';
             Editable = false;
             FieldClass = FlowField;
         }
         field(25; "QM Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'QM Location Code';
             TableRelation = Location;
         }
         field(26; "Target Location"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Target Location';
             TableRelation = Location;
         }
         field(28; "Qty. to QS Location"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Qty. to QS Location';
             InitValue = false;
         }
         field(29; "Transfer Order QM Qty. Created"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Transfer Order QM Qty. Created';
         }
         field(30; "Item Description"; Text[100])
@@ -178,7 +157,6 @@ table 5407590 "BET FN Quality Check Header"
         }
         field(31; "Vendor Name"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor Name';
             Editable = false;
             TableRelation = Vendor;
@@ -197,18 +175,15 @@ table 5407590 "BET FN Quality Check Header"
         }
         field(33; "First Customer Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'First Customer Item No.';
             Editable = false;
         }
         field(34; "QM Released Time"; Time)
         {
-            DataClassification = CustomerContent;
             Caption = 'QM Released Time';
         }
         field(35; "Factory No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Factory No.';
             Description = 'beterna FD 09.03.17 Code50 < Code20';
             TableRelation = "BET FN Factories Assigned"."Factory No." where("Vendor No." = field("Buy-from Vendor No."));
@@ -223,12 +198,10 @@ table 5407590 "BET FN Quality Check Header"
         }
         field(37; "Tech. Status Comment"; Text[80])
         {
-            DataClassification = CustomerContent;
             Caption = 'Tech. Status Comment';
         }
         field(38; "Quality Check Rating"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Quality Check Rating';
             TableRelation = "BET FN Quality Check Rating";
         }
@@ -242,37 +215,30 @@ table 5407590 "BET FN Quality Check Header"
         }
         field(40; "QM Blocked (Yes/No)"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'QM Blocked (Yes/No)';
         }
         field(41; "QM Blocked Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'QM Blocked Date';
         }
         field(42; "QM Blocked User"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'QM Blocked User';
         }
         field(43; "QM Released (Yes/No)"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'QM Released (Yes/No)';
         }
         field(44; "QM Released Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'QM Released Date';
         }
         field(45; "QM Released User"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'QM Released User';
         }
         field(47; "Agency No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Agency No.';
             Description = 'beterna FD 09.03.17';
             TableRelation = "BET FN Agencies Assigned"."Agency No." where("Vendor No." = field("Buy-from Vendor No."));
@@ -288,7 +254,6 @@ table 5407590 "BET FN Quality Check Header"
         }
         field(50; "Manually Created"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Manually Created';
         }
         field(80; FDim1; Code[20])
@@ -314,7 +279,7 @@ table 5407590 "BET FN Quality Check Header"
         field(82; FDim3; Code[20])
         {
 
-            CalcFormula = lookup(Item."BET FN FDim3" where("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item."BET FN FDim3" where("No." = field("Item No.")));
             CaptionClass = '12,3,1';
             Caption = 'FDim3';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
@@ -344,7 +309,7 @@ table 5407590 "BET FN Quality Check Header"
         field(85; FDim6; Code[20])
         {
 
-            CalcFormula = Lookup(Item."BET FN FDim6" where("No." = field("Item No.")));
+            CalcFormula = lookup(Item."BET FN FDim6" where("No." = field("Item No.")));
             CaptionClass = '12,6,1';
             Caption = 'FDim6';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
@@ -364,7 +329,7 @@ table 5407590 "BET FN Quality Check Header"
         field(87; FDim8; Code[20])
         {
 
-            CalcFormula = lookup(Item."BET FN FDim8" WHERE("No." = field("Item No.")));
+            CalcFormula = lookup(Item."BET FN FDim8" where("No." = field("Item No.")));
             CaptionClass = '12,8,1';
             Caption = 'FDim8';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
@@ -430,7 +395,7 @@ table 5407590 "BET FN Quality Check Header"
         field(104; "Release Reason"; Code[10])
         {
 
-            CalcFormula = max("BET FN Quality Check Line"."Release Reason" where("Document No." = FIELD("No.")));
+            CalcFormula = max("BET FN Quality Check Line"."Release Reason" where("Document No." = field("No.")));
             Caption = 'Release Reason';
             Editable = false;
             FieldClass = FlowField;

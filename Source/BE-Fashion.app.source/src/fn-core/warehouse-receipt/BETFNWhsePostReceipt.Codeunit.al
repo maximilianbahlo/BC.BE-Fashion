@@ -5,9 +5,9 @@
 /// </summary>
 codeunit 5079322 "BET FN Warehouse Post Rcpt Ex"
 {
-    Permissions = TableData "Whse. Item Entry Relation" = i,
-                  TableData "Posted Whse. Receipt Header" = i,
-                  TableData "Posted Whse. Receipt Line" = i;
+    Permissions = tabledata "Whse. Item Entry Relation" = i,
+                  tabledata "Posted Whse. Receipt Header" = i,
+                  tabledata "Posted Whse. Receipt Line" = i;
     TableNo = "Warehouse Receipt Line";
 
     trigger OnRun()
@@ -55,10 +55,10 @@ codeunit 5079322 "BET FN Warehouse Post Rcpt Ex"
     var
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
         TempPurchRcptHeader_LTT: Record "Purch. Rcpt. Header" temporary;
+        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
+        PurchaseHeader_LT: Record "Purchase Header";
         SourcePurchaseHeader_LT: Record "Purchase Header";
         TempPurchaseHeaderCreated_LTT: Record "Purchase Header" temporary;
-        PurchaseHeader_LT: Record "Purchase Header";
-        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
         PurchGetReceipt_LC: Codeunit "Purch.-Get Receipt";
         PurchaseInvoices_LP: Page "Purchase Invoices";
     begin
@@ -208,17 +208,17 @@ codeunit 5079322 "BET FN Warehouse Post Rcpt Ex"
     /// <param name="PostedWhsRecNo_P"></param>
     procedure BETFNTransfer2Quality(PostedWhsRecNo_P: Code[20])
     var
+        TempAdviceHeader_LTT: Record "BET FN Advice Header" temporary;
+        AdviceLine_LT: Record "BET FN Advice Line";
+        TempAdviceLine_LTT: Record "BET FN Advice Line" temporary;
+        ItemJnlLine_LT: Record "Item Journal Line";
         PostedWhsRecHeader_LT: Record "Posted Whse. Receipt Header";
         PostedWhsRecLine_LT: Record "Posted Whse. Receipt Line";
-        ItemJnlLine_LT: Record "Item Journal Line";
-        TempAdviceHeader_LTT: Record "BET FN Advice Header" temporary;
-        TempAdviceLine_LTT: Record "BET FN Advice Line" temporary;
-        AdviceLine_LT: Record "BET FN Advice Line";
         AdviceMgt_LC: Codeunit "BET FN Advice Mgt";
         ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
         Dialog_L: Dialog;
-        Index_L: Integer;
         Count_L: Integer;
+        Index_L: Integer;
         PostTransferQmLbl: Label 'Post transfer QM/2.Quality @1@@@@@@@@@@@@@';
     begin
         PostedWhsRecHeader_LT.Get(PostedWhsRecNo_P);

@@ -5,18 +5,7 @@
 /// </summary>
 codeunit 5138728 "BET FN Assembly Header Funcs"
 {
-    // beterna CLI 05.08.19 Objekt angelegt, Code-Isolierung: - FN-Funktionen aus TAB900 "Assembly Header" ausgelagert:
-    //                                                                 - VerifyFashionAttributes_FN
-    //                                                                 - GetItemVariant_FN
-    //                                                                 - GetEAN_FN
-    // beterna KWE 23.08.2019 - "OnAfterValidateQuantity_FN", "OnAfterValidateVariantCode_FN" aus TAB900 ausgelagert
-    // beterna KWE 02.09.2019 - "OnBeforeReplaceLinesFromBOM_FN", "OnValidateLocationCodeOnBeforeValidateDates_FN",
-    //                          "OnValidateVariantCodeOnBeforeValidateDates_FN", "OnValidateVariantCodeOnBeforeUpdateAssemblyLines_FN" angelegt
-    // beterna KWE 03.09.2019 - "OnValidateItemNoOnBeforeValidateDates_FN", "OnValidateItemNoOnAfterGetDefaultBin_FN" aus TAB900 ausgelagert
 
-    trigger OnRun()
-    begin
-    end;
 
     /// <summary>
     /// Set size run, size and colour on the assembly header.
@@ -149,9 +138,9 @@ codeunit 5138728 "BET FN Assembly Header Funcs"
     /// <param name="IsHandled_P"></param>
     procedure OnBeforeReplaceLinesFromBOM_FN(var AssemblyHeader_PT: Record "Assembly Header"; var xAssemblyHeader_PT: Record "Assembly Header"; var ReturnValue_P: Boolean; var IsHandled_P: Boolean)
     var
-        NoLinesWerePresent_L: Boolean;
-        LinesPresent_L: Boolean;
         DeleteLines_L: Boolean;
+        LinesPresent_L: Boolean;
+        NoLinesWerePresent_L: Boolean;
         VariantPresent_L: Boolean;
     begin
         NoLinesWerePresent_L := (xAssemblyHeader_PT.Quantity * xAssemblyHeader_PT."Qty. per Unit of Measure" = 0);

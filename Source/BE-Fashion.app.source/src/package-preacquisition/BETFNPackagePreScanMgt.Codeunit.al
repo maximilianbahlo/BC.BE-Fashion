@@ -13,11 +13,11 @@ codeunit 5581064 "BET FN Package Pre. Scan Mgt."
 
     procedure OpenScanPageFromPackageAcquisition(BETFNPackagePreacquHeader: Record "BET FN Package Preacqu. Header")
     var
-        UserSetup: Record "User Setup";
         BETFNPackagePreIntP: Record "BET FN Package Pre. Int. P.";
+        UserSetup: Record "User Setup";
         BETFNPackagePreScanpage: Page "BET FN Package Pre. Scanpage";
-        PackageExistErr: Label 'You can not use the Scanpage because there are already packages created by the matrix.';
         DocumentFinishedErr: Label 'You cannot use the scan page because the document is already finished.';
+        PackageExistErr: Label 'You can not use the Scanpage because there are already packages created by the matrix.';
     begin
         BETFNPackagePreacquHeader.TestField("No.");
         BETFNPackagePreacquHeader.TestField("Purchase Order No.");
@@ -62,19 +62,19 @@ codeunit 5581064 "BET FN Package Pre. Scan Mgt."
 
     procedure ScanEAN(BETFNPackagePreScanBuf: Record "BET FN Package Pre. Scan Buf."; var BETFNPackagePreSBLine: Record "BET FN Package Pre. S. B. Line"; var BETFNPackagePreSBLine2: Record "BET FN Package Pre. S. B. Line"; var ScanField: Code[20])
     var
+        BETFNEAN: Record "BET FN EAN";
+        BETFNWhseReceiptPLine: Record "BET FN Whse. Receipt P. Line";
+        ItemVariant: Record "Item Variant";
         PurchaseLine: Record "Purchase Line";
         UserSetup: Record "User Setup";
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
-        ItemVariant: Record "Item Variant";
-        BETFNEAN: Record "BET FN EAN";
-        BETFNWhseReceiptPLine: Record "BET FN Whse. Receipt P. Line";
-        Quantity: Decimal;
-        OutstQty: Decimal;
-        NextLineNo: Integer;
         IsHandled: Boolean;
         SkipCheck: Boolean;
-        ScannedValueErr: Label 'The scanned value does not correspond to any known EAN.';
+        OutstQty: Decimal;
+        Quantity: Decimal;
+        NextLineNo: Integer;
         OutstQtyErr: Label 'There is not enough outstanding quanity for item %1, colour %2, size run %3 and size %4.', Comment = '%1 Item No., %2 Colour Code, %3 Size Run Code, %4 Size Code';
+        ScannedValueErr: Label 'The scanned value does not correspond to any known EAN.';
     begin
         OnBeforeScanEAN(BETFNPackagePreScanBuf, BETFNPackagePreSBLine, BETFNPackagePreSBLine2, ScanField, IsHandled);
         if IsHandled then
@@ -203,19 +203,19 @@ codeunit 5581064 "BET FN Package Pre. Scan Mgt."
 
     procedure CreateReceiptPackageFromScanPage(BETFNPackagePreScanBuf: Record "BET FN Package Pre. Scan Buf."; var BETFNPackagePreSBLine: Record "BET FN Package Pre. S. B. Line"; var BETFNPackagePreSBLine2: Record "BET FN Package Pre. S. B. Line"; BETFNPackagePreacquHeader: Record "BET FN Package Preacqu. Header")
     var
+        BETFNPackagePreIntP: Record "BET FN Package Pre. Int. P.";
+        BETFNPackagePreSetup: Record "BET FN Package Pre. Setup";
+        BETFNPackagePreVariant: Record "BET FN Package Pre. Variant";
         BETFNPackagePreacquHeader2: Record "BET FN Package Preacqu. Header";
         BETFNPackagePreacquLine: Record "BET FN Package Preacqu. Line";
         BETFNPackagePreacquUnit: Record "BET FN Package Preacqu. Unit";
-        BETFNPackagePreIntP: Record "BET FN Package Pre. Int. P.";
-        BETFNPackagePreVariant: Record "BET FN Package Pre. Variant";
         BETFNWhseReceiptPHeader: Record "BET FN Whse. Receipt P. Header";
         BETFNWhseReceiptPLine: Record "BET FN Whse. Receipt P. Line";
-        BETFNPackagePreSetup: Record "BET FN Package Pre. Setup";
         BETFNPackagePreMatrixMgt: Codeunit "BET FN Package Pre. Matrix Mgt";
         BETFNPackagePreMgt: Codeunit "BET FN Package Pre. Mgt.";
+        IsHandled: Boolean;
         NextIntPackageNo: Integer;
         NextLineNo: Integer;
-        IsHandled: Boolean;
         NoCreateErr: Label 'There is nothing to create.';
     begin
         OnBeforeCreateReceiptPackageFromScanPage(BETFNPackagePreScanBuf, BETFNPackagePreSBLine, BETFNPackagePreSBLine2, BETFNPackagePreacquHeader, IsHandled);

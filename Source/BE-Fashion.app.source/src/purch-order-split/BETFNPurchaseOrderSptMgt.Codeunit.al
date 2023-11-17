@@ -4,13 +4,7 @@
 /// </summary>
 codeunit 5079253 "BET FN Purchase Order Spt Mgt"
 {
-    // BEDAV MTH 07.08.15 Übernahme aus HB
-    // BEDAV FD 29.04.16  UpdatePlannedQtyProcessChain ColourCode_P Code10 -> Code35
 
-
-    trigger OnRun()
-    begin
-    end;
 
     var
         FashionSetup_GT: Record "BET FN Fashion Setup";
@@ -20,8 +14,8 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
     var
         PurchaseOrderSplitHeader_LT: Record "BET FN Purchase Order Spt Hdr";
         VariantArray_L: array[40] of Code[10];
-        i: Integer;
         Sum_L: Decimal;
+        i: Integer;
     begin
         if not PurchaseOrderSplitHeader_LT.Get(PurchaseOrderSplitLine_PT."Document No.") then
             exit;
@@ -40,9 +34,9 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
 
     procedure CallOrderSplit(PurchaseHeader_PT: Record "Purchase Header")
     var
-        PurchaseOrderSplitHeader_LT: Record "BET FN Purchase Order Spt Hdr";
         PurchaseOrderSplitEntry_LT: Record "BET FN Purchase Order Spt Ent";
         TempPurchaseOrderSplitEntry_LTT: Record "BET FN Purchase Order Spt Ent" temporary;
+        PurchaseOrderSplitHeader_LT: Record "BET FN Purchase Order Spt Hdr";
     begin
         PurchaseHeader_PT.TestStatusOpen();
 
@@ -121,26 +115,26 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
 
     procedure CreateOrderFromOrderSplitDocument(var PurchaseOrderSplitHeader_PT: Record "BET FN Purchase Order Spt Hdr"): Boolean
     var
-        SrcPurchaseHeader_LT: Record "Purchase Header";
-        DstPurchaseHeader_LT: Record "Purchase Header";
-        SrcPurchaseLine_LT: Record "Purchase Line";
-        DstPurchaseLine_LT: Record "Purchase Line";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         PurchaseOrderSplitLine_LT: Record "BET FN Purchase Order Split Ln";
         PurchCommentLine: Record "Purch. Comment Line";
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-        NoSeriesManagement: Codeunit NoSeriesManagement;
+        DstPurchaseHeader_LT: Record "Purchase Header";
+        SrcPurchaseHeader_LT: Record "Purchase Header";
+        DstPurchaseLine_LT: Record "Purchase Line";
+        SrcPurchaseLine_LT: Record "Purchase Line";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        DestOrderNo_L: Code[20];
+        NoSeriesManagement: Codeunit NoSeriesManagement;
+        IsHandled: Boolean;
+        OrderCreated_L: Boolean;
         VariantArray_L: array[40] of Code[10];
-        i: Integer;
-        SplitNo_L: Integer;
-        NextLineNo_L: Integer;
-        QtyToSplit_L: Decimal;
+        DestOrderNo_L: Code[20];
         DirectUnitCost_L: Decimal;
         GrossSalesPrice_L: Decimal;
-        OrderCreated_L: Boolean;
+        QtyToSplit_L: Decimal;
+        i: Integer;
+        NextLineNo_L: Integer;
+        SplitNo_L: Integer;
         CreateSplitOrderLbl: Label 'Create Split Order';
-        IsHandled: Boolean;
     begin
         PurchaseOrderSplitHeader_PT.TestField(Finished, false);
         PurchaseOrderSplitHeader_PT.TestField("Expected Receipt Date");
@@ -455,8 +449,8 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
 
     local procedure CreateOrderSplitDocument(PurchaseHeader_PT: Record "Purchase Header"; var PurchaseOrderSplitEntry_PTT: Record "BET FN Purchase Order Spt Ent" temporary)
     var
-        PurchaseOrderSplitHeader_LT: Record "BET FN Purchase Order Spt Hdr";
         PurchaseOrderSplitEntry_LT: Record "BET FN Purchase Order Spt Ent";
+        PurchaseOrderSplitHeader_LT: Record "BET FN Purchase Order Spt Hdr";
         NextEntryNo_L: Integer;
     begin
         FashionSetup_GT.Get();
@@ -501,10 +495,10 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
 
     local procedure CreateOrderSplitDocumentLines(PurchaseOrderSplitHeader_PT: Record "BET FN Purchase Order Spt Hdr")
     var
+        SplitPurchaseOrderLine_LT: Record "BET FN Purchase Order Split Ln";
         PurchaseHeader_LT: Record "Purchase Header";
         PurchaseLine_LT: Record "Purchase Line";
         TempPurchaseLine_LTT: Record "Purchase Line" temporary;
-        SplitPurchaseOrderLine_LT: Record "BET FN Purchase Order Split Ln";
         NextLineNo_L: Integer;
     begin
         PurchaseOrderSplitHeader_PT.TestField(Finished, false);
@@ -682,8 +676,8 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
     local procedure PostPurchaseOrderSplitEntry(PurchaseOrderSplitLine_PT: Record "BET FN Purchase Order Split Ln"; Variant_P: Code[10]; NewQuantity_P: Decimal): Decimal
     var
         PurchaseOrderSplitEntry_LT: Record "BET FN Purchase Order Spt Ent";
-        NextEntryNo_L: Integer;
         QuantityToPost_L: Decimal;
+        NextEntryNo_L: Integer;
     begin
         PurchaseOrderSplitEntry_LT.Reset();
         PurchaseOrderSplitEntry_LT.LockTable();
@@ -716,13 +710,13 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
     local procedure TakeOverQuantitiesToSourceOrder(var PurchaseHeader_PT: Record "Purchase Header"; LineNo_P: Integer)
     var
         PurchaseHeader2_LT: Record "Purchase Header";
-        PurchaseLine_LT: Record "Purchase Line";
         PurchaseLine2_LT: Record "Purchase Line";
+        PurchaseLine_LT: Record "Purchase Line";
         ReleasePurchaseDocument_LC: Codeunit "Release Purchase Document";
-        ReOpen_L: Boolean;
         Confirmed_L: Boolean;
-        TakeOverQuantityQst: Label 'An original purchase order %2 exists for this split order %1. Would you like to transfer the quantities to the original purchase order?', Comment = '%1 %2';
+        ReOpen_L: Boolean;
         TakeOverQuantityLineQst: Label 'An original purchase order line %3 %4 exists for this split purchase order line %1 %2. Would you like to transfer the quantities to the original purchase order?', Comment = '%1 %2 %3 %4';
+        TakeOverQuantityQst: Label 'An original purchase order %2 exists for this split order %1. Would you like to transfer the quantities to the original purchase order?', Comment = '%1 %2';
     begin
         if PurchaseHeader_PT."BET FN Attached To Order" = '' then
             exit;

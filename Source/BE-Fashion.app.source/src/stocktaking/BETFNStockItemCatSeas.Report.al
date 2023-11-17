@@ -184,7 +184,7 @@ report 5079353 "BET FN Stock Item Cat Seas"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -211,14 +211,14 @@ report 5079353 "BET FN Stock Item Cat Seas"
     var
         Company_GT: Record "Company Information";
         OnlyItemCat_G: Boolean;
-        Stocktaking_DepreciationCaptionLbl: Label 'Stocktaking Depreciation';
-        CurrReport_PAGENOCaptionLbl: Label 'Page';
         Amount_of_DecrepationCaptionLbl: Label 'Amount of Decrepation';
-        Value_after_StocktakingCaptionLbl: Label 'Value after Stocktaking';
-        Value_before_StocktakingCaptionLbl: Label 'Value before Stocktaking';
-        SeasonCaptionLbl: Label 'Season';
+        CurrReport_PAGENOCaptionLbl: Label 'Page';
         QuantityCaptionLbl: Label 'Quantity';
+        SeasonCaptionLbl: Label 'Season';
+        Stocktaking_DepreciationCaptionLbl: Label 'Stocktaking Depreciation';
         Sum_for_StocktakingCaptionLbl: Label 'Sum for Stocktaking';
         Total_Item_CategoryCaptionLbl: Label 'Total Item Category';
+        Value_after_StocktakingCaptionLbl: Label 'Value after Stocktaking';
+        Value_before_StocktakingCaptionLbl: Label 'Value before Stocktaking';
 }
 

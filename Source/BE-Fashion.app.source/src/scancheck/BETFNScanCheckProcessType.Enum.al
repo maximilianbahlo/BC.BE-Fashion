@@ -6,11 +6,11 @@ enum 5079269 "BET FN Scan Check Process Type"
     {
         Caption = ' ';
     }
-    value(1; "Shipment")
+    value(1; Shipment)
     {
         Caption = 'Shipment';
     }
-    value(2; "Receive")
+    value(2; Receive)
     {
         Caption = 'Receive';
     }
@@ -18,7 +18,7 @@ enum 5079269 "BET FN Scan Check Process Type"
     {
         Caption = 'Without Transit';
     }
-    value(4; "Invoice")
+    value(4; Invoice)
     {
         Caption = 'Invoice';
     }

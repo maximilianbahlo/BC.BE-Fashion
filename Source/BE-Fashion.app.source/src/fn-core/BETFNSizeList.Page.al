@@ -16,43 +16,37 @@ page 5079204 "BET FN Size List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field(Sequence; Rec.Sequence)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sequence.';
+                    ToolTip = 'Specifies the Sequence.';
                 }
                 field("Transfer To Cash Reg."; Rec."Transfer To Cash Reg.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if size is transfered to Cash Register.';
+                    ToolTip = 'Specifies if size is transfered to Cash Register.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1117300000; Notes)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }

@@ -5,8 +5,8 @@
 table 5407683 "BET FN Picking Carriage Line"
 {
     Caption = 'Picking Carriage Line';
-    DrillDownPageID = "BET FN Picking Carriage Lines";
-    LookupPageID = "BET FN Picking Carriage Lines";
+    DrillDownPageId = "BET FN Picking Carriage Lines";
+    LookupPageId = "BET FN Picking Carriage Lines";
     DataClassification = CustomerContent;
 
     fields
@@ -14,18 +14,15 @@ table 5407683 "BET FN Picking Carriage Line"
         field(1; "Document No."; Code[10])
         {
             Caption = 'Document No.';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Picking Carriage Header"."No.";
         }
         field(2; "Line No."; Integer)
         {
             Caption = 'Line No.';
-            DataClassification = CustomerContent;
         }
         field(10; Barcode; Code[20])
         {
             Caption = 'Barcode';
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -35,7 +32,6 @@ table 5407683 "BET FN Picking Carriage Line"
         field(11; "Container No."; Code[20])
         {
             Caption = 'Container No.';
-            DataClassification = CustomerContent;
             NotBlank = true;
 
             trigger OnValidate()
@@ -53,7 +49,6 @@ table 5407683 "BET FN Picking Carriage Line"
         field(20; "RGB Value"; Integer)
         {
             Caption = 'RGB Value';
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -65,7 +60,6 @@ table 5407683 "BET FN Picking Carriage Line"
         field(21; "RGB Value (Red)"; Integer)
         {
             Caption = 'RGB Value (Red)';
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -76,7 +70,6 @@ table 5407683 "BET FN Picking Carriage Line"
         field(22; "RGB Value (Green)"; Integer)
         {
             Caption = 'RGB Value (Green)';
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -87,7 +80,6 @@ table 5407683 "BET FN Picking Carriage Line"
         field(23; "RGB Value (Blue)"; Integer)
         {
             Caption = 'RGB Value (Blue)';
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -95,11 +87,10 @@ table 5407683 "BET FN Picking Carriage Line"
                 ValidateColour("RGB Value");
             end;
         }
-        field(35; Picture; BLOB)
+        field(35; Picture; Blob)
         {
             Caption = 'Picture';
-            DataClassification = CustomerContent;
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
     }
 
@@ -133,8 +124,8 @@ table 5407683 "BET FN Picking Carriage Line"
     end;
 
     var
-        PickingCarriageFunctions_GC: Codeunit "BET FN Picking Carriage Funcs";
         ColorFunctions_GC: Codeunit "BET FN Colour Functions FN";
+        PickingCarriageFunctions_GC: Codeunit "BET FN Picking Carriage Funcs";
 
     procedure ValidateColour(Color_P: Integer)
     var

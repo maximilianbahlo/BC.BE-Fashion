@@ -136,18 +136,18 @@ report 5079454 "BET FN Orders For Sending"
     var
         Location: Record Location;
         "Salesperson/Purchaser": Record "Salesperson/Purchaser";
-        PreparedOrdersLbl: Label 'Prepared Orders to send';
-        SortingLbl: Label 'Sorting:';
-        List_of_Purchase_Orders_which_can_be_created_and_exported_as_OUT_ORDERSCaptionLbl: Label 'List of Purchase Orders which can be created and exported as OUT ORDERS';
-        Orders_to_sendCaptionLbl: Label 'Orders to send';
-        Example_EvaluationCaptionLbl: Label 'Example Evaluation';
         BEDAV_Microsoft_Dynamics_NAV_FashionCaptionLbl: Label 'BEDAV Microsoft Dynamics NAV Fashion';
-        CurrReport_PAGENOCaptionLbl: Label 'Page';
         Buy_from_Vendor_No__________Buy_from_Vendor_Name_CaptionLbl: Label 'Buy-from Vendor No.';
+        CurrReport_PAGENOCaptionLbl: Label 'Page';
+        Example_EvaluationCaptionLbl: Label 'Example Evaluation';
+        List_of_Purchase_Orders_which_can_be_created_and_exported_as_OUT_ORDERSCaptionLbl: Label 'List of Purchase Orders which can be created and exported as OUT ORDERS';
         Location_Code_________Location_NameCaptionLbl: Label 'Location';
+        Orders_to_sendCaptionLbl: Label 'Orders to send';
         PostingtypeCaptionLbl: Label 'Postingtype';
+        PreparedOrdersLbl: Label 'Prepared Orders to send';
         Purchase_Header__Expected_Receipt_Date_CaptionLbl: Label 'Expected Receipt Date';
-        Purchaser_Code___________Salesperson_Purchaser__NameCaptionLbl: Label 'Purchaser';
         Purchase_Header__Total_Quantity_Items_CaptionLbl: Label 'Quantity';
+        Purchaser_Code___________Salesperson_Purchaser__NameCaptionLbl: Label 'Purchaser';
+        SortingLbl: Label 'Sorting:';
 }
 

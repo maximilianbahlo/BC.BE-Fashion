@@ -12,10 +12,11 @@ page 5232671 "BET FN Quality Check"
     PageType = Document;
     SourceTable = "BET FN Quality Check Header";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -25,8 +26,7 @@ page 5232671 "BET FN Quality Check"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the No.';
+                        ToolTip = 'Specifies the No.';
                         Importance = Promoted;
 
                         trigger OnAssistEdit()
@@ -37,34 +37,29 @@ page 5232671 "BET FN Quality Check"
                     }
                     field("Item No."; Rec."Item No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Item No.';
+                        ToolTip = 'Specifies the Item No.';
                         Editable = false;
                     }
                     field("Item Description"; Rec."Item Description")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Item Description.';
+                        ToolTip = 'Specifies the Item Description.';
                         Importance = Promoted;
                     }
                     field("First Shipment Date"; Rec."First Shipment Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the First Shipment Date.';
+                        ToolTip = 'Specifies the First Shipment Date.';
                         Editable = false;
                         Importance = Additional;
                     }
                     field("Pre Measured"; Rec."Pre Measured")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if Pre Measured.';
+                        ToolTip = 'Specifies if Pre Measured.';
                         Importance = Additional;
                         Visible = false;
                     }
                     field("Pre Measured by Code"; Rec."Pre Measured by Code")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Pre Measured by Code.';
+                        ToolTip = 'Specifies the Pre Measured by Code.';
                         Importance = Additional;
                         Visible = false;
                     }
@@ -74,76 +69,64 @@ page 5232671 "BET FN Quality Check"
                     ShowCaption = false;
                     field("Creation Date"; Rec."Creation Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Creation Date.';
+                        ToolTip = 'Specifies the Creation Date.';
                         Editable = false;
                         Importance = Additional;
                     }
                     field("Creation Time"; Rec."Creation Time")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Creation Time.';
+                        ToolTip = 'Specifies the Creation Time.';
                         Editable = false;
                         Importance = Additional;
                     }
                     field("Created By User"; Rec."Created By User")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the creating User.';
+                        ToolTip = 'Specifies the creating User.';
                         Editable = false;
                         Importance = Additional;
                     }
                     field("QM Released (Yes/No)2"; Rec."QM Released (Yes/No)")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if QM Released (Yes/No).';
+                        ToolTip = 'Specifies if QM Released (Yes/No).';
                         Editable = false;
                         Importance = Promoted;
                         Visible = false;
                     }
                     field("Transfer Order QM Qty. Created"; Rec."Transfer Order QM Qty. Created")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if the Transfer Order for the QM-Quantity was created.';
+                        ToolTip = 'Specifies if the Transfer Order for the QM-Quantity was created.';
                         Editable = false;
                     }
                     field(Finished; Rec.Finished)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if the process is finished.';
+                        ToolTip = 'Specifies if the process is finished.';
                         Editable = false;
                     }
                     field("Tech. Status Comment"; Rec."Tech. Status Comment")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Comment.';
+                        ToolTip = 'Specifies the Comment.';
                     }
                     field("Quality Check Rating"; Rec."Quality Check Rating")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Quality Check Rating.';
+                        ToolTip = 'Specifies the Quality Check Rating.';
                     }
                     field("Quality Check Rating Descr."; Rec."Quality Check Rating Descr.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Quality Check Rating Description.';
+                        ToolTip = 'Specifies the Quality Check Rating Description.';
                     }
                     field("Comments Exists"; Rec."Comments Exists")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if comments exist.';
+                        ToolTip = 'Specifies if comments exist.';
                     }
                 }
             }
             part(QualityCheckSubpage; "BET FN Quality Check Subpage")
             {
-                ApplicationArea = All;
                 Caption = 'Lines';
                 SubPageLink = "Document No." = field("No.");
             }
             part(Zeilenkritieren; "BET FN Assgd Qlty Chk Ln Crit")
             {
-                ApplicationArea = All;
                 Caption = 'Zeilenkritieren';
                 Provider = QualityCheckSubpage;
                 SubPageLink = "Source Type" = const(5407591),
@@ -158,28 +141,24 @@ page 5232671 "BET FN Quality Check"
                     ShowCaption = false;
                     field("Order No."; Rec."Order No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Purchase Order No.';
+                        ToolTip = 'Specifies the Purchase Order No.';
                         Editable = false;
                         Importance = Promoted;
                     }
                     field("Whse. Receipt No."; Rec."Whse. Receipt No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Whse. Receipt No.';
+                        ToolTip = 'Specifies the Whse. Receipt No.';
                         Editable = false;
                     }
                     field("QM Location Code"; Rec."QM Location Code")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the QM Location Code.';
+                        ToolTip = 'Specifies the QM Location Code.';
                         Editable = false;
                         Importance = Additional;
                     }
                     field("Target Location"; Rec."Target Location")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Target Location.';
+                        ToolTip = 'Specifies the Target Location.';
                         Editable = false;
                     }
                 }
@@ -188,39 +167,33 @@ page 5232671 "BET FN Quality Check"
                     ShowCaption = false;
                     field("Buy-from Vendor No."; Rec."Buy-from Vendor No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Buy-from Vendor No.';
+                        ToolTip = 'Specifies the Buy-from Vendor No.';
                         Editable = false;
                         Importance = Additional;
                     }
                     field("Vendor Name"; Rec."Vendor Name")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Vendor Name.';
+                        ToolTip = 'Specifies the Vendor Name.';
                         Importance = Promoted;
                     }
                     field("Agency No."; Rec."Agency No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Agency No.';
+                        ToolTip = 'Specifies the Agency No.';
                         Editable = false;
                     }
                     field("Agency Name"; Rec."Agency Name")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Agency Name.';
+                        ToolTip = 'Specifies the Agency Name.';
                     }
                     field("Factory No."; Rec."Factory No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Factory No.';
+                        ToolTip = 'Specifies the Factory No.';
                         Editable = false;
                         Importance = Additional;
                     }
                     field("Factory Name"; Rec."Factory Name")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Factory Name.';
+                        ToolTip = 'Specifies the Factory Name.';
                         Importance = Promoted;
                     }
                 }
@@ -230,114 +203,97 @@ page 5232671 "BET FN Quality Check"
                 Caption = 'Status';
                 field("At least one piece is blocked"; Rec."At least one piece is blocked")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if at least one item is blocked.';
+                    ToolTip = 'Specifies if at least one item is blocked.';
                     Visible = false;
                 }
                 field("QM Released (Yes/No)"; Rec."QM Released (Yes/No)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if QM Released (Yes/No).';
+                    ToolTip = 'Specifies if QM Released (Yes/No).';
                     Editable = false;
                     Importance = Promoted;
                 }
                 field("QM Released Date"; Rec."QM Released Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the QM Released Date.';
+                    ToolTip = 'Specifies the QM Released Date.';
                     Editable = false;
                 }
                 field("QM Released User"; Rec."QM Released User")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the QM Released User.';
+                    ToolTip = 'Specifies the QM Released User.';
                     Editable = false;
                 }
                 field("Finishing Date"; Rec."Finishing Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Finishing Date.';
+                    ToolTip = 'Specifies the Finishing Date.';
                     Editable = false;
                 }
                 field("Finishing Time"; Rec."Finishing Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Finishing Time.';
+                    ToolTip = 'Specifies the Finishing Time.';
                     Editable = false;
                 }
                 field("Finished by User"; Rec."Finished by User")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Finished by User.';
+                    ToolTip = 'Specifies the Finished by User.';
                     Editable = false;
                 }
                 field(Finished2; Rec.Finished)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Finished2.';
+                    ToolTip = 'Specifies the Finished2.';
                     Editable = false;
                 }
                 field("Total Qty. Received"; Rec."Total Qty. Received")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Total Qty. Received.';
+                    ToolTip = 'Specifies the Total Qty. Received.';
                 }
                 field("Quality Check Qty."; Rec."Quality Check Qty.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quality Check Qty.';
+                    ToolTip = 'Specifies the Quality Check Qty.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control5079204; "BET FN Item Picture Part")
             {
-                ApplicationArea = All;
                 SubPageLink = "No." = field("Item No.");
             }
             part(Artikelfarben; "BET FN Model Assgd Colrs FactB")
             {
-                ApplicationArea = All;
                 Caption = 'Artikelfarben';
                 SubPageLink = "Item No." = field("Item No.");
             }
             part(Control5079261; "BET FN Assgd Wshg Lbls FactB")
             {
-                ApplicationArea = All;
                 Editable = false;
                 SubPageLink = "Item No." = field("Item No.");
             }
             systempart(Control5079201; Links)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079200; Notes)
             {
-                ApplicationArea = All;
             }
         }
     }
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Co&mments")
             {
-                ApplicationArea = All;
                 Caption = 'Comments';
                 ToolTip = 'Comments';
                 Image = ViewComments;
-                RunObject = Page "BET FN Quality Check Comments";
-                RunPageLink = "No." = FIELD("No."),
-                              "Document Line No." = CONST(0);
+                RunObject = page "BET FN Quality Check Comments";
+                RunPageLink = "No." = field("No."),
+                              "Document Line No." = const(0);
             }
             action(Release)
             {
-                ApplicationArea = All;
                 Caption = 'Release QS';
-                Tooltip = 'Release QS';
+                ToolTip = 'Release QS';
                 Image = ReleaseShipment;
 
                 trigger OnAction()
@@ -352,9 +308,8 @@ page 5232671 "BET FN Quality Check"
             }
             action(Finish)
             {
-                ApplicationArea = All;
                 Caption = 'Finish QS';
-                Tooltip = 'Finish QS';
+                ToolTip = 'Finish QS';
                 Image = ReleaseDoc;
 
                 trigger OnAction()
@@ -369,9 +324,8 @@ page 5232671 "BET FN Quality Check"
             }
             action(ResetStatus)
             {
-                ApplicationArea = All;
                 Caption = 'Reset Status';
-                Tooltip = 'Reset Status';
+                ToolTip = 'Reset Status';
                 Image = ResetStatus;
 
                 trigger OnAction()
@@ -396,9 +350,8 @@ page 5232671 "BET FN Quality Check"
                 Enabled = false;
                 action("Transfer Outstanding Qty (QM)")
                 {
-                    ApplicationArea = All;
                     Caption = 'Transfer Outstanding Qty (QM)';
-                    Tooltip = 'Transfer Outstanding Qty (QM)';
+                    ToolTip = 'Transfer Outstanding Qty (QM)';
                     Ellipsis = true;
                     Image = TransferOrder;
                     ObsoleteState = Pending;
@@ -420,9 +373,8 @@ page 5232671 "BET FN Quality Check"
             {
                 action("Transfer Outstanding Qty (QM)2")
                 {
-                    ApplicationArea = All;
                     Caption = 'Transfer Outstanding Qty (QM)';
-                    Tooltip = 'Transfer Outstanding Qty (QM).';
+                    ToolTip = 'Transfer Outstanding Qty (QM).';
                     Ellipsis = true;
                     Image = TransferOrder;
 
@@ -436,11 +388,10 @@ page 5232671 "BET FN Quality Check"
                 }
             }
         }
-        area(navigation)
+        area(Navigation)
         {
             action("&External Documents")
             {
-                ApplicationArea = All;
                 Caption = 'External Documents';
                 ToolTip = 'External Documents';
                 Image = ExternalDocument;
@@ -458,21 +409,19 @@ page 5232671 "BET FN Quality Check"
             }
             action("Value Entries")
             {
-                ApplicationArea = All;
                 Caption = 'Value Entries';
-                Tooltip = 'Value Entries';
+                ToolTip = 'Value Entries';
                 Image = History;
-                RunObject = Page "Value Entries";
-                RunPageLink = "Document No." = FIELD("No.");
+                RunObject = page "Value Entries";
+                RunPageLink = "Document No." = field("No.");
             }
             action("Model Card")
             {
-                ApplicationArea = All;
                 Caption = 'Model Card';
-                Tooltip = 'Model Card';
+                ToolTip = 'Model Card';
                 Image = Item;
-                RunObject = Page "BET FN Model Card";
-                RunPageLink = "No." = FIELD("Item No.");
+                RunObject = page "BET FN Model Card";
+                RunPageLink = "No." = field("Item No.");
             }
             group(Documents)
             {
@@ -480,52 +429,47 @@ page 5232671 "BET FN Quality Check"
                 Image = Documents;
                 action("Transfer Orders")
                 {
-                    ApplicationArea = All;
                     Caption = 'Transfer Orders';
-                    Tooltip = 'Transfer Orders';
+                    ToolTip = 'Transfer Orders';
                     Image = TransferOrder;
-                    RunObject = Page "Transfer Orders";
+                    RunObject = page "Transfer Orders";
                     RunPageLink = "BET FN Source Type" = const(5407591),
                                   "BET FN Source No" = field("No.");
                 }
                 action("S&hipments")
                 {
-                    ApplicationArea = All;
                     Caption = 'Shipments';
                     ToolTip = 'Shipments';
                     Image = Shipment;
-                    RunObject = Page "Posted Transfer Shipments";
+                    RunObject = page "Posted Transfer Shipments";
                     RunPageLink = "BET FN Source Type" = const(5407591),
-                                  "BET FN Source No" = FIELD("No.");
+                                  "BET FN Source No" = field("No.");
                 }
                 action("Re&ceipts")
                 {
-                    ApplicationArea = All;
                     Caption = 'Receipts';
                     ToolTip = 'Receipts';
                     Image = PostedReceipts;
-                    RunObject = Page "Posted Transfer Receipts";
-                    RunPageLink = "BET FN Source Type" = CONST(5407591),
+                    RunObject = page "Posted Transfer Receipts";
+                    RunPageLink = "BET FN Source Type" = const(5407591),
                                   "BET FN Source No" = field("No.");
                 }
                 action("Posted Whse. Receipt")
                 {
-                    ApplicationArea = All;
                     Caption = 'Posted Whse. Receipt';
-                    Tooltip = 'Posted Whse. Receipt';
+                    ToolTip = 'Posted Whse. Receipt';
                     Image = PostedReceipts;
-                    RunObject = Page "Posted Whse. Receipt List";
-                    RunPageLink = "No." = FIELD("Posted Whse. Receipt No.");
+                    RunObject = page "Posted Whse. Receipt List";
+                    RunPageLink = "No." = field("Posted Whse. Receipt No.");
                 }
             }
         }
-        area(reporting)
+        area(Reporting)
         {
             action(QSReport)
             {
-                ApplicationArea = All;
                 Caption = 'QS Report';
-                Tooltip = 'QS Report';
+                ToolTip = 'QS Report';
                 Image = PrintReport;
 
                 trigger OnAction()

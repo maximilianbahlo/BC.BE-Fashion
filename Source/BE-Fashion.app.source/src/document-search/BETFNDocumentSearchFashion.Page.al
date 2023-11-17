@@ -20,7 +20,7 @@ page 5407525 "BET FN Document Search Fashion"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -30,23 +30,20 @@ page 5407525 "BET FN Document Search Fashion"
                     ShowCaption = false;
                     field("Search Area"; SearchArea_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies whether to search for purchasing documents or sales documents.';
+                        ToolTip = 'Specifies whether to search for purchasing documents or sales documents.';
                         Caption = 'Search Area';
                         OptionCaption = 'Sales,Purchase';
                     }
                     field(SearchLevel_Ctrl; SearchLevel_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies at which document level the search should start.';
+                        ToolTip = 'Specifies at which document level the search should start.';
                         Caption = 'Starting Level';
                         Editable = SearchArea_G = SearchArea_G::Sales;
                         OptionCaption = ' ,Order,Whse. Shipment,Posted W. Shipment,Invoice,Posted Invoice,Return Order,Posted Return Order,Cr. Memo,Posted Cr. Memo';
                     }
                     field("Document No. Filter"; TempDocumentSearch_GTT."Document No. Filter")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Document No. Filter.';
+                        ToolTip = 'Specifies the Document No. Filter.';
                         Caption = 'Document No. Filter';
 
                         trigger OnValidate()
@@ -57,12 +54,11 @@ page 5407525 "BET FN Document Search Fashion"
                     }
                     field("Item No. Filter"; TempDocumentSearch_GTT."Item No. Filter")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Item No. Filter.';
+                        ToolTip = 'Specifies the Item No. Filter.';
                         AssistEdit = true;
                         Caption = 'Item No. Filter';
                         Lookup = true;
-                        LookupPageID = "Item List";
+                        LookupPageId = "Item List";
                         TableRelation = Item;
 
                         trigger OnAssistEdit()
@@ -84,8 +80,7 @@ page 5407525 "BET FN Document Search Fashion"
                     }
                     field("Document Date Filter"; TempDocumentSearch_GTT."Document Date Filter")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Document Date Filter.';
+                        ToolTip = 'Specifies the Document Date Filter.';
                         Caption = 'Document Date Filter';
 
                         trigger OnValidate()
@@ -100,11 +95,10 @@ page 5407525 "BET FN Document Search Fashion"
                     }
                     field("Season Filter"; TempDocumentSearch_GTT."Season Filter")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Season Filter.';
+                        ToolTip = 'Specifies the Season Filter.';
                         Caption = 'Season Filter';
                         Lookup = true;
-                        LookupPageID = "BET FN Season";
+                        LookupPageId = "BET FN Season";
                         TableRelation = "BET FN Season".Code;
 
                         trigger OnValidate()
@@ -115,11 +109,10 @@ page 5407525 "BET FN Document Search Fashion"
                     }
                     field("Location Filter"; TempDocumentSearch_GTT."Location Filter")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Location Filter.';
+                        ToolTip = 'Specifies the Location Filter.';
                         Caption = 'Location Filter';
                         Lookup = true;
-                        LookupPageID = "Location List";
+                        LookupPageId = "Location List";
                         TableRelation = Location;
 
                         trigger OnValidate()
@@ -134,11 +127,10 @@ page 5407525 "BET FN Document Search Fashion"
                     ShowCaption = false;
                     field("Customer No. Filter"; TempDocumentSearch_GTT."Customer No. Filter")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Customer No. Filter.';
+                        ToolTip = 'Specifies the Customer No. Filter.';
                         Caption = 'Customer No. Filter';
                         Lookup = true;
-                        LookupPageID = "Customer List";
+                        LookupPageId = "Customer List";
                         TableRelation = Customer;
 
                         trigger OnAssistEdit()
@@ -159,11 +151,10 @@ page 5407525 "BET FN Document Search Fashion"
                     }
                     field("Vendor No. Filter"; TempDocumentSearch_GTT."Vendor No. Filter")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Vendor No. Filter.';
+                        ToolTip = 'Specifies the Vendor No. Filter.';
                         Caption = 'Vendor No. Filter';
                         Lookup = true;
-                        LookupPageID = "Vendor List";
+                        LookupPageId = "Vendor List";
                         TableRelation = Vendor;
 
                         trigger OnValidate()
@@ -174,8 +165,7 @@ page 5407525 "BET FN Document Search Fashion"
                     }
                     field("Vendor Shipment No. Filter"; TempDocumentSearch_GTT."Vendor Shipment No. Filter")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Vendor Shipment No. Filter.';
+                        ToolTip = 'Specifies the Vendor Shipment No. Filter.';
                         Caption = 'Vendor Shipment No. Filter';
                         Importance = Additional;
 
@@ -187,8 +177,7 @@ page 5407525 "BET FN Document Search Fashion"
                     }
                     field("Vendor Invoice No. Filter"; TempDocumentSearch_GTT."Vendor Invoice No. Filter")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Vendor Invoice No. Filter.';
+                        ToolTip = 'Specifies the Vendor Invoice No. Filter.';
                         Caption = 'Vendor Invoice No. Filter';
                         Importance = Additional;
 
@@ -200,8 +189,7 @@ page 5407525 "BET FN Document Search Fashion"
                     }
                     field("External Document No. Filter"; TempDocumentSearch_GTT."External Document No. Filter")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the External Document No. Filter.';
+                        ToolTip = 'Specifies the External Document No. Filter.';
                         Caption = 'External Document No. Filter';
 
                         trigger OnValidate()
@@ -212,14 +200,12 @@ page 5407525 "BET FN Document Search Fashion"
                     }
                     field("Incl. Archiv"; InclArchiv_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies whether the search should also take document archives into account';
+                        ToolTip = 'Specifies whether the search should also take document archives into account';
                         Caption = 'Include Document Archives';
                     }
                     field("Show Only Originally Root"; ShowOnlyOriginallyRoot_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if root search is enabled.';
+                        ToolTip = 'Specifies if root search is enabled.';
                         Caption = 'Root search';
 
                         trigger OnValidate()
@@ -245,36 +231,31 @@ page 5407525 "BET FN Document Search Fashion"
                 ShowCaption = false;
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                     Editable = false;
                     StyleExpr = Style_G;
                 }
                 field("Source No."; Rec."Source No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source No.';
+                    ToolTip = 'Specifies the Source No.';
                     Editable = false;
                     StyleExpr = Style_G;
                 }
                 field("Destination No."; Rec."Destination No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Destination No.';
+                    ToolTip = 'Specifies the Destination No.';
                     Editable = false;
                     StyleExpr = Style_G;
                 }
                 field("Destination Name"; Rec."Destination Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Destination Name.';
+                    ToolTip = 'Specifies the Destination Name.';
                     Editable = false;
                     StyleExpr = Style_G;
                 }
                 field("Posting Date"; Rec."Posting Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Posting Date.';
+                    ToolTip = 'Specifies the Posting Date.';
                     Editable = false;
                     StyleExpr = Style_G;
                 }
@@ -284,28 +265,24 @@ page 5407525 "BET FN Document Search Fashion"
                 Caption = 'Search Criteria';
                 field("Search Option"; SearchOption_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Search Option.';
+                    ToolTip = 'Specifies the Search Option.';
                     Caption = 'Find What';
                     OptionCaption = 'Whole Field,Beginning of Field,Any Part of Field';
                 }
                 field("Direct Search"; DirectSearch_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if searching while input is active.';
+                    ToolTip = 'Specifies if searching while input is active.';
                     Caption = 'Search While Input';
                 }
                 field("Max No. Of Entries"; MaxNoOfEntries_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the maximum number of search results.';
+                    ToolTip = 'Specifies the maximum number of search results.';
                     BlankZero = true;
                     Caption = 'Max. No. of Search Results';
                 }
                 field("Respect Tall Small"; RespectTallSmall_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if a case-sensitive search should be performed.';
+                    ToolTip = 'Specifies if a case-sensitive search should be performed.';
                     Caption = 'Match Case';
 
                     trigger OnValidate()
@@ -322,15 +299,14 @@ page 5407525 "BET FN Document Search Fashion"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             action("Open Document")
             {
-                ApplicationArea = All;
                 Caption = 'Open Document';
-                Tooltip = 'Open Document';
+                ToolTip = 'Open Document';
                 Image = ViewOrder;
-                ShortCutKey = 'Shift+F7';
+                ShortcutKey = 'Shift+F7';
 
                 trigger OnAction()
                 begin
@@ -338,15 +314,14 @@ page 5407525 "BET FN Document Search Fashion"
                 end;
             }
         }
-        area(processing)
+        area(Processing)
         {
             action("&Search")
             {
-                ApplicationArea = All;
                 Caption = 'Search';
                 ToolTip = 'Search';
                 Image = Find;
-                ShortCutKey = 'F7';
+                ShortcutKey = 'F7';
 
                 trigger OnAction()
                 begin
@@ -355,11 +330,10 @@ page 5407525 "BET FN Document Search Fashion"
             }
             action("Clear Filter")
             {
-                ApplicationArea = All;
                 Caption = 'Clear Filters';
-                Tooltip = 'Clear Filters';
+                ToolTip = 'Clear Filters';
                 Image = ClearFilter;
-                ShortCutKey = 'Shift+Ctrl+F9';
+                ShortcutKey = 'Shift+Ctrl+F9';
 
                 trigger OnAction()
                 begin
@@ -490,25 +464,25 @@ page 5407525 "BET FN Document Search Fashion"
 
     local procedure OpenSourceDocument(var DocumentSearch_PT: Record "BET FN Document Search")
     var
-        SalesHeader_LT: Record "Sales Header";
-        PurchHeader_LT: Record "Purchase Header";
-        SalesHeaderArchive_LT: Record "Sales Header Archive";
-        PurchHeaderArchive_LT: Record "Purchase Header Archive";
-        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
-        PurchInvoiceHeader_LT: Record "Purch. Inv. Header";
-        SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
-        PurchCrMemoHeader_LT: Record "Purch. Cr. Memo Hdr.";
-        SalesShptHeader_LT: Record "Sales Shipment Header";
-        PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
-        WhseShptHeader_LT: Record "Warehouse Shipment Header";
-        WhseRcptHeader_LT: Record "Warehouse Receipt Header";
-        PostedWhseShptHeader_LT: Record "Posted Whse. Shipment Header";
-        PostedWhseRcptHeader_LT: Record "Posted Whse. Receipt Header";
         AdviceHeader_LT: Record "BET FN Advice Header";
-        PostedAdviceHeader_LT: Record "BET FN Posted Advice Header";
         PackageHeaderArchive_LT: Record "BET FN Package Header Archive";
+        PostedAdviceHeader_LT: Record "BET FN Posted Advice Header";
+        PostedWhseRcptHeader_LT: Record "Posted Whse. Receipt Header";
+        PostedWhseShptHeader_LT: Record "Posted Whse. Shipment Header";
+        PurchCrMemoHeader_LT: Record "Purch. Cr. Memo Hdr.";
+        PurchInvoiceHeader_LT: Record "Purch. Inv. Header";
+        PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
+        PurchHeader_LT: Record "Purchase Header";
+        PurchHeaderArchive_LT: Record "Purchase Header Archive";
         ReturnReceiptHeader_LT: Record "Return Receipt Header";
         ReturnShipmentHeader_LT: Record "Return Shipment Header";
+        SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
+        SalesHeader_LT: Record "Sales Header";
+        SalesHeaderArchive_LT: Record "Sales Header Archive";
+        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
+        SalesShptHeader_LT: Record "Sales Shipment Header";
+        WhseRcptHeader_LT: Record "Warehouse Receipt Header";
+        WhseShptHeader_LT: Record "Warehouse Shipment Header";
     begin
         case Rec."Source Type" of
             Database::"Sales Header":

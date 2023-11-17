@@ -13,7 +13,7 @@ page 5407834 "BET FN Component Providing Crd"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Allgemein)
             {
@@ -21,7 +21,7 @@ page 5407834 "BET FN Component Providing Crd"
                 field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
@@ -31,22 +31,22 @@ page 5407834 "BET FN Component Providing Crd"
                 field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor No.';
+                    ToolTip = 'Specifies the Vendor No.';
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Name.';
+                    ToolTip = 'Specifies the Vendor Name.';
                 }
                 field("Vendor Component Location Code"; Rec."Vendor Component Location Code")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Component Location Code.';
+                    ToolTip = 'Specifies the Vendor Component Location Code.';
                     Editable = false;
                 }
                 group(Control5079206)
@@ -55,19 +55,19 @@ page 5407834 "BET FN Component Providing Crd"
                     field("Shipment Date"; Rec."Shipment Date")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Shipment Date.';
+                        ToolTip = 'Specifies the Shipment Date.';
                     }
                     field("Initial Shipment Date"; Rec."Initial Shipment Date")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Initial Shipment Date.';
+                        ToolTip = 'Specifies the Initial Shipment Date.';
                         Editable = false;
                     }
                 }
                 field("Providing Registered"; Rec."Providing Registered")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if the providing is registered.';
+                    ToolTip = 'Specifies if the providing is registered.';
                     Editable = false;
                 }
             }
@@ -82,7 +82,7 @@ page 5407834 "BET FN Component Providing Crd"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("Function")
             {
@@ -91,7 +91,7 @@ page 5407834 "BET FN Component Providing Crd"
                 {
                     ApplicationArea = All;
                     Caption = 'Get components';
-                    Tooltip = 'Get components';
+                    ToolTip = 'Get components';
                     Ellipsis = true;
                     Image = GetLines;
 
@@ -105,7 +105,7 @@ page 5407834 "BET FN Component Providing Crd"
                 {
                     ApplicationArea = All;
                     Caption = 'Update Inventory';
-                    Tooltip = 'Update Inventory';
+                    ToolTip = 'Update Inventory';
                     Image = Recalculate;
 
                     trigger OnAction()
@@ -118,7 +118,7 @@ page 5407834 "BET FN Component Providing Crd"
                 {
                     ApplicationArea = All;
                     Caption = 'Register';
-                    Tooltip = 'Register';
+                    ToolTip = 'Register';
                     Image = PostedShipment;
 
                     trigger OnAction()
@@ -131,7 +131,7 @@ page 5407834 "BET FN Component Providing Crd"
                 {
                     ApplicationArea = All;
                     Caption = 'Cancel registration';
-                    Tooltip = 'Cancel registration';
+                    ToolTip = 'Cancel registration';
                     Image = ReopenCancelled;
 
                     trigger OnAction()
@@ -144,13 +144,13 @@ page 5407834 "BET FN Component Providing Crd"
                 }
             }
         }
-        area(navigation)
+        area(Navigation)
         {
             action(PurchOrders)
             {
                 ApplicationArea = All;
                 Caption = 'Purchase Orders';
-                Tooltip = 'Purchase Orders';
+                ToolTip = 'Purchase Orders';
                 Image = OrderList;
 
                 trigger OnAction()
@@ -163,9 +163,9 @@ page 5407834 "BET FN Component Providing Crd"
             {
                 ApplicationArea = All;
                 Caption = 'Transfer Orders';
-                Tooltip = 'Transfer Orders';
+                ToolTip = 'Transfer Orders';
                 Image = TransferOrder;
-                RunObject = Page "Transfer Orders";
+                RunObject = page "Transfer Orders";
                 RunPageLink = "BET FN Source Type" = const(5407832),
                               "BET FN Source No" = field("No.");
             }
@@ -174,7 +174,7 @@ page 5407834 "BET FN Component Providing Crd"
                 ApplicationArea = Location;
                 Caption = 'Shipments';
                 Image = Shipment;
-                RunObject = Page "Posted Transfer Shipments";
+                RunObject = page "Posted Transfer Shipments";
                 RunPageLink = "BET FN Source Type" = const(5407832),
                               "BET FN Source No" = field("No.");
                 ToolTip = 'View related posted transfer shipments.';
@@ -184,7 +184,7 @@ page 5407834 "BET FN Component Providing Crd"
                 ApplicationArea = Location;
                 Caption = 'Receipts';
                 Image = PostedReceipts;
-                RunObject = Page "Posted Transfer Receipts";
+                RunObject = page "Posted Transfer Receipts";
                 RunPageLink = "BET FN Source Type" = const(5407832),
                               "BET FN Source No" = field("No.");
                 ToolTip = 'View related posted transfer receipts.';
@@ -193,9 +193,9 @@ page 5407834 "BET FN Component Providing Crd"
             {
                 ApplicationArea = All;
                 Caption = 'Posted Sales Invoices';
-                Tooltip = 'Open the list of posted sales credit memos.';
+                ToolTip = 'Open the list of posted sales credit memos.';
                 Image = ItemInvoice;
-                RunObject = Page "Posted Sales Invoices";
+                RunObject = page "Posted Sales Invoices";
                 RunPageLink = "BET FN Component Prov Doc No" = field("No.");
             }
         }

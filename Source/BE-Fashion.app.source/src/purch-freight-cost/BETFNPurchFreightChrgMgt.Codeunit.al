@@ -9,9 +9,6 @@
 codeunit 5232564 "BET FN Purch Freight Chrg Mgt"
 {
 
-    trigger OnRun()
-    begin
-    end;
 
 
     procedure CreateFreightChargeLine_FN(var PurchaseHeader_PT: Record "Purchase Header"; ItemChargeAmount_P: Decimal; ChargeType_P: Option ,"&Zu gleichen Teilen","&Betrag")
@@ -121,8 +118,8 @@ codeunit 5232564 "BET FN Purch Freight Chrg Mgt"
     local procedure ShowItemChargeAssgnt_FN(var PurchaseLine_PT: Record "Purchase Line")
     var
         Currency_LT: Record Currency;
-        PurchaseHeader_LT: Record "Purchase Header";
         ItemChargeAssgntPurch: Record "Item Charge Assignment (Purch)";
+        PurchaseHeader_LT: Record "Purchase Header";
         AssignItemChargePurch: Codeunit "Item Charge Assgnt. (Purch.)";
         ItemChargeAssgntLineAmt: Decimal;
         ItemChargeAssignmentErr: Label 'You can only assign Item Charges for Line Types of Charge (Item).';

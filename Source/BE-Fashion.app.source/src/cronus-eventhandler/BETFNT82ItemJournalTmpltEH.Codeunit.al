@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407645 "BET FN T82ItemJournalTmpltEH"
 {
-    [EventSubscriber(ObjectType::Table, Database::"Item Journal Template", "OnAfterValidateType", '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Template", OnAfterValidateType, '', false, false)]
     local procedure OnAfterValidateType(ItemJournalTemplate: Record "Item Journal Template"; SourceCodeSetup: Record "Source Code Setup")
     var
         ItemJournalTemplateFcts_LC: Codeunit "BET FN Item Jnl Tmplt Funcs";

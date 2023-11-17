@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5232545 "BET FN Country Region Funcs"
 {
-    // beterna KWE 07.08.2019 - angelegt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure ValidateISOCode_FN(var CountryRegion_PT: Record "Country/Region")
     var

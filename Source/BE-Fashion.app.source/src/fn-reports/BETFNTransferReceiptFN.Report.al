@@ -189,7 +189,7 @@ report 5079399 "BET FN Transfer Receipt FN"
                     }
                     dataitem(DimensionLoop2; "Integer")
                     {
-                        DataItemTableView = sorting(Number) where(Number = FILTER(1 ..));
+                        DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                         column(DimText2; DimText)
                         {
                         }
@@ -239,12 +239,12 @@ report 5079399 "BET FN Transfer Receipt FN"
                     var
                         BETFNFashionSetup: Record "BET FN Fashion Setup";
                         SizesAssigned_LT: Record "BET FN Sizes Assigned";
-                        FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                         BETCODFunctions: Codeunit "BET COD Functions";
                         BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
+                        FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                         RecRef_LTR: RecordRef;
-                        OutStream_L: OutStream;
                         InStream_L: InStream;
+                        OutStream_L: OutStream;
                     begin
                         DimSetEntry2.SetRange("Dimension Set ID", "Dimension Set ID");
 
@@ -652,8 +652,8 @@ report 5079399 "BET FN Transfer Receipt FN"
                     var
                         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                         RecRef_LTR: RecordRef;
-                        OutStream_L: OutStream;
                         InStream_L: InStream;
+                        OutStream_L: OutStream;
                     begin
                         if Number = 1 then
                             TempPrintMatrixContainer_GTT.FindSet()
@@ -747,7 +747,7 @@ report 5079399 "BET FN Transfer Receipt FN"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -768,7 +768,7 @@ report 5079399 "BET FN Transfer Receipt FN"
                     {
                         ApplicationArea = All;
                         Caption = 'Print Matrix';
-                        ToolTIp = 'Specifies whether to print the matrix.';
+                        ToolTip = 'Specifies whether to print the matrix.';
 
                         trigger OnValidate()
                         begin
@@ -838,38 +838,38 @@ report 5079399 "BET FN Transfer Receipt FN"
     }
 
     var
+        TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
+        TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
         DimSetEntry1: Record "Dimension Set Entry";
         DimSetEntry2: Record "Dimension Set Entry";
-        TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
-        TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
-        TransferReceiptLine_GT: Record "Transfer Receipt Line";
         Item_GT: Record Item;
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
+        TransferReceiptLine_GT: Record "Transfer Receipt Line";
         FormatAddr: Codeunit "Format Address";
         TempBlob_GC: Codeunit "Temp Blob";
-        TransferFromAddr: array[8] of Text[50];
-        TransferToAddr: array[8] of Text[50];
-        MoreLines: Boolean;
-        NoOfCopies: Integer;
-        NoOfLoops: Integer;
-        CopyText: Text[30];
-        DimText: Text[120];
-        OldDimText: Text[75];
-        ShowInternalInfo: Boolean;
-        Continue: Boolean;
-        EANBarcodeBase64: Text;
-        PrintMatrix_G: Boolean;
         CompressSizes_G: Boolean;
+        Continue: Boolean;
+        MoreLines: Boolean;
+        PrintAllSizes_G: Boolean;
+        PrintFourthMatrixLine_G: Boolean;
+        PrintItemPicture_G: Boolean;
+        PrintMatrix_G: Boolean;
         PrintSecondMatrixLine_G: Boolean;
         PrintThirdMatrixLine_G: Boolean;
-        PrintFourthMatrixLine_G: Boolean;
-        PrintAllSizes_G: Boolean;
-        PrintItemPicture_G: Boolean;
+        ShowInternalInfo: Boolean;
         ReportItemNo_G: Code[20];
+        NoOfCopies: Integer;
+        NoOfLoops: Integer;
         CopyLbl: Label 'COPY';
-        TransferReceiptLbl: Label 'Transfer Receipt %1', Comment = '%1';
         HdrDimCaptionLbl: Label 'Header Dimensions';
         LineDimCaptionLbl: Label 'Line Dimensions';
+        TransferReceiptLbl: Label 'Transfer Receipt %1', Comment = '%1';
+        EANBarcodeBase64: Text;
+        CopyText: Text[30];
+        TransferFromAddr: array[8] of Text[50];
+        TransferToAddr: array[8] of Text[50];
+        OldDimText: Text[75];
+        DimText: Text[120];
 
     procedure GetReportItemNo(ItemNo_P: Code[20]): Code[20]
     var

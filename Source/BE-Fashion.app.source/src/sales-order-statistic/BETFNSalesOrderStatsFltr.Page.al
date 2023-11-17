@@ -14,15 +14,14 @@ page 5232540 "BET FN Sales Order Stats Fltr"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("Document No. Filter"; DocumentNoFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No. Filter.';
+                    ToolTip = 'Specifies the Document No. Filter.';
                     Caption = 'Document No. Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -47,8 +46,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                 }
                 field("Customer No. Filter"; CustomerNoFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer No. Filter.';
+                    ToolTip = 'Specifies the Customer No. Filter.';
                     Caption = 'Sell-to Customer No. Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -70,8 +68,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                 }
                 field("Item No. Filter"; ItemNoFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No. Filter.';
+                    ToolTip = 'Specifies the Item No. Filter.';
                     Caption = 'Item No. Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -93,8 +90,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                 }
                 field("Location Code Filter"; LocationCodeFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Code Filter.';
+                    ToolTip = 'Specifies the Location Code Filter.';
                     Caption = 'Location Code Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -116,8 +112,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                 }
                 field("Order Type Filter"; OrderTypeFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Type Filter.';
+                    ToolTip = 'Specifies the Order Type Filter.';
                     Caption = 'Order Type Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -142,8 +137,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                 }
                 field("Order Season Filter"; OrderSeasonFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Season Filter.';
+                    ToolTip = 'Specifies the Order Season Filter.';
                     Caption = 'Order Season Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -167,8 +161,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                 }
                 field("Agent Filter"; AgentFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Agent Filter.';
+                    ToolTip = 'Specifies the Agent Filter.';
                     Caption = 'Agent Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -192,8 +185,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                 }
                 field("Brand Filter"; BrandFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Brand Filter.';
+                    ToolTip = 'Specifies the Brand Filter.';
                     Caption = 'Brand Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -217,8 +209,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                 }
                 field("Whse. Shipment Date Filter"; WhsShipmentDateFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Whse. Shipment Date Filter.';
+                    ToolTip = 'Specifies the Whse. Shipment Date Filter.';
                     Caption = 'Whs. Shipment Date Filter';
 
                     trigger OnValidate()
@@ -228,8 +219,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                 }
                 field("Latest Whse. Shipment Date Filter"; LatestWhsShipmentDateFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Latest Whse. Shipment Date Filter.';
+                    ToolTip = 'Specifies the Latest Whse. Shipment Date Filter.';
                     Caption = 'LatestWhs. Shipment DateFilter';
 
                     trigger OnValidate()
@@ -239,8 +229,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                 }
                 field("Cancel Reason Filter"; CancelReasonFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cancel Reason Filter.';
+                    ToolTip = 'Specifies the Cancel Reason Filter.';
                     Caption = 'Cancel Reason Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -267,8 +256,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                 }
                 field("Status Filter"; StatusFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Status Filter.';
+                    ToolTip = 'Specifies the Status Filter.';
                     Caption = 'Status Filter';
 
                     trigger OnValidate()
@@ -278,8 +266,7 @@ page 5232540 "BET FN Sales Order Stats Fltr"
                 }
                 field("Use Precalculation"; UsePrecalculation_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Use Precalculation.';
+                    ToolTip = 'Specifies the Use Precalculation.';
                     Caption = 'Use Precalculation';
                 }
             }
@@ -288,18 +275,17 @@ page 5232540 "BET FN Sales Order Stats Fltr"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("Calucalate Values")
                 {
-                    ApplicationArea = All;
                     Caption = 'Calucalate Values';
-                    Tooltip = 'Calucalate Values';
+                    ToolTip = 'Calucalate Values';
                     Image = Refresh;
-                    ShortCutKey = 'F7';
+                    ShortcutKey = 'F7';
                     Visible = false;
 
                     trigger OnAction()
@@ -359,18 +345,18 @@ page 5232540 "BET FN Sales Order Stats Fltr"
 
     var
         UsePrecalculation_G: Boolean;
-        DocumentNoFilter_G: Code[100];
+        OrderSeasonFilter_G: Code[10];
+        CancelReasonFilter_G: Code[20];
+        AgentFilter_G: Code[50];
+        BrandFilter_G: Code[50];
         CustomerNoFilter_G: Code[50];
         ItemNoFilter_G: Code[50];
         LocationCodeFilter_G: Code[50];
         OrderTypeFilter_G: Code[50];
-        OrderSeasonFilter_G: Code[10];
-        AgentFilter_G: Code[50];
-        BrandFilter_G: Code[50];
-        WhsShipmentDateFilter_G: Text[30];
-        LatestWhsShipmentDateFilter_G: Text[30];
-        CancelReasonFilter_G: Code[20];
+        DocumentNoFilter_G: Code[100];
         StatusFilter_G: Option " ",Offen,Freigegeben;
+        LatestWhsShipmentDateFilter_G: Text[30];
+        WhsShipmentDateFilter_G: Text[30];
 
     local procedure CustomerNoFilterGOnAfterValida()
     begin

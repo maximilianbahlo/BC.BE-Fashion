@@ -12,17 +12,17 @@ page 5407770 "BET FN EDI Export"
     PopulateAllFields = true;
     SourceTable = "BET FN EDI Export Header";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Allgemein)
             {
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
 
                     trigger OnDrillDown()
                     begin
@@ -31,38 +31,31 @@ page 5407770 "BET FN EDI Export"
                 }
                 field("Document Type"; Rec."Document Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Type.';
+                    ToolTip = 'Specifies the Document Type.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the EDI Partner Code.';
+                    ToolTip = 'Specifies the EDI Partner Code.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor No.';
+                    ToolTip = 'Specifies the Vendor No.';
                 }
                 field("Posting Date From"; Rec."Posting Date From")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Starting Date for the Posting Date.';
+                    ToolTip = 'Specifies the Starting Date for the Posting Date.';
                 }
                 field("Posting Date To"; Rec."Posting Date To")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Starting Date for Posting Date.';
+                    ToolTip = 'Specifies the Starting Date for Posting Date.';
                 }
                 field("EDI Export Entry Created"; Rec."EDI Export Entry Created")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the EDI Export Entry is created.';
+                    ToolTip = 'Specifies if the EDI Export Entry is created.';
                     Editable = false;
                 }
                 group("OUT INVRPT")
@@ -70,33 +63,27 @@ page 5407770 "BET FN EDI Export"
                     Visible = Rec."Document Type" = Rec."Document Type"::"OUT INVRPT";
                     field("OUT INVRPT Type"; Rec."OUT INVRPT Type")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the OUT INVRPT Type.';
+                        ToolTip = 'Specifies the OUT INVRPT Type.';
                     }
                     field("OUT INVRPT Document Type"; Rec."OUT INVRPT Document Type")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the OUT INVRPT Document Type.';
+                        ToolTip = 'Specifies the OUT INVRPT Document Type.';
                     }
                     field("Inventory Location Code"; Rec."Inventory Location Code")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Inventory Location Code.';
+                        ToolTip = 'Specifies the Inventory Location Code.';
                     }
                     field("OUT INVRPT Document No."; Rec."OUT INVRPT Document No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the OUT INVRPT Document No.';
+                        ToolTip = 'Specifies the OUT INVRPT Document No.';
                     }
                     field("Transfer from Location Code"; Rec."Transfer from Location Code")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Transfer from Location Code.';
+                        ToolTip = 'Specifies the Transfer from Location Code.';
                     }
                     field("Transfer To Location Code"; Rec."Transfer To Location Code")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Transfer To Location Code.';
+                        ToolTip = 'Specifies the Transfer To Location Code.';
                     }
                 }
                 group("OUT SLSRPT")
@@ -104,19 +91,16 @@ page 5407770 "BET FN EDI Export"
                     Visible = Rec."Document Type" = Rec."Document Type"::"OUT SLSRPT";
                     field("Location Code"; Rec."Location Code")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Location Code.';
+                        ToolTip = 'Specifies the Location Code.';
                     }
                     field(Brand; Rec.Brand)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Brand.';
+                        ToolTip = 'Specifies the Brand.';
                     }
                 }
             }
             part(Control71510; "BET FN EDI Export Subpage")
             {
-                ApplicationArea = All;
                 SubPageLink = "Document No." = field("No.");
             }
         }
@@ -124,13 +108,12 @@ page 5407770 "BET FN EDI Export"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Create OUT INVRPT (Manual)")
             {
-                ApplicationArea = All;
                 Caption = 'Create OUT INVRPT (Manual)';
-                Tooltip = 'Create OUT INVRPT (Manual)';
+                ToolTip = 'Create OUT INVRPT (Manual)';
                 Image = NewDocument;
 
                 trigger OnAction()
@@ -144,9 +127,8 @@ page 5407770 "BET FN EDI Export"
             }
             action("Create OUT SLSRPT (Manual)")
             {
-                ApplicationArea = All;
                 Caption = 'Create OUT SLSRPT (Manual)';
-                Tooltip = 'Create OUT SLSRPT (Manual)';
+                ToolTip = 'Create OUT SLSRPT (Manual)';
                 Image = NewDocument;
 
                 trigger OnAction()
@@ -162,15 +144,14 @@ page 5407770 "BET FN EDI Export"
                 end;
             }
         }
-        area(navigation)
+        area(Navigation)
         {
             action("OUT Documents")
             {
-                ApplicationArea = All;
                 Caption = 'OUT Documents';
-                Tooltip = 'OUT Documents';
+                ToolTip = 'OUT Documents';
                 Image = Document;
-                RunObject = Page "BET FN EDI Export Handler List";
+                RunObject = page "BET FN EDI Export Handler List";
                 RunPageLink = "Source Type" = const(5407711),
                               "Source Subtype" = field("Document Type"),
                               "Source No." = field("No.");

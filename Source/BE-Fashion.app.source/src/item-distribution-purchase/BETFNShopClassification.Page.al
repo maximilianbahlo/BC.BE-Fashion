@@ -13,37 +13,32 @@ page 5079266 "BET FN Shop Classification"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field(Sequence; Rec.Sequence)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sequence.';
+                    ToolTip = 'Specifies the Sequence.';
                 }
                 field("Default Turnover Distrib. %"; Rec."Default Turnover Distrib. %")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Default Turnover Distrib. %.';
+                    ToolTip = 'Specifies the Default Turnover Distrib. %.';
                     Editable = (not ShareVisible_G);
                     Enabled = (not ShareVisible_G);
                     Visible = (not ShareVisible_G);
                 }
                 field("Share of Branches %"; Rec."Share of Branches %")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Share of Branches %.';
+                    ToolTip = 'Specifies the Share of Branches %.';
                     Editable = ShareVisible_G;
                     Enabled = ShareVisible_G;
                     Visible = ShareVisible_G;
@@ -55,8 +50,7 @@ page 5079266 "BET FN Shop Classification"
                 }
                 field("Share Total %"; Rec."Share Total %")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Share Total %.';
+                    ToolTip = 'Specifies the Share Total %.';
                     DrillDown = false;
                     Lookup = false;
                     Visible = ShareVisible_G;

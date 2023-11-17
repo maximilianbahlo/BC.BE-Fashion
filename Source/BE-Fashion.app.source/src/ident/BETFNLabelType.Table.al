@@ -8,27 +8,24 @@ table 5079245 "BET FN Label Type"
 
     Caption = 'Label Type';
     DataCaptionFields = "Code";
-    DrillDownPageID = "BET FN Label Type";
-    LookupPageID = "BET FN Label Type";
+    DrillDownPageId = "BET FN Label Type";
+    LookupPageId = "BET FN Label Type";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
             Description = 'BEDAV USC 30.04.2013 Property NotBlank auf YES gesetzt';
             NotBlank = true;
         }
         field(2; Description; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; Process; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Process';
             OptionCaption = 'Self printing,Text output';
             OptionMembers = "Self printing","Text output";
@@ -38,7 +35,6 @@ table 5079245 "BET FN Label Type"
         }
         field(4; "Weighting Base"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Weighting Base';
             ObsoleteState = Pending;
             ObsoleteReason = '#23920 field will be replaced in the future';
@@ -46,7 +42,6 @@ table 5079245 "BET FN Label Type"
         }
         field(5; "Label Type Process"; Enum "BET FN Label Type Process")
         {
-            DataClassification = CustomerContent;
             Caption = 'Process';
         }
         #region [label-print-job]

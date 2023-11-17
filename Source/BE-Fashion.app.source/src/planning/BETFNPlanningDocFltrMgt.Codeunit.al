@@ -6,16 +6,13 @@ codeunit 5138634 "BET FN Planning Doc Fltr Mgt"
 {
     SingleInstance = true;
 
-    trigger OnRun()
-    begin
-    end;
 
     var
-        IndexFilterArray_G: array[10] of Text;
         DateFilterActivated_G: Boolean;
-        DateFilter_G: Text[1024];
-        QuickAccess_G: Option " ",Date,Index1,Index2,Index3,Index4,Index5,Index6;
         ViewEntryNoStack_G: array[10] of Integer;
+        QuickAccess_G: Option " ",Date,Index1,Index2,Index3,Index4,Index5,Index6;
+        IndexFilterArray_G: array[10] of Text;
+        DateFilter_G: Text[1024];
 
     procedure SetFilterValues(IndexFilterArray_P: array[10] of Text; DateFilterActivated_P: Boolean; DateFilter_P: Text[1024]; QuickAccess_P: Option " ",Date,Index1,Index2,Index3,Index4,Index5,Index6)
     var

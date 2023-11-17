@@ -11,18 +11,17 @@ page 5407725 "BET FN MDE Picking Carrg Info"
     SourceTable = "BET FN Picking Carriage Header";
     SourceTableTemporary = true;
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
             {
-                ApplicationArea = All;
             }
             usercontrol(BETADDButton; "BET ADD Button")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -36,7 +35,6 @@ page 5407725 "BET FN MDE Picking Carrg Info"
             }
             usercontrol(BETFNScanField; "BET ADD ScanField")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -50,42 +48,34 @@ page 5407725 "BET FN MDE Picking Carrg Info"
             }
             field("No."; Rec."No.")
             {
-                ApplicationArea = All;
                 ToolTip = 'Specifies then Document No for this Document.';
             }
             field(Description; Rec.Description)
             {
-                ApplicationArea = All;
                 ToolTip = 'Specifies the description for this Document.';
             }
             field(Type; Rec.Type)
             {
-                ApplicationArea = All;
                 ToolTip = 'Specifies the Typ of Picking Carriage.';
             }
             field("Location Code"; Rec."Location Code")
             {
-                ApplicationArea = All;
                 ToolTip = 'Specifies the picking carriage belongs to the location.';
             }
             field("User-ID Picking"; Rec."User-ID Picking")
             {
-                ApplicationArea = All;
                 ToolTip = 'Specifies the User, who create this document.';
             }
             field(Status; Rec.Status)
             {
-                ApplicationArea = All;
                 ToolTip = 'Specifies the Status of this Document. The Status is changing by the process.';
             }
             field("No. Of Container"; Rec."No. Of Container")
             {
-                ApplicationArea = All;
                 ToolTip = 'Specifies the no. of Container to a picking carriage.';
             }
             field("No. Of Container in Used"; Rec."No. Of Container in Used")
             {
-                ApplicationArea = All;
                 ColumnSpan = 3;
                 Editable = false;
                 RowSpan = 3;
@@ -94,13 +84,11 @@ page 5407725 "BET FN MDE Picking Carrg Info"
             }
             field("Warehouse Activity Header Type"; Rec."Warehouse Activity Header Type")
             {
-                ApplicationArea = All;
                 Editable = false;
                 ToolTip = 'Specifies the type of warehouse activity, which assgined the picking carriage.';
             }
             field("Warehouse Activity Header No."; Rec."Warehouse Activity Header No.")
             {
-                ApplicationArea = All;
                 Editable = false;
                 ToolTip = 'Specifies the type of warehouse activity, which assgined the picking carriage.';
             }
@@ -109,7 +97,7 @@ page 5407725 "BET FN MDE Picking Carrg Info"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
         }
     }

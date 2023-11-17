@@ -13,7 +13,6 @@ table 5594114 "BET FN Restacking Outbound"
         field(1; "Document No."; Code[20])
         {
             Caption = 'Document No.';
-            DataClassification = CustomerContent;
             Editable = false;
             NotBlank = true;
             TableRelation = "BET FN Restacking Header";
@@ -22,14 +21,12 @@ table 5594114 "BET FN Restacking Outbound"
         field(2; "Line No."; Integer)
         {
             Caption = 'Line No.';
-            DataClassification = CustomerContent;
             Editable = false;
             NotBlank = true;
         }
         field(10; "Item No."; Code[20])
         {
             Caption = 'Item No.';
-            DataClassification = CustomerContent;
             Editable = false;
             TableRelation = Item;
 
@@ -50,21 +47,18 @@ table 5594114 "BET FN Restacking Outbound"
         field(12; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
-            DataClassification = CustomerContent;
             Editable = false;
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(14; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            DataClassification = CustomerContent;
             Editable = false;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(15; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
-            DataClassification = CustomerContent;
             Editable = false;
 
             trigger OnLookup()
@@ -97,27 +91,23 @@ table 5594114 "BET FN Restacking Outbound"
         field(16; "From-Location Code"; Code[10])
         {
             Caption = 'From-Location Code';
-            DataClassification = CustomerContent;
             Editable = false;
             TableRelation = Location;
         }
         field(17; Size; Code[10])
         {
             Caption = 'Size';
-            DataClassification = CustomerContent;
             Editable = false;
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(18; Indentation; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Indentation';
             Editable = false;
             BlankZero = true;
         }
         field(19; "Variant Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             Editable = false;
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
@@ -126,7 +116,6 @@ table 5594114 "BET FN Restacking Outbound"
         {
             BlankZero = true;
             Caption = 'Qty. to distribute (calc.)';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 2;
             Editable = false;
         }
@@ -170,7 +159,6 @@ table 5594114 "BET FN Restacking Outbound"
         {
             BlankZero = true;
             Caption = 'Inventory';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 2;
             Editable = false;
         }
@@ -178,21 +166,18 @@ table 5594114 "BET FN Restacking Outbound"
         {
             BlankZero = true;
             Caption = 'Sales Rate Colour From-Loc.';
-            DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
             Editable = false;
         }
         field(103; "First Receipt Date"; Date)
         {
             Caption = 'First Receipt Date';
-            DataClassification = CustomerContent;
             Editable = false;
         }
         field(104; "Qty. Central Whse."; Decimal)
         {
             BlankZero = true;
             Caption = 'Qty. Central Whse.';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
             Editable = false;
         }
@@ -200,33 +185,28 @@ table 5594114 "BET FN Restacking Outbound"
         {
             BlankZero = true;
             Caption = 'No. of Weeks First Reeipt';
-            DataClassification = CustomerContent;
             Editable = false;
         }
         field(108; "Qty. in Transfer"; Decimal)
         {
             BlankZero = true;
             Caption = 'Qty. in Transfer (out)';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 2;
             Editable = false;
         }
         field(109; "Modified manually"; Boolean)
         {
             Caption = 'Modified manually';
-            DataClassification = CustomerContent;
             Editable = false;
         }
         field(110; "To Ignore"; Boolean)
         {
             Caption = 'To Ignore';
-            DataClassification = CustomerContent;
         }
         field(201; "Gross Sales Price"; Decimal)
         {
             BlankZero = true;
             Caption = 'Gross Sales Price';
-            DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
             Editable = false;
         }
@@ -234,7 +214,6 @@ table 5594114 "BET FN Restacking Outbound"
         {
             BlankZero = true;
             Caption = 'Direct Unit Cost';
-            DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
             Editable = false;
         }
@@ -242,28 +221,24 @@ table 5594114 "BET FN Restacking Outbound"
         {
             BlankZero = true;
             Caption = 'Sales Margin';
-            DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
             Editable = false;
         }
         field(209; "Cust. Price Group"; Code[10])
         {
             Caption = 'Customer Price Group';
-            DataClassification = CustomerContent;
             TableRelation = "Customer Price Group".Code;
             Editable = false;
         }
         field(300; "Vendor No."; Code[20])
         {
             Caption = 'Vendor No.';
-            DataClassification = CustomerContent;
             TableRelation = Vendor;
             Editable = false;
         }
         field(301; "From-Company"; Text[30])
         {
             Caption = 'From-Company';
-            DataClassification = CustomerContent;
             TableRelation = Company.Name;
             Editable = false;
         }
@@ -284,13 +259,11 @@ table 5594114 "BET FN Restacking Outbound"
         {
             BlankZero = true;
             Caption = 'Sorting of Sequence';
-            DataClassification = CustomerContent;
         }
         field(305; "Qty. to distribute"; Decimal)
         {
             BlankZero = true;
             Caption = 'Qty. to distribute';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 2;
             MinValue = 0;
 
@@ -307,7 +280,6 @@ table 5594114 "BET FN Restacking Outbound"
         field(306; "To distribute"; Boolean)
         {
             Caption = 'To distribute';
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             var
@@ -351,7 +323,6 @@ table 5594114 "BET FN Restacking Outbound"
         {
             BlankZero = true;
             Caption = 'Sales Margin Percentage';
-            DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
             Editable = false;
         }
@@ -375,7 +346,7 @@ table 5594114 "BET FN Restacking Outbound"
         }
         key(Key5; "Document No.", "Sales Rate Colour From-Loc.")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
         key(Key6; "Document No.", "From-Location Code", "Item No.", Colour, "Variant Code")
         {
@@ -420,10 +391,10 @@ table 5594114 "BET FN Restacking Outbound"
     procedure CheckMaxDistrQty(DistrQty_P: Decimal; xDistrQty_P: Decimal)
     var
         FromLocation_LT: Record "BET FN Restacking From-Loc.";
-        DistrQty_L: Decimal;
-        QtyMustNotBeGreater_Err: Label 'The qty. must not be greater than %1.\Max. qty. for loacation %4 is %2.\%3 are already distributed.', Comment = '%1 = MaxForThisLine_L; %2 = FromLocation_LT."Max. outbound Qty."; %3 = FromLocation_LT."Outbound Qty."; %4 = "From-Location Code"';
         Difference_L: Decimal;
+        DistrQty_L: Decimal;
         MaxForThisLine_L: Decimal;
+        QtyMustNotBeGreater_Err: Label 'The qty. must not be greater than %1.\Max. qty. for loacation %4 is %2.\%3 are already distributed.', Comment = '%1 = MaxForThisLine_L; %2 = FromLocation_LT."Max. outbound Qty."; %3 = FromLocation_LT."Outbound Qty."; %4 = "From-Location Code"';
     begin
         if DistrQty_P = 0 then
             exit;

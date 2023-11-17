@@ -200,7 +200,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         }
         field(5079235; "BET FN Comment Customer"; Boolean)
         {
-            CalcFormula = Exist("Comment Line" where("Table Name" = const(Customer),
+            CalcFormula = exist("Comment Line" where("Table Name" = const(Customer),
                                                       "No." = field("BET FN Destination No")));
             Caption = 'Comment Customer';
             Editable = false;
@@ -210,7 +210,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Code';
-            TableRelation = "Ship-to Address".Code where("Customer No." = FIELD("BET FN Destination No"));
+            TableRelation = "Ship-to Address".Code where("Customer No." = field("BET FN Destination No"));
         }
         field(5079237; "BET FN Credit Limit Excdg Pctg"; Decimal)
         {
@@ -314,7 +314,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         }
         field(5079304; "BET FN Prepayment Cr Memo No"; Code[20])
         {
-            CalcFormula = lookup("Sales Cr.Memo Header"."No." where("BET FN Prepmt For Whse Shpt" = FIELD("No.")));
+            CalcFormula = lookup("Sales Cr.Memo Header"."No." where("BET FN Prepmt For Whse Shpt" = field("No.")));
             Caption = 'Prepayment Posted Cr. Memo No.';
             Editable = false;
             FieldClass = FlowField;
@@ -327,8 +327,8 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
             trigger OnValidate()
             var
                 PrepaymentFNMgt_LC: Codeunit "BET FN Prepayment Fashion Mgt";
-                UnpaidPrepaymentInvoicesQst: Label 'There are unpaid prepayment invoices that are related to the Whse. Shipment %1.\Still Continue?', Comment = '%1';
                 CancelledByUserErr: Label 'Canceled by User.';
+                UnpaidPrepaymentInvoicesQst: Label 'There are unpaid prepayment invoices that are related to the Whse. Shipment %1.\Still Continue?', Comment = '%1';
             begin
                 TestField(Status, Status::Open);
                 TestField("BET FN Prepayment Invoice Pstd", true);
@@ -373,7 +373,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
             DataClassification = CustomerContent;
             Caption = 'Zone for Picking';
             TableRelation = Zone.Code where("Location Code" = field("Location Code"),
-                                             "BET FN Picking Zone" = CONST(true));
+                                             "BET FN Picking Zone" = const(true));
 
             trigger OnValidate()
             var
@@ -394,7 +394,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         field(5407507; "BET FN Quantity In Package"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Package Line".Quantity where("Shipment No." = field("No.")));
+            CalcFormula = sum("BET FN Package Line".Quantity where("Shipment No." = field("No.")));
             Caption = 'Quantity in Package';
             Editable = false;
             FieldClass = FlowField;
@@ -636,15 +636,15 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         // }
         key(Key1; "BET FN Destination Type", "BET FN Destination No")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
         key(Key2; "BET FN Allocation Document No")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
         key(Key3; "BET FN Source Type", "BET FN Source Subtype", "BET FN Source No")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
         key(Key4; "BET FN MDE Sorting Sequence")
         {

@@ -18,39 +18,36 @@ page 5079419 "BET FN Prod BOM Size Matrix"
 
     SourceTableTemporary = true;
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("Prod. BOM No."; ProdBOMNo_G)
                 {
-                    Tooltip = 'Specifies the value of the Prod. BOM No. field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Prod. BOM No. field.';
                     Caption = 'Prod. BOM';
                     Editable = false;
                 }
                 field("Model No."; ModelNo_G)
                 {
-                    Tooltip = 'Specifies the value of the Model No. field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Model No. field.';
                     Caption = 'Model No.';
                     Editable = false;
                 }
                 field("Model No.2"; ModelNo2_G)
                 {
-                    Tooltip = 'Specifies the value of the Model No.2 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Model No.2 field.';
                     Caption = 'Model No. 2';
                     Editable = false;
                 }
                 field("Item_GT.Description"; Item_GT.Description)
                 {
-                    Tooltip = 'Specifies the value of the item description field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the item description field.';
                     Caption = 'Description';
                     Editable = false;
                 }
@@ -60,20 +57,17 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 ShowCaption = false;
                 field("Ingredient No."; Rec."Ingredient No.")
                 {
-                    Tooltip = 'Specifies the value of the Ingredient No. field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Ingredient No. field.';
                     Editable = false;
                 }
                 field("Ingredient No. 2"; Rec."Ingredient No. 2")
                 {
-                    Tooltip = 'Specifies the value of the Ingredient No. 2 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Ingredient No. 2 field.';
                     Editable = false;
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    Tooltip = 'Specifies the value of the Item Description field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Item Description field.';
                     AssistEdit = false;
                     Caption = 'Ingredient Description';
                     DrillDown = false;
@@ -81,27 +75,23 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Ingredient Size Run"; Rec."Ingredient Size Run")
                 {
-                    Tooltip = 'Specifies the value of the Ingredient Size Run field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Ingredient Size Run field.';
                     Editable = false;
                 }
                 field("Ingredient Unit of Measure"; Rec."Ingredient Unit of Measure")
                 {
-                    Tooltip = 'Specifies the value of the Ingredient Unit of Measure field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Ingredient Unit of Measure field.';
                     Editable = false;
                 }
                 field("Line Type"; Rec."Line Type")
                 {
-                    Tooltip = 'Specifies the value of the Line Type field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Line Type field.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Field 1"; Rec."Field 1")
                 {
-                    Tooltip = 'Specifies the value of the Field 1 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 1 field.';
                     CaptionClass = GetCaptionClassValue(1);
                     Editable = Field1Editable_G;
                     Style = Strong;
@@ -126,8 +116,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 2"; Rec."Field 2")
                 {
-                    Tooltip = 'Specifies the value of the Field 2 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 2 field.';
                     CaptionClass = GetCaptionClassValue(2);
                     Editable = Field2Editable_G;
                     Style = Strong;
@@ -152,8 +141,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 3"; Rec."Field 3")
                 {
-                    Tooltip = 'Specifies the value of the Field 3 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 3 field.';
                     CaptionClass = GetCaptionClassValue(3);
                     Editable = Field3Editable_G;
                     Style = Strong;
@@ -178,8 +166,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 4"; Rec."Field 4")
                 {
-                    Tooltip = 'Specifies the value of the Field 4 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 4 field.';
                     CaptionClass = GetCaptionClassValue(4);
                     Editable = Field4Editable_G;
                     Style = Strong;
@@ -204,8 +191,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 5"; Rec."Field 5")
                 {
-                    Tooltip = 'Specifies the value of the Field 5 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 5 field.';
                     CaptionClass = GetCaptionClassValue(5);
                     Editable = Field5Editable_G;
                     Style = Strong;
@@ -230,8 +216,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 6"; Rec."Field 6")
                 {
-                    Tooltip = 'Specifies the value of the Field 6 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 6 field.';
                     CaptionClass = GetCaptionClassValue(6);
                     Editable = Field6Editable_G;
                     Style = Strong;
@@ -256,8 +241,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 7"; Rec."Field 7")
                 {
-                    Tooltip = 'Specifies the value of the Field 7 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 7 field.';
                     CaptionClass = GetCaptionClassValue(7);
                     Editable = Field7Editable_G;
                     Style = Strong;
@@ -282,8 +266,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 8"; Rec."Field 8")
                 {
-                    Tooltip = 'Specifies the value of the Field 8 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 8 field.';
                     CaptionClass = GetCaptionClassValue(8);
                     Editable = Field8Editable_G;
                     Style = Strong;
@@ -308,8 +291,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 9"; Rec."Field 9")
                 {
-                    Tooltip = 'Specifies the value of the Field 9 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 9 field.';
                     CaptionClass = GetCaptionClassValue(9);
                     Editable = Field9Editable_G;
                     Style = Strong;
@@ -334,8 +316,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 10"; Rec."Field 10")
                 {
-                    Tooltip = 'Specifies the value of the Field 10 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 10 field.';
                     CaptionClass = GetCaptionClassValue(10);
                     Editable = Field10Editable_G;
                     Style = Strong;
@@ -360,8 +341,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 11"; Rec."Field 11")
                 {
-                    Tooltip = 'Specifies the value of the Field 11 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 11 field.';
                     CaptionClass = GetCaptionClassValue(11);
                     Editable = Field11Editable_G;
                     Style = Strong;
@@ -386,8 +366,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 12"; Rec."Field 12")
                 {
-                    Tooltip = 'Specifies the value of the Field 12 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 12 field.';
                     CaptionClass = GetCaptionClassValue(12);
                     Editable = Field12Editable_G;
                     Style = Strong;
@@ -412,8 +391,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 13"; Rec."Field 13")
                 {
-                    Tooltip = 'Specifies the value of the Field 13 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 13 field.';
                     CaptionClass = GetCaptionClassValue(13);
                     Editable = Field13Editable_G;
                     Style = Strong;
@@ -438,8 +416,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 14"; Rec."Field 14")
                 {
-                    Tooltip = 'Specifies the value of the Field 14 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 14 field.';
                     CaptionClass = GetCaptionClassValue(14);
                     Editable = Field14Editable_G;
                     Style = Strong;
@@ -464,8 +441,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 15"; Rec."Field 15")
                 {
-                    Tooltip = 'Specifies the value of the Field 15 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 15 field.';
                     CaptionClass = GetCaptionClassValue(15);
                     Editable = Field15Editable_G;
                     Style = Strong;
@@ -490,8 +466,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 16"; Rec."Field 16")
                 {
-                    Tooltip = 'Specifies the value of the Field 16 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 16 field.';
                     CaptionClass = GetCaptionClassValue(16);
                     Editable = Field16Editable_G;
                     Style = Strong;
@@ -516,8 +491,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 17"; Rec."Field 17")
                 {
-                    Tooltip = 'Specifies the value of the Field 17 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 17 field.';
                     CaptionClass = GetCaptionClassValue(17);
                     Editable = Field17Editable_G;
                     Style = Strong;
@@ -542,8 +516,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 18"; Rec."Field 18")
                 {
-                    Tooltip = 'Specifies the value of the Field 18 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 18 field.';
                     CaptionClass = GetCaptionClassValue(18);
                     Editable = Field18Editable_G;
                     Style = Strong;
@@ -568,8 +541,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 19"; Rec."Field 19")
                 {
-                    Tooltip = 'Specifies the value of the Field 19 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 19 field.';
                     CaptionClass = GetCaptionClassValue(19);
                     Editable = Field19Editable_G;
                     Style = Strong;
@@ -594,8 +566,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 20"; Rec."Field 20")
                 {
-                    Tooltip = 'Specifies the value of the Field 20 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 20 field.';
                     CaptionClass = GetCaptionClassValue(20);
                     Editable = Field20Editable_G;
                     Style = Strong;
@@ -620,8 +591,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 21"; Rec."Field 21")
                 {
-                    Tooltip = 'Specifies the value of the Field 21 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 21 field.';
                     CaptionClass = GetCaptionClassValue(21);
                     Editable = Field21Editable_G;
                     Style = Strong;
@@ -646,8 +616,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 22"; Rec."Field 22")
                 {
-                    Tooltip = 'Specifies the value of the Field 22 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 22 field.';
                     CaptionClass = GetCaptionClassValue(22);
                     Editable = Field22Editable_G;
                     Style = Strong;
@@ -672,8 +641,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 23"; Rec."Field 23")
                 {
-                    Tooltip = 'Specifies the value of the Field 23 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 23 field.';
                     CaptionClass = GetCaptionClassValue(23);
                     Editable = Field23Editable_G;
                     Style = Strong;
@@ -698,8 +666,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 24"; Rec."Field 24")
                 {
-                    Tooltip = 'Specifies the value of the Field 24 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 24 field.';
                     CaptionClass = GetCaptionClassValue(24);
                     Editable = Field24Editable_G;
                     Style = Strong;
@@ -724,8 +691,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 25"; Rec."Field 25")
                 {
-                    Tooltip = 'Specifies the value of the Field 25 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 25 field.';
                     CaptionClass = GetCaptionClassValue(25);
                     Editable = Field25Editable_G;
                     Style = Strong;
@@ -750,8 +716,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 26"; Rec."Field 26")
                 {
-                    Tooltip = 'Specifies the value of the Field 26 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 26 field.';
                     CaptionClass = GetCaptionClassValue(26);
                     Editable = Field26Editable_G;
                     Style = Strong;
@@ -776,8 +741,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 27"; Rec."Field 27")
                 {
-                    Tooltip = 'Specifies the value of the Field 27 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 27 field.';
                     CaptionClass = GetCaptionClassValue(27);
                     Editable = Field27Editable_G;
                     Style = Strong;
@@ -802,8 +766,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 28"; Rec."Field 28")
                 {
-                    Tooltip = 'Specifies the value of the Field 28 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 28 field.';
                     CaptionClass = GetCaptionClassValue(28);
                     Editable = Field28Editable_G;
                     Style = Strong;
@@ -828,8 +791,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 29"; Rec."Field 29")
                 {
-                    Tooltip = 'Specifies the value of the Field 29 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 29 field.';
                     CaptionClass = GetCaptionClassValue(29);
                     Editable = Field29Editable_G;
                     Style = Strong;
@@ -854,8 +816,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 30"; Rec."Field 30")
                 {
-                    Tooltip = 'Specifies the value of the Field 30 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 30 field.';
                     CaptionClass = GetCaptionClassValue(30);
                     Editable = Field30Editable_G;
                     Style = Strong;
@@ -880,8 +841,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 31"; Rec."Field 31")
                 {
-                    Tooltip = 'Specifies the value of the Field 31 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 31 field.';
                     CaptionClass = GetCaptionClassValue(31);
                     Editable = Field31Editable_G;
                     Style = Strong;
@@ -906,8 +866,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 32"; Rec."Field 32")
                 {
-                    Tooltip = 'Specifies the value of the Field 32 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 32 field.';
                     CaptionClass = GetCaptionClassValue(32);
                     Editable = Field32Editable_G;
                     Style = Strong;
@@ -932,8 +891,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 33"; Rec."Field 33")
                 {
-                    Tooltip = 'Specifies the value of the Field 33 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 33 field.';
                     CaptionClass = GetCaptionClassValue(33);
                     Editable = Field33Editable_G;
                     Style = Strong;
@@ -957,8 +915,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 34"; Rec."Field 34")
                 {
-                    Tooltip = 'Specifies the value of the Field 34 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 34 field.';
                     CaptionClass = GetCaptionClassValue(34);
                     Editable = Field34Editable_G;
                     Style = Strong;
@@ -983,8 +940,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 35"; Rec."Field 35")
                 {
-                    Tooltip = 'Specifies the value of the Field 35 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 35 field.';
                     CaptionClass = GetCaptionClassValue(35);
                     Editable = Field35Editable_G;
                     Style = Strong;
@@ -1009,8 +965,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 36"; Rec."Field 36")
                 {
-                    Tooltip = 'Specifies the value of the Field 36 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 36 field.';
                     CaptionClass = GetCaptionClassValue(36);
                     Editable = Field36Editable_G;
                     Style = Strong;
@@ -1035,8 +990,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 37"; Rec."Field 37")
                 {
-                    Tooltip = 'Specifies the value of the Field 37 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 37 field.';
                     CaptionClass = GetCaptionClassValue(37);
                     Editable = Field37Editable_G;
                     Style = Strong;
@@ -1061,8 +1015,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 38"; Rec."Field 38")
                 {
-                    Tooltip = 'Specifies the value of the Field 38 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 38 field.';
                     CaptionClass = GetCaptionClassValue(38);
                     Editable = Field38Editable_G;
                     Style = Strong;
@@ -1087,8 +1040,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 39"; Rec."Field 39")
                 {
-                    Tooltip = 'Specifies the value of the Field 39 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 39 field.';
                     CaptionClass = GetCaptionClassValue(39);
                     Editable = Field39Editable_G;
                     Style = Strong;
@@ -1113,8 +1065,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
                 field("Field 40"; Rec."Field 40")
                 {
-                    Tooltip = 'Specifies the value of the Field 40 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Field 40 field.';
                     CaptionClass = GetCaptionClassValue(40);
                     Editable = Field40Editable_G;
                     Style = Strong;
@@ -1139,22 +1090,19 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control5079202; "BET FN Item Picture Part")
             {
-                ApplicationArea = All;
                 SubPageLink = "No." = field("Model No.");
                 SubPageView = sorting("No.");
             }
             systempart(Control5079201; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -1162,14 +1110,13 @@ page 5079419 "BET FN Prod BOM Size Matrix"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("&Init component sizes (if only one size included!)")
                 {
-                    ApplicationArea = All;
                     Caption = 'Init component sizes (if only one size included!)';
                     ToolTip = 'Init component sizes (if only one size included!)';
                     Image = Insert;
@@ -1288,15 +1235,9 @@ page 5079419 "BET FN Prod BOM Size Matrix"
     end;
 
     var
-        Item_GT: Record Item;
         TempProdBOMMatrixSize_GT: Record "BET FN Prod BOM Mtx Buf" temporary;
+        Item_GT: Record Item;
         ProdBOMMatrix_GC: Codeunit "BET FN Prod BOM Mgt";
-        ProdBOMNo_G: Code[20];
-        ModelNo_G: Code[20];
-        ModelNo2_G: Code[20];
-        ModelColour_G: Code[35];
-        SizeCaptions_G: array[40] of Code[30];
-        FieldsEmphasize_G: Boolean;
         Field1Editable_G: Boolean;
         Field2Editable_G: Boolean;
         Field3Editable_G: Boolean;
@@ -1337,6 +1278,12 @@ page 5079419 "BET FN Prod BOM Size Matrix"
         Field38Editable_G: Boolean;
         Field39Editable_G: Boolean;
         Field40Editable_G: Boolean;
+        FieldsEmphasize_G: Boolean;
+        ModelNo2_G: Code[20];
+        ModelNo_G: Code[20];
+        ProdBOMNo_G: Code[20];
+        SizeCaptions_G: array[40] of Code[30];
+        ModelColour_G: Code[35];
 
     procedure SetHeaderInfos(ProdBomNo_P: Code[20]; ModellNo_P: Code[20]; ModellColour_P: Code[35])
     begin

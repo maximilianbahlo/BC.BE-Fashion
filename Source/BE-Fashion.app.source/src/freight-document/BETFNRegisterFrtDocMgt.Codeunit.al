@@ -22,9 +22,9 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
     var
         FreightDocumentHeaderArchive_LT: Record "BET FN Freight Doc Hdr Arch";
         RegisterFreightDocumentMgt_LC: Codeunit "BET FN Register Frt Doc Mgt";
-        RegisterDocumentQst: Label 'Do you want do register the Document?\Continue?';
         CancelledByUserErr: Label 'Canceled by User.';
         FreightDocumentRegisteredMsg: Label 'Freight Document was registered. Registered Number is\\%1', Comment = '%1';
+        RegisterDocumentQst: Label 'Do you want do register the Document?\Continue?';
     begin
         FreightDocumentHeader_PT.TestField(Status, FreightDocumentHeader_PT.Status::Released);
 
@@ -63,8 +63,8 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
 
     local procedure ArchiveDocument(var FreightDocumentHeader_PT: Record "BET FN Freight Document Header")
     var
-        FreightDocumentLine_LT: Record "BET FN Freight Document Line";
         FreightDocumentHeaderArchive_LT: Record "BET FN Freight Doc Hdr Arch";
+        FreightDocumentLine_LT: Record "BET FN Freight Document Line";
     begin
         FreightDocumentHeader_PT.TestField("No.");
 
@@ -153,12 +153,12 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
     procedure PostLogistikDocuments(FreightDocumentHeaderArchive_PT: Record "BET FN Freight Doc Hdr Arch"; Confirm_P: Boolean)
     var
         FreightDocumentLineArchive_LT: Record "BET FN Freight Doc Ln Arch";
-        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
         ModFreightDocumentLineArchive_LT: Record "BET FN Freight Doc Ln Arch";
         TempWarehouseShipmentHeader_LTT: Record "Warehouse Shipment Header" temporary;
-        PostLogisticDocumentsQst: Label 'Do you want to post logistic documents?\Continue?';
+        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
         CancelledByUserErr: Label 'Canceled by User. ';
         NoLinesToPostErr: Label 'No Lines to post.';
+        PostLogisticDocumentsQst: Label 'Do you want to post logistic documents?\Continue?';
     begin
 
         FreightDocumentHeaderArchive_PT.TestField("Logistic Document are to post", true);

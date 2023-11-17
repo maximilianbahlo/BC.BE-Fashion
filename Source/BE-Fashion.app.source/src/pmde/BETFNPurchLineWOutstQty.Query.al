@@ -87,7 +87,7 @@ query 5407680 "BET FN Purch Line W Outst Qty"
                 column(Transport_Method; "Transport Method")
                 {
                 }
-                column(Order_Type_variable; "BET FN Order Type variable")
+                column(Order_Type_variable; "BET FN Order Type Variable")
                 {
                 }
             }

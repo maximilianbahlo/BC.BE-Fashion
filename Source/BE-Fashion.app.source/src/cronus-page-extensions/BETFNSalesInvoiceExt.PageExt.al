@@ -23,13 +23,13 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
             field("BET FN Order Type Variable"; Rec."BET FN Order Type Variable")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Order Type.';
+                ToolTip = 'Specifies the Order Type.';
                 Editable = true;
             }
             field("BET FN Order Season"; Rec."BET FN Order Season")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Order Season.';
+                ToolTip = 'Specifies the Order Season.';
                 Editable = true;
             }
         }
@@ -38,7 +38,7 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
             field("BET FN Customer Comment"; Rec."BET FN Customer Comment")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Customer Comment.';
+                ToolTip = 'Specifies the Customer Comment.';
                 Editable = false;
             }
 
@@ -52,12 +52,12 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
                 field("BET FN Need Freight Cost Check"; Rec."BET FN Need Freight Cost Check")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if the freight costs need to be checked.';
+                    ToolTip = 'Specifies if the freight costs need to be checked.';
                 }
                 field("BET FN Freight Cost Checked"; Rec."BET FN Freight Cost Checked")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if the freight costs were checked.';
+                    ToolTip = 'Specifies if the freight costs were checked.';
                 }
             }
         }
@@ -67,7 +67,7 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
             field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Payment Terms Description.';
+                ToolTip = 'Specifies the Payment Terms Description.';
             }
 
         }
@@ -77,7 +77,7 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
             field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Payment Method Description.';
+                ToolTip = 'Specifies the Payment Method Description.';
             }
         }
 
@@ -86,7 +86,7 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
             field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Shipment Method Description.';
+                ToolTip = 'Specifies the Shipment Method Description.';
             }
         }
 
@@ -98,17 +98,17 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
                 field("BET FN Agent No"; Rec."BET FN Agent No")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Agent No.';
+                    ToolTip = 'Specifies the Agent No.';
                 }
                 field("BET FN Value Date Days"; Rec."BET FN Value Date Days")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Valuta Days.';
+                    ToolTip = 'Specifies the Valuta Days.';
                 }
                 field("BET FN Value Date Date"; Rec."BET FN Value Date Date")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Valuta Date.';
+                    ToolTip = 'Specifies the Valuta Date.';
                 }
             }
             group("BET FN Item")
@@ -117,7 +117,7 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
                 field("BET FN ScanField"; Barcode_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Scanfield.';
+                    ToolTip = 'Specifies the Scanfield.';
                     Caption = 'Scan';
 
                     trigger OnValidate()
@@ -155,7 +155,7 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
                 field("BET FN Cancel"; Cancel_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if the scanned item will be cancelled.';
+                    ToolTip = 'Specifies if the scanned item will be cancelled.';
                     Caption = 'Cancel';
                 }
                 group("BET FN Information")
@@ -165,42 +165,42 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
                     field("BET FN LastScanItemNo"; LastScanItemNo_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Item No.';
+                        ToolTip = 'Specifies the Item No.';
                         Caption = 'Item No.';
                         Editable = false;
                     }
                     field("BET FN LastScanItemDescription"; LastScanItemDescription_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the item description of the scanned item.';
+                        ToolTip = 'Specifies the item description of the scanned item.';
                         Caption = 'Item Description';
                         Editable = false;
                     }
                     field("BET FN LastScanColour"; LastScanColour_G + '  ' + LastScanColourText_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the colour of the scanned item.';
+                        ToolTip = 'Specifies the colour of the scanned item.';
                         Caption = 'Colour';
                         Editable = false;
                     }
                     field("BET FN LastScanSize"; LastScanSize_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the size of the scanned item.';
+                        ToolTip = 'Specifies the size of the scanned item.';
                         Caption = 'Size';
                         Editable = false;
                     }
                     field("BET FN LastEAN"; LastEAN_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the EAN of the scanned item.';
+                        ToolTip = 'Specifies the EAN of the scanned item.';
                         Caption = 'EAN';
                         Editable = false;
                     }
                     field("BET FN QtyScannedLastSKU"; QtyScannedLastSKU_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the quantity of the scanned item.';
+                        ToolTip = 'Specifies the quantity of the scanned item.';
                         BlankZero = true;
                         Caption = 'Qty. last SKU scanned from User';
                         DecimalPlaces = 0 : 2;
@@ -209,7 +209,7 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
                     field("BET FN QtyTotalScanned_G"; QtyTotalScanned_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the total scanned quantity.';
+                        ToolTip = 'Specifies the total scanned quantity.';
                         BlankZero = true;
                         Caption = 'Total Qty. scanned';
                         DecimalPlaces = 0 : 2;
@@ -228,7 +228,7 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
             {
                 ApplicationArea = All;
                 Caption = 'Get Sales Shipments';
-                Tooltip = 'Get Sales Shipments';
+                ToolTip = 'Get Sales Shipments';
                 Image = GetSourceDoc;
 
                 trigger OnAction()
@@ -277,14 +277,14 @@ pageextension 5407897 "BET FN Sales Invoice Ext" extends "Sales Invoice"
     end;
 
     var
-        Barcode_G: Code[20];
-        LastScanItemNo_G: Code[20];
-        LastScanItemDescription_G: Text[50];
+        Cancel_G: Boolean;
         LastScanSize_G: Code[10];
-        LastScanColour_G: Code[35];
-        LastScanColourText_G: Text[50];
+        Barcode_G: Code[20];
         LastEAN_G: Code[20];
+        LastScanItemNo_G: Code[20];
+        LastScanColour_G: Code[35];
         QtyScannedLastSKU_G: Decimal;
         QtyTotalScanned_G: Decimal;
-        Cancel_G: Boolean;
+        LastScanColourText_G: Text[50];
+        LastScanItemDescription_G: Text[50];
 }

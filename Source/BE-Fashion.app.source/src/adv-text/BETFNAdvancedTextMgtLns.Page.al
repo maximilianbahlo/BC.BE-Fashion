@@ -12,18 +12,18 @@ page 5232639 "BET FN Advanced Text Mgt Lns"
     MultipleNewLines = true;
     PageType = ListPart;
     SourceTable = "BET FN Advanced Text Mgt Ln";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field(Text; Rec.Text)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Text.';
+                    ToolTip = 'Specifies the Text.';
                 }
             }
         }

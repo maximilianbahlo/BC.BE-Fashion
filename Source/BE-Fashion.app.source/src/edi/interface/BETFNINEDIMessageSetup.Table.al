@@ -7,13 +7,11 @@ table 5079343 "BET FN IN EDI Message Setup"
     {
         field(1; "IN EDI Message Name"; Text[6])
         {
-            DataClassification = CustomerContent;
             Caption = 'IN EDI Message Name';
         }
 
         field(10; "IN EDI Message Implementation"; Enum "BET FN IN EDI Message")
         {
-            DataClassification = CustomerContent;
             Caption = 'IN EDI Message Implementation';
         }
     }
@@ -48,9 +46,9 @@ table 5079343 "BET FN IN EDI Message Setup"
             if BETFNINEDIMessageSetup.Insert() then;
         end;
 
-        if BETFNEDISetup."ORDRSP Message Name" <> '' then begin
+        if BETFNEDISetup."ORDRSP Message name" <> '' then begin
             Clear(BETFNINEDIMessageSetup);
-            BETFNINEDIMessageSetup."IN EDI Message Name" := BETFNEDISetup."ORDRSP Message Name";
+            BETFNINEDIMessageSetup."IN EDI Message Name" := BETFNEDISetup."ORDRSP Message name";
             BETFNINEDIMessageSetup."IN EDI Message Implementation" := Enum::"BET FN IN EDI Message"::"IN ORDRSP";
             if BETFNINEDIMessageSetup.Insert() then;
         end;

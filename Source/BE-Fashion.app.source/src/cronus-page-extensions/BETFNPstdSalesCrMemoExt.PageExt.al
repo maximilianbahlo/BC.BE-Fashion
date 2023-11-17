@@ -11,7 +11,7 @@ pageextension 5407812 "BET FN Pstd Sales Cr Memo Ext" extends "Posted Sales Cred
             field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Payment Method Description.';
+                ToolTip = 'Specifies the Payment Method Description.';
             }
         }
     }
@@ -27,7 +27,7 @@ pageextension 5407812 "BET FN Pstd Sales Cr Memo Ext" extends "Posted Sales Cred
                 {
                     ApplicationArea = All;
                     Caption = 'Create OUT INVOIC';
-                    Tooltip = 'Create OUT INVOIC';
+                    ToolTip = 'Create OUT INVOIC';
                     Image = CreateDocument;
 
                     trigger OnAction()
@@ -45,9 +45,9 @@ pageextension 5407812 "BET FN Pstd Sales Cr Memo Ext" extends "Posted Sales Cred
                 {
                     ApplicationArea = All;
                     Caption = 'E - Mail Entries';
-                    Tooltip = 'E - Mail Entries';
+                    ToolTip = 'E - Mail Entries';
                     Image = Entries;
-                    RunObject = Page "BET FN Email Document Entries";
+                    RunObject = page "BET FN Email Document Entries";
                     RunPageLink = "Source Type" = const(114), "Source SystemId" = field(SystemId);
                 }
             }
@@ -58,10 +58,10 @@ pageextension 5407812 "BET FN Pstd Sales Cr Memo Ext" extends "Posted Sales Cred
                 {
                     ApplicationArea = All;
                     Caption = 'OUT INVOIC';
-                    Tooltip = 'OUT INVOIC';
+                    ToolTip = 'OUT INVOIC';
                     Description = 'FN EDI';
                     Image = List;
-                    RunObject = Page "BET FN EDI Export Handler List";
+                    RunObject = page "BET FN EDI Export Handler List";
                     RunPageLink = "Source Type" = const(114),
                                   "Source Subtype" = const(0),
                                   "Source No." = field("No.");
@@ -78,7 +78,7 @@ pageextension 5407812 "BET FN Pstd Sales Cr Memo Ext" extends "Posted Sales Cred
             {
                 ApplicationArea = All;
                 Caption = 'Create E-Mail Batch';
-                Tooltip = 'Create E-Mail Batch';
+                ToolTip = 'Create E-Mail Batch';
                 Image = MailAttachment;
 
                 trigger OnAction()
@@ -98,9 +98,9 @@ pageextension 5407812 "BET FN Pstd Sales Cr Memo Ext" extends "Posted Sales Cred
             {
                 ApplicationArea = All;
                 Caption = 'Email Document Entries';
-                Tooltip = 'Show the assigned emails for this document.';
+                ToolTip = 'Show the assigned emails for this document.';
                 Image = Email;
-                RunObject = Page "BET FN Email Document Entries";
+                RunObject = page "BET FN Email Document Entries";
                 RunPageLink = "Source Type" = const(114),
                               "Source SystemId" = field(SystemId);
             }

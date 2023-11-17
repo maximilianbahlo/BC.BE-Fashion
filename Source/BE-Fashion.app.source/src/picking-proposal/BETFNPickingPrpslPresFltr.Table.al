@@ -14,7 +14,6 @@ table 5232726 "BET FN Picking Prpsl Pres Fltr"
     {
         field(1; "Picking Proposal No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Picking Proposal No.';
             TableRelation = "BET FN Picking Proposal Header"."No.";
         }

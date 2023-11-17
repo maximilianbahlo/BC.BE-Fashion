@@ -10,53 +10,47 @@ page 5232558 "BET FN Advice Lines Subpage"
     InsertAllowed = false;
     PageType = ListPart;
     SourceTable = "BET FN Advice Line";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control5079226)
             {
                 ShowCaption = false;
                 field("Posted Whse. Receipt No."; Rec."Posted Whse. Receipt No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Posted Whse. Receipt No.';
+                    ToolTip = 'Specifies the Posted Whse. Receipt No.';
                     Editable = false;
                 }
                 field("Posted Whse. Receipt Line No."; Rec."Posted Whse. Receipt Line No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Posted Whse. Receipt Line No.';
+                    ToolTip = 'Specifies the Posted Whse. Receipt Line No.';
                     Editable = false;
                 }
                 field("Expected Receipt Date"; Rec."Expected Receipt Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Expected Receipt Date.';
+                    ToolTip = 'Specifies the Expected Receipt Date.';
                 }
                 field("Source No."; Rec."Source No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source No.';
+                    ToolTip = 'Specifies the Source No.';
                     Editable = false;
                 }
                 field("Source Line No."; Rec."Source Line No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Line No.';
+                    ToolTip = 'Specifies the Source Line No.';
                     Editable = false;
                 }
                 field("Order Type (variable)"; Rec."Order Type (variable)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Type (variable).';
+                    ToolTip = 'Specifies the Order Type (variable).';
                     Editable = false;
                 }
                 field(Comment; Rec.Comment)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Comment.';
+                    ToolTip = 'Specifies the Comment.';
                     Editable = false;
 
                     trigger OnValidate()
@@ -68,143 +62,120 @@ page 5232558 "BET FN Advice Lines Subpage"
                 }
                 field("EAN-Code"; Rec."EAN-Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the EAN Code.';
+                    ToolTip = 'Specifies the EAN Code.';
                     Editable = false;
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                     Editable = FieldsEditable;
                 }
                 field("Item No. 2"; Rec."Item No. 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No. 2.';
+                    ToolTip = 'Specifies the Item No. 2.';
                     Editable = FieldsEditable;
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                     Editable = false;
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Variant Code.';
+                    ToolTip = 'Specifies the Item Variant Code.';
                     Editable = FieldsEditable;
                     Visible = false;
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour.';
+                    ToolTip = 'Specifies the Colour.';
                     Editable = FieldsEditable;
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Description.';
+                    ToolTip = 'Specifies the Colour Description.';
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
                     Editable = FieldsEditable;
                 }
                 field(Size; Rec.Size)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size.';
+                    ToolTip = 'Specifies the Size.';
                     Editable = FieldsEditable;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Code.';
+                    ToolTip = 'Specifies the Location Code.';
                     Editable = false;
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity.';
+                    ToolTip = 'Specifies the Quantity.';
                     Editable = false;
                 }
                 field("Qty. to Receive Total"; Rec."Qty. to Receive Total")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity to Receive Total.';
+                    ToolTip = 'Specifies the Quantity to Receive Total.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Qty.to Receive Part QM"; Rec."Qty.to Receive Part QM")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity to Receive Part QM.';
+                    ToolTip = 'Specifies the Quantity to Receive Part QM.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Quantity Received Total"; Rec."Quantity Received Total")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity Received Total.';
+                    ToolTip = 'Specifies the Quantity Received Total.';
                     Editable = false;
                 }
                 field("Qty. Received Part QM"; Rec."Qty. Received Part QM")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the "Quantity Received Part QM".';
+                    ToolTip = 'Specifies the "Quantity Received Part QM".';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
                 field("Outstanding Quantity"; Rec."Outstanding Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Outstanding Quantity.';
+                    ToolTip = 'Specifies the Outstanding Quantity.';
                     Editable = false;
                 }
                 field("Quantity (Order)"; Rec."Quantity (Order)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity (Order).';
+                    ToolTip = 'Specifies the Quantity (Order).';
                     BlankZero = true;
                     DecimalPlaces = 0 : 5;
                 }
                 field("Purch. Order Outst. Quantity"; Rec."Purch. Order Outst. Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purch. Order Outst. Quantity.';
+                    ToolTip = 'Specifies the Purch. Order Outst. Quantity.';
                 }
                 field("Not orderd"; Rec."Not orderd")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the item was not ordered.';
+                    ToolTip = 'Specifies if the item was not ordered.';
                     Editable = false;
                 }
                 field(Canceled; Rec.Canceled)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the line is canceled.';
+                    ToolTip = 'Specifies if the line is canceled.';
                     Editable = false;
                 }
                 field("Canceled Qty."; Rec."Canceled Qty.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Canceled Qty.';
+                    ToolTip = 'Specifies the Canceled Qty.';
                     Editable = false;
                 }
                 field("Gen. Bus. Posting Group"; Rec."Gen. Bus. Posting Group")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the General Business Posting Group.';
+                    ToolTip = 'Specifies the General Business Posting Group.';
                 }
                 field("Reason Code"; Rec."Reason Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Reason Code.';
+                    ToolTip = 'Specifies the Reason Code.';
                 }
             }
         }
@@ -212,7 +183,7 @@ page 5232558 "BET FN Advice Lines Subpage"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group(Line)
             {
@@ -220,12 +191,11 @@ page 5232558 "BET FN Advice Lines Subpage"
                 Image = "Action";
                 action(Dimensions)
                 {
-                    ApplicationArea = All;
-                    AccessByPermission = TableData Dimension = R;
+                    AccessByPermission = tabledata Dimension = R;
                     Caption = 'Dimensions';
-                    Tooltip = 'Dimensions';
+                    ToolTip = 'Dimensions';
                     Image = Dimensions;
-                    ShortCutKey = 'Shift+Ctrl+D';
+                    ShortcutKey = 'Shift+Ctrl+D';
 
                     trigger OnAction()
                     begin
@@ -234,22 +204,20 @@ page 5232558 "BET FN Advice Lines Subpage"
                 }
                 action("Purchase Order List")
                 {
-                    ApplicationArea = All;
                     Caption = 'Purchase Orders';
-                    Tooltip = 'Purchase Orders';
+                    ToolTip = 'Purchase Orders';
                     Image = Purchasing;
-                    RunObject = Page "Purchase Lines";
+                    RunObject = page "Purchase Lines";
                     RunPageLink = "Document Type" = const(Order),
                                   "Document No." = field("Source No."),
                                   "Line No." = field("Source Line No.");
                 }
                 action("Whs. Receipt Lines")
                 {
-                    ApplicationArea = All;
                     Caption = 'Whs. Receipt Lines';
-                    Tooltip = 'Whs. Receipt Lines';
+                    ToolTip = 'Whs. Receipt Lines';
                     Image = ReceiptLines;
-                    RunObject = Page "Whse. Receipt Lines";
+                    RunObject = page "Whse. Receipt Lines";
                     RunPageLink = "Source Type" = const(5079407),
                                   "Source No." = field("Document No."),
                                   "Source Line No." = field("Line No.");

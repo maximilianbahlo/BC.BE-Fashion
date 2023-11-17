@@ -27,19 +27,19 @@ codeunit 5079251 "BET FN Posting Price Mgt"
 
     local procedure PostPriceManagement(var PriceManagement_PT: Record "BET FN Price Mgt Header")
     var
-        PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
         PstdPriceManagement_LT: Record "BET FN Posted Price Mgt Header";
+        PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
         Item_LT: Record Item;
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
-        VATPostingSetup_LT: Record "VAT Posting Setup";
         Location_LT: Record Location;
+        VATPostingSetup_LT: Record "VAT Posting Setup";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         StockValueEntriesMgt_LC: Codeunit "BET FN Stock Value Entries Mgt";
         IsHandled: Boolean;
         NextPriceMgtEntryNo_L: Integer;
         NextStockValueEntryNo_L: Integer;
-        PostingDocumentTxt: Label 'Posting Price Mangement';
         DocumentPostedMsg: Label 'Document is posted.';
+        PostingDocumentTxt: Label 'Posting Price Mangement';
     begin
         // Post price management
         IsHandled := false;
@@ -184,8 +184,8 @@ codeunit 5079251 "BET FN Posting Price Mgt"
 
     local procedure CreatePostedDocument(var PriceManagement_PT: Record "BET FN Price Mgt Header"; var PostedPriceManagement_PT: Record "BET FN Posted Price Mgt Header")
     var
-        PriceManagementLine_LT: Record "BET FN Price Mgt Line";
         PostedPriceManagementLine_LT: Record "BET FN Posted Price Mgt Ln";
+        PriceManagementLine_LT: Record "BET FN Price Mgt Line";
     begin
         // Create posted price management
         PostedPriceManagement_PT.Init();
@@ -233,9 +233,9 @@ codeunit 5079251 "BET FN Posting Price Mgt"
 
     local procedure DeletePriceManagement(PriceManagement_PT: Record "BET FN Price Mgt Header")
     var
+        PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
         PriceManagement_LT: Record "BET FN Price Mgt Header";
         PriceManagementLine_LT: Record "BET FN Price Mgt Line";
-        PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
     begin
         // Delete price management document
         PriceManagement_LT.Get(PriceManagement_PT."No.");

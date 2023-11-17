@@ -16,13 +16,13 @@ codeunit 5407732 "BET FN Register Component Prov"
 
     local procedure "Code"(var ComponentProvidingHeader_PT: Record "BET FN Component Providing Hdr")
     var
+        ComponentProvidingLine_LT: Record "BET FN Component Providing Ln";
         Location_LT: Record Location;
         TransferHeader_LT: Record "Transfer Header";
-        ComponentProvidingLine_LT: Record "BET FN Component Providing Ln";
+        ComponentProvidingMgt_LC: Codeunit "BET FN Component Providing Mgt";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         GetSourceDocOutbound_LC: Codeunit "Get Source Doc. Outbound";
         ReleaseTransferDocument_LC: Codeunit "Release Transfer Document";
-        ComponentProvidingMgt_LC: Codeunit "BET FN Component Providing Mgt";
         NextLineNo_L: Integer;
         RegisterDocumentLbl: Label 'Register Document';
     begin
@@ -157,8 +157,8 @@ codeunit 5407732 "BET FN Register Component Prov"
 
     local procedure UpdateComponentLines(ComponentProvidingLine_PT: Record "BET FN Component Providing Ln")
     var
-        PurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
         CompProvidingDetailLine_LT: Record "BET FN Component Prov Dtl Ln";
+        PurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
         QuantityRest_L: Decimal;
         QuantityToProvideTooLargeErr: Label 'Quantity to provide is too large for component "%1" (colour: %2, size: %3).', Comment = '%1 %2 %3';
     begin
@@ -195,15 +195,15 @@ codeunit 5407732 "BET FN Register Component Prov"
 
     procedure UndoRegistration(ComponentProvidingHeader_PT: Record "BET FN Component Providing Hdr"; AskConfirm_P: Boolean)
     var
-        TransferHeader_LT: Record "Transfer Header";
-        TransferShipmentHeader_LT: Record "Transfer Shipment Header";
-        PurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
+        CompProvidingDetailLine_LT: Record "BET FN Component Prov Dtl Ln";
         ComponentProvidingHeader_LT: Record "BET FN Component Providing Hdr";
         ComponentProvidingLine_LT: Record "BET FN Component Providing Ln";
-        CompProvidingDetailLine_LT: Record "BET FN Component Prov Dtl Ln";
-        WhseShipmentRelease_LC: Codeunit "Whse.-Shipment Release";
+        PurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
+        TransferHeader_LT: Record "Transfer Header";
+        TransferShipmentHeader_LT: Record "Transfer Shipment Header";
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         ReleaseTransferDocument_LC: Codeunit "Release Transfer Document";
+        WhseShipmentRelease_LC: Codeunit "Whse.-Shipment Release";
         CannotUndoRegistrationErr: Label 'Cannot undo registration.\Transfer already posted';
         UndoRegistrationQst: Label 'Undo Registration for %1.\Continue?', Comment = '%1';
     begin

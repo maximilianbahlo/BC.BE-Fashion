@@ -16,7 +16,7 @@ page 5407749 "BET FN Item Cost Tracing"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -27,109 +27,90 @@ page 5407749 "BET FN Item Cost Tracing"
                 ShowAsTree = true;
                 field("Entry Type"; Rec."Entry Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Entry Type.';
+                    ToolTip = 'Specifies the Entry Type.';
                 }
                 field("Item Ledger Entry No."; Rec."Item Ledger Entry No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Ledger Entry No.';
+                    ToolTip = 'Specifies the Item Ledger Entry No.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Item.Description"; Item.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item.Description.';
+                    ToolTip = 'Specifies the Item.Description.';
                     Caption = 'Item Description';
                     Visible = false;
                 }
                 field("Posting Date"; Rec."Posting Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Posting Date.';
+                    ToolTip = 'Specifies the Posting Date.';
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Variant Code.';
+                    ToolTip = 'Specifies the Variant Code.';
                     Visible = false;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Code.';
+                    ToolTip = 'Specifies the Location Code.';
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity.';
+                    ToolTip = 'Specifies the Quantity.';
                 }
                 field("Cost Amount (Actual)"; Rec."Cost Amount (Actual)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cost Amount (Actual).';
+                    ToolTip = 'Specifies the Cost Amount (Actual).';
                 }
                 field("Cost Amount (Expected)"; Rec."Cost Amount (Expected)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cost Amount (Expected).';
+                    ToolTip = 'Specifies the Cost Amount (Expected).';
                     Visible = false;
                 }
                 field("Traced Quantity"; Rec."BET FN Traced Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Traced Quantity.';
+                    ToolTip = 'Specifies the Traced Quantity.';
                 }
                 field("Traced Cost Amount (Actual)"; Rec."BET FN Traced Cost Amount Actl")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Traced Cost Amount (Actual).';
+                    ToolTip = 'Specifies the Traced Cost Amount (Actual).';
                 }
                 field("Traced Cost Amount (Expected)"; Rec."BET FN Traced Cost Amount Expd")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Traced Cost Amount (Expected).';
+                    ToolTip = 'Specifies the Traced Cost Amount (Expected).';
                     Visible = false;
                 }
                 field("Traced Ind. Cost Amt. (Act.)"; Rec."BET FN Traced Ind Cst Amt Actl")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Traced Ind. Cost Amt. (Act.).';
+                    ToolTip = 'Specifies the Traced Ind. Cost Amt. (Act.).';
                     Visible = false;
                 }
                 field("Traced Ind. Cost Amt. (Exp.)"; Rec."BET FN Traced Ind Cst Amt Expd")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Traced Ind. Cost Amt. (Exp.).';
+                    ToolTip = 'Specifies the Traced Ind. Cost Amt. (Exp.).';
                     Visible = false;
                 }
                 field("Unit Cost"; UnitCost)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Unit Cost.';
+                    ToolTip = 'Specifies the Unit Cost.';
                     Caption = 'Unit Cost';
                     Visible = false;
                 }
                 field("Document Type"; Rec."Document Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Type.';
+                    ToolTip = 'Specifies the Document Type.';
                     Visible = false;
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No.';
+                    ToolTip = 'Specifies the Document No.';
                     Visible = false;
                 }
                 field("Document Line No."; Rec."Document Line No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Line No.';
+                    ToolTip = 'Specifies the Document Line No.';
                     Visible = false;
                 }
             }
@@ -138,38 +119,35 @@ page 5407749 "BET FN Item Cost Tracing"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("Ledger E&ntries")
             {
                 Caption = 'Ledger Entries';
                 action("Item Ledger E&ntries")
                 {
-                    ApplicationArea = All;
                     Caption = 'Item Ledger Entries';
                     ToolTip = 'Item Ledger Entries';
                     Image = ItemLedger;
-                    RunObject = Page "Item Ledger Entries";
+                    RunObject = page "Item Ledger Entries";
                     RunPageLink = "Item No." = field("Item No."),
                                   "Variant Code" = field("Variant Code");
                     RunPageView = sorting("Item No.");
-                    ShortCutKey = 'Ctrl+F7';
+                    ShortcutKey = 'Ctrl+F7';
                 }
                 action("&Value Entries")
                 {
-                    ApplicationArea = All;
                     Caption = 'Value Entries';
                     ToolTip = 'Value Entries';
                     Image = ValueLedger;
-                    RunObject = Page "Value Entries";
+                    RunObject = page "Value Entries";
                     RunPageLink = "Item Ledger Entry No." = field("Item Ledger Entry No.");
                     RunPageView = sorting("Item No.");
                 }
                 action("Average Cost Calc. Overview")
                 {
-                    ApplicationArea = All;
                     Caption = 'Average Cost Calc. Overview';
-                    Tooltip = 'Average Cost Calc. Overview';
+                    ToolTip = 'Average Cost Calc. Overview';
                     Image = Cost;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedCategory = Process;
@@ -190,7 +168,6 @@ page 5407749 "BET FN Item Cost Tracing"
                 Image = Apply;
                 action("Applied E&ntries")
                 {
-                    ApplicationArea = All;
                     Caption = 'Applied Entries';
                     ToolTip = 'Applied Entries';
                     Image = Approve;
@@ -202,9 +179,8 @@ page 5407749 "BET FN Item Cost Tracing"
                 }
                 action("Application Worksheet")
                 {
-                    ApplicationArea = All;
                     Caption = 'Application Worksheet';
-                    Tooltip = 'Application Worksheet';
+                    ToolTip = 'Application Worksheet';
                     Image = ApplicationWorksheet;
 
                     trigger OnAction()
@@ -225,7 +201,6 @@ page 5407749 "BET FN Item Cost Tracing"
             }
             action("&Navigate")
             {
-                ApplicationArea = All;
                 Caption = 'Navigate';
                 ToolTip = 'Navigate';
                 Image = Navigate;
@@ -240,11 +215,10 @@ page 5407749 "BET FN Item Cost Tracing"
             }
             action(Statistics)
             {
-                ApplicationArea = All;
                 Caption = 'Statistics';
-                Tooltip = 'Statistics';
+                ToolTip = 'Statistics';
                 Image = Statistics;
-                ShortCutKey = 'F7';
+                ShortcutKey = 'F7';
 
                 trigger OnAction()
                 var

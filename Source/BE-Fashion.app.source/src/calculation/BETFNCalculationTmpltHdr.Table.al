@@ -5,25 +5,22 @@
 table 5138668 "BET FN Calculation Tmplt Hdr"
 {
     Caption = 'Calculation Template Header';
-    DrillDownPageID = "BET FN Calculation Templates";
-    LookupPageID = "BET FN Calculation Templates";
+    DrillDownPageId = "BET FN Calculation Templates";
+    LookupPageId = "BET FN Calculation Templates";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(2; Description; Text[80])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(15; "Compare Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Compare Type';
             OptionCaption = ' ,Vendor,Material,Colour,Country,Shipping Method';
             OptionMembers = " ",Vendor,Material,Colour,Country,"Shipping Method";
@@ -41,7 +38,6 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
         }
         field(16; "Compare Code 1"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Compare Code 1';
             TableRelation = if ("Compare Type" = const(Vendor)) Vendor
             else
@@ -55,11 +51,11 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
 
             trigger OnValidate()
             var
-                Vend_LT: Record Vendor;
+                Colour_LT: Record "BET FN Colour";
+                Mat_LT: Record "BET FN Material";
                 Country_LT: Record "Country/Region";
                 ShipMeth_LT: Record "Shipment Method";
-                Mat_LT: Record "BET FN Material";
-                Colour_LT: Record "BET FN Colour";
+                Vend_LT: Record Vendor;
             begin
                 // ,Vendor,Material,Colour,Country,Shipping Method
 
@@ -95,7 +91,6 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
         }
         field(17; "Compare Code 2"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Compare Code 2';
             TableRelation = if ("Compare Type" = const(Vendor)) Vendor
             else
@@ -109,11 +104,11 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
 
             trigger OnValidate()
             var
-                Vend_LT: Record Vendor;
+                Colour_LT: Record "BET FN Colour";
+                Mat_LT: Record "BET FN Material";
                 Country_LT: Record "Country/Region";
                 ShipMeth_LT: Record "Shipment Method";
-                Mat_LT: Record "BET FN Material";
-                Colour_LT: Record "BET FN Colour";
+                Vend_LT: Record Vendor;
             begin
                 // ,Vendor,Material,Colour,Country,Shipping Method
 
@@ -149,7 +144,6 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
         }
         field(18; "Compare Code 3"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Compare Code 3';
             TableRelation = if ("Compare Type" = const(Vendor)) Vendor
             else
@@ -163,11 +157,11 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
 
             trigger OnValidate()
             var
-                Vend_LT: Record Vendor;
+                Colour_LT: Record "BET FN Colour";
+                Mat_LT: Record "BET FN Material";
                 Country_LT: Record "Country/Region";
                 ShipMeth_LT: Record "Shipment Method";
-                Mat_LT: Record "BET FN Material";
-                Colour_LT: Record "BET FN Colour";
+                Vend_LT: Record Vendor;
             begin
                 // ,Vendor,Material,Colour,Country,Shipping Method
 
@@ -203,7 +197,6 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
         }
         field(19; "Compare Code 4"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Compare Code 4';
             TableRelation = if ("Compare Type" = const(Vendor)) Vendor
             else
@@ -217,11 +210,11 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
 
             trigger OnValidate()
             var
-                Vend_LT: Record Vendor;
+                Colour_LT: Record "BET FN Colour";
+                Mat_LT: Record "BET FN Material";
                 Country_LT: Record "Country/Region";
                 ShipMeth_LT: Record "Shipment Method";
-                Mat_LT: Record "BET FN Material";
-                Colour_LT: Record "BET FN Colour";
+                Vend_LT: Record Vendor;
             begin
                 // ,Vendor,Material,Colour,Country,Shipping Method
 
@@ -257,7 +250,6 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
         }
         field(20; "Compare Code 5"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Compare Code 5';
             TableRelation = if ("Compare Type" = const(Vendor)) Vendor
             else
@@ -271,11 +263,11 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
 
             trigger OnValidate()
             var
-                Vend_LT: Record Vendor;
+                Colour_LT: Record "BET FN Colour";
+                Mat_LT: Record "BET FN Material";
                 Country_LT: Record "Country/Region";
                 ShipMeth_LT: Record "Shipment Method";
-                Mat_LT: Record "BET FN Material";
-                Colour_LT: Record "BET FN Colour";
+                Vend_LT: Record Vendor;
             begin
                 // ,Vendor,Material,Colour,Country,Shipping Method
 
@@ -311,27 +303,22 @@ table 5138668 "BET FN Calculation Tmplt Hdr"
         }
         field(100; "Description Calculation 1"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description Calculation 1';
         }
         field(101; "Description Calculation 2"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description Calculation 2';
         }
         field(102; "Description Calculation 3"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description Calculation 3';
         }
         field(103; "Description Calculation 4"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description Calculation 4';
         }
         field(104; "Description Calculation 5"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description Calculation 5';
         }
     }

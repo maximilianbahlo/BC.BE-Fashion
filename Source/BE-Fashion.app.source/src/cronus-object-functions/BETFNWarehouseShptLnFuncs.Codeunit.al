@@ -4,19 +4,7 @@
 /// </summary>
 codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
 {
-    // beterna CLI 24.07.19 Objekt angelegt
-    // beterna CLI 25.07.19 Code-Isolierung
-    // beterna CLI 30.07.19 Code-Isolierung: - FN-Code aus TAB7321 ausgelagert
-    //                                             - BEDAV LT 06.01.15 UpdateAmountsToShip_FN nur bei Auftrag
-    //                                             - BEDAV TK 02.09.2015 Ticket 205 TKFülle Betragsfelder
-    //                                             - beterna CLI 19.10.2018 - #1210 Berechnung Betrag auf WA-Zeile in Fkt. "FillWhseShpmtLineFields_FN" angepasst
-    // beterna KWE 26.08.2019 - "OnAfterDelete_FN", "OnAfterValidateQtytoShip_FN", "OnBeforeValidateQtytoShipBase_FN",
-    //                          "OnBeforeValidateVariantCode_FN" aus TAB7321 ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure FillFNFieldsFromSalesLine(var WhseShptLine_PT: Record "Warehouse Shipment Line"; SalesLine_PT: Record "Sales Line")
     begin
@@ -82,10 +70,10 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
 
     procedure FillWhseShpmtLineFields_FN(var WhseShpmtLine_PT: Record "Warehouse Shipment Line"; SalesLine_PT: Record "Sales Line")
     var
-        SalesHeader_LT: Record "Sales Header";
-        CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
         Bin_LT: Record Bin;
+        CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
         GeneralLedgerSetup_LT: Record "General Ledger Setup";
+        SalesHeader_LT: Record "Sales Header";
         PrepaymentAmountLCY_L: Decimal;
     begin
         // beterna CLI 30.07.19 aus TAB 7321 Whse. Shpt. Line
@@ -152,9 +140,9 @@ codeunit 5138701 "BET FN Warehouse Shpt Ln Funcs"
 
     procedure UpdateAmountsToShip_FN(var WhsShipLine_PT: Record "Warehouse Shipment Line")
     var
-        SalesLine_LT: Record "Sales Line";
-        SalesHeader_LT: Record "Sales Header";
         CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
+        SalesHeader_LT: Record "Sales Header";
+        SalesLine_LT: Record "Sales Line";
         PrepaymentAmountLCY_L: Decimal;
     begin
         // beterna CLI 30.07.19 aus TAB 7321 Whse. Shpt. Line

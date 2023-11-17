@@ -11,6 +11,7 @@ page 5079401 "BET FN Scheduler Demo"
     ObsoleteState = Pending;
     ObsoleteReason = 'Replaced by wiki demo pages.';
     ObsoleteTag = '21.4';
+    ApplicationArea = All;
 
     layout
     {
@@ -18,7 +19,6 @@ page 5079401 "BET FN Scheduler Demo"
         {
             usercontrol(BETADDScheduler; "BET ADD Scheduler")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 var

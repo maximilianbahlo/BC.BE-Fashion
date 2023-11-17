@@ -4,24 +4,7 @@
 /// </summary>
 codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
 {
-    // beterna CLI 24.07.19 Objekt angelegt, Code-Isolierung: FN-Code aus COD5750 ausgelagert:
-    //                                   - BEDAV CZ 12.02.16 Konsignation
-    // beterna CLI 30.07.19 Code-Isolierung: - FN-Funktionen aus TAB7317 "Warehouse Receipt Line" ausgelagert:
-    //                                           - GetVariant_FN
-    //                                           - ChangeOutstandQty_FN
-    //                                           - FillWhseRcptLineFields_FN
-    //                                           - UpdateAmount_FN
-    //                                           - GetSingleFashionAttributes_FN
-    //                                           - CheckQuantities_FN
-    //                                       - Kommentare aus TAB7317 "Warehouse Receipt Line" übernommen:
-    //                                           - BEDAV LT 11.08.15 Field 5079309
-    //                                           - BEDAV LT 11.08.15 FillWhseRcptLineFields_FN Größensequenz
-    // beterna KWE 27.08.2019 - "OnBeforeValidateVariantCode_FN", "OnBeforeValidateItemNo_FN","OnBeforeValidateQtytoReceive_FN"
-    //                          "CalcBaseQty", "OnAfterValidateQtytoReceive_FN" aus TAB7317 ausgelagert
 
-    trigger OnRun()
-    begin
-    end;
 
     procedure FillFNFieldsInSalesLine2ReceiptLine(var WhseReceiptLine_PT: Record "Warehouse Receipt Line"; SalesLine_PT: Record "Sales Line")
     begin
@@ -114,8 +97,8 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
     procedure OnBeforeValidateQtytoReceive_FN(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; var xWarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; CurrFieldNo_P: Integer)
     var
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
-        IncreaseOrderQuantityQst: Label 'Increase Order Quantity from %1 up to %2 ?', Comment = '%1 %2';
         IsHandled: Boolean;
+        IncreaseOrderQuantityQst: Label 'Increase Order Quantity from %1 up to %2 ?', Comment = '%1 %2';
     begin
         // beterna KWE 27.08.2019
         // Übernommen aus TAB7317 "Warehouse Receipt Line" Qty. to Receive - OnValidate().
@@ -218,12 +201,12 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
 
     procedure ChangeOutstandQty_FN(WarehouseReceiptLine_PT: Record "Warehouse Receipt Line")
     var
-        PurchLine_LT: Record "Purchase Line";
         PurchHeader_LT: Record "Purchase Header";
-        ReleasePurchDocument_LC: Codeunit "Release Purchase Document";
+        PurchLine_LT: Record "Purchase Line";
         PurchaseLineFlags_LC: Codeunit "BET FN Purchase Line Flags";
-        IsToRelease_L: Boolean;
+        ReleasePurchDocument_LC: Codeunit "Release Purchase Document";
         IsHandled: Boolean;
+        IsToRelease_L: Boolean;
     begin
         IsHandled := false;
         OnBeforeChangeOutstandQty_FN(WarehouseReceiptLine_PT, IsHandled);
@@ -322,9 +305,9 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
 
     procedure UpdateAmount_FN(var WhsRecLine_PT: Record "Warehouse Receipt Line")
     var
-        PurchHeader_LT: Record "Purchase Header";
-        CurrExchangeRate_LT: Record "Currency Exchange Rate";
         AdviceLine_LT: Record "BET FN Advice Line";
+        CurrExchangeRate_LT: Record "Currency Exchange Rate";
+        PurchHeader_LT: Record "Purchase Header";
         DocNo_L: Code[20];
         TmpBuffer_L: Decimal;
     begin

@@ -146,7 +146,7 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
         PriceListHeader."Allow Updating Defaults" := AllowUpdatingDefaults;
         PriceListHeader."BET FN Source No" := BETFNSourceNo;
         PriceListHeader."BET FN Source Line No" := BETFNSourceLineNo;
-        PriceListHeader."BET FN Source ID" := BETFNSourceID;
+        PriceListHeader."BET FN Source ID" := BETFNSourceId;
 
         OnAfterInsertHeader(PriceListHeader, SourceGroup, SourceType, SourceNo, PriceType, CurrencyCode, StartingDate, EndingDate, PriceStatus);
 
@@ -171,7 +171,7 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
     /// <param name="StartingDate"></param>
     /// <param name="EndingDate"></param>
     /// <param name="LineValue"></param>
-    procedure CreatePriceListLine(var PriceListLine: Record "Price List Line"; var LineNo: Integer; PriceListCode: Code[20]; PriceType: Enum "Price Type"; SourceType: Enum "Price Source Type"; ParentSourceNo: Code[20]; SourceNo: Code[20]; AmountType: Enum "Price Amount Type"; AssetType: enum "Price Asset Type"; AssetNo: Code[20]; VariantCode: Code[10]; StartingDate: Date; EndingDate: Date; PriceValue: Decimal; DiscountValue: Decimal; PriceStatus: Enum "Price Status"; CurrencyCode: Code[10]; UnitofMeasureCode: Code[10]; SuggestedRetailPrice: Decimal; PriceInclVAT: Boolean; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
+    procedure CreatePriceListLine(var PriceListLine: Record "Price List Line"; var LineNo: Integer; PriceListCode: Code[20]; PriceType: Enum "Price Type"; SourceType: Enum "Price Source Type"; ParentSourceNo: Code[20]; SourceNo: Code[20]; AmountType: Enum "Price Amount Type"; AssetType: Enum "Price Asset Type"; AssetNo: Code[20]; VariantCode: Code[10]; StartingDate: Date; EndingDate: Date; PriceValue: Decimal; DiscountValue: Decimal; PriceStatus: Enum "Price Status"; CurrencyCode: Code[10]; UnitofMeasureCode: Code[10]; SuggestedRetailPrice: Decimal; PriceInclVAT: Boolean; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
     begin
         PriceListLine.Init();
         if LineNo = 0 then
@@ -239,7 +239,7 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
         PriceListLine."BET FN Source Type" := BETFNSourceType;
         PriceListLine."BET FN Source No" := BETFNSourceNo;
         PriceListLine."BET FN Source Line No" := BETFNSourceLineNo;
-        PriceListLine."BET FN Source ID" := BETFNSourceID;
+        PriceListLine."BET FN Source ID" := BETFNSourceId;
         OnBeforeInsertPriceListLine(PriceListLine);
         PriceListLine.Insert(true);
     end;
@@ -271,14 +271,14 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
         PriceListMissingErr: Label 'No corresponding Price Source Type found for Sales Price Type %1.', Comment = '%1 Sales Price Type.';
     begin
         case SalesPriceType of
-            SalesPriceType::"Customer":
+            SalesPriceType::Customer:
                 exit(Enum::"Price Source Type"::Customer);
             SalesPriceType::"Customer Price Group":
                 exit(Enum::"Price Source Type"::"Customer Price Group");
             SalesPriceType::"All Customers":
                 exit(Enum::"Price Source Type"::"All Customers");
-            SalesPriceType::"Campaign":
-                exit(Enum::"Price Source Type"::"Campaign");
+            SalesPriceType::Campaign:
+                exit(Enum::"Price Source Type"::Campaign);
             else
                 Error(PriceListMissingErr);
         end;
@@ -290,10 +290,10 @@ codeunit 5079262 "BET FN Helpers - Price Calc"
     /// <param name="PriceListHeader">the generated header</param>
     local procedure GenerateDescription(var PriceListHeader: Record "Price List Header")
     var
-        Description: Text;
         PlaceHolderBracketTok: Label ' (%1)', Locked = true;
-        PlaceHolderTok: Label ' %1', Locked = true;
         PlaceHolderRangeTok: Label ', %1 - %2', Locked = true;
+        PlaceHolderTok: Label ' %1', Locked = true;
+        Description: Text;
     begin
         Description := Format(PriceListHeader."Source Type");
         if PriceListHeader."Parent Source No." <> '' then

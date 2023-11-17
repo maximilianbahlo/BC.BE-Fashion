@@ -3,14 +3,14 @@ page 5594064 "BET FN Whse. Shpt. Statistics"
     Caption = 'Whse. Shpt. Statistics';
     Editable = false;
     PageType = CardPart;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             field(EnableTotaling_G2; EnableTotaling_G)
             {
-                ApplicationArea = All;
                 Caption = 'Calculate Sums';
                 ToolTip = 'Specifies the Calculate Sums.';
                 Style = Favorable;
@@ -18,20 +18,17 @@ page 5594064 "BET FN Whse. Shpt. Statistics"
             }
             field(WarehouseShipmentHeader_GTCOUNT; WarehouseShipmentHeader_GT.Count)
             {
-                ApplicationArea = All;
                 Caption = 'No. of Whse. Shpts. (filtered)';
                 ToolTip = 'Specifies the No. of Whse. Shpts. (filtered).';
             }
             field(TotalQty_G2; TotalQty_G)
             {
-                ApplicationArea = All;
                 Caption = 'Qty. in Whse. Shpts. (filtered)';
                 ToolTip = 'Specifies the Qty. in Whse. Shpts. (filtered).';
                 DecimalPlaces = 0 : 5;
             }
             field(TotalAmount_G2; TotalAmount_G)
             {
-                ApplicationArea = All;
                 Caption = 'Amount in Whse. Shpts. (filtered)';
                 ToolTip = 'Specifies the Amount in Whse. Shpts. (filtered).';
             }
@@ -44,10 +41,10 @@ page 5594064 "BET FN Whse. Shpt. Statistics"
 
     var
         WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
-        TotalQty_G: Decimal;
-        TotalAmount_G: Decimal;
-        EnableTotaling_G: Boolean;
         DisableCalcButton_G: Boolean;
+        EnableTotaling_G: Boolean;
+        TotalAmount_G: Decimal;
+        TotalQty_G: Decimal;
 
     procedure SetWhseShptTable(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     begin

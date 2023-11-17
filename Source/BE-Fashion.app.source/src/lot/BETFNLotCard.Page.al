@@ -14,10 +14,11 @@ page 5079211 "BET FN Lot Card"
     PageType = Document;
     SourceTable = "BET FN Lot Header";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -27,26 +28,22 @@ page 5079211 "BET FN Lot Card"
                     ShowCaption = false;
                     field("Item No."; Rec."Item No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Item No.';
+                        ToolTip = 'Specifies the Item No.';
                         Editable = false;
                     }
                     field("Lot Code"; Rec."Lot Code")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Lot Code.';
+                        ToolTip = 'Specifies the Lot Code.';
                         Editable = false;
                     }
                     field("Lot Description"; Rec."Lot Description")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Lot Description.';
+                        ToolTip = 'Specifies the Lot Description.';
                         Editable = false;
                     }
                     field("Size Run Group"; Rec."Size Run Group")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Size Run Group.';
+                        ToolTip = 'Specifies the Size Run Group.';
 
                         trigger OnValidate()
                         begin
@@ -58,8 +55,7 @@ page 5079211 "BET FN Lot Card"
                     }
                     field("Size Run"; Rec."Size Run")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Size Run.';
+                        ToolTip = 'Specifies the Size Run.';
 
                         trigger OnValidate()
                         begin
@@ -75,63 +71,53 @@ page 5079211 "BET FN Lot Card"
                     ShowCaption = false;
                     field("Lot Type"; Rec."Lot Type")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Lot Type.';
+                        ToolTip = 'Specifies the Lot Type.';
                         Editable = false;
                     }
                     field("No. of Colours"; Rec."No. of Colours")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the number of Colours.';
+                        ToolTip = 'Specifies the number of Colours.';
                     }
                     field("Total Quantity (Base)"; Rec."Total Quantity (Base)")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Total Quantity (Base).';
+                        ToolTip = 'Specifies the Total Quantity (Base).';
                     }
                     field("Total Amount"; Rec."Total Amount")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Total Amount.';
+                        ToolTip = 'Specifies the Total Amount.';
                         Enabled = false;
                         Visible = false;
                     }
                     field("EAN-Code"; Rec."EAN-Code")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the EAN Code.';
+                        ToolTip = 'Specifies the EAN Code.';
                         Editable = false;
                     }
                     field("Shop Class Code"; Rec."Shop Class Code")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Shop Class Code.';
+                        ToolTip = 'Specifies the Shop Class Code.';
                     }
                     field("No. of Lots"; Rec."No. of Lots")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the number of Lots.';
+                        ToolTip = 'Specifies the number of Lots.';
                     }
                 }
             }
             part(SubForm; "BET FN Lot Line Subpage")
             {
-                ApplicationArea = All;
                 SubPageLink = "Item No." = field("Item No."),
                               "Lot Code" = field("Lot Code");
                 SubPageView = sorting("Item No.", "Lot Code");
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -139,14 +125,13 @@ page 5079211 "BET FN Lot Card"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("Create &EAN")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create EAN';
                     ToolTip = 'Create EAN';
                     Image = BarCode;
@@ -164,7 +149,6 @@ page 5079211 "BET FN Lot Card"
                 }
                 action("Create &Target Quantity")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Target Quantity';
                     ToolTip = 'Create Target Quantity';
                     Image = CreateDocument;
@@ -178,9 +162,8 @@ page 5079211 "BET FN Lot Card"
                 }
                 action("Add New Colours")
                 {
-                    ApplicationArea = All;
                     Caption = 'Add New Colours';
-                    Tooltip = 'Add New Colours';
+                    ToolTip = 'Add New Colours';
                     Image = Add;
 
                     trigger OnAction()
@@ -224,9 +207,9 @@ page 5079211 "BET FN Lot Card"
 
     var
         LotHead_GT: Record "BET FN Lot Header";
-        ItemNo_G: Code[20];
-        LotCode_G: Code[10];
         AllColours_G: Boolean;
+        LotCode_G: Code[10];
+        ItemNo_G: Code[20];
 
     local procedure CheckSizeRun(ItemNo_P: Code[20]; SizeRunGroup_P: Code[10]; SizeRun_P: Code[10])
     var

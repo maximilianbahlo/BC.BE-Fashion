@@ -19,7 +19,7 @@ page 5079442 "BET FN Job Queue Entry Cockpit"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control5079229)
             {
@@ -29,153 +29,125 @@ page 5079442 "BET FN Job Queue Entry Cockpit"
                 ShowCaption = false;
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field(Company; Rec.Company)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Company.';
+                    ToolTip = 'Specifies the Company.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Status.';
+                    ToolTip = 'Specifies the Status.';
                     Editable = false;
                 }
                 field("Job Queue Category Code"; Rec."Job Queue Category Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Job Queue Category Code.';
+                    ToolTip = 'Specifies the Job Queue Category Code.';
                 }
                 field("User Session Started"; Rec."User Session Started")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies when the user session was started.';
+                    ToolTip = 'Specifies when the user session was started.';
                 }
                 field("Parameter String"; Rec."Parameter String")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Parameter String.';
+                    ToolTip = 'Specifies the Parameter String.';
                     Visible = false;
                 }
                 field("Earliest Start Date/Time"; Rec."Earliest Start Date/Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Earliest Start Date/Time.';
+                    ToolTip = 'Specifies the Earliest Start Date/Time.';
                 }
                 field("Last Ready State"; Rec."Last Ready State")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Last Ready State.';
+                    ToolTip = 'Specifies the Last Ready State.';
                     Visible = false;
                 }
                 field(Priority; Rec.Priority)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Priority.';
+                    ToolTip = 'Specifies the Priority.';
                     Visible = false;
                 }
                 field("Start Job after Error"; Rec."Start Job after Error")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue will perform a restart after an error.';
+                    ToolTip = 'Specifies if the job queue will perform a restart after an error.';
                 }
                 field("Starting Time"; Rec."Starting Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Starting Time.';
+                    ToolTip = 'Specifies the Starting Time.';
                 }
                 field("Ending Time"; Rec."Ending Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ending Time.';
+                    ToolTip = 'Specifies the Ending Time.';
                 }
                 field("Error Notification"; Rec."Error Notification")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Error Notification Code.';
+                    ToolTip = 'Specifies the Error Notification Code.';
                 }
                 field("Notify On Success"; Rec."Notify On Success")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if a notification will be created after a sucessfully run.';
+                    ToolTip = 'Specifies if a notification will be created after a sucessfully run.';
                     Visible = false;
                 }
                 field("Success Notification"; Rec."Success Notification")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Success Notification Code.';
+                    ToolTip = 'Specifies the Success Notification Code.';
                     Visible = false;
                 }
                 field("Recurring Job"; Rec."Recurring Job")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the job queue is an recurring job.';
+                    ToolTip = 'Specifies the job queue is an recurring job.';
                     Visible = false;
                 }
                 field("No. of Minutes between Runs"; Rec."No. of Minutes between Runs")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Minutes between Runs.';
+                    ToolTip = 'Specifies the number of Minutes between Runs.';
                 }
                 field("No. of Seconds between Runs"; Rec."No. of Seconds between Runs")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Seconds between Runs.';
+                    ToolTip = 'Specifies the number of Seconds between Runs.';
                 }
                 field("Run on Mondays"; Rec."Run on Mondays")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue will run on Mondays.';
+                    ToolTip = 'Specifies if the job queue will run on Mondays.';
                 }
                 field("Run on Tuesdays"; Rec."Run on Tuesdays")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue will run on Tuesdays.';
+                    ToolTip = 'Specifies if the job queue will run on Tuesdays.';
                 }
                 field("Run on Wednesdays"; Rec."Run on Wednesdays")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue will run on Wednesdays.';
+                    ToolTip = 'Specifies if the job queue will run on Wednesdays.';
                 }
                 field("Run on Thursdays"; Rec."Run on Thursdays")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue will run on Thursdays.';
+                    ToolTip = 'Specifies if the job queue will run on Thursdays.';
                 }
                 field("Run on Fridays"; Rec."Run on Fridays")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue will run on Fridays.';
+                    ToolTip = 'Specifies if the job queue will run on Fridays.';
                 }
                 field("Run on Saturdays"; Rec."Run on Saturdays")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue will run on Saturdays.';
+                    ToolTip = 'Specifies if the job queue will run on Saturdays.';
                 }
                 field("Run on Sundays"; Rec."Run on Sundays")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue will run on Sundays.';
+                    ToolTip = 'Specifies if the job queue will run on Sundays.';
                 }
                 field("Delete Date Formular Job Q. L."; Rec."Delete Date Formular Job Q. L.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the date formula that defines the log entries that will be deleted.';
+                    ToolTip = 'Specifies the date formula that defines the log entries that will be deleted.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079201; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -183,7 +155,7 @@ page 5079442 "BET FN Job Queue Entry Cockpit"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             // action("List calculate")
             // {

@@ -10,7 +10,7 @@ page 5232591 "BET FN Item Request"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -99,7 +99,7 @@ page 5232591 "BET FN Item Request"
                 {
                     ToolTip = 'Specifies the salesperson who created the item request.';
                     ApplicationArea = All;
-                    ShowMandatory = SalespersonisMandatory;
+                    ShowMandatory = SalespersonIsMandatory;
 
 
                     trigger OnValidate()
@@ -135,7 +135,7 @@ page 5232591 "BET FN Item Request"
                         CurrPage.SaveRecord();
                     end;
                 }
-                field(Name; Rec."Name")
+                field(Name; Rec.Name)
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the name of the customer who will receive the items.';
@@ -227,7 +227,7 @@ page 5232591 "BET FN Item Request"
                             CurrPage.SaveRecord();
                         end;
                     }
-                    field(County; Rec."County")
+                    field(County; Rec.County)
                     {
                         ApplicationArea = All;
                         ToolTip = 'Specifies the state, province or county of the address.';
@@ -253,7 +253,7 @@ page 5232591 "BET FN Item Request"
                             CurrPage.SaveRecord();
                         end;
                     }
-                    field(City; Rec."City")
+                    field(City; Rec.City)
                     {
                         ApplicationArea = All;
                         ToolTip = 'Specifies the city of the customer on the sales document.';
@@ -410,7 +410,7 @@ page 5232591 "BET FN Item Request"
                 field("BET FNLastEAN"; LastEAN)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the EAN of the scanned item.';
+                    ToolTip = 'Specifies the EAN of the scanned item.';
                     Caption = 'Barcode';
                     Editable = false;
                     Importance = Additional;
@@ -418,7 +418,7 @@ page 5232591 "BET FN Item Request"
                 field("BET FN QtyScannedLastSKU"; QtyScannedLastSKU)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the quantity of the scanned item.';
+                    ToolTip = 'Specifies the quantity of the scanned item.';
                     BlankZero = true;
                     Caption = 'Qty. last SKU scanned from User';
                     DecimalPlaces = 0 : 2;
@@ -428,7 +428,7 @@ page 5232591 "BET FN Item Request"
                 field("BET FN QtyTotalScanned"; QtyTotalScanned)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the total scanned quantity.';
+                    ToolTip = 'Specifies the total scanned quantity.';
                     BlankZero = true;
                     Caption = 'Total Qty. scanned';
                     DecimalPlaces = 0 : 2;
@@ -446,7 +446,7 @@ page 5232591 "BET FN Item Request"
                 UpdatePropagation = Both;
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control73713; Links)
             {
@@ -461,7 +461,7 @@ page 5232591 "BET FN Item Request"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Open Matrix")
             {
@@ -484,7 +484,7 @@ page 5232591 "BET FN Item Request"
                 Caption = 'Create Transfer Orders';
                 Ellipsis = true;
                 Image = NewTransferOrder;
-                ShortCutKey = 'F9';
+                ShortcutKey = 'F9';
                 ToolTip = 'Create a transfer order for each transfer-from location in the document lines.';
 
                 trigger OnAction()
@@ -492,7 +492,7 @@ page 5232591 "BET FN Item Request"
                     CreateTransferOrders(Codeunit::"BET FN Item Req Process YesNo");
                 end;
             }
-            action("Release")
+            action(Release)
             {
                 ApplicationArea = All;
                 ToolTip = 'Release the document. This will make the document unavailable for any modification.';
@@ -571,7 +571,7 @@ page 5232591 "BET FN Item Request"
             }
         }
 
-        area(navigation)
+        area(Navigation)
         {
             action(ContactCard)
             {
@@ -580,7 +580,7 @@ page 5232591 "BET FN Item Request"
                 Caption = 'Contact';
                 Image = CustomerContact;
 
-                RunObject = Page "Contact Card";
+                RunObject = page "Contact Card";
                 RunPageLink = "No." = field("Contact No.");
             }
             action(ContactSearch)
@@ -610,7 +610,7 @@ page 5232591 "BET FN Item Request"
                     Image = ShowList;
                     Visible = not TabletClientUsed;
 
-                    RunObject = Page "Transfer Orders";
+                    RunObject = page "Transfer Orders";
                     RunPageLink = "BET FN Source Type2" = const("Item Request"),
                                   "BET FN Source No" = field("No.");
                 }
@@ -622,7 +622,7 @@ page 5232591 "BET FN Item Request"
                     Image = ShowList;
                     Visible = TabletClientUsed;
 
-                    RunObject = Page "BET FN Mobile Transfer Orders";
+                    RunObject = page "BET FN Mobile Transfer Orders";
                     RunPageLink = "BET FN Source Type2" = const("Item Request"),
                                   "BET FN Source No" = field("No.");
                 }
@@ -633,7 +633,7 @@ page 5232591 "BET FN Item Request"
                     Caption = 'Posted Transfer Shipments';
                     Image = ShowList;
 
-                    RunObject = Page "Posted Transfer Shipments";
+                    RunObject = page "Posted Transfer Shipments";
                     RunPageLink = "BET FN Source Type2" = const("Item Request"),
                                   "BET FN Source No" = field("No.");
                 }
@@ -644,7 +644,7 @@ page 5232591 "BET FN Item Request"
                     Caption = 'Posted Transfer Receipts';
                     Image = ShowList;
 
-                    RunObject = Page "Posted Transfer Receipts";
+                    RunObject = page "Posted Transfer Receipts";
                     RunPageLink = "BET FN Source Type2" = const("Item Request"),
                                   "BET FN Source No" = field("No.");
                 }
@@ -757,29 +757,29 @@ page 5232591 "BET FN Item Request"
     end;
 
     var
-        LastEAN: Code[20];
-        QtyScannedLastSKU: Decimal;
-        QtyTotalScanned: Decimal;
-        OpenMatrix: Boolean;
+        AddressIsMandatory: Boolean;
+        ArchiveIsActive: Boolean;
+        CityIsMandatory: Boolean;
+        ContactEditable: Boolean;
 
         //Modify Properties
         ContactFieldsEditable: Boolean;
-        ContactEditable: Boolean;
-        ArchiveIsActive: Boolean;
-        StatusStyleTxt: Text;
-        SalespersonIsMandatory: Boolean;
-        AddressIsMandatory: Boolean;
-        PostCodeIsMandatory: Boolean;
-        CityIsMandatory: Boolean;
         CountryRegionIsMandatory: Boolean;
         EMailIsMandatory: Boolean;
-        PhoneNoIsMandatory: Boolean;
-        TabletClientUsed: Boolean;
+        OpenMatrix: Boolean;
 
         OptionalContactFieldsVisible: Boolean;
+        PhoneNoIsMandatory: Boolean;
+        PostCodeIsMandatory: Boolean;
+        SalespersonIsMandatory: Boolean;
+        TabletClientUsed: Boolean;
+        LastEAN: Code[20];
+        QtyScannedLastSKU: Decimal;
+        QtyTotalScanned: Decimal;
 
         EmailInvalidErr: Label 'Email address is not valid.';
         PhoneInvalidErr: Label 'Phone number is not valid.';
+        StatusStyleTxt: Text;
 
     /// <summary>
     /// Manage the editability of the contact fields.
@@ -831,8 +831,8 @@ page 5232591 "BET FN Item Request"
     local procedure CreateTransferOrders(PostingCodeunitID: Integer): Boolean
     var
         ErrorContextElement: Codeunit "Error Context Element";
-        ErrorMessageMgt: Codeunit "Error Message Management";
         ErrorMessageHandler: Codeunit "Error Message Handler";
+        ErrorMessageMgt: Codeunit "Error Message Management";
     begin
         ErrorMessageMgt.Activate(ErrorMessageHandler);
         ErrorMessageMgt.PushContext(ErrorContextElement, Rec.RecordId, 0, '');
@@ -865,11 +865,11 @@ page 5232591 "BET FN Item Request"
             CountryRegionIsMandatory := true
         else
             CountryRegionIsMandatory := false;
-        if BETFNItemRequestSetup."E-mail mandatory" then
+        if BETFNItemRequestSetup."E-Mail mandatory" then
             EMailIsMandatory := true
         else
             EMailIsMandatory := false;
-        if BETFNItemRequestSetup."Phone no. mandatory" then
+        if BETFNItemRequestSetup."Phone No. mandatory" then
             PhoneNoIsMandatory := true
         else
             PhoneNoIsMandatory := false;

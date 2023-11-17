@@ -11,24 +11,21 @@ page 5138668 "BET FN Locations Attributes"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field(Name; Rec.Name)
                 {
-                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the name of the location attribute.';
                 }
                 field(Type; Rec.Type)
                 {
-                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the type of the location attribute.';
                 }
                 field(Values; Rec.GetValues())
                 {
-                    ApplicationArea = Basic, Suite;
                     Caption = 'Values';
                     ToolTip = 'Specifies the values of the location attribute.';
 
@@ -39,7 +36,6 @@ page 5138668 "BET FN Locations Attributes"
                 }
                 field(Blocked; Rec.Blocked)
                 {
-                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies that the attribute cannot be assigned to an location. Locations to which the attribute is already assigned are not affected.';
                 }
             }
@@ -48,27 +44,25 @@ page 5138668 "BET FN Locations Attributes"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("&Attribute")
             {
                 Caption = 'Attribute';
                 action("Location Attribute Values")
                 {
-                    ApplicationArea = Basic, Suite;
                     Caption = 'Location Attribute Values';
                     Enabled = (Rec.Type = Rec.Type::Option);
                     Image = CalculateInventory;
-                    RunObject = Page "BET FN Loc Attr Values";
+                    RunObject = page "BET FN Loc Attr Values";
                     RunPageLink = "Attribute ID" = field(ID);
                     ToolTip = 'Opens a window in which you can define the values for the selected location attribute.';
                 }
                 action(LocationAttributeTranslations)
                 {
-                    ApplicationArea = Basic, Suite;
                     Caption = 'Translations';
                     Image = Translations;
-                    RunObject = Page "BET FN Loc Attr Translations";
+                    RunObject = page "BET FN Loc Attr Translations";
                     RunPageLink = "Attribute ID" = field(ID);
                     ToolTip = 'Opens a window in which you can define the translations for the selected location attribute.';
                 }

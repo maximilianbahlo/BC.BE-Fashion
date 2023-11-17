@@ -7,8 +7,8 @@ table 5407682 "BET FN Picking Carriage Header"
     // Da Barcodes vergeben werden, keine Nummernserie verwenden
 
     Caption = 'Picking Carriage Header';
-    DrillDownPageID = "BET FN Picking Carriages";
-    LookupPageID = "BET FN Picking Carriages";
+    DrillDownPageId = "BET FN Picking Carriages";
+    LookupPageId = "BET FN Picking Carriages";
     DataClassification = CustomerContent;
 
     fields
@@ -16,37 +16,31 @@ table 5407682 "BET FN Picking Carriage Header"
         field(1; "No."; Code[10])
         {
             Caption = 'No.';
-            DataClassification = CustomerContent;
             NotBlank = true;
         }
         field(2; Description; Text[50])
         {
             Caption = 'Description';
-            DataClassification = CustomerContent;
         }
         field(4; Status; Option)
         {
             Caption = 'Status';
-            DataClassification = CustomerContent;
             OptionCaption = 'Open,Picking,Picking Complete,Pack';
             OptionMembers = Open,Picking,"Picking Complete",Pack;
         }
         field(5; "Location Code"; Code[10])
         {
             Caption = 'Location Code';
-            DataClassification = CustomerContent;
             NotBlank = true;
             TableRelation = Location;
         }
         field(10; "Warehouse Activity Header Type"; Enum "Warehouse Activity Type")
         {
             Caption = 'Warehouse Activity Header Type';
-            DataClassification = CustomerContent;
         }
         field(11; "Warehouse Activity Header No."; Code[20])
         {
             Caption = 'Warehouse Activity Header No.';
-            DataClassification = CustomerContent;
             TableRelation = "Warehouse Activity Header"."No." where(Type = field("Warehouse Activity Header Type"));
         }
         field(50; "No. Of Container"; Integer)
@@ -67,29 +61,22 @@ table 5407682 "BET FN Picking Carriage Header"
         field(100; "Handover Pack User ID"; Code[50])
         {
             Caption = 'Handover Pack User ID';
-            DataClassification = CustomerContent;
         }
         field(101; "Handover Pack Date"; Date)
         {
             Caption = 'Handover Pack Date';
-            DataClassification = CustomerContent;
         }
         field(102; "Handover Pack Time"; Time)
         {
             Caption = 'Handover Pack Time';
-            DataClassification = CustomerContent;
         }
         field(103; "User-ID Picking"; Code[50])
         {
             Caption = 'User-ID Picking';
-            DataClassification = CustomerContent;
             Editable = false;
             TableRelation = User."User Name";
             ValidateTableRelation = false;
 
-            trigger OnLookup()
-            begin
-            end;
 
             trigger OnValidate()
             var
@@ -101,7 +88,6 @@ table 5407682 "BET FN Picking Carriage Header"
         field(104; Type; Option)
         {
             Caption = 'Type';
-            DataClassification = CustomerContent;
             OptionCaption = 'Multi Order,One Item Order';
             OptionMembers = "Multi Order","One Item Order";
 

@@ -191,7 +191,7 @@ report 5407610 "BET FN Sales Analysis Item"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group("Evaluation Period")
                 {
@@ -488,9 +488,9 @@ report 5407610 "BET FN Sales Analysis Item"
     trigger OnPreReport()
     var
         CompanyTxt: Label 'Company';
-        TopTxt: Label 'Top';
         ItemTxt: Label 'Item';
         ObjectIdTxt: Label '5407610';
+        TopTxt: Label 'Top';
     begin
         RequestID := 0;
         ReportName := StrSubstNo('%1 %2 %3', TopTxt, TopVar, ItemTxt);
@@ -539,29 +539,29 @@ report 5407610 "BET FN Sales Analysis Item"
     end;
 
     var
-        BETFNRsltsSalesAnalyItem: Record "BET FN Rslts Sales Analy Item";
-        BETFNParamSalesAnalyItem: Record "BET FN Param Sales Analy Item";
         BETFNOLAPSetup: Record "BET FN OLAP Setup";
+        BETFNParamSalesAnalyItem: Record "BET FN Param Sales Analy Item";
+        BETFNRsltsSalesAnalyItem: Record "BET FN Rslts Sales Analy Item";
         BETFNOLAPMgt: Codeunit "BET FN OLAP Mgt";
         Apostrophe: Char;
         EndDate: Date;
         StartDate: Date;
+        SortKey: Enum "BET FN Sales Any Dyn Sort Key";
+        SortOrder: Enum "BET FN Sort Order";
         ListID: Integer;
         RequestID: Integer;
+        TopVar: Integer;
+        CompanyName: Text;
+        ObjectID: Text;
+        ReportName: Text;
+        ServerName: Text;
         BrandFilterText: Text[250];
         DivisionFilterText: Text[250];
-        ItemFilterText: Text[250];
         ItemCategoryFilterText: Text[250];
+        ItemFilterText: Text[250];
         LocationFilterText: Text[250];
         MainWaregroupFilterText: Text[250];
         SeasonFilterText: Text[250];
         VendorFilterText: Text[250];
-        ReportName: Text;
-        ServerName: Text;
-        CompanyName: Text;
-        TopVar: Integer;
-        SortOrder: Enum "BET FN Sort Order";
-        SortKey: Enum "BET FN Sales Any Dyn Sort Key";
-        ObjectID: Text;
 }
 

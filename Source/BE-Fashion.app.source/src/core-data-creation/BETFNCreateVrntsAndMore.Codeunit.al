@@ -35,8 +35,8 @@ codeunit 5079305 "BET FN Create Vrnts And More"
 
     procedure CreateNewEAN(LastEAN_P: Code[12]): Code[13]
     var
-        EANString_L: Code[20];
         PZ_L: Code[1];
+        EANString_L: Code[20];
     begin
         EANString_L := LastEAN_P;
         while StrLen(EANString_L) < 12 do EANString_L := '0' + EANString_L;
@@ -47,10 +47,10 @@ codeunit 5079305 "BET FN Create Vrnts And More"
 
     procedure CreateNewVariant(ItemNo: Code[20]; ColourCode: Code[35]; SizeRunCode: Code[10]; SizeCode: Code[10]) FashNewVariant: Code[10]
     var
-        Item: Record Item;
-        BETFNSizesAssigned: Record "BET FN Sizes Assigned";
-        ItemVariant: Record "Item Variant";
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        BETFNSizesAssigned: Record "BET FN Sizes Assigned";
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
         IsHandled_L: Boolean;
         NextVariantCode: Integer;
         OneOrMoreFieldsAreEmptyErr: Label 'Item No., Colour, Size Run and Size has to be filled in.';
@@ -73,7 +73,7 @@ codeunit 5079305 "BET FN Create Vrnts And More"
 
         // Finding next variant code
         NextVariantCode := GetNextVariantCode(ItemNo);
-        FashNewVariant := format(NextVariantCode);
+        FashNewVariant := Format(NextVariantCode);
 
         // Inserting new item variant
         ItemVariant.Init();
@@ -104,9 +104,9 @@ codeunit 5079305 "BET FN Create Vrnts And More"
     var
         EAN2_LT: Record "BET FN EAN";
         FashSetup_LT: Record "BET FN Fashion Setup";
+        VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
         ItemCat_LT: Record "Item Category";
         Vendor_LT: Record Vendor;
-        VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
     begin
         if (ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::Purchase) or
           (ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::"Positive Adjmt.")
@@ -203,10 +203,10 @@ codeunit 5079305 "BET FN Create Vrnts And More"
 
     procedure CreateVariantsPerSizeOrColour(ItemNo: Code[20]; SizeRunCode: Code[10]; ColourCode: Code[35]; SizeCode: Code[10])
     var
-        Item: Record Item;
-        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
         SizesAssigned: Record "BET FN Sizes Assigned";
+        Item: Record Item;
     begin
         Item.Get(ItemNo);
         BETFNSizeRunsAssigned.Get(SizeRunCode, ItemNo);
@@ -285,12 +285,12 @@ codeunit 5079305 "BET FN Create Vrnts And More"
     end;
 
     [IntegrationEvent(true, false)]
-    local procedure OnBeforeInsertNewVariant(Variant_PT: Record "Item Variant"; Item_PT: Record "Item")
+    local procedure OnBeforeInsertNewVariant(Variant_PT: Record "Item Variant"; Item_PT: Record Item)
     begin
     end;
 
     [IntegrationEvent(true, false)]
-    local procedure OnAfterInsertNewVariant(Variant_PT: Record "Item Variant"; Item_PT: Record "Item")
+    local procedure OnAfterInsertNewVariant(Variant_PT: Record "Item Variant"; Item_PT: Record Item)
     begin
     end;
 

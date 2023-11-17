@@ -13,39 +13,34 @@ page 5232535 "BET FN Season Colours"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1119402000)
             {
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                     Visible = false;
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Code.';
+                    ToolTip = 'Specifies the Colour Code.';
                 }
                 field("Season Code"; Rec."Season Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Season Code.';
+                    ToolTip = 'Specifies the Season Code.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }

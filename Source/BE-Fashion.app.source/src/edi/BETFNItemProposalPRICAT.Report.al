@@ -35,8 +35,8 @@ report 5079468 "BET FN Item Proposal PRICAT"
 
             trigger OnPostDataItem()
             var
-                SalesLine_LT: Record "Sales Line";
                 Item_LT: Record Item;
+                SalesLine_LT: Record "Sales Line";
                 CreatingLinesLbl: Label '%1 Proposal Lines will be created\@2@@@@@@@@@@@@@', Comment = '%1';
             begin
                 Dialog_G.Close();
@@ -114,14 +114,14 @@ report 5079468 "BET FN Item Proposal PRICAT"
     }
 
     var
-        SalesHeader_GT: Record "Sales Header";
-        SalesLine_GT: Record "Sales Line";
         Customer_GT: Record Customer;
         TempItemVariant_GTT: Record "Item Variant" temporary;
+        SalesHeader_GT: Record "Sales Header";
+        SalesLine_GT: Record "Sales Line";
         Dialog_G: Dialog;
-        Total_G: Integer;
         Actual_G: Integer;
         NextLinoNo_G: Integer;
+        Total_G: Integer;
 
     procedure SetOfferForItemProposalPRICAT(SalesHeader_PT: Record "Sales Header")
     begin

@@ -11,7 +11,7 @@ pageextension 5407743 "BET FN Posted Purchase Inv Ext" extends "Posted Purchase 
             field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Payment Terms Description.';
+                ToolTip = 'Specifies the Payment Terms Description.';
             }
         }
 
@@ -20,7 +20,7 @@ pageextension 5407743 "BET FN Posted Purchase Inv Ext" extends "Posted Purchase 
             field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Payment Method Description.';
+                ToolTip = 'Specifies the Payment Method Description.';
             }
         }
 
@@ -29,7 +29,7 @@ pageextension 5407743 "BET FN Posted Purchase Inv Ext" extends "Posted Purchase 
             field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Shipment Method Description.';
+                ToolTip = 'Specifies the Shipment Method Description.';
             }
         }
     }
@@ -45,10 +45,10 @@ pageextension 5407743 "BET FN Posted Purchase Inv Ext" extends "Posted Purchase 
             {
                 ApplicationArea = All;
                 Caption = 'Consignment Invoice Entries';
-                Tooltip = 'Consignment Invoice Entries';
+                ToolTip = 'Consignment Invoice Entries';
                 Image = Invoice;
-                RunObject = Page "BET FN Consignment Invoice Ent";
-                RunPageLink = "Document Type" = CONST(Invoice),
+                RunObject = page "BET FN Consignment Invoice Ent";
+                RunPageLink = "Document Type" = const(Invoice),
                                   "Document No." = field("Pre-Assigned No.");
                 RunPageView = sorting("Document Type", "Document No.", "Document Line No.", "Line No.");
             }
@@ -56,7 +56,7 @@ pageextension 5407743 "BET FN Posted Purchase Inv Ext" extends "Posted Purchase 
             {
                 ApplicationArea = All;
                 Caption = 'Purchase Orders';
-                Tooltip = 'Purchase Orders';
+                ToolTip = 'Purchase Orders';
                 Image = PurchaseInvoice;
 
                 trigger OnAction()
@@ -70,7 +70,7 @@ pageextension 5407743 "BET FN Posted Purchase Inv Ext" extends "Posted Purchase 
             {
                 ApplicationArea = All;
                 Caption = 'Archived Purchase Orders';
-                Tooltip = 'Archived Purchase Orders';
+                ToolTip = 'Archived Purchase Orders';
                 Image = Archive;
 
                 trigger OnAction()

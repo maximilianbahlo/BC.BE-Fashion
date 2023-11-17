@@ -42,24 +42,24 @@ codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
     end;
 
     var
-        StartingTime_G: BigInteger;
-        RunningTime_G: BigInteger;
-        EndingTime_G: BigInteger;
-        RemainingTime_G: BigInteger;
-        Window_G: Dialog;
         Counter_G: BigInteger;
         CounterActual_G: BigInteger;
+        EndingTime_G: BigInteger;
+        RemainingTime_G: BigInteger;
+        RunningTime_G: BigInteger;
+        StartingTime_G: BigInteger;
+        Confirm_G: Boolean;
         Total_G: Decimal;
         TotalActual_G: Decimal;
-        Confirm_G: Boolean;
+        Window_G: Dialog;
         CommitRange_G: Integer;
-        WindowUpdateRange_G: Integer;
         TempCounter_G: Integer;
+        WindowUpdateRange_G: Integer;
 
     procedure RebuildTable()
     var
-        PlanSetup_LT: Record "BET FN Planning Setup";
         FashStatEntry_LT: Record "BET FN Fashion Statistic Entry";
+        PlanSetup_LT: Record "BET FN Planning Setup";
     begin
         FashStatEntry_LT.Reset();
         FashStatEntry_LT.LockTable();
@@ -81,10 +81,10 @@ codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
 
     procedure UpdateTableTemp()
     var
-        PlanSetup_LT: Record "BET FN Planning Setup";
-        ValueEntry_LT: Record "Value Entry";
         FashStatEntry_LT: Record "BET FN Fashion Statistic Entry";
         TempFSE_LTT: Record "BET FN Fashion Statistic Entry" temporary;
+        PlanSetup_LT: Record "BET FN Planning Setup";
+        ValueEntry_LT: Record "Value Entry";
         LastNo_L: Integer;
     begin
 
@@ -421,13 +421,13 @@ codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
 
     procedure IntegerTimeinText(Time_P: BigInteger) TimeText_R: Text[8]
     var
-        Hour_L: Decimal;
-        Minute_L: Decimal;
-        Second_L: Decimal;
-        RestHour_L: Decimal;
         HourText_L: Code[3];
         MinuteText_L: Code[3];
         SecondText_L: Code[3];
+        Hour_L: Decimal;
+        Minute_L: Decimal;
+        RestHour_L: Decimal;
+        Second_L: Decimal;
     begin
         Hour_L := Round(Time_P / 3600, 1, '<');
         RestHour_L := Time_P - Hour_L * 3600;

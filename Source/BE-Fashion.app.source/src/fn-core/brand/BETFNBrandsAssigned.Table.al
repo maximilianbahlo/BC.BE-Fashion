@@ -6,22 +6,20 @@ table 5079227 "BET FN Brands Assigned"
 {
     Caption = 'Brands Assigned';
     DataCaptionFields = "Vendor No.", "Brand Code";
-    DrillDownPageID = "BET FN Brands Assigned";
-    LookupPageID = "BET FN Brands Assigned";
+    DrillDownPageId = "BET FN Brands Assigned";
+    LookupPageId = "BET FN Brands Assigned";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Vendor No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             NotBlank = true;
             TableRelation = Vendor;
         }
         field(2; "Brand Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Brand Code';
             Description = 'USC 30.11.11 Text => Code';
             NotBlank = true;

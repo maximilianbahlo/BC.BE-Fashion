@@ -117,14 +117,14 @@ codeunit 5079459 "BET FN EDI Mgt"
     procedure CheckCustomerForOrderImport(Customer_PT: Record Customer; IsBilltoCustomer_P: Boolean; SourceType_P: Integer; SourceNo_P: Code[20]; SourceLineNo_P: Integer): Boolean
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
-        GLSetup_LT: Record "General Ledger Setup";
         GenBusinessPostingGroup_LT: Record "Gen. Business Posting Group";
+        GLSetup_LT: Record "General Ledger Setup";
         VATBusinessPostingGroup_LT: Record "VAT Business Posting Group";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        ErrorText_L: Text;
         HasAtLeastOneError_L: Boolean;
-        IsEmptyOrWrongErr: Label '%1 in %2 %3 is empty or wrong', Comment = '%1 %2 %3';
         CustomerBlockedForOrderTakingErr: Label 'Customer %1 is blocked for order taking.', Comment = '%1';
+        IsEmptyOrWrongErr: Label '%1 in %2 %3 is empty or wrong', Comment = '%1 %2 %3';
+        ErrorText_L: Text;
     begin
         EDIErrorCodesSetup_LT.Get();
 
@@ -178,10 +178,10 @@ codeunit 5079459 "BET FN EDI Mgt"
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         FieldRef_LFR: FieldRef;
-        Value_L: Text;
         ErrorCode_L: Code[10];
-        ErrorText_L: Text;
         FieldIsEmptyErr: Label 'Field %1 is empty.', Comment = '%1';
+        ErrorText_L: Text;
+        Value_L: Text;
     begin
         // Prüft für ein RecRef, ob ein bestimmtes Feld leer ist oder nicht, bei leer würde ein Fehlercode geschrieben werden
 
@@ -216,8 +216,8 @@ codeunit 5079459 "BET FN EDI Mgt"
     procedure CheckProcess(var ErrorText_P: Text; TableID_P: Integer): Boolean
     var
         EDISetup_LT: Record "BET FN EDI Setup";
-        ValueForXIsYErr: Label 'Value for %1 is %3 in %2.', Comment = '%1 %2 %3';
         NoValidInputErr: Label 'No valid Input. Cannot process this type of message.';
+        ValueForXIsYErr: Label 'Value for %1 is %3 in %2.', Comment = '%1 %2 %3';
     begin
         EDISetup_LT.Get();
 
@@ -488,8 +488,8 @@ codeunit 5079459 "BET FN EDI Mgt"
 
     procedure CreateAssignedErrorCode(SourceType_P: Integer; SourceNo_P: Code[20]; SourceLineNo_P: Integer; ErrorCode_P: Code[10]; ErrorText_P: Text; FieldCaption_P: Text)
     var
-        EDIErrorCodesAssigned_LT: Record "BET FN EDI Error Codes Assgd";
         EDIErrorCodes_LT: Record "BET FN EDI Error Codes";
+        EDIErrorCodesAssigned_LT: Record "BET FN EDI Error Codes Assgd";
         NextEntryNo_L: Integer;
     begin
         // BEDAV CZ 10.02.16
@@ -562,9 +562,9 @@ codeunit 5079459 "BET FN EDI Mgt"
     procedure CreateLine(var RecRef_PTR: RecordRef; var Line_P: Text; StartFieldNo_P: Integer; EndFieldNo_P: Integer; ConstSeparator_P: Code[10]; AddBOM_P: Boolean; ConvertCharacters_P: Boolean): Boolean
     var
         FieldRef_LFR: FieldRef;
+        EventPubReturn: Boolean;
         IsHandled: Boolean;
         ColIndex_L: Integer;
-        EventPubReturn: Boolean;
     begin
         OnBeforeCreateLine(RecRef_PTR, Line_P, StartFieldNo_P, EndFieldNo_P, ConstSeparator_P, AddBOM_P, ConvertCharacters_P, EventPubReturn, IsHandled);
         if IsHandled then
@@ -811,8 +811,8 @@ codeunit 5079459 "BET FN EDI Mgt"
 
     procedure GetCurrency(EDICurrencyString_P: Text[3]): Code[10]
     var
-        Currency_LT: Record Currency;
         EDISetup_LT: Record "BET FN EDI Setup";
+        Currency_LT: Record Currency;
         GLSetup_LT: Record "General Ledger Setup";
     begin
         EDISetup_LT.Get();
@@ -986,8 +986,8 @@ codeunit 5079459 "BET FN EDI Mgt"
     procedure GetGLN(ParticipantType_P: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN",,,"Bill-to Address"; InternalParticipantNo_P: Code[20]; Ship_BillToCode_P: Code[10]; Parameter_P: Code[10]; var ErrorText_P: Text): Text[13]
     var
         GLNParticipants_LT: Record "BET FN GLN Participants";
-        CouldNotFindUniqueGlnErr: Label 'Could not find unique GLN for internal participant no. %1, type %2 %3.', Comment = '%1 %2 %3';
         CouldNotFindGlnErr: Label 'Could not find GLN for internal participant no. %1, type %2 %3.', Comment = '%1 %2 %3';
+        CouldNotFindUniqueGlnErr: Label 'Could not find unique GLN for internal participant no. %1, type %2 %3.', Comment = '%1 %2 %3';
     begin
         // BEDAV CZ 10.02.16
         ErrorText_P := '';
@@ -1242,8 +1242,8 @@ codeunit 5079459 "BET FN EDI Mgt"
     procedure GetLastFieldNo(Variant_PV: Variant): Integer
     var
         RecRef_LTR: RecordRef;
-        LastFieldNo: Integer;
         IsHandled: Boolean;
+        LastFieldNo: Integer;
     begin
         if not Variant_PV.IsRecord() then
             exit(0);
@@ -1424,20 +1424,20 @@ codeunit 5079459 "BET FN EDI Mgt"
 
     procedure MoveEDIRecordManualToArchive(RecRefToMove_PTR: RecordRef)
     var
-        INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
-        INORDRSPLine_LT: Record "BET FN IN ORDRSP Line";
         INDESADVHeader_LT: Record "BET FN IN DESADV Header";
         INDESADVLine_LT: Record "BET FN IN DESADV Line";
+        ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
+        ININVOICLine_LT: Record "BET FN IN INVOIC Line";
+        ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
+        ININVRPTLine_LT: Record "BET FN IN INVRPT Line";
+        INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
+        INORDERSLine_LT: Record "BET FN IN Orders Line";
+        INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
+        INORDRSPLine_LT: Record "BET FN IN ORDRSP Line";
         INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
         INPRICATLine_LT: Record "BET FN IN PRICAT Line";
         INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
         INSLSRPTLine_LT: Record "BET FN IN SLSRPT Line";
-        ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
-        ININVRPTLine_LT: Record "BET FN IN INVRPT Line";
-        ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
-        ININVOICLine_LT: Record "BET FN IN INVOIC Line";
-        INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
-        INORDERSLine_LT: Record "BET FN IN Orders Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         FieldRef1_LFR: FieldRef;
         FieldRef2_LFR: FieldRef;
@@ -1655,36 +1655,36 @@ codeunit 5079459 "BET FN EDI Mgt"
 
     procedure MoveEDIRecordToArchive(RecRefToMove_PTR: RecordRef)
     var
-        INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
-        INORDRSPLine_LT: Record "BET FN IN ORDRSP Line";
-        INORDRSPHeaderArchive_LT: Record "BET FN IN ORDRSP Hdr Archive";
-        INORDRSPLineArchive_LT: Record "BET FN IN ORDRSP Line Archive";
+        EDIErrorCodesAssArchive_LT: Record "BET FN EDI Error Codes  Arch";
+        EDIErrorCodesAssigned_LT: Record "BET FN EDI Error Codes Assgd";
         INDESADVHeader_LT: Record "BET FN IN DESADV Header";
-        INDESADVLine_LT: Record "BET FN IN DESADV Line";
         INDESADVHeaderArchive_LT: Record "BET FN IN DESADV Header Arch";
+        INDESADVLine_LT: Record "BET FN IN DESADV Line";
         INDESADVLineArchive_LT: Record "BET FN IN DESADV Line Arch";
-        INPRICATLine_LT: Record "BET FN IN PRICAT Line";
-        INPRICATLineArchive_LT: Record "BET FN IN PRICAT Line Archive";
-        ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
-        ININVOICLine_LT: Record "BET FN IN INVOIC Line";
-        ININVOICHeaderArchive_LT: Record "BET FN IN INVOIC Header Arch";
-        ININVOICLineArchive_LT: Record "BET FN IN INVOIC Line Archive";
-        ININVOICHeaderExtension_LT: Record "BET FN IN INVOIC Header Ext";
         ININVOICHeaderExtArchive_LT: Record "BET FN IN INVOIC Hdr Ext Arch";
-        INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
-        INORDERSHeaderArchive_LT: Record "BET FN IN ORDERS Header Arch";
-        INORDERSLine_LT: Record "BET FN IN Orders Line";
-        INORDERSLineArchive_LT: Record "BET FN IN ORDERS Line Archive";
-        INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
-        INSLSRPTHeaderArchive_LT: Record "BET FN IN SLSRPT Header Arch";
-        INSLSRPTLine_LT: Record "BET FN IN SLSRPT Line";
-        INSLSRPTLineArchive_LT: Record "BET FN IN SLSRPT Line Archive";
+        ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
+        ININVOICHeaderArchive_LT: Record "BET FN IN INVOIC Header Arch";
+        ININVOICHeaderExtension_LT: Record "BET FN IN INVOIC Header Ext";
+        ININVOICLine_LT: Record "BET FN IN INVOIC Line";
+        ININVOICLineArchive_LT: Record "BET FN IN INVOIC Line Archive";
         ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
         ININVRPTHeaderArchive_LT: Record "BET FN IN INVRPT Header Arch";
         ININVRPTLine_LT: Record "BET FN IN INVRPT Line";
         ININVRPTLineArchive_LT: Record "BET FN IN INVRPT Line Archive";
-        EDIErrorCodesAssigned_LT: Record "BET FN EDI Error Codes Assgd";
-        EDIErrorCodesAssArchive_LT: Record "BET FN EDI Error Codes  Arch";
+        INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
+        INORDERSHeaderArchive_LT: Record "BET FN IN ORDERS Header Arch";
+        INORDERSLine_LT: Record "BET FN IN Orders Line";
+        INORDERSLineArchive_LT: Record "BET FN IN ORDERS Line Archive";
+        INORDRSPHeaderArchive_LT: Record "BET FN IN ORDRSP Hdr Archive";
+        INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
+        INORDRSPLine_LT: Record "BET FN IN ORDRSP Line";
+        INORDRSPLineArchive_LT: Record "BET FN IN ORDRSP Line Archive";
+        INPRICATLine_LT: Record "BET FN IN PRICAT Line";
+        INPRICATLineArchive_LT: Record "BET FN IN PRICAT Line Archive";
+        INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
+        INSLSRPTHeaderArchive_LT: Record "BET FN IN SLSRPT Header Arch";
+        INSLSRPTLine_LT: Record "BET FN IN SLSRPT Line";
+        INSLSRPTLineArchive_LT: Record "BET FN IN SLSRPT Line Archive";
         FieldRef1_LFR: FieldRef;
         FieldRef2_LFR: FieldRef;
         FieldRef3_LFR: FieldRef;
@@ -2018,21 +2018,21 @@ codeunit 5079459 "BET FN EDI Mgt"
 
     procedure RollbackImport(TableNo_P: Integer; EventNo_P: Code[20])
     var
-        INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
-        INPRICALine_LT: Record "BET FN IN PRICAT Line";
-        INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
-        INORDERSLine_LT: Record "BET FN IN Orders Line";
-        INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
-        INSLSRPTLine_LT: Record "BET FN IN SLSRPT Line";
-        ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
-        ININVRPTLine_LT: Record "BET FN IN INVRPT Line";
-        INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
-        INORDRSPLine_LT: Record "BET FN IN ORDRSP Line";
-        ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
-        ININVOICLine_LT: Record "BET FN IN INVOIC Line";
         INDESADVHeader_LT: Record "BET FN IN DESADV Header";
         INDESADVLine_LT: Record "BET FN IN DESADV Line";
+        ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
         ININVOICHeaderExtension_LT: Record "BET FN IN INVOIC Header Ext";
+        ININVOICLine_LT: Record "BET FN IN INVOIC Line";
+        ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
+        ININVRPTLine_LT: Record "BET FN IN INVRPT Line";
+        INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
+        INORDERSLine_LT: Record "BET FN IN Orders Line";
+        INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
+        INORDRSPLine_LT: Record "BET FN IN ORDRSP Line";
+        INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
+        INPRICALine_LT: Record "BET FN IN PRICAT Line";
+        INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
+        INSLSRPTLine_LT: Record "BET FN IN SLSRPT Line";
     begin
         // kein Kopf.deleteall(true) möglich wegen evtl. Archivierung
 
@@ -2182,11 +2182,11 @@ codeunit 5079459 "BET FN EDI Mgt"
 
     procedure UpdateInboundConversions(VendorNo_P: Code[20]; EDIPartnerCode_P: Code[10])
     var
-        EDIColourConversion_LT: Record "BET FN EDI Colour Conversion";
-        EDISizeConversion_LT: Record "BET FN EDI Size Conversion";
-        EDIItemCategoryConversion_LT: Record "BET FN EDI Item Category Conv";
         EDIBrandConversion_LT: Record "BET FN EDI Brand Conversion";
+        EDIColourConversion_LT: Record "BET FN EDI Colour Conversion";
+        EDIItemCategoryConversion_LT: Record "BET FN EDI Item Category Conv";
         EDISeasonConversion_LT: Record "BET FN EDI Season Conversion";
+        EDISizeConversion_LT: Record "BET FN EDI Size Conversion";
     begin
         // BEDAV CZ 10.02.16
         EDIColourConversion_LT.Reset();

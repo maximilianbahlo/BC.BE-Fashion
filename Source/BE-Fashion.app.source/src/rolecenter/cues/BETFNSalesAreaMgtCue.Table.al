@@ -13,7 +13,6 @@ table 5232731 "BET FN Sales Area Mgt Cue"
     {
         field(1; "Primary Key"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Primary Key';
         }
         field(11; "Location Filter"; Code[10])
@@ -31,7 +30,7 @@ table 5232731 "BET FN Sales Area Mgt Cue"
         }
         field(53; "Transfer Orders All"; Integer)
         {
-            CalcFormula = Count("Transfer Header");
+            CalcFormula = count("Transfer Header");
             Caption = 'Transfer Orders - All';
             Editable = false;
             FieldClass = FlowField;

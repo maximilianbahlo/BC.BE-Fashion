@@ -89,8 +89,8 @@ report 5079340 "BET FN Item Label"
 
             trigger OnAfterGetRecord()
             var
-                Item_LT: Record Item;
                 BETFNFashionSetup: Record "BET FN Fashion Setup";
+                Item_LT: Record Item;
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
             begin
@@ -144,21 +144,21 @@ report 5079340 "BET FN Item Label"
     end;
 
     var
+        Brand_GT: Record "BET FN Brand";
         LabelPrintJobTrackingLine_GT: Record "BET FN Label Print Job Trkg Ln";
         CompanyInformation_GT: Record "Company Information";
-        Brand_GT: Record "BET FN Brand";
-        UnitPrice_G: Text;
-        LabelPriceLCY_G: Text;
-        ItemColour_G: Text;
-        CompanyName_G: Text;
-        LotSerialNo_G: Text;
         TrackingExists_G: Boolean;
+        CompanyName_G: Text;
         EANBarcodeBase64: Text;
+        ItemColour_G: Text;
+        LabelPriceLCY_G: Text;
+        LotSerialNo_G: Text;
+        UnitPrice_G: Text;
 
     local procedure FormatPrice(Price_P: Decimal; CurrencyCode_P: Code[10]): Text
     var
-        GeneralLedgerSetup_LT: Record "General Ledger Setup";
         Currency_LT: Record Currency;
+        GeneralLedgerSetup_LT: Record "General Ledger Setup";
         CurrencySymbol_L: Text[10];
     begin
         Clear(CurrencySymbol_L);

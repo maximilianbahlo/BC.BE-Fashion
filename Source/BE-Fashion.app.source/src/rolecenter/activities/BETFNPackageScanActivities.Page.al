@@ -7,10 +7,11 @@ page 5232686 "BET FN Package Scan Activities"
     Caption = 'Package Scan Activities';
     PageType = CardPart;
     SourceTable = "BET FN Store Mgt Cue";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(PackageScan)
             {
@@ -23,14 +24,12 @@ page 5232686 "BET FN Package Scan Activities"
                         DrillDownPageId = "BET FN Package Archive List";
                         Caption = 'In transit to Store';
                         ToolTip = 'Specifies the Packages in transit to the store.';
-                        ApplicationArea = All;
                     }
                     field("Packages to be Claimed"; Rec."Packages to be Claimed")
                     {
                         DrillDownPageId = "BET FN Package Archive List";
                         Caption = 'To be Claimed';
                         ToolTip = 'Specifies the Packages ready to be claimed.';
-                        ApplicationArea = All;
                     }
                 }
 
@@ -41,7 +40,6 @@ page 5232686 "BET FN Package Scan Activities"
                     {
                         action("Package Receipt")
                         {
-                            ApplicationArea = All;
                             Caption = 'Receive Packages';
                             Image = TileNew;
                             ToolTip = 'Open a new package scan document to receive arriving packages.';
@@ -56,7 +54,6 @@ page 5232686 "BET FN Package Scan Activities"
                         }
                         action("Package Claim")
                         {
-                            ApplicationArea = All;
                             Caption = 'Package Claim';
                             Image = TilePeople;
                             ToolTip = 'Open a new package scan document to process a package claim.';
@@ -92,8 +89,8 @@ page 5232686 "BET FN Package Scan Activities"
 
     procedure GetFilterValues()
     var
-        BETFNWMSMgtFunctions: Codeunit "BET FN WMS Mgt Functions";
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+        BETFNWMSMgtFunctions: Codeunit "BET FN WMS Mgt Functions";
         LocationFilter: Text;
     begin
         LocationFilter := BETFNHelpersGeneral.GetDefaultLocation(CopyStr(UserId(), 1, 50), false);

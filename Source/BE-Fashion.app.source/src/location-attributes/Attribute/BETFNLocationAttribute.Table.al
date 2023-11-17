@@ -3,7 +3,7 @@ table 5079221 "BET FN Location Attribute" // 5079221 "BET FN Location Attribute"
 
     Caption = 'Location Attribute';
     DataCaptionFields = Name;
-    LookupPageID = "BET FN Locations Attributes";
+    LookupPageId = "BET FN Locations Attributes";
     DataClassification = CustomerContent;
 
     fields
@@ -13,13 +13,11 @@ table 5079221 "BET FN Location Attribute" // 5079221 "BET FN Location Attribute"
             AutoIncrement = true;
             Caption = 'ID';
             NotBlank = true;
-            DataClassification = CustomerContent;
         }
         field(2; Name; Text[250])
         {
             Caption = 'Name';
             NotBlank = true;
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -39,13 +37,11 @@ table 5079221 "BET FN Location Attribute" // 5079221 "BET FN Location Attribute"
         field(6; Blocked; Boolean)
         {
             Caption = 'Blocked';
-            DataClassification = CustomerContent;
         }
         field(7; Type; Enum "BET FN Loc Attr Field Type")
         {
             Caption = 'Type';
             InitValue = Text;
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             var
@@ -102,12 +98,12 @@ table 5079221 "BET FN Location Attribute" // 5079221 "BET FN Location Attribute"
 
     var
         ItemAttributeTranslation: Record "BET FN Loc Attr Translation";
-        NameAlreadyExistsErr: Label 'The location attribute with name ''%1'' already exists.', Comment = '%1 - arbitrary name';
-        ReuseValueTranslationsQst: Label 'There are values and translations for item attribute ''%1''.\\Do you want to reuse them after changing the item attribute name to ''%2''?', Comment = '%1 - arbitrary name,%2 - arbitrary name';
-        ChangingAttributeTypeErr: Label 'You cannot change the type of location attribute ''%1'', because it is either in use or it has predefined values.', Comment = '%1 - arbirtrary text';
-        RenameUsedAttributeQst: Label 'This location attribute has been assigned to at least one location.\\Are you sure you want to rename it?';
-        DeleteUsedAttributeQst: Label 'This location attribute has been assigned to at least one location.\\Are you sure you want to delete it?';
         ChangeToOptionQst: Label 'Predefined values can be defined only for location attributes of type Option.\\Do you want to change the type of this location attribute to Option?';
+        ChangingAttributeTypeErr: Label 'You cannot change the type of location attribute ''%1'', because it is either in use or it has predefined values.', Comment = '%1 - arbirtrary text';
+        DeleteUsedAttributeQst: Label 'This location attribute has been assigned to at least one location.\\Are you sure you want to delete it?';
+        NameAlreadyExistsErr: Label 'The location attribute with name ''%1'' already exists.', Comment = '%1 - arbitrary name';
+        RenameUsedAttributeQst: Label 'This location attribute has been assigned to at least one location.\\Are you sure you want to rename it?';
+        ReuseValueTranslationsQst: Label 'There are values and translations for item attribute ''%1''.\\Do you want to reuse them after changing the item attribute name to ''%2''?', Comment = '%1 - arbitrary name,%2 - arbitrary name';
 
     #region [Attribute Translation]
     procedure GetTranslatedName(LanguageID: Integer): Text[250]
@@ -249,9 +245,9 @@ table 5079221 "BET FN Location Attribute" // 5079221 "BET FN Location Attribute"
     /// </summary>
     local procedure DeleteValuesAndTranslations()
     var
+        ItemAttrValueTranslation: Record "BET FN Loc Attr Val Trans";
         ItemAttributeValue: Record "BET FN Loc Attr Value";
         ItemAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
-        ItemAttrValueTranslation: Record "BET FN Loc Attr Val Trans";
     begin
         ItemAttributeValueMapping.SetRange("Location Attribute ID", ID);
         ItemAttributeValueMapping.DeleteAll();

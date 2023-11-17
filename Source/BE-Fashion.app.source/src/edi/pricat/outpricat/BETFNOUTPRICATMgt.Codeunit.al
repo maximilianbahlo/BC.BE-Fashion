@@ -27,28 +27,28 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
 
     procedure ExportGlobalTempRecToFile(SummarizedExport_P: Boolean)
     var
-        EDISetup_LT: Record "BET FN EDI Setup";
-        TempOUTPRICATHeaderTemp_LTT: Record "BET FN OUT PRICAT Header" temporary;
-        OUTPRICATHeader_LT: Record "BET FN OUT PRICAT Header";
-        OUTPRICATHeader2_LT: Record "BET FN OUT PRICAT Header";
-        OUTPRICATLine_LT: Record "BET FN OUT PRICAT Line";
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
+        EDISetup_LT: Record "BET FN EDI Setup";
+        OUTPRICATHeader2_LT: Record "BET FN OUT PRICAT Header";
+        OUTPRICATHeader_LT: Record "BET FN OUT PRICAT Header";
+        TempOUTPRICATHeaderTemp_LTT: Record "BET FN OUT PRICAT Header" temporary;
+        OUTPRICATLine_LT: Record "BET FN OUT PRICAT Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         RecRef_LTR: RecordRef;
-        BETFNEDIStorage: Interface "BET FN EDI Storage";
-        ExportFileList: List of [Text];
         WriteStatus: Boolean;
         LastFieldNo_L: Integer;
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
         ExportingToFileTxt: Label 'Exporting to file';
+        ExportFileList: List of [Text];
         ConstSeparator_L: Text;
-        ErrorResponse: Text[250];
         FileName_L: Text;
         FullFileName: Text;
         LastReceiverID: Text;
         Line_L: Text;
+        ErrorResponse: Text[250];
         StartTime: Time;
     begin
         if TempOUTPRICATHeaderTemp_GTT.IsEmpty() then
@@ -65,7 +65,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
             repeat
                 if SummarizedExport_P then begin
                     if (LastReceiverID <> '') and (LastReceiverID <> TempOUTPRICATHeaderTemp_GTT."ID Receiver") then begin
-                        TempOUTPRICATHeaderTemp_LTT.reset();
+                        TempOUTPRICATHeaderTemp_LTT.Reset();
                         if TempOUTPRICATHeaderTemp_LTT.FindSet() then begin
                             FileName_L := EDIMgt_LC.GetFileName(TempOUTPRICATHeaderTemp_LTT."Message Name", TempOUTPRICATHeaderTemp_LTT."No.");
                             BETFNEDIStorage := EDISetup_LT."Storage Provider";
@@ -91,7 +91,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                             until TempOUTPRICATHeaderTemp_LTT.Next() = 0;
                         end;
 
-                        clear(ExportFileList);
+                        Clear(ExportFileList);
                         TempOUTPRICATHeaderTemp_LTT.Reset();
                         TempOUTPRICATHeaderTemp_LTT.DeleteAll();
                     end;
@@ -152,12 +152,12 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                     OUTPRICATHeader2_LT.SetRange("File created", false);
                     if OUTPRICATHeader2_LT.IsEmpty() then
                         EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTPRICATHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
-                    clear(ExportFileList);
+                    Clear(ExportFileList);
                 end;
             until TempOUTPRICATHeaderTemp_GTT.Next() = 0;
 
         if SummarizedExport_P then begin
-            TempOUTPRICATHeaderTemp_LTT.reset();
+            TempOUTPRICATHeaderTemp_LTT.Reset();
             if TempOUTPRICATHeaderTemp_LTT.FindSet() then begin
                 FileName_L := EDIMgt_LC.GetFileName(TempOUTPRICATHeaderTemp_LTT."Message Name", TempOUTPRICATHeaderTemp_LTT."No.");
                 BETFNEDIStorage := EDISetup_LT."Storage Provider";
@@ -182,7 +182,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                         EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTPRICATHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
                 until TempOUTPRICATHeaderTemp_LTT.Next() = 0;
             end;
-            clear(ExportFileList);
+            Clear(ExportFileList);
         end;
     end;
 
@@ -206,8 +206,8 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         SalesLine_LT: Record "Sales Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        ErrorText_L: Text;
         NoLinesInErr: Label 'No %1-Lines in %2 %3.', Comment = '%1 %2 %3';
+        ErrorText_L: Text;
     begin
         //BEDAV BL 08.03.2016
 
@@ -249,8 +249,8 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         TempTempSalesHeader_LTT: Record "Sales Header" temporary;
         TempTempSalesLine_LTT: Record "Sales Line" temporary;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        ErrorText_L: Text;
         NoLinesInErr: Label 'No %1-Lines in %2 %3.', Comment = '%1 %2 %3';
+        ErrorText_L: Text;
     begin
         //BEDAV BL 15.04.2016
 
@@ -288,8 +288,8 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         TempTempSalesHeader_LTT: Record "Sales Header" temporary;
         TempTempSalesLine_LTT: Record "Sales Line" temporary;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        ErrorText_L: Text;
         NoLinesInErr: Label 'No %1-Lines in %2 %3.', Comment = '%1 %2 %3';
+        ErrorText_L: Text;
     begin
         //BEDAV BL 15.04.2016
 
@@ -327,8 +327,8 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
         TempTempSalesHeader_LTT: Record "Sales Header" temporary;
         TempTempSalesLine_LTT: Record "Sales Line" temporary;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        ErrorText_L: Text;
         NoLinesInErr: Label 'No %1-Lines in %2 %3.', Comment = '%1 %2 %3';
+        ErrorText_L: Text;
     begin
         //BEDAV BL 15.04.2016
 
@@ -362,14 +362,14 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
 
     local procedure CheckEDIInfoInSalesHeader(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesHeader_PT: Record "Sales Header"; var EDIMgt_PC: Codeunit "BET FN EDI Mgt")
     var
-        EDIPartner_LT: Record "BET FN EDI Partner";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
+        EDIPartner_LT: Record "BET FN EDI Partner";
         OUTPRICATHeader_LT: Record "BET FN OUT PRICAT Header";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        ErrorText_L: Text;
-        Parameter_L: Code[10];
         EDIPartnerCode_L: Code[10];
+        Parameter_L: Code[10];
         HasToBeInErr: Label '%1 has to be %2 in %3 %4.', Comment = '%1 %2 %3 %4';
+        ErrorText_L: Text;
     begin
         EDIErrorCodesSetup_LT.Get();
         Parameter_L := ''; //muss nicht gefüllt sein
@@ -405,18 +405,18 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
 
     local procedure CheckEDIInfoInSalesLine(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesLine_PT: Record "Sales Line"; SalesHeader_PT: Record "Sales Header"; EDIMgt_PC: Codeunit "BET FN EDI Mgt")
     var
-        OUTPRICATLine_LT: Record "BET FN OUT PRICAT Line";
+        ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        EAN_LT: Record "BET FN EAN";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         EDIPartner_LT: Record "BET FN EDI Partner";
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        Item_LT: Record Item;
-        EAN_LT: Record "BET FN EAN";
+        OUTPRICATLine_LT: Record "BET FN OUT PRICAT Line";
         Season_LT: Record "BET FN Season";
+        Item_LT: Record Item;
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        ErrorText_L: Text;
-        Parameter_L: Code[10];
         EDIPartnerCode_L: Code[10];
+        Parameter_L: Code[10];
         CannotBeFoundOrIsEmptyErr: Label '%1 cannot be found or is empty', Comment = '%1';
+        ErrorText_L: Text;
     begin
         EDIErrorCodesSetup_LT.Get();
         EDIPartnerCode_L := EDIPartnerMgt_LC.GetEdiPartnerCode(SalesLine_PT."Sell-to Customer No.", 0);
@@ -607,9 +607,9 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
 
     procedure CreatePRICATFromArchSalesOrder(SalesHeaderArchive_PT: Record "Sales Header Archive"; var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
-        TempSalesLine_LTT: Record "Sales Line" temporary;
         OUTPRICATHeader_LT: Record "BET FN OUT PRICAT Header";
         TempSalesHeader_LTT: Record "Sales Header" temporary;
+        TempSalesLine_LTT: Record "Sales Line" temporary;
         LineNo_L: Integer;
     begin
         GetSalesDocFromArchSalesOrder(SalesHeaderArchive_PT, TempSalesHeader_LTT, TempSalesLine_LTT);
@@ -626,9 +626,9 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
 
     procedure CreatePRICATFromPostedWhseShip(PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"; var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
-        TempTempSalesLine_LTT: Record "Sales Line" temporary;
-        TempTempSalesHeader_LTT: Record "Sales Header" temporary;
         OUTPRICATHeader_LT: Record "BET FN OUT PRICAT Header";
+        TempTempSalesHeader_LTT: Record "Sales Header" temporary;
+        TempTempSalesLine_LTT: Record "Sales Line" temporary;
         NextLineNo_L: Integer;
     begin
         //Suchen der (archivierten) Auftragszeilen anhand der gebuchten WA Zeilen
@@ -647,9 +647,9 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
 
     procedure CreatePRICATFromSalesShipment(SalesShipmentHeader_PT: Record "Sales Shipment Header"; var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
-        TempTempSalesLine_LTT: Record "Sales Line" temporary;
-        TempTempSalesHeader_LTT: Record "Sales Header" temporary;
         OUTPRICATHeader_LT: Record "BET FN OUT PRICAT Header";
+        TempTempSalesHeader_LTT: Record "Sales Header" temporary;
+        TempTempSalesLine_LTT: Record "Sales Line" temporary;
         NextLineNo_L: Integer;
     begin
         //Suchen der (archivierten) Auftragszeilen anhand der Sales Shipment lines
@@ -668,15 +668,15 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
 
     local procedure CreatePRICATHeaderFromSalesHeader(var OUTPRICATHeader_PT: Record "BET FN OUT PRICAT Header"; SalesHeader_PT: Record "Sales Header"; var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
-        EDISetup_LT: Record "BET FN EDI Setup";
         EDIPartner_LT: Record "BET FN EDI Partner";
+        EDISetup_LT: Record "BET FN EDI Setup";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        ConstMessageName_L: Text[6];
-        ConstKeyInformation_L: Text[6];
-        ErrorText_L: Text;
-        Parameter_L: Code[10];
         EDIPartnerCode_L: Code[10];
+        Parameter_L: Code[10];
+        ErrorText_L: Text;
+        ConstKeyInformation_L: Text[6];
+        ConstMessageName_L: Text[6];
     begin
         EDISetup_LT.Get();
         EDISetup_LT.TestField(EDISetup_LT."PRICAT Message Name");
@@ -717,16 +717,16 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
 
     procedure CreatePRICATLineFromSalesLine(OUTPRICATHeader_PT: Record "BET FN OUT PRICAT Header"; NextLineNo_P: Integer; SalesLine_PT: Record "Sales Line")
     var
+        Brands_LT: Record "BET FN Brand";
+        ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        EAN_LT: Record "BET FN EAN";
         EDIPartner_LT: Record "BET FN EDI Partner";
         EDISetup_LT: Record "BET FN EDI Setup";
         OUTPRICATLine_LT: Record "BET FN OUT PRICAT Line";
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        Item_LT: Record Item;
-        EAN_LT: Record "BET FN EAN";
-        Brands_LT: Record "BET FN Brand";
         SalesZone_LT: Record "BET FN Sales Zone";
         Season_LT: Record "BET FN Season";
         Customer_LT: Record Customer;
+        Item_LT: Record Item;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         Parameter_L: Code[10];
@@ -890,14 +890,14 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
 
     procedure CheckCreateOUTPRICATOnOrderType(RecRef_P: RecordRef): Boolean
     var
-        PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
         EDIPartnerOrderTypes_LT: Record "BET FN EDI Partner Order Type";
+        PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
         SalesHeader_LT: Record "Sales Header";
         TempSalesHeader_LTT: Record "Sales Header" temporary;
         SalesHeaderArchive_LT: Record "Sales Header Archive";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        FieldRefNo_L: FieldRef;
         FieldRefDocType_L: FieldRef;
+        FieldRefNo_L: FieldRef;
         EDIPartnerCode_L: Code[10];
     begin
         case RecRef_P.Name() of
@@ -956,10 +956,10 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
     local procedure GetSalesDocFromPstdWhseShipment(PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"; var SalesHeaderTemp_PTT: Record "Sales Header" temporary; var SalesLineTemp_PTT: Record "Sales Line" temporary)
     var
         PostedWhseShipmentLine_LT: Record "Posted Whse. Shipment Line";
-        SalesHeaderArchive_LT: Record "Sales Header Archive";
-        SalesLineArchive_LT: Record "Sales Line Archive";
         SalesHeader_LT: Record "Sales Header";
+        SalesHeaderArchive_LT: Record "Sales Header Archive";
         SalesLine_LT: Record "Sales Line";
+        SalesLineArchive_LT: Record "Sales Line Archive";
     begin
         //BEDAV BL 15.04.2016
 
@@ -1023,11 +1023,11 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
 
     local procedure GetSalesDocFromSalesShipment(SalesShipmentHeader_PT: Record "Sales Shipment Header"; var SalesHeaderTemp_PTT: Record "Sales Header" temporary; var SalesLineTemp_PTT: Record "Sales Line" temporary)
     var
-        SalesShipmentLine_LT: Record "Sales Shipment Line";
-        SalesHeaderArchive_LT: Record "Sales Header Archive";
-        SalesLineArchive_LT: Record "Sales Line Archive";
         SalesHeader_LT: Record "Sales Header";
+        SalesHeaderArchive_LT: Record "Sales Header Archive";
         SalesLine_LT: Record "Sales Line";
+        SalesLineArchive_LT: Record "Sales Line Archive";
+        SalesShipmentLine_LT: Record "Sales Shipment Line";
     begin
         //BEDAV BL 15.04.2016
 

@@ -17,7 +17,6 @@ page 5232692 "BET FN Mobile Item Inf Scn"
         {
             usercontrol(FocusHandler; "BET ADD FocusHandler")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -26,8 +25,7 @@ page 5232692 "BET FN Mobile Item Inf Scn"
             }
             field(Barcode; BETFNMobileItemInfScn.Barcode)
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Barcode.';
+                ToolTip = 'Specifies the Barcode.';
                 Caption = 'Barcode';
 
                 trigger OnValidate()
@@ -46,7 +44,7 @@ page 5232692 "BET FN Mobile Item Inf Scn"
 
     trigger OnOpenPage()
     begin
-        Init();
+        Rec.Init();
     end;
 
     local procedure Init()

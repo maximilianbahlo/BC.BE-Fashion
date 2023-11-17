@@ -17,72 +17,62 @@ page 5232622 "BET FN Posted Price Mgt"
     SourceTable = "BET FN Posted Price Mgt Header";
     SourceTableView = sorting("No.");
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                 }
-                field("Description"; Rec."Description")
+                field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description';
+                    ToolTip = 'Specifies the Description';
                 }
                 field("Reduction Date"; Rec."Reduction Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Reduction Date.';
+                    ToolTip = 'Specifies the Reduction Date.';
                 }
                 field("Posting Date"; Rec."Posting Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Posting Date.';
+                    ToolTip = 'Specifies the Posting Date.';
                     Editable = false;
                 }
                 field("Expected Inventory Sales Value"; Rec."Expected Inventory Sales Value")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Expected Inventory Sales Value.';
+                    ToolTip = 'Specifies the Expected Inventory Sales Value.';
                 }
                 field("Expected Reduction Amount"; Rec."Expected Reduction Amount")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Expected Reduction Amount.';
+                    ToolTip = 'Specifies the Expected Reduction Amount.';
                 }
                 field("Inventory Sales Value"; Rec."Inventory Sales Value")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the sales value of the inventory.';
+                    ToolTip = 'Specifies the sales value of the inventory.';
                 }
                 field("Reduction Amount"; Rec."Reduction Amount")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Reduction Amount.';
+                    ToolTip = 'Specifies the Reduction Amount.';
                 }
             }
             part(Subf; "BET FN Posted Price Mgt Subp")
             {
-                ApplicationArea = All;
                 SubPageLink = "Document No." = field("No.");
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079201; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -90,40 +80,37 @@ page 5232622 "BET FN Posted Price Mgt"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("Price Management")
             {
                 Caption = 'Price Management';
                 action(Entries)
                 {
-                    ApplicationArea = All;
                     Caption = 'Entries';
-                    Tooltip = 'Entries';
+                    ToolTip = 'Entries';
                     Image = EntriesList;
-                    RunObject = Page "BET FN Price Mgt Entries";
+                    RunObject = page "BET FN Price Mgt Entries";
                     RunPageLink = "Document No." = field("No.");
                     RunPageView = sorting("Entry No.");
                 }
                 action("Price Notifications")
                 {
-                    ApplicationArea = All;
                     Caption = 'Price Notifications';
-                    Tooltip = 'Price Notifications';
+                    ToolTip = 'Price Notifications';
                     Image = ExportMessage;
                     Visible = UsePriceNotifEntry;
-                    RunObject = Page "BET FN Price Notif. Entries";
+                    RunObject = page "BET FN Price Notif. Entries";
                     RunPageLink = "Document No." = field("Source Document No.");
                 }
 #pragma warning disable AL0432
                 action("Location Messages")
                 {
-                    ApplicationArea = All;
                     Caption = 'Location Messages';
-                    Tooltip = 'Location Messages';
+                    ToolTip = 'Location Messages';
                     Image = ExportMessage;
                     Visible = not UsePriceNotifEntry;
-                    RunObject = Page "BET FN Price Mgt Locs";
+                    RunObject = page "BET FN Price Mgt Locs";
                     RunPageLink = "Document No." = field("Source Document No.");
                 }
 #pragma warning restore AL0432
@@ -149,8 +136,8 @@ page 5232622 "BET FN Posted Price Mgt"
     }
     trigger OnOpenPage()
     var
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         UsePriceNotifEntry := BETFNFashionSetup."Use Price Notif. Entry";

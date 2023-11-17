@@ -256,7 +256,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
         {
 
             BlankZero = true;
-            CalcFormula = Sum("Warehouse Activity Line"."Qty. Outstanding" where("Activity Type" = field(Type),
+            CalcFormula = sum("Warehouse Activity Line"."Qty. Outstanding" where("Activity Type" = field(Type),
                                                                                   "No." = field("No."),
                                                                                   "Action Type" = const(Place)));
             Caption = 'Total Quantity Outstand. Place';
@@ -267,7 +267,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
         field(5407527; "BET FN Pick To Bin Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            AccessByPermission = TableData "Warehouse Source Filter" = R;
+            AccessByPermission = tabledata "Warehouse Source Filter" = R;
             Caption = 'Pick to Bin Code';
             TableRelation = Bin.Code where("Location Code" = field("Location Code"));
 
@@ -312,7 +312,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             Caption = 'Whse. Document No.';
             DataClassification = CustomerContent;
             Editable = false;
-            TableRelation = if ("BET FN Whse Document Type" = const(Receipt)) "Posted Whse. Receipt Header"."No." where("No." = FIELD("BET FN Whse Document No"))
+            TableRelation = if ("BET FN Whse Document Type" = const(Receipt)) "Posted Whse. Receipt Header"."No." where("No." = field("BET FN Whse Document No"))
             else
             if ("BET FN Whse Document Type" = const(Shipment)) "Warehouse Shipment Header"."No." where("No." = field("BET FN Whse Document No"))
             else

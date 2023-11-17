@@ -1,8 +1,6 @@
 codeunit 5594062 "BET FN Pick Per Day Chart Mgt."
 {
-    trigger OnRun()
-    begin
-    end;
+
 
     var
         UserChartPeriodSetup_GT: Record "BET FN User Chart Period Setup";
@@ -29,11 +27,11 @@ codeunit 5594062 "BET FN Pick Per Day Chart Mgt."
 
     procedure DrillDown(var BusChartBuf_PT: Record "Business Chart Buffer")
     var
-        TempBETFNPackageLine_LTT: Record "BET FN Package Line" temporary;
         BETFNPackageLine_LT: Record "BET FN Package Line";
+        TempBETFNPackageLine_LTT: Record "BET FN Package Line" temporary;
         BETFNPackageLineArchive_LT: Record "BET FN Package Line Archive";
-        ToDate_L: Date;
         FromDate_L: Date;
+        ToDate_L: Date;
         MeasureValueString_L: Text;
     begin
         GetChartSetupForCurrentUser();
@@ -43,7 +41,7 @@ codeunit 5594062 "BET FN Pick Per Day Chart Mgt."
         FromDate_L := BusChartBuf_PT.CalcFromDate(ToDate_L);
         MeasureValueString_L := BusChartBuf_PT.GetMeasureValueString(BusChartBuf_PT."Drill-Down Measure Index");
 
-        TempBETFNPackageLine_LTT.reset();
+        TempBETFNPackageLine_LTT.Reset();
         TempBETFNPackageLine_LTT.DeleteAll();
 
         BETFNPackageLine_LT.Reset();
@@ -74,11 +72,11 @@ codeunit 5594062 "BET FN Pick Per Day Chart Mgt."
 
     local procedure CalculatPicks(var BusChartBuf_PT: Record "Business Chart Buffer"; NoOfPeriods_P: Integer)
     var
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         WMSManagementFunctions_LC: Codeunit "BET FN WMS Mgt Functions";
-        TotalNoOfPicks_L: array[100] of Integer;
         NoOfPicks_L: array[100] of Integer;
+        TotalNoOfPicks_L: array[100] of Integer;
         LocationFilter_L: Text;
     begin
         BusChartBuf_PT.SetPeriodXAxis();
@@ -151,8 +149,8 @@ codeunit 5594062 "BET FN Pick Per Day Chart Mgt."
 
     local procedure GetPicksPerDate(FromDate_P: Date; ToDate_P: Date; LocationFilter_P: Text): Integer
     var
-        Packages_LQ: Query "BET FN Package Per Date";
         PackagesArchive_LQ: Query "BET FN Package Arch. Per Date";
+        Packages_LQ: Query "BET FN Package Per Date";
         PickPerDayPackage_L: Decimal;
         PickPerDayPackageArchive_L: Decimal;
     begin

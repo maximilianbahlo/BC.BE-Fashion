@@ -14,47 +14,41 @@ page 5138646 "BET FN Planning Doc Lvl Buf"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field("Planning Document No."; Rec."Planning Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Planning Document No.';
+                    ToolTip = 'Specifies the Planning Document No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Planning Document Level"; Rec."Planning Document Level")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Planning Document Level.';
+                    ToolTip = 'Specifies the Planning Document Level.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Index Code"; Rec."Index Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Index Code.';
+                    ToolTip = 'Specifies the Index Code.';
                     Editable = false;
                 }
                 field("Index Description"; Rec."Index Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Index Description.';
+                    ToolTip = 'Specifies the Index Description.';
                     Editable = false;
                 }
                 field(Active; Rec.Active)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Active.';
+                    ToolTip = 'Specifies the Active.';
                     Editable = false;
                 }
                 field(Dummy; Rec.Dummy)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Dummy.';
+                    ToolTip = 'Specifies the Dummy.';
                     Editable = false;
                 }
             }
@@ -68,8 +62,8 @@ page 5138646 "BET FN Planning Doc Lvl Buf"
     trigger OnOpenPage()
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
-        DocNo_L: Text[30];
         vert_L: Integer;
+        DocNo_L: Text[30];
     begin
         Rec.FilterGroup(2);
         if not Evaluate(DocNo_L, Rec.GetFilter("Planning Document No.")) then

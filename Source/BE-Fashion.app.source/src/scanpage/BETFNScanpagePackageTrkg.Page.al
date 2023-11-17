@@ -11,10 +11,11 @@ page 5407517 "BET FN Scanpage Package Trkg"
     PageType = CardPart;
     SourceTable = "Integer";
     SourceTableView = where(Number = const(1));
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(ScanFrame_N)
             {
@@ -24,8 +25,7 @@ page 5407517 "BET FN Scanpage Package Trkg"
                     ShowCaption = false;
                     field(Input; Input_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Input.';
+                        ToolTip = 'Specifies the Input.';
                         Caption = 'Input';
 
                         trigger OnValidate()
@@ -36,8 +36,7 @@ page 5407517 "BET FN Scanpage Package Trkg"
                     }
                     field("Expected Input"; ExpectedInput_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Expected Input.';
+                        ToolTip = 'Specifies the Expected Input.';
                         Caption = 'Expected Input';
                         Editable = false;
                     }
@@ -51,22 +50,19 @@ page 5407517 "BET FN Scanpage Package Trkg"
                     ShowCaption = false;
                     field("Package No."; PackageHeader_GT."No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Package No.';
+                        ToolTip = 'Specifies the Package No.';
                         Caption = 'Package No.';
                         Editable = false;
                     }
                     field("Shipment No."; PackageHeader_GT."Shipment No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Shipment No.';
+                        ToolTip = 'Specifies the Shipment No.';
                         Caption = 'Shipment No.';
                         Editable = false;
                     }
                     field("Doc. No."; WarehouseShipmentHeader_GT."No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Doc. No.';
+                        ToolTip = 'Specifies the Doc. No.';
                         Caption = 'Documentno.';
                         Editable = false;
                         Style = Strong;
@@ -74,15 +70,13 @@ page 5407517 "BET FN Scanpage Package Trkg"
                     }
                     field("Tracking ID"; PackageHeader_GT."Tracking ID")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Tracking ID.';
+                        ToolTip = 'Specifies the Tracking ID.';
                         Caption = 'Tracking-ID';
                         Editable = false;
                     }
                     field("Cust. No."; CustNo_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Cust. No.';
+                        ToolTip = 'Specifies the Cust. No.';
                         Caption = 'Customer No.';
                         Editable = false;
                         Style = Strong;
@@ -90,15 +84,13 @@ page 5407517 "BET FN Scanpage Package Trkg"
                     }
                     field("Customer_GT.Name"; Customer_GT.Name)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Customer_GT.Name.';
+                        ToolTip = 'Specifies the Customer_GT.Name.';
                         Caption = 'Customer Name';
                         Editable = false;
                     }
                     field("PackageHeader_GT.Weight"; PackageHeader_GT.Weight)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the PackageHeader_GT.Weight.';
+                        ToolTip = 'Specifies the PackageHeader_GT.Weight.';
                         BlankZero = true;
                         Caption = 'Weight';
                         DecimalPlaces = 0 : 5;
@@ -129,21 +121,21 @@ page 5407517 "BET FN Scanpage Package Trkg"
         PackageHeader_GT: Record "BET FN Package Header";
         Customer_GT: Record Customer;
         WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
-        Input_G: Text[30];
-        ExpectedInput_G: Option Paketnummer,"Tracking-ID";
         CustNo_G: Code[20];
+        ExpectedInput_G: Option Paketnummer,"Tracking-ID";
         CustFromCompany_G: Text[30];
+        Input_G: Text[30];
 
     procedure ValidateInput()
     var
         TestPackageHeader_LT: Record "BET FN Package Header";
-        WhsShipHeader_LT: Record "Warehouse Shipment Header";
-        Customer_LT: Record Customer;
         PackageLine_LT: Record "BET FN Package Line";
+        Customer_LT: Record Customer;
+        WhsShipHeader_LT: Record "Warehouse Shipment Header";
         LogisticMgt_LC: Codeunit "BET FN General Scan Mgt";
         CustomerNo_L: Code[20];
-        CompanyName_L: Text[30];
         ScanTrackingIDMsg: Label 'Please scan a Tracking-ID.';
+        CompanyName_L: Text[30];
     begin
         case ExpectedInput_G of
             ExpectedInput_G::Paketnummer:

@@ -5,21 +5,19 @@
 table 5232723 "BET FN Fashion Doc Typ Assgd"
 {
     Caption = 'Assigned Attachment Types';
-    DrillDownPageID = "BET FN Fashion Doc Typ Assgd";
-    LookupPageID = "BET FN Fashion Doc Typ Assgd";
+    DrillDownPageId = "BET FN Fashion Doc Typ Assgd";
+    LookupPageId = "BET FN Fashion Doc Typ Assgd";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Source Table"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Table';
             TableRelation = "BET FN Fashion Doc Src Tabs";
         }
         field(2; "Attachment Type"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Attachment Type';
             NotBlank = true;
             TableRelation = "BET FN Attachment Type";
@@ -36,13 +34,11 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
         }
         field(3; Description; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
 #pragma warning disable AL0432
         field(4; "Storage Type"; Enum "BET FN FN Doc Stg Provider")
         {
-            DataClassification = CustomerContent;
             Caption = 'Storage Type';
             ObsoleteState = Pending;
             ObsoleteReason = 'replaced by field "Storage Type Ex"';
@@ -70,35 +66,29 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
         }
         field(6; "Output Sequence"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Output Sequence';
         }
         field(7; "Set Use for Factbox Scrolling"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Set Use for Factbox Scrolling';
         }
         field(8; "Create thumbnail"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Create thumbnail';
             InitValue = true;
         }
         field(9; "Delete Storage File"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Delete Storage File';
             InitValue = true;
         }
         field(13; Timeout; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Timeout';
             MinValue = 0;
         }
         field(14; "Az Shared Key"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Az Shared Key';
             ExtendedDatatype = Masked;
             ObsoleteState = Pending;
@@ -113,22 +103,18 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
         }
         field(15; "Az Storage Account"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Az Storage Account';
         }
         field(16; "Az Storage Container"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Az Storage Container';
         }
         field(17; "Az Storage Directory"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Az Storage Directory';
         }
         field(18; "Az Shared Access Signature"; Text[1024])
         {
-            DataClassification = CustomerContent;
             Caption = 'Az Shared Access Signature';
             ExtendedDatatype = Masked;
             ObsoleteState = Pending;
@@ -143,7 +129,6 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
         }
         field(19; "Storage Type Ex"; Enum "BET FN FN Doc Stg Provider Ex")
         {
-            DataClassification = CustomerContent;
             Caption = 'Storage Type';
 
             trigger OnValidate()
@@ -160,7 +145,6 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
         }
         field(20; "Shrink Image"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Shrink Image';
         }
     }

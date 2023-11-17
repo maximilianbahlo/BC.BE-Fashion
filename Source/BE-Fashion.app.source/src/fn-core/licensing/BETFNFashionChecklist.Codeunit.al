@@ -1,6 +1,6 @@
 codeunit 5079369 "BET FN Fashion Checklist"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"System Initialization", "OnAfterLogin", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"System Initialization", OnAfterLogin, '', false, false)]
     local procedure OnAfterLogIn()
     var
         Company: Record Company;

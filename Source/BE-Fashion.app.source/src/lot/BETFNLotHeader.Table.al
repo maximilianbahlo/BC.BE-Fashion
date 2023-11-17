@@ -15,22 +15,20 @@ table 5079211 "BET FN Lot Header"
 
     Caption = 'Lot Header';
     DataCaptionFields = "Item No.", "Lot Code";
-    DrillDownPageID = "BET FN Lot List";
-    LookupPageID = "BET FN Lot List";
+    DrillDownPageId = "BET FN Lot List";
+    LookupPageId = "BET FN Lot List";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             NotBlank = true;
             TableRelation = Item;
         }
         field(2; "Lot Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Lot Code';
             NotBlank = true;
 
@@ -48,7 +46,6 @@ table 5079211 "BET FN Lot Header"
         }
         field(3; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
 
@@ -59,13 +56,11 @@ table 5079211 "BET FN Lot Header"
         }
         field(4; "Packing Units"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Packing Units';
             InitValue = 1;
         }
         field(5; "Lot Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Lot Type';
             Description = 'Fashion EKM';
             OptionCaption = 'Single Colour,Multi Colour';
@@ -73,13 +68,11 @@ table 5079211 "BET FN Lot Header"
         }
         field(6; "Lot Description"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Lot Description';
             Description = 'BEDAV THK 14.04.16';
         }
         field(7; "Size Run Group"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Group';
             Description = 'Fashion EKM';
             TableRelation = "BET FN Size Run Group";
@@ -91,20 +84,18 @@ table 5079211 "BET FN Lot Header"
         }
         field(8; "Source Type"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Type';
             Description = 'Fashion EKM';
         }
         field(9; "Source No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source No.';
             Description = 'Fashion EKM';
         }
         field(10; "Quantity per Lot"; Decimal)
         {
 
-            CalcFormula = sum("BET FN Lot Line"."Qty. per Lot Colour" where("Item No." = FIELD("Item No."),
+            CalcFormula = sum("BET FN Lot Line"."Qty. per Lot Colour" where("Item No." = field("Item No."),
                                                                       "Lot Code" = field("Lot Code"),
                                                                       "Line Type" = const(Colour)));
             Caption = 'Quantity per Lot';
@@ -146,7 +137,7 @@ table 5079211 "BET FN Lot Header"
         field(14; "No. of Lots"; Integer)
         {
 
-            CalcFormula = count("BET FN Lot Header" where("Item No." = FIELD("Item No."),
+            CalcFormula = count("BET FN Lot Header" where("Item No." = field("Item No."),
                                                     "Lot Code" = filter(<> '')));
             Caption = 'Nos. of Lots';
             Editable = false;
@@ -182,7 +173,6 @@ table 5079211 "BET FN Lot Header"
         }
         field(20; "EAN-Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
 
@@ -198,14 +188,12 @@ table 5079211 "BET FN Lot Header"
         }
         field(21; "Shop Class Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Shop Class Code';
             Description = 'BEDAV MTH 13.07.15';
             TableRelation = "BET FN Shop Classification";
         }
         field(16; "Created From Order No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Created From Order No.';
             Description = 'Fashion EKM';
             TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
@@ -304,8 +292,8 @@ table 5079211 "BET FN Lot Header"
     var
         LotLine_LT: Record "BET FN Lot Line";
         ColoursTxt: Label ' Colours (';
-        LotTxt: Label '-th Lot';
         InTxt: Label ' in ';
+        LotTxt: Label '-th Lot';
     begin
         LotDescription := '';
         if (LotHead_PT."Item No." <> '') and (LotHead_PT."Lot Code" <> '') then begin
@@ -336,9 +324,9 @@ table 5079211 "BET FN Lot Header"
     var
         LotLine_LT: Record "BET FN Lot Line";
         Size_L: array[20] of Code[10];
+        Qty_L: array[20] of Decimal;
         i_L: Integer;
         SizeCounter_L: Integer;
-        Qty_L: array[20] of Decimal;
     begin
         Found := true;
 
@@ -435,11 +423,11 @@ table 5079211 "BET FN Lot Header"
 
     procedure CreateEANCard(LotHead_PT: Record "BET FN Lot Header")
     var
-        Item_LT: Record Item;
-        EAN_LT: Record "BET FN EAN";
         EAN2_LT: Record "BET FN EAN";
+        EAN_LT: Record "BET FN EAN";
         FashionSetup_LT: Record "BET FN Fashion Setup";
         LotLine_LT: Record "BET FN Lot Line";
+        Item_LT: Record Item;
         CreateVariants_LC: Codeunit "BET FN Create Vrnts And More";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
     begin
@@ -493,11 +481,11 @@ table 5079211 "BET FN Lot Header"
     procedure ShortDescriptionCreate(ItemNo_P: Code[20]; LotCode_P: Code[10]) LotDescription: Text[200]
     var
         LotHeader_LT: Record "BET FN Lot Header";
-        LotLine_LT: Record "BET FN Lot Line";
         LotLine2_LT: Record "BET FN Lot Line";
+        LotLine_LT: Record "BET FN Lot Line";
         xColour_L: Code[35];
-        ColoursTemp_L: Text[200];
         LotTxt: Label '-th Lot';
+        ColoursTemp_L: Text[200];
     begin
         // Fashion EKM
         // BEDAV USC 27.10.15 xColour_L Code10 => Code35

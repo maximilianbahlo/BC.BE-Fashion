@@ -15,72 +15,62 @@ page 5232660 "BET FN Warehouse Jnl Bat Inv"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("Journal Template Name"; Rec."Journal Template Name")
                 {
-                    ApplicationArea = All;
                     Caption = 'Journal Template Name';
                     ToolTip = 'Specifies the Journal Template Name.';
                 }
                 field(Name; Rec.Name)
                 {
-                    ApplicationArea = All;
                     Caption = 'Name';
                     ToolTip = 'Specifies the Name.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
                     Caption = 'Description';
                     ToolTip = 'Specifies the Description.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
                     Caption = 'Location Code';
                     ToolTip = 'Specifies the Location Code.';
                 }
                 field("Reason Code"; Rec."Reason Code")
                 {
-                    ApplicationArea = All;
                     Caption = 'Reason Code';
                     ToolTip = 'Specifies the Reason Code.';
                 }
                 field("No. Series"; Rec."No. Series")
                 {
-                    ApplicationArea = All;
                     Caption = 'No. Series';
                     ToolTip = 'Specifies the No. Series.';
                 }
                 field("Registering No. Series"; Rec."Registering No. Series")
                 {
-                    ApplicationArea = All;
                     Caption = 'Registering No. Series';
                     ToolTip = 'Specifies the Registering No. Series.';
                 }
                 field("Assigned User ID"; Rec."Assigned User ID")
                 {
-                    ApplicationArea = All;
                     Caption = 'Assigned User ID';
                     ToolTip = 'Specifies the Assigned User ID.';
                     Visible = false;
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -88,14 +78,13 @@ page 5232660 "BET FN Warehouse Jnl Bat Inv"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Edit Journal")
             {
-                ApplicationArea = All;
                 Caption = 'Edit Journal';
                 Image = OpenJournal;
-                ShortCutKey = 'Return';
+                ShortcutKey = 'Return';
                 ToolTip = 'Edit Journal';
 
                 trigger OnAction()

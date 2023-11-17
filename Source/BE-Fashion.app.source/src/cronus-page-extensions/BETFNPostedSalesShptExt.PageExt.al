@@ -11,7 +11,7 @@ pageextension 5407818 "BET FN Posted Sales Shpt Ext" extends "Posted Sales Shipm
             field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Shipment Method Description.';
+                ToolTip = 'Specifies the Shipment Method Description.';
             }
         }
 
@@ -20,12 +20,12 @@ pageextension 5407818 "BET FN Posted Sales Shpt Ext" extends "Posted Sales Shipm
             field("BET FN Amount LCY"; Rec."BET FN Amount LCY")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Amount (LCY).';
+                ToolTip = 'Specifies the Amount (LCY).';
             }
             field("BET FN Amount"; Rec."BET FN Amount")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Amount.';
+                ToolTip = 'Specifies the Amount.';
             }
         }
     }
@@ -41,9 +41,9 @@ pageextension 5407818 "BET FN Posted Sales Shpt Ext" extends "Posted Sales Shipm
                 {
                     ApplicationArea = All;
                     Caption = 'OUT DESADV';
-                    Tooltip = 'OUT DESADV';
+                    ToolTip = 'OUT DESADV';
                     Image = View;
-                    RunObject = Page "BET FN EDI Export Handler List";
+                    RunObject = page "BET FN EDI Export Handler List";
                     RunPageLink = "Source Type" = const(110),
                                   "Source No." = field("No."),
                                   "EDI Document Type" = const("OUT DESADV");
@@ -60,7 +60,7 @@ pageextension 5407818 "BET FN Posted Sales Shpt Ext" extends "Posted Sales Shipm
                 {
                     ApplicationArea = All;
                     Caption = 'Create OUT DESADV';
-                    Tooltip = 'Create OUT DESADV';
+                    ToolTip = 'Create OUT DESADV';
                     Image = CreateDocument;
 
                     trigger OnAction()

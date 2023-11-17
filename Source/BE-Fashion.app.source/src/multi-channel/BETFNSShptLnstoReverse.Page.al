@@ -14,7 +14,7 @@ page 5407598 "BET FN S. Shpt Lns to Reverse"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(General)
             {
@@ -112,8 +112,8 @@ page 5407598 "BET FN S. Shpt Lns to Reverse"
 
     local procedure IsFirstDocLine(): Boolean;
     var
-        PrevDocNo: Code[20];
         OwnDocNo: Code[20];
+        PrevDocNo: Code[20];
     begin
         OwnDocNo := Rec."BET FN Posted Whse Shpt No";
 

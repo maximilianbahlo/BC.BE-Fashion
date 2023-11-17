@@ -14,18 +14,15 @@ table 5407591 "BET FN Quality Check Line"
     {
         field(1; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
             TableRelation = "BET FN Quality Check Header";
         }
         field(2; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(3; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -42,14 +39,13 @@ table 5407591 "BET FN Quality Check Line"
         }
         field(4; "Variant Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
-                ItemVariant: Record "Item Variant";
                 BETFNColoursAssigned: Record "BET FN Colours Assigned";
+                ItemVariant: Record "Item Variant";
             begin
                 if ItemVariant.Get("Item No.", "Variant Code") then begin
                     "Size Run" := ItemVariant."BET FN Size Run";
@@ -63,48 +59,40 @@ table 5407591 "BET FN Quality Check Line"
         }
         field(7; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(8; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(9; Size; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(10; Released; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Released';
         }
         field(11; Quantity; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
         }
         field(12; "Order No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Purchase Order No.';
             TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
         }
         field(13; "QM Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'QM Location Code';
             TableRelation = Location;
         }
         field(14; "Post Neg. Adjustment"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Post Neg. Adjustment';
 
             trigger OnValidate()
@@ -115,7 +103,6 @@ table 5407591 "BET FN Quality Check Line"
         }
         field(15; "Qty. Neg. Adjustment"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Qty. Neg. Adjustment';
             DecimalPlaces = 0 : 5;
@@ -146,27 +133,22 @@ table 5407591 "BET FN Quality Check Line"
         }
         field(16; "Neg. Adjustment Posted"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Neg. Adjustment Posted';
         }
         field(17; Blocked; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Blocked';
         }
         field(18; "Neg. Adjmt. Posting Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Neg. Adjmt. Posting Date';
         }
         field(19; "Release Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Release Date';
         }
         field(20; "Quality Check Type"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Quality Check Type';
             TableRelation = "BET FN Quality Check Type";
 
@@ -188,7 +170,6 @@ table 5407591 "BET FN Quality Check Line"
         }
         field(30; "Short Comment"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Short Comment';
 
             trigger OnValidate()
@@ -198,7 +179,6 @@ table 5407591 "BET FN Quality Check Line"
         }
         field(31; "Qty. Received"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Qty. Received';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -210,60 +190,50 @@ table 5407591 "BET FN Quality Check Line"
         }
         field(33; "Unit Of Measure Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Unit Of Measure Code';
             Editable = false;
             TableRelation = "Item Unit of Measure".Code where("Item No." = field("Item No."));
         }
         field(34; "Whse. Receipt No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Whse. Receipt No.';
             Editable = false;
         }
         field(35; "Whse Receipt Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Whse Receipt Line No.';
             Editable = false;
         }
         field(36; "Posted Whse. Receipt No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Posted Whse. Receipt No.';
             Editable = false;
         }
         field(37; "Posted Whse Receipt Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Posted Whse Receipt Line No.';
             Editable = false;
         }
         field(90; "Return Putaway Created"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Return Putaway Created';
         }
         field(91; "Return Putaway Creation Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Return Putaway Creation Date';
         }
         field(92; "Return Putaway Created By"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Return Putaway Created By';
         }
         field(94; "Global Dimension 1 Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = '1,1,1';
             Caption = 'Global Dimension 1 Code';
             TableRelation = "Dimension Value".Code where("Global Dimension No." = const(1));
         }
         field(95; "Neg. Adj. Reason Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Neg. Adj. Reason Code';
             TableRelation = "Reason Code";
 
@@ -282,12 +252,10 @@ table 5407591 "BET FN Quality Check Line"
         }
         field(97; "Release Time"; Time)
         {
-            DataClassification = CustomerContent;
             Caption = 'Release Time';
         }
         field(98; "Released By User"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Released By User';
         }
         field(100; "Item Description"; Text[100])
@@ -318,13 +286,11 @@ table 5407591 "BET FN Quality Check Line"
         }
         field(106; "Release Reason"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Release Reason';
             TableRelation = "Reason Code";
         }
         field(107; "Qty. To Pick from HRL"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Qty. To Pick from HRL';
             DecimalPlaces = 0 : 5;
@@ -343,7 +309,6 @@ table 5407591 "BET FN Quality Check Line"
         }
         field(108; "Net Weight in kg"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Net Weight in kg';
             DecimalPlaces = 3 : 3;
@@ -351,7 +316,6 @@ table 5407591 "BET FN Quality Check Line"
         }
         field(109; "Gross Weight in kg"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Gross Weight in kg';
             DecimalPlaces = 3 : 3;
@@ -367,27 +331,22 @@ table 5407591 "BET FN Quality Check Line"
         }
         field(111; "Direct Transfer To Target Loc."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Direct Transfer To Target Loc.';
         }
         field(112; "Block Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Block Date';
         }
         field(113; "Block Time"; Time)
         {
-            DataClassification = CustomerContent;
             Caption = 'Block Time';
         }
         field(114; "Blocked by User"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Blocked by User';
         }
         field(120; "Colour Picture"; Media)
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Picture';
         }
         field(130; "No. of Check Lines"; Integer)
@@ -404,7 +363,7 @@ table 5407591 "BET FN Quality Check Line"
         {
 
             CalcFormula = count("BET FN Quality Check Line Crit" where("Source Type" = const(5407591),
-                                                                       "Source No." = FIELD("Document No."),
+                                                                       "Source No." = field("Document No."),
                                                                        "Source Line No." = field("Line No."),
                                                                        Checked = const(false)));
             Caption = 'No. of Lines to Check';

@@ -5,35 +5,30 @@
 table 5079312 "BET FN Shop Classification"
 {
     Caption = 'Shop Class';
-    DrillDownPageID = "BET FN Shop Classification";
-    LookupPageID = "BET FN Shop Classification";
+    DrillDownPageId = "BET FN Shop Classification";
+    LookupPageId = "BET FN Shop Classification";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(2; Description; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; Sequence; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Sequence';
         }
         field(4; "Default Turnover Distrib. %"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Default Turnover Distribution %';
         }
         field(5; "Share of Branches %"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Share of Branches %';
 
             trigger OnValidate()

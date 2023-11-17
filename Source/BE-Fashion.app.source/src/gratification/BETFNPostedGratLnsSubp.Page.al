@@ -10,68 +10,59 @@ page 5232701 "BET FN Posted Grat Lns Subp"
     DataCaptionFields = "Document No.";
     PageType = ListPart;
     SourceTable = "BET FN Posted Gratification Ln";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("Document No."; Rec."Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No.';
+                    ToolTip = 'Specifies the Document No.';
                     Visible = false;
                 }
                 field("Contact No."; Rec."Contact No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Contact No.';
+                    ToolTip = 'Specifies the Contact No.';
                 }
                 field(Name; Rec.Name)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Name.';
+                    ToolTip = 'Specifies the Name.';
                 }
                 field(City; Rec.City)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the City.';
+                    ToolTip = 'Specifies the City.';
                     Visible = false;
                 }
                 field("No. Entries"; Rec."No. Entries")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No. Entries.';
+                    ToolTip = 'Specifies the No. Entries.';
                     BlankZero = true;
                 }
                 field("Sales (LCY)"; Rec."Sales (LCY)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales (LCY).';
+                    ToolTip = 'Specifies the Sales (LCY).';
                 }
                 field("Gratification %"; Rec."Gratification %")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Gratification %.';
+                    ToolTip = 'Specifies the Gratification %.';
                     BlankZero = true;
                 }
                 field("Gratification Amount (LCY)"; Rec."Gratification Amount (LCY)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Gratification Amount (LCY).';
+                    ToolTip = 'Specifies the Gratification Amount (LCY).';
                     BlankZero = true;
                 }
                 field("Calculated Gratification %"; Rec."Calculated Gratification %")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Calculated Gratification %.';
+                    ToolTip = 'Specifies the Calculated Gratification %.';
                 }
                 field("Calculated Grat. Amount (LCY)"; Rec."Calculated Grat. Amount (LCY)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Calculated Grat. Amount (LCY).';
+                    ToolTip = 'Specifies the Calculated Grat. Amount (LCY).';
                 }
             }
         }

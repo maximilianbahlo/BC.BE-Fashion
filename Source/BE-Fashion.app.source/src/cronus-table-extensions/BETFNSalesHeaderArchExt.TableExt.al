@@ -317,7 +317,7 @@ tableextension 5232698 "BET FN Sales Header Arch Ext" extends "Sales Header Arch
         field(5079491; "BET FN Shipment Method Desc"; Text[100])
         {
 
-            CalcFormula = lookup("Shipment Method".Description WHERE(Code = field("Shipment Method Code")));
+            CalcFormula = lookup("Shipment Method".Description where(Code = field("Shipment Method Code")));
             Caption = 'Shipment Method Description';
             Editable = false;
             FieldClass = FlowField;

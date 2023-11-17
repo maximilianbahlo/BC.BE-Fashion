@@ -13,13 +13,10 @@ codeunit 5079437 "BET FN Sales Posting Functions"
     // beterna KWE 26.07.2019 - CheckBeforeSalesPost_FN() SalesHeaderFunctions verwendet
 
     Permissions =
-                    TableData "Sales Shipment Header" = rm,
-                    TableData "Return Receipt Header" = rm,
-                    TableData "Return Receipt Line" = r;
+                    tabledata "Sales Shipment Header" = rm,
+                    tabledata "Return Receipt Header" = rm,
+                    tabledata "Return Receipt Line" = r;
 
-    trigger OnRun()
-    begin
-    end;
 
     procedure CallSalesPostWithSupressedCommit(var SalesHeader: Record "Sales Header")
     var
@@ -175,15 +172,15 @@ codeunit 5079437 "BET FN Sales Posting Functions"
 
     procedure InsertPrepaymentInfoSalesLine(var TempPrepmtSalesLine: Record "Sales Line" temporary; var TempSalesLine: Record "Sales Line" temporary; SalesHeader: Record "Sales Header")
     var
-        SalesShipmentHeader: Record "Sales Shipment Header";
-        SalesInvoiceHeader: Record "Sales Invoice Header";
         PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
+        SalesInvoiceHeader: Record "Sales Invoice Header";
+        SalesShipmentHeader: Record "Sales Shipment Header";
         Language: Codeunit Language;
         InsertedFreeTextLine: Boolean;
-        WindowsLanguage: Integer;
         NextLineNo: Integer;
-        OrderNoTxt: Label 'Order No. %1:', Comment = '%1';
+        WindowsLanguage: Integer;
         LessPrepaymentInvoiceTxt: Label 'less prepayment invoice';
+        OrderNoTxt: Label 'Order No. %1:', Comment = '%1';
         PrepaymentInvoiceNoTxt: Label 'prepayment invoice no. %1', Comment = '%1';
     begin
         // beterna SKe 25.04.2019
@@ -297,8 +294,8 @@ codeunit 5079437 "BET FN Sales Posting Functions"
 
     procedure CreateSalesCrMemo_FN(ReturnRecHeader: Record "Return Receipt Header")
     var
-        SalesHeader: Record "Sales Header";
         ReturnRecLine: Record "Return Receipt Line";
+        SalesHeader: Record "Sales Header";
         SalesGetReceipts: Codeunit "Sales-Get Return Receipts";
         Notification: Notification;
         SalesCreditMemoCreatedTxt: Label 'Sales Credit Memo %1 created.', Comment = '%1';
@@ -447,8 +444,8 @@ codeunit 5079437 "BET FN Sales Posting Functions"
 
     procedure CheckReturnReason_FN(SalesHeader: Record "Sales Header")
     var
-        SalesLine: Record "Sales Line";
         FashionSetup: Record "BET FN Fashion Setup";
+        SalesLine: Record "Sales Line";
         LinesExistWithoutReturnReasonCodeErr: Label 'Lines are existing without return reason code.';
     begin
         // Prüfen, ob in allen Zeilen ein Reklacode angegeben ist.
@@ -601,9 +598,9 @@ codeunit 5079437 "BET FN Sales Posting Functions"
 
     internal procedure SetReturnedNotCreditedOnReturnReceiptHeader(ReturnReceiptHeaderNo: Code[20]; SalesCreditMemoHeaderNo: Code[20])
     var
-        SalesCrMemoLine: Record "Sales Cr.Memo Line";
-        TempReturnReceiptHeader: Record "Return Receipt Header" temporary;
         ReturnReceiptHeader: Record "Return Receipt Header";
+        TempReturnReceiptHeader: Record "Return Receipt Header" temporary;
+        SalesCrMemoLine: Record "Sales Cr.Memo Line";
         IsFromCreditMemo: Boolean;
     begin
         // Verwendung Event Subscriber für OnAfterPostSalesDoc CU 80
@@ -615,7 +612,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
             // Direkte Buchung aus Reklamation
             SetReturnedNotCredited(ReturnReceiptHeaderNo, false)
         else begin
-            SalesCrMemoLine.reset();
+            SalesCrMemoLine.Reset();
             SalesCrMemoLine.SetCurrentKey("Document No.", "Line No.");
             SalesCrMemoLine.SetRange("Document No.", SalesCreditMemoHeaderNo);
             SalesCrMemoLine.SetFilter("Order No.", '<>%1', ''); // Nur fakturieren in Reklamation

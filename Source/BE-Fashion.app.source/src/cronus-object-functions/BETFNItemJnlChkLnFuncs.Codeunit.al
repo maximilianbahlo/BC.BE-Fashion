@@ -4,13 +4,7 @@
 /// </summary>
 codeunit 5079435 "BET FN Item Jnl Chk Ln Funcs"
 {
-    // beterna SKe 03.04.2019 #11588 #11587 Objekt angelegt.
-    // beterna SKe 15.04.2019 CheckDimensions_FN().
 
-
-    trigger OnRun()
-    begin
-    end;
 
     /// <summary>
     /// Fashion Prüfungen ausführen.
@@ -33,10 +27,10 @@ codeunit 5079435 "BET FN Item Jnl Chk Ln Funcs"
     procedure CheckDimensions_FN(ItemJnlLine: Record "Item Journal Line"; CalledFromAdjustment: Boolean; var IsHandled_P: Boolean)
     var
         DimMgt: Codeunit DimensionManagement;
-        TableID: array[10] of Integer;
         No: array[10] of Code[20];
-        DimCombBlockedErr: Label 'The combination of dimensions used in item journal line %1, %2, %3 is blocked. %4.', Comment = '%1 = Journal Template Name; %2 = Journal Batch Name; %3 = Line No.; %4';
+        TableID: array[10] of Integer;
         DimCausedErr: Label 'A dimension used in item journal line %1, %2, %3 has caused an error. %4.', Comment = '%1 = Journal Template Name; %2 = Journal Batch Name; %3 = Line No.; %4';
+        DimCombBlockedErr: Label 'The combination of dimensions used in item journal line %1, %2, %3 is blocked. %4.', Comment = '%1 = Journal Template Name; %2 = Journal Batch Name; %3 = Line No.; %4';
     begin
         IsHandled_P := true;
 

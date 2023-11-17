@@ -23,39 +23,34 @@ page 5138680 "BET FN Colour Position Matrix"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field(Colour; Rec.Colour)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour.';
+                    ToolTip = 'Specifies the Colour.';
                     Editable = ColourEditable_G;
                 }
                 field("Line Type"; Rec."Line Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Line Type.';
+                    ToolTip = 'Specifies the Line Type.';
                     Editable = false;
                     Visible = false;
                 }
                 field(Text; Rec.Text)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Text.';
+                    ToolTip = 'Specifies the Text.';
                     Editable = TextEditable_G;
                 }
                 field("No. of Textlines"; Rec."No. of Textlines")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Textlines.';
+                    ToolTip = 'Specifies the number of Textlines.';
                 }
                 field("1."; Rec."1.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the 1.';
+                    ToolTip = 'Specifies the 1.';
                     Editable = Editable1_G;
                     Style = Strong;
                     StyleExpr = Emphasize1_G;
@@ -74,8 +69,7 @@ page 5138680 "BET FN Colour Position Matrix"
                 }
                 field("2."; Rec."2.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the 2.';
+                    ToolTip = 'Specifies the 2.';
                     Editable = Editable2_G;
                     Style = Strong;
                     StyleExpr = Emphasize2_G;
@@ -94,8 +88,7 @@ page 5138680 "BET FN Colour Position Matrix"
                 }
                 field("3."; Rec."3.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the 3.';
+                    ToolTip = 'Specifies the 3.';
                     Editable = Editable3_G;
                     Style = Strong;
                     StyleExpr = Emphasize3_G;
@@ -114,8 +107,7 @@ page 5138680 "BET FN Colour Position Matrix"
                 }
                 field("4."; Rec."4.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the 4.';
+                    ToolTip = 'Specifies the 4.';
                     Editable = Editable4_G;
                     Style = Strong;
                     StyleExpr = Emphasize4_G;
@@ -134,8 +126,7 @@ page 5138680 "BET FN Colour Position Matrix"
                 }
                 field("5."; Rec."5.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the 5.';
+                    ToolTip = 'Specifies the 5.';
                     Editable = Editable5_G;
                     Style = Strong;
                     StyleExpr = Emphasize5_G;
@@ -154,8 +145,7 @@ page 5138680 "BET FN Colour Position Matrix"
                 }
                 field("6."; Rec."6.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the 6.';
+                    ToolTip = 'Specifies the 6.';
                     Editable = Editable6_G;
                     Style = Strong;
                     StyleExpr = Emphasize6_G;
@@ -174,8 +164,7 @@ page 5138680 "BET FN Colour Position Matrix"
                 }
                 field("7."; Rec."7.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the 7.';
+                    ToolTip = 'Specifies the 7.';
                     Editable = Editable7_G;
                     Style = Strong;
                     StyleExpr = Emphasize7_G;
@@ -194,8 +183,7 @@ page 5138680 "BET FN Colour Position Matrix"
                 }
                 field("8."; Rec."8.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the 8.';
+                    ToolTip = 'Specifies the 8.';
                     Editable = Editable8_G;
                     Style = Strong;
                     StyleExpr = Emphasize8_G;
@@ -214,8 +202,7 @@ page 5138680 "BET FN Colour Position Matrix"
                 }
                 field("9."; Rec."9.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the 9.';
+                    ToolTip = 'Specifies the 9.';
                     Editable = Editable9_G;
                     Style = Strong;
                     StyleExpr = Emphasize9_G;
@@ -234,8 +221,7 @@ page 5138680 "BET FN Colour Position Matrix"
                 }
                 field("10."; Rec."10.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the 10.';
+                    ToolTip = 'Specifies the 10.';
                     Editable = Editable10_G;
                     Style = Strong;
                     StyleExpr = Emphasize10_G;
@@ -254,16 +240,14 @@ page 5138680 "BET FN Colour Position Matrix"
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -271,38 +255,36 @@ page 5138680 "BET FN Colour Position Matrix"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Line")
             {
                 Caption = 'Line';
                 action("&Description")
                 {
-                    ApplicationArea = All;
                     Caption = 'Description';
                     ToolTip = 'Description';
                     Image = Text;
-                    RunObject = Page "BET FN Colour Position Mtx Txt";
+                    RunObject = page "BET FN Colour Position Mtx Txt";
                     RunPageLink = "Item No." = field("Item No."),
                                   Colour = field(Colour),
                                   "Colour Postion Matrix Line No." = field("Line No.");
                     RunPageView = sorting("Item No.", Colour, "Colour Postion Matrix Line No.", "Line No.");
-                    ShortCutKey = 'Ctrl+B';
+                    ShortcutKey = 'Ctrl+B';
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("&Initialize")
                 {
-                    ApplicationArea = All;
                     Caption = 'Initialize';
                     ToolTip = 'Initialize';
                     Image = NewSparkle;
-                    ShortCutKey = 'Ctrl+F11';
+                    ShortcutKey = 'Ctrl+F11';
 
                     trigger OnAction()
                     begin
@@ -358,8 +340,6 @@ page 5138680 "BET FN Colour Position Matrix"
 
     var
         ColourEditable_G: Boolean;
-        LineTypeEditable_G: Boolean;
-        TextEditable_G: Boolean;
         Editable1_G: Boolean;
         Editable2_G: Boolean;
         Editable3_G: Boolean;
@@ -380,15 +360,17 @@ page 5138680 "BET FN Colour Position Matrix"
         Emphasize8_G: Boolean;
         Emphasize9_G: Boolean;
         Emphasize10_G: Boolean;
+        LineTypeEditable_G: Boolean;
+        TextEditable_G: Boolean;
         ColourPosDescArray: array[10] of Text[25];
 
     procedure GetMaterial(PosCode_P: Code[10]; OldColour_P: Text[35]) ColourText_L: Text[30]
     var
         ColourPos_LT: Record "BET FN Colour Position";
-        FashItem_LT: Record Item;
         MatSeasCol_LT: Record "BET FN Material Season Colours";
-        SeasCode_L: Code[10];
+        FashItem_LT: Record Item;
         MatCode_L: Code[10];
+        SeasCode_L: Code[10];
     begin
         // BEDAV USC 04.11.15 OldColour_P Code10=>Code35
         if FashItem_LT.Get(Rec."Item No.") then
@@ -415,14 +397,14 @@ page 5138680 "BET FN Colour Position Matrix"
         ColourPos_LT: Record "BET FN Colour Position";
         ColPosMxCodeLine_LT: Record "BET FN Colour Position Matrix";
         ColPosMxPosLine_LT: Record "BET FN Colour Position Matrix";
-        SourcRecRef: RecordRef;
-        SourcFieldRef: FieldRef;
         ColPosMxCodeLineRecRef: RecordRef;
-        ColPosMxCodeLineFieldRef: FieldRef;
         ColPosMxPosLineRecRef: RecordRef;
+        SourcRecRef: RecordRef;
+        ColPosMxCodeLineFieldRef: FieldRef;
         ColPosMxPosLineFieldRef: FieldRef;
-        ColourText_L: Text[50];
+        SourcFieldRef: FieldRef;
         Code_L: Text[35];
+        ColourText_L: Text[50];
     begin
         if LP_Lookup then
             case SourcRec_PT."Line Type" of
@@ -435,10 +417,10 @@ page 5138680 "BET FN Colour Position Matrix"
                         if ColPosMxCodeLine_LT.FindLast() then begin
                             ColPosMxCodeLineRecRef.GetTable(ColPosMxCodeLine_LT);
                             ColPosMxCodeLineFieldRef := ColPosMxCodeLineRecRef.Field(FeldNr);
-                            Code_L := ColPosMxCodeLineFieldref.Value();
+                            Code_L := ColPosMxCodeLineFieldRef.Value();
                             SourcRecRef.GetTable(SourcRec_PT);
                             SourcFieldRef := SourcRecRef.Field(FeldNr);
-                            ColourText_L := SourcFieldref.Value();
+                            ColourText_L := SourcFieldRef.Value();
                             SourcFieldRef.Value := GetMaterial(Code_L, ColourText_L);
                             SourcRecRef.Modify();
                             CurrPage.Update();

@@ -58,12 +58,12 @@ codeunit 5079264 "BET FN FN Doc Az Blob Storage" implements "BET FN Fashion Doc 
     var
         BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
         ABSBlobClient: Codeunit "ABS Blob Client";
-        OptionalParameters: Codeunit "ABS Optional Parameters";
         ABSOperationResponse: Codeunit "ABS Operation Response";
+        OptionalParameters: Codeunit "ABS Optional Parameters";
         SourceStream: InStream;
-        FullBlobName: Text;
-        FileName: Text;
         SelectPictureTxt: Label 'Select a file to upload';
+        FileName: Text;
+        FullBlobName: Text;
     begin
         ThrowErrorIfStoragePointerNotEmpty(BETFNFashionDocument);
         BETFNFashionDocTypAssgd.Get(BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type");
@@ -145,8 +145,8 @@ codeunit 5079264 "BET FN FN Doc Az Blob Storage" implements "BET FN Fashion Doc 
     var
         StorageServiceAuthorization: Codeunit "Storage Service Authorization";
         Authorization: Interface "Storage Service Authorization";
-        MissingKeysErr: Label 'Missing ''%1'' or ''%2'' in External Document Setup.', Comment = '%1: Az Shared Access Signature, %2: Az Shared Key';
         DoubleKeysErr: Label 'Please use either ''%1'' or ''%2'' in External Document Setup', Comment = '%1: Az Shared Access Signature, %2: Az Shared Key';
+        MissingKeysErr: Label 'Missing ''%1'' or ''%2'' in External Document Setup.', Comment = '%1: Az Shared Access Signature, %2: Az Shared Key';
     begin
         BETFNFashionDocTypAssgd.TestField("Az Storage Account");
         BETFNFashionDocTypAssgd.TestField("Az Storage Container");
@@ -180,8 +180,8 @@ codeunit 5079264 "BET FN FN Doc Az Blob Storage" implements "BET FN Fashion Doc 
     var
         FileManagement: Codeunit "File Management";
         RecRef: RecordRef;
-        FriendlyName: Text;
         P: Integer;
+        FriendlyName: Text;
     begin
         RecRef.Open(BETFNFashionDocument."Source Table");
         RecRef.GetBySystemId(BETFNFashionDocument."Source SystemId");
@@ -276,7 +276,7 @@ codeunit 5079264 "BET FN FN Doc Az Blob Storage" implements "BET FN Fashion Doc 
         Clear(TempBlob);
         TempFileName := FileManagement.GetSafeFileName(StrSubstNo('connection_test_%1.txt', Format(CurrentDateTime)));
         FileContent := Format(CurrentDateTime);
-        TempBlob.CreateOutStream(FileOutStream, TEXTENCODING::UTF8);
+        TempBlob.CreateOutStream(FileOutStream, TextEncoding::UTF8);
         FileOutStream.WriteText(FileContent);
         TempBlob.CreateInStream(FileInStream);
         ABSOperationResponse := ABSBlobClient.PutBlobBlockBlobStream(TempFileName, FileInStream);
@@ -296,7 +296,7 @@ codeunit 5079264 "BET FN FN Doc Az Blob Storage" implements "BET FN Fashion Doc 
     /// <returns>An account SAS authorization.</returns>
     procedure CreateAccountSAS(URL: Text): Interface "Storage Service Authorization"
     var
-        StorageServiceAuth: codeunit "BET FN Stor Serv Auth SAS URL";
+        StorageServiceAuth: Codeunit "BET FN Stor Serv Auth SAS URL";
         List: List of [Text];
         Query: Text;
     begin

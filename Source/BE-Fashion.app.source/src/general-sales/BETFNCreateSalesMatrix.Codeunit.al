@@ -28,33 +28,33 @@ codeunit 5079331 "BET FN Create Sales Matrix"
     end;
 
     var
-        TempInventoryMatrix_GT: Record "BET FN Inventory Matrix" temporary;
-        Item_GT: Record Item;
-        SizeRunsAssi_GT: Record "BET FN Size Runs Assigned";
         ColoursAssi_GT: Record "BET FN Colours Assigned";
+        TempInventoryMatrix_GT: Record "BET FN Inventory Matrix" temporary;
+        SizeRunsAssi_GT: Record "BET FN Size Runs Assigned";
         Item2_GT: Record Item;
-        SalesLine_GT: Record "Sales Line";
-        SalesLine2_GT: Record "Sales Line";
-        PurchaseLine_GT: Record "Purchase Line";
+        Item_GT: Record Item;
         PurchaseLine2_GT: Record "Purchase Line";
-        B_G: array[20] of Decimal;
-        V_G: array[20] of Decimal;
-        A_G: array[20] of Decimal;
-        E_G: array[20] of Decimal;
-        O_G: array[20] of Decimal;
-        F_G: array[20] of Decimal;
-        FT_G: array[20] of Decimal;
+        PurchaseLine_GT: Record "Purchase Line";
+        SalesLine2_GT: Record "Sales Line";
+        SalesLine_GT: Record "Sales Line";
         G_G: array[20] of Code[10];
-        BG_G: Decimal;
-        VG_G: Decimal;
-        EG_G: Decimal;
-        OG_G: Decimal;
-        AG_G: Decimal;
-        FG_G: Decimal;
-        FTG_G: Decimal;
-        lfd_G: Integer;
         LocationCode_G: Code[20];
+        A_G: array[20] of Decimal;
+        AG_G: Decimal;
+        B_G: array[20] of Decimal;
+        BG_G: Decimal;
+        E_G: array[20] of Decimal;
+        EG_G: Decimal;
+        F_G: array[20] of Decimal;
+        FG_G: Decimal;
+        FT_G: array[20] of Decimal;
+        FTG_G: Decimal;
+        O_G: array[20] of Decimal;
+        OG_G: Decimal;
+        V_G: array[20] of Decimal;
+        VG_G: Decimal;
         k_G: Integer;
+        lfd_G: Integer;
 
     procedure DeleteLines(Item_PT: Record Item)
     var

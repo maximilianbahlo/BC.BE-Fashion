@@ -148,10 +148,10 @@ report 5079251 "BET FN Create Price Mgt Lns"
         PriceManagementLine_GT: Record "BET FN Price Mgt Line";
         Item_GT: Record Item;
         DialogMgt_GC: Codeunit "BET FN Dialog Mgt";
-        No_G: Integer;
-        ProposeReductionValue_G: Decimal;
-        HideDialog_G: Boolean;
         CalledWithItemFilters_G: Boolean;
+        HideDialog_G: Boolean;
+        ProposeReductionValue_G: Decimal;
+        No_G: Integer;
 
     procedure HideDialog(HideDialog_P: Boolean)
     begin

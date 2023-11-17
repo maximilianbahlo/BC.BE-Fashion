@@ -12,7 +12,7 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
             field("BET FN No. 2"; Rec."No. 2")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the No. 2.';
+                ToolTip = 'Specifies the No. 2.';
             }
         }
 
@@ -21,7 +21,7 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
             field("BET FN Vendor Name"; Rec."BET FN Vendor Name")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Vendor Name.';
+                ToolTip = 'Specifies the Vendor Name.';
             }
         }
 
@@ -30,32 +30,32 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
             field("BET FN Item Category Desc"; Rec."BET FN Item Category Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Item Category Description.';
+                ToolTip = 'Specifies the Item Category Description.';
             }
             field("BET FN Country/Region of Origin Code"; Rec."Country/Region of Origin Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Country/Region of Origin Code.';
+                ToolTip = 'Specifies the Country/Region of Origin Code.';
             }
             field("BET FN Country/Region Purchased Code"; Rec."Country/Region Purchased Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Country/Region Purchased Code.';
+                ToolTip = 'Specifies the Country/Region Purchased Code.';
             }
             field("BET FN Gross Weight"; Rec."Gross Weight")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Gross Weight.';
+                ToolTip = 'Specifies the Gross Weight.';
             }
             field("BET FN Net Weight"; Rec."Net Weight")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Net Weight.';
+                ToolTip = 'Specifies the Net Weight.';
             }
             field("BET FN No Check Unit Cost Nec"; Rec."BET FN No Check Unit Cost Nec")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies if a check of the Unit Cost is not necessary.';
+                ToolTip = 'Specifies if a check of the Unit Cost is not necessary.';
             }
         }
 
@@ -64,59 +64,59 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
             field("BET FN Description 2"; Rec."Description 2")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Description 2.';
+                ToolTip = 'Specifies the Description 2.';
             }
             field("BET FN Model Status"; Rec."BET FN Model Status")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Model Status.';
+                ToolTip = 'Specifies the Model Status.';
             }
             field("BET FN Division"; Rec."BET FN Division")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Division.';
+                ToolTip = 'Specifies the Division.';
             }
             field("BET FN Division Description"; Rec."BET FN Division Description")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Division Description.';
+                ToolTip = 'Specifies the Division Description.';
                 Visible = DivisionVisible;
             }
             field("BET FN Main Waregroup"; Rec."BET FN Main Waregroup")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Main Waregroup.';
+                ToolTip = 'Specifies the Main Waregroup.';
                 Visible = MainWaregroupVisible;
             }
             field("BET FN Main Waregroup Desc"; Rec."BET FN Main Waregroup Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Main Waregroup Description.';
+                ToolTip = 'Specifies the Main Waregroup Description.';
             }
             field("BET FN Brand"; Rec."BET FN Brand")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Brand.';
+                ToolTip = 'Specifies the Brand.';
             }
             field("BET FN Brand Description"; Rec."BET FN Brand Description")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Brand Description.';
+                ToolTip = 'Specifies the Brand Description.';
             }
             field("BET FN Collection"; Rec."BET FN Collection")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Collection.';
+                ToolTip = 'Specifies the Collection.';
             }
             field("BET FN Collection Description"; Rec."BET FN Collection Description")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Collection Description.';
+                ToolTip = 'Specifies the Collection Description.';
             }
             field("BET FN Season"; Rec."BET FN Season")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Season.';
+                ToolTip = 'Specifies the Season.';
             }
         }
 
@@ -153,7 +153,7 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
             {
                 ApplicationArea = All;
                 Caption = 'Card';
-                Tooltip = 'Card';
+                ToolTip = 'Card';
                 Image = ViewPage;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#28321 - Pending removal- This action will be removed in the future and moved to the Navigation->Item and Processing (root).';
@@ -180,7 +180,7 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
             {
                 ApplicationArea = All;
                 Caption = 'Card';
-                Tooltip = 'Card';
+                ToolTip = 'Card';
                 Image = ViewPage;
 
                 trigger OnAction()
@@ -204,7 +204,7 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
             {
                 ApplicationArea = All;
                 Caption = 'Advanced Texts';
-                Tooltip = 'Advanced Texts';
+                ToolTip = 'Advanced Texts';
                 Image = Text;
 
                 trigger OnAction()
@@ -223,7 +223,7 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
                 Caption = 'Picture';
                 ToolTip = 'Picture';
                 Image = Picture;
-                RunObject = Page "BET FN Item Picture Part";
+                RunObject = page "BET FN Item Picture Part";
                 RunPageLink = "No." = field("No."),
                                   "Date Filter" = field("Date Filter"),
                                   "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
@@ -240,38 +240,38 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
             {
                 ApplicationArea = All;
                 Caption = 'Deducer Entries';
-                Tooltip = 'Deducer Entries';
+                ToolTip = 'Deducer Entries';
                 Image = ValueLedger;
-                RunObject = Page "BET FN Price Mgt Entries";
+                RunObject = page "BET FN Price Mgt Entries";
                 RunPageLink = "Item No." = field("No.");
-                RunPageView = SORTING("Entry No.");
+                RunPageView = sorting("Entry No.");
             }
             action("BET FN Sales Bonus Entries")
             {
                 ApplicationArea = All;
                 Caption = 'Sales Bonus Entries';
-                Tooltip = 'Sales Bonus Entries';
+                ToolTip = 'Sales Bonus Entries';
                 Image = EntriesList;
-                RunObject = Page "BET FN Sales Bonus Entries";
-                RunPageLink = "Item No." = FIELD("No.");
+                RunObject = page "BET FN Sales Bonus Entries";
+                RunPageLink = "Item No." = field("No.");
             }
             action("BET FN Correction Entries")
             {
                 ApplicationArea = All;
                 Caption = 'Correction Entries';
-                Tooltip = 'Correction Entries';
+                ToolTip = 'Correction Entries';
                 Image = EntriesList;
-                RunObject = Page "BET FN Correction Entry Item";
-                RunPageLink = "Item No." = FIELD("No.");
+                RunObject = page "BET FN Correction Entry Item";
+                RunPageLink = "Item No." = field("No.");
                 RunPageView = sorting("Item No.", "Correction Done");
             }
             action("BET FN NOS Sales Entry To Replenish")
             {
                 ApplicationArea = All;
                 Caption = 'NOS Sales Entry to Replenish';
-                Tooltip = 'NOS Sales Entry to Replenish';
+                ToolTip = 'NOS Sales Entry to Replenish';
                 Image = EntriesList;
-                RunObject = Page "BET FN NOS Sales Ent To Rplnsh";
+                RunObject = page "BET FN NOS Sales Ent To Rplnsh";
                 RunPageLink = "Item No." = field("No.");
                 RunPageView = sorting("Item No.");
             }
@@ -283,7 +283,7 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
             {
                 ApplicationArea = All;
                 Caption = 'Manual Restocking';
-                Tooltip = 'Manual Restocking';
+                ToolTip = 'Manual Restocking';
                 Image = TransferToLines;
 
                 trigger OnAction()
@@ -322,7 +322,7 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
                 {
                     ApplicationArea = All;
                     Caption = 'Advanced Inventory Information';
-                    Tooltip = 'Advanced Inventory Information';
+                    ToolTip = 'Advanced Inventory Information';
                     Image = ItemTracing;
 
                     trigger OnAction()
@@ -359,9 +359,9 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
             {
                 ApplicationArea = All;
                 Caption = 'Calculated';
-                Tooltip = 'Calculated';
+                ToolTip = 'Calculated';
                 Image = ItemAvailability;
-                RunObject = Page "BET FN Whole Sale Availability";
+                RunObject = page "BET FN Whole Sale Availability";
                 RunPageLink = "Item No." = field("No.");
                 RunPageView = sorting("Item No.", "Colour Code");
             }
@@ -369,7 +369,7 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
             {
                 ApplicationArea = All;
                 Caption = 'Item Availibility Matrix';
-                Tooltip = 'View the availability for an item.';
+                ToolTip = 'View the availability for an item.';
                 Image = Reconcile;
 
                 trigger OnAction()
@@ -391,7 +391,7 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
                 Caption = 'Reservation Entries';
                 ToolTip = 'Reservation Entries';
                 Image = ReservationLedger;
-                RunObject = Page "Reservation Entries";
+                RunObject = page "Reservation Entries";
                 RunPageLink = "Reservation Status" = const(Reservation),
                                       "Item No." = field("No.");
                 RunPageView = sorting("Item No.", "Variant Code", "Location Code", "Reservation Status");
@@ -402,7 +402,7 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
                 Caption = 'Value Entries';
                 ToolTip = 'Value Entries';
                 Image = ValueLedger;
-                RunObject = Page "Value Entries";
+                RunObject = page "Value Entries";
                 RunPageLink = "Item No." = field("No.");
                 RunPageView = sorting("Item No.");
             }
@@ -426,7 +426,7 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
                 Caption = 'Warehouse Entries';
                 ToolTip = 'Warehouse Entries';
                 Image = BinLedger;
-                RunObject = Page "Warehouse Entries";
+                RunObject = page "Warehouse Entries";
                 RunPageLink = "Item No." = field("No.");
                 RunPageView = sorting("Item No.", "Bin Code", "Location Code", "Variant Code", "Unit of Measure Code", "Lot No.", "Serial No.", "Entry Type", Dedicated);
             }

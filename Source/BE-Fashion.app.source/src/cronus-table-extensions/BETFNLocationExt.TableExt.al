@@ -216,7 +216,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
 
             CalcFormula = - sum("Item Ledger Entry".Quantity where("Location Code" = field(Code),
                                                                    "Posting Date" = field("BET FN Date Filter"),
-                                                                   "Item Category Code" = FIELD("BET FN Item Category Filter"),
+                                                                   "Item Category Code" = field("BET FN Item Category Filter"),
                                                                    "BET FN Colour" = field("BET FN Colour Filter"),
                                                                    "BET FN Size Run" = field("BET FN Size Run Filter"),
                                                                    "BET FN Size" = field("BET FN Size Filter"),
@@ -352,7 +352,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         field(5079403; "BET FN Shipping Agent Code"; Code[10])
         {
             DataClassification = CustomerContent;
-            AccessByPermission = TableData "Shipping Agent Services" = R;
+            AccessByPermission = tabledata "Shipping Agent Services" = R;
             Caption = 'Shipping Agent Code';
             TableRelation = "Shipping Agent";
 
@@ -691,13 +691,13 @@ tableextension 5407866 "BET FN Location Ext" extends Location
 
         key("BET FN Key10"; "BET FN Ranking", "BET FN Sequence")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
         key("BET FN Key11"; "BET FN Ranking", "BET FN Sequence For Distrn")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
-        key("BET FN Key12"; "BET FN Attached to Company")
+        key("BET FN Key12"; "BET FN Attached To Company")
         {
         }
     }

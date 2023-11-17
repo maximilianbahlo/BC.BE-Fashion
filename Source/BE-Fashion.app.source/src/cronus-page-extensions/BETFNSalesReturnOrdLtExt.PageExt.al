@@ -33,49 +33,49 @@ pageextension 5079208 "BET FN Sales Return Ord Lt Ext" extends "Sales Return Ord
             field("BET FN Prices Including VAT"; Rec."Prices Including VAT")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies if the prices include VAT.';
+                ToolTip = 'Specifies if the prices include VAT.';
             }
             field("BET FN Order Quantity"; Rec."BET FN Order Quantity")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Order Quantity.';
+                ToolTip = 'Specifies the Order Quantity.';
             }
             field("BET FN Outstanding Order Qty"; Rec."BET FN Outstanding Order Qty")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Outstanding Order Quantity.';
+                ToolTip = 'Specifies the Outstanding Order Quantity.';
             }
             field("BET FN Net Outstanding Ord Amt"; Rec."BET FN Net Outstanding Ord Amt")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Net Outstanding Order Amount.';
+                ToolTip = 'Specifies the Net Outstanding Order Amount.';
                 BlankZero = true;
             }
             field("BET FN Shipment Method Code"; Rec."Shipment Method Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Shipment Method Code.';
+                ToolTip = 'Specifies the Shipment Method Code.';
             }
             field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Shipment Method Description.';
+                ToolTip = 'Specifies the Shipment Method Description.';
             }
             field("BET FN Payment Method Code"; Rec."Payment Method Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Payment Method Code.';
+                ToolTip = 'Specifies the Payment Method Code.';
             }
             field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Payment Method Description.';
+                ToolTip = 'Specifies the Payment Method Description.';
             }
 
             field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Payment Terms Description.';
+                ToolTip = 'Specifies the Payment Terms Description.';
             }
         }
 
@@ -110,7 +110,7 @@ pageextension 5079208 "BET FN Sales Return Ord Lt Ext" extends "Sales Return Ord
             {
                 ApplicationArea = All;
                 Caption = 'External Documents';
-                Tooltip = 'Open the list of attached external documents.';
+                ToolTip = 'Open the list of attached external documents.';
                 Image = NewSparkle;
                 Visible = ExtDocsNewVisible_G;
 
@@ -127,7 +127,7 @@ pageextension 5079208 "BET FN Sales Return Ord Lt Ext" extends "Sales Return Ord
             {
                 ApplicationArea = All;
                 Caption = 'External Documents';
-                Tooltip = 'Open the list of attached external documents.';
+                ToolTip = 'Open the list of attached external documents.';
                 Image = Approve;
                 Visible = ExtDocsVisible_G;
 
@@ -158,8 +158,8 @@ pageextension 5079208 "BET FN Sales Return Ord Lt Ext" extends "Sales Return Ord
     end;
 
     var
-        ExtDocsVisible_G: Boolean;
         ExtDocsNewVisible_G: Boolean;
+        ExtDocsVisible_G: Boolean;
 
     local procedure SetActionsVisible()
     var

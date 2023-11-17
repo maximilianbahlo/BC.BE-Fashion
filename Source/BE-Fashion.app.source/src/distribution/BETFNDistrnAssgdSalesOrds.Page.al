@@ -14,18 +14,18 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
     SourceTable = "Sales Header";
     SourceTableView = where("Document Type" = filter(Order));
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                     Importance = Promoted;
 
                     trigger OnAssistEdit()
@@ -36,8 +36,7 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
                 }
                 field("Order Type (fix)"; Rec."BET FN Order Type Fix")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Type (fix).';
+                    ToolTip = 'Specifies the Order Type (fix).';
                     Caption = 'Order Type/Block Order';
                     Visible = false;
                     ObsoleteState = Pending;
@@ -46,13 +45,11 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
                 }
                 field("Block Order"; Rec."BET FN Block Order")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if Order is blocked.';
+                    ToolTip = 'Specifies if Order is blocked.';
                 }
                 field("Sell-to Customer No."; Rec."Sell-to Customer No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sell-to Customer No.';
+                    ToolTip = 'Specifies the Sell-to Customer No.';
                     Importance = Promoted;
 
                     trigger OnValidate()
@@ -62,98 +59,80 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
                 }
                 field("Sell-to Customer Name"; Rec."Sell-to Customer Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sell-to Customer Name.';
+                    ToolTip = 'Specifies the Sell-to Customer Name.';
                 }
                 field("Sell-to Address"; Rec."Sell-to Address")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sell-to Address.';
+                    ToolTip = 'Specifies the Sell-to Address.';
                 }
                 field("Sell-to Address 2"; Rec."Sell-to Address 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sell-to Address 2.';
+                    ToolTip = 'Specifies the Sell-to Address 2.';
                     Importance = Additional;
                 }
                 field("Sell-to Post Code"; Rec."Sell-to Post Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sell-to Post Code.';
+                    ToolTip = 'Specifies the Sell-to Post Code.';
                 }
                 field("Sell-to City"; Rec."Sell-to City")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sell-to City.';
+                    ToolTip = 'Specifies the Sell-to City.';
                 }
                 field("Agent No."; Rec."BET FN Agent No")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Agent No.';
+                    ToolTip = 'Specifies the Agent No.';
                     Importance = Additional;
                 }
                 field("Business Type"; Rec."BET FN Business Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Business Type.';
+                    ToolTip = 'Specifies the Business Type.';
                 }
                 field("Posting Date"; Rec."Posting Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Posting Date.';
+                    ToolTip = 'Specifies the Posting Date.';
                 }
                 field("Order Date"; Rec."Order Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Date.';
+                    ToolTip = 'Specifies the Order Date.';
                 }
                 field("Document Date"; Rec."Document Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Date.';
+                    ToolTip = 'Specifies the Document Date.';
                 }
                 field("Requested Delivery Date"; Rec."Requested Delivery Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Requested Delivery Date.';
+                    ToolTip = 'Specifies the Requested Delivery Date.';
                 }
                 field("Shipment Date"; Rec."Shipment Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipment Date.';
+                    ToolTip = 'Specifies the Shipment Date.';
                 }
                 field("External Document No."; Rec."External Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the External Document No.';
+                    ToolTip = 'Specifies the External Document No.';
                 }
                 field("Salesperson Code"; Rec."Salesperson Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Salesperson Code.';
+                    ToolTip = 'Specifies the Salesperson Code.';
                 }
                 field("Customer Price Group"; Rec."Customer Price Group")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer Price Group.';
+                    ToolTip = 'Specifies the Customer Price Group.';
                     Importance = Additional;
                 }
                 field("Responsibility Center"; Rec."Responsibility Center")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Responsibility Center.';
+                    ToolTip = 'Specifies the Responsibility Center.';
                     Importance = Additional;
                 }
                 field(Status; Rec.Status)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Status.';
+                    ToolTip = 'Specifies the Status.';
                     Importance = Promoted;
                 }
             }
             part(SalesHeader; "BET FN Distrn Assgd Sales Subp")
             {
-                ApplicationArea = All;
                 SubPageLink = "BET FN Attached To Blk Ord No" = field("No.");
             }
             group(Invoicing)
@@ -161,8 +140,7 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
                 Caption = 'Invoicing';
                 field("Bill-to Customer No."; Rec."Bill-to Customer No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Bill-to Customer No.';
+                    ToolTip = 'Specifies the Bill-to Customer No.';
                     Importance = Promoted;
 
                     trigger OnValidate()
@@ -172,63 +150,51 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
                 }
                 field("Bill-to Contact No."; Rec."Bill-to Contact No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Bill-to Contact No.';
+                    ToolTip = 'Specifies the Bill-to Contact No.';
                 }
                 field("Bill-to Name"; Rec."Bill-to Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Bill-to Name.';
+                    ToolTip = 'Specifies the Bill-to Name.';
                 }
                 field("Bill-to Address"; Rec."Bill-to Address")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Bill-to Address.';
+                    ToolTip = 'Specifies the Bill-to Address.';
                 }
                 field("Bill-to Address 2"; Rec."Bill-to Address 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Bill-to Address 2.';
+                    ToolTip = 'Specifies the Bill-to Address 2.';
                 }
                 field("Bill-to Post Code"; Rec."Bill-to Post Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Bill-to Post Code.';
+                    ToolTip = 'Specifies the Bill-to Post Code.';
                 }
                 field("Bill-to City"; Rec."Bill-to City")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Bill-to City.';
+                    ToolTip = 'Specifies the Bill-to City.';
                 }
                 field("Bill-to Contact"; Rec."Bill-to Contact")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Bill-to Contact.';
+                    ToolTip = 'Specifies the Bill-to Contact.';
                 }
                 field("Customer Type"; Rec."BET FN Customer Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer Type.';
+                    ToolTip = 'Specifies the Customer Type.';
                 }
                 field("Shortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shortcut Dimension 1 Code.';
+                    ToolTip = 'Specifies the Shortcut Dimension 1 Code.';
                 }
                 field("Shortcut Dimension 2 Code"; Rec."Shortcut Dimension 2 Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shortcut Dimension 2 Code.';
+                    ToolTip = 'Specifies the Shortcut Dimension 2 Code.';
                 }
                 field("Payment Method Code"; Rec."Payment Method Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Payment Method Code.';
+                    ToolTip = 'Specifies the Payment Method Code.';
                 }
                 field("Prices Including VAT"; Rec."Prices Including VAT")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the prices include VAT.';
+                    ToolTip = 'Specifies if the prices include VAT.';
 
                     trigger OnValidate()
                     begin
@@ -241,91 +207,74 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
                 Caption = 'Shipping';
                 field("Ship-to Code"; Rec."Ship-to Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ship-to Code.';
+                    ToolTip = 'Specifies the Ship-to Code.';
                     Importance = Promoted;
                 }
                 field("Ship-to Name"; Rec."Ship-to Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ship-to Name.';
+                    ToolTip = 'Specifies the Ship-to Name.';
                 }
                 field("Ship-to Address"; Rec."Ship-to Address")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ship-to Address.';
+                    ToolTip = 'Specifies the Ship-to Address.';
                 }
                 field("Ship-to Address 2"; Rec."Ship-to Address 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ship-to Address 2.';
+                    ToolTip = 'Specifies the Ship-to Address 2.';
                 }
                 field("Ship-to Post Code"; Rec."Ship-to Post Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ship-to Post Code.';
+                    ToolTip = 'Specifies the Ship-to Post Code.';
                 }
                 field("Ship-to City"; Rec."Ship-to City")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ship-to City.';
+                    ToolTip = 'Specifies the Ship-to City.';
                 }
                 field("Ship-to Contact"; Rec."Ship-to Contact")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ship-to Contact.';
+                    ToolTip = 'Specifies the Ship-to Contact.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Code.';
+                    ToolTip = 'Specifies the Location Code.';
                     Importance = Promoted;
                 }
                 field("Outbound Whse. Handling Time"; Rec."Outbound Whse. Handling Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Outbound Warehouse Handling Time.';
+                    ToolTip = 'Specifies the Outbound Warehouse Handling Time.';
                 }
                 field("Shipment Method Code"; Rec."Shipment Method Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipment Method Code.';
+                    ToolTip = 'Specifies the Shipment Method Code.';
                 }
                 field("Shipping Agent Code"; Rec."Shipping Agent Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipping Agent Code.';
+                    ToolTip = 'Specifies the Shipping Agent Code.';
                 }
                 field("Shipping Agent Service Code"; Rec."Shipping Agent Service Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipping Agent Service Code.';
+                    ToolTip = 'Specifies the Shipping Agent Service Code.';
                 }
                 field("Shipping Time"; Rec."Shipping Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipping Time.';
+                    ToolTip = 'Specifies the Shipping Time.';
                 }
                 field("Late Order Shipping"; Rec."Late Order Shipping")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Late Order Shipping.';
+                    ToolTip = 'Specifies the Late Order Shipping.';
                 }
                 field("Package Tracking No."; Rec."Package Tracking No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Package Tracking No.';
+                    ToolTip = 'Specifies the Package Tracking No.';
                 }
                 field("<Shipment Date_>"; Rec."Shipment Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipment Date.';
+                    ToolTip = 'Specifies the Shipment Date.';
                     Importance = Promoted;
                 }
                 field("Shipping Advice"; Rec."Shipping Advice")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipping Advice.';
+                    ToolTip = 'Specifies the Shipping Advice.';
                 }
             }
             group(Payment)
@@ -333,18 +282,15 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
                 Caption = 'Payment';
                 field("Payment Terms Code"; Rec."Payment Terms Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Payment Terms Code.';
+                    ToolTip = 'Specifies the Payment Terms Code.';
                 }
                 field("<Document Date_>"; Rec."Document Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Date.';
+                    ToolTip = 'Specifies the Document Date.';
                 }
                 field("Due Date"; Rec."Due Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Due Date.';
+                    ToolTip = 'Specifies the Due Date.';
                 }
             }
             group("Foreign Trade")
@@ -352,8 +298,7 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
                 Caption = 'Foreign Trade';
                 field("Currency Code"; Rec."Currency Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Currency Code.';
+                    ToolTip = 'Specifies the Currency Code.';
 
                     trigger OnAssistEdit()
                     begin
@@ -367,33 +312,27 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
                 }
                 field("EU 3-Party Trade"; Rec."EU 3-Party Trade")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the EU 3-Party Trade.';
+                    ToolTip = 'Specifies the EU 3-Party Trade.';
                 }
                 field("Transaction Type"; Rec."Transaction Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Transaction Type.';
+                    ToolTip = 'Specifies the Transaction Type.';
                 }
                 field("Transaction Specification"; Rec."Transaction Specification")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Transaction Specification.';
+                    ToolTip = 'Specifies the Transaction Specification.';
                 }
                 field("Transport Method"; Rec."Transport Method")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Transport Method.';
+                    ToolTip = 'Specifies the Transport Method.';
                 }
                 field("Exit Point"; Rec."Exit Point")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Exit Point.';
+                    ToolTip = 'Specifies the Exit Point.';
                 }
                 field("Area"; Rec.Area)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Area.';
+                    ToolTip = 'Specifies the Area.';
                 }
             }
             group(Discounts)
@@ -401,78 +340,64 @@ page 5079296 "BET FN Distrn Assgd Sales Ords"
                 Caption = 'Discounts';
                 field("Supplier Condition"; Rec."BET FN Supplier Condition")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Supplier Condition.';
+                    ToolTip = 'Specifies the Supplier Condition.';
                 }
                 field("Discount Type"; Rec."BET FN Discount Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Discount Type.';
+                    ToolTip = 'Specifies the Discount Type.';
                 }
                 field("1. Discount %"; Rec."BET FN Discount 1 Pctg")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the 1. Discount %.';
+                    ToolTip = 'Specifies the 1. Discount %.';
                 }
                 field("2. Discount %"; Rec."BET FN Discount 2 Pctg")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the 2. Discount %.';
+                    ToolTip = 'Specifies the 2. Discount %.';
                 }
                 field("3. Discount %"; Rec."BET FN Discount 3 Pctg")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the 3. Discount %.';
+                    ToolTip = 'Specifies the 3. Discount %.';
                 }
                 field("4. Discount %"; Rec."BET FN Discount 4 Pctg")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the 4. Discount %.';
+                    ToolTip = 'Specifies the 4. Discount %.';
                 }
                 field("5. Discount %"; Rec."BET FN Discount 5 Pctg")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the 5. Discount %.';
+                    ToolTip = 'Specifies the 5. Discount %.';
                 }
                 field("Whole Discount %"; Rec."BET FN Whole Discount Pctg")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Whole Discount %.';
+                    ToolTip = 'Specifies the Whole Discount %.';
                     Importance = Promoted;
                 }
                 field("<Payment Terms Code_>"; Rec."Payment Terms Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Payment Terms Code.';
+                    ToolTip = 'Specifies the Payment Terms Code.';
                 }
                 field("Valuta Days"; Rec."BET FN Value Date Days")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Valuta Days.';
+                    ToolTip = 'Specifies the Valuta Days.';
                 }
                 field("Valuta Date"; Rec."BET FN Value Date Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Valuta Date.';
+                    ToolTip = 'Specifies the Valuta Date.';
                 }
                 field("<Due Date_>"; Rec."Due Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Due Date.';
+                    ToolTip = 'Specifies the Due Date.';
                     Importance = Promoted;
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }

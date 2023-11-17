@@ -12,13 +12,12 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Source Table No."; Rec."Source Table No.")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the table id where external documents should be attached.';
 
                     trigger OnValidate()
@@ -28,24 +27,20 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
                 }
                 field("Source Table Name"; Rec."Source Table Name")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the name of the source table.';
                     Caption = 'Table Name';
                     Editable = false;
                 }
                 field("Show Colour Code"; Rec."Show Colour Code")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies if the colour code is visible in the external document list.';
                 }
                 field("Show Output Sequence"; Rec."Show Output Sequence")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies if the output sequence is visible in the external document list.';
                 }
                 field("Use Media on Source Table"; Rec."Use Media on Source Table")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies if the default image will also be stored on the media field of the item and colours assigned table.';
 
                     trigger OnValidate()
@@ -55,31 +50,27 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
                 }
                 field("No. of Assigned Att. Types"; Rec."No. of Assigned Att. Types")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the number of assigned attachment types.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079201; Links)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079200; Notes)
             {
-                ApplicationArea = All;
             }
         }
     }
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             action(DocTypes)
             {
-                ApplicationArea = All;
                 Caption = 'Assigned Attachment Types';
                 Image = EditList;
                 ToolTip = 'Show the assigned attachment types.';
@@ -102,19 +93,17 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
             }
             action("All Tables")
             {
-                ApplicationArea = All;
                 Caption = 'All Tables';
                 ToolTip = 'All Tables.';
-                RunObject = Page "All Objects";
+                RunObject = page "All Objects";
                 RunPageLink = "Object Type" = const(Table);
                 Image = Table;
             }
             action("All Tables2")
             {
-                ApplicationArea = All;
                 Caption = 'All Tables';
                 ToolTip = 'All Tables.';
-                RunObject = Page "Customer List";
+                RunObject = page "Customer List";
                 Image = Table;
                 Visible = false;
                 Enabled = false;

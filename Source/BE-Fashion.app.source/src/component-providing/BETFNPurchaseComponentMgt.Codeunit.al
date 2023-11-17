@@ -4,26 +4,20 @@
 /// </summary>
 codeunit 5407730 "BET FN Purchase Component Mgt"
 {
-    // beterna MTH 25.07.18 erstellt für Komponentenbeistellung (KBS)
-    // beterna CLI 09.07.2019 #1304 Berechnung Einstandspreis in Fkt. UpdatePurchLineComponentCost angepasst
 
-
-    trigger OnRun()
-    begin
-    end;
 
     [Obsolete('Replaced by CreateOrUpdateProductionCompLine2()', '22.0')]
     procedure CreateOrUpdateProductionCompLine(var PurchaseLine_PT: Record "Purchase Line"; var xPurchaseLine_PT: Record "Purchase Line"; RunTrigger_P: Boolean)
     var
-        Item_LT: Record Item;
         ProvidingSetup_LT: Record "BET FN Providing Setup";
+        PurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
+        Item_LT: Record Item;
         ProductionBOMHeader_LT: Record "Production BOM Header";
         ProductionBOMLine_LT: Record "Production BOM Line";
-        PurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
-        LineNo_L: Integer;
-        QtyChange_L: Boolean;
         CancelQtyChange_L: Boolean;
         OverShipQtyChange_L: Boolean;
+        QtyChange_L: Boolean;
+        LineNo_L: Integer;
     begin
 
         if PurchaseLine_PT."Document Type" <> PurchaseLine_PT."Document Type"::Order then
@@ -140,13 +134,13 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
     var
 
         ProvidingSetup_LT: Record "BET FN Providing Setup";
+        PurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
+        BomComponent: Record "BOM Component";
+        Item_LT: Record Item;
         ProductionBOMHeader_LT: Record "Production BOM Header";
         ProductionBOMLine_LT: Record "Production BOM Line";
-        PurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
-        Item_LT: Record Item;
-        BomComponent: Record "BOM Component";
-        IsHandled: Boolean;
         ExistPurchCompLine: Boolean;
+        IsHandled: Boolean;
         OnlyQtyIsChanged: Boolean;
     begin
         //Änderung erfolgt im falschen Mandanten, und muss nicht ausgeführt werden
@@ -251,8 +245,8 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
     procedure CopyComponentLine(PurchaseComponentLine_PT: Record "BET FN Purchase Component Line"; AskConfirm_P: Boolean)
     var
-        PurchaseLine_LT: Record "Purchase Line";
         NEWPurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
+        PurchaseLine_LT: Record "Purchase Line";
         LineNo_L: Integer;
         CopyComponentQst: Label 'Do You really want to copy the component "%1" to all other lines of purchase order "%2"?', Comment = '%1, %2';
     begin
@@ -299,8 +293,8 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
     procedure GetComponentProvidings(PurchaseHeader_PT: Record "Purchase Header")
     var
-        BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr";
         BETFNComponentProvDtlLn: Record "BET FN Component Prov Dtl Ln";
+        BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr";
     begin
 
         Clear(BETFNComponentProvidingHdr);
@@ -367,15 +361,15 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
     procedure UnitCostDeployBom(var PurchOrderComponent_PT: Record "BET FN Purchase Component Line") UnitCostLCY_R: Decimal
     var
         Item_LT: Record Item;
-        ProductionBOMHeader_LT: Record "Production BOM Header";
         UpperLevelItem_LT: Record Item;
+        ProductionBOMHeader_LT: Record "Production BOM Header";
         ProductionBOMLine_LT: array[99] of Record "Production BOM Line";
         VersionMgt_LC: Codeunit VersionManagement;
+        NoList_L: array[99] of Code[20];
+        VersionCode_L: array[99] of Code[20];
         Quantity_L: array[99] of Decimal;
         Level_L: Integer;
         NoListType_L: array[99] of Option Item,"Production BOM";
-        VersionCode_L: array[99] of Code[20];
-        NoList_L: array[99] of Code[20];
     begin
         Item_LT.Get(PurchOrderComponent_PT."Item No.");
 
@@ -407,12 +401,12 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
     local procedure UnitCostBOMLoop(var Level_P: Integer; var ProductionBOMLine_PT: array[99] of Record "Production BOM Line"; var NoListType_P: array[99] of Option Item,"Production BOM"; var UpperLevelItem_PT: Record Item; var NoList_P: array[99] of Code[20]; var VersionCode_P: array[99] of Code[20]; PurchOrderComponent_PT: Record "BET FN Purchase Component Line"; Item_PT: Record Item; var Quantity_P: array[99] of Decimal; var UnitCostLCY_P: Decimal): Boolean
     var
         CompItem_LT: Record Item;
-        VersionMgt_LC: Codeunit VersionManagement;
         UOMMgt_LC: Codeunit "Unit of Measure Management";
-        NextLevel_L: Integer;
-        QtyPerUnitOfMeasure_L: Decimal;
-        BOMQty_L: Decimal;
+        VersionMgt_LC: Codeunit VersionManagement;
         UoM_L: Code[10];
+        BOMQty_L: Decimal;
+        QtyPerUnitOfMeasure_L: Decimal;
+        NextLevel_L: Integer;
     begin
         while ProductionBOMLine_PT[Level_P].Next() = 0 do begin
             Level_P -= 1;
@@ -502,8 +496,8 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
     procedure UpdatePurchHeaderComponentCost(PurchaseHeader_PT: Record "Purchase Header"; CalledFromRelease_P: Boolean)
     var
-        PurchaseLine_LT: Record "Purchase Line";
         ProvidingSetup_LT: Record "BET FN Providing Setup";
+        PurchaseLine_LT: Record "Purchase Line";
     begin
         if not ProvidingSetup_LT.Get() then
             exit;
@@ -526,10 +520,10 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
     procedure UpdatePurchLineComponentCost(var PurchaseLine_PT: Record "Purchase Line")
     var
-        PurchOrderComponent_LT: Record "BET FN Purchase Component Line";
-        OrderLine_LT: Record "Purchase Line";
-        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
         ProvidingSetup_LT: Record "BET FN Providing Setup";
+        PurchOrderComponent_LT: Record "BET FN Purchase Component Line";
+        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
+        OrderLine_LT: Record "Purchase Line";
         CompCost_L: Decimal;
     begin
 
@@ -587,9 +581,9 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
     procedure InitValuesFromPurchaseLine(var BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line"; PurchaseLine: Record "Purchase Line"; RunTrigger: Boolean)
     var
-        Vendor: Record Vendor;
         ProvidingSetup: Record "BET FN Providing Setup";
         PurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
+        Vendor: Record Vendor;
     begin
 
         ProvidingSetup.Get();
@@ -640,9 +634,9 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
     local procedure UpdatePurchaseComponentValue(var BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line"; PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line")
     var
-        QtyChange: Boolean;
         CancelQtyChange: Boolean;
         OverShipQtyChange: Boolean;
+        QtyChange: Boolean;
     begin
         Clear(QtyChange);
         Clear(CancelQtyChange);
@@ -677,16 +671,16 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
     procedure UpdatePurchaseComponentFromT38(var PurchaseHeader: Record "Purchase Header"; AskConfirm: Boolean)
     var
         PurchaseLine: Record "Purchase Line";
-        ConfirmUpdatePurchCompQst: Label 'Do you want to update the purchase components?';
-        CanceledbyUserErr: Label 'Canceled by User.';
         BomListWasUpdatedMsg: Label 'Purchase Components was updated';
+        CanceledbyUserErr: Label 'Canceled by User.';
+        ConfirmUpdatePurchCompQst: Label 'Do you want to update the purchase components?';
     begin
         //Called from Purchase Header
 
         PurchaseHeader.TestField("Document Type", PurchaseHeader."Document Type"::Order);
         PurchaseHeader.TestField(Status, PurchaseHeader.Status::Open);
         if AskConfirm then
-            if not Confirm(ConfirmUpdatePurchCompQST, true) then
+            if not Confirm(ConfirmUpdatePurchCompQst, true) then
                 Error(CanceledbyUserErr);
 
         PurchaseLine.Reset();
@@ -707,10 +701,10 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
     var
         xPurchaseLine: Record "Purchase Line";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
-        ConfirmUpdatePurchCompQst: Label 'Do you want to update the purchase components?';
-        CanceledbyUserErr: Label 'Canceled by User.';
-        UpdateBomListLbl: Label 'Update Bom List.';
         BomListWasUpdatedMsg: Label 'Purchase Components was updated';
+        CanceledbyUserErr: Label 'Canceled by User.';
+        ConfirmUpdatePurchCompQst: Label 'Do you want to update the purchase components?';
+        UpdateBomListLbl: Label 'Update Bom List.';
     begin
         //Called from Purchase Header or possible from Purchase line
         if AskConfirm then
@@ -736,17 +730,17 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
     var
         BETFNPurchaseComponentLine2: Record "BET FN Purchase Component Line";
         BETFNPurchCompDialog: Page "BET FN Purch.Comp.Dialog";
-        TotalOriginalComponentQty: Decimal;
         MyDecimal: Decimal;
-        AllocateQtyOnPurchCompQst: Label 'Do you want to distribute the new quantity %1 in %2 now?\Continue?', Comment = '%1: New Quantity, %2: Unit of Measure Code';
-        WrongInputErr: Label 'The input was incorrect. Please enter a decimal value.';
-        CanceledByUserErr: Label 'Canceled by User.';
-        QtyProvidedNotZeroErr: Label 'Quantity Provided must be zero.';
-        DialogPageLbl: Label 'Input Dialog';
         NewComponentQty: Decimal;
         NewTotalComponentQty: Decimal;
-        Percent: Decimal;
         OutstandingQty: Decimal;
+        Percent: Decimal;
+        TotalOriginalComponentQty: Decimal;
+        AllocateQtyOnPurchCompQst: Label 'Do you want to distribute the new quantity %1 in %2 now?\Continue?', Comment = '%1: New Quantity, %2: Unit of Measure Code';
+        CanceledByUserErr: Label 'Canceled by User.';
+        DialogPageLbl: Label 'Input Dialog';
+        QtyProvidedNotZeroErr: Label 'Quantity Provided must be zero.';
+        WrongInputErr: Label 'The input was incorrect. Please enter a decimal value.';
 
     //Bitte geben Sie ein neue Menge (in %4) für Artikelvariante an: \%1 - %2 - %3:\Alte Menge beträgt %5 %6
     begin
@@ -893,7 +887,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         until ProductionBOMLine.Next() = 0;
     end;
 
-    local procedure CreatePurchCompFromBomComponent(var "BOMComponent": Record "BOM Component"; PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line")
+    local procedure CreatePurchCompFromBomComponent(var BOMComponent: Record "BOM Component"; PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line")
     var
         BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line";
         LineNo_L: Integer;
@@ -976,12 +970,12 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
     [Obsolete('Replaced by OnAfterFilterBomComponent2. Parameter purchase line is missing', '23.0')]
     [IntegrationEvent(false, false)]
-    local procedure OnAfterFilterBomComponent(var BomComponent: Record "Bom Component")
+    local procedure OnAfterFilterBomComponent(var BomComponent: Record "BOM Component")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterFilterBomComponent2(var BomComponent: Record "Bom Component"; PurchaseLine: Record "Purchase Line")
+    local procedure OnAfterFilterBomComponent2(var BomComponent: Record "BOM Component"; PurchaseLine: Record "Purchase Line")
     begin
     end;
 

@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407800 "BET FN T17GLEntryEH"
 {
-    [EventSubscriber(ObjectType::Table, Database::"G/L Entry", "OnAfterCopyGLEntryFromGenJnlLine", '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"G/L Entry", OnAfterCopyGLEntryFromGenJnlLine, '', false, false)]
     local procedure OnAfterCopyGLEntryFromGenJnlLine_FN(var GLEntry: Record "G/L Entry"; var GenJournalLine: Record "Gen. Journal Line")
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";

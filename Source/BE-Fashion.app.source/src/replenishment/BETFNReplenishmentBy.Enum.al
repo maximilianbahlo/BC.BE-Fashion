@@ -13,7 +13,7 @@ enum 5079258 "BET FN Replenishment By"
         ObsoleteReason = 'Wrong Name and Caption';
         ObsoleteTag = '22.0';
     }
-    value(2; "Sales")
+    value(2; Sales)
     {
         Caption = 'Sales';
     }

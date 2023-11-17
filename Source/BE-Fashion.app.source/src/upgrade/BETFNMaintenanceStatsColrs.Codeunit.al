@@ -15,9 +15,9 @@ codeunit 5079212 "BET FN Maintenance Stats Colrs"
     end;
 
     var
-        ItemVariant: Record "Item Variant";
-        ColoursAssigned: Record "BET FN Colours Assigned";
         Colour: Record "BET FN Colour";
+        ColoursAssigned: Record "BET FN Colours Assigned";
+        ItemVariant: Record "Item Variant";
 
     local procedure ModifyItemVariant()
     begin

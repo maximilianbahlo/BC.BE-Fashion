@@ -4,13 +4,7 @@
 /// </summary>
 codeunit 5407609 "BET FN OLAP Mgt"
 {
-    // BEDAV CLI 07.07.15 - Objekt angelegt
-    // BEDAV CLI 27.01.16 - Fkt. StartComparison Abrfrage auf Trigger geändert
-    // BEDAV CLI 23.02.16 - Fkt. CheckOrderTypeFilter eingefügt
 
-    trigger OnRun()
-    begin
-    end;
 
     var
         DialogMgt: Codeunit "BET FN Dialog Mgt";
@@ -18,10 +12,10 @@ codeunit 5407609 "BET FN OLAP Mgt"
 
     procedure CreateAnalysisMonthResultTable(var BETFNResultsBrfInfoByMth: Record "BET FN Results Brf Info By Mth"; BETFNParamBrfInfoByMth: Record "BET FN Param Brf Info By Mth")
     var
-        StartDateMonth: Date;
         EndDateMonth: Date;
-        StartDateMonthPrevYear: Date;
         EndDateMonthPrevYear: Date;
+        StartDateMonth: Date;
+        StartDateMonthPrevYear: Date;
     begin
         // Creation of result table with month rows
         BETFNResultsBrfInfoByMth.Reset();
@@ -243,22 +237,22 @@ codeunit 5407609 "BET FN OLAP Mgt"
     procedure StartComparison(var BETFNBITestToolParameter: Record "BET FN BI Test Tool Parameter"; var BETFNBITestToolResults: Record "BET FN BI Test Tool Results")
     var
         BITestToolResults: Record "BET FN BI Test Tool Results";
-        PurchaseLine: Record "Purchase Line";
         StockValueEntryInvt: Record "BET FN Stock Value Entry";
         StockValueEntryPurch: Record "BET FN Stock Value Entry";
+        Item: Record Item;
+        PurchaseLine: Record "Purchase Line";
         ValueEntryInvt: Record "Value Entry";
         ValueEntryPurch: Record "Value Entry";
         ValueEntrySales: Record "Value Entry";
-        Item: Record Item;
+        Apostrophe: Char;
         //ODBCConnection: Automation;
         AverageInventory: Decimal;
+        DiscountAmount: Decimal;
+        ExpectedReduction: Decimal;
         FinalInventory: Decimal;
         InitialInventory: Decimal;
         OutStockMovement: Decimal;
-        Apostrophe: Char;
-        DiscountAmount: Decimal;
         SalesStockValueInvt: Decimal;
-        ExpectedReduction: Decimal;
         CompareDataLbl: Label 'Compare data';
     begin
         //Creation of request for BI-data
@@ -556,15 +550,15 @@ codeunit 5407609 "BET FN OLAP Mgt"
 
     local procedure CreateRecord(BITestToolParameter: Record "BET FN BI Test Tool Parameter"; var BETFNBITestToolResults: Record "BET FN BI Test Tool Results")
     var
+        BITestToolResults: Record "BET FN BI Test Tool Results";
         BITestToolResultsNew: Record "BET FN BI Test Tool Results";
+        StockValueEntry: Record "BET FN Stock Value Entry";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
-        ValueEntry: Record "Value Entry";
-        BITestToolResults: Record "BET FN BI Test Tool Results";
         Location: Record Location;
         PurchaseLine: Record "Purchase Line";
         SalesLine: Record "Sales Line";
-        StockValueEntry: Record "BET FN Stock Value Entry";
+        ValueEntry: Record "Value Entry";
         NewRecID: Integer;
         CreateNAVDataTxt: Label 'Create NAV data';
     begin
@@ -732,9 +726,9 @@ codeunit 5407609 "BET FN OLAP Mgt"
 
     local procedure CheckFields(var BETFNBITestToolResults: Record "BET FN BI Test Tool Results")
     var
+        RecRef: RecordRef;
         FieldRefBI: FieldRef;
         FieldRefNAV: FieldRef;
-        RecRef: RecordRef;
         ValueBI: Decimal;
         ValueNAV: Decimal;
         i: Integer;
@@ -777,16 +771,16 @@ codeunit 5407609 "BET FN OLAP Mgt"
 
     procedure FillTable5407646WithRandomValues(RequestId: Integer)
     var
+        BETFNAgent: Record "BET FN Agent";
         BETFNRsltsSalesOrdAnaly: Record "BET FN Rslts Sales Ord Analy";
         Customer: Record Customer;
         Item: Record Item;
-        BETFNAgent: Record "BET FN Agent";
+        Date: Date;
         I: Integer;
         J: Integer;
-        Date: Date;
         LastRecId: Integer;
-        NoOfItems: Integer;
         NoOfAgents: Integer;
+        NoOfItems: Integer;
     begin
         BETFNRsltsSalesOrdAnaly.Reset();
         if BETFNRsltsSalesOrdAnaly.FindLast() then
@@ -856,26 +850,26 @@ codeunit 5407609 "BET FN OLAP Mgt"
 
     procedure FillTable5407648WithRandomValues(RequestId: Integer)
     var
-        BETFNRsltsChiefExectvInfo: Record "BET FN Rslts Chief Exectv Info";
-        Vendor: Record Vendor;
-        ItemCategory: Record "Item Category";
-        Item: Record Item;
         BETFNItemCategorySizeRun: Record "BET FN Item Category Size Run";
+        BETFNRsltsChiefExectvInfo: Record "BET FN Rslts Chief Exectv Info";
         BETFNSizesAssigned: Record "BET FN Sizes Assigned";
+        Item: Record Item;
+        ItemCategory: Record "Item Category";
+        Vendor: Record Vendor;
         RecordRef: RecordRef;
         FieldRef: FieldRef;
-        I: Integer;
-        J: Integer;
         Date: Date;
-        LastRecId: Integer;
-        NoOfVendors: Integer;
-        ItemCounter: Integer;
         Quantity: Decimal;
-        TotalQuantity: Decimal;
         RandomPurchPrice: Decimal;
         RandomSalesPrice: Decimal;
-        NoOfSizes: Integer;
+        TotalQuantity: Decimal;
+        I: Integer;
+        ItemCounter: Integer;
+        J: Integer;
+        LastRecId: Integer;
         NoOfFields: Integer;
+        NoOfSizes: Integer;
+        NoOfVendors: Integer;
     begin
         BETFNRsltsChiefExectvInfo.Reset();
         if BETFNRsltsChiefExectvInfo.FindLast() then
@@ -1187,15 +1181,15 @@ codeunit 5407609 "BET FN OLAP Mgt"
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         Vendor: Record Vendor;
+        DeliveryDate: Date;
+        OrderDate: Date;
+        RandomAmount: Decimal;
+        RandomDec: Decimal;
         I: Integer;
         J: Integer;
-        OrderDate: Date;
-        DeliveryDate: Date;
         LastRecId: Integer;
         NoOfVariants: Integer;
         RandomInt: Integer;
-        RandomDec: Decimal;
-        RandomAmount: Decimal;
     begin
         BETFNResultsOrderAnalysis.Reset();
         if BETFNResultsOrderAnalysis.FindLast() then
@@ -1264,10 +1258,10 @@ codeunit 5407609 "BET FN OLAP Mgt"
     var
         BETFNResultsDlySalesCmpsn: Record "BET FN Results Dly Sales Cmpsn";
         Location: Record Location;
-        I: Integer;
-        J: Integer;
         Date: Date;
         DateCY: Date;
+        I: Integer;
+        J: Integer;
         LastRecId: Integer;
     begin
         BETFNResultsDlySalesCmpsn.Reset();
@@ -1313,14 +1307,14 @@ codeunit 5407609 "BET FN OLAP Mgt"
 
     procedure FillTable5407661WithRandomValues(RequestId: Integer)
     var
-        BETFNResultsPrLvlAnaly: Record "BET FN Results Pr Lvl Analy";
         BETFNMainWaregroup: Record "BET FN Main Waregroup";
-        ItemCategory: Record "Item Category";
         BETFNPriceClassRngs: Record "BET FN Price Class Rngs";
-        I: Integer;
-        J: Integer;
+        BETFNResultsPrLvlAnaly: Record "BET FN Results Pr Lvl Analy";
+        ItemCategory: Record "Item Category";
         Date: Date;
         DateCY: Date;
+        I: Integer;
+        J: Integer;
         LastRecId: Integer;
     begin
         BETFNResultsPrLvlAnaly.Reset();
@@ -1381,15 +1375,15 @@ codeunit 5407609 "BET FN OLAP Mgt"
     var
         BETFNResultsNetSalesDaily: Record "BET FN Results Net Sales Daily";
         Location: Record Location;
-        I: Integer;
-        J: Integer;
         Date: Date;
         DateCY: Date;
-        LastRecId: Integer;
-        RandomInt: Integer;
         RandomDec: Decimal;
         RandomPurchPrice: Decimal;
         RandomSalesPrice: Decimal;
+        I: Integer;
+        J: Integer;
+        LastRecId: Integer;
+        RandomInt: Integer;
     begin
         BETFNResultsNetSalesDaily.Reset();
         if BETFNResultsNetSalesDaily.FindLast() then

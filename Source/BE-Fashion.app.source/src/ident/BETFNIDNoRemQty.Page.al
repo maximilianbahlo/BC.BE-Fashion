@@ -16,70 +16,59 @@ page 5079234 "BET FN ID No Rem Qty"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("Lot No."; Rec."Lot No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ident No.';
+                    ToolTip = 'Specifies the Ident No.';
                     Caption = 'Ident No.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Code.';
+                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Loc. Name"; LocName_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Name.';
+                    ToolTip = 'Specifies the Location Name.';
                     Caption = 'Name';
                 }
                 field(Colour; Rec."BET FN Colour")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour.';
+                    ToolTip = 'Specifies the Colour.';
                 }
                 field("Size Run"; Rec."BET FN Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Size; Rec."BET FN Size")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size.';
+                    ToolTip = 'Specifies the Size.';
                 }
                 field("Cost Amount (Actual)"; Rec."Cost Amount (Actual)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cost Amount (Actual).';
+                    ToolTip = 'Specifies the Cost Amount (Actual).';
                 }
                 field("Remaining Quantity"; Rec."Remaining Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Remaining Quantity.';
+                    ToolTip = 'Specifies the Remaining Quantity.';
                 }
                 field("Gross Sales Price (LCY)"; Rec."BET FN Gross Sales Price LCY")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Gross Sales Price (LCY).';
+                    ToolTip = 'Specifies the Gross Sales Price (LCY).';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }

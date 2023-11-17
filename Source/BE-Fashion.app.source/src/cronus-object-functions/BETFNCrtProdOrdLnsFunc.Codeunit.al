@@ -11,30 +11,27 @@
 /// </summary>
 codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
 {
-    Permissions = TableData Item = r,
-                  TableData "Sales Header" = r,
-                  TableData "Sales Line" = r,
-                  TableData "Prod. Order Line" = rimd,
-                  TableData "Prod. Order Component" = rimd,
-                  TableData "Manufacturing Setup" = rim,
-                  TableData "Family Line" = r,
-                  TableData "Production Order" = r;
+    Permissions = tabledata Item = r,
+                  tabledata "Sales Header" = r,
+                  tabledata "Sales Line" = r,
+                  tabledata "Prod. Order Line" = rimd,
+                  tabledata "Prod. Order Component" = rimd,
+                  tabledata "Manufacturing Setup" = rim,
+                  tabledata "Family Line" = r,
+                  tabledata "Production Order" = r;
 
-    trigger OnRun()
-    begin
-    end;
 
     var
-        SalesLine: Record "Sales Line";
         MfgSetup: Record "Manufacturing Setup";
-        ProdOrder: Record "Production Order";
-        ProdOrderLine: Record "Prod. Order Line";
         ProdOrderComp: Record "Prod. Order Component";
         TempOldProdOrderComp: Record "Prod. Order Component" temporary;
+        ProdOrderLine: Record "Prod. Order Line";
+        ProdOrder: Record "Production Order";
+        SalesLine: Record "Sales Line";
         CalcProdOrder: Codeunit "Calculate Prod. Order";
-        NextProdOrderLineNo: Integer;
         InsertNew: Boolean;
         SalesLineIsSet: Boolean;
+        NextProdOrderLineNo: Integer;
 
     procedure CheckStructure(Status: Option; ProdOrderNo: Code[20]; Direction: Option Forward,Backward; MultiLevel: Boolean; LetDueDateDecrease: Boolean)
     begin
@@ -195,10 +192,10 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
 
     local procedure CopyFromSalesOrder(SalesHeader: Record "Sales Header"): Boolean
     var
-        TempSalesPlanningLine: Record "Sales Planning Line" temporary;
         Location: Record Location;
-        LeadTimeMgt: Codeunit "Lead-Time Management";
+        TempSalesPlanningLine: Record "Sales Planning Line" temporary;
         ItemTrackingMgt: Codeunit "Item Tracking Management";
+        LeadTimeMgt: Codeunit "Lead-Time Management";
         SalesLineReserve: Codeunit "Sales Line-Reserve";
         ErrorOccured: Boolean;
         ShouldCreateTempSalesPlanningLines: Boolean;
@@ -433,8 +430,8 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
 
     local procedure CheckMultiLevelStructure(Direction: Option Forward,Backward; MultiLevel: Boolean; LetDueDateDecrease: Boolean)
     var
-        MultiLevelStructureCreated: Boolean;
         IsHandled: Boolean;
+        MultiLevelStructureCreated: Boolean;
     begin
         IsHandled := false;
         OnBeforeCheckMultiLevelStructure(ProdOrder, Direction, IsHandled);
@@ -482,11 +479,11 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
     var
         Item: Record Item;
         ParentItem: Record Item;
+        ProdOrderLine2: Record "Prod. Order Line";
         ParentSKU: Record "Stockkeeping Unit";
         SKU: Record "Stockkeeping Unit";
-        ProdOrderLine2: Record "Prod. Order Line";
-        MakeProdOrder: Boolean;
         Inserted: Boolean;
+        MakeProdOrder: Boolean;
     begin
         ProdOrderLine2.Get(ProdOrderComponentLocal.Status, ProdOrderComponentLocal."Prod. Order No.", ProdOrderComponentLocal."Prod. Order Line No.");
         if ParentSKU.Get(ProdOrderLine2."Location Code", ProdOrderLine2."Item No.", ProdOrderLine2."Variant Code") then
@@ -627,8 +624,8 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
 
     local procedure UpdateProdOrderLine(var ProdOrderLineLocal: Record "Prod. Order Line"; Direction: Option Forward,Backward; LetDueDateDecrease: Boolean)
     var
-        ProdOrderLine3: Record "Prod. Order Line";
         ProdOrderComp3: Record "Prod. Order Component";
+        ProdOrderLine3: Record "Prod. Order Line";
     begin
         ProdOrderComp3.SetRange(Status, ProdOrderLineLocal.Status);
         ProdOrderComp3.SetRange("Prod. Order No.", ProdOrderLineLocal."Prod. Order No.");
@@ -675,8 +672,8 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
 
     local procedure IsReplSystemProdOrder(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]): Boolean
     var
-        SKU: Record "Stockkeeping Unit";
         Item: Record Item;
+        SKU: Record "Stockkeeping Unit";
         IsHandled: Boolean;
         ReplanSystemProdOrder: Boolean;
     begin

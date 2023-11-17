@@ -2,13 +2,13 @@ codeunit 5079371 "BET FN ICDS Purchase Mgt."
 {
     procedure SynchICDropShippingPurchase(SalesHeader: Record "Sales Header")
     var
-        SalesLine: Record "Sales Line";
         PurchaseHeader: Record "Purchase Header";
+        SalesLine: Record "Sales Line";
+        BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
         PurchGetDropShpt: Codeunit "Purch.-Get Drop Shpt.";
         ReleasePurchaseDocument: Codeunit "Release Purchase Document";
-        BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
-        RunDropShipment: Boolean;
         ModifyLine: Boolean;
+        RunDropShipment: Boolean;
     begin
         if not (SalesHeader."Document Type" in [SalesHeader."Document Type"::Order, SalesHeader."Document Type"::"Return Order"]) then
             exit;
@@ -102,8 +102,8 @@ codeunit 5079371 "BET FN ICDS Purchase Mgt."
 
     local procedure CheckModifiedDataInSalesOrder(SalesHeader: Record "Sales Header"; var RunDropShipment: Boolean; var ModifyLine: Boolean)
     var
-        SalesLine: Record "Sales Line";
         PurchaseLine: Record "Purchase Line";
+        SalesLine: Record "Sales Line";
     begin
         Clear(RunDropShipment);
         Clear(ModifyLine);
@@ -146,8 +146,8 @@ codeunit 5079371 "BET FN ICDS Purchase Mgt."
 
     local procedure ModifyPurchLineFromSalesLine(PurchaseHeader: Record "Purchase Header")
     var
-        SalesLine: Record "Sales Line";
         PurchaseLine: Record "Purchase Line";
+        SalesLine: Record "Sales Line";
     begin
         PurchaseLine.Reset();
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
@@ -284,8 +284,8 @@ codeunit 5079371 "BET FN ICDS Purchase Mgt."
 
     local procedure CalcPriceByReduction(var PurchaseLine: Record "Purchase Line"; SalesLine: Record "Sales Line"; BETFNIntercompanySetup: Record "BET FN Intercompany Setup")
     var
-        TargetSalesPrice: Decimal;
         DirectUnitCost: Decimal;
+        TargetSalesPrice: Decimal;
     begin
         BETFNIntercompanySetup.TestField(Reduction);
 
@@ -300,12 +300,12 @@ codeunit 5079371 "BET FN ICDS Purchase Mgt."
 
     local procedure CreatePurchReturnOrderLineFromSalesReturnOrderLine(PurchaseHeader: Record "Purchase Header"; SalesHeader: Record "Sales Header")
     var
+        PurchaseLine: Record "Purchase Line";
         SalesLine: Record "Sales Line";
         SalesLine2: Record "Sales Line";
-        PurchaseLine: Record "Purchase Line";
         CopyDocumentMgt: Codeunit "Copy Document Mgt.";
-        PurchGetDropShpt: Codeunit "Purch.-Get Drop Shpt.";
         ItemTrackingManagement: Codeunit "Item Tracking Management";
+        PurchGetDropShpt: Codeunit "Purch.-Get Drop Shpt.";
         NextLineNo: Integer;
     begin
         Clear(NextLineNo);

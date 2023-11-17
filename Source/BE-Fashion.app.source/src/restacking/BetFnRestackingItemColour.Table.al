@@ -11,7 +11,6 @@ table 5594112 "BET FN Restacking Item Colour"
         field(1; "Document No."; Code[20])
         {
             Caption = 'Document No.';
-            DataClassification = CustomerContent;
             NotBlank = true;
             TableRelation = "BET FN Restacking Header";
             ValidateTableRelation = false;
@@ -19,7 +18,6 @@ table 5594112 "BET FN Restacking Item Colour"
         field(2; "Item No."; Code[20])
         {
             Caption = 'Item No.';
-            DataClassification = CustomerContent;
             NotBlank = true;
             TableRelation = Item;
 
@@ -40,14 +38,12 @@ table 5594112 "BET FN Restacking Item Colour"
         field(3; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            DataClassification = CustomerContent;
             NotBlank = true;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(10; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
-            DataClassification = CustomerContent;
 
             trigger OnLookup()
             var
@@ -94,7 +90,6 @@ table 5594112 "BET FN Restacking Item Colour"
         field(13; "Vendor No."; Code[20])
         {
             Caption = 'Vendor No.';
-            DataClassification = CustomerContent;
             TableRelation = Vendor;
             ValidateTableRelation = true;
         }
@@ -154,9 +149,9 @@ table 5594112 "BET FN Restacking Item Colour"
 
     trigger OnInsert()
     var
-        RestToLoc_LT: Record "BET FN Restacking To-Loc.";
-        RestItemColour_LT: Record "BET FN Restacking Item Colour";
         RestackingHeader_LT: Record "BET FN Restacking Header";
+        RestItemColour_LT: Record "BET FN Restacking Item Colour";
+        RestToLoc_LT: Record "BET FN Restacking To-Loc.";
         RestackingMgt_LC: Codeunit "BET FN Restacking Mgt.";
     begin
         TestField("Document No.");

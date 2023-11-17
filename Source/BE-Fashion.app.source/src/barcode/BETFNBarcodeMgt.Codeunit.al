@@ -4,13 +4,7 @@
 /// </summary>
 codeunit 5407858 "BET FN Barcode Mgt"
 {
-    // beterna KWE 06.08.18 - angelegt
-    // beterna KWE 18.06.19 - 2Of5 Checksum hinzugefügt + Eingabelänge erweitert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     /// <summary>
     /// Creates a base64 image string that works for rdlc layouts with removed mime types.
@@ -55,8 +49,8 @@ codeunit 5407858 "BET FN Barcode Mgt"
     /// <returns>Barcodeimage as base64 stream</returns>
     procedure CreateBarcode128AsBase64(Barcode: Code[50]; ScaleX: Integer; ScaleY: Integer; IncludeText: Boolean): Text
     var
-        BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
         BETCODFunctions: Codeunit "BET COD Functions";
+        BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
     begin
 
         if (ScaleX <> 0) and (ScaleY <> 0) then
@@ -89,8 +83,8 @@ codeunit 5407858 "BET FN Barcode Mgt"
     /// <returns>Barcodeimage as base64 stream</returns>
     procedure CreateBarcode39AsBase64(Barcode: Code[50]; ScaleX: Integer; ScaleY: Integer; IncludeText: Boolean): Text
     var
-        BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
         BETCODFunctions: Codeunit "BET COD Functions";
+        BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
     begin
 
         if (ScaleX <> 0) and (ScaleY <> 0) then

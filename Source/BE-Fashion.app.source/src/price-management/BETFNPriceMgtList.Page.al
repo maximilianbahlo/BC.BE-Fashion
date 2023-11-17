@@ -9,7 +9,7 @@ page 5079251 "BET FN Price Mgt List"
 
     ApplicationArea = All;
     Caption = 'Price Managements';
-    CardPageID = "BET FN Price Mgt";
+    CardPageId = "BET FN Price Mgt";
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Price Mgt Header";
@@ -17,73 +17,62 @@ page 5079251 "BET FN Price Mgt List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control5079210)
             {
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                 }
-                field("Description"; Rec."Description")
+                field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description';
+                    ToolTip = 'Specifies the Description';
                 }
                 field("Reduction Date"; Rec."Reduction Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Reduction Date.';
+                    ToolTip = 'Specifies the Reduction Date.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Status.';
+                    ToolTip = 'Specifies the Status.';
                     Editable = false;
                     Visible = StatusVisible;
                 }
                 field("Created by User"; Rec."Created by User")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the creating user.';
+                    ToolTip = 'Specifies the creating user.';
                     Visible = CreatedByUserVisible;
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Creation Date.';
+                    ToolTip = 'Specifies the Creation Date.';
                     Visible = CreationDateVisible;
                 }
                 field("Expected Reduction Amount"; Rec."Expected Reduction Amount")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Expected Reduction Amount.';
+                    ToolTip = 'Specifies the Expected Reduction Amount.';
                 }
                 field("Expected Quantity"; Rec."Expected Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Expected Quantity.';
+                    ToolTip = 'Specifies the Expected Quantity.';
                 }
                 field("Expected Inventory Sales Value"; Rec."Expected Inventory Sales Value")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Expected Inventory Sales Value.';
+                    ToolTip = 'Specifies the Expected Inventory Sales Value.';
                     Visible = ExpectedInventorySalesValueVisible;
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079201; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -91,20 +80,19 @@ page 5079251 "BET FN Price Mgt List"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("Price Management")
             {
                 Caption = 'Price Management';
                 action("Detail Lines")
                 {
-                    ApplicationArea = All;
                     Caption = 'Detail Lines';
-                    Tooltip = 'Detail Lines';
+                    ToolTip = 'Detail Lines';
                     Image = AllLines;
-                    RunObject = Page "BET FN Price Mgt Dtl Lns";
+                    RunObject = page "BET FN Price Mgt Dtl Lns";
                     RunPageLink = "Document No." = field("No.");
-                    ShortCutKey = 'Ctrl+F5';
+                    ShortcutKey = 'Ctrl+F5';
                 }
             }
         }
@@ -122,10 +110,10 @@ page 5079251 "BET FN Price Mgt List"
     }
 
     var
-        StatusVisible: Boolean;
         CreatedByUserVisible: Boolean;
         CreationDateVisible: Boolean;
         ExpectedInventorySalesValueVisible: Boolean;
+        StatusVisible: Boolean;
 
     trigger OnOpenPage()
     begin

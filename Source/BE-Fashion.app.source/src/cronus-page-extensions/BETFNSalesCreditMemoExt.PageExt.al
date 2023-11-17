@@ -24,7 +24,7 @@ pageextension 5407894 "BET FN Sales Credit Memo Ext" extends "Sales Credit Memo"
             field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Payment Terms Description.';
+                ToolTip = 'Specifies the Payment Terms Description.';
             }
         }
 
@@ -33,7 +33,7 @@ pageextension 5407894 "BET FN Sales Credit Memo Ext" extends "Sales Credit Memo"
             field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Payment Method Description.';
+                ToolTip = 'Specifies the Payment Method Description.';
             }
         }
 
@@ -45,7 +45,7 @@ pageextension 5407894 "BET FN Sales Credit Memo Ext" extends "Sales Credit Memo"
                 field("BET FN ScanField"; Barcode_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Scanfield.';
+                    ToolTip = 'Specifies the Scanfield.';
                     Caption = 'Scannen';
 
                     trigger OnValidate()
@@ -81,7 +81,7 @@ pageextension 5407894 "BET FN Sales Credit Memo Ext" extends "Sales Credit Memo"
                 field("BET FN Cancel"; Cancel_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if the item will be cancelled.';
+                    ToolTip = 'Specifies if the item will be cancelled.';
                     Caption = 'Cancel';
                 }
                 group("BET FN Information")
@@ -91,42 +91,42 @@ pageextension 5407894 "BET FN Sales Credit Memo Ext" extends "Sales Credit Memo"
                     field("BET FN LastScanItemNo"; LastScanItemNo_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Item No.';
+                        ToolTip = 'Specifies the Item No.';
                         Caption = 'Item No.';
                         Editable = false;
                     }
                     field("BET FN LastScanItemDescription"; LastScanItemDescription_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the item description of the scanned item.';
+                        ToolTip = 'Specifies the item description of the scanned item.';
                         Caption = 'Item Description';
                         Editable = false;
                     }
                     field("BET FN LastScanColour"; LastScanColour_G + '  ' + LastScanColourText_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the colour of the scanned item.';
+                        ToolTip = 'Specifies the colour of the scanned item.';
                         Caption = 'Colour';
                         Editable = false;
                     }
                     field("BET FN LastScanSize"; LastScanSize_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the size of the scanned item.';
+                        ToolTip = 'Specifies the size of the scanned item.';
                         Caption = 'Size';
                         Editable = false;
                     }
                     field("BET FN LastEAN"; LastEAN_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the EAN of the scanned item.';
+                        ToolTip = 'Specifies the EAN of the scanned item.';
                         Caption = 'EAN';
                         Editable = false;
                     }
                     field("BET FN QtyScannedLastSKU"; QtyScannedLastSKU_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the quantity of the scanned item.';
+                        ToolTip = 'Specifies the quantity of the scanned item.';
                         BlankZero = true;
                         Caption = 'Qty. last SKU scanned from User';
                         DecimalPlaces = 0 : 2;
@@ -135,7 +135,7 @@ pageextension 5407894 "BET FN Sales Credit Memo Ext" extends "Sales Credit Memo"
                     field("BET FN QtyTotalScanned"; QtyTotalScanned_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the total scanned quantity.';
+                        ToolTip = 'Specifies the total scanned quantity.';
                         BlankZero = true;
                         Caption = 'Total Qty. scanned';
                         DecimalPlaces = 0 : 2;
@@ -183,14 +183,14 @@ pageextension 5407894 "BET FN Sales Credit Memo Ext" extends "Sales Credit Memo"
     // end;
 
     var
-        Barcode_G: Code[30];
-        LastScanItemNo_G: Code[20];
-        LastScanItemDescription_G: Text[50];
+        Cancel_G: Boolean;
         LastScanSize_G: Code[10];
-        LastScanColour_G: Code[35];
-        LastScanColourText_G: Text[50];
         LastEAN_G: Code[20];
+        LastScanItemNo_G: Code[20];
+        Barcode_G: Code[30];
+        LastScanColour_G: Code[35];
         QtyScannedLastSKU_G: Decimal;
         QtyTotalScanned_G: Decimal;
-        Cancel_G: Boolean;
+        LastScanColourText_G: Text[50];
+        LastScanItemDescription_G: Text[50];
 }

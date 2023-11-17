@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407897 "BET FN C5878PhysInvtRecReopEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Rec.-Reopen", "OnAfterOnRun", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Rec.-Reopen", OnAfterOnRun, '', false, false)]
     local procedure OnAfterOnRun_FN(var PhysInvtRecordHeader: Record "Phys. Invt. Record Header")
     var
         PhysInvtRecReopenFct_LC: Codeunit "BET FN Phys Invt Rec Reop Func";
@@ -13,7 +13,7 @@ codeunit 5407897 "BET FN C5878PhysInvtRecReopEH"
         PhysInvtRecReopenFct_LC.UpdatePhysInventoryManagement(PhysInvtRecordHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Rec.-Reopen", "OnBeforePhysInvtOrderLineModify", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Rec.-Reopen", OnBeforePhysInvtOrderLineModify, '', false, false)]
     local procedure OnBeforePhysInvtOrderLineModify_FN(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"; PhysInvtRecordLine: Record "Phys. Invt. Record Line")
     var
         PhysInvtRecReopenFct_LC: Codeunit "BET FN Phys Invt Rec Reop Func";

@@ -275,13 +275,13 @@ report 5079397 "BET FN Transfer Order Fashion"
                     var
                         BETFNFashionSetup: Record "BET FN Fashion Setup";
                         SizesAssigned_LT: Record "BET FN Sizes Assigned";
-                        FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                         BETCODFunctions: Codeunit "BET COD Functions";
                         BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
+                        FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                         // CreateVariantsandmore_LC: Codeunit "Create Variants and more";
                         RecRef_LTR: RecordRef;
-                        OutStream_L: OutStream;
                         InStream_L: InStream;
+                        OutStream_L: OutStream;
                     begin
                         if PrintMatrix_G then
                             CurrReport.Break();
@@ -628,7 +628,7 @@ report 5079397 "BET FN Transfer Order Fashion"
                         DataItemTableView = sorting(Number);
                         dataitem(DimensionLoop3; "Integer")
                         {
-                            DataItemTableView = sorting(Number) WHERE(Number = filter(1 ..));
+                            DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                             column(DimText3; DimText)
                             {
                             }
@@ -697,8 +697,8 @@ report 5079397 "BET FN Transfer Order Fashion"
                     var
                         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                         RecRef_LTR: RecordRef;
-                        OutStream_L: OutStream;
                         InStream_L: InStream;
+                        OutStream_L: OutStream;
                     begin
                         if Number = 1 then
                             TempPrintMatrixContainer_GTT.FindSet()
@@ -803,7 +803,7 @@ report 5079397 "BET FN Transfer Order Fashion"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -900,48 +900,48 @@ report 5079397 "BET FN Transfer Order Fashion"
     }
 
     var
-        ShipmentMethod: Record "Shipment Method";
+        TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
+        TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
         DimSetEntry1: Record "Dimension Set Entry";
         DimSetEntry2: Record "Dimension Set Entry";
-        TransferLine_GT: Record "Transfer Line";
         Item_GT: Record Item;
-        TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
-        TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
+        ShipmentMethod: Record "Shipment Method";
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
-        TempBlob_GC: Codeunit "Temp Blob";
+        TransferLine_GT: Record "Transfer Line";
         FormatAddr: Codeunit "Format Address";
-        TransferFromAddr: array[8] of Text[50];
-        TransferToAddr: array[8] of Text[50];
-        NoOfCopies: Integer;
-        NoOfLoops: Integer;
-        CopyText: Text[30];
-        DimText: Text[120];
-        OldDimText: Text[75];
-        ShowInternalInfo: Boolean;
+        TempBlob_GC: Codeunit "Temp Blob";
+        CompressSizes_G: Boolean;
         Continue: Boolean;
-        // DocNoAsBarcode_G: Text[30];
-        // EANAsBarcode_G: Text[30];
-        Quantity_G: Decimal;
+        PrintAllSizes_G: Boolean;
+        PrintFourthMatrixLine_G: Boolean;
+        PrintItemPicture_G: Boolean;
         PrintMatrix_G: Boolean;
         PrintSecondMatrixLine_G: Boolean;
         PrintThirdMatrixLine_G: Boolean;
-        PrintFourthMatrixLine_G: Boolean;
-        PrintAllSizes_G: Boolean;
-        CompressSizes_G: Boolean;
-        PrintItemPicture_G: Boolean;
-        PrintQuantityType_G: Option Quantity,"Qty. to Ship","Qty. to Receive","Quantity Shipped","Quantity Received";
-        TotalQuantity_G: Decimal;
+        ShowInternalInfo: Boolean;
         ReportItemNo_G: Code[20];
+        // DocNoAsBarcode_G: Text[30];
+        // EANAsBarcode_G: Text[30];
+        Quantity_G: Decimal;
+        TotalQuantity_G: Decimal;
+        NoOfCopies: Integer;
+        NoOfLoops: Integer;
+        CommentLbl: Label 'Comment';
         CopyLbl: Label 'COPY';
-        TransferOrderLbl: Label 'Transfer Order %1', Comment = '%1';
         HdrDimensionsCaptionLbl: Label 'Header Dimensions';
         LineDimensionsCaptionLbl: Label 'Line Dimensions';
-        TransferToLbl: Label 'Transfer to';
-        TransferFromLbl: Label 'Transfer from';
-        CommentLbl: Label 'Comment';
         TotalLbl: Label 'Total';
+        TransferFromLbl: Label 'Transfer from';
+        TransferOrderLbl: Label 'Transfer Order %1', Comment = '%1';
+        TransferToLbl: Label 'Transfer to';
+        PrintQuantityType_G: Option Quantity,"Qty. to Ship","Qty. to Receive","Quantity Shipped","Quantity Received";
         DocNoBarcodeBase64: Text;
         EANBarcodeBase64: Text;
+        CopyText: Text[30];
+        TransferFromAddr: array[8] of Text[50];
+        TransferToAddr: array[8] of Text[50];
+        OldDimText: Text[75];
+        DimText: Text[120];
 
     procedure GetReportItemNo(ItemNo_P: Code[20]): Code[20]
     var

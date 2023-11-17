@@ -294,8 +294,8 @@ report 5594102 "BET FN Pull Back Scan Request"
             trigger OnAfterGetRecord()
             var
                 BETFNFashionSetup: Record "BET FN Fashion Setup";
-                Location_LT: Record Location;
                 PullBackSKUPerLocation_LT: Record "BET FN Pull Back SKU per Loc.";
+                Location_LT: Record Location;
             begin
                 Location_LT.ChangeCompany(CompanyToUse_G);
                 Location_LT.Get("From Location Code");
@@ -384,7 +384,7 @@ report 5594102 "BET FN Pull Back Scan Request"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Optionen)
                 {
@@ -423,57 +423,57 @@ report 5594102 "BET FN Pull Back Scan Request"
     end;
 
     var
+        ColoursAssigned_GT: Record "BET FN Colours Assigned";
         PullBackHeader_GT: Record "BET FN Pull Back Header";
         TempPullBackSKUperLocation_GTT: Record "BET FN Pull Back SKU per Loc." temporary;
         Company_GT: Record "Company Information";
         Item_GT: Record Item;
         ItemCategory_GT: Record "Item Category";
-        ColoursAssigned_GT: Record "BET FN Colours Assigned";
         BETCODFunctions: Codeunit "BET COD Functions";
         BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
-        Copy_Lbl: Label 'COPY';
-        DateOfCalc_Txt: Label '(Date of calculation %1)', Comment = '%1 = PullBackHeader_GT."Update SKU per Location Date"';
+        FirstSize_G: Boolean;
+        ShowVendor_G: Boolean;
         SumQuantity_G: Decimal;
-        CompanyToUse_G: Text;
-        TextAllSizes_G: Text;
-        SKUCalcAtDate_G: Text;
-        CopyText_G: Text;
-        DoNotPost_G: Text;
-        LineDescription_G: Text;
-        DocNoBarcodeBase64: Text;
-        EANBarcodeBase64: Text;
-        ItemCategory_Lbl: Label 'Item Category';
-        ItemNo2_Lbl: Label 'Item No. 2';
-        Colour_Lbl: Label 'Colour';
-        Description_Lbl: Label 'Description';
-        CalcQty_Lbl: Label 'Calculated Quantity';
-        Comment_Lbl: Label 'Comment';
-        FinishedFromLetters_Lbl: Label 'Finished from (letters): ______________________________';
-        FinishedFromSignature_Lbl: Label 'Finished from (signature):  ____________________';
-        FinishedAtDate_Lbl: Label 'Finished at: ____________________';
-        PullBackDoc_Lbl: Label 'Pull Back Document';
-        DocNo_Lbl: Label 'Document No.';
-        StartDate_Lbl: Label 'Start Date:';
-        EndDate_Lbl: Label 'End Date:';
-        FromLocation_Lbl: Label 'From Location:';
-        ToLocation_Lbl: Label 'To Location:';
-        Company_Lbl: Label 'Company';
-        PrintDate_Lbl: Label 'Print Date';
-        PrintTime_Lbl: Label 'Print Time';
-        PrintUser_Lbl: Label 'Print User';
-        Size_Lbl: Label 'Size';
-        Page_Lbl: Label 'Page';
-        TotalQty_Lbl: Label 'Total Quantity:';
-        Of_Lbl: Label 'of';
-        DoNotPostInBC_Lbl: Label 'DO not POST IN BUSINESS CENTRAL!';
         NextLineNo_G: Integer;
         NoOfCopies_G: Integer;
         NoOfLoops_G: Integer;
-        FirstSize_G: Boolean;
+        CalcQty_Lbl: Label 'Calculated Quantity';
+        Colour_Lbl: Label 'Colour';
+        Comment_Lbl: Label 'Comment';
+        Company_Lbl: Label 'Company';
+        Copy_Lbl: Label 'COPY';
+        DateOfCalc_Txt: Label '(Date of calculation %1)', Comment = '%1 = PullBackHeader_GT."Update SKU per Location Date"';
+        Description_Lbl: Label 'Description';
+        DocNo_Lbl: Label 'Document No.';
+        DoNotPostInBC_Lbl: Label 'DO not POST IN BUSINESS CENTRAL!';
+        EndDate_Lbl: Label 'End Date:';
+        FinishedAtDate_Lbl: Label 'Finished at: ____________________';
+        FinishedFromLetters_Lbl: Label 'Finished from (letters): ______________________________';
+        FinishedFromSignature_Lbl: Label 'Finished from (signature):  ____________________';
+        FromLocation_Lbl: Label 'From Location:';
+        ItemCategory_Lbl: Label 'Item Category';
+        ItemNo2_Lbl: Label 'Item No. 2';
+        Of_Lbl: Label 'of';
+        Page_Lbl: Label 'Page';
+        PrintDate_Lbl: Label 'Print Date';
+        PrintTime_Lbl: Label 'Print Time';
+        PrintUser_Lbl: Label 'Print User';
+        PullBackDoc_Lbl: Label 'Pull Back Document';
+        Size_Lbl: Label 'Size';
+        StartDate_Lbl: Label 'Start Date:';
+        ToLocation_Lbl: Label 'To Location:';
+        TotalQty_Lbl: Label 'Total Quantity:';
         ToVendor_Lbl: Label 'To Vendor:';
-        ToLocCaption_Txt: Text;
+        CompanyToUse_G: Text;
+        CopyText_G: Text;
+        DocNoBarcodeBase64: Text;
+        DoNotPost_G: Text;
+        EANBarcodeBase64: Text;
+        LineDescription_G: Text;
+        SKUCalcAtDate_G: Text;
+        TextAllSizes_G: Text;
         ToLocation_Txt: Text;
-        ShowVendor_G: Boolean;
+        ToLocCaption_Txt: Text;
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterSetDescriptionFromItem(var LineDescription: Text; Item: Record Item)

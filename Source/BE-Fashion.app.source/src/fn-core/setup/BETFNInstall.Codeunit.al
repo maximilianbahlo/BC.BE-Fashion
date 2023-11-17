@@ -47,10 +47,10 @@ codeunit 5079258 "BET FN Install"
         BETFNCommissionSetup: Record "BET FN Commission Setup";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
+        BETFNItemRequestSetup: Record "BET FN Item Request Setup";
         BETFNPDMSetup: Record "BET FN PDM Setup";
         BETFNProvidingSetup: Record "BET FN Providing Setup";
         BETFNQualityCheckSetup: Record "BET FN Quality Check Setup";
-        BETFNItemRequestSetup: Record "BET FN Item Request Setup";
         Company: Record Company;
     begin
 
@@ -173,9 +173,9 @@ codeunit 5079258 "BET FN Install"
         SetupSingleReport(Enum::"Report Selection Usage"::"S.Ret.Rcpt.", 5079231);
         SetupSingleReport(Enum::"Report Selection Usage"::"P.Order", 5079320);
         SetupSingleReport(Enum::"Report Selection Usage"::"P.Return", 5079321);
-        SetupSingleReport(Enum::"Report Selection Usage"::"Inv1", 5079397);
-        SetupSingleReport(Enum::"Report Selection Usage"::"Inv2", 5079398);
-        SetupSingleReport(Enum::"Report Selection Usage"::"Inv3", 5079399);
+        SetupSingleReport(Enum::"Report Selection Usage"::Inv1, 5079397);
+        SetupSingleReport(Enum::"Report Selection Usage"::Inv2, 5079398);
+        SetupSingleReport(Enum::"Report Selection Usage"::Inv3, 5079399);
         SetupSingleReport(Enum::"Report Selection Usage"::"S.Order", 5079400);
         SetupSingleReport(Enum::"Report Selection Usage"::"S.Invoice", 5079401);
         SetupSingleReport(Enum::"Report Selection Usage"::"S.Shipment", 5079402);

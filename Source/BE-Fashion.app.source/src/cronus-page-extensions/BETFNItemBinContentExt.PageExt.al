@@ -15,12 +15,12 @@ pageextension 5407707 "BET FN Item Bin Content Ext" extends "Item Bin Contents"
             field("BET FN Item No 2"; Rec."BET FN Item No 2")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Item No. 2.';
+                ToolTip = 'Specifies the Item No. 2.';
             }
             field("BET FN Item Description"; Rec."BET FN Item Description")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Item Description.';
+                ToolTip = 'Specifies the Item Description.';
             }
         }
         addafter("Variant Code")
@@ -28,27 +28,27 @@ pageextension 5407707 "BET FN Item Bin Content Ext" extends "Item Bin Contents"
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size Run.';
+                ToolTip = 'Specifies the Size Run.';
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size.';
+                ToolTip = 'Specifies the Size.';
             }
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Colour.';
+                ToolTip = 'Specifies the Colour.';
             }
             field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Colour Description.';
+                ToolTip = 'Specifies the Colour Description.';
             }
             field("BET FN Item Category Code"; Rec."BET FN Item Category Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Item Category Code.';
+                ToolTip = 'Specifies the Item Category Code.';
             }
         }
         addafter("Bin Code")
@@ -56,7 +56,7 @@ pageextension 5407707 "BET FN Item Bin Content Ext" extends "Item Bin Contents"
             field("BET FN Bin Description"; Rec."BET FN Bin Description")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Bin Description.';
+                ToolTip = 'Specifies the Bin Description.';
             }
         }
         addlast(Control1)
@@ -64,22 +64,22 @@ pageextension 5407707 "BET FN Item Bin Content Ext" extends "Item Bin Contents"
             field("BET FN Last Physical Invt Date"; Rec."BET FN Last Physical Invt Date")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Date of the Last Physical Inventory.';
+                ToolTip = 'Specifies the Date of the Last Physical Inventory.';
             }
             field("BET FN Last Physical Invt User"; Rec."BET FN Last Physical Invt User")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the User of the Last Physical Inventory.';
+                ToolTip = 'Specifies the User of the Last Physical Inventory.';
             }
             field("BET FN Last Physical Invt Time"; Rec."BET FN Last Physical Invt Time")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Time of the Last Physical Inventory.';
+                ToolTip = 'Specifies the Time of the Last Physical Inventory.';
             }
             field("BET FN Registering Date"; Rec."BET FN Registering Date")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Registering Date.';
+                ToolTip = 'Specifies the Registering Date.';
             }
         }
     }

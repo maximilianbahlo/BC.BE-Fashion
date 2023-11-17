@@ -5,15 +5,14 @@
 table 5079374 "BET FN NOS Proposal Header"
 {
     Caption = 'NOS Proposal Header';
-    DrillDownPageID = "BET FN NOS Proposal List";
-    LookupPageID = "BET FN NOS Proposal List";
+    DrillDownPageId = "BET FN NOS Proposal List";
+    LookupPageId = "BET FN NOS Proposal List";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -27,31 +26,27 @@ table 5079374 "BET FN NOS Proposal Header"
         }
         field(2; "Start Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Start Date';
         }
         field(3; Description; Text[80])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(4; Season; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Season Code';
             TableRelation = "BET FN Season";
         }
         field(5; "Season Name"; Text[30])
         {
 
-            CalcFormula = Lookup("BET FN Season".Description where(Code = field(Season)));
+            CalcFormula = lookup("BET FN Season".Description where(Code = field(Season)));
             Caption = 'Season Name';
             Editable = false;
             FieldClass = FlowField;
         }
         field(6; "Price Group"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Price Group';
             TableRelation = "Customer Price Group";
 
@@ -69,12 +64,10 @@ table 5079374 "BET FN NOS Proposal Header"
         }
         field(7; "No. Series"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'No. Series';
         }
         field(8; "Ending Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ending Date';
         }
         field(50; "Nos. of Item/Colours"; Integer)
@@ -108,7 +101,7 @@ table 5079374 "BET FN NOS Proposal Header"
         field(57; "Whole Sales Amount"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN NOS Proposal Line"."Whole Sales Amount" WHERE("Document No." = FIELD("No."),
+            CalcFormula = sum("BET FN NOS Proposal Line"."Whole Sales Amount" where("Document No." = field("No."),
                                                                               "Line Type" = const(Quantity)));
             Caption = 'Whole Sales Amount';
             DecimalPlaces = 2 : 5;
@@ -128,20 +121,17 @@ table 5079374 "BET FN NOS Proposal Header"
         }
         field(301; Status; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Status';
             OptionCaption = 'Open,Confirmed';
             OptionMembers = Open,Confirmed;
         }
         field(302; "Processing Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Processing Date';
             Editable = false;
         }
         field(303; "Processed by User ID"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Processed by User ID';
             Editable = false;
         }

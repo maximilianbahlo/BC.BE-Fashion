@@ -158,22 +158,22 @@ report 5079332 "BET FN Freight Document List"
     }
 
     var
-        DocumentCaption_G: Text;
         PrintDate_G: Date;
-        PageCaptionCapLbl: Label 'Page %1 of %2', Comment = '%1 %2';
-        ShippingAgentCapLbl: Label 'Agent:';
-        TotalWeightCapLbl: Label 'Total Weight:';
-        TotalQtyCapLbl: Label 'Total Quantity';
-        CustNoCapLbl: Label 'Cust.No.';
         CustNameCapLbl: Label 'Cust.Name';
-        QtyCapLbl: Label 'Quantity';
-        SignCapLbl: Label 'signature:';
+        CustNoCapLbl: Label 'Cust.No.';
         DateCApLbl: Label 'Date:';
-        WeightCapLbl: Label 'Weight';
         DocCapLbl: Label 'Document No.';
-        TypeCapLbl: Label 'Type';
         LicenseplatetruckCapLbl: Label 'License plate truck:';
-        SealNumberCapLbl: Label 'Seal Number:';
         LogisticDocCapLbl: Label 'Logistic No.';
+        PageCaptionCapLbl: Label 'Page %1 of %2', Comment = '%1 %2';
+        QtyCapLbl: Label 'Quantity';
+        SealNumberCapLbl: Label 'Seal Number:';
+        ShippingAgentCapLbl: Label 'Agent:';
+        SignCapLbl: Label 'signature:';
+        TotalQtyCapLbl: Label 'Total Quantity';
+        TotalWeightCapLbl: Label 'Total Weight:';
+        TypeCapLbl: Label 'Type';
+        WeightCapLbl: Label 'Weight';
+        DocumentCaption_G: Text;
 }
 

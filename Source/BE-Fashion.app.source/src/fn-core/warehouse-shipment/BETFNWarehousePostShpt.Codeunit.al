@@ -5,9 +5,9 @@
 /// </summary>
 codeunit 5138662 "BET FN Warehouse Post Shpt"
 {
-    Permissions = TableData "Whse. Item Tracking Line" = r,
-                  TableData "Posted Whse. Shipment Header" = im,
-                  TableData "Posted Whse. Shipment Line" = i;
+    Permissions = tabledata "Whse. Item Tracking Line" = r,
+                  tabledata "Posted Whse. Shipment Header" = im,
+                  tabledata "Posted Whse. Shipment Line" = i;
     TableNo = "Warehouse Shipment Line";
 
     trigger OnRun()
@@ -50,19 +50,19 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         CreateInvoice_G: Boolean;
         Invoice: Boolean;
         InvoiceService: Boolean;
+        PreviewMode: Boolean;
         Print: Boolean;
         SuppressCommit: Boolean;
-        PreviewMode: Boolean;
         CounterSourceDocOK: Integer;
         CounterSourceDocTotal: Integer;
         FullATONotPostedErr: Label 'Warehouse shipment %1, Line No. %2 cannot be posted, because the full assemble-to-order quantity on the source document line must be shipped first.', Comment = '%1 %2';
-        SourceDocNotReleasedErr: Label 'The source document %1 %2 is not released.', Comment = '%1 %2';
-        NothingToPostErr: Label 'There is nothing to post.';
         NoOfSourceDocsPostedMsg: Label 'Number of source documents posted: %1 out of a total of %2.', Comment = '%1 %2';
+        NothingToPostErr: Label 'There is nothing to post.';
+        NotWithinRangeErr: Label 'is not within your range of allowed posting dates';
         ShipLinesPostedMsg: Label 'Ship lines have been posted.';
         ShipLinesRemainMsg: Label 'Some ship lines remain.';
+        SourceDocNotReleasedErr: Label 'The source document %1 %2 is not released.', Comment = '%1 %2';
         YouCannotShipMoreThanPickedErr: Label '%1, %2 %3: you cannot ship more than have been picked for the item tracking lines.', Comment = '%1 %2 %3';
-        NotWithinRangeErr: Label 'is not within your range of allowed posting dates';
 
     local procedure "Code"()
     var
@@ -264,14 +264,14 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
 
     local procedure InitSourceDocumentHeader()
     var
-        SalesRelease: Codeunit "Release Sales Document";
         PurchRelease: Codeunit "Release Purchase Document";
+        SalesRelease: Codeunit "Release Sales Document";
         ReleaseServiceDocument: Codeunit "Release Service Document";
-        ModifyHeader: Boolean;
-        ValidatePostingDate: Boolean;
         IsHandled: Boolean;
+        ModifyHeader: Boolean;
         // BE-terna Fashion ...
         ReRelease_L: Boolean;
+        ValidatePostingDate: Boolean;
     // ... BE-terna Fashion
     begin
         OnBeforeInitSourceDocumentHeader(WarehouseShipmentLineGlobal);
@@ -496,12 +496,12 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     local procedure PostSourceDocument(WarehouseShipmentLine: Record "Warehouse Shipment Line")
     var
         WhseSetup: Record "Warehouse Setup";
-        SalesPost: Codeunit "Sales-Post";
-        PurchPost: Codeunit "Purch.-Post";
-        TransferPostShipment: Codeunit "TransferOrder-Post Shipment";
-        ServicePost: Codeunit "Service-Post";
         // BE-terna Fashion ...
         BETFNTransfOrdWithoutTrans: Codeunit "BET FN TransfOrd Without Trans";
+        PurchPost: Codeunit "Purch.-Post";
+        SalesPost: Codeunit "Sales-Post";
+        ServicePost: Codeunit "Service-Post";
+        TransferPostShipment: Codeunit "TransferOrder-Post Shipment";
         // ... BE-terna Fashion
         IsHandled: Boolean;
     begin
@@ -823,8 +823,8 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
 
     procedure GetResultMessage()
     var
-        MessageText: Text[250];
         IsHandled: Boolean;
+        MessageText: Text[250];
     begin
         MessageText := NoOfSourceDocsPostedMsg;
         if CounterSourceDocOK > 0 then
@@ -856,8 +856,8 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     var
         ReservationEntry: Record "Reservation Entry";
         WhseItemTrkgLine: Record "Whse. Item Tracking Line";
-        QtyPickedBase: Decimal;
         IsHandled: Boolean;
+        QtyPickedBase: Decimal;
     begin
         if WarehouseShipmentLine."Assemble to Order" then
             exit;
@@ -903,18 +903,18 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
 
     local procedure HandleSalesLine(var WarehouseShipmentLine: Record "Warehouse Shipment Line")
     var
+        ATOLink: Record "Assemble-to-Order Link";
+        AsmHeader: Record "Assembly Header";
         SalesLine: Record "Sales Line";
         ATOWhseShptLine: Record "Warehouse Shipment Line";
         NonATOWhseShptLine: Record "Warehouse Shipment Line";
-        ATOLink: Record "Assemble-to-Order Link";
-        AsmHeader: Record "Assembly Header";
-        ModifyLine: Boolean;
         ATOLineFound: Boolean;
+        IsHandled: Boolean;
+        ModifyLine: Boolean;
         NonATOLineFound: Boolean;
+        ShouldModifyShipmentDate: Boolean;
         SumOfQtyToShip: Decimal;
         SumOfQtyToShipBase: Decimal;
-        IsHandled: Boolean;
-        ShouldModifyShipmentDate: Boolean;
         MoreThanOneXForOneYFoundErr: Label 'More than one %1 for one %2 found.', Comment = '%1 %2';
     begin
         IsHandled := false;
@@ -1045,8 +1045,8 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     local procedure HandlePurchaseLine(var WarehouseShipmentLine: Record "Warehouse Shipment Line")
     var
         PurchLine: Record "Purchase Line";
-        ModifyLine: Boolean;
         IsHandled: Boolean;
+        ModifyLine: Boolean;
     begin
         IsHandled := false;
         OnBeforeHandlePurchaseLine(WarehouseShipmentLine, PurchLine, WhseShptHeader, ModifyLine, IsHandled);
@@ -1120,8 +1120,8 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     local procedure HandleTransferLine(var WarehouseShipmentLine: Record "Warehouse Shipment Line")
     var
         TransLine: Record "Transfer Line";
-        ModifyLine: Boolean;
         IsHandled: Boolean;
+        ModifyLine: Boolean;
     begin
         IsHandled := false;
         OnBeforeHandleTransferLine(WarehouseShipmentLine, TransLine, WhseShptHeader, ModifyLine, IsHandled);
@@ -1725,8 +1725,8 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         TempSalesHeaderCreated_LTT: Record "Sales Header" temporary;
         SalesShipmentHeader_LT: Record "Sales Shipment Header";
         SalesShpmtLine_LT: Record "Sales Shipment Line";
-        SalesGetShipment_LC: Codeunit "Sales-Get Shipment";
         SalesGetShipmentFunctions_LC: Codeunit "BET FN Sales Get Shpt Funcs";
+        SalesGetShipment_LC: Codeunit "Sales-Get Shipment";
         GetPostedSourceDocument_LQ: Query "BET FN Get Posted Source Doc";
         HeaderInserted_L: Boolean;
     begin
@@ -1947,13 +1947,13 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     end;
 
     [Obsolete('Missing IntegrationEvent Tag', '22.3')]
-    local procedure OnBeforeBETFNCreatePostedWhseAdditionalCosts(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var IsHandled: boolean)
+    local procedure OnBeforeBETFNCreatePostedWhseAdditionalCosts(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var IsHandled: Boolean)
     begin
 
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeBETFNCreatePostedWhseAdditionalCosts_v2(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var IsHandled: boolean)
+    local procedure OnBeforeBETFNCreatePostedWhseAdditionalCosts_v2(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var IsHandled: Boolean)
     begin
 
     end;

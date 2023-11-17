@@ -10,27 +10,24 @@ table 5138678 "BET FN Model Procedure Line"
     // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
 
     Caption = 'Model Procedure Line';
-    DrillDownPageID = "BET FN Model Procedure Line";
-    LookupPageID = "BET FN Model Procedure Line";
+    DrillDownPageId = "BET FN Model Procedure Line";
+    LookupPageId = "BET FN Model Procedure Line";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
         }
         field(2; "Process Chain No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Process Chain No.';
             Description = 'Fashion PK';
             TableRelation = "BET FN Process Chain Header";
         }
         field(3; "Confirmed Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Confirmed Date';
             Description = 'Fashion PK';
 
@@ -88,24 +85,20 @@ table 5138678 "BET FN Model Procedure Line"
         }
         field(5; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(6; "Model Procedur Template Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Model Procedur Template Code';
             TableRelation = "BET FN Model Procedure Tmplt";
         }
         field(7; "Affects Ending Date"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Affects Ending Date';
             Description = 'Fashion PK';
         }
         field(8; "Table ID"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Table ID';
             Description = 'Fashion PK';
             TableRelation = AllObj."Object ID" where("Object Type" = const(Table));
@@ -122,19 +115,16 @@ table 5138678 "BET FN Model Procedure Line"
         }
         field(10; "Preparation Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Preparation Date';
         }
         field(11; Responsibility; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Responsibility';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
         }
         field(12; "Field ID"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Field ID';
             Description = 'Fashion PK';
             TableRelation = Field."No." where(TableNo = field("Table ID"));
@@ -151,13 +141,11 @@ table 5138678 "BET FN Model Procedure Line"
         }
         field(14; "Linked To var. Order Status"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Linked To var. Order Status';
             Description = 'Fashion PK';
         }
         field(15; "Task Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Task Code';
             TableRelation = "BET FN Model Procedure Tasks";
 
@@ -173,49 +161,41 @@ table 5138678 "BET FN Model Procedure Line"
         }
         field(16; "Linked To Order Status Text"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Linked To Order Status Text';
             Description = 'Fashion PK';
             Editable = false;
         }
         field(17; "Variable Shipping Time"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Variable Shipping Time';
             Description = 'Fashion PK';
         }
         field(18; "Inbound Update Only"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Inbound Update Only';
             Description = 'Fashion PK';
         }
-        field(19; "Status Picture"; BLOB)
+        field(19; "Status Picture"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Status Picture';
             Description = 'Fashion PK';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
         field(20; Description; Text[80])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(21; "Active Version"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Active Version';
             Description = 'Fashion PK';
         }
         field(22; "Description 2"; Text[80])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description 2';
         }
         field(23; "Calculation Condition"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Calculation Condition';
             Description = 'Fashion PK';
             OptionCaption = '<<>,>,<>';
@@ -223,14 +203,12 @@ table 5138678 "BET FN Model Procedure Line"
         }
         field(35; Status; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Status';
             OptionCaption = 'Open,Finished,Canceled';
             OptionMembers = Open,Finished,Canceled;
         }
         field(39; "Start Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Start Date';
 
             trigger OnValidate()
@@ -261,17 +239,14 @@ table 5138678 "BET FN Model Procedure Line"
         }
         field(40; "Due Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Due Date';
         }
         field(42; Duration; DateFormula)
         {
-            DataClassification = CustomerContent;
             Caption = 'Duration';
         }
         field(43; Dependency; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Dependency';
 
             trigger OnLookup()
@@ -288,20 +263,17 @@ table 5138678 "BET FN Model Procedure Line"
         }
         field(44; "Document Type"; Enum "BET FN Model Procedure Doc Typ")
         {
-            DataClassification = CustomerContent;
             Caption = 'Document Type';
             InitValue = "Order";
         }
         field(45; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
             Editable = false;
             TableRelation = if ("Kind of receiver" = const(Vendor)) "Purchase Header"."No." where("Document Type" = field("Document Type"));
         }
         field(47; "Sample Type"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Type of Order';
             TableRelation = "BET FN Sample Type";
 
@@ -321,14 +293,12 @@ table 5138678 "BET FN Model Procedure Line"
         }
         field(49; "Kind of receiver"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Kind of receiver';
             OptionCaption = ' ,Vendor,Customer';
             OptionMembers = " ",Vendor,Customer;
         }
         field(50; Receiver; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Receiver';
             TableRelation = if ("Kind of receiver" = const(Vendor)) Vendor
             else
@@ -356,23 +326,19 @@ table 5138678 "BET FN Model Procedure Line"
         }
         field(51; "Receiver Name"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Receiver Name';
             Editable = false;
         }
         field(55; "Manual Start Date"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Manual Start Date';
         }
         field(56; "Manual Due Date"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Manual Due Date';
         }
         field(105; "Variant Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
 
@@ -394,7 +360,6 @@ table 5138678 "BET FN Model Procedure Line"
         }
         field(106; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
@@ -406,7 +371,6 @@ table 5138678 "BET FN Model Procedure Line"
         }
         field(107; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
 
@@ -417,7 +381,6 @@ table 5138678 "BET FN Model Procedure Line"
         }
         field(108; Size; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
 
@@ -428,7 +391,6 @@ table 5138678 "BET FN Model Procedure Line"
         }
         field(109; Quantity; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Quantity';
         }
     }
@@ -453,11 +415,11 @@ table 5138678 "BET FN Model Procedure Line"
         }
         key(Key6; "Item No.", "Process Chain No.", Dependency)
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
         key(Key7; "Item No.", "Document No.", "Document Type")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
         key(Key8; "Item No.", "Line No.")
         {
@@ -476,11 +438,11 @@ table 5138678 "BET FN Model Procedure Line"
     end;
 
     var
-        CalledByLineNo_G: Integer;
-        LastLineNo_G: Integer;
-        SkipStatusCheck_G: Boolean;
         CalledByRelease_G: Boolean;
         SkipConfirmation_G: Boolean;
+        SkipStatusCheck_G: Boolean;
+        CalledByLineNo_G: Integer;
+        LastLineNo_G: Integer;
 
     procedure FashionGetVariant(var ModProcLine_PT: Record "BET FN Model Procedure Line")
     var
@@ -507,18 +469,18 @@ table 5138678 "BET FN Model Procedure Line"
 
     procedure CreateVendorSampleOrder(var ModProcLine_PT: Record "BET FN Model Procedure Line"; QtyType_P: Option OneVariant,OneVariantPerColour,AllVariants; SourceDate_P: Date)
     var
-        PurchSetup_LT: Record "Purchases & Payables Setup";
-        ItemVar_LT: Record "Item Variant";
         ColourAssi_LT: Record "BET FN Colours Assigned";
-        Item_LT: Record Item;
-        PurchHead_LT: Record "Purchase Header";
-        PurchLine_LT: Record "Purchase Line";
         PDM_Production_Setup_LT: Record "BET FN PDM Setup";
         SampleType_LT: Record "BET FN Sample Type";
+        Item_LT: Record Item;
+        ItemVar_LT: Record "Item Variant";
+        PurchHead_LT: Record "Purchase Header";
+        PurchLine_LT: Record "Purchase Line";
+        PurchSetup_LT: Record "Purchases & Payables Setup";
         NoSerMngt_LC: Codeunit NoSeriesManagement;
-        LineNo_L: Integer;
         F_L: Dialog;
         I_L: Integer;
+        LineNo_L: Integer;
         Total_L: Integer;
         CreateOrderTxt: Label 'Create Order:';
     begin
@@ -675,9 +637,9 @@ table 5138678 "BET FN Model Procedure Line"
 
     procedure CalcDueDate(var ModelProcLine_PT: Record "BET FN Model Procedure Line"; Direction_P: Option Forward,Backward)
     var
-        ModelProcLine_LT: Record "BET FN Model Procedure Line";
         ModelProcLine2_LT: Record "BET FN Model Procedure Line";
         ModelProcLine3_LT: Record "BET FN Model Procedure Line";
+        ModelProcLine_LT: Record "BET FN Model Procedure Line";
         NextFound_L: Boolean;
         PrevFound_L: Boolean;
         i: Integer;
@@ -883,8 +845,8 @@ table 5138678 "BET FN Model Procedure Line"
 
     procedure OpenDocument(ModProcLine_LT: Record "BET FN Model Procedure Line")
     var
-        SalesHead_LT: Record "Sales Header";
         PurchHead_LT: Record "Purchase Header";
+        SalesHead_LT: Record "Sales Header";
     begin
         if ModProcLine_LT."Document No." <> '' then
             case ModProcLine_LT."Kind of receiver" of
@@ -915,18 +877,18 @@ table 5138678 "BET FN Model Procedure Line"
 
     procedure CreateCustomerSampleOrder(var ModProcLine_PT: Record "BET FN Model Procedure Line"; QtyType_P: Option OneVariant,OneVariantPerColour,AllVariants; SourceDate_P: Date)
     var
-        SalesSetup_LT: Record "Sales & Receivables Setup";
-        ItemVar_LT: Record "Item Variant";
         ColourAssi_LT: Record "BET FN Colours Assigned";
-        Item_LT: Record Item;
-        SalesHead_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
         PDM_Production_Setup_LT: Record "BET FN PDM Setup";
         SampleType_LT: Record "BET FN Sample Type";
+        Item_LT: Record Item;
+        ItemVar_LT: Record "Item Variant";
+        SalesSetup_LT: Record "Sales & Receivables Setup";
+        SalesHead_LT: Record "Sales Header";
+        SalesLine_LT: Record "Sales Line";
         NoSerMngt_LC: Codeunit NoSeriesManagement;
         F_L: Dialog;
-        LineNo_L: Integer;
         I_L: Integer;
+        LineNo_L: Integer;
         Total_L: Integer;
         CreateOrderTxt: Label 'Create Order:';
     begin
@@ -1068,9 +1030,9 @@ table 5138678 "BET FN Model Procedure Line"
 
     procedure GetTemplate(ModProcTempl_PT: Record "BET FN Model Procedure Tmplt"; ItemNo_P: Code[20])
     var
+        ModProcLine_LT: Record "BET FN Model Procedure Line";
         ModProcTemplLine_LT: Record "BET FN Model Proc Tmplt Ln";
         Item_LT: Record Item;
-        ModProcLine_LT: Record "BET FN Model Procedure Line";
         Vend_LT: Record Vendor;
     begin
         Item_LT.Get(ItemNo_P);
@@ -1396,14 +1358,14 @@ table 5138678 "BET FN Model Procedure Line"
 
     procedure UpdatePurchOrderDates(OrderNo_P: Code[20])
     var
-        PurchHeader_LT: Record "Purchase Header";
         ProcLine_LT: Record "BET FN Model Procedure Line";
+        PurchHeader_LT: Record "Purchase Header";
         ReleasePurchDoc_LC: Codeunit "Release Purchase Document";
-        NewOrderDate_L: Date;
-        NewShippingDate_L: Date;
+        Reopen_L: Boolean;
         NewExDate_L: Date;
         NewExpRcptDate_L: Date;
-        Reopen_L: Boolean;
+        NewOrderDate_L: Date;
+        NewShippingDate_L: Date;
         UpdateShippingDateQst: Label 'Do you want to update the Shipping Date (ETD) in the assigned Order %1?', Comment = '%1';
     begin
         //ML FD 20.04.12

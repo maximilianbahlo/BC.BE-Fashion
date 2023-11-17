@@ -19,80 +19,66 @@ page 5232595 "BET FN IN REMADV Lines"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("Record Key"; Rec."Record Key")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Record Key.';
+                    ToolTip = 'Specifies the Record Key.';
                 }
                 field("REMADV Document Type"; Rec."REMADV Document Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the REMADV Document Type.';
+                    ToolTip = 'Specifies the REMADV Document Type.';
                 }
                 field("REMADV Document No."; Rec."REMADV Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the REMADV Document No.';
+                    ToolTip = 'Specifies the REMADV Document No.';
                 }
                 field("Amount Due/Amount payable"; Rec."Amount Due/Amount payable")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Amount Due/Amount payable.';
+                    ToolTip = 'Specifies the Amount Due/Amount payable.';
                 }
                 field("Position Amount"; Rec."Position Amount")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Position Amount.';
+                    ToolTip = 'Specifies the Position Amount.';
                 }
                 field(Discount; Rec.Discount)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Discount.';
+                    ToolTip = 'Specifies the Discount.';
                 }
                 field(Commission; Rec.Commission)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Commission.';
+                    ToolTip = 'Specifies the Commission.';
                 }
                 field("REMADV Document Date"; Rec."REMADV Document Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the REMADV Document Date.';
+                    ToolTip = 'Specifies the REMADV Document Date.';
                 }
                 field("REMADV Valuta Date"; Rec."REMADV Valuta Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the REMADV Valuta Date.';
+                    ToolTip = 'Specifies the REMADV Valuta Date.';
                 }
                 field("Payment Reference"; Rec."Payment Reference")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Payment Reference.';
+                    ToolTip = 'Specifies the Payment Reference.';
                 }
                 field("ILN Customer"; Rec."ILN Customer")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the ILN Customer.';
+                    ToolTip = 'Specifies the ILN Customer.';
                 }
                 field("ILN Invoice Recipient"; Rec."ILN Invoice Recipient")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the ILN Invoice Recipient.';
+                    ToolTip = 'Specifies the ILN Invoice Recipient.';
                 }
                 field("Customer No. Vendor"; Rec."Customer No. Vendor")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer No. Vendor.';
+                    ToolTip = 'Specifies the Customer No. Vendor.';
                 }
                 field("Customer No. Association"; Rec."Customer No. Association")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer No. Association.';
+                    ToolTip = 'Specifies the Customer No. Association.';
                 }
             }
         }
@@ -100,20 +86,19 @@ page 5232595 "BET FN IN REMADV Lines"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Line")
             {
                 Caption = 'Line';
                 action("Show Document")
                 {
-                    ApplicationArea = All;
                     Caption = 'Show Document';
-                    Tooltip = 'Show Document';
+                    ToolTip = 'Show Document';
                     Image = Document;
-                    RunObject = Page "BET FN IN REMADV";
+                    RunObject = page "BET FN IN REMADV";
                     RunPageLink = "No." = field("Document No.");
-                    ShortCutKey = 'Shift+F7';
+                    ShortcutKey = 'Shift+F7';
                 }
             }
         }

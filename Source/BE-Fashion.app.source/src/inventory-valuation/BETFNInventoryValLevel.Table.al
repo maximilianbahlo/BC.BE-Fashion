@@ -14,18 +14,15 @@ table 5594082 "BET FN Inventory Val. Level"
         field(1; Level; Integer)
         {
             Caption = 'Level';
-            DataClassification = CustomerContent;
             MinValue = 0;
         }
         field(2; Description; Text[50])
         {
             Caption = 'Description';
-            DataClassification = CustomerContent;
         }
         field(3; "Depreciation Pctg"; Decimal)
         {
             Caption = 'Depreciation %';
-            DataClassification = CustomerContent;
             MaxValue = 100;
             MinValue = 0;
         }

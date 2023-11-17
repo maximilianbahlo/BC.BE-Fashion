@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5138692 "BET FN Whse Jnl Reg Print Func"
 {
-    // beterna KWE 22.07.2019 - angelegt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure SetCommit()
     begin

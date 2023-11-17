@@ -6,10 +6,11 @@ page 5581064 "BET FN Package Pre. Setup"
     InsertAllowed = false;
     DeleteAllowed = false;
     UsageCategory = Administration;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -18,25 +19,21 @@ page 5581064 "BET FN Package Pre. Setup"
                 field("Package Preacquisition Nos."; Rec."Package Preacquisition Nos.")
                 {
                     ToolTip = 'Specifies the No. Series for Package Preacquisition Nos.';
-                    ApplicationArea = All;
                 }
 
                 field("Whse. Receipt Package Nos."; Rec."Whse. Receipt Package Nos.")
                 {
                     ToolTip = 'Specifies the No. Series for Whse. Receipt Package Nos.';
-                    ApplicationArea = All;
                 }
 
                 field("Whse. Receipt Freight Nos."; Rec."Whse. Receipt Freight Nos.")
                 {
                     ToolTip = 'Specifies the No. Series for Whse. Receipt Freight Nos.';
-                    ApplicationArea = All;
                 }
 
                 field("Print Package Label"; Rec."Print Package Label")
                 {
                     ToolTip = 'Specifies that a package label is always ceated during the scan process.';
-                    ApplicationArea = All;
                 }
             }
         }
@@ -45,7 +42,7 @@ page 5581064 "BET FN Package Pre. Setup"
     trigger OnOpenPage()
     begin
         if not Rec.Get() then
-            Rec.insert();
+            Rec.Insert();
     end;
 
 }

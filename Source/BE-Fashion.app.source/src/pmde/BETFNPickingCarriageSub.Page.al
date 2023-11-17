@@ -12,7 +12,7 @@ page 5407700 "BET FN Picking Carriage Sub"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -68,7 +68,7 @@ page 5407700 "BET FN Picking Carriage Sub"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("&Line")
             {
@@ -79,7 +79,7 @@ page 5407700 "BET FN Picking Carriage Sub"
                     ApplicationArea = Warehouse;
                     Caption = 'Picks';
                     Image = PickLines;
-                    RunObject = Page "Warehouse Activity Lines";
+                    RunObject = page "Warehouse Activity Lines";
                     RunPageLink = "BET FN Picking Carriage No" = field("Document No."),
                                   "BET FN Picking Container No" = field(Barcode);
                     ToolTip = 'View the related picks.';

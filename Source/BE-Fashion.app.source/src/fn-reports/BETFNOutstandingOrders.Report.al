@@ -255,7 +255,7 @@ report 5079360 "BET FN Outstanding Orders"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -281,34 +281,34 @@ report 5079360 "BET FN Outstanding Orders"
 
     var
         Colour_GT: Record "BET FN Colour";
-        Vendor_GT: Record Vendor;
         GLSetup_GT: Record "General Ledger Setup";
+        PurchaseHeader_LT: Record "Purchase Header";
         TempDetailBuffer_GTT: Record "Purchase Line" temporary;
         TempPurchaseLineFilter_GTT: Record "Purchase Line" temporary;
-        PurchaseHeader_LT: Record "Purchase Header";
-        CurrencyText_G: Text[30];
+        Vendor_GT: Record Vendor;
         ShowDetails_G: Boolean;
         ShippingDateETD_G: Date;
-        Listed_in_detail_and_with_Totals_per_Vendor_CaptionLbl: Label 'Listed in detail and with Totals per Vendor.';
-        List_of_the_outstanding_Purchase_OrdersCaptionLbl: Label 'List of the outstanding Purchase Orders';
-        Outstanding_OrdersCaptionLbl: Label 'Outstanding Orders';
-        Example_EvaluationCaptionLbl: Label 'Example Evaluation';
         BEDAV_Microsoft_Dynamics_NAV_FashionCaptionLbl: Label 'BEDAV Microsoft Dynamics NAV Fashion';
-        CurrReport_PAGENOCaptionLbl: Label 'Page';
-        Outstanding_OrdersCaption_Control21Lbl: Label 'Outstanding Orders';
-        LocationCaptionLbl: Label 'Location';
-        Outst__Qty_CaptionLbl: Label 'Outst. Qty.';
-        Vendor_Item_No_CaptionLbl: Label 'Vendor Item No.';
-        Size_RunCaptionLbl: Label 'Size Run';
         ColourCaptionLbl: Label 'Colour';
+        CurrencyCaptionLbl: Label 'Currency';
+        CurrReport_PAGENOCaptionLbl: Label 'Page';
+        Example_EvaluationCaptionLbl: Label 'Example Evaluation';
+        ExpectRecDate_Lbl: Label 'Exp. Rec. Date';
         Item_CategoryCaptionLbl: Label 'Item Category';
         Item_No_CaptionLbl: Label 'Item No.';
-        Vendor_NameCaptionLbl: Label 'Vendor Name';
+        List_of_the_outstanding_Purchase_OrdersCaptionLbl: Label 'List of the outstanding Purchase Orders';
+        Listed_in_detail_and_with_Totals_per_Vendor_CaptionLbl: Label 'Listed in detail and with Totals per Vendor.';
+        LocationCaptionLbl: Label 'Location';
         Order_DateCaptionLbl: Label 'Order Date';
         Outst__AmountCaptionLbl: Label 'Outst. Amount';
-        CurrencyCaptionLbl: Label 'Currency';
-        ExpectRecDate_Lbl: Label 'Exp. Rec. Date';
+        Outst__Qty_CaptionLbl: Label 'Outst. Qty.';
+        Outstanding_OrdersCaption_Control21Lbl: Label 'Outstanding Orders';
+        Outstanding_OrdersCaptionLbl: Label 'Outstanding Orders';
         ShipDate_Lbl: Label 'Ship. Date';
+        Size_RunCaptionLbl: Label 'Size Run';
+        Vendor_Item_No_CaptionLbl: Label 'Vendor Item No.';
+        Vendor_NameCaptionLbl: Label 'Vendor Name';
+        CurrencyText_G: Text[30];
 
     procedure IsDetail(var PurchaseLine_PT: Record "Purchase Line"): Boolean
     begin

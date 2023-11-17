@@ -4,17 +4,12 @@
 /// </summary>
 codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
 {
-    // beterna FD 09.03.17  - Erweiterung QS-Kopf für Agentur und Werk
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure CreateQualityCheckDocumentFromPostedWhseReceipt(PostedWhseReceiptHeader_PT: Record "Posted Whse. Receipt Header")
     var
-        PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
         QualityCheckSetup_LT: Record "BET FN Quality Check Setup";
+        PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
     begin
         QualityCheckSetup_LT.Get();
         if not QualityCheckSetup_LT."Create QS Document by Whs.Rece" then
@@ -37,9 +32,9 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
     var
         QualityCheckHeader_LT: Record "BET FN Quality Check Header";
         QualityCheckLine_LT: Record "BET FN Quality Check Line";
+        QualityCheckSetup_LT: Record "BET FN Quality Check Setup";
         Location_LT: Record Location;
         PurchHeader_LT: Record "Purchase Header";
-        QualityCheckSetup_LT: Record "BET FN Quality Check Setup";
         NextQCLineNo_L: Integer;
     begin
         QualityCheckSetup_LT.Get();
@@ -127,8 +122,8 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
         BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex";
         CreateNewQualityCheckDocumentQst: Label 'Do you want to create a new Quality Check Document?\Continue?';
-        QualityCheckWasCreatedMsg: Label 'Quality Check Document was created.';
         NoQmLinesFoundErr: Label 'No QM lines were found.';
+        QualityCheckWasCreatedMsg: Label 'Quality Check Document was created.';
     begin
         //vom geb. WE nacherzeugen
         if not Confirm(CreateNewQualityCheckDocumentQst) then
@@ -155,8 +150,8 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
     procedure CreateCheckLines(var QualityCheckLine_PT: Record "BET FN Quality Check Line"; What_P: Option InsertCriteria,DeleteCriteria)
     var
         QualityCheckHeader_LT: Record "BET FN Quality Check Header";
-        QualityCheckTypeCriteria_LT: Record "BET FN Quality Check Type Crit";
         AssQualityCheckLineCrit_LT: Record "BET FN Quality Check Line Crit";
+        QualityCheckTypeCriteria_LT: Record "BET FN Quality Check Type Crit";
         EvalLineNo_L: Integer;
     begin
         QualityCheckHeader_LT.Get(QualityCheckLine_PT."Document No.");
@@ -295,8 +290,8 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
 
     procedure CallCreateTransferOrderFromQC(QualityCheckHeader_PT: Record "BET FN Quality Check Header")
     var
-        Location_LT: Record Location;
         QualityCheckLine_LT: Record "BET FN Quality Check Line";
+        Location_LT: Record Location;
         TransferHeader_LT: Record "Transfer Header";
         PostWhseReceiptQuality_LC: Codeunit "BET FN Posting Whse Rcpt Qlty";
         PostTransfer_L: Boolean;
@@ -338,10 +333,10 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
     var
         QualityCheckHeader_LT: Record "BET FN Quality Check Header";
         QualityCheckLine_LT: Record "BET FN Quality Check Line";
-        TransferLine_LT: Record "Transfer Line";
         QualityCheckSetup_LT: Record "BET FN Quality Check Setup";
-        NextLineNo_L: Integer;
+        TransferLine_LT: Record "Transfer Line";
         QtyToTransfer_L: Decimal;
+        NextLineNo_L: Integer;
         NoDestinationLocationChosenErr: Label 'No destination location selected.';
         NothingToTransferErr: Label 'There is nothing to transfer.';
     begin

@@ -10,15 +10,14 @@ table 5138688 "BET FN Process Chain Header"
     // BEDAV bf SF 04.05.15 Anp. zum 14.10.14 "Procedure Template PDM"
 
     Caption = 'Process Chain Header';
-    DrillDownPageID = "BET FN Process Chain List";
-    LookupPageID = "BET FN Process Chain List";
+    DrillDownPageId = "BET FN Process Chain List";
+    LookupPageId = "BET FN Process Chain List";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -33,26 +32,23 @@ table 5138688 "BET FN Process Chain Header"
         }
         field(2; Description; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "No. Series"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'No. Series';
         }
         field(4; "Procedure Template PDM"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Procedure Template PDM';
             TableRelation = "BET FN Model Procedure Tmplt" where("Process Chain Type" = const(PDM));
 
             trigger OnValidate()
             var
                 ModelProcLine_LT: Record "BET FN Model Procedure Line";
-                ModelProcTemplLine_LT: Record "BET FN Model Proc Tmplt Ln";
-                ModelProcTempl_LT: Record "BET FN Model Procedure Tmplt";
                 ModelProcTask_LT: Record "BET FN Model Procedure Tasks";
+                ModelProcTempl_LT: Record "BET FN Model Procedure Tmplt";
+                ModelProcTemplLine_LT: Record "BET FN Model Proc Tmplt Ln";
             begin
                 if "Procedure Template PDM" <> xRec."Procedure Template PDM" then begin
                     ModelProcLine_LT.Reset();
@@ -109,19 +105,18 @@ table 5138688 "BET FN Process Chain Header"
         }
         field(5; "Procedure Template Shipment"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Procedure Template Shipment';
             TableRelation = "BET FN Model Procedure Tmplt" where("Process Chain Type" = const(Shipment));
 
             trigger OnValidate()
             var
                 ModelProcLine_LT: Record "BET FN Model Procedure Line";
-                ModelProcTemplLine_LT: Record "BET FN Model Proc Tmplt Ln";
-                ModelProcTempl_LT: Record "BET FN Model Procedure Tmplt";
                 ModelProcTask_LT: Record "BET FN Model Procedure Tasks";
+                ModelProcTempl_LT: Record "BET FN Model Procedure Tmplt";
+                ModelProcTemplLine_LT: Record "BET FN Model Proc Tmplt Ln";
                 LastLinePDM_L: Integer;
-                UpdateSCMLinesQst: Label 'Update Supply Chain Lines for Shipment?';
                 CancelledByUserErr: Label 'Canceled by User.';
+                UpdateSCMLinesQst: Label 'Update Supply Chain Lines for Shipment?';
             begin
                 if "Procedure Template Shipment" <> xRec."Procedure Template Shipment" then begin
                     if xRec."Procedure Template Shipment" <> '' then begin
@@ -181,14 +176,13 @@ table 5138688 "BET FN Process Chain Header"
         }
         field(6; "Assigned Order No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Assigned Order No.';
-            TableRelation = "Purchase Header"."No." where("Document Type" = CONST(Order));
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
 
             trigger OnValidate()
             var
-                PurchLine_LT: Record "Purchase Line";
                 ProcLine_LT: Record "BET FN Model Procedure Line";
+                PurchLine_LT: Record "Purchase Line";
                 ItemNoNotIncludedErr: Label 'Item No. %1 is not included in Purchase Order %2.', Comment = '%1, %2';
             begin
                 if ("Assigned Order No." <> '') and (CurrFieldNo = FieldNo("Assigned Order No.")) then begin
@@ -213,7 +207,6 @@ table 5138688 "BET FN Process Chain Header"
         }
         field(7; "Active Version"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Active Version';
 
             trigger OnValidate()
@@ -228,23 +221,19 @@ table 5138688 "BET FN Process Chain Header"
         }
         field(8; "Vendor No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
         }
         field(9; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(10; "Creation Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Creation Date';
         }
         field(11; "Created by User"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Created by User';
         }
     }
@@ -257,11 +246,11 @@ table 5138688 "BET FN Process Chain Header"
         }
         key(Key2; "Item No.")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
         key(Key3; "Assigned Order No.")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
     }
 
@@ -315,9 +304,9 @@ table 5138688 "BET FN Process Chain Header"
 
     procedure AssignPurchOrder(OrderNo_P: Code[20])
     var
+        ProcessChain_LT: Record "BET FN Process Chain Header";
         PurchHeader_LT: Record "Purchase Header";
         PurchaseLine_LT: Record "Purchase Line";
-        ProcessChain_LT: Record "BET FN Process Chain Header";
         ItemNo_L: Code[20];
         NoSupplyChainFoundErr: Label 'No Supply Chain is found for Item %1 and Purchase Order %2.\\Do you want to create a Supply Chain?', Comment = '%1, %2';
     begin

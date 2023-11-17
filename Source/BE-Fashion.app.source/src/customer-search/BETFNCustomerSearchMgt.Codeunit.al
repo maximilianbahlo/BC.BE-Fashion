@@ -2,15 +2,15 @@ codeunit 5079233 "BET FN Customer Search Mgt."
 {
 
     var
-        Window_G: Dialog;
         ParaTallSmall_G: Code[10];
+        Window_G: Dialog;
         Count_G: Integer;
-        Total_G: Integer;
         MaxNoOfEntries_G: Integer;
-        SearchOption_G: Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen";
+        Total_G: Integer;
         CustomerLbl: Label 'Customer';
         FilteringCustomersLbl: Label 'Filtering Customers';
         StepLbl: Label 'Step';
+        SearchOption_G: Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen";
 
     procedure SetSearchOptions(SearchOption_P: Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen"; ParaTallSmall_P: Code[10]; MaxNoOfEntries_P: Integer)
     begin
@@ -131,8 +131,8 @@ codeunit 5079233 "BET FN Customer Search Mgt."
 
     procedure GetCustItems(var SearchTable_PT: Record "BET FN Customer Search"; var RelatedItems_PT: Record "BET FN Related Items Buffer")
     var
-        SalesLine_LT: Record "Sales Line";
         SalesInvLine_LT: Record "Sales Invoice Line";
+        SalesLine_LT: Record "Sales Line";
     begin
         RelatedItems_PT.Reset();
         RelatedItems_PT.DeleteAll();
@@ -178,9 +178,9 @@ codeunit 5079233 "BET FN Customer Search Mgt."
 
     procedure GetCustOrders(var SearchTable_PT: Record "BET FN Customer Search"; var RelatedOrders_PT: Record "BET FN Related Sales Order Buf")
     var
-        SalesLine_LT: Record "Sales Line";
-        SalesLine2_LT: Record "Sales Line";
         SalesHeader_LT: Record "Sales Header";
+        SalesLine2_LT: Record "Sales Line";
+        SalesLine_LT: Record "Sales Line";
         UserMgt_LC: Codeunit "User Setup Management";
     begin
         RelatedOrders_PT.Reset();

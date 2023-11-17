@@ -5,9 +5,9 @@
 /// </summary>
 codeunit 5138666 "BET FN Warehouse Post Rcpt"
 {
-    Permissions = TableData "Whse. Item Entry Relation" = i,
-                  TableData "Posted Whse. Receipt Header" = i,
-                  TableData "Posted Whse. Receipt Line" = i;
+    Permissions = tabledata "Whse. Item Entry Relation" = i,
+                  tabledata "Posted Whse. Receipt Header" = i,
+                  tabledata "Posted Whse. Receipt Line" = i;
     TableNo = "Warehouse Receipt Line";
     ObsoleteState = Pending;
     ObsoleteReason = 'replaced by C5079318 and base app implementation C5760';
@@ -25,39 +25,39 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
     end;
 
     var
+        AdviceHeader_GT: Record "BET FN Advice Header";
+        ItemUnitOfMeasure: Record "Item Unit of Measure";
+        Location: Record Location;
+        PurchHeader: Record "Purchase Header";
+        SalesHeader: Record "Sales Header";
+        TransHeader: Record "Transfer Header";
         WhseRcptHeader: Record "Warehouse Receipt Header";
         WhseRcptLine: Record "Warehouse Receipt Line";
-        TransHeader: Record "Transfer Header";
-        SalesHeader: Record "Sales Header";
-        PurchHeader: Record "Purchase Header";
-        Location: Record Location;
-        ItemUnitOfMeasure: Record "Item Unit of Measure";
         WhseRqst: Record "Warehouse Request";
         TempWhseItemEntryRelation: Record "Whse. Item Entry Relation" temporary;
-        AdviceHeader_GT: Record "BET FN Advice Header";
-        NoSeriesMgt: Codeunit NoSeriesManagement;
-        WMSMgt: Codeunit "WMS Management";
-        WhseJnlRegisterLine: Codeunit "Whse. Jnl.-Register Line";
         CreatePutAway: Codeunit "Create Put-away";
-        CounterSourceDocOK: Integer;
-        CounterSourceDocTotal: Integer;
-        CounterPutAways: Integer;
-        PutAwayRequired: Boolean;
+        NoSeriesMgt: Codeunit NoSeriesManagement;
+        WhseJnlRegisterLine: Codeunit "Whse. Jnl.-Register Line";
+        WMSMgt: Codeunit "WMS Management";
+        CreateInvoice_G: Boolean;
         HideValidationDialog: Boolean;
         ItemEntryRelationCreated: Boolean;
-        CreateInvoice_G: Boolean;
+        PutAwayRequired: Boolean;
         SuppressCommit: Boolean;
-        SourceDocumentNotReleasedErr: Label 'The source document %1 %2 is not released.', Comment = '%1 %2';
-        NothingToPostErr: Label 'There is nothing to post.';
-        NoOfSourceDocsPostedMsg: Label 'Number of source documents posted: %1 out of a total of %2.', Comment = '%1 %2';
-        NoOfPutAwayActCreatedMsg: Label 'Number of put-away activities created: %3.', Comment = '%1 %2 %3';
+        CounterPutAways: Integer;
+        CounterSourceDocOK: Integer;
+        CounterSourceDocTotal: Integer;
         IsNotWithinRangeErr: Label 'is not within your range of allowed posting dates';
+        NoOfPutAwayActCreatedMsg: Label 'Number of put-away activities created: %3.', Comment = '%1 %2 %3';
+        NoOfSourceDocsPostedMsg: Label 'Number of source documents posted: %1 out of a total of %2.', Comment = '%1 %2';
+        NothingToPostErr: Label 'There is nothing to post.';
+        SourceDocumentNotReleasedErr: Label 'The source document %1 %2 is not released.', Comment = '%1 %2';
 
     local procedure "Code"()
     var
         WhseManagement: Codeunit "Whse. Management";
-        ShouldCreatePutAway: Boolean;
         IsHandled: Boolean;
+        ShouldCreatePutAway: Boolean;
     begin
         // BE-terna Fashion ...
         // Nachgelagerte Lagerplatzpostenbuchung
@@ -243,8 +243,8 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
 
     local procedure InitSourceDocumentHeader()
     var
-        SalesRelease: Codeunit "Release Sales Document";
         PurchRelease: Codeunit "Release Purchase Document";
+        SalesRelease: Codeunit "Release Sales Document";
         ModifyHeader: Boolean;
         // BE-terna Fashion ...  
         ReRelease_L: Boolean;
@@ -330,13 +330,13 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
 
     local procedure InitSourceDocumentLines(var WarehouseReceiptLine: Record "Warehouse Receipt Line")
     var
-        WhseRcptLine2: Record "Warehouse Receipt Line";
-        TransLine: Record "Transfer Line";
-        SalesLine: Record "Sales Line";
-        PurchLine: Record "Purchase Line";
         AdviceLine_LT: Record "BET FN Advice Line";
-        ModifyLine: Boolean;
+        PurchLine: Record "Purchase Line";
+        SalesLine: Record "Sales Line";
+        TransLine: Record "Transfer Line";
+        WhseRcptLine2: Record "Warehouse Receipt Line";
         IsHandled: Boolean;
+        ModifyLine: Boolean;
         MoreThanOneXForOneYFoundErr: Label 'More than one %1 for one %2 found.', Comment = '%1 %2';
     begin
         IsHandled := false;
@@ -586,11 +586,11 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
     local procedure PostSourceDocument(WarehouseReceiptLine: Record "Warehouse Receipt Line")
     var
         WhseSetup: Record "Warehouse Setup";
+        // BE-terna Fashion ...
+        AdviceMgt_LC: Codeunit "BET FN Advice Mgt";
         PurchPost: Codeunit "Purch.-Post";
         SalesPost: Codeunit "Sales-Post";
         TransferPostReceipt: Codeunit "TransferOrder-Post Receipt";
-        // BE-terna Fashion ...
-        AdviceMgt_LC: Codeunit "BET FN Advice Mgt";
     // ... BE-terna Fashion 
     begin
         WhseSetup.Get();
@@ -786,7 +786,7 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
 
     procedure GetFirstPutAwayDocument(var WhseActivHeader: Record "Warehouse Activity Header") Result: Boolean
     var
-        IsHandled: boolean;
+        IsHandled: Boolean;
     begin
         IsHandled := false;
         OnBeforeGetFirstPutAwayDocument(WhseActivHeader, Result, IsHandled, WhseRcptHeader);
@@ -810,15 +810,15 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
 
     local procedure CreatePutAwayDoc(WarehouseShipmentLine: Record "Warehouse Receipt Header")
     var
-        WhseActivHeader: Record "Warehouse Activity Header";
         PostedWhseRcptLine: Record "Posted Whse. Receipt Line";
         TempPostedWhseRcptLine: Record "Posted Whse. Receipt Line" temporary;
         TempPostedWhseRcptLine2: Record "Posted Whse. Receipt Line" temporary;
+        WhseActivHeader: Record "Warehouse Activity Header";
         WhseWkshLine: Record "Whse. Worksheet Line";
         WhseSourceCreateDocument: Report "Whse.-Source - Create Document";
         ItemTrackingMgt: Codeunit "Item Tracking Management";
-        RemQtyToHandleBase: Decimal;
         IsHandled: Boolean;
+        RemQtyToHandleBase: Decimal;
     begin
         OnBeforeCreatePutAwayDocProcedure(PostedWhseRcptLine);
 
@@ -1072,7 +1072,7 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnPostSourceDocumentOnAfterPostPurchaseHeader(PurchaseHeader: record "Purchase Header")
+    local procedure OnPostSourceDocumentOnAfterPostPurchaseHeader(PurchaseHeader: Record "Purchase Header")
     begin
     end;
 
@@ -1173,7 +1173,7 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnPostSourceDocumentOnAfterPostSalesHeader(SalesHeader: record "Sales Header")
+    local procedure OnPostSourceDocumentOnAfterPostSalesHeader(SalesHeader: Record "Sales Header")
     begin
     end;
 
@@ -1270,10 +1270,10 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
     var
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
         TempPurchRcptHeader_LTT: Record "Purch. Rcpt. Header" temporary;
+        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
+        PurchaseHeader_LT: Record "Purchase Header";
         SourcePurchaseHeader_LT: Record "Purchase Header";
         TempPurchaseHeaderCreated_LTT: Record "Purchase Header" temporary;
-        PurchaseHeader_LT: Record "Purchase Header";
-        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
         PurchGetReceipt_LC: Codeunit "Purch.-Get Receipt";
         PurchaseInvoices_LP: Page "Purchase Invoices";
     begin
@@ -1423,17 +1423,17 @@ codeunit 5138666 "BET FN Warehouse Post Rcpt"
     /// <param name="PostedWhsRecNo_P"></param>
     procedure BETFNTransfer2Quality(PostedWhsRecNo_P: Code[20])
     var
+        TempAdviceHeader_LTT: Record "BET FN Advice Header" temporary;
+        AdviceLine_LT: Record "BET FN Advice Line";
+        TempAdviceLine_LTT: Record "BET FN Advice Line" temporary;
+        ItemJnlLine_LT: Record "Item Journal Line";
         PostedWhsRecHeader_LT: Record "Posted Whse. Receipt Header";
         PostedWhsRecLine_LT: Record "Posted Whse. Receipt Line";
-        ItemJnlLine_LT: Record "Item Journal Line";
-        TempAdviceHeader_LTT: Record "BET FN Advice Header" temporary;
-        TempAdviceLine_LTT: Record "BET FN Advice Line" temporary;
-        AdviceLine_LT: Record "BET FN Advice Line";
         AdviceMgt_LC: Codeunit "BET FN Advice Mgt";
         ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
         Dialog_L: Dialog;
-        Index_L: Integer;
         Count_L: Integer;
+        Index_L: Integer;
         PostTransferQmLbl: Label 'Post transfer QM/2.Quality @1@@@@@@@@@@@@@';
     begin
         PostedWhsRecHeader_LT.Get(PostedWhsRecNo_P);

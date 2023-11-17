@@ -239,7 +239,7 @@ report 5079352 "BET FN Stocktaking By Valn"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -266,28 +266,28 @@ report 5079352 "BET FN Stocktaking By Valn"
     var
         Company_GT: Record "Company Information";
         OnlyItemCat_G: Boolean;
-        Stocktaking_DepreciationCaptionLbl: Label 'Stocktaking Depreciation';
+        Amount_of_DecrepationCaption_Control12Lbl: Label 'Amount of Decrepation';
+        Amount_of_DecrepationCaptionLbl: Label 'Amount of Decrepation';
+        average_PriceCaption_Control54Lbl: Label 'average Price';
+        average_PriceCaptionLbl: Label 'average Price';
         CurrReport_PAGENOCaptionLbl: Label 'Page';
+        from_SeasonCaption_Control55Lbl: Label 'from Season';
+        from_SeasonCaptionLbl: Label 'from Season';
+        Item_CategoryCaption_Control65Lbl: Label 'Item Category';
         Item_CategoryCaptionLbl: Label 'Item Category';
-        Sum_for_StocktakingCaptionLbl: Label 'Sum for Stocktaking';
+        ItemCaption_Control56Lbl: Label 'Item';
         ItemCaptionLbl: Label 'Item';
         QuantityCaptionLbl: Label 'Quantity';
-        average_PriceCaptionLbl: Label 'average Price';
-        Value_before_StocktakingCaptionLbl: Label 'Value before Stocktaking';
-        SeasonCaptionLbl: Label '% Season';
-        RiskCaptionLbl: Label '% Risk';
-        Value_after_StocktakingCaptionLbl: Label 'Value after Stocktaking';
-        Amount_of_DecrepationCaptionLbl: Label 'Amount of Decrepation';
-        from_SeasonCaptionLbl: Label 'from Season';
-        Amount_of_DecrepationCaption_Control12Lbl: Label 'Amount of Decrepation';
-        Value_after_StocktakingCaption_Control15Lbl: Label 'Value after Stocktaking';
         RiskCaption_Control30Lbl: Label '% Risk';
+        RiskCaptionLbl: Label '% Risk';
         SeasonCaption_Control33Lbl: Label '% Season';
-        Value_before_StocktakingCaption_Control53Lbl: Label 'Value before Stocktaking';
-        average_PriceCaption_Control54Lbl: Label 'average Price';
-        from_SeasonCaption_Control55Lbl: Label 'from Season';
-        ItemCaption_Control56Lbl: Label 'Item';
+        SeasonCaptionLbl: Label '% Season';
+        Stocktaking_DepreciationCaptionLbl: Label 'Stocktaking Depreciation';
         Sum_for_Item_CategoryCaptionLbl: Label 'Sum for Item Category';
-        Item_CategoryCaption_Control65Lbl: Label 'Item Category';
+        Sum_for_StocktakingCaptionLbl: Label 'Sum for Stocktaking';
+        Value_after_StocktakingCaption_Control15Lbl: Label 'Value after Stocktaking';
+        Value_after_StocktakingCaptionLbl: Label 'Value after Stocktaking';
+        Value_before_StocktakingCaption_Control53Lbl: Label 'Value before Stocktaking';
+        Value_before_StocktakingCaptionLbl: Label 'Value before Stocktaking';
 }
 

@@ -14,34 +14,31 @@ page 5407690 "BET FN MDE Warehouse Picks"
     SourceTableTemporary = true;
     SourceTableView = where(Type = const(Pick));
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
                     StyleExpr = StyleMeAssigned_G;
                     ToolTip = 'Specifies the current Whse. Activitiy.';
                 }
                 field("Total Quantity Outstand. Take"; Rec."BET FN Total Qty Outstd Take")
                 {
-                    ApplicationArea = All;
                     StyleExpr = StyleMeAssigned_G;
                     ToolTip = 'Specifies the quanity to take.';
                 }
                 field("Shipment Date"; Rec."Shipment Date")
                 {
-                    ApplicationArea = All;
                     StyleExpr = StyleMeAssigned_G;
                     ToolTip = 'Specifies the earliest Shipment Date.';
                 }
                 field("Created Date"; Rec."BET FN Created Date")
                 {
-                    ApplicationArea = All;
                     StyleExpr = StyleMeAssigned_G;
                     ToolTip = 'Specifies the create Date of the Whse. Activitiy.';
                     Visible = false;
@@ -51,7 +48,6 @@ page 5407690 "BET FN MDE Warehouse Picks"
                 }
                 field("System Created At"; Rec.SystemCreatedAt)
                 {
-                    ApplicationArea = All;
                     StyleExpr = StyleMeAssigned_G;
                     ToolTip = 'Specifies the create Date of the Whse. Activitiy.';
                 }
@@ -61,11 +57,10 @@ page 5407690 "BET FN MDE Warehouse Picks"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(Sign)
             {
-                ApplicationArea = All;
                 Caption = 'Sign';
                 Gesture = LeftSwipe;
                 Image = Completed;
@@ -82,7 +77,6 @@ page 5407690 "BET FN MDE Warehouse Picks"
             }
             action(Unsign)
             {
-                ApplicationArea = All;
                 Caption = 'Unsign';
                 Gesture = RightSwipe;
                 Image = ChangeStatus;
@@ -97,7 +91,6 @@ page 5407690 "BET FN MDE Warehouse Picks"
             }
             action(Process)
             {
-                ApplicationArea = All;
                 Caption = 'Process';
                 Gesture = LeftSwipe;
                 Image = OpenJournal;

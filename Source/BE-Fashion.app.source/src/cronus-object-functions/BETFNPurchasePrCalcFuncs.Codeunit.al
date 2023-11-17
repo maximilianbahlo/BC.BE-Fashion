@@ -6,9 +6,6 @@
 codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
 {
 
-    trigger OnRun()
-    begin
-    end;
 
     var
         PurchHeader_GT: Record "Purchase Header";
@@ -80,7 +77,7 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
     local procedure UpdateUnitCost(var PurchaseLine: Record "Purchase Line")
     var
         TempPurchaseHeader: Record "Purchase Header" temporary;
-        PriceCalculationMgt: codeunit "Price Calculation Mgt.";
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
         PriceType: Enum "Price Type";
         LineWithPrice: Interface "Line With Price";
         PriceCalculation: Interface "Price Calculation";
@@ -106,7 +103,7 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
     local procedure UpdateUnitCost(var PurchaseLine: Record "Purchase Line"; var TempPurchaseHeader: Record "Purchase Header" temporary)
     var
 
-        PriceCalculationMgt: codeunit "Price Calculation Mgt.";
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
         PriceType: Enum "Price Type";
         LineWithPrice: Interface "Line With Price";
         PriceCalculation: Interface "Price Calculation";
@@ -171,8 +168,8 @@ codeunit 5232575 "BET FN Purchase Pr Calc Funcs"
     var
         Item_LT: Record Item;
         ItemCostMgt_LC: Codeunit ItemCostManagement;
-        AverageCostLCY_L: Decimal;
         AverageCostACY_L: Decimal;
+        AverageCostLCY_L: Decimal;
     begin
         // beterna SKe 07.08.2019
         // aus COD Purch. Price Calc. Mgt.

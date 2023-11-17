@@ -289,7 +289,7 @@ report 5407621 "BET FN Net Sales Daily Analy"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group("Evaluation Period")
                 {
@@ -545,8 +545,8 @@ report 5407621 "BET FN Net Sales Daily Analy"
     trigger OnPreReport()
     var
         BETFNOLAPMgtCodeunit: Codeunit "BET FN OLAP Mgt";
-        StartDate: Date;
         InventoryDate: Date;
+        StartDate: Date;
         ComapnyTxt: Label 'Company';
     begin
         RequestID := 0;
@@ -609,57 +609,57 @@ report 5407621 "BET FN Net Sales Daily Analy"
     end;
 
     var
-        BETFNParameterNetSalesDly: Record "BET FN Parameter Net Sales Dly";
         // ResultsNetSalesDaily: Record "Results Net Sales Daily";
         BETFNOLAPSetup: Record "BET FN OLAP Setup";
+        BETFNParameterNetSalesDly: Record "BET FN Parameter Net Sales Dly";
         BETFNOLAPMgt: Codeunit "BET FN OLAP Mgt";
         Apostrophe: Char;
+        KeyDate: Date;
+        KeyDateGrossProfitCY: Decimal;
+        KeyDateGrossProfitPY: Decimal;
+        KeyDateMarginCY: Decimal;
+        KeyDateMarginPY: Decimal;
+        KeyDateNetSalesAmountCY: Decimal;
+        KeyDateNetSalesAmountPY: Decimal;
+        MonthGrossProfitCY: Decimal;
+        MonthGrossProfitPY: Decimal;
+        MonthMarginCY: Decimal;
+        MonthMarginPY: Decimal;
+        MonthNetSalesAmountCY: Decimal;
+        MonthNetSalesAmountPY: Decimal;
+        TotalKeyDateMarginCY: Decimal;
+        TotalKeyDateMarginPY: Decimal;
+        TotalMonthMarginCY: Decimal;
+        TotalMonthMarginPY: Decimal;
+        TotalYearMarginCY: Decimal;
+        TotalYearMarginPY: Decimal;
+        YearGrossProfitCY: Decimal;
+        YearGrossProfitPY: Decimal;
+        YearMarginCY: Decimal;
+        YearMarginPY: Decimal;
+        YearNetSalesAmountCY: Decimal;
+        YearNetSalesAmountPY: Decimal;
+        Counter: Integer;
         ListID: Integer;
+        NoOfLines: Integer;
         RequestID: Integer;
+        CompanyName: Text;
+        EvaluationPeriodText: Text;
+        InventoryDateText: Text;
+        KeyDateMonthText: Text;
+        KeyDateText: Text;
+        KeyDateYearText: Text;
+        LocationName: Text;
+        ReportName: Text;
+        ServerName: Text;
         BrandFilterText: Text[250];
         DivisionFilterText: Text[250];
-        ItemFilterText: Text[250];
         ItemCategoryFilterText: Text[250];
+        ItemFilterText: Text[250];
         LocationFilterText: Text[250];
         MainWaregroupFilterText: Text[250];
         SeasonFilterText: Text[250];
         VendorFilterText: Text[250];
-        ReportName: Text;
-        ServerName: Text;
-        CompanyName: Text;
-        LocationName: Text;
-        KeyDate: Date;
-        KeyDateText: Text;
-        KeyDateMonthText: Text;
-        KeyDateYearText: Text;
-        EvaluationPeriodText: Text;
-        KeyDateMarginCY: Decimal;
-        MonthMarginCY: Decimal;
-        YearMarginCY: Decimal;
-        KeyDateMarginPY: Decimal;
-        MonthMarginPY: Decimal;
-        YearMarginPY: Decimal;
-        TotalKeyDateMarginCY: Decimal;
-        TotalMonthMarginCY: Decimal;
-        TotalYearMarginCY: Decimal;
-        TotalKeyDateMarginPY: Decimal;
-        TotalMonthMarginPY: Decimal;
-        TotalYearMarginPY: Decimal;
-        KeyDateNetSalesAmountCY: Decimal;
-        KeyDateNetSalesAmountPY: Decimal;
-        KeyDateGrossProfitCY: Decimal;
-        KeyDateGrossProfitPY: Decimal;
-        MonthNetSalesAmountCY: Decimal;
-        MonthNetSalesAmountPY: Decimal;
-        MonthGrossProfitCY: Decimal;
-        MonthGrossProfitPY: Decimal;
-        YearNetSalesAmountCY: Decimal;
-        YearNetSalesAmountPY: Decimal;
-        YearGrossProfitCY: Decimal;
-        YearGrossProfitPY: Decimal;
-        Counter: Integer;
-        NoOfLines: Integer;
-        InventoryDateText: Text;
 
     local procedure GetDayText(KeyDateParam: Date) DayText: Text
     var
@@ -686,16 +686,16 @@ report 5407621 "BET FN Net Sales Daily Analy"
 
     local procedure GetMonthText(KeyDateParam: Date) WeekText: Text
     var
-        CYStartDate: Date;
         CYEndDate: Date;
-        PYStartDate: Date;
+        CYStartDate: Date;
         PYEndDate: Date;
-        CYStartWeekDayNo: Integer;
-        CYEndWeekDayNo: Integer;
+        PYStartDate: Date;
         CYEndMonthDayNo: Integer;
-        CYStartWeekNo: Integer;
+        CYEndWeekDayNo: Integer;
         CYEndWeekNo: Integer;
         CYMonthNo: Integer;
+        CYStartWeekDayNo: Integer;
+        CYStartWeekNo: Integer;
         CYYearNo: Integer;
         PYYearNo: Integer;
     begin
@@ -727,16 +727,16 @@ report 5407621 "BET FN Net Sales Daily Analy"
 
     local procedure GetYearText(KeyDateParam: Date) YearText: Text
     var
-        CYStartDate: Date;
         CYEndDate: Date;
-        PYStartDate: Date;
+        CYStartDate: Date;
         PYEndDate: Date;
-        CYStartWeekDayNo: Integer;
-        CYEndWeekDayNo: Integer;
+        PYStartDate: Date;
         CYEndMonthDayNo: Integer;
-        CYStartWeekNo: Integer;
-        CYEndWeekNo: Integer;
         CYEndMonthNo: Integer;
+        CYEndWeekDayNo: Integer;
+        CYEndWeekNo: Integer;
+        CYStartWeekDayNo: Integer;
+        CYStartWeekNo: Integer;
         CYYearNo: Integer;
         PYYearNo: Integer;
     begin

@@ -18,15 +18,14 @@ page 5407534 "BET FN Physical Inventory Devs"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Allgemein)
             {
                 Caption = 'Allgemein';
                 field("Sort Order"; SortOrder_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sort Order.';
+                    ToolTip = 'Specifies the Sort Order.';
                     Caption = 'Sort Order';
                     OptionCaption = ' ,Location';
 
@@ -37,8 +36,7 @@ page 5407534 "BET FN Physical Inventory Devs"
                 }
                 field("Starting Level"; StartingLevel_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Starting Level.';
+                    ToolTip = 'Specifies the Starting Level.';
                     Caption = 'Starting Point';
                     OptionCaption = ' ,Division,Main Waregroup,Item Category,Item';
 
@@ -52,8 +50,7 @@ page 5407534 "BET FN Physical Inventory Devs"
                 }
                 field(SourceTypeCol; SourceType_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the SourceTypeCol.';
+                    ToolTip = 'Specifies the SourceTypeCol.';
                     Caption = 'Document Type';
 
                     trigger OnValidate()
@@ -66,8 +63,7 @@ page 5407534 "BET FN Physical Inventory Devs"
                 }
                 field("Document Filter"; DocumentFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Filter.';
+                    ToolTip = 'Specifies the Document Filter.';
                     Caption = 'Document Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -106,8 +102,7 @@ page 5407534 "BET FN Physical Inventory Devs"
                 }
                 field("Location Filter"; LocationFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Filter.';
+                    ToolTip = 'Specifies the Location Filter.';
                     Caption = 'Location Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -124,8 +119,7 @@ page 5407534 "BET FN Physical Inventory Devs"
                 }
                 field("Item Category Filter"; TempTempPhysInventoryDeviance_GTT."Item Category Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Category Filter.';
+                    ToolTip = 'Specifies the Item Category Filter.';
                     Caption = 'Item Category Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -149,8 +143,7 @@ page 5407534 "BET FN Physical Inventory Devs"
                 }
                 field("Item No. Filter"; TempTempPhysInventoryDeviance_GTT."Item No. Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No. Filter.';
+                    ToolTip = 'Specifies the Item No. Filter.';
                     Caption = 'Item Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -174,8 +167,7 @@ page 5407534 "BET FN Physical Inventory Devs"
                 }
                 field("Item No.2 Filter"; TempTempPhysInventoryDeviance_GTT."Item No.2 Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.2 Filter.';
+                    ToolTip = 'Specifies the Item No.2 Filter.';
                     Caption = 'Item No. 2 Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -199,14 +191,12 @@ page 5407534 "BET FN Physical Inventory Devs"
                 }
                 field("Date Filter"; DateFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Date Filter.';
+                    ToolTip = 'Specifies the Date Filter.';
                     Caption = 'Date Filter Inventory';
                 }
                 field("Level Filter"; LevelFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Level Filter.';
+                    ToolTip = 'Specifies the Level Filter.';
                     Caption = 'Filter Level';
                     OptionCaption = ' ,Division,Main Waregroup,Item Category,Item';
 
@@ -218,8 +208,7 @@ page 5407534 "BET FN Physical Inventory Devs"
                 }
                 field("Difference Quantity"; DifferenceQuantity_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Difference Quantity.';
+                    ToolTip = 'Specifies the Difference Quantity.';
                     Caption = 'Filter Quantity';
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 0:5;
@@ -232,8 +221,7 @@ page 5407534 "BET FN Physical Inventory Devs"
                 }
                 field("Difference Value"; DifferenceValue_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Difference Value.';
+                    ToolTip = 'Specifies the Difference Value.';
                     Caption = 'Filter Amount';
                     //The DecimalPlaces property is only supported on fields of type Decimal.
                     //DecimalPlaces = 2:5;
@@ -246,8 +234,7 @@ page 5407534 "BET FN Physical Inventory Devs"
                 }
                 field("Has Difference"; HasDifference_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Has Difference.';
+                    ToolTip = 'Specifies the Has Difference.';
                     Caption = 'Show Differences';
 
                     trigger OnValidate()
@@ -264,82 +251,68 @@ page 5407534 "BET FN Physical Inventory Devs"
                 ShowCaption = false;
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Variant Code.';
+                    ToolTip = 'Specifies the Variant Code.';
                     Visible = false;
                 }
                 field(Level; Rec.Level)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Level.';
+                    ToolTip = 'Specifies the Level.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Code.';
+                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Source Type"; Rec."Source Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Type.';
+                    ToolTip = 'Specifies the Source Type.';
                 }
                 field("Source Doc. No"; Rec."Source Doc. No")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Doc. No.';
+                    ToolTip = 'Specifies the Source Doc. No.';
                 }
                 field("Qty. Expected (Base)"; Rec."Qty. Expected (Base)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity Expected (Base).';
+                    ToolTip = 'Specifies the Quantity Expected (Base).';
                     BlankZero = true;
                 }
                 field("Qty. Recorded (Base)"; Rec."Qty. Recorded (Base)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity Recorded (Base).';
+                    ToolTip = 'Specifies the Quantity Recorded (Base).';
                     BlankZero = true;
                 }
                 field(Deviance; Rec.Deviance)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Deviance.';
+                    ToolTip = 'Specifies the Deviance.';
                     BlankZero = true;
                 }
                 field("Pos. Qty. (Base)"; Rec."Pos. Qty. (Base)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Pos. Qty. (Base).';
+                    ToolTip = 'Specifies the Pos. Qty. (Base).';
                     BlankZero = true;
                 }
                 field("Neg. Qty. (Base)"; Rec."Neg. Qty. (Base)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Neg. Qty. (Base).';
+                    ToolTip = 'Specifies the Neg. Qty. (Base).';
                     BlankZero = true;
                 }
                 field("Sales Quantity"; Rec."Sales Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Quantity.';
+                    ToolTip = 'Specifies the Sales Quantity.';
                     BlankZero = true;
                 }
                 field("Purchase Amount"; Rec."Purchase Amount")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchase Amount.';
+                    ToolTip = 'Specifies the Purchase Amount.';
                     BlankZero = true;
                     Caption = 'Purchase Amount';
                 }
                 field(HasDifferenceCol; Rec."Has Difference")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the HasDifferenceCol.';
+                    ToolTip = 'Specifies the HasDifferenceCol.';
                 }
             }
         }
@@ -347,13 +320,12 @@ page 5407534 "BET FN Physical Inventory Devs"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Calculate Inventory Deviance")
             {
-                ApplicationArea = All;
                 Caption = 'Calculate Inventory Deviance';
-                Tooltip = 'Calculate Inventory Deviance';
+                ToolTip = 'Calculate Inventory Deviance';
                 Image = Calculate;
 
                 trigger OnAction()
@@ -371,20 +343,19 @@ page 5407534 "BET FN Physical Inventory Devs"
             //     Tooltip = 'Set Difference Filter';
             // }
         }
-        area(navigation)
+        area(Navigation)
         {
             group(Item)
             {
                 Caption = 'Item';
                 action("Item Card")
                 {
-                    ApplicationArea = All;
                     Caption = 'Item Card';
-                    Tooltip = 'Item Card';
+                    ToolTip = 'Item Card';
                     Image = ViewPage;
                     Visible = false;
                     Enabled = false;
-                    RunObject = Page "BET FN Model Card";
+                    RunObject = page "BET FN Model Card";
                     RunPageLink = "No." = field("Item No.");
                     ObsoleteState = Pending;
                     ObsoleteReason = '#21336 Pending removal - field will be removed in future updates';
@@ -392,11 +363,10 @@ page 5407534 "BET FN Physical Inventory Devs"
                 }
                 action("Item Card2")
                 {
-                    ApplicationArea = All;
                     Caption = 'Item Card';
-                    Tooltip = 'Item Card';
+                    ToolTip = 'Item Card';
                     Image = ViewPage;
-                    RunObject = Page "BET FN Model Card";
+                    RunObject = page "BET FN Model Card";
                     RunPageLink = "No." = field("Item No.");
                 }
             }
@@ -406,34 +376,31 @@ page 5407534 "BET FN Physical Inventory Devs"
                 Image = Entries;
                 action("Ledger E&ntries")
                 {
-                    ApplicationArea = All;
                     Caption = 'Ledger Entries';
                     ToolTip = 'Ledger Entries';
                     Image = ItemLedger;
-                    RunObject = Page "Item Ledger Entries";
+                    RunObject = page "Item Ledger Entries";
                     RunPageLink = "Item No." = field("Item No."),
                                   "Location Code" = field("Location Code");
                     RunPageView = sorting("Item No.");
-                    ShortCutKey = 'Ctrl+F7';
+                    ShortcutKey = 'Ctrl+F7';
                 }
                 action("&Value Entries")
                 {
-                    ApplicationArea = All;
                     Caption = 'Value Entries';
                     ToolTip = 'Value Entries';
                     Image = ValueLedger;
-                    RunObject = Page "Value Entries";
+                    RunObject = page "Value Entries";
                     RunPageLink = "Item No." = field("Item No."),
                                   "Location Code" = field("Location Code");
                     RunPageView = sorting("Item No.");
                 }
                 action("Stock Value Entry")
                 {
-                    ApplicationArea = All;
                     Caption = 'Stock Value Entry';
-                    Tooltip = 'Stock Value Entry';
+                    ToolTip = 'Stock Value Entry';
                     Image = CostLedger;
-                    RunObject = Page "BET FN Stock Value Entries";
+                    RunObject = page "BET FN Stock Value Entries";
                     RunPageLink = "Item No." = field("Item No."),
                                   "Location Code" = field("Location Code");
                     RunPageView = sorting("Item No.");
@@ -475,21 +442,21 @@ page 5407534 "BET FN Physical Inventory Devs"
         TempTempPhysInventoryDeviance_GTT: Record "BET FN Temporary Phys Invt Dev" temporary;
         PhysInventoryOrderHeader_GT: Record "Phys. Invt. Order Header";
         PstdPhysInvtOrderHdr_GT: Record "Pstd. Phys. Invt. Order Hdr";
-        StartingLevel_G: Option "0","1","2","3","4","5";
-        SourceType_G: Option " ",Inventurauftrag,"Geb. Inventurauftrag";
-        xStartingLevel_G: Option " ",Artikelkategorie,Artikel;
-        xSourceType_G: Option " ",Inventurauftrag,"Geb. Inventurauftrag";
-        SortOrder_G: Option "0","1";
-        LevelFilter_G: Option "0","1","2","3","4","5";
-        LocationFilter_G: Text;
-        DateFilter_G: Text;
-        DocumentFilter_G: Text;
-        xDocumentFilter_G: Text;
-        DifferenceQuantity_G: Text;
-        DifferenceValue_G: Text;
         HasDifference_G: Boolean;
         ShowShipmentsEnabled_G: Boolean;
         RecalculatePhysInvtDevianceQst: Label 'Do you want recalculate the Phys. Inventory Deviance?';
+        SortOrder_G: Option "0","1";
+        LevelFilter_G: Option "0","1","2","3","4","5";
+        StartingLevel_G: Option "0","1","2","3","4","5";
+        xStartingLevel_G: Option " ",Artikelkategorie,Artikel;
+        SourceType_G: Option " ",Inventurauftrag,"Geb. Inventurauftrag";
+        xSourceType_G: Option " ",Inventurauftrag,"Geb. Inventurauftrag";
+        DateFilter_G: Text;
+        DifferenceQuantity_G: Text;
+        DifferenceValue_G: Text;
+        DocumentFilter_G: Text;
+        LocationFilter_G: Text;
+        xDocumentFilter_G: Text;
 
     procedure CallCalcFunctionFast()
     var

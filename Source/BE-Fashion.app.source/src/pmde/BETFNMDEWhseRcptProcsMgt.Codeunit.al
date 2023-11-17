@@ -5,9 +5,6 @@
 codeunit 5407667 "BET FN MDE Whse Rcpt Procs Mgt"
 {
 
-    trigger OnRun()
-    begin
-    end;
 
     procedure InitMDEProcessForReceipt(var MDEProcess_PT: Record "BET FN MDE Process")
     begin
@@ -19,9 +16,9 @@ codeunit 5407667 "BET FN MDE Whse Rcpt Procs Mgt"
 
     procedure ShowWhsereceiptStatistic(var MDEProcess_PTT: Record "BET FN MDE Process" temporary)
     var
-        WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         ScanCheckHeader_LT: Record "BET FN Scan Check Header";
         ScanCheckLine_LT: Record "BET FN Scan Check Line";
+        WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
         MDEWhseRecScanStat_LP: Page "BET FN MDE Whse Rec Scan Stat";
     begin

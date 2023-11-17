@@ -10,73 +10,63 @@ page 5138721 "BET FN Accessory Card"
     PageType = ListPlus;
     SourceTable = "BET FN Accessory";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Description 2"; Rec."Description 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description 2.';
+                    ToolTip = 'Specifies the Description 2.';
                 }
                 field(Producer; Rec.Producer)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Producer.';
+                    ToolTip = 'Specifies the Producer.';
                 }
                 field("Producer Name"; Rec."Producer Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Producer Name.';
+                    ToolTip = 'Specifies the Producer Name.';
                 }
                 field("Producer Comment"; Rec."Producer Comment")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Producer Comment.';
+                    ToolTip = 'Specifies the Producer Comment.';
                 }
                 field(Class; Rec.Class)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Class.';
+                    ToolTip = 'Specifies the Class.';
                 }
                 field(Season; Rec.Season)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Season.';
+                    ToolTip = 'Specifies the Season.';
                 }
             }
             part(Control1117300020; "BET FN Material Description")
             {
-                ApplicationArea = All;
                 SubPageLink = "Source Code" = field(Code);
                 SubPageView = sorting(Type, "Source Code", "Line No.")
                               where(Type = const(Accessoire));
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -84,29 +74,27 @@ page 5138721 "BET FN Accessory Card"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Accessory")
             {
                 Caption = 'Accessory';
                 action("&Producer")
                 {
-                    ApplicationArea = All;
                     Caption = 'Producer';
                     ToolTip = 'Producer';
                     Image = Production;
-                    RunObject = Page "BET FN Material Producer";
+                    RunObject = page "BET FN Material Producer";
                     RunPageLink = Type = const(Accessoire),
                                   Code = field(Code);
                     RunPageView = sorting(Type, Code, "Start Date");
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             action("&External Attachments")
             {
-                ApplicationArea = All;
                 Caption = 'External Attachments';
                 ToolTip = 'External Attachments';
                 Image = Attachments;

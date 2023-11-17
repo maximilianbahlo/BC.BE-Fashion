@@ -14,37 +14,31 @@ table 5138662 "BET FN Prod BOM Colour Mtx"
     {
         field(1; "Production BOM No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Production BOM No.';
             TableRelation = "Production BOM Header";
         }
         field(2; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(5; "Model No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Model No.';
             TableRelation = Item;
         }
         field(6; "Model Colour"; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Model Colour';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Model No."));
         }
         field(10; "Ingredient No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Ingredient No.';
             TableRelation = Item;
         }
         field(11; "Ingredient Colour"; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Ingredient Colour';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Ingredient No."));
@@ -60,7 +54,6 @@ table 5138662 "BET FN Prod BOM Colour Mtx"
         }
         field(50; "Prod. BOM Line No. Base"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Prod. BOM Line No. Base';
         }
     }

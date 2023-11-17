@@ -4,11 +4,7 @@
 /// </summary>
 codeunit 5138690 "BET FN Warehouse Receipt Funcs"
 {
-    // beterna KWE 25.07.2019 - angelegt
 
-    trigger OnRun()
-    begin
-    end;
 
     procedure GetOrderLines_FN(WhseReceiptHeader_PT: Record "Warehouse Receipt Header")
     var
@@ -77,12 +73,12 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
     procedure GetSourceDocument_FN(var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; var PurchOrder_P: Code[20])
     var
         WarehouseRequest_LT: Record "Warehouse Request";
-        GetSourceDocuments_LR: Report "Get Source Documents";
         GetSourceAdvices_LR: Report "BET FN Get Source Advices";
+        GetSourceDocuments_LR: Report "Get Source Documents";
         Notification_LN: Notification;
-        PurchaseOrderNoMustContainValueErr: Label 'Purch. Order No./Advice No. must contain a value.';
         GetPurchaseOrderToWarehouseReceiptQst: Label 'Would you like to get the purchase order or advice %1 to the warehouse receipt?', Comment = '%1';
         NoLinesFoundMsg: Label 'No lines where found for %1.', Comment = '%1';
+        PurchaseOrderNoMustContainValueErr: Label 'Purch. Order No./Advice No. must contain a value.';
     begin
         // beterna KWE 25.07.2019
         // Übernommen aus PAG5768

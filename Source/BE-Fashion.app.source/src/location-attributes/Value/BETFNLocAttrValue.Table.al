@@ -2,7 +2,7 @@ table 5079225 "BET FN Loc Attr Value"
 {
     Caption = 'Location Attribute Value';
     DataCaptionFields = Value;
-    LookupPageID = "BET FN Loc Attr Values";
+    LookupPageId = "BET FN Loc Attr Values";
     DataClassification = CustomerContent;
 
     fields
@@ -12,13 +12,11 @@ table 5079225 "BET FN Loc Attr Value"
             Caption = 'Attribute ID';
             NotBlank = true;
             TableRelation = "BET FN Location Attribute".ID where(Blocked = const(false));
-            DataClassification = CustomerContent;
         }
         field(2; ID; Integer)
         {
             AutoIncrement = true;
             Caption = 'ID';
-            DataClassification = CustomerContent;
         }
         field(3; "Attribute Name"; Text[250])
         {
@@ -29,7 +27,6 @@ table 5079225 "BET FN Loc Attr Value"
         field(4; Value; Text[250])
         {
             Caption = 'Value';
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             var
@@ -61,7 +58,6 @@ table 5079225 "BET FN Loc Attr Value"
         {
             BlankZero = true;
             Caption = 'Numeric Value';
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -74,7 +70,6 @@ table 5079225 "BET FN Loc Attr Value"
         field(11; "Date Value"; Date)
         {
             Caption = 'Date Value';
-            DataClassification = CustomerContent;
             trigger OnValidate()
             begin
                 if xRec."Date Value" = "Date Value" then
@@ -86,7 +81,6 @@ table 5079225 "BET FN Loc Attr Value"
         field(13; "Code Value"; Code[20])
         {
             Caption = 'Code Value';
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -100,7 +94,6 @@ table 5079225 "BET FN Loc Attr Value"
         field(20; Blocked; Boolean)
         {
             Caption = 'Blocked';
-            DataClassification = CustomerContent;
         }
     }
 
@@ -144,10 +137,10 @@ table 5079225 "BET FN Loc Attr Value"
 
     var
         TransformationRule: Record "Transformation Rule";
-        NameAlreadyExistsErr: Label 'The location attribute value with value ''%1'' already exists.', Comment = '%1 - arbitrary name';
-        ReuseValueTranslationsQst: Label 'There are translations for location attribute value ''%1''.\\Do you want to reuse these translations for the new value ''%2''?', Comment = '%1 - arbitrary name,%2 - arbitrary name';
         DeleteUsedAttributeValueQst: Label 'This location attribute value has been assigned to at least one location.\\Are you sure you want to delete it?';
+        NameAlreadyExistsErr: Label 'The location attribute value with value ''%1'' already exists.', Comment = '%1 - arbitrary name';
         RenameUsedAttributeValueQst: Label 'This location attribute value has been assigned to at least one location.\\Are you sure you want to rename it?';
+        ReuseValueTranslationsQst: Label 'There are translations for location attribute value ''%1''.\\Do you want to reuse these translations for the new value ''%2''?', Comment = '%1 - arbitrary name,%2 - arbitrary name';
 
     #region [Attribute Translation]
     procedure GetAttributeNameInCurrentLanguage(): Text[250]
@@ -319,8 +312,8 @@ table 5079225 "BET FN Loc Attr Value"
     /// <param name="KeyValue">Code of the Location</param>
     procedure LoadLocationAttributesFactBoxData(KeyValue: Code[20])
     var
-        LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
         LocationAttributeValue: Record "BET FN Loc Attr Value";
+        LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
     begin
         Reset();
         DeleteAll();
@@ -338,9 +331,9 @@ table 5079225 "BET FN Loc Attr Value"
 
     procedure LoadCategoryAttributesFactBoxData(CategoryCode: Code[20])
     var
-        LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
-        LocationAttributeValue: Record "BET FN Loc Attr Value";
         LocationCategory: Record "BET FN Location Attr Category";
+        LocationAttributeValue: Record "BET FN Loc Attr Value";
+        LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
     begin
         Reset();
         DeleteAll();

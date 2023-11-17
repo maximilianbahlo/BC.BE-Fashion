@@ -5,9 +5,6 @@
 codeunit 5232547 "BET FN Shipping Agent Funcs"
 {
 
-    trigger OnRun()
-    begin
-    end;
 
     procedure CheckIfDeletionIsAllowed(var ShippingAgent_PT: Record "Shipping Agent")
     var

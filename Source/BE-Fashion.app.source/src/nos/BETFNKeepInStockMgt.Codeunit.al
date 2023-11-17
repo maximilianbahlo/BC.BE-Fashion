@@ -23,8 +23,8 @@ codeunit 5079229 "BET FN Keep In Stock Mgt"
 
     procedure CreateKeepInStockQtyFromPurchOrder(var PurchaseHeader_PT: Record "Purchase Header"; DoNotDeleteExistingKeepInStockQty_P: Boolean)
     var
-        PurchaseLine_LT: Record "Purchase Line";
         KeepinStockQuantities_LT: Record "BET FN Keep In Stock Qties";
+        PurchaseLine_LT: Record "Purchase Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
     begin
         PurchaseLine_LT.Reset();
@@ -67,9 +67,9 @@ codeunit 5079229 "BET FN Keep In Stock Mgt"
 
     procedure CreateKeepInStockQtyFromSalesOrder(var SalesHeader_PT: Record "Sales Header"; DoNotDeleteExistingKeepInStockQty_P: Boolean)
     var
-        SalesLine_LT: Record "Sales Line";
         KeepinStockQuantities_LT: Record "BET FN Keep In Stock Qties";
         Customer_LT: Record Customer;
+        SalesLine_LT: Record "Sales Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
     begin
         Customer_LT.Get(SalesHeader_PT."Sell-to Customer No.");
@@ -116,8 +116,8 @@ codeunit 5079229 "BET FN Keep In Stock Mgt"
     procedure CreateKeepInStockQtyFromDistribPurchaseFromDocument(var DistributionHeaderPurchase_PT: Record "BET FN Distribution Hdr Purch"; AskQuestion_P: Boolean)
     var
         FilterPageBuilder_LP: FilterPageBuilder;
-        StartDate_L: Date;
         DoNotDeleteExistingKeepInStockQty_L: Boolean;
+        StartDate_L: Date;
         CreateKeepInStockQuantitiesQst: Label 'Would you like to create the keep in stock quantities?';
         CreateStockKeepingQtyTxt: Label 'Create Stock Keeping Qty. - Entry Filters';
     begin
@@ -153,15 +153,15 @@ codeunit 5079229 "BET FN Keep In Stock Mgt"
     var
         DistributionLinePurchase_LT: Record "BET FN Distribution Line Purch";
         KeepinStockQuantities_LT: Record "BET FN Keep In Stock Qties";
-        ItemVariant_LT: Record "Item Variant";
         Item_LT: Record Item;
+        ItemVariant_LT: Record "Item Variant";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         RecRef_L: RecordRef;
         FieldRef_L: FieldRef;
         Sizes_L: array[30] of Code[10];
-        i_L: Integer;
-        Count_L: Integer;
         DecimalBuffer_L: Decimal;
+        Count_L: Integer;
+        i_L: Integer;
     begin
         DistributionHeaderPurchase_PT.TestField("No.");
 
@@ -236,8 +236,8 @@ codeunit 5079229 "BET FN Keep In Stock Mgt"
         DistributionLinePurchase_LT: Record "BET FN Distribution Line Purch";
         RecRef_L: RecordRef;
         FieldRef_L: FieldRef;
-        i_L: Integer;
         Count_L: Integer;
+        i_L: Integer;
     begin
         DistributionLinePurchase_LT.Reset();
         DistributionLinePurchase_LT.SetCurrentKey("Allocation Type", "Distribution No.", "Line Type", "Line No.");

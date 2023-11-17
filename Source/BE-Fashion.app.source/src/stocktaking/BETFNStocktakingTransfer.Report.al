@@ -19,7 +19,7 @@ report 5079354 "BET FN Stocktaking Transfer"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -72,15 +72,15 @@ report 5079354 "BET FN Stocktaking Transfer"
 
     var
         ItemJournalBatch_GT: Record "Item Journal Batch";
-        JournalTemplateName_G: Code[10];
         JournalBatchName_G: Code[10];
+        JournalTemplateName_G: Code[10];
         ProtocolNo_G: Code[20];
 
     procedure TransferProtocolIntoJournal()
     var
-        ItemJournalLine_LT: Record "Item Journal Line";
         StocktShelfProtocolEntry_LT: Record "BET FN Stock Shlf Prot Ent";
         StocktShelfProtocolHeader_LT: Record "BET FN Stock Shlf Prot Hdr";
+        ItemJournalLine_LT: Record "Item Journal Line";
         PhysInvRecordingMgt_LC: Codeunit "BET FN Physical Invt Rcdg Mgt";
         Barcode_L: Code[20];
         Dialog_L: Dialog;

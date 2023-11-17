@@ -66,16 +66,16 @@ tableextension 5232572 "BET FN Purchase Line Arch Ext" extends "Purchase Line Ar
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = if (Type = const(Item),
-                                "No." = filter(<> '')) "BET FN Colours Assigned"."Colour Code" where("Item No." = FIELD("No."))
+                                "No." = filter(<> '')) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("No."))
             else
             if (Type = const(Item),
-                                         "No." = FILTER(= '')) "BET FN Colour";
+                                         "No." = filter(= '')) "BET FN Colour";
         }
         field(5079217; "BET FN Lot Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Lot Code';
-            TableRelation = "BET FN Lot Header"."Lot Code" WHERE("Item No." = field("No."));
+            TableRelation = "BET FN Lot Header"."Lot Code" where("Item No." = field("No."));
         }
         field(5079218; "BET FN Lot Quantity"; Decimal)
         {
@@ -334,7 +334,7 @@ tableextension 5232572 "BET FN Purchase Line Arch Ext" extends "Purchase Line Ar
         {
 
             BlankZero = true;
-            CalcFormula = Count("BET FN Document Comm Ln Arch" where(Type = const(Purchase),
+            CalcFormula = count("BET FN Document Comm Ln Arch" where(Type = const(Purchase),
                                                                      "Document Type" = field("Document Type"),
                                                                      "Document No." = field("Document No."),
                                                                      "Document Line No." = field("Line No."),
@@ -458,7 +458,7 @@ tableextension 5232572 "BET FN Purchase Line Arch Ext" extends "Purchase Line Ar
             DataClassification = CustomerContent;
             Caption = 'Sales Order No. Order Proposal';
             Editable = false;
-            TableRelation = if ("Drop Shipment" = const(true)) "Sales Header"."No." where("Document Type" = CONST(Order));
+            TableRelation = if ("Drop Shipment" = const(true)) "Sales Header"."No." where("Document Type" = const(Order));
         }
         field(5079391; "BET FN Sales Ord LnNo OrdPrpsl"; Integer)
         {

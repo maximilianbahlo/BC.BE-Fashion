@@ -4,16 +4,7 @@
 /// </summary>
 codeunit 5079436 "BET FN Sales Get Shpt Funcs"
 {
-    // beterna SKe 09.04.2019 - erstellt (#11601).
-    // beterna SKe 10.04.2019 - FillSalesHeaderInvFieldsFromSaleShpHeader_FN(), CheckSalesHeaderInFieldsWithSalesShpHeader_FN() aus CU64.
-    // beterna SKe 11.04.2019 - GetShipmentsByHeaders_FN() aus CU64.
-    // beterna KWE 05.08.2019 - Fkt. "PostedWhseShpmtShown_FN", "OnAfterInitFromSalesLine" aus TAB111 ausgelagert
-    // beterna KWE 20.08.2019 - Fkt. "PostedWhseShpmtShown_FN", "OnAfterInitFromSalesLine" in COD5232561 ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure SetSalesShpLineFilters_FN(var SalesShptLine_PT: Record "Sales Shipment Line")
     begin
@@ -134,10 +125,10 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
     procedure CheckSalesHeaderInFieldsWithSalesShpHeader_FN(TypeOfCheck_P: Option "Filter",Compare; SalesHeader_PT: Record "Sales Header"; SalesShipmentHeader_PT: Record "Sales Shipment Header"; var SalesHeader_PTT: Record "Sales Header" temporary): Boolean
     var
         TransferLine_L: Boolean;
-        TypeOfCheckNotImplementedErr: Label 'Type of check not implemented.';
-        XOrYDifferentErr: Label '%1 or %2 different', Comment = '%1 %2';
         InvoiceDiscountDifferentErr: Label 'Invoice Discount different';
+        TypeOfCheckNotImplementedErr: Label 'Type of check not implemented.';
         XDifferentErr: Label '%1 different', Comment = '%1';
+        XOrYDifferentErr: Label '%1 or %2 different', Comment = '%1 %2';
     begin
         // BEDAV SF 23.02.16 Funktion zum Erstellen Rechnungen bei Sammelrechnung u. Rechnung aus WA vereinheitlichen
         // Aufruf C 64 oder C 5763

@@ -11,10 +11,11 @@ page 5407567 "BET FN Contact Statistic View"
     SourceTable = "BET FN Contact Statistic View";
     SourceTableTemporary = true;
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -23,31 +24,26 @@ page 5407567 "BET FN Contact Statistic View"
                     CaptionClass = SourceCaption;
                     Visible = ShowSource;
                     ToolTip = 'Specifies the value of the Source No. field.';
-                    ApplicationArea = All;
                 }
                 field(SourceNo2; Rec."Source No. 2")
                 {
                     CaptionClass = Source2Caption;
                     Visible = ShowSource2;
                     ToolTip = 'Specifies the value of the Source No. 2 field.';
-                    ApplicationArea = All;
                 }
                 field(Description; Rec.Description)
                 {
                     Visible = ShowDescription;
                     ToolTip = 'Specifies the value of the Description field.';
-                    ApplicationArea = All;
                 }
                 field(ItemNo; Rec."Item No.")
                 {
                     Visible = ShowItemInfo;
                     ToolTip = 'Specifies the value of the Item No. field.';
-                    ApplicationArea = All;
                 }
                 field(ItemDescription; Rec."Item Description")
                 {
                     ToolTip = 'Specifies the value of the Item Description field.';
-                    ApplicationArea = All;
                     Visible = false;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#28332 Pending removal - field will be removed in future.';
@@ -57,61 +53,51 @@ page 5407567 "BET FN Contact Statistic View"
                 {
                     Visible = ShowItemInfo;
                     ToolTip = 'Specifies the value of the Item Description field.';
-                    ApplicationArea = All;
                 }
                 field(Colour; Rec.Colour)
                 {
                     Visible = ShowItemInfo;
                     ToolTip = 'Specifies the value of the Colour field.';
-                    ApplicationArea = All;
                 }
                 field(ColourText; Rec."Colour Text")
                 {
                     Visible = ShowItemInfo;
                     ToolTip = 'Specifies the value of the Colour Description field.';
-                    ApplicationArea = All;
                 }
                 field(SizeRun; Rec."Size Run")
                 {
                     Visible = ShowItemInfo;
                     ToolTip = 'Specifies the value of the Size Run field.';
-                    ApplicationArea = All;
                 }
                 field(Size; Rec.Size)
                 {
                     Visible = ShowItemInfo;
                     ToolTip = 'Specifies the value of the Size field.';
-                    ApplicationArea = All;
                 }
                 field(PostingDate; Rec."Posting Date")
                 {
                     Visible = ShowPostingDate;
                     ToolTip = 'Specifies the value of the Posting Date field.';
-                    ApplicationArea = All;
                 }
                 field(LocationCode; Rec."Location Code")
                 {
                     Visible = ShowLocation;
                     ToolTip = 'Specifies the value of the Location Code field.';
-                    ApplicationArea = All;
                 }
                 field(LocationName; Rec."Location Name")
                 {
                     Visible = ShowLocation;
                     ToolTip = 'Specifies the value of the Location Name field.';
-                    ApplicationArea = All;
                 }
                 field(Quantity; Rec.Quantity)
                 {
                     Visible = ShowQuantity;
                     ToolTip = 'Specifies the value of the Quantity field.';
-                    ApplicationArea = All;
                 }
                 field(SalesAmount; Rec."Sales Amount")
                 {
                     Visible = ShowAmount;
                     ToolTip = 'Specifies the value of the Sales Amount field.';
-                    ApplicationArea = All;
                 }
             }
         }
@@ -147,7 +133,7 @@ page 5407567 "BET FN Contact Statistic View"
         Text005: Label 'Sales Details';
     begin
         Rec.Copy(BETFNContactStatisticView, true);
-        Rec.Reset;
+        Rec.Reset();
         Rec.FilterGroup(2);
         Rec.SetRange("Source Table", SourceTable);
         Rec.FilterGroup(0);

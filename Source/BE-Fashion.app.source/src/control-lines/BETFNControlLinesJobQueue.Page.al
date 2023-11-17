@@ -16,75 +16,65 @@ page 5232705 "BET FN Control Lines Job Queue"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field(Company; Rec.Company)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Company.';
+                    ToolTip = 'Specifies the Company.';
                 }
                 field("JobQueue Total"; Rec."JobQueue Total")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of total Job Queues.';
+                    ToolTip = 'Specifies the number of total Job Queues.';
                 }
                 field("JobQueue Ready"; Rec."JobQueue Ready")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of ready Job Queues.';
+                    ToolTip = 'Specifies the number of ready Job Queues.';
                     Style = Favorable;
                     StyleExpr = true;
                 }
                 field("JobQueue In Process"; Rec."JobQueue In Process")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Job Queues In Process.';
+                    ToolTip = 'Specifies the number of Job Queues In Process.';
                 }
                 field("JobQueue Error"; Rec."JobQueue Error")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies No. of Job Queues with error.';
+                    ToolTip = 'Specifies No. of Job Queues with error.';
                     Style = Unfavorable;
                     StyleExpr = true;
                 }
                 field("JobQueue On Hold"; Rec."JobQueue On Hold")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Job Queues on fold.';
+                    ToolTip = 'Specifies the number of Job Queues on fold.';
                 }
                 field("JobQueue Finished"; Rec."JobQueue Finished")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Job Queues finished.';
+                    ToolTip = 'Specifies the number of Job Queues finished.';
                     Style = Favorable;
                     StyleExpr = true;
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079200; Notes)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079201; Links)
             {
-                ApplicationArea = All;
             }
         }
     }
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Update View")
             {
-                ApplicationArea = All;
                 Caption = 'Update View';
-                Tooltip = 'Update View';
+                ToolTip = 'Update View';
                 Image = Recalculate;
 
                 trigger OnAction()
@@ -95,11 +85,10 @@ page 5232705 "BET FN Control Lines Job Queue"
             }
             action("Job Queue Entries Cockpit")
             {
-                ApplicationArea = All;
                 Caption = 'Job Queue Entries Cockpit';
-                Tooltip = 'Job Queue Entries Cockpit';
+                ToolTip = 'Job Queue Entries Cockpit';
                 Image = CollapseDepositLines;
-                RunObject = Page "BET FN Job Queue Entry Cockpit";
+                RunObject = page "BET FN Job Queue Entry Cockpit";
                 ObsoleteState = Pending;
                 ObsoleteReason = '#27632 - Job Queue Entries Cockpit will be removed.';
                 ObsoleteTag = '22.5';
@@ -107,15 +96,14 @@ page 5232705 "BET FN Control Lines Job Queue"
                 Enabled = false;
             }
         }
-        area(navigation)
+        area(Navigation)
         {
             action("Controll Line Company Setup")
             {
-                ApplicationArea = All;
                 Caption = 'Controll Line Company Setup';
-                Tooltip = 'Controll Line Company Setup';
+                ToolTip = 'Controll Line Company Setup';
                 Image = SetupLines;
-                RunObject = Page "BET FN Control Line Co Setup";
+                RunObject = page "BET FN Control Line Co Setup";
             }
         }
         area(Promoted)

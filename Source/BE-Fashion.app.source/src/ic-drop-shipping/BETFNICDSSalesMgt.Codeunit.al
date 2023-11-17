@@ -9,9 +9,9 @@ codeunit 5079373 "BET FN ICDS Sales Mgt."
 
     procedure SetSalesHeaderFieldsFromSourceSalesHeader(var SalesHeader: Record "Sales Header"; PurchaseHeader: Record "Purchase Header"; var ModifySalesHeader: Boolean)
     var
-        SalesHeader2: Record "Sales Header";
-        BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
+        SalesHeader2: Record "Sales Header";
         IsHandled: Boolean;
     begin
         if BETFNIntercompanySetup.Get() and BETFNIntercompanySetup."IC Drop Shipping" then
@@ -85,8 +85,8 @@ codeunit 5079373 "BET FN ICDS Sales Mgt."
 
     local procedure SetSalesLineFieldsFromSourceSalesLine(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; PurchaseLine: Record "Purchase Line"; var ModifySalesLine: Boolean)
     var
-        SalesLine2: Record "Sales Line";
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
+        SalesLine2: Record "Sales Line";
     begin
         if BETFNIntercompanySetup.Get() and BETFNIntercompanySetup."IC Drop Shipping" then
             if (SalesHeader."Document Type" in [SalesHeader."Document Type"::Order, SalesHeader."Document Type"::"Return Order"]) and SalesHeader."BET FN IC Drop Shipping" then begin
@@ -163,11 +163,11 @@ codeunit 5079373 "BET FN ICDS Sales Mgt."
 
     local procedure CheckICSalesDocShippingStatus(SalesHeader: Record "Sales Header")
     var
-        WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        WarehouseReceiptLine: Record "Warehouse Receipt Line";
         BETFNPickingProposalLine: Record "BET FN Picking Proposal Line";
-        ShippingStatusErr: Label 'You can not process the sales order because the items are in shipment.';
+        WarehouseReceiptLine: Record "Warehouse Receipt Line";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
         ReceivingStatusErr: Label 'You can not process the sales return order because the items are in receive.';
+        ShippingStatusErr: Label 'You can not process the sales order because the items are in shipment.';
     begin
         if SalesHeader."BET FN ICDS Sales Doc. No." <> '' then begin
             if SalesHeader."Document Type" = SalesHeader."Document Type"::Order then begin
@@ -205,11 +205,11 @@ codeunit 5079373 "BET FN ICDS Sales Mgt."
 
     procedure CreateICTransToReOpenSalesDocument(SalesHeader: Record "Sales Header")
     var
-        SalesLine: Record "Sales Line";
         PurchaseHeader: Record "Purchase Header";
-        BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
+        SalesLine: Record "Sales Line";
         BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
         BETFNICDSFNICMgt: Codeunit "BET FN ICDS FN IC Mgt.";
+        BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
     begin
         if SalesHeader."Document Type" in [SalesHeader."Document Type"::Order, SalesHeader."Document Type"::"Return Order"] then
             if BETFNICDropShippingMgt.IsFNICDropShipping(SalesHeader."Location Code") and SalesHeader."BET FN IC Drop Shipping" and (SalesHeader."BET FN ICDS Sales Doc. No." <> '') then begin
@@ -280,8 +280,8 @@ codeunit 5079373 "BET FN ICDS Sales Mgt."
     procedure CheckAssocPurchaseReturnOrder(SalesLine: Record "Sales Line"; TheFieldCaption: Text[250])
     var
         BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
-        DeletErr: Label 'You cannot delete the return order line because it is associated with purchase return order %1 line %2.', Comment = '%1 Purch. Return Order No., %2 Purch. Return Order Line No.';
         ChangeErr: Label 'You cannot change %1 because the return order line is associated with purchase return order %2 line %3.', Comment = '%1 Changed Field, %2 Purch. Return Order No., %3 Purch. Return Order Line No.';
+        DeletErr: Label 'You cannot delete the return order line because it is associated with purchase return order %1 line %2.', Comment = '%1 Purch. Return Order No., %2 Purch. Return Order Line No.';
     begin
         if SalesLine."Document Type" = SalesLine."Document Type"::"Return Order" then
             if BETFNICDropShippingMgt.IsFNICDropShipping(SalesLine."Location Code") then
@@ -295,9 +295,9 @@ codeunit 5079373 "BET FN ICDS Sales Mgt."
 
     procedure PostSalesReturnBeforePurchaseReturn(PurchaseHeader: Record "Purchase Header")
     var
+        PurchaseLine: Record "Purchase Line";
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
-        PurchaseLine: Record "Purchase Line";
         BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
         BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
         PostSalesReturnOrderDoc: Boolean;

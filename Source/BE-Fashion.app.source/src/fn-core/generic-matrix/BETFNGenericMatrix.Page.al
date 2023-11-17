@@ -13,7 +13,7 @@ page 5232667 "BET FN Generic Matrix"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
@@ -22,7 +22,6 @@ page 5232667 "BET FN Generic Matrix"
 
                 field("Line Type"; Rec."Line Type")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Line Type field.';
                     Editable = false;
                     Style = Standard;
@@ -31,21 +30,18 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Item No. field.';
                     Editable = false;
                     StyleExpr = MasterDataStyleTxt;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size Run Code field.';
                     Editable = false;
                     StyleExpr = MasterDataStyleTxt;
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Item Description field.';
                     Editable = false;
                     StyleExpr = MasterDataStyleTxt;
@@ -53,7 +49,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Colour Code field.';
                     Editable = false;
                     StyleExpr = MasterDataStyleTxt;
@@ -61,7 +56,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Colour Description field.';
                     Editable = false;
                     StyleExpr = MasterDataStyleTxt;
@@ -69,7 +63,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Location Code field.';
                     Editable = false;
                     Style = StandardAccent;
@@ -77,7 +70,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Total Quantity"; Rec."Total Quantity")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Total Quantity field.';
                     Editable = false;
                     BlankZero = true;
@@ -87,7 +79,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 1"; Rec."Field 1")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 1 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -102,8 +93,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F01"; Rec."Selection of F01")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F01 field';
+                    ToolTip = 'Specifies the value of the Selection of F01 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[1];
@@ -117,7 +107,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 2"; Rec."Field 2")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 2 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -132,8 +121,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F02"; Rec."Selection of F02")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F02 field';
+                    ToolTip = 'Specifies the value of the Selection of F02 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[2];
@@ -147,7 +135,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 3"; Rec."Field 3")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 3 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -162,8 +149,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F03"; Rec."Selection of F03")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F03 field';
+                    ToolTip = 'Specifies the value of the Selection of F03 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[3];
@@ -177,7 +163,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 4"; Rec."Field 4")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 4 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -192,8 +177,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F04"; Rec."Selection of F04")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F04 field';
+                    ToolTip = 'Specifies the value of the Selection of F04 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[4];
@@ -207,7 +191,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 5"; Rec."Field 5")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 5 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -222,8 +205,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F05"; Rec."Selection of F05")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F05 field';
+                    ToolTip = 'Specifies the value of the Selection of F05 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[5];
@@ -237,7 +219,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 6"; Rec."Field 6")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 6 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -252,8 +233,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F06"; Rec."Selection of F06")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F06 field';
+                    ToolTip = 'Specifies the value of the Selection of F06 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[6];
@@ -267,7 +247,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 7"; Rec."Field 7")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 7 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -282,8 +261,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F07"; Rec."Selection of F07")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F07 field';
+                    ToolTip = 'Specifies the value of the Selection of F07 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[7];
@@ -297,7 +275,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 8"; Rec."Field 8")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 8 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -312,8 +289,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F08"; Rec."Selection of F08")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F08 field';
+                    ToolTip = 'Specifies the value of the Selection of F08 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[8];
@@ -327,7 +303,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 9"; Rec."Field 9")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 9 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -342,8 +317,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F09"; Rec."Selection of F09")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F09 field';
+                    ToolTip = 'Specifies the value of the Selection of F09 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[9];
@@ -357,7 +331,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 10"; Rec."Field 10")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 10 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -372,8 +345,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F10"; Rec."Selection of F10")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F10 field';
+                    ToolTip = 'Specifies the value of the Selection of F10 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[10];
@@ -387,7 +359,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 11"; Rec."Field 11")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 11 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -402,8 +373,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F11"; Rec."Selection of F11")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F11 field';
+                    ToolTip = 'Specifies the value of the Selection of F11 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[11];
@@ -417,7 +387,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 12"; Rec."Field 12")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 12 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -432,8 +401,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F12"; Rec."Selection of F12")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F12 field';
+                    ToolTip = 'Specifies the value of the Selection of F12 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[12];
@@ -447,7 +415,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 13"; Rec."Field 13")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 13 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -462,8 +429,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F13"; Rec."Selection of F13")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F13 field';
+                    ToolTip = 'Specifies the value of the Selection of F13 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[13];
@@ -477,7 +443,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 14"; Rec."Field 14")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 14 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -492,8 +457,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F14"; Rec."Selection of F14")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F14 field';
+                    ToolTip = 'Specifies the value of the Selection of F14 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[14];
@@ -507,7 +471,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 15"; Rec."Field 15")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 15 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -522,8 +485,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F15"; Rec."Selection of F15")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F15 field';
+                    ToolTip = 'Specifies the value of the Selection of F15 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[15];
@@ -537,7 +499,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 16"; Rec."Field 16")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 16 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -552,8 +513,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F16"; Rec."Selection of F16")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F16 field';
+                    ToolTip = 'Specifies the value of the Selection of F16 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[16];
@@ -567,7 +527,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 17"; Rec."Field 17")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 17 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -582,8 +541,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F17"; Rec."Selection of F17")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F17 field';
+                    ToolTip = 'Specifies the value of the Selection of F17 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[17];
@@ -597,7 +555,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 18"; Rec."Field 18")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 18 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -612,8 +569,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F18"; Rec."Selection of F18")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F18 field';
+                    ToolTip = 'Specifies the value of the Selection of F18 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[18];
@@ -627,7 +583,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 19"; Rec."Field 19")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 19 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -642,8 +597,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F19"; Rec."Selection of F19")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F19 field';
+                    ToolTip = 'Specifies the value of the Selection of F19 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[19];
@@ -657,7 +611,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 20"; Rec."Field 20")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 20 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -672,8 +625,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F20"; Rec."Selection of F20")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F20 field';
+                    ToolTip = 'Specifies the value of the Selection of F20 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[20];
@@ -687,7 +639,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 21"; Rec."Field 21")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 21 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -702,8 +653,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F21"; Rec."Selection of F21")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F21 field';
+                    ToolTip = 'Specifies the value of the Selection of F21 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[21];
@@ -717,7 +667,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 22"; Rec."Field 22")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 22 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -732,8 +681,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F22"; Rec."Selection of F22")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F22 field';
+                    ToolTip = 'Specifies the value of the Selection of F22 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[22];
@@ -747,7 +695,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 23"; Rec."Field 23")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 23 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -762,8 +709,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F23"; Rec."Selection of F23")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F23 field';
+                    ToolTip = 'Specifies the value of the Selection of F23 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[23];
@@ -777,7 +723,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 24"; Rec."Field 24")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 24 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -792,8 +737,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F24"; Rec."Selection of F24")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F24 field';
+                    ToolTip = 'Specifies the value of the Selection of F24 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[24];
@@ -807,7 +751,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 25"; Rec."Field 25")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 25 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -822,8 +765,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F25"; Rec."Selection of F25")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F25 field';
+                    ToolTip = 'Specifies the value of the Selection of F25 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[25];
@@ -837,7 +779,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 26"; Rec."Field 26")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 26 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -852,8 +793,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F26"; Rec."Selection of F26")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F26 field';
+                    ToolTip = 'Specifies the value of the Selection of F26 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[26];
@@ -867,7 +807,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 27"; Rec."Field 27")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 27 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -882,8 +821,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F27"; Rec."Selection of F27")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F27 field';
+                    ToolTip = 'Specifies the value of the Selection of F27 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[27];
@@ -897,7 +835,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 28"; Rec."Field 28")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 28 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -912,8 +849,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F28"; Rec."Selection of F28")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F28 field';
+                    ToolTip = 'Specifies the value of the Selection of F28 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[28];
@@ -927,7 +863,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 29"; Rec."Field 29")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 29 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -942,8 +877,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F29"; Rec."Selection of F29")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F29 field';
+                    ToolTip = 'Specifies the value of the Selection of F29 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[29];
@@ -957,7 +891,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 30"; Rec."Field 30")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 30 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -972,8 +905,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F30"; Rec."Selection of F30")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F30 field';
+                    ToolTip = 'Specifies the value of the Selection of F30 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[30];
@@ -987,7 +919,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 31"; Rec."Field 31")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 31 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -1002,8 +933,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F31"; Rec."Selection of F31")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F31 field';
+                    ToolTip = 'Specifies the value of the Selection of F31 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[31];
@@ -1017,7 +947,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 32"; Rec."Field 32")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 32 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -1032,8 +961,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F32"; Rec."Selection of F32")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F32 field';
+                    ToolTip = 'Specifies the value of the Selection of F32 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[32];
@@ -1047,7 +975,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 33"; Rec."Field 33")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 33 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -1062,8 +989,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F33"; Rec."Selection of F33")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F33 field';
+                    ToolTip = 'Specifies the value of the Selection of F33 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[33];
@@ -1077,7 +1003,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 34"; Rec."Field 34")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 34 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -1092,8 +1017,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F34"; Rec."Selection of F34")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F34 field';
+                    ToolTip = 'Specifies the value of the Selection of F34 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[34];
@@ -1107,7 +1031,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 35"; Rec."Field 35")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 35 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -1122,8 +1045,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F35"; Rec."Selection of F35")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F35 field';
+                    ToolTip = 'Specifies the value of the Selection of F35 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[35];
@@ -1137,7 +1059,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 36"; Rec."Field 36")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 36 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -1152,8 +1073,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F36"; Rec."Selection of F36")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F36 field';
+                    ToolTip = 'Specifies the value of the Selection of F36 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[36];
@@ -1167,7 +1087,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 37"; Rec."Field 37")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 37 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -1182,8 +1101,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F37"; Rec."Selection of F37")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F37 field';
+                    ToolTip = 'Specifies the value of the Selection of F37 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[37];
@@ -1197,7 +1115,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 38"; Rec."Field 38")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 38 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -1212,8 +1129,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F38"; Rec."Selection of F38")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F38 field';
+                    ToolTip = 'Specifies the value of the Selection of F38 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[38];
@@ -1227,7 +1143,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 39"; Rec."Field 39")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 39 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -1243,8 +1158,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F39"; Rec."Selection of F39")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F39 field';
+                    ToolTip = 'Specifies the value of the Selection of F39 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[39];
@@ -1258,7 +1172,6 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Field 40"; Rec."Field 40")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size 40 field.';
                     Editable = IsEditable;
                     StyleExpr = StyleTxt;
@@ -1273,8 +1186,7 @@ page 5232667 "BET FN Generic Matrix"
                 }
                 field("Selection of F40"; Rec."Selection of F40")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Selection of F40 field';
+                    ToolTip = 'Specifies the value of the Selection of F40 field';
                     Editable = false;
                     BlankZero = true;
                     CaptionClass = SizeSelectionCaptionArray[40];
@@ -1310,52 +1222,52 @@ page 5232667 "BET FN Generic Matrix"
 
     var
         TempBETFNGenericMatrixSaveSelection: Record "BET FN Generic Matrix" temporary;
+        IsEditable: Boolean;
+
+        isVisibleField01: Boolean;
+        isVisibleField02: Boolean;
+        isVisibleField03: Boolean;
+        isVisibleField04: Boolean;
+        isVisibleField05: Boolean;
+        isVisibleField06: Boolean;
+        isVisibleField07: Boolean;
+        isVisibleField08: Boolean;
+        isVisibleField09: Boolean;
+        isVisibleField10: Boolean;
+        isVisibleField11: Boolean;
+        isVisibleField12: Boolean;
+        isVisibleField13: Boolean;
+        isVisibleField14: Boolean;
+        isVisibleField15: Boolean;
+        isVisibleField16: Boolean;
+        isVisibleField17: Boolean;
+        isVisibleField18: Boolean;
+        isVisibleField19: Boolean;
+        isVisibleField20: Boolean;
+        isVisibleField21: Boolean;
+        isVisibleField22: Boolean;
+        isVisibleField23: Boolean;
+        isVisibleField24: Boolean;
+        isVisibleField25: Boolean;
+        isVisibleField26: Boolean;
+        isVisibleField27: Boolean;
+        isVisibleField28: Boolean;
+        isVisibleField29: Boolean;
+        isVisibleField30: Boolean;
+        isVisibleField31: Boolean;
+        isVisibleField32: Boolean;
+        isVisibleField33: Boolean;
+        isVisibleField34: Boolean;
+        isVisibleField35: Boolean;
+        isVisibleField36: Boolean;
+        isVisibleField37: Boolean;
+        isVisibleField38: Boolean;
+        isVisibleField39: Boolean;
+        isVisibleField40: Boolean;
         MasterDataStyleTxt: Text;
         StyleTxt: Text;
-        IsEditable: Boolean;
         SizeCaptionArray: array[40] of Text[50];
         SizeSelectionCaptionArray: array[40] of Text[50];
-
-        isVisibleField01: boolean;
-        isVisibleField02: boolean;
-        isVisibleField03: boolean;
-        isVisibleField04: boolean;
-        isVisibleField05: boolean;
-        isVisibleField06: boolean;
-        isVisibleField07: boolean;
-        isVisibleField08: boolean;
-        isVisibleField09: boolean;
-        isVisibleField10: boolean;
-        isVisibleField11: boolean;
-        isVisibleField12: boolean;
-        isVisibleField13: boolean;
-        isVisibleField14: boolean;
-        isVisibleField15: boolean;
-        isVisibleField16: boolean;
-        isVisibleField17: boolean;
-        isVisibleField18: boolean;
-        isVisibleField19: boolean;
-        isVisibleField20: boolean;
-        isVisibleField21: boolean;
-        isVisibleField22: boolean;
-        isVisibleField23: boolean;
-        isVisibleField24: boolean;
-        isVisibleField25: boolean;
-        isVisibleField26: boolean;
-        isVisibleField27: boolean;
-        isVisibleField28: boolean;
-        isVisibleField29: boolean;
-        isVisibleField30: boolean;
-        isVisibleField31: boolean;
-        isVisibleField32: boolean;
-        isVisibleField33: boolean;
-        isVisibleField34: boolean;
-        isVisibleField35: boolean;
-        isVisibleField36: boolean;
-        isVisibleField37: boolean;
-        isVisibleField38: boolean;
-        isVisibleField39: boolean;
-        isVisibleField40: boolean;
 
     procedure DisplaySizes(NoOfSizes: Integer)
     begin
@@ -1491,8 +1403,8 @@ page 5232667 "BET FN Generic Matrix"
     var
         RecRef: RecordRef;
         FieldRef: FieldRef;
-        I: Integer;
         IsHandled: Boolean;
+        I: Integer;
     begin
         IsHandled := false;
         OnBeforeSetSizeCaption(Rec, IsHandled);
@@ -1518,9 +1430,9 @@ page 5232667 "BET FN Generic Matrix"
     /// <returns></returns>
     local procedure IncreaseSelection(SizeField: Code[10]; var SelectionField: Integer; FieldNo: Integer): Boolean
     var
-        Str: Text;
-        FieldAsInt: Integer;
         IsHandled: Boolean;
+        FieldAsInt: Integer;
+        Str: Text;
     begin
         IsHandled := false;
         OnBeforeSetIncreaseSelection(Rec, IsHandled);
@@ -1574,8 +1486,8 @@ page 5232667 "BET FN Generic Matrix"
         TempBETFNGenericMatrixRecCopy: Record "BET FN Generic Matrix" temporary;
         RecRef: RecordRef;
         FieldRef: FieldRef;
-        NextLineNo: Integer;
         IsHandled: Boolean;
+        NextLineNo: Integer;
     begin
         IsHandled := false;
         OnBeforeSaveSelectionInRecord(Rec, Amount, FieldNo, IsHandled);
@@ -1635,11 +1547,11 @@ page 5232667 "BET FN Generic Matrix"
     /// <param name="DocumentNo"></param>
     procedure InsertSelectionInItemRequest(DocumentNo: Code[20])
     var
-        BETFNItemRequestLine: Record "BET FN Item Request Line";
         ItemRequestHeader: Record "BET FN Item Request Header";
-        NothingSelectErr: Label 'No items selected to insert in Item Request. Please select items first.';
-        NextLineNo: Integer;
+        BETFNItemRequestLine: Record "BET FN Item Request Line";
         IsHandled: Boolean;
+        NextLineNo: Integer;
+        NothingSelectErr: Label 'No items selected to insert in Item Request. Please select items first.';
     begin
         IsHandled := false;
         OnBeforeInsertSelectionInItemRequest(DocumentNo, Rec, IsHandled);
@@ -1712,12 +1624,12 @@ page 5232667 "BET FN Generic Matrix"
         ItemRequestLine: Record "BET FN Item Request Line";
         RecRef: RecordRef;
         FieldRef: FieldRef;
-        SizeRunMatch: Code[10];
-        SizeMatch: Code[10];
-        ItemNoMatch: Code[20];
-        SizeFieldNo: Integer;
-        i: Integer;
         IsHandled: Boolean;
+        SizeMatch: Code[10];
+        SizeRunMatch: Code[10];
+        ItemNoMatch: Code[20];
+        i: Integer;
+        SizeFieldNo: Integer;
     begin
         IsHandled := false;
         OnBeforeInsertSelectionInMatrix(DocumentNo, Rec, IsHandled);

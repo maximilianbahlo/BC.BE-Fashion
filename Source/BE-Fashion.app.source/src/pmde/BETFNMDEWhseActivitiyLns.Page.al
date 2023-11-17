@@ -12,49 +12,43 @@ page 5407727 "BET FN MDE Whse Activitiy Lns"
     PageType = List;
     SourceTable = "Warehouse Activity Line";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Item No."; Rec."Item No.")
                 {
-                    Tooltip = 'Specifies the value of the Item No. field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Item No. field.';
                 }
                 field(ColourSizeRunSize; Rec."BET FN Colour" + ' | ' + Rec."BET FN Size Run" + ' | ' + Rec."BET FN Size")
                 {
-                    Tooltip = 'Specifies the Colour, Size Run and Size.';
+                    ToolTip = 'Specifies the Colour, Size Run and Size.';
                     Caption = 'Colour, Size Run and Size';
-                    ApplicationArea = All;
                 }
                 field("Qty. Outstanding"; Rec."Qty. Outstanding")
                 {
-                    Tooltip = 'Specifies the value of the Qty. Outstanding field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Qty. Outstanding field.';
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    Tooltip = 'Specifies the value of the Quantity field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Quantity field.';
                 }
                 field("Qty. Handled"; Rec."Qty. Handled")
                 {
-                    Tooltip = 'Specifies the value of the Qty. Handled field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Qty. Handled field.';
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    Tooltip = 'Specifies the value of the Variant Code field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Variant Code field.';
                     Visible = false;
                 }
                 field("Bin Code"; Rec."Bin Code")
                 {
-                    Tooltip = 'Specifies the value of the Bin Code field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Bin Code field.';
                     Visible = false;
                 }
             }

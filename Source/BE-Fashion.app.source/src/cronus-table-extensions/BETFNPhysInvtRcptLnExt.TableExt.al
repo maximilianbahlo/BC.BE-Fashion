@@ -40,8 +40,8 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
 
             trigger OnValidate()
             var
-                ItemCat_LT: Record "Item Category";
                 Item: Record Item;
+                ItemCat_LT: Record "Item Category";
             begin
                 if ("Item No." <> '') then begin
                     if Item."No." <> "Item No." then
@@ -106,7 +106,7 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
@@ -231,7 +231,7 @@ tableextension 5407872 "BET FN Phys Invt Rcpt Ln Ext" extends "Phys. Invt. Recor
         field(5079235; "BET FN No 2"; Code[20])
         {
 
-            CalcFormula = Lookup(Item."No. 2" where("No." = field("Item No.")));
+            CalcFormula = lookup(Item."No. 2" where("No." = field("Item No.")));
             Caption = 'No. 2';
             Editable = false;
             FieldClass = FlowField;

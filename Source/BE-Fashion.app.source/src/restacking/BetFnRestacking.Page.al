@@ -14,10 +14,11 @@ page 5594111 "BET FN Restacking"
     Caption = 'Restacking';
     PageType = Card;
     SourceTable = "BET FN Restacking Header";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Allgemein)
             {
@@ -25,7 +26,6 @@ page 5594111 "BET FN Restacking"
                 {
                     Importance = Promoted;
                     ToolTip = 'Specifies the No..';
-                    ApplicationArea = All;
 
                     trigger OnAssistEdit()
                     begin
@@ -37,42 +37,35 @@ page 5594111 "BET FN Restacking"
                 {
                     Importance = Promoted;
                     ToolTip = 'Specifies the Description.';
-                    ApplicationArea = All;
                 }
                 field(Status; Rec.Status)
                 {
                     Editable = false;
                     Importance = Promoted;
                     ToolTip = 'Specifies the Status.';
-                    ApplicationArea = All;
                 }
                 field(CentralWarehouse; Rec."Central Warehouse")
                 {
                     Visible = false;
                     ToolTip = 'Specifies the Central Warehouse.';
-                    ApplicationArea = All;
                 }
                 field(KeepInStockQtyDate; Rec."Keep in Stock Qty. Date")
                 {
                     Visible = false;
                     ToolTip = 'Specifies the Keep in Stock Qty. Date.';
-                    ApplicationArea = All;
                 }
                 field(PurchaserCode; Rec."Purchaser Code")
                 {
                     Editable = false;
                     ToolTip = 'Specifies the Purchaser Code.';
-                    ApplicationArea = All;
                 }
                 field("No Item and Quantity Check"; Rec."No Item and Quantity Check")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the No Item and Quantity Check field.';
                     Editable = Rec.Status < Rec.Status::Released;
                 }
                 field("Allow partly posting"; Rec."Allow partly posting")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies if the scan is allowed to post the document multiple times.';
                     Editable = not (Rec.Status = Rec.Status::Released) or not (Rec.Status = Rec.Status::Finished);
                 }
@@ -87,33 +80,27 @@ page 5594111 "BET FN Restacking"
                     field(ReceiptBeforeDate; Rec."Receipt before Date")
                     {
                         ToolTip = 'Specifies the Receipt before Date.';
-                        ApplicationArea = All;
                     }
                     field(MinimumSalesRateLowerThen; Rec."Minimum Sales Rate lower then")
                     {
                         ShowMandatory = true;
                         ToolTip = 'Specifies the Minimum Sales Rate lower then.';
-                        ApplicationArea = All;
                     }
                     field(StartingDateSalesRate; Rec."Starting Date Sales Rate")
                     {
                         ToolTip = 'Specifies the Starting Date Sales Rate.';
-                        ApplicationArea = All;
                     }
                     field(EndingDateSalesRate; Rec."Ending Date Sales Rate")
                     {
                         ToolTip = 'Specifies the Ending Date Sales Rate.';
-                        ApplicationArea = All;
                     }
                     field(ItemColourInvLowerThen; Rec."Item Colour Inv. lower then")
                     {
                         ToolTip = 'Specifies the Item Colour Inv. lower then.';
-                        ApplicationArea = All;
                     }
                     field(ItemColourInvGreaterThen; Rec."Item Colour Inv. greater then")
                     {
                         ToolTip = 'Specifies the Item Colour Inv. greater then.';
-                        ApplicationArea = All;
                     }
                 }
                 group(ToLocationCalculation)
@@ -123,7 +110,6 @@ page 5594111 "BET FN Restacking"
                     {
                         ShowMandatory = true;
                         ToolTip = 'Specifies the Mini. Sales Rate greater then.';
-                        ApplicationArea = All;
                     }
                 }
             }
@@ -133,7 +119,6 @@ page 5594111 "BET FN Restacking"
                 Editable = ItemColourEditable_G;
                 SubPageLink = "Document No." = field("No.");
                 SubPageView = sorting("Document No.");
-                ApplicationArea = All;
             }
             group(BaseData)
             {
@@ -144,14 +129,12 @@ page 5594111 "BET FN Restacking"
                     Caption = 'Transfer from Locations';
                     SubPageLink = "Document No." = field("No.");
                     SubPageView = sorting("Document No.");
-                    ApplicationArea = All;
                 }
                 part(TransferToLocations; "BET FN Restacking To-Locations")
                 {
                     Caption = 'Transfer to Locations';
                     SubPageLink = "Document No." = field("No.");
                     SubPageView = sorting("Document No.", "To-Location Code");
-                    ApplicationArea = All;
                 }
             }
             part("SKU per Location"; "BET FN Restacking Outbound")
@@ -160,7 +143,6 @@ page 5594111 "BET FN Restacking"
                 Editable = OutboundEditable_G;
                 SubPageLink = "Document No." = field("No.");
                 SubPageView = sorting("Sorting of Sequence");
-                ApplicationArea = All;
             }
             part("Transfer Details"; "BET FN Restacking Inbound Sub")
             {
@@ -168,7 +150,6 @@ page 5594111 "BET FN Restacking"
                 Editable = InboundEditable_G;
                 SubPageLink = "Document No." = field("No.");
                 SubPageView = sorting("Document No.");
-                ApplicationArea = All;
             }
             part("Scan Request"; "BET FN Restacking Scan Request")
             {
@@ -176,7 +157,6 @@ page 5594111 "BET FN Restacking"
                 Editable = false;
                 SubPageLink = "Document No." = field("No.");
                 SubPageView = sorting("Document No.");
-                ApplicationArea = All;
             }
             group(Information)
             {
@@ -184,141 +164,117 @@ page 5594111 "BET FN Restacking"
                 field(CreatedDate; Rec."Created Date")
                 {
                     ToolTip = 'Specifies the Created Date.';
-                    ApplicationArea = All;
                 }
                 field(CreatedTime; Rec."Created Time")
                 {
                     ToolTip = 'Specifies the Created Time.';
-                    ApplicationArea = All;
                 }
                 field(CreatedByUser; Rec."Created by user")
                 {
                     ToolTip = 'Specifies the Created by user.';
-                    ApplicationArea = All;
                 }
                 field(FromLocationgroupFilter; Rec."From-Locationgroup Filter")
                 {
                     Editable = false;
                     ToolTip = 'Specifies the From-Locationgroup Filter.';
-                    ApplicationArea = All;
                 }
                 field(ToLocationgroupFilter; Rec."To-Locationgroup Filter")
                 {
                     Editable = false;
                     ToolTip = 'Specifies the To-Locationgroup Filter.';
-                    ApplicationArea = All;
                 }
                 field(ItemColourFiltertext; Rec."Item Colour Filtertext")
                 {
                     Enabled = false;
                     ToolTip = 'Specifies the Item Colour Filtertext.';
-                    ApplicationArea = All;
                 }
                 field(FromLocationFiltertext; Rec."From-Location Filtertext")
                 {
                     Editable = false;
                     ToolTip = 'Specifies the From-Location Filtertext.';
-                    ApplicationArea = All;
                 }
                 field(ToLocationFiltertext; Rec."To-Location Filtertext")
                 {
                     Editable = false;
                     ToolTip = 'Specifies the To-Location Filtertext.';
-                    ApplicationArea = All;
                 }
                 field(UpdateOutboundQtyDate; Rec."Update outbound Qty. Date")
                 {
                     Editable = false;
                     ToolTip = 'Specifies the Update outbound Qty. Date.';
-                    ApplicationArea = All;
                 }
                 field(UpdateOutboundQtyTime; Rec."Update outbound Qty. Time")
                 {
                     Editable = false;
                     ToolTip = 'Specifies the Update outbound Qty. Time.';
-                    ApplicationArea = All;
                 }
                 field(UpdateOutboundByUser; Rec."Update outbound by user")
                 {
                     ToolTip = 'Specifies the Update outbound by user.';
-                    ApplicationArea = All;
                 }
                 field(UpdateInboundQtyDate; Rec."Update inbound Qty. Date")
                 {
                     Editable = false;
                     ToolTip = 'Specifies the Update inbound Qty. Date.';
-                    ApplicationArea = All;
                 }
                 field(UpdateInboundByUser; Rec."Update inbound by user")
                 {
                     ToolTip = 'Specifies the Update inbound by user.';
-                    ApplicationArea = All;
                 }
                 field(UpdateInboundQtyTime; Rec."Update inbound Qty. Time")
                 {
                     Editable = false;
                     ToolTip = 'Specifies the Update inbound Qty. Time.';
-                    ApplicationArea = All;
                 }
                 field(ReleasedDate; Rec."Released Date")
                 {
                     ToolTip = 'Specifies the Released Date.';
-                    ApplicationArea = All;
                 }
                 field(ReleasedTime; Rec."Released Time")
                 {
                     ToolTip = 'Specifies the Released Time.';
-                    ApplicationArea = All;
                 }
                 field(ReleasedByUser; Rec."Released by user")
                 {
                     ToolTip = 'Specifies the Released by user.';
-                    ApplicationArea = All;
                 }
                 field(FinishedDate; Rec."Finished Date")
                 {
                     ToolTip = 'Specifies the Finished Date.';
-                    ApplicationArea = All;
                 }
                 field(FinishedTime; Rec."Finished Time")
                 {
                     ToolTip = 'Specifies the Finished Time.';
-                    ApplicationArea = All;
                 }
                 field(FinishedByUser; Rec."Finished by user")
                 {
                     ToolTip = 'Specifies the Finished by user.';
-                    ApplicationArea = All;
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control5079203; "BET FN Restacking Statistic")
             {
                 SubPageLink = "No." = field("No.");
-                ApplicationArea = All;
             }
             systempart(Control5079201; Notes)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079200; Links)
             {
-                ApplicationArea = All;
             }
         }
     }
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             action(OutboundQty)
             {
                 Caption = 'Outbound Quantity';
                 Image = Open;
-                ApplicationArea = All;
                 ToolTip = 'Outbound Quantity.';
 
                 trigger OnAction()
@@ -334,7 +290,6 @@ page 5594111 "BET FN Restacking"
             {
                 Caption = 'Inbound Quantity';
                 Image = Closed;
-                ApplicationArea = All;
                 ToolTip = 'Inbound Quantity.';
 
                 trigger OnAction()
@@ -348,23 +303,21 @@ page 5594111 "BET FN Restacking"
             }
             action(ColToLocData)
             {
-                ApplicationArea = All;
                 Caption = 'Colours To-Location';
                 Image = ViewDetails;
                 ToolTip = 'Show Restacking Colours To-Location.';
                 RunPageMode = View;
-                RunObject = Page "BET FN Restacking Col. To-Loca";
+                RunObject = page "BET FN Restacking Col. To-Loca";
                 RunPageLink = "Document No." = field("No.");
             }
         }
-        area(processing)
+        area(Processing)
         {
             action("Get Item Colours")
             {
                 Caption = '01 Get Item Colours';
                 Enabled = Rec.Status <= 1;
                 Image = Item;
-                ApplicationArea = All;
                 ToolTip = '01 Get Item Colours.';
 
                 trigger OnAction()
@@ -380,7 +333,6 @@ page 5594111 "BET FN Restacking"
                 Caption = '02 Get From-Locations';
                 Enabled = Rec.Status <= 1;
                 Image = MachineCenter;
-                ApplicationArea = All;
                 ToolTip = '02 Get From-Locations.';
 
                 trigger OnAction()
@@ -396,7 +348,6 @@ page 5594111 "BET FN Restacking"
                 Caption = '03 Get To-Locations';
                 Enabled = Rec.Status <= 1;
                 Image = MachineCenter;
-                ApplicationArea = All;
                 ToolTip = '03 Get To-Locations.';
 
                 trigger OnAction()
@@ -412,7 +363,6 @@ page 5594111 "BET FN Restacking"
                 Caption = '04 Calculate Item Colour per Location';
                 Enabled = Rec.Status = 1;
                 Image = Calculate;
-                ApplicationArea = All;
                 ToolTip = '04 Calculate Item Colour per Location.';
 
                 trigger OnAction()
@@ -429,7 +379,6 @@ page 5594111 "BET FN Restacking"
                 Caption = '05 Create Transfer Requests';
                 Enabled = Rec.Status = 2;
                 Image = TransferOrder;
-                ApplicationArea = All;
                 ToolTip = '05 Create Transfer Requests.';
 
                 trigger OnAction()
@@ -445,7 +394,6 @@ page 5594111 "BET FN Restacking"
                 Caption = '06 Release for Scan';
                 Enabled = Rec.Status = 3;
                 Image = BarCode;
-                ApplicationArea = All;
                 ToolTip = '06 Release for Scan.';
 
                 trigger OnAction()
@@ -461,7 +409,6 @@ page 5594111 "BET FN Restacking"
                 Caption = '07 Finish';
                 Enabled = Rec.Status = 4;
                 Image = ReleaseDoc;
-                ApplicationArea = All;
                 ToolTip = '07 Finish.';
 
                 trigger OnAction()
@@ -477,7 +424,6 @@ page 5594111 "BET FN Restacking"
                 Caption = 'Reset Status';
                 Enabled = Rec.Status > 0;
                 Image = ReOpen;
-                ApplicationArea = All;
                 ToolTip = 'Reset Status.';
 
                 trigger OnAction()
@@ -489,13 +435,12 @@ page 5594111 "BET FN Restacking"
                 end;
             }
         }
-        area(reporting)
+        area(Reporting)
         {
             action(ScanRequestForLocation)
             {
                 Caption = 'Scan Request for Location';
                 Image = "Report";
-                ApplicationArea = All;
                 ToolTip = 'Scan Request for Location.';
 
                 trigger OnAction()
@@ -567,10 +512,10 @@ page 5594111 "BET FN Restacking"
     end;
 
     var
+        InboundEditable_G: Boolean;
         ItemColourEditable_G: Boolean;
         LocationsEditable_G: Boolean;
         OutboundEditable_G: Boolean;
-        InboundEditable_G: Boolean;
 
     local procedure SetupPageEditable()
     begin

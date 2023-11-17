@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407755 "BET FN C7312CreatePickEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Create Pick", "OnCreateTempActivityLineOnAfterTransferFrom", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Create Pick", OnCreateTempActivityLineOnAfterTransferFrom, '', false, false)]
     local procedure OnCreateTempActivityLineOnAfterTransferFrom_FN(var TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary)
     var
         WhseActivLineFunctions_LC: Codeunit "BET FN Whse Activity Ln Funcs";
@@ -13,7 +13,7 @@ codeunit 5407755 "BET FN C7312CreatePickEH"
         WhseActivLineFunctions_LC.FillFNFieldsInTempActivityLine(TempWarehouseActivityLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 7312, "OnAfterCreateWhseDocument", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Create Pick", OnAfterCreateWhseDocument, '', false, false)]
     local procedure OnAfterCreateWhseDocument(var FirstWhseDocNo: Code[20]; var LastWhseDocNo: Code[20])
     var
         WhseActivLineFunctions_LC: Codeunit "BET FN Whse Activity Ln Funcs";

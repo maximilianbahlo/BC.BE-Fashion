@@ -3,26 +3,24 @@
 /// </summary>
 codeunit 5594100 "BET FN Pull Back Mgt."
 {
-    trigger OnRun()
-    begin
-    end;
+
 
     #region get functions
 
     procedure GetItems(var PullBackHeader_PT: Record "BET FN Pull Back Header")
     var
+        ColourAssigned_LT: Record "BET FN Colours Assigned";
         PullBackItemColour_LT: Record "BET FN Pull Back Item Colour";
         Item_LT: Record Item;
-        ColourAssigned_LT: Record "BET FN Colours Assigned";
         ItemVariant_LT: Record "Item Variant";
         PullBackGetItem_LR: Report "BET FN Pull Back Get Item";
         Dialog_LC: Codeunit "BET FN Dialog Mgt";
-        StatusNotOpenOrPrepared_Err: Label 'Status not open or prepared!';
+        Canceled_Err: Label 'Canceled.';
         DeleteExistingValues_Qst: Label 'Item Colours assigned. Would you like to delete the existing values?';
         GetItemColoursForDoc_Qst: Label 'Would you like to get item colours for the document?';
-        InsertFilter_Err: Label 'Please insert a filter!';
         GetItems_Lbl: Label 'Get Items...\';
-        Canceled_Err: Label 'Canceled.';
+        InsertFilter_Err: Label 'Please insert a filter!';
+        StatusNotOpenOrPrepared_Err: Label 'Status not open or prepared!';
     begin
         if not (PullBackHeader_PT.Status in [PullBackHeader_PT.Status::Open, PullBackHeader_PT.Status::Prepared]) then
             Error(StatusNotOpenOrPrepared_Err);
@@ -86,15 +84,15 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
     procedure GetItemColours(var PullBackHeader_PT: Record "BET FN Pull Back Header")
     var
-        PullBackItemColour_LT: Record "BET FN Pull Back Item Colour";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        PullBackItemColour_LT: Record "BET FN Pull Back Item Colour";
         ItemVariant_LT: Record "Item Variant";
         PullBackGetItemColour_LR: Report "BET FN Pull Back Get Item Col.";
         Dialog_LC: Codeunit "BET FN Dialog Mgt";
         DeleteExistingValues_Qst: Label 'Item Colours assigned. Would you like to delete the existing values?';
+        GetItemColours_Lbl: Label 'Get Item Colours';
         GetItemColoursForDoc_Qst: Label 'Would you like to get item colours for the document?';
         InsertFilter_Err: Label 'Please insert a filter!';
-        GetItemColours_Lbl: Label 'Get Item Colours';
         StatusNotOpenOrPrepared_Err: Label 'Status not open or prepared!';
     begin
         if not (PullBackHeader_PT.Status in [PullBackHeader_PT.Status::Open, PullBackHeader_PT.Status::Prepared]) then
@@ -148,17 +146,17 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
     procedure GetLocations(var PullBackHeader_PT: Record "BET FN Pull Back Header")
     var
-        TempAllFilters_LT: Record Location temporary;
         PullBackFromLocation_LT: Record "BET FN Pull Back From Location";
+        TempAllFilters_LT: Record Location temporary;
         GetFilters_LR: Report "BET FN Pull Back Get Locations";
         LocationGroupLocations_LQ: Query "BET FN Location Group Locas";
+        DoIt_L: Boolean;
+        Dialog_L: Dialog;
         DeleteExistingValues_Qst: Label 'Locations are assigned. Would you like to delete the existing values?';
+        GetLocations_Lbl: Label 'Get Locations...';
         GetLocationsForDoc_Qst: Label 'Would you like to get locations for the document?';
         InsertLocationFilter_Err: Label 'Please insert a location filter or location group!';
-        GetLocations_Lbl: Label 'Get Locations...';
         StatusNotOpenOrPrepared_Err: Label 'Status not open or prepared!';
-        Dialog_L: Dialog;
-        DoIt_L: Boolean;
     begin
         if not (PullBackHeader_PT.Status in [PullBackHeader_PT.Status::Open, PullBackHeader_PT.Status::Prepared]) then
             Error(StatusNotOpenOrPrepared_Err);
@@ -168,7 +166,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
         TempAllFilters_LT.SetRange("BET FN Active", true);
         TempAllFilters_LT.SetRange("BET FN Shop", true);
-        TempAllFilters_LT.SetRange("BET FN Posting not allowed", false);
+        TempAllFilters_LT.SetRange("BET FN Posting Not Allowed", false);
         TempAllFilters_LT.SetRange("Use As In-Transit", false);
         GetFilters_LR.SetTableView(TempAllFilters_LT);
         GetFilters_LR.RunModal();
@@ -224,18 +222,18 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
     procedure GetFromLocations(var PullBackHeader_PT: Record "BET FN Pull Back Header")
     var
-        PullBackFromLocation_LT: Record "BET FN Pull Back From Location";
         LocationGroup_LT: Record "BET FN Location Group";
+        PullBackFromLocation_LT: Record "BET FN Pull Back From Location";
         Location_LT: Record Location;
         PullBackGetLocations_LR: Report "BET FN Pull Back Get Locations";
         Dialog_LC: Codeunit "BET FN Dialog Mgt";
         DeleteExistingValues_Qst: Label 'Locations are assigned. Would you like to delete the existing values?';
+        GetLocations_Lbl: Label 'Get Locations';
         GetLocationsForDoc_Qst: Label 'Would you like to get locations for the document?';
         InsertLocationFilter_Err: Label 'Please insert a location filter or location group!';
-        GetLocations_Lbl: Label 'Get Locations';
+        StatusNotOpenOrPrepared_Err: Label 'Status not open or prepared!';
         LocationGroupFilter_L: Text;
         LocationFilter_L: Text[1024];
-        StatusNotOpenOrPrepared_Err: Label 'Status not open or prepared!';
     begin
         if not Confirm(GetLocationsForDoc_Qst, true) then
             exit;
@@ -247,7 +245,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         Clear(PullBackGetLocations_LR);
         Clear(Location_LT);
         Location_LT.SetRange("BET FN Active", true);
-        Location_LT.SetRange("BET FN Posting not allowed", false);
+        Location_LT.SetRange("BET FN Posting Not Allowed", false);
         Location_LT.SetRange("BET FN Shop", true);
 
         PullBackGetLocations_LR.SetTableView(Location_LT);
@@ -323,7 +321,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
     procedure GetInventoryQty(Company_P: Text[30]; LocationFilter_P: Text[1024]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; SizeRun_P: Code[10]; Size_P: Code[10]; Colour_P: Code[35]; Date_P: Date) Quantity_RP: Decimal
     var
-        InventoryPerLocation_LQ: Query "BET FN Inventory per Location";
+        InventoryPerLocation_LQ: Query "BET FN Inventory Per Location";
     begin
         InventoryPerLocation_LQ.SetFilter(Location_Code_QF, LocationFilter_P);
         InventoryPerLocation_LQ.SetRange(Item_No_QF, ItemNo_P);
@@ -373,18 +371,18 @@ codeunit 5594100 "BET FN Pull Back Mgt."
     var
         PullBackFromLocation_LT: Record "BET FN Pull Back From Location";
         PullBackItemColour_LT: Record "BET FN Pull Back Item Colour";
-        ItemVariant_LT: Record "Item Variant";
         PullBackSKUperLocation_LT: Record "BET FN Pull Back SKU per Loc.";
-        Location_LT: Record Location;
         Company_LT: Record Company;
+        ItemVariant_LT: Record "Item Variant";
+        Location_LT: Record Location;
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        CalcSKUPerLocation_Qst: Label 'Would you like to calculate the SKU per location?';
-        CalcSKUPerLocation_Lbl: Label 'Calculate SKU per Location';
-        StatusNotOPenOrPrepared_Err: Label 'Status not prepared or SKU per Location calculated!';
+        Further_L: Boolean;
         InvQty_L: Decimal;
         NextLineNo_L: Integer;
+        CalcSKUPerLocation_Lbl: Label 'Calculate SKU per Location';
+        CalcSKUPerLocation_Qst: Label 'Would you like to calculate the SKU per location?';
         OneFieldMustBeFilled_Err: Label 'One of the following fields can´t be empty: %1, %2', Comment = '%1 = PullBackHeader_PT.FieldCaption("Pull Back to Location"); %2 = PullBackHeader_PT.FieldCaption("Pull Back to all. Block. Loc.")';
-        Further_L: Boolean;
+        StatusNotOPenOrPrepared_Err: Label 'Status not prepared or SKU per Location calculated!';
     begin
         if not Confirm(CalcSKUPerLocation_Qst, true) then
             exit;
@@ -428,8 +426,8 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
 
                 Location_LT.Get(PullBackFromLocation_LT."From Location Code");
-                if Location_LT."BET FN Attached to Company" <> '' then
-                    Company_LT.Get(Location_LT."BET FN Attached to Company")
+                if Location_LT."BET FN Attached To Company" <> '' then
+                    Company_LT.Get(Location_LT."BET FN Attached To Company")
                 else
                     Company_LT.Get(CompanyName());
                 Company_LT.SetRecFilter();
@@ -482,12 +480,12 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
     procedure ReleaseForScan(var PullBackHeader_PT: Record "BET FN Pull Back Header")
     var
-        PullBackScanRequest_LT: Record "BET FN Pull Back Scan Request";
         PullBackFromLocation_LT: Record "BET FN Pull Back From Location";
+        PullBackScanRequest_LT: Record "BET FN Pull Back Scan Request";
         PullBackSKUperLocation_LT: Record "BET FN Pull Back SKU per Loc.";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        ReleaseDocForScan_Qst: Label 'Would you like to release the document for scan?';
         CreteScanRequests_Lbl: Label 'Create Scan Requests';
+        ReleaseDocForScan_Qst: Label 'Would you like to release the document for scan?';
     begin
         if not Confirm(ReleaseDocForScan_Qst, true) then
             exit;
@@ -542,14 +540,14 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
     procedure ResetStatus(var PullBackHeader_PT: Record "BET FN Pull Back Header")
     var
-        PullBackSKUperLocation_LT: Record "BET FN Pull Back SKU per Loc.";
-        PullBackItemColour_LT: Record "BET FN Pull Back Item Colour";
         PullBackFromLocation_LT: Record "BET FN Pull Back From Location";
+        PullBackItemColour_LT: Record "BET FN Pull Back Item Colour";
         PullBackScanRequest_LT: Record "BET FN Pull Back Scan Request";
-        DeleteExistingValues_Qst: Label 'Scan Request exists. Would you like to delete the existing values?';
-        ResetStatus_Qst: Label 'Would you like to reset the status?';
+        PullBackSKUperLocation_LT: Record "BET FN Pull Back SKU per Loc.";
         ActionNotAllowed_Err: Label 'Action not allowed, documents printed!';
         ActionNotAllowedErr: Label 'Action not allowed, scan already began or finished!';
+        DeleteExistingValues_Qst: Label 'Scan Request exists. Would you like to delete the existing values?';
+        ResetStatus_Qst: Label 'Would you like to reset the status?';
     begin
         if not Confirm(ResetStatus_Qst, true) then
             exit;
@@ -618,8 +616,8 @@ codeunit 5594100 "BET FN Pull Back Mgt."
     procedure StatistikCalcInvQty(var PullBackScanRequest_PT: Record "BET FN Pull Back Scan Request")
     var
         PullBackSKUPerLocation_LT: Record "BET FN Pull Back SKU per Loc.";
-        Location_LT: Record Location;
         Company_LT: Record Company;
+        Location_LT: Record Location;
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         DecimalBuffer_L: Decimal;
         CalcInventory_Lbl: Label 'Calculate Inventory';
@@ -704,19 +702,19 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
     procedure CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType: Option " ","Pull Back Document","Restacking Document","Price Labeling"; SourceDocumentNo: Code[20]; FromLocationCode: Code[10]; ToLocationCode: Code[10]; var TargetTransferHeader: Record "Transfer Header"; AskQuestion: Boolean)
     var
-        TransferHeader: Record "Transfer Header";
+        PullBackHeader: Record "BET FN Pull Back Header";
         BETFNPullBackScanRequest: Record "BET FN Pull Back Scan Request";
         BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request";
-        PullBackHeader: Record "BET FN Pull Back Header";
+        TransferHeader: Record "Transfer Header";
         TransferRoute: Record "Transfer Route";
         BETFNRestackingMgt: Codeunit "BET FN Restacking Mgt.";
         TransitLocationCode: Code[10];
-        DocTypeNotDefinedErr: Label 'Document Type not defined.';
-        StartTransferForDocQst: Label 'Start transfer for Document %1. Continue?', Comment = '%1 = SourceDocumentNo';
-        NoTransferRouteTitleErr: Label 'Transfer Route is missing!';
-        NoTransferRouteErr: Label 'There is no Transfer Route from Location %1 to Location %2', Comment = '%1; %2';
-        SourceType: Integer;
         ErrorInfo: ErrorInfo;
+        SourceType: Integer;
+        DocTypeNotDefinedErr: Label 'Document Type not defined.';
+        NoTransferRouteErr: Label 'There is no Transfer Route from Location %1 to Location %2', Comment = '%1; %2';
+        NoTransferRouteTitleErr: Label 'Transfer Route is missing!';
+        StartTransferForDocQst: Label 'Start transfer for Document %1. Continue?', Comment = '%1 = SourceDocumentNo';
     begin
         if AskQuestion then
             if not Confirm(StrSubstNo(StartTransferForDocQst, SourceDocumentNo), true) then
@@ -802,9 +800,9 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
     local procedure AddTransferLines(BETFNPullBackScanRequest: Record "BET FN Pull Back Scan Request"; var TransferHeader: Record "Transfer Header")
     var
-        TransferLine: Record "Transfer Line";
         BETFNPullBackHeader: Record "BET FN Pull Back Header";
         BETFNPullBackSKUperLoc: Record "BET FN Pull Back SKU per Loc.";
+        TransferLine: Record "Transfer Line";
         LineNo: Integer;
     begin
         BETFNPullBackScanRequest.TestField("Document No.");
@@ -839,7 +837,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
             TransferLine.Validate("Qty. to Ship", 0);    // 0 here, since we want to scan into this field
             TransferLine."BET FN Source Type" := TransferHeader."BET FN Source Type";
             TransferLine."BET FN Source Subtype" := TransferHeader."BET FN Source Type";
-            transferline."BET FN Source No" := TransferHeader."BET FN Source No";
+            TransferLine."BET FN Source No" := TransferHeader."BET FN Source No";
             TransferLine.Insert(true);
 
             LineNo := LineNo + 10000;
@@ -848,14 +846,14 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
     procedure CreatePurchaseReturnOrderToPullBackOrRestackingDocument(SourceDocumentType_P: Option " ","Pull Back Document","Restacking Document"; SourceDocumentNo_P: Code[20]; FromLocationCode_P: Code[10]; ToLocationCode_P: Code[10]; var TargetPurchaseHeader_PT: Record "Purchase Header"; AskQuestion_P: Boolean)
     var
-        PurchaseHeader: Record "Purchase Header";
+        BETFNPullBackHeader: Record "BET FN Pull Back Header";
         BETFNPullBackScanRequest: Record "BET FN Pull Back Scan Request";
         BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request";
-        BETFNPullBackHeader: Record "BET FN Pull Back Header";
+        PurchaseHeader: Record "Purchase Header";
+        VendorNo: Code[20];
+        SourceType: Integer;
         DocTypeNotDefined_Err: Label 'Document Type not defined.';
         StartPurchReturnForDoc_Qst: Label 'Start purchase return for Document %1. Continue?', Comment = '%1 = SourceDocumentNo_P';
-        SourceType: Integer;
-        VendorNo: Code[20];
     begin
         if AskQuestion_P then
             if not Confirm(StrSubstNo(StartPurchReturnForDoc_Qst, SourceDocumentNo_P), true) then
@@ -871,7 +869,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
             SourceDocumentType_P::"Pull Back Document":
                 begin
                     BETFNPullBackHeader.Get(BETFNPullBackScanRequest."Document No.");
-                    BETFNPullBackHeader.Testfield("Pullback to Vendor No.");
+                    BETFNPullBackHeader.TestField("Pullback to Vendor No.");
                     VendorNo := BETFNPullBackHeader."Pullback to Vendor No.";
 
                     SourceType := Database::"BET FN Pull Back Scan Request";
@@ -920,9 +918,9 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
     local procedure AddPurchaseLinesForReturnOrder(PullBackScanRequest: Record "BET FN Pull Back Scan Request"; PurchaseHeader: Record "Purchase Header")
     var
-        PurchaseLine: Record "Purchase Line";
         BETFNPullBackHeader: Record "BET FN Pull Back Header";
         BETFNPullBackSKUperLoc: Record "BET FN Pull Back SKU per Loc.";
+        PurchaseLine: Record "Purchase Line";
         LineNo: Integer;
     begin
         // 0. Test mandatory fields
@@ -982,8 +980,8 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
     procedure CheckIfDocumentIsExisting(SourceDocumentType: Option " ","Pull Back Document","Restacking Document","Price Labeling"; SourceDocumentNo: Code[20]; FromLocationCode: Code[10]; ToLocationCode_P: Code[10]): Boolean
     var
-        TransferHeader: Record "Transfer Header";
         PurchaseHeader: Record "Purchase Header";
+        TransferHeader: Record "Transfer Header";
         SourceType: Integer;
     begin
         case SourceDocumentType of
@@ -1032,8 +1030,8 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
     local procedure CheckIfDocumentIsPosted(SourceDocumentType: Option " ","Pull Back Document","Restacking Document","Price Labeling"; SourceDocumentNo: Code[20]; FromLocationCode: Code[10]; ToLocationCode_P: Code[10]): Boolean
     var
-        TransferShipmentHeader: Record "Transfer Shipment Header";
         ReturnShipmentHeader: Record "Return Shipment Header";
+        TransferShipmentHeader: Record "Transfer Shipment Header";
     begin
         case SourceDocumentType of
             SourceDocumentType::"Pull Back Document":
@@ -1215,8 +1213,8 @@ codeunit 5594100 "BET FN Pull Back Mgt."
     var
         TransferHeader: Record "Transfer Header";
         ScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
-        SourceDocumentType: Option " ","Pull Back Document","Restacking Document";
         NoTransferDocumentErr: Label 'No Transfer Document was created.';
+        SourceDocumentType: Option " ","Pull Back Document","Restacking Document";
 
     begin
         CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType::"Pull Back Document", BETFNPullBackScanRequest."Document No.", BETFNPullBackScanRequest."From Location Code", BETFNPullBackScanRequest."To Location Code", TransferHeader, false);
@@ -1232,8 +1230,8 @@ codeunit 5594100 "BET FN Pull Back Mgt."
     var
         PurchaseHeader: Record "Purchase Header";
         ScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
-        SourceDocumentType: Option " ","Pull Back Document","Restacking Document";
         NoPurchaseDocumentErr: Label 'No Purchase Document was created.';
+        SourceDocumentType: Option " ","Pull Back Document","Restacking Document";
     begin
         CreatePurchaseReturnOrderToPullBackOrRestackingDocument(SourceDocumentType::"Pull Back Document", BETFNPullBackScanRequest."Document No.", BETFNPullBackScanRequest."From Location Code", BETFNPullBackScanRequest."To Location Code", PurchaseHeader, true);
         Commit();
@@ -1311,11 +1309,11 @@ codeunit 5594100 "BET FN Pull Back Mgt."
     var
         PullBackScanRequest: Record "BET FN Pull Back Scan Request";
         RestackingScanRequest: Record "BET FN Restacking Scan Request";
+        IsHandled: Boolean;
+        CloseScanRequestsQst: Label 'There is no order / posted order for the scan request %1. Close the Scan request. Continue?', Comment = '%1';
         DocTypeNotDefinedErr: Label 'Document Type not defined.';
         FinishDoc_Qst: Label 'Finish Document %1. Continue?', Comment = '%1 = SourceDocumentNo_P';
-        CloseScanRequestsQst: Label 'There is no order / posted order for the scan request %1. Close the Scan request. Continue?', Comment = '%1';
         ScanRequestCompletedLbl: Label 'Scan request %1 completed successfully.', Comment = '%1 = SourceDocumentNo_P';
-        IsHandled: Boolean;
     begin
         if AskQuestion then
             if not Confirm(StrSubstNo(FinishDoc_Qst, SourceDocumentNo), true) then

@@ -7,7 +7,7 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
     // beterna MTH 25.07.18 Objekt erstellt für Komponentenbeistellung (KBS)
 
     TableNo = "BET FN Post Consumptions";
-    Permissions = TableData "BET FN Post Consumptions" = rm;
+    Permissions = tabledata "BET FN Post Consumptions" = rm;
 
     trigger OnRun()
     begin
@@ -122,8 +122,8 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
 
     local procedure PostConsumptions(PurchaseOrderNo_P: Code[20]; PurchRcpHdrNo_P: Code[20]): Boolean;
     var
-        PurchPurchRcptLine: Record "Purch. Rcpt. Line";
         BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line";
+        PurchPurchRcptLine: Record "Purch. Rcpt. Line";
         PurchaseHeader: Record "Purchase Header";
         ConsQty_L: Decimal;
     begin

@@ -181,9 +181,9 @@ report 5079409 "BET FN Picking Document FN"
                 var
                     BETFNFashionSetup: Record "BET FN Fashion Setup";
                     SizesAssigned_LT: Record "BET FN Sizes Assigned";
-                    FashionDocumentMgt_LT: Codeunit "BET FN Fashion Document Mgt";
                     BETCODFunctions: Codeunit "BET COD Functions";
                     BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
+                    FashionDocumentMgt_LT: Codeunit "BET FN Fashion Document Mgt";
                     RecRef_LTR: RecordRef;
                 begin
                     if not UnitofMeasure_GT.Get("Unit of Measure Code") then
@@ -558,8 +558,8 @@ report 5079409 "BET FN Picking Document FN"
                 var
                     FashionDocumentMgt_LT: Codeunit "BET FN Fashion Document Mgt";
                     RecRef_LTR: RecordRef;
-                    OutStream_L: OutStream;
                     InStream_L: InStream;
+                    OutStream_L: OutStream;
                 begin
                     if Number = 1 then
                         TempPrintMatrixContainer_GTT.FindSet()
@@ -605,9 +605,9 @@ report 5079409 "BET FN Picking Document FN"
             trigger OnAfterGetRecord()
             var
                 BETFNFashionSetup: Record "BET FN Fashion Setup";
-                FormatAddress_LC: Codeunit "BET FN Format Address Funcs";
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
+                FormatAddress_LC: Codeunit "BET FN Format Address Funcs";
             begin
                 FormatAddress_LC.WhsShipmentAddr_FN(ShipToAddr_G, "Warehouse Shipment Header", CustAddr_G);  //BEDAV HW 12.09.16 +CustAddr_G
 
@@ -657,7 +657,7 @@ report 5079409 "BET FN Picking Document FN"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -752,30 +752,30 @@ report 5079409 "BET FN Picking Document FN"
     end;
 
     var
-        TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
         TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
-        TempWhseCommentLine_GTT: Record "Warehouse Comment Line" temporary;
+        TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
+        Item_GT: Record Item;
         ShipmentMethod_GT: Record "Shipment Method";
         ShippingAgent_GT: Record "Shipping Agent";
-        UnitofMeasure_GT: Record "Unit of Measure";
-        WarehouseShipmentLine_GT: Record "Warehouse Shipment Line";
-        Item_GT: Record Item;
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
+        UnitofMeasure_GT: Record "Unit of Measure";
+        TempWhseCommentLine_GTT: Record "Warehouse Comment Line" temporary;
+        WarehouseShipmentLine_GT: Record "Warehouse Shipment Line";
         TempBlob_GC: Codeunit "Temp Blob";
-        SizeFromComment_G: Code[10];
-        ShipToAddr_G: array[8] of Text[50];
-        EANBarcode_G: Text[20];
-        PrintMatrix_G: Boolean;
-        PrintAllSizes_G: Boolean;
         CompressSizes_G: Boolean;
-        PrintSecondMatrixLine_G: Boolean;
-        PrintThirdMatrixLine_G: Boolean;
+        PrintAllSizes_G: Boolean;
         PrintFourthMatrixLine_G: Boolean;
         PrintItemPicture_G: Boolean;
+        PrintMatrix_G: Boolean;
+        PrintSecondMatrixLine_G: Boolean;
+        PrintThirdMatrixLine_G: Boolean;
+        SizeFromComment_G: Code[10];
         PickingAdviceLbl: Label 'Picking Advice:';
-        CustAddr_G: array[8] of Text[50];
         DocNoBarcodeBase64: Text;
         EANBarcodeBase64: Text;
+        EANBarcode_G: Text[20];
+        CustAddr_G: array[8] of Text[50];
+        ShipToAddr_G: array[8] of Text[50];
 
     local procedure SetPrinted(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     begin
@@ -792,10 +792,10 @@ report 5079409 "BET FN Picking Document FN"
 
     local procedure GetWarehouseCommentLines_Header(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
-        WhseShipmentLine_LT: Record "Warehouse Shipment Line";
-        WarehouseCommentLine_LT: Record "Warehouse Comment Line";
         SalesCommentLine_LT: Record "Sales Comment Line";
         TempSalesCommentLine_LTT: Record "Sales Comment Line" temporary;
+        WarehouseCommentLine_LT: Record "Warehouse Comment Line";
+        WhseShipmentLine_LT: Record "Warehouse Shipment Line";
         LineNo_L: Integer;
         SalesDocTypeFilter_L: Integer;
     begin

@@ -7,18 +7,17 @@ page 5407720 "BET FN MDE SKU Information"
     Caption = 'MDE SKU Information';
     Editable = false;
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
             {
-                ApplicationArea = All;
             }
             usercontrol(BETADDButton; "BET ADD Button")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -32,7 +31,6 @@ page 5407720 "BET FN MDE SKU Information"
             }
             usercontrol(BETFNScanField; "BET ADD ScanField")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -46,7 +44,6 @@ page 5407720 "BET FN MDE SKU Information"
             }
             field(ScannedValue_G; ScannedValue_G)
             {
-                ApplicationArea = All;
                 Caption = 'EAN Code';
                 Importance = Promoted;
                 Style = Strong;
@@ -55,43 +52,36 @@ page 5407720 "BET FN MDE SKU Information"
             }
             field(ItemNo; ItemVariant_GT."Item No.")
             {
-                ApplicationArea = All;
                 Caption = 'Item No.';
                 ToolTip = 'Specifies the Item No.';
             }
             field("Item_GT.Description"; Item_GT.Description)
             {
-                ApplicationArea = All;
                 Caption = 'Description';
                 ToolTip = 'Specifies the Item Description.';
             }
             field("ItemVariant_GT.Colour"; ItemVariant_GT."BET FN Colour")
             {
-                ApplicationArea = All;
                 Caption = 'Colour Code';
                 ToolTip = 'Specifies the Item Colour Code.';
             }
             field(SizeRun; ItemVariant_GT."BET FN Size Run")
             {
-                ApplicationArea = All;
                 Caption = 'Size Run';
                 ToolTip = 'Specifies the size run of the Item.';
             }
             field("ItemVariant_GT.Size"; ItemVariant_GT."BET FN Size")
             {
-                ApplicationArea = All;
                 Caption = 'Size Code';
                 ToolTip = 'Specifies the Size from Item.';
             }
             field(LocationCode_G; LocationCode_G)
             {
-                ApplicationArea = All;
                 Caption = 'Location Code';
                 ToolTip = 'Specifies the Location for Inventory and Bin Content.';
             }
             field("Item_GT.Inventory"; Item_GT.Inventory)
             {
-                ApplicationArea = All;
                 Caption = 'Inventory';
                 ToolTip = 'Specifies the inventory of the SKU.';
             }
@@ -100,13 +90,12 @@ page 5407720 "BET FN MDE SKU Information"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             action(ShowBinContent)
             {
-                ApplicationArea = All;
                 Caption = 'Bins';
-                Tooltip = 'Bins';
+                ToolTip = 'Bins';
                 Image = Bins;
 
                 trigger OnAction()
@@ -118,9 +107,8 @@ page 5407720 "BET FN MDE SKU Information"
             }
             action(Picture)
             {
-                ApplicationArea = All;
                 Caption = 'Picture';
-                Tooltip = 'Picture';
+                ToolTip = 'Picture';
                 Image = Picture;
 
                 trigger OnAction()
@@ -149,20 +137,20 @@ page 5407720 "BET FN MDE SKU Information"
     }
 
     var
-        ItemVariant_GT: Record "Item Variant";
-        Item_GT: Record Item;
         EAN_GT: Record "BET FN EAN";
+        Item_GT: Record Item;
+        ItemVariant_GT: Record "Item Variant";
         WarehouseEmployee_GT: Record "Warehouse Employee";
-        MDEInformationMgt_GC: Codeunit "BET FN MDE Information Mgt";
         MDEGeneralMgt_GC: Codeunit "BET FN MDE General Mgt";
-        BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
-        ErrorOption_G: Option "Ungültiger Wert","Fehler in CU",Lagerort;
+        MDEInformationMgt_GC: Codeunit "BET FN MDE Information Mgt";
         DeactivateScan_G: Boolean;
-        ScannedValue_G: Code[20];
         LocationCode_G: Code[10];
-        NoValidValueScannedErr: Label 'Invalid value scanned.';
+        ScannedValue_G: Code[20];
+        BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
         LocationMustBeChoosedErr: Label 'Select Location.';
+        NoValidValueScannedErr: Label 'Invalid value scanned.';
         NoValidValueWasScannedErr: Label 'The value %1 is no valid %2.', Comment = '%1 %2';
+        ErrorOption_G: Option "Ungültiger Wert","Fehler in CU",Lagerort;
 
     local procedure InitializeButton()
     begin

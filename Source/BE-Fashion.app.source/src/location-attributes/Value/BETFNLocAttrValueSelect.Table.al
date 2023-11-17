@@ -9,7 +9,6 @@ table 5079271 "BET FN Loc Attr Value Select"
         {
             Caption = 'Attribute Name';
             NotBlank = true;
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             var
@@ -25,12 +24,11 @@ table 5079271 "BET FN Loc Attr Value Select"
         field(2; Value; Text[250])
         {
             Caption = 'Value';
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             var
-                LocationAttributeValue: Record "BET FN Loc Attr Value";
                 LocationAttribute: Record "BET FN Location Attribute";
+                LocationAttributeValue: Record "BET FN Loc Attr Value";
             begin
                 if Value = '' then
                     exit;
@@ -61,32 +59,26 @@ table 5079271 "BET FN Loc Attr Value Select"
         field(3; "Attribute ID"; Integer)
         {
             Caption = 'Attribute ID';
-            DataClassification = CustomerContent;
         }
         field(6; Blocked; Boolean)
         {
             Caption = 'Blocked';
-            DataClassification = CustomerContent;
         }
         field(7; "Attribute Type"; Enum "BET FN Loc Attr Field Type")
         {
             Caption = 'Attribute Type';
-            DataClassification = CustomerContent;
         }
         field(8; "Inherited-From Table ID"; Integer)
         {
             Caption = 'Inherited-From Table ID';
-            DataClassification = CustomerContent;
         }
         field(9; "Inherited-From Key Value"; Code[20])
         {
             Caption = 'Inherited-From Key Value';
-            DataClassification = CustomerContent;
         }
         field(10; "Inheritance Level"; Integer)
         {
             Caption = 'Inheritance Level';
-            DataClassification = CustomerContent;
         }
     }
 
@@ -112,11 +104,11 @@ table 5079271 "BET FN Loc Attr Value Select"
     }
 
     var
-        AttributeDoesntExistErr: Label 'The location attribute ''%1'' doesn''t exist.', Comment = '%1 - arbitrary name';
         AttributeBlockedErr: Label 'The location attribute ''%1'' is blocked.', Comment = '%1 - arbitrary name';
+        AttributeDoesntExistErr: Label 'The location attribute ''%1'' doesn''t exist.', Comment = '%1 - arbitrary name';
+        AttributeValueAlreadySpecifiedErr: Label 'You have already specified a value for location attribute ''%1''.', Comment = '%1 - attribute name';
         AttributeValueBlockedErr: Label 'The location attribute value ''%1'' is blocked.', Comment = '%1 - arbitrary name';
         AttributeValueDoesntExistErr: Label 'The location attribute value ''%1'' doesn''t exist.', Comment = '%1 - arbitrary name';
-        AttributeValueAlreadySpecifiedErr: Label 'You have already specified a value for location attribute ''%1''.', Comment = '%1 - attribute name';
 
     procedure PopulateLocationAttributeValueSelection(var TempLocationAttributeValue: Record "BET FN Loc Attr Value" temporary)
     begin
@@ -134,8 +126,8 @@ table 5079271 "BET FN Loc Attr Value Select"
     procedure PopulateLocationAttributeValue(var TempNewLocationAttributeValue: Record "BET FN Loc Attr Value" temporary)
     var
         LocationAttributeValue: Record "BET FN Loc Attr Value";
-        ValDecimal: Decimal;
         ValDate: Date;
+        ValDecimal: Decimal;
     begin
         if FindSet() then
             repeat
@@ -216,8 +208,8 @@ table 5079271 "BET FN Loc Attr Value Select"
 
     procedure InsertLocationAttributeValue(var LocationAttributeValue: Record "BET FN Loc Attr Value"; TempLocationAttributeValueSelection: Record "BET FN Loc Attr Value Select")
     var
-        ValDecimal: Decimal;
         ValDate: Date;
+        ValDecimal: Decimal;
     begin
         Clear(LocationAttributeValue);
         LocationAttributeValue."Attribute ID" := TempLocationAttributeValueSelection."Attribute ID";
@@ -393,10 +385,10 @@ table 5079271 "BET FN Loc Attr Value Select"
 
     procedure GetAttributeValueID(var TempLocationAttributeValueToInsert: Record "BET FN Loc Attr Value" temporary): Integer
     var
-        LocationAttributeValue: Record "BET FN Loc Attr Value";
         LocationAttribute: Record "BET FN Location Attribute";
-        ValDecimal: Decimal;
+        LocationAttributeValue: Record "BET FN Loc Attr Value";
         ValDate: Date;
+        ValDecimal: Decimal;
     begin
         if not FindAttributeValue(LocationAttributeValue) then begin
             LocationAttributeValue."Attribute ID" := "Attribute ID";

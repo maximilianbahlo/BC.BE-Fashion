@@ -17,35 +17,30 @@ page 5407524 "BET FN Related Customers"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control5079204)
             {
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Customer No."; Rec."Customer No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer No.';
+                    ToolTip = 'Specifies the Customer No.';
                 }
                 field("Customer Name"; Rec."Customer Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer Name.';
+                    ToolTip = 'Specifies the Customer Name.';
                 }
                 field("Outstanding Quantity"; Rec."Outstanding Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Outstanding Quantity.';
+                    ToolTip = 'Specifies the Outstanding Quantity.';
                 }
                 field("Outstanding Amount"; Rec."Outstanding Amount")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Outstanding Amount.';
+                    ToolTip = 'Specifies the Outstanding Amount.';
                 }
             }
         }
@@ -53,18 +48,17 @@ page 5407524 "BET FN Related Customers"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group(Customer)
             {
                 Caption = 'Customer';
                 action(OpenCard)
                 {
-                    ApplicationArea = All;
                     Caption = 'Card';
-                    Tooltip = 'Card';
+                    ToolTip = 'Card';
                     Image = View;
-                    RunObject = Page "Customer Card";
+                    RunObject = page "Customer Card";
                     RunPageLink = "No." = field("Customer No.");
                 }
             }

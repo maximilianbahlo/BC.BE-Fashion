@@ -17,46 +17,39 @@ page 5138670 "BET FN PDM Setup"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("Sample Location"; Rec."Sample Location")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sample Location.';
+                    ToolTip = 'Specifies the Sample Location.';
                 }
                 field("Transfer Location Code"; Rec."Transfer Location Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Transfer Location Code.';
+                    ToolTip = 'Specifies the Transfer Location Code.';
                 }
                 field("Use Style Card"; Rec."Use Style Card")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Use Style Card.';
+                    ToolTip = 'Specifies the Use Style Card.';
                     Visible = false;
                 }
                 field("Default Item Procedure"; Rec."Default Item Procedure")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Default Item Procedure.';
+                    ToolTip = 'Specifies the Default Item Procedure.';
                 }
                 field("Washing Labels Font"; Rec."Washing Labels Font")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Washing Labels Font.';
+                    ToolTip = 'Specifies the Washing Labels Font.';
                 }
                 field("Show Details Page"; Rec."Show Details Page")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Show Details Page.';
+                    ToolTip = 'Specifies the Show Details Page.';
                 }
                 field("Admeas. Scale Tolerance Factor"; Rec."Admeas. Scale Tolerance Factor")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Admeas. Scale Tolerance Factor.';
+                    ToolTip = 'Specifies the Admeas. Scale Tolerance Factor.';
                 }
             }
             group(Numbering)
@@ -64,38 +57,31 @@ page 5138670 "BET FN PDM Setup"
                 Caption = 'Numbering';
                 field(Calculations; Rec.Calculations)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Calculations.';
+                    ToolTip = 'Specifies the Calculations.';
                 }
                 field("Sample Orders"; Rec."Sample Orders")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sample Orders.';
+                    ToolTip = 'Specifies the Sample Orders.';
                 }
                 field(Collections; Rec.Collections)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Collections.';
+                    ToolTip = 'Specifies the Collections.';
                 }
                 field("Production BOM Template"; Rec."Production BOM Template")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Production BOM Template.';
+                    ToolTip = 'Specifies the Production BOM Template.';
                 }
                 field(Ingredients; Rec.Ingredients)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ingredients.';
+                    ToolTip = 'Specifies the Ingredients.';
                 }
                 field("Admeasurement Scale Nos."; Rec."Admeasurement Scale Nos.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Admeasurement Scale number-series.';
+                    ToolTip = 'Specifies the Admeasurement Scale number-series.';
                 }
                 field("Prod. Admeasurement Scale Nos."; Rec."Prod. Admeasurement Scale Nos.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Prod. Admeasurement Scale number-series.';
+                    ToolTip = 'Specifies the Prod. Admeasurement Scale number-series.';
                 }
             }
             group(Path)
@@ -106,22 +92,19 @@ page 5138670 "BET FN PDM Setup"
                     Caption = 'Photos';
                     field("Photo Path"; Rec."Photo Path")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Photo Path.';
+                        ToolTip = 'Specifies the Photo Path.';
                     }
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }

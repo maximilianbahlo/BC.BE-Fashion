@@ -7,7 +7,6 @@ table 5581073 "BET FN Supplier Portal Cue"
     {
         field(1; "Primary Key"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Primary Key';
         }
 

@@ -14,19 +14,16 @@ table 5138667 "BET FN Calculation Line"
     {
         field(1; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
             Editable = false;
         }
         field(2; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
             Editable = false;
         }
         field(3; "Row No."; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Row No.';
             Editable = false;
 
@@ -48,13 +45,11 @@ table 5138667 "BET FN Calculation Line"
         }
         field(4; "Row Description"; Text[250])
         {
-            DataClassification = CustomerContent;
             Caption = 'Row Description';
             Editable = false;
         }
         field(7; "Amount / %"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Amount / %';
             Editable = false;
 
@@ -65,7 +60,6 @@ table 5138667 "BET FN Calculation Line"
         }
         field(8; Currency; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Currency Code';
             Editable = false;
             TableRelation = Currency;
@@ -80,7 +74,6 @@ table 5138667 "BET FN Calculation Line"
         }
         field(9; "Currency Factor"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Currency Factor';
             Editable = false;
 
@@ -91,25 +84,21 @@ table 5138667 "BET FN Calculation Line"
         }
         field(12; "Target Value"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Target Value';
             Editable = false;
         }
         field(13; "Target Value Comment"; Text[250])
         {
-            DataClassification = CustomerContent;
             Caption = 'Target Value Comment';
             Editable = false;
         }
         field(14; "Comment from Template"; Text[250])
         {
-            DataClassification = CustomerContent;
             Caption = 'Comment from Template';
             Editable = false;
         }
         field(20; "Line Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line Type';
             Editable = false;
             OptionCaption = 'Text,Start Value,Manual Amount,Manual %,Surcharge Amount,Surcharge %,Result Amount,Result %';
@@ -117,12 +106,10 @@ table 5138667 "BET FN Calculation Line"
         }
         field(21; Uncalculated; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Uncalculated';
         }
         field(100; Totaling; Text[250])
         {
-            DataClassification = CustomerContent;
             Caption = 'Totaling';
             Editable = false;
             //This property is currently not supported
@@ -137,7 +124,6 @@ table 5138667 "BET FN Calculation Line"
         }
         field(200; "Calculation 1"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Calculation 1';
 
             trigger OnValidate()
@@ -147,7 +133,6 @@ table 5138667 "BET FN Calculation Line"
         }
         field(201; "Calculation 2"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Calculation 2';
 
             trigger OnValidate()
@@ -157,7 +142,6 @@ table 5138667 "BET FN Calculation Line"
         }
         field(202; "Calculation 3"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Calculation 3';
 
             trigger OnValidate()
@@ -167,7 +151,6 @@ table 5138667 "BET FN Calculation Line"
         }
         field(203; "Calculation 4"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Calculation 4';
 
             trigger OnValidate()
@@ -177,7 +160,6 @@ table 5138667 "BET FN Calculation Line"
         }
         field(204; "Calculation 5"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Calculation 5';
 
             trigger OnValidate()
@@ -187,7 +169,6 @@ table 5138667 "BET FN Calculation Line"
         }
         field(300; "Sales Type"; Enum "Sales Price Type")
         {
-            DataClassification = CustomerContent;
             Caption = 'Applies-to Type';
             Description = 'BEDAV SF 18.07.16';
 
@@ -199,7 +180,6 @@ table 5138667 "BET FN Calculation Line"
         }
         field(301; "Sales Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Applies-to No.';
             Description = 'BEDAV SF 18.07.16';
             TableRelation = if ("Sales Type" = const("Customer Price Group")) "Customer Price Group"
@@ -210,25 +190,21 @@ table 5138667 "BET FN Calculation Line"
         }
         field(302; "For Calc.List is Purch Price"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'For Calc.List is Purchase Price';
             Description = 'BEDAV SF 18.07.16';
         }
         field(303; "For Calc.List is Sales Price"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'For Calc.List is Sales Price';
             Description = 'BEDAV SF 18.07.16';
         }
         field(304; "For Calc.List is GrSales Price"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'For Calc.List is Gross Sales Price';
             Description = 'BEDAV SF 18.07.16';
         }
         field(305; "For Calc.List is Margin"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'For Calc.List is Margin';
             Description = 'BEDAV SF 18.07.16';
         }
@@ -258,14 +234,14 @@ table 5138667 "BET FN Calculation Line"
 
     procedure CheckFormula(Formula_P: Code[80])
     var
+        HasOperator_L: Boolean;
         i_L: Integer;
         ParenthesesLevel_L: Integer;
-        HasOperator_L: Boolean;
-        ParenthesisMisplacedErr: Label 'The parenthesis at position %1 is misplaced.', Comment = '%1';
-        YouCannotHaveTwoConsecutiveOperatorsErr: Label 'You cannot have two consecutive operators. The error occurred at position %1.', Comment = '%1';
-        OperandMissingErr: Label 'There is an operand missing after position %1.', Comment = '%1';
         MoreLeftThanRightParenthesesErr: Label 'There are more left parentheses than right parentheses.';
         MoreRightThanLeftParenthesesErr: Label 'There are more right parentheses than left parentheses.';
+        OperandMissingErr: Label 'There is an operand missing after position %1.', Comment = '%1';
+        ParenthesisMisplacedErr: Label 'The parenthesis at position %1 is misplaced.', Comment = '%1';
+        YouCannotHaveTwoConsecutiveOperatorsErr: Label 'You cannot have two consecutive operators. The error occurred at position %1.', Comment = '%1';
     begin
         ParenthesesLevel_L := 0;
         for i_L := 1 to StrLen(Formula_P) do begin

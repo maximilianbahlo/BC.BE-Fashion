@@ -11,22 +11,22 @@ pageextension 5407865 "BET FN Pstd Whse Shpt Subp Ext" extends "Posted Whse. Shi
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Colour.';
+                ToolTip = 'Specifies the Colour.';
             }
             field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Colour Description.';
+                ToolTip = 'Specifies the Colour Description.';
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size Run.';
+                ToolTip = 'Specifies the Size Run.';
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size.';
+                ToolTip = 'Specifies the Size.';
             }
         }
 
@@ -35,22 +35,22 @@ pageextension 5407865 "BET FN Pstd Whse Shpt Subp Ext" extends "Posted Whse. Shi
             field("BET FN Unit Price"; Rec."BET FN Unit Price")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Unit Price.';
+                ToolTip = 'Specifies the Unit Price.';
             }
             field("BET FN Line Discount Pctg"; Rec."BET FN Line Discount Pctg")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Line Discount %.';
+                ToolTip = 'Specifies the Line Discount %.';
             }
             field("BET FN Amount"; Rec."BET FN Amount")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Amount.';
+                ToolTip = 'Specifies the Amount.';
             }
             field("BET FN Amount LCY"; Rec."BET FN Amount LCY")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Amount (LCY).';
+                ToolTip = 'Specifies the Amount (LCY).';
             }
         }
     }
@@ -62,9 +62,9 @@ pageextension 5407865 "BET FN Pstd Whse Shpt Subp Ext" extends "Posted Whse. Shi
             {
                 ApplicationArea = All;
                 Caption = 'Value Added Services';
-                Tooltip = 'Value Added Services';
+                ToolTip = 'Value Added Services';
                 Image = ServiceAccessories;
-                RunObject = Page "BET FN Value Added Serv Ass Lt";
+                RunObject = page "BET FN Value Added Serv Ass Lt";
                 RunPageLink = "Source Table" = const(7323),
                               "Source SystemId" = field(SystemId);
             }

@@ -5,7 +5,7 @@
 page 5407696 "BET FN Picking Carriages"
 {
     Caption = 'Pickung Carriages';
-    CardPageID = "BET FN Picking Carriage";
+    CardPageId = "BET FN Picking Carriage";
     InsertAllowed = false;
     PageType = List;
     SourceTable = "BET FN Picking Carriage Header";
@@ -13,7 +13,7 @@ page 5407696 "BET FN Picking Carriages"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -72,7 +72,7 @@ page 5407696 "BET FN Picking Carriages"
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079201; Notes)
             {
@@ -87,14 +87,14 @@ page 5407696 "BET FN Picking Carriages"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             action(Picks)
             {
                 ApplicationArea = Warehouse;
                 Caption = 'Picks';
                 Image = PickLines;
-                RunObject = Page "Warehouse Activity List";
+                RunObject = page "Warehouse Activity List";
                 RunPageLink = "BET FN Picking Carriage No" = field("No.");
                 ToolTip = 'View the related picks.';
             }

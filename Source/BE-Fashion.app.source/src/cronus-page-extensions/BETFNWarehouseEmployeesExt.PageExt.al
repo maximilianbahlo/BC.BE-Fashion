@@ -12,7 +12,7 @@ pageextension 5079227 "BET FN Warehouse Employees Ext" extends "Warehouse Employ
             {
                 ApplicationArea = All;
                 Caption = 'New Warehouse Employee (copy locations)';
-                Tooltip = 'New Warehouse Employee (copy locations)';
+                ToolTip = 'New Warehouse Employee (copy locations)';
                 Image = New;
 
                 trigger OnAction()

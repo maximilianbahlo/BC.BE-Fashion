@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5232551 "BET FN Purchase Inv Hdr Funcs"
 {
-    // beterna KWE 15.08.2019 - angelegt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure OnAfterDelete_FN(var PurchInvHeader_PT: Record "Purch. Inv. Header"; RunTrigger_P: Boolean)
     var

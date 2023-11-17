@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079216 "BET FN T414ICOutboxTransacEH"
 {
-    [EventSubscriber(ObjectType::Table, Database::"IC Outbox Transaction", "OnBeforeInsertEvent", '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"IC Outbox Transaction", OnBeforeInsertEvent, '', false, false)]
     local procedure OnBeforeInsertEvent_FN(var Rec: Record "IC Outbox Transaction"; RunTrigger: Boolean)
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
@@ -13,7 +13,7 @@ codeunit 5079216 "BET FN T414ICOutboxTransacEH"
         ICPostingMgt_LC.SetICOutboxDocumentTypeFN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"IC Outbox Transaction", "OnBeforeModifyEvent", '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"IC Outbox Transaction", OnBeforeModifyEvent, '', false, false)]
     local procedure OnBeforeModifyEvent_FN(var Rec: Record "IC Outbox Transaction"; RunTrigger: Boolean)
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";

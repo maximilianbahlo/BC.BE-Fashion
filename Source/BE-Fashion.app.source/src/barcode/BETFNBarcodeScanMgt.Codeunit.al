@@ -4,34 +4,21 @@
 /// </summary>
 codeunit 5079472 "BET FN Barcode Scan Mgt"
 {
-    // BEDAV USC 11.06.13 Funktion InsertPriceMgtDetailLineFromScanfield übernommen
-    // BEDAV USC 17.07.14 alle Find()-Aufrufe korrigiert
-    // BEDAV USC 16.03.15 Fkt. InsertEANFromBarcodeToItemJournalLine
-    // BEDAV SF 29.03.15  FKT. InsertEANFromBarcodeToINVRecording
-    // BEDAV SF 20.05.16 new fkt. GenerateEANBarcodeFromString,GenerateDocumentBarcodeFromString Allgmeine Fkt.
-    // beterna DAN 27.09.17 #1011 Erweiterung Scanfunktionalität um Identnummern
-    // beterna DAN 29.09.17 #1011 Beschränkung auf bestimmte Belege für Scan im Einkauf aufgehoben
-    // beterna KWE 08.05.19 - Code-Isolierung: Barcode-Generierung ersetzt
-    // beterna CLI 23.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     var
         OpenMatrix_G: Boolean;
 
     procedure InsertEANFromBarcodeToSalesLine(var Barcode_P: Code[20]; SalesHeader_PT: Record "Sales Header"; IsCancel_P: Boolean; ReturnReason_P: Code[10])
     var
-        SalesLine_LT: Record "Sales Line";
         IdentCard_LT: Record "BET FN Identification Card";
+        SalesLine_LT: Record "Sales Line";
         IdentNoMgt_LC: Codeunit "BET FN Identification No Mgt";
         SlsLineMatrix_LP: Page "BET FN Sales Line Matrix 2";
-        SourceTable_L: Integer;
-        ItemNo_L: Code[20];
         VariantCode_L: Code[10];
+        ItemNo_L: Code[20];
         NextLineNo_L: Integer;
+        SourceTable_L: Integer;
         CancellationNotPossibleErr: Label 'Cancelation not possible.';
         NoMasterDataFoundErr: Label 'No master data found for barcode %1.', Comment = '%1';
     begin
@@ -158,16 +145,16 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
     procedure InsertEANFromBarcodeToTransLine(var Barcode_P: Code[20]; TransferHeader_PT: Record "Transfer Header"; IsCancel_P: Boolean)
     var
-        TransferLine_LT: Record "Transfer Line";
         IdentCard_LT: Record "BET FN Identification Card";
-        BETFNPullBackMgt_LC: Codeunit "BET FN Pull Back Mgt.";
+        TransferLine_LT: Record "Transfer Line";
         IdentNoMgt_LC: Codeunit "BET FN Identification No Mgt";
+        BETFNPullBackMgt_LC: Codeunit "BET FN Pull Back Mgt.";
+        VariantCode_L: Code[10];
+        ItemNo_L: Code[20];
         NextLineNo_L: Integer;
         SourceTable_L: Integer;
-        ItemNo_L: Code[20];
-        VariantCode_L: Code[10];
-        NoMasterDataFoundErr: Label 'No master data found for barcode %1.', Comment = '%1';
         CancellationNotPossibleErr: Label 'Cancelation not possible.';
+        NoMasterDataFoundErr: Label 'No master data found for barcode %1.', Comment = '%1';
     begin
         TransferHeader_PT.TestField(Status, TransferHeader_PT.Status::Open);
 
@@ -261,13 +248,13 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
     procedure InsertEANFromBarcodeToPurch(var Barcode_P: Code[20]; PurchHeader_PT: Record "Purchase Header"; IsCancel_P: Boolean; ReturnReason_P: Code[10])
     var
-        PurchaseLine_LT: Record "Purchase Line";
         IdentCard_LT: Record "BET FN Identification Card";
+        PurchaseLine_LT: Record "Purchase Line";
         IdentNoMgt_LC: Codeunit "BET FN Identification No Mgt";
+        VariantCode_L: Code[10];
+        ItemNo_L: Code[20];
         NextLineNo_L: Integer;
         SourceTable_L: Integer;
-        ItemNo_L: Code[20];
-        VariantCode_L: Code[10];
         CancellationNotPossibleErr: Label 'Cancelation not possible.';
         NoMasterDataFoundErr: Label 'No master data found for barcode %1.', Comment = '%1';
     begin
@@ -386,9 +373,9 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
     procedure InsertPriceMgtDetailLineFromScanfield(var PriceManagement_PT: Record "BET FN Price Mgt Header"; var Barcode_P: Code[30])
     var
         EAN_LT: Record "BET FN EAN";
-        PriceManagementLine_LT: Record "BET FN Price Mgt Line";
-        PriceManagementLine2_LT: Record "BET FN Price Mgt Line";
         PriceManagementDetailLine_LT: Record "BET FN Price Mgt Detail Line";
+        PriceManagementLine2_LT: Record "BET FN Price Mgt Line";
+        PriceManagementLine_LT: Record "BET FN Price Mgt Line";
         Item_LT: Record Item;
         CreatePriceManagementLines_LR: Report "BET FN Create Price Mgt Lns";
         PriceManagementMgt_LC: Codeunit "BET FN Price Mgt";
@@ -452,13 +439,13 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
     procedure InsertEANFromBarcodeToItemJournalLine(var Barcode_P: Code[20]; IsCancel_P: Boolean; LocationCode_P: Code[10]; PostingDate_P: Date; DocumentNo_P: Code[20]; EntryType_P: Integer; ItemJournalLine_PT: Record "Item Journal Line")
     var
-        ItemJournalLine_LT: Record "Item Journal Line";
         IdentCard_LT: Record "BET FN Identification Card";
+        ItemJournalLine_LT: Record "Item Journal Line";
         IdentNoMgt_LC: Codeunit "BET FN Identification No Mgt";
+        VariantCode_L: Code[10];
+        ItemNo_L: Code[20];
         NextLineNo_L: Integer;
         SourceTable_L: Integer;
-        ItemNo_L: Code[20];
-        VariantCode_L: Code[10];
         CancellationNotPossibleErr: Label 'Cancelation not possible.';
         NoMasterDataFoundErr: Label 'No master data found for barcode %1.', Comment = '%1';
     begin
@@ -558,13 +545,13 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
     procedure InsertEANFromBarcodeToINVRecording(var Barcode_P: Code[20]; PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header"; IsCancel_P: Boolean; ReturnReason_P: Code[10]; Factor_P: Integer)
     var
+        IdentCard_LT: Record "BET FN Identification Card";
         PhysInvtRecordingLine_LT: Record "Phys. Invt. Record Line";
         UserSetup_LT: Record "User Setup";
-        IdentCard_LT: Record "BET FN Identification Card";
+        VariantCode_L: Code[10];
+        ItemNo_L: Code[20];
         NextLineNo_L: Integer;
         SourceTable_L: Integer;
-        ItemNo_L: Code[20];
-        VariantCode_L: Code[10];
         CancellationNotPossibleErr: Label 'Cancelation not possible.';
         NoMasterDataFoundErr: Label 'No master data found for barcode %1.', Comment = '%1';
     begin

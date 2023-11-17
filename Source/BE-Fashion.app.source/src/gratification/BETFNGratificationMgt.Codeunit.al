@@ -4,21 +4,16 @@
 /// </summary>
 codeunit 5079246 "BET FN Gratification Mgt"
 {
-    // BEDAV THK 23.04.14 - komplett überarbeitet
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure ReleaseGratificationDoc(var GratificationHeader_PT: Record "BET FN Gratification Header")
     var
-        GratificationLine_LT: Record "BET FN Gratification Line";
         GratificationDetailLines_LT: Record "BET FN Gratification Dtl Lns";
-        ReleaseDocumentQst: Label 'Do you really want to release the document?';
-        DocumentIsAlreadyReleasedMsg: Label 'The document is already released.';
+        GratificationLine_LT: Record "BET FN Gratification Line";
         DocumentIsAlreadyFinishedMsg: Label 'The document is already finished.';
+        DocumentIsAlreadyReleasedMsg: Label 'The document is already released.';
         NothingToReleaseMsg: Label 'There is nothing to release.';
+        ReleaseDocumentQst: Label 'Do you really want to release the document?';
     begin
         if not Confirm(ReleaseDocumentQst) then
             exit;
@@ -56,8 +51,8 @@ codeunit 5079246 "BET FN Gratification Mgt"
 
     procedure ReopenGratificationDoc(var GratificationHeader_PT: Record "BET FN Gratification Header")
     var
-        GratificationLine_LT: Record "BET FN Gratification Line";
         GratificationDetailLines_LT: Record "BET FN Gratification Dtl Lns";
+        GratificationLine_LT: Record "BET FN Gratification Line";
         DocumentAlreadyFinishedMsg: Label 'The document is already finished.';
     begin
         case GratificationHeader_PT.Status of
@@ -84,10 +79,10 @@ codeunit 5079246 "BET FN Gratification Mgt"
 
     procedure CalcGratification(GratificationLine_PT: Record "BET FN Gratification Line")
     var
+        Gratification_LT: Record "BET FN Gratification";
+        GratificationDetailLines_LT: Record "BET FN Gratification Dtl Lns";
         GratificationHeader_LT: Record "BET FN Gratification Header";
         GratificationLine_LT: Record "BET FN Gratification Line";
-        GratificationDetailLines_LT: Record "BET FN Gratification Dtl Lns";
-        Gratification_LT: Record "BET FN Gratification";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         RecalculateGratificationTxt: Label 'Recalcualte Gratification:';
     begin
@@ -146,8 +141,8 @@ codeunit 5079246 "BET FN Gratification Mgt"
 
     procedure GetExpectedAndActualGratification(var GratificationLine_PT: Record "BET FN Gratification Line")
     var
-        GratificationHeader_LT: Record "BET FN Gratification Header";
         GratificationEntry_LT: Record "BET FN Gratification Entry";
+        GratificationHeader_LT: Record "BET FN Gratification Header";
     begin
         GratificationHeader_LT.Get(GratificationLine_PT."Document No.");
         GratificationEntry_LT.Reset();

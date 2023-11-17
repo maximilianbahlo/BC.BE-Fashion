@@ -5,15 +5,11 @@ codeunit 5079266 "BET FN DragDrop Management"
 {
     Access = Internal;
 
-    trigger OnRun()
-    begin
-
-    end;
 
     var
-        DataString: TextBuilder;
-        CurrentFileName: Text;
         FileDropInProgress: Boolean;
+        CurrentFileName: Text;
+        DataString: TextBuilder;
 
     /// <summary>
     /// Initializes the file drop progress.

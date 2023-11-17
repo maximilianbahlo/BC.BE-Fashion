@@ -6,10 +6,11 @@ page 5407576 "BET FN Click Collect Activs"
     Caption = 'Click & Collect Activities';
     PageType = CardPart;
     SourceTable = "BET FN Store Mgt Cue";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Orders)
             {
@@ -22,7 +23,6 @@ page 5407576 "BET FN Click Collect Activs"
                         DrillDownPageId = "Sales Order List";
                         Caption = 'Open';
                         ToolTip = 'Specifies the Open Sales Orders for In-house Collection.';
-                        ApplicationArea = All;
                     }
                 }
             }
@@ -38,14 +38,12 @@ page 5407576 "BET FN Click Collect Activs"
                         DrillDownPageId = "Warehouse Shipment List";
                         Caption = 'To Pick';
                         ToolTip = 'Specifies the Warehouse Shipments for In-house Collection to be picked.';
-                        ApplicationArea = All;
                     }
                     field("Posted WS to collect"; Rec."Posted WS to collect")
                     {
                         DrillDownPageId = "Posted Whse. Shipment List";
                         Caption = 'Posted - to Collect';
                         ToolTip = 'Specifies the Posted Warehouse Shipments to be collected in-house.';
-                        ApplicationArea = All;
                     }
                 }
 
@@ -54,9 +52,8 @@ page 5407576 "BET FN Click Collect Activs"
                     Caption = 'Actions';
                     actions
                     {
-                        action("Collect")
+                        action(Collect)
                         {
-                            ApplicationArea = All;
                             Caption = 'Collect';
                             Image = TilePeople;
                             ToolTip = 'Open a new package scan document to process an in-house collection.';
@@ -69,13 +66,12 @@ page 5407576 "BET FN Click Collect Activs"
                                 BETFNPackageScanMgt.OpenNewScanPage(BETFNPackageScanType::"In-house Collect");
                             end;
                         }
-                        action("Return")
+                        action(Return)
                         {
-                            ApplicationArea = All;
                             Caption = 'Return';
                             Image = TileBrickNew;
                             ToolTip = 'Create a sales return order for store returns.';
-                            RunObject = Page "BET FN Store S. Return Order";
+                            RunObject = page "BET FN Store S. Return Order";
                             RunPageMode = Create;
                         }
                     }
@@ -101,8 +97,8 @@ page 5407576 "BET FN Click Collect Activs"
 
     procedure GetFilterValues()
     var
-        BETFNWMSMgtFunctions: Codeunit "BET FN WMS Mgt Functions";
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+        BETFNWMSMgtFunctions: Codeunit "BET FN WMS Mgt Functions";
         LocationFilter: Text;
     begin
         LocationFilter := BETFNHelpersGeneral.GetDefaultLocation(CopyStr(UserId(), 1, 50), false);

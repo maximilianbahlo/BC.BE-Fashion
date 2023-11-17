@@ -141,8 +141,8 @@ report 5407619 "BET FN Price Level Analysis"
 
                 trigger OnAfterGetRecord()
                 var
-                    ItemCategory: Record "Item Category";
                     MainWaregroup: Record "BET FN Main Waregroup";
+                    ItemCategory: Record "Item Category";
                 begin
                     if ItemCategory.Get("Item Category") then
                         ItemCatDescr := ItemCategory.Description
@@ -177,7 +177,7 @@ report 5407619 "BET FN Price Level Analysis"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group("Evaluation Period")
                 {
@@ -497,30 +497,30 @@ report 5407619 "BET FN Price Level Analysis"
     end;
 
     var
-        BETFNParameterPrLvlAnaly: Record "BET FN Parameter Pr Lvl Analy";
         // ResultsPriceLevelAnalysis: Record "Results Price Level Analysis";
         BETFNOLAPSetup: Record "BET FN OLAP Setup";
+        BETFNParameterPrLvlAnaly: Record "BET FN Parameter Pr Lvl Analy";
         BETFNOLAPMgt: Codeunit "BET FN OLAP Mgt";
         Apostrophe: Char;
+        KeyDate: Date;
         ListID: Integer;
         RequestID: Integer;
+        CompanyName: Text;
+        EvaluationPeriodText: Text;
+        InventoryDateText: Text;
+        ItemCatDescr: Text;
+        MainWaregroupDescr: Text;
+        MonthText: Text;
+        ReportName: Text;
+        ServerName: Text;
+        YearText: Text;
         BrandFilterText: Text[250];
         DivisionFilterText: Text[250];
-        ItemFilterText: Text[250];
         ItemCategoryFilterText: Text[250];
+        ItemFilterText: Text[250];
         LocationFilterText: Text[250];
         MainWaregroupFilterText: Text[250];
         SeasonFilterText: Text[250];
         VendorFilterText: Text[250];
-        ReportName: Text;
-        ServerName: Text;
-        CompanyName: Text;
-        KeyDate: Date;
-        MonthText: Text;
-        InventoryDateText: Text;
-        YearText: Text;
-        ItemCatDescr: Text;
-        MainWaregroupDescr: Text;
-        EvaluationPeriodText: Text;
 }
 

@@ -13,14 +13,12 @@ table 5079348 "BET FN Sales Bonus Item"
     {
         field(1; Type; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Type';
             OptionCaption = 'Item,Brand,Vendor,Sales Person';
             OptionMembers = Item,Brand,Vendor,"Sales Person";
         }
         field(2; "Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
             TableRelation = if (Type = const(Item)) Item
             else
@@ -45,7 +43,6 @@ table 5079348 "BET FN Sales Bonus Item"
         }
         field(3; "Item Variant"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field(Code));
 
@@ -63,7 +60,6 @@ table 5079348 "BET FN Sales Bonus Item"
         }
         field(4; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 27.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field(Code));
@@ -75,7 +71,6 @@ table 5079348 "BET FN Sales Bonus Item"
         }
         field(5; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field(Code));
 
@@ -86,7 +81,6 @@ table 5079348 "BET FN Sales Bonus Item"
         }
         field(6; Size; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
 
@@ -97,7 +91,6 @@ table 5079348 "BET FN Sales Bonus Item"
         }
         field(7; Subtype; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Subtype';
             OptionCaption = ' ,Division,Main Waregroup,Item Category';
             OptionMembers = " ",Division,"Main Waregroup","Item Category";
@@ -110,7 +103,6 @@ table 5079348 "BET FN Sales Bonus Item"
         }
         field(8; "Sub Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Sub Code';
             TableRelation = if (Subtype = const(Division)) "BET FN Division"
             else
@@ -120,13 +112,11 @@ table 5079348 "BET FN Sales Bonus Item"
         }
         field(10; "Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(12; "Bonus Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Bonus Code';
             TableRelation = "BET FN Sales Bonus";
         }
@@ -140,12 +130,10 @@ table 5079348 "BET FN Sales Bonus Item"
         }
         field(14; "Start Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Start Date';
         }
         field(15; "End Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'End Date';
         }
         field(16; "Bonus Type"; Option)
@@ -162,7 +150,7 @@ table 5079348 "BET FN Sales Bonus Item"
         }
         field(17; "Sales Bonus Type"; Enum "BET FN Sales Bonus Type")
         {
-            CalcFormula = Lookup("BET FN Sales Bonus"."Sales Bonus Type" where(Code = field("Bonus Code")));
+            CalcFormula = lookup("BET FN Sales Bonus"."Sales Bonus Type" where(Code = field("Bonus Code")));
             Caption = 'Sales Bonus Type';
             Editable = false;
             FieldClass = FlowField;

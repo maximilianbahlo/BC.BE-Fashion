@@ -78,12 +78,12 @@ report 5407803 "BET FN Prt Regd Invt Rstkt Ln"
 
             trigger OnAfterGetRecord()
             var
+                Brand_LT: Record "BET FN Brand";
+                IdentCard_LT: Record "BET FN Identification Card";
                 RegInvRestackingLine_LT: Record "BET FN Regd Invt Rstkg Lns";
                 RestackingLine_LT: Record "BET FN Regd Invt Rstkg Lns";
                 Item_LT: Record Item;
                 ItemCategory_LT: Record "Item Category";
-                Brand_LT: Record "BET FN Brand";
-                IdentCard_LT: Record "BET FN Identification Card";
             begin
                 IsGroupChange_G := false;
                 UnitPrice_G := 0;
@@ -179,22 +179,22 @@ report 5407803 "BET FN Prt Regd Invt Rstkt Ln"
     }
 
     var
+        Cloursass_GT: Record "BET FN Colours Assigned";
+        Item_GT: Record Item;
         FromLocation_GT: Record Location;
         ToLocation_GT: Record Location;
-        Item_GT: Record Item;
-        Cloursass_GT: Record "BET FN Colours Assigned";
         IsGroupChange_G: Boolean;
+        IsLastRecord_G: Boolean;
+        SendAsMail_G: Boolean;
         LastFromLocationCode_G: Code[10];
         LastToLocationCode_G: Code[10];
-        LastRegistrationNo_G: Code[20];
-        IsLastRecord_G: Boolean;
-        ItemCatDescription_G: Text[80];
-        Brand_G: Text[30];
-        SendAsMail_G: Boolean;
         FromLocation_G: Code[20];
+        LastRegistrationNo_G: Code[20];
         UnitPrice_G: Decimal;
         ContinueLbl: Label 'Continued...';
         Text003Lbl: Label 'Inventory Restacking Sorting List';
+        Brand_G: Text[30];
+        ItemCatDescription_G: Text[80];
 
     procedure SendAsMail(FromLocation_PT: Code[20]; ToLocation: Code[20])
     // var

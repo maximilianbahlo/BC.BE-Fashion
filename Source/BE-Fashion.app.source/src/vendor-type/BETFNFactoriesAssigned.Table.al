@@ -7,22 +7,20 @@ table 5407728 "BET FN Factories Assigned"
     // beterna FD 09.03.17  - #867 New object
 
     Caption = 'Factories assigned';
-    DrillDownPageID = "BET FN Factories Assigned";
-    LookupPageID = "BET FN Factories Assigned";
+    DrillDownPageId = "BET FN Factories Assigned";
+    LookupPageId = "BET FN Factories Assigned";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Vendor No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             NotBlank = true;
             TableRelation = Vendor;
         }
         field(2; "Factory No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Factory No.';
             NotBlank = true;
             TableRelation = Vendor where("BET FN Vendor Type" = const(Factory));
@@ -46,7 +44,6 @@ table 5407728 "BET FN Factories Assigned"
         }
         field(4; Certified; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Certified';
         }
         field(5; "Vendor Name"; Text[100])
@@ -59,7 +56,6 @@ table 5407728 "BET FN Factories Assigned"
         }
         field(6; Default; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Default';
         }
     }
@@ -69,11 +65,11 @@ table 5407728 "BET FN Factories Assigned"
         key(Key1; "Vendor No.", "Factory No.")
         {
             Clustered = true;
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
         key(Key2; "Factory No.")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
     }
 

@@ -12,15 +12,14 @@ table 5079395 "BET FN Keep In Stock Qties"
     // BEDAV USC 29.10.15 Anpassung an neues Farbdatenmodell
 
     Caption = 'Keep in Stock Quantities';
-    DrillDownPageID = "BET FN Keep In Stock Qty Lt";
-    LookupPageID = "BET FN Keep In Stock Qty Lt";
+    DrillDownPageId = "BET FN Keep In Stock Qty Lt";
+    LookupPageId = "BET FN Keep In Stock Qty Lt";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -36,7 +35,6 @@ table 5079395 "BET FN Keep In Stock Qties"
         }
         field(2; "Variant Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
 
@@ -55,35 +53,29 @@ table 5079395 "BET FN Keep In Stock Qties"
         }
         field(3; "Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(4; "Starting Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Starting Date';
         }
         field(5; "Ending Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ending Date';
         }
         field(10; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(11; Size; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(12; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 29.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
@@ -100,14 +92,12 @@ table 5079395 "BET FN Keep In Stock Qties"
         }
         field(50; "Keep in Stock Quantity"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Keep in Stock Quantity';
             DecimalPlaces = 0 : 3;
         }
         field(59; "Unit of Measure"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Unit of Measure';
         }
     }

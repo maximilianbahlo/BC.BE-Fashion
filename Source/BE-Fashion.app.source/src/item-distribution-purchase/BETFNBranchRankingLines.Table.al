@@ -6,26 +6,23 @@ table 5079278 "BET FN Branch Ranking Lines"
 {
     Caption = 'Branch Ranking Lines';
     DataCaptionFields = "Code";
-    DrillDownPageID = "BET FN Branch Ranking Lines";
-    LookupPageID = "BET FN Branch Ranking Lines";
+    DrillDownPageId = "BET FN Branch Ranking Lines";
+    LookupPageId = "BET FN Branch Ranking Lines";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(2; "Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(3; Ranking; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ranking';
 
             trigger OnValidate()
@@ -35,32 +32,27 @@ table 5079278 "BET FN Branch Ranking Lines"
         }
         field(4; "Share %"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Share %';
             DecimalPlaces = 5 : 5;
             Editable = false;
         }
         field(5; "Creation Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Creation Date';
         }
         field(6; Category; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Category';
             OptionCaption = ' ,F,A,B,L,E,D';
             OptionMembers = " ",F,A,B,L,E,D;
         }
         field(7; "Direct Shipment"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Direct Shipment';
             Description = 'Feld für die Verteilung';
         }
         field(8; "Last Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Last Document No.';
         }
         field(9; Name; Text[100])
@@ -73,7 +65,6 @@ table 5079278 "BET FN Branch Ranking Lines"
         }
         field(11; Sequence; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Sequence';
         }
         field(100; "Location Active"; Boolean)
@@ -105,8 +96,8 @@ table 5079278 "BET FN Branch Ranking Lines"
     procedure CalculatePercent()
     var
         BranchRankingLines_LT: Record "BET FN Branch Ranking Lines";
-        RankTotal_L: Decimal;
         PercTotal_L: Decimal;
+        RankTotal_L: Decimal;
     begin
         BranchRankingLines_LT.Reset();
         BranchRankingLines_LT.SetRange(Code, Code);

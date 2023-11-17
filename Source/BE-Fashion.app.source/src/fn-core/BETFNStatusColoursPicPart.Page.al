@@ -10,14 +10,14 @@ page 5407580 "BET FN Status Colours Pic Part"
     LinksAllowed = false;
     PageType = CardPart;
     SourceTable = "BET FN Status Colours";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             field(Picture; Rec."Picture (Media)")
             {
-                ApplicationArea = All;
                 ShowCaption = false;
                 ToolTip = 'Specifies the picture.';
             }

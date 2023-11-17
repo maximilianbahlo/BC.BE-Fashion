@@ -16,26 +16,23 @@ page 5232707 "BET FN Control Lines EDI"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field(Company; Rec.Company)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Company.';
+                    ToolTip = 'Specifies the Company.';
                 }
                 field("IN PRICAT Without Error"; Rec."IN PRICAT Without Error")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of incoming PRICAT-documents without error.';
+                    ToolTip = 'Specifies the number of incoming PRICAT-documents without error.';
                     BlankZero = true;
                     Visible = ShowWithoutError_G;
                 }
                 field("IN PRICAT Error"; Rec."IN PRICAT Error")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of incoming PRICAT -documents with error.';
+                    ToolTip = 'Specifies the number of incoming PRICAT -documents with error.';
                     BlankZero = true;
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -43,15 +40,13 @@ page 5232707 "BET FN Control Lines EDI"
                 }
                 field("IN ORDRSP Without Error"; Rec."IN ORDRSP Without Error")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of incoming ORDRSP-documents without error.';
+                    ToolTip = 'Specifies the number of incoming ORDRSP-documents without error.';
                     BlankZero = true;
                     Visible = ShowWithoutError_G;
                 }
                 field("IN ORDRSP Error"; Rec."IN ORDRSP Error")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of incoming ORDRSP -documents with error.';
+                    ToolTip = 'Specifies the number of incoming ORDRSP -documents with error.';
                     BlankZero = true;
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -59,15 +54,13 @@ page 5232707 "BET FN Control Lines EDI"
                 }
                 field("IN DESADV Without Error"; Rec."IN DESADV Without Error")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of incoming DESADV-documents without error.';
+                    ToolTip = 'Specifies the number of incoming DESADV-documents without error.';
                     BlankZero = true;
                     Visible = ShowWithoutError_G;
                 }
                 field("IN DESADV Error"; Rec."IN DESADV Error")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of incoming DESADV-documents with error.';
+                    ToolTip = 'Specifies the number of incoming DESADV-documents with error.';
                     BlankZero = true;
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -75,15 +68,13 @@ page 5232707 "BET FN Control Lines EDI"
                 }
                 field("IN SLSRPT Without Error"; Rec."IN SLSRPT Without Error")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of incoming SLSRPT-documents with error.';
+                    ToolTip = 'Specifies the number of incoming SLSRPT-documents with error.';
                     BlankZero = true;
                     Visible = ShowWithoutError_G;
                 }
                 field("IN SLSRPT Error"; Rec."IN SLSRPT Error")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of incoming SLSRPT-documents with error.';
+                    ToolTip = 'Specifies the number of incoming SLSRPT-documents with error.';
                     BlankZero = true;
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -91,15 +82,13 @@ page 5232707 "BET FN Control Lines EDI"
                 }
                 field("IN INVRPT Without Error"; Rec."IN INVRPT Without Error")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of incoming INVRPT-documents with error.';
+                    ToolTip = 'Specifies the number of incoming INVRPT-documents with error.';
                     BlankZero = true;
                     Visible = ShowWithoutError_G;
                 }
                 field("IN INVRPT Error"; Rec."IN INVRPT Error")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of incoming INVRPT-documents with error.';
+                    ToolTip = 'Specifies the number of incoming INVRPT-documents with error.';
                     BlankZero = true;
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -107,15 +96,13 @@ page 5232707 "BET FN Control Lines EDI"
                 }
                 field("IN INVOIC Without Error"; Rec."IN INVOIC Without Error")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of incoming INVOIC-documents without error.';
+                    ToolTip = 'Specifies the number of incoming INVOIC-documents without error.';
                     BlankZero = true;
                     Visible = ShowWithoutError_G;
                 }
                 field("IN INVOIC Error"; Rec."IN INVOIC Error")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of incoming INVOIC-documents with error.';
+                    ToolTip = 'Specifies the number of incoming INVOIC-documents with error.';
                     BlankZero = true;
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -123,8 +110,7 @@ page 5232707 "BET FN Control Lines EDI"
                 }
                 field("OUT ORDERS To Create"; Rec."OUT ORDERS To Create")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of outgoing ORDER-documents To Create.';
+                    ToolTip = 'Specifies the number of outgoing ORDER-documents To Create.';
                     BlankZero = true;
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -132,8 +118,7 @@ page 5232707 "BET FN Control Lines EDI"
                 }
                 field("OUT ORDERS To Create Error"; Rec."OUT ORDERS To Create Error")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of outgoing ORDER-documents To Create with error.';
+                    ToolTip = 'Specifies the number of outgoing ORDER-documents To Create with error.';
                     BlankZero = true;
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -141,8 +126,7 @@ page 5232707 "BET FN Control Lines EDI"
                 }
                 field("OUT ORDERS To Export"; Rec."OUT ORDERS To Export")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of outgoing ORDER-documents To Export.';
+                    ToolTip = 'Specifies the number of outgoing ORDER-documents To Export.';
                     BlankZero = true;
                     Style = Favorable;
                     StyleExpr = true;
@@ -150,8 +134,7 @@ page 5232707 "BET FN Control Lines EDI"
                 }
                 field("OUT ORDERS To Export Error"; Rec."OUT ORDERS To Export Error")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of outgoing ORDER-documents To Export with error.';
+                    ToolTip = 'Specifies the number of outgoing ORDER-documents To Export with error.';
                     BlankZero = true;
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -159,28 +142,25 @@ page 5232707 "BET FN Control Lines EDI"
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079200; Notes)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079201; Links)
             {
-                ApplicationArea = All;
             }
         }
     }
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Update View")
             {
-                ApplicationArea = All;
                 Caption = 'Update View';
-                Tooltip = 'Update View';
+                ToolTip = 'Update View';
                 Image = Recalculate;
 
                 trigger OnAction()
@@ -194,9 +174,8 @@ page 5232707 "BET FN Control Lines EDI"
                 Caption = 'Visibility';
                 action("All Columns Visible")
                 {
-                    ApplicationArea = All;
                     Caption = 'All Columns Visible';
-                    Tooltip = 'All Columns Visible';
+                    ToolTip = 'All Columns Visible';
                     Image = UpdateXML;
 
                     trigger OnAction()
@@ -206,9 +185,8 @@ page 5232707 "BET FN Control Lines EDI"
                 }
                 action("All Without Error")
                 {
-                    ApplicationArea = All;
                     Caption = 'All Without Error';
-                    Tooltip = 'All Without Error';
+                    ToolTip = 'All Without Error';
                     Image = UpdateXML;
 
                     trigger OnAction()
@@ -218,9 +196,8 @@ page 5232707 "BET FN Control Lines EDI"
                 }
                 action("All with Error")
                 {
-                    ApplicationArea = All;
                     Caption = 'All with Error';
-                    Tooltip = 'All with Error';
+                    ToolTip = 'All with Error';
                     Image = UpdateXML;
 
                     trigger OnAction()
@@ -230,9 +207,8 @@ page 5232707 "BET FN Control Lines EDI"
                 }
                 action("All to Create")
                 {
-                    ApplicationArea = All;
                     Caption = 'All to Create';
-                    Tooltip = 'All to Create';
+                    ToolTip = 'All to Create';
                     Image = UpdateXML;
 
                     trigger OnAction()
@@ -242,9 +218,8 @@ page 5232707 "BET FN Control Lines EDI"
                 }
                 action("All to Export")
                 {
-                    ApplicationArea = All;
                     Caption = 'All to Export';
-                    Tooltip = 'All to Export';
+                    ToolTip = 'All to Export';
                     Image = UpdateXML;
 
                     trigger OnAction()
@@ -254,15 +229,14 @@ page 5232707 "BET FN Control Lines EDI"
                 }
             }
         }
-        area(navigation)
+        area(Navigation)
         {
             action("Controll Line Company Setup")
             {
-                ApplicationArea = All;
                 Caption = 'Controll Line Company Setup';
-                Tooltip = 'Controll Line Company Setup';
+                ToolTip = 'Controll Line Company Setup';
                 Image = SetupLines;
-                RunObject = Page "BET FN Control Line Co Setup";
+                RunObject = page "BET FN Control Line Co Setup";
             }
         }
         area(Promoted)
@@ -293,10 +267,10 @@ page 5232707 "BET FN Control Lines EDI"
     end;
 
     var
-        ShowWithoutError_G: Boolean;
         ShowError_G: Boolean;
         ShowToCreate_G: Boolean;
         ShowToExport_G: Boolean;
+        ShowWithoutError_G: Boolean;
 
     local procedure SetVisibilityColumns(ShowWithoutError_P: Boolean; ShowError_P: Boolean; ShowToCreate_P: Boolean; ShowToExport_P: Boolean)
     begin

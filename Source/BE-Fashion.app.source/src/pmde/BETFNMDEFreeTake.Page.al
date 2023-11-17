@@ -8,22 +8,20 @@ page 5407677 "BET FN MDE Free Take"
     Caption = 'MDE Free Take';
     PageType = Document;
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             usercontrol(BETFNFocusHandler; "BET ADD FocusHandler")
             {
-                ApplicationArea = All;
             }
             usercontrol(BETFNSoundHandler; "BET ADD SoundHandler")
             {
-                ApplicationArea = All;
             }
             usercontrol(BETFNButton; "BET ADD Button")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -37,7 +35,6 @@ page 5407677 "BET FN MDE Free Take"
             }
             usercontrol(BETFNScanField; "BET ADD ScanField")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -51,7 +48,6 @@ page 5407677 "BET FN MDE Free Take"
             }
             usercontrol(BETFNToggleSwitch; "BET ADD ToggleSwitch")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -65,19 +61,16 @@ page 5407677 "BET FN MDE Free Take"
             }
             field(LocationTargetBin; TempBETFNMDEProcess."Location Code" + ' | ' + TempBETFNMDEProcess."Transfer Bin Scanned Descr.")
             {
-                ApplicationArea = All;
                 Caption = 'Location | Target Bin';
                 ToolTip = 'Specifies the current location and the target bin.';
             }
             field(LocationSourceBin; TempBETFNMDEProcess."Location Code" + ' | ' + TempBETFNMDEProcess."Bin Scanned Descr.")
             {
-                ApplicationArea = All;
                 Caption = 'Location | Source Bin';
                 ToolTip = 'Specifies the current location and the source bin.';
             }
             field("TempBETFNMDEProcess.Quantity"; TempBETFNMDEProcess.Quantity)
             {
-                ApplicationArea = All;
                 Caption = 'Quantity';
                 DecimalPlaces = 0 : 2;
                 Editable = false;
@@ -95,14 +88,12 @@ page 5407677 "BET FN MDE Free Take"
             }
             field(LastScanText; TempBETFNMDEProcess."Last Scan Text")
             {
-                ApplicationArea = All;
                 Caption = 'Last Scan (Bin | Quantity | EAN)';
                 Editable = false;
                 ToolTip = 'Specifies the last scan value.';
             }
             field(LastItem; TempBETFNMDEProcess."Last Item Description Scanned")
             {
-                ApplicationArea = All;
                 Caption = 'Last Item';
                 Editable = false;
                 ToolTip = 'Specifies the last scan value.';
@@ -112,13 +103,12 @@ page 5407677 "BET FN MDE Free Take"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(ShowBinContent)
             {
-                ApplicationArea = All;
                 Caption = 'Bins';
-                Tooltip = 'Bins';
+                ToolTip = 'Bins';
                 Image = Bins;
 
                 trigger OnAction()
@@ -131,9 +121,8 @@ page 5407677 "BET FN MDE Free Take"
             }
             action(Picture)
             {
-                ApplicationArea = All;
                 Caption = 'Picture';
-                Tooltip = 'Picture';
+                ToolTip = 'Picture';
                 Image = Picture;
 
                 trigger OnAction()
@@ -165,8 +154,8 @@ page 5407677 "BET FN MDE Free Take"
 
     var
         TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
-        BETFNMDEGeneralMgtGlobal: Codeunit "BET FN MDE General Mgt";
         BETFNMDEFreeMovementMgt: Codeunit "BET FN MDE Free Movement Mgt";
+        BETFNMDEGeneralMgtGlobal: Codeunit "BET FN MDE General Mgt";
         DeactivateScan: Boolean;
 
     /// <summary>

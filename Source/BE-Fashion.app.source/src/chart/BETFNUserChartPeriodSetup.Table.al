@@ -7,20 +7,18 @@ table 5407512 "BET FN User Chart Period Setup"
     // BEDAV FD 16.03.16 New object to manage selected chart periods by user
 
     Caption = 'User Chart Period Setup';
-    LookupPageID = "Account Schedule Chart List";
+    LookupPageId = "Account Schedule Chart List";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "User ID"; Text[132])
         {
-            DataClassification = CustomerContent;
             Caption = 'User ID';
             Editable = false;
         }
         field(31; "Start Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Start Date';
 
             trigger OnValidate()
@@ -30,7 +28,6 @@ table 5407512 "BET FN User Chart Period Setup"
         }
         field(41; "Period Length"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Period Length';
             OptionCaption = 'Day,Week,Month,Quarter,Year';
             OptionMembers = Day,Week,Month,Quarter,Year;

@@ -13,16 +13,16 @@ page 5594073 "BET FN Value Added Serv.GrServ"
     PageType = List;
     SourceTable = "BET FN Value Added Serv.GrLine";
     SourceTableView = sorting(Sequence);
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field(ValueAddedServiceCode; Rec."Value Added Service Code")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Value Added Service Code.';
 
                     trigger OnValidate()
@@ -32,17 +32,14 @@ page 5594073 "BET FN Value Added Serv.GrServ"
                 }
                 field(VASDescription; Rec."VAS Description")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the VAS Description.';
                 }
                 field(VASAppliesTo; Rec."VAS Applies-To")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the VAS Applies-To.';
                 }
                 field(Sequence; Rec.Sequence)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Sequence.';
                 }
             }

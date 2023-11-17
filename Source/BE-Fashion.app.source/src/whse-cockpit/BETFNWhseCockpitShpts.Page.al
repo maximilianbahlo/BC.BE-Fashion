@@ -4,14 +4,14 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
     Editable = false;
     PageType = ListPart;
     SourceTable = "Warehouse Shipment Header";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             field(Control5079248; Rec.GetFilters)
             {
-                ApplicationArea = All;
                 ToolTip = 'Specifies the Filters.';
                 CaptionClass = Format(Rec.GetFilters);
                 Editable = false;
@@ -23,60 +23,51 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
             {
                 field(No; Rec."No.")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the No.';
                     Editable = false;
                     StyleExpr = LineStyle_G;
                 }
                 field(AllocationDocumentNo; Rec."BET FN Allocation Document No")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Allocation Document No.';
                     Editable = false;
                     StyleExpr = LineStyle_G;
                 }
                 field(ExternalDocumentNo; Rec."External Document No.")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the External Document No.';
                     Editable = false;
                     StyleExpr = LineStyle_G;
                 }
                 field(PickingType; Rec."BET FN Picking Type")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Picking Type.';
                     StyleExpr = LineStyle_G;
                 }
                 field(Status; Rec.Status)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Status.';
                     StyleExpr = LineStyle_G;
                 }
                 field(DocumentStatus; Rec."Document Status")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Document Status.';
                     StyleExpr = LineStyle_G;
                 }
                 field(ShipmentDate; Rec."Shipment Date")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Shipment Date.';
                     Editable = false;
                     StyleExpr = LineStyle_G;
                 }
                 field(SourceNo; Rec."BET FN Source No")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Source No..';
                     Editable = false;
                     StyleExpr = LineStyle_G;
                 }
                 field(ShipmentMethodCode; Rec."Shipment Method Code")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Shipment Method Code.';
                     Editable = false;
                     StyleExpr = LineStyle_G;
@@ -84,7 +75,6 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
                 }
                 field(ShippingAgentName; Rec."BET FN Shipping Agent Name")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Shipping Agent Name.';
                     StyleExpr = LineStyle_G;
                     Editable = false;
@@ -95,56 +85,47 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
                 }
                 field(ShippingAgentServiceCode; Rec."Shipping Agent Service Code")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Shipping Agent Service Code.';
                     StyleExpr = LineStyle_G;
                 }
                 field(CommentCustomer; Rec."BET FN Comment Customer")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Comment Customer.';
                     StyleExpr = LineStyle_G;
                 }
                 field(DestinationNo; Rec."BET FN Destination No")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Destination No..';
                     Editable = false;
                     StyleExpr = LineStyle_G;
                 }
-                field(ShipToName; Rec."BET FN Ship to Name")
+                field(ShipToName; Rec."BET FN Ship To Name")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Ship-to Name.';
                     StyleExpr = LineStyle_G;
                 }
-                field(ShipToAddress; Rec."BET FN Ship to Address")
+                field(ShipToAddress; Rec."BET FN Ship To Address")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Ship-to Address.';
                     StyleExpr = LineStyle_G;
                 }
-                field(ShipToCity; Rec."BET FN Ship to City")
+                field(ShipToCity; Rec."BET FN Ship To City")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Ship-to City.';
                     StyleExpr = LineStyle_G;
                 }
                 field(ShipToPostCode; Rec."BET FN Ship To Posting Code")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Ship-to Post Code.';
                     StyleExpr = LineStyle_G;
                 }
                 field(ShipToCountryRegionCode; Rec."BET FN Ship To Cntry Rgn Code")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Ship-to Country/Region Code.';
                     StyleExpr = LineStyle_G;
                 }
-                field(NoOfLines; Rec."BET FN No of Lines")
+                field(NoOfLines; Rec."BET FN No Of Lines")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the No. of Lines.';
                     StyleExpr = LineStyle_G;
                     Editable = false;
@@ -155,42 +136,35 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
                 }
                 field(TotalQuantityOutstanding; Rec."BET FN Total Quantity Outstd")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Total Quantity Outstanding.';
                     StyleExpr = LineStyle_G;
                 }
                 field(TotalAmountLCY; Rec."BET FN Total Amount LCY")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Total Amount (LCY).';
                     Editable = false;
                     StyleExpr = LineStyle_G;
                 }
                 field(PickinglistPrinted; Rec."BET FN Picking List Printed")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Pickinglist Printed.';
                 }
                 field(NoPrinted; Rec."BET FN No Printed")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the No. Printed.';
                     Editable = false;
                     StyleExpr = LineStyle_G;
                 }
                 field(PrepaymentNecessary; Rec."BET FN Prepayment Necessary")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Prepayment Necessary.';
                 }
                 field(PrepaymentInvoicePosted; Rec."BET FN Prepayment Invoice Pstd")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Prepayment Invoice Posted.';
                 }
                 field(PrepaymentInvoiceNo; Rec."BET FN Prepayment Invoice No")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Prepayment Posted Invoice No..';
                     StyleExpr = LineStyle_G;
                 }
@@ -200,11 +174,10 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(SourceDocument)
             {
-                ApplicationArea = All;
                 Caption = 'Source Document';
                 ToolTip = 'Source Document.';
                 Image = SourceDocLine;
@@ -216,13 +189,12 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
             }
             action(OpenDocument)
             {
-                ApplicationArea = All;
                 Caption = 'Open Document';
                 ToolTip = 'Open Document.';
                 Image = Document;
-                RunObject = Page "Warehouse Shipment";
+                RunObject = page "Warehouse Shipment";
                 RunPageLink = "No." = field("No.");
-                ShortCutKey = 'Ctrl+W';
+                ShortcutKey = 'Ctrl+W';
             }
             group(Functions)
             {
@@ -230,7 +202,6 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
                 Image = "Action";
                 action(ReleaseSelected2)
                 {
-                    ApplicationArea = All;
                     Caption = 'Release (Selected)';
                     ToolTip = 'Release (Selected).';
                     Image = ReleaseDoc;
@@ -242,7 +213,6 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
                 }
                 action(ReopenSelected2)
                 {
-                    ApplicationArea = All;
                     Caption = 'Reopen (Selected)';
                     ToolTip = 'Reopen (Selected).';
                     Image = ReOpen;
@@ -254,7 +224,6 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
                 }
                 action(AssignWhseEmployeeSelection)
                 {
-                    ApplicationArea = All;
                     Caption = 'Assign Whse. Employee (Selection)';
                     ToolTip = 'Assign Whse. Employee (Selection).';
                     Image = Employee;
@@ -266,7 +235,6 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
                 }
                 action(PrintPickingDocumentsSelection)
                 {
-                    ApplicationArea = All;
                     Caption = 'Print Picking Documents (Selection)';
                     ToolTip = 'Print Picking Documents (Selection).';
                     Image = CreateInventoryPickup;
@@ -278,7 +246,6 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
                 }
                 action(CreatePickingSelection)
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Picking (Selection)';
                     ToolTip = 'Create Picking (Selection).';
                     Image = PickWorksheet;
@@ -298,22 +265,22 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
     end;
 
     var
-        WMSManagement_GC: Codeunit "WMS Management";
         ReleaseWhseShptDoc_GC: Codeunit "Whse.-Shipment Release";
-        LineStyle_G: Text;
-        ReleaseWhseShipments_Qst: Label 'Do you really want to release %1 warehouse shipments?', Comment = '%1 = WhseShipmentHeader_LT.Count'; //'Wollen Sie %1 Warenausgänge wirklich freigeben?';
-        PrintPickingSlips_Qst: Label 'Do you really want to print picking slips for %1 selected warehouse shipments?', Comment = '%1 = WhsShipHeader_LT.Count'; //'Wollen Sie wirklich Kommissionierscheine für die %1 ausgewählten Warenausgänge drucken?';
+        WMSManagement_GC: Codeunit "WMS Management";
+        AssignShipmentsToPickOrder_Qst: Label 'Do you really want to assign %1 warehouse shipments to the pick orders of the scan logistics?', Comment = '%1 = TotalSelected_L'; //'Wollen Sie die %1 Warenausgänge wirklich den Pickaufträgen der Scanlogistik zuweisen?';
         AssignWhseEmployee_Qst: Label 'Do you really want to assign a new warehouse employee to %1 warehouse shipments?', Comment = '%1 = TotalSelected_L'; //'Wollen Sie den %1 Warenausgängen wirklich einen neuen Lagermitarbeiter zuweisen?';
+        PrintPickingSlips_Qst: Label 'Do you really want to print picking slips for %1 selected warehouse shipments?', Comment = '%1 = WhsShipHeader_LT.Count'; //'Wollen Sie wirklich Kommissionierscheine für die %1 ausgewählten Warenausgänge drucken?';
+        ReleaseWhseShipments_Qst: Label 'Do you really want to release %1 warehouse shipments?', Comment = '%1 = WhseShipmentHeader_LT.Count'; //'Wollen Sie %1 Warenausgänge wirklich freigeben?';
+        ShipmentsAssigned_Lbl: Label '%1 of %2 warehouse shipments were assigned to scan logistics.', Comment = '%1 = TotalAssigned_L, %2 = TotalSelected_L'; //'%1 von %2 Warenausgänge wurde der Scanlogistik zugewiesen.';
         WhseEmployeeAssigned_Lbl: Label '%1 of %2 warehouse shipments has been assigned to warehouse employee %3.', Comment = '%1 = TotalAssigned_L, %2 = TotalSelected_L, %3 = WarehouseEmployee_LT."User ID"'; //'%1 von %2 Warenausgängen wurde der Lagermitarbeiter %3 zugewiesen.';
         WhseEmployeeRemoved_Lbl: Label 'The warehouse employee was removed from %1 of %2 warehouse shipments.', Comment = '%1 = TotalAssigned_L, %2 = TotalSelected_L'; //'Aus %1 von %2 Warenausgängen wurde der Lagermitarbeiter entfernt.';
-        AssignShipmentsToPickOrder_Qst: Label 'Do you really want to assign %1 warehouse shipments to the pick orders of the scan logistics?', Comment = '%1 = TotalSelected_L'; //'Wollen Sie die %1 Warenausgänge wirklich den Pickaufträgen der Scanlogistik zuweisen?';
-        ShipmentsAssigned_Lbl: Label '%1 of %2 warehouse shipments were assigned to scan logistics.', Comment = '%1 = TotalAssigned_L, %2 = TotalSelected_L'; //'%1 von %2 Warenausgänge wurde der Scanlogistik zugewiesen.';
+        LineStyle_G: Text;
 
     local procedure SetLineStyle()
     var
         Location_LT: Record Location;
-        WarehouseActivityLine_LT: Record "Warehouse Activity Line";
         RegisteredWhseActivityLine_LT: Record "Registered Whse. Activity Line";
+        WarehouseActivityLine_LT: Record "Warehouse Activity Line";
     begin
         LineStyle_G := 'Standard';
 
@@ -388,11 +355,11 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
 
     procedure UpdateWhseEmployee(var WarehouseShipmentHeader_RPT: Record "Warehouse Shipment Header")
     var
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
-        WarehouseShipmentHeader2_LT: Record "Warehouse Shipment Header";
         WarehouseEmployee_LT: Record "Warehouse Employee";
-        TotalSelected_L: Integer;
+        WarehouseShipmentHeader2_LT: Record "Warehouse Shipment Header";
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         TotalAssigned_L: Integer;
+        TotalSelected_L: Integer;
         RemoveExistingEntries_Qst: Label 'No warehouse employee was selected.\Do you want to remove existing entries in field %1?', Comment = '%1 = WarehouseShipmentHeader_RPT.FieldCaption("Assigned User ID")'; //'Es wurde kein Lagermitarbeiter ausgewählt.\Sollen vorhandene Einträge im Feld %1 entfernt werden?';
     begin
         TotalSelected_L := WarehouseShipmentHeader_RPT.Count;
@@ -489,8 +456,8 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-        TotalSelected_L: Integer;
         TotalAssigned_L: Integer;
+        TotalSelected_L: Integer;
     begin
         WarehouseShipmentHeader_LT.Reset();
         CurrPage.SetSelectionFilter(WarehouseShipmentHeader_LT);

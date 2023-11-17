@@ -20,11 +20,8 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
     //                          "OnValidatePaymentTermsCodeOnBeforeValidateDueDateWhenEmpty_FN" aus TAB38 ausgelagert
     // beterna KWE 07.01.2020 - Events aus bc15cu2 übernommen
 
-    Permissions = TableData "Item Ledger Entry" = rm;
+    Permissions = tabledata "Item Ledger Entry" = rm;
 
-    trigger OnRun()
-    begin
-    end;
 
     procedure InitPurchaseHeader_FN(var PurchaseHeader_PT: Record "Purchase Header")
     var
@@ -104,8 +101,8 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
 
     procedure CalcLeadTime_FN(var PurchaseHeader_PT: Record "Purchase Header"; FieldNo_P: Integer)
     var
-        LeadTimeCalc_L: Text;
         IsHandled: Boolean;
+        LeadTimeCalc_L: Text;
     begin
         // beterna KWE 06.08.2019
         // Übernommen aus TAB38
@@ -155,8 +152,8 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
 
     procedure RecreateCommissionLines_FN(OldPurchaseLine_PT: Record "Purchase Line"; NewLineNo_P: Integer; ToTemp_P: Boolean)
     var
-        TempDocCommissionLine_LTT: Record "BET FN Document Commission Ln" temporary;
         DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
+        TempDocCommissionLine_LTT: Record "BET FN Document Commission Ln" temporary;
     begin
         // beterna KWE 23.08.2019
         // Übernommen aus TAB38 "Purchase Header"

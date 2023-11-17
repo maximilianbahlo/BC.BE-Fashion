@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5232606 "BET FN Innercompany Post Mgt"
 {
-    // beterna MTH 25.07.18 KBS
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure CheckPostItemShipment(var TransferShipmentHeader_PT: Record "Transfer Shipment Header"; var IsHandled_P: Boolean)
     var
@@ -37,8 +32,8 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
     procedure CheckAndPostAsSalesShipment(var TransferHeader_PT: Record "Transfer Header")
     var
         InnercompanyPostingMgt_LC: Codeunit "BET FN Innercompany Post Mgt";
-        PostAsSales_L: Boolean;
         Inbound_L: Boolean;
+        PostAsSales_L: Boolean;
     begin
         // beterna CLI 24.07.19
         // Innercompany Umlagerung mit Rechnung/Gutschrift statt Umlagerungs-Artikelposten. Aus COD5704 Fkt. OnRun().
@@ -54,8 +49,8 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
     procedure CheckAndPostAsSalesReceipt(var TransferHeader_PT: Record "Transfer Header")
     var
         InnercompanyPostingMgt_LC: Codeunit "BET FN Innercompany Post Mgt";
-        PostAsSales_L: Boolean;
         Inbound_L: Boolean;
+        PostAsSales_L: Boolean;
     begin
         // beterna CLI 24.07.19
         // Innercompany Umlagerung mit Rechnung/Gutschrift statt Umlagerungs-Artikelposten. Aus COD5705 Fkt. OnRun().
@@ -114,22 +109,22 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
     procedure PostTransferAsInvoiceFromTransferDocument(var TransferHeader_PT: Record "Transfer Header"; Inbound_P: Boolean; Type_P: Option Shipment,Receipt,WithoutTransit)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        PostAsInvoiceSalesHeader_LT: Record "Sales Header";
-        PostAsInvoiceSalesLine_LT: Record "Sales Line";
+        Item_LT: Record Item;
+        SourceLocation_LT: Record Location;
+        TargetLocation_LT: Record Location;
+        TempLocation_LTT: Record Location temporary;
         PostAsInvoicePurchHeader_LT: Record "Purchase Header";
         PostAsInvoicePurchLine_LT: Record "Purchase Line";
+        PostAsInvoiceSalesHeader_LT: Record "Sales Header";
+        PostAsInvoiceSalesLine_LT: Record "Sales Line";
         TransferLine_LT: Record "Transfer Line";
-        TargetLocation_LT: Record Location;
-        SourceLocation_LT: Record Location;
-        TempLocation_LTT: Record Location temporary;
-        Item_LT: Record Item;
+        BETFNHelpersSetup_LC: Codeunit "BET FN Helpers - Setup";
         BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
         BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
         ItemCostManagement_LC: Codeunit ItemCostManagement;
-        BETFNHelpersSetup_LC: Codeunit "BET FN Helpers - Setup";
-        NextLineNo_L: Integer;
-        AVGCost_LCY_L: Decimal;
         AVGCost_ACY_L: Decimal;
+        AVGCost_LCY_L: Decimal;
+        NextLineNo_L: Integer;
         NoAverageCostFoundErr: Label 'No average cost found for item %1.', Comment = '%1';
     begin
         //Fashion BEDAV TJ 08.02.17
@@ -327,11 +322,11 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
 
     procedure PostTransferAsInvoiceFromSalesDocument(SalesHeader_PT: Record "Sales Header"; SalesLine_PT: Record "Sales Line"; QtyToBeShipped: Decimal; QtyToBeShippedBase: Decimal; QtyToBeInvoiced: Decimal; QtyToBeInvoicedBase: Decimal; var HeaderCreated_P: Boolean; var InvoiceLineNo_P: Integer; var PostAsInvoiceSalesHeader_PT: Record "Sales Header"; var PostAsInvoiceSalesLine_PT: Record "Sales Line"; var PostAsInvoicePurchHeader_PT: Record "Purchase Header"; var PostAsInvoicePurchLine_PT: Record "Purchase Line")
     var
-        Location_LT: Record Location;
         Item_LT: Record Item;
+        Location_LT: Record Location;
         ItemCostManagement_LC: Codeunit ItemCostManagement;
-        AVGCost_LCY_L: Decimal;
         AVGCost_ACY_L: Decimal;
+        AVGCost_LCY_L: Decimal;
     begin
         //Erstelle Köpfe
         if not HeaderCreated_P then begin
@@ -519,11 +514,11 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
     procedure CheckCustomerAndVendor(var Location_PT: Record Location)
     var
         Customer_LT: Record Customer;
-        Vendor_LT: Record Vendor;
         GeneralLedgerSetup_LT: Record "General Ledger Setup";
-        MustHaveSameCurrencyCodeErr: Label '%1 %2 and %3 %4 on location %5 must have the same currency code.', Comment = '%1 %2 %3 %4 %5';
-        MustBeEmptyErr: Label '%1 on %2 %3 must be empty.', Comment = '%1 %2 %3';
+        Vendor_LT: Record Vendor;
         IsNotAllowedInInnercompanyProcessErr: Label '%1 is not allowed in the innercompany process for Customer %2.', Comment = '%1 %2';
+        MustBeEmptyErr: Label '%1 on %2 %3 must be empty.', Comment = '%1 %2 %3';
+        MustHaveSameCurrencyCodeErr: Label '%1 %2 and %3 %4 on location %5 must have the same currency code.', Comment = '%1 %2 %3 %4 %5';
     begin
         Customer_LT.Get(Location_PT."BET FN Sell To Customer No");
         //Debitor darf keine Kennzeichnung Preise inkl. MwSt. haben
@@ -578,8 +573,8 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
 
     procedure SetIsInnerCompanyPostingOnSalesLine(SalesHeader_PT: Record "Sales Header"; var SalesLine_PT: Record "Sales Line"; WhichLine_P: Option All,One)
     var
-        SalesLine_LT: Record "Sales Line";
         Location_LT: Record Location;
+        SalesLine_LT: Record "Sales Line";
     begin
         if SalesHeader_PT."BET FN Transfer Customer" and
             Location_LT.Get(SalesHeader_PT."BET FN Transfer Cust Loc Code") and

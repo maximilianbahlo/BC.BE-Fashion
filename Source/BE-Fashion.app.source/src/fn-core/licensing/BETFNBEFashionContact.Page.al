@@ -9,7 +9,7 @@ page 5079304 "BET FN BE-Fashion Contact"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Control11)
             {
@@ -58,7 +58,7 @@ page 5079304 "BET FN BE-Fashion Contact"
 
                     trigger OnDrillDown()
                     begin
-                        HyperLink(EmailAdressMailToLbl);
+                        Hyperlink(EmailAdressMailToLbl);
                     end;
                 }
                 field(Url; UrlTxt)
@@ -70,7 +70,7 @@ page 5079304 "BET FN BE-Fashion Contact"
 
                     trigger OnDrillDown()
                     begin
-                        HyperLink(UrlTxt);
+                        Hyperlink(UrlTxt);
                     end;
                 }
             }
@@ -79,7 +79,7 @@ page 5079304 "BET FN BE-Fashion Contact"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(ActionNext)
             {
@@ -106,12 +106,12 @@ page 5079304 "BET FN BE-Fashion Contact"
         MediaRepositoryStandard: Record "Media Repository";
         MediaResourcesDone: Record "Media Resources";
         MediaResourcesStandard: Record "Media Resources";
+        TopBannerVisible: Boolean;
+        ContactLbl: Label 'Contact us by phone or email. We will reply to you within the next 2 working days.';
         EmailAdressLbl: Label 'be-fashion-info@be-terna.com';
         EmailAdressMailToLbl: Label 'mailto:be-fashion-info@be-terna.com';
-        UrlTxt: Label 'https://www.be-terna.com/de/industrien/fashion';
         TestPeriodLbl: Label 'The test period has ended. Do you have questions or need more information?';
-        ContactLbl: Label 'Contact us by phone or email. We will reply to you within the next 2 working days.';
-        TopBannerVisible: Boolean;
+        UrlTxt: Label 'https://www.be-terna.com/de/industrien/fashion';
 
     local procedure LoadTopBanners();
     begin

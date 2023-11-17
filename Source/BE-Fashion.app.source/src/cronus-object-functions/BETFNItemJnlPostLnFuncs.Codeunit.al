@@ -4,14 +4,7 @@
 /// </summary>
 codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
 {
-    // beterna SKe 30.04.2019 - erstellt.
-    // beterna KWE 19.07.2019 - Fkt. "SetCommit_FN" angelegt
-    // beterna KWE 26.07.2019 - CheckBeforePostItemJnlLine_FN, FillFNFieldsInInsertValueEntry --> LocationFunctions_LC eingebaut
 
-
-    trigger OnRun()
-    begin
-    end;
 
     var
         SalesBonus_LT: Record "BET FN Sales Bonus";
@@ -164,9 +157,9 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
 
     local procedure CheckInsertSNLotInfo_FN(ItemNo_P: Code[20]; VariantCode_P: Code[10]; SerialNo_P: Code[20]; LotNo_P: Code[20]; Description_P: Text[50])
     var
-        SerialNoInformation_LT: Record "Serial No. Information";
-        LotNoInformation_LT: Record "Lot No. Information";
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        LotNoInformation_LT: Record "Lot No. Information";
+        SerialNoInformation_LT: Record "Serial No. Information";
     begin
         // beterna SKe 03.05.2019
         // ausgelagert aus COD22.
@@ -484,8 +477,8 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
 
     procedure CreateEDIExportEntriesFromItemLedgerEntry(var ItemLedgerEntry_PT: Record "Item Ledger Entry"; var ItemJournalLine_PT: Record "Item Journal Line")
     var
-        OUTSLSRPTMgt_LC: Codeunit "BET FN OUT SLSRPT Mgt";
         OUTINVRPTMgt_LC: Codeunit "BET FN OUT INVRPT Mgt";
+        OUTSLSRPTMgt_LC: Codeunit "BET FN OUT SLSRPT Mgt";
     begin
         // beterna SKe 03.05.2019
         // Errichten von EDI Export Entries bei Buchung eines Artikelpostens
@@ -576,9 +569,9 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
 
     procedure CheckValueEntryWithoutCostAmount(ValueEntry_PT: Record "Value Entry")
     var
-        Location_LT: Record Location;
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
+        Location_LT: Record Location;
         ItemNo_L: Code[20];
         UnitCostZeroErr: Label 'Unit Cost for Item %1, Variant Code %2 ((%4 - %5 - %6 - %7) , Location Code %3 is Zero.', Comment = '%1 %2 %3 %4 %5 %6 %7';
     begin

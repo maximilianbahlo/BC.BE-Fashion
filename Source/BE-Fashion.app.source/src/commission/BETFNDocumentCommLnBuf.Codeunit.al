@@ -10,9 +10,6 @@ codeunit 5407641 "BET FN Document Comm Ln Buf"
 
     SingleInstance = true;
 
-    trigger OnRun()
-    begin
-    end;
 
     var
         TempDocumentCommissionLine_GTT: Record "BET FN Document Commission Ln" temporary;

@@ -2,18 +2,18 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
 {
     procedure AssignPurchaseOrders(var BETFNPackagePreacquHeader: Record "BET FN Package Preacqu. Header")
     var
-        PurchaseLine: Record "Purchase Line";
-        BETFNPackagePreacquHeader2: Record "BET FN Package Preacqu. Header";
         BETFNPackagePrePurchO: Record "BET FN Package Pre. Purch. O.";
         TempBETFNPackagePrePurchO: Record "BET FN Package Pre. Purch. O." temporary;
         TempBETFNPackagePrePurchO2: Record "BET FN Package Pre. Purch. O." temporary;
+        BETFNPackagePreacquHeader2: Record "BET FN Package Preacqu. Header";
+        PurchaseLine: Record "Purchase Line";
         BETFNPackagePrePOTemp: Page "BET FN Package Pre. P. O. Temp";
         StatusErr: Label 'To assign purchase orders the document must be in status %1 or %2.', Comment = '%1 %2';
     begin
         BETFNPackagePreacquHeader.TestField("No.");
         BETFNPackagePreacquHeader.TestField("Item No.");
         if not (BETFNPackagePreacquHeader.Status in [BETFNPackagePreacquHeader.Status::Open, BETFNPackagePreacquHeader.Status::"Purchase Orders Assigned"]) then
-            Error(StatusErr, format(BETFNPackagePreacquHeader.Status::Open), format(BETFNPackagePreacquHeader.Status::"Purchase Orders Assigned"));
+            Error(StatusErr, Format(BETFNPackagePreacquHeader.Status::Open), Format(BETFNPackagePreacquHeader.Status::"Purchase Orders Assigned"));
 
         OnAssignPurchaseOrdersChecks(BETFNPackagePreacquHeader);
 
@@ -131,21 +131,21 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
 
     procedure ValidatePurchaseOrderNo(var BETFNPackagePreacquHeader: Record "BET FN Package Preacqu. Header"; xBETFNPackagePreacquHeader: Record "BET FN Package Preacqu. Header")
     var
-        PurchaseLine: Record "Purchase Line";
         BETFNPackagePrePurchO: Record "BET FN Package Pre. Purch. O.";
         TempBETFNPackagePreacquLine: Record "BET FN Package Preacqu. Line" temporary;
-        StatusErr: Label 'To assign purchase orders the document must be in status %1 or %2.', Comment = '%1 %2';
-        PurchOrderNoErr: Label 'You must remove the old order no. first before you can enter a new one.';
-        NoItemFoundErr: Label 'There is no outstanding quantity in purchase order %1.', Comment = '%1';
-        NoOfItems: Integer;
+        PurchaseLine: Record "Purchase Line";
         IsHandled: Boolean;
+        NoOfItems: Integer;
+        NoItemFoundErr: Label 'There is no outstanding quantity in purchase order %1.', Comment = '%1';
+        PurchOrderNoErr: Label 'You must remove the old order no. first before you can enter a new one.';
+        StatusErr: Label 'To assign purchase orders the document must be in status %1 or %2.', Comment = '%1 %2';
     begin
         if BETFNPackagePreacquHeader."Purchase Order No." = xBETFNPackagePreacquHeader."Purchase Order No." then
             exit;
 
         BETFNPackagePreacquHeader.TestField("No.");
         if not (BETFNPackagePreacquHeader.Status in [BETFNPackagePreacquHeader.Status::Open, BETFNPackagePreacquHeader.Status::"Purchase Orders Assigned"]) then
-            Error(StatusErr, format(BETFNPackagePreacquHeader.Status::Open), format(BETFNPackagePreacquHeader.Status::"Purchase Orders Assigned"));
+            Error(StatusErr, Format(BETFNPackagePreacquHeader.Status::Open), Format(BETFNPackagePreacquHeader.Status::"Purchase Orders Assigned"));
 
         if (xBETFNPackagePreacquHeader."Purchase Order No." <> '') and (BETFNPackagePreacquHeader."Purchase Order No." <> '') then
             Error(PurchOrderNoErr);
@@ -248,15 +248,15 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
 
     procedure ReOpen(var BETFNPackagePreacquHeader: Record "BET FN Package Preacqu. Header")
     var
-        BETFNPackagePrePurchO: Record "BET FN Package Pre. Purch. O.";
-        BETFNPackagePreacquUnit: Record "BET FN Package Preacqu. Unit";
-        BETFNPackagePreacquLot: Record "BET FN Package Preacqu. Lot";
-        BETFNPackagePreacquLine: Record "BET FN Package Preacqu. Line";
-        BETFNPackagePreVariant: Record "BET FN Package Pre. Variant";
         BETFNPackagePreIntP: Record "BET FN Package Pre. Int. P.";
-        StatusPurchOrdersAssQst: Label 'Do you really want to reopen the document? The Assignments of purchase orders and packaging units will be deleted.';
-        StatusProcessPackQst: Label 'Do you really want to reopen the document? The Assignment of internal packages will be deleted.';
+        BETFNPackagePrePurchO: Record "BET FN Package Pre. Purch. O.";
+        BETFNPackagePreVariant: Record "BET FN Package Pre. Variant";
+        BETFNPackagePreacquLine: Record "BET FN Package Preacqu. Line";
+        BETFNPackagePreacquLot: Record "BET FN Package Preacqu. Lot";
+        BETFNPackagePreacquUnit: Record "BET FN Package Preacqu. Unit";
         StatusFinishedErr: Label 'You cannot reset the status because the document has already been completed.';
+        StatusProcessPackQst: Label 'Do you really want to reopen the document? The Assignment of internal packages will be deleted.';
+        StatusPurchOrdersAssQst: Label 'Do you really want to reopen the document? The Assignments of purchase orders and packaging units will be deleted.';
     begin
         OnBeforeReOpen(BETFNPackagePreacquHeader);
 
@@ -354,9 +354,9 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
     procedure CheckDisableAllowOvership(var BETFNPackagePreacquHeader: Record "BET FN Package Preacqu. Header"; xBETFNPackagePreacquHeader: Record "BET FN Package Preacqu. Header")
     var
         BETFNPackagePreacquUnit: Record "BET FN Package Preacqu. Unit";
-        StatusErr: Label 'You can no longer reset the overship because the document has already been completed.';
-        AlreadyOvershipErr: Label 'You cannot reset the overship because size run %1 in size %2 is already overshipped.', Comment = '%1 %2';
         IsHandled: Boolean;
+        AlreadyOvershipErr: Label 'You cannot reset the overship because size run %1 in size %2 is already overshipped.', Comment = '%1 %2';
+        StatusErr: Label 'You can no longer reset the overship because the document has already been completed.';
     begin
         OnBeforeCheckDisableAllowOvership(BETFNPackagePreacquHeader, xBETFNPackagePreacquHeader, IsHandled);
         if IsHandled then
@@ -378,9 +378,9 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
 
     local procedure CreatePackagePreUnitPerSizeAndLot(BETFNPackagePreacquHeader: Record "BET FN Package Preacqu. Header"; PurchaseLine: Record "Purchase Line")
     var
-        BETFNPackagePreacquUnit: Record "BET FN Package Preacqu. Unit";
-        BETFNPackagePreacquLot: Record "BET FN Package Preacqu. Lot";
         BETFNPackagePreVariant: Record "BET FN Package Pre. Variant";
+        BETFNPackagePreacquLot: Record "BET FN Package Preacqu. Lot";
+        BETFNPackagePreacquUnit: Record "BET FN Package Preacqu. Unit";
         BETFNSizeRunsTotal: Record "BET FN Size Runs Total";
         BETFNSizesAssigned: Record "BET FN Sizes Assigned";
     begin
@@ -445,27 +445,27 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
 
     procedure CreateWhseReceiptPackages(var BETFNPackagePreacquHeader: Record "BET FN Package Preacqu. Header")
     var
-        PurchaseLine: Record "Purchase Line";
-        TempPurchaseLine: Record "Purchase Line" temporary;
-        BETFNPackagePreacquUnit: Record "BET FN Package Preacqu. Unit";
-        BETFNPackagePrePurchO: Record "BET FN Package Pre. Purch. O.";
         BETFNPackagePreIntP: Record "BET FN Package Pre. Int. P.";
+        BETFNPackagePrePurchO: Record "BET FN Package Pre. Purch. O.";
+        BETFNPackagePreSetup: Record "BET FN Package Pre. Setup";
+        BETFNPackagePreacquLine: Record "BET FN Package Preacqu. Line";
+        BETFNPackagePreacquUnit: Record "BET FN Package Preacqu. Unit";
         BETFNWhseReceiptPHeader: Record "BET FN Whse. Receipt P. Header";
         BETFNWhseReceiptPLine: Record "BET FN Whse. Receipt P. Line";
-        BETFNPackagePreacquLine: Record "BET FN Package Preacqu. Line";
-        BETFNPackagePreSetup: Record "BET FN Package Pre. Setup";
+        PurchaseLine: Record "Purchase Line";
+        TempPurchaseLine: Record "Purchase Line" temporary;
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
-        OutstQty: Decimal;
-        Quantity: Decimal;
-        PackageCount: Integer;
-        NextLineNo: Integer;
-        PurchaseOrderFilter: Text;
         HideDialog: Boolean;
         IsHandled: Boolean;
-        CreateWhseRcptPackagesQst: Label 'Do you really want to create the receipt packages for package preacquisition %1?', Comment = '%1';
-        QuantityPackedQst: Label 'Not the entire quantity to pack has been allocated to the packages. Do you still want to continue?';
+        OutstQty: Decimal;
+        Quantity: Decimal;
+        NextLineNo: Integer;
+        PackageCount: Integer;
         CreateUpdateLbl: Label 'Create Receipt Packages:';
+        CreateWhseRcptPackagesQst: Label 'Do you really want to create the receipt packages for package preacquisition %1?', Comment = '%1';
         PurchLineNotExistErr: Label 'The outstanding purchase order quantity for item %1, colour %2, size run %3 and size %4 is no longer sufficient.', Comment = '%1 %2 %3 %4';
+        QuantityPackedQst: Label 'Not the entire quantity to pack has been allocated to the packages. Do you still want to continue?';
+        PurchaseOrderFilter: Text;
     begin
         OnBeforeCreateWhseReceiptPackages(BETFNPackagePreacquHeader, IsHandled, HideDialog);
         if IsHandled then

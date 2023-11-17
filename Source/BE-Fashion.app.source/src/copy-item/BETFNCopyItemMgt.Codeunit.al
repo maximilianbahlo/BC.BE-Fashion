@@ -81,7 +81,7 @@ codeunit 5079222 "BET FN Copy Item Mgt"
             Error(NoVariantsSelErr);
 
         if (CopyItemBuffer."BET FN Copy Selected Variants") and (CopyItemBuffer."BET FN Selected Variants Fltr" <> '') then
-            ItemVariant.Setfilter(Code, CopyItemBuffer."BET FN Selected Variants Fltr");
+            ItemVariant.SetFilter(Code, CopyItemBuffer."BET FN Selected Variants Fltr");
 
         if ItemVariant.FindSet(true) then
             repeat
@@ -158,10 +158,10 @@ codeunit 5079222 "BET FN Copy Item Mgt"
     /// <param name="CopyItemBuffer">buffer table from page copy item</param>
     procedure SetIngredientNoSeries(var CopyItemBuffer: Record "Copy Item Buffer")
     var
-        Item: Record Item;
         PDMSetup: Record "BET FN PDM Setup";
-        NoSeriesRelationship: Record "No. Series Relationship";
         InventorySetup: Record "Inventory Setup";
+        Item: Record Item;
+        NoSeriesRelationship: Record "No. Series Relationship";
     begin
         Item.Get(CopyItemBuffer."Source Item No.");
         if Item."BET FN Ingredient" then begin

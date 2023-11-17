@@ -14,6 +14,7 @@ page 5232615 "BET FN EDI Role Center"
 
     Caption = 'EDI Role Center';
     PageType = RoleCenter;
+    ApplicationArea = All;
 
     layout
     {
@@ -24,12 +25,10 @@ page 5232615 "BET FN EDI Role Center"
                 ShowCaption = false;
                 part("EDI Retail Activities"; "BET FN EDI Retail Activities")
                 {
-                    ApplicationArea = All;
                     Caption = 'EDI Retail Activities';
                 }
                 part(Control5079202; "BET FN EDI Whole Sale Activs")
                 {
-                    ApplicationArea = All;
                 }
             }
             group(Control5079204)
@@ -39,109 +38,95 @@ page 5232615 "BET FN EDI Role Center"
             }
             part("<My Job Queue>"; "My Job Queue")
             {
-                ApplicationArea = All;
                 Caption = 'My Job Cue';
             }
             systempart(Control5079206; MyNotes)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079207; Outlook)
             {
-                ApplicationArea = All;
             }
         }
     }
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("EDI Setup")
             {
-                ApplicationArea = All;
                 Caption = 'EDI Setup';
-                Tooltip = 'EDI Setup';
+                ToolTip = 'EDI Setup';
                 Image = Setup;
                 //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
                 //PromotedIsBig = true;
-                RunObject = Page "BET FN EDI Setup";
+                RunObject = page "BET FN EDI Setup";
             }
             action("EDI File Browser")
             {
-                ApplicationArea = All;
                 Caption = 'EDI File Browser';
-                Tooltip = 'EDI File Browser';
+                ToolTip = 'EDI File Browser';
                 Image = DocInBrowser;
                 //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
                 //PromotedIsBig = true;
-                RunObject = Page "BET FN EDI File Browser";
+                RunObject = page "BET FN EDI File Browser";
             }
         }
         area(embedding)
         {
             action("Control Lines EDI")
             {
-                ApplicationArea = All;
                 Caption = 'Control Lines EDI';
-                Tooltip = 'Control Lines EDI';
-                RunObject = Page "BET FN Control Lines EDI";
+                ToolTip = 'Control Lines EDI';
+                RunObject = page "BET FN Control Lines EDI";
             }
             action("IN PRICAT")
             {
-                ApplicationArea = All;
                 Caption = 'IN PRICAT';
-                Tooltip = 'IN PRICAT';
-                RunObject = Page "BET FN IN PRICAT List";
+                ToolTip = 'IN PRICAT';
+                RunObject = page "BET FN IN PRICAT List";
             }
             action("IN ORDERSP")
             {
-                ApplicationArea = All;
                 Caption = 'IN ORDERSP';
-                Tooltip = 'IN ORDERSP';
-                RunObject = Page "BET FN IN ORDRSP List";
+                ToolTip = 'IN ORDERSP';
+                RunObject = page "BET FN IN ORDRSP List";
             }
             action("IN DESADV")
             {
-                ApplicationArea = All;
                 Caption = 'IN DESADV';
-                Tooltip = 'IN DESADV';
-                RunObject = Page "BET FN IN DESADV List";
+                ToolTip = 'IN DESADV';
+                RunObject = page "BET FN IN DESADV List";
             }
             action("IN INVOIC")
             {
-                ApplicationArea = All;
                 Caption = 'IN INVOIC';
-                Tooltip = 'IN INVOIC';
-                RunObject = Page "BET FN IN INVOIC List";
+                ToolTip = 'IN INVOIC';
+                RunObject = page "BET FN IN INVOIC List";
             }
             action("IN ORDERS")
             {
-                ApplicationArea = All;
                 Caption = 'IN ORDERS';
-                Tooltip = 'IN ORDERS';
-                RunObject = Page "BET FN IN ORDERS List";
+                ToolTip = 'IN ORDERS';
+                RunObject = page "BET FN IN ORDERS List";
             }
             action("IN SLSRPT")
             {
-                ApplicationArea = All;
                 Caption = 'IN SLSRPT';
-                Tooltip = 'IN SLSRPT';
-                RunObject = Page "BET FN IN SLSRPT List";
+                ToolTip = 'IN SLSRPT';
+                RunObject = page "BET FN IN SLSRPT List";
             }
             action("IN INVRPT")
             {
-                ApplicationArea = All;
                 Caption = 'IN INVRPT';
-                Tooltip = 'IN INVRPT';
-                RunObject = Page "BET FN IN INVRPT List";
+                ToolTip = 'IN INVRPT';
+                RunObject = page "BET FN IN INVRPT List";
             }
             action("EDI Export Container")
             {
-                ApplicationArea = All;
                 Caption = 'Export Container';
-                Tooltip = 'Export Container';
-                RunObject = Page "BET FN EDI Export Handler List";
+                ToolTip = 'Export Container';
+                RunObject = page "BET FN EDI Export Handler List";
             }
         }
         area(sections)
@@ -152,38 +137,33 @@ page 5232615 "BET FN EDI Role Center"
                 Image = Purchasing;
                 action("Purchase Orders2")
                 {
-                    ApplicationArea = All;
                     Caption = 'Purchase Orders';
-                    Tooltip = 'Purchase Orders.';
-                    RunObject = Page "Purchase Order List";
+                    ToolTip = 'Purchase Orders.';
+                    RunObject = page "Purchase Order List";
                 }
                 action("Purchase Return Orders2")
                 {
-                    ApplicationArea = All;
                     Caption = 'Purchase Return Orders';
-                    Tooltip = 'Purchase Return Orders.';
-                    RunObject = Page "Purchase Return Order List";
+                    ToolTip = 'Purchase Return Orders.';
+                    RunObject = page "Purchase Return Order List";
                 }
                 action("Purchase Invoice2")
                 {
-                    ApplicationArea = All;
                     Caption = 'Purchase Invoice';
-                    Tooltip = 'Purchase Invoice.';
-                    RunObject = Page "Purchase Invoices";
+                    ToolTip = 'Purchase Invoice.';
+                    RunObject = page "Purchase Invoices";
                 }
                 action("Purchase Credit Memos2")
                 {
-                    ApplicationArea = All;
                     Caption = 'Purchase Credit Memos';
-                    Tooltip = 'Purchase Credit Memos.';
-                    RunObject = Page "Purchase Credit Memos";
+                    ToolTip = 'Purchase Credit Memos.';
+                    RunObject = page "Purchase Credit Memos";
                 }
                 action("Warehouse Receipts2")
                 {
-                    ApplicationArea = All;
                     Caption = 'Warehouse Receipts';
-                    Tooltip = 'Warehouse Receipts.';
-                    RunObject = Page "Warehouse Receipts";
+                    ToolTip = 'Warehouse Receipts.';
+                    RunObject = page "Warehouse Receipts";
                 }
             }
             group(Einkauf)
@@ -197,10 +177,9 @@ page 5232615 "BET FN EDI Role Center"
                 Enabled = false;
                 action("Purchase Orders")
                 {
-                    ApplicationArea = All;
                     Caption = 'Purchase Orders';
-                    Tooltip = 'Purchase Orders';
-                    RunObject = Page "Purchase Order List";
+                    ToolTip = 'Purchase Orders';
+                    RunObject = page "Purchase Order List";
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Purchase Orders2';
                     ObsoleteTag = '21.4';
@@ -209,10 +188,9 @@ page 5232615 "BET FN EDI Role Center"
                 }
                 action("Purchase Return Orders")
                 {
-                    ApplicationArea = All;
                     Caption = 'Purchase Return Orders';
-                    Tooltip = 'Purchase Return Orders';
-                    RunObject = Page "Purchase Return Order List";
+                    ToolTip = 'Purchase Return Orders';
+                    RunObject = page "Purchase Return Order List";
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Purchase Return Orders2';
                     ObsoleteTag = '21.4';
@@ -221,10 +199,9 @@ page 5232615 "BET FN EDI Role Center"
                 }
                 action("Purchase Invoice")
                 {
-                    ApplicationArea = All;
                     Caption = 'Purchase Invoice';
-                    Tooltip = 'Purchase Invoice';
-                    RunObject = Page "Purchase Invoices";
+                    ToolTip = 'Purchase Invoice';
+                    RunObject = page "Purchase Invoices";
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Purchase Invoice2';
                     ObsoleteTag = '21.4';
@@ -233,10 +210,9 @@ page 5232615 "BET FN EDI Role Center"
                 }
                 action("Purchase Credit Memos")
                 {
-                    ApplicationArea = All;
                     Caption = 'Purchase Credit Memos';
-                    Tooltip = 'Purchase Credit Memos';
-                    RunObject = Page "Purchase Credit Memos";
+                    ToolTip = 'Purchase Credit Memos';
+                    RunObject = page "Purchase Credit Memos";
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Purchase Credit Memos2';
                     ObsoleteTag = '21.4';
@@ -245,10 +221,9 @@ page 5232615 "BET FN EDI Role Center"
                 }
                 action("Warehouse Receipts")
                 {
-                    ApplicationArea = All;
                     Caption = 'Warehouse Receipts';
-                    Tooltip = 'Warehouse Receipts';
-                    RunObject = Page "Warehouse Receipts";
+                    ToolTip = 'Warehouse Receipts';
+                    RunObject = page "Warehouse Receipts";
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Warehouse Receipts2';
                     ObsoleteTag = '21.4';
@@ -262,45 +237,39 @@ page 5232615 "BET FN EDI Role Center"
                 Image = Sales;
                 action("Sales Quotes2")
                 {
-                    ApplicationArea = All;
                     Caption = 'Sales Quotes';
-                    Tooltip = 'Sales Quotes.';
-                    RunObject = Page "Sales Quotes";
+                    ToolTip = 'Sales Quotes.';
+                    RunObject = page "Sales Quotes";
                 }
                 action("Sales Orders2")
                 {
-                    ApplicationArea = All;
                     Caption = 'Sales Orders';
-                    Tooltip = 'Sales Orders.';
-                    RunObject = Page "Sales Order List";
+                    ToolTip = 'Sales Orders.';
+                    RunObject = page "Sales Order List";
                 }
                 action("Sales Return Orders2")
                 {
-                    ApplicationArea = All;
                     Caption = 'Sales Return Orders';
-                    Tooltip = 'Sales Return Orders.';
-                    RunObject = Page "Sales Return Order List";
+                    ToolTip = 'Sales Return Orders.';
+                    RunObject = page "Sales Return Order List";
                 }
                 action("Sales Credit Memos2")
                 {
-                    ApplicationArea = All;
                     Caption = 'Sales Credit Memos';
-                    Tooltip = 'Sales Credit Memos.';
-                    RunObject = Page "Sales Credit Memos";
+                    ToolTip = 'Sales Credit Memos.';
+                    RunObject = page "Sales Credit Memos";
                 }
                 action("Sales Invoices2")
                 {
-                    ApplicationArea = All;
                     Caption = 'Sales Invoices';
-                    Tooltip = 'Sales Invoices.';
-                    RunObject = Page "Sales Invoice List";
+                    ToolTip = 'Sales Invoices.';
+                    RunObject = page "Sales Invoice List";
                 }
                 action("Warehouse Shipment List2")
                 {
-                    ApplicationArea = All;
                     Caption = 'Warehouse Shipments';
                     ToolTip = 'Warehouse Shipments.';
-                    RunObject = Page "Warehouse Shipment List";
+                    RunObject = page "Warehouse Shipment List";
                 }
             }
             group(Stammdaten)
@@ -314,10 +283,9 @@ page 5232615 "BET FN EDI Role Center"
                 Enabled = false;
                 action("Sales Quotes")
                 {
-                    ApplicationArea = All;
                     Caption = 'Sales Quotes';
-                    Tooltip = 'Sales Quotes';
-                    RunObject = Page "Sales Quotes";
+                    ToolTip = 'Sales Quotes';
+                    RunObject = page "Sales Quotes";
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Sales Quotes2';
                     ObsoleteTag = '21.4';
@@ -326,10 +294,9 @@ page 5232615 "BET FN EDI Role Center"
                 }
                 action("Sales Orders")
                 {
-                    ApplicationArea = All;
                     Caption = 'Sales Orders';
-                    Tooltip = 'Sales Orders';
-                    RunObject = Page "Sales Order List";
+                    ToolTip = 'Sales Orders';
+                    RunObject = page "Sales Order List";
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Sales Orders2';
                     ObsoleteTag = '21.4';
@@ -338,10 +305,9 @@ page 5232615 "BET FN EDI Role Center"
                 }
                 action("Sales Return Orders")
                 {
-                    ApplicationArea = All;
                     Caption = 'Sales Return Orders';
-                    Tooltip = 'Sales Return Orders';
-                    RunObject = Page "Sales Return Order List";
+                    ToolTip = 'Sales Return Orders';
+                    RunObject = page "Sales Return Order List";
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Sales Return Orders2';
                     ObsoleteTag = '21.4';
@@ -350,10 +316,9 @@ page 5232615 "BET FN EDI Role Center"
                 }
                 action("Sales Credit Memos")
                 {
-                    ApplicationArea = All;
                     Caption = 'Sales Credit Memos';
-                    Tooltip = 'Sales Credit Memos';
-                    RunObject = Page "Sales Credit Memos";
+                    ToolTip = 'Sales Credit Memos';
+                    RunObject = page "Sales Credit Memos";
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Sales Credit Memos';
                     ObsoleteTag = '21.4';
@@ -362,10 +327,9 @@ page 5232615 "BET FN EDI Role Center"
                 }
                 action("Sales Invoices")
                 {
-                    ApplicationArea = All;
                     Caption = 'Sales Invoices';
-                    Tooltip = 'Sales Invoices';
-                    RunObject = Page "Sales Invoice List";
+                    ToolTip = 'Sales Invoices';
+                    RunObject = page "Sales Invoice List";
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Sales Invoices2';
                     ObsoleteTag = '21.4';
@@ -374,10 +338,9 @@ page 5232615 "BET FN EDI Role Center"
                 }
                 action("Warehouse Shipment List")
                 {
-                    ApplicationArea = All;
                     Caption = 'Warehouse Shipments';
                     ToolTip = 'View the list of ongoing warehouse shipments.';
-                    RunObject = Page "Warehouse Shipment List";
+                    RunObject = page "Warehouse Shipment List";
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Warehouse Shipment List2';
                     ObsoleteTag = '21.4';
@@ -391,38 +354,33 @@ page 5232615 "BET FN EDI Role Center"
                 Image = SNInfo;
                 action(Vendors)
                 {
-                    ApplicationArea = All;
                     Caption = 'Vendors';
-                    Tooltip = 'Vendors';
-                    RunObject = Page "Vendor List";
+                    ToolTip = 'Vendors';
+                    RunObject = page "Vendor List";
                 }
                 action(Customer)
                 {
-                    ApplicationArea = All;
                     Caption = 'Customer';
-                    Tooltip = 'Customer';
-                    RunObject = Page "Customer List";
+                    ToolTip = 'Customer';
+                    RunObject = page "Customer List";
                 }
                 action(Locations)
                 {
-                    ApplicationArea = All;
                     Caption = 'Locations';
-                    Tooltip = 'Locations';
-                    RunObject = Page "Location List";
+                    ToolTip = 'Locations';
+                    RunObject = page "Location List";
                 }
                 action("Item List")
                 {
-                    ApplicationArea = All;
                     Caption = 'Items';
-                    Tooltip = 'Items';
-                    RunObject = Page "Item List";
+                    ToolTip = 'Items';
+                    RunObject = page "Item List";
                 }
                 action("EAN List")
                 {
-                    ApplicationArea = All;
                     Caption = 'EAN Codes';
-                    Tooltip = 'Open the list of EAN Codes.';
-                    RunObject = Page "BET FN EAN List";
+                    ToolTip = 'Open the list of EAN Codes.';
+                    RunObject = page "BET FN EAN List";
                 }
             }
             group(Einrichtung)
@@ -436,123 +394,113 @@ page 5232615 "BET FN EDI Role Center"
                 Enabled = false;
                 action("EDI Partner")
                 {
-                    ApplicationArea = All;
                     Caption = 'EDI Partner';
-                    Tooltip = 'EDI Partner';
+                    ToolTip = 'EDI Partner';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action EDI Partner2';
                     ObsoleteTag = '21.4';
                     Visible = false;
                     Enabled = false;
-                    RunObject = Page "BET FN EDI Partner List";
+                    RunObject = page "BET FN EDI Partner List";
                 }
                 action(GLNs)
                 {
-                    ApplicationArea = All;
                     Caption = 'GLNs';
-                    Tooltip = 'GLNs';
+                    ToolTip = 'GLNs';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action GLNs2';
                     ObsoleteTag = '21.4';
                     Visible = false;
                     Enabled = false;
-                    RunObject = Page "BET FN GLN List";
+                    RunObject = page "BET FN GLN List";
                 }
                 action("GLN Participants")
                 {
-                    ApplicationArea = All;
                     Caption = 'GLN Participants';
-                    Tooltip = 'GLN Participants';
+                    ToolTip = 'GLN Participants';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action GLN Participants2';
                     ObsoleteTag = '21.4';
                     Visible = false;
                     Enabled = false;
-                    RunObject = Page "BET FN GLN Participants";
+                    RunObject = page "BET FN GLN Participants";
                 }
                 action("EDI Größenkonvertierung")
                 {
-                    ApplicationArea = All;
                     Caption = 'EDI Size Conversion';
-                    Tooltip = 'EDI Size Conversion';
+                    ToolTip = 'EDI Size Conversion';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action EDI Size Conversion';
                     ObsoleteTag = '21.4';
                     Visible = false;
                     Enabled = false;
-                    RunObject = Page "BET FN EDI Size Conversion";
+                    RunObject = page "BET FN EDI Size Conversion";
                 }
                 action("EDI Warengruppenkonvertierung")
                 {
-                    ApplicationArea = All;
                     Caption = 'EDI Item Category Conversion';
-                    Tooltip = 'EDI Item Category Conversion';
+                    ToolTip = 'EDI Item Category Conversion';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action EDI Item Category Conversion';
                     ObsoleteTag = '21.4';
                     Visible = false;
                     Enabled = false;
-                    RunObject = Page "BET FN EDI Item Category Conv";
+                    RunObject = page "BET FN EDI Item Category Conv";
                 }
                 action("EDI Farbkonvertierung")
                 {
-                    ApplicationArea = All;
                     Caption = 'EDI Colour Conversion';
-                    Tooltip = 'EDI Colour Conversion';
+                    ToolTip = 'EDI Colour Conversion';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action EDI Colour Conversion';
                     ObsoleteTag = '21.4';
                     Visible = false;
                     Enabled = false;
-                    RunObject = Page "BET FN EDI Colour Conversion";
+                    RunObject = page "BET FN EDI Colour Conversion";
                 }
                 action("EDI Saisonkonvertierung")
                 {
-                    ApplicationArea = All;
                     Caption = 'EDI Season Conversion';
-                    Tooltip = 'EDI Season Conversion';
+                    ToolTip = 'EDI Season Conversion';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action EDI Season Conversion';
                     ObsoleteTag = '21.4';
                     Visible = false;
                     Enabled = false;
-                    RunObject = Page "BET FN EDI Season Conversion";
+                    RunObject = page "BET FN EDI Season Conversion";
                 }
                 action("EDI Markenkonvertierung")
                 {
-                    ApplicationArea = All;
                     Caption = 'EDI Brand Conversion';
-                    Tooltip = 'EDI Brand Conversion';
+                    ToolTip = 'EDI Brand Conversion';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action EDI Brand Conversion';
                     ObsoleteTag = '21.4';
                     Visible = false;
                     Enabled = false;
-                    RunObject = Page "BET FN EDI Brand Conversion";
+                    RunObject = page "BET FN EDI Brand Conversion";
                 }
                 action("EDI Zu-/Abschlagskennzeichen")
                 {
-                    ApplicationArea = All;
                     Caption = 'EDI Charge Signs';
-                    Tooltip = 'EDI Charge Signs';
+                    ToolTip = 'EDI Charge Signs';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action EDI Charge Signs';
                     ObsoleteTag = '21.4';
                     Visible = false;
                     Enabled = false;
-                    RunObject = Page "BET FN EDI Charge Signs";
+                    RunObject = page "BET FN EDI Charge Signs";
                 }
                 action(Exportplanung)
                 {
-                    ApplicationArea = All;
                     Caption = 'Export Schedule';
-                    Tooltip = 'Export Schedule';
+                    ToolTip = 'Export Schedule';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Export Schedule';
                     ObsoleteTag = '21.4';
                     Visible = false;
                     Enabled = false;
-                    RunObject = Page "BET FN Export Schedule List";
+                    RunObject = page "BET FN Export Schedule List";
                 }
             }
             group(Setup)
@@ -561,73 +509,63 @@ page 5232615 "BET FN EDI Role Center"
                 Image = Setup;
                 action("EDI Partner2")
                 {
-                    ApplicationArea = All;
                     Caption = 'EDI Partner';
-                    Tooltip = 'EDI Partner.';
-                    RunObject = Page "BET FN EDI Partner List";
+                    ToolTip = 'EDI Partner.';
+                    RunObject = page "BET FN EDI Partner List";
                 }
                 action(GLNs2)
                 {
-                    ApplicationArea = All;
                     Caption = 'GLNs';
-                    Tooltip = 'GLNs.';
-                    RunObject = Page "BET FN GLN List";
+                    ToolTip = 'GLNs.';
+                    RunObject = page "BET FN GLN List";
                 }
                 action("GLN Participants2")
                 {
-                    ApplicationArea = All;
                     Caption = 'GLN Participants';
-                    Tooltip = 'GLN Participants.';
-                    RunObject = Page "BET FN GLN Participants";
+                    ToolTip = 'GLN Participants.';
+                    RunObject = page "BET FN GLN Participants";
                 }
                 action("EDI Size Conversion")
                 {
-                    ApplicationArea = All;
                     Caption = 'EDI Size Conversion';
-                    Tooltip = 'EDI Size Conversion.';
-                    RunObject = Page "BET FN EDI Size Conversion";
+                    ToolTip = 'EDI Size Conversion.';
+                    RunObject = page "BET FN EDI Size Conversion";
                 }
                 action("EDI Item Category Conversion")
                 {
-                    ApplicationArea = All;
                     Caption = 'EDI Item Category Conversion';
-                    Tooltip = 'EDI Item Category Conversion.';
-                    RunObject = Page "BET FN EDI Item Category Conv";
+                    ToolTip = 'EDI Item Category Conversion.';
+                    RunObject = page "BET FN EDI Item Category Conv";
                 }
                 action("EDI Colour Conversion")
                 {
-                    ApplicationArea = All;
                     Caption = 'EDI Colour Conversion';
-                    Tooltip = 'EDI Colour Conversion.';
-                    RunObject = Page "BET FN EDI Colour Conversion";
+                    ToolTip = 'EDI Colour Conversion.';
+                    RunObject = page "BET FN EDI Colour Conversion";
                 }
                 action("EDI Season Conversion")
                 {
-                    ApplicationArea = All;
                     Caption = 'EDI Season Conversion';
-                    Tooltip = 'EDI Season Conversion.';
-                    RunObject = Page "BET FN EDI Season Conversion";
+                    ToolTip = 'EDI Season Conversion.';
+                    RunObject = page "BET FN EDI Season Conversion";
                 }
                 action("EDI Brand Conversion")
                 {
-                    ApplicationArea = All;
                     Caption = 'EDI Brand Conversion';
-                    Tooltip = 'EDI Brand Conversion.';
-                    RunObject = Page "BET FN EDI Brand Conversion";
+                    ToolTip = 'EDI Brand Conversion.';
+                    RunObject = page "BET FN EDI Brand Conversion";
                 }
                 action("EDI Charge Signs")
                 {
-                    ApplicationArea = All;
                     Caption = 'EDI Charge Signs';
-                    Tooltip = 'EDI Charge Signs.';
-                    RunObject = Page "BET FN EDI Charge Signs";
+                    ToolTip = 'EDI Charge Signs.';
+                    RunObject = page "BET FN EDI Charge Signs";
                 }
                 action("Export Schedule")
                 {
-                    ApplicationArea = All;
                     Caption = 'Export Schedule';
-                    Tooltip = 'Export Schedule.';
-                    RunObject = Page "BET FN Export Schedule List";
+                    ToolTip = 'Export Schedule.';
+                    RunObject = page "BET FN Export Schedule List";
                 }
             }
             group("History Group")
@@ -636,139 +574,120 @@ page 5232615 "BET FN EDI Role Center"
                 Image = History;
                 action("EDI Event Journal")
                 {
-                    ApplicationArea = All;
                     Caption = 'EDI Event Journal';
-                    Tooltip = 'EDI Event Journal.';
-                    RunObject = Page "BET FN EDI Event Journal";
+                    ToolTip = 'EDI Event Journal.';
+                    RunObject = page "BET FN EDI Event Journal";
                 }
                 action("IN PRICAT Archive Lines")
                 {
-                    ApplicationArea = All;
                     Caption = 'IN PRICAT Archive Lines';
-                    Tooltip = 'IN PRICAT Archive Lines.';
-                    RunObject = Page "BET FN IN PRICAT Line Archive";
+                    ToolTip = 'IN PRICAT Archive Lines.';
+                    RunObject = page "BET FN IN PRICAT Line Archive";
                 }
                 action("IN ORDRSP Archive")
                 {
-                    ApplicationArea = All;
                     Caption = 'IN ORDRSP Archive';
-                    Tooltip = 'IN ORDRSP Archive.';
-                    RunObject = Page "BET FN IN ORDRSP Archive List";
+                    ToolTip = 'IN ORDRSP Archive.';
+                    RunObject = page "BET FN IN ORDRSP Archive List";
                 }
                 action("IN DESADV Archive")
                 {
-                    ApplicationArea = All;
                     Caption = 'IN DESADV Archive ';
-                    Tooltip = 'IN DESADV Archive ';
-                    RunObject = Page "BET FN IN DESADV Archive List";
+                    ToolTip = 'IN DESADV Archive ';
+                    RunObject = page "BET FN IN DESADV Archive List";
                 }
                 action("IN INVOIC Archive")
                 {
-                    ApplicationArea = All;
                     Caption = 'IN INVOIC Archive';
-                    Tooltip = 'IN INVOIC Archive.';
-                    RunObject = Page "BET FN IN INVOIC Archive List";
+                    ToolTip = 'IN INVOIC Archive.';
+                    RunObject = page "BET FN IN INVOIC Archive List";
                 }
                 action("IN REMADV Archive")
                 {
-                    ApplicationArea = All;
                     Caption = 'IN REMADV Archive';
-                    Tooltip = 'IN REMADV Archive';
-                    RunObject = Page "BET FN IN REMADV Archive List";
+                    ToolTip = 'IN REMADV Archive';
+                    RunObject = page "BET FN IN REMADV Archive List";
                 }
                 action("IN ORDERS Archive")
                 {
-                    ApplicationArea = All;
                     Caption = 'IN ORDERS Archive';
-                    Tooltip = 'IN ORDERS Archive';
-                    RunObject = Page "BET FN IN ORDERS Archive List";
+                    ToolTip = 'IN ORDERS Archive';
+                    RunObject = page "BET FN IN ORDERS Archive List";
                 }
                 action("IN SLSRPT Archive")
                 {
-                    ApplicationArea = All;
                     Caption = 'IN SLSRPT Archive';
-                    Tooltip = 'IN SLSRPT Archive';
-                    RunObject = Page "BET FN IN SLSRPT Archive List";
+                    ToolTip = 'IN SLSRPT Archive';
+                    RunObject = page "BET FN IN SLSRPT Archive List";
                 }
                 action("IN INVRPT Archive")
                 {
-                    ApplicationArea = All;
                     Caption = 'IN INVRPT Archive';
-                    Tooltip = 'IN INVRPT Archive';
-                    RunObject = Page "BET FN IN INVRPT Archive List";
+                    ToolTip = 'IN INVRPT Archive';
+                    RunObject = page "BET FN IN INVRPT Archive List";
                 }
                 action("OUT PRICAT")
                 {
-                    ApplicationArea = All;
                     Caption = 'OUT PRICAT';
-                    Tooltip = 'OUT PRICAT';
-                    RunObject = Page "BET FN OUT PRICAT List";
+                    ToolTip = 'OUT PRICAT';
+                    RunObject = page "BET FN OUT PRICAT List";
                 }
                 action("OUT ORDRSP")
                 {
-                    ApplicationArea = All;
                     Caption = 'OUT ORDRSP';
-                    Tooltip = 'OUT ORDRSP';
-                    RunObject = Page "BET FN OUT ORDRSP List";
+                    ToolTip = 'OUT ORDRSP';
+                    RunObject = page "BET FN OUT ORDRSP List";
                 }
                 action("OUT DESADV")
                 {
-                    ApplicationArea = All;
                     Caption = 'OUT DESADV';
-                    Tooltip = 'OUT DESADV';
-                    RunObject = Page "BET FN OUT DESADV List";
+                    ToolTip = 'OUT DESADV';
+                    RunObject = page "BET FN OUT DESADV List";
                 }
                 action("OUT INVOIC")
                 {
-                    ApplicationArea = All;
                     Caption = 'OUT INVOIC';
-                    Tooltip = 'OUT INVOIC';
-                    RunObject = Page "BET FN OUT INVOIC List";
+                    ToolTip = 'OUT INVOIC';
+                    RunObject = page "BET FN OUT INVOIC List";
                 }
                 action("OUT ORDERS")
                 {
-                    ApplicationArea = All;
                     Caption = 'OUT ORDERS';
-                    Tooltip = 'OUT ORDERS.';
-                    RunObject = Page "BET FN OUT ORDERS List";
+                    ToolTip = 'OUT ORDERS.';
+                    RunObject = page "BET FN OUT ORDERS List";
                 }
                 action("OUT SLSRPT")
                 {
-                    ApplicationArea = All;
                     Caption = 'OUT SLSRPT';
-                    Tooltip = 'OUT SLSRPT';
-                    RunObject = Page "BET FN OUT SLSRPT List";
+                    ToolTip = 'OUT SLSRPT';
+                    RunObject = page "BET FN OUT SLSRPT List";
                 }
                 action("OUT INVRPT")
                 {
-                    ApplicationArea = All;
                     Caption = 'OUT INVRPT';
-                    Tooltip = 'OUT INVRPT';
-                    RunObject = Page "BET FN OUT INVRPT List";
+                    ToolTip = 'OUT INVRPT';
+                    RunObject = page "BET FN OUT INVRPT List";
                 }
                 action("OUT SLSRPT Entries")
                 {
-                    ApplicationArea = All;
                     Caption = 'OUT SLSRPT Entries';
-                    Tooltip = 'OUT SLSRPT Entries';
-                    RunObject = Page "BET FN OUT SLSRPT Entries";
+                    ToolTip = 'OUT SLSRPT Entries';
+                    RunObject = page "BET FN OUT SLSRPT Entries";
                 }
                 action("OUT INVRPT Entries")
                 {
-                    ApplicationArea = All;
                     Caption = 'OUT INVRPT Entries';
-                    Tooltip = 'OUT INVRPT Entries';
-                    RunObject = Page "BET FN OUT INVRPT Entries";
+                    ToolTip = 'OUT INVRPT Entries';
+                    RunObject = page "BET FN OUT INVRPT Entries";
                 }
                 action("EDI Export List")
                 {
-                    ApplicationArea = All;
                     Caption = 'EDI Export List';
-                    Tooltip = 'EDI Export List';
-                    RunObject = Page "BET FN EDI Export List";
+                    ToolTip = 'EDI Export List';
+                    RunObject = page "BET FN EDI Export List";
                 }
             }
-            group("Historie")
+            group(Historie)
             {
                 Caption = 'History';
                 Image = History;
@@ -779,63 +698,58 @@ page 5232615 "BET FN EDI Role Center"
                 Enabled = false;
                 action("EDI Vorgangsjournal")
                 {
-                    ApplicationArea = All;
                     Caption = 'EDI Event Journal';
-                    Tooltip = 'EDI Event Journal';
+                    ToolTip = 'EDI Event Journal';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action EDI Event Journal';
                     ObsoleteTag = '21.4';
                     Visible = false;
                     Enabled = false;
-                    RunObject = Page "BET FN EDI Event Journal";
+                    RunObject = page "BET FN EDI Event Journal";
                 }
                 action("IN PRICAT Archiv Zeilen")
                 {
-                    ApplicationArea = All;
                     Caption = 'IN PRICAT Archive Lines';
-                    Tooltip = 'IN PRICAT Archive Lines';
+                    ToolTip = 'IN PRICAT Archive Lines';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action IN PRICAT Archive Lines';
                     ObsoleteTag = '21.4';
                     Visible = false;
                     Enabled = false;
-                    RunObject = Page "BET FN IN PRICAT Line Archive";
+                    RunObject = page "BET FN IN PRICAT Line Archive";
                 }
                 action("IN ORDRSP Archive ")
                 {
-                    ApplicationArea = All;
                     Caption = 'IN ORDRSP Archive ';
-                    Tooltip = 'IN ORDRSP Archive ';
+                    ToolTip = 'IN ORDRSP Archive ';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action IN ORDRSP Archive';
                     ObsoleteTag = '21.4';
                     Visible = false;
                     Enabled = false;
-                    RunObject = Page "BET FN IN ORDRSP Archive List";
+                    RunObject = page "BET FN IN ORDRSP Archive List";
                 }
                 action("IN INVOIC Archive ")
                 {
-                    ApplicationArea = All;
                     Caption = 'IN INVOIC Archive ';
-                    Tooltip = 'IN INVOIC Archive ';
+                    ToolTip = 'IN INVOIC Archive ';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action IN INVOIC Archive';
                     ObsoleteTag = '21.4';
                     Visible = false;
                     Enabled = false;
-                    RunObject = Page "BET FN IN INVOIC Archive List";
+                    RunObject = page "BET FN IN INVOIC Archive List";
                 }
                 action("OUT ORDERS ")
                 {
-                    ApplicationArea = All;
                     Caption = 'OUT ORDERS ';
-                    Tooltip = 'OUT ORDERS ';
+                    ToolTip = 'OUT ORDERS ';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action OUT ORDERS';
                     ObsoleteTag = '21.4';
                     Visible = false;
                     Enabled = false;
-                    RunObject = Page "BET FN OUT ORDERS List";
+                    RunObject = page "BET FN OUT ORDERS List";
                 }
             }
             group("Posted Documents")
@@ -844,38 +758,33 @@ page 5232615 "BET FN EDI Role Center"
                 Image = FiledPosted;
                 action("Posted Purchase Receipts")
                 {
-                    ApplicationArea = All;
                     Caption = 'Posted Purchase Receipts';
-                    Tooltip = 'Posted Purchase Receipts';
-                    RunObject = Page "Posted Purchase Receipts";
+                    ToolTip = 'Posted Purchase Receipts';
+                    RunObject = page "Posted Purchase Receipts";
                 }
                 action("Posted Whse. ReceiptS")
                 {
-                    ApplicationArea = All;
                     Caption = 'Posted Whse. ReceiptS';
-                    Tooltip = 'Posted Whse. ReceiptS';
-                    RunObject = Page "Posted Whse. Receipt List";
+                    ToolTip = 'Posted Whse. ReceiptS';
+                    RunObject = page "Posted Whse. Receipt List";
                 }
                 action("Posted Purchase Invoices")
                 {
-                    ApplicationArea = All;
                     Caption = 'Posted Purchase Invoices';
-                    Tooltip = 'Posted Purchase Invoices';
-                    RunObject = Page "Posted Purchase Invoices";
+                    ToolTip = 'Posted Purchase Invoices';
+                    RunObject = page "Posted Purchase Invoices";
                 }
                 action("Posted Purchase Credit Memos")
                 {
-                    ApplicationArea = All;
                     Caption = 'Posted Purchase Credit Memos';
-                    Tooltip = 'Posted Purchase Credit Memos';
-                    RunObject = Page "Posted Purchase Credit Memos";
+                    ToolTip = 'Posted Purchase Credit Memos';
+                    RunObject = page "Posted Purchase Credit Memos";
                 }
                 action("Posted Return Shipments")
                 {
-                    ApplicationArea = All;
                     Caption = 'Posted Return Shipments';
-                    Tooltip = 'Posted Return Shipments';
-                    RunObject = Page "Posted Return Shipments";
+                    ToolTip = 'Posted Return Shipments';
+                    RunObject = page "Posted Return Shipments";
                 }
             }
             group("Posted Sales Documents")
@@ -884,38 +793,33 @@ page 5232615 "BET FN EDI Role Center"
                 Image = FiledPosted;
                 action("Posted Sales Shipments")
                 {
-                    ApplicationArea = All;
                     Caption = 'Posted Sales Shipments';
-                    Tooltip = 'Open the list of posted sales shipments.';
-                    RunObject = Page "Posted Sales Shipments";
+                    ToolTip = 'Open the list of posted sales shipments.';
+                    RunObject = page "Posted Sales Shipments";
                 }
                 action("Posted Warehouse Shipments")
                 {
-                    ApplicationArea = All;
                     Caption = 'Posted Warehouse Shipments';
-                    Tooltip = 'Open the list of posted warehouse shipments.';
-                    RunObject = Page "Posted Whse. Shipment List";
+                    ToolTip = 'Open the list of posted warehouse shipments.';
+                    RunObject = page "Posted Whse. Shipment List";
                 }
                 action("Posted Sales Invoices")
                 {
-                    ApplicationArea = All;
                     Caption = 'Posted Sales Invoices';
-                    Tooltip = 'Open the list of posted sales credit memos.';
-                    RunObject = Page "Posted Sales Invoices";
+                    ToolTip = 'Open the list of posted sales credit memos.';
+                    RunObject = page "Posted Sales Invoices";
                 }
                 action("Posted Sales Credit Memos")
                 {
-                    ApplicationArea = All;
                     Caption = 'Posted Sales Credit Memos';
-                    Tooltip = 'Posted Sales Credit Memos';
-                    RunObject = Page "Posted Sales Credit Memos";
+                    ToolTip = 'Posted Sales Credit Memos';
+                    RunObject = page "Posted Sales Credit Memos";
                 }
                 action("Posted Return Receipts")
                 {
-                    ApplicationArea = All;
                     Caption = 'Posted Return Receipts';
-                    Tooltip = 'Posted Return Receipts';
-                    RunObject = Page "Posted Return Receipts";
+                    ToolTip = 'Posted Return Receipts';
+                    RunObject = page "Posted Return Receipts";
                 }
             }
             group("Control Lines")
@@ -923,71 +827,63 @@ page 5232615 "BET FN EDI Role Center"
                 Caption = 'Control Lines';
                 action("Control Lines WWS")
                 {
-                    ApplicationArea = All;
                     Caption = 'Control Lines WWS';
-                    Tooltip = 'Control Lines WWS';
-                    RunObject = Page "BET FN Control Lines WWS";
+                    ToolTip = 'Control Lines WWS';
+                    RunObject = page "BET FN Control Lines WWS";
                 }
                 action(Action5079284)
                 {
-                    ApplicationArea = All;
                     Caption = 'Control Lines EDI';
-                    Tooltip = 'Control Lines EDI';
+                    ToolTip = 'Control Lines EDI';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Control Lines EDI2';
                     ObsoleteTag = '21.4';
                     Visible = false;
                     Enabled = false;
-                    RunObject = Page "BET FN Control Lines EDI";
+                    RunObject = page "BET FN Control Lines EDI";
                 }
                 action("Control Lines EDI2")
                 {
-                    ApplicationArea = All;
                     Caption = 'Control Lines EDI';
-                    Tooltip = 'Control Lines EDI.';
-                    RunObject = Page "BET FN Control Lines EDI";
+                    ToolTip = 'Control Lines EDI.';
+                    RunObject = page "BET FN Control Lines EDI";
                 }
                 action("Control Lines IC")
                 {
-                    ApplicationArea = All;
                     Caption = 'Control Lines IC';
-                    Tooltip = 'Control Lines IC';
-                    RunObject = Page "BET FN Control Lines IC";
+                    ToolTip = 'Control Lines IC';
+                    RunObject = page "BET FN Control Lines IC";
                 }
                 action("Control Lines NAS")
                 {
-                    ApplicationArea = All;
                     Caption = 'Control Lines NAS';
-                    Tooltip = 'Control Lines NAS';
-                    RunObject = Page "BET FN Control Lines Job Queue";
+                    ToolTip = 'Control Lines NAS';
+                    RunObject = page "BET FN Control Lines Job Queue";
                 }
                 action("Control Lines FICO")
                 {
-                    ApplicationArea = All;
                     Caption = 'Control Lines FICO';
-                    Tooltip = 'Control Lines FICO';
-                    RunObject = Page "BET FN Control Lines Fico";
+                    ToolTip = 'Control Lines FICO';
+                    RunObject = page "BET FN Control Lines Fico";
                 }
                 action("<Page Control Line Company Setup>")
                 {
-                    ApplicationArea = All;
                     Caption = 'Controll Line Company Setup';
-                    Tooltip = 'Controll Line Company Setup';
+                    ToolTip = 'Controll Line Company Setup';
                     Image = SetupList;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Controll Line Company Setup';
                     ObsoleteTag = '21.4';
                     Visible = false;
                     Enabled = false;
-                    RunObject = Page "BET FN Control Line Co Setup";
+                    RunObject = page "BET FN Control Line Co Setup";
                 }
                 action("Controll Line Company Setup")
                 {
-                    ApplicationArea = All;
                     Caption = 'Controll Line Company Setup';
-                    Tooltip = 'Controll Line Company Setup.';
+                    ToolTip = 'Controll Line Company Setup.';
                     Image = SetupList;
-                    RunObject = Page "BET FN Control Line Co Setup";
+                    RunObject = page "BET FN Control Line Co Setup";
                 }
             }
         }

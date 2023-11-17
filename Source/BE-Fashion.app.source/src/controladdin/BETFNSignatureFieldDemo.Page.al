@@ -10,6 +10,7 @@ page 5079400 "BET FN SignatureField Demo"
     ObsoleteState = Pending;
     ObsoleteReason = 'Replaced by wiki demo pages.';
     ObsoleteTag = '21.4';
+    ApplicationArea = All;
 
     layout
     {
@@ -19,7 +20,6 @@ page 5079400 "BET FN SignatureField Demo"
             {
                 usercontrol(BETADDSignatureField; "BET ADD SignatureField")
                 {
-                    ApplicationArea = All;
 
                     trigger OnValidate(Value: Text)
                     begin
@@ -36,7 +36,6 @@ page 5079400 "BET FN SignatureField Demo"
         {
             action("Save Signature")
             {
-                ApplicationArea = All;
                 Caption = 'Save Signature';
                 ToolTip = 'Saves the Signature.';
                 Image = Save;

@@ -15,7 +15,7 @@ enum 5079226 "BET FN Customer Type"
     {
         Caption = 'Retail Customer';
     }
-    value(2; "Agent")
+    value(2; Agent)
     {
         Caption = 'Agent';
     }
@@ -31,7 +31,7 @@ enum 5079226 "BET FN Customer Type"
     {
         Caption = 'Franchise Partner';
     }
-    value(6; "Diverse")
+    value(6; Diverse)
     {
         Caption = 'Diverse';
     }

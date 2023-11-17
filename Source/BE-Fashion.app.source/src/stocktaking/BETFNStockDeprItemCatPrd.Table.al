@@ -9,32 +9,28 @@ table 5079351 "BET FN Stock Depr Item Cat Prd"
 
     Caption = 'Stockt. Depr.% Item C./Period';
     DataCaptionFields = "No.";
-    DrillDownPageID = "BET FN Stock Depr Item Cat Prd";
-    LookupPageID = "BET FN Stock Depr Item Cat Prd";
+    DrillDownPageId = "BET FN Stock Depr Item Cat Prd";
+    LookupPageId = "BET FN Stock Depr Item Cat Prd";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
         }
         field(2; "Stocktaking Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Stocktaking Date';
         }
         field(3; "Item Category Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
         field(4; "Season Age Group"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Season Age Group';
 
             trigger OnLookup()
@@ -62,7 +58,6 @@ table 5079351 "BET FN Stock Depr Item Cat Prd"
         }
         field(5; "Depreciation %"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Depreciation %';
             DecimalPlaces = 1 : 1;
 
@@ -83,7 +78,6 @@ table 5079351 "BET FN Stock Depr Item Cat Prd"
         }
         field(6; Division; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Divison Code';
             TableRelation = "BET FN Division";
         }
@@ -108,7 +102,7 @@ table 5079351 "BET FN Stock Depr Item Cat Prd"
         }
         field(9; "Value after Depreciation"; Decimal)
         {
-            CalcFormula = Sum("BET FN Stocktaking Depr Invt"."Value after Depreciation" where("No." = field("No."),
+            CalcFormula = sum("BET FN Stocktaking Depr Invt"."Value after Depreciation" where("No." = field("No."),
                                                                                           "Item Category Code" = field("Item Category Code"),
                                                                                           "Season Age Group" = field("Season Age Group")));
             Caption = 'Value after Depreciation';
@@ -133,20 +127,17 @@ table 5079351 "BET FN Stock Depr Item Cat Prd"
         }
         field(13; "Comparison Stocktaking"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Comparison Stocktaking';
             Editable = false;
             TableRelation = "BET FN Stocktaking Depr";
         }
         field(15; "Season Description"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Season Description';
             Editable = false;
         }
         field(16; "Depreciation Type"; Enum "BET FN Depreciation Type")
         {
-            DataClassification = CustomerContent;
             Caption = 'Depreciation Type';
         }
     }

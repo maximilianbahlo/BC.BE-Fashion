@@ -19,34 +19,33 @@ page 5232544 "BET FN Colour Entry Buffer"
     PopulateAllFields = true;
     SourceTable = "BET FN Colour Entry Buffer";
     SourceTableTemporary = true;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Code.';
+                    ToolTip = 'Specifies the Colour Code.';
 
                     trigger OnAssistEdit()
                     var
-                        Item_LT: Record Item;
-                        FashionSetup_LT: Record "BET FN Fashion Setup";
-                        Vendor_LT: Record Vendor;
-                        VendorColour_LT: Record "BET FN Vendor Colour";
-                        VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
                         Colour_LT: Record "BET FN Colour";
                         ColoursAssigned_LT: Record "BET FN Colours Assigned";
+                        FashionSetup_LT: Record "BET FN Fashion Setup";
+                        VendorColour_LT: Record "BET FN Vendor Colour";
+                        VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
+                        Item_LT: Record Item;
+                        Vendor_LT: Record Vendor;
                         PictureMgt_LC: Codeunit "BET FN Picture Mgt";
                         RecRef_LTR: RecordRef;
                     begin
@@ -110,32 +109,27 @@ page 5232544 "BET FN Colour Entry Buffer"
                 }
                 field(Picture; Rec.Picture)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture.';
+                    ToolTip = 'Specifies the Picture.';
                     Editable = false;
                     Enabled = false;
                 }
                 field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Statistic Colour Code.';
+                    ToolTip = 'Specifies the Statistic Colour Code.';
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Description.';
+                    ToolTip = 'Specifies the Colour Description.';
                 }
                 field("Vendor Colour Code"; Rec."Vendor Colour Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Colour Code.';
+                    ToolTip = 'Specifies the Vendor Colour Code.';
                     Editable = false;
                     Visible = VendorColourVisible_G;
                 }
                 field("Vendor Colour Description"; Rec."Vendor Colour Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Colour Description.';
+                    ToolTip = 'Specifies the Vendor Colour Description.';
                     Editable = false;
                     Visible = VendorColourVisible_G;
                 }

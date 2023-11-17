@@ -16,27 +16,24 @@ page 5079447 "BET FN Calendar"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field(Name; Rec.Name)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Name.';
+                    ToolTip = 'Specifies the Name.';
                     Editable = false;
                 }
                 field(City; Rec.City)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the City.';
+                    ToolTip = 'Specifies the City.';
                     Editable = false;
                 }
                 field("Salesman Purchaser Filter"; SalesmanPurchaserFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Salesman Purchaser Filter.';
+                    ToolTip = 'Specifies the Salesman Purchaser Filter.';
                     Caption = 'Person Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -57,20 +54,17 @@ page 5079447 "BET FN Calendar"
             }
             part(KalenderSubform; "BET FN Calendar Subpage")
             {
-                ApplicationArea = All;
                 SubPageView = sorting("Period Type", "Period Start");
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -78,7 +72,7 @@ page 5079447 "BET FN Calendar"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Base Calendar")
             {
@@ -99,9 +93,8 @@ page 5079447 "BET FN Calendar"
                 // }
                 action("&Where-Used List")
                 {
-                    ApplicationArea = All;
                     Caption = 'Where-Used List';
-                    Tooltip = 'Where-Used List';
+                    ToolTip = 'Where-Used List';
                     Image = "Where-Used";
 
                     trigger OnAction()
@@ -116,18 +109,17 @@ page 5079447 "BET FN Calendar"
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("&Maintain Base Calendar Changes")
                 {
-                    ApplicationArea = All;
                     Caption = 'Maintain Base Calendar Changes';
-                    Tooltip = 'Maintain Base Calendar Changes';
+                    ToolTip = 'Maintain Base Calendar Changes';
                     Image = Calendar;
-                    RunObject = Page "Base Calendar Changes";
+                    RunObject = page "Base Calendar Changes";
                     RunPageLink = "Base Calendar Code" = field("Primary Key");
                 }
             }

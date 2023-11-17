@@ -13,15 +13,14 @@ page 5407513 "BET FN Scnp Whse Shpt StatsDtl"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Control5079210)
             {
                 ShowCaption = false;
                 field(InputWS_N; WarehouseShipmentHeader_GT."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the InputWS_N.';
+                    ToolTip = 'Specifies the InputWS_N.';
                     Caption = 'WS-No.';
                     Editable = false;
                     TableRelation = "Warehouse Shipment Header";
@@ -32,55 +31,46 @@ page 5407513 "BET FN Scnp Whse Shpt StatsDtl"
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Item No. 2"; Rec."BET FN Item No 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No. 2.';
+                    ToolTip = 'Specifies the Item No. 2.';
                 }
                 field(Colour; Rec."BET FN Colour" + '  ' + Rec."BET FN Colour Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour.';
+                    ToolTip = 'Specifies the Colour.';
                     Caption = 'Colour';
                     Style = Attention;
                     StyleExpr = ColourAttention;
                 }
                 field("Size Run"; Rec."BET FN Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
                     Visible = false;
                 }
                 field(Size; Rec."BET FN Size")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size.';
+                    ToolTip = 'Specifies the Size.';
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Variant Code.';
+                    ToolTip = 'Specifies the Variant Code.';
                     Visible = false;
                 }
                 field("Qty. Outstanding"; Rec."Qty. Outstanding")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the outstanding quantity.';
+                    ToolTip = 'Specifies the outstanding quantity.';
                 }
                 field("Quantity in Package"; Rec."BET FN Quantity In Package")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity in Package.';
+                    ToolTip = 'Specifies the Quantity in Package.';
                     Caption = 'Quantity in Package';
                     DecimalPlaces = 0 : 2;
                 }
                 field("To Pack"; Rec."Qty. Outstanding" - Rec."BET FN Quantity In Package")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity To Pack.';
+                    ToolTip = 'Specifies the Quantity To Pack.';
                     BlankZero = true;
                     Caption = 'To Pack';
                     DecimalPlaces = 0 : 2;

@@ -11,53 +11,44 @@ table 5079322 "BET FN Label Print Job Trkg Ln"
         field(1; "Document No."; Code[20])
         {
             Caption = 'Document No.';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Label Print Job Header";
         }
         field(2; "Document Line No."; Integer)
         {
             Caption = 'Document Line No.';
-            DataClassification = CustomerContent;
         }
         field(3; "Line No."; Integer)
         {
             Caption = 'Line No.';
-            DataClassification = CustomerContent;
         }
         field(4; "Item No."; Code[20])
         {
             Caption = 'Item No.';
-            DataClassification = CustomerContent;
             TableRelation = Item;
         }
         field(5; "Variant Code"; Code[10])
         {
             Caption = 'Variant Code';
-            DataClassification = CustomerContent;
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(6; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(7; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(8; Size; Code[10])
         {
             Caption = 'Size Code';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(9; "Serial No."; Code[50])
         {
             Caption = 'Serial No.';
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -67,7 +58,6 @@ table 5079322 "BET FN Label Print Job Trkg Ln"
         field(10; "Lot No."; Code[50])
         {
             Caption = 'Lot No.';
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -78,7 +68,6 @@ table 5079322 "BET FN Label Print Job Trkg Ln"
         {
             BlankZero = true;
             Caption = 'Quantity';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 0;
             MinValue = 0;
         }

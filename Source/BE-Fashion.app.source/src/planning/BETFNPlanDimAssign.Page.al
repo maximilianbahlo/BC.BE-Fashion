@@ -5,10 +5,10 @@ page 5407581 "BET FN Plan. Dim. Assign."
     PageType = List;
     SourceTable = "BET FN Plan. Dim. Assign.";
     UsageCategory = Lists;
-    
+
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(General)
             {

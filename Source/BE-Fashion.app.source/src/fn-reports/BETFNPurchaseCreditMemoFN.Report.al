@@ -491,7 +491,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                     }
                     dataitem(DimensionLoop2; "Integer")
                     {
-                        DataItemTableView = sorting(Number) WHERE(Number = filter(1 ..));
+                        DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                         column(DimText_DimensionLoop2; DimText)
                         {
                         }
@@ -552,8 +552,8 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                         SizesAssigned_LT: Record "BET FN Sizes Assigned";
                         FashionDocumentMgt_LT: Codeunit "BET FN Fashion Document Mgt";
                         RecRef_LTR: RecordRef;
-                        OutStream_L: OutStream;
                         InStream_L: InStream;
+                        OutStream_L: OutStream;
                     begin
                         if (Type = Type::"G/L Account") and (not ShowInternalInfo) then
                             "No." := '';
@@ -613,8 +613,8 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                     var
                         PurchCrMemoLine: Record "Purch. Cr. Memo Line";
                         VATIdentifier: Code[10];
-                        VatTxt: Label '%1% VAT', Comment = '%1';
                         VatAmountTxt: Label 'VAT Amount';
+                        VatTxt: Label '%1% VAT', Comment = '%1';
                     begin
                         // FN TB 11.07.14 ...
                         if PrintMatrix_G then
@@ -1463,9 +1463,9 @@ report 5079406 "BET FN Purchase Credit Memo FN"
 
                     trigger OnPreDataItem()
                     var
-                        VatAmountSpecTxt: Label 'VAT Amount Specification in ';
-                        LocalCurrencyTxt: Label 'Local Currency';
                         ExchangeRateTxt: Label 'Exchange rate: %1/%2', Comment = '%1 %2';
+                        LocalCurrencyTxt: Label 'Local Currency';
+                        VatAmountSpecTxt: Label 'VAT Amount Specification in ';
                     begin
                         if (not GLSetup."Print VAT specification in LCY") or
                            ("Purch. Cr. Memo Hdr."."Currency Code" = '')
@@ -1662,7 +1662,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -1810,120 +1810,120 @@ report 5079406 "BET FN Purchase Credit Memo FN"
     end;
 
     var
-        GLSetup: Record "General Ledger Setup";
+        TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
+        TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
         CompanyInfo: Record "Company Information";
-        SalesPurchPerson: Record "Salesperson/Purchaser";
-        TempVATAmountLine_GTT: Record "VAT Amount Line" temporary;
+        CurrExchRate: Record "Currency Exchange Rate";
         DimSetEntry1: Record "Dimension Set Entry";
         DimSetEntry2: Record "Dimension Set Entry";
-        RespCenter: Record "Responsibility Center";
-        CurrExchRate: Record "Currency Exchange Rate";
+        GLSetup: Record "General Ledger Setup";
         Item_GT: Record Item;
-        Vendor_GT: Record Vendor;
         PurchCrMemoLine_GT: Record "Purch. Cr. Memo Line";
-        TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
-        TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
+        RespCenter: Record "Responsibility Center";
+        SalesPurchPerson: Record "Salesperson/Purchaser";
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
-        TempBlob_GC: Codeunit "Temp Blob";
+        TempVATAmountLine_GTT: Record "VAT Amount Line" temporary;
+        Vendor_GT: Record Vendor;
+        FashionLayoutMgt_GC: Codeunit "BET FN Fashion Layout Mgt";
         MatrixMgt_GC: Codeunit "BET FN Matrix Mgt";
-        PurchCrMemoCountPrinted: Codeunit "PurchCrMemo-Printed";
         FormatAddr: Codeunit "Format Address";
         FormatDocument: Codeunit "Format Document";
+        PurchCrMemoCountPrinted: Codeunit "PurchCrMemo-Printed";
         SegManagement: Codeunit SegManagement;
-        FashionLayoutMgt_GC: Codeunit "BET FN Fashion Layout Mgt";
-        VendAddr: array[8] of Text[50];
-        ShipToAddr: array[8] of Text[50];
-        CompanyAddr: array[8] of Text[50];
-        ReturnOrderNoText: Text[80];
-        PurchaserText: Text[30];
-        VATNoText: Text[80];
-        ReferenceText: Text[80];
-        AppliedToText: Text[40];
-        TotalText: Text[50];
-        TotalInclVATText: Text[50];
-        TotalExclVATText: Text[50];
-        AllowInvDiscount: Text[30];
-        PricesIncludingVAT: Text[30];
-        VATAmountText: Text[30];
-        MoreLines: Boolean;
-        NoOfCopies: Integer;
-        NoOfLoops: Integer;
-        CopyText: Text[30];
-        DimText: Text[120];
-        OldDimText: Text[75];
-        ShowInternalInfo: Boolean;
+        TempBlob_GC: Codeunit "Temp Blob";
+        CompressSizes_G: Boolean;
         Continue: Boolean;
+        FirstComment_G: Boolean;
         LogInteraction: Boolean;
-        VALVATBaseLCY: Decimal;
-        VALVATAmountLCY: Decimal;
-        VALSpecLCYHeader: Text[80];
-        VALExchRate: Text[50];
-        CalculatedExchRate: Decimal;
-        RegNoText: Text[20];
         LogInteractionEnable: Boolean;
-        TotalSubTotal: Decimal;
+        MoreLines: Boolean;
+        PrintAllSizes_G: Boolean;
+        PrintDescr2_G: Boolean;
+        PrintFourthMatrixLine_G: Boolean;
+        PrintItemPicture_G: Boolean;
+        PrintLogo_G: Boolean;
+        PrintMatrix_G: Boolean;
+        PrintNonItemDiscountCaption_G: Boolean;
+        PrintNonItemLineCaptions_G: Boolean;
+        PrintReferenceSize_G: Boolean;
+        PrintSecondMatrixLine_G: Boolean;
+        PrintThirdMatrixLine_G: Boolean;
+        ShowInternalInfo: Boolean;
+        UseEpostLayout_G: Boolean;
+        CurrencyCode_G: Code[10];
+        SizeFromComment_G: Code[10];
+        ReportItemNo_G: Code[20];
+        CalculatedExchRate: Decimal;
         TotalAmount: Decimal;
         TotalAmountInclVAT: Decimal;
         TotalAmountVAT: Decimal;
         TotalInvoiceDiscountAmount: Decimal;
         TotalPaymentDiscountOnVAT: Decimal;
-        PhoneNoCaptionLbl: Label 'Phone No.';
-        VATRegNoCaptionLbl: Label 'VAT Registration No.';
-        GiroNoCaptionLbl: Label 'Giro No.';
-        BankNameCaptionLbl: Label 'Bank';
-        BankAccountNoCaptionLbl: Label 'Account No.';
-        PurchCrMemoNoCaptionLbl: Label 'Credit Memo No.';
-        PostingDateCaptionLbl: Label 'Posting Date';
-        TotalCaptionLbl: Label 'Total';
-        HeaderDimensionsCaptionLbl: Label 'Header Dimensions';
-        DirectUnitCostCaptionLbl: Label 'Price';
+        TotalSubTotal: Decimal;
+        VALVATAmountLCY: Decimal;
+        VALVATBaseLCY: Decimal;
+        NoOfCopies: Integer;
+        NoOfLoops: Integer;
         AmountCaptionLbl: Label 'Amount';
-        SubtotalCaptionLbl: Label 'Subtotal';
-        PaymentDiscAmtCaptionLbl: Label 'Payment Discount on VAT';
-        LineDimensionsCaptionLbl: Label 'Line Dimensions';
-        VATAmountSpecificationCaptionLbl: Label 'VAT Amount Specification';
-        LineAmountCaptionLbl: Label 'Line Amount';
-        InvDiscBaseAmtCaptionLbl: Label 'Invoice Discount Base Amount';
-        ShipToAddressCaptionLbl: Label 'Ship-to Address';
-        InvDiscountAmountCaptionLbl: Label 'Invoice Discount Amount';
-        VATCaptionLbl: Label 'VAT %';
-        VATBaseCaptionLbl: Label 'VAT Base';
-        VATAmountCaptionLbl: Label 'VAT Amount';
-        VATIdentifierCaptionLbl: Label 'VAT Identifier';
-        HomePageCaptionLbl: Label 'Home Page';
-        EMailCaptionLbl: Label 'E-Mail';
-        DocumentDateCaptionLbl: Label 'Document Date';
-        PageCaptionLbl: Label 'Page';
-        CurrencyCode_G: Code[10];
-        SizeFromComment_G: Code[10];
-        PrintMatrix_G: Boolean;
-        PrintAllSizes_G: Boolean;
-        CompressSizes_G: Boolean;
-        PrintSecondMatrixLine_G: Boolean;
-        PrintThirdMatrixLine_G: Boolean;
-        PrintFourthMatrixLine_G: Boolean;
-        PrintItemPicture_G: Boolean;
-        PrintLogo_G: Boolean;
-        SrLbl: Label 'SR';
-        DiscLbl: Label 'Disc. %';
-        UomLbl: Label 'UOM';
-        TotalLbl: Label 'Total';
-        QtyLbl: Label 'Qty';
         AmountLbl: Label 'Amount';
-        SizeLbl: Label 'Size';
-        YourRefLbl: Label 'Your Reference';
-        PrintNonItemLineCaptions_G: Boolean;
-        PrintNonItemDiscountCaption_G: Boolean;
-        FirstComment_G: Boolean;
+        AppliesToLbl: Label '(Applies to %1 %2)', Comment = '%1 %2';
+        BankAccountNoCaptionLbl: Label 'Account No.';
+        BankNameCaptionLbl: Label 'Bank';
         ColourLbl: Label 'Colour';
-        PrintDescr2_G: Boolean;
-        UseEpostLayout_G: Boolean;
-        ReportItemNo_G: Code[20];
+        CopyLbl: Label 'COPY';
+        DirectUnitCostCaptionLbl: Label 'Price';
+        DiscLbl: Label 'Disc. %';
+        DocumentDateCaptionLbl: Label 'Document Date';
+        EMailCaptionLbl: Label 'E-Mail';
+        GiroNoCaptionLbl: Label 'Giro No.';
+        HeaderDimensionsCaptionLbl: Label 'Header Dimensions';
+        HomePageCaptionLbl: Label 'Home Page';
+        InvDiscBaseAmtCaptionLbl: Label 'Invoice Discount Base Amount';
+        InvDiscountAmountCaptionLbl: Label 'Invoice Discount Amount';
+        LineAmountCaptionLbl: Label 'Line Amount';
+        LineDimensionsCaptionLbl: Label 'Line Dimensions';
+        PageCaptionLbl: Label 'Page';
+        PaymentDiscAmtCaptionLbl: Label 'Payment Discount on VAT';
+        PhoneNoCaptionLbl: Label 'Phone No.';
+        PostingDateCaptionLbl: Label 'Posting Date';
+        PurchCrMemoNoCaptionLbl: Label 'Credit Memo No.';
+        QtyLbl: Label 'Qty';
+        ShipToAddressCaptionLbl: Label 'Ship-to Address';
+        SizeLbl: Label 'Size';
+        SrLbl: Label 'SR';
+        SubtotalCaptionLbl: Label 'Subtotal';
+        TotalCaptionLbl: Label 'Total';
+        TotalLbl: Label 'Total';
+        UomLbl: Label 'UOM';
+        VATAmountCaptionLbl: Label 'VAT Amount';
+        VATAmountSpecificationCaptionLbl: Label 'VAT Amount Specification';
+        VATBaseCaptionLbl: Label 'VAT Base';
+        VATCaptionLbl: Label 'VAT %';
+        VATIdentifierCaptionLbl: Label 'VAT Identifier';
+        VATRegNoCaptionLbl: Label 'VAT Registration No.';
+        YourRefLbl: Label 'Your Reference';
+        RegNoText: Text[20];
+        AllowInvDiscount: Text[30];
+        CopyText: Text[30];
+        PricesIncludingVAT: Text[30];
+        PurchaserText: Text[30];
+        VATAmountText: Text[30];
+        AppliedToText: Text[40];
+        CompanyAddr: array[8] of Text[50];
         FooterArray_G: array[4, 4] of Text[50];
         ItemReferenceNoCaption_G: Text[50];
-        PrintReferenceSize_G: Boolean;
-        AppliesToLbl: Label '(Applies to %1 %2)', Comment = '%1 %2';
-        CopyLbl: Label 'COPY';
+        ShipToAddr: array[8] of Text[50];
+        TotalExclVATText: Text[50];
+        TotalInclVATText: Text[50];
+        TotalText: Text[50];
+        VALExchRate: Text[50];
+        VendAddr: array[8] of Text[50];
+        OldDimText: Text[75];
+        ReferenceText: Text[80];
+        ReturnOrderNoText: Text[80];
+        VALSpecLCYHeader: Text[80];
+        VATNoText: Text[80];
+        DimText: Text[120];
     // Text000: Label 'Purchaser';
     // Text001: Label 'Total %1';
     // Text002: Label 'Total %1 Incl. VAT';

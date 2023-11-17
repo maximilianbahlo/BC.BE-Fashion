@@ -13,45 +13,37 @@ table 5407540 "BET FN Transfer Order Stats"
     {
         field(1; "Entry No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Entry No.';
         }
         field(10; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
         }
         field(20; "Transfer-from Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Transfer-from Code';
             TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(21; "Transfer-from Name"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Transfer-from Name';
         }
         field(22; "Transfer-from Name 2"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Transfer-from Name 2';
         }
         field(23; "Transfer-from Address"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Transfer-from Address';
         }
         field(24; "Transfer-from Address 2"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Transfer-from Address 2';
         }
         field(25; "Transfer-from Post Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Transfer-from Post Code';
-            TableRelation = if ("Trsf.-from Country/Region Code" = CONST('')) "Post Code"
+            TableRelation = if ("Trsf.-from Country/Region Code" = const('')) "Post Code"
             else
             if ("Trsf.-from Country/Region Code" = filter(<> '')) "Post Code" where("Country/Region Code" = field("Trsf.-from Country/Region Code"));
             //This property is currently not supported
@@ -60,7 +52,6 @@ table 5407540 "BET FN Transfer Order Stats"
         }
         field(26; "Transfer-from City"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Transfer-from City';
             TableRelation = if ("Trsf.-from Country/Region Code" = const('')) "Post Code".City
             else
@@ -71,39 +62,32 @@ table 5407540 "BET FN Transfer Order Stats"
         }
         field(28; "Trsf.-from Country/Region Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Trsf.-from Country/Region Code';
             TableRelation = "Country/Region";
         }
         field(30; "Transfer-to Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Transfer-to Code';
             TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(31; "Transfer-to Name"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Transfer-to Name';
         }
         field(32; "Transfer-to Name 2"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Transfer-to Name 2';
         }
         field(33; "Transfer-to Address"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Transfer-to Address';
         }
         field(34; "Transfer-to Address 2"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Transfer-to Address 2';
         }
         field(35; "Transfer-to Post Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Transfer-to Post Code';
             TableRelation = "Post Code";
             //This property is currently not supported
@@ -112,7 +96,6 @@ table 5407540 "BET FN Transfer Order Stats"
         }
         field(36; "Transfer-to City"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Transfer-to City';
             TableRelation = if ("Trsf.-to Country/Region Code" = const('')) "Post Code".City
             else
@@ -123,13 +106,11 @@ table 5407540 "BET FN Transfer Order Stats"
         }
         field(38; "Trsf.-to Country/Region Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Trsf.-to Country/Region Code';
             TableRelation = "Country/Region";
         }
         field(40; Status; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Status';
             Editable = false;
             OptionCaption = 'Open,Released';
@@ -137,83 +118,69 @@ table 5407540 "BET FN Transfer Order Stats"
         }
         field(41; "Order Season"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Order Season';
             TableRelation = "BET FN Season";
         }
         field(100; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(101; "Item No. 2"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No. 2';
         }
         field(102; "Item Description"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item Description';
         }
         field(103; "Item Description 2"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item Description';
         }
         field(104; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(105; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(106; "Colour Description"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Description = 'BEDAV USC 21.10.15 Text30 => Text50';
         }
         field(107; Brand; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Brand Code';
             Enabled = false;
             TableRelation = "BET FN Brand";
         }
         field(108; Season; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Season Code';
             TableRelation = "BET FN Season";
         }
         field(110; "Shipment Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Shipment Date';
         }
         field(111; "Receipt Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Receipt Date';
         }
         field(200; Quantity; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity';
             DecimalPlaces = 0 : 2;
         }
         field(201; "Outstanding Quantity"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Outstanding Quantity';
             DecimalPlaces = 0 : 2;
@@ -221,14 +188,12 @@ table 5407540 "BET FN Transfer Order Stats"
         }
         field(202; "Quantity Shipped"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity Shipped';
             DecimalPlaces = 0 : 2;
         }
         field(203; "Quantity Received"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity Received';
             DecimalPlaces = 0 : 2;
@@ -236,14 +201,12 @@ table 5407540 "BET FN Transfer Order Stats"
         }
         field(204; "Quantity in Whs. Shipment"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity in Whs. Shipment';
             DecimalPlaces = 0 : 2;
         }
         field(205; "Quantity in Whs. Receipt"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity in Whs. Shipment';
             DecimalPlaces = 0 : 2;
@@ -336,7 +299,7 @@ table 5407540 "BET FN Transfer Order Stats"
         key(Key1; "Entry No.")
         {
             Clustered = true;
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
     }
 
@@ -367,8 +330,8 @@ table 5407540 "BET FN Transfer Order Stats"
 
     procedure OpenTransferOrderStatistic(DocumentNoFilter_P: Text; TransferfromCodeFilter_P: Text; TransfertoCodeFilter_P: Text; OrderSeasonFilter_P: Text; StatusFilter_P: Text; ShipmentDateFilter_P: Text; ReceiptDateFilter_P: Text; ItemNoFilter_P: Text; ItemNo2Filter_P: Text; ColourFilter_P: Text; SizeRunFilter_P: Text)
     var
-        TransferOrderStatistic_LT: Record "BET FN Transfer Order Stats";
         TempTransferOrderStatistic_LTT: Record "BET FN Transfer Order Stats" temporary;
+        TransferOrderStatistic_LT: Record "BET FN Transfer Order Stats";
         TransferOrderStatistic_LP: Page "BET FN Transfer Order Stats";
     begin
         TransferOrderStatistic_LT.Reset();

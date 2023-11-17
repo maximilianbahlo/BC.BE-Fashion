@@ -5,30 +5,26 @@
 table 5079347 "BET FN Sales Bonus"
 {
     Caption = 'Sales Bonus Codes';
-    DrillDownPageID = "BET FN Sales Bonus";
-    LookupPageID = "BET FN Sales Bonus";
+    DrillDownPageId = "BET FN Sales Bonus";
+    LookupPageId = "BET FN Sales Bonus";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(2; Description; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; Amount; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Amount';
         }
         field(4; Type; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Type';
             OptionCaption = 'Amount,Percent';
             OptionMembers = Amount,Percent;
@@ -38,7 +34,6 @@ table 5079347 "BET FN Sales Bonus"
         }
         field(5; "Sales Bonus Type"; Enum "BET FN Sales Bonus Type")
         {
-            DataClassification = CustomerContent;
             Caption = 'Sales Bonus Type';
         }
     }

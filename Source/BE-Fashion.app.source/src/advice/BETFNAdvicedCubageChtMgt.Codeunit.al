@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5407514 "BET FN Adviced Cubage Cht Mgt"
 {
-    // BEDAV FD 17.03.16 New object to display adviced volume (bar chart) with total volume trend (line chart)
 
-
-    trigger OnRun()
-    begin
-    end;
 
     var
         UserChartPeriodSetup_GT: Record "BET FN User Chart Period Setup";
@@ -39,8 +34,8 @@ codeunit 5407514 "BET FN Adviced Cubage Cht Mgt"
     procedure DrillDown(var BusChartBuf_PT: Record "Business Chart Buffer")
     var
         AdviceHeader_LT: Record "BET FN Advice Header";
-        ToDate_L: Date;
         FromDate_L: Date;
+        ToDate_L: Date;
         MeasureValueString_L: Text;
     begin
         GetChartSetupForCurrentUser();
@@ -62,8 +57,8 @@ codeunit 5407514 "BET FN Adviced Cubage Cht Mgt"
     local procedure CalcExpectedReceipts(var BusChartBuf_PT: Record "Business Chart Buffer"; NoOfPeriods_P: Decimal)
     var
         AdviceHeader_LT: Record "BET FN Advice Header";
-        TransportMethod_LT: Record "Transport Method";
         TempTransportMethod_LTT: Record "Transport Method" temporary;
+        TransportMethod_LT: Record "Transport Method";
         TotalVolume_L: array[100] of Decimal;
         Volume_L: array[100] of Decimal;
     begin

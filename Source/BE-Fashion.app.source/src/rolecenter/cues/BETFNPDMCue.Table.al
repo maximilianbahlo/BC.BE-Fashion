@@ -12,7 +12,6 @@ table 5232582 "BET FN PDM Cue"
     {
         field(1; "Primary Key"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Primary Key';
         }
         field(10; "Due Date Filter"; Date)
@@ -63,7 +62,7 @@ table 5232582 "BET FN PDM Cue"
         }
         field(63; "Not Finished QC Documents"; Integer)
         {
-            CalcFormula = Count("BET FN Quality Check Header" where("QM Released (Yes/No)" = const(true),
+            CalcFormula = count("BET FN Quality Check Header" where("QM Released (Yes/No)" = const(true),
                                                               Finished = const(false)));
             Caption = 'Not Finished QC Documents';
             Description = 'BEDAV SF 30.05.16';
@@ -131,7 +130,7 @@ table 5232582 "BET FN PDM Cue"
         }
         field(107; "Models - Sale"; Integer)
         {
-            CalcFormula = Count(Item where("BET FN Ingredient" = const(false),
+            CalcFormula = count(Item where("BET FN Ingredient" = const(false),
                                            "BET FN Item Type" = const(Production),
                                            "BET FN Model Status" = const(Sale)));
             Caption = 'Models - Sale';

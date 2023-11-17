@@ -14,59 +14,50 @@ page 5079207 "BET FN Size Run Card"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Options)
             {
                 Caption = 'Options';
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Short Description"; Rec."Short Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Short Description.';
+                    ToolTip = 'Specifies the Short Description.';
                 }
                 field("Size Run Group"; Rec."Size Run Group")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run Group.';
+                    ToolTip = 'Specifies the Size Run Group.';
                 }
                 field("Size Run Group Sequence"; Rec."Size Run Group Sequence")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run Group Sequence.';
+                    ToolTip = 'Specifies the Size Run Group Sequence.';
                 }
                 field("No. of Sizes"; Rec."No. of Sizes")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Sizes.';
+                    ToolTip = 'Specifies the number of Sizes.';
                 }
             }
             part(Control11; "BET FN Sizes Assigned Subpage")
             {
-                ApplicationArea = All;
                 SubPageLink = "Size Run" = field(Code);
                 SubPageView = sorting("Size Run", Sequence, Size);
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -74,15 +65,14 @@ page 5079207 "BET FN Size Run Card"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             action("Country Size Translation")
             {
-                ApplicationArea = All;
                 Caption = 'Country Size Translation';
-                Tooltip = 'Country Size Translation';
+                ToolTip = 'Country Size Translation';
                 Image = CountryRegion;
-                RunObject = Page "BET FN Country Size Tranln";
+                RunObject = page "BET FN Country Size Tranln";
                 RunPageLink = "Size Run" = field(Code);
             }
         }

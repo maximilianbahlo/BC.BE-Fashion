@@ -79,8 +79,8 @@ codeunit 5079226 "BET FN Purch Post IC Post Func"
     procedure CheckICDocument(PurchHeader_PT: Record "Purchase Header")
     var
         PurchLine_LT: Record "Purchase Line";
-        OnlyItemsCanBeTransferredIcErr: Label 'Only items can be transferred intercompany.';
         OnlyDocumentTypesCanBeTransferredIcErr: Label 'Only document types %1 or %2 can be transferred intercompany.', Comment = '%1 %2';
+        OnlyItemsCanBeTransferredIcErr: Label 'Only items can be transferred intercompany.';
     begin
         if (PurchHeader_PT."Pay-to IC Partner Code" = '') or PurchHeader_PT."BET FN Crtd Frm ICInbx Transac" then
             exit;

@@ -12,31 +12,27 @@ page 5232641 "BET FN Advanced Text Mgt Cats"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079205; Links)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079206; Notes)
             {
-                ApplicationArea = All;
             }
         }
     }

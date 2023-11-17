@@ -13,15 +13,14 @@ page 5079439 "BET FN Employees To Do List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group("Tasks Deadline")
             {
                 Caption = 'Tasks Deadline';
                 field("Period Type"; AnalysisPeriodType)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Period Type.';
+                    ToolTip = 'Specifies the Period Type.';
                     Caption = 'View by';
 
                     trigger OnValidate()
@@ -31,8 +30,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("Qty. Type"; QtyType_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity Type.';
+                    ToolTip = 'Specifies the Quantity Type.';
                     Caption = 'View as';
                     OptionCaption = 'Net Change,Balance at Date';
 
@@ -47,18 +45,15 @@ page 5079439 "BET FN Employees To Do List"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Name; Rec.Name)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Name.';
+                    ToolTip = 'Specifies the Name.';
                 }
                 field("Total Nos Tasks"; TotalNosTasks_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Total No. of Tasks.';
+                    ToolTip = 'Specifies the Total No. of Tasks.';
                     Caption = 'ToDos Total';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -76,8 +71,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[1]"; MATRIX_CellData[1])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [1].';
+                    ToolTip = 'Specifies the Cell Data [1].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[1];
                     DecimalPlaces = 0 : 0;
@@ -90,8 +84,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[2]"; MATRIX_CellData[2])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [2].';
+                    ToolTip = 'Specifies the Cell Data [2].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[2];
                     DecimalPlaces = 0 : 0;
@@ -104,8 +97,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[3]"; MATRIX_CellData[3])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [3].';
+                    ToolTip = 'Specifies the Cell Data [3].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[3];
                     DecimalPlaces = 0 : 0;
@@ -118,8 +110,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[4]"; MATRIX_CellData[4])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [4].';
+                    ToolTip = 'Specifies the Cell Data [4].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[4];
                     DecimalPlaces = 0 : 0;
@@ -132,8 +123,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[5]"; MATRIX_CellData[5])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [5].';
+                    ToolTip = 'Specifies the Cell Data [5].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[5];
                     DecimalPlaces = 0 : 0;
@@ -146,8 +136,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[6]"; MATRIX_CellData[6])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [6].';
+                    ToolTip = 'Specifies the Cell Data [6].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[6];
                     DecimalPlaces = 0 : 0;
@@ -160,8 +149,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[7]"; MATRIX_CellData[7])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [7].';
+                    ToolTip = 'Specifies the Cell Data [7].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[7];
                     DecimalPlaces = 0 : 0;
@@ -174,8 +162,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[8]"; MATRIX_CellData[8])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [8].';
+                    ToolTip = 'Specifies the Cell Data [8].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[8];
                     DecimalPlaces = 0 : 0;
@@ -188,8 +175,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[9]"; MATRIX_CellData[9])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [9].';
+                    ToolTip = 'Specifies the Cell Data [9].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[9];
                     DecimalPlaces = 0 : 0;
@@ -202,8 +188,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[10]"; MATRIX_CellData[10])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [10].';
+                    ToolTip = 'Specifies the Cell Data [10].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[10];
                     DecimalPlaces = 0 : 0;
@@ -216,8 +201,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[11]"; MATRIX_CellData[11])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [11].';
+                    ToolTip = 'Specifies the Cell Data [11].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[11];
                     DecimalPlaces = 0 : 0;
@@ -230,8 +214,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[12]"; MATRIX_CellData[12])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [12].';
+                    ToolTip = 'Specifies the Cell Data [12].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[12];
                     DecimalPlaces = 0 : 0;
@@ -244,8 +227,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[13]"; MATRIX_CellData[13])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [13].';
+                    ToolTip = 'Specifies the Cell Data [13].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[13];
                     DecimalPlaces = 0 : 0;
@@ -258,8 +240,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[14]"; MATRIX_CellData[14])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [14].';
+                    ToolTip = 'Specifies the Cell Data [14].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[14];
                     DecimalPlaces = 0 : 0;
@@ -272,8 +253,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[15]"; MATRIX_CellData[15])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [15].';
+                    ToolTip = 'Specifies the Cell Data [15].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[15];
                     DecimalPlaces = 0 : 0;
@@ -286,8 +266,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[16]"; MATRIX_CellData[16])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [16].';
+                    ToolTip = 'Specifies the Cell Data [16].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[16];
                     DecimalPlaces = 0 : 0;
@@ -300,8 +279,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[17]"; MATRIX_CellData[17])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [17].';
+                    ToolTip = 'Specifies the Cell Data [17].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[17];
                     DecimalPlaces = 0 : 0;
@@ -314,8 +292,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[18]"; MATRIX_CellData[18])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [18].';
+                    ToolTip = 'Specifies the Cell Data [18].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[18];
                     DecimalPlaces = 0 : 0;
@@ -328,8 +305,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[19]"; MATRIX_CellData[19])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [19].';
+                    ToolTip = 'Specifies the Cell Data [19].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[19];
                     DecimalPlaces = 0 : 0;
@@ -342,8 +318,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[20]"; MATRIX_CellData[20])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [20].';
+                    ToolTip = 'Specifies the Cell Data [20].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[20];
                     DecimalPlaces = 0 : 0;
@@ -356,8 +331,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[21]"; MATRIX_CellData[21])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [21].';
+                    ToolTip = 'Specifies the Cell Data [21].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[21];
                     DecimalPlaces = 0 : 0;
@@ -370,8 +344,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[22]"; MATRIX_CellData[22])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [22].';
+                    ToolTip = 'Specifies the Cell Data [22].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[22];
                     DecimalPlaces = 0 : 0;
@@ -384,8 +357,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[23]"; MATRIX_CellData[23])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [23].';
+                    ToolTip = 'Specifies the Cell Data [23].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[23];
                     DecimalPlaces = 0 : 0;
@@ -398,8 +370,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[24]"; MATRIX_CellData[24])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [24].';
+                    ToolTip = 'Specifies the Cell Data [24].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[24];
                     DecimalPlaces = 0 : 0;
@@ -412,8 +383,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[25]"; MATRIX_CellData[25])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [25].';
+                    ToolTip = 'Specifies the Cell Data [25].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[25];
                     DecimalPlaces = 0 : 0;
@@ -426,8 +396,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[26]"; MATRIX_CellData[26])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [26].';
+                    ToolTip = 'Specifies the Cell Data [26].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[26];
                     DecimalPlaces = 0 : 0;
@@ -440,8 +409,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[27]"; MATRIX_CellData[27])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [27].';
+                    ToolTip = 'Specifies the Cell Data [27].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[27];
                     DecimalPlaces = 0 : 0;
@@ -454,8 +422,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[28]"; MATRIX_CellData[28])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [28].';
+                    ToolTip = 'Specifies the Cell Data [28].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[28];
                     DecimalPlaces = 0 : 0;
@@ -468,8 +435,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[29]"; MATRIX_CellData[29])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [29].';
+                    ToolTip = 'Specifies the Cell Data [29].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[29];
                     DecimalPlaces = 0 : 0;
@@ -482,8 +448,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[30]"; MATRIX_CellData[30])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [30].';
+                    ToolTip = 'Specifies the Cell Data [30].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[30];
                     DecimalPlaces = 0 : 0;
@@ -496,8 +461,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[31]"; MATRIX_CellData[31])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [31].';
+                    ToolTip = 'Specifies the Cell Data [31].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[31];
                     DecimalPlaces = 0 : 0;
@@ -510,8 +474,7 @@ page 5079439 "BET FN Employees To Do List"
                 }
                 field("MATRIX_CellData[32]"; MATRIX_CellData[32])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cell Data [32].';
+                    ToolTip = 'Specifies the Cell Data [32].';
                     BlankZero = true;
                     CaptionClass = '3,' + MATRIX_CaptionSet[32];
                     DecimalPlaces = 0 : 0;
@@ -528,13 +491,12 @@ page 5079439 "BET FN Employees To Do List"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Previous Set")
             {
-                ApplicationArea = All;
                 Caption = 'Previous Set';
-                Tooltip = 'Previous Set';
+                ToolTip = 'Previous Set';
                 Image = PreviousSet;
 
                 trigger OnAction()
@@ -544,9 +506,8 @@ page 5079439 "BET FN Employees To Do List"
             }
             action("Previous Column")
             {
-                ApplicationArea = All;
                 Caption = 'Previous Column';
-                Tooltip = 'Previous Column';
+                ToolTip = 'Previous Column';
                 Image = PreviousRecord;
 
                 trigger OnAction()
@@ -556,9 +517,8 @@ page 5079439 "BET FN Employees To Do List"
             }
             action("Next Column")
             {
-                ApplicationArea = All;
                 Caption = 'Next Column';
-                Tooltip = 'Next Column';
+                ToolTip = 'Next Column';
                 Image = NextRecord;
 
                 trigger OnAction()
@@ -568,9 +528,8 @@ page 5079439 "BET FN Employees To Do List"
             }
             action("Next Set")
             {
-                ApplicationArea = All;
                 Caption = 'Next Set';
-                Tooltip = 'Next Set';
+                ToolTip = 'Next Set';
                 Image = NextSet;
 
                 trigger OnAction()
@@ -633,19 +592,19 @@ page 5079439 "BET FN Employees To Do List"
     end;
 
     var
-        PurchPerson_GT: Record "Salesperson/Purchaser";
         MatrixRecord_GT: Record Date;
         MatrixRecords_GT: array[32] of Record Date;
-        AnalysisPeriodType: Enum "Analysis Period Type";
-        QtyType_G: Option "Net Change","Balance at Date";
-        RoundingFactor_G: Option "None","1","1000","1000000";
-        TotalNosTasks_G: Decimal;
-        MATRIX_SetWanted: Option Initial,Previous,Same,Next,PreviousColumn,NextColumn;
+        PurchPerson_GT: Record "Salesperson/Purchaser";
         MATRIX_CellData: array[32] of Decimal;
+        TotalNosTasks_G: Decimal;
+        AnalysisPeriodType: Enum "Analysis Period Type";
+        MATRIX_CurrSetLength: Integer;
+        MATRIX_SetWanted: Option Initial,Previous,Same,Next,PreviousColumn,NextColumn;
+        QtyType_G: Option "Net Change","Balance at Date";
+        RoundingFactor_G: Option None,"1","1000","1000000";
+        MATRIX_CaptionRange: Text[100];
         MATRIX_CaptionSet: array[32] of Text[100];
         MATRIX_PKFirstRecInCurrSet: Text[100];
-        MATRIX_CaptionRange: Text[100];
-        MATRIX_CurrSetLength: Integer;
 
     local procedure SetDateFilter(ColumnID_P: Integer)
     begin

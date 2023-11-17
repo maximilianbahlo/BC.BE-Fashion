@@ -9,10 +9,11 @@ page 5079374 "BET FN NOS Proposal"
     PageType = Document;
     SourceTable = "BET FN NOS Proposal Header";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -22,8 +23,7 @@ page 5079374 "BET FN NOS Proposal"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the No.';
+                        ToolTip = 'Specifies the No.';
 
                         trigger OnAssistEdit()
                         begin
@@ -33,23 +33,19 @@ page 5079374 "BET FN NOS Proposal"
                     }
                     field("Start Date"; Rec."Start Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Start Date.';
+                        ToolTip = 'Specifies the Start Date.';
                     }
                     field("Ending Date"; Rec."Ending Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Ending Date.';
+                        ToolTip = 'Specifies the Ending Date.';
                     }
                     field(Description; Rec.Description)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Description.';
+                        ToolTip = 'Specifies the Description.';
                     }
                     field("Price Group"; Rec."Price Group")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Customer Price Group.';
+                        ToolTip = 'Specifies the Customer Price Group.';
                     }
                 }
                 group(Control1117300008)
@@ -57,24 +53,20 @@ page 5079374 "BET FN NOS Proposal"
                     ShowCaption = false;
                     field("Nos. of Item/Colours"; Rec."Nos. of Item/Colours")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Nos. of Item/Colours.';
+                        ToolTip = 'Specifies the Nos. of Item/Colours.';
                     }
                     field("Total Qantitiy"; Rec."Total Qantitiy")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Total Qantitiy.';
+                        ToolTip = 'Specifies the Total Qantitiy.';
                     }
                     field("Unit Cost Amount"; Rec."Unit Cost Amount")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Unit Cost Amount.';
+                        ToolTip = 'Specifies the Unit Cost Amount.';
                     }
                 }
             }
             part(Zeilen; "BET FN NOS Proposal Subpage")
             {
-                ApplicationArea = All;
                 SubPageLink = "Document No." = field("No.");
             }
         }
@@ -82,18 +74,17 @@ page 5079374 "BET FN NOS Proposal"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("&Get Items")
                 {
-                    ApplicationArea = All;
                     Caption = 'Get Items';
                     ToolTip = 'Get Items';
                     Image = EditLines;
-                    RunObject = Report "BET FN NOS Proposal Fillment";
+                    RunObject = report "BET FN NOS Proposal Fillment";
                     RunPageOnRec = true;
 
                     trigger OnAction()
@@ -105,9 +96,8 @@ page 5079374 "BET FN NOS Proposal"
                 }
                 action("Create NOS Proposal Lines")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create NOS Proposal Lines';
-                    Tooltip = 'Create NOS Proposal Lines';
+                    ToolTip = 'Create NOS Proposal Lines';
                     Image = CalculateLines;
 
                     trigger OnAction()

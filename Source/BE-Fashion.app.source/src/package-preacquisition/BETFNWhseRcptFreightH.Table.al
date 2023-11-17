@@ -10,7 +10,6 @@ table 5581074 "BET FN Whse. Rcpt. Freight H."
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-            DataClassification = CustomerContent;
             trigger OnValidate()
             var
                 NoSeriesManagement: Codeunit NoSeriesManagement;
@@ -26,7 +25,6 @@ table 5581074 "BET FN Whse. Rcpt. Freight H."
         {
             Caption = 'Vendor No.';
             TableRelation = Vendor;
-            DataClassification = CustomerContent;
             trigger OnValidate()
             var
                 Vendor: Record Vendor;
@@ -43,56 +41,47 @@ table 5581074 "BET FN Whse. Rcpt. Freight H."
         field(3; "Vendor Name"; Text[100])
         {
             Caption = 'Vendor Name';
-            DataClassification = CustomerContent;
         }
 
         field(4; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
             TableRelation = "No. Series";
-            DataClassification = CustomerContent;
         }
 
-        field(5; Status; enum "BET FN Whse. Receipt P. Status")
+        field(5; Status; Enum "BET FN Whse. Receipt P. Status")
         {
             Caption = 'Status';
-            DataClassification = CustomerContent;
         }
 
-        field(6; "Created From"; code[50])
+        field(6; "Created From"; Code[50])
         {
             Caption = 'Created From';
-            DataClassification = CustomerContent;
         }
 
         field(7; "Created Date"; Date)
         {
             Caption = 'Created Date';
-            DataClassification = CustomerContent;
         }
 
         field(8; "Created Time"; Time)
         {
             Caption = 'Created Time';
-            DataClassification = CustomerContent;
         }
 
-        field(9; "Finished From"; code[50])
+        field(9; "Finished From"; Code[50])
         {
             Caption = 'Finished From';
-            DataClassification = CustomerContent;
         }
 
         field(10; "Finished Date"; Date)
         {
             Caption = 'Finished Date';
-            DataClassification = CustomerContent;
         }
 
         field(11; "Finished Time"; Time)
         {
             Caption = 'Finished Time';
-            DataClassification = CustomerContent;
         }
     }
 
@@ -154,7 +143,7 @@ table 5581074 "BET FN Whse. Rcpt. Freight H."
         BETFNPackagePreSetup.TestField("Whse. Receipt Freight Nos.");
     end;
 
-    procedure AssistEdit(var BETFNWhseRcptFreightH: record "BET FN Whse. Rcpt. Freight H."; xBETFNWhseRcptFreightH: record "BET FN Whse. Rcpt. Freight H."): Boolean
+    procedure AssistEdit(var BETFNWhseRcptFreightH: Record "BET FN Whse. Rcpt. Freight H."; xBETFNWhseRcptFreightH: Record "BET FN Whse. Rcpt. Freight H."): Boolean
     var
         NoSeriesManagement: Codeunit NoSeriesManagement;
     begin
@@ -166,7 +155,7 @@ table 5581074 "BET FN Whse. Rcpt. Freight H."
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnInsertFreightListHeaderBeforeUserSetup(var BETFNWhseRcptFreightH: record "BET FN Whse. Rcpt. Freight H."; var IsHandled: Boolean)
+    local procedure OnInsertFreightListHeaderBeforeUserSetup(var BETFNWhseRcptFreightH: Record "BET FN Whse. Rcpt. Freight H."; var IsHandled: Boolean)
     begin
     end;
 }

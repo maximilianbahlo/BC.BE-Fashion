@@ -4,11 +4,7 @@
 /// </summary>
 codeunit 5138729 "BET FN Contact Functions"
 {
-    // beterna CLI 05.08.19 Objekt angelegt
 
-    trigger OnRun()
-    begin
-    end;
 
     procedure SetCustNoOnContact(var Customer: Record Customer; Contact: Record Contact)
     var

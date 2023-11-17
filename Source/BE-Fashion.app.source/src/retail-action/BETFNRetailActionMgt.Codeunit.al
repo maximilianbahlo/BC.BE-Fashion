@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5407719 "BET FN Retail Action Mgt"
 {
-    // beterna FD 05.09.18  Objekt angelegt - übernommen aus JF
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure TestStatusOpen_RA(var RetailActionAssigned_PT: Record "BET FN Retail Action Assigned")
     var
@@ -29,9 +24,9 @@ codeunit 5407719 "BET FN Retail Action Mgt"
 
     procedure SetFields(var RetailActionAssigned_PT: Record "BET FN Retail Action Assigned")
     var
-        Item_LT: Record Item;
-        Campaign_LT: Record Campaign;
         RetailActionAssigned_LT: Record "BET FN Retail Action Assigned";
+        Campaign_LT: Record Campaign;
+        Item_LT: Record Item;
     begin
         RetailActionAssigned_PT."Vendor Item No." := '';
         if Item_LT.Get(RetailActionAssigned_PT."Item No.") then
@@ -52,8 +47,8 @@ codeunit 5407719 "BET FN Retail Action Mgt"
 
     procedure UpdateOrderNo(var RetailActionAssigned_PT: Record "BET FN Retail Action Assigned")
     var
-        PurchLine_LT: Record "Purchase Line";
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        PurchLine_LT: Record "Purchase Line";
     begin
         FashionSetup_LT.Get();
 
@@ -76,8 +71,8 @@ codeunit 5407719 "BET FN Retail Action Mgt"
         Campaign_LT: Record Campaign;
         Item_LT: Record Item;
         ItemCostMgt_LC: Codeunit ItemCostManagement;
-        AverageCostLCY_L: Decimal;
         AverageCostACY_L: Decimal;
+        AverageCostLCY_L: Decimal;
     begin
         TestStatusOpen_RA(RetailActionAssigned_PT);
 
@@ -170,9 +165,9 @@ codeunit 5407719 "BET FN Retail Action Mgt"
     procedure CalcExpectedReceiptDate(var RetailActionAssigned_PT: Record "BET FN Retail Action Assigned")
     var
         OrderProcLine_LT: Record "BET FN Model Procedure Line";
-        PurchLine_LT: Record "Purchase Line";
-        PurchHeader_LT: Record "Purchase Header";
         RetailActionAssigned_LT: Record "BET FN Retail Action Assigned";
+        PurchHeader_LT: Record "Purchase Header";
+        PurchLine_LT: Record "Purchase Line";
     begin
         if RetailActionAssigned_PT."Order No." <> '' then begin
             OrderProcLine_LT.Reset();
@@ -256,9 +251,9 @@ codeunit 5407719 "BET FN Retail Action Mgt"
 
     procedure GetRetailActionFromPurchOrder(PurchOrderNo_P: Code[20]; var CampaignNo_P: Code[20]; var CampaignText_P: Text)
     var
+        Item_LT: Record Item;
         PurchHeader_LT: Record "Purchase Header";
         PurchaseLine_LT: Record "Purchase Line";
-        Item_LT: Record Item;
         ItemNo_L: Code[20];
     begin
         if not PurchHeader_LT.Get(PurchHeader_LT."Document Type"::Order, PurchOrderNo_P) then
@@ -279,8 +274,8 @@ codeunit 5407719 "BET FN Retail Action Mgt"
 
     procedure GetRetailActionFromPurchOrderLine(PurchOrderNo_P: Code[20]; ItemNo_P: Code[20]; Colour_P: Code[35]; var CampaignNo_P: Code[20]; var CampaignText_P: Text)
     var
-        PurchHeader_LT: Record "Purchase Header";
         Item_LT: Record Item;
+        PurchHeader_LT: Record "Purchase Header";
     begin
         if not PurchHeader_LT.Get(PurchHeader_LT."Document Type"::Order, PurchOrderNo_P) then
             exit;
@@ -293,9 +288,9 @@ codeunit 5407719 "BET FN Retail Action Mgt"
 
     procedure GetRetailActionFromItem(ItemNo_P: Code[20]; Colour_P: Code[35]; Date_P: Date; var CampaignNo_P: Code[20]; var CampaignText_P: Text): Boolean
     var
-        TempCampaign_LTT: Record Campaign temporary;
-        Campaign_LT: Record Campaign;
         RetailActionAssigned_LT: Record "BET FN Retail Action Assigned";
+        Campaign_LT: Record Campaign;
+        TempCampaign_LTT: Record Campaign temporary;
     begin
         CampaignNo_P := '';
         CampaignText_P := '';
@@ -410,8 +405,8 @@ codeunit 5407719 "BET FN Retail Action Mgt"
 
     procedure SetCampaignStatus(var Campaign_PT: Record Campaign; Status_P: Option Open,Release,Finished; Action_P: Option Release,Reopen)
     var
-        RetailActionAssigned_LT: Record "BET FN Retail Action Assigned";
         CampLocationSchedule_LT: Record "BET FN Campaign Location Sched";
+        RetailActionAssigned_LT: Record "BET FN Retail Action Assigned";
         ItemHasNoCampaignSalesPriceErr: Label 'Item %1 has no Campaign Sales Price', Comment = '%1';
         NothingToReleaseErr: Label 'Nothing to release.';
     begin
@@ -484,8 +479,8 @@ codeunit 5407719 "BET FN Retail Action Mgt"
 
     procedure DeleteRetailActionFromCampaign(var Campaign_PT: Record Campaign)
     var
-        RetailActionAssigned_LT: Record "BET FN Retail Action Assigned";
         CampLocationSchedule_LT: Record "BET FN Campaign Location Sched";
+        RetailActionAssigned_LT: Record "BET FN Retail Action Assigned";
     begin
         if Campaign_PT.IsTemporary() then
             exit;

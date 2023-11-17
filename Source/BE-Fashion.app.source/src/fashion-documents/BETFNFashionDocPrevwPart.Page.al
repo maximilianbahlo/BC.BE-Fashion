@@ -13,20 +13,19 @@ page 5232588 "BET FN Fashion Doc Prevw Part"
     ModifyAllowed = false;
     PageType = CardPart;
     SourceTable = "BET FN Fashion Document";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
-            field(Media; Rec."Media")
+            field(Media; Rec.Media)
             {
-                ApplicationArea = All;
                 ShowCaption = false;
                 ToolTip = 'Specifies the media preview.';
             }
             field(NoOfPicturesText; PictureCountTxt)
             {
-                ApplicationArea = All;
                 ShowCaption = false;
                 ToolTip = 'Specifies the number of assigned external documents.';
                 Visible = not HideNoOfAssignedDocuments;
@@ -41,11 +40,10 @@ page 5232588 "BET FN Fashion Doc Prevw Part"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(OpenFashionDocumentsAction)
             {
-                ApplicationArea = All;
                 Caption = 'Show Pictures';
                 Image = Documents;
                 ToolTip = 'Show all pictures that are assigned to this record.';
@@ -57,11 +55,10 @@ page 5232588 "BET FN Fashion Doc Prevw Part"
             }
             action(EditFashionDocuments)
             {
-                ApplicationArea = All;
                 Image = ShowList;
                 Caption = 'External Documents';
                 ToolTip = 'External Documents';
-                RunObject = Page "BET FN Fashion Documents";
+                RunObject = page "BET FN Fashion Documents";
                 RunPageLink = "Source Table" = field("Source Table"),
                               "Source SystemId" = field("Source SystemId");
             }

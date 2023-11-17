@@ -52,11 +52,11 @@ codeunit 5407700 "BET FN EDI Process Mgt"
     end;
 
     var
-        SourceType_G: Integer;
-        SourceNo_G: Code[20];
         FromImport_G: Boolean;
         HideDialog_G: Boolean;
+        SourceNo_G: Code[20];
         SourceLineEntryNo_G: Integer;
+        SourceType_G: Integer;
 
     local procedure ProcessInPricat(SourceType_P: Integer; SourceNo_P: Code[20]; FromImport_P: Boolean; SourceLineNo_P: Integer)
     var

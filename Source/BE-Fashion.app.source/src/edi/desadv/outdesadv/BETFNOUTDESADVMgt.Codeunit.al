@@ -14,8 +14,8 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
     // beterna BL 31.07.2018 : Packstücknummer VERPAC Korrekt füllen
     //                         Gewicht - Korrekte Variable verwenden
 
-    Permissions = TableData "Sales Shipment Header" = rm,
-                  TableData "Posted Whse. Shipment Header" = rm;
+    Permissions = tabledata "Sales Shipment Header" = rm,
+                  tabledata "Posted Whse. Shipment Header" = rm;
 
     trigger OnRun()
     var
@@ -30,29 +30,29 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
 
     procedure ExportGlobalTempRecToFile(SummarizedExport_P: Boolean)
     var
-        EDISetup_LT: Record "BET FN EDI Setup";
-        TempOUTDESADVHeaderTemp_LTT: Record "BET FN OUT DESADV Header" temporary;
-        OUTDESADVHeader_LT: Record "BET FN OUT DESADV Header";
-        OUTDESADVHeader2_LT: Record "BET FN OUT DESADV Header";
-        OUTDESADVLine_LT: Record "BET FN OUT DESADV Line";
-        VERPACLine_LT: Record "BET FN VERPAC Line";
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
+        EDISetup_LT: Record "BET FN EDI Setup";
+        OUTDESADVHeader2_LT: Record "BET FN OUT DESADV Header";
+        OUTDESADVHeader_LT: Record "BET FN OUT DESADV Header";
+        TempOUTDESADVHeaderTemp_LTT: Record "BET FN OUT DESADV Header" temporary;
+        OUTDESADVLine_LT: Record "BET FN OUT DESADV Line";
+        VERPACLine_LT: Record "BET FN VERPAC Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         RecRef_LTR: RecordRef;
-        BETFNEDIStorage: Interface "BET FN EDI Storage";
-        ExportFileList: List of [Text];
         WriteStatus: Boolean;
         LastFieldNo_L: Integer;
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
         ExportingToFileTxt: Label 'Exporting to file';
+        ExportFileList: List of [Text];
         ConstSeparator_L: Text;
-        ErrorResponse: Text[250];
         FileName_L: Text;
         FullFileName: Text;
         LastReceiverID: Text;
         Line_L: Text;
+        ErrorResponse: Text[250];
         StartTime: Time;
     begin
         if TempOUTDESADVHeader_GTT.IsEmpty() then
@@ -69,7 +69,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
             repeat
                 if SummarizedExport_P then begin
                     if (LastReceiverID <> '') and (LastReceiverID <> TempOUTDESADVHeader_GTT."ID Receiver") then begin
-                        TempOUTDESADVHeaderTemp_LTT.reset();
+                        TempOUTDESADVHeaderTemp_LTT.Reset();
                         if TempOUTDESADVHeaderTemp_LTT.FindSet() then begin
                             FileName_L := EDIMgt_LC.GetFileName(TempOUTDESADVHeaderTemp_LTT."Message Name", TempOUTDESADVHeaderTemp_LTT."No.");
                             BETFNEDIStorage := EDISetup_LT."Storage Provider";
@@ -95,7 +95,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
                             until TempOUTDESADVHeaderTemp_LTT.Next() = 0;
                         end;
 
-                        clear(ExportFileList);
+                        Clear(ExportFileList);
                         TempOUTDESADVHeaderTemp_LTT.Reset();
                         TempOUTDESADVHeaderTemp_LTT.DeleteAll();
                     end;
@@ -207,12 +207,12 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
                     if OUTDESADVHeader2_LT.IsEmpty() then
                         EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTDESADVHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
 
-                    clear(ExportFileList);
+                    Clear(ExportFileList);
                 end;
             until TempOUTDESADVHeader_GTT.Next() = 0;
 
         if SummarizedExport_P then begin
-            TempOUTDESADVHeaderTemp_LTT.reset();
+            TempOUTDESADVHeaderTemp_LTT.Reset();
             if TempOUTDESADVHeaderTemp_LTT.FindSet() then begin
                 FileName_L := EDIMgt_LC.GetFileName(TempOUTDESADVHeaderTemp_LTT."Message Name", TempOUTDESADVHeaderTemp_LTT."No.");
                 BETFNEDIStorage := EDISetup_LT."Storage Provider";
@@ -237,14 +237,14 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
                         EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTDESADVHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
                 until TempOUTDESADVHeaderTemp_LTT.Next() = 0;
             end;
-            clear(ExportFileList);
+            Clear(ExportFileList);
         end;
     end;
 
     procedure AddDESADVToGlobalTempRec(OUTDESADVHeader_PT: Record "BET FN OUT DESADV Header")
     var
-        OUTDESADVHeader_LT: Record "BET FN OUT DESADV Header";
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
+        OUTDESADVHeader_LT: Record "BET FN OUT DESADV Header";
     begin
         if not OUTDESADVHeader_LT.Get(OUTDESADVHeader_PT."No.") then
             exit;
@@ -263,19 +263,19 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         EDIPartner_LT: Record "BET FN EDI Partner";
-        PostedWhseShipmentLine_LT: Record "Posted Whse. Shipment Line";
-        SalesShipmentHeader_LT: Record "Sales Shipment Header";
-        SalesShipmentLine_LT: Record "Sales Shipment Line";
         OUTDESADVHeader_LT: Record "BET FN OUT DESADV Header";
         OUTDESADVLine_LT: Record "BET FN OUT DESADV Line";
         PackageHeaderArchive_LT: Record "BET FN Package Header Archive";
+        PostedWhseShipmentLine_LT: Record "Posted Whse. Shipment Line";
+        SalesShipmentHeader_LT: Record "Sales Shipment Header";
+        SalesShipmentLine_LT: Record "Sales Shipment Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         Parameter_L: Code[10];
-        ErrorText_L: Text;
-        PostedSalesShipmentLinesWithoutEanExistErr: Label 'There are posted sales shipment lines without an EAN.';
         NoPackageDataErr: Label 'There is no package information for posted whse. shipment %1. According to EDI Partner %2, package information is required.', Comment = '%1 %2';
+        PostedSalesShipmentLinesWithoutEanExistErr: Label 'There are posted sales shipment lines without an EAN.';
         SalesShipmentsForMultipleCustomersExistErr: Label 'Posted whse. shipment %1 contains sales orders for different customers.', Comment = '%1';
+        ErrorText_L: Text;
     begin
         // Prüft den Export Entry auf Fehler
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
@@ -367,14 +367,14 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         EDIPartner_LT: Record "BET FN EDI Partner";
-        SalesShipmentLine_LT: Record "Sales Shipment Line";
         OUTDESADVHeader_LT: Record "BET FN OUT DESADV Header";
         OUTDESADVLine_LT: Record "BET FN OUT DESADV Line";
+        SalesShipmentLine_LT: Record "Sales Shipment Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         Parameter_L: Code[10];
-        ErrorText_L: Text;
         PostedSalesLinesWithoutEanExistErr: Label 'There are posted sales shipment lines without an EAN.';
+        ErrorText_L: Text;
     begin
         // Prüft den Export Entry auf Fehler
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
@@ -444,14 +444,14 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         EDIPartner_LT: Record "BET FN EDI Partner";
-        ReturnShipmentLine_LT: Record "Return Shipment Line";
         OUTDESADVHeader_LT: Record "BET FN OUT DESADV Header";
         OUTDESADVLine_LT: Record "BET FN OUT DESADV Line";
+        ReturnShipmentLine_LT: Record "Return Shipment Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         Parameter_L: Code[10];
-        ErrorText_L: Text;
         PostedSalesShipmentLinesWithoutEanExistErr: Label 'There are posted sales shipment lines without an EAN.';
+        ErrorText_L: Text;
     begin
         // Prüft den Export Entry auf Fehler
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
@@ -518,17 +518,17 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
 
     procedure CreateDESADVFromPstdWhseShpmt(var PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"; var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
-        EDISetup_LT: Record "BET FN EDI Setup";
-        PostedWhseShipmentLine_LT: Record "Posted Whse. Shipment Line";
-        SalesShipmentHeader_LT: Record "Sales Shipment Header";
-        SalesShipmentHeader2_LT: Record "Sales Shipment Header";
-        TempSalesShipmentHeader_LTT: Record "Sales Shipment Header" temporary;
-        SalesShipmentLine_LT: Record "Sales Shipment Line";
         EDIPartner_LT: Record "BET FN EDI Partner";
+        EDISetup_LT: Record "BET FN EDI Setup";
+        OUTDESADVHeader_LT: Record "BET FN OUT DESADV Header";
         PackageHeaderArchive_LT: Record "BET FN Package Header Archive";
         TempPackageHeaderArchive_LTT: Record "BET FN Package Header Archive" temporary;
         PackageLineArchive_LT: Record "BET FN Package Line Archive";
-        OUTDESADVHeader_LT: Record "BET FN OUT DESADV Header";
+        PostedWhseShipmentLine_LT: Record "Posted Whse. Shipment Line";
+        SalesShipmentHeader2_LT: Record "Sales Shipment Header";
+        SalesShipmentHeader_LT: Record "Sales Shipment Header";
+        TempSalesShipmentHeader_LTT: Record "Sales Shipment Header" temporary;
+        SalesShipmentLine_LT: Record "Sales Shipment Line";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         NextLineNo_L: Integer;
     begin
@@ -637,8 +637,8 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
     procedure CreateDESADVFromSalesShipment(var SalesShipmentHeader_PT: Record "Sales Shipment Header"; var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
         OUTDESADVHeader_LT: Record "BET FN OUT DESADV Header";
-        SalesShipmentLine_LT: Record "Sales Shipment Line";
         Customer_LT: Record Customer;
+        SalesShipmentLine_LT: Record "Sales Shipment Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         NextLineNo_L: Integer;
         CreatingOUTDESADVTxt: Label 'Creating OUT DESADV';
@@ -665,14 +665,14 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
 
     procedure CreateDESADVHeader(var OUTDESADVHeader_PT: Record "BET FN OUT DESADV Header"; var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; var SalesShipmentHeader_PT: Record "Sales Shipment Header"; SourceType_P: Integer; SourceNo_P: Code[20])
     var
-        EDISetup_LT: Record "BET FN EDI Setup";
         EDIPartner_LT: Record "BET FN EDI Partner";
+        EDISetup_LT: Record "BET FN EDI Setup";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        ConstMessageName_L: Text[6];
-        ConstKeyInformation_L: Text[6];
-        ErrorText_L: Text;
         Parameter_L: Code[10];
+        ErrorText_L: Text;
+        ConstKeyInformation_L: Text[6];
+        ConstMessageName_L: Text[6];
     begin
         EDISetup_LT.Get();
         EDISetup_LT.TestField("DESADV Message name");
@@ -711,17 +711,17 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
 
     procedure CreateDESADVLineFromSShpmtLine(OUTDESADVHeader_PT: Record "BET FN OUT DESADV Header"; NextLineNo_P: Integer; SalesShipmentLine_PT: Record "Sales Shipment Line"; var SalesShipmentHeader_PT: Record "Sales Shipment Header"; ShippingQty_P: Decimal; SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; SourceLineNo_P: Integer)
     var
+        ColoursAssigned_LT: Record "BET FN Colours Assigned";
         EDISetup_LT: Record "BET FN EDI Setup";
         OUTDESADVLine_LT: Record "BET FN OUT DESADV Line";
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        Customer_LT: Record Customer;
         Item_LT: Record Item;
         SalesShipmentHeader_LT: Record "Sales Shipment Header";
-        Customer_LT: Record Customer;
         ShipToCode_LT: Record "Ship-to Address";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        ConstMessageName_L: Text[6];
-        ErrorText_L: Text;
         Parameter_L: Code[10];
+        ErrorText_L: Text;
+        ConstMessageName_L: Text[6];
     begin
         EDISetup_LT.Get();
         EDISetup_LT.TestField(EDISetup_LT."DESADV Message name");
@@ -794,9 +794,9 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         LabelingType_L: Code[10];
         Weight_L: Decimal;
-        NoOfVerpac_L: Integer;
-        NextVERPACLineNo_L: Integer;
         NextLineNo_L: Integer;
+        NextVERPACLineNo_L: Integer;
+        NoOfVerpac_L: Integer;
     begin
         PackageHeaderArchive_PT.SetCurrentKey("Posted Ship. No.");
         PackageHeaderArchive_PT.SetRange("Posted Ship. No.", PostedWhseShipmentHeader_PT."No.");
@@ -873,9 +873,9 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
 
     procedure CreateDESADVFromReturnShipment(var ReturnShipmentHeader_PT: Record "Return Shipment Header"; var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
-        Vendor_LT: Record Vendor;
-        ReturnShipmentLine_LT: Record "Return Shipment Line";
         OUTDESADVHeader_LT: Record "BET FN OUT DESADV Header";
+        ReturnShipmentLine_LT: Record "Return Shipment Line";
+        Vendor_LT: Record Vendor;
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         NextLineNo_L: Integer;
         CreatingOutDesadvLbl: Label 'Creating OUT DESADV';
@@ -902,14 +902,14 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
 
     procedure CreateDESADVHeaderRetShpt(var OUTDESADVHeader_PT: Record "BET FN OUT DESADV Header"; var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; var ReturnShipmentHeader_PT: Record "Return Shipment Header"; SourceType_P: Integer; SourceNo_P: Code[20])
     var
-        EDISetup_LT: Record "BET FN EDI Setup";
         EDIPartner_LT: Record "BET FN EDI Partner";
+        EDISetup_LT: Record "BET FN EDI Setup";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        ConstMessageName_L: Text[6];
-        ConstKeyInformation_L: Text[6];
-        ErrorText_L: Text;
         Parameter_L: Code[10];
+        ErrorText_L: Text;
+        ConstKeyInformation_L: Text[6];
+        ConstMessageName_L: Text[6];
     begin
         EDISetup_LT.Get();
         EDISetup_LT.TestField("DESADV Message name");
@@ -946,14 +946,14 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
 
     procedure CreateDESADVLineFromRetShptLine(OUTDESADVHeader_PT: Record "BET FN OUT DESADV Header"; NextLineNo_P: Integer; ReturnShipmentLine_PT: Record "Return Shipment Line"; var ReturnShipmentHeader_PT: Record "Return Shipment Header"; ShippingQty_P: Decimal; SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; SourceLineNo_P: Integer)
     var
+        ColoursAssigned_LT: Record "BET FN Colours Assigned";
         EDISetup_LT: Record "BET FN EDI Setup";
         OUTDESADVLine_LT: Record "BET FN OUT DESADV Line";
         Item_LT: Record Item;
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        Parameter_L: Code[10];
         ConstMessageName_L: Text;
         ErrorText_L: Text;
-        Parameter_L: Code[10];
     begin
         EDISetup_LT.Get();
         EDISetup_LT.TestField(EDISetup_LT."DESADV Message name");

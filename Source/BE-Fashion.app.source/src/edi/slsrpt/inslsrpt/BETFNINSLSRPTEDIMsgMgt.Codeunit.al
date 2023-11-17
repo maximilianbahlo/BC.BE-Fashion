@@ -1,8 +1,6 @@
 codeunit 5079365 "BET FN IN SLSRPT EDI Msg. Mgt." implements "BET FN IN EDI Message"
 {
-    trigger OnRun()
-    begin
-    end;
+
 
     procedure Import(FileName: Text; HideDialog: Boolean)
     var

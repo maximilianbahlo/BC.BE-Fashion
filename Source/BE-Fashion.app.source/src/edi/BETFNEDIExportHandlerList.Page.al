@@ -15,62 +15,52 @@ page 5407768 "BET FN EDI Export Handler List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Entry No."; Rec."Entry No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Entry No.';
+                    ToolTip = 'Specifies the Entry No.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Status.';
+                    ToolTip = 'Specifies the Status.';
                 }
                 field("EDI Document Type"; Rec."EDI Document Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the EDI Document Type.';
+                    ToolTip = 'Specifies the EDI Document Type.';
                 }
                 field("Source Type"; Rec."Source Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Type.';
+                    ToolTip = 'Specifies the Source Type.';
                 }
                 field("Source Subtype"; Rec."Source Subtype")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Subtype.';
+                    ToolTip = 'Specifies the Source Subtype.';
                 }
                 field("Source No."; Rec."Source No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source No.';
+                    ToolTip = 'Specifies the Source No.';
                 }
                 field("Has Error"; Rec."Has Error")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the document has an error.';
+                    ToolTip = 'Specifies if the document has an error.';
                 }
                 field("Error Text"; Rec."Error Text")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Error Text.';
+                    ToolTip = 'Specifies the Error Text.';
                 }
                 field("Cancel User"; Rec."Cancel User")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the cancelling User.';
+                    ToolTip = 'Specifies the cancelling User.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part("EDI Error FactBox"; "BET FN EDI Error Codes Assgd")
             {
-                ApplicationArea = All;
                 Caption = 'EDI Error FactBox';
                 SubPageLink = "Source Type" = const(71552),
                               "Source Line No." = field("Entry No.");
@@ -80,13 +70,12 @@ page 5407768 "BET FN EDI Export Handler List"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Start Create Documents")
             {
-                ApplicationArea = All;
                 Caption = 'Create Export Documents';
-                Tooltip = 'Create Export Documents';
+                ToolTip = 'Create Export Documents';
                 Image = CreateDocument;
 
                 trigger OnAction()
@@ -102,9 +91,8 @@ page 5407768 "BET FN EDI Export Handler List"
             }
             action("Start Export Documents")
             {
-                ApplicationArea = All;
                 Caption = 'Export Documents';
-                Tooltip = 'Export Documents';
+                ToolTip = 'Export Documents';
                 Image = ExportFile;
 
                 trigger OnAction()
@@ -120,9 +108,8 @@ page 5407768 "BET FN EDI Export Handler List"
             }
             action("Delete Export Entries with Errors")
             {
-                ApplicationArea = All;
                 Caption = 'Delete Export Entries with Error';
-                Tooltip = 'Delete Export Entries with Error';
+                ToolTip = 'Delete Export Entries with Error';
                 Image = DeleteQtyToHandle;
 
                 trigger OnAction()
@@ -138,13 +125,12 @@ page 5407768 "BET FN EDI Export Handler List"
                 end;
             }
         }
-        area(navigation)
+        area(Navigation)
         {
             action("Assigned Documents")
             {
-                ApplicationArea = All;
                 Caption = 'Open Assigned Documents';
-                Tooltip = 'Open Assigned Documents';
+                ToolTip = 'Open Assigned Documents';
                 Image = OpenJournal;
 
                 trigger OnAction()
@@ -155,9 +141,8 @@ page 5407768 "BET FN EDI Export Handler List"
             }
             action("Source Document")
             {
-                ApplicationArea = All;
                 Caption = 'Open Source Document';
-                Tooltip = 'Open Source Document';
+                ToolTip = 'Open Source Document';
                 Image = OpenWorksheet;
 
                 trigger OnAction()

@@ -34,16 +34,15 @@ page 5079307 "BET FN Whole Sale Availability"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Settings)
             {
                 Caption = 'Settings';
                 field(ItemNoFilterCtrl; ItemNoFilter)
                 {
-                    ApplicationArea = All;
                     Caption = 'Item No. Filter';
-                    Tooltip = 'Specifies the Item No. Filter.';
+                    ToolTip = 'Specifies the Item No. Filter.';
                     ShowMandatory = true;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -66,9 +65,8 @@ page 5079307 "BET FN Whole Sale Availability"
                 }
                 field(ItemNo2FilterCtrl; ItemNo2Filter)
                 {
-                    ApplicationArea = All;
                     Caption = 'Item No. 2 Filter';
-                    Tooltip = 'Specifies the Item No. 2 Filter.';
+                    ToolTip = 'Specifies the Item No. 2 Filter.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
@@ -90,9 +88,8 @@ page 5079307 "BET FN Whole Sale Availability"
                 }
                 field(ItemColourCtrl; ItemColour_G)
                 {
-                    ApplicationArea = All;
                     Caption = 'Item Colour';
-                    Tooltip = 'Specifies the Item Colour.';
+                    ToolTip = 'Specifies the Item Colour.';
                     ShowMandatory = true;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -114,9 +111,8 @@ page 5079307 "BET FN Whole Sale Availability"
                 }
                 field("Current Season"; CurrentSeason_G)
                 {
-                    ApplicationArea = All;
                     Caption = 'Current Sales Season';
-                    Tooltip = 'Specifies the Current Sales Season.';
+                    ToolTip = 'Specifies the Current Sales Season.';
                     Importance = Promoted;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -137,9 +133,8 @@ page 5079307 "BET FN Whole Sale Availability"
                 }
                 field("Location Filter"; LocationFilter_G)
                 {
-                    ApplicationArea = All;
                     Caption = 'Location Filter';
-                    Tooltip = 'Specifies the Location Filter.';
+                    ToolTip = 'Specifies the Location Filter.';
                     Importance = Promoted;
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -169,8 +164,7 @@ page 5079307 "BET FN Whole Sale Availability"
                 }
                 field("Analys Type"; AnalysType_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Type.';
+                    ToolTip = 'Specifies the Type.';
                     Caption = 'Show';
                     OptionCaption = ',Inventory,Availability,Theor. Inventory,Sales Orders,Purchase Orders';
 
@@ -190,8 +184,7 @@ page 5079307 "BET FN Whole Sale Availability"
                 }
                 field(MitPlanAnzeige; WithPlan_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifiesif Plan is inclusive.';
+                    ToolTip = 'Specifiesif Plan is inclusive.';
                     Caption = 'Plan inclusive';
                     Enabled = MitPlanAnzeigeEnable;
                     Visible = false;
@@ -203,8 +196,7 @@ page 5079307 "BET FN Whole Sale Availability"
                 }
                 field(NurNegativeWaehlen; OnlyNegat_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if Only Negatives.';
+                    ToolTip = 'Specifies if Only Negatives.';
                     Caption = 'Only Negative';
                     Enabled = NurNegativeWaehlenEnable;
                     Visible = false;
@@ -225,39 +217,33 @@ page 5079307 "BET FN Whole Sale Availability"
                     Editable = false;
                     field("Item No."; Rec."Item No.")
                     {
-                        ApplicationArea = All;
                         Caption = 'Item No.';
-                        Tooltip = 'Specifies the Item No.';
+                        ToolTip = 'Specifies the Item No.';
                     }
                     field("Item Description"; Rec."Item Description")
                     {
-                        ApplicationArea = All;
                         Caption = 'Item Description';
-                        Tooltip = 'Specifies the Item Description.';
+                        ToolTip = 'Specifies the Item Description.';
                     }
                     field("Colour Code"; Rec."Colour Code")
                     {
-                        ApplicationArea = All;
                         Caption = 'Colour Code';
-                        Tooltip = 'Specifies the Colour Code.';
+                        ToolTip = 'Specifies the Colour Code.';
                     }
                     field("Colour Description"; Rec."Colour Description")
                     {
-                        ApplicationArea = All;
                         Caption = 'Colour Description';
-                        Tooltip = 'Specifies the Colour Description.';
+                        ToolTip = 'Specifies the Colour Description.';
                     }
                     field("Statistic Colour Code"; Rec."Statistic Colour Code")
                     {
-                        ApplicationArea = All;
                         Caption = 'Statistic Colour Code';
-                        Tooltip = 'Specifies the Statistic Colour Code.';
+                        ToolTip = 'Specifies the Statistic Colour Code.';
                     }
                 }
             }
             part(Subform; "BET FN Whole Sale Avail Subp")
             {
-                ApplicationArea = All;
                 Caption = 'View';
                 SubPageLink = "Item No." = field("Item No."),
                               Colour = field("Colour Code");
@@ -266,26 +252,23 @@ page 5079307 "BET FN Whole Sale Availability"
                                     "Line Type" = filter(<> Size));
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control1902175407; "BET FN Item Picture Part")
             {
-                ApplicationArea = All;
                 SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
-                ApplicationArea = All;
                 Visible = UseAssignedColours;
                 SubPageLink = "Item No." = field("Item No."),
                               "Colour Code" = field("Colour Code");
             }
             part(Control66003; "BET FN Fashion Doc Prevw Part")
             {
-                ApplicationArea = All;
                 Provider = Subform;
-                SubPageLink = "Source Table" = CONST(5079216),
+                SubPageLink = "Source Table" = const(5079216),
                               "Source SystemId" = field(SystemId);
             }
         }
@@ -293,11 +276,10 @@ page 5079307 "BET FN Whole Sale Availability"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(Prev10)
             {
-                ApplicationArea = All;
                 Caption = 'Prev. Location';
                 ToolTip = 'Prev. Location';
                 Image = PreviousSet;
@@ -311,7 +293,6 @@ page 5079307 "BET FN Whole Sale Availability"
             }
             action(Next10)
             {
-                ApplicationArea = All;
                 Caption = 'Next Location';
                 ToolTip = 'Next Location';
                 Description = 'none';
@@ -326,9 +307,8 @@ page 5079307 "BET FN Whole Sale Availability"
             }
             action(Calc)
             {
-                ApplicationArea = All;
                 Caption = 'Calculate Values';
-                Tooltip = 'Calculate Values';
+                ToolTip = 'Calculate Values';
                 Image = CalculateLines;
 
                 trigger OnAction()
@@ -405,43 +385,45 @@ page 5079307 "BET FN Whole Sale Availability"
     end;
 
     var
-        FashionSetup_GT: Record "BET FN Fashion Setup";
-        Item_GT: Record Item;
-        Item2_Gt: Record Item;
         TempAvailDateBuffer_GT: Record "BET FN Availability Date Buf" temporary;
+        FashionSetup_GT: Record "BET FN Fashion Setup";
         SizeRunsAssi_GT: Record "BET FN Size Runs Assigned";
         SizesAssi_GT: Record "BET FN Sizes Assigned";
         QtyLine_GT: Record "BET FN Whole Sale Availability";
-        FromDate_G: Date;
-        ToDate_G: Date;
-        NextWeek_G: Date;
-        FullAvailFrom_G: Date;
-        CompName_G: Text[30];
-        CheckLocationCode_G: Code[10];
-        FStr_G: array[40] of Code[10];
+        Item2_Gt: Record Item;
+        Item_GT: Record Item;
+        MitPlanAnzeigeEnable: Boolean;
+        NurNegativeWaehlenEnable: Boolean;
+        OnlyNegat_G: Boolean;
+        WithPlan_G: Boolean;
         BStr_G: array[40] of Code[10];
+        CheckLocationCode_G: Code[10];
+        CurrentSeason_G: Code[10];
         EmptyStr_G: array[40] of Code[10];
+        FStr_G: array[40] of Code[10];
         G_G: array[40] of Code[10];
-        LocationFilter_G: Text[30];
-        B_G: array[40] of Decimal;
+        PlanCode_G: Code[10];
+        ItemColour_G: Code[35];
+        ItemNo2Filter: Code[100];
+        ItemNoFilter: Code[100];
+        FromDate_G: Date;
+        FullAvailFrom_G: Date;
+        NextWeek_G: Date;
+        ToDate_G: Date;
         A_G: array[40] of Decimal;
-        O_G: array[40] of Decimal;
+        AG_G: Decimal;
+        aO_G: array[40] of Decimal;
+        aOG_G: Decimal;
+        B_G: array[40] of Decimal;
+        BG_G: Decimal;
         F_G: array[40] of Decimal;
         L1_G: array[40] of Decimal;
         L2_G: array[40] of Decimal;
         L3_G: array[40] of Decimal;
-        aO_G: array[40] of Decimal;
-        aOG_G: Decimal;
-        AG_G: Decimal;
+        O_G: array[40] of Decimal;
         OG_G: Decimal;
-        BG_G: Decimal;
-        NosOfSizes_G: Integer;
         LineNo_G: Integer;
-        OnlyNegat_G: Boolean;
-        WithPlan_G: Boolean;
-        PlanCode_G: Code[10];
-        AnalysType_G: Option "None",Inventory,Availability,TheoInventory,SalesOrder,"Order";
-        CalcDateMinusCurrWeekTxt: Label '<-CW>';
+        NosOfSizes_G: Integer;
         CalcDateCurrWeekTxt: Label '<CW>';
         CalcDateMinusCurrWeekPlus1DayTxt: Label '<-CW+1D>';
         CalcDateMinusCurrWeekPlus2DaysTxt: Label '<-CW+2D>';
@@ -449,12 +431,10 @@ page 5079307 "BET FN Whole Sale Availability"
         CalcDateMinusCurrWeekPlus4DaysTxt: Label '<-CW+4D>';
         CalcDateMinusCurrWeekPlus5DaysTxt: Label '<-CW+5D>';
         CalcDateMinusCurrWeekPlus6DaysTxt: Label '<-CW+6D>';
-        CurrentSeason_G: Code[10];
-        NurNegativeWaehlenEnable: Boolean;
-        MitPlanAnzeigeEnable: Boolean;
-        ItemNoFilter: Code[100];
-        ItemNo2Filter: Code[100];
-        ItemColour_G: Code[35];
+        CalcDateMinusCurrWeekTxt: Label '<-CW>';
+        AnalysType_G: Option None,Inventory,Availability,TheoInventory,SalesOrder,"Order";
+        CompName_G: Text[30];
+        LocationFilter_G: Text[30];
 
     procedure Calculate()
     var
@@ -619,8 +599,8 @@ page 5079307 "BET FN Whole Sale Availability"
 
     procedure GetAvailabilityDate()
     var
-        Planning_LT: Record "BET FN Product Planning";
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        Planning_LT: Record "BET FN Product Planning";
     begin
         FashionSetup_LT.Get();
         FullAvailFrom_G := Planning_LT.FindPlan(
@@ -732,24 +712,24 @@ page 5079307 "BET FN Whole Sale Availability"
 
     procedure CalculateInventory()
     var
-        ValueEntry_LT: Record "Value Entry";
-        SalesLine_LT: Record "Sales Line";
         PurchaseLine_LT: Record "Purchase Line";
+        SalesLine_LT: Record "Sales Line";
+        ValueEntry_LT: Record "Value Entry";
         AvailCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
         FirstReceipt_L: Boolean;
+        IsHandled: Boolean;
         NewCalculated_L: Boolean;
-        DateFromLoc_L: Date;
         DateFromLoc2_L: Date;
+        DateFromLoc_L: Date;
         i_L: Integer;
-        InventoryLocationFilter_L: Text[250];
-        SalesLocationFilter_L: Text[250];
-        PurchaseLocationFilter_L: Text[250];
-        InventoryTxt: Label 'Inventory';
         AvailableThisWeekTxt: Label 'Available this week';
         AvailableTxt: Label 'Available';
-        PlTxt: Label 'PL';
+        InventoryTxt: Label 'Inventory';
         LatestAvailabilityTxt: Label 'Latest Availability';
-        IsHandled: Boolean;
+        PlTxt: Label 'PL';
+        InventoryLocationFilter_L: Text[250];
+        PurchaseLocationFilter_L: Text[250];
+        SalesLocationFilter_L: Text[250];
     begin
         Clear(F_G);
         Clear(B_G);
@@ -1103,17 +1083,17 @@ page 5079307 "BET FN Whole Sale Availability"
     procedure CalculateAvailability()
     var
         AvailLine_LT: Record "BET FN Whole Sale Availability";
-        PreviousLine_LT: Record "BET FN Whole Sale Availability";
         NextLine_LT: Record "BET FN Whole Sale Availability";
+        PreviousLine_LT: Record "BET FN Whole Sale Availability";
         AvailLineRef_LTR: RecordRef;
-        PreviousLineRef_LTR: RecordRef;
         NextLineRef_LTR: RecordRef;
+        PreviousLineRef_LTR: RecordRef;
         AvailFieldRef_L: FieldRef;
-        PreviousFieldRef_L: FieldRef;
         NextFieldRef_L: FieldRef;
+        PreviousFieldRef_L: FieldRef;
         Amount_L: Decimal;
-        PreviousAmount_L: Decimal;
         NextAmount_L: Decimal;
+        PreviousAmount_L: Decimal;
         RestAmount_L: Decimal;
         LocFieldNo_L: Integer;
     begin
@@ -1281,13 +1261,13 @@ page 5079307 "BET FN Whole Sale Availability"
 
     procedure CalculateTheoreticalInventory()
     var
-        ValueEntry_LT: Record "Value Entry";
-        SalesLine_LT: Record "Sales Line";
         PurchaseLine_LT: Record "Purchase Line";
+        SalesLine_LT: Record "Sales Line";
+        ValueEntry_LT: Record "Value Entry";
         FoundNegative_L: Boolean;
+        IsHandled: Boolean;
         i_L: Integer;
         TheoInventoryTxt: Label 'Theo. Inventory';
-        IsHandled: boolean;
         PurchaseOrderDateFilter: Text;
     begin
         if CompName_G <> '' then begin
@@ -1388,20 +1368,20 @@ page 5079307 "BET FN Whole Sale Availability"
 
     procedure CalculateChanges()
     var
-        ValueEntry_LT: Record "Value Entry";
-        SalesLine_LT: Record "Sales Line";
         PurchaseLine_LT: Record "Purchase Line";
+        SalesLine_LT: Record "Sales Line";
+        ValueEntry_LT: Record "Value Entry";
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-        i_L: Integer;
-        InventoryTxt: Label 'Inventory';
-        AvailableTxt: Label 'Available';
-        PurchOrderTxt: Label 'Purch. Order';
-        SalesOrderTxt: Label 'Sales Order';
-        AllocatedTxt: Label 'Allocated';
-        ReleasedTxt: Label '...Released';
-        PackedTxt: Label '...Packed';
-        NotAllocatedInventoryTxt: Label 'Not allocated Inventory';
         IsHandled: Boolean;
+        i_L: Integer;
+        AllocatedTxt: Label 'Allocated';
+        AvailableTxt: Label 'Available';
+        InventoryTxt: Label 'Inventory';
+        NotAllocatedInventoryTxt: Label 'Not allocated Inventory';
+        PackedTxt: Label '...Packed';
+        PurchOrderTxt: Label 'Purch. Order';
+        ReleasedTxt: Label '...Released';
+        SalesOrderTxt: Label 'Sales Order';
         CheckLocation_L: Text;
     begin
         if CompName_G <> '' then begin
@@ -1567,9 +1547,9 @@ page 5079307 "BET FN Whole Sale Availability"
 
     procedure GetOrders()
     var
-        SalesLine_LT: Record "Sales Line";
-        SalesLine2_LT: Record "Sales Line";
         QtyLine2_LT: Record "BET FN Whole Sale Availability";
+        SalesLine2_LT: Record "Sales Line";
+        SalesLine_LT: Record "Sales Line";
         i_L: Integer;
     begin
         if CompName_G <> '' then begin
@@ -1761,12 +1741,12 @@ page 5079307 "BET FN Whole Sale Availability"
 
     procedure GetPurchOrders()
     var
-        PurchLine_LT: Record "Purchase Line";
-        PurchLine2_LT: Record "Purchase Line";
         QtyLine2_LT: Record "BET FN Whole Sale Availability";
+        PurchLine2_LT: Record "Purchase Line";
+        PurchLine_LT: Record "Purchase Line";
+        IsHandled: Boolean;
         i_L: Integer;
         PurchaseLocationFilter_L: Text[250];
-        IsHandled: Boolean;
     begin
         PurchaseLocationFilter_L := LocationFilter_G;
 
@@ -1827,8 +1807,8 @@ page 5079307 "BET FN Whole Sale Availability"
 
     procedure CreatePurchOrderLine(PurchLine_PT: Record "Purchase Line")
     var
-        Vendor_LT: Record Vendor;
         Purchheader_LT: Record "Purchase Header";
+        Vendor_LT: Record Vendor;
     begin
         QtyLine_GT.Init();
         QtyLine_GT."Item No." := PurchLine_PT."No.";

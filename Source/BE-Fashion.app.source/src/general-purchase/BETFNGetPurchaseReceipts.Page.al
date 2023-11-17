@@ -12,154 +12,131 @@ page 5232564 "BET FN Get Purchase Receipts"
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = List;
-    Permissions = TableData "Purch. Rcpt. Header" = rm;
+    Permissions = tabledata "Purch. Rcpt. Header" = rm;
     SourceTable = "Purch. Rcpt. Header";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1119402000)
             {
                 ShowCaption = false;
                 field("Pick To Invoice"; Rec."BET FN Pick To Invoice")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if document is selected for the invoice.';
+                    ToolTip = 'Specifies if document is selected for the invoice.';
                     Editable = true;
                 }
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                     Editable = false;
                 }
                 field("Order No."; Rec."Order No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order No.';
+                    ToolTip = 'Specifies the Order No.';
                     Editable = false;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Code.';
+                    ToolTip = 'Specifies the Location Code.';
                     Editable = false;
                 }
                 field("Buy-from Vendor No."; Rec."Buy-from Vendor No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Buy-from Vendor No.';
+                    ToolTip = 'Specifies the Buy-from Vendor No.';
                     Editable = false;
                 }
                 field("Vendor Shipment No."; Rec."Vendor Shipment No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Shipment No.';
+                    ToolTip = 'Specifies the Vendor Shipment No.';
                     Editable = false;
                 }
                 field("Vendor Order No."; Rec."Vendor Order No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Order No.';
+                    ToolTip = 'Specifies the Vendor Order No.';
                     Editable = false;
                 }
                 field("Whse. Receipt No."; Rec."BET FN Warehouse Receipt No")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Whse. Receipt No.';
+                    ToolTip = 'Specifies the Whse. Receipt No.';
                     Editable = false;
                 }
                 field("Currency Code"; Rec."Currency Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Currency Code.';
+                    ToolTip = 'Specifies the Currency Code.';
                     Editable = false;
                     Style = Attention;
                     StyleExpr = "Currency CodeAttention";
                 }
                 field("Currency Factor"; Rec."Currency Factor")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Currency Factor.';
+                    ToolTip = 'Specifies the Currency Factor.';
                     Editable = false;
                 }
                 field("Pay-to Vendor No."; Rec."Pay-to Vendor No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Pay-to Vendor No.';
+                    ToolTip = 'Specifies the Pay-to Vendor No.';
                     Editable = false;
                 }
                 field("Pay-to Name"; Rec."Pay-to Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Pay-to Name.';
+                    ToolTip = 'Specifies the Pay-to Name.';
                     Editable = false;
                 }
                 field("Ship-to Code"; Rec."Ship-to Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ship-to Code.';
+                    ToolTip = 'Specifies the Ship-to Code.';
                     Editable = false;
                 }
                 field("Order Date"; Rec."Order Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Date.';
+                    ToolTip = 'Specifies the Order Date.';
                     Editable = false;
                 }
                 field("Posting Date"; Rec."Posting Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Posting Date.';
+                    ToolTip = 'Specifies the Posting Date.';
                     Editable = false;
                 }
                 field("Expected Receipt Date"; Rec."Expected Receipt Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Expected Receipt Date.';
+                    ToolTip = 'Specifies the Expected Receipt Date.';
                     Editable = false;
                 }
                 field("Posting Description"; Rec."Posting Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Posting Description.';
+                    ToolTip = 'Specifies the Posting Description.';
                     Editable = false;
                 }
                 field("Qty. Rcd. Not Invoiced"; Rec."BET FN Quantity Rcd Not Invd")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity that is received but not invoiced.';
+                    ToolTip = 'Specifies the Quantity that is received but not invoiced.';
                 }
                 field("Quantity in Invoice"; Rec."BET FN Quantity In Invoice")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the quantity that is alreade contained in an invoice.';
+                    ToolTip = 'Specifies the quantity that is alreade contained in an invoice.';
                 }
                 field("Due Date"; Rec."Due Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Due Date.';
+                    ToolTip = 'Specifies the Due Date.';
                     Editable = false;
                     Style = Attention;
                     StyleExpr = "Due DateAttention";
                 }
                 field("Payment Discount %"; Rec."Payment Discount %")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Payment Discount %.';
+                    ToolTip = 'Specifies the Payment Discount %.';
                     Editable = false;
                 }
                 field("Pmt. Discount Date"; Rec."Pmt. Discount Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Pmt. Discount Date.';
+                    ToolTip = 'Specifies the Pmt. Discount Date.';
                     Editable = false;
                 }
                 field("Purchaser Code"; Rec."Purchaser Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchaser Code.';
+                    ToolTip = 'Specifies the Purchaser Code.';
                     Editable = false;
                 }
             }
@@ -168,50 +145,46 @@ page 5232564 "BET FN Get Purchase Receipts"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Receipt")
             {
                 Caption = 'Receipt';
                 action(Card)
                 {
-                    ApplicationArea = All;
                     Caption = 'Card';
-                    Tooltip = 'Card';
+                    ToolTip = 'Card';
                     Image = EditLines;
-                    RunObject = Page "Posted Purchase Receipt";
+                    RunObject = page "Posted Purchase Receipt";
                     RunPageLink = "No." = field("No.");
-                    ShortCutKey = 'Shift+F7';
+                    ShortcutKey = 'Shift+F7';
                 }
                 action(Statistics)
                 {
-                    ApplicationArea = All;
                     Caption = 'Statistics';
-                    Tooltip = 'Statistics';
+                    ToolTip = 'Statistics';
                     Image = Statistics;
-                    RunObject = Page "Purchase Receipt Statistics";
+                    RunObject = page "Purchase Receipt Statistics";
                     RunPageLink = "No." = field("No.");
-                    ShortCutKey = 'F7';
+                    ShortcutKey = 'F7';
                 }
                 action("Co&mments")
                 {
-                    ApplicationArea = All;
                     Caption = 'Comments';
                     ToolTip = 'Comments';
                     Image = ViewComments;
-                    RunObject = Page "Purch. Comment Sheet";
+                    RunObject = page "Purch. Comment Sheet";
                     RunPageLink = "Document Type" = const(Receipt),
                                   "No." = field("No.");
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             action(Transfer)
             {
-                ApplicationArea = All;
                 Caption = 'Get Receipts';
-                Tooltip = 'Get Receipts';
+                ToolTip = 'Get Receipts';
                 Image = SelectLineToApply;
 
                 trigger OnAction()
@@ -228,7 +201,6 @@ page 5232564 "BET FN Get Purchase Receipts"
             }
             action("&Navigate")
             {
-                ApplicationArea = All;
                 Caption = 'Navigate';
                 ToolTip = 'Navigate';
                 Image = Navigate;
@@ -293,9 +265,9 @@ page 5232564 "BET FN Get Purchase Receipts"
     var
         TempPurchRcptHeader_GTT: Record "Purch. Rcpt. Header" temporary;
         PurchInvHeader_GT: Record "Purchase Header";
-        InitialCalled_G: Boolean;
         "Currency CodeAttention": Boolean;
         "Due DateAttention": Boolean;
+        InitialCalled_G: Boolean;
 
     procedure FillTempRecord(PurchInvHeader_PT: Record "Purchase Header")
     var
@@ -338,13 +310,13 @@ page 5232564 "BET FN Get Purchase Receipts"
         PurchRcptLines_LT: Record "Purch. Rcpt. Line";
         PurchInvLines_LT: Record "Purchase Line";
         PurchGetReceipts_LC: Codeunit "Purch.-Get Receipt";
+        FirstRcpt_L: Boolean;
         Window_L: Dialog;
         Counter_L: Integer;
         Total_L: Integer;
-        FirstRcpt_L: Boolean;
-        InitErr: Label 'Error during Initialize.';
-        GetPurchReceiptsLbl: Label 'Get Purchase Receipts.';
         ContinueQst: Label 'Actual %1 from invoice is different to %1 from purchase receipt. Continue anyway?', Comment = '%1';
+        GetPurchReceiptsLbl: Label 'Get Purchase Receipts.';
+        InitErr: Label 'Error during Initialize.';
     begin
         if not InitialCalled_G then
             Error(InitErr);

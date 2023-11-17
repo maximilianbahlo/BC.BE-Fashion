@@ -213,7 +213,7 @@ report 5407613 "BET FN Short Term Profit"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group("Evaluation Period")
                 {
@@ -538,20 +538,20 @@ report 5407613 "BET FN Short Term Profit"
         Apostrophe: Char;
         EndDate: Date;
         StartDate: Date;
+        TurnoverPercentage: Decimal;
         ListID: Integer;
+        RequestID: Integer;
+        CompanyName: Text;
+        ObjectID: Text;
         ReportName: Text;
         ServerName: Text;
-        CompanyName: Text;
         BrandFilterText: Text[250];
         DivisionFilterText: Text[250];
-        ItemFilterText: Text[250];
         ItemCategoryFilterText: Text[250];
+        ItemFilterText: Text[250];
         LocationFilterText: Text[250];
         MainWaregroupFilterText: Text[250];
         SeasonFilterText: Text[250];
         VendorFilterText: Text[250];
-        RequestID: Integer;
-        ObjectID: Text;
-        TurnoverPercentage: Decimal;
 }
 

@@ -5,32 +5,28 @@
 table 5138647 "BET FN Planning Document D Ref"
 {
     Caption = 'Planning Doc. Date Reference';
-    DrillDownPageID = "BET FN Planning Document D Ref";
-    LookupPageID = "BET FN Planning Document D Ref";
+    DrillDownPageId = "BET FN Planning Document D Ref";
+    LookupPageId = "BET FN Planning Document D Ref";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Planning Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Planning Document No.';
             NotBlank = true;
             TableRelation = "BET FN Planning Document";
         }
         field(2; Date; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Date';
         }
         field(3; "Reference Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Reference Date';
         }
         field(1003; Percentage; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Percentage';
 
             ObsoleteState = Pending;
@@ -39,7 +35,6 @@ table 5138647 "BET FN Planning Document D Ref"
         }
         field(1005; Weight; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Weight';
 
             ObsoleteState = Pending;
@@ -71,8 +66,8 @@ table 5138647 "BET FN Planning Document D Ref"
     procedure CheckPercentage()
     var
         PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
-        WeightTotal_L: Decimal;
         PercentTotal_L: Decimal;
+        WeightTotal_L: Decimal;
     begin
         PlanDocDateRef_LT.Reset();
         PlanDocDateRef_LT.SetRange("Planning Document No.", "Planning Document No.");

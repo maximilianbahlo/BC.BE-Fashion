@@ -53,7 +53,7 @@ report 5079232 "BET FN Warehouse Receipt FN"
             dataitem("Warehouse Comment Line"; "Warehouse Comment Line")
             {
                 DataItemLink = "No." = field("No.");
-                DataItemTableView = SORTING("Table Name", Type, "No.", "Line No.") where("Table Name" = const("Whse. Receipt"), Type = const(" "));
+                DataItemTableView = sorting("Table Name", Type, "No.", "Line No.") where("Table Name" = const("Whse. Receipt"), Type = const(" "));
                 column(LineNo_WarehouseCommentLine; "Line No.")
                 {
                 }
@@ -111,12 +111,12 @@ report 5079232 "BET FN Warehouse Receipt FN"
                 var
                     BETFNFashionSetup: Record "BET FN Fashion Setup";
                     SizesAssigned_LT: Record "BET FN Sizes Assigned";
-                    FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                     BETCODFunctions: Codeunit "BET COD Functions";
                     BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
+                    FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                     RecRef_LTR: RecordRef;
-                    OutStream_L: OutStream;
                     InStream_L: InStream;
+                    OutStream_L: OutStream;
                 begin
                     if "BET FN EAN Code" <> '' then begin
                         BETFNFashionSetup.Get();
@@ -527,7 +527,7 @@ report 5079232 "BET FN Warehouse Receipt FN"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -614,25 +614,25 @@ report 5079232 "BET FN Warehouse Receipt FN"
     end;
 
     var
-        Location: Record Location;
-        TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
         TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
+        TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
         Item_GT: Record Item;
-        WarehouseReceiptLine_GT: Record "Warehouse Receipt Line";
+        Location: Record Location;
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
+        WarehouseReceiptLine_GT: Record "Warehouse Receipt Line";
         TempBlob_GC: Codeunit "Temp Blob";
-        DocNoAsBarcode_G: Text[25];
-        // EANAsBarcode_G: Text[20];
-        PrintMatrix_G: Boolean;
-        PrintAllSizes_G: Boolean;
         CompressSizes_G: Boolean;
-        PrintSecondMatrixLine_G: Boolean;
-        PrintThirdMatrixLine_G: Boolean;
+        PrintAllSizes_G: Boolean;
         PrintFourthMatrixLine_G: Boolean;
         PrintItemPicture_G: Boolean;
+        // EANAsBarcode_G: Text[20];
+        PrintMatrix_G: Boolean;
+        PrintSecondMatrixLine_G: Boolean;
+        PrintThirdMatrixLine_G: Boolean;
+        ReportItemNo_G: Code[20];
         DocNoBarcodeBase64: Text;
         EANBarcodeBase64: Text;
-        ReportItemNo_G: Code[20];
+        DocNoAsBarcode_G: Text[25];
 
     local procedure GetLocation(LocationCode: Code[10])
     begin

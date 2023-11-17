@@ -345,13 +345,13 @@ report 5079407 "BET FN Purchase Return Shpt FN"
 
                     trigger OnAfterGetRecord()
                     var
+                        SizesAssigned_LT: Record "BET FN Sizes Assigned";
                         VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
                         ReturnReason_LT: Record "Return Reason";
-                        SizesAssigned_LT: Record "BET FN Sizes Assigned";
                         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                         RecRef_LTR: RecordRef;
-                        OutStream_L: OutStream;
                         InStream_L: InStream;
+                        OutStream_L: OutStream;
                     begin
                         if (not ShowCorrectionLines) and Correction then
                             CurrReport.Skip();
@@ -858,9 +858,9 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                         ReturnReason_LT: Record "Return Reason";
                         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                         RecRef_LTR: RecordRef;
-                        OutStream_L: OutStream;
-                        InStream_L: InStream;
                         LastLineWasItemLine_L: Boolean;
+                        InStream_L: InStream;
+                        OutStream_L: OutStream;
                     begin
                         // FN TB 16.07.14 ...
                         if Number = 1 then begin
@@ -940,7 +940,7 @@ report 5079407 "BET FN Purchase Return Shpt FN"
                 }
                 dataitem(Total; "Integer")
                 {
-                    DataItemTableView = SORTING(Number) WHERE(Number = const(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
 
                     trigger OnAfterGetRecord()
                     begin
@@ -1085,7 +1085,7 @@ report 5079407 "BET FN Purchase Return Shpt FN"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -1196,77 +1196,77 @@ report 5079407 "BET FN Purchase Return Shpt FN"
     }
 
     var
+        TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
+        TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
         CompanyInfo: Record "Company Information";
-        SalesPurchPerson: Record "Salesperson/Purchaser";
         DimSetEntry1: Record "Dimension Set Entry";
         DimSetEntry2: Record "Dimension Set Entry";
-        RespCenter: Record "Responsibility Center";
-        TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
-        TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
         Item_GT: Record Item;
-        Vendor_GT: Record Vendor;
+        RespCenter: Record "Responsibility Center";
         ReturnShipmentLine_GT: Record "Return Shipment Line";
+        SalesPurchPerson: Record "Salesperson/Purchaser";
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
-        TempBlob_GC: Codeunit "Temp Blob";
-        ShptCountPrinted: Codeunit "Return Shipment - Printed";
+        Vendor_GT: Record Vendor;
         FormatAddr: Codeunit "Format Address";
+        ShptCountPrinted: Codeunit "Return Shipment - Printed";
         SegManagement: Codeunit SegManagement;
-        VendAddr: array[8] of Text[50];
-        ShipToAddr: array[8] of Text[50];
-        CompanyAddr: array[8] of Text[50];
-        PurchaserText: Text[30];
-        ReferenceText: Text[80];
-        CopyText: Text[30];
-        DimText: Text[120];
-        OldDimText: Text[75];
+        TempBlob_GC: Codeunit "Temp Blob";
+        CompressSizes_G: Boolean;
+        Continue: Boolean;
+        FirstComment_G: Boolean;
+        LogInteraction: Boolean;
+        LogInteractionEnable: Boolean;
+        MoreLines: Boolean;
+        PrintAllSizes_G: Boolean;
+        PrintFourthMatrixLine_G: Boolean;
+        PrintItemPicture_G: Boolean;
+        PrintLogo_G: Boolean;
+        PrintMatrix_G: Boolean;
+        PrintNonItemLineCaptions_G: Boolean;
+        PrintSecondMatrixLine_G: Boolean;
+        PrintThirdMatrixLine_G: Boolean;
+        ShowCorrectionLines: Boolean;
+        ShowInternalInfo: Boolean;
+        BuyFromVendorNo: Code[20];
+        PayToVendorNo: Code[20];
+        ReportItemNo_G: Code[20];
         NoOfCopies: Integer;
         NoOfLoops: Integer;
-        ShowInternalInfo: Boolean;
-        Continue: Boolean;
-        MoreLines: Boolean;
-        ShowCorrectionLines: Boolean;
-        LogInteraction: Boolean;
         TypeInt: Integer;
-        PayToVendorNo: Code[20];
-        BuyFromVendorNo: Code[20];
-        PayToCaption: Text[30];
-        LogInteractionEnable: Boolean;
-        PurchaserLbl: Label 'Purchaser';
-        CopyLbl: Label ' COPY';
-        PurchaseReturnShipmentLbl: Label 'Purchase - Return Shipment%1', Comment = '%1';
-        PageLbl: Label 'Page';
+        ColourLbl: Label 'Colour';
+        CompanyEmailCaptionLbl: Label 'E-Mail';
+        CompanyInfoBankAccountNoCaptionLbl: Label 'Account No.';
+        CompanyInfoBankNameCaptionLbl: Label 'Bank';
+        CompanyInfoGiroNoCaptionLbl: Label 'Giro No.';
+        CompanyInfoHomePageCaptionLbl: Label 'Home Page';
         CompanyInfoPhoneNoCaptionLbl: Label 'Phone No.';
         CompanyInfoVATRegNoCaptionLbl: Label 'VAT Reg. No.';
-        CompanyInfoGiroNoCaptionLbl: Label 'Giro No.';
-        CompanyInfoBankNameCaptionLbl: Label 'Bank';
-        CompanyInfoBankAccountNoCaptionLbl: Label 'Account No.';
-        ReturnShipmentHeaderNoCaptionLbl: Label 'Shipment No.';
-        CompanyInfoHomePageCaptionLbl: Label 'Home Page';
-        CompanyEmailCaptionLbl: Label 'E-Mail';
+        CopyLbl: Label ' COPY';
         DocumentDataCaptionLbl: Label 'Document Date';
         HeaderDimensionsCaptionLbl: Label 'Header Dimensions';
         LineDimensionsCaptionLbl: Label 'Line Dimensions';
+        PageLbl: Label 'Page';
         PaytoAddressCaptionLbl: Label 'Pay-to Address';
-        SizeFromComment_G: Text[50];
-        PrintMatrix_G: Boolean;
-        PrintAllSizes_G: Boolean;
-        PrintSecondMatrixLine_G: Boolean;
-        PrintThirdMatrixLine_G: Boolean;
-        PrintFourthMatrixLine_G: Boolean;
-        PrintLogo_G: Boolean;
-        PrintItemPicture_G: Boolean;
-        SrLbl: Label 'SR';
-        ColourLbl: Label 'Colour';
-        UoMLbl: Label 'UOM';
-        SizeLbl: Label 'Size';
+        PurchaseReturnShipmentLbl: Label 'Purchase - Return Shipment%1', Comment = '%1';
+        PurchaserLbl: Label 'Purchaser';
         QuantityLbl: Label 'Quantity';
-        TotalLbl: Label 'Total';
-        PrintNonItemLineCaptions_G: Boolean;
-        FirstComment_G: Boolean;
-        ReportItemNo_G: Code[20];
-        ReturnReasonDescription_G: Text;
         ReturnReasonLbl: Label 'Return Reason';
-        CompressSizes_G: Boolean;
+        ReturnShipmentHeaderNoCaptionLbl: Label 'Shipment No.';
+        SizeLbl: Label 'Size';
+        SrLbl: Label 'SR';
+        TotalLbl: Label 'Total';
+        UoMLbl: Label 'UOM';
+        ReturnReasonDescription_G: Text;
+        CopyText: Text[30];
+        PayToCaption: Text[30];
+        PurchaserText: Text[30];
+        CompanyAddr: array[8] of Text[50];
+        ShipToAddr: array[8] of Text[50];
+        SizeFromComment_G: Text[50];
+        VendAddr: array[8] of Text[50];
+        OldDimText: Text[75];
+        ReferenceText: Text[80];
+        DimText: Text[120];
 
     procedure InitializeRequest(NewNoOfCopies: Decimal; NewShowInternalInfo: Boolean; NewShowCorrectionLines: Boolean; NewLogInteraction: Boolean)
     begin

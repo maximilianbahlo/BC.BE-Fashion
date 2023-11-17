@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5079416 "BET FN User Mgt Functions"
 {
-    // beterna CLI 26.02.19 Objekt erstellt, Code-Isolierung: FN-Fkt. aus COD418 ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     var
         CompanyInformation_GT: Record "Company Information";

@@ -10,7 +10,6 @@ table 5581070 "BET FN Package Preacqu. Header"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-            DataClassification = CustomerContent;
             trigger OnValidate()
             var
                 NoSeriesManagement: Codeunit NoSeriesManagement;
@@ -26,7 +25,6 @@ table 5581070 "BET FN Package Preacqu. Header"
         {
             Caption = 'Vendor No.';
             TableRelation = Vendor;
-            DataClassification = CustomerContent;
             trigger OnValidate()
             var
                 Vendor: Record Vendor;
@@ -43,14 +41,12 @@ table 5581070 "BET FN Package Preacqu. Header"
         field(3; "Vendor Name"; Text[100])
         {
             Caption = 'Vendor Name';
-            DataClassification = CustomerContent;
         }
 
         field(4; "Item No."; Code[20])
         {
             Caption = 'Item No.';
             TableRelation = Item;
-            DataClassification = CustomerContent;
             trigger OnValidate()
             var
                 Item: Record Item;
@@ -63,7 +59,7 @@ table 5581070 "BET FN Package Preacqu. Header"
                         if Item."Purch. Unit of Measure" <> '' then
                             "Unit of Measure Code" := Item."Purch. Unit of Measure"
                         else
-                            "Unit of Measure Code" := item."Base Unit of Measure";
+                            "Unit of Measure Code" := Item."Base Unit of Measure";
                     end else begin
                         "Item No. 2" := '';
                         "Item Description" := '';
@@ -75,26 +71,22 @@ table 5581070 "BET FN Package Preacqu. Header"
         field(5; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
-            DataClassification = CustomerContent;
         }
 
         field(6; "Item Description"; Text[100])
         {
             Caption = 'Item Description';
-            DataClassification = CustomerContent;
         }
 
         field(7; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
             TableRelation = "No. Series";
-            DataClassification = CustomerContent;
         }
 
-        field(8; "Shipping Unit"; code[10])
+        field(8; "Shipping Unit"; Code[10])
         {
             Caption = 'Shipping Unit';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Shipping Unit";
             trigger OnValidate()
             var
@@ -102,7 +94,7 @@ table 5581070 "BET FN Package Preacqu. Header"
                 StatusErr: Label 'The shipping unit can no longer be changed in status %1.', Comment = '%1 The new status';
             begin
                 if not (Status in [Status::Open, Status::"Purchase Orders Assigned"]) then
-                    Error(StatusErr, format(Status));
+                    Error(StatusErr, Format(Status));
 
                 if BETFNShippingUnit.Get("Shipping Unit") then begin
                     Lenght := BETFNShippingUnit."Length (inside) cm";
@@ -115,7 +107,6 @@ table 5581070 "BET FN Package Preacqu. Header"
         field(9; Lenght; Integer)
         {
             Caption = 'Length';
-            DataClassification = CustomerContent;
             trigger OnValidate()
             begin
                 TestField(Status, Status::Open);
@@ -125,7 +116,6 @@ table 5581070 "BET FN Package Preacqu. Header"
         field(10; Width; Integer)
         {
             Caption = 'Width';
-            DataClassification = CustomerContent;
             trigger OnValidate()
             begin
                 TestField(Status, Status::Open);
@@ -135,60 +125,51 @@ table 5581070 "BET FN Package Preacqu. Header"
         field(11; Height; Integer)
         {
             Caption = 'Height';
-            DataClassification = CustomerContent;
             trigger OnValidate()
             begin
                 TestField(Status, Status::Open);
             end;
         }
 
-        field(12; "Created From"; code[50])
+        field(12; "Created From"; Code[50])
         {
             Caption = 'Created From';
-            DataClassification = CustomerContent;
         }
 
         field(13; "Created Date"; Date)
         {
             Caption = 'Created Date';
-            DataClassification = CustomerContent;
         }
 
         field(14; "Created Time"; Time)
         {
             Caption = 'Created Time';
-            DataClassification = CustomerContent;
         }
 
-        field(15; "Finished From"; code[50])
+        field(15; "Finished From"; Code[50])
         {
             Caption = 'Finished From';
-            DataClassification = CustomerContent;
         }
 
         field(16; "Finished Date"; Date)
         {
             Caption = 'Finished Date';
-            DataClassification = CustomerContent;
         }
 
         field(17; "Finished Time"; Time)
         {
             Caption = 'Finished Time';
-            DataClassification = CustomerContent;
         }
 
         field(18; Status; Enum "BET FN Package Preacqu. Status")
         {
             Caption = 'Status';
-            DataClassification = CustomerContent;
         }
 
         field(19; "Purchase Order No."; Code[20])
         {
             Caption = 'Purchase Order No.';
             TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
-            DataClassification = CustomerContent;
             trigger OnValidate()
             begin
                 BETFNPackagePreMgt.ValidatePurchaseOrderNo(Rec, xRec);
@@ -199,19 +180,16 @@ table 5581070 "BET FN Package Preacqu. Header"
         {
             Caption = 'Unit of Measure Code';
             TableRelation = "Item Unit of Measure" where("Item No." = field("Item No."));
-            DataClassification = CustomerContent;
         }
 
         field(21; "Input by Scanning"; Boolean)
         {
             Caption = 'Input by Scanning';
-            DataClassification = CustomerContent;
         }
 
         field(22; "Allow Overship"; Boolean)
         {
             Caption = 'Allow Overship';
-            DataClassification = CustomerContent;
             trigger OnValidate()
             begin
                 BETFNPackagePreMgt.CheckDisableAllowOvership(Rec, xRec);
@@ -221,7 +199,6 @@ table 5581070 "BET FN Package Preacqu. Header"
         field(23; "Quantity Type"; Enum "BET FN Package Pre. Qty. Type")
         {
             Caption = 'Quantity Type';
-            DataClassification = CustomerContent;
             trigger OnValidate()
             begin
                 TestField(Status, Status::Open);
@@ -231,7 +208,6 @@ table 5581070 "BET FN Package Preacqu. Header"
         field(24; "No. of Matrix Fields"; Integer)
         {
             Caption = 'No. of Matrix Fields';
-            DataClassification = CustomerContent;
             MinValue = 1;
             MaxValue = 20;
             InitValue = 20;
@@ -275,12 +251,12 @@ table 5581070 "BET FN Package Preacqu. Header"
 
     trigger OnDelete()
     var
-        BETFNPackagePreacquLine: Record "BET FN Package Preacqu. Line";
-        BETFNPackagePrePurchO: Record "BET FN Package Pre. Purch. O.";
-        BETFNPackagePreacquUnit: Record "BET FN Package Preacqu. Unit";
-        BETFNPackagePreacquLot: Record "BET FN Package Preacqu. Lot";
         BETFNPackagePreIntP: Record "BET FN Package Pre. Int. P.";
+        BETFNPackagePrePurchO: Record "BET FN Package Pre. Purch. O.";
         BETFNPackagePreVariant: Record "BET FN Package Pre. Variant";
+        BETFNPackagePreacquLine: Record "BET FN Package Preacqu. Line";
+        BETFNPackagePreacquLot: Record "BET FN Package Preacqu. Lot";
+        BETFNPackagePreacquUnit: Record "BET FN Package Preacqu. Unit";
     begin
         BETFNPackagePreacquLine.Reset();
         BETFNPackagePreacquLine.SetRange("Document No.", "No.");
@@ -329,7 +305,7 @@ table 5581070 "BET FN Package Preacqu. Header"
         exit(BETFNPackagePreSetup."Package Preacquisition Nos.");
     end;
 
-    procedure AssistEdit(var BETFNPackagePreacquHeader: record "BET FN Package Preacqu. Header"; xBETFNPackagePreacquHeader: record "BET FN Package Preacqu. Header"): Boolean
+    procedure AssistEdit(var BETFNPackagePreacquHeader: Record "BET FN Package Preacqu. Header"; xBETFNPackagePreacquHeader: Record "BET FN Package Preacqu. Header"): Boolean
     var
         NoSeriesManagement: Codeunit NoSeriesManagement;
     begin

@@ -185,7 +185,7 @@ tableextension 5407875 "BET FN Posted Whse Rec Hd Ext" extends "Posted Whse. Rec
         }
         field(5079443; "BET FN Total Amount"; Decimal)
         {
-            CalcFormula = Sum("Posted Whse. Receipt Line"."BET FN Amount" where("No." = field("No.")));
+            CalcFormula = sum("Posted Whse. Receipt Line"."BET FN Amount" where("No." = field("No.")));
             Caption = 'Total Amount';
             Editable = false;
             FieldClass = FlowField;

@@ -7,26 +7,23 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
     // BEDAV USC 21.10.15 + 29.10.15 Anpassungen an neues Farbdatenmodell
 
     Caption = 'Picking Proposal Item Preselection';
-    DrillDownPageID = "BET FN Pickg Prpsl Item Presel";
-    LookupPageID = "BET FN Pickg Prpsl Item Presel";
+    DrillDownPageId = "BET FN Pickg Prpsl Item Presel";
+    LookupPageId = "BET FN Pickg Prpsl Item Presel";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Picking Proposal No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Picking Proposal No.';
         }
         field(10; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
             Editable = false;
         }
         field(20; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -51,7 +48,6 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
         }
         field(21; "Item No. 2"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No. 2';
 
             trigger OnLookup()
@@ -85,17 +81,14 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
         }
         field(25; Description; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(26; "Description 2"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description 2';
         }
         field(30; "Variant Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
 
@@ -106,7 +99,6 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
         }
         field(31; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
 
@@ -117,7 +109,6 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
         }
         field(32; Size; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
 
@@ -128,7 +119,6 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
         }
         field(33; "Colour Code"; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
@@ -140,61 +130,51 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
         }
         field(34; "Colour Description"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Description = 'BEDAV USC 21.10.15 Text30 => Text50';
         }
         field(60; "Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(100; "Source Type"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Type';
             Editable = false;
         }
         field(101; "Source Subtype"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Subtype';
             Editable = false;
         }
         field(102; "Source No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source No.';
             Editable = false;
         }
         field(103; "Source Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Line No.';
             Editable = false;
         }
         field(104; "Source Sub Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Sub Line No.';
             Editable = false;
         }
         field(200; "Created from User"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Created from User';
             Editable = false;
         }
         field(201; "Created Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Created Date';
             Editable = false;
         }
         field(202; "Created Time"; Time)
         {
-            DataClassification = CustomerContent;
             Caption = 'Created Time';
             Editable = false;
         }
@@ -229,8 +209,8 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
 
     procedure VerifyFashionAttributes(var PickingProposalItemPresel_PT: Record "BET FN Pickg Prpsl Item Presel"; CalledByFieldNo_P: Integer)
     var
-        ItemVariant_LT: Record "Item Variant";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        ItemVariant_LT: Record "Item Variant";
     begin
         if PickingProposalItemPresel_PT."Item No." = '' then
             exit;
@@ -301,8 +281,8 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
     procedure GetSingleFashionAttributes(var PickingProposalItemPresel_PT: Record "BET FN Pickg Prpsl Item Presel")
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        SizesAssigned_LT: Record "BET FN Sizes Assigned";
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
+        SizesAssigned_LT: Record "BET FN Sizes Assigned";
         ItemVariant_LT: Record "Item Variant";
     begin
         if PickingProposalItemPresel_PT."Item No." = '' then

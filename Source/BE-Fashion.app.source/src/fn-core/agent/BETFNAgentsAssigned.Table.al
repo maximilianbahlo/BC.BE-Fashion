@@ -8,21 +8,19 @@ table 5079237 "BET FN Agents Assigned"
     // beterna BL 29.09.2017 : Feld 3 Text30 -> Text50
 
     Caption = 'Agents Assigned';
-    DrillDownPageID = "BET FN Agents Assigned List";
-    LookupPageID = "BET FN Agents Assigned List";
+    DrillDownPageId = "BET FN Agents Assigned List";
+    LookupPageId = "BET FN Agents Assigned List";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Main Agent No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Main Agent No.';
             TableRelation = "BET FN Agent";
         }
         field(2; "Sub Agent No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Sub Agent No.';
             TableRelation = "BET FN Agent";
 
@@ -56,7 +54,6 @@ table 5079237 "BET FN Agents Assigned"
         }
         field(4; "Commission Code (Sub Agent)"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Commission Code (Sub Agent)';
             TableRelation = "BET FN Commission";
 
@@ -67,7 +64,6 @@ table 5079237 "BET FN Agents Assigned"
         }
         field(5; "Commission % (Sub Agent)"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Commission % (Sub Agent)';
 
             trigger OnValidate()

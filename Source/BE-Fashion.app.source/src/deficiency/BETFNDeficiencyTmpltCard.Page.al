@@ -11,15 +11,14 @@ page 5594093 "BET FN Deficiency Tmplt Card"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
@@ -29,32 +28,27 @@ page 5594093 "BET FN Deficiency Tmplt Card"
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Default Template"; Rec."Default Template")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Default Template.';
+                    ToolTip = 'Specifies the Default Template.';
                 }
             }
             part(Lines_Ctrl; "BET FN Deficiency Tmplt Subp")
             {
-                ApplicationArea = All;
                 Caption = 'Lines';
                 SubPageLink = "Document No." = field("No.");
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079201; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }

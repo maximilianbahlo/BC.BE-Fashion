@@ -15,10 +15,11 @@ page 5079431 "BET FN IN DESADV Archive"
     PageType = Document;
     SourceTable = "BET FN IN DESADV Header Arch";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -28,23 +29,19 @@ page 5079431 "BET FN IN DESADV Archive"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the No.';
+                        ToolTip = 'Specifies the No.';
                     }
                     field(Description; Rec.Description)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Description.';
+                        ToolTip = 'Specifies the Description.';
                     }
                     field("Has Error"; Rec."Has Error")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if the document has an error.';
+                        ToolTip = 'Specifies if the document has an error.';
                     }
                     field("Error Text"; Rec."Error Text")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Error Text.';
+                        ToolTip = 'Specifies the Error Text.';
                     }
                 }
                 group(Control5079201)
@@ -52,28 +49,23 @@ page 5079431 "BET FN IN DESADV Archive"
                     ShowCaption = false;
                     field("Manual Archived"; Rec."Manual Archived")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if the document was manually archived.';
+                        ToolTip = 'Specifies if the document was manually archived.';
                     }
                     field("Date Archived"; Rec."Date Archived")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Archive Date.';
+                        ToolTip = 'Specifies the Archive Date.';
                     }
                     field("Time Archived"; Rec."Time Archived")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Archive Time.';
+                        ToolTip = 'Specifies the Archive Time.';
                     }
                     field("Archived By"; Rec."Archived By")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the archiving user.';
+                        ToolTip = 'Specifies the archiving user.';
                     }
                     field("Version No."; Rec."Version No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Version No.';
+                        ToolTip = 'Specifies the Version No.';
                     }
                 }
                 group(Control5079205)
@@ -81,28 +73,23 @@ page 5079431 "BET FN IN DESADV Archive"
                     ShowCaption = false;
                     field("Document created"; Rec."Document created")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if the Document has been created.';
+                        ToolTip = 'Specifies if the Document has been created.';
                     }
                     field("Document Creation Date"; Rec."Document Creation Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Document Creation Date.';
+                        ToolTip = 'Specifies the Document Creation Date.';
                     }
                     field("Document Creation Time"; Rec."Document Creation Time")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Document Creation Time.';
+                        ToolTip = 'Specifies the Document Creation Time.';
                     }
                     field("Document No."; Rec."Document No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Document No.';
+                        ToolTip = 'Specifies the Document No.';
                     }
                     field("Posted Document No."; Rec."Posted Document No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Posted Document No.';
+                        ToolTip = 'Specifies the Posted Document No.';
                     }
                 }
                 group(Control5079206)
@@ -110,34 +97,28 @@ page 5079431 "BET FN IN DESADV Archive"
                     ShowCaption = false;
                     field("Record Key"; Rec."Record Key")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Record Key.';
+                        ToolTip = 'Specifies the Record Key.';
                     }
                     field("Message Name"; Rec."Message Name")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Message Name.';
+                        ToolTip = 'Specifies the Message Name.';
                     }
                     field("ID Receiver"; Rec."ID Receiver")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Receiver ID.';
+                        ToolTip = 'Specifies the Receiver ID.';
                     }
                     field("Receiver Name"; Rec."Receiver Name")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Receiver Name.';
+                        ToolTip = 'Specifies the Receiver Name.';
                     }
                     field("ID Sender"; Rec."ID Sender")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Sender ID.';
+                        ToolTip = 'Specifies the Sender ID.';
                     }
                 }
             }
             part(Control1000000042; "BET FN IN DESADV Archive Subp")
             {
-                ApplicationArea = All;
                 SubPageLink = "Document No." = field("No."),
                               "Version No." = field("Version No.");
             }
@@ -146,39 +127,32 @@ page 5079431 "BET FN IN DESADV Archive"
                 Caption = 'Internal Fields';
                 field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the EDI Partner Code.';
+                    ToolTip = 'Specifies the EDI Partner Code.';
                     Editable = false;
                 }
                 field("EDI Partner Description"; Rec."EDI Partner Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the EDI Partner Description.';
+                    ToolTip = 'Specifies the EDI Partner Description.';
                 }
                 field("GLN Vendor (internal)"; Rec."GLN Vendor (internal)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the GLN Vendor (internal).';
+                    ToolTip = 'Specifies the GLN Vendor (internal).';
                 }
                 field("GLN Participant Name"; Rec."GLN Participant Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the GLN Participant Name.';
+                    ToolTip = 'Specifies the GLN Participant Name.';
                 }
                 field("Delivery Receipt No. (int.)"; Rec."Delivery Receipt No. (int.)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Delivery Receipt No. (internal).';
+                    ToolTip = 'Specifies the Delivery Receipt No. (internal).';
                 }
                 field("Delivery Receipt Date (int.)"; Rec."Delivery Receipt Date (int.)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Delivery Receipt Date (internal).';
+                    ToolTip = 'Specifies the Delivery Receipt Date (internal).';
                 }
                 field("Buy-from Vendor No."; Rec."Buy-from Vendor No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Buy-from Vendor No.';
+                    ToolTip = 'Specifies the Buy-from Vendor No.';
                 }
             }
             group(Processing)
@@ -191,36 +165,30 @@ page 5079431 "BET FN IN DESADV Archive"
                 Editable = false;
                 field("File Name"; Rec."File Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the File Name.';
+                    ToolTip = 'Specifies the File Name.';
                 }
                 field("Import Date"; Rec."Import Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Import Date.';
+                    ToolTip = 'Specifies the Import Date.';
                 }
                 field("Import Time"; Rec."Import Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Import Time.';
+                    ToolTip = 'Specifies the Import Time.';
                 }
                 field("Event No."; Rec."Event No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Event No.';
+                    ToolTip = 'Specifies the Event No.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -228,13 +196,12 @@ page 5079431 "BET FN IN DESADV Archive"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Open posted Whse. Receipts")
             {
-                ApplicationArea = All;
                 Caption = 'Open posted Whse. Receipts';
-                Tooltip = 'Open posted Whse. Receipts.';
+                ToolTip = 'Open posted Whse. Receipts.';
                 Image = OpenJournal;
 
                 trigger OnAction()
@@ -251,9 +218,8 @@ page 5079431 "BET FN IN DESADV Archive"
             }
             action("Öffne Geb. Wareneingänge")
             {
-                ApplicationArea = All;
                 Caption = 'Open posted Whse. Receipts';
-                Tooltip = 'Open posted Whse. Receipts';
+                ToolTip = 'Open posted Whse. Receipts';
                 Image = OpenJournal;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Open posted Whse. Receipts';
@@ -275,7 +241,6 @@ page 5079431 "BET FN IN DESADV Archive"
             }
             action(DownloadFile)
             {
-                ApplicationArea = All;
                 Caption = 'Download file';
                 ToolTip = 'Downloads the file';
                 Image = Export;
@@ -288,7 +253,7 @@ page 5079431 "BET FN IN DESADV Archive"
                 end;
             }
         }
-        area(navigation)
+        area(Navigation)
         {
             group("&IN DESADV Archive")
             {
@@ -296,22 +261,20 @@ page 5079431 "BET FN IN DESADV Archive"
                 Visible = false;
                 action("Correction Protocol")
                 {
-                    ApplicationArea = All;
                     Caption = 'Correction Protocol';
-                    Tooltip = 'Correction Protocol';
+                    ToolTip = 'Correction Protocol';
                     Image = InteractionLog;
-                    RunObject = Page "BET FN IN DESADV Cor Prot";
+                    RunObject = page "BET FN IN DESADV Cor Prot";
                     RunPageLink = "IN DESADV No." = field("No.");
                     RunPageView = sorting("Source No.");
                 }
             }
             action(VERPAC)
             {
-                ApplicationArea = All;
                 Caption = 'VERPAC';
-                Tooltip = 'VERPAC';
+                ToolTip = 'VERPAC';
                 Image = List;
-                RunObject = Page "BET FN VERPAC";
+                RunObject = page "BET FN VERPAC";
                 RunPageLink = "Document No." = field("No.");
             }
         }

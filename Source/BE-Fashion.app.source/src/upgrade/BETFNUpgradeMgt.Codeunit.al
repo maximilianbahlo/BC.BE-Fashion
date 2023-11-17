@@ -147,8 +147,8 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
     procedure CopyItemDescriptionToItemVariant()
     var
-        ItemVariant: Record "Item Variant";
         Item: Record Item;
+        ItemVariant: Record "Item Variant";
     begin
         ItemVariant.Reset();
         ItemVariant.SetCurrentKey("Item No.", "Code");
@@ -323,18 +323,18 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #region sanction
     procedure UpdateSanction()
     var
-        Vendor: Record Vendor;
+        BETFNDeficiencyHeader: Record "BET FN Deficiency Header";
+        BETFNDeficiencyLine: Record "BET FN Deficiency Line";
+        BETFNDeficiencyTask: Record "BET FN Deficiency Task";
+        BETFNDeficiencyTmpltHeader: Record "BET FN Deficiency Tmplt Header";
+        BETFNDeficiencyTmpltLine: Record "BET FN Deficiency Tmplt Line";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNSanctionHeader: Record "BET FN Sanction Header";
         BETFNSanctionLine: Record "BET FN Sanction Line";
         BETFNSanctionTask: Record "BET FN Sanction Task";
         BETFNSanctionTemplateHdr: Record "BET FN Sanction Template Hdr";
         BETFNSanctionTemplateLine: Record "BET FN Sanction Template Line";
-        BETFNDeficiencyHeader: Record "BET FN Deficiency Header";
-        BETFNDeficiencyLine: Record "BET FN Deficiency Line";
-        BETFNDeficiencyTask: Record "BET FN Deficiency Task";
-        BETFNDeficiencyTmpltHeader: Record "BET FN Deficiency Tmplt Header";
-        BETFNDeficiencyTmpltLine: Record "BET FN Deficiency Tmplt Line";
+        Vendor: Record Vendor;
     begin
         BETFNSanctionHeader.Reset();
         if BETFNSanctionHeader.FindSet() then
@@ -418,9 +418,9 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #region price notification entries
     local procedure UpdatePriceNotifReductionDate()
     var
-        BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
-        BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
         BETFNPostedPriceMgtHeader: Record "BET FN Posted Price Mgt Header";
+        BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
+        BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
     begin
         if BETFNPriceNotifEntry.FindSet(true) then
             repeat
@@ -508,8 +508,8 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #region Vendor Colour Description
     procedure UpdateVendorColourDescription()
     var
-        BETFNVendorColour: Record "BET FN Vendor Colour";
         BETFNEDIColourConversion: Record "BET FN EDI Colour Conversion";
+        BETFNVendorColour: Record "BET FN Vendor Colour";
     begin
         BETFNVendorColour.Reset();
         if BETFNVendorColour.FindSet(true) then
@@ -602,7 +602,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     #endregion edi
 
     // Register the new upgrade tag for new companies when they are created.
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", "OnGetPerCompanyUpgradeTags", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]]);
     begin
         PerCompanyUpgradeTags.Add(GetMoveBrandPicturesUpgradeTag());

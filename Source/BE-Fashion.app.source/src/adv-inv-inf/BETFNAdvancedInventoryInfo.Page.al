@@ -22,7 +22,7 @@ page 5232691 "BET FN Advanced Inventory Info"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -32,8 +32,7 @@ page 5232691 "BET FN Advanced Inventory Info"
                     ShowCaption = false;
                     field(ItemNoFilter; ItemNoFilter_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Item No. Filter.';
+                        ToolTip = 'Specifies the Item No. Filter.';
                         Caption = 'Item Filter';
                         TableRelation = Item;
 
@@ -49,21 +48,18 @@ page 5232691 "BET FN Advanced Inventory Info"
                     }
                     field(ItemNo2Filter; ItemNo2Filter_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Item No. 2 Filter.';
+                        ToolTip = 'Specifies the Item No. 2 Filter.';
                         Caption = 'Item No. 2 Filter';
                     }
                     field(ColourFilter; ColourFilter_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Colour Filter.';
+                        ToolTip = 'Specifies the Colour Filter.';
                         Caption = 'Colour Filter';
                         TableRelation = "BET FN Colour";
                     }
                     field(SizeFilter; SizeFilter_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Size Filter.';
+                        ToolTip = 'Specifies the Size Filter.';
                         Caption = 'Size Filter';
                         TableRelation = "BET FN Sizes Total";
                     }
@@ -73,8 +69,7 @@ page 5232691 "BET FN Advanced Inventory Info"
                     ShowCaption = false;
                     field(LocGroupFilter; LocGroupFilter_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the location group filter.';
+                        ToolTip = 'Specifies the location group filter.';
                         Caption = 'Location group filter';
                         TableRelation = "BET FN Location Group";
 
@@ -92,22 +87,19 @@ page 5232691 "BET FN Advanced Inventory Info"
                     }
                     field(LocationFilter; LocationFilter_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Location Filter.';
+                        ToolTip = 'Specifies the Location Filter.';
                         Caption = 'Location Filter';
                         TableRelation = Location;
                     }
                     field(CurrDateTime; CurrDateTime_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Current Date Time.';
+                        ToolTip = 'Specifies the Current Date Time.';
                         Caption = 'Current Date Time';
                         Editable = false;
                     }
                     field(GroupLocations; GroupLocations_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Group Locations.';
+                        ToolTip = 'Specifies the Group Locations.';
                         Caption = 'Group Locations';
                     }
                 }
@@ -121,399 +113,340 @@ page 5232691 "BET FN Advanced Inventory Info"
                 ShowAsTree = true;
                 field(Text; Rec.Text)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Text.';
+                    ToolTip = 'Specifies the Text.';
                     StyleExpr = Style_G;
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No.';
+                    ToolTip = 'Specifies the Document No.';
                     StyleExpr = Style_G;
                 }
                 field("Option Order"; Rec."Option Order")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the document is an Option Order.';
+                    ToolTip = 'Specifies if the document is an Option Order.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                     Enabled = false;
                     StyleExpr = Style_G;
                 }
                 field("Item No. 2"; Rec."Item No. 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No. 2.';
+                    ToolTip = 'Specifies the Item No. 2.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor No.';
+                    ToolTip = 'Specifies the Vendor No.';
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Name.';
+                    ToolTip = 'Specifies the Vendor Name.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Description.';
+                    ToolTip = 'Specifies the Item Description.';
                     HideValue = HideValue_G;
                     StyleExpr = Style_G;
                     Visible = false;
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour.';
+                    ToolTip = 'Specifies the Colour.';
                     StyleExpr = Style_G;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
                     HideValue = HideValue_G;
                     StyleExpr = Style_G;
                 }
                 field("Calendar Week"; Rec."Calendar Week")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Calendar Week.';
+                    ToolTip = 'Specifies the Calendar Week.';
                     StyleExpr = Style_G;
                 }
                 field("Calendar Year"; Rec."Calendar Year")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Calendar Year.';
+                    ToolTip = 'Specifies the Calendar Year.';
                     StyleExpr = Style_G;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Code.';
+                    ToolTip = 'Specifies the Location Code.';
                     StyleExpr = Style_G;
                 }
                 field("From Date"; Rec."From Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Starting Date.';
+                    ToolTip = 'Specifies the Starting Date.';
                     StyleExpr = Style_G;
                     Visible = false;
                 }
                 field("To Date"; Rec."To Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ending Date.';
+                    ToolTip = 'Specifies the Ending Date.';
                     StyleExpr = Style_G;
                     Visible = false;
                 }
                 field("Activity Date"; Rec."Activity Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Activity Date.';
+                    ToolTip = 'Specifies the Activity Date.';
                     StyleExpr = Style_G;
                 }
                 field("Calendar Week Sorting"; Rec."Calendar Week Sorting")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Calendar Week Sorting.';
+                    ToolTip = 'Specifies the Calendar Week Sorting.';
                     Visible = false;
                 }
                 field("Calendar Year Sorting"; Rec."Calendar Year Sorting")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Calendar Year Sorting.';
+                    ToolTip = 'Specifies the Calendar Year Sorting.';
                     Visible = false;
                 }
                 field("Total Quantity"; Rec."Total Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Total Quantity.';
+                    ToolTip = 'Specifies the Total Quantity.';
                     StyleExpr = Style_G;
                 }
                 field("Value 1"; Rec."Value 1")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 1.';
+                    ToolTip = 'Specifies the Value 1.';
                     CaptionClass = GetCaptionClassValue(1);
                     StyleExpr = Style_G;
                 }
                 field("Value 2"; Rec."Value 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 2.';
+                    ToolTip = 'Specifies the Value 2.';
                     CaptionClass = GetCaptionClassValue(2);
                     StyleExpr = Style_G;
                 }
                 field("Value 3"; Rec."Value 3")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 3.';
+                    ToolTip = 'Specifies the Value 3.';
                     CaptionClass = GetCaptionClassValue(3);
                     StyleExpr = Style_G;
                 }
                 field("Value 4"; Rec."Value 4")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 4.';
+                    ToolTip = 'Specifies the Value 4.';
                     CaptionClass = GetCaptionClassValue(4);
                     StyleExpr = Style_G;
                 }
                 field("Value 5"; Rec."Value 5")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 5.';
+                    ToolTip = 'Specifies the Value 5.';
                     CaptionClass = GetCaptionClassValue(5);
                     StyleExpr = Style_G;
                 }
                 field("Value 6"; Rec."Value 6")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 6.';
+                    ToolTip = 'Specifies the Value 6.';
                     CaptionClass = GetCaptionClassValue(6);
                     StyleExpr = Style_G;
                 }
                 field("Value 7"; Rec."Value 7")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 7.';
+                    ToolTip = 'Specifies the Value 7.';
                     CaptionClass = GetCaptionClassValue(7);
                     StyleExpr = Style_G;
                 }
                 field("Value 8"; Rec."Value 8")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 8.';
+                    ToolTip = 'Specifies the Value 8.';
                     CaptionClass = GetCaptionClassValue(8);
                     StyleExpr = Style_G;
                 }
                 field("Value 9"; Rec."Value 9")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 9.';
+                    ToolTip = 'Specifies the Value 9.';
                     CaptionClass = GetCaptionClassValue(9);
                     StyleExpr = Style_G;
                 }
                 field("Value 10"; Rec."Value 10")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 10.';
+                    ToolTip = 'Specifies the Value 10.';
                     CaptionClass = GetCaptionClassValue(10);
                     StyleExpr = Style_G;
                 }
                 field("Value 11"; Rec."Value 11")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 11.';
+                    ToolTip = 'Specifies the Value 11.';
                     CaptionClass = GetCaptionClassValue(11);
                     StyleExpr = Style_G;
                 }
                 field("Value 12"; Rec."Value 12")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 12.';
+                    ToolTip = 'Specifies the Value 12.';
                     CaptionClass = GetCaptionClassValue(12);
                     StyleExpr = Style_G;
                 }
                 field("Value 13"; Rec."Value 13")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 13.';
+                    ToolTip = 'Specifies the Value 13.';
                     CaptionClass = GetCaptionClassValue(13);
                     StyleExpr = Style_G;
                 }
                 field("Value 14"; Rec."Value 14")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 14.';
+                    ToolTip = 'Specifies the Value 14.';
                     CaptionClass = GetCaptionClassValue(14);
                     StyleExpr = Style_G;
                 }
                 field("Value 15"; Rec."Value 15")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 15.';
+                    ToolTip = 'Specifies the Value 15.';
                     CaptionClass = GetCaptionClassValue(15);
                     StyleExpr = Style_G;
                 }
                 field("Value 16"; Rec."Value 16")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 16.';
+                    ToolTip = 'Specifies the Value 16.';
                     CaptionClass = GetCaptionClassValue(16);
                     StyleExpr = Style_G;
                 }
                 field("Value 17"; Rec."Value 17")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 17.';
+                    ToolTip = 'Specifies the Value 17.';
                     CaptionClass = GetCaptionClassValue(17);
                     StyleExpr = Style_G;
                 }
                 field("Value 18"; Rec."Value 18")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 18.';
+                    ToolTip = 'Specifies the Value 18.';
                     CaptionClass = GetCaptionClassValue(18);
                     StyleExpr = Style_G;
                 }
                 field("Value 19"; Rec."Value 19")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 19.';
+                    ToolTip = 'Specifies the Value 19.';
                     CaptionClass = GetCaptionClassValue(19);
                     StyleExpr = Style_G;
                 }
                 field("Value 20"; Rec."Value 20")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 20.';
+                    ToolTip = 'Specifies the Value 20.';
                     CaptionClass = GetCaptionClassValue(20);
                     StyleExpr = Style_G;
                 }
                 field("Value 21"; Rec."Value 21")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 21.';
+                    ToolTip = 'Specifies the Value 21.';
                     CaptionClass = GetCaptionClassValue(21);
                     StyleExpr = Style_G;
                 }
                 field("Value 22"; Rec."Value 22")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 22.';
+                    ToolTip = 'Specifies the Value 22.';
                     CaptionClass = GetCaptionClassValue(22);
                     StyleExpr = Style_G;
                 }
                 field("Value 23"; Rec."Value 23")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 23.';
+                    ToolTip = 'Specifies the Value 23.';
                     CaptionClass = GetCaptionClassValue(23);
                     StyleExpr = Style_G;
                 }
                 field("Value 24"; Rec."Value 24")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 24.';
+                    ToolTip = 'Specifies the Value 24.';
                     CaptionClass = GetCaptionClassValue(24);
                     StyleExpr = Style_G;
                 }
                 field("Value 25"; Rec."Value 25")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 25.';
+                    ToolTip = 'Specifies the Value 25.';
                     CaptionClass = GetCaptionClassValue(25);
                     StyleExpr = Style_G;
                 }
                 field("Value 26"; Rec."Value 26")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 26.';
+                    ToolTip = 'Specifies the Value 26.';
                     CaptionClass = GetCaptionClassValue(26);
                     StyleExpr = Style_G;
                 }
                 field("Value 27"; Rec."Value 27")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 27.';
+                    ToolTip = 'Specifies the Value 27.';
                     CaptionClass = GetCaptionClassValue(27);
                     StyleExpr = Style_G;
                 }
                 field("Value 28"; Rec."Value 28")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 28.';
+                    ToolTip = 'Specifies the Value 28.';
                     CaptionClass = GetCaptionClassValue(28);
                     StyleExpr = Style_G;
                 }
                 field("Value 29"; Rec."Value 29")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 29.';
+                    ToolTip = 'Specifies the Value 29.';
                     CaptionClass = GetCaptionClassValue(29);
                     StyleExpr = Style_G;
                 }
                 field("Value 30"; Rec."Value 30")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 30.';
+                    ToolTip = 'Specifies the Value 30.';
                     CaptionClass = GetCaptionClassValue(30);
                     StyleExpr = Style_G;
                 }
                 field("Value 31"; Rec."Value 31")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 31.';
+                    ToolTip = 'Specifies the Value 31.';
                     CaptionClass = GetCaptionClassValue(31);
                     StyleExpr = Style_G;
                 }
                 field("Value 32"; Rec."Value 32")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 32.';
+                    ToolTip = 'Specifies the Value 32.';
                     CaptionClass = GetCaptionClassValue(32);
                     StyleExpr = Style_G;
                 }
                 field("Value 33"; Rec."Value 33")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 33.';
+                    ToolTip = 'Specifies the Value 33.';
                     CaptionClass = GetCaptionClassValue(33);
                     StyleExpr = Style_G;
                 }
                 field("Value 34"; Rec."Value 34")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 34.';
+                    ToolTip = 'Specifies the Value 34.';
                     CaptionClass = GetCaptionClassValue(34);
                     StyleExpr = Style_G;
                 }
                 field("Value 35"; Rec."Value 35")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 35.';
+                    ToolTip = 'Specifies the Value 35.';
                     CaptionClass = GetCaptionClassValue(35);
                     StyleExpr = Style_G;
                 }
                 field("Value 36"; Rec."Value 36")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 36.';
+                    ToolTip = 'Specifies the Value 36.';
                     CaptionClass = GetCaptionClassValue(36);
                     StyleExpr = Style_G;
                 }
                 field("Value 37"; Rec."Value 37")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 37.';
+                    ToolTip = 'Specifies the Value 37.';
                     CaptionClass = GetCaptionClassValue(37);
                     StyleExpr = Style_G;
                 }
                 field("Value 38"; Rec."Value 38")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 38.';
+                    ToolTip = 'Specifies the Value 38.';
                     CaptionClass = GetCaptionClassValue(38);
                     StyleExpr = Style_G;
                 }
                 field("Value 39"; Rec."Value 39")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 39.';
+                    ToolTip = 'Specifies the Value 39.';
                     CaptionClass = GetCaptionClassValue(39);
                     StyleExpr = Style_G;
                 }
                 field("Value 40"; Rec."Value 40")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value 40.';
+                    ToolTip = 'Specifies the Value 40.';
                     CaptionClass = GetCaptionClassValue(40);
                     StyleExpr = Style_G;
                 }
@@ -523,15 +456,14 @@ page 5232691 "BET FN Advanced Inventory Info"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(Search)
             {
-                ApplicationArea = All;
                 Caption = 'Search';
-                Tooltip = 'Search';
+                ToolTip = 'Search';
                 Image = View;
-                ShortCutKey = 'F7';
+                ShortcutKey = 'F7';
 
                 trigger OnAction()
                 begin
@@ -540,9 +472,8 @@ page 5232691 "BET FN Advanced Inventory Info"
             }
             action(OpenDocument)
             {
-                ApplicationArea = All;
                 Caption = 'Open Document';
-                Tooltip = 'Open Document';
+                ToolTip = 'Open Document';
                 Image = "Order";
 
                 trigger OnAction()
@@ -607,19 +538,19 @@ page 5232691 "BET FN Advanced Inventory Info"
 
     var
         AdvancedInvInformationMgt_GC: Codeunit "BET FN Advanced Invt Info Mgt";
+        FilterSet_G: Boolean;
+        GroupLocations_G: Boolean;
+        HideValue_G: Boolean;
+        LocGroupFilter_G: Code[10];
         SizeCaption_G: array[40] of Code[30];
-        ItemNoFilter_G: Text[1024];
-        ColourFilter_G: Text[1024];
-        SizeFilter_G: Text[1024];
-        LocationFilter_G: Text[1024];
         CurrDateTime_G: DateTime;
         AdvancedInventoryInformationLbl: Label 'Advanced Inventory Information';
         Style_G: Text;
-        HideValue_G: Boolean;
-        FilterSet_G: Boolean;
-        GroupLocations_G: Boolean;
-        LocGroupFilter_G: Code[10];
+        ColourFilter_G: Text[1024];
         ItemNo2Filter_G: Text[1024];
+        ItemNoFilter_G: Text[1024];
+        LocationFilter_G: Text[1024];
+        SizeFilter_G: Text[1024];
 
     procedure CallCreation()
     begin
@@ -639,8 +570,8 @@ page 5232691 "BET FN Advanced Inventory Info"
         ItemVariant: Record "Item Variant";
         RecRef_L: RecordRef;
         FieldRef_L: FieldRef;
-        I_L: Integer;
         ItemVariantCode: Code[10];
+        I_L: Integer;
     begin
         Clear(SizeCaption_G);
         RecRef_L.GetTable(BETFNAdvancedInventoryInfo);

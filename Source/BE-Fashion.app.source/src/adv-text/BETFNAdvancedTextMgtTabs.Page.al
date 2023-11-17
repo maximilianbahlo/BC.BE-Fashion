@@ -12,14 +12,13 @@ page 5232640 "BET FN Advanced Text Mgt Tabs"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Table No."; Rec."Table No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Table No.';
+                    ToolTip = 'Specifies the Table No.';
 
                     trigger OnValidate()
                     begin
@@ -28,59 +27,51 @@ page 5232640 "BET FN Advanced Text Mgt Tabs"
                 }
                 field(TableCaption; TableCaption_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Table Caption.';
+                    ToolTip = 'Specifies the Table Caption.';
                     Caption = 'Table Caption';
                     Editable = false;
                     Enabled = false;
                 }
                 field(Sale; Rec.Sale)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sale.';
+                    ToolTip = 'Specifies the Sale.';
                 }
                 field(Purchase; Rec.Purchase)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchase.';
+                    ToolTip = 'Specifies the Purchase.';
                 }
                 field(Service; Rec.Service)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Service.';
+                    ToolTip = 'Specifies the Service.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079207; Links)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079208; Notes)
             {
-                ApplicationArea = All;
             }
         }
     }
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(TextCategories)
             {
-                ApplicationArea = All;
                 Caption = 'Text Categories';
-                Tooltip = 'Text Categories';
+                ToolTip = 'Text Categories';
                 Image = CheckDuplicates;
-                RunObject = Page "BET FN Advanced Text Mgt Cats";
+                RunObject = page "BET FN Advanced Text Mgt Cats";
             }
             action(AssignTextCategories)
             {
-                ApplicationArea = All;
                 Caption = 'Assign Text Categories';
-                Tooltip = 'Assign Text Categories';
+                ToolTip = 'Assign Text Categories';
                 Image = AssemblyBOM;
 
                 trigger OnAction()
@@ -126,7 +117,7 @@ page 5232640 "BET FN Advanced Text Mgt Tabs"
 
     procedure GetTableCaption()
     var
-        Object_LT: Record "AllObjWithCaption";
+        Object_LT: Record AllObjWithCaption;
     begin
         Clear(TableCaption_G);
         Object_LT.Reset();

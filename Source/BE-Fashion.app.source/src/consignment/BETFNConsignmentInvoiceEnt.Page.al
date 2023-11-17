@@ -13,53 +13,45 @@ page 5079390 "BET FN Consignment Invoice Ent"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field("Document Type"; Rec."Document Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Type.';
+                    ToolTip = 'Specifies the Document Type.';
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No.';
+                    ToolTip = 'Specifies the Document No.';
                 }
                 field("Document Line No."; Rec."Document Line No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Line No.';
+                    ToolTip = 'Specifies the Document Line No.';
                 }
                 field("Line No."; Rec."Line No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Line No.';
+                    ToolTip = 'Specifies the Line No.';
                 }
                 field("Item Ledger Entry No."; Rec."Item Ledger Entry No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Ledger Entry No.';
+                    ToolTip = 'Specifies the Item Ledger Entry No.';
                 }
                 field("Consigm. Invoice Qty."; Rec."Consigm. Invoice Qty.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Consignment Invoice Qty.';
+                    ToolTip = 'Specifies the Consignment Invoice Qty.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -67,18 +59,17 @@ page 5079390 "BET FN Consignment Invoice Ent"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Line")
             {
                 Caption = 'Line';
                 action("&Item Ledger Entries")
                 {
-                    ApplicationArea = All;
                     Caption = 'Item Ledger Entries';
                     ToolTip = 'Item Ledger Entries';
                     Image = ItemLedger;
-                    RunObject = Page "Item Ledger Entries";
+                    RunObject = page "Item Ledger Entries";
                     RunPageLink = "Entry No." = field("Item Ledger Entry No.");
                     RunPageView = sorting("Entry No.");
                 }

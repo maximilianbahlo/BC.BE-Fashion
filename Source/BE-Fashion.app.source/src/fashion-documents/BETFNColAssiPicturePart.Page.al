@@ -13,20 +13,19 @@ page 5407554 "BET FN Col Assi Picture Part"
     ModifyAllowed = false;
     PageType = CardPart;
     SourceTable = "BET FN Colours Assigned";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             field("Picture (Media)"; Rec."Picture (Media)")
             {
-                ApplicationArea = All;
                 ShowCaption = false;
                 ToolTip = 'Specifies the picture of the assigned colour.';
             }
             field(NoOfPicturesText; NoOfPicturesText)
             {
-                ApplicationArea = All;
                 ShowCaption = false;
                 ToolTip = 'Specifies the number of pictures assigned to the colour.';
 
@@ -44,7 +43,6 @@ page 5407554 "BET FN Col Assi Picture Part"
         {
             action(OpenFashionDocumentsForItemAction)
             {
-                ApplicationArea = All;
                 Caption = 'Show Item Pictures';
                 Image = Documents;
                 ToolTip = 'Show all pictures for this item.';
@@ -56,7 +54,6 @@ page 5407554 "BET FN Col Assi Picture Part"
             }
             action(OpenFashionDocumentsForColoursAssignedAction)
             {
-                ApplicationArea = All;
                 Caption = 'Show Assigned Colours Pictures';
                 Image = Documents;
                 ToolTip = 'Show all pictures for colours that are assigned to this item.';
@@ -68,7 +65,6 @@ page 5407554 "BET FN Col Assi Picture Part"
             }
             action(EditFashionDocuments)
             {
-                ApplicationArea = All;
                 Image = Edit;
                 Visible = false;
                 Caption = 'Edit External Documents';

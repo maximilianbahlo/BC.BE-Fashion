@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5232553 "BET FN Job Queue Entry Funcs"
 {
-    // beterna KWE 15.08.2019 - angelegt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure FillFNFieldsInInsertLogEntry(var JobQueueLogEntry_PT: Record "Job Queue Log Entry"; var JobQueueEntry_PT: Record "Job Queue Entry")
     begin

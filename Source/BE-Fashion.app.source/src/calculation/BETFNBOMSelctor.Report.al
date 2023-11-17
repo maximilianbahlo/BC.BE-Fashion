@@ -31,7 +31,7 @@ report 5138643 "BET FN BOM Selctor"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -125,11 +125,11 @@ report 5138643 "BET FN BOM Selctor"
 
     var
         ProductionBOMHeader_GT: Record "Production BOM Header";
-        ProductionBOMHeaderNo_G: Code[20];
         Canceled_G: Boolean;
-        SizeRunFilterText_G: Text[30];
-        SizeFilterText_G: Text[30];
+        ProductionBOMHeaderNo_G: Code[20];
         ColourFilterText_G: Text[30];
+        SizeFilterText_G: Text[30];
+        SizeRunFilterText_G: Text[30];
 
     procedure IfCanceled(var Canceled_P: Boolean)
     begin

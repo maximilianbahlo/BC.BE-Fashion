@@ -6,10 +6,10 @@ codeunit 5079339 "BET FN Return Order Scan Mgt"
 
     trigger OnRun()
     var
+        EAN: Record "BET FN EAN";
+        PullBackHeader: Record "BET FN Pull Back Header";
         BETFNBarcodeScanMgt: Codeunit "BET FN Barcode Scan Mgt";
         BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";
-        PullBackHeader: Record "BET FN Pull Back Header";
-        EAN: Record "BET FN EAN";
     begin
         EAN.Get(Barcode);
         PullBackHeader.Get(PurchaseHeaderGlobal."BET FN Source No");

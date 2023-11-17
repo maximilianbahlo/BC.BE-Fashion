@@ -3,14 +3,14 @@ page 5594130 "BET FN Daily Picking Chart"
     Caption = 'Picking Performance by Day';
     PageType = CardPart;
     SourceTable = "Business Chart Buffer";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             field("Status Text"; StatusText_G)
             {
-                ApplicationArea = All;
                 Caption = 'Status Text';
                 Editable = false;
                 ShowCaption = false;
@@ -20,14 +20,13 @@ page 5594130 "BET FN Daily Picking Chart"
             }
             usercontrol(BusinessChart; "Microsoft.Dynamics.Nav.Client.BusinessChart")
             {
-                ApplicationArea = All;
 
                 trigger DataPointClicked(point: JsonObject)
                 var
                     BETFNChartMgtFunctions_LC: Codeunit "BET FN Chart Mgt Functions";
+                    YValue_L: Decimal;
                     MeasureName_L: Text[249];
                     XValueString_L: Text[249];
-                    YValue_L: Decimal;
                 begin
                     BETFNChartMgtFunctions_LC.GetJsonTokenFromJsonObjectPoint(point, MeasureName_L, XValueString_L, YValue_L);
                     Rec.SetDrillDownIndexesByCoordinate(MeasureName_L, XValueString_L, YValue_L);
@@ -50,11 +49,10 @@ page 5594130 "BET FN Daily Picking Chart"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(Refresh2)
             {
-                ApplicationArea = All;
                 Caption = 'Refresh';
                 Image = Refresh;
                 ToolTip = 'Refresh.';
@@ -75,9 +73,9 @@ page 5594130 "BET FN Daily Picking Chart"
     var
         SelectedChartDefinition_GT: Record "Chart Definition";
         ChartManagement_GC: Codeunit "Chart Management";
-        StatusText_G: Text;
-        Period_G: Option " ",Next,Previous;
         IsChartAddInReady_G: Boolean;
+        Period_G: Option " ",Next,Previous;
+        StatusText_G: Text;
 
     local procedure InitializeSelectedChart()
     begin

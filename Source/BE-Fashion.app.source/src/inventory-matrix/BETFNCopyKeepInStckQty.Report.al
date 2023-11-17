@@ -14,11 +14,11 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
     {
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
-                    field("CopyKeepInStQtyTyp"; BETFNCopyKeepInStQtyTyp)
+                    field(CopyKeepInStQtyTyp; BETFNCopyKeepInStQtyTyp)
                     {
                         ApplicationArea = All;
                         Caption = 'Copy Type';
@@ -36,7 +36,7 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
                                 IsCopyAllItems := false;
                         end;
                     }
-                    field("DeleteExistingKeepInStockQty"; DeleteExistingKeepInStockQty_G)
+                    field(DeleteExistingKeepInStockQty; DeleteExistingKeepInStockQty_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Delete exisiting keep in stock qty.';
@@ -133,11 +133,11 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
         Item: Record Item;
         Location: Record Location;
         DeleteExistingKeepInStockQty_G: Boolean;
-        BETFNCopyKeepInStQtyTyp: Enum "BET FN Copy Keep In St Qty Typ";
         IsCopyAllItems: Boolean;
         CopyFromLocationGlobal: Code[10];
         CopyFromItemGlobal: Code[20];
         CopyFromStartingDateGlobal: Date;
+        BETFNCopyKeepInStQtyTyp: Enum "BET FN Copy Keep In St Qty Typ";
         CopyToLocationsGlobal: Text;
 
     procedure SetMatrix(var InventoryMatrixHeader_P: Record "BET FN Inventory Matrix"; var InventoryMatrixLines_PT: Record "BET FN Inventory Matrix")
@@ -192,15 +192,15 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
         Dialog: Dialog;
         Counter: Integer;
         CountTotal: Integer;
+        CopyFromItemLbl: Label ' item #2########', Comment = '%2';
         CopyFromLocationLbl: Label 'Copy from location #1########', Comment = '%1';
-        "CopyFromItemLbl": Label ' item #2########', Comment = '%2';
-        CopyToLocationLbl: Label ' to location #3########', Comment = '%3';
-        TotalLbl: Label 'Total        @4@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
-        CopyKeepInStockQuantitiesQstForOneItemQst: Label 'Would you like to copy the keep in stock quantities from location %1 to location selection %2 for item %3?', Comment = '%1 %2 %3';
         CopyKeepInStockQuantitiesQstForAllItemsQst: Label 'Would you like to copy the keep in stock quantities from location %1 to location selection %2 for all items?', Comment = '%1 %2';
-        NoKeepInStockQtyLinesErr: Label 'There are no Keep in Stock Quantities to copy from Location Code = ''%1'', Item Code = ''%2''. Please check your input.', Comment = '%1=Location Code; %2=Item Code';
+        CopyKeepInStockQuantitiesQstForOneItemQst: Label 'Would you like to copy the keep in stock quantities from location %1 to location selection %2 for item %3?', Comment = '%1 %2 %3';
+        CopyToLocationLbl: Label ' to location #3########', Comment = '%3';
         NoKeepInStockQtyLines2Err: Label 'There are no Keep in Stock Quantities to copy from Location Code = %1. Please check your input.', Comment = '%1=Location Code';
+        NoKeepInStockQtyLinesErr: Label 'There are no Keep in Stock Quantities to copy from Location Code = ''%1'', Item Code = ''%2''. Please check your input.', Comment = '%1=Location Code; %2=Item Code';
         NoToLocationsFoundErr: Label 'There are no Locations (%1). Please check your input!', Comment = '%1=Location Filter';
+        TotalLbl: Label 'Total        @4@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
     begin
         if IsCopyAllItems then begin
             if not Confirm(StrSubstNo(CopyKeepInStockQuantitiesQstForAllItemsQst, CopyFromLocationGlobal, CopyToLocationsGlobal)) then
@@ -234,7 +234,7 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
             else
                 Error(NoKeepInStockQtyLines2Err, CopyFromLocationGlobal);
 
-        Dialog.Open(CopyFromLocationLbl + CopyToLocationLbl + "CopyFromItemLbl" + TotalLbl);
+        Dialog.Open(CopyFromLocationLbl + CopyToLocationLbl + CopyFromItemLbl + TotalLbl);
         CountTotal := BETFNKeepInStockQtiesCopyFrom.Count();
 
         Dialog.Update(1, CopyFromLocationGlobal);
@@ -262,9 +262,9 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
         BETFNKeepInStockQties: Record "BET FN Keep In Stock Qties";
         ItemFieldsNotSpecifiedErr: Label 'You have to specify the fields "Copy from Item" and "Copy to Item" first!';
         LocationFieldsNotSpecifiedErr: Label 'You have to specify the fields "Copy from Location" and "Copy to Location" first!';
-        NotAllowedForDefaultItemsErr: Label 'Not allowed for Default Items.';
-        NoKeepInStockQtyForLocationErr: Label 'There are no Keep in Stock Quantities for the Location %1 to copy from!', Comment = '%1=Location Code';
         NoKeepInStockQtyForItemErr: Label 'There are no Keep in Stock Quantities for the Item %1 to copy from!', Comment = '%1=Item Code';
+        NoKeepInStockQtyForLocationErr: Label 'There are no Keep in Stock Quantities for the Location %1 to copy from!', Comment = '%1=Location Code';
+        NotAllowedForDefaultItemsErr: Label 'Not allowed for Default Items.';
     begin
 
         if (CopyFromLocationGlobal = '') or (CopyToLocationsGlobal = '') then

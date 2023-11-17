@@ -16,12 +16,10 @@ table 5079266 "BET FN Shpg Agt Lbl URL"
     {
         field(10; "Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(20; URL; Text[250])
         {
-            DataClassification = CustomerContent;
             Caption = 'URL';
         }
     }

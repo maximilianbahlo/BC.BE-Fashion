@@ -45,7 +45,7 @@ report 5079389 "BET FN Copy Keep In Stock Qty"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -92,13 +92,13 @@ report 5079389 "BET FN Copy Keep In Stock Qty"
     }
 
     var
-        TempInventoryMatrixRec_GTT: Record "BET FN Inventory Matrix" temporary;
         TempInventoryMatrix_GTT: Record "BET FN Inventory Matrix" temporary;
+        TempInventoryMatrixRec_GTT: Record "BET FN Inventory Matrix" temporary;
         DeleteExistingKeepInStockQty_G: Boolean;
         IgnoreColours_P: Boolean;
         LocationFilter_G: Code[50];
-        CopyWithoutLocationFilterQst: Label 'Do you really want to copy without Location Filter?';
         CancelledByUserErr: Label 'Cancelled by user.';
+        CopyWithoutLocationFilterQst: Label 'Do you really want to copy without Location Filter?';
 
     procedure SetMatrix(var InventoryMatrixRec_PT: Record "BET FN Inventory Matrix"; var InventoryMatrix_PT: Record "BET FN Inventory Matrix")
     begin

@@ -15,70 +15,61 @@ page 5079252 "BET FN Price Mgt"
     SourceTable = "BET FN Price Mgt Header";
     SourceTableView = sorting("No.");
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Allgemein)
             {
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
                         Rec.AssistEdit(Rec);
                     end;
                 }
-                field("Description"; Rec."Description")
+                field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description';
+                    ToolTip = 'Specifies the Description';
                 }
                 field("Reduction Date"; Rec."Reduction Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Reduction Date.';
+                    ToolTip = 'Specifies the Reduction Date.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Status.';
+                    ToolTip = 'Specifies the Status.';
                     Editable = false;
                 }
                 field("Customer Price Group"; Rec."Customer Price Group")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer Price Group.';
+                    ToolTip = 'Specifies the Customer Price Group.';
                 }
                 field("Expected Reduction Amount"; Rec."Expected Reduction Amount")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Expected Reduction Amount.';
+                    ToolTip = 'Specifies the Expected Reduction Amount.';
                 }
                 field("Expected Inventory Sales Value"; Rec."Expected Inventory Sales Value")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Expected Inventory Sales Value.';
+                    ToolTip = 'Specifies the Expected Inventory Sales Value.';
                 }
                 field("Created by User"; Rec."Created by User")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the creating user.';
+                    ToolTip = 'Specifies the creating user.';
                     Visible = false;
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Creation Date.';
+                    ToolTip = 'Specifies the Creation Date.';
                     Visible = false;
                 }
                 field(Barcode; Barcode_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Scanfield.';
+                    ToolTip = 'Specifies the Scanfield.';
                     Caption = 'Scanfield';
 
                     trigger OnValidate()
@@ -100,12 +91,10 @@ page 5079252 "BET FN Price Mgt"
                 field("Use Rounded Prices"; Rec."Use Rounded Prices")
                 {
                     ToolTip = 'Specifies if rounded prices should be used.';
-                    ApplicationArea = All;
                 }
                 field("Rounded Price Code"; Rec."Rounded Price Code")
                 {
                     ToolTip = 'Specifies the Rounded Price Code.';
-                    ApplicationArea = All;
 
                     trigger OnValidate()
                     begin
@@ -114,29 +103,25 @@ page 5079252 "BET FN Price Mgt"
                 }
                 field("Expected Quantity"; Rec."Expected Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Expected Quantity.';
+                    ToolTip = 'Specifies the Expected Quantity.';
                     Importance = Additional;
                 }
             }
             part(Subpage; "BET FN Price Mgt Subpage")
             {
-                ApplicationArea = All;
                 SubPageLink = "Document No." = field("No.");
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control5079210; "BET FN Item Picture Part")
             {
-                ApplicationArea = All;
                 Provider = Subpage;
                 SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
-                ApplicationArea = All;
                 Provider = Subpage;
                 Visible = UseAssignedColours;
                 SubPageLink = "Item No." = field("Item No."),
@@ -144,12 +129,10 @@ page 5079252 "BET FN Price Mgt"
             }
             systempart(Control5079209; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079208; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -157,16 +140,15 @@ page 5079252 "BET FN Price Mgt"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("Create Price Management Lines")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Price Management Lines';
-                    Tooltip = 'Create Price Management Lines';
+                    ToolTip = 'Create Price Management Lines';
                     Image = CreateLinesFromJob;
 
                     trigger OnAction()
@@ -180,9 +162,8 @@ page 5079252 "BET FN Price Mgt"
                 }
                 action("Finish Processing")
                 {
-                    ApplicationArea = All;
                     Caption = 'Finish Processing';
-                    Tooltip = 'Finish Processing';
+                    ToolTip = 'Finish Processing';
                     Image = Close;
 
                     trigger OnAction()
@@ -193,9 +174,8 @@ page 5079252 "BET FN Price Mgt"
                 }
                 action(Reopen)
                 {
-                    ApplicationArea = All;
                     Caption = 'Reopen';
-                    Tooltip = 'Reopen';
+                    ToolTip = 'Reopen';
                     Image = ResetStatus;
 
                     trigger OnAction()
@@ -206,11 +186,10 @@ page 5079252 "BET FN Price Mgt"
                 }
                 action(Release)
                 {
-                    ApplicationArea = All;
                     Caption = 'Release';
-                    Tooltip = 'Release';
+                    ToolTip = 'Release';
                     Image = ReleaseDoc;
-                    ShortCutKey = 'Ctrl+F11';
+                    ShortcutKey = 'Ctrl+F11';
 
                     trigger OnAction()
                     begin
@@ -220,9 +199,8 @@ page 5079252 "BET FN Price Mgt"
                 }
                 action("Print Change List")
                 {
-                    ApplicationArea = All;
                     Caption = 'Print Change List';
-                    Tooltip = 'Print Change List';
+                    ToolTip = 'Print Change List';
                     Image = PrintReport;
 
                     trigger OnAction()
@@ -235,7 +213,6 @@ page 5079252 "BET FN Price Mgt"
                 }
                 action("Create Label Print Jobs")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Label Print Jobs';
                     Image = PrintForm;
                     ToolTip = 'One label print job per label type of the used items in the price management will be created.';
@@ -254,11 +231,10 @@ page 5079252 "BET FN Price Mgt"
                 Caption = 'Posting';
                 action("&Post")
                 {
-                    ApplicationArea = All;
                     Caption = 'Post';
-                    Tooltip = 'Post';
+                    ToolTip = 'Post';
                     Image = Post;
-                    ShortCutKey = 'F9';
+                    ShortcutKey = 'F9';
 
                     trigger OnAction()
                     var
@@ -272,30 +248,28 @@ page 5079252 "BET FN Price Mgt"
                 }
             }
         }
-        area(navigation)
+        area(Navigation)
         {
             group("Price Management")
             {
                 Caption = 'Price Management';
                 action("Price Notifications")
                 {
-                    ApplicationArea = All;
                     Caption = 'Price Notifications';
-                    Tooltip = 'Price Notifications';
+                    ToolTip = 'Price Notifications';
                     Image = ExportMessage;
                     Visible = UsePriceNotifEntry;
-                    RunObject = Page "BET FN Price Notif. Entries";
+                    RunObject = page "BET FN Price Notif. Entries";
                     RunPageLink = "Document No." = field("No.");
                 }
 #pragma warning disable AL0432
                 action("Location Messages")
                 {
-                    ApplicationArea = All;
                     Caption = 'Location Messages';
-                    Tooltip = 'Location Messages';
+                    ToolTip = 'Location Messages';
                     Image = ExportMessage;
                     Visible = not UsePriceNotifEntry;
-                    RunObject = Page "BET FN Price Mgt Locs";
+                    RunObject = page "BET FN Price Mgt Locs";
                     RunPageLink = "Document No." = field("No.");
                 }
 #pragma warning restore AL0432
@@ -306,11 +280,10 @@ page 5079252 "BET FN Price Mgt"
 
                 action("Label Print Jobs")
                 {
-                    ApplicationArea = All;
                     Caption = 'Label Print Jobs';
-                    Tooltip = 'Shows the label print jobs that have been created based on this price management.';
+                    ToolTip = 'Shows the label print jobs that have been created based on this price management.';
                     Image = PrintForm;
-                    RunObject = Page "BET FN Label Print Jobs";
+                    RunObject = page "BET FN Label Print Jobs";
                     RunPageLink = "Source Type" = const(5079251),
                                   "Source No." = field("No.");
                 }
@@ -328,7 +301,7 @@ page 5079252 "BET FN Price Mgt"
                 actionref("Finish Processing_Promoted"; "Finish Processing")
                 {
                 }
-                actionref("Open_Promoted"; Reopen)
+                actionref(Open_Promoted; Reopen)
                 {
                 }
                 actionref(Release_Promoted; Release)
@@ -363,10 +336,10 @@ page 5079252 "BET FN Price Mgt"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         PriceManagement_GT: Record "BET FN Price Mgt Header";
-        PriceManagementMgt_GC: Codeunit "BET FN Price Mgt";
         PostPriceManagment_GC: Codeunit "BET FN Posting Price Mgt";
-        Barcode_G: Code[30];
-        UsePriceNotifEntry: Boolean;
+        PriceManagementMgt_GC: Codeunit "BET FN Price Mgt";
         UseAssignedColours: Boolean;
+        UsePriceNotifEntry: Boolean;
+        Barcode_G: Code[30];
 }
 

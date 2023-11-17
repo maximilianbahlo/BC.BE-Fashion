@@ -9,7 +9,7 @@ page 5079495 "BET FN IN DESADV List"
 
     ApplicationArea = All;
     Caption = 'IN DESADVs';
-    CardPageID = "BET FN IN DESADV";
+    CardPageId = "BET FN IN DESADV";
     DeleteAllowed = false;
     Editable = false;
     InsertAllowed = false;
@@ -20,141 +20,116 @@ page 5079495 "BET FN IN DESADV List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                 }
                 field("Has Error"; Rec."Has Error")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the document has an error.';
+                    ToolTip = 'Specifies if the document has an error.';
                 }
                 field("Error Text"; Rec."Error Text")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Error Text.';
+                    ToolTip = 'Specifies the Error Text.';
                 }
                 field("Document created"; Rec."Document created")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the Document has been created.';
+                    ToolTip = 'Specifies if the Document has been created.';
                     Caption = 'Document created';
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of the last created warehouse receipt.';
+                    ToolTip = 'Specifies the number of the last created warehouse receipt.';
                 }
                 field("Posted Document No."; Rec."Posted Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of the last posted warehouse receipt.';
+                    ToolTip = 'Specifies the number of the last posted warehouse receipt.';
                 }
                 field("Import Date"; Rec."Import Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Import Date.';
+                    ToolTip = 'Specifies the Import Date.';
                 }
                 field("Import Time"; Rec."Import Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Import Time.';
+                    ToolTip = 'Specifies the Import Time.';
                 }
                 field("File Name"; Rec."File Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the File Name.';
+                    ToolTip = 'Specifies the File Name.';
                 }
                 field("Event No."; Rec."Event No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Event No.';
+                    ToolTip = 'Specifies the Event No.';
                 }
                 field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the EDI Partner Code.';
+                    ToolTip = 'Specifies the EDI Partner Code.';
                 }
                 field("EDI Partner Description"; Rec."EDI Partner Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the EDI Partner Description.';
+                    ToolTip = 'Specifies the EDI Partner Description.';
                 }
                 field("Buy-from Vendor No."; Rec."Buy-from Vendor No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Buy-from Vendor No.';
+                    ToolTip = 'Specifies the Buy-from Vendor No.';
                 }
                 field("Delivery Receipt Date (int.)"; Rec."Delivery Receipt Date (int.)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Delivery Receipt Date (internal).';
+                    ToolTip = 'Specifies the Delivery Receipt Date (internal).';
                 }
                 field("Delivery Receipt No. (int.)"; Rec."Delivery Receipt No. (int.)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Delivery Receipt No. (internal).';
+                    ToolTip = 'Specifies the Delivery Receipt No. (internal).';
                 }
                 field("GLN Vendor (internal)"; Rec."GLN Vendor (internal)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the GLN Vendor (internal).';
+                    ToolTip = 'Specifies the GLN Vendor (internal).';
                 }
                 field("GLN Participant Name"; Rec."GLN Participant Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the GLN Participant Name.';
+                    ToolTip = 'Specifies the GLN Participant Name.';
                 }
                 field("Record Key"; Rec."Record Key")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Record Key.';
+                    ToolTip = 'Specifies the Record Key.';
                 }
                 field("Message Name"; Rec."Message Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Message Name.';
+                    ToolTip = 'Specifies the Message Name.';
                 }
                 field("ID Receiver"; Rec."ID Receiver")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Receiver ID.';
+                    ToolTip = 'Specifies the Receiver ID.';
                 }
                 field("Receiver Name"; Rec."Receiver Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Receiver Name.';
+                    ToolTip = 'Specifies the Receiver Name.';
                 }
                 field("ID Sender"; Rec."ID Sender")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sender ID.';
+                    ToolTip = 'Specifies the Sender ID.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part("EDI Sender Information"; "BET FN EDI Participant FactBox")
             {
-                ApplicationArea = All;
                 Caption = 'EDI Sender Information';
                 SubPageLink = GLN = field("GLN Vendor (internal)"),
                               "Source Type" = const(Vendor);
             }
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -162,23 +137,22 @@ page 5079495 "BET FN IN DESADV List"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("1 - Check &IN DESADV (Selection)")
             {
-                ApplicationArea = All;
                 Caption = '1 - Check IN DESADV (Selection)';
                 ToolTip = '1 - Check IN DESADV (Selection)';
                 Image = Approve;
-                ShortCutKey = 'Ctrl+1';
+                ShortcutKey = 'Ctrl+1';
 
                 trigger OnAction()
                 var
-                    INDESADVHeader_LT: Record "BET FN IN DESADV Header";
                     BETFNEDISetup: Record "BET FN EDI Setup";
+                    INDESADVHeader_LT: Record "BET FN IN DESADV Header";
                     BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                    RecordVariant: Variant;
                     CheckInDesadvDocQst: Label 'Check %1 IN DESADV Documents?', Comment = '%1';
+                    RecordVariant: Variant;
                 begin
                     INDESADVHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(INDESADVHeader_LT);
@@ -196,11 +170,10 @@ page 5079495 "BET FN IN DESADV List"
             }
             action("2 - &Verarbeite IN DESADV (Selection)")
             {
-                ApplicationArea = All;
                 Caption = '2 - Verarbeite IN DESADV (Selection)';
                 ToolTip = '2 - Verarbeite IN DESADV (Selection)';
                 Image = New;
-                ShortCutKey = 'Ctrl+2';
+                ShortcutKey = 'Ctrl+2';
                 ObsoleteState = Pending;
                 ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action 2 - Process IN DESADV (Selection)';
                 ObsoleteTag = '21.4';
@@ -209,11 +182,11 @@ page 5079495 "BET FN IN DESADV List"
 
                 trigger OnAction()
                 var
-                    INDESADVHeader_LT: Record "BET FN IN DESADV Header";
                     BETFNEDISetup: Record "BET FN EDI Setup";
+                    INDESADVHeader_LT: Record "BET FN IN DESADV Header";
                     BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                    RecordVariant: Variant;
                     ProcessInDesadvDocQst: Label 'Do you want to process %1 IN DESADV Documents?', Comment = '%1';
+                    RecordVariant: Variant;
                 begin
                     INDESADVHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(INDESADVHeader_LT);
@@ -231,19 +204,18 @@ page 5079495 "BET FN IN DESADV List"
             }
             action("2 - Process IN DESADV (Selection)")
             {
-                ApplicationArea = All;
                 Caption = '2 - Process IN DESADV (Selection)';
-                Tooltip = '2 - Process IN DESADV (Selection).';
+                ToolTip = '2 - Process IN DESADV (Selection).';
                 Image = New;
-                ShortCutKey = 'Ctrl+2';
+                ShortcutKey = 'Ctrl+2';
 
                 trigger OnAction()
                 var
-                    INDESADVHeader_LT: Record "BET FN IN DESADV Header";
                     BETFNEDISetup: Record "BET FN EDI Setup";
+                    INDESADVHeader_LT: Record "BET FN IN DESADV Header";
                     BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                    RecordVariant: Variant;
                     ProcessInDesadvDocQst: Label 'Do you want to process %1 IN DESADV Documents?', Comment = '%1';
+                    RecordVariant: Variant;
                 begin
                     INDESADVHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(INDESADVHeader_LT);
@@ -261,9 +233,8 @@ page 5079495 "BET FN IN DESADV List"
             }
             action("Archive Documents manually")
             {
-                ApplicationArea = All;
                 Caption = 'Archive Documents manually';
-                Tooltip = 'Archive Documents manually';
+                ToolTip = 'Archive Documents manually';
                 Image = DeleteAllBreakpoints;
 
                 trigger OnAction()
@@ -278,15 +249,14 @@ page 5079495 "BET FN IN DESADV List"
                 end;
             }
         }
-        area(navigation)
+        area(Navigation)
         {
             action(VERPAC)
             {
-                ApplicationArea = All;
                 Caption = 'VERPAC';
-                Tooltip = 'VERPAC';
+                ToolTip = 'VERPAC';
                 Image = List;
-                RunObject = Page "BET FN VERPAC";
+                RunObject = page "BET FN VERPAC";
                 RunPageLink = "Document No." = field("No.");
             }
         }

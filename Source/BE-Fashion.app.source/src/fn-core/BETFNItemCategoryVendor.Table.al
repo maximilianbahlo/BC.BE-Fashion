@@ -8,15 +8,14 @@ table 5079250 "BET FN Item Category Vendor"
 
     Caption = 'Item Category Vendor';
     DataCaptionFields = "Item Category Code";
-    DrillDownPageID = "BET FN Item Category Vendor";
-    LookupPageID = "BET FN Item Category Vendor";
+    DrillDownPageId = "BET FN Item Category Vendor";
+    LookupPageId = "BET FN Item Category Vendor";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Item Category Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             NotBlank = true;
@@ -33,7 +32,6 @@ table 5079250 "BET FN Item Category Vendor"
         }
         field(2; "Vendor No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             TableRelation = Vendor;
         }
@@ -47,18 +45,15 @@ table 5079250 "BET FN Item Category Vendor"
         }
         field(4; "Sort Field"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Sort Field';
         }
         field(6; "Main Waregroup"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Main Waregroup Code';
             TableRelation = "BET FN Main Waregroup";
         }
         field(7; Division; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Divison Code';
             TableRelation = "BET FN Division";
         }

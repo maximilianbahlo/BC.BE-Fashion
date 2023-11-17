@@ -4,13 +4,7 @@
 /// </summary>
 codeunit 5079421 "BET FN Release Purch Doc Funcs"
 {
-    // beterna SKe 17.06.2019 - erstellt.
-    // beterna CLI 09.08.2019 - setzen "Do not open Item Charge Page" in Fkt. CreateFreightChargeLine_FN
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure SetStatusOnPurchLinesOnReopen_FN(PurchHeader_PT: Record "Purchase Header")
     var

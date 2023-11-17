@@ -27,28 +27,28 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
 
     procedure ExportGlobalTempRecToFile(SummarizedExport_P: Boolean)
     var
-        EDISetup_LT: Record "BET FN EDI Setup";
-        TempOUTORDRSPHeaderTemp_LTT: Record "BET FN OUT ORDRSP Header" temporary;
-        OUTORDRSPHeader_LT: Record "BET FN OUT ORDRSP Header";
-        OUTORDRSPHeader2_LT: Record "BET FN OUT ORDRSP Header";
-        OUTORDRSPLine_LT: Record "BET FN OUT ORDRSP Line";
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
+        EDISetup_LT: Record "BET FN EDI Setup";
+        OUTORDRSPHeader2_LT: Record "BET FN OUT ORDRSP Header";
+        OUTORDRSPHeader_LT: Record "BET FN OUT ORDRSP Header";
+        TempOUTORDRSPHeaderTemp_LTT: Record "BET FN OUT ORDRSP Header" temporary;
+        OUTORDRSPLine_LT: Record "BET FN OUT ORDRSP Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         RecRef_LTR: RecordRef;
-        BETFNEDIStorage: Interface "BET FN EDI Storage";
-        ExportFileList: List of [Text];
         WriteStatus: Boolean;
         LastFieldNo_L: Integer;
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
         ExportingToFileTxt: Label 'Exporting to file';
+        ExportFileList: List of [Text];
         ConstSeparator_L: Text;
-        ErrorResponse: Text[250];
         FileName_L: Text;
         FullFileName: Text;
         LastReceiverID: Text;
         Line_L: Text;
+        ErrorResponse: Text[250];
         StartTime: Time;
     begin
         if TempOUTORDRSPHeader_GTT.IsEmpty() then
@@ -65,7 +65,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
             repeat
                 if SummarizedExport_P then begin
                     if (LastReceiverID <> '') and (LastReceiverID <> TempOUTORDRSPHeader_GTT."ID Receiver") then begin
-                        TempOUTORDRSPHeaderTemp_LTT.reset();
+                        TempOUTORDRSPHeaderTemp_LTT.Reset();
                         if TempOUTORDRSPHeaderTemp_LTT.FindSet() then begin
                             FileName_L := EDIMgt_LC.GetFileName(TempOUTORDRSPHeaderTemp_LTT."Message Name", TempOUTORDRSPHeaderTemp_LTT."No.");
                             BETFNEDIStorage := EDISetup_LT."Storage Provider";
@@ -91,7 +91,7 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
                             until TempOUTORDRSPHeaderTemp_LTT.Next() = 0;
                         end;
 
-                        clear(ExportFileList);
+                        Clear(ExportFileList);
                         TempOUTORDRSPHeaderTemp_LTT.Reset();
                         TempOUTORDRSPHeaderTemp_LTT.DeleteAll();
                     end;
@@ -150,12 +150,12 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
                     OUTORDRSPHeader2_LT.SetRange("File created", false);
                     if OUTORDRSPHeader2_LT.IsEmpty() then
                         EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTORDRSPHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
-                    clear(ExportFileList);
+                    Clear(ExportFileList);
                 end;
             until TempOUTORDRSPHeader_GTT.Next() = 0;
 
         if SummarizedExport_P then begin
-            TempOUTORDRSPHeaderTemp_LTT.reset();
+            TempOUTORDRSPHeaderTemp_LTT.Reset();
             if TempOUTORDRSPHeaderTemp_LTT.FindSet() then begin
                 FileName_L := EDIMgt_LC.GetFileName(TempOUTORDRSPHeaderTemp_LTT."Message Name", TempOUTORDRSPHeaderTemp_LTT."No.");
                 BETFNEDIStorage := EDISetup_LT."Storage Provider";
@@ -180,14 +180,14 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
                         EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTORDRSPHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
                 until TempOUTORDRSPHeaderTemp_LTT.Next() = 0;
             end;
-            clear(ExportFileList);
+            Clear(ExportFileList);
         end;
     end;
 
     procedure AddORDRSPToGlobalTempRec(OUTORDRSPHeader_PT: Record "BET FN OUT ORDRSP Header")
     var
-        OUTORDRSPHeader_LT: Record "BET FN OUT ORDRSP Header";
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
+        OUTORDRSPHeader_LT: Record "BET FN OUT ORDRSP Header";
     begin
         if not OUTORDRSPHeader_LT.Get(OUTORDRSPHeader_PT."No.") then
             exit;
@@ -204,12 +204,12 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
 
     procedure CheckEDIInfoInSalesOrder(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesHeader_PT: Record "Sales Header"): Boolean
     var
-        SalesLine_LT: Record "Sales Line";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
+        SalesLine_LT: Record "Sales Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        ErrorText_L: Text;
-        PurchaseOrderStatusErr: Label 'Puchase Order %1 status is not %2.', Comment = '%1 %2';
         NoOrderLineWithOutstandingQtyExistingErr: Label 'No Order Line with outstanding quantity existing.';
+        PurchaseOrderStatusErr: Label 'Puchase Order %1 status is not %2.', Comment = '%1 %2';
+        ErrorText_L: Text;
     begin
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
         EDIErrorCodesSetup_LT.Get();
@@ -253,11 +253,11 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
     local procedure CheckEDIInfoInSalesHeader(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesHeader_PT: Record "Sales Header"; var EDIMgt_PC: Codeunit "BET FN EDI Mgt")
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
-        OUTORDRSPHeader_LT: Record "BET FN OUT ORDRSP Header";
         EDIPartner_LT: Record "BET FN EDI Partner";
+        OUTORDRSPHeader_LT: Record "BET FN OUT ORDRSP Header";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        ErrorText_L: Text;
         Parameter_L: Code[10];
+        ErrorText_L: Text;
     begin
         EDIErrorCodesSetup_LT.Get();
         Parameter_L := '';
@@ -286,10 +286,10 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         OUTORDRSPLine_LT: Record "BET FN OUT ORDRSP Line";
-        ErrorText_L: Text;
         Parameter_L: Code[10];
-        NotFoundErr: Label '%1 in %2 %3 not found.', Comment = '%1 %2 %3';
         CannotBeFoundOrIsEmptyErr: Label '%1 cannot be found or is empty', Comment = '%1';
+        NotFoundErr: Label '%1 in %2 %3 not found.', Comment = '%1 %2 %3';
+        ErrorText_L: Text;
     begin
         EDIErrorCodesSetup_LT.Get();
         Parameter_L := '';
@@ -339,8 +339,8 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
 
     procedure CreateORDRSPFromSalesOrder(var SalesHeader_PT: Record "Sales Header"; var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
-        SalesLine_LT: Record "Sales Line";
         OUTORDRSPHeader_LT: Record "BET FN OUT ORDRSP Header";
+        SalesLine_LT: Record "Sales Line";
         NextLineNo_L: Integer;
     begin
         // BEDAV CZ 07.04.16
@@ -365,10 +365,10 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         EDISetup_LT: Record "BET FN EDI Setup";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        ConstMessageName_L: Text[6];
-        ConstKeyInformation_L: Text[6];
-        ErrorText_L: Text;
         Parameter_L: Code[10];
+        ErrorText_L: Text;
+        ConstKeyInformation_L: Text[6];
+        ConstMessageName_L: Text[6];
     begin
         EDISetup_LT.Get();
         EDISetup_LT.TestField(EDISetup_LT."ORDRSP Message name");
@@ -409,12 +409,12 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
     var
         EDISetup_LT: Record "BET FN EDI Setup";
         OUTORDRSPLine_LT: Record "BET FN OUT ORDRSP Line";
-        ShipToCode_LT: Record "Ship-to Address";
         Item_LT: Record Item;
+        ShipToCode_LT: Record "Ship-to Address";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        ConstMessageName_L: Text[6];
-        ErrorText_L: Text;
         Parameter_L: Code[10];
+        ErrorText_L: Text;
+        ConstMessageName_L: Text[6];
     begin
         EDISetup_LT.Get();
         EDISetup_LT.TestField(EDISetup_LT."ORDRSP Message name");

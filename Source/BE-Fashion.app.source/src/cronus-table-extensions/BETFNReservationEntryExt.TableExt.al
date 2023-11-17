@@ -24,7 +24,7 @@ tableextension 5232695 "BET FN Reservation Entry Ext" extends "Reservation Entry
         {
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(5079315; "BET FN Gross Sales Price LCY"; Decimal)
         {

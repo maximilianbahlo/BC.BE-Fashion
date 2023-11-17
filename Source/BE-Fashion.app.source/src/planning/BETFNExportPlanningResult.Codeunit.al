@@ -4,23 +4,21 @@
 /// </summary>
 codeunit 5138638 "BET FN Export Planning Result"
 {
-    trigger OnRun()
-    begin
-    end;
+
 
     var
         ExportingPlanningDataLbl: Label 'Exporting Planning data';
 
     procedure ExportDocument(PlanDoc_PT: Record "BET FN Planning Document")
     var
-        PlanSetup_LT: Record "BET FN Planning Setup";
-        PlanCube_LT: Record "BET FN Planning Value Cube";
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanEntry_LT: Record "BET FN Planning Entry (DWH)";
+        PlanSetup_LT: Record "BET FN Planning Setup";
+        PlanCube_LT: Record "BET FN Planning Value Cube";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         RR_L: RecordRef;
-        LastEntry_L: Integer;
         IsHandled: Boolean;
+        LastEntry_L: Integer;
     begin
         IsHandled := false;
         OnBeforeExportDocument(PlanDoc_PT, IsHandled);
@@ -119,13 +117,13 @@ codeunit 5138638 "BET FN Export Planning Result"
     procedure SetFilters(PlanCube_PT: Record "BET FN Planning Value Cube"; PlanDocLevel_PT: Record "BET FN Planning Document Level"; var RREntry_P: RecordRef)
     var
         PlanDoc_LT: Record "BET FN Planning Document";
-        PlanSetup_LT: Record "BET FN Planning Setup";
         PlanLevel_LT: Record "BET FN Planning Level";
+        PlanSetup_LT: Record "BET FN Planning Setup";
         PL_Functions_LC: Codeunit "BET FN Planning Functions";
         RRCube_L: RecordRef;
         RRLevel_L: RecordRef;
-        FREntry_L: FieldRef;
         FRCube_L: FieldRef;
+        FREntry_L: FieldRef;
         FRLevel_L: FieldRef;
         Count_L: Integer;
         FilterText_L: Text[1024];
@@ -179,13 +177,13 @@ codeunit 5138638 "BET FN Export Planning Result"
     procedure TransferIndexToEntry(PlanCube_PT: Record "BET FN Planning Value Cube"; PlanDocLevel_PT: Record "BET FN Planning Document Level"; var RREntry_P: RecordRef; EntryNo_P: Integer)
     var
         PlanDoc_LT: Record "BET FN Planning Document";
-        PlanSetup_LT: Record "BET FN Planning Setup";
         PlanLevel_LT: Record "BET FN Planning Level";
+        PlanSetup_LT: Record "BET FN Planning Setup";
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
         RRCube_L: RecordRef;
         RRLevel_L: RecordRef;
-        FREntry_L: FieldRef;
         FRCube_L: FieldRef;
+        FREntry_L: FieldRef;
         FRLevel_L: FieldRef;
         Count_L: Integer;
     begin
@@ -226,15 +224,15 @@ codeunit 5138638 "BET FN Export Planning Result"
 
     procedure TransferValuesToEntry(PlanCube_PT: Record "BET FN Planning Value Cube"; var RREntry_P: RecordRef; PlanDoc_PT: Record "BET FN Planning Document")
     var
-        PlanSetup_LT: Record "BET FN Planning Setup";
-        ExportFieldref_LT: Record "BET FN Planning Export Fld Ref";
         PlanningEntry_LT: Record "BET FN Planning Entry (DWH)";
+        ExportFieldref_LT: Record "BET FN Planning Export Fld Ref";
+        PlanSetup_LT: Record "BET FN Planning Setup";
         RRCube_L: RecordRef;
-        FREntry_L: FieldRef;
         FRCube_L: FieldRef;
-        LastField_L: Integer;
+        FREntry_L: FieldRef;
         Temp1_L: Decimal;
         Temp2_L: Decimal;
+        LastField_L: Integer;
     begin
         // ---------- Übertrage Wertefelder
         RRCube_L.GetTable(PlanCube_PT);

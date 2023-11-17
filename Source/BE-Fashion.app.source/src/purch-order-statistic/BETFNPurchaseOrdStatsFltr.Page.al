@@ -8,18 +8,18 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
     PageType = Card;
     SourceTable = "BET FN Purchase Order Stats";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("Document No. Filter"; DocumentNoFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No. Filter.';
+                    ToolTip = 'Specifies the Document No. Filter.';
                     Caption = 'Document No. Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -44,8 +44,7 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
                 }
                 field("Vendor No. Filter"; VendorNoFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor No. Filter.';
+                    ToolTip = 'Specifies the Vendor No. Filter.';
                     Caption = 'Sell-to Customer No. Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -67,8 +66,7 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
                 }
                 field("Item No. Filter"; ItemNoFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No. Filter.';
+                    ToolTip = 'Specifies the Item No. Filter.';
                     Caption = 'Item No. Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -90,8 +88,7 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
                 }
                 field("Colour Filter"; ColourFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Filter.';
+                    ToolTip = 'Specifies the Colour Filter.';
                     Caption = 'Colour Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -116,8 +113,7 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
                 }
                 field("Size Run Filter"; SizeRunFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run Filter.';
+                    ToolTip = 'Specifies the Size Run Filter.';
                     Caption = 'Size Run Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -143,8 +139,7 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
                 }
                 field("Location Code Filter"; LocationCodeFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Code Filter.';
+                    ToolTip = 'Specifies the Location Code Filter.';
                     Caption = 'Location Code Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -166,8 +161,7 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
                 }
                 field("Order Type Filter"; OrderTypeFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Type Filter.';
+                    ToolTip = 'Specifies the Order Type Filter.';
                     Caption = 'Order Type Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -192,8 +186,7 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
                 }
                 field("Order Season Filter"; OrderSeasonFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Season Filter.';
+                    ToolTip = 'Specifies the Order Season Filter.';
                     Caption = 'Season Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -217,8 +210,7 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
                 }
                 field("Brand Filter"; BrandFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Brand Filter.';
+                    ToolTip = 'Specifies the Brand Filter.';
                     Caption = 'Brand Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -242,8 +234,7 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
                 }
                 field("Exp. Whse. Receipt Date Filter"; ExpWhsReceiptDateFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Exp. Whse. Receipt Date Filter.';
+                    ToolTip = 'Specifies the Exp. Whse. Receipt Date Filter.';
                     Caption = 'Exp. Whs. Receipt Date Filter';
 
                     trigger OnValidate()
@@ -253,8 +244,7 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
                 }
                 field("Status Filter"; StatusFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Status Filter.';
+                    ToolTip = 'Specifies the Status Filter.';
                     Caption = 'Status Filter';
 
                     trigger OnValidate()
@@ -268,18 +258,17 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("Calucalate Values")
                 {
-                    ApplicationArea = All;
                     Caption = 'Calucalate Values';
-                    Tooltip = 'Calucalate Values';
+                    ToolTip = 'Calucalate Values';
                     Image = Refresh;
-                    ShortCutKey = 'F7';
+                    ShortcutKey = 'F7';
                     Visible = false;
 
                     trigger OnAction()
@@ -331,17 +320,17 @@ page 5232538 "BET FN Purchase Ord Stats Fltr"
     end;
 
     var
-        DocumentNoFilter_G: Code[100];
-        VendorNoFilter_G: Code[50];
-        ItemNoFilter_G: Code[50];
-        ColourFilter_G: Code[35];
+        OrderSeasonFilter_G: Code[10];
         SizeRunFilter_G: Code[10];
+        ColourFilter_G: Code[35];
+        BrandFilter_G: Code[50];
+        ItemNoFilter_G: Code[50];
         LocationCodeFilter_G: Code[50];
         OrderTypeFilter_G: Code[50];
-        OrderSeasonFilter_G: Code[10];
-        BrandFilter_G: Code[50];
-        ExpWhsReceiptDateFilter_G: Text[30];
+        VendorNoFilter_G: Code[50];
+        DocumentNoFilter_G: Code[100];
         StatusFilter_G: Option " ",Offen,Freigegeben;
+        ExpWhsReceiptDateFilter_G: Text[30];
 
     local procedure LocationCodeFilterGOnAfterVali()
     begin

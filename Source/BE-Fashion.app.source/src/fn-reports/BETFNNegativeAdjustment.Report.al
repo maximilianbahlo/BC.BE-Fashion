@@ -14,7 +14,7 @@ report 5079383 "BET FN Negative Adjustment"
     {
         dataitem("Item Ledger Entry"; "Item Ledger Entry")
         {
-            DataItemTableView = SORTING("Entry Type", "Posting Date", "Location Code", "Item No.", "Variant Code") order(ascending) where("Entry Type" = CONST("Negative Adjmt."));
+            DataItemTableView = sorting("Entry Type", "Posting Date", "Location Code", "Item No.", "Variant Code") order(ascending) where("Entry Type" = const("Negative Adjmt."));
             RequestFilterFields = "Posting Date", "Location Code", "Item No.";
             column(GETFILTERS; GetFilters())
             {
@@ -143,14 +143,14 @@ report 5079383 "BET FN Negative Adjustment"
 
     var
         Item_GT: Record Item;
-        Single_Identno_CaptionLbl: Label 'Single Identno.';
         CostCaptionLbl: Label 'Cost';
-        Vendor_Item_No_CaptionLbl: Label 'Vendor Item No.';
-        Posting_dateCaptionLbl: Label 'Posting date';
-        LocationCaptionLbl: Label 'Location';
-        SizeCaptionLbl: Label 'Size';
-        List_of_Negative_Adjmt_CaptionLbl: Label 'List of Negative Adjmt.';
         CurrReport_PAGENOCaptionLbl: Label 'Page';
+        List_of_Negative_Adjmt_CaptionLbl: Label 'List of Negative Adjmt.';
+        LocationCaptionLbl: Label 'Location';
+        Posting_dateCaptionLbl: Label 'Posting date';
+        Single_Identno_CaptionLbl: Label 'Single Identno.';
+        SizeCaptionLbl: Label 'Size';
         TotalCaptionLbl: Label 'Total';
+        Vendor_Item_No_CaptionLbl: Label 'Vendor Item No.';
 }
 

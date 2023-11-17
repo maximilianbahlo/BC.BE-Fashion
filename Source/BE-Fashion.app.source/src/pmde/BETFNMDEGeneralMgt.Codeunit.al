@@ -5,9 +5,7 @@
 /// </summary>
 codeunit 5407666 "BET FN MDE General Mgt"
 {
-    trigger OnRun()
-    begin
-    end;
+
 
     /// <summary>
     /// Determines the corresponding value of Enum "BET FN MDE Scanned Value" for a scanned barcode
@@ -16,16 +14,16 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// <returns>Value of Enum "BET FN MDE Scanned Value" depending on the scanned barcode</returns>
     procedure WhatIsScanned(Value: Code[50]) BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value"
     var
-        Bin: Record Bin;
         BETFNEAN: Record "BET FN EAN";
+        BETFNPackageHeader: Record "BET FN Package Header";
+        BETFNPickingCarriageHeader: Record "BET FN Picking Carriage Header";
+        BETFNPickingCarriageLine: Record "BET FN Picking Carriage Line";
+        Bin: Record Bin;
         ItemReference: Record "Item Reference";
         WarehouseActivityHeader: Record "Warehouse Activity Header";
         WarehouseActivityLine: Record "Warehouse Activity Line";
         WarehouseEmployee: Record "Warehouse Employee";
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
-        BETFNPackageHeader: Record "BET FN Package Header";
-        BETFNPickingCarriageHeader: Record "BET FN Picking Carriage Header";
-        BETFNPickingCarriageLine: Record "BET FN Picking Carriage Line";
         IsHandled: Boolean;
         DecimalBuffer: Decimal;
     begin
@@ -124,8 +122,8 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// <returns>true, if Item Variant was found, false if no Item Variant was found</returns>
     procedure GetItemVariantFromItemReferenceBarcode(Barcode: Code[20]; var ItemVariant2: Record "Item Variant"): Boolean
     var
-        ItemReference: Record "Item Reference";
         BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
     begin
         if BETFNEAN.Get(Barcode) then begin
             ItemVariant2.Get(BETFNEAN."Item No.", BETFNEAN."Variant Code");
@@ -189,8 +187,8 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// <param name="BarcodeType"></param>
     procedure GetBarcodeFromItemVariant2(var ItemVariant: Record "Item Variant"; var Barcode: Code[20]; var BarcodeType: Enum "BET FN Barcode Type")
     var
-        ItemReference: Record "Item Reference";
         BETFNEAN: Record "BET FN EAN";
+        ItemReference: Record "Item Reference";
     begin
         BETFNEAN.Reset();
         BETFNEAN.SetCurrentKey("Item No.", "Variant Code", "Unit of Measure Code");
@@ -491,14 +489,14 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// <returns>true if scanned warehouse activity number is valid, false if its not valid</returns>
     procedure LookUpActivityHeader(var WarehouseActivityHeader: Record "Warehouse Activity Header"; BETFNMDEProcess: Record "BET FN MDE Process"; InputBarcode: Text; BETFNPickingType: Enum "BET FN Picking Type"): Boolean
     var
-        WarehouseActivityLine: Record "Warehouse Activity Line";
-        TempWarehouseActivityHeader: Record "Warehouse Activity Header" temporary;
-        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
-        DiffPickDocuments: Integer;
-        NoOfDocumentsAllowed: Integer;
-        DocsCounter: Integer;
+        TempWarehouseActivityHeader: Record "Warehouse Activity Header" temporary;
+        WarehouseActivityLine: Record "Warehouse Activity Line";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         EnoughDocs: Boolean;
+        DiffPickDocuments: Integer;
+        DocsCounter: Integer;
+        NoOfDocumentsAllowed: Integer;
         CurrentLocMsg: Label 'Current location is %1. Whse. Shipment %2 assigned to location %3.', Comment = '%1: location, %2: whse. shipment, %3: location';
     begin
         BETFNBEWarehouseSetup.Get();
@@ -623,11 +621,11 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// <returns></returns>
     procedure DrillDownActivityHeader(BETFNPickingType: Enum "BET FN Picking Type"; Location: Code[10]; UserId: Text; var TempWarehouseActivityHeader: Record "Warehouse Activity Header" temporary): Boolean
     var
-        WarehouseActivityHeader: Record "Warehouse Activity Header";
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
-        NoOfDocumentsAllowed: Integer;
-        DocsCounter: Integer;
+        WarehouseActivityHeader: Record "Warehouse Activity Header";
         EnoughDocs: Boolean;
+        DocsCounter: Integer;
+        NoOfDocumentsAllowed: Integer;
     begin
         BETFNBEWarehouseSetup.Get();
         NoOfDocumentsAllowed := 0;
@@ -839,7 +837,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
         //else
         BETFNBEWarehouseSetup.Get();
         if BETFNBEWarehouseSetup."MDE Error as Confirm" then begin
-            while not confirm(Message, false) do;
+            while not Confirm(Message, false) do;
             exit(true);
         end else
             Message(Message);   // HIER EXTRA FÜR PHONE CLIENT DIE MESSAGE VERWENDET, DA DIE VERARBEITUNG DENNOCH AN DIESER STELLE ANHÄLT!!!
@@ -945,9 +943,9 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// <param name="TempBinContent"></param>
     procedure GetBinsWithAvailForVariant(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; var TempBinContent: Record "Bin Content" temporary)
     var
-        Location: Record Location;
-        BinContent: Record "Bin Content";
         BETFNZoneGroup: Record "BET FN Zone Group";
+        BinContent: Record "Bin Content";
+        Location: Record Location;
         ZoneFilter: Text;
     begin
         //alle Stellplätze mit Bestand für Variante und Lagerort in temp. Tabelle
@@ -986,9 +984,9 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// <returns></returns>
     procedure GetUserLocation(): Code[10]
     var
+        Location: Record Location;
         UserSetup: Record "User Setup";
         WarehouseEmployee: Record "Warehouse Employee";
-        Location: Record Location;
     begin
         UserSetup.Get(UserId);
         WarehouseEmployee.SetRange("User ID", UserSetup."User ID");
@@ -1140,10 +1138,10 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// <param name="BETFNMDEProcess"></param>
     procedure CheckMDEProcessForCancel(var BETFNMDEProcess: Record "BET FN MDE Process" temporary)
     var
-        InternalErr: Label 'internal error, "Is Cancel" Flag not set';
-        CantCancelErr: Label 'Only the last scan can be canceled';
-        QtyToCancelToHighErr: Label 'Quantity to cancel is more than original Quantity.';
         CancelNotImplementedErr: Label 'Cancel is not implemented for this process.';
+        CantCancelErr: Label 'Only the last scan can be canceled';
+        InternalErr: Label 'internal error, "Is Cancel" Flag not set';
+        QtyToCancelToHighErr: Label 'Quantity to cancel is more than original Quantity.';
     begin
         //Kennzeichen muss gesetzt sein
         if not BETFNMDEProcess."Is Cancel" then
@@ -1174,8 +1172,8 @@ codeunit 5407666 "BET FN MDE General Mgt"
     /// <param name="TempBETFNMDEProcess"></param>
     procedure CheckMDEProcessContainer(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary)
     var
-        ItemVariant: Record "Item Variant";
         Bin: Record Bin;
+        ItemVariant: Record "Item Variant";
         Location: Record Location;
     begin
         TempBETFNMDEProcess.TestField("Location Code");

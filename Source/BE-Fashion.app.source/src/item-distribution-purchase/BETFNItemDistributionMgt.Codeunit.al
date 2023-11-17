@@ -4,29 +4,18 @@
 /// </summary>
 codeunit 5079320 "BET FN Item Distribution Mgt"
 {
-    // BEDAV CTA MTH 01.07.15 - alle Fkt. aus T5079310 u. T5079311 hierher verschoben
-    //                        - div. Anpassungen / Optimierungen
-    //                        - Einbinden Filialklassen
-    // BEDAV USC 03.11.15 Anpassung an neues Farbdatenmodell
-    // BEDAV DAN #786 14.12.16 Verteilerposten
-    // beterna USC 19.04.2017 Optiontypeauswahl in Fkt. CreateSizeInvLine korrigiert
-    // beterna KWE 24.07.2019 - Fkt. "ShowItemDistributionList" aus PAG7330 ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure CreateDistribHeaderFromPurchOrder(PurchHead_PT: Record "Purchase Header")
     var
-        PurchLine_LT: Record "Purchase Line";
-        FashionSetup_LT: Record "BET FN Fashion Setup";
         DistribHead_LT: Record "BET FN Distribution Hdr Purch";
+        FashionSetup_LT: Record "BET FN Fashion Setup";
+        PurchLine_LT: Record "Purchase Line";
         NoSeriesMngmt_LC: Codeunit NoSeriesManagement;
-        xNo_L: Code[20];
         xLocation_L: Code[10];
-        xColour_L: Code[35];
         xSizeRun_L: Code[10];
+        xNo_L: Code[20];
+        xColour_L: Code[35];
     begin
         // BEDAV USC 03.11.15 xColour_L Code 10=>Code35
         PurchHead_PT.TestField("Document Type", PurchHead_PT."Document Type"::Order);    // BEDAV MTH 13.07.15
@@ -96,14 +85,14 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
     procedure CreateDistribHeaderFromPstdWhseReceipt(PstdWhseRcptHeader_PT: Record "Posted Whse. Receipt Header")
     var
-        PstdWhseRcptLine_LT: Record "Posted Whse. Receipt Line";
-        FashionSetup_LT: Record "BET FN Fashion Setup";
         DistribHead_LT: Record "BET FN Distribution Hdr Purch";
+        FashionSetup_LT: Record "BET FN Fashion Setup";
+        PstdWhseRcptLine_LT: Record "Posted Whse. Receipt Line";
         NoSeriesMngmt_LC: Codeunit NoSeriesManagement;
-        xNo_L: Code[20];
         xLocation_L: Code[10];
-        xColour_L: Code[35];
         xSizeRun_L: Code[10];
+        xNo_L: Code[20];
+        xColour_L: Code[35];
     begin
         // BEDAV MTH 01.07.15
         // neu erstellt
@@ -160,14 +149,14 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
     procedure CreateDistrLines(DistributionHeader_PT: Record "BET FN Distribution Hdr Purch")
     var
-        Item_LT: Record Item;
-        PurchaseLine_LT: Record "Purchase Line";
-        PstdWhseRcptLine_LT: Record "Posted Whse. Receipt Line";
         DistributionLine_LT: Record "BET FN Distribution Line Purch";
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
         SizesAssigned_LT: Record "BET FN Sizes Assigned";
         TEMPSizesAssigned_LTT: Record "BET FN Sizes Assigned" temporary;
+        Item_LT: Record Item;
         TEMPLocation_LTT: Record Location temporary;
+        PstdWhseRcptLine_LT: Record "Posted Whse. Receipt Line";
+        PurchaseLine_LT: Record "Purchase Line";
         BelongsTo_L: Integer;
         LineNo_L: Integer;
         LocationsInRankingAreNotActiveErr: Label '%2 Location(s) in Ranking %1 are not active.', Comment = '%1 %2';
@@ -315,17 +304,17 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
     local procedure CalculateDistribLinePercent(DistributionHeader_PT: Record "BET FN Distribution Hdr Purch")
     var
-        InventoryLine_LT: Record "BET FN Distribution Line Purch";
         DistributedLine_LT: Record "BET FN Distribution Line Purch";
         HoldLine_LT: Record "BET FN Distribution Line Purch";
-        InvRecordRef_LRR: RecordRef;
-        HoldRecordRef_LRR: RecordRef;
+        InventoryLine_LT: Record "BET FN Distribution Line Purch";
         DistrRecordRef_LRR: RecordRef;
-        InvFieldRef_LFR: FieldRef;
-        HoldFieldRef_LFR: FieldRef;
+        HoldRecordRef_LRR: RecordRef;
+        InvRecordRef_LRR: RecordRef;
         DistrFieldRef_LFR: FieldRef;
-        InvQty_L: Decimal;
+        HoldFieldRef_LFR: FieldRef;
+        InvFieldRef_LFR: FieldRef;
         DistrQty_L: Decimal;
+        InvQty_L: Decimal;
         HoldQty_L: Integer;
         i_L: Integer;
         TmpQty_L: Text;
@@ -393,17 +382,17 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         QtyPurposeLine_LT: Record "BET FN Distribution Line Purch";
         SizeLine_LT: Record "BET FN Distribution Line Purch";
         xLine_LT: Record "BET FN Distribution Line Purch";
-        SizeRecordRef_LRR: RecordRef;
         DistrRecordRef_LRR: RecordRef;
         PurpRecordRef_LRR: RecordRef;
-        SizeFieldRef_LFR: FieldRef;
+        SizeRecordRef_LRR: RecordRef;
         DistrFieldRef_LFR: FieldRef;
         PurpFieldRef_LFR: FieldRef;
+        SizeFieldRef_LFR: FieldRef;
         Qty_L: Decimal;
         i_L: Integer;
-        Size_L: Text;
-        QtyTxt_L: Text;
         QuantityZeroErr: Label 'Quantity must be >= 0.';
+        QtyTxt_L: Text;
+        Size_L: Text;
     begin
         // BEDAV MTH 01.07.15 Re-Desing
         // Altfunktion -> CalculateQtyProposal_OLD
@@ -467,8 +456,8 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
     var
         DistribLine1_LT: Record "BET FN Distribution Line Purch";
         DistribLine2_LT: Record "BET FN Distribution Line Purch";
-        xBelongsTo_L: Integer;
         RankingSummary_L: Decimal;
+        xBelongsTo_L: Integer;
     begin
 
         DistribLine1_LT.Reset();
@@ -517,26 +506,26 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
     local procedure CalculateRest(DistributionHeader_PT: Record "BET FN Distribution Hdr Purch")
     var
         BranchLine_LT: Record "BET FN Distribution Line Purch";
-        RestLine_LT: Record "BET FN Distribution Line Purch";
-        InventorLine_LT: Record "BET FN Distribution Line Purch";
         HoldLine_LT: Record "BET FN Distribution Line Purch";
-        ToDistributeLine_LT: Record "BET FN Distribution Line Purch";
+        InventorLine_LT: Record "BET FN Distribution Line Purch";
         LotLine_LT: Record "BET FN Distribution Line Purch";
+        RestLine_LT: Record "BET FN Distribution Line Purch";
+        ToDistributeLine_LT: Record "BET FN Distribution Line Purch";
         BranchRecordRef_LRR: RecordRef;
-        BranchFieldRef_LFR: FieldRef;
-        RestRecordRef_LRR: RecordRef;
-        RestFieldRef_LFR: FieldRef;
-        InvRecordRef_LRR: RecordRef;
-        InvFieldRef_LFR: FieldRef;
         HoldRecordRef_LRR: RecordRef;
+        InvRecordRef_LRR: RecordRef;
+        RestRecordRef_LRR: RecordRef;
+        BranchFieldRef_LFR: FieldRef;
         HoldFieldRef_LFR: FieldRef;
-        Field_L: Integer;
-        Summary_L: array[30] of Decimal;
-        QtyInventory_L: Decimal;
+        InvFieldRef_LFR: FieldRef;
+        RestFieldRef_LFR: FieldRef;
         QtyHold_L: Decimal;
+        QtyInventory_L: Decimal;
+        Summary_L: array[30] of Decimal;
+        Field_L: Integer;
         i: Integer;
-        TempQtyTxt_L: Text;
         NotEnoughInventoryErr: Label 'Not enough inventory.';
+        TempQtyTxt_L: Text;
     begin
         // BEDAV MTH 01.07.15 Re-Desing
         // Altfunktion -> CalculateRest_OLD
@@ -653,18 +642,18 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
     var
         DistribHead_LT: Record "BET FN Distribution Hdr Purch";
         RestLine_LT: Record "BET FN Distribution Line Purch";
-        RestRecordRef_LRR: RecordRef;
         NewRecordRef_LRR: RecordRef;
         OldRecordRef_LRR: RecordRef;
-        RestFieldRef_LFR: FieldRef;
+        RestRecordRef_LRR: RecordRef;
         NewFieldRef_LFR: FieldRef;
         OldFieldRef_LFR: FieldRef;
-        OldQuantity_L: Decimal;
+        RestFieldRef_LFR: FieldRef;
         NewQuantity_L: Decimal;
+        OldQuantity_L: Decimal;
         RestQuantity_L: Decimal;
         i: Integer;
-        TmpQty_L: Text;
         QuantityMustBeMoreThanZeroErr: Label 'Remaining Quantity must be >= 0.';
+        TmpQty_L: Text;
     begin
         // BEDAV MTH 01.07.15 Re-Desing
         // Altfunktion -> CalculateRestLine_OLD
@@ -726,20 +715,20 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
     procedure DistributeQty(DistributionHeader_PT: Record "BET FN Distribution Hdr Purch")
     var
-        RestLine_LT: Record "BET FN Distribution Line Purch";
         BranchLine_LT: Record "BET FN Distribution Line Purch";
-        RestRecordRef_LRR: RecordRef;
-        RestFieldRef_LFR: FieldRef;
+        RestLine_LT: Record "BET FN Distribution Line Purch";
         BranchRecordRef_LRR: RecordRef;
+        RestRecordRef_LRR: RecordRef;
         BranchFieldRef_LFR: FieldRef;
-        RestQty_L: Decimal;
-        WholeRestQty_L: array[30] of Decimal;
+        RestFieldRef_LFR: FieldRef;
+        First_L: Boolean;
         BranchQty_L: Decimal;
         "Ranking%_L": Decimal;
-        i: Integer;
+        RestQty_L: Decimal;
+        WholeRestQty_L: array[30] of Decimal;
         Field_L: Integer;
+        i: Integer;
         RestQtyTxt_L: Text;
-        First_L: Boolean;
     begin
         // BEDAV MTH 01.07.15 Neugestalltung -> Altfunktion: DistributeQty_OLD
 
@@ -814,32 +803,32 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
     procedure AdjustOrderQuantity(DistributionHeader_PT: Record "BET FN Distribution Hdr Purch")
     var
+        DistributionLine_LT: Record "BET FN Distribution Line Purch";
+        RestDistributionLine_LT: Record "BET FN Distribution Line Purch";
+        Field_LT: Record "Field";
         PurchaseHeader_LT: Record "Purchase Header";
         PurchLine_LT: Record "Purchase Line";
-        RestDistributionLine_LT: Record "BET FN Distribution Line Purch";
-        DistributionLine_LT: Record "BET FN Distribution Line Purch";
-        Field_LT: Record "Field";
         ReleasePurchaseDocument_LC: Codeunit "Release Purchase Document";
-        SizeRecordRef_LRR: RecordRef;
-        RestRecordRef_LRR: RecordRef;
-        InvRecordRef_LRR: RecordRef;
         DistrRecordRef_LRR: RecordRef;
+        InvRecordRef_LRR: RecordRef;
+        RestRecordRef_LRR: RecordRef;
+        SizeRecordRef_LRR: RecordRef;
         DistrFieldRef_LFR: FieldRef;
+        InvFieldRef_LFR: FieldRef;
         RestFieldRef_LFR: FieldRef;
         SizeFieldRef_LFR: FieldRef;
-        InvFieldRef_LFR: FieldRef;
-        RestText_L: Text[30];
-        RestDec_L: Decimal;
-        Size_L: Text[30];
-        InvText_L: Text[30];
-        InvDec_L: Decimal;
-        DistrText_L: Text[30];
         DistrDec_L: Decimal;
-        NoOrderLineFoundErr: Label 'No Orderline found.';
+        InvDec_L: Decimal;
+        RestDec_L: Decimal;
         MoreThanOneOrderLineFoundMsg: Label 'More than one orderline found, only the first will be changed.';
-        NotAllowedInventoryValueErr: Label 'Not allowed Inventory Value %1.', Comment = '%1';
+        NoOrderLineFoundErr: Label 'No Orderline found.';
         NotAllowedDistributionValueErr: Label 'Not allowed distribution value %1.', Comment = '%1';
+        NotAllowedInventoryValueErr: Label 'Not allowed Inventory Value %1.', Comment = '%1';
         RestValueNotAllowedErr: Label 'Not allowed rest value %1.', Comment = '%1';
+        DistrText_L: Text[30];
+        InvText_L: Text[30];
+        RestText_L: Text[30];
+        Size_L: Text[30];
     begin
         // BEDAV MTH 01.07.15 Re-Desing
         // Altfunktion -> AdjustOrderQuantity_OLD
@@ -971,9 +960,9 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
     var
         DistributionLinePurchase_LT: Record "BET FN Distribution Line Purch";
         NEWRecordRef_LRR: RecordRef;
-        NEWFieldRef_LFR: FieldRef;
         RecordRef_LRR: RecordRef;
         FieldRef_LFR: FieldRef;
+        NEWFieldRef_LFR: FieldRef;
     begin
         // BEDAV MTH 01.07.15 Neu erstellt
 
@@ -1001,9 +990,9 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         DistributionHeaderEx_LT: Record "BET FN Distribution Hdr Purch";
         DistributionLineEx_LT: Record "BET FN Distribution Line Purch";
         DistributionLineNew_LT: Record "BET FN Distribution Line Purch";
+        DeleteLinesQst: Label 'Lines existing. Delete them?';
         UserAbortErr: Label 'User abort.';
         YouCannotCopyDistributionIntoItselfErr: Label 'You cannot copy the distruibution into himself.';
-        DeleteLinesQst: Label 'Lines existing. Delete them?';
     begin
         DistributionHeaderEx_LT.Reset();
         DistributionHeaderEx_LT.SetRange("Allocation Type", DistributionHeader_PT."Allocation Type");
@@ -1114,16 +1103,16 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
     local procedure CreateSizeInvLine(DistributionHeader_PT: Record "BET FN Distribution Hdr Purch"; var SizesAssigned_PT: Record "BET FN Sizes Assigned"; var LineNo_P: Integer; BelongsTo_P: Integer)
     var
-        PurchaseLine_LT: Record "Purchase Line";
-        PstdWhseRcptLine_LT: Record "Posted Whse. Receipt Line";
         DistributionLine_LT: Record "BET FN Distribution Line Purch";
-        ItemLedgerEntry_LT: record "Item Ledger Entry";
-        ItemVariant_LT: Record "Item Variant";
         Field_LT: Record "Field";
-        SizeRecordRef_LRR: RecordRef;
+        ItemLedgerEntry_LT: Record "Item Ledger Entry";
+        ItemVariant_LT: Record "Item Variant";
+        PstdWhseRcptLine_LT: Record "Posted Whse. Receipt Line";
+        PurchaseLine_LT: Record "Purchase Line";
         InvRecordRef_LRR: RecordRef;
-        SizeFieldRef_LFR: FieldRef;
+        SizeRecordRef_LRR: RecordRef;
         InvFieldRef_LFR: FieldRef;
+        SizeFieldRef_LFR: FieldRef;
         Size_L: Text;
     begin
         // Größen
@@ -1172,10 +1161,10 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                         if Size_L <> '' then begin
                             ItemVariant_LT.Reset();
                             ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Size");
-                            ItemVariant_LT.Setrange("Item No.", DistributionHeader_PT."Item No.");
-                            ItemVariant_LT.Setrange("BET FN Colour", DistributionLine_LT.Colour);
-                            ItemVariant_LT.Setrange("BET FN Size Run", DistributionLine_LT."Size Run");
-                            ItemVariant_LT.Setrange("BET FN Size", Size_L);
+                            ItemVariant_LT.SetRange("Item No.", DistributionHeader_PT."Item No.");
+                            ItemVariant_LT.SetRange("BET FN Colour", DistributionLine_LT.Colour);
+                            ItemVariant_LT.SetRange("BET FN Size Run", DistributionLine_LT."Size Run");
+                            ItemVariant_LT.SetRange("BET FN Size", Size_L);
                             if ItemVariant_LT.FindFirst() then begin
                                 ItemLedgerEntry_LT.SetRange("Variant Code", ItemVariant_LT.Code);
                                 ItemLedgerEntry_LT.CalcSums(Quantity);
@@ -1250,13 +1239,13 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
     local procedure CreateBranchLines(DistributionHeader_PT: Record "BET FN Distribution Hdr Purch"; var LineNo_P: Integer; BelongsTo_P: Integer; var TEMPLocation_PTT: Record Location temporary)
     var
-        DistributionLine_LT: Record "BET FN Distribution Line Purch";
-        Item_LT: Record Item;
-        Location_LT: Record Location;
         BranchRankLine_LT: Record "BET FN Branch Ranking Lines";
+        DistributionLine_LT: Record "BET FN Distribution Line Purch";
+        ShopClassesAssigned_LT: Record "BET FN Shop Class Assgd";
         ShopClass_LT: Record "BET FN Shop Classification";
         TEMPShopClass_LTT: Record "BET FN Shop Classification" temporary;
-        ShopClassesAssigned_LT: Record "BET FN Shop Class Assgd";
+        Item_LT: Record Item;
+        Location_LT: Record Location;
     begin
 
         // Blank Line
@@ -1389,25 +1378,25 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
     var
         LotQtyLine_LT: Record "BET FN Distribution Line Purch";
         SizeLine_LT: Record "BET FN Distribution Line Purch";
-        LotLineSize_LT: Record "BET FN Lot Line";
         LotLineColour_LT: Record "BET FN Lot Line";
-        SizeRecordRef_LRR: RecordRef;
-        SizeFieldRef_LFR: FieldRef;
-        SizeLotRecordRef_LRR: RecordRef;
-        SizeLotFieldRef_LFR: FieldRef;
+        LotLineSize_LT: Record "BET FN Lot Line";
         ColourLotRecordRef_LRR: RecordRef;
-        ColourLotFieldRef_LFR: FieldRef;
         LotQtyRecordRef_LRR: RecordRef;
+        SizeLotRecordRef_LRR: RecordRef;
+        SizeRecordRef_LRR: RecordRef;
+        ColourLotFieldRef_LFR: FieldRef;
         LotQtyFieldRef_LFR: FieldRef;
-        Size_L: Text;
-        SizeLot_L: Text;
-        QtyTxt_L: Text;
+        SizeFieldRef_LFR: FieldRef;
+        SizeLotFieldRef_LFR: FieldRef;
+        LotSizeFound_L: Boolean;
         Qty_L: Decimal;
         WholeQty_L: Decimal;
         i: Integer;
         j: Integer;
-        LotSizeFound_L: Boolean;
         NoLotLineForSizeFoundErr: Label 'No lotline found for size %1.', Comment = '%1';
+        QtyTxt_L: Text;
+        Size_L: Text;
+        SizeLot_L: Text;
     begin
         // BEDAV MTH 01.07.15 Neu erstellt
 
@@ -1520,17 +1509,17 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
     local procedure Distribute1PieceByRanking(DistributionHeader_PT: Record "BET FN Distribution Hdr Purch")
     var
-        RestLine_LT: Record "BET FN Distribution Line Purch";
         BranchLine_LT: Record "BET FN Distribution Line Purch";
-        RestRecordRef_LRR: RecordRef;
+        RestLine_LT: Record "BET FN Distribution Line Purch";
         BranchRecordRef_LRR: RecordRef;
-        RestFieldRef_LFR: FieldRef;
+        RestRecordRef_LRR: RecordRef;
         BranchFieldRef_LFR: FieldRef;
-        RestQtyTxt_L: Text;
-        BranchQtyTxt_L: Text;
-        RestQty_L: Decimal;
+        RestFieldRef_LFR: FieldRef;
         BranchQty_L: Decimal;
+        RestQty_L: Decimal;
         i: Integer;
+        BranchQtyTxt_L: Text;
+        RestQtyTxt_L: Text;
     begin
         // BEDAV MTH 01.07.15 Re-Design
         // Altfunktion: Distribute1PieceByRanking_OLD
@@ -1639,20 +1628,20 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
     procedure DistributeLots(DistributionHeader_PT: Record "BET FN Distribution Hdr Purch")
     var
         BranchLine_LT: Record "BET FN Distribution Line Purch";
-        RestLine_LT: Record "BET FN Distribution Line Purch";
+        DistributedLine_LT: Record "BET FN Distribution Line Purch";
         InventoryLine_LT: Record "BET FN Distribution Line Purch";
         LotLine_LT: Record "BET FN Distribution Line Purch";
-        DistributedLine_LT: Record "BET FN Distribution Line Purch";
+        RestLine_LT: Record "BET FN Distribution Line Purch";
         InvRecordRef_LRR: RecordRef;
         LotRecordRef_LRR: RecordRef;
         InvFieldRef_LFR: FieldRef;
         LotFieldRef_LFR: FieldRef;
-        LotQty_L: Decimal;
-        SmallPackUnit_L: Decimal;
         InvQty_L: Decimal;
+        LotQty_L: Decimal;
         "Ranking%_L": Decimal;
-        VM_L: Decimal;
+        SmallPackUnit_L: Decimal;
         UQuantity_L: Decimal;
+        VM_L: Decimal;
         i: Integer;
         InvQtyTxt_L: Text;
         LotQtyTxt_L: Text;
@@ -1773,13 +1762,13 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
     procedure CalculateBranchLineLotQty(var BranchLine_PT: Record "BET FN Distribution Line Purch")
     var
         LotLine_LT: Record "BET FN Distribution Line Purch";
-        LotRecordRef_LRR: RecordRef;
         BranchRecordRef_LRR: RecordRef;
+        LotRecordRef_LRR: RecordRef;
         BranchFieldRef_LFR: FieldRef;
         LotFieldRef_LFR: FieldRef;
-        QtyTxt_L: Text;
         LotQty_L: Decimal;
         i: Integer;
+        QtyTxt_L: Text;
     begin
         // BEDAV MTH 01.07.15 Re-Desin
         // ToChange_P entfernt
@@ -1834,27 +1823,27 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
     local procedure StorePurchaseDistribution(var DistributionHeader_PT: Record "BET FN Distribution Hdr Purch")
     var
         DistribLinePurch_LT: Record "BET FN Distribution Line Purch";
-        SourceOrderLine_LT: Record "Purchase Line";
-        SourcePurchHead_LT: Record "Purchase Header";
-        NEWPurchaseHeader_LT: Record "Purchase Header";
         DistribLineSize_LT: Record "BET FN Distribution Line Purch";
         Field_LT: Record "Field";
+        NEWPurchaseHeader_LT: Record "Purchase Header";
+        SourcePurchHead_LT: Record "Purchase Header";
+        SourceOrderLine_LT: Record "Purchase Line";
         ReleasePurchaseDocument_LC: Codeunit "Release Purchase Document";
         BranchRecordRef_LRR: RecordRef;
         SizeRecordRef_LRR: RecordRef;
         BranchFieldRef_LFR: FieldRef;
         SizeFieldRef_LFR: FieldRef;
-        QtyToDistribute_L: Decimal;
-        NewOrderNo_L: Code[20];
-        Size_L: Code[10];
-        Qty_L: Text[30];
-        i: Integer;
         Empty_L: Boolean;
+        Size_L: Code[10];
+        NewOrderNo_L: Code[20];
+        QtyToDistribute_L: Decimal;
+        i: Integer;
         DistributionTypeHasToBePurchaseErr: Label 'Distribution Typ have to be Purchase to create Direct Shipment Orders.';
+        DistributionWasStoredMsg: Label 'Distribution was stored.';
+        InputFinishedQst: Label 'Input finished ?';
         NegativeQuantitiesNotAllowedErr: Label 'Neative quantities not allowed in distribution.\Change order quantities in distribution %1.', Comment = '%1';
         NothingToPostErr: Label 'Nothing to post.';
-        InputFinishedQst: Label 'Input finished ?';
-        DistributionWasStoredMsg: Label 'Distribution was stored.';
+        Qty_L: Text[30];
     begin
         // BEDAV MTH 01.07.15 Re-Desing
         // Altfunktion -> CreateSingleOrder_OLD
@@ -2002,10 +1991,10 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         RecordRef_LRR: RecordRef;
         FieldRef_LFR: FieldRef;
         SizeArray_L: array[20] of Code[10];
-        QtyTxt_L: Text;
+        OrderNo_L: Code[20];
         Qty_L: Decimal;
         i: Integer;
-        OrderNo_L: Code[20];
+        QtyTxt_L: Text;
         Size_L: Text;
     begin
 
@@ -2082,13 +2071,13 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
     local procedure CreatePurchaseOrder(UsedSize_P: Code[10]; DistribQty_P: Code[10]; DistribLineSize_PT: Record "BET FN Distribution Line Purch"; SourcePurchHead_PT: Record "Purchase Header"; DistribLinePurch_PT: Record "BET FN Distribution Line Purch"; DistributionHeader_PT: Record "BET FN Distribution Hdr Purch"): Code[20]
     var
+        Location_LT: Record Location;
         NEWPurchaseHeader_LT: Record "Purchase Header";
         NewOrderLine_LT: Record "Purchase Line";
         SourceOrderLine_LT: Record "Purchase Line";
-        Location_LT: Record Location;
         ReleasePurchaseDocument_LC: Codeunit "Release Purchase Document";
-        QtyToDistribute_L: Decimal;
         DistributedQty_L: Decimal;
+        QtyToDistribute_L: Decimal;
         LineNo_L: Integer;
     begin
         SourcePurchHead_PT.TestField(Status, SourcePurchHead_PT.Status::Released); //BEDAV TK 24.08.2015
@@ -2250,14 +2239,14 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
     local procedure StoreDistributionEntry(DistributionHeaderPurchase_PT: Record "BET FN Distribution Hdr Purch")
     var
+        DistributionEntry_LT: Record "BET FN Distribution Entry";
         DistributionLinePurchase_LT: Record "BET FN Distribution Line Purch";
         DistributionLinePurchaseSize_LT: Record "BET FN Distribution Line Purch";
-        DistributionEntry_LT: Record "BET FN Distribution Entry";
         DistributionLinePurchase_LRR: RecordRef;
         DistributionLinePurchaseSize_LRR: RecordRef;
-        i_L: Integer;
         Size_L: Code[10];
         DistributionEntryNo_L: Integer;
+        i_L: Integer;
     begin
         if not DistributionHeaderPurchase_PT.Stored then
             exit;
@@ -2301,14 +2290,14 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
     procedure CreateDistributionEntry(DistributionLinePurchase_PT: Record "BET FN Distribution Line Purch"; DistributionHeaderPurchase_PT: Record "BET FN Distribution Hdr Purch"; QtyToDistribute_P: Code[10]; SizeToDistribute_P: Code[10]; var DistributionEntryNo_P: Integer)
     var
+        AdviceLine_LT: Record "BET FN Advice Line";
         DistributionEntry_LT: Record "BET FN Distribution Entry";
         ItemVariant_LT: Record "Item Variant";
         PurchaseHeader_LT: Record "Purchase Header";
         PurchaseLine_LT: Record "Purchase Line";
         WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
-        AdviceLine_LT: Record "BET FN Advice Line";
-        Qty_L: Decimal;
         InititalDistribution_L: Boolean;
+        Qty_L: Decimal;
     begin
         //BEDAV DAN #786 14.12.16 Erstelle Verteilerposten
         if not Evaluate(Qty_L, QtyToDistribute_P) then
@@ -2435,21 +2424,21 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
     procedure CreateICSalesOrder(var DistributionHeader_PT: Record "BET FN Distribution Hdr Purch")
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
         BranchDistributionLine_LT: Record "BET FN Distribution Line Purch";
         SizeDistributionLine_LT: Record "BET FN Distribution Line Purch";
+        SalesHeader_LT: Record "Sales Header";
+        SalesLine_LT: Record "Sales Line";
         BranchRecordRef_LRR: RecordRef;
-        BranchFieldRef_LFR: FieldRef;
         SizeRecordRef_LRR: RecordRef;
+        BranchFieldRef_LFR: FieldRef;
         SizeFieldRef_LFR: FieldRef;
+        Isempty_L: Boolean;
         Size_L: Code[10];
-        QtyTxt_L: Text[30];
         Qty_L: Decimal;
         i: Integer;
-        Isempty_L: Boolean;
         LineNo_L: Integer;
         CreateICSalesOrdersQst: Label 'Create IC-sales orders for distribution header %1?', Comment = '%1';
+        QtyTxt_L: Text[30];
     begin
         // BEDAV MTH 01.07.15 neu erstellt
 

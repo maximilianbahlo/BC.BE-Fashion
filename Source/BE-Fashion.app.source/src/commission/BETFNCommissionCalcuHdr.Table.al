@@ -11,20 +11,18 @@ table 5079327 "BET FN Commission Calcu Hdr"
     // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 2 No. Series
 
     Caption = 'Commission Calculation Header';
-    DrillDownPageID = "BET FN Commission Calcu Lt";
-    LookupPageID = "BET FN Commission Calcu Lt";
+    DrillDownPageId = "BET FN Commission Calcu Lt";
+    LookupPageId = "BET FN Commission Calcu Lt";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
         }
         field(2; "No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
@@ -32,26 +30,23 @@ table 5079327 "BET FN Commission Calcu Hdr"
         }
         field(3; "Creation Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Creation Date';
             Editable = false;
         }
         field(4; "Created by User"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Created by User';
             Editable = false;
         }
         field(5; "Agent No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Agent No.';
             TableRelation = "BET FN Agent".Code;
 
             trigger OnValidate()
             var
-                CommisionLine_LT: Record "BET FN Commission Calcu Ln";
                 Agent_LT: Record "BET FN Agent";
+                CommisionLine_LT: Record "BET FN Commission Calcu Ln";
                 Customer_LT: Record Customer;
                 Vendor_LT: Record Vendor;
                 ProvisionLinesExistingErr: Label 'Commission lines already exist for Agent "%1".', Comment = '%1';
@@ -92,7 +87,6 @@ table 5079327 "BET FN Commission Calcu Hdr"
         }
         field(6; "Payment Status"; Option)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Payment Status';
             Editable = false;
@@ -101,7 +95,6 @@ table 5079327 "BET FN Commission Calcu Hdr"
         }
         field(7; Status; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Status';
             OptionCaption = 'open,closed,in Invoice/Credit Memo,posted';
             OptionMembers = open,closed,"in Invoice/Credit Memo",posted;
@@ -109,10 +102,10 @@ table 5079327 "BET FN Commission Calcu Hdr"
             trigger OnValidate()
             var
                 CommissionLine_LT: Record "BET FN Commission Calcu Ln";
-                CommissionCanOnlyBeClosedErr: Label 'The commission document can only be closed. ';
-                NoCommissionLinesErr: Label 'No commission lines recorded.';
                 CloseCommissionQst: Label 'Do you really want to close the commission document?';
                 CommissionCannotBeEditedErr: Label 'The commission document can no longer be edited.';
+                CommissionCanOnlyBeClosedErr: Label 'The commission document can only be closed. ';
+                NoCommissionLinesErr: Label 'No commission lines recorded.';
             begin
                 TestField("Agent No.");
 
@@ -139,7 +132,6 @@ table 5079327 "BET FN Commission Calcu Hdr"
         }
         field(8; "Applies to Document Type"; Option)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Applies to Document Type';
             OptionCaption = ' ,Purchase Invoice,Sales Credit Memo';
@@ -147,19 +139,18 @@ table 5079327 "BET FN Commission Calcu Hdr"
         }
         field(9; "Applies to Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Applies to Document No.';
 
             trigger OnLookup()
             var
-                SalesHeader_LT: Record "Sales Header";
+                PurchInvHeader_LT: Record "Purch. Inv. Header";
                 PurchaseHeader_LT: Record "Purchase Header";
                 SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
-                PurchInvHeader_LT: Record "Purch. Inv. Header";
-                FashionPurchaseInvoice_LP: Page "Purchase Invoice";
-                SalesCreditMemo_LP: Page "Sales Credit Memo";
+                SalesHeader_LT: Record "Sales Header";
                 PostedPurchaseInvoice_LP: Page "Posted Purchase Invoice";
                 PostedSalesCreditMemo_LP: Page "Posted Sales Credit Memo";
+                FashionPurchaseInvoice_LP: Page "Purchase Invoice";
+                SalesCreditMemo_LP: Page "Sales Credit Memo";
             begin
 
                 if "Applies to Document No." <> '' then begin
@@ -218,7 +209,6 @@ table 5079327 "BET FN Commission Calcu Hdr"
         }
         field(11; "Personal Accounting"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Personal Accounting';
 
             trigger OnValidate()
@@ -237,15 +227,14 @@ table 5079327 "BET FN Commission Calcu Hdr"
         }
         field(14; "Currency Code (Agent)"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Currency Code (Agent)';
             TableRelation = Currency;
 
             trigger OnValidate()
             var
                 CommissionLine_LT: Record "BET FN Commission Calcu Ln";
-                CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
                 Currency_LT: Record Currency;
+                CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
                 DoYouWantToChangeQst: Label 'Do you really want to change the %1 from %2 to %3?', Comment = '%1, %2, %3';
             begin
 
@@ -278,7 +267,6 @@ table 5079327 "BET FN Commission Calcu Hdr"
         }
         field(20; "Calculation Period"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Calculation Period';
             Description = 'BEDAV SF 22.04.15';
 
@@ -293,13 +281,11 @@ table 5079327 "BET FN Commission Calcu Hdr"
         }
         field(21; "Calculated Automatically"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Calculated Automatically';
             Description = 'BEDAV SF 22.04.15';
         }
         field(22; "Only Paid Documents"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Only Payed Documents';
             Description = 'BEDAV SF 22.04.15';
         }
@@ -325,7 +311,7 @@ table 5079327 "BET FN Commission Calcu Hdr"
         }
         key(Key2; "Applies to Document No.", "Applies to Document Type")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
     }
 

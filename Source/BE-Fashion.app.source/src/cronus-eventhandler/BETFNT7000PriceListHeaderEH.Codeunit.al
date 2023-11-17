@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079248 "BET FN T7000PriceListHeaderEH"
 {
-    [EventSubscriber(ObjectType::Table, Database::"Price List Header", "OnAfterCopyFromPriceSource", '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Price List Header", OnAfterCopyFromPriceSource, '', false, false)]
     local procedure BETFNOnAfterCopyToPriceSource(var sender: Record "Price List Header"; PriceSource: Record "Price Source")
     var
         BETFNPriceListMgt: Codeunit "BET FN Price Calculation Mgt";
@@ -13,7 +13,7 @@ codeunit 5079248 "BET FN T7000PriceListHeaderEH"
         BETFNPriceListMgt.GetCurrencyCodeFromCustomerPriceGroup(sender, PriceSource)
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Price List Header", "OnBeforeValidateEvent", 'Currency Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Price List Header", OnBeforeValidateEvent, 'Currency Code', false, false)]
     local procedure BETFNOnBeforeValidateCurrencyCode(var Rec: Record "Price List Header"; var xRec: Record "Price List Header"; CurrFieldNo: Integer)
     var
         BETFNPriceListMgt: Codeunit "BET FN Price Calculation Mgt";

@@ -7,42 +7,38 @@ page 5138655 "BET FN Scenario Dimension"
     Caption = 'Scenario Dimension';
     PageType = ListPart;
     SourceTable = "BET FN Scenario Dimension";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field("Scenario Code"; Rec."Scenario Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Scenario Code.';
+                    ToolTip = 'Specifies the Scenario Code.';
                     Visible = false;
                 }
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                     Editable = CodeEditable;
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                     Editable = false;
                 }
                 field("Table No."; Rec."Table No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Table No.';
+                    ToolTip = 'Specifies the Table No.';
                     Editable = false;
                 }
                 field(Lines; Rec.Lines)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Lines.';
+                    ToolTip = 'Specifies the Lines.';
                     DrillDown = false;
                     Editable = false;
                 }

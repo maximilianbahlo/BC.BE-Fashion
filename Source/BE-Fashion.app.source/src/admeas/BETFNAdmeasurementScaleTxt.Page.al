@@ -17,28 +17,25 @@ page 5138693 "BET FN Admeasurement Scale Txt"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -46,15 +43,14 @@ page 5138693 "BET FN Admeasurement Scale Txt"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(EditText)
             {
-                ApplicationArea = All;
                 Caption = 'Edit Text';
                 ToolTip = 'Edit Text';
                 Image = EditLines;
-                ShortCutKey = 'Ctrl+E';
+                ShortcutKey = 'Ctrl+E';
 
                 trigger OnAction()
                 begin

@@ -19,7 +19,7 @@ page 5232700 "BET FN Posted Grat Doc"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -29,35 +29,29 @@ page 5232700 "BET FN Posted Grat Doc"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the No.';
+                        ToolTip = 'Specifies the No.';
                     }
                     field(Description; Rec.Description)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Description.';
+                        ToolTip = 'Specifies the Description.';
                     }
                     field("Evaluation Period"; Rec."Evaluation Period")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Evaluation Period.';
+                        ToolTip = 'Specifies the Evaluation Period.';
                         Enabled = false;
                         Visible = false;
                     }
                     field("Starting Date"; Rec."Starting Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Starting Date.';
+                        ToolTip = 'Specifies the Starting Date.';
                     }
                     field("Ending Date"; Rec."Ending Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Ending Date.';
+                        ToolTip = 'Specifies the Ending Date.';
                     }
                     field("Gratification Type"; Rec."Gratification Type")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Gratification Type.';
+                        ToolTip = 'Specifies the Gratification Type.';
                         Enabled = false;
                         Visible = false;
                     }
@@ -67,43 +61,36 @@ page 5232700 "BET FN Posted Grat Doc"
                     ShowCaption = false;
                     field("Created by"; Rec."Created by")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Created by.';
+                        ToolTip = 'Specifies the Created by.';
                     }
                     field("Creation Date"; Rec."Creation Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Creation Date.';
+                        ToolTip = 'Specifies the Creation Date.';
                         Editable = false;
                     }
                     field("No. Lines"; Rec."No. Lines")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the No. Lines.';
+                        ToolTip = 'Specifies the No. Lines.';
                     }
                     field("No. with Gratification"; Rec."No. with Gratification")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the No. with Gratification.';
+                        ToolTip = 'Specifies the No. with Gratification.';
                         Enabled = false;
                         Visible = false;
                     }
                     field("No. without Gratification"; Rec."No. without Gratification")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the No. without Gratification.';
+                        ToolTip = 'Specifies the No. without Gratification.';
                         Enabled = false;
                         Visible = false;
                     }
                     field("Calculated Grat. Amount (LCY)"; Rec."Calculated Grat. Amount (LCY)")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Calculated Grat. Amount (LCY).';
+                        ToolTip = 'Specifies the Calculated Grat. Amount (LCY).';
                     }
                     field("Create Voucher"; Rec."Create Voucher")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if a voucher should be created.';
+                        ToolTip = 'Specifies if a voucher should be created.';
                         Enabled = false;
                         Visible = false;
                     }
@@ -111,21 +98,18 @@ page 5232700 "BET FN Posted Grat Doc"
             }
             part(SubForm; "BET FN Posted Grat Lns Subp")
             {
-                ApplicationArea = All;
-                SubPageLink = "Document No." = FIELD("No.");
-                SubPageView = SORTING("Document No.", "Contact No.");
+                SubPageLink = "Document No." = field("No.");
+                SubPageView = sorting("Document No.", "Contact No.");
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -133,18 +117,17 @@ page 5232700 "BET FN Posted Grat Doc"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group(Gratification)
             {
                 Caption = 'Gratification';
                 action("Gratification Entries")
                 {
-                    ApplicationArea = All;
                     Caption = 'Gratification Entries';
-                    Tooltip = 'Gratification Entries';
+                    ToolTip = 'Gratification Entries';
                     Image = Entries;
-                    RunObject = Page "BET FN Gratification Entries";
+                    RunObject = page "BET FN Gratification Entries";
                     RunPageLink = "Document No." = field("No.");
                 }
             }

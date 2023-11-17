@@ -4,14 +4,7 @@
 /// </summary>
 codeunit 5594070 "BET FN Value Added Serv. Mgt."
 {
-    // version FN,VAS
 
-    // beterna FD 02.11.2021  - #16223 Value Added Services
-    // beterna FD 02.11.2021  - #16224 Value Added Services
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure CustomerOnAfterValidateValueAddedServiceGroup(var Customer_PT: Record Customer; var xCustomer_PT: Record Customer; CurrFieldNo_P: Integer)
     var
@@ -38,12 +31,12 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
 
     procedure InsertValueAddedServices(DstRecRef_PRR: RecordRef; Unconditionally_P: Boolean; FieldNo_P: Integer)
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
+        Customer_LT: Record Customer;
+        Item_LT: Record Item;
         PurchaseHeader_LT: Record "Purchase Header";
         PurchaseLine_LT: Record "Purchase Line";
-        Item_LT: Record Item;
-        Customer_LT: Record Customer;
+        SalesHeader_LT: Record "Sales Header";
+        SalesLine_LT: Record "Sales Line";
         Vendor_LT: Record Vendor;
         SrcRecRef_LRR: RecordRef;
     begin
@@ -142,11 +135,11 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
 
     procedure AttachValueAddedService(SrcRecRef_PRR: RecordRef; DstRecRef_PRR: RecordRef; Unconditionally_P: Boolean)
     var
-        SrcValueAddedServicesAssigned_LT: Record "BET FN Value Added Serv. Ass.";
         DstValueAddedServicesAssigned_LT: Record "BET FN Value Added Serv. Ass.";
-        OverwriteRecords_Qst: Label 'There are already services recorded. Do you want to overwrite these services?';
-        EditServices_Qst: Label 'Do you want to edit the services?';
+        SrcValueAddedServicesAssigned_LT: Record "BET FN Value Added Serv. Ass.";
         EditRecordedServices_Qst: Label 'There are already services recorded. Do you want to edit these services?';
+        EditServices_Qst: Label 'Do you want to edit the services?';
+        OverwriteRecords_Qst: Label 'There are already services recorded. Do you want to overwrite these services?';
     begin
 
         //Quellmehrwertdienste abfiltern
@@ -186,8 +179,8 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
 
     procedure AttachValueAddedServicesFromGroup(ValueAddedServiceGroup_PT: Record "BET FN Value Added Serv. Group"; RecRef_PRR: RecordRef)
     var
-        ValueAddedServiceGroupLine_LT: Record "BET FN Value Added Serv.GrLine";
         ValueAddedServicesAssigned_LT: Record "BET FN Value Added Serv. Ass.";
+        ValueAddedServiceGroupLine_LT: Record "BET FN Value Added Serv.GrLine";
     begin
         ValueAddedServiceGroupLine_LT.Reset();
         ValueAddedServiceGroupLine_LT.SetRange("VAS Group Code", ValueAddedServiceGroup_PT.Code);
@@ -246,7 +239,7 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
         ValueAddedServicesAssigned_PT.Reset();
         ValueAddedServicesAssigned_PT.SetCurrentKey("Source Table", "Source SystemId");
         ValueAddedServicesAssigned_PT.SetRange("Source Table", SrcRecRef_PRR.Number);
-        ValueAddedServicesAssigned_PT.SetRange("Source SystemId", SrcRecRef_PRR.Field(SrcRecRef_PRR.SystemIdNo()).value());
+        ValueAddedServicesAssigned_PT.SetRange("Source SystemId", SrcRecRef_PRR.Field(SrcRecRef_PRR.SystemIdNo()).Value());
 
         case DstRecRef_PRR.Number of
             Database::"Sales Header":
@@ -412,8 +405,8 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
 
     procedure VASSalesHeader2WhseShptHeader(var SalesHeader_PT: Record "Sales Header"; var WhseShptHeader_PT: Record "Warehouse Shipment Header")
     var
-        SrcRecRef_LRR: RecordRef;
         DstRecRef_LRR: RecordRef;
+        SrcRecRef_LRR: RecordRef;
     begin
         SrcRecRef_LRR.GetTable(SalesHeader_PT);
         DstRecRef_LRR.GetTable(WhseShptHeader_PT);
@@ -423,8 +416,8 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
 
     procedure VASSalesLine2WhseShptLine(var SalesLine_PT: Record "Sales Line"; var WhseShptLine_PT: Record "Warehouse Shipment Line")
     var
-        SrcRecRef_LRR: RecordRef;
         DstRecRef_LRR: RecordRef;
+        SrcRecRef_LRR: RecordRef;
     begin
         SrcRecRef_LRR.GetTable(SalesLine_PT);
         DstRecRef_LRR.GetTable(WhseShptLine_PT);
@@ -434,8 +427,8 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
 
     procedure VASWhseShptHeader2PostedWhseShptHeader(var WhseShptHeader_PT: Record "Warehouse Shipment Header"; var PostedWhseShptHeader_PT: Record "Posted Whse. Shipment Header")
     var
-        SrcRecRef_LRR: RecordRef;
         DstRecRef_LRR: RecordRef;
+        SrcRecRef_LRR: RecordRef;
     begin
         SrcRecRef_LRR.GetTable(WhseShptHeader_PT);
         DstRecRef_LRR.GetTable(PostedWhseShptHeader_PT);
@@ -445,8 +438,8 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
 
     procedure VASWhseShptLine2PostedWhseShptLine(var WhseShptLine_PT: Record "Warehouse Shipment Line"; var PostedWhseShptLine_PT: Record "Posted Whse. Shipment Line")
     var
-        SrcRecRef_LRR: RecordRef;
         DstRecRef_LRR: RecordRef;
+        SrcRecRef_LRR: RecordRef;
     begin
         SrcRecRef_LRR.GetTable(WhseShptLine_PT);
         DstRecRef_LRR.GetTable(PostedWhseShptLine_PT);

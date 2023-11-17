@@ -9,18 +9,17 @@ page 5407723 "BET FN MDE Package Information"
     SourceTable = "BET FN Package Header";
     SourceTableTemporary = true;
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
             {
-                ApplicationArea = All;
             }
             usercontrol(BETADDButton; "BET ADD Button")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -34,7 +33,6 @@ page 5407723 "BET FN MDE Package Information"
             }
             usercontrol(BETFNScanField; "BET ADD ScanField")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -52,22 +50,19 @@ page 5407723 "BET FN MDE Package Information"
             }
             field(PackageNo; PackageHeader_GT."No.")
             {
-                Tooltip = 'Specifies the value of the Package No. field.';
-                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the Package No. field.';
                 Caption = 'Package No.';
                 Editable = false;
             }
             field(WhseShipmentNo; WarehouseShipmentHeader_GT."No.")
             {
-                Tooltip = 'Specifies the value of the Warehouse Shipment No. field.';
-                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the Warehouse Shipment No. field.';
                 Caption = 'Whs. Shipment No.';
                 Editable = false;
             }
             field("PackageHeader_GT.Weight"; PackageHeader_GT.Weight)
             {
-                Tooltip = 'Specifies the value of the Package Weight field.';
-                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the Package Weight field.';
                 BlankZero = true;
                 Caption = 'Package Weight';
                 DecimalPlaces = 0 : 2;
@@ -75,8 +70,7 @@ page 5407723 "BET FN MDE Package Information"
             }
             field("PackageHeader_GT.Quantity"; PackageHeader_GT.Quantity)
             {
-                Tooltip = 'Specifies the value of the Package Quantity field.';
-                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the Package Quantity field.';
                 BlankZero = true;
                 Caption = 'Items in Package';
                 DecimalPlaces = 0 : 2;
@@ -84,16 +78,14 @@ page 5407723 "BET FN MDE Package Information"
             }
             field(PackageCount_G; PackageCount_G)
             {
-                Tooltip = 'Specifies the value of the Package Count field.';
-                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the Package Count field.';
                 BlankZero = true;
                 Caption = 'Package Count';
                 Editable = false;
             }
             field(ShipmentAgent; WarehouseShipmentHeader_GT."Shipping Agent Code" + '  ' + WarehouseShipmentHeader_GT."BET FN Shipping Agent Name")
             {
-                Tooltip = 'Specifies the value of the Shipping Agent field.';
-                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the Shipping Agent field.';
                 Caption = 'Shipment Agent';
                 Editable = false;
                 Enabled = false;
@@ -103,8 +95,7 @@ page 5407723 "BET FN MDE Package Information"
             }
             field(GetTextQtyRemOfTotal2; GetTextQtyRemOfTotal())
             {
-                Tooltip = 'Specifies the value of the Qty. packed / Total Qty field.';
-                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the Qty. packed / Total Qty field.';
                 Caption = 'Qty. packed / Total Qty.';
                 Editable = false;
             }
@@ -113,11 +104,10 @@ page 5407723 "BET FN MDE Package Information"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             action(AllPStatistic_N)
             {
-                ApplicationArea = All;
                 Caption = 'Assigned Packages';
                 Image = Statistics;
                 ToolTip = 'Show all assigned Package';
@@ -129,10 +119,9 @@ page 5407723 "BET FN MDE Package Information"
             }
             action("Package Lines")
             {
-                ApplicationArea = All;
                 Caption = 'Package Lines';
                 Image = Statistics;
-                ShortCutKey = 'F6';
+                ShortcutKey = 'F6';
                 ToolTip = 'Show Package Lines';
 
                 trigger OnAction()
@@ -159,19 +148,19 @@ page 5407723 "BET FN MDE Package Information"
 
     var
         PackageHeader_GT: Record "BET FN Package Header";
-        WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
-        Customer_GT: Record Customer;
         ShippingUnit_GT: Record "BET FN Shipping Unit";
+        Customer_GT: Record Customer;
+        WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
         MDEGeneralMgt_GC: Codeunit "BET FN MDE General Mgt";
         MDEInformationMgt_GC: Codeunit "BET FN MDE Information Mgt";
         MDEPickWhseMgt_GC: Codeunit "BET FN MDE Pick Whse Mgt";
         DeactivateScan_G: Boolean;
-        PackageCount_G: Integer;
-        QtyTotalPacked_G: Decimal;
         QtyTotal_G: Decimal;
-        ValueIsNotValidErr: Label '%1 %2 is not valid.', Comment = '%1 %2';
+        QtyTotalPacked_G: Decimal;
+        PackageCount_G: Integer;
         BinContentLbl: Label 'Bin';
         TwoPlaceHolderLbl: Label '%1 / %2', Comment = '%1 %2';
+        ValueIsNotValidErr: Label '%1 %2 is not valid.', Comment = '%1 %2';
 
     local procedure InitializeButton()
     begin
@@ -266,8 +255,8 @@ page 5407723 "BET FN MDE Package Information"
 
     local procedure CalcValues()
     var
-        PackageLine_LT: Record "BET FN Package Line";
         PackageHeader_LT: Record "BET FN Package Header";
+        PackageLine_LT: Record "BET FN Package Line";
     begin
         if WarehouseShipmentHeader_GT."No." <> '' then begin
             WarehouseShipmentHeader_GT.CalcFields("BET FN Total Quantity Outstd");

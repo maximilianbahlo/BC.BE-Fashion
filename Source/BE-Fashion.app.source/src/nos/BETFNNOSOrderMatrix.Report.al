@@ -1009,7 +1009,7 @@ report 5079395 "BET FN NOS Order Matrix"
                 }
                 dataitem(Textzeile; "Purchase Line")
                 {
-                    DataItemLink = "Document Type" = field("Document Type"), "Document No." = FIELD("Document No."), "Line No." = field("Line No.");
+                    DataItemLink = "Document Type" = field("Document Type"), "Document No." = field("Document No."), "Line No." = field("Line No.");
                     DataItemTableView = sorting("Document Type", "Document No.", "Line No.") where(Type = const(" "));
                     column(Textzeile_Description; Description)
                     {
@@ -1211,7 +1211,7 @@ report 5079395 "BET FN NOS Order Matrix"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -1248,107 +1248,107 @@ report 5079395 "BET FN NOS Order Matrix"
 
     var
         SizesAssi_GT: Record "BET FN Sizes Assigned";
-        Vendor_GT: Record Vendor;
         CompanyInfo_GT: Record "Company Information";
+        Item_GT: Record Item;
+        PaymMethod_GT: Record "Payment Method";
+        PurchHeader_Gt: Record "Purchase Header";
         PurchLine1_GT: Record "Purchase Line";
         PurchLine2_GT: Record "Purchase Line";
         PurchLine3_GT: Record "Purchase Line";
         PurchLine4_GT: Record "Purchase Line";
-        ShipmMethod_GT: Record "Shipment Method";
-        PaymMethod_GT: Record "Payment Method";
         Purchaser_GT: Record "Salesperson/Purchaser";
-        PurchHeader_Gt: Record "Purchase Header";
-        Item_GT: Record Item;
+        ShipmMethod_GT: Record "Shipment Method";
+        Vendor_GT: Record Vendor;
         FormatAdr_GC: Codeunit "Format Address";
-        PosNo_G: Integer;
         QtyTitlePrinted_G: Boolean;
-        EinkaufVon_G: array[8] of Text[50];
-        LieferAnAdr_G: array[8] of Text[50];
-        VendorItemNo_G: Text[150];
-        IhrText_G: Text[30];
-        MonText_G: Text[2];
-        LiefMon_G: Text[5];
-        Mon_G: Integer;
-        Year_G: Integer;
-        HintShippingAgent_G: Text[80];
-        ShippingAgentText1_G: Text[80];
-        ShippingAgentText2_G: Text[80];
-        LocationText_G: Text[30];
+        SendFax_G: Boolean;
         CurrencyText_G: Code[10];
-        LineAmount_G: Decimal;
-        TypeText_G: Text[30];
-        TransDat_G: array[10] of Date;
-        TransText_G: array[10] of Text[50];
-        TransInfo_G: array[10] of Text[30];
-        ZahlBesch_G: Text[30];
-        LieferBez_G: Text[30];
-        PurchName_G: Text[30];
-        VendorNoText_G: Text[30];
-        ContactText_G: Text[30];
-        ShipmText_G: Text[30];
-        PaymText_G: Text[30];
-        BankNameText_G: Text[30];
-        BankBLZText_G: Text[30];
-        AccountText_G: Text[30];
-        HerstDateText_G: Text[30];
-        HafenAbDateText_G: Text[30];
-        HafenAnDateText_G: Text[30];
-        AnkunftDateText_G: Text[30];
-        VesselText_G: Text[30];
-        DateText_G: Text[30];
-        DocNoText_G: Text[30];
-        ItemDescText_G: Text[30];
-        ColourText_G: Text[30];
-        SizeText_G: Text[30];
-        PriceText_G: Text[30];
-        InvS_G: array[20] of Decimal;
-        RowTotal_G: Decimal;
-        LineTotal_G: Decimal;
-        ColourText2_G: Text[30];
+        OldLoca_G: Code[10];
+        OldSize_G: Code[10];
+        OldSizeRun_G: Code[10];
         SizeMatrix_G: array[20] of Code[10];
+        OldItem_G: Code[20];
+        OldColour_G: Code[35];
+        TransDat_G: array[10] of Date;
         InvM_G: array[20] of Decimal;
+        InvS_G: array[20] of Decimal;
+        LineAmount_G: Decimal;
+        LineTotal_G: Decimal;
+        OldDirectUnitCost_G: Decimal;
+        OldLineDiscountPerc_G: Decimal;
+        RowTotal_G: Decimal;
         i_G: Integer;
         k_G: Integer;
         l_G: Integer;
-        OldItem_G: Code[20];
-        OldSizeRun_G: Code[10];
-        OldLoca_G: Code[10];
-        OldColour_G: Code[35];
-        OldSize_G: Code[10];
-        OldDirectUnitCost_G: Decimal;
+        Mon_G: Integer;
         p_G: Integer;
-        OldVendorItemNo_G: Text[20];
-        OldLineDiscountPerc_G: Decimal;
-        ExpReceiptText_G: Text[50];
-        ItemDesc_G: Text[30];
-        SendFax_G: Boolean;
-        Phone_CaptionLbl: Label 'Phone:';
-        Telefax_CaptionLbl: Label 'Telefax:';
-        Invoice_Address_CaptionLbl: Label 'Invoice Address:';
-        Delivery_Address_CaptionLbl: Label 'Delivery Address:';
-        Please_quote_in_all_correspondence_CaptionLbl: Label 'Please quote in all correspondence:';
+        PosNo_G: Integer;
+        Year_G: Integer;
+        Adjustments__CaptionLbl: Label 'Adjustments :';
         all_location_on_one_page__among_each_other_CaptionLbl: Label '- all location on one page (among each other)';
+        Delivery_Address_CaptionLbl: Label 'Delivery Address:';
+        Disc___CaptionLbl: Label 'Disc. %';
+        Discount__Caption_Control18Lbl: Label 'Discount %';
+        Discount__Caption_Control420Lbl: Label 'Discount %';
+        Discount__CaptionLbl: Label 'Discount %';
+        Invoice_Address_CaptionLbl: Label 'Invoice Address:';
+        landscap_formatCaptionLbl: Label '- landscap format';
         new_page_per_colourCaptionLbl: Label '- new page per colour';
+        no_internal_colourCaptionLbl: Label '- no internal colour';
         no_internal_Item_DescriptionCaptionLbl: Label '- no internal Item Description';
         no_internal_Item_No_CaptionLbl: Label '- no internal Item No.';
-        no_internal_colourCaptionLbl: Label '- no internal colour';
-        Vendor_Item_No____Form_ModelCaptionLbl: Label '- Vendor Item No. + Form/Model';
-        V20_sizes_in_rasterCaptionLbl: Label '- 20 sizes in raster';
-        Adjustments__CaptionLbl: Label 'Adjustments :';
-        landscap_formatCaptionLbl: Label '- landscap format';
-        Discount__CaptionLbl: Label 'Discount %';
-        QuantityCaptionLbl: Label 'Quantity';
-        Pos_CaptionLbl: Label 'Pos.';
-        Discount__Caption_Control420Lbl: Label 'Discount %';
-        QuantityCaption_Control121Lbl: Label 'Quantity';
+        Phone_CaptionLbl: Label 'Phone:';
+        Please_quote_in_all_correspondence_CaptionLbl: Label 'Please quote in all correspondence:';
         Pos_Caption_Control436Lbl: Label 'Pos.';
-        Discount__Caption_Control18Lbl: Label 'Discount %';
-        QuantityCaption_Control30Lbl: Label 'Quantity';
         Pos_Caption_Control437Lbl: Label 'Pos.';
-        TotalCaptionLbl: Label 'Total';
-        TotalCaption_Control416Lbl: Label 'Total';
-        Disc___CaptionLbl: Label 'Disc. %';
         Pos_Caption_Control438Lbl: Label 'Pos.';
+        Pos_CaptionLbl: Label 'Pos.';
+        QuantityCaption_Control30Lbl: Label 'Quantity';
+        QuantityCaption_Control121Lbl: Label 'Quantity';
+        QuantityCaptionLbl: Label 'Quantity';
+        Telefax_CaptionLbl: Label 'Telefax:';
+        TotalCaption_Control416Lbl: Label 'Total';
+        TotalCaptionLbl: Label 'Total';
+        V20_sizes_in_rasterCaptionLbl: Label '- 20 sizes in raster';
+        Vendor_Item_No____Form_ModelCaptionLbl: Label '- Vendor Item No. + Form/Model';
+        MonText_G: Text[2];
+        LiefMon_G: Text[5];
+        OldVendorItemNo_G: Text[20];
+        AccountText_G: Text[30];
+        AnkunftDateText_G: Text[30];
+        BankBLZText_G: Text[30];
+        BankNameText_G: Text[30];
+        ColourText2_G: Text[30];
+        ColourText_G: Text[30];
+        ContactText_G: Text[30];
+        DateText_G: Text[30];
+        DocNoText_G: Text[30];
+        HafenAbDateText_G: Text[30];
+        HafenAnDateText_G: Text[30];
+        HerstDateText_G: Text[30];
+        IhrText_G: Text[30];
+        ItemDesc_G: Text[30];
+        ItemDescText_G: Text[30];
+        LieferBez_G: Text[30];
+        LocationText_G: Text[30];
+        PaymText_G: Text[30];
+        PriceText_G: Text[30];
+        PurchName_G: Text[30];
+        ShipmText_G: Text[30];
+        SizeText_G: Text[30];
+        TransInfo_G: array[10] of Text[30];
+        TypeText_G: Text[30];
+        VendorNoText_G: Text[30];
+        VesselText_G: Text[30];
+        ZahlBesch_G: Text[30];
+        EinkaufVon_G: array[8] of Text[50];
+        ExpReceiptText_G: Text[50];
+        LieferAnAdr_G: array[8] of Text[50];
+        TransText_G: array[10] of Text[50];
+        HintShippingAgent_G: Text[80];
+        ShippingAgentText1_G: Text[80];
+        ShippingAgentText2_G: Text[80];
+        VendorItemNo_G: Text[150];
 
     procedure DefPurchHeader(PurchHeader_PT: Record "Purchase Header")
     begin

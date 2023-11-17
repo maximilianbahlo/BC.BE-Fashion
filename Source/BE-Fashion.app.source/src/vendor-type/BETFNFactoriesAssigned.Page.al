@@ -14,26 +14,23 @@ page 5407793 "BET FN Factories Assigned"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor No.';
+                    ToolTip = 'Specifies the Vendor No.';
                     Visible = false;
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Name.';
+                    ToolTip = 'Specifies the Vendor Name.';
                     Visible = false;
                 }
                 field("Factory No."; Rec."Factory No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Factory No.';
+                    ToolTip = 'Specifies the Factory No.';
 
                     trigger OnValidate()
                     begin
@@ -42,30 +39,25 @@ page 5407793 "BET FN Factories Assigned"
                 }
                 field("Factory Name"; Rec."Factory Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Factory Name.';
+                    ToolTip = 'Specifies the Factory Name.';
                 }
                 field(Default; Rec.Default)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies default factory.';
+                    ToolTip = 'Specifies default factory.';
                 }
                 field(Certified; Rec.Certified)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the factory is certified.';
+                    ToolTip = 'Specifies if the factory is certified.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079208; Notes)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079209; Links)
             {
-                ApplicationArea = All;
             }
         }
     }

@@ -4,24 +4,7 @@
 /// </summary>
 codeunit 5138650 "BET FN Prod BOM Mgt"
 {
-    // offene Punkte
-    // - Status wann darf geändert werden-->Varianten Stücklisten neu bestimmen!
-    // - Komponentenvarianten prüfen ob Vorhanden bei Zuordnung (in Größenverbrauchstabelle) u. sonst anlegen
-    // - bei ProdBOMLine immer auf Variante leer filtern bzw. mitgeben
-    // 
-    // BEDAV LT 24.03.15 div. Anpassunegn wenn gleicher Artikel mehrfach in Stückliste wegen verschiedenen Farben etc.
-    // BEDAV LT 24.03.15 Modelnr.2 / Zutat Nr.2
-    // BEDAV LT 24.03.15 neue Fkt. InitializeColour
-    // BEDAV USC 15.07.15 aus BrandsFashion ³bernommen:
-    //                   CreateMatrixSize mehrere Größengänge für Zutat beachten
-    //                   CreateMatrixConsumption nur Größenzeilen schreiben wenn Größenmatrix für aktuellen Größengang gefüllt ist
-    // BEDAV USC 03.11.15 Anpassung an neues Farbdatenmodell
-    // beterna MTH 25.07.18 KBS
 
-
-    trigger OnRun()
-    begin
-    end;
 
     var
         NoSizeFoundToSizeRunErr: Label 'No size %1 found to size run %2.', Comment = '%1 %2';
@@ -29,18 +12,18 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
     procedure CreateMatrixSize(ProdBomNo_P: Code[20]; Item_PT: Record Item; var ProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf")
     var
         ProdBOMMatrixBufferSize_LT: Record "BET FN Prod BOM Mtx Buf";
-        SizeRunsAss_LT: Record "BET FN Size Runs Assigned";
         ProdBOMSize_LT: Record "BET FN Prod BOM Size Mtx";
-        ProdBOMLine_LT: Record "Production BOM Line";
+        SizeRunsAss_LT: Record "BET FN Size Runs Assigned";
         SizeRunsAssIngr_LT: Record "BET FN Size Runs Assigned";
-        RecRefSizes_L: RecordRef;
+        ProdBOMLine_LT: Record "Production BOM Line";
         RecRef_L: RecordRef;
         RecRefIngredientLine_L: RecordRef;
+        RecRefSizes_L: RecordRef;
         FieldRefIngredientLine_L: FieldRef;
-        LineNo_L: Integer;
+        TmpSize_L: Code[10];
         EntrySize_L: Integer;
         i_L: Integer;
-        TmpSize_L: Code[10];
+        LineNo_L: Integer;
         IngredientHasNoSizeRunErr: Label 'Ingredient has no size run.';
     begin
         SizeRunsAss_LT.Reset();
@@ -134,12 +117,12 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
 
     procedure MatrixSizeInsertSize(var CurrentProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf"; var ProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf"; SizeIngredient_P: Code[10]; FildNoSize_P: Integer; SizeIngredientOld_P: Code[10])
     var
-        SizesAssigned_LT: Record "BET FN Sizes Assigned";
-        ProdBOMSize_LT: Record "BET FN Prod BOM Size Mtx";
         ProdBOMConsumption_LT: Record "BET FN Prod BOM Consump";
+        ProdBOMSize_LT: Record "BET FN Prod BOM Size Mtx";
+        SizesAssigned_LT: Record "BET FN Sizes Assigned";
         RecRef_L: RecordRef;
-        LineNo_L: Integer;
         SizeModel_L: Code[10];
+        LineNo_L: Integer;
     begin
         Clear(SizeModel_L);
         ProdBOMMatrixBuffer_PT.Get(CurrentProdBOMMatrixBuffer_PT."Entry No. Size");
@@ -286,20 +269,20 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
 
     procedure CreateMatrixConsumption(ProdBomNo_P: Code[20]; Item_PT: Record Item; Colour_P: Code[35]; var ProdBOMMatrix_PT: Record "BET FN Prod BOM Mtx Buf")
     var
-        SizeRunsAss_LT: Record "BET FN Size Runs Assigned";
         ProdBOMCol_LT: Record "BET FN Prod BOM Colour Mtx";
-        ProdBOMSize_LT: Record "BET FN Prod BOM Size Mtx";
-        ProdBOMBase_LT: Record "Production BOM Line";
         ProdBOMConsumption_LT: Record "BET FN Prod BOM Consump";
+        ProdBOMSize_LT: Record "BET FN Prod BOM Size Mtx";
+        SizeRunsAss_LT: Record "BET FN Size Runs Assigned";
         TempSizeAssigned_LTT: Record "BET FN Sizes Assigned" temporary;
         Item_LT: Record Item;
+        ProdBOMBase_LT: Record "Production BOM Line";
         RecRef_L: RecordRef;
         RecRefSizes_L: RecordRef;
         FieldRef_L: FieldRef;
-        LineNo_L: Integer;
-        i_L: Integer;
         TmpQty_L: Decimal;
         EntrySize_L: Integer;
+        i_L: Integer;
+        LineNo_L: Integer;
     begin
         // BEDAV USC 03.11.15 Colour_P Code10=>Code35
         SizeRunsAss_LT.Reset();
@@ -425,12 +408,12 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
 
     procedure MarixConsumptionInsertConsumpt(var CurrentProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf"; var ProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf"; FildNoSize_P: Integer; Consumption_P: Text[30])
     var
-        SizesAssigned_LT: Record "BET FN Sizes Assigned";
         ProdBOMConsumption_LT: Record "BET FN Prod BOM Consump";
+        SizesAssigned_LT: Record "BET FN Sizes Assigned";
         RecRef_L: RecordRef;
         SizeModel_L: Code[10];
-        LineNo_L: Integer;
         DecConsumption_L: Decimal;
+        LineNo_L: Integer;
         InvalidValueInsertedErr: Label 'Invalid value inserted.';
     begin
         Clear(SizeModel_L);
@@ -568,15 +551,15 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
 
     procedure CreateProdBOMVariant(ProdBOMHeader_PT: Record "Production BOM Header")
     var
+        ProdBOMConsumption_LT: Record "BET FN Prod BOM Consump";
+        IngredientVariant_LT: Record "Item Variant";
+        ModelVariant_LT: Record "Item Variant";
         ProdBOMLine_LT: Record "Production BOM Line";
         ProdBOMLineVariant_LT: Record "Production BOM Line";
-        ProdBOMConsumption_LT: Record "BET FN Prod BOM Consump";
-        ModelVariant_LT: Record "Item Variant";
-        IngredientVariant_LT: Record "Item Variant";
-        LineNo_L: Integer;
         F_L: Dialog;
-        I_L: Integer;
         Ges_L: Integer;
+        I_L: Integer;
+        LineNo_L: Integer;
         CreateVariantPieceListLbl: Label 'Create Variant Piece List        \';
         ElementLbl: Label 'Element        #1###################\', Comment = '%1';
     begin
@@ -670,8 +653,8 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
 
     procedure CheckIfFieldConsumptEditable(var CurrentProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf"; var ProdBOMMatrixBuffer_PT: Record "BET FN Prod BOM Mtx Buf"; FildNoSize_P: Integer): Boolean
     var
-        ModelVariant_LT: Record "Item Variant";
         ProdBOMSize_LT: Record "BET FN Prod BOM Size Mtx";
+        ModelVariant_LT: Record "Item Variant";
         RecRef_L: RecordRef;
         TmpSize_L: Code[10];
     begin
@@ -716,12 +699,12 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
 
     procedure InitConsumptionFromBaseBOM(ProdBomNo_P: Code[20]; ModelNo_P: Code[20]; ModelColour_P: Code[35])
     var
-        ModelVariant_LT: Record "Item Variant";
-        ProdBOMSize_LT: Record "BET FN Prod BOM Size Mtx";
         ProdBOMCol_LT: Record "BET FN Prod BOM Colour Mtx";
-        ProdBomLine_LT: Record "Production BOM Line";
         ProdBOMConsumption_LT: Record "BET FN Prod BOM Consump";
         ProdBOMConsumptionExists_LT: Record "BET FN Prod BOM Consump";
+        ProdBOMSize_LT: Record "BET FN Prod BOM Size Mtx";
+        ModelVariant_LT: Record "Item Variant";
+        ProdBomLine_LT: Record "Production BOM Line";
         LineNo_L: Integer;
     begin
         // BEDAV USC 03.11.15 ModelColour_P Code10=>Code35
@@ -811,13 +794,13 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
 
     procedure InitIngridSizeIfOnlyOneSize(ProdBomHeader_PT: Record "Production BOM Header")
     var
-        ProdBOMLine_LT: Record "Production BOM Line";
-        SizeRunsAss_LT: Record "BET FN Size Runs Assigned";
-        SizesAss_LT: Record "BET FN Sizes Assigned";
-        ModelSizeRunsAss_LT: Record "BET FN Size Runs Assigned";
-        ModelSizesAss_LT: Record "BET FN Sizes Assigned";
-        ItemVariant_LT: Record "Item Variant";
         ProdBOMSize_LT: Record "BET FN Prod BOM Size Mtx";
+        ModelSizeRunsAss_LT: Record "BET FN Size Runs Assigned";
+        SizeRunsAss_LT: Record "BET FN Size Runs Assigned";
+        ModelSizesAss_LT: Record "BET FN Sizes Assigned";
+        SizesAss_LT: Record "BET FN Sizes Assigned";
+        ItemVariant_LT: Record "Item Variant";
+        ProdBOMLine_LT: Record "Production BOM Line";
         LineNo_L: Integer;
     begin
         // wenn Komponenten nur eine Größe haben, dann diese sofort zurodnen
@@ -895,18 +878,18 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
 
     procedure CopyConsumptionToOtherColour(ProdBomNo_P: Code[20]; ModelNo_P: Code[20]; SourceModelColour_P: Code[35]; CopyAtAllColours_P: Boolean)
     var
-        ProdBOMConsumption_LT: Record "BET FN Prod BOM Consump";
+        ColoursAssigned_LT: Record "BET FN Colours Assigned";
         ProdBOMCol_LT: Record "BET FN Prod BOM Colour Mtx";
         NewProdBOMConsumption_LT: Record "BET FN Prod BOM Consump";
+        ProdBOMConsumption_LT: Record "BET FN Prod BOM Consump";
         ProdBOMConsumptionDelte_LT: Record "BET FN Prod BOM Consump";
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
         ItemVariant_LT: Record "Item Variant";
-        LineNo_L: Integer;
         F_L: Dialog;
-        I_L: Integer;
         Ges_L: Integer;
-        CopyUsageOnColoursLbl: Label 'Copy usage on colours';
+        I_L: Integer;
+        LineNo_L: Integer;
         ChooseColourForCopyConsumptionMsg: Label 'Choose colour for copy consumption.';
+        CopyUsageOnColoursLbl: Label 'Copy usage on colours';
     begin
         // BEDAV USC 03.11.15 SourceModelColour_P Code10=>Code35
 
@@ -992,9 +975,9 @@ codeunit 5138650 "BET FN Prod BOM Mgt"
 
     procedure InitializeColour(ProductionHeader_PT: Record "Production BOM Header"; ProductionBOMLine_PT: Record "Production BOM Line")
     var
-        ProductionBOMLine_LT: Record "Production BOM Line";
-        ColoursAssignedBOM_LT: Record "BET FN Colours Assigned";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        ColoursAssignedBOM_LT: Record "BET FN Colours Assigned";
+        ProductionBOMLine_LT: Record "Production BOM Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         InitialiseColoursTxt: Label 'Farben initialisieren';
     begin

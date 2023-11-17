@@ -23,7 +23,7 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
         field(5079250; "BET FN Sales Orders All"; Integer)
         {
 
-            CalcFormula = count("Sales Header" WHERE("Document Type" = FILTER(Order)));
+            CalcFormula = count("Sales Header" where("Document Type" = filter(Order)));
             Caption = 'Sales Orders - All';
             Editable = false;
             FieldClass = FlowField;
@@ -31,7 +31,7 @@ tableextension 5232699 "BET FN Sales Cue Ext" extends "Sales Cue"
         field(5079251; "BET FN Sales Orders Overdue"; Integer)
         {
 
-            CalcFormula = Count("Sales Header" WHERE("Document Type" = filter(Order),
+            CalcFormula = count("Sales Header" where("Document Type" = filter(Order),
                                                       "Shipment Date" = field("BET FN Overdue Date Filter"),
                                                       "Completely Shipped" = filter(false)));
             Caption = 'Sales Orders - Overdue';

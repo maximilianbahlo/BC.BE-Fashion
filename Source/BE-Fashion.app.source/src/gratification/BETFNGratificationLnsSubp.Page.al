@@ -11,51 +11,45 @@ page 5079248 "BET FN Gratification Lns Subp"
     InsertAllowed = false;
     PageType = ListPart;
     SourceTable = "BET FN Gratification Line";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("Document No."; Rec."Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No.';
+                    ToolTip = 'Specifies the Document No.';
                     Visible = false;
                 }
                 field("Contact No."; Rec."Contact No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Contact No.';
+                    ToolTip = 'Specifies the Contact No.';
                 }
                 field(Name; Rec.Name)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Name.';
+                    ToolTip = 'Specifies the Name.';
                 }
                 field(City; Rec.City)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the City.';
+                    ToolTip = 'Specifies the City.';
                     Visible = false;
                 }
                 field("No. of Detail Lines"; Rec."No. of Detail Lines")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Detail Lines.';
+                    ToolTip = 'Specifies the number of Detail Lines.';
                     BlankZero = true;
                 }
                 field("Sales (LCY)"; Rec."Sales (LCY)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales (LCY).';
+                    ToolTip = 'Specifies the Sales (LCY).';
                 }
                 field("Gratification %"; Rec."Gratification %")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Gratification %.';
+                    ToolTip = 'Specifies the Gratification %.';
                     BlankZero = true;
 
                     trigger OnValidate()
@@ -65,8 +59,7 @@ page 5079248 "BET FN Gratification Lns Subp"
                 }
                 field("Gratification Amount (LCY)"; Rec."Gratification Amount (LCY)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Gratification Amount (LCY).';
+                    ToolTip = 'Specifies the Gratification Amount (LCY).';
                     BlankZero = true;
 
                     trigger OnValidate()
@@ -76,24 +69,20 @@ page 5079248 "BET FN Gratification Lns Subp"
                 }
                 field("Calculated Gratification %"; Rec."Calculated Gratification %")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Calculated Gratification %.';
+                    ToolTip = 'Specifies the Calculated Gratification %.';
                 }
                 field("Calculated Grat. Amount (LCY)"; Rec."Calculated Grat. Amount (LCY)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Calculated Grat. Amount (LCY).';
+                    ToolTip = 'Specifies the Calculated Grat. Amount (LCY).';
                 }
                 field("Given Gratification (Expected)"; Rec."Given Gratification (Expected)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Given Gratification (Expected).';
+                    ToolTip = 'Specifies the Given Gratification (Expected).';
                     Editable = false;
                 }
                 field("Given Gratification (Actual)"; Rec."Given Gratification (Actual)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Given Gratification (Actual).';
+                    ToolTip = 'Specifies the Given Gratification (Actual).';
                     Editable = false;
                 }
             }
@@ -102,23 +91,21 @@ page 5079248 "BET FN Gratification Lns Subp"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Detail Lines")
             {
-                ApplicationArea = All;
                 Caption = 'Detail Lines';
-                Tooltip = 'Detail Lines';
+                ToolTip = 'Detail Lines';
                 Image = EntriesList;
-                RunObject = Page "BET FN Gratification Dtl Lns";
+                RunObject = page "BET FN Gratification Dtl Lns";
                 RunPageLink = "Document No." = field("Document No."),
-                              "Contact No." = FIELD("Contact No.");
+                              "Contact No." = field("Contact No.");
             }
             action("Recalc Gratification")
             {
-                ApplicationArea = All;
                 Caption = 'Recalc Gratification';
-                Tooltip = 'Recalc Gratification';
+                ToolTip = 'Recalc Gratification';
                 Image = Recalculate;
 
                 trigger OnAction()

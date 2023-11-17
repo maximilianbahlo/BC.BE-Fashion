@@ -4,14 +4,7 @@
 /// </summary>
 codeunit 5138703 "BET FN Get Src Doc Inbnd Func"
 {
-    // beterna CLI 25.07.19 Objekt angelegt, - Code-Isolierung: Fkt. GetSingleInboundDoc aus COD 5751 kopiert
-    //                                           - BEDAV FD 17.12.15 Errichtung Wareneingang aus Avis
-    //                                           - BEDAV FD 15.03.16 Herkunftsbelege anhand "Destination Type" und "Destination No." holen
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure GetSingleInboundDoc_FN(var WhseReceiptHeader_PT: Record "Warehouse Receipt Header"; var IsHandled_P: Boolean)
     var

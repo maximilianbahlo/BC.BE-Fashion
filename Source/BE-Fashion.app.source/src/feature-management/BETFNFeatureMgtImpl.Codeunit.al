@@ -15,14 +15,14 @@ codeunit 5079346 "BET FN Feature Mgt Impl."
 
     var
         BETFNFeatureDataUpdate: Interface "BET FN Feature Data Update";
-        ImplementedId: Text[50];
+        ErrorTraceTagMsg: Label 'Error on the feature data update task for feature %1 in company %2: %3', Comment = '%1- Feature id; %2 - CompanyName; %3 - error message', Locked = true;
+        FinishedTraceTagMsg: Label 'Data is updated for feature %1 in company %2.', Comment = '%1- Feature id; %2 - CompanyName', Locked = true;
+        ScheduledTraceTagMsg: Label 'The task for updating data for feature %1 in company %2 is scheduled to start at %3.', Comment = '%1- Feature id; %2 - CompanyName; %3 - DateTime', Locked = true;
         SignInAgainMsg: Label 'You must sign out and then sign in again to make the changes take effect.', Comment = '"sign out" and "sign in" are the same terms as shown in the Business Central client.';
         SignInAgainNotificationGuidTok: Label '63b6f5ec-6db4-4e87-b103-c4bcb539f09e', Locked = true;
-        ErrorTraceTagMsg: Label 'Error on the feature data update task for feature %1 in company %2: %3', Comment = '%1- Feature id; %2 - CompanyName; %3 - error message', Locked = true;
-        ScheduledTraceTagMsg: Label 'The task for updating data for feature %1 in company %2 is scheduled to start at %3.', Comment = '%1- Feature id; %2 - CompanyName; %3 - DateTime', Locked = true;
         StartedTraceTagMsg: Label 'The task for updating data for feature %1 in company %2 is started.', Comment = '%1- Feature id; %2 - CompanyName', Locked = true;
-        FinishedTraceTagMsg: Label 'Data is updated for feature %1 in company %2.', Comment = '%1- Feature id; %2 - CompanyName', Locked = true;
         TagCategoryTxt: Label 'Feature Data Update', Locked = true;
+        ImplementedId: Text[50];
 
     /// <summary>
     /// Sends a notification to ask user to sign out and sign in again to make the changes take effect
@@ -33,7 +33,7 @@ codeunit 5079346 "BET FN Feature Mgt Impl."
     begin
         SignInAgainNotification.Id := SignInAgainNotificationGuidTok;
         SignInAgainNotification.Message := SignInAgainMsg;
-        SignInAgainNotification.Scope := NOTIFICATIONSCOPE::LocalScope;
+        SignInAgainNotification.Scope := NotificationScope::LocalScope;
         SignInAgainNotification.Send();
     end;
 
@@ -215,8 +215,8 @@ codeunit 5079346 "BET FN Feature Mgt Impl."
         then
             exit;
         BETFNFeatureDataUpdateSts."Feature Status" := BETFNFeatureDataUpdateSts."Feature Status"::Incomplete;
-        BETFNFeatureDataUpdateSts."Session ID" := -1;
-        BETFNFeatureDataUpdateSts."Server Instance ID" := -1;
+        BETFNFeatureDataUpdateSts."Session Id" := -1;
+        BETFNFeatureDataUpdateSts."Server Instance Id" := -1;
         BETFNFeatureDataUpdateSts.Modify();
 
         SendTraceTagOnError(BETFNFeatureDataUpdateSts);
@@ -268,8 +268,8 @@ codeunit 5079346 "BET FN Feature Mgt Impl."
     /// <returns>if the feature is fully enabled</returns>
     procedure IsEnabled(FeatureId: Text[50]): Boolean;
     var
-        BETFNFeatureKey: Record "BET FN Feature Key";
         BETFNFeatureDataUpdateSts: Record "BET FN Feature Data Update Sts";
+        BETFNFeatureKey: Record "BET FN Feature Key";
     begin
         if BETFNFeatureKey.Get(FeatureId) then begin
             InitializeBETFNFeatureDataUpdateSts(BETFNFeatureKey, BETFNFeatureDataUpdateSts);
@@ -292,11 +292,11 @@ codeunit 5079346 "BET FN Feature Mgt Impl."
     var
         SessionEvent: Record "Session Event";
     begin
-        SessionEvent.SetRange("Server Instance Id", BETFNFeatureDataUpdateSts."Server Instance Id");
-        SessionEvent.SetRange("Session Id", BETFNFeatureDataUpdateSts."Session Id");
+        SessionEvent.SetRange("Server Instance ID", BETFNFeatureDataUpdateSts."Server Instance Id");
+        SessionEvent.SetRange("Session ID", BETFNFeatureDataUpdateSts."Session Id");
         SessionEvent.SetRange("Event Type", SessionEvent."Event Type"::Logoff);
         SessionEvent.SetFilter("Event Datetime", '>%1', BETFNFeatureDataUpdateSts."Start Date/Time");
-        SessionEvent.SetRange("User SId", UserSecurityId());
+        SessionEvent.SetRange("User SID", UserSecurityId());
         exit(not SessionEvent.IsEmpty);
     end;
 
@@ -351,12 +351,12 @@ codeunit 5079346 "BET FN Feature Mgt Impl."
             exit(false);
 
         if DoNotScheduleTask then
-            BETFNFeatureDataUpdateSts."Task ID" := TaskID
+            BETFNFeatureDataUpdateSts."Task Id" := TaskID
         else
-            BETFNFeatureDataUpdateSts."Task ID" :=
+            BETFNFeatureDataUpdateSts."Task Id" :=
                 CreateTask(BETFNFeatureDataUpdateSts);
 
-        if IsNullGuid(BETFNFeatureDataUpdateSts."Task ID") then begin
+        if IsNullGuid(BETFNFeatureDataUpdateSts."Task Id") then begin
             BETFNFeatureDataUpdateSts."Feature Status" := BETFNFeatureDataUpdateSts."Feature Status"::Pending;
             BETFNFeatureDataUpdateSts."Start Date/Time" := 0DT;
         end else
@@ -470,7 +470,7 @@ codeunit 5079346 "BET FN Feature Mgt Impl."
             TelemetryCustomDimensions.Add('EvaluationCompany', Format(Company."Evaluation Company", 0, 9));
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Company", "OnAfterDeleteEvent", '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Company, OnAfterDeleteEvent, '', false, false)]
     local procedure OnAfterCompanyDeleteRemoveReferences(var Rec: Record Company; RunTrigger: Boolean)
     var
         BETFNFeatureDataUpdateSts: Record "BET FN Feature Data Update Sts";
@@ -482,7 +482,7 @@ codeunit 5079346 "BET FN Feature Mgt Impl."
         BETFNFeatureDataUpdateSts.DeleteAll();
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Company", "OnAfterRenameEvent", '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Company, OnAfterRenameEvent, '', false, false)]
     local procedure OnAfterCompanyRenameMoveReferences(var Rec: Record Company; var xRec: Record Company)
     var
         BETFNFeatureDataUpdateSts: Record "BET FN Feature Data Update Sts";

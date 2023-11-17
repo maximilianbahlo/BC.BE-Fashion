@@ -16,47 +16,40 @@ page 5079437 "BET FN Control Lines Fico"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field(Company; Rec.Company)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Company.';
+                    ToolTip = 'Specifies the Company.';
                 }
                 field("Allow Posting From"; Rec."Allow Posting From")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Allow Posting From Date.';
+                    ToolTip = 'Specifies the Allow Posting From Date.';
                 }
                 field("Allow Posting To"; Rec."Allow Posting To")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Allow Posting To Date.';
+                    ToolTip = 'Specifies the Allow Posting To Date.';
                 }
                 field("Last Open Inv. Period Name"; Rec."Last Open Inv. Period Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Last Open Inv. Period Name.';
+                    ToolTip = 'Specifies the Last Open Inv. Period Name.';
                 }
                 field("Last Open Inv. Period End Date"; Rec."Last Open Inv. Period End Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Last Open Inv. Period End Date.';
+                    ToolTip = 'Specifies the Last Open Inv. Period End Date.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079206; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079207; Notes)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -64,13 +57,12 @@ page 5079437 "BET FN Control Lines Fico"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Update View")
             {
-                ApplicationArea = All;
                 Caption = 'Update View';
-                Tooltip = 'Update View';
+                ToolTip = 'Update View';
                 Image = Recalculate;
 
                 trigger OnAction()
@@ -79,15 +71,14 @@ page 5079437 "BET FN Control Lines Fico"
                 end;
             }
         }
-        area(navigation)
+        area(Navigation)
         {
             action("Controll Line Company Setup")
             {
-                ApplicationArea = All;
                 Caption = 'Controll Line Company Setup';
-                Tooltip = 'Controll Line Company Setup';
+                ToolTip = 'Controll Line Company Setup';
                 Image = SetupLines;
-                RunObject = Page "BET FN Control Line Co Setup";
+                RunObject = page "BET FN Control Line Co Setup";
             }
         }
         area(Promoted)

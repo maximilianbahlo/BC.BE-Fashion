@@ -15,8 +15,8 @@ codeunit 5407859 "BET FN External Link Mgt"
     procedure GetPath(TableID_P: Integer; Code_P: Code[20]): Text
     var
         ExternalLink_LT: Record "BET FN External Link";
-        FullPath_L: Text;
         NoPathExistsErr: Label 'No path exists for code %1 and table %2.', Comment = '%1 %2';
+        FullPath_L: Text;
     begin
         ExternalLink_LT.Reset();
         if not ExternalLink_LT.Get(TableID_P, Code_P) then

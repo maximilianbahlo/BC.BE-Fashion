@@ -15,7 +15,7 @@ page 5407531 "BET FN Physical Inventory Mgt"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -24,8 +24,7 @@ page 5407531 "BET FN Physical Inventory Mgt"
                 Visible = false;
                 field("Date Filter"; DateFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Date Filter.';
+                    ToolTip = 'Specifies the Date Filter.';
                     Caption = 'Date Filter';
 
                     trigger OnValidate()
@@ -36,8 +35,7 @@ page 5407531 "BET FN Physical Inventory Mgt"
                 }
                 field("Location Filter"; LocationFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Filter.';
+                    ToolTip = 'Specifies the Location Filter.';
                     Caption = 'Location Filter';
 
                     trigger OnValidate()
@@ -47,8 +45,7 @@ page 5407531 "BET FN Physical Inventory Mgt"
                 }
                 field("Phys. Inventory Type Filter"; PhysInventoryTypeFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Phys. Inventory Type Filter.';
+                    ToolTip = 'Specifies the Phys. Inventory Type Filter.';
                     Caption = 'Phys. Inventory Type Filter';
                     OptionCaption = 'None,Phys. Inventory,Inventory Adjustment';
 
@@ -63,30 +60,25 @@ page 5407531 "BET FN Physical Inventory Mgt"
                 ShowCaption = false;
                 field("Location Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Code.';
+                    ToolTip = 'Specifies the Location Code.';
                 }
                 field(Control5079211; Rec."Phys. Inventory Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Phys. Inventory Date.';
+                    ToolTip = 'Specifies the Phys. Inventory Date.';
                 }
                 field("Phys. Inventory Date Precision"; Rec."Phys. Inventory Date Precision")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Phys. Inventory Date Precision.';
+                    ToolTip = 'Specifies the Phys. Inventory Date Precision.';
                     Editable = true;
                     Visible = true;
                 }
                 field("Phys. Inventory Type"; Rec."Phys. Inventory Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Phys. Inventory Type.';
+                    ToolTip = 'Specifies the Phys. Inventory Type.';
                 }
                 field("Qty. Exp."; QtyExpected_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the expected quantity.';
+                    ToolTip = 'Specifies the expected quantity.';
                     BlankZero = true;
                     Caption = 'Qty. Exp.';
                     DecimalPlaces = 0 : 5;
@@ -94,8 +86,7 @@ page 5407531 "BET FN Physical Inventory Mgt"
                 }
                 field("Qty. Rec."; QtyRecorded_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the recorded quantity.';
+                    ToolTip = 'Specifies the recorded quantity.';
                     BlankZero = true;
                     Caption = 'Qty. Recorded';
                     DecimalPlaces = 0 : 5;
@@ -103,8 +94,7 @@ page 5407531 "BET FN Physical Inventory Mgt"
                 }
                 field(Difference; Difference_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Difference.';
+                    ToolTip = 'Specifies the Difference.';
                     BlankZero = true;
                     Caption = 'Differenz';
                     DecimalPlaces = 0 : 5;
@@ -112,8 +102,7 @@ page 5407531 "BET FN Physical Inventory Mgt"
                 }
                 field("Phys. Inventory Date Confirmed"; Rec."Phys. Inventory Date Confirmed")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the Phys. Inventory Date is confirmed.';
+                    ToolTip = 'Specifies if the Phys. Inventory Date is confirmed.';
 
                     trigger OnValidate()
                     begin
@@ -122,33 +111,28 @@ page 5407531 "BET FN Physical Inventory Mgt"
                 }
                 field("Journal Created"; Rec."Journal Created")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the Journal was created.';
+                    ToolTip = 'Specifies if the Journal was created.';
                     Caption = 'Doc. Created';
                     Editable = false;
                 }
                 field("Not Finish Recording exists"; Rec."Not Finish Recording exists")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if unfinished recordings are existing.';
+                    ToolTip = 'Specifies if unfinished recordings are existing.';
                 }
                 field("Phys. Inventory Checked"; Rec."Phys. Inventory Checked")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the Phys. Inventory is checked.';
+                    ToolTip = 'Specifies if the Phys. Inventory is checked.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Phys. Inventory Posted"; Rec."Phys. Inventory Posted")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the Phys. Inventory is Posted.';
+                    ToolTip = 'Specifies if the Phys. Inventory is Posted.';
                     Visible = false;
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No.';
+                    ToolTip = 'Specifies the Document No.';
                     Editable = false;
                 }
             }
@@ -157,33 +141,31 @@ page 5407531 "BET FN Physical Inventory Mgt"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("Phys. Inventory Date")
             {
                 Caption = 'Phys. Inventory Date';
                 action(Archive)
                 {
-                    ApplicationArea = All;
                     Caption = 'Archive';
-                    Tooltip = 'Archive';
+                    ToolTip = 'Archive';
                     Image = Archive;
-                    RunObject = Page "BET FN Physical Invt D Arch";
+                    RunObject = page "BET FN Physical Invt D Arch";
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             group(Functions)
             {
                 Caption = 'Functions';
                 action("Create Phys. Inventory for confirmed Dates")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Phys. Inventory for confirmed Dates';
-                    Tooltip = 'Create Phys. Inventory for confirmed Dates';
+                    ToolTip = 'Create Phys. Inventory for confirmed Dates';
                     Image = PhysicalInventory;
-                    ShortCutKey = 'Ctrl+B';
+                    ShortcutKey = 'Ctrl+B';
 
                     trigger OnAction()
                     var
@@ -198,12 +180,11 @@ page 5407531 "BET FN Physical Inventory Mgt"
                 }
                 action("Calculate Phys. Inventory Rates")
                 {
-                    ApplicationArea = All;
                     Caption = 'Calculate Phys. Inventory Rates';
-                    Tooltip = 'Calculate Phys. Inventory Rates';
+                    ToolTip = 'Calculate Phys. Inventory Rates';
                     Enabled = false;
                     Image = Recalculate;
-                    ShortCutKey = 'F7';
+                    ShortcutKey = 'F7';
                     Visible = false;
 
                     trigger OnAction()
@@ -223,11 +204,10 @@ page 5407531 "BET FN Physical Inventory Mgt"
                 }
                 action("Create Phys. Inventory")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Phys. Inventory';
-                    Tooltip = 'Create Phys. Inventory';
+                    ToolTip = 'Create Phys. Inventory';
                     Image = CreateDocument;
-                    ShortCutKey = 'Ctrl+I';
+                    ShortcutKey = 'Ctrl+I';
 
                     trigger OnAction()
                     var
@@ -242,9 +222,8 @@ page 5407531 "BET FN Physical Inventory Mgt"
                 }
                 action("Create Phys. Inv. for Transit Location")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Phys. Inv. for Transit Location';
-                    Tooltip = 'Create Phys. Inv. for Transit Location';
+                    ToolTip = 'Create Phys. Inv. for Transit Location';
                     Enabled = false;
                     Image = CreateCreditMemo;
                     Visible = false;
@@ -262,9 +241,8 @@ page 5407531 "BET FN Physical Inventory Mgt"
                 }
                 action("Calc. Phys. Inv. Transit Quantity")
                 {
-                    ApplicationArea = All;
                     Caption = 'Calc. Phys. Inv. Transit Quantity';
-                    Tooltip = 'Calc. Phys. Inv. Transit Quantity';
+                    ToolTip = 'Calc. Phys. Inv. Transit Quantity';
                     Enabled = false;
                     Image = Calculate;
                     Visible = false;
@@ -283,9 +261,8 @@ page 5407531 "BET FN Physical Inventory Mgt"
                 }
                 action("Calculate Phys. Inv. Rate")
                 {
-                    ApplicationArea = All;
                     Caption = 'Calculate Phys. Inv. Rate';
-                    Tooltip = 'Calculate Phys. Inv. Rate';
+                    ToolTip = 'Calculate Phys. Inv. Rate';
                     Enabled = false;
                     Image = CalculateDepreciation;
                     Visible = false;
@@ -298,9 +275,8 @@ page 5407531 "BET FN Physical Inventory Mgt"
                 }
                 action("Set checked manually")
                 {
-                    ApplicationArea = All;
                     Caption = 'Set checked manually';
-                    Tooltip = 'Set checked manually';
+                    ToolTip = 'Set checked manually';
                     Enabled = false;
                     Image = Confirm;
                     Visible = false;
@@ -319,9 +295,8 @@ page 5407531 "BET FN Physical Inventory Mgt"
                 }
                 action("Post Line")
                 {
-                    ApplicationArea = All;
                     Caption = 'Post Line';
-                    Tooltip = 'Post Line';
+                    ToolTip = 'Post Line';
                     Enabled = false;
                     Image = PostApplication;
                     Visible = false;
@@ -339,9 +314,8 @@ page 5407531 "BET FN Physical Inventory Mgt"
                 }
                 action(Action5079223)
                 {
-                    ApplicationArea = All;
                     Caption = 'Archive';
-                    Tooltip = 'Archive';
+                    ToolTip = 'Archive';
                     Image = Archive;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Archive';
@@ -363,9 +337,8 @@ page 5407531 "BET FN Physical Inventory Mgt"
                 }
                 action(Archive2)
                 {
-                    ApplicationArea = All;
                     Caption = 'Archive';
-                    Tooltip = 'Archive.';
+                    ToolTip = 'Archive.';
                     Image = Archive;
 
                     trigger OnAction()
@@ -382,11 +355,10 @@ page 5407531 "BET FN Physical Inventory Mgt"
                 }
                 action("Open Phys. Inventory öffnen")
                 {
-                    ApplicationArea = All;
                     Caption = 'Open Phys. Inventory Order';
-                    Tooltip = 'Open Phys. Inventory Order';
+                    ToolTip = 'Open Phys. Inventory Order';
                     Image = OpenWorksheet;
-                    ShortCutKey = 'Ctrl+N';
+                    ShortcutKey = 'Ctrl+N';
 
                     trigger OnAction()
                     var
@@ -397,11 +369,10 @@ page 5407531 "BET FN Physical Inventory Mgt"
                 }
                 action("Calculace Phys. Inventory Deviances")
                 {
-                    ApplicationArea = All;
                     Caption = 'Calculace Phys. Inventory Deviances';
-                    Tooltip = 'Calculace Phys. Inventory Deviances';
+                    ToolTip = 'Calculace Phys. Inventory Deviances';
                     Image = CalculateInventory;
-                    ShortCutKey = 'Ctrl+D';
+                    ShortcutKey = 'Ctrl+D';
 
                     trigger OnAction()
                     var
@@ -418,9 +389,8 @@ page 5407531 "BET FN Physical Inventory Mgt"
                 Visible = false;
                 action("Test Import")
                 {
-                    ApplicationArea = All;
                     Caption = 'Test Import';
-                    Tooltip = 'Test Import';
+                    ToolTip = 'Test Import';
                     Image = Import;
                     Visible = false;
 
@@ -507,12 +477,12 @@ page 5407531 "BET FN Physical Inventory Mgt"
 
     var
         PhysInventoryMgt_GC: Codeunit "BET FN Physical Inventory Mgt";
+        Difference_G: Decimal;
+        QtyExpected_G: Decimal;
+        QtyRecorded_G: Decimal;
+        PhysInventoryTypeFilter_G: Option None,"Phys. Inventory","Inventory Adjustment";
         DateFilter_G: Text[30];
         LocationFilter_G: Text[250];
-        PhysInventoryTypeFilter_G: Option "None","Phys. Inventory","Inventory Adjustment";
-        QtyRecorded_G: Decimal;
-        QtyExpected_G: Decimal;
-        Difference_G: Decimal;
 
     procedure UpdateRecFilters()
     begin

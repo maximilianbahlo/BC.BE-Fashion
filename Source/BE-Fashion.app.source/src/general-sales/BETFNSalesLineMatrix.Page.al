@@ -21,7 +21,7 @@ page 5079331 "BET FN Sales Line Matrix"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group("Sales Matrix")
             {
@@ -31,8 +31,7 @@ page 5079331 "BET FN Sales Line Matrix"
                     ShowCaption = false;
                     field("Show Sizes In Header"; ShowSizesInHeader_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if sizes will be shown in the header.';
+                        ToolTip = 'Specifies if sizes will be shown in the header.';
                         Caption = 'Show Sizes in Header';
                     }
                 }
@@ -42,42 +41,35 @@ page 5079331 "BET FN Sales Line Matrix"
                 ShowCaption = false;
                 field("Document Type"; Rec."Document Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Type.';
+                    ToolTip = 'Specifies the Document Type.';
                     Visible = false;
                 }
                 field("Line Type"; Rec."Line Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Line Type.';
+                    ToolTip = 'Specifies the Line Type.';
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No.';
+                    ToolTip = 'Specifies the Document No.';
                     Visible = false;
                 }
                 field("Entry No."; Rec."Entry No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Entry No.';
+                    ToolTip = 'Specifies the Entry No.';
                     Visible = false;
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Lot Code"; Rec."Lot Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Lot Code.';
+                    ToolTip = 'Specifies the Lot Code.';
                     Visible = LotCodeVisible_G;
                 }
                 field("Lot Quantity"; Rec."Lot Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Lot Quantity.';
+                    ToolTip = 'Specifies the Lot Quantity.';
                     Editable = LotQuantityEditable_G;
                     Visible = LotQuantityVisible_G;
 
@@ -89,30 +81,25 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour.';
+                    ToolTip = 'Specifies the Colour.';
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
                 }
                 field("Assigned Order Line No."; Rec."Assigned Order Line No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Assigned Order Line No.';
+                    ToolTip = 'Specifies the Assigned Order Line No.';
                     Visible = false;
                 }
                 field("Size Line Line No."; Rec."Size Line Line No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Line Line No.';
+                    ToolTip = 'Specifies the Size Line Line No.';
                     Visible = false;
                 }
                 field("Field 1"; Rec."Field 1")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 1.';
+                    ToolTip = 'Specifies the Field 1.';
                     CaptionClass = GetCaptionClassValue(1);
                     Editable = FieldEditable1_G;
                     Style = Strong;
@@ -126,8 +113,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 2"; Rec."Field 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 2.';
+                    ToolTip = 'Specifies the Field 2.';
                     CaptionClass = GetCaptionClassValue(2);
                     Editable = FieldEditable2_G;
                     Style = Strong;
@@ -141,8 +127,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 3"; Rec."Field 3")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 3.';
+                    ToolTip = 'Specifies the Field 3.';
                     CaptionClass = GetCaptionClassValue(3);
                     Editable = FieldEditable3_G;
                     Style = Strong;
@@ -156,8 +141,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 4"; Rec."Field 4")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 4.';
+                    ToolTip = 'Specifies the Field 4.';
                     CaptionClass = GetCaptionClassValue(4);
                     Editable = FieldEditable4_G;
                     Style = Strong;
@@ -171,8 +155,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 5"; Rec."Field 5")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 5.';
+                    ToolTip = 'Specifies the Field 5.';
                     CaptionClass = GetCaptionClassValue(5);
                     Editable = FieldEditable5_G;
                     Style = Strong;
@@ -186,8 +169,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 6"; Rec."Field 6")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 6.';
+                    ToolTip = 'Specifies the Field 6.';
                     CaptionClass = GetCaptionClassValue(6);
                     Editable = FieldEditable6_G;
                     Style = Strong;
@@ -201,8 +183,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 7"; Rec."Field 7")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 7.';
+                    ToolTip = 'Specifies the Field 7.';
                     CaptionClass = GetCaptionClassValue(7);
                     Editable = FieldEditable7_G;
                     Style = Strong;
@@ -216,8 +197,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 8"; Rec."Field 8")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 8.';
+                    ToolTip = 'Specifies the Field 8.';
                     CaptionClass = GetCaptionClassValue(8);
                     Editable = FieldEditable8_G;
                     Style = Strong;
@@ -231,8 +211,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 9"; Rec."Field 9")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 9.';
+                    ToolTip = 'Specifies the Field 9.';
                     CaptionClass = GetCaptionClassValue(9);
                     Editable = FieldEditable9_G;
                     Style = Strong;
@@ -246,8 +225,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 10"; Rec."Field 10")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 10.';
+                    ToolTip = 'Specifies the Field 10.';
                     CaptionClass = GetCaptionClassValue(10);
                     Editable = FieldEditable10_G;
                     Style = Strong;
@@ -261,8 +239,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 11"; Rec."Field 11")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 11.';
+                    ToolTip = 'Specifies the Field 11.';
                     CaptionClass = GetCaptionClassValue(11);
                     Editable = FieldEditable11_G;
                     Style = Strong;
@@ -276,8 +253,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 12"; Rec."Field 12")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 12.';
+                    ToolTip = 'Specifies the Field 12.';
                     CaptionClass = GetCaptionClassValue(12);
                     Editable = FieldEditable12_G;
                     Style = Strong;
@@ -291,8 +267,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 13"; Rec."Field 13")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 13.';
+                    ToolTip = 'Specifies the Field 13.';
                     CaptionClass = GetCaptionClassValue(13);
                     Editable = FieldEditable13_G;
                     Style = Strong;
@@ -306,8 +281,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 14"; Rec."Field 14")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 14.';
+                    ToolTip = 'Specifies the Field 14.';
                     CaptionClass = GetCaptionClassValue(14);
                     Editable = FieldEditable14_G;
                     Style = Strong;
@@ -321,8 +295,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 15"; Rec."Field 15")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 15.';
+                    ToolTip = 'Specifies the Field 15.';
                     CaptionClass = GetCaptionClassValue(15);
                     Editable = FieldEditable15_G;
                     Style = Strong;
@@ -336,8 +309,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 16"; Rec."Field 16")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 16.';
+                    ToolTip = 'Specifies the Field 16.';
                     CaptionClass = GetCaptionClassValue(16);
                     Editable = FieldEditable16_G;
                     Style = Strong;
@@ -351,8 +323,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 17"; Rec."Field 17")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 17.';
+                    ToolTip = 'Specifies the Field 17.';
                     CaptionClass = GetCaptionClassValue(17);
                     Editable = FieldEditable17_G;
                     Style = Strong;
@@ -366,8 +337,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 18"; Rec."Field 18")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 18.';
+                    ToolTip = 'Specifies the Field 18.';
                     CaptionClass = GetCaptionClassValue(18);
                     Editable = FieldEditable18_G;
                     Style = Strong;
@@ -381,8 +351,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 19"; Rec."Field 19")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 19.';
+                    ToolTip = 'Specifies the Field 19.';
                     CaptionClass = GetCaptionClassValue(19);
                     Editable = FieldEditable19_G;
                     Style = Strong;
@@ -396,8 +365,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 20"; Rec."Field 20")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 20.';
+                    ToolTip = 'Specifies the Field 20.';
                     CaptionClass = GetCaptionClassValue(20);
                     Editable = FieldEditable20_G;
                     Style = Strong;
@@ -411,8 +379,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 21"; Rec."Field 21")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 21.';
+                    ToolTip = 'Specifies the Field 21.';
                     CaptionClass = GetCaptionClassValue(21);
                     Editable = FieldEditable21_G;
                     Style = Strong;
@@ -426,8 +393,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 22"; Rec."Field 22")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 22.';
+                    ToolTip = 'Specifies the Field 22.';
                     CaptionClass = GetCaptionClassValue(21);
                     Editable = FieldEditable22_G;
                     Style = Strong;
@@ -441,8 +407,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 23"; Rec."Field 23")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 23.';
+                    ToolTip = 'Specifies the Field 23.';
                     CaptionClass = GetCaptionClassValue(23);
                     Editable = FieldEditable23_G;
                     Style = Strong;
@@ -456,8 +421,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 24"; Rec."Field 24")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 24.';
+                    ToolTip = 'Specifies the Field 24.';
                     CaptionClass = GetCaptionClassValue(24);
                     Editable = FieldEditable24_G;
                     Style = Strong;
@@ -471,8 +435,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 25"; Rec."Field 25")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 25.';
+                    ToolTip = 'Specifies the Field 25.';
                     CaptionClass = GetCaptionClassValue(25);
                     Editable = FieldEditable25_G;
                     Style = Strong;
@@ -486,8 +449,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 26"; Rec."Field 26")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 26.';
+                    ToolTip = 'Specifies the Field 26.';
                     CaptionClass = GetCaptionClassValue(26);
                     Editable = FieldEditable26_G;
                     Style = Strong;
@@ -501,8 +463,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 27"; Rec."Field 27")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 27.';
+                    ToolTip = 'Specifies the Field 27.';
                     CaptionClass = GetCaptionClassValue(27);
                     Editable = FieldEditable27_G;
                     Style = Strong;
@@ -516,8 +477,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 28"; Rec."Field 28")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 28.';
+                    ToolTip = 'Specifies the Field 28.';
                     CaptionClass = GetCaptionClassValue(28);
                     Editable = FieldEditable28_G;
                     Style = Strong;
@@ -531,8 +491,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 29"; Rec."Field 29")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 29.';
+                    ToolTip = 'Specifies the Field 29.';
                     CaptionClass = GetCaptionClassValue(29);
                     Editable = FieldEditable29_G;
                     Style = Strong;
@@ -546,8 +505,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 30"; Rec."Field 30")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 30.';
+                    ToolTip = 'Specifies the Field 30.';
                     CaptionClass = GetCaptionClassValue(30);
                     Editable = FieldEditable30_G;
                     Style = Strong;
@@ -561,8 +519,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 31"; Rec."Field 31")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 31.';
+                    ToolTip = 'Specifies the Field 31.';
                     CaptionClass = GetCaptionClassValue(31);
                     Editable = FieldEditable31_G;
                     Style = Strong;
@@ -576,8 +533,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 32"; Rec."Field 32")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 32.';
+                    ToolTip = 'Specifies the Field 32.';
                     CaptionClass = GetCaptionClassValue(32);
                     Editable = FieldEditable32_G;
                     Style = Strong;
@@ -591,8 +547,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 33"; Rec."Field 33")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 33.';
+                    ToolTip = 'Specifies the Field 33.';
                     CaptionClass = GetCaptionClassValue(33);
                     Editable = FieldEditable33_G;
                     Style = Strong;
@@ -606,8 +561,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 34"; Rec."Field 34")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 34.';
+                    ToolTip = 'Specifies the Field 34.';
                     CaptionClass = GetCaptionClassValue(34);
                     Editable = FieldEditable34_G;
                     Style = Strong;
@@ -621,8 +575,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 35"; Rec."Field 35")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 35.';
+                    ToolTip = 'Specifies the Field 35.';
                     CaptionClass = GetCaptionClassValue(35);
                     Editable = FieldEditable35_G;
                     Style = Strong;
@@ -636,8 +589,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 36"; Rec."Field 36")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 36.';
+                    ToolTip = 'Specifies the Field 36.';
                     CaptionClass = GetCaptionClassValue(36);
                     Editable = FieldEditable36_G;
                     Style = Strong;
@@ -651,8 +603,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 37"; Rec."Field 37")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 37.';
+                    ToolTip = 'Specifies the Field 37.';
                     CaptionClass = GetCaptionClassValue(37);
                     Editable = FieldEditable37_G;
                     Style = Strong;
@@ -666,8 +617,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 38"; Rec."Field 38")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 38.';
+                    ToolTip = 'Specifies the Field 38.';
                     CaptionClass = GetCaptionClassValue(38);
                     Editable = FieldEditable38_G;
                     Style = Strong;
@@ -681,8 +631,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 39"; Rec."Field 39")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 39.';
+                    ToolTip = 'Specifies the Field 39.';
                     CaptionClass = GetCaptionClassValue(39);
                     Editable = FieldEditable39_G;
                     Style = Strong;
@@ -696,8 +645,7 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field("Field 40"; Rec."Field 40")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 40.';
+                    ToolTip = 'Specifies the Field 40.';
                     CaptionClass = GetCaptionClassValue(40);
                     Editable = FieldEditable40_G;
                     Style = Strong;
@@ -711,45 +659,38 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 field(Total; Rec.Total)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Total.';
+                    ToolTip = 'Specifies the Total.';
                 }
                 field(Amount; Rec.Amount)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Amount.';
+                    ToolTip = 'Specifies the Amount.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control1902175407; "BET FN Item Picture Part")
             {
-                ApplicationArea = All;
                 SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
-                ApplicationArea = All;
                 Visible = UseAssignedColours;
                 SubPageLink = "Item No." = field("Item No."),
                               "Colour Code" = field(Colour);
             }
             part(Control1903326807; "Item Replenishment FactBox")
             {
-                ApplicationArea = All;
                 SubPageLink = "No." = field("Item No.");
                 Visible = true;
             }
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -757,16 +698,15 @@ page 5079331 "BET FN Sales Line Matrix"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("&Show Price Lines")
                 {
-                    ApplicationArea = All;
                     Caption = 'Show Price Lines';
-                    Tooltip = 'Show Price Lines';
+                    ToolTip = 'Show Price Lines';
                     Image = Price;
 
                     trigger OnAction()
@@ -791,11 +731,10 @@ page 5079331 "BET FN Sales Line Matrix"
                 }
                 action("&Transfer Matrix")
                 {
-                    ApplicationArea = All;
                     Caption = 'Transfer Matrix';
-                    Tooltip = 'Open Transfer Matrix';
+                    ToolTip = 'Open Transfer Matrix';
                     Image = CalculateLines;
-                    ShortCutKey = 'Alt+M';
+                    ShortcutKey = 'Alt+M';
 
                     trigger OnAction()
                     begin
@@ -980,57 +919,10 @@ page 5079331 "BET FN Sales Line Matrix"
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        MatrixLine_GT: Record "BET FN Sales Line Matrix";
         Matrix_GT: Record "BET FN Sales Line Matrix";
+        MatrixLine_GT: Record "BET FN Sales Line Matrix";
         Item_GT: Record Item;
         SalesLine_GT: Record "Sales Line";
-        ShowPriceLine_G: Boolean;
-        SizeCaption_G: array[40] of Code[30];
-        ItemDescr_G: array[3] of Text[50];
-        ShowSizesInHeader_G: Boolean;
-        LotCodeVisible_G: Boolean;
-        LotQuantityVisible_G: Boolean;
-        FieldEmphasize1_G: Boolean;
-        FieldEmphasize2_G: Boolean;
-        FieldEmphasize3_G: Boolean;
-        FieldEmphasize4_G: Boolean;
-        FieldEmphasize5_G: Boolean;
-        FieldEmphasize6_G: Boolean;
-        FieldEmphasize7_G: Boolean;
-        FieldEmphasize8_G: Boolean;
-        FieldEmphasize9_G: Boolean;
-        FieldEmphasize10_G: Boolean;
-        FieldEmphasize11_G: Boolean;
-        FieldEmphasize12_G: Boolean;
-        FieldEmphasize13_G: Boolean;
-        FieldEmphasize14_G: Boolean;
-        FieldEmphasize15_G: Boolean;
-        FieldEmphasize16_G: Boolean;
-        FieldEmphasize17_G: Boolean;
-        FieldEmphasize18_G: Boolean;
-        FieldEmphasize19_G: Boolean;
-        FieldEmphasize20_G: Boolean;
-        FieldEmphasize21_G: Boolean;
-        FieldEmphasize22_G: Boolean;
-        FieldEmphasize23_G: Boolean;
-        FieldEmphasize24_G: Boolean;
-        FieldEmphasize25_G: Boolean;
-        FieldEmphasize26_G: Boolean;
-        FieldEmphasize27_G: Boolean;
-        FieldEmphasize28_G: Boolean;
-        FieldEmphasize29_G: Boolean;
-        FieldEmphasize30_G: Boolean;
-        FieldEmphasize31_G: Boolean;
-        FieldEmphasize32_G: Boolean;
-        FieldEmphasize33_G: Boolean;
-        FieldEmphasize34_G: Boolean;
-        FieldEmphasize35_G: Boolean;
-        FieldEmphasize36_G: Boolean;
-        FieldEmphasize37_G: Boolean;
-        FieldEmphasize38_G: Boolean;
-        FieldEmphasize39_G: Boolean;
-        FieldEmphasize40_G: Boolean;
-        LotQuantityEditable_G: Boolean;
         FieldEditable1_G: Boolean;
         FieldEditable2_G: Boolean;
         FieldEditable3_G: Boolean;
@@ -1071,6 +963,53 @@ page 5079331 "BET FN Sales Line Matrix"
         FieldEditable38_G: Boolean;
         FieldEditable39_G: Boolean;
         FieldEditable40_G: Boolean;
+        FieldEmphasize1_G: Boolean;
+        FieldEmphasize2_G: Boolean;
+        FieldEmphasize3_G: Boolean;
+        FieldEmphasize4_G: Boolean;
+        FieldEmphasize5_G: Boolean;
+        FieldEmphasize6_G: Boolean;
+        FieldEmphasize7_G: Boolean;
+        FieldEmphasize8_G: Boolean;
+        FieldEmphasize9_G: Boolean;
+        FieldEmphasize10_G: Boolean;
+        FieldEmphasize11_G: Boolean;
+        FieldEmphasize12_G: Boolean;
+        FieldEmphasize13_G: Boolean;
+        FieldEmphasize14_G: Boolean;
+        FieldEmphasize15_G: Boolean;
+        FieldEmphasize16_G: Boolean;
+        FieldEmphasize17_G: Boolean;
+        FieldEmphasize18_G: Boolean;
+        FieldEmphasize19_G: Boolean;
+        FieldEmphasize20_G: Boolean;
+        FieldEmphasize21_G: Boolean;
+        FieldEmphasize22_G: Boolean;
+        FieldEmphasize23_G: Boolean;
+        FieldEmphasize24_G: Boolean;
+        FieldEmphasize25_G: Boolean;
+        FieldEmphasize26_G: Boolean;
+        FieldEmphasize27_G: Boolean;
+        FieldEmphasize28_G: Boolean;
+        FieldEmphasize29_G: Boolean;
+        FieldEmphasize30_G: Boolean;
+        FieldEmphasize31_G: Boolean;
+        FieldEmphasize32_G: Boolean;
+        FieldEmphasize33_G: Boolean;
+        FieldEmphasize34_G: Boolean;
+        FieldEmphasize35_G: Boolean;
+        FieldEmphasize36_G: Boolean;
+        FieldEmphasize37_G: Boolean;
+        FieldEmphasize38_G: Boolean;
+        FieldEmphasize39_G: Boolean;
+        FieldEmphasize40_G: Boolean;
+        LotCodeVisible_G: Boolean;
+        LotQuantityEditable_G: Boolean;
+        LotQuantityVisible_G: Boolean;
+        ShowPriceLine_G: Boolean;
+        ShowSizesInHeader_G: Boolean;
+        SizeCaption_G: array[40] of Code[30];
+        ItemDescr_G: array[3] of Text[50];
 
     procedure ShowSize(SizeRunLine_PT: Record "BET FN Sales Line Matrix")
     begin
@@ -1122,8 +1061,8 @@ page 5079331 "BET FN Sales Line Matrix"
 
     procedure CheckVariantExists(LotLine_PT: Record "BET FN Sales Line Matrix"; FieldNo_P: Integer) ItemVarFound: Boolean
     var
-        ItemVar_LT: Record "Item Variant";
         LotSizeLine_LT: Record "BET FN Sales Line Matrix";
+        ItemVar_LT: Record "Item Variant";
         LotSizeLineRef_LTR: RecordRef;
         LotSizeLineFieldRef_L: FieldRef;
         SizeCode_L: Code[10];

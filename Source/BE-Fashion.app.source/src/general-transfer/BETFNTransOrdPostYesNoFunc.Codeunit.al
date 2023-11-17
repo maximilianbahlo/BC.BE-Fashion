@@ -4,27 +4,20 @@
 /// </summary>
 codeunit 5138678 "BET FN TransOrd PostYesNo Func"
 {
-    // BEDAV USC 04.12.14 - CONFIRM bevor Posting Date auf WorkDate() gesetzt wird
-    // beterna DAN 10.04.18 - Direct Transfer für FN
-    // beterna CLI 02.07.19 - Objekt angelegt, ersetzt COD5706 TransferOrder-Post (Yes/No)
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure TransferOrderPostYesNo_FN(var TransHeader_PT: Record "Transfer Header"; var IsHandled_P: Boolean)
     var
-        TransferLine_LT: Record "Transfer Line";
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        TransferLine_LT: Record "Transfer Line";
         BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
         TransfOrderWithoutTransfer_LC: Codeunit "BET FN TransfOrd Without Trans";
-        BETFNTransOrdPostShptFct: Codeunit "BET FN Trans Ord Post Shpt Fct";
         BETFNTransOrdPostRcptFct: Codeunit "BET FN Trans Ord Post Rcpt Fct";
+        BETFNTransOrdPostShptFct: Codeunit "BET FN Trans Ord Post Shpt Fct";
         DefaultNumber_L: Integer;
-        Selection_L: Option " ",Shipment,Receipt;
-        ShipReceiveWithoutTransitLbl: Label '&Ship,&Receive,&Without Transit';
         PostDirectTransferWithoutTransitLocationQst: Label 'Post direct transfer without transit location?';
+        ShipReceiveWithoutTransitLbl: Label '&Ship,&Receive,&Without Transit';
+        Selection_L: Option " ",Shipment,Receipt;
     begin
         // beterna CLI 02.07.19
         // ersetzt COD5706 TransferOrder-Post (Yes/No)
@@ -90,8 +83,8 @@ codeunit 5138678 "BET FN TransOrd PostYesNo Func"
 
     procedure CheckInventoryType_FN(var TransHeader_PT: Record "Transfer Header")
     var
-        TransitLoca_LT: Record Location;
         ToLoca_LT: Record Location;
+        TransitLoca_LT: Record Location;
     begin
         TransitLoca_LT.Get(TransHeader_PT."In-Transit Code");
         ToLoca_LT.Get(TransHeader_PT."Transfer-to Code");

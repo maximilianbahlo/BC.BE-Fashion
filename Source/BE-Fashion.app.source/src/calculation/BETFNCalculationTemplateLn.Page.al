@@ -10,39 +10,36 @@ page 5138677 "BET FN Calculation Template Ln"
     Caption = 'Calculation Template Line';
     PageType = ListPart;
     SourceTable = "BET FN Calculation Template Ln";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field("Row No."; Rec."Row No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Row No.';
+                    ToolTip = 'Specifies the Row No.';
                     Style = Strong;
                     StyleExpr = "Row No.Emphasize";
                 }
                 field("Row Description"; Rec."Row Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Row Description.';
+                    ToolTip = 'Specifies the Row Description.';
                     Style = Strong;
                     StyleExpr = "Row DescriptionEmphasize";
                 }
                 field(Totaling; Rec.Totaling)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Totaling.';
+                    ToolTip = 'Specifies the Totaling.';
                     Style = Strong;
                     StyleExpr = TotalingEmphasize;
                 }
                 field("Template Amount 1"; Rec."Template Amount 1")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Template Amount 1.';
+                    ToolTip = 'Specifies the Template Amount 1.';
                     BlankZero = true;
                     CaptionClass = CalculationCaption[1];
                     Editable = "Template Amount 1Editable";
@@ -51,8 +48,7 @@ page 5138677 "BET FN Calculation Template Ln"
                 }
                 field("Template Amount 2"; Rec."Template Amount 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Template Amount 2.';
+                    ToolTip = 'Specifies the Template Amount 2.';
                     BlankZero = true;
                     CaptionClass = CalculationCaption[2];
                     Editable = "Template Amount 2Editable";
@@ -61,8 +57,7 @@ page 5138677 "BET FN Calculation Template Ln"
                 }
                 field("Template Amount 3"; Rec."Template Amount 3")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Template Amount 3.';
+                    ToolTip = 'Specifies the Template Amount 3.';
                     BlankZero = true;
                     CaptionClass = CalculationCaption[3];
                     Editable = "Template Amount 3Editable";
@@ -71,8 +66,7 @@ page 5138677 "BET FN Calculation Template Ln"
                 }
                 field("Template Amount 4"; Rec."Template Amount 4")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Template Amount 4.';
+                    ToolTip = 'Specifies the Template Amount 4.';
                     Editable = "Template Amount 4Editable";
                     Style = Attention;
                     StyleExpr = "Template Amount 4Attention";
@@ -80,8 +74,7 @@ page 5138677 "BET FN Calculation Template Ln"
                 }
                 field("Template Amount 5"; Rec."Template Amount 5")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Template Amount 5.';
+                    ToolTip = 'Specifies the Template Amount 5.';
                     Editable = "Template Amount 5Editable";
                     Style = Attention;
                     StyleExpr = "Template Amount 5Attention";
@@ -89,15 +82,13 @@ page 5138677 "BET FN Calculation Template Ln"
                 }
                 field("Line Type"; Rec."Line Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Line Type.';
+                    ToolTip = 'Specifies the Line Type.';
                     Style = Strong;
                     StyleExpr = "Line TypeEmphasize";
                 }
                 field("Amount / %"; Rec."Amount / %")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Amount / %.';
+                    ToolTip = 'Specifies the Amount / %.';
                     BlankZero = true;
                     Editable = "Amount / %Editable";
                     Style = Strong;
@@ -105,57 +96,47 @@ page 5138677 "BET FN Calculation Template Ln"
                 }
                 field(Currency; Rec.Currency)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Currency.';
+                    ToolTip = 'Specifies the Currency.';
                     Editable = CurrencyEditable;
                 }
                 field("Currency Factor"; Rec."Currency Factor")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Currency Factor.';
+                    ToolTip = 'Specifies the Currency Factor.';
                     BlankZero = true;
                     Editable = "Currency FactorEditable";
                 }
                 field("Target Value"; Rec."Target Value")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Target Value.';
+                    ToolTip = 'Specifies the Target Value.';
                 }
                 field(Comment; Rec.Comment)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Comment.';
+                    ToolTip = 'Specifies the Comment.';
                     MultiLine = true;
                 }
                 field("Sales Type"; Rec."Sales Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Type.';
+                    ToolTip = 'Specifies the Sales Type.';
                 }
                 field("Sales Code"; Rec."Sales Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Code.';
+                    ToolTip = 'Specifies the Sales Code.';
                 }
                 field("For Calc.List is Purch Price"; Rec."For Calc.List is Purch Price")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the For Calc.List is Purch Price.';
+                    ToolTip = 'Specifies the For Calc.List is Purch Price.';
                 }
                 field("For Calc.List is Sales Price"; Rec."For Calc.List is Sales Price")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the For Calc.List is Sales Price.';
+                    ToolTip = 'Specifies the For Calc.List is Sales Price.';
                 }
                 field("For Calc.List is GrSales Price"; Rec."For Calc.List is GrSales Price")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the For Calc.List is GrSales Price.';
+                    ToolTip = 'Specifies the For Calc.List is GrSales Price.';
                 }
                 field("For Calc.List is Margin"; Rec."For Calc.List is Margin")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the For Calc.List is Margin.';
+                    ToolTip = 'Specifies the For Calc.List is Margin.';
                 }
             }
         }
@@ -221,31 +202,31 @@ page 5138677 "BET FN Calculation Template Ln"
     end;
 
     var
-        CalculationCaption: array[5] of Text[50];
-        CompareOptionLbl: Label 'Compare Option';
-        "Template Amount 1Editable": Boolean;
-        "Template Amount 2Editable": Boolean;
-        "Template Amount 3Editable": Boolean;
-        "Template Amount 4Editable": Boolean;
-        "Template Amount 5Editable": Boolean;
+        "Amount / %Attention": Boolean;
         "Amount / %Editable": Boolean;
+        "Amount / %Emphasize": Boolean;
         CurrencyEditable: Boolean;
         "Currency FactorEditable": Boolean;
-        "Row No.Attention": Boolean;
-        "Row No.Emphasize": Boolean;
-        "Row DescriptionAttention": Boolean;
-        "Row DescriptionEmphasize": Boolean;
-        TotalingAttention: Boolean;
-        TotalingEmphasize: Boolean;
-        "Template Amount 1Attention": Boolean;
-        "Template Amount 2Attention": Boolean;
-        "Template Amount 3Attention": Boolean;
-        "Template Amount 4Attention": Boolean;
-        "Template Amount 5Attention": Boolean;
         "Line TypeAttention": Boolean;
         "Line TypeEmphasize": Boolean;
-        "Amount / %Attention": Boolean;
-        "Amount / %Emphasize": Boolean;
+        "Row DescriptionAttention": Boolean;
+        "Row DescriptionEmphasize": Boolean;
+        "Row No.Attention": Boolean;
+        "Row No.Emphasize": Boolean;
+        "Template Amount 1Attention": Boolean;
+        "Template Amount 1Editable": Boolean;
+        "Template Amount 2Attention": Boolean;
+        "Template Amount 2Editable": Boolean;
+        "Template Amount 3Attention": Boolean;
+        "Template Amount 3Editable": Boolean;
+        "Template Amount 4Attention": Boolean;
+        "Template Amount 4Editable": Boolean;
+        "Template Amount 5Attention": Boolean;
+        "Template Amount 5Editable": Boolean;
+        TotalingAttention: Boolean;
+        TotalingEmphasize: Boolean;
+        CompareOptionLbl: Label 'Compare Option';
+        CalculationCaption: array[5] of Text[50];
 
     procedure ShowCaption(CalcTemplateLine: Record "BET FN Calculation Template Ln")
     var

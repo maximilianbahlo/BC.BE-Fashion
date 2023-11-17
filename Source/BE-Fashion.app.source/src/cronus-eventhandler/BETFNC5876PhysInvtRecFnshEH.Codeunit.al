@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407896 "BET FN C5876PhysInvtRecFnshEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Rec.-Finish", "OnAfterOnRun", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Rec.-Finish", OnAfterOnRun, '', false, false)]
     local procedure OnAfterOnRun_FN(var PhysInvtRecordHeader: Record "Phys. Invt. Record Header")
     var
         PhysInvtRecFinishFunct_LC: Codeunit "BET FN Phys Invt Rec Fnsh Func";
@@ -13,7 +13,7 @@ codeunit 5407896 "BET FN C5876PhysInvtRecFnshEH"
         PhysInvtRecFinishFunct_LC.UpdatePhysInventoryManagement(PhysInvtRecordHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Rec.-Finish", "OnBeforePhysInvtOrderLineModify", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Rec.-Finish", OnBeforePhysInvtOrderLineModify, '', false, false)]
     local procedure OnBeforePhysInvtOrderLineModify_FN(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"; PhysInvtRecordLine: Record "Phys. Invt. Record Line")
     var
         PhysInvtRecFinishFunct_LC: Codeunit "BET FN Phys Invt Rec Fnsh Func";
@@ -22,7 +22,7 @@ codeunit 5407896 "BET FN C5876PhysInvtRecFnshEH"
         PhysInvtRecFinishFunct_LC.FillFNFieldsInPhysInvtOrderLine(PhysInvtOrderLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Rec.-Finish", "OnBeforeGetSamePhysInvtOrderLine", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Phys. Invt. Rec.-Finish", OnBeforeGetSamePhysInvtOrderLine, '', false, false)]
     local procedure OnBeforeGetSamePhysInvtOrderLine_FN(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"; PhysInvtRecordLine: Record "Phys. Invt. Record Line"; var NoOfOrderLines: Integer; var ErrorText: Text; var IsHandled: Boolean)
     var
         PhysInvtRecFinishFunct_LC: Codeunit "BET FN Phys Invt Rec Fnsh Func";

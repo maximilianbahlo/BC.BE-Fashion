@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232648 "BET FN T5407ProdOrderCompEH"
 {
-    [EventSubscriber(ObjectType::Table, Database::"Prod. Order Component", "OnAfterValidateEvent", 'Variant Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Prod. Order Component", OnAfterValidateEvent, 'Variant Code', false, false)]
     local procedure OnAfterValidateVariantCode(var Rec: Record "Prod. Order Component"; var xRec: Record "Prod. Order Component"; CurrFieldNo: Integer)
     var
         ProdOrderComponentFunction_LC: Codeunit "BET FN Prod Ord Comp Func";

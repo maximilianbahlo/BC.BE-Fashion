@@ -14,43 +14,36 @@ table 5079414 "BET FN Sales Ord Shp Stats Dtl"
     {
         field(1; "Document Type"; Enum "Sales Document Type")
         {
-            DataClassification = CustomerContent;
             Caption = 'Document Type';
         }
         field(2; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
             TableRelation = "Purchase Header"."No." where("Document Type" = field("Document Type"));
         }
         field(3; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(4; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(5; Size; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(6; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
-            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(7; "Shipment Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Shipment Date';
         }
         field(8; "Colour Description"; Text[50])
@@ -72,32 +65,26 @@ table 5079414 "BET FN Sales Ord Shp Stats Dtl"
         }
         field(100; "Order Quantity Total"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Order Quantity Total';
         }
         field(102; "Quantity in Whs.Shipm."; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Quantity in Whs.Shipm.';
         }
         field(103; "Quantity in Whs.Shipm. Packed"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Quantity in Whs.Shipm. Packed';
         }
         field(104; "Quantity in Whs.Shipm. To Pack"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Quantity in Whs.Shipm. To Pack';
         }
         field(105; "Order Quantity not allocated"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Order Quantity not allocated';
         }
         field(106; "Order Quantity Outstanding"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Order Quantity Outstanding';
         }
     }
@@ -107,7 +94,7 @@ table 5079414 "BET FN Sales Ord Shp Stats Dtl"
         key(Key1; "Document Type", "Document No.", "Item No.", "Size Run", Size, Colour, "Shipment Date")
         {
             Clustered = true;
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
     }
 

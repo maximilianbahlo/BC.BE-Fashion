@@ -4,27 +4,20 @@
 /// </summary>
 codeunit 5232710 "BET FN Order Proposal Mgt"
 {
-    // BEDAV USC 14.10.14 Korrektur in Fkt. BuildBuffer vorgenommen
-    // beterna MTH 17.08.18 KBS
-    // beterna MTH 10.09.18 Umstellung auf Basismengen
-    // beterna BF SFI 28.04.23 Komponenten, nicht mehr über alle Artikel, sondern nur über die Basis der Bestellkomp. Mengen
 
-    trigger OnRun()
-    begin
-    end;
 
     var
-        CalculateOrderProposalLbl: Label 'Calculate order proposal...\Item:   #1######################\Quantity: #2######################', Comment = '%1 %2';
-        SalesOrderQuantityLbl: Label 'Sales Order Quantity';
-        OutstandingQtyPurchOrderLbl: Label 'Outstanding Qty. Purch.-Order';
-        OutstandingQtyProductionOrderLbl: Label 'Outstanding Qty. Production Order';
-        OutstandingQtyAdviceLbl: Label 'Outstanding Qty. Advice';
-        InventoryLbl: Label 'Inventory';
         AllItemsInSalesOrdersLbl: Label 'All Items in Sales Orders';
-        CreateReplenishmentDocumentsQst: Label 'Do you want to create the replenishment documents for the order proposal %1?', Comment = '%1';
-        OrderProposalHasNoLinesErr: Label 'The order proposal by %1 has no lines.', Comment = '%1';
-        NoRowsSelectedForOrderProposalErr: Label 'No rows were selected for order proposal %1 to create replenishment documents.', Comment = '%1';
+        CalculateOrderProposalLbl: Label 'Calculate order proposal...\Item:   #1######################\Quantity: #2######################', Comment = '%1 %2';
         CreateOrdersLbl: Label 'Create Orders...\#1###############################', Comment = '%1';
+        CreateReplenishmentDocumentsQst: Label 'Do you want to create the replenishment documents for the order proposal %1?', Comment = '%1';
+        InventoryLbl: Label 'Inventory';
+        NoRowsSelectedForOrderProposalErr: Label 'No rows were selected for order proposal %1 to create replenishment documents.', Comment = '%1';
+        OrderProposalHasNoLinesErr: Label 'The order proposal by %1 has no lines.', Comment = '%1';
+        OutstandingQtyAdviceLbl: Label 'Outstanding Qty. Advice';
+        OutstandingQtyProductionOrderLbl: Label 'Outstanding Qty. Production Order';
+        OutstandingQtyPurchOrderLbl: Label 'Outstanding Qty. Purch.-Order';
+        SalesOrderQuantityLbl: Label 'Sales Order Quantity';
 
     procedure CreateReplenishmentDoc(var OrderProposalHeader_PT: Record "BET FN Order Proposal Header")
     var
@@ -59,12 +52,12 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
 
     procedure CreatePurchOrders(OrderProposalHeader_PT: Record "BET FN Order Proposal Header")
     var
-        OrderProposalLine_LT: Record "BET FN Order Proposal Line";
         OrderProposalLine2_LT: Record "BET FN Order Proposal Line";
+        OrderProposalLine_LT: Record "BET FN Order Proposal Line";
         PurchHeader_LT: Record "Purchase Header";
-        LineNo_L: Integer;
         Window_L: Dialog;
         i: Integer;
+        LineNo_L: Integer;
     begin
         if GuiAllowed() then
             Window_L.Open(CreateOrdersLbl);
@@ -98,8 +91,8 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
 
     procedure GetPurchOrderHeader(OrderProposalLine_PT: Record "BET FN Order Proposal Line"; var PurchHeader_PT: Record "Purchase Header"; var LineNo_P: Integer; ReplenDate_P: Date)
     var
-        PurchaseLine_LT: Record "Purchase Line";
         ProvidingSetup_LT: Record "BET FN Providing Setup";
+        PurchaseLine_LT: Record "Purchase Line";
     begin
         if PurchHeader_PT."Buy-from Vendor No." = OrderProposalLine_PT."Vendor No." then
             exit;
@@ -179,11 +172,11 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         OrderProposalLine_LT: Record "BET FN Order Proposal Line";
         TempOrderProposalLine_LTT: Record "BET FN Order Proposal Line" temporary;
         TempSumItem_LTT: Record Item temporary;
-        LineNo_L: Integer;
+        IsHandled: Boolean;
         Window_L: Dialog;
         i: Integer;
+        LineNo_L: Integer;
         SumLineNo_L: Integer;
-        IsHandled: Boolean;
     begin
         OnBeforeCreateOrderProposal(OrderProposalHeader_PT, IsHandled);
         if IsHandled then
@@ -344,13 +337,13 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
 
     procedure BuildBuffer(OrderProposalHeader_PT: Record "BET FN Order Proposal Header"; var OrderProposalLine_PTT: Record "BET FN Order Proposal Line" temporary)
     var
+        ProvidingSetup_LT: Record "BET FN Providing Setup";
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
-        ProvidingSetup_LT: Record "BET FN Providing Setup";
         UnitofMeasureManagement_LC: Codeunit "Unit of Measure Management";
-        SalesLineOrdProp_LQ: Query "BET FN Sales Line Ord Prpsl";
         InventoryPerLocation_LQ: Query "BET FN Inventory Per Location";
         BETFNPurchCompOrdPrps: Query "BET FN Purch Comp Ord Prps";
+        SalesLineOrdProp_LQ: Query "BET FN Sales Line Ord Prpsl";
         LineNo_L: Integer;
     begin
         if OrderProposalHeader_PT."Type of Calculation" in [OrderProposalHeader_PT."Type of Calculation"::Model, OrderProposalHeader_PT."Type of Calculation"::"Model and Component"] then begin
@@ -598,8 +591,8 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
 
     procedure ShowSalesOrderLines(OrderProposalLine_PT: Record "BET FN Order Proposal Line")
     var
-        SalesLine_LT: Record "Sales Line";
         OrderProposalHeader_LT: Record "BET FN Order Proposal Header";
+        SalesLine_LT: Record "Sales Line";
         SalesOrders_LF: Page "Sales Orders";
     begin
         OrderProposalHeader_LT.Get(OrderProposalLine_PT."Order Proposal No.");
@@ -627,8 +620,8 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
 
     procedure ShowAdviceLines(OrderProposalLine_PT: Record "BET FN Order Proposal Line")
     var
-        OrderProposalHeader_LT: Record "BET FN Order Proposal Header";
         AdviceLine_LT: Record "BET FN Advice Line";
+        OrderProposalHeader_LT: Record "BET FN Order Proposal Header";
         AdviceLine_LF: Page "BET FN Advice Lines";
     begin
         OrderProposalHeader_LT.Get(OrderProposalLine_PT."Order Proposal No.");

@@ -16,15 +16,14 @@ page 5407859 "BET FN Campaign Location Sched"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("Filter Option"; FilterOption_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Filter Option.';
+                    ToolTip = 'Specifies the Filter Option.';
                     Caption = 'Filter Option';
                     OptionCaption = ' ,Area,,Location Group';
 
@@ -35,8 +34,7 @@ page 5407859 "BET FN Campaign Location Sched"
                 }
                 field("Filter String"; FilterString_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Filter Expression.';
+                    ToolTip = 'Specifies the Filter Expression.';
                     Caption = 'Filter Expression';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -84,39 +82,32 @@ page 5407859 "BET FN Campaign Location Sched"
                 ShowCaption = false;
                 field("Campaign No."; Rec."Campaign No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Campaign No.';
+                    ToolTip = 'Specifies the Campaign No.';
                     Visible = false;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Code.';
+                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Location Name"; Rec."Location Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Name.';
+                    ToolTip = 'Specifies the Location Name.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Starting Date"; Rec."Starting Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Starting Date.';
+                    ToolTip = 'Specifies the Starting Date.';
                 }
                 field("Ending Date"; Rec."Ending Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ending Date.';
+                    ToolTip = 'Specifies the Ending Date.';
                 }
                 field(Canceled; Rec.Canceled)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if document is canceled.';
+                    ToolTip = 'Specifies if document is canceled.';
                 }
             }
         }
@@ -124,13 +115,12 @@ page 5407859 "BET FN Campaign Location Sched"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Add Locations")
             {
-                ApplicationArea = All;
                 Caption = 'Add Locations';
-                Tooltip = 'Add Locations';
+                ToolTip = 'Add Locations';
                 Image = Add;
 
                 trigger OnAction()
@@ -169,16 +159,16 @@ page 5407859 "BET FN Campaign Location Sched"
 
     local procedure CreateCampLocations(CampaignNo_P: Code[20]; FilterOption_P: Option " ","Area",Region,"Distribution District"; FilterString_P: Text[1000])
     var
-        Campaign_LT: Record Campaign;
-        Location_LT: Record Location;
-        Location2_LT: Record Location;
         CampLocationSchedule_LT: Record "BET FN Campaign Location Sched";
         Locationassigned_LT: Record "BET FN Location Assigned";
+        Campaign_LT: Record Campaign;
+        Location2_LT: Record Location;
+        Location_LT: Record Location;
         LocationList_LF: Page "Location List";
-        AddMoreStoresQst: Label 'Stores have already been added.\\Do you still want to continue and add more stores?';
         Counter_L: Integer;
-        StoresAddedMsg: Label '%1 stores have been added.', Comment = '%1';
+        AddMoreStoresQst: Label 'Stores have already been added.\\Do you still want to continue and add more stores?';
         NoCampaignNoConsignedErr: Label 'No campaign no. was consigned.';
+        StoresAddedMsg: Label '%1 stores have been added.', Comment = '%1';
     begin
         if CampaignNo_P = '' then
             Error(NoCampaignNoConsignedErr);

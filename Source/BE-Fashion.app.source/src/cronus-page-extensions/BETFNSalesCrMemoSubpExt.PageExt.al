@@ -11,27 +11,27 @@ pageextension 5407896 "BET FN Sales Cr Memo Subp Ext" extends "Sales Cr. Memo Su
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Colour.';
+                ToolTip = 'Specifies the Colour.';
             }
             field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Colour Description.';
+                ToolTip = 'Specifies the Colour Description.';
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size Run.';
+                ToolTip = 'Specifies the Size Run.';
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size.';
+                ToolTip = 'Specifies the Size.';
             }
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the EAN Code.';
+                ToolTip = 'Specifies the EAN Code.';
             }
         }
 
@@ -40,7 +40,7 @@ pageextension 5407896 "BET FN Sales Cr Memo Subp Ext" extends "Sales Cr. Memo Su
             field("BET FN Return Reason Desc"; Rec."BET FN Return Reason Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Return Reason Description.';
+                ToolTip = 'Specifies the Return Reason Description.';
             }
         }
     }
@@ -53,9 +53,9 @@ pageextension 5407896 "BET FN Sales Cr Memo Subp Ext" extends "Sales Cr. Memo Su
             {
                 ApplicationArea = All;
                 Caption = 'Matrix Input';
-                Tooltip = 'Matrix Input';
+                ToolTip = 'Matrix Input';
                 Image = CalculateLines;
-                ShortCutKey = 'Alt+M';
+                ShortcutKey = 'Alt+M';
 
                 trigger OnAction()
                 var
@@ -72,9 +72,9 @@ pageextension 5407896 "BET FN Sales Cr Memo Subp Ext" extends "Sales Cr. Memo Su
             {
                 ApplicationArea = All;
                 Caption = 'Commission Lines';
-                Tooltip = 'Commission Lines';
+                ToolTip = 'Commission Lines';
                 Image = LineDiscount;
-                RunObject = Page "BET FN Document Commission Lns";
+                RunObject = page "BET FN Document Commission Lns";
                 RunPageLink = Type = const(Sale),
                                   "Document Type" = field("Document Type"),
                                   "Document No." = field("Document No."),

@@ -9,16 +9,14 @@ page 5232699 "BET FN Scan PB and Rest. MDE"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             usercontrol(BETFNFocusHandler; "BET ADD FocusHandler")
             {
-                ApplicationArea = All;
             }
 
             usercontrol(BETADDButton; "BET ADD Button")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -33,7 +31,6 @@ page 5232699 "BET FN Scan PB and Rest. MDE"
 
             usercontrol(BETFNScanField; "BET ADD ScanField")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -65,7 +62,6 @@ page 5232699 "BET FN Scan PB and Rest. MDE"
 
             usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
             {
-                ApplicationArea = All;
             }
 
             field(SourceDocumentType_G2; SourceDocumentType_G)
@@ -76,7 +72,6 @@ page 5232699 "BET FN Scan PB and Rest. MDE"
                 Enabled = false;
                 Style = StrongAccent;
                 StyleExpr = true;
-                ApplicationArea = All;
                 ToolTip = 'Specifies the Source Document Type.';
             }
             field(ActionType_G2; ActionType_G)
@@ -87,15 +82,13 @@ page 5232699 "BET FN Scan PB and Rest. MDE"
                 Enabled = false;
                 Style = Favorable;
                 StyleExpr = true;
-                ApplicationArea = All;
                 ToolTip = 'Specifies the Action Type.';
             }
             field(ForLocation; FromLocation_GT.Code)
             {
                 Caption = 'From Location';
-                Editable = fromLocationEditable_G;
-                Enabled = fromLocationEditable_G;
-                ApplicationArea = All;
+                Editable = FromLocationEditable_G;
+                Enabled = FromLocationEditable_G;
                 ToolTip = 'Specifies the From Location.';
 
                 trigger OnLookup(var Text: Text): Boolean
@@ -116,24 +109,23 @@ page 5232699 "BET FN Scan PB and Rest. MDE"
                 Caption = 'From Location Name';
                 Editable = IsEditable_G;
                 Enabled = IsEditable_G;
-                ApplicationArea = All;
                 ToolTip = 'Specifies the From Location Name.';
             }
         }
     }
 
     var
-        FromLocation_GT: Record Location;
-        ToLocation_GT: Record Location;
         PullBackScanRequest_GT: Record "BET FN Pull Back Scan Request";
         RestackingScanRequest_GT: Record "BET FN Restacking Scan Request";
+        FromLocation_GT: Record Location;
+        ToLocation_GT: Record Location;
+        DeactivateScan: Boolean;
+        FromLocationEditable_G: Boolean;
+        IsEditable_G: Boolean;
+        SourceDocumentNo_G: Code[35];
+        InvalidSourceTypeErr: Label 'The source type %1 is invalid.';
         ActionType_G: Option ,"Create Transfer","Finish Document";
         SourceDocumentType_G: Option " ","Pull Back Document","Restacking Document","Price Labeling";
-        SourceDocumentNo_G: Code[35];
-        IsEditable_G: Boolean;
-        FromLocationEditable_G: Boolean;
-        DeactivateScan: Boolean;
-        InvalidSourceTypeErr: Label 'The source type %1 is invalid.';
 
     trigger OnOpenPage()
     var
@@ -280,8 +272,8 @@ page 5232699 "BET FN Scan PB and Rest. MDE"
     /// </summary>
     local procedure ValidateButton()
     var
-        BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request";
         BETFNPullBackScanRequest: Record "BET FN Pull Back Scan Request";
+        BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request";
     begin
         if DeactivateScan then
             exit;

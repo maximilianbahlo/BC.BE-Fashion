@@ -10,40 +10,36 @@ page 5232716 "BET FN Picking Proposal Stats"
     PageType = Card;
     SourceTable = "BET FN Picking Proposal Header";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field(Quantity; Rec.Quantity)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity.';
+                    ToolTip = 'Specifies the Quantity.';
                 }
                 field("Source Quantity"; Rec."Source Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Quantity.';
+                    ToolTip = 'Specifies the Source Quantity.';
                 }
                 field("Outst. Qty. in Whse. Shipment"; Rec."Outst. Qty. in Whse. Shipment")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Outstanding Qty. in Warehouse Shipments.';
+                    ToolTip = 'Specifies the Outstanding Qty. in Warehouse Shipments.';
                 }
                 field("Qty. not allocated"; Rec."Qty. not allocated")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the not allocated Quantity.';
+                    ToolTip = 'Specifies the not allocated Quantity.';
                     Style = Attention;
                     StyleExpr = "Qty. not allocatedAttention";
                 }
                 field("Whse. Shipments"; Rec."Whse. Shipments")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Warehouse Shipments.';
+                    ToolTip = 'Specifies the number of Warehouse Shipments.';
                 }
             }
         }

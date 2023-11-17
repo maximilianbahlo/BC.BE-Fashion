@@ -13,6 +13,7 @@ page 5232574 "BET FN Open Tasks"
     ObsoleteState = Pending;
     ObsoleteReason = '#26677 Pending - page will be removed in future updates';
     ObsoleteTag = '22.2';
+    ApplicationArea = All;
 
     layout
     {
@@ -24,24 +25,21 @@ page 5232574 "BET FN Open Tasks"
 
                 field("Item Request To Ship"; Rec."Item Request To Ship")
                 {
-                    ApplicationArea = All;
                     Visible = Rec."Item Request To Ship" > 0;
                     ToolTip = 'Specifies the amount of released transfer orders with an outstanding quantity for an item request.';
-                    DrillDownPageID = "Transfer Orders";
+                    DrillDownPageId = "Transfer Orders";
                 }
                 field("Received not informed"; Rec."Received not informed")
                 {
-                    ApplicationArea = All;
                     Visible = Rec."Received not informed" > 0;
                     ToolTip = 'Specifies the amount of item requests in which the customer has not been informed about the receipt of the item.';
-                    DrillDownPageID = "BET FN Item Requests";
+                    DrillDownPageId = "BET FN Item Requests";
                 }
                 field("Canceled not informed"; Rec."Canceled not informed")
                 {
-                    ApplicationArea = All;
                     Visible = Rec."Canceled not informed" > 0;
                     ToolTip = 'Specifies the amount of item requests in which the customer has not been informed about the cancellation.';
-                    DrillDownPageID = "BET FN Item Requests";
+                    DrillDownPageId = "BET FN Item Requests";
                 }
             }
 
@@ -50,19 +48,17 @@ page 5232574 "BET FN Open Tasks"
                 Caption = 'Price Management/Restacking';
                 field("Price Management - Open"; Rec."Price Management - Open")
                 {
-                    ApplicationArea = All;
                     Visible = Rec."Price Management - Open" > 0;
                     Caption = 'Price Mgt. - Open';
-                    Tooltip = 'Specifies how many prices are open.';
-                    DrillDownPageID = "BET FN Price Mgt";
+                    ToolTip = 'Specifies how many prices are open.';
+                    DrillDownPageId = "BET FN Price Mgt";
                 }
                 field("Price Management - Posted"; Rec."Price Management - Posted")
                 {
-                    ApplicationArea = All;
                     Visible = Rec."Price Management - Posted" > 0;
                     Caption = 'Price Management - Posted';
-                    Tooltip = 'Specifies the amount of posted prices.';
-                    DrillDownPageID = "BET FN Posted Price Mgt Lt";
+                    ToolTip = 'Specifies the amount of posted prices.';
+                    DrillDownPageId = "BET FN Posted Price Mgt Lt";
                 }
             }
             cuegroup("Label Print Jobs")
@@ -70,19 +66,17 @@ page 5232574 "BET FN Open Tasks"
                 Caption = 'Label Print Jobs';
                 field("Label Print Jobs - Open"; Rec."Label Print Jobs - Open")
                 {
-                    ApplicationArea = All;
                     Visible = Rec."Label Print Jobs - Open" > 0;
                     Caption = 'Open Print Jobs';
-                    Tooltip = 'Specifies how many labels still need to be printed.';
-                    DrillDownPageID = "BET FN Label Print Jobs";
+                    ToolTip = 'Specifies how many labels still need to be printed.';
+                    DrillDownPageId = "BET FN Label Print Jobs";
                 }
                 field("Label Print Jobs - Released"; Rec."Label Print Jobs - Released")
                 {
-                    ApplicationArea = All;
                     Visible = Rec."Label Print Jobs - Released" > 0;
                     Caption = 'Released Print Jobs';
-                    Tooltip = 'Specifies the amount of released print jobs.';
-                    DrillDownPageID = "BET FN Label Print Jobs";
+                    ToolTip = 'Specifies the amount of released print jobs.';
+                    DrillDownPageId = "BET FN Label Print Jobs";
                 }
             }
 
@@ -92,7 +86,6 @@ page 5232574 "BET FN Open Tasks"
 
                 field("Open Scan Check Trans. Receipt"; Rec."Transfer Orders to Location") // Not working yet
                 {
-                    ApplicationArea = All;
                     Visible = Rec."Transfer Orders to Location" > 0;
                     Caption = 'Transfer Receipt to process';
                     ToolTip = 'Specifies how many transfer receipt are to be processed.';
@@ -100,11 +93,10 @@ page 5232574 "BET FN Open Tasks"
                 }
                 field("Warehouse Receipts"; Rec."Warehouse Receipts")
                 {
-                    ApplicationArea = All;
                     Visible = Rec."Warehouse Receipts" > 0;
                     Caption = 'Warehouse Receipt to process';
-                    Tooltip = 'Specifies how many warehouse receipt are to be processed.';
-                    DrillDownPageID = "Warehouse Receipts";
+                    ToolTip = 'Specifies how many warehouse receipt are to be processed.';
+                    DrillDownPageId = "Warehouse Receipts";
                 }
             }
             // cuegroup("Omni Channel") // Not working yet
@@ -155,7 +147,6 @@ page 5232574 "BET FN Open Tasks"
                     Caption = 'Transfer Order';
                     StyleExpr = true;
                     ToolTip = 'Create or edit a transfer order.';
-                    ApplicationArea = All;
 
                     // trigger OnDrillDown()
                     // // var
@@ -172,7 +163,6 @@ page 5232574 "BET FN Open Tasks"
                 Caption = 'Phys. Inventory';
                 field("Open Scan Check Phys. Inv. Rec"; Rec."Open Scan Check Phys. Inv. Rec")
                 {
-                    ApplicationArea = All;
                     Visible = Rec."Open Scan Check Phys. Inv. Rec" > 0;
                     Caption = 'Phys. Inventory Recording';
                     ToolTip = 'Specifies the amount of open phys. inventory to scan.';

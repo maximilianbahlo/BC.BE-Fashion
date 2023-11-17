@@ -4,18 +4,7 @@
 /// </summary>
 codeunit 5138653 "BET FN Customer Block Rsn Mgt"
 {
-    // BEDAV FD 26.01.17 New Object
-    // BEDAV FD 30.01.17 Funktion LOCAL [EventSubscriber] OnCustomerChangeBlockReason_FN(VAR Rec : Record Customer) wieder entfernt
-    //                   Possible Permission Settings on Objects:
-    //                   - TableData 5138722 Customer Block Changelog Entry
-    //                   - Codeunit 5138653 Customer Block Reason Mgt.
-    // beterna FD 10.03.17  - Setting "Blocked" depending on "Customer Block Reason"
-    // beterna FD 24.03.17  - Umstellung auf zentrale Event Handler Codeunits
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure SetDefaultCustomerBlockReasonOnCustomer(var Rec: Record Customer; RunTrigger: Boolean)
     begin

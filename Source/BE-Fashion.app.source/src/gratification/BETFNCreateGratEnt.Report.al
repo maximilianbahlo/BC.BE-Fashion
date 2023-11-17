@@ -19,10 +19,10 @@ report 5079246 "BET FN Create Grat Ent"
 
             trigger OnAfterGetRecord()
             var
-                ValueEntry_LT: Record "Value Entry";
-                GratificationEntry_LT: Record "BET FN Gratification Entry";
                 GratificationDetailLines_LT: Record "BET FN Gratification Dtl Lns";
+                GratificationEntry_LT: Record "BET FN Gratification Entry";
                 GratificationLine_LT: Record "BET FN Gratification Line";
+                ValueEntry_LT: Record "Value Entry";
                 DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
                 GratificationMgt_LC: Codeunit "BET FN Gratification Mgt";
                 AnalyseValueEntriesLbl: Label 'Analyse Value Entries:';

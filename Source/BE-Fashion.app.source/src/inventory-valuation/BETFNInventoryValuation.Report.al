@@ -353,7 +353,7 @@ report 5594080 "BET FN Inventory Valuation"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Optionen)
                 {
@@ -402,29 +402,29 @@ report 5594080 "BET FN Inventory Valuation"
         CompanyInfo3_GT: Record "Company Information";
         SalesReceivablesSetup_GT: Record "Sales & Receivables Setup";
         FashionLayoutMgt_GC: Codeunit "BET FN Fashion Layout Mgt";
+        DepreciatedOnly_G: Boolean;
         NoOfCopies_G: Integer;
         NoOfLoops_G: Integer;
-        CopyText_G: Text;
         Copy_Lbl: Label 'COPY';
+        Depreciation_Lbl: Label 'Depr. %';
+        DepreciationAmount_Lbl: Label 'Depreciation Amount';
+        Division_Lbl: Label 'Div.';
+        Inventory_Lbl: Label 'Inventory';
+        InventoryAmount_Lbl: Label 'Inv. Amt.';
         InvtValuation_Lbl: Label 'Inventory Valuation';
-        TotalLocation_Lbl: Label 'Total Location ';
+        Item_Lbl: Label 'Item';
+        ItemCategory_Lbl: Label 'Item Cat.';
+        MainWareGroup_Lbl: Label 'MWG';
         Page_Lbl: Label 'Page ';
         PrintedAt_Lbl: Label 'Printed at ';
+        Revaluation_Lbl: Label 'Revaluation';
+        Source_Lbl: Label 'Source';
         Subtotal_Lbl: Label 'Subtotal';
         Total_Lbl: Label 'Total';
-        Revaluation_Lbl: Label 'Revaluation';
-        Division_Lbl: Label 'Div.';
-        MainWareGroup_Lbl: Label 'MWG';
-        ItemCategory_Lbl: Label 'Item Cat.';
-        Inventory_Lbl: Label 'Inventory';
-        Depreciation_Lbl: Label 'Depr. %';
-        InventoryAmount_Lbl: Label 'Inv. Amt.';
-        UnitCost_Lbl: Label 'Unit Cost';
-        Source_Lbl: Label 'Source';
-        Item_Lbl: Label 'Item';
-        DepreciationAmount_Lbl: Label 'Depreciation Amount';
         TotalDepreciationAmountExp_Lbl: Label 'Depreciation Amount (expected)';
-        DepreciatedOnly_G: Boolean;
+        TotalLocation_Lbl: Label 'Total Location ';
+        UnitCost_Lbl: Label 'Unit Cost';
+        CopyText_G: Text;
         FirstLastReceiptDate_G: Text;
 }
 

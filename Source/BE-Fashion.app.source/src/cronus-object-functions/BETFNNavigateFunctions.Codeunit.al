@@ -13,7 +13,7 @@ codeunit 5079227 "BET FN Navigate Functions"
             PostedLogCorrectionHeader_LT.Reset();
             PostedLogCorrectionHeader_LT.SetFilter("No.", DocNoFilter_P);
             PostedLogCorrectionHeader_LT.SetFilter("Posting Date", PostingDateFilter_P);
-            InsertIntoDocEntry(Database::"BET FN Posted Logistic Cor Hdr", Enum::"Document Entry Document Type"::"Quote", PostedLogCorrectionHeader_LT.TableCaption(), PostedLogCorrectionHeader_LT.Count(), DocumentEntry_PT);
+            InsertIntoDocEntry(Database::"BET FN Posted Logistic Cor Hdr", Enum::"Document Entry Document Type"::Quote, PostedLogCorrectionHeader_LT.TableCaption(), PostedLogCorrectionHeader_LT.Count(), DocumentEntry_PT);
         end;
     end;
 
@@ -27,7 +27,7 @@ codeunit 5079227 "BET FN Navigate Functions"
             StockValueEntry_LT.SetFilter("Document No.", DocNoFilter_P);
             StockValueEntry_LT.SetFilter("Posting Date", PostingDateFilter_P);
             InsertIntoDocEntry(
-              Database::"BET FN Stock Value Entry", Enum::"Document Entry Document Type"::"Quote", StockValueEntry_LT.TableCaption(), StockValueEntry_LT.Count(), DocumentEntry_PT);
+              Database::"BET FN Stock Value Entry", Enum::"Document Entry Document Type"::Quote, StockValueEntry_LT.TableCaption(), StockValueEntry_LT.Count(), DocumentEntry_PT);
         end;
     end;
 

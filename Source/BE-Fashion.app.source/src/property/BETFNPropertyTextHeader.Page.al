@@ -13,20 +13,18 @@ page 5138706 "BET FN Property Text Header"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                     Visible = false;
                     ObsoleteState = Pending;
                     ObsoleteTag = '22.4';
@@ -34,26 +32,22 @@ page 5138706 "BET FN Property Text Header"
                 }
                 field(Description2; Rec.Description2)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field(Textclass; Rec.Textclass)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Textclass.';
+                    ToolTip = 'Specifies the Textclass.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -61,20 +55,19 @@ page 5138706 "BET FN Property Text Header"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Description")
             {
                 Caption = 'Description';
                 action("&Lines")
                 {
-                    ApplicationArea = All;
                     Caption = 'Lines';
                     ToolTip = 'Lines';
                     Image = GetLines;
-                    RunObject = Page "BET FN Property Text Line";
+                    RunObject = page "BET FN Property Text Line";
                     RunPageLink = "Text Code" = field(Code);
-                    RunPageView = SORTING("Text Code", "Line No.");
+                    RunPageView = sorting("Text Code", "Line No.");
                 }
             }
         }

@@ -11,29 +11,29 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
             field("BET FN Main Waregroup"; Rec."BET FN Main Waregroup")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Main Waregroup.';
+                ToolTip = 'Specifies the Main Waregroup.';
                 Visible = MainWaregroupVisible;
             }
             field("BET FN Division"; Rec."BET FN Division")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Division.';
+                ToolTip = 'Specifies the Division.';
                 Visible = DivisionVisible;
             }
             field("BET FN Def VAT Bus Post Gr Pr"; Rec."BET FN Def VAT Bus Post Gr Pr")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the default VAT Business Posting Group (Price).';
+                ToolTip = 'Specifies the default VAT Business Posting Group (Price).';
             }
             field("BET FN Rtl Con Def Gen Prod PG"; Rec."BET FN Rtl Con Def Gen Prod PG")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the default General Product Posting Group for Retail Consignment.';
+                ToolTip = 'Specifies the default General Product Posting Group for Retail Consignment.';
             }
             field("BET FN Rtl Con Def Inv Prod PG"; Rec."BET FN Rtl Con Def Inv Prod PG")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the default Inventory Posting Group for Retail Consignment.';
+                ToolTip = 'Specifies the default Inventory Posting Group for Retail Consignment.';
             }
         }
     }
@@ -66,7 +66,7 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
                     Caption = 'Dimensions';
                     ToolTip = 'Dimensions';
                     Image = Dimensions;
-                    RunObject = Page "Default Dimensions";
+                    RunObject = page "Default Dimensions";
                     RunPageLink = "Table ID" = const(5722),
                                   "No." = field(Code);
                     Visible = false;
@@ -77,7 +77,7 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
                     Caption = 'Properties';
                     ToolTip = 'Properties';
                     Image = DimensionSets;
-                    RunObject = Page "BET FN Fashion Default Dims";
+                    RunObject = page "BET FN Fashion Default Dims";
                     RunPageLink = "Table ID" = const(5722),
                                   "No." = field(Code);
                     RunPageView = sorting("Table ID", "No.", "Dimension Code");
@@ -86,18 +86,18 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
                 {
                     ApplicationArea = All;
                     Caption = 'Size Runs';
-                    Tooltip = 'Size Runs';
+                    ToolTip = 'Size Runs';
                     Image = ShowMatrix;
-                    RunObject = Page "BET FN Item Category Size Runs";
+                    RunObject = page "BET FN Item Category Size Runs";
                     RunPageLink = "Item Category Code" = field(Code);
                 }
                 action("BET FN Vendors")
                 {
                     ApplicationArea = All;
                     Caption = 'Vendors';
-                    Tooltip = 'Vendors';
+                    ToolTip = 'Vendors';
                     Image = Shipment;
-                    RunObject = Page "BET FN Item Category Vendor";
+                    RunObject = page "BET FN Item Category Vendor";
                     RunPageLink = "Item Category Code" = field(Code);
                     RunPageView = sorting("Item Category Code", "Vendor No.");
                 }
@@ -111,7 +111,7 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
                         Caption = 'NOS Correction Factor';
                         ToolTip = 'NOS Correction Factor';
                         Image = ViewDetails;
-                        RunObject = Page "BET FN NOS Correction Factor";
+                        RunObject = page "BET FN NOS Correction Factor";
                         RunPageLink = Division = field("BET FN Division");
                         RunPageView = sorting(Division, "Main Waregroup", "Item Category Code", "Item No.");
                     }
@@ -121,7 +121,7 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
                         Caption = 'NOS Default Quantities';
                         ToolTip = 'NOS Default Quantities';
                         Image = ViewDescription;
-                        RunObject = Page "BET FN NOS Sales Ent To Rplnsh";
+                        RunObject = page "BET FN NOS Sales Ent To Rplnsh";
                         // RunPageLink = "Entry No." = FIELD(Code);
                         // RunPageView = SORTING("Entry No.", "Item Ledger Entry No.");
                     }
@@ -160,6 +160,6 @@ pageextension 5407708 "BET FN Item Categories Ext" extends "Item Categories"
     end;
 
     var
-        MainWaregroupVisible: Boolean;
         DivisionVisible: Boolean;
+        MainWaregroupVisible: Boolean;
 }

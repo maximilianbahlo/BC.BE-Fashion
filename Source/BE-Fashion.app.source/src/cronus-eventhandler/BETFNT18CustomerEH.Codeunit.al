@@ -7,7 +7,7 @@ codeunit 5407802 "BET FN T18CustomerEH"
 
     // SKe 31.08.2021 - #15537 added RunTrigger and IsTemporary to OnDelete-subscribers.
 
-    [EventSubscriber(ObjectType::Table, Database::Customer, "OnAfterInsertEvent", '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Customer, OnAfterInsertEvent, '', false, false)]
     local procedure OnAfterInsertCustomer_FN(var Rec: Record Customer; RunTrigger: Boolean)
     var
         CustomerBlockReasonMgt_LC: Codeunit "BET FN Customer Block Rsn Mgt";
@@ -17,7 +17,7 @@ codeunit 5407802 "BET FN T18CustomerEH"
             CustomerBlockReasonMgt_LC.SetDefaultCustomerBlockReasonOnCustomer(Rec, RunTrigger);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Customer, "OnAfterValidateEvent", 'BET FN Customer Block Rsn Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Customer, OnAfterValidateEvent, 'BET FN Customer Block Rsn Code', false, false)]
     local procedure OnAfterValidateCustomerBlockReason_FN(var Rec: Record Customer; var xRec: Record Customer; CurrFieldNo: Integer)
     var
         CustomerBlockReasonMgt_LC: Codeunit "BET FN Customer Block Rsn Mgt";
@@ -26,7 +26,7 @@ codeunit 5407802 "BET FN T18CustomerEH"
         CustomerBlockReasonMgt_LC.OnAfterValidateCustomerBlockReasonOnCustomer(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Customer, "OnAfterValidateEvent", 'BET FN Value Added ServGr. Cod', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Customer, OnAfterValidateEvent, 'BET FN Value Added ServGr. Cod', false, false)]
     local procedure OnAfterValidateValueAddedServiceGroup_FN(var Rec: Record Customer; var xRec: Record Customer; CurrFieldNo: Integer)
     var
         BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
@@ -35,7 +35,7 @@ codeunit 5407802 "BET FN T18CustomerEH"
         BETFNValueAddedServMgt_LC.CustomerOnAfterValidateValueAddedServiceGroup(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Customer, "OnBeforeDeleteEvent", '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Customer, OnBeforeDeleteEvent, '', false, false)]
     local procedure OnBeforeDelete_FN(var Rec: Record Customer; RunTrigger: Boolean)
     var
         CustomerFunctions_LC: Codeunit "BET FN Customer Functions";
@@ -45,7 +45,7 @@ codeunit 5407802 "BET FN T18CustomerEH"
             CustomerFunctions_LC.CheckIfDeletionIsAllowed(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Customer, "OnAfterDeleteEvent", '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Customer, OnAfterDeleteEvent, '', false, false)]
     local procedure OnAfterDelete_FN(var Rec: Record Customer; RunTrigger: Boolean)
     var
         CustomerFunctions_LC: Codeunit "BET FN Customer Functions";

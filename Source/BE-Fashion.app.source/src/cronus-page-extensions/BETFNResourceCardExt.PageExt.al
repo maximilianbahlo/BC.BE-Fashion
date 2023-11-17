@@ -11,7 +11,7 @@ pageextension 5407891 "BET FN Resource Card Ext" extends "Resource Card"
             field("BET FN EDI Charge Sign Code"; Rec."BET FN EDI Charge Sign Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the EDI Charge Sign Code.';
+                ToolTip = 'Specifies the EDI Charge Sign Code.';
                 Importance = Additional;
             }
         }

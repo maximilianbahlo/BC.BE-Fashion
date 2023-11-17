@@ -42,15 +42,15 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
     /// <param name="TransferHeader"></param>
     local procedure RejectItemRequest(var TransferHeader: Record "Transfer Header"; isCompleteReject: Boolean)
     var
-        TransferLine: Record "Transfer Line";
         BETFNItemRequestHeader: Record "BET FN Item Request Header";
         BETFNItemRequestLine: Record "BET FN Item Request Line";
+        TransferLine: Record "Transfer Line";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         ReleaseTransferDocument: Codeunit "Release Transfer Document";
-        RejectTransferOrderMsg: Label 'Rejection of the transfer order is in process.';
-        RejectTransferOrderCompletelyQst: Label 'Are you sure you want to reject the transfer %1 order completely?', Comment = '%1';
-        RejectTransferOrderPartlyQst: Label 'Are you sure you want to reject the transfer order %1 partly?', Comment = '%1';
         QtyTooHighErr: Label 'The quantity (%1) of the Transfer Line %2 is higher than the quantity (%3) on the Item Request Line %4. That is not allowed!', Comment = '%1; %2; %3; %4';
+        RejectTransferOrderCompletelyQst: Label 'Are you sure you want to reject the transfer %1 order completely?', Comment = '%1';
+        RejectTransferOrderMsg: Label 'Rejection of the transfer order is in process.';
+        RejectTransferOrderPartlyQst: Label 'Are you sure you want to reject the transfer order %1 partly?', Comment = '%1';
     begin
 
 
@@ -126,11 +126,11 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
     var
         BETFNItemRequestLine: Record "BET FN Item Request Line";
         BETFNItemRequestLineNew: Record "BET FN Item Request Line";
-        TempLocationBuffer: Record Location temporary;
         TempBETFNItemRequestLineBuffer: Record "BET FN Item Request Line" temporary;
+        TempLocationBuffer: Record Location temporary;
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
-        BETFNReleaseItemRequest: Codeunit "BET FN Release Item Request";
         BETFNItemRequestProcess: Codeunit "BET FN Item Request Process";
+        BETFNReleaseItemRequest: Codeunit "BET FN Release Item Request";
         NewTransferFromLocationCode: Code[10];
         NextLineNo: Integer;
         DeleteTransferOrderAndRejectItemRequestQst: Label 'No new location found for item %1, colour %2, size run %3, size %4. Reject transfer order anyway?', Comment = '%1, %2, %3, %4';
@@ -384,9 +384,9 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
 
     local procedure CheckCompleteReject(TransferHeader: Record "Transfer Header"): Boolean
     var
-        TransferLine: Record "Transfer Line";
-        BETFNItemRequestLine: Record "BET FN Item Request Line";
         BETFNItemRequestHeader: Record "BET FN Item Request Header";
+        BETFNItemRequestLine: Record "BET FN Item Request Line";
+        TransferLine: Record "Transfer Line";
     begin
         if BETFNItemRequestHeader.Get(TransferHeader."BET FN Source No") then begin
             BETFNItemRequestLine.Reset();
@@ -410,9 +410,9 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
 
     procedure CheckRejectOnBeforeTransferOrderPost(var TransferHeader: Record "Transfer Header")
     var
-        TransferLine: Record "Transfer Line";
-        BETFNItemRequestLine: Record "BET FN Item Request Line";
         BETFNItemRequestHeader: Record "BET FN Item Request Header";
+        BETFNItemRequestLine: Record "BET FN Item Request Line";
+        TransferLine: Record "Transfer Line";
         ErrorInfo: ErrorInfo;
         ErrorTitelLbl: Label 'Rejection required!';
         ItemRequestErrorMsg: Label 'The Quantity on Transfer Lines differs from the quantity on Item Request Lines.\\Please Reject the Quantity first or modify the lines again.';
@@ -535,9 +535,9 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
 
     procedure RejectItemRequestOnDeleteTransferHeader(var TransferHeader: Record "Transfer Header")
     var
-        TransferLine: Record "Transfer Line";
-        BETFNItemRequestLine: Record "BET FN Item Request Line";
         BETFNItemRequestHeader: Record "BET FN Item Request Header";
+        BETFNItemRequestLine: Record "BET FN Item Request Line";
+        TransferLine: Record "Transfer Line";
     begin
         case TransferHeader."BET FN Source Type2" of
             TransferHeader."BET FN Source Type2"::"Item Request":

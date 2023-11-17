@@ -11,12 +11,12 @@ pageextension 5407867 "BET FN Production BOM Ext" extends "Production BOM"
             field("BET FN Model No"; Rec."BET FN Model No")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Model No.';
+                ToolTip = 'Specifies the Model No.';
             }
             field("BET FN Model No 2"; Rec."BET FN Model No 2")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Model No. 2.';
+                ToolTip = 'Specifies the Model No. 2.';
             }
         }
 
@@ -25,12 +25,12 @@ pageextension 5407867 "BET FN Production BOM Ext" extends "Production BOM"
             field("BET FN Vendor No"; Rec."BET FN Vendor No")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Vendor No.';
+                ToolTip = 'Specifies the Vendor No.';
             }
             field("BET FN Season"; Rec."BET FN Season")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Season.';
+                ToolTip = 'Specifies the Season.';
             }
         }
 
@@ -64,19 +64,19 @@ pageextension 5407867 "BET FN Production BOM Ext" extends "Production BOM"
             {
                 ApplicationArea = All;
                 Caption = 'Detail BOM';
-                Tooltip = 'Detail BOM';
+                ToolTip = 'Detail BOM';
                 Image = BOM;
-                RunObject = Page "BET FN Prod BOM Variant";
+                RunObject = page "BET FN Prod BOM Variant";
                 RunPageLink = "No." = field("No.");
             }
             action("BET FN Colour Variants")
             {
                 ApplicationArea = All;
                 Caption = 'Colour Variants';
-                Tooltip = 'Colour Variants';
+                ToolTip = 'Colour Variants';
                 Image = CopyDimensions;
-                RunObject = Page "BET FN Prod BOM Colour Vrnts";
-                RunPageLink = "No." = FIELD("No.");
+                RunObject = page "BET FN Prod BOM Colour Vrnts";
+                RunPageLink = "No." = field("No.");
             }
         }
         addfirst(Category_Process)

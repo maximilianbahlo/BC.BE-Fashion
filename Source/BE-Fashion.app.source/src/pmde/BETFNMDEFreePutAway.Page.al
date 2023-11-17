@@ -10,22 +10,20 @@ page 5407678 "BET FN MDE Free Put Away"
     Caption = 'MDE Free Put-away';
     PageType = Document;
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             usercontrol(BETFNFocusHandler; "BET ADD FocusHandler")
             {
-                ApplicationArea = All;
             }
             usercontrol(BETFNSoundHandler; "BET ADD SoundHandler")
             {
-                ApplicationArea = All;
             }
             usercontrol(BETFNButton; "BET ADD Button")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -39,7 +37,6 @@ page 5407678 "BET FN MDE Free Put Away"
             }
             usercontrol(BETFNScanField; "BET ADD ScanField")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -53,7 +50,6 @@ page 5407678 "BET FN MDE Free Put Away"
             }
             usercontrol(BETFNToggleSwitch; "BET ADD ToggleSwitch")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -67,34 +63,29 @@ page 5407678 "BET FN MDE Free Put Away"
             }
             field(LocationTargetBin; WarehouseEmployee."Location Code" + ' | ' + TempBETFNMDEProcess."Transfer Bin Scanned Descr.")
             {
-                ApplicationArea = All;
                 Caption = 'Location | Target Bin';
                 ToolTip = 'Specifies the current Location and the source bin.';
             }
             field("TempBETFNMDEProcess.Barcode"; TempBETFNMDEProcess.Barcode)
             {
-                ApplicationArea = All;
                 Caption = 'Barcode';
                 Editable = false;
                 ToolTip = 'Specifies the current Barcode';
             }
             field(ItemDescription; TempBETFNMDEProcess."Item Descr." + ' ' + TempBETFNMDEProcess."Colour Description" + ' ' + TempBETFNMDEProcess.Size)
             {
-                ApplicationArea = All;
                 Caption = 'Item Desc.';
                 Editable = false;
                 ToolTip = 'Specifies the current item incl. FN attributes.';
             }
             field(FirstBinText; TempBETFNMDEProcess."First Bin Text")
             {
-                ApplicationArea = All;
                 Caption = 'Bin Proposal';
                 Editable = false;
                 ToolTip = 'Specifies the current Bin. Additional bins are displayed. All associated bins can be displayed via functions.';
             }
             field("TempBETFNMDEProcess.Quantity"; TempBETFNMDEProcess.Quantity)
             {
-                ApplicationArea = All;
                 Caption = 'Quantity';
                 DecimalPlaces = 0 : 2;
                 Editable = false;
@@ -112,14 +103,12 @@ page 5407678 "BET FN MDE Free Put Away"
             }
             field(LastScanText; TempBETFNMDEProcess."Last Scan Text")
             {
-                ApplicationArea = All;
                 Caption = 'Last Scan (EAN | Quantity | Bin)';
                 Editable = false;
                 ToolTip = 'Specifies the last scan value.';
             }
             field(LastItemDescriptionScanned; TempBETFNMDEProcess."Last Item Description Scanned")
             {
-                ApplicationArea = All;
                 Caption = 'Last Item';
                 Editable = false;
                 ToolTip = 'Specifies the last scan value.';
@@ -129,13 +118,12 @@ page 5407678 "BET FN MDE Free Put Away"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(ShowBinContent)
             {
-                ApplicationArea = All;
                 Caption = 'Bins';
-                Tooltip = 'Bins';
+                ToolTip = 'Bins';
                 Image = Bins;
 
                 trigger OnAction()
@@ -149,9 +137,8 @@ page 5407678 "BET FN MDE Free Put Away"
             }
             action(Picture)
             {
-                ApplicationArea = All;
                 Caption = 'Picture';
-                Tooltip = 'Picture';
+                ToolTip = 'Picture';
                 Image = Picture;
 
                 trigger OnAction()
@@ -183,10 +170,10 @@ page 5407678 "BET FN MDE Free Put Away"
 
 
     var
-        WarehouseEmployee: Record "Warehouse Employee";
         TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
-        BETFNMDEGeneralMgtGlobal: Codeunit "BET FN MDE General Mgt";
+        WarehouseEmployee: Record "Warehouse Employee";
         BETFNMDEFreeMovementMgt: Codeunit "BET FN MDE Free Movement Mgt";
+        BETFNMDEGeneralMgtGlobal: Codeunit "BET FN MDE General Mgt";
         DeactivateScan: Boolean;
 
     /// <summary>

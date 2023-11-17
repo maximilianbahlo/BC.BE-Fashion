@@ -38,8 +38,8 @@ tableextension 5079207 "BET FN Production Order Ext" extends "Production Order"
 
             trigger OnValidate()
             var
-                Item_LT: Record Item;
                 Family_LT: Record Family;
+                Item_LT: Record Item;
                 SalesHeader_LT: Record "Sales Header";
                 DimensionManagement: Codeunit DimensionManagement;
                 DimSource: List of [Dictionary of [Integer, Code[20]]];

@@ -13,44 +13,36 @@ table 5407526 "BET FN Customer Search"
     {
         field(1; "Customer No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Customer No.';
             TableRelation = Customer;
         }
         field(2; Name; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Name';
         }
         field(3; "Name 2"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Name 2';
         }
         field(4; Address; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Address';
         }
         field(5; "Address 2"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Address 2';
         }
         field(6; "Post Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Post Code';
             TableRelation = "Post Code";
         }
         field(7; City; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'City';
         }
         field(8; "Country/Region Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Country/Region Code';
             TableRelation = "Country/Region";
         }

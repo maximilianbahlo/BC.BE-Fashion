@@ -5,10 +5,6 @@
 codeunit 5079321 "BET FN Mobile Item Info Mgt"
 {
 
-    trigger OnRun()
-    begin
-
-    end;
 
     procedure FindItemVariant(var BETFNMobileItemInfScn: Record "BET FN Mobile Item Inf Scn"; LocationCode: Code[10])
     var
@@ -77,15 +73,15 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
 
     procedure ModelInsert(ItemVariant: Record "Item Variant"; LocationCode: Code[10]; EANCode: Code[20])
     var
-        BETFNMobileItemInfo: Record "BET FN Mobile Item Info";
-        Item: Record Item;
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
-        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
-        BETFNMaterial: Record "BET FN Material";
-        BETFNSeason: Record "BET FN Season";
         BETFNEAN: Record "BET FN EAN";
-        BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
+        BETFNMaterial: Record "BET FN Material";
+        BETFNMobileItemInfo: Record "BET FN Mobile Item Info";
+        BETFNSeason: Record "BET FN Season";
+        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
+        Item: Record Item;
         BETFNMobileStoremanagerMgt: Codeunit "BET FN Mobile Storemanager Mgt";
+        BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
     begin
         Location := LocationCode;
         Item.Get(ItemVariant."Item No.");
@@ -170,7 +166,7 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
         BETFNMobileItemInfo.FDim10 := Item."BET FN FDim10";
         BETFNMobileItemInfo."FDim10 Description" := CopyStr(Item."BET FN FDim10" + ' ' + Item."BET FN FDim10 Description", 1, 100);
 
-        BETFNMobileItemInfo."Unit Price" := BETFNSalesPriceCalcFuncs.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", BETFNMobileItemInfo."Item No.", ItemVariant."Code", BETFNMobileItemInfo."Location Code", WorkDate());
+        BETFNMobileItemInfo."Unit Price" := BETFNSalesPriceCalcFuncs.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, BETFNMobileItemInfo."Item No.", ItemVariant."Code", BETFNMobileItemInfo."Location Code", WorkDate());
         BETFNMobileItemInfo."Inventory on Store" := GetInventory(BETFNMobileItemInfo, ItemVariant);
         BETFNMobileItemInfo.Insert();
 
@@ -180,9 +176,9 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
 
     procedure ShowItemSizesAndInventory(BETFNMobileItemInfo: Record "BET FN Mobile Item Info")
     var
+        BETFNEAN: Record "BET FN EAN";
         TempBETFNMobileItemSizes: Record "BET FN Mobile Item Sizes" temporary;
         ItemVariant: Record "Item Variant";
-        BETFNEAN: Record "BET FN EAN";
         BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
         BETFNMobileSizeInfo: Page "BET FN Mobile Size Info";
         Counter: Integer;
@@ -199,7 +195,7 @@ codeunit 5079321 "BET FN Mobile Item Info Mgt"
                 Counter := Counter + 1;
                 TempBETFNMobileItemSizes."Size Run Code" := ItemVariant."BET FN Size Run";
                 TempBETFNMobileItemSizes."Size Code" := ItemVariant."BET FN Size";
-                TempBETFNMobileItemSizes."Unit price" := BETFNSalesPriceCalcFuncs.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", BETFNMobileItemInfo."Item No.", ItemVariant."Code", BETFNMobileItemInfo."Location Code", WorkDate());
+                TempBETFNMobileItemSizes."Unit price" := BETFNSalesPriceCalcFuncs.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, BETFNMobileItemInfo."Item No.", ItemVariant."Code", BETFNMobileItemInfo."Location Code", WorkDate());
                 TempBETFNMobileItemSizes.Inventory := GetInventory(BETFNMobileItemInfo, ItemVariant);
                 TempBETFNMobileItemSizes."Variant Code" := ItemVariant.Code;
                 TempBETFNMobileItemSizes.Insert();

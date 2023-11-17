@@ -17,60 +17,51 @@ page 5079355 "BET FN Stocktaking Depr Div"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field(Division; Rec.Division)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Division.';
+                    ToolTip = 'Specifies the Division.';
                     Editable = false;
                 }
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                     Editable = false;
                 }
                 field("Stocktaking Date"; Rec."Stocktaking Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Stocktaking Date.';
+                    ToolTip = 'Specifies the Stocktaking Date.';
                     Editable = false;
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                     Caption = 'Description';
                     Editable = false;
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity.';
+                    ToolTip = 'Specifies the Quantity.';
                 }
                 field("Value before Depreciation"; Rec."Value before Depreciation")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value before Depreciation.';
+                    ToolTip = 'Specifies the Value before Depreciation.';
                 }
                 field("Value after Depreciation"; Rec."Value after Depreciation")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value after Depreciation.';
+                    ToolTip = 'Specifies the Value after Depreciation.';
                 }
                 field("Depreciation Amount"; Rec."Depreciation Amount")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Depreciation Amount.';
+                    ToolTip = 'Specifies the Depreciation Amount.';
                 }
             }
             part(Control7; "BET FN Stock Depr Div Prd")
             {
-                ApplicationArea = All;
                 SubPageLink = "No." = field("No."),
                               "Stocktaking Date" = field("Stocktaking Date"),
                               Division = field(Division);

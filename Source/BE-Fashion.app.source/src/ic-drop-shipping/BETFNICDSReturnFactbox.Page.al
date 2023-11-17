@@ -11,7 +11,6 @@ page 5407600 "BET FN ICDS Return Factbox"
         {
             field("Final Cust. Sales Return Order No."; SalesHeader."No.")
             {
-                ApplicationArea = All;
                 Caption = 'Final Cust. Sales Return Order No.';
                 ToolTip = 'Specifies the sales return order no. of the final customer.';
                 trigger OnDrillDown()
@@ -24,7 +23,6 @@ page 5407600 "BET FN ICDS Return Factbox"
 
             field("IC Purchase Return Order No."; PurchaseHeader."No.")
             {
-                ApplicationArea = All;
                 Caption = 'IC Purchase Return Order No.';
                 ToolTip = 'Specifies the purchase return order no. of the intercompany process.';
                 trigger OnDrillDown()
@@ -37,7 +35,6 @@ page 5407600 "BET FN ICDS Return Factbox"
 
             field("IC Sales Return Order No."; SalesHeader2."No.")
             {
-                ApplicationArea = All;
                 Caption = 'IC Sales Return Order No.';
                 ToolTip = 'Specifies the sales return order no. of the intercompany process.';
                 trigger OnDrillDown()
@@ -51,9 +48,9 @@ page 5407600 "BET FN ICDS Return Factbox"
     }
 
     var
+        PurchaseHeader: Record "Purchase Header";
         SalesHeader: Record "Sales Header";
         SalesHeader2: Record "Sales Header";
-        PurchaseHeader: Record "Purchase Header";
         SourceRecordVariant: Variant;
 
     procedure SetSourceRecord(SourceRecordVariant2: Variant)

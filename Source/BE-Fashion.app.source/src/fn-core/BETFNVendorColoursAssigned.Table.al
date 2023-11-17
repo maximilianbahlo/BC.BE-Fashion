@@ -7,21 +7,19 @@ table 5079217 "BET FN Vendor Colours Assigned"
     // BEDAV USC 14.10.15 neues Frabdatenmodell
 
     Caption = 'Vendor Colours Assigned';
-    LookupPageID = "BET FN Vendor Colours Assigned";
+    LookupPageId = "BET FN Vendor Colours Assigned";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             NotBlank = true;
             TableRelation = Item."No.";
         }
         field(2; "Colour Code"; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             NotBlank = true;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
@@ -36,14 +34,12 @@ table 5079217 "BET FN Vendor Colours Assigned"
         }
         field(3; "Vendor No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             NotBlank = true;
             TableRelation = Vendor;
         }
         field(4; "Vendor Colour Code"; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor Colour Code';
             NotBlank = true;
             TableRelation = "BET FN Vendor Colour"."Vendor Colour Code" where("Vendor No." = field("Vendor No."));
@@ -61,17 +57,14 @@ table 5079217 "BET FN Vendor Colours Assigned"
         }
         field(5; "Vendor Colour Description"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor Colour Description';
         }
         field(6; "Colour Description"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Description';
         }
         field(7; "Statistic Colour Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Statistic Colour Code';
             Editable = false;
             TableRelation = "BET FN Statistic Colour";

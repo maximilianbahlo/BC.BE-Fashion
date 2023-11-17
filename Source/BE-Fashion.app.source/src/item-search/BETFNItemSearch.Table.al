@@ -14,60 +14,50 @@ table 5407520 "BET FN Item Search"
     {
         field(1; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(2; "No. 2"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No. 2';
         }
         field(4; "Vendor Item No."; Text[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor Item No.';
         }
         field(5; Brand; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Brand Code';
             TableRelation = "BET FN Brand";
         }
         field(6; "Item Category Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
         field(7; "Vendor No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             TableRelation = Vendor;
         }
         field(9; "Main Waregroup Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Main Waregroup Code';
             TableRelation = "BET FN Main Waregroup";
         }
         field(10; "Division Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Division Code';
             TableRelation = "BET FN Division";
         }
         field(11; "Season Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Season Code';
             TableRelation = "BET FN Season";
         }
         field(12; "Collection No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Collection No.';
             TableRelation = "BET FN Collection Header";
         }
@@ -90,7 +80,7 @@ table 5407520 "BET FN Item Search"
         field(102; "Item Category Description"; Text[100])
         {
 
-            CalcFormula = lookup("Item Category".Description WHERE(Code = FIELD("Item Category Code")));
+            CalcFormula = lookup("Item Category".Description where(Code = field("Item Category Code")));
             Caption = 'Item Category Description';
             Editable = false;
             FieldClass = FlowField;
@@ -240,7 +230,6 @@ table 5407520 "BET FN Item Search"
         }
         field(1021; "Sales Order No. Filter"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Sales Order No. Filter';
             TableRelation = "Sales Header"."No." where("Document Type" = const(Order));
         }

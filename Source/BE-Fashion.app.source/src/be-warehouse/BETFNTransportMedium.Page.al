@@ -12,43 +12,38 @@ page 5079299 "BET FN Transport Medium"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
 #pragma warning disable AL0432
                 field("In Use in Whse. Act. Header"; Rec."In Use in Whse. Act. Header")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the Transport Medium is used in Warehouse Activity documents.';
+                    ToolTip = 'Specifies if the Transport Medium is used in Warehouse Activity documents.';
                     ObsoleteState = Pending;
                     ObsoleteReason = 'field In Use in Whse. Act. Header removed';
                     ObsoleteTag = '23.0';
                     Enabled = false;
-                    visible = false;
+                    Visible = false;
                 }
 #pragma warning restore AL0432
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079205; Links)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079206; MyNotes)
             {
-                ApplicationArea = All;
             }
         }
     }

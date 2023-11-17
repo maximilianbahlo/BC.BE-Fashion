@@ -18,62 +18,53 @@ table 5079310 "BET FN Distribution Line Purch"
     {
         field(1; "Allocation Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Allocation Type';
             OptionCaption = 'Inventory,Purchase,Receipt';
             OptionMembers = Inventory,Purchase,Receipt;
         }
         field(2; "Distribution No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
         }
         field(3; "Line Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line Type';
             OptionCaption = 'Size,Inventory,Distribute,Lot,Hold,Rest,Branch,Proposal,Shop Class Proposal,Blank,Lot Qty';
             OptionMembers = Size,Inventory,Distribute,Lot,Hold,Rest,Branch,Proposal,"Shop Class Proposal",Blank,"Lot Qty";
         }
         field(4; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(5; "Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(6; Ranking; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Ranking';
         }
         field(7; "Ranking %"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Ranking %';
             Editable = false;
         }
         field(8; "Attached to"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Attached to';
         }
         field(9; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(10; "Ranking Total"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Distribution Line Purch".Ranking where("Allocation Type" = field("Allocation Type"),
+            CalcFormula = sum("BET FN Distribution Line Purch".Ranking where("Allocation Type" = field("Allocation Type"),
                                                                           "Distribution No." = field("Distribution No."),
                                                                           "Line Type" = filter(Branch),
                                                                           "Attached to" = field("Attached to")));
@@ -83,7 +74,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(11; "Packing Units"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Packing Units';
 
@@ -118,30 +108,25 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(12; Category; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Category';
             OptionCaption = ' ,F,A,B,L,E,D';
             OptionMembers = " ",F,A,B,L,E,D;
         }
         field(13; "Qty. (Distributed)"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Qty. (Distributed)';
         }
         field(14; "Direct Shipment"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Direct Shipment';
         }
         field(15; "Purchase Order Created"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Purchase Order Created';
             Editable = false;
         }
         field(16; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
             Editable = false;
             TableRelation = if ("Purchase Order Created" = const(true)) "Purchase Header"."No." where("Document Type" = const(Order))
@@ -150,7 +135,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(17; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             Editable = false;
@@ -158,20 +142,17 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(18; "Distribute from Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Distribute from Location Code';
             Editable = false;
             TableRelation = Location;
         }
         field(19; Stored; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Stored';
             Editable = false;
         }
         field(20; "Qty. Proposal"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Qty. Proposal';
 
@@ -191,7 +172,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(21; "Numbers Of Qty. Proposal"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Numbers Of Qty. Proposal';
 
@@ -204,17 +184,14 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(22; Sorting; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Sorting';
         }
         field(23; "Minus Qty."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Minus Qty.';
         }
         field(24; "Shop Class Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Filialklassencode';
             TableRelation = if ("Line Type" = const(Branch)) "BET FN Shop Class Assgd"."Shop Class Code" where("Location Code" = field("Location Code"))
             else
@@ -222,32 +199,27 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(25; "Transfer Order Created"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Transfer Order Created';
             Editable = false;
         }
         field(26; "Lot Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Lot Code';
             TableRelation = "BET FN Lot Header"."Lot Code" where("Item No." = field("Item No."));
         }
         field(27; "Lot Quantity"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Lot Quantity';
             DecimalPlaces = 0 : 2;
         }
         field(199; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned" where("Item No." = field("Item No."));
         }
         field(200; "Field 1"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 1';
 
             trigger OnValidate()
@@ -266,7 +238,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(201; "Field 2"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 2';
 
             trigger OnValidate()
@@ -285,7 +256,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(202; "Field 3"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 3';
 
             trigger OnValidate()
@@ -304,7 +274,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(203; "Field 4"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 4';
 
             trigger OnValidate()
@@ -323,7 +292,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(204; "Field 5"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 5';
 
             trigger OnValidate()
@@ -342,7 +310,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(205; "Field 6"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 6';
 
             trigger OnValidate()
@@ -361,7 +328,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(206; "Field 7"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 7';
 
             trigger OnValidate()
@@ -380,7 +346,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(207; "Field 8"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 8';
 
             trigger OnValidate()
@@ -399,7 +364,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(208; "Field 9"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 9';
 
             trigger OnValidate()
@@ -418,7 +382,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(209; "Field 10"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 10';
 
             trigger OnValidate()
@@ -437,7 +400,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(210; "Field 11"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 11';
 
             trigger OnValidate()
@@ -456,7 +418,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(211; "Field 12"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 12';
 
             trigger OnValidate()
@@ -475,7 +436,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(212; "Field 13"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 13';
 
             trigger OnValidate()
@@ -494,7 +454,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(213; "Field 14"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 14';
 
             trigger OnValidate()
@@ -513,7 +472,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(214; "Field 15"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 15';
 
             trigger OnValidate()
@@ -532,7 +490,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(215; "Field 16"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 16';
 
             trigger OnValidate()
@@ -551,7 +508,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(216; "Field 17"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 17';
 
             trigger OnValidate()
@@ -570,7 +526,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(217; "Field 18"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 18';
 
             trigger OnValidate()
@@ -589,7 +544,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(218; "Field 19"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 19';
 
             trigger OnValidate()
@@ -608,7 +562,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(219; "Field 20"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 20';
 
             trigger OnValidate()
@@ -627,7 +580,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(220; "Field 21"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 21';
 
             trigger OnValidate()
@@ -646,7 +598,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(221; "Field 22"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 22';
 
             trigger OnValidate()
@@ -665,7 +616,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(222; "Field 23"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 23';
 
             trigger OnValidate()
@@ -684,7 +634,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(223; "Field 24"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 24';
 
             trigger OnValidate()
@@ -703,7 +652,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(224; "Field 25"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 25';
 
             trigger OnValidate()
@@ -722,7 +670,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(225; "Field 26"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 26';
 
             trigger OnValidate()
@@ -741,7 +688,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(226; "Field 27"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 27';
 
             trigger OnValidate()
@@ -760,7 +706,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(227; "Field 28"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 28';
 
             trigger OnValidate()
@@ -779,7 +724,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(228; "Field 29"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 29';
 
             trigger OnValidate()
@@ -798,7 +742,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(229; "Field 30"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 30';
 
             trigger OnValidate()
@@ -817,7 +760,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(230; "Field 31"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 31';
 
             trigger OnValidate()
@@ -836,7 +778,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(231; "Field 32"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 32';
 
             trigger OnValidate()
@@ -855,7 +796,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(232; "Field 33"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 33';
 
             trigger OnValidate()
@@ -874,7 +814,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(233; "Field 34"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 34';
 
             trigger OnValidate()
@@ -893,7 +832,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(234; "Field 35"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 35';
 
             trigger OnValidate()
@@ -912,7 +850,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(235; "Field 36"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 36';
 
             trigger OnValidate()
@@ -931,7 +868,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(236; "Field 37"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 37';
 
             trigger OnValidate()
@@ -950,7 +886,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(237; "Field 38"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 38';
 
             trigger OnValidate()
@@ -969,7 +904,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(238; "Field 39"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 39';
 
             trigger OnValidate()
@@ -988,7 +922,6 @@ table 5079310 "BET FN Distribution Line Purch"
         }
         field(239; "Field 40"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 40';
 
             trigger OnValidate()

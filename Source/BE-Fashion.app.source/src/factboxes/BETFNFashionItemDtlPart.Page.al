@@ -13,70 +13,60 @@ page 5232584 "BET FN Fashion Item Dtl Part"
     Caption = 'Item Details - BE-terna Fashion';
     PageType = CardPart;
     SourceTable = Item;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Control1119402018)
             {
                 ShowCaption = false;
                 field(Inventory; Rec.Inventory)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Inventory.';
+                    ToolTip = 'Specifies the Inventory.';
                 }
                 field("Warehouse Value Sale"; Rec."BET FN Warehouse Value Sale")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Warehouse Value Sale.';
+                    ToolTip = 'Specifies the Warehouse Value Sale.';
                 }
                 field("Reduction (Expected)"; Rec."BET FN Reduction Expected")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Expected Reduction.';
+                    ToolTip = 'Specifies the Expected Reduction.';
                 }
                 field("Reduction (Actual)"; Rec."BET FN Reduction Actual")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Actual Reduction.';
+                    ToolTip = 'Specifies the Actual Reduction.';
                 }
                 field("Qty. on Purch. Order"; Rec."Qty. on Purch. Order")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity assigned to Purchase Orders.';
+                    ToolTip = 'Specifies the Quantity assigned to Purchase Orders.';
                 }
                 field("Qty. on Sales Order"; Rec."Qty. on Sales Order")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity assigned to Sales Orders.';
+                    ToolTip = 'Specifies the Quantity assigned to Sales Orders.';
                 }
                 field("No. of Size Runs"; Rec."BET FN No Of Size Runs")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Size Runs.';
+                    ToolTip = 'Specifies the number of Size Runs.';
                 }
                 field("No. of Colours"; Rec."BET FN No Of Colours")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Colours.';
+                    ToolTip = 'Specifies the number of Colours.';
                 }
                 field("Used Sizes"; ItemFunctions_GC.ItemSizesInText_FN(Rec."No."))
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Used Sizes.';
+                    ToolTip = 'Specifies the Used Sizes.';
                     Caption = 'Used Sizes';
                 }
                 field("No. of Variants"; Rec."BET FN No Of Variants")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Item Variants.';
-                    DrillDownPageID = "Item Variants";
+                    ToolTip = 'Specifies the number of Item Variants.';
+                    DrillDownPageId = "Item Variants";
                 }
                 field("No. of Lots"; Rec."BET FN No Of Lots")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Lots.';
+                    ToolTip = 'Specifies the number of Lots.';
                 }
             }
         }

@@ -17,29 +17,26 @@ page 5232549 "BET FN Sales Ords Shp StatsDtl"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Control50000)
             {
                 ShowCaption = false;
                 field("Order No."; OrderNo_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Order No.';
+                    ToolTip = 'Specifies the Sales Order No.';
                     Caption = 'Sales Order No.';
                     Editable = false;
                 }
                 field("Sell To"; SellTo_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sell To.';
+                    ToolTip = 'Specifies the Sell To.';
                     Caption = 'Sell-to Customer No.';
                     Editable = false;
                 }
                 field("Sell To Name"; SellToName_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sell To Name.';
+                    ToolTip = 'Specifies the Sell To Name.';
                     Caption = 'Sell-to Customer Name';
                     Editable = false;
                 }
@@ -50,83 +47,70 @@ page 5232549 "BET FN Sales Ords Shp StatsDtl"
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Description.';
+                    ToolTip = 'Specifies the Item Description.';
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
                     Visible = false;
                 }
                 field(Size; Rec.Size)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size.';
+                    ToolTip = 'Specifies the Size.';
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour.';
+                    ToolTip = 'Specifies the Colour.';
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Description.';
+                    ToolTip = 'Specifies the Colour Description.';
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Shipment Date"; Rec."Shipment Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipment Date.';
+                    ToolTip = 'Specifies the Shipment Date.';
                 }
                 field("Order Quantity Total"; Rec."Order Quantity Total")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Quantity Total.';
+                    ToolTip = 'Specifies the Order Quantity Total.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Order Quantity Outstanding"; Rec."Order Quantity Outstanding")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Quantity Outstanding.';
+                    ToolTip = 'Specifies the Order Quantity Outstanding.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Order Quantity not allocated"; Rec."Order Quantity not allocated")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Quantity not allocated.';
+                    ToolTip = 'Specifies the Order Quantity not allocated.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Quantity in Whs.Shipm."; Rec."Quantity in Whs.Shipm.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity in Whs.Shipm.';
+                    ToolTip = 'Specifies the Quantity in Whs.Shipm.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Quantity in Whs.Shipm. Packed"; Rec."Quantity in Whs.Shipm. Packed")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity in Whs.Shipm. Packed.';
+                    ToolTip = 'Specifies the Quantity in Whs.Shipm. Packed.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
                 field("Quantity in Whs.Shipm. To Pack"; Rec."Quantity in Whs.Shipm. To Pack")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity in Whs.Shipm. To Pack.';
+                    ToolTip = 'Specifies the Quantity in Whs.Shipm. To Pack.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
@@ -136,8 +120,7 @@ page 5232549 "BET FN Sales Ords Shp StatsDtl"
                 ShowCaption = false;
                 field("Order Qty."; OrderQty_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Qty.';
+                    ToolTip = 'Specifies the Order Qty.';
                     BlankZero = true;
                     Caption = 'Order Qty.';
                     DecimalPlaces = 0 : 2;
@@ -145,8 +128,7 @@ page 5232549 "BET FN Sales Ords Shp StatsDtl"
                 }
                 field("Not Allocated Order Qty."; NotAllocatedOrderQty_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Not Allocated Order Qty.';
+                    ToolTip = 'Specifies the Not Allocated Order Qty.';
                     BlankZero = true;
                     Caption = 'Not allocated Qty.';
                     DecimalPlaces = 0 : 2;
@@ -154,8 +136,7 @@ page 5232549 "BET FN Sales Ords Shp StatsDtl"
                 }
                 field("Qty. In Whse. Ship To Pack"; QtyInWhsShipToPack_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity In Whse. Ship To Pack.';
+                    ToolTip = 'Specifies the Quantity In Whse. Ship To Pack.';
                     BlankZero = true;
                     Caption = 'Qty. to pack in Whs. Shipment';
                     DecimalPlaces = 0 : 2;
@@ -163,26 +144,22 @@ page 5232549 "BET FN Sales Ords Shp StatsDtl"
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1908000107; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
             systempart(Control1908000207; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -190,14 +167,13 @@ page 5232549 "BET FN Sales Ords Shp StatsDtl"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("Inventory Matri&x")
                 {
-                    ApplicationArea = All;
                     Caption = 'Inventory Matrix';
                     ToolTip = 'Inventory Matrix';
                     Image = ItemTrackingLines;
@@ -215,7 +191,6 @@ page 5232549 "BET FN Sales Ords Shp StatsDtl"
                 }
                 action("&Availability")
                 {
-                    ApplicationArea = All;
                     Caption = 'Availability';
                     ToolTip = 'Availability';
                     Image = CalculateLines;
@@ -288,21 +263,21 @@ page 5232549 "BET FN Sales Ords Shp StatsDtl"
 
     var
         TempSOToShipStatDet_GTT: Record "BET FN Sales Ord Shp Stats Dtl" temporary;
-        OrderQty_G: Decimal;
-        NotAllocatedOrderQty_G: Decimal;
-        QtyInWhsShipToPack_G: Decimal;
-        OrderNo_G: Code[20];
-        SellTo_G: Code[20];
-        SellToName_G: Text[30];
         CallFromItemStatitsic_G: Boolean;
         ItemFilter_G: Code[10];
+        OrderNo_G: Code[20];
+        SellTo_G: Code[20];
         ColourFilter_G: Code[35];
+        NotAllocatedOrderQty_G: Decimal;
+        OrderQty_G: Decimal;
+        QtyInWhsShipToPack_G: Decimal;
+        SellToName_G: Text[30];
 
     procedure CreateLines(var SOToShipStat_PT: Record "BET FN Sales Ords Shp Stats")
     var
+        PackageLine_LT: Record "BET FN Package Line";
         SalesLine_LT: Record "Sales Line";
         WhsShipLine_LT: Record "Warehouse Shipment Line";
-        PackageLine_LT: Record "BET FN Package Line";
     begin
         SalesLine_LT.Reset();
 

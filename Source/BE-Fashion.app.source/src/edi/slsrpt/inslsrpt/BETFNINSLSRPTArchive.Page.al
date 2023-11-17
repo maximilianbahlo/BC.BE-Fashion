@@ -17,10 +17,11 @@ page 5407777 "BET FN IN SLSRPT Archive"
     PageType = Document;
     SourceTable = "BET FN IN SLSRPT Header Arch";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -31,23 +32,19 @@ page 5407777 "BET FN IN SLSRPT Archive"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the No.';
+                        ToolTip = 'Specifies the No.';
                     }
                     field(Description; Rec.Description)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Description.';
+                        ToolTip = 'Specifies the Description.';
                     }
                     field("Has Error"; Rec."Has Error")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if the document has an error.';
+                        ToolTip = 'Specifies if the document has an error.';
                     }
                     field("Error Text"; Rec."Error Text")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Error Text.';
+                        ToolTip = 'Specifies the Error Text.';
                     }
                 }
                 group(Control5079201)
@@ -55,28 +52,23 @@ page 5407777 "BET FN IN SLSRPT Archive"
                     ShowCaption = false;
                     field("Manual Archived"; Rec."Manual Archived")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if the document was manually archived.';
+                        ToolTip = 'Specifies if the document was manually archived.';
                     }
                     field("Time Archived"; Rec."Time Archived")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Archive Time.';
+                        ToolTip = 'Specifies the Archive Time.';
                     }
                     field("Date Archived"; Rec."Date Archived")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Archive Date.';
+                        ToolTip = 'Specifies the Archive Date.';
                     }
                     field("Archived By"; Rec."Archived By")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the user that has archived the document.';
+                        ToolTip = 'Specifies the user that has archived the document.';
                     }
                     field("Version No."; Rec."Version No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Version No.';
+                        ToolTip = 'Specifies the Version No.';
                     }
                 }
                 group(Control5079202)
@@ -84,28 +76,23 @@ page 5407777 "BET FN IN SLSRPT Archive"
                     ShowCaption = false;
                     field("Document created"; Rec."Document created")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if the Document has been created.';
+                        ToolTip = 'Specifies if the Document has been created.';
                     }
                     field("Document Creation Date"; Rec."Document Creation Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Document Creation Date.';
+                        ToolTip = 'Specifies the Document Creation Date.';
                     }
                     field("Document Creation Time"; Rec."Document Creation Time")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Document Creation Time.';
+                        ToolTip = 'Specifies the Document Creation Time.';
                     }
                     field("Document Type"; Rec."Document Type")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Document Type.';
+                        ToolTip = 'Specifies the Document Type.';
                     }
                     field("Document No."; Rec."Document No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Document No.';
+                        ToolTip = 'Specifies the Document No.';
                     }
                 }
                 group(Control5079203)
@@ -113,43 +100,36 @@ page 5407777 "BET FN IN SLSRPT Archive"
                     ShowCaption = false;
                     field("Record Key"; Rec."Record Key")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Record Key.';
+                        ToolTip = 'Specifies the Record Key.';
                         Editable = false;
                     }
                     field("Message Name"; Rec."Message Name")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Message Name.';
+                        ToolTip = 'Specifies the Message Name.';
                         Editable = false;
                     }
                     field("Message Version"; Rec."Message Version")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Message Version.';
+                        ToolTip = 'Specifies the Message Version.';
                         Editable = false;
                     }
                     field("Message Release"; Rec."Message Release")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Message Release.';
+                        ToolTip = 'Specifies the Message Release.';
                         Editable = false;
                     }
                     field("ID Receiver"; Rec."ID Receiver")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Receiver ID.';
+                        ToolTip = 'Specifies the Receiver ID.';
                     }
                     field("ID Sender"; Rec."ID Sender")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Sender ID.';
+                        ToolTip = 'Specifies the Sender ID.';
                     }
                 }
             }
             part(Control71513; "BET FN IN SLSRPT Archive Subp")
             {
-                ApplicationArea = All;
                 SubPageLink = "Document No." = field("No."),
                               "Version No." = field("Version No.");
             }
@@ -158,49 +138,40 @@ page 5407777 "BET FN IN SLSRPT Archive"
                 Caption = 'Kopfdaten';
                 field("Record Key 2"; Rec."Record Key 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Record Key 2.';
+                    ToolTip = 'Specifies the Record Key 2.';
                 }
                 field("Salesreport No."; Rec."Salesreport No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Salesreport No.';
+                    ToolTip = 'Specifies the Salesreport No.';
                 }
                 field("Document Date"; Rec."Document Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Date.';
+                    ToolTip = 'Specifies the Document Date.';
                 }
                 field("Sales Period Beginning"; Rec."Sales Period Beginning")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Period Beginning.';
+                    ToolTip = 'Specifies the Sales Period Beginning.';
                 }
                 field("Sales Period End"; Rec."Sales Period End")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Period End.';
+                    ToolTip = 'Specifies the Sales Period End.';
                 }
                 field("GLN Sender/Seller"; Rec."GLN Sender/Seller")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the GLN Sender/Seller.';
+                    ToolTip = 'Specifies the GLN Sender/Seller.';
                 }
                 field("GLN Receiver/Supplier"; Rec."GLN Receiver/Supplier")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the GLN Receiver/Supplier.';
+                    ToolTip = 'Specifies the GLN Receiver/Supplier.';
                     Visible = false;
                 }
                 field("Currency Code"; Rec."Currency Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Currency Code.';
+                    ToolTip = 'Specifies the Currency Code.';
                 }
                 field("Purchasing Department"; Rec."Purchasing Department")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchasing Department.';
+                    ToolTip = 'Specifies the Purchasing Department.';
                     Visible = false;
                 }
             }
@@ -209,38 +180,31 @@ page 5407777 "BET FN IN SLSRPT Archive"
                 Caption = 'Internal Fields';
                 field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the EDI Partner Code.';
+                    ToolTip = 'Specifies the EDI Partner Code.';
                 }
                 field("Document Date (internal)"; Rec."Document Date (internal)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Date (internal).';
+                    ToolTip = 'Specifies the Document Date (internal).';
                 }
                 field("Sales Period Beginning (int.)"; Rec."Sales Period Beginning (int.)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Period Beginning (internal).';
+                    ToolTip = 'Specifies the Sales Period Beginning (internal).';
                 }
                 field("Sales Period End (internal)"; Rec."Sales Period End (internal)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Period End (internal).';
+                    ToolTip = 'Specifies the Sales Period End (internal).';
                 }
                 field("Bill-to Customer No."; Rec."Bill-to Customer No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Bill-to Customer No.';
+                    ToolTip = 'Specifies the Bill-to Customer No.';
                 }
                 field("Currency Code (internal)"; Rec."Currency Code (internal)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Currency Code (internal).';
+                    ToolTip = 'Specifies the Currency Code (internal).';
                 }
                 field("New Posting Date"; Rec."New Posting Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the New Posting Date.';
+                    ToolTip = 'Specifies the New Posting Date.';
                 }
             }
             group(Processing)
@@ -248,23 +212,19 @@ page 5407777 "BET FN IN SLSRPT Archive"
                 Caption = 'Processing';
                 field("SLSRPT Proccesing Type"; Rec."SLSRPT Proccesing Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the SLSRPT Proccesing Type.';
+                    ToolTip = 'Specifies the SLSRPT Proccesing Type.';
                 }
                 field("Create Inv. per Sell-to Cust."; Rec."Create Inv. per Sell-to Cust.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if invoices are created per Sell-to Customer.';
+                    ToolTip = 'Specifies if invoices are created per Sell-to Customer.';
                 }
                 field("SLSRPT Invoice Posting Date"; Rec."SLSRPT Invoice Posting Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the SLSRPT Invoice Posting Date.';
+                    ToolTip = 'Specifies the SLSRPT Invoice Posting Date.';
                 }
                 field("Return Order Mandatory"; Rec."Return Order Mandatory")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if a return order is mandatory.';
+                    ToolTip = 'Specifies if a return order is mandatory.';
                 }
             }
             group("File Information")
@@ -273,40 +233,34 @@ page 5407777 "BET FN IN SLSRPT Archive"
                 Editable = false;
                 field("File Name"; Rec."File Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the File Name.';
+                    ToolTip = 'Specifies the File Name.';
                     Editable = false;
                 }
                 field("Import Date"; Rec."Import Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Import Date.';
+                    ToolTip = 'Specifies the Import Date.';
                     Editable = false;
                 }
                 field("Import Time"; Rec."Import Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Import Time.';
+                    ToolTip = 'Specifies the Import Time.';
                     Editable = false;
                 }
                 field("Event No."; Rec."Event No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Event No.';
+                    ToolTip = 'Specifies the Event No.';
                     Editable = false;
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control71501; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control71500; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -314,65 +268,59 @@ page 5407777 "BET FN IN SLSRPT Archive"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             action("Sales Orders / Return Orders")
             {
-                ApplicationArea = All;
                 Caption = 'Sales Orders / Return Orders';
-                Tooltip = 'Sales Orders / Return Orders';
+                ToolTip = 'Sales Orders / Return Orders';
                 Image = "Order";
-                RunObject = Page "Sales List";
+                RunObject = page "Sales List";
                 RunPageLink = "BET FN Source Type" = const(5079460),
                               "BET FN Source No" = field("No.");
             }
             action("Posted Shipments")
             {
-                ApplicationArea = All;
                 Caption = 'Posted Shipments';
-                Tooltip = 'Posted Shipments';
+                ToolTip = 'Posted Shipments';
                 Image = SalesShipment;
-                RunObject = Page "Posted Sales Shipments";
+                RunObject = page "Posted Sales Shipments";
                 RunPageLink = "BET FN Source Type" = const(5079460),
                               "BET FN Source No" = field("No.");
             }
             action("Posted Sales Invoice")
             {
-                ApplicationArea = All;
                 Caption = 'Posted Sales Invoice';
-                Tooltip = 'Posted Sales Invoice';
+                ToolTip = 'Posted Sales Invoice';
                 Image = Invoice;
-                RunObject = Page "Posted Sales Invoices";
+                RunObject = page "Posted Sales Invoices";
                 RunPageLink = "BET FN Source Type" = const(5079460),
                               "BET FN Source No" = field("No.");
             }
             action("Posted Return Receipts")
             {
-                ApplicationArea = All;
                 Caption = 'Posted Return Receipts';
-                Tooltip = 'Posted Return Receipts';
+                ToolTip = 'Posted Return Receipts';
                 Image = ReturnReceipt;
-                RunObject = Page "Posted Return Receipts";
+                RunObject = page "Posted Return Receipts";
                 RunPageLink = "BET FN Source Type" = const(5079460),
                               "BET FN Source No" = field("No.");
             }
             action("Posted Credit Memos")
             {
-                ApplicationArea = All;
                 Caption = 'Posted Credit Memos';
-                Tooltip = 'Posted Credit Memos';
+                ToolTip = 'Posted Credit Memos';
                 Image = CreditMemo;
-                RunObject = Page "Posted Sales Credit Memos";
+                RunObject = page "Posted Sales Credit Memos";
                 RunPageLink = "BET FN Source Type" = const(5079460),
                               "BET FN Source No" = field("No.");
             }
             action("IN SLSRPT Statistic Entries")
             {
-                ApplicationArea = All;
                 Caption = 'IN SLSRPT Statistic Entries';
-                Tooltip = 'IN SLSRPT Statistic Entries';
+                ToolTip = 'IN SLSRPT Statistic Entries';
                 Image = Statistics;
-                RunObject = Page "BET FN IN SLSRPT Stat Ent List";
+                RunObject = page "BET FN IN SLSRPT Stat Ent List";
                 RunPageLink = "IN SLSRPT Document No." = field("Document No.");
             }
         }
@@ -380,7 +328,6 @@ page 5407777 "BET FN IN SLSRPT Archive"
         {
             action(DownloadFile)
             {
-                ApplicationArea = All;
                 Caption = 'Download file';
                 ToolTip = 'Downloads the file';
                 Image = Export;

@@ -4,10 +4,7 @@
 /// </summary>
 codeunit 5079211 "BET FN Post Assembly Delete"
 {
-    trigger OnRun()
-    begin
 
-    end;
 
     var
         AssemblyDeletionErr: Label 'You cannot delete posted assembly documents that are posted after %1. \\The date is defined by the Allow Assembly Del. Before field in the Fashion Setup window.', Comment = '%1 - Posting Date';

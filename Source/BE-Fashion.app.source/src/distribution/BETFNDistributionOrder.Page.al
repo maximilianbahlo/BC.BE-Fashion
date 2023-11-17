@@ -12,90 +12,78 @@ page 5079293 "BET FN Distribution Order"
     PageType = Document;
     SourceTable = "BET FN Distribution Hdr Sale";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("Document No."; Rec."Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No.';
+                    ToolTip = 'Specifies the Document No.';
                 }
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                 }
                 field("Allocation Type"; Rec."Allocation Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Allocation Type.';
+                    ToolTip = 'Specifies the Allocation Type.';
                     Editable = false;
                     Importance = Promoted;
                 }
                 field("Item Allocation Type"; Rec."Item Allocation Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Allocation Type.';
+                    ToolTip = 'Specifies the Item Allocation Type.';
                     Editable = false;
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Description.';
+                    ToolTip = 'Specifies the Item Description.';
                     Importance = Promoted;
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour.';
+                    ToolTip = 'Specifies the Colour.';
                     Editable = false;
                 }
                 field("Distribute from Location Code"; Rec."Distribute from Location Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the location code from which will be distributed.';
+                    ToolTip = 'Specifies the location code from which will be distributed.';
                     Importance = Promoted;
                 }
                 field("Shipment Date"; Rec."Shipment Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipment Date.';
+                    ToolTip = 'Specifies the Shipment Date.';
                     Editable = false;
                     Importance = Promoted;
                 }
                 field("Contract Quantity"; Rec."Contract Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Contract Quantity.';
+                    ToolTip = 'Specifies the Contract Quantity.';
                 }
             }
             part(DistributionLineSub; "BET FN Distribution Order Subp")
             {
-                ApplicationArea = All;
                 SubPageLink = "Distribution No." = field("No.");
                 SubPageView = sorting("Distribution No.", "Line No.");
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -103,27 +91,25 @@ page 5079293 "BET FN Distribution Order"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Distribution")
             {
                 Caption = 'Distribution';
                 action("List all Distributions")
                 {
-                    ApplicationArea = All;
                     Caption = 'Overview of all distributions';
-                    Tooltip = 'Overview of all distributions';
+                    ToolTip = 'Overview of all distributions';
                     Image = List;
-                    RunObject = Page "BET FN Distribution Shipment D";
+                    RunObject = page "BET FN Distribution Shipment D";
                     RunPageLink = "Allocation Type" = const(Receivable);
                     RunPageView = sorting("No.");
-                    ShortCutKey = 'Shift+Ctrl+L';
+                    ShortcutKey = 'Shift+Ctrl+L';
                 }
                 action(Orders)
                 {
-                    ApplicationArea = All;
                     Caption = 'Sales Orders';
-                    Tooltip = 'Sales Orders';
+                    ToolTip = 'Sales Orders';
                     Image = Document;
 
                     trigger OnAction()
@@ -151,9 +137,8 @@ page 5079293 "BET FN Distribution Order"
                 Caption = 'Line';
                 action("&Order")
                 {
-                    ApplicationArea = All;
                     Caption = 'Sales Order';
-                    Tooltip = 'Sales Order';
+                    ToolTip = 'Sales Order';
                     Image = View;
 
                     trigger OnAction()
@@ -176,16 +161,15 @@ page 5079293 "BET FN Distribution Order"
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("Init Distribution")
                 {
-                    ApplicationArea = All;
                     Caption = 'Init Distribution';
-                    Tooltip = 'Init Distribution';
+                    ToolTip = 'Init Distribution';
                     Image = "Action";
 
                     trigger OnAction()
@@ -206,9 +190,8 @@ page 5079293 "BET FN Distribution Order"
                 }
                 action("Create Orders")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Sales Orders';
-                    Tooltip = 'Create Sales Orders';
+                    ToolTip = 'Create Sales Orders';
                     Image = CreateDocuments;
 
                     trigger OnAction()

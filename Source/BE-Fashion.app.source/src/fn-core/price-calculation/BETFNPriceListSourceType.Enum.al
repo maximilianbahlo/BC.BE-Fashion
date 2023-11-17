@@ -34,7 +34,7 @@ enum 5079206 "BET FN Price List Source Type"
         Caption = 'Retail Action';
     }
     // [calculation]
-    value(5; "Calculation")
+    value(5; Calculation)
     {
         Caption = 'Calculation';
     }

@@ -5,26 +5,23 @@
 table 5079269 "BET FN Warehouse Add Cst"
 {
     Caption = 'Whse. Additional Costs';
-    DrillDownPageID = "BET FN Warehouse Add Cst";
-    LookupPageID = "BET FN Warehouse Add Cst";
+    DrillDownPageId = "BET FN Warehouse Add Cst";
+    LookupPageId = "BET FN Warehouse Add Cst";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Warehouse Shipment No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Warehouse Shipment No.';
             TableRelation = "Warehouse Shipment Header";
         }
         field(2; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(10; Resource; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Resource';
             TableRelation = Resource;
 
@@ -52,12 +49,10 @@ table 5079269 "BET FN Warehouse Add Cst"
         }
         field(11; "Resource Description"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Resource Description';
         }
         field(12; Quantity; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
@@ -65,7 +60,6 @@ table 5079269 "BET FN Warehouse Add Cst"
         }
         field(13; "Unit Price"; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatType = 2;
             BlankZero = true;
             Caption = 'Unit Price';
@@ -73,20 +67,17 @@ table 5079269 "BET FN Warehouse Add Cst"
         }
         field(14; "Source Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Type';
             OptionCaption = 'Manually,From Freight Cost Calculation';
             OptionMembers = Manually,"From Freight Cost Calculation";
         }
         field(15; Empty; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Warehouse Shipment No.';
             Enabled = false;
         }
         field(17; "Is Freight"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Is Freight';
         }
     }

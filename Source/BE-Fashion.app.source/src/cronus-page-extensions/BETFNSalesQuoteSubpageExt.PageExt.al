@@ -11,23 +11,23 @@ pageextension 5079206 "BET FN Sales Quote Subpage Ext" extends "Sales Quote Subf
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Colour.';
+                ToolTip = 'Specifies the Colour.';
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size Run.';
+                ToolTip = 'Specifies the Size Run.';
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size.';
+                ToolTip = 'Specifies the Size.';
             }
 
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the EAN Code.';
+                ToolTip = 'Specifies the EAN Code.';
             }
         }
 
@@ -36,7 +36,7 @@ pageextension 5079206 "BET FN Sales Quote Subpage Ext" extends "Sales Quote Subf
             field("BET FN Suggested Retail Price"; Rec."BET FN Suggested Retail Price")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Suggested Retail Price.';
+                ToolTip = 'Specifies the Suggested Retail Price.';
             }
         }
 
@@ -45,7 +45,7 @@ pageextension 5079206 "BET FN Sales Quote Subpage Ext" extends "Sales Quote Subf
             field("BET FN Shipment Date"; Rec."Shipment Date")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Shipment Date.';
+                ToolTip = 'Specifies the Shipment Date.';
             }
         }
     }
@@ -58,9 +58,9 @@ pageextension 5079206 "BET FN Sales Quote Subpage Ext" extends "Sales Quote Subf
             {
                 ApplicationArea = All;
                 Caption = 'Matrix Input';
-                Tooltip = 'Matrix Input';
+                ToolTip = 'Matrix Input';
                 Image = CalculateLines;
-                ShortCutKey = 'Alt+M';
+                ShortcutKey = 'Alt+M';
 
                 trigger OnAction()
                 var

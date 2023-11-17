@@ -11,7 +11,7 @@ pageextension 5407902 "BET FN Sales List Archive Ext" extends "Sales List Archiv
             field("BET FN Deleted Manually"; Rec."BET FN Deleted Manually")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies if the document was manually deleted.';
+                ToolTip = 'Specifies if the document was manually deleted.';
             }
         }
     }

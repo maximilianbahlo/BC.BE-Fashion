@@ -17,74 +17,60 @@ table 5407836 "BET FN Shipping Agt Trkg Buf"
     {
         field(1; "Entry No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Entry No.';
         }
         field(2; "Label Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Label Line No.';
         }
         field(3; "Tracking Line No."; Integer)
         {
             Caption = 'Tracking Line No.';
-            DataClassification = CustomerContent;
         }
         field(10; "Package No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Package No.';
         }
         #region Retoure
         field(9010; "Event Code"; Text[20])
         {
             Caption = 'Event Code';
-            DataClassification = CustomerContent;
         }
         field(9020; "Shipment Number"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Shipment Number';
         }
         field(9021; "Tracking-ID"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Tracking-ID';
         }
         field(9040; "Tracking Status"; Text[250])
         {
             Caption = 'Tracking Status';
-            DataClassification = CustomerContent;
         }
         field(9041; "Tracking Date"; Date)
         {
             Caption = 'Tracking Date';
-            DataClassification = CustomerContent;
         }
         field(9042; "Tracking Time"; Time)
         {
             Caption = 'Tracking Time';
-            DataClassification = CustomerContent;
         }
         field(9043; "Tracking City"; Text[100])
         {
             Caption = 'Tracking City';
-            DataClassification = CustomerContent;
         }
         field(9044; "Tracking Country"; Text[30])
         {
             Caption = 'Tracking Country';
-            DataClassification = CustomerContent;
         }
         field(9045; "Tracking Recipient"; Text[50])
         {
             Caption = 'Tracking Recipient';
-            DataClassification = CustomerContent;
         }
         field(9046; "Tracking Recipient Descr."; Text[100])
         {
             Caption = 'Tracking Recipient Descr.';
-            DataClassification = CustomerContent;
         }
         #endregion
     }

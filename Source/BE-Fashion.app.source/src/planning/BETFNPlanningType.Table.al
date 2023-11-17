@@ -5,36 +5,31 @@
 table 5138648 "BET FN Planning Type"
 {
     Caption = 'Planning Type';
-    DrillDownPageID = "BET FN Planning Type";
-    LookupPageID = "BET FN Planning Type";
+    DrillDownPageId = "BET FN Planning Type";
+    LookupPageId = "BET FN Planning Type";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(2; Description; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(5; "Write Planning Entries"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Write Planning Entries';
         }
         field(6; "Layout Template"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Layout Template';
             TableRelation = "BET FN Planning Layout Tmplt";
         }
         field(7; "Company Plan"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Company Plan';
             Description = 'Kennzeichen für Umsatzplanung';
 
@@ -44,7 +39,6 @@ table 5138648 "BET FN Planning Type"
         }
         field(8; "Purchase Plan"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Purchase Plan';
             Description = 'Kennzeichen für Einkaufsplanung';
 
@@ -54,7 +48,6 @@ table 5138648 "BET FN Planning Type"
         }
         field(10; Level1; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Level 1';
             TableRelation = "BET FN Planning Level" where(Activated = const(true));
 
@@ -70,7 +63,6 @@ table 5138648 "BET FN Planning Type"
         }
         field(11; Level2; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Level 2';
             TableRelation = "BET FN Planning Level" where(Activated = const(true));
 
@@ -86,7 +78,6 @@ table 5138648 "BET FN Planning Type"
         }
         field(12; Level3; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Level 3';
             TableRelation = "BET FN Planning Level" where(Activated = const(true));
 
@@ -102,7 +93,6 @@ table 5138648 "BET FN Planning Type"
         }
         field(13; Level4; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Level 4';
             TableRelation = "BET FN Planning Level" where(Activated = const(true));
 
@@ -118,7 +108,6 @@ table 5138648 "BET FN Planning Type"
         }
         field(14; Level5; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Level 5';
             TableRelation = "BET FN Planning Level" where(Activated = const(true));
 
@@ -134,7 +123,6 @@ table 5138648 "BET FN Planning Type"
         }
         field(15; Level6; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Level 6';
 
             trigger OnValidate()
@@ -149,13 +137,11 @@ table 5138648 "BET FN Planning Type"
         }
         field(18; "Use Date Level"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Use Date Level';
             Description = 'Datumsebene optional';
         }
         field(20; "Starting Level"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Starting Level';
             Description = 'Einstieg bei Öffnen des Belegs';
             OptionCaption = ' ,Level 1,Level 2,Level 3,Level 4,Level 5';
@@ -168,25 +154,21 @@ table 5138648 "BET FN Planning Type"
         }
         field(120; "Auto Filter On Level Changing"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Auto Filter On Level Changing';
             Description = 'automatisches Filtern beim Wechsel in untere Ebene/Datumsebene';
         }
         field(122; "Dim. Assign. per Purchaser"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Dim. Assign. per Purchaser';
             Description = 'dimension assignment per purchaser';
         }
         field(123; "Check Dim. Assign. Table"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Check Dim. Assign. Table';
             Description = 'use complex assignment with assignment table';
         }
         field(124; "Calculation Type"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Calculation Type';
             Description = 'which calculation model is used';
 
@@ -196,7 +178,6 @@ table 5138648 "BET FN Planning Type"
         }
         field(125; "Type of Calculation"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Type of Calculation';
             Description = 'which calculation model is used';
             OptionMembers = " ",SalesPlan,PurchasePlan,SalesOrderPlan,Quantity;
@@ -209,7 +190,7 @@ table 5138648 "BET FN Planning Type"
         key(Key1; "Code")
         {
             Clustered = true;
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
     }
 
@@ -219,9 +200,9 @@ table 5138648 "BET FN Planning Type"
 
     var
         PlanLevel_GT: Record "BET FN Planning Level";
-        LevelNotAvailableErr: Label 'Level %1 is not available.', Comment = '%1';
-        LevelAlreadyInUseErr: Label 'Level %1 is already in use.', Comment = '%1';
         InsertLevelErr: Label 'Please insert levels starting at 1.';
+        LevelAlreadyInUseErr: Label 'Level %1 is already in use.', Comment = '%1';
+        LevelNotAvailableErr: Label 'Level %1 is not available.', Comment = '%1';
 
     procedure CheckLevel1()
     begin

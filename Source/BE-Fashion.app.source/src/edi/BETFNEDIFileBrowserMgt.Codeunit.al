@@ -38,13 +38,13 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
         BETFNEDIEventJournal: Record "BET FN EDI Event Journal";
         TempBETFNEDIFileBrowser: Record "BET FN EDI File Browser" temporary;
         BETFNEDISetup: Record "BET FN EDI Setup";
-        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
-        ErrorText: Text;
+        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
         IsHandled: Boolean;
-        UnknownMessageNameTxt: Label 'Unknown Message Name';
-        ImportFilesTxt: Label 'Import Files: ';
         IDReceiverDoesNotMatchCompanyGLNErr: Label 'File %1 can not be imported for Company %2. ID Receiver %3 does not match to Company GLN %4.', Comment = '%1 %2 %3 %4';
+        ImportFilesTxt: Label 'Import Files: ';
+        UnknownMessageNameTxt: Label 'Unknown Message Name';
+        ErrorText: Text;
     begin
         BETFNEDISetup.Get();
 
@@ -112,9 +112,9 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
         BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
         BETFNEDIStorage: Interface "BET FN EDI Storage";
         ImportFileList: List of [Text];
-        Line: Text[1024];
-        StringBuffer: Text[250];
         ErrorText: Text;
+        StringBuffer: Text[250];
+        Line: Text[1024];
     begin
         BETFNEDISetup.Get();
         BETFNEDISetup.TestField(Separator);
@@ -176,9 +176,9 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
         BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
         BETFNEDIStorage: Interface "BET FN EDI Storage";
         ImportFileList: List of [Text];
-        Line: Text[1024];
-        StringBuffer: Text[250];
         ErrorText: Text;
+        StringBuffer: Text[250];
+        Line: Text[1024];
     begin
         BETFNEDISetup.Get();
         BETFNEDISetup.TestField(Separator);
@@ -266,8 +266,8 @@ codeunit 5079285 "BET FN EDI File Browser Mgt"
         BETFNEDIEventJournal2: Record "BET FN EDI Event Journal";
         BETFNEDIImportMessage: Codeunit "BET FN EDI Import Message";
         BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
-        ErrorText: Text;
         ErrorDuringImportTxt: Label 'An error occured during the Import. Description: %1.', Comment = '%1';
+        ErrorText: Text;
     begin
         Clear(BETFNEDIImportMessage);
         BETFNEDIImportMessage.SetInEdiSourceType(MessageType);

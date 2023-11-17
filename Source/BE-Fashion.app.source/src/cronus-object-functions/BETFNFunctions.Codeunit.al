@@ -13,10 +13,6 @@ codeunit 5079431 "BET FN Functions"
     ObsoleteTag = '22.0';
 
 
-    trigger OnRun()
-    begin
-    end;
-
     var
         PostConfirmQst: Label 'Do you want to post the %1?', Comment = '%1 = Document Type';
 

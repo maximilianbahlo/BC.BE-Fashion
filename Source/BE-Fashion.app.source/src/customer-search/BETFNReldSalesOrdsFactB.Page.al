@@ -12,53 +12,46 @@ page 5407528 "BET FN Reld Sales Ords FactB"
     PageType = ListPart;
     SourceTable = "BET FN Related Sales Order Buf";
     SourceTableTemporary = true;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Order No."; Rec."Order No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order No.';
+                    ToolTip = 'Specifies the Order No.';
                 }
                 field("Sell-to Customer No."; Rec."Sell-to Customer No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sell-to Customer No.';
+                    ToolTip = 'Specifies the Sell-to Customer No.';
                     Visible = false;
                 }
                 field("Sell-to Name"; Rec."Sell-to Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sell-to Name.';
+                    ToolTip = 'Specifies the Sell-to Name.';
                 }
                 field("Outstanding Quantity"; Rec."Outstanding Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Outstanding Quantity.';
+                    ToolTip = 'Specifies the Outstanding Quantity.';
                 }
                 field("Outstanding Amount"; Rec."Outstanding Amount")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Outstanding Amount.';
+                    ToolTip = 'Specifies the Outstanding Amount.';
                 }
                 field("Qty. shipped"; Rec."Qty. shipped")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipped Quantity.';
+                    ToolTip = 'Specifies the Shipped Quantity.';
                 }
                 field("First Delivery Date"; Rec."First Delivery Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the First Delivery Date.';
+                    ToolTip = 'Specifies the First Delivery Date.';
                 }
                 field("Last Delivery Date"; Rec."Last Delivery Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Last Delivery Date.';
+                    ToolTip = 'Specifies the Last Delivery Date.';
                 }
             }
         }
@@ -66,13 +59,12 @@ page 5407528 "BET FN Reld Sales Ords FactB"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(OpenCard)
             {
-                ApplicationArea = All;
                 Caption = 'Show Document';
-                Tooltip = 'Show Document';
+                ToolTip = 'Show Document';
                 Image = Document;
 
                 trigger OnAction()

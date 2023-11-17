@@ -3,29 +3,21 @@
 /// </summary>
 codeunit 5407735 "BET FN Collective Inv Lt Mgt"
 {
-    // beterna MTH 08.10.18 übernommen aus BB
-    // beterna KWE 09.05.19 - Code-Isolierung: DotNetDialogFunctions entfernt
-    // beterna CLI 24.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
-    // beterna CLI 02.10.19 Entfernung OPP-Modul
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure GetDocuments(InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr")
     var
-        Customer_LT: Record Customer;
         InvoiceListLine_LT: Record "BET FN Collective Inv Lt Ln";
         CustLedgerEntry_LT: Record "Cust. Ledger Entry";
-        VATEntry_LT: Record "VAT Entry";
-        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
+        Customer_LT: Record Customer;
         SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
-        NextLineNo_L: Integer;
+        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
+        VATEntry_LT: Record "VAT Entry";
         DocExists_L: Boolean;
         DocType_L: Integer;
-        ExistingLinesWillBeDeletedQst: Label 'Existing lines for document %1 will be deleted during recalculation. Do you want to continue?', Comment = '%1';
+        NextLineNo_L: Integer;
         ChooseFilterToGroupDocumentsErr: Label 'Please choose either %1 or %2 as a filter to group the documents.', Comment = '%1 %2';
+        ExistingLinesWillBeDeletedQst: Label 'Existing lines for document %1 will be deleted during recalculation. Do you want to continue?', Comment = '%1';
     begin
         //test fields
         InvoiceListHeader_PT.TestField(Canceled, false);
@@ -201,10 +193,10 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
 
     procedure PrintAllDocuments(InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr")
     var
-        SalesInvoiceHeader2_LT: Record "Sales Invoice Header";
-        ReportSelections_LT: Record "Report Selections";
         InvoiceListLine_LT: Record "BET FN Collective Inv Lt Ln";
+        ReportSelections_LT: Record "Report Selections";
         SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
+        SalesInvoiceHeader2_LT: Record "Sales Invoice Header";
     begin
         InvoiceListLine_LT.Reset();
         InvoiceListLine_LT.SetFilter("Document No.", InvoiceListHeader_PT."No.");
@@ -258,22 +250,22 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
     /// <param name="InvoiceListHeader_PT"></param>
     procedure PrintAllDocumentsAsPDF2(InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr")
     var
-        ReportSelections_LT: Record "Report Selections";
         InvoiceListLine_LT: Record "BET FN Collective Inv Lt Ln";
-        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
+        ReportSelections_LT: Record "Report Selections";
         SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
+        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         DataCompression: Codeunit "Data Compression";
-        ZipTempBlob: Codeunit "Temp Blob";
         TempBlob: Codeunit "Temp Blob";
+        ZipTempBlob: Codeunit "Temp Blob";
         RecRef: RecordRef;
-        PDFOutStream: OutStream;
         PDFInStream: InStream;
         ZipInStream: InStream;
+        CreatingPDFDocumentsTxt: Label 'Creating PDF Documents for %1s...', Comment = '%1';
+        PDFOutStream: OutStream;
         ZipOutStream: OutStream;
         // Path_L: Text;
         File_L: Text;
-        CreatingPDFDocumentsTxt: Label 'Creating PDF Documents for %1s...', Comment = '%1';
         ToFile: Text;
     begin
         DataCompression.CreateZipArchive();
@@ -350,18 +342,18 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
 
     procedure CreateEDIINVOIC(InvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr"; AskConfirm_P: Boolean)
     var
-        InvoiceListLine_LT: Record "BET FN Collective Inv Lt Ln";
         InvoiceListLine2_LT: Record "BET FN Collective Inv Lt Ln";
-        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
-        SalesCreditMemoHeader_LT: Record "Sales Cr.Memo Header";
+        InvoiceListLine_LT: Record "BET FN Collective Inv Lt Ln";
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
-        EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
+        SalesCreditMemoHeader_LT: Record "Sales Cr.Memo Header";
+        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
         DocumentCreated_L: Boolean;
         Database_L: Integer;
         CreateOUTINVOICTxt: Label 'Create OUT INVOIC';
-        NoDocumentCreatedMsg: Label 'No Document created.';
         DoYouWantToSendContainedDataQst: Label 'Do you really want to send the contained data as EDI INVOIC?';
+        NoDocumentCreatedMsg: Label 'No Document created.';
     begin
         InvoiceListHeader_PT.TestField(Status, InvoiceListHeader_PT.Status::Released);
 
@@ -423,8 +415,8 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
     var
         InvoiceListLine_LT: Record "BET FN Collective Inv Lt Ln";
         Customer_LT: Record Customer;
-        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
         SalesCreditMemoHeader_LT: Record "Sales Cr.Memo Header";
+        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
     begin
         InvoiceListLine_LT.Reset();
         InvoiceListLine_LT.SetRange("Document No.", InvoiceListHeader_PT."No.");

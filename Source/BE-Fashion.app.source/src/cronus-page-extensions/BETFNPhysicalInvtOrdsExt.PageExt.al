@@ -6,15 +6,15 @@ pageextension 5407720 "BET FN Physical Invt Ords Ext" extends "Physical Inventor
 {
     actions
     {
-        addfirst(processing)
+        addfirst(Processing)
         {
             action("BET FN Physical Inventory Management")
             {
                 ApplicationArea = All;
                 Caption = 'Phys. Inventory Management';
-                Tooltip = 'Phys. Inventory Management';
+                ToolTip = 'Phys. Inventory Management';
                 Image = DataEntry;
-                RunObject = Page "BET FN Physical Inventory Mgt";
+                RunObject = page "BET FN Physical Inventory Mgt";
             }
         }
         modify("Phys. Inventory Order Diff.")

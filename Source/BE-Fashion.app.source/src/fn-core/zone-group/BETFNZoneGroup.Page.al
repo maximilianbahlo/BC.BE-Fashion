@@ -12,23 +12,20 @@ page 5232656 "BET FN Zone Group"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Description.';
                 }
                 field("No. of Zones assigned"; Rec."No. of Zones assigned")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the No. of Zones assigned.';
                 }
             }
@@ -37,14 +34,13 @@ page 5232656 "BET FN Zone Group"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(AllocatedZones)
             {
-                ApplicationArea = All;
                 Caption = 'Allocated Zones';
                 Image = Line;
-                RunObject = Page "BET FN Zone Assigned";
+                RunObject = page "BET FN Zone Assigned";
                 RunPageLink = "Zone Group" = field(Code);
                 RunPageView = sorting("Zone Group", "Location Code");
                 ToolTip = 'Allocated Zones';

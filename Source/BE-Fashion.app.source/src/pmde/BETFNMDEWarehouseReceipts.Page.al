@@ -21,41 +21,40 @@ page 5407717 "BET FN MDE Warehouse Receipts"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = Warehouse;
                     ToolTip = 'Specifies the number of the involved entry or record, according to the specified number series.';
                 }
                 field("Destination Type"; Rec."BET FN Destination Type")
                 {
-                    Tooltip = 'Specifies the value of the Destination Type field.';
+                    ToolTip = 'Specifies the value of the Destination Type field.';
                     ApplicationArea = All;
                 }
                 field("Destination No."; Rec."BET FN Destination No")
                 {
-                    Tooltip = 'Specifies the value of the Destination No. field.';
+                    ToolTip = 'Specifies the value of the Destination No. field.';
                     ApplicationArea = All;
                 }
                 field("Destination Name"; Rec."BET FN Destination Name")
                 {
-                    Tooltip = 'Specifies the value of the Destination Name field.';
+                    ToolTip = 'Specifies the value of the Destination Name field.';
                     ApplicationArea = All;
                 }
                 field("Total Quantity"; Rec."BET FN Total Quantity")
                 {
-                    Tooltip = 'Specifies the value of the Total Quantity field.';
+                    ToolTip = 'Specifies the value of the Total Quantity field.';
                     ApplicationArea = All;
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
@@ -72,7 +71,7 @@ page 5407717 "BET FN MDE Warehouse Receipts"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Receipt")
             {
@@ -80,10 +79,9 @@ page 5407717 "BET FN MDE Warehouse Receipts"
                 Image = Receipt;
                 action("Co&mments")
                 {
-                    ApplicationArea = Warehouse;
                     Caption = 'Comments';
                     Image = ViewComments;
-                    RunObject = Page "Warehouse Comment Sheet";
+                    RunObject = page "Warehouse Comment Sheet";
                     RunPageLink = "Table Name" = const("Whse. Receipt"),
                                   Type = const(" "),
                                   "No." = field("No.");
@@ -91,10 +89,9 @@ page 5407717 "BET FN MDE Warehouse Receipts"
                 }
                 action("Posted &Whse. Receipts")
                 {
-                    ApplicationArea = Warehouse;
                     Caption = 'Posted Whse. Receipts';
                     Image = PostedReceipts;
-                    RunObject = Page "Posted Whse. Receipt List";
+                    RunObject = page "Posted Whse. Receipt List";
                     RunPageLink = "Whse. Receipt No." = field("No.");
                     RunPageView = sorting("Whse. Receipt No.");
                     ToolTip = 'View the quantity that has been posted as received.';
@@ -106,10 +103,9 @@ page 5407717 "BET FN MDE Warehouse Receipts"
                 Image = Line;
                 action(Card)
                 {
-                    ApplicationArea = Warehouse;
                     Caption = 'Card';
                     Image = EditLines;
-                    ShortCutKey = 'Shift+F7';
+                    ShortcutKey = 'Shift+F7';
                     ToolTip = 'View or change detailed information about the record on the document or journal line.';
 
                     trigger OnAction()

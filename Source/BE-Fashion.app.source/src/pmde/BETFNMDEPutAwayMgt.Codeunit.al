@@ -5,9 +5,7 @@
 /// </summary>
 codeunit 5407668 "BET FN MDE Put Away Mgt"
 {
-    trigger OnRun()
-    begin
-    end;
+
 
     var
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";

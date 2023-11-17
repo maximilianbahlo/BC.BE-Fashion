@@ -21,30 +21,30 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
 
     procedure ExportGlobalTempRecToFile(SummarizedExport_P: Boolean)
     var
-        EDISetup_LT: Record "BET FN EDI Setup";
-        TempOUTINVRPTHeaderTemp_LTT: Record "BET FN OUT INVRPT Header" temporary;
-        OUTINVRPTHeader_LT: Record "BET FN OUT INVRPT Header";
-        OUTINVRPTHeader2_LT: Record "BET FN OUT INVRPT Header";
-        OUTINVRPTLine_LT: Record "BET FN OUT INVRPT Line";
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
+        EDISetup_LT: Record "BET FN EDI Setup";
+        OUTINVRPTHeader2_LT: Record "BET FN OUT INVRPT Header";
+        OUTINVRPTHeader_LT: Record "BET FN OUT INVRPT Header";
+        TempOUTINVRPTHeaderTemp_LTT: Record "BET FN OUT INVRPT Header" temporary;
+        OUTINVRPTLine_LT: Record "BET FN OUT INVRPT Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         RecRef_LTR: RecordRef;
-        BETFNEDIStorage: Interface "BET FN EDI Storage";
-        ExportFileList: List of [Text];
         IsHandled: Boolean;
         WriteStatus: Boolean;
         LastFieldNo_L: Integer;
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
         ExportingToFileTxt: Label 'Exporting to file';
+        ExportFileList: List of [Text];
         ConstSeparator_L: Text;
-        ErrorResponse: Text[250];
         FileName_L: Text;
         FullFileName: Text;
         LastReceiverID: Text;
         Line_L: Text;
+        ErrorResponse: Text[250];
         StartTime: Time;
     begin
         IsHandled := false;
@@ -65,7 +65,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                 repeat
                     if SummarizedExport_P then begin
                         if (LastReceiverID <> '') and (LastReceiverID <> TempOUTINVRPTHeaderTemp_GTT."ID Receiver") then begin
-                            TempOUTINVRPTHeaderTemp_LTT.reset();
+                            TempOUTINVRPTHeaderTemp_LTT.Reset();
                             if TempOUTINVRPTHeaderTemp_LTT.FindSet() then begin
                                 FileName_L := EDIMgt_LC.GetFileName(TempOUTINVRPTHeaderTemp_LTT."Message Name", TempOUTINVRPTHeaderTemp_LTT."No.");
                                 BETFNEDIStorage := EDISetup_LT."Storage Provider";
@@ -91,7 +91,7 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                                 until TempOUTINVRPTHeaderTemp_LTT.Next() = 0;
                             end;
 
-                            clear(ExportFileList);
+                            Clear(ExportFileList);
                             TempOUTINVRPTHeaderTemp_LTT.Reset();
                             TempOUTINVRPTHeaderTemp_LTT.DeleteAll();
                         end;
@@ -164,12 +164,12 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                         if OUTINVRPTHeader2_LT.IsEmpty() then
                             EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTINVRPTHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
 
-                        clear(ExportFileList);
+                        Clear(ExportFileList);
                     end;
                 until TempOUTINVRPTHeaderTemp_GTT.Next() = 0;
 
             if SummarizedExport_P then begin
-                TempOUTINVRPTHeaderTemp_LTT.reset();
+                TempOUTINVRPTHeaderTemp_LTT.Reset();
                 if TempOUTINVRPTHeaderTemp_LTT.FindSet() then begin
                     FileName_L := EDIMgt_LC.GetFileName(TempOUTINVRPTHeaderTemp_LTT."Message Name", TempOUTINVRPTHeaderTemp_LTT."No.");
                     BETFNEDIStorage := EDISetup_LT."Storage Provider";
@@ -194,15 +194,15 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                             EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTINVRPTHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
                     until TempOUTINVRPTHeaderTemp_LTT.Next() = 0;
                 end;
-                clear(ExportFileList);
+                Clear(ExportFileList);
             end;
         end;
     end;
 
     procedure AddINVRPTToGlobalTempRec(OUTINVRPTHeader_PT: Record "BET FN OUT INVRPT Header")
     var
-        OUTINVRPTHeader_LT: Record "BET FN OUT INVRPT Header";
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
+        OUTINVRPTHeader_LT: Record "BET FN OUT INVRPT Header";
     begin
         if not OUTINVRPTHeader_LT.Get(OUTINVRPTHeader_PT."No.") then
             exit;
@@ -220,9 +220,9 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
     procedure CreateOutInvrptEntryTransferFromItemLedgerEntry(ItemLedgerEntry_PT: Record "Item Ledger Entry")
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
+        EDIPartner_LT: Record "BET FN EDI Partner";
         Item_LT: Record Item;
         Location_LT: Record Location;
-        EDIPartner_LT: Record "BET FN EDI Partner";
         TransferShipmentHeader_LT: Record "Transfer Shipment Header";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         NextEntryNo_L: Integer;
@@ -295,8 +295,8 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
     procedure CheckIfOutInvrptEntryTransferShouldBeCreateFromItemLedgerEntry(var ItemLedgerEntry_PT: Record "Item Ledger Entry"; ItemNo_P: Code[20]; LocationCode_P: Code[10]): Boolean
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
-        Item_LT: Record Item;
         EDIPartner_LT: Record "BET FN EDI Partner";
+        Item_LT: Record Item;
         Location_LT: Record Location;
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
     begin
@@ -342,11 +342,11 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
     procedure CreateOutInvrptEntryTransferFromValueEntry(ValueEntry_PT: Record "Value Entry")
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
-        Item_LT: Record Item;
         EDIPartner_LT: Record "BET FN EDI Partner";
+        Item_LT: Record Item;
+        ItemLedgerEntry_LT: Record "Item Ledger Entry";
         Location_LT: Record Location;
         TransferShipmentHeader_LT: Record "Transfer Shipment Header";
-        ItemLedgerEntry_LT: Record "Item Ledger Entry";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         NextEntryNo_L: Integer;
     begin
@@ -421,8 +421,8 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
     procedure CheckIfOutInvrptEntryTransferShouldBeCreate(var ValueEntry_PT: Record "Value Entry"; ItemNo_P: Code[20]; LocationCode_P: Code[10]): Boolean
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
-        Item_LT: Record Item;
         EDIPartner_LT: Record "BET FN EDI Partner";
+        Item_LT: Record Item;
         Location_LT: Record Location;
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
     begin
@@ -471,8 +471,8 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
     procedure CreateOutInvrptEntryPhysInventoryFromPhysEntry(var PhysInventoryLedgerEntry_PT: Record "Phys. Inventory Ledger Entry")
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
-        Item_LT: Record Item;
         EDIPartner_LT: Record "BET FN EDI Partner";
+        Item_LT: Record Item;
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         NextEntryNo_L: Integer;
     begin
@@ -530,8 +530,8 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
     procedure CheckIfOutInvrptEntryPhysInventoryShouldBeCreate(var PhysInventoryLedgerEntry_PT: Record "Phys. Inventory Ledger Entry"; ItemNo_P: Code[20]; LocationCode_P: Code[10]): Boolean
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
-        Item_LT: Record Item;
         EDIPartner_LT: Record "BET FN EDI Partner";
+        Item_LT: Record Item;
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
     begin
         // Pro Artikelposten darf es nur einen Export Posten vom Typ OUT INVRPT Posten geben...
@@ -560,8 +560,8 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
     procedure CreateOutInvrptEntryAdjustmentFromItemLedgerEntry(ItemLedgerEntry_PT: Record "Item Ledger Entry")
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
-        Item_LT: Record Item;
         EDIPartner_LT: Record "BET FN EDI Partner";
+        Item_LT: Record Item;
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         NextEntryNo_L: Integer;
     begin
@@ -619,8 +619,8 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
     procedure CheckIfOutInvrptEntryAdjShouldBeCreateFromItemLedgerEntry(var ItemLedgerEntry_PT: Record "Item Ledger Entry"; ItemNo_P: Code[20]; LocationCode_P: Code[10]): Boolean
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
-        Item_LT: Record Item;
         EDIPartner_LT: Record "BET FN EDI Partner";
+        Item_LT: Record Item;
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
     begin
         // beterna TSC 22.08.2017 ...
@@ -754,8 +754,8 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
 
     procedure CreateOutInvrptLineFromEdiExportLine(var OUTINVRPTHeader_PT: Record "BET FN OUT INVRPT Header"; var EDIExportHeader_PT: Record "BET FN EDI Export Header"; EDIExportLine_PT: Record "BET FN EDI Export Line"; var NextLineNo_P: Integer; var NextPosNo_P: Integer)
     var
-        OUTINVRPTLine_LT: Record "BET FN OUT INVRPT Line";
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
+        OUTINVRPTLine_LT: Record "BET FN OUT INVRPT Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
     begin
         // Neue Funktion zu Erstellung von OUT SLSRPT
@@ -792,14 +792,14 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
 
     procedure CheckEDIInformation(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; EDIExportHeader_PT: Record "BET FN EDI Export Header"): Boolean
     var
-        EDISLSRPTExportLine_LT: Record "BET FN EDI Export Line";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
+        EDISLSRPTExportLine_LT: Record "BET FN EDI Export Line";
         OUTINVRPTHeader_LT: Record "BET FN OUT INVRPT Header";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         Parameter_L: Code[10];
-        ErrorText_L: Text;
-        NoExportExistingExportLinesErr: Label 'No Export existing export lines.';
         DocumentIsEmptyErr: Label 'Document %1, Line %2, Field %3 is empty.', Comment = '%1 %2 %3';
+        NoExportExistingExportLinesErr: Label 'No Export existing export lines.';
+        ErrorText_L: Text;
     begin
         // Prüft den Export Entry auf Fehler
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
@@ -948,13 +948,13 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
 
     procedure CreateEDIExportEntriesForFullExport(BETFNEDIPartner: Record "BET FN EDI Partner"; VendorNo: Code[20])
     var
-        BETFNEDIExportEntry: Record "BET FN EDI Export Entry";
-        Location: Record Location;
         BETFNEAN: Record "BET FN EAN";
+        BETFNEDIExportEntry: Record "BET FN EDI Export Entry";
         ItemVariant: Record "Item Variant";
+        Location: Record Location;
         BETFNOUTINVRPTCalcInv: Query "BET FN OUT INVRPT Calc. Inv.";
-        EntryNo: Integer;
         IsHandled: Boolean;
+        EntryNo: Integer;
     begin
         IsHandled := false;
         OnBeforeCreateEDIExportEntriesForFullExportsBETFNEDIPartner(BETFNEDIPartner, VendorNo, IsHandled);
@@ -1034,8 +1034,8 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
 
     local procedure CheckCreateEDIExportEntryForEDIPartnerAndLocation(BETFNEDIPartner: Record "BET FN EDI Partner"; Location: Record Location): Boolean
     var
-        Result: Boolean;
         IsHandled: Boolean;
+        Result: Boolean;
     begin
         IsHandled := false;
         Result := false;

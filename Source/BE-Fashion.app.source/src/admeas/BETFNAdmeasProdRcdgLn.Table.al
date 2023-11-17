@@ -13,39 +13,32 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
     {
         field(1; "Admeas. Prod. Dev. Doc. No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Admeas. Prod. Dev. Doc. No.';
         }
         field(2; "Recording No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Recording No.';
         }
         field(3; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(4; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(5; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(6; Description; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(7; "Line Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line';
             InitValue = Admeasurement;
             OptionCaption = 'Size,Admeasurement';
@@ -53,29 +46,24 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(8; "Admeasurement Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Admeasurement Code';
         }
         field(9; "Admeas. Scale No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Admeas. Scale No.';
             TableRelation = "BET FN Admeasurement Scale";
         }
         field(10; "Admeas. Scale Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Admeas. Scale Line No.';
         }
         field(11; Tolerance; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Tolerance';
             Description = 'beterna FD 25.07.17';
         }
         field(101; "Size 1"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 1';
 
             trigger OnValidate()
@@ -86,7 +74,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(102; "Size 2"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 2';
 
             trigger OnValidate()
@@ -97,7 +84,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(103; "Size 3"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 3';
 
             trigger OnValidate()
@@ -108,7 +94,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(104; "Size 4"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 4';
 
             trigger OnValidate()
@@ -119,7 +104,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(105; "Size 5"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 5';
 
             trigger OnValidate()
@@ -130,7 +114,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(106; "Size 6"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 6';
 
             trigger OnValidate()
@@ -141,7 +124,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(107; "Size 7"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 7';
 
             trigger OnValidate()
@@ -152,7 +134,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(108; "Size 8"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 8';
 
             trigger OnValidate()
@@ -163,7 +144,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(109; "Size 9"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 9';
 
             trigger OnValidate()
@@ -174,7 +154,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(110; "Size 10"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 10';
 
             trigger OnValidate()
@@ -185,7 +164,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(111; "Size 11"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 11';
 
             trigger OnValidate()
@@ -196,7 +174,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(112; "Size 12"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 12';
 
             trigger OnValidate()
@@ -207,7 +184,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(113; "Size 13"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 13';
 
             trigger OnValidate()
@@ -218,7 +194,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(114; "Size 14"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 14';
             Editable = true;
 
@@ -230,7 +205,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(115; "Size 15"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 15';
 
             trigger OnValidate()
@@ -241,7 +215,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(116; "Size 16"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 16';
 
             trigger OnValidate()
@@ -252,7 +225,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(117; "Size 17"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 17';
 
             trigger OnValidate()
@@ -263,7 +235,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(118; "Size 18"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 18';
 
             trigger OnValidate()
@@ -274,7 +245,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(119; "Size 19"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 19';
 
             trigger OnValidate()
@@ -285,7 +255,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(120; "Size 20"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 20';
             Editable = true;
 
@@ -297,7 +266,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(201; "Difference 1"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -307,7 +275,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(202; "Difference 2"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -317,7 +284,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(203; "Difference 3"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -327,7 +293,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(204; "Difference 4"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -337,7 +302,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(205; "Difference 5"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -347,7 +311,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(206; "Difference 6"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -357,7 +320,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(207; "Difference 7"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -367,7 +329,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(208; "Difference 8"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -377,7 +338,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(209; "Difference 9"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -387,7 +347,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(210; "Difference 10"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -397,7 +356,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(211; "Difference 11"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -407,7 +365,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(212; "Difference 12"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -417,7 +374,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(213; "Difference 13"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -427,7 +383,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(214; "Difference 14"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Difference';
             Editable = true;
 
@@ -438,7 +393,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(215; "Difference 15"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -448,7 +402,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(216; "Difference 16"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -458,7 +411,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(217; "Difference 17"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -468,7 +420,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(218; "Difference 18"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -478,7 +429,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(219; "Difference 19"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Difference';
 
             trigger OnValidate()
@@ -488,7 +438,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(220; "Difference 20"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Difference';
             Editable = true;
 
@@ -499,7 +448,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(301; "Reference 1"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Reference 1';
 
             trigger OnValidate()
@@ -510,7 +458,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(302; "Reference 2"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Reference 2';
 
             trigger OnValidate()
@@ -521,7 +468,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(303; "Reference 3"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Reference 3';
 
             trigger OnValidate()
@@ -532,7 +478,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(304; "Reference 4"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Referenz 4';
 
             trigger OnValidate()
@@ -543,7 +488,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(305; "Reference 5"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Reference 5';
 
             trigger OnValidate()
@@ -554,7 +498,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(306; "Reference 6"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Reference 6';
 
             trigger OnValidate()
@@ -565,7 +508,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(307; "Reference 7"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Reference 7';
 
             trigger OnValidate()
@@ -576,7 +518,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(308; "Reference 8"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Reference 8';
 
             trigger OnValidate()
@@ -587,7 +528,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(309; "Reference 9"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Reference 9';
 
             trigger OnValidate()
@@ -598,7 +538,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(310; "Reference 10"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Reference 10';
 
             trigger OnValidate()
@@ -609,7 +548,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(311; "Reference 11"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Reference 11';
 
             trigger OnValidate()
@@ -620,7 +558,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(312; "Reference 12"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Reference 12';
 
             trigger OnValidate()
@@ -631,7 +568,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(313; "Reference 13"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Reference 13';
 
             trigger OnValidate()
@@ -642,7 +578,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(314; "Reference 14"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Reference 14';
             Editable = true;
 
@@ -654,7 +589,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(315; "Reference 15"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Reference 15';
 
             trigger OnValidate()
@@ -665,7 +599,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(316; "Reference 16"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Reference 16';
 
             trigger OnValidate()
@@ -676,7 +609,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(317; "Reference 17"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Reference 17';
 
             trigger OnValidate()
@@ -687,7 +619,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(318; "Reference 18"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Reference 18';
 
             trigger OnValidate()
@@ -698,7 +629,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(319; "Reference 19"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Reference 19';
 
             trigger OnValidate()
@@ -709,7 +639,6 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
         }
         field(320; "Reference 20"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Referenz 20';
             Editable = true;
 
@@ -784,14 +713,14 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
 
     procedure CalcStyleEmphasis(AdmeasProdRecordingLine_PT: Record "BET FN Admeas Prod Rcdg Ln"; xRefValue_P: Code[20]; RefValue_P: Code[20]; nRefValue_P: Code[20]; Diff_P: Code[20]; var Style_P: Text)
     var
-        xRefValue_L: Decimal;
-        RefValue_L: Decimal;
+        Diff_L: Decimal;
+        nDiff_L: Decimal;
         nRefValue_L: Decimal;
         RefDiff_L: Decimal;
-        xDiff_L: Decimal;
-        nDiff_L: Decimal;
-        Diff_L: Decimal;
+        RefValue_L: Decimal;
         Tolerance_L: Decimal;
+        xDiff_L: Decimal;
+        xRefValue_L: Decimal;
     begin
         // beterna FD 25.07.17
         GetPDMSetup();

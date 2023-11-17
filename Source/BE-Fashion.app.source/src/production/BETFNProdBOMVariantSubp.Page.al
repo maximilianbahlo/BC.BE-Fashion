@@ -17,217 +17,184 @@ page 5079429 "BET FN Prod BOM Variant Subp"
     PopulateAllFields = true;
     SaveValues = true;
     SourceTable = "Production BOM Line";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control5079231)
             {
                 ShowCaption = false;
                 field(Type; Rec.Type)
                 {
-                    Tooltip = 'Specifies the value of the Type field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Type field.';
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                 }
                 field("Model No."; Rec."BET FN Model No")
                 {
-                    Tooltip = 'Specifies the value of the Model No. field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Model No. field.';
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                     Visible = false;
                 }
                 field("Model No. 2"; Rec."BET FN Model No 2")
                 {
-                    Tooltip = 'Specifies the value of the Model No. 2 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Model No. 2 field.';
                 }
                 field("Model Variant"; Rec."BET FN Model Variant")
                 {
-                    Tooltip = 'Specifies the value of the Model Variant field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Model Variant field.';
                     Caption = 'Model Variant';
                     Visible = false;
                 }
                 field("Line No."; Rec."Line No.")
                 {
-                    Tooltip = 'Specifies the value of the Line No. field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Line No. field.';
                     Visible = false;
                 }
                 field("Prod. BOM Line No. Base"; Rec."BET FN Prod BOM Ln No Base")
                 {
-                    Tooltip = 'Specifies the value of the Prod. BOM Line No. Base field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Prod. BOM Line No. Base field.';
                     Visible = false;
                 }
                 field("Model Size Run"; Rec."BET FN Model Size Run")
                 {
-                    Tooltip = 'Specifies the value of the Model Size Run field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Model Size Run field.';
                 }
                 field("Model Size"; Rec."BET FN Model Size")
                 {
-                    Tooltip = 'Specifies the value of the Model Size field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Model Size field.';
                 }
                 field("Model Colour"; Rec."BET FN Model Colour")
                 {
-                    Tooltip = 'Specifies the value of the Model Colour field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Model Colour field.';
                 }
                 field("No."; Rec."No.")
                 {
-                    Tooltip = 'Specifies the value of the No. field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the No. field.';
                     Lookup = true;
-                    LookupPageID = "Item List";
+                    LookupPageId = "Item List";
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                 }
                 field("No. 2"; Rec."BET FN No 2")
                 {
-                    Tooltip = 'Specifies the value of the No. 2 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the No. 2 field.';
                 }
                 field(Description; Rec.Description)
                 {
-                    Tooltip = 'Specifies the value of the Description field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Description field.';
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    Tooltip = 'Specifies the value of the Variant Code field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Variant Code field.';
                     Caption = 'Component Variant Code';
                     Visible = false;
                 }
                 field("Ingredient Size Run"; Rec."BET FN Ingredient Size Run")
                 {
-                    Tooltip = 'Specifies the value of the Ingredient Size Run field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Ingredient Size Run field.';
                 }
                 field("Ingredient Size"; Rec."BET FN Ingredient Size")
                 {
-                    Tooltip = 'Specifies the value of the Ingredient Size field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Ingredient Size field.';
                 }
                 field("Ingredient Colour"; Rec."BET FN Ingredient Colour")
                 {
-                    Tooltip = 'Specifies the value of the Ingredient Colour field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Ingredient Colour field.';
                 }
                 field(Position; Rec.Position)
                 {
-                    Tooltip = 'Specifies the value of the Position field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Position field.';
                     Visible = false;
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    Tooltip = 'Specifies the value of the Quantity field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Quantity field.';
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                 }
                 field("Will Be Provided"; Rec."BET FN Will Be Provided")
                 {
-                    Tooltip = 'Specifies the value of the Will Be Provided field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Will Be Provided field.';
                 }
                 field("Ingredient Vendor No."; Rec."BET FN Ingredient Vendor No")
                 {
-                    Tooltip = 'Specifies the value of the Ingredient Vendor No. field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Ingredient Vendor No. field.';
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                 }
                 field("Ingredient Vendor Item No."; Rec."BET FN Ingredient Vend Item No")
                 {
-                    Tooltip = 'Specifies the value of the Ingredient Vendor Item No. field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Ingredient Vendor Item No. field.';
                     Style = Strong;
                     StyleExpr = Emphasize_G;
                 }
                 field("Calculation Formula"; Rec."Calculation Formula")
                 {
-                    Tooltip = 'Specifies the value of the Calculation Formula field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Calculation Formula field.';
                     Visible = false;
                 }
                 field(Length; Rec.Length)
                 {
-                    Tooltip = 'Specifies the value of the Length field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Length field.';
                     Visible = false;
                 }
                 field(Width; Rec.Width)
                 {
-                    Tooltip = 'Specifies the value of the Width field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Width field.';
                     Visible = false;
                 }
                 field(Depth; Rec.Depth)
                 {
-                    Tooltip = 'Specifies the value of the Depth field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Depth field.';
                     Visible = false;
                 }
                 field(Weight; Rec.Weight)
                 {
-                    Tooltip = 'Specifies the value of the Weight field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Weight field.';
                     Visible = false;
                 }
                 field("Quantity per"; Rec."Quantity per")
                 {
-                    Tooltip = 'Specifies the value of the Quantity per field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Quantity per field.';
                     Visible = false;
                 }
                 field("Unit of Measure Code"; Rec."Unit of Measure Code")
                 {
-                    Tooltip = 'Specifies the value of the Unit of Measure Code field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Unit of Measure Code field.';
                 }
                 field("Scrap %"; Rec."Scrap %")
                 {
-                    Tooltip = 'Specifies the value of the Scrap % field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Scrap % field.';
                     Visible = false;
                 }
                 field("Routing Link Code"; Rec."Routing Link Code")
                 {
-                    Tooltip = 'Specifies the value of the Routing Link Code field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Routing Link Code field.';
                 }
                 field("Position 2"; Rec."Position 2")
                 {
-                    Tooltip = 'Specifies the value of the Position 2 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Position 2 field.';
                     Visible = false;
                 }
                 field("Position 3"; Rec."Position 3")
                 {
-                    Tooltip = 'Specifies the value of the Position 3 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Position 3 field.';
                     Visible = false;
                 }
                 field("Starting Date"; Rec."Starting Date")
                 {
-                    Tooltip = 'Specifies the value of the Starting Date field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Starting Date field.';
                     Visible = false;
                 }
                 field("Ending Date"; Rec."Ending Date")
                 {
-                    Tooltip = 'Specifies the value of the Ending Date field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Ending Date field.';
                     Visible = false;
                 }
             }
@@ -236,14 +203,13 @@ page 5079429 "BET FN Prod BOM Variant Subp"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("&Component")
             {
                 Caption = 'Component';
                 action("Co&mments")
                 {
-                    ApplicationArea = All;
                     Caption = 'Comments';
                     ToolTip = 'Comments';
                     Image = ViewComments;
@@ -255,9 +221,8 @@ page 5079429 "BET FN Prod BOM Variant Subp"
                 }
                 action("Where-Used")
                 {
-                    ApplicationArea = All;
                     Caption = 'Where-Used';
-                    Tooltip = 'Where-Used';
+                    ToolTip = 'Where-Used';
                     Image = ApplicationWorksheet;
 
                     trigger OnAction()

@@ -1,8 +1,6 @@
 codeunit 5079364 "BET FN IN INVRPT EDI Msg. Mgt." implements "BET FN IN EDI Message"
 {
-    trigger OnRun()
-    begin
-    end;
+
 
     procedure Import(FileName: Text; HideDialog: Boolean)
     var
@@ -20,7 +18,7 @@ codeunit 5079364 "BET FN IN INVRPT EDI Msg. Mgt." implements "BET FN IN EDI Mess
         RecordVariant2INVRPTHeader(RecordVariant, BETFNININVRPTHeader);
 
         BETFNININVRPTMgt.SetHideDialog(HideDialog);
-        BETFNININVRPTMgt.BatchCheckININVRPT(BETFNININVRPTHeader);
+        BETFNININVRPTMgt.BatchCheckInInvrpt(BETFNININVRPTHeader);
     end;
 
     procedure Process(var RecordVariant: Variant; IgnoreErrorLines: Boolean; AutomaticFileImport: Boolean; HideDialog: Boolean)
@@ -31,7 +29,7 @@ codeunit 5079364 "BET FN IN INVRPT EDI Msg. Mgt." implements "BET FN IN EDI Mess
         RecordVariant2INVRPTHeader(RecordVariant, BETFNININVRPTHeader);
 
         BETFNININVRPTMgt.SetHideDialog(HideDialog);
-        BETFNININVRPTMgt.BatchProcessInINVRPT(BETFNININVRPTHeader, AutomaticFileImport);
+        BETFNININVRPTMgt.BatchProcessInInvrpt(BETFNININVRPTHeader, AutomaticFileImport);
     end;
 
     procedure Archive(var RecordVariant: Variant; HideDialog: Boolean): Boolean

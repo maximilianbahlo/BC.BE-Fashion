@@ -17,30 +17,26 @@ page 5138657 "BET FN Planning Levels List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field("Index Code"; Rec."Index Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Index Code.';
+                    ToolTip = 'Specifies the Index Code.';
                 }
                 field("Index Description"; Rec."Index Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Index Description.';
+                    ToolTip = 'Specifies the Index Description.';
                 }
                 field("Index Table No."; Rec."Index Table No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Index Table No.';
+                    ToolTip = 'Specifies the Index Table No.';
                 }
                 field("Assigned to Index"; Rec."Assigned to Index")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Assigned to Index.';
+                    ToolTip = 'Specifies the Assigned to Index.';
                 }
             }
         }

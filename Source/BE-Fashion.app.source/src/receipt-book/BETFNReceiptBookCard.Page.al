@@ -10,18 +10,18 @@ page 5079393 "BET FN Receipt Book Card"
     Caption = 'Receipt Book Card';
     PageType = Card;
     SourceTable = "BET FN Receipt Book";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
@@ -31,100 +31,81 @@ page 5079393 "BET FN Receipt Book Card"
                 }
                 field("Receipt Date"; Rec."Receipt Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Receipt Date.';
+                    ToolTip = 'Specifies the Receipt Date.';
                 }
                 field("Vendor/Customer"; Rec."Vendor/Customer")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor/Customer.';
+                    ToolTip = 'Specifies the Vendor/Customer.';
                 }
                 field("Vendor/Customer No."; Rec."Vendor/Customer No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor/Customer No.';
+                    ToolTip = 'Specifies the Vendor/Customer No.';
                 }
                 field(Name; Rec.Name)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Name.';
+                    ToolTip = 'Specifies the Name.';
                     Editable = false;
                 }
                 field("Source Document"; Rec."Source Document")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Document.';
+                    ToolTip = 'Specifies the Source Document.';
                 }
                 field("Source Document No."; Rec."Source Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Document No.';
+                    ToolTip = 'Specifies the Source Document No.';
                 }
                 field("Shipping Agent Code"; Rec."Shipping Agent Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipping Agent Code.';
+                    ToolTip = 'Specifies the Shipping Agent Code.';
                 }
                 field(LocationCode; Rec."Location Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Code.';
+                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Units Of Measure"; Rec."Units Of Measure")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Units Of Measure.';
+                    ToolTip = 'Specifies the Units Of Measure.';
                 }
                 field("Qty. Units Of Measure"; Rec."Qty. Units Of Measure")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity Units Of Measure.';
+                    ToolTip = 'Specifies the Quantity Units Of Measure.';
                 }
                 field("Hang/Lie Goods"; Rec."Hang/Lie Goods")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Hang/Lie Goods.';
+                    ToolTip = 'Specifies the Hang/Lie Goods.';
                 }
                 field(Costs; Rec.Costs)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Costs.';
+                    ToolTip = 'Specifies the Costs.';
                 }
                 field("Package Nos."; Rec."Package Nos.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Package number-series.';
+                    ToolTip = 'Specifies the Package number-series.';
                 }
                 field(Comment; Rec.Comment)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Comment.';
+                    ToolTip = 'Specifies the Comment.';
                 }
-                field(Time; Time)
+                field(Time; Rec.Time)
                 {
-                    ApplicationArea = All;
                     Caption = 'Time';
-                    Tooltip = 'Specifies the Time.';
+                    ToolTip = 'Specifies the Time.';
                 }
                 field("User ID"; Rec."User ID")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the User ID.';
+                    ToolTip = 'Specifies the User ID.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Status.';
+                    ToolTip = 'Specifies the Status.';
                 }
                 field("Receipt Qty."; Rec."Receipt Qty.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Receipt Qty.';
+                    ToolTip = 'Specifies the Receipt Qty.';
                 }
                 field("End Date"; Rec."End Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the End Date.';
+                    ToolTip = 'Specifies the End Date.';
                 }
             }
             group(Comments)
@@ -132,31 +113,26 @@ page 5079393 "BET FN Receipt Book Card"
                 Caption = 'Comments';
                 field("Purchaser Code"; Rec."Purchaser Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchaser Code.';
+                    ToolTip = 'Specifies the Purchaser Code.';
                 }
                 field("<Comment_>"; Rec.Comment)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Comment.';
+                    ToolTip = 'Specifies the Comment.';
                 }
                 field("<Package Nos._>"; Rec."Package Nos.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Package number-series.';
+                    ToolTip = 'Specifies the Package number-series.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -164,14 +140,13 @@ page 5079393 "BET FN Receipt Book Card"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("F&unction")
             {
                 Caption = 'Function';
                 action("&Wareneingang errichten")
                 {
-                    ApplicationArea = All;
                     Caption = 'Wareneingang errichten';
                     ToolTip = 'Wareneingang errichten';
                     Image = NewReceipt;
@@ -188,9 +163,8 @@ page 5079393 "BET FN Receipt Book Card"
                 }
                 action("Create Whse. Receipt")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Whse. Receipt';
-                    Tooltip = 'Create Whse. Receipt';
+                    ToolTip = 'Create Whse. Receipt';
                     Image = NewReceipt;
 
                     trigger OnAction()
@@ -200,7 +174,6 @@ page 5079393 "BET FN Receipt Book Card"
                 }
                 action("Create &Deficiency List")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Deficiency List';
                     ToolTip = 'Create Deficiency List';
                     Image = NewToDo;
@@ -216,14 +189,13 @@ page 5079393 "BET FN Receipt Book Card"
                 }
             }
         }
-        area(reporting)
+        area(Reporting)
         {
             group("&Print")
             {
                 Caption = 'Print';
                 action("&Receipt Book")
                 {
-                    ApplicationArea = All;
                     Caption = 'Receipt Book';
                     ToolTip = 'Receipt Book';
                     Image = Print;
@@ -237,15 +209,14 @@ page 5079393 "BET FN Receipt Book Card"
                 }
             }
         }
-        area(navigation)
+        area(Navigation)
         {
             action("Deficiency &Lists")
             {
-                ApplicationArea = All;
                 Caption = 'Deficiency Lists';
                 ToolTip = 'Deficiency Lists';
                 Image = CheckList;
-                RunObject = Page "BET FN Deficiency List";
+                RunObject = page "BET FN Deficiency List";
                 RunPageLink = "Source Type" = const(5079390),
                               "Source No." = field("No.");
             }

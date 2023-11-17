@@ -12,31 +12,29 @@ page 5407740 "BET FN Advice Import Info Fltr"
     ModifyAllowed = false;
     PageType = Card;
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Allgemein)
             {
                 field(LocationFilter_G; LocationFilterText_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Filter.';
+                    ToolTip = 'Specifies the Location Filter.';
                     Caption = 'Location Filter';
                     TableRelation = Location;
                 }
                 field(BuyFromVendorNoFilter_G; BuyFromVendorNoFilterText_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Buy From Vendor No. Filter.';
+                    ToolTip = 'Specifies the Buy From Vendor No. Filter.';
                     Caption = 'Buy-from Vendor No. Filter';
                     TableRelation = Vendor;
                 }
                 field(ExpectedReceiptDateFilter_G; ExpectedReceiptDateFilterText_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Expected Receipt Date Filter.';
+                    ToolTip = 'Specifies the Expected Receipt Date Filter.';
                     Caption = 'Expected Receipt Date Filter';
 
                     trigger OnValidate()
@@ -46,15 +44,13 @@ page 5407740 "BET FN Advice Import Info Fltr"
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079204; Notes)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079205; Links)
             {
-                ApplicationArea = All;
             }
         }
     }
@@ -65,9 +61,9 @@ page 5407740 "BET FN Advice Import Info Fltr"
 
     var
         FilterTokens_GC: Codeunit "Filter Tokens";
-        LocationFilterText_G: Text;
-        ExpectedReceiptDateFilterText_G: Text;
         BuyFromVendorNoFilterText_G: Text;
+        ExpectedReceiptDateFilterText_G: Text;
+        LocationFilterText_G: Text;
 
     procedure SetFiltersInPage(LocationFilter_P: Text; ExpectedReceiptDateFilter_P: Text; BuyFromVendorNoFilter_P: Text)
     begin

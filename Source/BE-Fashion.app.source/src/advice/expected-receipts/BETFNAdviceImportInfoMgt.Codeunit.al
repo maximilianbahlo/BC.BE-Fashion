@@ -13,10 +13,10 @@ codeunit 5079217 "BET FN Advice Import Info Mgt"
     procedure CreateAndShowBufferForPurchaseOrdersAndAdvicesReturn(var AdviceInformationBufferMDE_PT: Record "BET FN Advc Info Buffer MDE" temporary; ShowFilterPage_P: Boolean)
     var
         AdviceImpInformationsFilter_LP: Page "BET FN Advc Imp Info Filter";
-        LocationFilter_L: Text;
-        ExpectedReceiptDateFilter_L: Text;
-        BuyFromVendorNoFilter_L: Text;
         IsHandled: Boolean;
+        BuyFromVendorNoFilter_L: Text;
+        ExpectedReceiptDateFilter_L: Text;
+        LocationFilter_L: Text;
     begin
         OnBeforeCreateAndShowBuffer(AdviceInformationBufferMDE_PT, ShowFilterPage_P, IsHandled);
         if IsHandled then
@@ -47,8 +47,8 @@ codeunit 5079217 "BET FN Advice Import Info Mgt"
 
     procedure OpenDocument(var BETFNAdvcInfoBufferMDE: Record "BET FN Advc Info Buffer MDE" temporary)
     var
-        PurchaseHeader_LT: Record "Purchase Header";
         AdviceHeader_LT: Record "BET FN Advice Header";
+        PurchaseHeader_LT: Record "Purchase Header";
     begin
         case BETFNAdvcInfoBufferMDE."Source Type" of
             Database::"Purchase Header":
@@ -73,13 +73,13 @@ codeunit 5079217 "BET FN Advice Import Info Mgt"
 
     local procedure CreateBufferForPurchaseOrdersAndAdvices(var AdviceInformationBufferMDE_PT: Record "BET FN Advc Info Buffer MDE"; TakePurchHeaders_P: Boolean; TakeAdviceHeaders_P: Boolean; BuyFromVendorNoFilter_P: Text; LocationFilter_P: Text; ExpectedReceiptDateFilter_P: Text; AskQuestion_P: Boolean)
     var
-        PurchaseLine_LT: Record "Purchase Line";
         AdviceLine_LT: Record "BET FN Advice Line";
+        PurchaseLine_LT: Record "Purchase Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        PurchHeaderwithOutstQty_LQ: Query "BET FN Purch Hdr W Outst Qty";
-        PurchLinewithOutstQty_LQ: Query "BET FN Purch Line W Outst Qty";
         AdviceHeaderwithOutstQty_LQ: Query "BET FN Advc Hdr W Outst Qty";
         AdviceLinewithOutstQty_LQ: Query "BET FN Advc Line W Outst Qty";
+        PurchHeaderwithOutstQty_LQ: Query "BET FN Purch Hdr W Outst Qty";
+        PurchLinewithOutstQty_LQ: Query "BET FN Purch Line W Outst Qty";
         NextCounter_L: Integer;
         CreateView_Qst: Label 'Should an overview of the expected warehouse receipts be calculated?';
         Get_Lbl: Label 'Get %1...', Comment = '%1: Purchase line table caption';

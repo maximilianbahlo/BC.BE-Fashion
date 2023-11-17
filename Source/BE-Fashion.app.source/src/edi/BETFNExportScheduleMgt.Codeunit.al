@@ -42,9 +42,9 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
 
     local procedure ProcessOutSlsrpt(var ExportSchedule_PT: Record "BET FN Export Schedule")
     var
+        EDIExportEntry_LT: Record "BET FN EDI Export Entry";
         EDIExportHeader_LT: Record "BET FN EDI Export Header";
         TempEDIExportHeader_LTT: Record "BET FN EDI Export Header" temporary;
-        EDIExportEntry_LT: Record "BET FN EDI Export Entry";
         EDIPartner_LT: Record "BET FN EDI Partner";
         OUTSLSRPTMgt_LC: Codeunit "BET FN OUT SLSRPT Mgt";
         CalcSLSRPTExportEntryList_LQ: Query "BET FN Calc SLSRPT Expt Ent Lt";
@@ -171,9 +171,9 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
 
     local procedure ProcessOutInvrpt(ExportScheduleCode_P: Code[10]; EarliestExportDate_P: Date)
     var
+        EDIExportEntry_LT: Record "BET FN EDI Export Entry";
         EDIExportHeader_LT: Record "BET FN EDI Export Header";
         TempEDIExportHeader_LTT: Record "BET FN EDI Export Header" temporary;
-        EDIExportEntry_LT: Record "BET FN EDI Export Entry";
         EDIPartner_LT: Record "BET FN EDI Partner";
         OUTSLSRPTMgt_LC: Codeunit "BET FN OUT SLSRPT Mgt";
         CalcEDIExportEntryList_LQ: Query "BET FN Calc INVRPT Expt Ent Lt";
@@ -438,8 +438,8 @@ codeunit 5407706 "BET FN Export Schedule Mgt"
     local procedure ProcessOutInvrptFullExport(ExportScheduleCode: Code[10])
     var
         BETFNEDIPartner: Record "BET FN EDI Partner";
-        BETFNINVRPTFullExpVend: Query "BET FN INVRPT Full Exp. Vend.";
         BETFNOUTINVRPTMgt: Codeunit "BET FN OUT INVRPT Mgt";
+        BETFNINVRPTFullExpVend: Query "BET FN INVRPT Full Exp. Vend.";
         IsHandled: Boolean;
     begin
         IsHandled := false;

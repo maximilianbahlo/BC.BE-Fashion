@@ -18,7 +18,7 @@ page 5138690 "BET FN Model Status Matrix"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -26,8 +26,7 @@ page 5138690 "BET FN Model Status Matrix"
                 Editable = true;
                 field("Collection Filter"; CollectionFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Collection Filter.';
+                    ToolTip = 'Specifies the Collection Filter.';
                     Caption = 'Collection Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -58,8 +57,7 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Model Filter"; ModelFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Model Filter.';
+                    ToolTip = 'Specifies the Model Filter.';
                     Caption = 'Model Filter';
                     TableRelation = "BET FN Freight Document Header";
 
@@ -92,8 +90,7 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Season Filter"; SeasonFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Season Filter.';
+                    ToolTip = 'Specifies the Season Filter.';
                     Caption = 'Season Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -124,8 +121,7 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Template Filter"; TemplateFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Template Filter.';
+                    ToolTip = 'Specifies the Template Filter.';
                     Caption = 'Template Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -156,8 +152,7 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Task Filter"; TaskFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Task Filter.';
+                    ToolTip = 'Specifies the Task Filter.';
                     Caption = 'Task Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -193,23 +188,19 @@ page 5138690 "BET FN Model Status Matrix"
                 FreezeColumn = "Task Description";
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field("Task Code"; Rec."Task Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Task Code.';
+                    ToolTip = 'Specifies the Task Code.';
                 }
                 field("Task Description"; Rec."Task Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Task Description.';
+                    ToolTip = 'Specifies the Task Description.';
                 }
                 field("Picture 1"; Rec."Picture 1")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 1.';
+                    ToolTip = 'Specifies the Picture 1.';
                     CaptionClass = GetColumnCaption(1);
 
                     trigger OnValidate()
@@ -219,8 +210,7 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field(Field1; MATRIX_CellData[1])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field  1.';
+                    ToolTip = 'Specifies the Field  1.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(1);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -233,14 +223,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 2"; Rec."Picture 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 2.';
+                    ToolTip = 'Specifies the Picture 2.';
                     CaptionClass = GetColumnCaption(2);
                 }
                 field(Field2; MATRIX_CellData[2])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field  2.';
+                    ToolTip = 'Specifies the Field  2.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(2);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -253,14 +241,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 3"; Rec."Picture 3")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 3.';
+                    ToolTip = 'Specifies the Picture 3.';
                     CaptionClass = GetColumnCaption(3);
                 }
                 field(Field3; MATRIX_CellData[3])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field  3.';
+                    ToolTip = 'Specifies the Field  3.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(3);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -273,14 +259,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 4"; Rec."Picture 4")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 4.';
+                    ToolTip = 'Specifies the Picture 4.';
                     CaptionClass = GetColumnCaption(4);
                 }
                 field(Field4; MATRIX_CellData[4])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field  4.';
+                    ToolTip = 'Specifies the Field  4.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(4);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -293,14 +277,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 5"; Rec."Picture 5")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 5.';
+                    ToolTip = 'Specifies the Picture 5.';
                     CaptionClass = GetColumnCaption(5);
                 }
                 field(Field5; MATRIX_CellData[5])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field  5.';
+                    ToolTip = 'Specifies the Field  5.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(5);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -313,14 +295,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 6"; Rec."Picture 6")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 6.';
+                    ToolTip = 'Specifies the Picture 6.';
                     CaptionClass = GetColumnCaption(6);
                 }
                 field(Field6; MATRIX_CellData[6])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field  6.';
+                    ToolTip = 'Specifies the Field  6.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(6);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -333,14 +313,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 7"; Rec."Picture 7")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 7.';
+                    ToolTip = 'Specifies the Picture 7.';
                     CaptionClass = GetColumnCaption(7);
                 }
                 field(Field7; MATRIX_CellData[7])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field  7.';
+                    ToolTip = 'Specifies the Field  7.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(7);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -353,14 +331,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 8"; Rec."Picture 8")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 8.';
+                    ToolTip = 'Specifies the Picture 8.';
                     CaptionClass = GetColumnCaption(8);
                 }
                 field(Field8; MATRIX_CellData[8])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field  8.';
+                    ToolTip = 'Specifies the Field  8.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(8);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -373,14 +349,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 9"; Rec."Picture 9")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 9.';
+                    ToolTip = 'Specifies the Picture 9.';
                     CaptionClass = GetColumnCaption(9);
                 }
                 field(Field9; MATRIX_CellData[9])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field  9.';
+                    ToolTip = 'Specifies the Field  9.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(9);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -393,14 +367,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 10"; Rec."Picture 10")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 10.';
+                    ToolTip = 'Specifies the Picture 10.';
                     CaptionClass = GetColumnCaption(10);
                 }
                 field(Field10; MATRIX_CellData[10])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field  10.';
+                    ToolTip = 'Specifies the Field  10.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(10);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -413,14 +385,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 11"; Rec."Picture 11")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 11.';
+                    ToolTip = 'Specifies the Picture 11.';
                     CaptionClass = GetColumnCaption(11);
                 }
                 field(Field11; MATRIX_CellData[11])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field  11.';
+                    ToolTip = 'Specifies the Field  11.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(11);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -433,14 +403,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 12"; Rec."Picture 12")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 12.';
+                    ToolTip = 'Specifies the Picture 12.';
                     CaptionClass = GetColumnCaption(12);
                 }
                 field(Field12; MATRIX_CellData[12])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field  12.';
+                    ToolTip = 'Specifies the Field  12.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(12);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -453,14 +421,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 13"; Rec."Picture 13")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 13.';
+                    ToolTip = 'Specifies the Picture 13.';
                     CaptionClass = GetColumnCaption(13);
                 }
                 field(Field13; MATRIX_CellData[13])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field  13.';
+                    ToolTip = 'Specifies the Field  13.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(13);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -473,14 +439,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 14"; Rec."Picture 14")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 14.';
+                    ToolTip = 'Specifies the Picture 14.';
                     CaptionClass = GetColumnCaption(14);
                 }
                 field(Field14; MATRIX_CellData[14])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field  14.';
+                    ToolTip = 'Specifies the Field  14.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(14);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -493,14 +457,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 15"; Rec."Picture 15")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 15.';
+                    ToolTip = 'Specifies the Picture 15.';
                     CaptionClass = GetColumnCaption(15);
                 }
                 field(Field15; MATRIX_CellData[15])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field  15.';
+                    ToolTip = 'Specifies the Field  15.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(15);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -513,14 +475,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 16"; Rec."Picture 16")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 16.';
+                    ToolTip = 'Specifies the Picture 16.';
                     CaptionClass = GetColumnCaption(16);
                 }
                 field(Field16; MATRIX_CellData[16])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field  16.';
+                    ToolTip = 'Specifies the Field  16.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(16);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -533,14 +493,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 17"; Rec."Picture 17")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 17.';
+                    ToolTip = 'Specifies the Picture 17.';
                     CaptionClass = GetColumnCaption(17);
                 }
                 field(Field17; MATRIX_CellData[17])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field  17.';
+                    ToolTip = 'Specifies the Field  17.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(17);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -553,14 +511,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 18"; Rec."Picture 18")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 18.';
+                    ToolTip = 'Specifies the Picture 18.';
                     CaptionClass = GetColumnCaption(18);
                 }
                 field(Field18; MATRIX_CellData[18])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field  18.';
+                    ToolTip = 'Specifies the Field  18.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(18);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -573,14 +529,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 19"; Rec."Picture 19")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 19.';
+                    ToolTip = 'Specifies the Picture 19.';
                     CaptionClass = GetColumnCaption(19);
                 }
                 field(Field19; MATRIX_CellData[19])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field  19.';
+                    ToolTip = 'Specifies the Field  19.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(19);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -593,14 +547,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 20"; Rec."Picture 20")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 20.';
+                    ToolTip = 'Specifies the Picture 20.';
                     CaptionClass = GetColumnCaption(20);
                 }
                 field(Field20; MATRIX_CellData[19])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 20.';
+                    ToolTip = 'Specifies the Field 20.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(20);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -613,14 +565,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 21"; Rec."Picture 21")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 21.';
+                    ToolTip = 'Specifies the Picture 21.';
                     CaptionClass = GetColumnCaption(21);
                 }
                 field(Field21; MATRIX_CellData[21])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 21.';
+                    ToolTip = 'Specifies the Field 21.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(21);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -633,14 +583,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 22"; Rec."Picture 22")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 22.';
+                    ToolTip = 'Specifies the Picture 22.';
                     CaptionClass = GetColumnCaption(22);
                 }
                 field(Field22; MATRIX_CellData[22])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 22.';
+                    ToolTip = 'Specifies the Field 22.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(22);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -653,14 +601,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 23"; Rec."Picture 23")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 23.';
+                    ToolTip = 'Specifies the Picture 23.';
                     CaptionClass = GetColumnCaption(23);
                 }
                 field(Field23; MATRIX_CellData[23])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 23.';
+                    ToolTip = 'Specifies the Field 23.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(23);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -673,14 +619,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 24"; Rec."Picture 24")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 24.';
+                    ToolTip = 'Specifies the Picture 24.';
                     CaptionClass = GetColumnCaption(24);
                 }
                 field(Field24; MATRIX_CellData[24])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 24.';
+                    ToolTip = 'Specifies the Field 24.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(24);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -693,14 +637,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 25"; Rec."Picture 25")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 25.';
+                    ToolTip = 'Specifies the Picture 25.';
                     CaptionClass = GetColumnCaption(25);
                 }
                 field(Field25; MATRIX_CellData[25])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 25.';
+                    ToolTip = 'Specifies the Field 25.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(25);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -713,14 +655,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 26"; Rec."Picture 26")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 26.';
+                    ToolTip = 'Specifies the Picture 26.';
                     CaptionClass = GetColumnCaption(26);
                 }
                 field(Field26; MATRIX_CellData[26])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 26.';
+                    ToolTip = 'Specifies the Field 26.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(26);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -733,14 +673,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 27"; Rec."Picture 27")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 27.';
+                    ToolTip = 'Specifies the Picture 27.';
                     CaptionClass = GetColumnCaption(27);
                 }
                 field(Field27; MATRIX_CellData[27])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 27.';
+                    ToolTip = 'Specifies the Field 27.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(27);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -753,14 +691,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 28"; Rec."Picture 28")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 28.';
+                    ToolTip = 'Specifies the Picture 28.';
                     CaptionClass = GetColumnCaption(28);
                 }
                 field(Field28; MATRIX_CellData[28])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 28.';
+                    ToolTip = 'Specifies the Field 28.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(28);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -773,14 +709,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 29"; Rec."Picture 29")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 29.';
+                    ToolTip = 'Specifies the Picture 29.';
                     CaptionClass = GetColumnCaption(29);
                 }
                 field(Field29; MATRIX_CellData[29])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 29.';
+                    ToolTip = 'Specifies the Field 29.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(29);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -793,14 +727,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 30"; Rec."Picture 30")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 30.';
+                    ToolTip = 'Specifies the Picture 30.';
                     CaptionClass = GetColumnCaption(30);
                 }
                 field(Field30; MATRIX_CellData[30])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 30.';
+                    ToolTip = 'Specifies the Field 30.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(30);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -813,14 +745,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 31"; Rec."Picture 31")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 31.';
+                    ToolTip = 'Specifies the Picture 31.';
                     CaptionClass = GetColumnCaption(31);
                 }
                 field(Field31; MATRIX_CellData[31])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 31.';
+                    ToolTip = 'Specifies the Field 31.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(31);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -833,14 +763,12 @@ page 5138690 "BET FN Model Status Matrix"
                 }
                 field("Picture 32"; Rec."Picture 32")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture 32.';
+                    ToolTip = 'Specifies the Picture 32.';
                     CaptionClass = GetColumnCaption(32);
                 }
                 field(Field32; MATRIX_CellData[32])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 32.';
+                    ToolTip = 'Specifies the Field 32.';
                     AssistEdit = true;
                     CaptionClass = GetColumnCaption(32);
                     OptionCaption = ' ,Open,Finished,Delayed,Canceled';
@@ -853,16 +781,14 @@ page 5138690 "BET FN Model Status Matrix"
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079201; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -870,34 +796,31 @@ page 5138690 "BET FN Model Status Matrix"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group(Employees)
             {
                 Caption = 'Employees';
                 action("Employees &Calendar")
                 {
-                    ApplicationArea = All;
                     Caption = 'Employees Calendar';
                     ToolTip = 'Employees Calendar';
                     Image = ProfileCalender;
-                    RunObject = Page "BET FN Calendar";
+                    RunObject = page "BET FN Calendar";
                 }
                 action("Employees &Tasks")
                 {
-                    ApplicationArea = All;
                     Caption = 'Employees Tasks';
                     ToolTip = 'Employees Tasks';
                     Image = TaskList;
-                    RunObject = Page "BET FN Employees To Do List";
+                    RunObject = page "BET FN Employees To Do List";
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             action("Previous Set")
             {
-                ApplicationArea = All;
                 Caption = 'Previous Set';
                 Image = PreviousSet;
                 ToolTip = 'Previous Set';
@@ -909,9 +832,8 @@ page 5138690 "BET FN Model Status Matrix"
             }
             action("Previous Column")
             {
-                ApplicationArea = All;
                 Caption = 'Previous Column';
-                Tooltip = 'Previous Column';
+                ToolTip = 'Previous Column';
                 Image = PreviousRecord;
 
                 trigger OnAction()
@@ -921,9 +843,8 @@ page 5138690 "BET FN Model Status Matrix"
             }
             action("Next Column")
             {
-                ApplicationArea = All;
                 Caption = 'Next Column';
-                Tooltip = 'Next Column';
+                ToolTip = 'Next Column';
                 Image = NextRecord;
 
                 trigger OnAction()
@@ -933,7 +854,6 @@ page 5138690 "BET FN Model Status Matrix"
             }
             action("Next Set")
             {
-                ApplicationArea = All;
                 Caption = 'Next Set';
                 Image = NextSet;
                 ToolTip = 'Next Set';
@@ -1063,21 +983,9 @@ page 5138690 "BET FN Model Status Matrix"
 
     var
         ModProcLine_GT: Record "BET FN Model Procedure Line";
-        MatrixRecords_GT: array[32] of Record Item;
         MatrixRecord_GT: Record Item;
+        MatrixRecords_GT: array[32] of Record Item;
         MatrixRecordRef_GTR: RecordRef;
-        TemplateFilter_G: Code[50];
-        ModelFilter_G: Code[50];
-        SeasonFilter_G: Code[80];
-        CollectionFilter_G: Code[80];
-        TaskFilter_G: Code[80];
-        Status_G: Option "Not used",Open,Finished,Delayed,Canceled;
-        MATRIX_PKFirstRecInCurrSet: Text[100];
-        MATRIX_CaptionRange: Text[100];
-        MATRIX_ColumnCaption: array[32] of Text[250];
-        MATRIX_CellData: array[32] of Option;
-        MATRIX_SetWanted: Option Initial,Previous,Same,Next,PreviousColumn,NextColumn;
-        MATRIX_CurrSetLength: Integer;
         Field1Visible: Boolean;
         Field2Visible: Boolean;
         Field3Visible: Boolean;
@@ -1110,6 +1018,18 @@ page 5138690 "BET FN Model Status Matrix"
         Field30Visible: Boolean;
         Field31Visible: Boolean;
         Field32Visible: Boolean;
+        ModelFilter_G: Code[50];
+        TemplateFilter_G: Code[50];
+        CollectionFilter_G: Code[80];
+        SeasonFilter_G: Code[80];
+        TaskFilter_G: Code[80];
+        MATRIX_CurrSetLength: Integer;
+        MATRIX_CellData: array[32] of Option;
+        MATRIX_SetWanted: Option Initial,Previous,Same,Next,PreviousColumn,NextColumn;
+        Status_G: Option "Not used",Open,Finished,Delayed,Canceled;
+        MATRIX_CaptionRange: Text[100];
+        MATRIX_PKFirstRecInCurrSet: Text[100];
+        MATRIX_ColumnCaption: array[32] of Text[250];
 
     procedure DefModel(TemplateFilter_P: Code[50]; ModelFilter_P: Code[50])
     begin

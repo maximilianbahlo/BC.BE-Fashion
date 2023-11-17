@@ -11,7 +11,7 @@ pageextension 5079231 "BET FN Warehouse Movements Ext" extends "Warehouse Moveme
             field("BET FN Whse Rplnsht Frm Zn"; Rec."BET FN Whse Rplnsht Frm Zn")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the "Whse. Replenishment from Zone".';
+                ToolTip = 'Specifies the "Whse. Replenishment from Zone".';
             }
         }
 
@@ -20,17 +20,17 @@ pageextension 5079231 "BET FN Warehouse Movements Ext" extends "Warehouse Moveme
             field("BET FN Process Type"; Rec."BET FN Process Type")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Process Type.';
+                ToolTip = 'Specifies the Process Type.';
             }
             field("BET FN Warehouse Rplnsht No"; Rec."BET FN Warehouse Rplnsht No")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Whse. Replenishment No.';
+                ToolTip = 'Specifies the Whse. Replenishment No.';
             }
             field("BET FN Created Date"; Rec."BET FN Created Date")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the creation date.';
+                ToolTip = 'Specifies the creation date.';
                 Visible = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
@@ -39,7 +39,7 @@ pageextension 5079231 "BET FN Warehouse Movements Ext" extends "Warehouse Moveme
             field("BET FN Created Time"; Rec."BET FN Created Time")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Creation Time.';
+                ToolTip = 'Specifies the Creation Time.';
                 Visible = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
@@ -48,7 +48,7 @@ pageextension 5079231 "BET FN Warehouse Movements Ext" extends "Warehouse Moveme
             field("BET FN Created By User"; Rec."BET FN Created By User")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the creating user.';
+                ToolTip = 'Specifies the creating user.';
                 Visible = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
@@ -71,7 +71,7 @@ pageextension 5079231 "BET FN Warehouse Movements Ext" extends "Warehouse Moveme
             field("BET FN Transport Medium"; Rec."BET FN Transport Medium")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Transport Medium.';
+                ToolTip = 'Specifies the Transport Medium.';
                 Visible = false;
                 Enabled = false;
                 ObsoleteState = Pending;
@@ -81,7 +81,7 @@ pageextension 5079231 "BET FN Warehouse Movements Ext" extends "Warehouse Moveme
             field("BET FN Transport Medium Desc"; Rec."BET FN Transport Medium Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Transport Medium Description.';
+                ToolTip = 'Specifies the Transport Medium Description.';
                 Visible = false;
                 Enabled = false;
                 ObsoleteState = Pending;
@@ -91,7 +91,7 @@ pageextension 5079231 "BET FN Warehouse Movements Ext" extends "Warehouse Moveme
             field("BET FN Warehouse Status"; Rec."BET FN Warehouse Status")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Whse. Status.';
+                ToolTip = 'Specifies the Whse. Status.';
                 Editable = false;
                 Visible = false;
                 Enabled = false;
@@ -102,7 +102,7 @@ pageextension 5079231 "BET FN Warehouse Movements Ext" extends "Warehouse Moveme
             field("BET FN No Of Whse Activ Rqsts"; Rec."BET FN No Of Whse Activ Rqsts")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the number of Whse. Activity Requests.';
+                ToolTip = 'Specifies the number of Whse. Activity Requests.';
                 Visible = false;
                 Enabled = false;
                 ObsoleteState = Pending;
@@ -112,7 +112,7 @@ pageextension 5079231 "BET FN Warehouse Movements Ext" extends "Warehouse Moveme
             field("BET FN Qty Of Whse Activ Rqsts"; Rec."BET FN Qty Of Whse Activ Rqsts")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the "Qty. of Whse. Activity Req.".';
+                ToolTip = 'Specifies the "Qty. of Whse. Activity Req.".';
                 Visible = false;
                 Enabled = false;
                 ObsoleteState = Pending;

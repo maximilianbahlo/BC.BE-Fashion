@@ -16,44 +16,38 @@ table 5079215 "BET FN Colour"
 
     Caption = 'Colour';
     DataCaptionFields = "Code";
-    DrillDownPageID = "BET FN Colours";
-    LookupPageID = "BET FN Colours";
+    DrillDownPageId = "BET FN Colours";
+    LookupPageId = "BET FN Colours";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
         }
         field(2; Description; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(4; "Statistic Colour Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Statistic Colour Code';
             Description = 'BEDAV USC 14.10.15';
             TableRelation = "BET FN Statistic Colour";
         }
         field(5; "Transfer To Cash Reg."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Transfer To Cash Reg.';
         }
         field(3; Dummy; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Dummy';
             Description = 'Fashion EKM';
         }
         field(5138670; "RGB Value"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'RGB Value';
             Description = 'PDM';
 
@@ -67,7 +61,6 @@ table 5079215 "BET FN Colour"
         }
         field(5138671; "RGB Value (Red)"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'RGB Value (Red)';
             Description = 'PDM';
 
@@ -78,7 +71,6 @@ table 5079215 "BET FN Colour"
         }
         field(5138672; "RGB Value (Green)"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'RGB Value (Green)';
             Description = 'PDM';
 
@@ -89,7 +81,6 @@ table 5079215 "BET FN Colour"
         }
         field(5138673; "RGB Value (Blue)"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'RGB Value (Blue)';
             Description = 'PDM';
 
@@ -100,7 +91,6 @@ table 5079215 "BET FN Colour"
         }
         field(5138674; Picture; Media)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture';
         }
     }

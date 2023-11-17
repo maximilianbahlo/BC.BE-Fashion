@@ -7,31 +7,28 @@ table 5138731 "BET FN Status Colours"
     // beterna KWE 25.04.19 - Code-Isolierung: .NET Codeunit entfernt und durch ColorFunctions_GC ersetzt
 
     Caption = 'Status Colours';
-    DrillDownPageID = "BET FN Status Colours";
-    LookupPageID = "BET FN Status Colours";
+    DrillDownPageId = "BET FN Status Colours";
+    LookupPageId = "BET FN Status Colours";
     DataClassification = CustomerContent;
 
     fields
     {
         field(10; Status; Option)
         {
-            DataClassification = CustomerContent;
             NotBlank = true;
             OptionCaption = 'Not used,Open,Finished,Delayed,Canceled';
             OptionMembers = "Not used",Open,Finished,Delayed,Canceled;
         }
-        field(20; Picture; BLOB)
+        field(20; Picture; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture';
-            SubType = Bitmap;
+            Subtype = Bitmap;
             ObsoleteState = Pending;
             ObsoleteReason = '#20573 - Pending removal - field will be replaced with field Picture (Media).';
             ObsoleteTag = '22.0';
         }
         field(21; "RGB Value"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'RGB Value';
 
             trigger OnValidate()
@@ -43,7 +40,6 @@ table 5138731 "BET FN Status Colours"
         }
         field(22; "RGB Value (Red)"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'RGB Value (Red)';
 
             trigger OnValidate()
@@ -54,7 +50,6 @@ table 5138731 "BET FN Status Colours"
         }
         field(23; "RGB Value (Green)"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'RGB Value (Green)';
 
             trigger OnValidate()
@@ -65,7 +60,6 @@ table 5138731 "BET FN Status Colours"
         }
         field(24; "RGB Value (Blue)"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'RGB Value (Blue)';
 
             trigger OnValidate()

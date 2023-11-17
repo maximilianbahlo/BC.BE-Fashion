@@ -7,21 +7,19 @@ table 5079373 "BET FN Replenishment Locations"
     // Fashion NOS
 
     Caption = 'Replenishment Locations';
-    DrillDownPageID = "BET FN Replenishment Locations";
-    LookupPageID = "BET FN Replenishment Locations";
+    DrillDownPageId = "BET FN Replenishment Locations";
+    LookupPageId = "BET FN Replenishment Locations";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(2; "Starting Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Starting Date';
 
             trigger OnValidate()
@@ -33,7 +31,6 @@ table 5079373 "BET FN Replenishment Locations"
         }
         field(3; "Ending Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ending Date';
 
             trigger OnValidate()

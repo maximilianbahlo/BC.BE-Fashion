@@ -7,31 +7,27 @@ table 5079354 "BET FN Stock Depr Div Prd"
 {
     Caption = 'Stockt. Depr.% Division/Period';
     DataCaptionFields = "No.";
-    DrillDownPageID = "BET FN Stocktaking Depr Div Lt";
-    LookupPageID = "BET FN Stocktaking Depr Div Lt";
+    DrillDownPageId = "BET FN Stocktaking Depr Div Lt";
+    LookupPageId = "BET FN Stocktaking Depr Div Lt";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
         }
         field(2; "Stocktaking Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Stocktaking Date';
         }
         field(3; Division; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Divison Code';
             TableRelation = "BET FN Division";
         }
         field(4; "Season Age Group"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Season Age Group';
 
             trigger OnLookup()
@@ -59,7 +55,6 @@ table 5079354 "BET FN Stock Depr Div Prd"
         }
         field(5; "Depreciation %"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Decrepation %';
             DecimalPlaces = 1 : 1;
 
@@ -132,20 +127,17 @@ table 5079354 "BET FN Stock Depr Div Prd"
         }
         field(13; "Comparison Stocktaking"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Comparison Stocktaking';
             Editable = false;
             TableRelation = "BET FN Stocktaking Depr";
         }
         field(15; "Description Season"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description Season';
             Editable = false;
         }
         field(16; "Depreciation Type"; Enum "BET FN Depreciation Type")
         {
-            DataClassification = CustomerContent;
             Caption = 'Depreciation Type';
         }
     }

@@ -16,18 +16,18 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
     end;
 
     var
-        ShipInvoiceQst: Label '&Ship,&Invoice,Ship &and Invoice';
-        PostAndPrintQst: Label 'Do you want to post and print the %1?', Comment = '%1 = Document Type';
-        PostAndEmailQst: Label 'Do you want to post and email the %1?', Comment = '%1 = Document Type';
-        ReceiveInvoiceQst: Label '&Receive,&Invoice,Receive &and Invoice';
         SendReportAsEmail: Boolean;
+        PostAndEmailQst: Label 'Do you want to post and email the %1?', Comment = '%1 = Document Type';
+        PostAndPrintQst: Label 'Do you want to post and print the %1?', Comment = '%1 = Document Type';
+        ReceiveInvoiceQst: Label '&Receive,&Invoice,Receive &and Invoice';
+        ShipInvoiceQst: Label '&Ship,&Invoice,Ship &and Invoice';
 
     procedure "Code"(var SalesHeader_PT: Record "Sales Header"; var HideDialog_P: Boolean; var IsHandled_P: Boolean; var SendReportAsEmail_P: Boolean; var DefaultOption_P: Integer)
     var
         SalesSetup_LT: Record "Sales & Receivables Setup";
-        SalesPostViaJobQueue_LC: Codeunit "Sales Post via Job Queue";
-        BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
         SalesPostICPostingFunct_LC: Codeunit "BET FN Sales Post IC Post Func";
+        BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
+        SalesPostViaJobQueue_LC: Codeunit "Sales Post via Job Queue";
         JobQueuePostingNotAllowedErr: Label 'Posting via job queue is not allowed for transfer customers.';
     begin
         // beterna SKe 12.07.2019

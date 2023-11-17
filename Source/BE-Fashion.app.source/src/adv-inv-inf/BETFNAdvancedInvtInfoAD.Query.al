@@ -7,7 +7,7 @@ query 5407635 "BET FN Advanced Invt Info AD"
     // BEDAV SCH ASH 151209 : HEader mit eingebaut für Beschreibung
 
     Caption = 'Advanced Inv. Information Purchase Advice';
-    OrderBy = Ascending(Location_Code), ascending(Expected_Receipt_Date), ascending(Document_No);
+    OrderBy = ascending(Location_Code), ascending(Expected_Receipt_Date), ascending(Document_No);
 
     elements
     {

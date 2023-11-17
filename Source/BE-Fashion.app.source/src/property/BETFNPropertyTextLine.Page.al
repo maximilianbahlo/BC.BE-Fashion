@@ -15,27 +15,24 @@ page 5138710 "BET FN Property Text Line"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field("Text Code"; Rec."Text Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Text Code.';
+                    ToolTip = 'Specifies the Text Code.';
                     Visible = false;
                 }
                 field("Line No."; Rec."Line No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Line No.';
+                    ToolTip = 'Specifies the Line No.';
                     Visible = false;
                 }
                 field(Text; Rec.Text)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Text.';
+                    ToolTip = 'Specifies the Text.';
                     Visible = false;
                     ObsoleteState = Pending;
                     ObsoleteTag = '22.4';
@@ -43,21 +40,18 @@ page 5138710 "BET FN Property Text Line"
                 }
                 field(Text2; Rec.Text2)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Text.';
+                    ToolTip = 'Specifies the Text.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }

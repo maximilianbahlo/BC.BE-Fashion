@@ -12,28 +12,26 @@ page 5407518 "BET FN Cust Pick Cmts FactB"
     MultipleNewLines = true;
     PageType = ListPart;
     SourceTable = "Comment Line";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field(Date; Rec.Date)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Date.';
+                    ToolTip = 'Specifies the Date.';
                 }
                 field(Comment; Rec.Comment)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Comment.';
+                    ToolTip = 'Specifies the Comment.';
                 }
                 field("Picking Document"; Rec."BET FN Picking Document")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picking Document.';
+                    ToolTip = 'Specifies the Picking Document.';
                     Visible = false;
                 }
             }

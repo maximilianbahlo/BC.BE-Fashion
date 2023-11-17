@@ -15,32 +15,28 @@ page 5407681 "BET FN Scan Check List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Document No."; Rec."Document No.")
                 {
-                    Tooltip = 'Specifies the value of the Document No. field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Document No. field.';
                     Visible = false;
                 }
                 field("Source Type"; Rec."Source Type")
                 {
-                    Tooltip = 'Specifies the value of the Source Type field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Source Type field.';
                     Visible = false;
                 }
                 field("Source Subtype"; Rec."Source Subtype")
                 {
-                    Tooltip = 'Specifies the value of the Source Subtype field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Source Subtype field.';
                     Visible = false;
                 }
                 field(SourceTable_G; SourceTable_G)
                 {
-                    Tooltip = 'Specifies the value of the source table field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the source table field.';
                     Caption = 'Source Document';
                     Importance = Promoted;
                     DrillDown = true;
@@ -54,85 +50,72 @@ page 5407681 "BET FN Scan Check List"
                 }
                 field("Source No."; Rec."Source No.")
                 {
-                    Tooltip = 'Specifies the value of the Source No. field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Source No. field.';
                 }
                 field("Source Batch Name"; Rec."Source Batch Name")
                 {
-                    Tooltip = 'Specifies the value of the Source Batch Name field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Source Batch Name field.';
                     Visible = false;
                 }
                 field("InfoField_G[1]"; InfoField_G[1])
                 {
-                    Tooltip = 'Specifies the value of the information field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the information field.';
                     CaptionClass = InfoCaption_G[1];
                     Importance = Promoted;
                     Visible = InfoField1Vis_G;
                 }
                 field("InfoField_G[2]"; InfoField_G[2])
                 {
-                    Tooltip = 'Specifies the value of the information field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the information field.';
                     CaptionClass = InfoCaption_G[2];
                     Importance = Promoted;
                     Visible = InfoField2Vis_G;
                 }
                 field("InfoField_G[3]"; InfoField_G[3])
                 {
-                    Tooltip = 'Specifies the value of the information field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the information field.';
                     CaptionClass = InfoCaption_G[3];
                     Importance = Promoted;
                     Visible = InfoField3Vis_G;
                 }
                 field("InfoField_G[4]"; InfoField_G[4])
                 {
-                    Tooltip = 'Specifies the value of the information field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the information field.';
                     CaptionClass = InfoCaption_G[4];
                     Importance = Promoted;
                     Visible = InfoField4Vis_G;
                 }
                 field("Document Location Code"; Rec."Document Location Code")
                 {
-                    Tooltip = 'Specifies the value of the Document Location Code field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Document Location Code field.';
                     Visible = false;
                 }
                 field("New Document Location Code"; Rec."New Document Location Code")
                 {
-                    Tooltip = 'Specifies the value of the New Document Location Code field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the New Document Location Code field.';
                     Visible = false;
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    Tooltip = 'Specifies the value of the Creation Date field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Creation Date field.';
                 }
                 field("Creation User"; Rec."Creation User")
                 {
-                    Tooltip = 'Specifies the value of the Creation User field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Creation User field.';
                     Visible = false;
                 }
                 field("Scan Finished"; Rec."Scan Finished")
                 {
-                    Tooltip = 'Specifies the value of the Scan Finished field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Scan Finished field.';
                 }
                 field("Scan Finished Date"; Rec."Scan Finished Date")
                 {
-                    Tooltip = 'Specifies the value of the Finished Date field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Finished Date field.';
                     Visible = false;
                 }
                 field("Scan Finished User"; Rec."Scan Finished User")
                 {
-                    Tooltip = 'Specifies the value of the Finished User field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Finished User field.';
                     Visible = false;
                 }
             }
@@ -145,18 +128,17 @@ page 5407681 "BET FN Scan Check List"
         {
             action("Open Source Document")
             {
-                ApplicationArea = All;
                 Caption = 'Open Source Document';
                 ToolTip = 'Open Source Document';
                 Image = GetSourceDoc;
 
                 trigger OnAction()
                 var
+                    BETFNLabelPrintJobJeader: Record "BET FN Label Print Job Header";
+                    PhysInvtRecordHeader: Record "Phys. Invt. Record Header";
                     TransferHeader: Record "Transfer Header";
                     TranferReceiptHeader: Record "Transfer Receipt Header";
                     WarehouseReceiptHeader: Record "Warehouse Receipt Header";
-                    BETFNLabelPrintJobJeader: Record "BET FN Label Print Job Header";
-                    PhysInvtRecordHeader: Record "Phys. Invt. Record Header";
                 begin
                     case Rec."Source Type" of
                         Database::"Transfer Header":
@@ -222,13 +204,13 @@ page 5407681 "BET FN Scan Check List"
     end;
 
     var
-        SourceTable_G: Text;
-        InfoField_G: array[4] of Text;
-        InfoCaption_G: array[4] of Text;
         InfoField1Vis_G: Boolean;
         InfoField2Vis_G: Boolean;
         InfoField3Vis_G: Boolean;
         InfoField4Vis_G: Boolean;
+        InfoCaption_G: array[4] of Text;
+        InfoField_G: array[4] of Text;
+        SourceTable_G: Text;
 
     procedure SetGlobals(ScanCheckHeader_PT: Record "BET FN Scan Check Header")
     var
@@ -236,8 +218,8 @@ page 5407681 "BET FN Scan Check List"
         ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
         RecordRef_LRR: RecordRef;
         FieldRef_LFR: FieldRef;
-        KeyRef_LKR: KeyRef;
         RecFound_L: Boolean;
+        KeyRef_LKR: KeyRef;
     begin
         Clear(InfoCaption_G);
         Clear(InfoField_G);

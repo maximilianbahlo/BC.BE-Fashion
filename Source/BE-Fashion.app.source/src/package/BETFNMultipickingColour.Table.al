@@ -8,32 +8,28 @@ table 5407676 "BET FN Multipicking Colour"
 
     Caption = 'Multipicking Colour';
     DataCaptionFields = "Code";
-    DrillDownPageID = "BET FN Multipicking Colours";
-    LookupPageID = "BET FN Multipicking Colours";
+    DrillDownPageId = "BET FN Multipicking Colours";
+    LookupPageId = "BET FN Multipicking Colours";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
         }
         field(2; Description; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(10; Sequence; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Sequence';
         }
         field(5138670; "RGB Value"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'RGB Value';
 
             trigger OnValidate()
@@ -45,7 +41,6 @@ table 5407676 "BET FN Multipicking Colour"
         }
         field(5138671; "RGB Value (Red)"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'RGB Value (Red)';
 
             trigger OnValidate()
@@ -56,7 +51,6 @@ table 5407676 "BET FN Multipicking Colour"
         }
         field(5138672; "RGB Value (Green)"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'RGB Value (Green)';
 
             trigger OnValidate()
@@ -66,7 +60,6 @@ table 5407676 "BET FN Multipicking Colour"
         }
         field(5138673; "RGB Value (Blue)"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'RGB Value (Blue)';
 
             trigger OnValidate()
@@ -74,11 +67,10 @@ table 5407676 "BET FN Multipicking Colour"
                 Validate("RGB Value", ColorFunctions_GC.RgbToNavColorValue("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)"));
             end;
         }
-        field(5138674; Picture; BLOB)
+        field(5138674; Picture; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
     }
 

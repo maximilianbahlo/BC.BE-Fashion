@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5232559 "BET FN Warranty Ledg Ent Func"
 {
-    // beterna CLI 16.08.19 Objekt angelegt, FN-Code aus TAB5908 "Warranty Ledger Entry" ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure SetVendorItemNoToUppercase(var WarrantyLedgerEntry_PT: Record "Warranty Ledger Entry")
     begin

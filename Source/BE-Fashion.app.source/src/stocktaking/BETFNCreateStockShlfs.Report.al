@@ -43,7 +43,7 @@ report 5079386 "BET FN Create Stock Shlfs"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -73,8 +73,8 @@ report 5079386 "BET FN Create Stock Shlfs"
         StocktakingAreaHeader_GT: Record "BET FN Stock Shlf Prot Hdr";
         StocktakingAreaLines_GT: Record "BET FN Stock Shlf Prot Ln";
         StockTakingArea_G: Code[10];
-        QuanAreas_G: Integer;
         i_G: Integer;
+        QuanAreas_G: Integer;
 
     procedure GetStockTaking(StockTakingArea_P: Code[10])
     begin

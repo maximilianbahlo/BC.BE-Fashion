@@ -13,9 +13,9 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     trigger OnRun()
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        ItemLedgerEntry_LT: Record "Item Ledger Entry";
         NOSSalesEntryToReplenish_LT: Record "BET FN NOS Sales Ent To Rplnsh";
         ReplenishmentLineDummy_LT: Record "BET FN Replenishment Line";
+        ItemLedgerEntry_LT: Record "Item Ledger Entry";
         Dialog_LC: Codeunit "BET FN Dialog Mgt";
         InitSalesLbl: Label 'Init Sales';
     begin
@@ -51,8 +51,8 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         TempInvQtyReplenishmentLocBuffer_LTT: Record "BET FN NOS Sales Ent To Rplnsh" temporary;
         ReplenishmentLine_LT: Record "BET FN Replenishment Line";
         TempReplenishmentLineBuffer_LTT: Record "BET FN Replenishment Line" temporary;
-        TransitLocation_LT: Record Location;
         Location: Record Location;
+        TransitLocation_LT: Record Location;
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         IsHandled: Boolean;
         AvailQty_L: Decimal;
@@ -302,15 +302,15 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
     procedure CalcReplenishmentBuffer(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; var ReplenishmentLineBuffer_PT: Record "BET FN Replenishment Line"; var ColoursAssigned_PT: Record "BET FN Colours Assigned")
     var
+        KeepInStockQuantities_LT: Record "BET FN Keep In Stock Qties";
         LocationGroup_LT: Record "BET FN Location Group";
         NOSSalesEntryToReplenish_LT: Record "BET FN NOS Sales Ent To Rplnsh";
         ReplenishmentLocations_LT: Record "BET FN Replenishment Locations";
-        KeepInStockQuantities_LT: Record "BET FN Keep In Stock Qties";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        IsHandled: Boolean;
         LocationFilter_L: Code[1024];
         NextLineNo_L: Integer;
         GetItemColoursAndLocationsLbl: Label 'Get item colours and locations';
-        IsHandled: Boolean;
     begin
         // Fashion USC 08.01.2014 - LocationFilter_L auf 1024 erhöht
         LocationFilter_L := '';
@@ -418,10 +418,10 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
     procedure CreateReplenishmentBufferLine(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; var ReplenishmentLineBuffer_PT: Record "BET FN Replenishment Line"; ItemNo_P: Code[20]; VariantCode_P: Code[10]; Location_P: Code[10]; Qty_P: Decimal; ReplenishBy_P: Enum "BET FN Replenishment By"; var NextLineNo_P: Integer)
     var
-        Location_LT: Record Location;
+        SizesAssigned_LT: Record "BET FN Sizes Assigned";
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
-        SizesAssigned_LT: Record "BET FN Sizes Assigned";
+        Location_LT: Record Location;
         CreateNewLine_L: Boolean;
         IsHandled: Boolean;
     begin
@@ -508,7 +508,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     procedure CalcSalesOrderQtyForTransferCust(BETFNReplenishmentLine: Record "BET FN Replenishment Line"): Decimal
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        Customer: Record "Customer";
+        Customer: Record Customer;
         SalesLine: Record "Sales Line";
     begin
         BETFNFashionSetup.Get();
@@ -705,25 +705,25 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     procedure CreateDocuments(var ReplenishmentHeader_PT: Record "BET FN Replenishment Header"; AskConfirm_P: Boolean)
     var
         ReplenishmentLine_LT: Record "BET FN Replenishment Line";
+        ItemLedgerEntryDummy_LT: Record "Item Ledger Entry";
         Location_LT: Record Location;
         PurchHeader_LT: Record "Purchase Header";
         TempPurchHeaderToRelease_LTT: Record "Purchase Header" temporary;
-        TransferHeader_LT: Record "Transfer Header";
-        TempTransferHeaderToRelease_LTT: Record "Transfer Header" temporary;
         SalesHeader: Record "Sales Header";
         TempSalesHeaderToRelease: Record "Sales Header" temporary;
-        ItemLedgerEntryDummy_LT: Record "Item Ledger Entry";
-        ReleasePurchOrder_LC: Codeunit "Release Purchase Document";
-        ReleaseTransferDocument_LC: Codeunit "Release Transfer Document";
-        ReleaseSalesDocument: Codeunit "Release Sales Document";
+        TempTransferHeaderToRelease_LTT: Record "Transfer Header" temporary;
+        TransferHeader_LT: Record "Transfer Header";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        StrMenuResult: Integer;
+        ReleasePurchOrder_LC: Codeunit "Release Purchase Document";
+        ReleaseSalesDocument: Codeunit "Release Sales Document";
+        ReleaseTransferDocument_LC: Codeunit "Release Transfer Document";
         IsHandled: Boolean;
         LocationIsDirectShipment_L: Boolean;
-        CreateDocumentsQst: Label 'Would you like to create the documents?';
-        CreateDocumentsLbl: Label 'Create Documents';
-        CreateDocumentsChoiceQst: Label 'Please choose the type of documents you would like to create.';
+        StrMenuResult: Integer;
         CreateDocumentOptionLbl: Label '&Transfer Header,&Sales Order';
+        CreateDocumentsChoiceQst: Label 'Please choose the type of documents you would like to create.';
+        CreateDocumentsLbl: Label 'Create Documents';
+        CreateDocumentsQst: Label 'Would you like to create the documents?';
     begin
         if ReplenishmentHeader_PT."Type of Replenishment" = ReplenishmentHeader_PT."Type of Replenishment"::"From Location" then
             if AskConfirm_P then begin
@@ -949,8 +949,8 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     procedure CreatePurchLine(PurchHeader_PT: Record "Purchase Header"; ReplenishmentLine_PT: Record "BET FN Replenishment Line")
     var
         PurchLine_LT: Record "Purchase Line";
-        NextLine_L: Integer;
         IsHandled: Boolean;
+        NextLine_L: Integer;
     begin
         IsHandled := false;
         OnBeforeCreatePurchaseLine(PurchHeader_PT, ReplenishmentLine_PT, IsHandled);
@@ -1080,10 +1080,10 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     procedure CreateSalesHeaderTransferCustomer(BETFNReplenishmentLine: Record "BET FN Replenishment Line"; BETFNReplenishmentHeader: Record "BET FN Replenishment Header"; var SalesHeader: Record "Sales Header")
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        Customer: Record "Customer";
-        NoTransferCustomerErr: Label 'There is no Transfer Customer for location %1.', Comment = '%1: location code';
-        MultipleTransferCustomersErr: Label 'There are multiple Transfer Customers for location %1.', Comment = '%1: location code';
+        Customer: Record Customer;
         IsHandled: Boolean;
+        MultipleTransferCustomersErr: Label 'There are multiple Transfer Customers for location %1.', Comment = '%1: location code';
+        NoTransferCustomerErr: Label 'There is no Transfer Customer for location %1.', Comment = '%1: location code';
     begin
         BETFNFashionSetup.Get();
         BETFNFashionSetup.TestField("Sales Reorder Order Type");
@@ -1230,9 +1230,9 @@ codeunit 5079327 "BET FN Replenishment Mgt"
 
     procedure InsertSalesQtyToReplenish(CallFromItemLedgerEntry_P: Boolean; ItemLedgerEntry_PT: Record "Item Ledger Entry"; ReplenishmentLine_PT: Record "BET FN Replenishment Line")
     var
-        NOSSalesEntryToReplenish_LT: Record "BET FN NOS Sales Ent To Rplnsh";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
+        NOSSalesEntryToReplenish_LT: Record "BET FN NOS Sales Ent To Rplnsh";
         NextEntryNo_L: Integer;
     begin
         if CallFromItemLedgerEntry_P then begin

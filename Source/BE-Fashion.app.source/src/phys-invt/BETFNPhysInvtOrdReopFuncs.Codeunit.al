@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5138698 "BET FN Phys Invt OrdReop Funcs"
 {
-    // beterna SKe 19.07.2019 - erstellt.
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure UpdatePhysInventoryManagement(PhysInvtOrderHeader_PT: Record "Phys. Invt. Order Header")
     var

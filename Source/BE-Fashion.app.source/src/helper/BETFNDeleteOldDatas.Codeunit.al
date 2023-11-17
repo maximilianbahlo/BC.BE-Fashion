@@ -40,9 +40,9 @@ codeunit 5407528 "BET FN Delete Old Datas"
         JobQueueEntry: Record "Job Queue Entry";
         JobQueueLogEntry: Record "Job Queue Log Entry";
         EmptyDateFormula: DateFormula;
+        DeleteDate: Date;
         DeleteDateTime: DateTime;
         ZeroDateTime: DateTime;
-        DeleteDate: Date;
     begin
         Clear(EmptyDateFormula);
         JobQueueEntry.Reset();
@@ -88,8 +88,8 @@ codeunit 5407528 "BET FN Delete Old Datas"
 
     procedure ClearEDIEventJournal()
     var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNEDIEventJournal: Record "BET FN EDI Event Journal";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         DeleteDate: Date;
     begin
         BETFNFashionSetup.Get();
@@ -112,8 +112,8 @@ codeunit 5407528 "BET FN Delete Old Datas"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         SessionEvent: Record "Session Event";
         DeleteDate: Date;
-        TIme: Time;
         DeleteDateTime: DateTime;
+        TIme: Time;
     begin
         BETFNFashionSetup.Get();
         if Format(BETFNFashionSetup."Delete Session Events") = '' then

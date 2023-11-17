@@ -5,16 +5,16 @@ page 5407563 "BET FN Mobile Contact List"
 {
     ApplicationArea = Basic, Suite, Service;
     Caption = 'Contacts';
-    CardPageID = "BET FN Mobile Contact Card";
+    CardPageId = "BET FN Mobile Contact Card";
     Editable = false;
     PageType = List;
     SourceTable = Contact;
-    SourceTableView = SORTING("No.");
+    SourceTableView = sorting("No.");
     UsageCategory = None;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
@@ -111,7 +111,7 @@ page 5407563 "BET FN Mobile Contact List"
 
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control128; "Contact Statistics FactBox")
             {
@@ -133,7 +133,7 @@ page 5407563 "BET FN Mobile Contact List"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("C&ontact")
             {
@@ -150,7 +150,7 @@ page 5407563 "BET FN Mobile Contact List"
                         ApplicationArea = RelationshipMgmt;
                         Caption = 'Business Relations';
                         Image = BusinessRelation;
-                        RunObject = Page "Contact Business Relations";
+                        RunObject = page "Contact Business Relations";
                         RunPageLink = "Contact No." = field("Company No.");
                         ToolTip = 'View or edit the contact''s business relations, such as customers, vendors, banks, lawyers, consultants, competitors, and so on.';
                     }
@@ -159,7 +159,7 @@ page 5407563 "BET FN Mobile Contact List"
                         ApplicationArea = RelationshipMgmt;
                         Caption = 'Industry Groups';
                         Image = IndustryGroups;
-                        RunObject = Page "Contact Industry Groups";
+                        RunObject = page "Contact Industry Groups";
                         RunPageLink = "Contact No." = field("Company No.");
                         ToolTip = 'View or edit the industry groups, such as Retail or Automobile, that the contact belongs to.';
                     }
@@ -168,7 +168,7 @@ page 5407563 "BET FN Mobile Contact List"
                         ApplicationArea = RelationshipMgmt;
                         Caption = 'Web Sources';
                         Image = Web;
-                        RunObject = Page "Contact Web Sources";
+                        RunObject = page "Contact Web Sources";
                         RunPageLink = "Contact No." = field("Company No.");
                         ToolTip = 'View a list of the web sites with information about the contacts.';
                     }
@@ -215,7 +215,7 @@ page 5407563 "BET FN Mobile Contact List"
                     ApplicationArea = Suite, RelationshipMgmt;
                     Caption = 'Picture';
                     Image = Picture;
-                    RunObject = Page "Contact Picture";
+                    RunObject = page "Contact Picture";
                     RunPageLink = "No." = field("No.");
                     ToolTip = 'View or add a picture of the contact person or, for example, the company''s logo.';
                 }
@@ -224,7 +224,7 @@ page 5407563 "BET FN Mobile Contact List"
                     ApplicationArea = Comments;
                     Caption = 'Comments';
                     Image = ViewComments;
-                    RunObject = Page "Rlshp. Mgt. Comment Sheet";
+                    RunObject = page "Rlshp. Mgt. Comment Sheet";
                     RunPageLink = "Table Name" = const(Contact),
                                   "No." = field("No."),
                                   "Sub No." = const(0);
@@ -239,7 +239,7 @@ page 5407563 "BET FN Mobile Contact List"
                         ApplicationArea = Basic, Suite;
                         Caption = 'Card';
                         Image = EditLines;
-                        RunObject = Page "Contact Alt. Address List";
+                        RunObject = page "Contact Alt. Address List";
                         RunPageLink = "Contact No." = field("No.");
                         ToolTip = 'View or change detailed information about the contact.';
                     }
@@ -248,7 +248,7 @@ page 5407563 "BET FN Mobile Contact List"
                         ApplicationArea = Basic, Suite;
                         Caption = 'Date Ranges';
                         Image = DateRange;
-                        RunObject = Page "Contact Alt. Addr. Date Ranges";
+                        RunObject = page "Contact Alt. Addr. Date Ranges";
                         RunPageLink = "Contact No." = field("No.");
                         ToolTip = 'Specify date ranges that apply to the contact''s alternate address.';
                     }
@@ -295,7 +295,7 @@ page 5407563 "BET FN Mobile Contact List"
                 }
                 action(CRMSynchronizeNow)
                 {
-                    AccessByPermission = TableData "CRM Integration Record" = IM;
+                    AccessByPermission = tabledata "CRM Integration Record" = IM;
                     ApplicationArea = Suite;
                     Caption = 'Synchronize';
                     Enabled = (Rec.Type <> Rec.Type::Company) and (Rec."Company No." <> '');
@@ -327,7 +327,7 @@ page 5407563 "BET FN Mobile Contact List"
                     ToolTip = 'Create, change, or delete a coupling between the Business Central record and a Dataverse record.';
                     action(ManageCRMCoupling)
                     {
-                        AccessByPermission = TableData "CRM Integration Record" = IM;
+                        AccessByPermission = tabledata "CRM Integration Record" = IM;
                         ApplicationArea = Suite;
                         Caption = 'Set Up Coupling';
                         Image = LinkAccount;
@@ -342,7 +342,7 @@ page 5407563 "BET FN Mobile Contact List"
                     }
                     action(MatchBasedCoupling)
                     {
-                        AccessByPermission = TableData "CRM Integration Record" = IM;
+                        AccessByPermission = tabledata "CRM Integration Record" = IM;
                         ApplicationArea = Suite;
                         Caption = 'Match-Based Coupling';
                         Image = CoupledContactPerson;
@@ -361,7 +361,7 @@ page 5407563 "BET FN Mobile Contact List"
                     }
                     action(DeleteCRMCoupling)
                     {
-                        AccessByPermission = TableData "CRM Integration Record" = D;
+                        AccessByPermission = tabledata "CRM Integration Record" = D;
                         ApplicationArea = Suite;
                         Caption = 'Delete Coupling';
                         Enabled = CRMIsCoupledToRecord;
@@ -440,7 +440,7 @@ page 5407563 "BET FN Mobile Contact List"
                     ApplicationArea = Basic, Suite;
                     Caption = 'Related Contacts';
                     Image = Users;
-                    RunObject = Page "Contact List";
+                    RunObject = page "Contact List";
                     RunPageLink = "Company No." = field("Company No.");
                     ToolTip = 'View a list of all contacts.';
                 }
@@ -449,9 +449,9 @@ page 5407563 "BET FN Mobile Contact List"
                     ApplicationArea = RelationshipMgmt;
                     Caption = 'Segments';
                     Image = Segment;
-                    RunObject = Page "Contact Segment List";
+                    RunObject = page "Contact Segment List";
                     RunPageLink = "Contact Company No." = field("Company No."),
-                                  "Contact No." = FILTER(<> ''),
+                                  "Contact No." = filter(<> ''),
                                   "Contact No." = field(filter("Lookup Contact No."));
                     RunPageView = sorting("Contact No.", "Segment No.");
                     ToolTip = 'View the segments that are related to the contact.';
@@ -461,7 +461,7 @@ page 5407563 "BET FN Mobile Contact List"
                     ApplicationArea = RelationshipMgmt;
                     Caption = 'Mailing Groups';
                     Image = DistributionGroup;
-                    RunObject = Page "Contact Mailing Groups";
+                    RunObject = page "Contact Mailing Groups";
                     RunPageLink = "Contact No." = field("No.");
                     ToolTip = 'View or edit the mailing groups that the contact is assigned to, for example, for sending price lists or Christmas cards.';
                 }
@@ -550,7 +550,7 @@ page 5407563 "BET FN Mobile Contact List"
                 }
                 action(PriceLines)
                 {
-                    AccessByPermission = TableData "Sales Price Access" = R;
+                    AccessByPermission = tabledata "Sales Price Access" = R;
                     ApplicationArea = Basic, Suite;
                     Caption = 'Sales Prices';
                     Image = Price;
@@ -568,7 +568,7 @@ page 5407563 "BET FN Mobile Contact List"
                 }
                 action(DiscountLines)
                 {
-                    AccessByPermission = TableData "Sales Discount Access" = R;
+                    AccessByPermission = tabledata "Sales Discount Access" = R;
                     ApplicationArea = Basic, Suite;
                     Caption = 'Sales Discounts';
                     Image = LineDiscount;
@@ -616,7 +616,7 @@ page 5407563 "BET FN Mobile Contact List"
                     ApplicationArea = RelationshipMgmt;
                     Caption = 'Tasks';
                     Image = TaskList;
-                    RunObject = Page "Task List";
+                    RunObject = page "Task List";
                     RunPageLink = "Contact Company No." = field("Company No."),
                                   "Contact No." = field(filter("Lookup Contact No.")),
                                   "System To-do Type" = filter("Contact Attendee");
@@ -628,7 +628,7 @@ page 5407563 "BET FN Mobile Contact List"
                     ApplicationArea = RelationshipMgmt;
                     Caption = 'Open Opportunities';
                     Image = OpportunityList;
-                    RunObject = Page "Opportunity List";
+                    RunObject = page "Opportunity List";
                     RunPageLink = "Contact Company No." = field("Company No."),
                                   "Contact No." = filter(<> ''),
                                   "Contact No." = field(filter("Lookup Contact No.")),
@@ -642,7 +642,7 @@ page 5407563 "BET FN Mobile Contact List"
                     ApplicationArea = RelationshipMgmt;
                     Caption = 'Postponed Interactions';
                     Image = PostponedInteractions;
-                    RunObject = Page "Postponed Interactions";
+                    RunObject = page "Postponed Interactions";
                     RunPageLink = "Contact Company No." = field("Company No."),
                                   "Contact No." = filter(<> ''),
                                   "Contact No." = field(filter("Lookup Contact No."));
@@ -660,7 +660,7 @@ page 5407563 "BET FN Mobile Contact List"
                     Caption = 'Sales Quotes';
                     Visible = false;
                     Image = Quote;
-                    RunObject = Page "Sales Quotes";
+                    RunObject = page "Sales Quotes";
                     RunPageLink = "Sell-to Contact No." = field("No.");
                     RunPageView = sorting("Document Type", "Sell-to Contact No.");
                     ToolTip = 'View sales quotes that exist for the contact.';
@@ -675,7 +675,7 @@ page 5407563 "BET FN Mobile Contact List"
                     ApplicationArea = RelationshipMgmt;
                     Caption = 'Closed Opportunities';
                     Image = OpportunityList;
-                    RunObject = Page "Opportunity List";
+                    RunObject = page "Opportunity List";
                     RunPageLink = "Contact Company No." = field("Company No."),
                                   "Contact No." = filter(<> ''),
                                   "Contact No." = field(filter("Lookup Contact No.")),
@@ -688,12 +688,12 @@ page 5407563 "BET FN Mobile Contact List"
                     ApplicationArea = RelationshipMgmt;
                     Caption = 'Interaction Log Entries';
                     Image = InteractionLog;
-                    RunObject = Page "Interaction Log Entries";
+                    RunObject = page "Interaction Log Entries";
                     RunPageLink = "Contact Company No." = field("Company No."),
                                   "Contact No." = filter(<> ''),
                                   "Contact No." = field(filter("Lookup Contact No."));
-                    RunPageView = SORTING("Contact Company No.", "Contact No.");
-                    ShortCutKey = 'Ctrl+F7';
+                    RunPageView = sorting("Contact Company No.", "Contact No.");
+                    ShortcutKey = 'Ctrl+F7';
                     ToolTip = 'View a list of the interactions that you have logged, for example, when you create an interaction, print a cover sheet, a sales order, and so on.';
                 }
                 action(Statistics)
@@ -702,9 +702,9 @@ page 5407563 "BET FN Mobile Contact List"
                     Caption = 'Statistics';
                     Image = Statistics;
                     Visible = false;
-                    RunObject = Page "Contact Statistics";
+                    RunObject = page "Contact Statistics";
                     RunPageLink = "No." = field("No.");
-                    ShortCutKey = 'F7';
+                    ShortcutKey = 'F7';
                     ToolTip = 'View statistical information, such as the value of posted entries, for the record.';
                 }
                 action("Sent Emails")
@@ -723,7 +723,7 @@ page 5407563 "BET FN Mobile Contact List"
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
@@ -791,7 +791,7 @@ page 5407563 "BET FN Mobile Contact List"
                     }
                     action(Bank)
                     {
-                        AccessByPermission = TableData "Bank Account" = R;
+                        AccessByPermission = tabledata "Bank Account" = R;
                         ApplicationArea = Basic, Suite;
                         Visible = false;
                         Caption = 'Bank';
@@ -852,7 +852,7 @@ page 5407563 "BET FN Mobile Contact List"
                     }
                     action(Action65)
                     {
-                        AccessByPermission = TableData "Bank Account" = R;
+                        AccessByPermission = tabledata "Bank Account" = R;
                         Visible = false;
                         ApplicationArea = Basic, Suite;
                         Caption = 'Bank';
@@ -894,7 +894,7 @@ page 5407563 "BET FN Mobile Contact List"
                 trigger OnAction()
                 var
                     Contact: Record Contact;
-                    ExportContact: XMLport "Export Contact";
+                    ExportContact: XmlPort "Export Contact";
                 begin
                     CurrPage.SetSelectionFilter(Contact);
                     ExportContact.SetTableView(Contact);
@@ -903,7 +903,7 @@ page 5407563 "BET FN Mobile Contact List"
             }
             action("Create &Interaction")
             {
-                AccessByPermission = TableData Attachment = R;
+                AccessByPermission = tabledata Attachment = R;
                 ApplicationArea = RelationshipMgmt;
                 Caption = 'Create Interaction';
                 Image = CreateInteraction;
@@ -919,7 +919,7 @@ page 5407563 "BET FN Mobile Contact List"
                 ApplicationArea = RelationshipMgmt;
                 Caption = 'Create Opportunity';
                 Image = NewOpportunity;
-                RunObject = Page "Opportunity Card";
+                RunObject = page "Opportunity Card";
                 RunPageLink = "Contact No." = field("No."),
                               "Contact Company No." = field("Company No.");
                 RunPageMode = Create;
@@ -957,7 +957,7 @@ page 5407563 "BET FN Mobile Contact List"
                     EmailScenario: Enum "Email Scenario";
                 begin
                     TempEmailItem.AddSourceDocument(Database::Contact, Rec.SystemId);
-                    TempEmailitem."Send to" := Rec."E-Mail";
+                    TempEmailItem."Send to" := Rec."E-Mail";
                     TempEmailItem.Send(false, EmailScenario::Default);
                 end;
             }
@@ -995,7 +995,7 @@ page 5407563 "BET FN Mobile Contact List"
                 end;
             }
         }
-        area(creation)
+        area(Creation)
         {
             action(NewSalesQuote)
             {
@@ -1011,7 +1011,7 @@ page 5407563 "BET FN Mobile Contact List"
                 end;
             }
         }
-        area(reporting)
+        area(Reporting)
         {
             action("Contact Labels")
             {
@@ -1019,7 +1019,7 @@ page 5407563 "BET FN Mobile Contact List"
                 Caption = 'Contact Labels';
                 Visible = false;
                 Image = "Report";
-                RunObject = Report "Contact - Labels";
+                RunObject = report "Contact - Labels";
                 ToolTip = 'View mailing labels with names and addresses of your contacts. For example, you can use the report to review contact information before you send sales and marketing campaign letters.';
             }
             action("Questionnaire Handout")
@@ -1028,7 +1028,7 @@ page 5407563 "BET FN Mobile Contact List"
                 Caption = 'Questionnaire Handout';
                 Visible = false;
                 Image = "Report";
-                RunObject = Report "Questionnaire - Handouts";
+                RunObject = report "Questionnaire - Handouts";
                 ToolTip = 'View your profile questionnaire for the contact. You can print this report to have a printed copy of the questions that are within the profile questionnaire.';
             }
             action("Sales Cycle Analysis")
@@ -1037,7 +1037,7 @@ page 5407563 "BET FN Mobile Contact List"
                 Caption = 'Sales Cycle Analysis';
                 Visible = false;
                 Image = "Report";
-                RunObject = Report "Sales Cycle - Analysis";
+                RunObject = report "Sales Cycle - Analysis";
                 ToolTip = 'View information about your sales cycles. The report includes details about the sales cycle, such as the number of opportunities currently at that stage, the estimated and calculated current values of opportunities created using the sales cycle, and so on.';
             }
         }
@@ -1204,11 +1204,11 @@ page 5407563 "BET FN Mobile Contact List"
 
     local procedure UpdateContactBusinessRelationOnContacts()
     var
-        ContactToUpdate: Record Contact;
         [SecurityFiltering(SecurityFilter::Filtered)]
         ContactRec: Record Contact;
-        ContactBusinessRelation: Enum "Contact Business Relation";
+        ContactToUpdate: Record Contact;
         IsHandled: Boolean;
+        ContactBusinessRelation: Enum "Contact Business Relation";
     begin
         IsHandled := false;
         OnBeforeUpdateContactBusinessRelationOnContacts(Rec, IsHandled);
@@ -1231,18 +1231,18 @@ page 5407563 "BET FN Mobile Contact List"
         CRMCouplingManagement: Codeunit "CRM Coupling Management";
         PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
         CanSendEmail: Boolean;
-        StyleIsStrong: Boolean;
-        CompanyGroupEnabled: Boolean;
-        PersonGroupEnabled: Boolean;
-        ExtendedPriceEnabled: Boolean;
-        CRMIntegrationEnabled: Boolean;
         CDSIntegrationEnabled: Boolean;
+        CompanyGroupEnabled: Boolean;
+        CRMIntegrationEnabled: Boolean;
         CRMIsCoupledToRecord: Boolean;
-        RelatedCustomerEnabled: Boolean;
-        RelatedVendorEnabled: Boolean;
-        RelatedBankEnabled: Boolean;
-        RelatedEmployeeEnabled: Boolean;
         ExportContactEnabled: Boolean;
+        ExtendedPriceEnabled: Boolean;
+        PersonGroupEnabled: Boolean;
+        RelatedBankEnabled: Boolean;
+        RelatedCustomerEnabled: Boolean;
+        RelatedEmployeeEnabled: Boolean;
+        RelatedVendorEnabled: Boolean;
+        StyleIsStrong: Boolean;
 
     local procedure EnableFields()
     begin

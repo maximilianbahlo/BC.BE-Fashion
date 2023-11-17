@@ -15,43 +15,37 @@ page 5407775 "BET FN EDI Ptnr Prod Gr Convs"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control5079201)
             {
                 ShowCaption = false;
                 field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the EDI Partner Code.';
+                    ToolTip = 'Specifies the EDI Partner Code.';
                 }
                 field("Allocation Type"; Rec."Allocation Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Allocation Type.';
+                    ToolTip = 'Specifies the Allocation Type.';
                 }
                 field("Allocation No."; Rec."Allocation No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Allocation No.';
+                    ToolTip = 'Specifies the Allocation No.';
                 }
                 field("EDI Partner Product Group"; Rec."EDI Partner Product Group")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the EDI Partner Product Group.';
+                    ToolTip = 'Specifies the EDI Partner Product Group.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079202; Notes)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079203; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }

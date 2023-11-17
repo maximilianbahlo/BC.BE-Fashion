@@ -11,24 +11,20 @@ table 5138656 "BET FN Scenario"
     {
         field(1; "Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
         }
         field(2; Description; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; Active; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Active';
             Description = 'nur ein Szenario kann aktiv sein';
         }
         field(10; "Start Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Start Date';
 
             trigger OnValidate()
@@ -39,7 +35,6 @@ table 5138656 "BET FN Scenario"
         }
         field(11; "End Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'End Date';
 
             trigger OnValidate()
@@ -50,7 +45,6 @@ table 5138656 "BET FN Scenario"
         }
         field(60; "Real. Sal. Am. per Year"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Real. Sal. Am. per Year';
 
             trigger OnValidate()
@@ -60,7 +54,6 @@ table 5138656 "BET FN Scenario"
         }
         field(61; "Opening Stock"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Opening Stock';
 
             trigger OnValidate()
@@ -70,7 +63,6 @@ table 5138656 "BET FN Scenario"
         }
         field(62; Deduction; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Deduction';
 
             trigger OnValidate()
@@ -80,12 +72,10 @@ table 5138656 "BET FN Scenario"
         }
         field(63; "Purchase Value Gross"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Purchase Value Gross';
         }
         field(64; "Closing Stock"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Closing Stock';
 
             trigger OnValidate()
@@ -95,7 +85,6 @@ table 5138656 "BET FN Scenario"
         }
         field(65; "Closing Stock Rate"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Closing Stock Rate';
 
             trigger OnValidate()
@@ -106,7 +95,6 @@ table 5138656 "BET FN Scenario"
         }
         field(66; Discount; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Discount';
 
             trigger OnValidate()
@@ -116,30 +104,25 @@ table 5138656 "BET FN Scenario"
         }
         field(70; "Calculation (act.)"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Calculation';
         }
         field(71; "Calculation (WR)"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Calculation (WR)';
             Description = 'BEDAV LINK 110331: notwendig für Bestände';
         }
         field(100; Fluctuation; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Fluctuation';
             Description = 'Abweichung in %';
         }
         field(101; "Purch. Val. in Purch. Order %"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Purch. Val. in Purch. Order %';
             Description = '%-Anteil des gesamten Jahres-EK-WE, der z.Zt. in Bestellungen steckt';
         }
         field(102; "VAT %"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'MwSt. %';
             Description = 'BEDAV LINK 120502';
         }
@@ -183,8 +166,8 @@ table 5138656 "BET FN Scenario"
         ScenarioDimLine_LT: Record "BET FN Scenario Dimension Line";
         Date_LT: Record Date;
         ScenarioMgmt_LC: Codeunit "BET FN Scenario Mgt";
-        DateText_L: Text[30];
         SortingNo_L: Integer;
+        DateText_L: Text[30];
     begin
         if ("Start Date" <> 0D) and
            ("End Date" <> 0D) and

@@ -361,8 +361,8 @@ report 5407805 "BET FN Transfer Receipt Barc"
                         trigger OnAfterGetRecord()
                         var
                             ColoursAssigned_LT: Record "BET FN Colours Assigned";
-                            Vendor_LT: Record Vendor;
                             EAN_LT: Record "BET FN EAN";
+                            Vendor_LT: Record Vendor;
                         begin
                             Show_G := true;
                             DimSetEntry2.SetRange("Dimension Set ID", "Dimension Set ID");
@@ -449,7 +449,7 @@ report 5407805 "BET FN Transfer Receipt Barc"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -480,54 +480,54 @@ report 5407805 "BET FN Transfer Receipt Barc"
     }
 
     var
-        itemcat_GT: Record "Item Category";
         Identcard_GT: Record "BET FN Identification Card";
-        ShipmentMethod: Record "Shipment Method";
+        Firma: Record "Company Information";
         DimSetEntry1: Record "Dimension Set Entry";
         DimSetEntry2: Record "Dimension Set Entry";
         Item_G: Record Item;
-        Firma: Record "Company Information";
+        itemcat_GT: Record "Item Category";
+        ShipmentMethod: Record "Shipment Method";
         FormatAddr: Codeunit "Format Address";
-        TransferFromAddr: array[8] of Text[50];
-        TransferToAddr: array[8] of Text[50];
-        NoOfCopies: Integer;
-        NoOfLoops: Integer;
-        CopyText: Text[30];
-        DimText: Text[120];
-        OldDimText: Text[75];
-        ShowInternalInfo: Boolean;
         Continue: Boolean;
-        ColourText_G: Text[100];
+        Show_G: Boolean;
+        ShowInternalInfo: Boolean;
         Identno_G: Code[20];
         TotalQty_G: Decimal;
-        VendorNameText: Text[50];
-        ItemBrandText: Text[30];
-        Show_G: Boolean;
-        Layout_G: Option " ",Deckblatt,"Deckblatt+Detail";
+        NoOfCopies: Integer;
+        NoOfLoops: Integer;
         CopyLbl: Label 'COPY';
-        TransferReceiptLbl: Label 'Transfer Receipt %1', Comment = '%1';
-        HdrDim_CaptionLbl: Label 'Header Dimensions';
-        LineDim_CaptionLbl: Label 'Line Dimensions';
-        DocNoAsBarcode_G: Text[30];
-        ReportName_CaptionLbl: Label 'Transfer Order';
-        Page_CaptionLbl: Label 'Page';
-        Of_CaptionLbl: Label 'of';
-        Sender_CaptionLbl: Label 'Sender';
-        Receiver_CaptionLbl: Label 'Receiver';
-        DocumentNo_CaptionLbl: Label 'Doc. No.';
-        DocumentDate_CaptionLbl: Label 'Doc. Date';
-        ItemCat_CaptionLbl: Label 'Item Cat.';
         Description_CaptionLbl: Label 'Description';
-        Total_CaptionLbl: Label 'Total';
+        DocumentDate_CaptionLbl: Label 'Doc. Date';
+        DocumentNo_CaptionLbl: Label 'Doc. No.';
+        HdrDim_CaptionLbl: Label 'Header Dimensions';
         IDNo_CaptionLbl: Label 'ID No.';
+        ItemCat_CaptionLbl: Label 'Item Cat.';
         ItemNo_CaptionLbl: Label 'Item No.';
-        StatisticColour_CaptionLbl: Label 'Statistic Col.';
-        VendorColour_CaptionLbl: Label 'Vend. Col.';
+        LineDim_CaptionLbl: Label 'Line Dimensions';
+        Of_CaptionLbl: Label 'of';
+        Page_CaptionLbl: Label 'Page';
+        Quantity_CaptionLbl: Label 'Qty.';
+        Receiver_CaptionLbl: Label 'Receiver';
+        ReportName_CaptionLbl: Label 'Transfer Order';
+        SalesPrice_CaptionLbl: Label 'Sales Price';
+        Sender_CaptionLbl: Label 'Sender';
         Size_CaptionLbl: Label 'Size';
         SizeRun_CaptionLbl: Label 'Size Run';
-        Quantity_CaptionLbl: Label 'Qty.';
-        SalesPrice_CaptionLbl: Label 'Sales Price';
+        StatisticColour_CaptionLbl: Label 'Statistic Col.';
+        Total_CaptionLbl: Label 'Total';
         TotalQty_CaptionLbl: Label 'Total Quantity';
+        TransferReceiptLbl: Label 'Transfer Receipt %1', Comment = '%1';
+        VendorColour_CaptionLbl: Label 'Vend. Col.';
+        Layout_G: Option " ",Deckblatt,"Deckblatt+Detail";
+        CopyText: Text[30];
+        DocNoAsBarcode_G: Text[30];
+        ItemBrandText: Text[30];
+        TransferFromAddr: array[8] of Text[50];
+        TransferToAddr: array[8] of Text[50];
+        VendorNameText: Text[50];
+        OldDimText: Text[75];
+        ColourText_G: Text[100];
+        DimText: Text[120];
 
     procedure SetLayoutOfPrint(Layout_P: Option " ",Deckblatt,"Deckblatt+Detail")
     begin

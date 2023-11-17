@@ -11,7 +11,7 @@ pageextension 5079249 "BET FN Posted Trans Rcpts Ext" extends "Posted Transfer R
             field("BET FN Transfer-from Name"; Rec."Transfer-from Name")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Transfer-from Name.';
+                ToolTip = 'Specifies the Transfer-from Name.';
             }
         }
 
@@ -20,7 +20,7 @@ pageextension 5079249 "BET FN Posted Trans Rcpts Ext" extends "Posted Transfer R
             field("BET FN Transfer-to Name"; Rec."Transfer-to Name")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Transfer-to Name.';
+                ToolTip = 'Specifies the Transfer-to Name.';
             }
         }
     }

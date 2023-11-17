@@ -6,18 +6,18 @@ page 5407516 "BET FN Scanpage Whse Shpt Post"
 {
     Caption = 'Scanpage Whse. Ship. Posting';
     PageType = CardPart;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(ScanFrame_N)
             {
                 Caption = 'Post Whse. Ship';
                 field(InputWS_N; WarehouseShipmentHeader_GT."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the InputWS_N.';
+                    ToolTip = 'Specifies the InputWS_N.';
                     Caption = 'Input WS-No.';
                     TableRelation = "Warehouse Shipment Header";
 

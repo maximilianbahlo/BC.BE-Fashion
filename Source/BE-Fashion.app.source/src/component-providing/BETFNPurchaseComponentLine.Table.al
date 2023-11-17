@@ -9,39 +9,34 @@ table 5407831 "BET FN Purchase Component Line"
     // beterna CLI 09.07.2019 #1313 Anpassung Mengenberechnung im Component Quantity - OnValidate-Trigger
 
     Caption = 'Purchase Component Line';
-    DrillDownPageID = "BET FN Purchase Comp Lns Lt";
-    LookupPageID = "BET FN Purchase Comp Lns Lt";
+    DrillDownPageId = "BET FN Purchase Comp Lns Lt";
+    LookupPageId = "BET FN Purchase Comp Lns Lt";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Document Type"; Enum "Purchase Document Type")
         {
-            DataClassification = CustomerContent;
             Caption = 'Document Type';
         }
         field(2; "Document No."; Code[20])
         {
 
             Caption = 'Document No.';
-            DataClassification = CustomerContent;
             TableRelation = "Purchase Header"."No." where("Document Type" = field("Document Type"));
         }
         field(3; "Document Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Document Line No.';
         }
         field(4; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(10; "Item No."; Code[20])
         {
 
             Caption = 'Item No.';
-            DataClassification = CustomerContent;
             TableRelation = Item;
 
             trigger OnValidate()
@@ -87,7 +82,6 @@ table 5407831 "BET FN Purchase Component Line"
         {
 
             Caption = 'Variant Code';
-            DataClassification = CustomerContent;
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
 
             trigger OnValidate()
@@ -106,19 +100,16 @@ table 5407831 "BET FN Purchase Component Line"
         }
         field(12; "Component Buy-from Vendor No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Component Buy-from Vendor No.';
             TableRelation = Vendor;
         }
         field(13; "Unit of Measure Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Unit of Measure Code';
             TableRelation = "Item Unit of Measure".Code where("Item No." = field("Item No."));
         }
         field(14; "Qty. per Unit of Measure"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Qty. per Unit of Measure';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -126,7 +117,6 @@ table 5407831 "BET FN Purchase Component Line"
         }
         field(15; "Colour Code"; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
 
@@ -146,7 +136,6 @@ table 5407831 "BET FN Purchase Component Line"
         }
         field(17; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
 
@@ -157,7 +146,6 @@ table 5407831 "BET FN Purchase Component Line"
         }
         field(18; Size; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
 
@@ -168,7 +156,6 @@ table 5407831 "BET FN Purchase Component Line"
         }
         field(19; "Ident Numbers Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ident Numbers Type';
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
@@ -177,7 +164,6 @@ table 5407831 "BET FN Purchase Component Line"
         {
 
             Caption = 'Production BOM No.';
-            DataClassification = CustomerContent;
             NotBlank = true;
             TableRelation = "Production BOM Header";
         }
@@ -185,34 +171,29 @@ table 5407831 "BET FN Purchase Component Line"
         {
 
             Caption = 'Production BOM Version Code';
-            DataClassification = CustomerContent;
-            TableRelation = "Production BOM Version"."Version Code" where("Production BOM No." = FIELD("Production BOM No."));
+            TableRelation = "Production BOM Version"."Version Code" where("Production BOM No." = field("Production BOM No."));
         }
         field(22; "Production BOM Line No."; Integer)
         {
 
             BlankZero = true;
             Caption = 'Production BOM Line No.';
-            DataClassification = CustomerContent;
         }
         field(25; "Item No. 2"; Code[20])
         {
 
             Caption = 'Item No. 2';
-            DataClassification = CustomerContent;
         }
         field(26; Description; Text[100])
         {
 
             Caption = 'Description';
-            DataClassification = CustomerContent;
         }
         field(30; "Purchase Quantity"; Decimal)
         {
 
             BlankZero = true;
             Caption = 'Purchase Quantity';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(31; "Component Quantity"; Decimal)
@@ -220,7 +201,6 @@ table 5407831 "BET FN Purchase Component Line"
 
             BlankZero = true;
             Caption = 'Component Quantity';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
             MinValue = 0;
 
@@ -257,7 +237,6 @@ table 5407831 "BET FN Purchase Component Line"
 
             BlankZero = true;
             Caption = 'Quantity';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
             MinValue = 0;
 
@@ -280,7 +259,6 @@ table 5407831 "BET FN Purchase Component Line"
 
             BlankZero = true;
             Caption = 'Outstanding Quantity';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
             MinValue = 0;
         }
@@ -289,7 +267,6 @@ table 5407831 "BET FN Purchase Component Line"
 
             BlankZero = true;
             Caption = 'Quantity Provided';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
             MinValue = 0;
 
@@ -303,7 +280,6 @@ table 5407831 "BET FN Purchase Component Line"
 
             BlankZero = true;
             Caption = 'Canceled Qty. to Provide';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
 
             trigger OnValidate()
@@ -316,7 +292,6 @@ table 5407831 "BET FN Purchase Component Line"
 
             BlankZero = true;
             Caption = 'Consumed Quantity';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
 
             trigger OnValidate()
@@ -329,7 +304,6 @@ table 5407831 "BET FN Purchase Component Line"
 
             BlankZero = true;
             Caption = 'Original Component Quantity';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(38; "Quantity Provided not Consumed"; Decimal)
@@ -337,7 +311,6 @@ table 5407831 "BET FN Purchase Component Line"
 
             BlankZero = true;
             Caption = 'Quantity Provided not Consumed';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(39; "Purchase Outstanding Qty."; Decimal)
@@ -345,7 +318,6 @@ table 5407831 "BET FN Purchase Component Line"
 
             BlankZero = true;
             Caption = 'Purchase Outstanding Qty.';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(40; "Purchase Quantity (Base)"; Decimal)
@@ -353,7 +325,6 @@ table 5407831 "BET FN Purchase Component Line"
 
             BlankZero = true;
             Caption = 'Purchase Quantity';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(41; "Component Quantity (Base)"; Decimal)
@@ -361,7 +332,6 @@ table 5407831 "BET FN Purchase Component Line"
 
             BlankZero = true;
             Caption = 'Component Quantity (Base)';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(42; "Quantity (Base)"; Decimal)
@@ -369,7 +339,6 @@ table 5407831 "BET FN Purchase Component Line"
 
             BlankZero = true;
             Caption = 'Quantity (Base)';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(43; "Outstanding Quantity (Base)"; Decimal)
@@ -377,7 +346,6 @@ table 5407831 "BET FN Purchase Component Line"
 
             BlankZero = true;
             Caption = 'Outstanding Quantity (Base)';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(44; "Quantity Provided (Base)"; Decimal)
@@ -385,7 +353,6 @@ table 5407831 "BET FN Purchase Component Line"
 
             BlankZero = true;
             Caption = 'Quantity Provided (Base)';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(45; "Cancel. Qty. to Provide (Base)"; Decimal)
@@ -393,7 +360,6 @@ table 5407831 "BET FN Purchase Component Line"
 
             BlankZero = true;
             Caption = 'Cancel. Qty. to Provide (Base)';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(46; "Consumed Quantity (Base)"; Decimal)
@@ -401,7 +367,6 @@ table 5407831 "BET FN Purchase Component Line"
 
             BlankZero = true;
             Caption = 'Consumed Quantity (Base)';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(48; "Qty. Prov. not Consumed (Base)"; Decimal)
@@ -409,7 +374,6 @@ table 5407831 "BET FN Purchase Component Line"
 
             BlankZero = true;
             Caption = 'Qty. Prov. not Consumed (Base)';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(49; "Purch. Outstanding Qty. (Base)"; Decimal)
@@ -417,28 +381,24 @@ table 5407831 "BET FN Purchase Component Line"
 
             BlankZero = true;
             Caption = 'Purchase Outstanding Qty. (Base)';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(50; "Component Location Code"; Code[10])
         {
 
             Caption = 'Component Location Code';
-            DataClassification = CustomerContent;
             TableRelation = Location;
         }
         field(51; "Vendor Component Location Code"; Code[10])
         {
 
             Caption = 'Vendor Component Location Code';
-            DataClassification = CustomerContent;
             TableRelation = Location;
         }
         field(52; "In Providing Document"; Boolean)
         {
 
             Caption = 'In Providing Document';
-            DataClassification = CustomerContent;
         }
         field(60; "Unit Cost (LCY)"; Decimal)
         {
@@ -446,7 +406,6 @@ table 5407831 "BET FN Purchase Component Line"
             AutoFormatType = 2;
             BlankZero = true;
             Caption = 'Unit Cost (LCY)';
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -460,7 +419,6 @@ table 5407831 "BET FN Purchase Component Line"
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'Unit Amount (LCY)';
-            DataClassification = CustomerContent;
         }
         field(62; "Outstanding Unit Amount (LCY)"; Decimal)
         {
@@ -468,7 +426,6 @@ table 5407831 "BET FN Purchase Component Line"
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'Outstanding Unit Amount (LCY)';
-            DataClassification = CustomerContent;
         }
         field(63; "Unit Cost last Invoice (LCY)"; Decimal)
         {
@@ -476,7 +433,6 @@ table 5407831 "BET FN Purchase Component Line"
             AutoFormatType = 2;
             BlankZero = true;
             Caption = 'Unit Cost last Invoice (LCY)';
-            DataClassification = CustomerContent;
         }
         field(64; "Unit Amount last Invoice (LCY)"; Decimal)
         {
@@ -484,37 +440,31 @@ table 5407831 "BET FN Purchase Component Line"
             AutoFormatType = 1;
             BlankZero = true;
             Caption = 'Unit Amount last Invoice (LCY)';
-            DataClassification = CustomerContent;
         }
         field(70; "Providing Date"; Date)
         {
 
             Caption = 'Providing Date';
-            DataClassification = CustomerContent;
         }
         field(71; "Manual changed"; Boolean)
         {
 
             Caption = 'Manual changed';
-            DataClassification = CustomerContent;
         }
         field(72; "Manual Created"; Boolean)
         {
 
             Caption = 'Manual Created';
-            DataClassification = CustomerContent;
         }
         field(80; "Model No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Model No.';
             TableRelation = Item;
         }
         field(81; "Model Variant Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Model Variant Code';
-            TableRelation = "Item Variant".Code where("Item No." = FIELD("Model No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Model No."));
         }
     }
 
@@ -629,8 +579,8 @@ table 5407831 "BET FN Purchase Component Line"
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
-        ItemVariant_LT: Record "Item Variant";
         SizesAssi_LT: Record "BET FN Sizes Assigned";
+        ItemVariant_LT: Record "Item Variant";
     begin
         if "Item No." = '' then
             exit;

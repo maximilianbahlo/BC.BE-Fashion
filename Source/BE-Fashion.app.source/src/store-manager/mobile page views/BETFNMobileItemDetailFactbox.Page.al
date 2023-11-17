@@ -10,11 +10,11 @@ page 5407569 "BET FN Mobile Item Dtl. FactB"
 
     layout
     {
-        area(content)
+        area(Content)
         {
-            group("General")
+            group(General)
             {
-                field(NoOfColours; Rec."BET FN No of Colours")
+                field(NoOfColours; Rec."BET FN No Of Colours")
                 {
                     ToolTip = 'Specifies the number of assigned colours.';
                     ApplicationArea = All;
@@ -24,7 +24,7 @@ page 5407569 "BET FN Mobile Item Dtl. FactB"
                         BETFNMobileStoremanagerMgt.ShowItemColours(Rec."No.");
                     end;
                 }
-                field(NoOfVariants; Rec."BET FN No of Variants")
+                field(NoOfVariants; Rec."BET FN No Of Variants")
                 {
                     DrillDownPageId = "Item Variants";
                     ToolTip = 'Specifies the number of assigned variants.';
@@ -48,7 +48,7 @@ page 5407569 "BET FN Mobile Item Dtl. FactB"
 
                     trigger OnDrillDown()
                     begin
-                        BETFNMobileStoremanagerMgt.OpenMatrix(Rec."No.", GetPageFilterLocation, true, false, false);
+                        BETFNMobileStoremanagerMgt.OpenMatrix(Rec."No.", GetPageFilterLocation(), true, false, false);
                     end;
                 }
                 field(QtyInFlow2; QtyInFlow)
@@ -60,7 +60,7 @@ page 5407569 "BET FN Mobile Item Dtl. FactB"
 
                     trigger OnDrillDown()
                     begin
-                        BETFNMobileStoremanagerMgt.OpenMatrix(Rec."No.", GetPageFilterLocation, false, false, true);
+                        BETFNMobileStoremanagerMgt.OpenMatrix(Rec."No.", GetPageFilterLocation(), false, false, true);
                     end;
                 }
                 field(QtyInSelection2; QtyInSelection)
@@ -74,7 +74,7 @@ page 5407569 "BET FN Mobile Item Dtl. FactB"
 
                     trigger OnDrillDown()
                     begin
-                        BETFNMobileStoremanagerMgt.OpenMatrix(Rec."No.", BETFNMobileStoremanagerMgt.GetSelectionLocation, true, false, false);
+                        BETFNMobileStoremanagerMgt.OpenMatrix(Rec."No.", BETFNMobileStoremanagerMgt.GetSelectionLocation(), true, false, false);
                     end;
                 }
                 field(QtyCentralLoc2; QtyCentralLoc)
@@ -96,7 +96,7 @@ page 5407569 "BET FN Mobile Item Dtl. FactB"
 
                     trigger OnDrillDown()
                     begin
-                        BETFNMobileStoremanagerMgt.OpenMatrix(Rec."No.", GetPageFilterLocation, false, true, false);
+                        BETFNMobileStoremanagerMgt.OpenMatrix(Rec."No.", GetPageFilterLocation(), false, true, false);
                     end;
                 }
                 field(UnitPrice; Rec."Unit Price")
@@ -128,15 +128,15 @@ page 5407569 "BET FN Mobile Item Dtl. FactB"
 
     trigger OnAfterGetRecord()
     begin
-        CalcValues;
+        CalcValues();
     end;
 
     var
-        BETFNMobileStoremanagerMgt: Codeunit "BET FN Mobile Storemanager Mgt";
         BETFNItemFunctions: Codeunit "BET FN Item Functions";
+        BETFNMobileStoremanagerMgt: Codeunit "BET FN Mobile Storemanager Mgt";
+        QtyCentralLoc: Decimal;
         QtyInFlow: Decimal;
         QtyInSelection: Decimal;
-        QtyCentralLoc: Decimal;
         NoOfCrossSellingItems: Integer;
 
     local procedure CalcValues()

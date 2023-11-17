@@ -4,8 +4,8 @@ codeunit 5079380 "BET FN ICDS FN IC Mgt."
     procedure SendICPurchaseReturnOrder(PurchaseHeader: Record "Purchase Header"; IsDelete: Boolean)
     var
         ICOutboxTransaction: Record "IC Outbox Transaction";
-        BETFNICOutbxExptFuncs: Codeunit "BET FN IC Outbx Expt Funcs";
         BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
+        BETFNICOutbxExptFuncs: Codeunit "BET FN IC Outbx Expt Funcs";
         BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
     begin
         if (PurchaseHeader."Document Type" <> PurchaseHeader."Document Type"::"Return Order") or (PurchaseHeader."Buy-from IC Partner Code" = '') then
@@ -34,17 +34,17 @@ codeunit 5079380 "BET FN ICDS FN IC Mgt."
 
     procedure UpdateSalesReturnOrderFromSourceDoc(ICInboxTransaction: Record "IC Inbox Transaction")
     var
-        SalesHeader: Record "Sales Header";
-        PurchaseHeader: Record "Purchase Header";
-        ICPartner: Record "IC Partner";
-        SalesLine: Record "Sales Line";
-        SalesLine2: Record "Sales Line";
-        PurchaseLine: Record "Purchase Line";
         GeneralLedgerSetup: Record "General Ledger Setup";
         GeneralLedgerSetup2: Record "General Ledger Setup";
-        ReleaseSalesDocument: Codeunit "Release Sales Document";
+        ICPartner: Record "IC Partner";
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesLine2: Record "Sales Line";
         BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
         BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
+        ReleaseSalesDocument: Codeunit "Release Sales Document";
         ModifySalesHeader: Boolean;
         ModifySalesLine: Boolean;
     begin
@@ -255,11 +255,11 @@ codeunit 5079380 "BET FN ICDS FN IC Mgt."
 
     procedure CreateICOutboxTransactionFromReturnReceipt(ReturnReceiptHeaderNo: Code[20])
     var
-        GeneralLedgerSetup: Record "General Ledger Setup";
-        Customer: Record Customer;
-        ReturnReceiptHeader: Record "Return Receipt Header";
-        ICOutboxTransaction: Record "IC Outbox Transaction";
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
+        Customer: Record Customer;
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        ICOutboxTransaction: Record "IC Outbox Transaction";
+        ReturnReceiptHeader: Record "Return Receipt Header";
         BETFNICOutbxExptFuncs: Codeunit "BET FN IC Outbx Expt Funcs";
         NextTransactionNo: Integer;
     begin
@@ -299,14 +299,14 @@ codeunit 5079380 "BET FN ICDS FN IC Mgt."
     procedure PostPurchaseReturnOrder(ICInboxTransaction: Record "IC Inbox Transaction")
     var
         ICPartner: Record "IC Partner";
-        SalesLine: Record "Sales Line";
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
         ReturnReceiptLine: Record "Return Receipt Line";
+        SalesLine: Record "Sales Line";
         BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
         BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
-        PurchaseLineQtyReset: Boolean;
         PostPurchaseReturnOrderDoc: Boolean;
+        PurchaseLineQtyReset: Boolean;
     begin
         BETFNIntercompanyPostMgt.GetICPartner(ICInboxTransaction."IC Partner Code", ICPartner);
         Clear(PurchaseLineQtyReset);
@@ -371,17 +371,17 @@ codeunit 5079380 "BET FN ICDS FN IC Mgt."
 
     procedure IsICDropShippingPurchaseReceipt(ICInboxTransaction: Record "IC Inbox Transaction"): Boolean
     var
+        BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
+        ICPartner: Record "IC Partner";
         Location: Record Location;
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
         SalesShipmentHeader: Record "Sales Shipment Header";
         SalesShipmentLine: Record "Sales Shipment Line";
-        ICPartner: Record "IC Partner";
-        BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
         BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
         BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
-        PurchaseLineQtyReset: Boolean;
         PostPurchaseOrderDoc: Boolean;
+        PurchaseLineQtyReset: Boolean;
     begin
         if (not BETFNIntercompanySetup.Get()) or (not BETFNIntercompanySetup."IC Drop Shipping") then
             exit(false);

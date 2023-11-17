@@ -6,20 +6,18 @@ table 5079241 "BET FN Price Classification"
 {
     Caption = 'Price Classes';
     DataCaptionFields = "Code";
-    DrillDownPageID = "BET FN Price Classification";
-    LookupPageID = "BET FN Price Classification";
+    DrillDownPageId = "BET FN Price Classification";
+    LookupPageId = "BET FN Price Classification";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(5; Description; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(20; "No. of Price Ranges"; Integer)

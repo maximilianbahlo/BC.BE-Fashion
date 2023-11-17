@@ -5,16 +5,13 @@
 codeunit 5138660 "BET FN WhsePostShpt YesNo Func"
 {
 
-    trigger OnRun()
-    begin
-    end;
 
     procedure WhsePostShipmentYesNo_FN(var WhseShptLine_PT: Record "Warehouse Shipment Line"; var HideDialog_P: Boolean; var Invoice_P: Boolean; var IsPosted_P: Boolean)
     var
         WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt";
-        Selection_L: Integer;
         CreateInvoice_L: Boolean;
         Invoice_L: Boolean;
+        Selection_L: Integer;
         ShipShipAndCreateInvoiceTxt: Label '&Ship,,Ship and &Create Invoice';
         ShipTxt: Label '&Ship';
     begin

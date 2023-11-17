@@ -30,9 +30,9 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
         TempSalesShipmentLine: Record "Sales Shipment Line" temporary;
         CopyDocumentMgt: Codeunit "Copy Document Mgt.";
         BETFNSShptLnstoReverse: Page "BET FN S. Shpt Lns to Reverse";
-        LinesNotCopied: Integer;
-        LineCount: Integer;
         MissingExCostRevLink: Boolean;
+        LineCount: Integer;
+        LinesNotCopied: Integer;
         CustomerNecessaryErr: Label '%1 cannot be empty.', Comment = '%1: Customer No.';
         NoLinesFoundErr: Label 'No posted lines were found for Customer %1 (Posted Whse. Shipment "%2", EAN "%3").', Comment = '%1: Customer No., %2: Posted Whse. Shipment No., %3: EAN Code';
     begin
@@ -132,15 +132,15 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
     procedure FinishStoreReturn(var SalesHeader: Record "Sales Header"): Boolean;
     var
         Location: Record Location;
-        SalesLine: Record "Sales Line";
         SalesHeader_CrMemo: Record "Sales Header";
-        ReleaseSalesDocument: Codeunit "Release Sales Document";
+        SalesLine: Record "Sales Line";
         BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
-        SalesPostPrint: Codeunit "Sales-Post + Print";
         GetSourceDocInbound: Codeunit "Get Source Doc. Inbound";
+        ReleaseSalesDocument: Codeunit "Release Sales Document";
+        SalesPostPrint: Codeunit "Sales-Post + Print";
         ConfirmFinishQst: Label 'Finish the return process and post the sales credit memo?';
-        WithPrintQst: Label 'Print the Credit Memo?';
         NoLinesErr: Label 'There are no lines to process.';
+        WithPrintQst: Label 'Print the Credit Memo?';
     begin
         if SalesHeader."Document Type" <> SalesHeader."Document Type"::"Return Order" then
             exit;
@@ -251,13 +251,13 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
     procedure SendMailInhouseCollection(PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header"; ManualCall: Boolean)
     var
         BETFNEmailDocumentEntry: Record "BET FN Email Document Entry";
-        SalesHeader: Record "Sales Header";
         BETFNSalesChannel: Record "BET FN Sales Channel";
+        SalesHeader: Record "Sales Header";
         BETFNEmailDocumentMgt: Codeunit "BET FN Email Document Mgt";
+        EmailDocEntryNo: Integer;
+        MailWasSentMsg: Label 'E-mail was sent.';
         PackageClaimedErr: Label 'Posted Warehouse Shipment %1 was collected already.', Comment = '%1: Posted Warehouse Shipment ID';
         SendMailQst: Label 'Do you want to send an e-mail to the customer to inform them that their order is ready to be collected?';
-        MailWasSentMsg: Label 'E-mail was sent.';
-        EmailDocEntryNo: Integer;
     begin
         if not PostedWhseShipmentHeader."BET FN In-house Collection" then
             exit;
@@ -296,13 +296,13 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
     procedure SendMailItemRequest(SalesHeader: Record "Sales Header"; FailedRequest: Boolean; ManualCall: Boolean)
     var
         BETFNEmailDocumentEntry: Record "BET FN Email Document Entry";
-        BETFNSalesChannel: Record "BET FN Sales Channel";
         BETFNItemRequestHeader: Record "BET FN Item Request Header";
+        BETFNSalesChannel: Record "BET FN Sales Channel";
         BETFNEmailDocumentMgt: Codeunit "BET FN Email Document Mgt";
+        EmailDocEntryNo: Integer;
+        MailWasSentMsg: Label 'E-mail was sent.';
         NoItemRequestErr: Label 'There is no Item Request for this order.';
         SendMailQst: Label 'Do you want to send an e-mail to the customer to inform them about existing Item Requests?';
-        MailWasSentMsg: Label 'E-mail was sent.';
-        EmailDocEntryNo: Integer;
     begin
         if not SalesHeader."BET FN In-house Collection" then
             exit;
@@ -429,12 +429,12 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
     var
         BETFNPackageScanLineArch: Record "BET FN Package Scan Line Arch";
         PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
-        SalesLine: Record "Sales Line";
         SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
         BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
-        WithPrintQst: Label 'Print the invoice(s)?';
-        WithPrint: Boolean;
         Confirmed: Boolean;
+        WithPrint: Boolean;
+        WithPrintQst: Label 'Print the invoice(s)?';
     begin
         BETFNPackageScanLineArch.Reset();
         BETFNPackageScanLineArch.SetRange("Document No.", BETFNPackageScanHdrArch."No.");
@@ -470,18 +470,18 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
     /// <param name="IsHandled">VAR Boolean, is set to TRUE if something is not in stock.</param>
     procedure CheckAvailabilityWithItemRequest(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     var
+        BETFNItemRequestHeader: Record "BET FN Item Request Header";
+        BETFNItemRequestLine: Record "BET FN Item Request Line";
         BETFNSalesChannel: Record "BET FN Sales Channel";
         ItemVariant: Record "Item Variant";
         SalesLine: Record "Sales Line";
-        BETFNItemRequestLine: Record "BET FN Item Request Line";
-        BETFNItemRequestHeader: Record "BET FN Item Request Header";
         BETFNAvailabilityCalcMgt: Codeunit "BET FN Availability Calc Mgt";
         BETFNItemRequestMgt: Codeunit "BET FN Item Request Mgt";
         BETFNReleaseItemRequest: Codeunit "BET FN Release Item Request";
+        ItemRequestCreated: Boolean;
+        NotAvailable: Boolean;
         AvailableQty: Decimal;
         QuantityForRequest: Decimal;
-        NotAvailable: Boolean;
-        ItemRequestCreated: Boolean;
         RequestCreatedMsg: Label 'Due to insufficient availability, the order was not released. An Item Request has been created.';
     begin
         if IsHandled then

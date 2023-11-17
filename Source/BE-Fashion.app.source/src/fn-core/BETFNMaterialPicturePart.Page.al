@@ -14,15 +14,15 @@ page 5079232 "BET FN Material Picture Part"
     LinksAllowed = false;
     PageType = CardPart;
     SourceTable = "BET FN Material";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             field(Picture; TempTenantMedia_GTT.Content)
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Picture.';
+                ToolTip = 'Specifies the Picture.';
             }
         }
     }
@@ -35,8 +35,8 @@ page 5079232 "BET FN Material Picture Part"
     var
         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
         RecRef_LTR: RecordRef;
-        OutStream_L: OutStream;
         InStream_L: InStream;
+        OutStream_L: OutStream;
     begin
         // BEDAV USC 14.09.16..
         if not UserHideAttachment_G then begin

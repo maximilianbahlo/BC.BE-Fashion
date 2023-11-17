@@ -6,26 +6,23 @@ table 5138685 "BET FN Property Text Line"
 {
     Caption = 'Property Text Line';
     DataCaptionFields = "Text Code";
-    DrillDownPageID = "BET FN Property Text Line";
-    LookupPageID = "BET FN Property Text Line";
+    DrillDownPageId = "BET FN Property Text Line";
+    LookupPageId = "BET FN Property Text Line";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Text Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Text Code';
             TableRelation = "BET FN Property Text Header";
         }
         field(2; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(3; Text; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Text';
             ObsoleteState = Pending;
             ObsoleteTag = '22.4';
@@ -33,7 +30,6 @@ table 5138685 "BET FN Property Text Line"
         }
         field(4; Text2; Text[80])
         {
-            DataClassification = CustomerContent;
             Caption = 'Text';
         }
     }

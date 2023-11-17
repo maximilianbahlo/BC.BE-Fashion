@@ -11,7 +11,7 @@ pageextension 5079219 "BET FN Transfer Orders Ext" extends "Transfer Orders"
             field("BET FN Posting Date"; Rec."Posting Date")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Posting Date.';
+                ToolTip = 'Specifies the Posting Date.';
             }
         }
 
@@ -20,7 +20,7 @@ pageextension 5079219 "BET FN Transfer Orders Ext" extends "Transfer Orders"
             field("BET FN Transfer-from Name"; Rec."Transfer-from Name")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Transfer-from Name.';
+                ToolTip = 'Specifies the Transfer-from Name.';
             }
         }
 
@@ -29,7 +29,7 @@ pageextension 5079219 "BET FN Transfer Orders Ext" extends "Transfer Orders"
             field("BET FN Transfer-to Name"; Rec."Transfer-to Name")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Transfer-to Name.';
+                ToolTip = 'Specifies the Transfer-to Name.';
             }
         }
 
@@ -43,7 +43,7 @@ pageextension 5079219 "BET FN Transfer Orders Ext" extends "Transfer Orders"
             field("BET FN Source Type"; Rec."BET FN Source Type")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Source Type.';
+                ToolTip = 'Specifies the Source Type.';
                 Editable = false;
                 Visible = false;
             }
@@ -56,7 +56,7 @@ pageextension 5079219 "BET FN Transfer Orders Ext" extends "Transfer Orders"
             field("BET FN Source No"; Rec."BET FN Source No")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Source No.';
+                ToolTip = 'Specifies the Source No.';
             }
         }
     }

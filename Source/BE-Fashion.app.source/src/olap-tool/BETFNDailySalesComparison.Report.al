@@ -107,13 +107,13 @@ report 5407618 "BET FN Daily Sales Comparison"
                 var
                     Location: Record Location;
                     WeekDayNo: Integer;
-                    MondayLbl: Label 'Mon';
-                    TuesdayLbl: Label 'Tue';
-                    WednesdayLbl: Label 'Wed';
-                    ThursdayLbl: Label 'Thu';
                     FridayLbl: Label 'Fri';
+                    MondayLbl: Label 'Mon';
                     SaturdayLbl: Label 'Sat';
                     SundayLbl: Label 'Sun';
+                    ThursdayLbl: Label 'Thu';
+                    TuesdayLbl: Label 'Tue';
+                    WednesdayLbl: Label 'Wed';
                 begin
                     //Date texts
                     DayNo := 0;
@@ -173,7 +173,7 @@ report 5407618 "BET FN Daily Sales Comparison"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group("Evaluation Period")
                 {
@@ -475,30 +475,30 @@ report 5407618 "BET FN Daily Sales Comparison"
     end;
 
     var
+        BETFNOLAPSetup: Record "BET FN OLAP Setup";
         BETFNParamDlySalesCmpsn: Record "BET FN Param Dly Sales Cmpsn";
         BETFNResultsDlySalesCmpsn: Record "BET FN Results Dly Sales Cmpsn";
-        BETFNOLAPSetup: Record "BET FN OLAP Setup";
         BETFNOLAPMgt: Codeunit "BET FN OLAP Mgt";
         Apostrophe: Char;
+        KeyDate: Date;
+        DayNo: Integer;
         ListID: Integer;
+        MonthNo: Integer;
         RequestID: Integer;
+        WeekNo: Integer;
+        YearNo: Integer;
+        CompanyName: Text;
+        DayText: Text;
+        EvaluationPeriodText: Text;
+        LocationName: Text;
+        ReportName: Text;
+        ServerName: Text;
         BrandFilterText: Text[250];
         DivisionFilterText: Text[250];
-        ItemFilterText: Text[250];
         ItemCategoryFilterText: Text[250];
+        ItemFilterText: Text[250];
         LocationFilterText: Text[250];
         MainWaregroupFilterText: Text[250];
         SeasonFilterText: Text[250];
         VendorFilterText: Text[250];
-        ReportName: Text;
-        ServerName: Text;
-        CompanyName: Text;
-        KeyDate: Date;
-        DayText: Text;
-        DayNo: Integer;
-        WeekNo: Integer;
-        MonthNo: Integer;
-        YearNo: Integer;
-        LocationName: Text;
-        EvaluationPeriodText: Text;
 }

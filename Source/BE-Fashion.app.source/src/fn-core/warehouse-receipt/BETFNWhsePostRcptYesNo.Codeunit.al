@@ -4,9 +4,7 @@
 /// </summary>
 codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
 {
-    trigger OnRun()
-    begin
-    end;
+
 
     var
         IsAutomaticPosting_G: Boolean;
@@ -20,14 +18,14 @@ codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
     procedure WhsePostReceiptYesNo_FN(var WhseReceiptLine_PT: Record "Warehouse Receipt Line"; var HideDialog_P: Boolean; var IsPosted_P: Boolean)
     var
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
-        WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt Ex";
         ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
-        Selection_L: Integer;
-        Receive_L: Boolean;
+        WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt Ex";
         CreateInvoice_L: Boolean;
-        ReceiveReceiveAndCreateInvoiceLbl: Label '&Receive,Receive &and Create Invoice';
-        PostReceiptQst: Label 'Do you want to post the receipt?';
+        Receive_L: Boolean;
+        Selection_L: Integer;
         LostVendorInvNoQst: Label 'Vendor Invoice No. will be lost if you post the Warehouse Receipt without creating an invoice. Do you want to continue anyway?';
+        PostReceiptQst: Label 'Do you want to post the receipt?';
+        ReceiveReceiveAndCreateInvoiceLbl: Label '&Receive,Receive &and Create Invoice';
     begin
         IsPosted_P := true;
 

@@ -6,9 +6,6 @@ codeunit 5232556 "BET FN Shpg Agt Servs Funcs"
 {
     Access = Internal;
 
-    trigger OnRun()
-    begin
-    end;
 
     procedure CheckIfDeletionIsAllowed(var ShippingAgentServices_PT: Record "Shipping Agent Services")
     var

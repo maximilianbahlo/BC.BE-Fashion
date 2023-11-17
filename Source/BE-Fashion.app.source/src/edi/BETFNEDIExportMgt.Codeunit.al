@@ -156,9 +156,9 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         OUTPRICATMgt_LT: Codeunit "BET FN OUT PRICAT Mgt";
         RecRef_L: RecordRef;
         EDIPartnerCode_L: Code[10];
+        DoesNotExist2Err: Label '%1 does not exist.', Comment = '%1';
         DoesNotExistErr: Label '%1 %2 does not exist.', Comment = '%1 %2';
         DoesNotExistForErr: Label '%1 does not exist for %2.', Comment = '%1 %2';
-        DoesNotExist2Err: Label '%1 does not exist.', Comment = '%1';
         TableIsEmptyErr: Label 'Table %1, Field ''%2'' is empty. (%3)', Comment = '%1 %2 %3';
         ValueMustBeErr: Label 'Value for %1 is %2 (%3 %4). The value must be %5.', Comment = '%1 %2 %3 %4 %5';
         DoesNotExist3Err: Label '%1 does not exist for %2.', Comment = '%1 %2';

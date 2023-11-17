@@ -17,10 +17,11 @@ page 5138652 "BET FN Planning View Card"
     ObsoleteState = Pending;
     ObsoleteTag = '22.3';
     ObsoleteReason = '#19247 Pending removal - page will be removed in future updates';
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -30,23 +31,20 @@ page 5138652 "BET FN Planning View Card"
                     Caption = 'Information';
                     field("Planning Document No."; Rec."Planning Document No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Planning Document No.';
+                        ToolTip = 'Specifies the Planning Document No.';
                         Editable = false;
                         Enabled = false;
                     }
                     field(Date; Rec.Date)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Date.';
+                        ToolTip = 'Specifies the Date.';
                         CaptionClass = IndexCaption_G[6];
                         Editable = false;
                         Enabled = false;
                     }
                     field("Index 1"; Rec."Index 1" + ' ' + Rec."Description 1")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Index 1.';
+                        ToolTip = 'Specifies the Index 1.';
                         CaptionClass = IndexCaption_G[1];
                         Editable = false;
                         Enabled = false;
@@ -54,8 +52,7 @@ page 5138652 "BET FN Planning View Card"
                     }
                     field("Index 2"; Rec."Index 2" + ' ' + Rec."Description 2")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Index 2.';
+                        ToolTip = 'Specifies the Index 2.';
                         CaptionClass = IndexCaption_G[2];
                         Editable = false;
                         Enabled = false;
@@ -63,8 +60,7 @@ page 5138652 "BET FN Planning View Card"
                     }
                     field("Index 3"; Rec."Index 3" + ' ' + Rec."Description 3")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Index 3.';
+                        ToolTip = 'Specifies the Index 3.';
                         CaptionClass = IndexCaption_G[3];
                         Editable = false;
                         Enabled = false;
@@ -72,8 +68,7 @@ page 5138652 "BET FN Planning View Card"
                     }
                     field("Index 4"; Rec."Index 4" + ' ' + Rec."Description 4")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Index 4.';
+                        ToolTip = 'Specifies the Index 4.';
                         CaptionClass = IndexCaption_G[4];
                         Editable = false;
                         Enabled = false;
@@ -81,8 +76,7 @@ page 5138652 "BET FN Planning View Card"
                     }
                     field("Index 5"; Rec."Index 5" + ' ' + Rec."Description 5")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Index 5.';
+                        ToolTip = 'Specifies the Index 5.';
                         CaptionClass = IndexCaption_G[5];
                         Editable = false;
                         Enabled = false;
@@ -90,8 +84,7 @@ page 5138652 "BET FN Planning View Card"
                     }
                     field("Index 6"; Rec."Index 6" + ' ' + Rec."Description 6")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Index 6.';
+                        ToolTip = 'Specifies the Index 6.';
                         CaptionClass = IndexCaption_G[6];
                         Editable = false;
                         Enabled = false;
@@ -103,8 +96,7 @@ page 5138652 "BET FN Planning View Card"
                     Caption = 'Options';
                     field("Show In Tsd."; ShowInTsd_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Show In Tsd.';
+                        ToolTip = 'Specifies the Show In Tsd.';
                         Caption = 'Values in thousand:';
 
                         trigger OnValidate()
@@ -114,8 +106,7 @@ page 5138652 "BET FN Planning View Card"
                     }
                     field("Computation Option"; ComputationOption_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Computation Option.';
+                        ToolTip = 'Specifies the Computation Option.';
                         Caption = 'Computation';
 
                         trigger OnValidate()
@@ -126,14 +117,12 @@ page 5138652 "BET FN Planning View Card"
                     }
                     field(CorrectInv_control; CorrectInventory_G)
                     {
-                        ApplicationArea = All;
                         Caption = 'Correct Inventory';
                         ToolTip = 'Specifies Active: Negative Inventroy will be transcribed automatically to the limit and set on 0.';
                     }
                     field(ShowEmptyFields; EmptyFieldsVisible_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the ShowEmptyFields.';
+                        ToolTip = 'Specifies the ShowEmptyFields.';
                         Caption = 'Show all fields';
                         Visible = false;
 
@@ -156,8 +145,7 @@ page 5138652 "BET FN Planning View Card"
                         ShowCaption = false;
                         field(PlanQtyText_G; PlanQtyLbl)
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the PlanQtyText_G.';
+                            ToolTip = 'Specifies the PlanQtyText_G.';
                             Editable = false;
                             Enabled = false;
                             ShowCaption = false;
@@ -166,8 +154,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(RefQtyText_G; PrefYearQtyLbl)
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the RefQtyText_G.';
+                            ToolTip = 'Specifies the RefQtyText_G.';
                             Editable = false;
                             Enabled = false;
                             ShowCaption = false;
@@ -176,8 +163,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(PlanSalesText_G; PlanSalesLbl)
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the PlanSalesText_G.';
+                            ToolTip = 'Specifies the PlanSalesText_G.';
                             Editable = false;
                             Enabled = false;
                             ShowCaption = false;
@@ -186,8 +172,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(RefSalesText_G; PrevYearSalesLbl)
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the RefSalesText_G.';
+                            ToolTip = 'Specifies the RefSalesText_G.';
                             Editable = false;
                             Enabled = false;
                             ShowCaption = false;
@@ -196,8 +181,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(PlanPurchText_G; PlanPurchaseLbl)
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the PlanPurchText_G.';
+                            ToolTip = 'Specifies the PlanPurchText_G.';
                             Editable = false;
                             Enabled = false;
                             ShowCaption = false;
@@ -206,8 +190,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(RefPurchText_G; PrevYearPurchLbl)
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the RefPurchText_G.';
+                            ToolTip = 'Specifies the RefPurchText_G.';
                             Editable = false;
                             Enabled = false;
                             ShowCaption = false;
@@ -216,8 +199,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(PlanMarginText_G; PlanMarginLbl)
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the PlanMarginText_G.';
+                            ToolTip = 'Specifies the PlanMarginText_G.';
                             Editable = false;
                             Enabled = false;
                             ShowCaption = false;
@@ -226,8 +208,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(RefMarginText_G; PrevYearMarginLbl)
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the RefMarginText_G.';
+                            ToolTip = 'Specifies the RefMarginText_G.';
                             Editable = false;
                             Enabled = false;
                             ShowCaption = false;
@@ -240,8 +221,7 @@ page 5138652 "BET FN Planning View Card"
                         Caption = 'Sal. Am. incl. Discount';
                         field("''"; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the ''.';
+                            ToolTip = 'Specifies the ''.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -250,8 +230,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Dummy; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Dummy.';
+                            ToolTip = 'Specifies the Dummy.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -260,8 +239,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(SalesAmountIncDiscount; ValueArray_G[15])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the SalesAmountIncDiscount.';
+                            ToolTip = 'Specifies the SalesAmountIncDiscount.';
                             Caption = 'Sales Amount inc. Discount';
                             DecimalPlaces = 0 : 0;
                             Editable = SalesValuesEnabled_G;
@@ -276,8 +254,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079238; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079238.';
+                            ToolTip = 'Specifies the Control5079238.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -286,8 +263,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079237; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079237.';
+                            ToolTip = 'Specifies the Control5079237.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -296,8 +272,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079239; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079239.';
+                            ToolTip = 'Specifies the Control5079239.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -306,7 +281,6 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan Calc. Sales incl. Disc. %"; Rec."Plan Calc. Sales incl. Disc. %")
                         {
-                            ApplicationArea = All;
                             DecimalPlaces = 1 : 1;
                             Editable = MarginEnabled_G;
                             Enabled = MarginEnabled_G;
@@ -320,8 +294,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Ref. Calc. Sales incl. Disc. %"; Rec."Ref. Calc. Sales incl. Disc. %")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. Calc. Sales incl. Disc. %.';
+                            ToolTip = 'Specifies the Ref. Calc. Sales incl. Disc. %.';
                             DecimalPlaces = 1 : 1;
                             Editable = false;
                             Enabled = false;
@@ -333,8 +306,7 @@ page 5138652 "BET FN Planning View Card"
                         Caption = 'Sal. Am. Difference %';
                         field("Plan Qty. Sale Diff. %"; Rec."Plan Qty. Sale Diff. %")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan Qty. Sale Diff. %.';
+                            ToolTip = 'Specifies the Plan Qty. Sale Diff. %.';
                             DecimalPlaces = 0 : 1;
                             Editable = QuantityEnabled_G;
                             Enabled = QuantityEnabled_G;
@@ -347,8 +319,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079230; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079230.';
+                            ToolTip = 'Specifies the Control5079230.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -357,8 +328,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan Sal. Am. Difference %"; Rec."Plan Sal. Am. Difference %")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan Sal. Am. Difference %.';
+                            ToolTip = 'Specifies the Plan Sal. Am. Difference %.';
                             //The property 'Caption' cannot be empty.
                             //Caption = '';
                             DecimalPlaces = 0 : 1;
@@ -373,8 +343,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079243; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079243.';
+                            ToolTip = 'Specifies the Control5079243.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -383,8 +352,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079245; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079245.';
+                            ToolTip = 'Specifies the Control5079245.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -393,8 +361,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079242; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079242.';
+                            ToolTip = 'Specifies the Control5079242.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -403,8 +370,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079241; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079241.';
+                            ToolTip = 'Specifies the Control5079241.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -413,8 +379,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079240; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079240.';
+                            ToolTip = 'Specifies the Control5079240.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -427,8 +392,7 @@ page 5138652 "BET FN Planning View Card"
                         Caption = 'Realized Sales';
                         field("Plan Menge Umsatz"; ValueArray_G[1])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan Qty. SA.';
+                            ToolTip = 'Specifies the Plan Qty. SA.';
                             Caption = 'Plan Qty. SA';
                             DecimalPlaces = 0 : 0;
                             Editable = QuantityEnabled_G;
@@ -443,8 +407,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Vgl. Menge Umsatz"; ValueArray_G[2])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. Qty. SA.';
+                            ToolTip = 'Specifies the Ref. Qty. SA.';
                             Caption = 'Ref. Qty. SA';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
@@ -453,8 +416,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan VK Umsatz"; ValueArray_G[16])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan SA.';
+                            ToolTip = 'Specifies the Plan SA.';
                             DecimalPlaces = 0 : 0;
                             Editable = SalesValuesEnabled_G;
                             Enabled = SalesValuesEnabled_G;
@@ -468,8 +430,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Vgl. VK Umsatz"; ValueArray_G[17])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. SA.';
+                            ToolTip = 'Specifies the Ref. SA.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -477,8 +438,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan EK Umsatz"; ValueArray_G[35])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan PA.';
+                            ToolTip = 'Specifies the Plan PA.';
                             DecimalPlaces = 0 : 0;
                             Editable = PurchValuesEnabled_G;
                             Enabled = PurchValuesEnabled_G;
@@ -492,8 +452,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Vgl. EK Umsatz"; ValueArray_G[36])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. PA.';
+                            ToolTip = 'Specifies the Ref. PA.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -501,7 +460,6 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan Calc. Sales %"; Rec."Plan Calc. Sales %")
                         {
-                            ApplicationArea = All;
                             DecimalPlaces = 1 : 1;
                             Editable = MarginEnabled_G;
                             Enabled = MarginEnabled_G;
@@ -515,8 +473,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Ref. Calc. Sales %"; Rec."Ref. Calc. Sales %")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. Calc. Sales %.';
+                            ToolTip = 'Specifies the Ref. Calc. Sales %.';
                             DecimalPlaces = 1 : 1;
                             Editable = false;
                             Enabled = false;
@@ -528,8 +485,7 @@ page 5138652 "BET FN Planning View Card"
                         Caption = 'Discount';
                         field(Control5079232; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079232.';
+                            ToolTip = 'Specifies the Control5079232.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -538,8 +494,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079231; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079231.';
+                            ToolTip = 'Specifies the Control5079231.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -548,8 +503,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan VK Umsatz PÄ"; ValueArray_G[18])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan Sales Discount.';
+                            ToolTip = 'Specifies the Plan Sales Discount.';
                             DecimalPlaces = 0 : 0;
                             Editable = SalesValuesEnabled_G;
                             Enabled = SalesValuesEnabled_G;
@@ -563,8 +517,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Vgl. VK Umsatz PÄ"; ValueArray_G[19])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. Sales Discount.';
+                            ToolTip = 'Specifies the Ref. Sales Discount.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -572,8 +525,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079248; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079248.';
+                            ToolTip = 'Specifies the Control5079248.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -582,8 +534,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079247; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079247.';
+                            ToolTip = 'Specifies the Control5079247.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -592,8 +543,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079246; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079246.';
+                            ToolTip = 'Specifies the Control5079246.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -602,8 +552,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079244; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079244.';
+                            ToolTip = 'Specifies the Control5079244.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -616,8 +565,7 @@ page 5138652 "BET FN Planning View Card"
                         Caption = 'Discount in %';
                         field(Control5079234; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079234.';
+                            ToolTip = 'Specifies the Control5079234.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -626,8 +574,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079233; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079233.';
+                            ToolTip = 'Specifies the Control5079233.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -636,8 +583,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan Sales Discount %"; Rec."Plan Sales Discount %")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan Sales Discount %.';
+                            ToolTip = 'Specifies the Plan Sales Discount %.';
                             Caption = '%';
                             DecimalPlaces = 1 : 1;
                             Editable = SalesValuesEnabled_G;
@@ -651,8 +597,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Ref. Sales Discount %"; Rec."Ref. Sales Discount %")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. Sales Discount %.';
+                            ToolTip = 'Specifies the Ref. Sales Discount %.';
                             Caption = '%';
                             DecimalPlaces = 1 : 1;
                             Editable = false;
@@ -661,8 +606,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079252; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079252.';
+                            ToolTip = 'Specifies the Control5079252.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -671,8 +615,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079251; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079251.';
+                            ToolTip = 'Specifies the Control5079251.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -681,8 +624,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079250; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079250.';
+                            ToolTip = 'Specifies the Control5079250.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -691,8 +633,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079249; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079249.';
+                            ToolTip = 'Specifies the Control5079249.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -705,8 +646,7 @@ page 5138652 "BET FN Planning View Card"
                         Caption = 'Receipt (Limit)';
                         field("Plan Menge WE (Limit)"; ValueArray_G[3])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan Qty. Purchase (Limit).';
+                            ToolTip = 'Specifies the Plan Qty. Purchase (Limit).';
                             DecimalPlaces = 0 : 0;
                             Editable = QuantityEnabled_G;
                             Enabled = QuantityEnabled_G;
@@ -720,8 +660,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Vgl. Menge WE (Limit)"; ValueArray_G[4])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. Qty. Purchase (Limit).';
+                            ToolTip = 'Specifies the Ref. Qty. Purchase (Limit).';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -729,8 +668,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan VK WE (Limit)"; ValueArray_G[20])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan Sales Am. Purchase (Limit).';
+                            ToolTip = 'Specifies the Plan Sales Am. Purchase (Limit).';
                             DecimalPlaces = 0 : 0;
                             Editable = SalesValuesEnabled_G;
                             Enabled = SalesValuesEnabled_G;
@@ -744,8 +682,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Vgl. VK WE (Limit)"; ValueArray_G[21])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. Sales Am. Purchase (Limit).';
+                            ToolTip = 'Specifies the Ref. Sales Am. Purchase (Limit).';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -753,8 +690,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan EK WE (Limit)"; ValueArray_G[37])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan Cost Am. Purchase (Limit).';
+                            ToolTip = 'Specifies the Plan Cost Am. Purchase (Limit).';
                             DecimalPlaces = 0 : 0;
                             Editable = PurchValuesEnabled_G;
                             Enabled = PurchValuesEnabled_G;
@@ -768,8 +704,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Vgl. EK WE (Limit)"; ValueArray_G[38])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. Cost Am. Purchase (Limit).';
+                            ToolTip = 'Specifies the Ref. Cost Am. Purchase (Limit).';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -777,8 +712,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan Calc. Purchase %"; Rec."Plan Calc. Purchase %")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan Calc. Purchase %.';
+                            ToolTip = 'Specifies the Plan Calc. Purchase %.';
                             DecimalPlaces = 1 : 1;
                             Editable = MarginEnabled_G;
                             Enabled = MarginEnabled_G;
@@ -791,8 +725,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Ref. Calc. Purchase %"; Rec."Ref. Calc. Purchase %")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. Calc. Purchase %.';
+                            ToolTip = 'Specifies the Ref. Calc. Purchase %.';
                             DecimalPlaces = 1 : 1;
                             Editable = false;
                             Enabled = false;
@@ -804,8 +737,7 @@ page 5138652 "BET FN Planning View Card"
                         Caption = 'Gross Sales Price Reduction';
                         field(Control5079254; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079254.';
+                            ToolTip = 'Specifies the Control5079254.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -814,8 +746,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079253; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079253.';
+                            ToolTip = 'Specifies the Control5079253.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -824,8 +755,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan VK BPA"; ValueArray_G[22])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan VK BPA.';
+                            ToolTip = 'Specifies the Plan VK BPA.';
                             DecimalPlaces = 0 : 0;
                             Editable = SalesValuesEnabled_G;
                             Enabled = SalesValuesEnabled_G;
@@ -839,8 +769,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Vgl. VK BPA"; ValueArray_G[23])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Vgl. VK BPA.';
+                            ToolTip = 'Specifies the Vgl. VK BPA.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -848,8 +777,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079258; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079258.';
+                            ToolTip = 'Specifies the Control5079258.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -858,8 +786,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079257; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079257.';
+                            ToolTip = 'Specifies the Control5079257.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -868,8 +795,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079256; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079256.';
+                            ToolTip = 'Specifies the Control5079256.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -878,8 +804,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079255; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079255.';
+                            ToolTip = 'Specifies the Control5079255.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -892,8 +817,7 @@ page 5138652 "BET FN Planning View Card"
                         Caption = 'G.S.P. Reduction %';
                         field(Control5079260; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079260.';
+                            ToolTip = 'Specifies the Control5079260.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -902,8 +826,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079259; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079259.';
+                            ToolTip = 'Specifies the Control5079259.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -912,8 +835,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan VK BPA %"; Rec."Plan Gross Sales Pr. Red. %")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan VK BPA %.';
+                            ToolTip = 'Specifies the Plan VK BPA %.';
                             Caption = '%';
                             DecimalPlaces = 1 : 1;
                             Editable = SalesValuesEnabled_G;
@@ -927,8 +849,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Ref. Gross Sales Pr. Red. %"; Rec."Ref. Gross Sales Pr. Red. %")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. Gross Sales Pr. Red. %.';
+                            ToolTip = 'Specifies the Ref. Gross Sales Pr. Red. %.';
                             Caption = '%';
                             DecimalPlaces = 1 : 1;
                             Editable = false;
@@ -937,8 +858,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079264; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079264.';
+                            ToolTip = 'Specifies the Control5079264.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -947,8 +867,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079263; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079263.';
+                            ToolTip = 'Specifies the Control5079263.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -957,8 +876,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079262; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079262.';
+                            ToolTip = 'Specifies the Control5079262.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -967,8 +885,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079261; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079261.';
+                            ToolTip = 'Specifies the Control5079261.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -981,8 +898,7 @@ page 5138652 "BET FN Planning View Card"
                         Caption = 'Initial Inventory';
                         field("Plan Menge Anfangsbestand"; ValueArray_G[5])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan Qty. Initital Inventory.';
+                            ToolTip = 'Specifies the Plan Qty. Initital Inventory.';
                             DecimalPlaces = 0 : 0;
                             Editable = QuantityEnabled_G;
                             Enabled = QuantityEnabled_G;
@@ -996,8 +912,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Vgl. Menge Anfangsbestand"; ValueArray_G[6])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. Qty. Initital Inventory.';
+                            ToolTip = 'Specifies the Ref. Qty. Initital Inventory.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -1005,8 +920,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan VK Anfangsbestand"; ValueArray_G[24])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan Sales Initital Inventory.';
+                            ToolTip = 'Specifies the Plan Sales Initital Inventory.';
                             DecimalPlaces = 0 : 0;
                             Editable = SalesValuesEnabled_G;
                             Enabled = SalesValuesEnabled_G;
@@ -1020,8 +934,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Vgl. VK Anfangsbestand"; ValueArray_G[25])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. Sales Initital Inventory.';
+                            ToolTip = 'Specifies the Ref. Sales Initital Inventory.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -1029,8 +942,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan EK Anfangsbestand"; ValueArray_G[39])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan Cost Initital Inventory.';
+                            ToolTip = 'Specifies the Plan Cost Initital Inventory.';
                             DecimalPlaces = 0 : 0;
                             Editable = PurchValuesEnabled_G;
                             Enabled = PurchValuesEnabled_G;
@@ -1044,8 +956,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Vgl. EK Anfangsbestand"; ValueArray_G[40])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. Cost Initital Inventory.';
+                            ToolTip = 'Specifies the Ref. Cost Initital Inventory.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -1053,8 +964,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan Calc. Init. Inv. %"; Rec."Plan Calc. Init. Inv. %")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan Calc. Init. Inv. %.';
+                            ToolTip = 'Specifies the Plan Calc. Init. Inv. %.';
                             DecimalPlaces = 1 : 1;
                             Editable = MarginEnabled_G;
                             Enabled = MarginEnabled_G;
@@ -1067,8 +977,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Ref. Calc. Init. Inv. %"; Rec."Ref. Calc. Init. Inv. %")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. Calc. Init. Inv. %.';
+                            ToolTip = 'Specifies the Ref. Calc. Init. Inv. %.';
                             DecimalPlaces = 1 : 1;
                             Editable = false;
                             Enabled = false;
@@ -1080,8 +989,7 @@ page 5138652 "BET FN Planning View Card"
                         Caption = 'Closing Inventory';
                         field("Plan Menge Endbestand"; ValueArray_G[7])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan Qty. Closing Inventory.';
+                            ToolTip = 'Specifies the Plan Qty. Closing Inventory.';
                             DecimalPlaces = 0 : 0;
                             Editable = QuantityEnabled_G;
                             Enabled = QuantityEnabled_G;
@@ -1095,8 +1003,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Vgl. Menge Endbestand"; ValueArray_G[8])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. Qty. Closing Inventory.';
+                            ToolTip = 'Specifies the Ref. Qty. Closing Inventory.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -1104,8 +1011,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan VK Endbestand"; ValueArray_G[26])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan Sales Closing Inventory.';
+                            ToolTip = 'Specifies the Plan Sales Closing Inventory.';
                             DecimalPlaces = 0 : 0;
                             Editable = SalesValuesEnabled_G;
                             Enabled = SalesValuesEnabled_G;
@@ -1119,8 +1025,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Vgl. VK Endbestand"; ValueArray_G[27])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. Sales Closing Inventory.';
+                            ToolTip = 'Specifies the Ref. Sales Closing Inventory.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -1128,8 +1033,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan EK Endbestand"; ValueArray_G[41])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan Cost Closing Inventory.';
+                            ToolTip = 'Specifies the Plan Cost Closing Inventory.';
                             DecimalPlaces = 0 : 0;
                             Editable = PurchValuesEnabled_G;
                             Enabled = PurchValuesEnabled_G;
@@ -1143,8 +1047,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Vgl. EK Endbestand"; ValueArray_G[42])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. Cost Closing Inventory.';
+                            ToolTip = 'Specifies the Ref. Cost Closing Inventory.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -1152,8 +1055,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan Calc. Closing Inv. %"; Rec."Plan Calc. Closing Inv. %")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan Calc. Closing Inv. %.';
+                            ToolTip = 'Specifies the Plan Calc. Closing Inv. %.';
                             DecimalPlaces = 1 : 1;
                             Editable = MarginEnabled_G;
                             Enabled = MarginEnabled_G;
@@ -1166,8 +1068,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Ref. Calc. Closing Inv. %"; Rec."Ref. Calc. Closing Inv. %")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. Calc. Closing Inv. %.';
+                            ToolTip = 'Specifies the Ref. Calc. Closing Inv. %.';
                             DecimalPlaces = 1 : 1;
                             Editable = false;
                             Enabled = false;
@@ -1179,8 +1080,7 @@ page 5138652 "BET FN Planning View Card"
                         Caption = 'Inventory Change';
                         field("Plan Menge Lageränderung"; ValueArray_G[9])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan Qty. Inventory Change.';
+                            ToolTip = 'Specifies the Plan Qty. Inventory Change.';
                             DecimalPlaces = 0 : 0;
                             Editable = QuantityEnabled_G;
                             Enabled = QuantityEnabled_G;
@@ -1194,8 +1094,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Vgl. Menge Lageränderung"; ValueArray_G[10])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. Qty. Inventory Change.';
+                            ToolTip = 'Specifies the Ref. Qty. Inventory Change.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -1203,8 +1102,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan VK Lageränderung"; ValueArray_G[28])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan Sales Inventory Change.';
+                            ToolTip = 'Specifies the Plan Sales Inventory Change.';
                             DecimalPlaces = 0 : 0;
                             Editable = SalesValuesEnabled_G;
                             Enabled = SalesValuesEnabled_G;
@@ -1218,8 +1116,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Vgl. VK Lageränderung"; ValueArray_G[29])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. Sales Inventory Change.';
+                            ToolTip = 'Specifies the Ref. Sales Inventory Change.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -1227,8 +1124,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan EK Lageränderung"; ValueArray_G[43])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan Cost Inventory Change.';
+                            ToolTip = 'Specifies the Plan Cost Inventory Change.';
                             DecimalPlaces = 0 : 0;
                             Editable = PurchValuesEnabled_G;
                             Enabled = PurchValuesEnabled_G;
@@ -1242,8 +1138,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Vgl. EK Lageränderung"; ValueArray_G[44])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. Cost Inventory Change.';
+                            ToolTip = 'Specifies the Ref. Cost Inventory Change.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -1251,8 +1146,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079268; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079268.';
+                            ToolTip = 'Specifies the Control5079268.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1261,8 +1155,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079267; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079267.';
+                            ToolTip = 'Specifies the Control5079267.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1275,8 +1168,7 @@ page 5138652 "BET FN Planning View Card"
                         Caption = 'Average Inventory';
                         field("Plan Menge DS-Bestand"; ValueArray_G[11])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan Qty. Average Inventory.';
+                            ToolTip = 'Specifies the Plan Qty. Average Inventory.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -1290,8 +1182,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Vgl. Menge DS-Bestand"; ValueArray_G[12])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. Qty. Average Inventory.';
+                            ToolTip = 'Specifies the Ref. Qty. Average Inventory.';
                             CaptionClass = Format(ValueArray_G[11]);
                             DecimalPlaces = 0 : 0;
                             Editable = false;
@@ -1300,8 +1191,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan VK DS-Bestand"; ValueArray_G[30])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan Sales Average Inventory.';
+                            ToolTip = 'Specifies the Plan Sales Average Inventory.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -1315,8 +1205,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Vgl. VK DS-Bestand"; ValueArray_G[31])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. Sales Average Inventory.';
+                            ToolTip = 'Specifies the Ref. Sales Average Inventory.';
                             CaptionClass = Format(ValueArray_G[30]);
                             DecimalPlaces = 0 : 0;
                             Editable = false;
@@ -1325,8 +1214,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan EK DS-Bestand"; ValueArray_G[45])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan Cost Average Inventory.';
+                            ToolTip = 'Specifies the Plan Cost Average Inventory.';
                             DecimalPlaces = 0 : 0;
                             Editable = false;
                             Enabled = false;
@@ -1340,8 +1228,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Vgl. EK DS-Bestand"; ValueArray_G[46])
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. Cost Average Inventory.';
+                            ToolTip = 'Specifies the Ref. Cost Average Inventory.';
                             CaptionClass = Format(ValueArray_G[45]);
                             DecimalPlaces = 0 : 0;
                             Editable = false;
@@ -1350,8 +1237,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079266; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079266.';
+                            ToolTip = 'Specifies the Control5079266.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1360,8 +1246,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079265; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079265.';
+                            ToolTip = 'Specifies the Control5079265.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1378,8 +1263,7 @@ page 5138652 "BET FN Planning View Card"
                         Caption = '- Realized Sal. Amt.';
                         field(Control5079271; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079271.';
+                            ToolTip = 'Specifies the Control5079271.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1388,8 +1272,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079270; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079270.';
+                            ToolTip = 'Specifies the Control5079270.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1398,8 +1281,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan S.Price Sales"; Rec."Plan S.Price Sales")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan S.Price Sales.';
+                            ToolTip = 'Specifies the Plan S.Price Sales.';
                             DecimalPlaces = 2 : 2;
                             Editable = PricesEnabled_G;
                             Enabled = PricesEnabled_G;
@@ -1412,8 +1294,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Ref. S.Price Sales"; Rec."Ref. S.Price Sales")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. S.Price Sales.';
+                            ToolTip = 'Specifies the Ref. S.Price Sales.';
                             DecimalPlaces = 2 : 2;
                             Editable = false;
                             Enabled = false;
@@ -1421,8 +1302,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan P.Price Sales"; Rec."Plan P.Price Sales")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan P.Price Sales.';
+                            ToolTip = 'Specifies the Plan P.Price Sales.';
                             DecimalPlaces = 2 : 2;
                             Editable = PricesEnabled_G;
                             Enabled = PricesEnabled_G;
@@ -1435,8 +1315,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Ref. P.Price Sales"; Rec."Ref. P.Price Sales")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. P.Price Sales.';
+                            ToolTip = 'Specifies the Ref. P.Price Sales.';
                             DecimalPlaces = 2 : 2;
                             Editable = false;
                             Enabled = false;
@@ -1448,8 +1327,7 @@ page 5138652 "BET FN Planning View Card"
                         Caption = '- Sales Amt. incl. Discount';
                         field(Control5079280; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079280.';
+                            ToolTip = 'Specifies the Control5079280.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1458,8 +1336,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079279; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079279.';
+                            ToolTip = 'Specifies the Control5079279.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1468,8 +1345,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan S.Price incl. Discount"; Rec."Plan S.Price incl. Discount")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan S.Price incl. Discount.';
+                            ToolTip = 'Specifies the Plan S.Price incl. Discount.';
                             Editable = PricesEnabled_G;
                             Enabled = PricesEnabled_G;
                             ShowCaption = false;
@@ -1481,8 +1357,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Ref. S.Price incl. Discount"; Rec."Ref. S.Price incl. Discount")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. S.Price incl. Discount.';
+                            ToolTip = 'Specifies the Ref. S.Price incl. Discount.';
                             DecimalPlaces = 2 : 2;
                             Editable = false;
                             Enabled = false;
@@ -1490,8 +1365,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079289; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079289.';
+                            ToolTip = 'Specifies the Control5079289.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1500,8 +1374,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079288; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079288.';
+                            ToolTip = 'Specifies the Control5079288.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1514,8 +1387,7 @@ page 5138652 "BET FN Planning View Card"
                         Caption = '- Receipt';
                         field(Control5079282; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079282.';
+                            ToolTip = 'Specifies the Control5079282.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1524,8 +1396,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079281; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079281.';
+                            ToolTip = 'Specifies the Control5079281.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1534,8 +1405,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan S.Price Purchase"; Rec."Plan S.Price Purchase")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan S.Price Purchase.';
+                            ToolTip = 'Specifies the Plan S.Price Purchase.';
                             DecimalPlaces = 2 : 2;
                             Editable = PricesEnabled_G;
                             Enabled = PricesEnabled_G;
@@ -1548,8 +1418,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Ref. S.Price Purchase"; Rec."Ref. S.Price Purchase")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. S.Price Purchase.';
+                            ToolTip = 'Specifies the Ref. S.Price Purchase.';
                             DecimalPlaces = 2 : 2;
                             Editable = false;
                             Enabled = false;
@@ -1557,8 +1426,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan P.Price Purchase"; Rec."Plan P.Price Purchase")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan P.Price Purchase.';
+                            ToolTip = 'Specifies the Plan P.Price Purchase.';
                             DecimalPlaces = 2 : 2;
                             Editable = PricesEnabled_G;
                             Enabled = PricesEnabled_G;
@@ -1571,8 +1439,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Ref. P.Price Purchase"; Rec."Ref. P.Price Purchase")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. P.Price Purchase.';
+                            ToolTip = 'Specifies the Ref. P.Price Purchase.';
                             DecimalPlaces = 2 : 2;
                             Editable = false;
                             Enabled = false;
@@ -1584,8 +1451,7 @@ page 5138652 "BET FN Planning View Card"
                         Caption = '- Initial Inventory';
                         field(Control5079284; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079284.';
+                            ToolTip = 'Specifies the Control5079284.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1594,8 +1460,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079283; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079283.';
+                            ToolTip = 'Specifies the Control5079283.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1604,8 +1469,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan S.Price Init. Inv."; Rec."Plan S.Price Init. Inv.")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan S.Price Init. Inv.';
+                            ToolTip = 'Specifies the Plan S.Price Init. Inv.';
                             DecimalPlaces = 2 : 2;
                             Editable = PricesEnabled_G;
                             Enabled = PricesEnabled_G;
@@ -1618,8 +1482,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Ref. S.Price Init. Inv."; Rec."Ref. S.Price Init. Inv.")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. S.Price Init. Inv.';
+                            ToolTip = 'Specifies the Ref. S.Price Init. Inv.';
                             DecimalPlaces = 2 : 2;
                             Editable = false;
                             Enabled = false;
@@ -1627,8 +1490,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan P.Price Init. Inv."; Rec."Plan P.Price Init. Inv.")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan P.Price Init. Inv.';
+                            ToolTip = 'Specifies the Plan P.Price Init. Inv.';
                             DecimalPlaces = 2 : 2;
                             Editable = PricesEnabled_G;
                             Enabled = PricesEnabled_G;
@@ -1641,8 +1503,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Ref. P.Price Init. Inv."; Rec."Ref. P.Price Init. Inv.")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. P.Price Init. Inv.';
+                            ToolTip = 'Specifies the Ref. P.Price Init. Inv.';
                             DecimalPlaces = 2 : 2;
                             Editable = false;
                             Enabled = false;
@@ -1654,8 +1515,7 @@ page 5138652 "BET FN Planning View Card"
                         Caption = '- Closing Inventoy';
                         field(Control5079286; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079286.';
+                            ToolTip = 'Specifies the Control5079286.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1664,8 +1524,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field(Control5079285; '')
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Control5079285.';
+                            ToolTip = 'Specifies the Control5079285.';
                             Caption = 'Dummy';
                             Editable = false;
                             Enabled = false;
@@ -1674,8 +1533,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan S.Price Closing Inv."; Rec."Plan S.Price Closing Inv.")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan S.Price Closing Inv.';
+                            ToolTip = 'Specifies the Plan S.Price Closing Inv.';
                             Editable = PricesEnabled_G;
                             Enabled = PricesEnabled_G;
                             ShowCaption = false;
@@ -1687,8 +1545,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Ref. S.Price Closing Inv."; Rec."Ref. S.Price Closing Inv.")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. S.Price Closing Inv.';
+                            ToolTip = 'Specifies the Ref. S.Price Closing Inv.';
                             DecimalPlaces = 2 : 2;
                             Editable = false;
                             Enabled = false;
@@ -1696,8 +1553,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Plan P.Price Closing Inv."; Rec."Plan P.Price Closing Inv.")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Plan P.Price Closing Inv.';
+                            ToolTip = 'Specifies the Plan P.Price Closing Inv.';
                             Editable = PricesEnabled_G;
                             Enabled = PricesEnabled_G;
                             ShowCaption = false;
@@ -1709,8 +1565,7 @@ page 5138652 "BET FN Planning View Card"
                         }
                         field("Ref. P.Price Closing Inv."; Rec."Ref. P.Price Closing Inv.")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Ref. P.Price Closing Inv.';
+                            ToolTip = 'Specifies the Ref. P.Price Closing Inv.';
                             DecimalPlaces = 2 : 2;
                             Editable = false;
                             Enabled = false;
@@ -1723,8 +1578,7 @@ page 5138652 "BET FN Planning View Card"
                     Caption = 'RIT';
                     field("Plan Inv. Turnover"; Rec."Plan Inv. Turnover")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Plan Inv. Turnover.';
+                        ToolTip = 'Specifies the Plan Inv. Turnover.';
                         CaptionClass = RITText_G;
                         Caption = 'RIT';
                         DecimalPlaces = 0 : 2;
@@ -1733,8 +1587,7 @@ page 5138652 "BET FN Planning View Card"
                     }
                     field("Ref. Inv. Turnover"; Rec."Ref. Inv. Turnover")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Ref. Inv. Turnover.';
+                        ToolTip = 'Specifies the Ref. Inv. Turnover.';
                         DecimalPlaces = 2 : 2;
                         Editable = false;
                         Enabled = false;
@@ -1747,15 +1600,13 @@ page 5138652 "BET FN Planning View Card"
                 Visible = false;
                 field("Plan Qty. Closing Inv. %"; Rec."Plan Qty. Closing Inv. %")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Plan Qty. Closing Inv. %.';
+                    ToolTip = 'Specifies the Plan Qty. Closing Inv. %.';
                     DecimalPlaces = 1 : 1;
                     Visible = false;
                 }
                 field("Ref. Qty. Closing Inv. %"; Rec."Ref. Qty. Closing Inv. %")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ref. Qty. Closing Inv. %.';
+                    ToolTip = 'Specifies the Ref. Qty. Closing Inv. %.';
                     DecimalPlaces = 1 : 1;
                     Editable = false;
                     Visible = false;
@@ -1781,13 +1632,12 @@ page 5138652 "BET FN Planning View Card"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Calc. RIT")
             {
-                ApplicationArea = All;
                 Caption = 'Calc. RIT';
-                Tooltip = 'Calc. RIT';
+                ToolTip = 'Calc. RIT';
                 Image = Calculate;
 
                 trigger OnAction()
@@ -1838,11 +1688,11 @@ page 5138652 "BET FN Planning View Card"
 
     trigger OnOpenPage()
     var
-        PlanSetup_LT: Record "BET FN Planning Setup";
         PlanDoc_LT: Record "BET FN Planning Document";
+        PlanSetup_LT: Record "BET FN Planning Setup";
         Purchaser_LT: Record "Salesperson/Purchaser";
-        RITSaleTxt: Label 'RIT (Sale)';
         RITPurchaseTxt: Label 'RIT (Purchase)';
+        RITSaleTxt: Label 'RIT (Sale)';
     begin
         PlanSetup_LT.Get();
 
@@ -1894,35 +1744,35 @@ page 5138652 "BET FN Planning View Card"
     end;
 
     var
-        Multiplier_G: Integer;
-        ComputationOption_G: Option "Wertplanung (VK fix)","Wertplanung (EK fix)","Wertplanung (Kalk. fix)","Mengenplanung (Werte fix)","Mengenplanung (Preise fix)";
-        ValueArray_G: array[100] of Decimal;
-        ShowInTsd_G: Boolean;
         CorrectInventory_G: Boolean;
+        EmptyFieldsVisible_G: Boolean;
         Index1Visible_G: Boolean;
         Index2Visible_G: Boolean;
         Index3Visible_G: Boolean;
         Index4Visible_G: Boolean;
         Index5Visible_G: Boolean;
         Index6Visible_G: Boolean;
-        QuantityEnabled_G: Boolean;
-        SalesValuesEnabled_G: Boolean;
-        PurchValuesEnabled_G: Boolean;
         MarginEnabled_G: Boolean;
         PricesEnabled_G: Boolean;
-        EmptyFieldsVisible_G: Boolean;
+        PurchValuesEnabled_G: Boolean;
+        QuantityEnabled_G: Boolean;
+        SalesValuesEnabled_G: Boolean;
+        ShowInTsd_G: Boolean;
+        ValueArray_G: array[100] of Decimal;
+        Multiplier_G: Integer;
+        PlanMarginLbl: Label 'Plan Margin';
+        PlanPurchaseLbl: Label 'Plan Purchase';
+        PlanQtyLbl: Label 'Plan Quantity';
+        PlanSalesLbl: Label 'Plan Sales';
+        PrefYearQtyLbl: Label 'Prev. Year Quantity';
+        PrevYearMarginLbl: Label 'Prev. Year Margin';
+        PrevYearPurchLbl: Label 'Prev. Year Purchase';
+        PrevYearSalesLbl: Label 'Prev. Year Sales';
+        ComputationOption_G: Option "Wertplanung (VK fix)","Wertplanung (EK fix)","Wertplanung (Kalk. fix)","Mengenplanung (Werte fix)","Mengenplanung (Preise fix)";
         IndexCaption_G: array[10] of Text;
+        RITText_G: Text;
         LUGText_G: Text[30];
         TsdText_G: Text[30];
-        RITText_G: Text;
-        PlanQtyLbl: Label 'Plan Quantity';
-        PrefYearQtyLbl: Label 'Prev. Year Quantity';
-        PlanSalesLbl: Label 'Plan Sales';
-        PrevYearSalesLbl: Label 'Prev. Year Sales';
-        PlanPurchaseLbl: Label 'Plan Purchase';
-        PrevYearPurchLbl: Label 'Prev. Year Purchase';
-        PlanMarginLbl: Label 'Plan Margin';
-        PrevYearMarginLbl: Label 'Prev. Year Margin';
 
     procedure ShowDim()
     var

@@ -12,16 +12,16 @@ page 5594071 "BET FN Value Added Serv. Ass."
     PageType = List;
     SourceTable = "BET FN Value Added Serv. Ass.";
     SourceTableView = sorting(Sequence);
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field(ValueAddedServiceCode; Rec."Value Added Service Code")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Value Added Service Code.';
 
                     trigger OnValidate()
@@ -31,61 +31,52 @@ page 5594071 "BET FN Value Added Serv. Ass."
                 }
                 field(VASDescription; Rec."VAS Description")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the VAS Description.';
                 }
                 field(VASAppliesTo; Rec."VAS Applies-To")
                 {
                     Editable = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the VAS Applies-to.';
                 }
                 field(Sequence; Rec.Sequence)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Sequence.';
                 }
                 field(Disabled; Rec.Disabled)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Disabled.';
                 }
                 field("Source Table"; Rec."Source Table")
                 {
                     Editable = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Source Table.';
                 }
                 field("Source SystemId"; Rec."Source SystemId")
                 {
                     Editable = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Source SystemId.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079201; Notes)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079200; Links)
             {
-                ApplicationArea = All;
             }
         }
     }
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(ValueAddedServicesFromGroup)
             {
                 Caption = 'Get Services From Group';
                 Image = ServiceCode;
-                ApplicationArea = All;
                 ToolTip = 'Get Services From Group.';
 
                 trigger OnAction()

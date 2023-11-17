@@ -21,8 +21,8 @@ codeunit 5079297 "BET FN Item Req Process YesNo"
     end;
 
     var
-        PostingQst: Label '&Create transfer orders';
         NothingToPostErr: Label 'There is nothing to process.';
+        PostingQst: Label '&Create transfer orders';
 
     local procedure ProcessItemRequest(var ItemRequestHeader: Record "BET FN Item Request Header")
     begin

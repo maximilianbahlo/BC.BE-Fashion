@@ -4,14 +4,7 @@
 /// </summary>
 codeunit 5138712 "BET FN Location Functions"
 {
-    // beterna KWE 26.07.2019 - angelegt
-    // beterna KWE 16.08.2019 - Fkt. "WebshopCallUpdateLocationFromLocation" aus CODCOD5407827 übernommen
-    //                        - Fkt. "OnAfterDelete_FN" angelegt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure ValidateShortcutDimCode_FN(var Location_PT: Record Location; FieldNumber_P: Integer; var ShortcutDimCode_P: Code[20])
     var

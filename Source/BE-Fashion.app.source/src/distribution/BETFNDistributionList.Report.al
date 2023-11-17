@@ -344,7 +344,7 @@ report 5079310 "BET FN Distribution List"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -371,16 +371,16 @@ report 5079310 "BET FN Distribution List"
 
     var
         ColourAssi_GT: Record "BET FN Colours Assigned";
-        CompInfo_GT: Record "Company Information";
         SizeLine_GT: Record "BET FN Distribution Line Purch";
-        ListType_G: Option "Distribution List","Pick Up List";
+        CompInfo_GT: Record "Company Information";
         FirstPagePrinted_G: Boolean;
-        ItemCaptionLbl: Label 'Item';
-        verteilen_aus_LagerCaptionLbl: Label 'Distribute from Location';
-        Distibution_ListCaptionLbl: Label 'Distibution List';
-        CurrReport_PAGENOCaptionLbl: Label 'Page';
         CompanyCaptionLbl: Label 'Company';
-        LotCaptionLbl: Label 'Lot';
+        CurrReport_PAGENOCaptionLbl: Label 'Page';
+        Distibution_ListCaptionLbl: Label 'Distibution List';
+        ItemCaptionLbl: Label 'Item';
         LotCaption_Control3Lbl: Label 'Lot';
+        LotCaptionLbl: Label 'Lot';
+        verteilen_aus_LagerCaptionLbl: Label 'Distribute from Location';
+        ListType_G: Option "Distribution List","Pick Up List";
 }
 

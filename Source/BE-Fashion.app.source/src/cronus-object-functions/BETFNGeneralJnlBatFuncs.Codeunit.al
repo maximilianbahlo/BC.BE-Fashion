@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5138694 "BET FN General Jnl Bat Funcs"
 {
-    // beterna KWE 19.07.2019 - angelegt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure SetCommit_FN()
     begin

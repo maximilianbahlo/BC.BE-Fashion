@@ -9,10 +9,11 @@ page 5594091 "BET FN Deficiency Subpage"
     InsertAllowed = false;
     PageType = ListPart;
     SourceTable = "BET FN Deficiency Line";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control5079206)
             {
@@ -21,22 +22,19 @@ page 5594091 "BET FN Deficiency Subpage"
                 ShowCaption = false;
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                     Style = Strong;
                     StyleExpr = DescriptionEmphasize;
                 }
                 field("Description 2"; Rec."Description 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description 2.';
+                    ToolTip = 'Specifies the Description 2.';
                     Style = Strong;
                     StyleExpr = DescriptionEnglEmphasize;
                 }
                 field(Fault; Rec.Fault)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Fault.';
+                    ToolTip = 'Specifies the Fault.';
 
                     trigger OnValidate()
                     var
@@ -48,21 +46,18 @@ page 5594091 "BET FN Deficiency Subpage"
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity.';
+                    ToolTip = 'Specifies the Quantity.';
                     Editable = QuantityEditable;
                     HideValue = QuantityHideValue;
                 }
                 field("Unit Price (LCY)"; Rec."Unit Price (LCY)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Unit Price (LCY).';
+                    ToolTip = 'Specifies the Unit Price (LCY).';
                     HideValue = UnitPriceLCYHideValue;
                 }
                 field("Amount (LCY)"; Rec."Amount (LCY)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Amount (LCY).';
+                    ToolTip = 'Specifies the Amount (LCY).';
                     HideValue = TotalLCYHideValue;
                 }
             }
@@ -91,14 +86,14 @@ page 5594091 "BET FN Deficiency Subpage"
     end;
 
     var
-        DescriptionIndent: Integer;
-        DescriptionEnglIndent: Integer;
         DescriptionEmphasize: Boolean;
         DescriptionEnglEmphasize: Boolean;
-        QuantityHideValue: Boolean;
-        UnitPriceLCYHideValue: Boolean;
-        TotalLCYHideValue: Boolean;
         QuantityEditable: Boolean;
+        QuantityHideValue: Boolean;
+        TotalLCYHideValue: Boolean;
+        UnitPriceLCYHideValue: Boolean;
+        DescriptionEnglIndent: Integer;
+        DescriptionIndent: Integer;
 
     local procedure DescriptionOnFormat()
     begin

@@ -6,7 +6,7 @@ query 5407543 "BET FN Phys Invt Deviance Loop"
 {
     // beterna CLI 24.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
 
-    OrderBy = Ascending(ItemCategoryCode), ascending(ItemNo), ascending(Colour);
+    OrderBy = ascending(ItemCategoryCode), ascending(ItemNo), ascending(Colour);
 
     elements
     {

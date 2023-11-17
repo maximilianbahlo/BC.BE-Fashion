@@ -10,25 +10,22 @@ table 5079256 "BET FN Posted Price Mgt Header"
     // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 4 No. Series
 
     Caption = 'Posted Price Management';
-    DrillDownPageID = "BET FN Posted Price Mgt Lt";
-    LookupPageID = "BET FN Posted Price Mgt Lt";
+    DrillDownPageId = "BET FN Posted Price Mgt Lt";
+    LookupPageId = "BET FN Posted Price Mgt Lt";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
         }
         field(2; "Reduction Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Reduction Date';
         }
         field(4; "No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
@@ -36,12 +33,10 @@ table 5079256 "BET FN Posted Price Mgt Header"
         }
         field(5; Description; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(6; "Posting Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Posting Date';
         }
         field(10; "Expected Reduction Amount"; Decimal)
@@ -78,42 +73,35 @@ table 5079256 "BET FN Posted Price Mgt Header"
         }
         field(15; "Created by User"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Created by User';
         }
         field(16; "Creation Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Creation Date';
         }
         field(17; "Default Reduction %"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Default Reduction %';
             MaxValue = 100;
             MinValue = 0;
         }
         field(18; "Use Rounded Prices"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Use Rounded Prices';
         }
         field(19; "Default Customer Price Group"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Default Customer Price Group';
             TableRelation = "Customer Price Group";
         }
         field(20; "Source Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Document No.';
         }
         field(21; "From In-Season Controlling"; Boolean)
         {
 
             Caption = 'From In-Season Controlling';
-            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18 Kopplung In-Season <> Preisverwaltung';
         }
     }

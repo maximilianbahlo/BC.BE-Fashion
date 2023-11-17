@@ -20,8 +20,8 @@ tableextension 5079295 "BET FN Production BOM Hdr Ext" extends "Production BOM H
 
             trigger OnValidate()
             var
-                ProdBOMLine_LT: Record "Production BOM Line";
                 Item_LT: Record Item;
+                ProdBOMLine_LT: Record "Production BOM Line";
                 LineAlreadyExistsErr: Label 'Lines already exist, delete them before.';
             begin
                 ProdBOMLine_LT.Reset();
@@ -139,7 +139,7 @@ tableextension 5079295 "BET FN Production BOM Hdr Ext" extends "Production BOM H
     {
         key(Key1; "BET FN Is Template")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
     }
 }

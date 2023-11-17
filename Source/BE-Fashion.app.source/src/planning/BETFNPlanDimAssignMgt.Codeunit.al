@@ -40,19 +40,19 @@ codeunit 5079354 "BET FN Plan. Dim. Assign. Mgt."
 
     procedure CheckBufferIndexComplete(PlanDoc_PT: Record "BET FN Planning Document"; PlanDocLevel_PT: Record "BET FN Planning Document Level"; PlanDocLevelBuffer_PT: Record "BET FN Planning Doc Lvl Buf"; PlanView_PT: Record "BET FN Planning View"): Boolean
     var
-        CurrentLevel_LT: Record "BET FN Planning Level";
         PlanDimAssign_LT: Record "BET FN Plan. Dim. Assign.";
-        PlanType_LT: Record "BET FN Planning Type";
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
-        PlanLevel_LT: Record "BET FN Planning Level";
         PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
+        PlanDocLevel_LT: Record "BET FN Planning Document Level";
+        CurrentLevel_LT: Record "BET FN Planning Level";
+        PlanLevel_LT: Record "BET FN Planning Level";
+        PlanType_LT: Record "BET FN Planning Type";
         RecRef_LRR: RecordRef;
         RecRefView_LRR: RecordRef;
         FieldRef_LFR: FieldRef;
         FieldRefView_LFR: FieldRef;
         InsertLine_L: Boolean;
-        i_L: Integer;
         IndexCode_L: Code[20];
+        i_L: Integer;
     begin
         // Prüfung bei Belegaufbau
 
@@ -124,7 +124,7 @@ codeunit 5079354 "BET FN Plan. Dim. Assign. Mgt."
                     // echte Elemende prüfen:
                     if not PlanDocLevelBuffer_LT.Dummy then begin
                         // Feld in Zuordnungstabelle:
-                        FieldRef_LFR := RecRef_LRR.FIELD(PlanLevel_LT."Dim. Assign. Field No.");
+                        FieldRef_LFR := RecRef_LRR.Field(PlanLevel_LT."Dim. Assign. Field No.");
                         FieldRef_LFR.SetRange(FieldRefView_LFR.Value);
                     end else
                         // wenn in oberer Ebene Dummy und in aktueller Ebene Verwendung von Dummy, dann dürfen keine normalen Elemente eingefügt werden
@@ -147,16 +147,16 @@ codeunit 5079354 "BET FN Plan. Dim. Assign. Mgt."
 
     procedure InitFromItemLedgerEntry(ShowConfirm_P: Boolean)
     var
-        PlanSetup_LT: Record "BET FN Planning Setup";
-        PlanDimAss_LT: Record "BET FN Plan. Dim. Assign.";
         PlanDimAss2_LT: Record "BET FN Plan. Dim. Assign.";
+        PlanDimAss_LT: Record "BET FN Plan. Dim. Assign.";
+        PlanSetup_LT: Record "BET FN Planning Setup";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         PlanDimAss_LQ: Query "BET FN Plan. Dim. Assign.";
         IsHandled: Boolean;
-        EntryNo_L, Counter_L : Integer;
         SourceType: Enum "Analysis Source Type";
-        ConfirmLbl: Label 'ATTENTION: All planning dimension assignments will be deleted! Recreate assignments?';
+        Counter_L, EntryNo_L : Integer;
         AnalyzeLbl: Label 'Analyze Data...';
+        ConfirmLbl: Label 'ATTENTION: All planning dimension assignments will be deleted! Recreate assignments?';
         ProcessLbl: Label 'Get valid assignments';
     begin
         // Zuordnungstabelle initial leeren und aus Posten neu befüllen (über Query)
@@ -205,7 +205,7 @@ codeunit 5079354 "BET FN Plan. Dim. Assign. Mgt."
 
             // definierte Felder filtern und zuweisen (nur wenn alle benötigten Felder <> leer sind):
             if SetFiltersFromSetup(PlanSetup_LT, PlanDimAss_LT, PlanDimAss2_LT, PlanDimAss_LQ) then
-                if PlanDimAss_LT.ISEMPTY then begin
+                if PlanDimAss_LT.IsEmpty then begin
                     EntryNo_L += 1;
                     PlanDimAss2_LT."Entry No." := EntryNo_L;
                     PlanDimAss2_LT.Insert();

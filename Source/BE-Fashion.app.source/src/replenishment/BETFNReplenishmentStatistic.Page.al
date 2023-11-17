@@ -18,23 +18,21 @@ page 5232644 "BET FN Replenishment Statistic"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("Quantity to replace"; QtyToReplace_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity to replace.';
+                    ToolTip = 'Specifies the Quantity to replace.';
                     BlankZero = true;
                     Caption = 'Quantity to replace';
                     DecimalPlaces = 0 : 2;
                 }
                 field("Quantity not to replace"; QtyNotToReplace_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity not to replace.';
+                    ToolTip = 'Specifies the Quantity not to replace.';
                     BlankZero = true;
                     Caption = 'Quantity not possible to replace';
                     DecimalPlaces = 0 : 2;
@@ -55,7 +53,7 @@ page 5232644 "BET FN Replenishment Statistic"
     end;
 
     var
-        QtyToReplace_G: Decimal;
         QtyNotToReplace_G: Decimal;
+        QtyToReplace_G: Decimal;
 }
 

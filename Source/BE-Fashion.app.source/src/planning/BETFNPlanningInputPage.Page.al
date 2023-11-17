@@ -10,12 +10,11 @@ page 5138661 "BET FN Planning Input Page"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             field(InputText; InputText_G)
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the InputText.';
+                ToolTip = 'Specifies the InputText.';
                 Caption = 'Input';
             }
         }
@@ -39,8 +38,8 @@ page 5138661 "BET FN Planning Input Page"
     end;
 
     var
-        InputText_G: Text;
         Description_G: Text;
+        InputText_G: Text;
 
     procedure SetPageDescription(Description_P: Text)
     begin

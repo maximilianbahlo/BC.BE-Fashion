@@ -23,7 +23,7 @@ report 5079467 "BET FN Crt Qte As PRICAT Ctlg"
                 RequestFilterFields = "Item Category Code", "BET FN Season", "No.", "BET FN Colour Filter", "BET FN Size Run Filter", "BET FN Sizes Filter";
                 dataitem("Item Variant"; "Item Variant")
                 {
-                    DataItemLink = "Item No." = FIELD("No.");
+                    DataItemLink = "Item No." = field("No.");
                     DataItemTableView = sorting("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
 
                     trigger OnAfterGetRecord()
@@ -132,10 +132,10 @@ report 5079467 "BET FN Crt Qte As PRICAT Ctlg"
 
             trigger OnPreDataItem()
             var
-                ItemVariantLbl: Label 'Item Variant';
-                ItemLbl: Label 'Item';
-                CustomerLbl: Label 'Customers';
                 CreatingPricatLbl: Label 'Creating PRICAT Catalog';
+                CustomerLbl: Label 'Customers';
+                ItemLbl: Label 'Item';
+                ItemVariantLbl: Label 'Item Variant';
             begin
                 Window_G.Open(CreatingPricatLbl + '\' + ItemVariantLbl + '@3@@@@@@@@@@@@@@@@@@@@\' +
                 ItemLbl + '@2@@@@@@@@@@@@@@@@@@@@\' + CustomerLbl + '@1@@@@@@@@@@@@@@@@@@@@');
@@ -153,7 +153,7 @@ report 5079467 "BET FN Crt Qte As PRICAT Ctlg"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -201,9 +201,9 @@ report 5079467 "BET FN Crt Qte As PRICAT Ctlg"
 
     trigger OnPostReport()
     var
-        SaleLine_LT: Record "Sales Line";
-        SalesHeader_LT: Record "Sales Header";
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
+        SalesHeader_LT: Record "Sales Header";
+        SaleLine_LT: Record "Sales Line";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
     // OUTPRICATHeader_LT: Record "OUT PRICAT Header";
     // OUTPRICATMgt_LC: Codeunit "OUT PRICAT Mgt.";
@@ -250,18 +250,18 @@ report 5079467 "BET FN Crt Qte As PRICAT Ctlg"
     var
         SalesHeader_GT: Record "Sales Header";
         TempSalesHeader_GT: Record "Sales Header" temporary;
-        Window_G: Dialog;
-        CountCustomer_G: Integer;
-        IndexCustomer_G: Integer;
-        CountItem_G: Integer;
-        IndexItem_G: Integer;
-        CountItemVariant_G: Integer;
-        IndexItemVariant_G: Integer;
-        NextLineNo_G: Integer;
-        NoHeaderCreation_G: Boolean;
         CreateOUTPRICAT_G: Boolean;
         ExportToFile_G: Boolean;
         ExportToFileEditable: Boolean;
+        NoHeaderCreation_G: Boolean;
+        Window_G: Dialog;
+        CountCustomer_G: Integer;
+        CountItem_G: Integer;
+        CountItemVariant_G: Integer;
+        IndexCustomer_G: Integer;
+        IndexItem_G: Integer;
+        IndexItemVariant_G: Integer;
+        NextLineNo_G: Integer;
 
     procedure SetSalesHeader(SalesHeader_PT: Record "Sales Header")
     begin

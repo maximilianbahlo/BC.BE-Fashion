@@ -10,18 +10,18 @@ page 5079448 "BET FN Calendar Subpage"
     InsertAllowed = false;
     PageType = ListPart;
     SourceTable = Date;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field(CurrentCalendarCode; CurrCalendarCode)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Base Calendar Code.';
+                    ToolTip = 'Specifies the Base Calendar Code.';
                     Caption = 'Base Calendar Code';
                     Editable = false;
                     Style = Attention;
@@ -30,8 +30,7 @@ page 5079448 "BET FN Calendar Subpage"
                 }
                 field("Period Start"; Rec."Period Start")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Date.';
+                    ToolTip = 'Specifies the Date.';
                     Caption = 'Date';
                     Editable = false;
                     Style = Attention;
@@ -39,8 +38,7 @@ page 5079448 "BET FN Calendar Subpage"
                 }
                 field("Period Name"; Rec."Period Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Day.';
+                    ToolTip = 'Specifies the Day.';
                     Caption = 'Day';
                     Editable = false;
                     Style = Attention;
@@ -48,16 +46,14 @@ page 5079448 "BET FN Calendar Subpage"
                 }
                 field("Week No."; WeekNo)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Week No.';
+                    ToolTip = 'Specifies the Week No.';
                     Caption = 'Week No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Nos Tasks"; NosTasks_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Tasks.';
+                    ToolTip = 'Specifies the number of Tasks.';
                     BlankZero = true;
                     Caption = 'Nos. Tasks';
                     DrillDown = true;
@@ -83,8 +79,7 @@ page 5079448 "BET FN Calendar Subpage"
                 }
                 field(Description; DescriptionText)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                     Caption = 'Description';
                     Style = Attention;
                     StyleExpr = DescriptionAttention;
@@ -150,17 +145,17 @@ page 5079448 "BET FN Calendar Subpage"
         BaseCalendarChange: Record "Base Calendar Change";
         ModProcLine_GT: Record "BET FN Model Procedure Line";
         PeriodPageManagement: Codeunit PeriodPageManagement;
-        AnalysisPeriodType: Enum "Analysis Period Type";
-        Nonworking: Boolean;
-        DescriptionText: Text[50];
-        CurrCalendarCode: Code[10];
-        WeekNo: Integer;
-        NosTasks_G: Integer;
-        CalendarPersonFilter_G: Text[80];
         CurrentCalendarCodeAttention: Boolean;
-        "Period StartAttention": Boolean;
-        "Period NameAttention": Boolean;
         DescriptionAttention: Boolean;
+        Nonworking: Boolean;
+        "Period NameAttention": Boolean;
+        "Period StartAttention": Boolean;
+        CurrCalendarCode: Code[10];
+        AnalysisPeriodType: Enum "Analysis Period Type";
+        NosTasks_G: Integer;
+        WeekNo: Integer;
+        DescriptionText: Text[50];
+        CalendarPersonFilter_G: Text[80];
 
     procedure SetCalendarCode(CalendarCode: Code[10])
     begin

@@ -4,22 +4,14 @@
 /// </summary>
 codeunit 5407727 "BET FN Fashion Layout Mgt"
 {
-    // beterna LS 05.06.2018 : Erstellt (für Fußzeilen im Belegdruck)
-    // beterna LS 15.06.2018 : Erweitert und umbenannt (Belegdruck allgemein)
-    // beterna LS 19.06.2018 : Fkt. SetTotalLabels übernommen und angepasst
-    // beterna LS 25.06.2018 : Fkt. GetItemNo aus Reports ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     var
         PurchaserTxt: Label 'Purchaser';
         SalespersonTxt: Label 'Salesperson';
-        TotalTxt: Label 'Total %1', Comment = '%1 = Currency Code';
-        TotalInclVATTxt: Label 'Total %1 Incl. VAT', Comment = '%1 = Currency Code';
         TotalExclVATTxt: Label 'Total %1 Excl. VAT', Comment = '%1 = Currency Code';
+        TotalInclVATTxt: Label 'Total %1 Incl. VAT', Comment = '%1 = Currency Code';
+        TotalTxt: Label 'Total %1', Comment = '%1 = Currency Code';
 
     procedure SetLogoPosition(LogoPosition: Option "No Logo",Left,Center,Right; var CompanyInfoLeft: Record "Company Information"; var CompanyInfoCenter: Record "Company Information"; var CompanyInfoRight: Record "Company Information")
     begin

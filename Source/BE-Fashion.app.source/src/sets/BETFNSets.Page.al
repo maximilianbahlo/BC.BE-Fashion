@@ -13,7 +13,7 @@ page 5079362 "BET FN Sets"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -21,63 +21,51 @@ page 5079362 "BET FN Sets"
                 Editable = false;
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Category Code.';
+                    ToolTip = 'Specifies the Item Category Code.';
                 }
                 field("No. of Size Runs"; Rec."BET FN No Of Size Runs")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Size Runs.';
+                    ToolTip = 'Specifies the number of Size Runs.';
                 }
                 field("No. of Colours"; Rec."BET FN No Of Colours")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Colours.';
+                    ToolTip = 'Specifies the number of Colours.';
                 }
                 field("No. of Variants"; Rec."BET FN No Of Variants")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Variants.';
+                    ToolTip = 'Specifies the number of Variants.';
                 }
                 field("Unit Cost"; Rec."Unit Cost")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Unit Cost.';
+                    ToolTip = 'Specifies the Unit Cost.';
                 }
                 field("Standard Cost"; Rec."Standard Cost")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Standard Cost.';
+                    ToolTip = 'Specifies the Standard Cost.';
                 }
                 field("Last Direct Cost"; Rec."Last Direct Cost")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Last Direct Cost.';
+                    ToolTip = 'Specifies the Last Direct Cost.';
                 }
                 field("Unit Price"; Rec."Unit Price")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Unit Price.';
+                    ToolTip = 'Specifies the Unit Price.';
                 }
                 field("Profit %"; Rec."Profit %")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Profit %.';
+                    ToolTip = 'Specifies the Profit %.';
                 }
             }
             part(Control13; "BET FN BOM Subpage")
             {
-                ApplicationArea = All;
                 SubPageLink = "Parent Item No." = field("No.");
             }
         }
@@ -85,32 +73,30 @@ page 5079362 "BET FN Sets"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Set")
             {
                 Caption = 'Set';
                 action("Set Variants")
                 {
-                    ApplicationArea = All;
                     Caption = 'Set Variants';
-                    Tooltip = 'Set Variants';
+                    ToolTip = 'Set Variants';
                     Image = ItemVariant;
-                    RunObject = Page "Item Variants";
+                    RunObject = page "Item Variants";
                     RunPageLink = "Item No." = field("No.");
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("Calculate Set Unit Cost")
                 {
-                    ApplicationArea = All;
                     Caption = 'Calculate Set Unit Cost';
-                    Tooltip = 'Calculate Set Unit Cost';
+                    ToolTip = 'Calculate Set Unit Cost';
                     Image = CalculateCost;
 
                     trigger OnAction()

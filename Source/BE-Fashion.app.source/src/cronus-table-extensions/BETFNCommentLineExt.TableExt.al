@@ -35,7 +35,7 @@ tableextension 5407684 "BET FN Comment Line Ext" extends "Comment Line"
             else
             if ("Table Name" = const("Fixed Asset")) "Fixed Asset"
             else
-            if ("Table Name" = CONST(Insurance)) Insurance
+            if ("Table Name" = const(Insurance)) Insurance
             else
             if ("Table Name" = const("IC Partner")) "IC Partner";
         }

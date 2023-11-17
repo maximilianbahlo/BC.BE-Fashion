@@ -7,22 +7,20 @@ table 5138696 "BET FN Admeas Col Tmplt Ln"
     // //BEDAV AD 26.03.09 TableRelation von Caption auf "Sample Type" (ohne Prüfung) gestellt
 
     Caption = 'Admeas. Column Template Line';
-    DrillDownPageID = "BET FN Admeas Col Tmplt Ln";
-    LookupPageID = "BET FN Admeas Col Tmplt Ln";
+    DrillDownPageId = "BET FN Admeas Col Tmplt Ln";
+    LookupPageId = "BET FN Admeas Col Tmplt Ln";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Admeas. Template Column Header"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Admeas. Template Column Header';
             NotBlank = true;
             TableRelation = "BET FN Admeasurement Col Tmplt";
         }
         field(2; Caption; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Caption Code';
             TableRelation = "BET FN Sample Type";
             //This property is currently not supported
@@ -39,12 +37,10 @@ table 5138696 "BET FN Admeas Col Tmplt Ln"
         }
         field(3; Description; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(4; Sequence; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Sequence';
         }
     }
@@ -57,7 +53,7 @@ table 5138696 "BET FN Admeas Col Tmplt Ln"
         }
         key(Key2; "Admeas. Template Column Header", Sequence)
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
     }
 

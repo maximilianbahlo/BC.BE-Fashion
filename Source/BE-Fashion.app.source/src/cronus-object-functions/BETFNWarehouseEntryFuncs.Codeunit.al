@@ -7,11 +7,8 @@ codeunit 5138667 "BET FN Warehouse Entry Funcs"
     // beterna CLI 07.05.19 Objekt angelegt, Code-Isolierung: FN-Code aus COD7301 ausgelagert, Fkt. SetDontCheckNegativeInventory und
     // beterna KWE 07.01.2020 - Event aus bc15cu2 übernommen
 
-    Permissions = TableData 7312 = rm;
+    Permissions = tabledata "Warehouse Entry" = rm;
 
-    trigger OnRun()
-    begin
-    end;
 
     procedure FillFNFieldsOnWhseEntry(var WarehouseEntry_PT: Record "Warehouse Entry"; WarehouseJournalLine_PT: Record "Warehouse Journal Line")
     begin

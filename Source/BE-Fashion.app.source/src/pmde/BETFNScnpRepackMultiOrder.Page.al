@@ -6,10 +6,11 @@ page 5407704 "BET FN Scnp Repack Multi Order"
 {
     Caption = 'Scan Page Repack Multi Order';
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             grid(Control5079240)
             {
@@ -20,7 +21,6 @@ page 5407704 "BET FN Scnp Repack Multi Order"
                     ShowCaption = false;
                     field(Information_G; Information_G)
                     {
-                        ApplicationArea = All;
                         Caption = 'Item Advice';
                         ColumnSpan = 2;
                         Editable = false;
@@ -32,7 +32,6 @@ page 5407704 "BET FN Scnp Repack Multi Order"
                     }
                     field(Hint_G; Hint_G)
                     {
-                        ApplicationArea = All;
                         Caption = 'Hint';
                         Editable = false;
                         MultiLine = false;
@@ -46,7 +45,6 @@ page 5407704 "BET FN Scnp Repack Multi Order"
                 Caption = 'Scan Value';
                 field(Input_G; Input_G)
                 {
-                    ApplicationArea = All;
                     Caption = 'Input';
                     ToolTip = 'Specifies the current input field.';
 
@@ -80,7 +78,6 @@ page 5407704 "BET FN Scnp Repack Multi Order"
                 Caption = 'Container';
                 field("PickingCarriageLine_GT.Picture"; PickingCarriageLine_GT.Picture)
                 {
-                    ApplicationArea = All;
                     Caption = 'Containter Colour';
                     Editable = false;
                     ToolTip = 'Specifies current container colour.';
@@ -94,14 +91,12 @@ page 5407704 "BET FN Scnp Repack Multi Order"
                     Caption = 'Shipment Informations';
                     field(WhseShipmentNo; WarehouseShipmentHeader_GT."No.")
                     {
-                        ApplicationArea = All;
                         Caption = 'Whs. Shipment No.';
                         Editable = false;
                         ToolTip = 'Specifies the number of the involved entry or record, according to the specified number series.';
                     }
                     field(ShipmentAgent; WarehouseShipmentHeader_GT."Shipping Agent Code" + '  ' + WarehouseShipmentHeader_GT."BET FN Shipping Agent Name")
                     {
-                        ApplicationArea = All;
                         Caption = 'Shipment Agent';
                         Editable = false;
                         ToolTip = 'Specifies the code for the shipping agent who is transporting the items.';
@@ -112,7 +107,6 @@ page 5407704 "BET FN Scnp Repack Multi Order"
                     }
                     field("Shipping Method"; WarehouseShipmentHeader_GT."Shipment Method Code" + '  ' + WarehouseShipmentHeader_GT."BET FN Shipment Method Desc")
                     {
-                        ApplicationArea = All;
                         Caption = 'Shipping Method';
                         Editable = false;
                         ToolTip = 'Specifies the delivery conditions of the related shipment, such as free on board (FOB).';
@@ -123,21 +117,18 @@ page 5407704 "BET FN Scnp Repack Multi Order"
                     }
                     field(CustomerNo; Customer_GT."No.")
                     {
-                        ApplicationArea = All;
                         Caption = 'Customer No.';
                         Editable = false;
                         ToolTip = 'Specifies Customer Name of the current Whse. Shipment.';
                     }
                     field("Customer_GT.Name"; Customer_GT.Name)
                     {
-                        ApplicationArea = All;
                         Caption = 'Customer Name';
                         Editable = false;
                         ToolTip = 'Specifies Customer Name of the current Whse. Shipment.';
                     }
                     field(QtyTotalToPack_G; QtyTotalToPack_G)
                     {
-                        ApplicationArea = All;
                         BlankZero = true;
                         Caption = 'Total Whs. Ship. to pick';
                         DecimalPlaces = 0 : 2;
@@ -148,14 +139,12 @@ page 5407704 "BET FN Scnp Repack Multi Order"
                     }
                     field(GetTextQtyRemOfTotalTxt; GetTextQtyRemOfTotal())
                     {
-                        ApplicationArea = All;
                         Caption = 'Qty. packed / Total Qty.';
                         Editable = false;
                         ToolTip = 'Specifies the quantity packed an total quantity.';
                     }
                     field(PackageCount_G; PackageCount_G)
                     {
-                        ApplicationArea = All;
                         BlankZero = true;
                         Caption = 'Package Count';
                         Editable = false;
@@ -167,49 +156,42 @@ page 5407704 "BET FN Scnp Repack Multi Order"
                     Caption = 'Ship-to Address';
                     field(ShipToName; WarehouseShipmentHeader_GT."BET FN Ship To Name")
                     {
-                        ApplicationArea = All;
                         Caption = 'Ship-to Name';
                         Editable = false;
                         ToolTip = 'Specifies the shipping address of the current Whse. Shipment.';
                     }
                     field(ShipToName2; WarehouseShipmentHeader_GT."BET FN Ship To Name 2")
                     {
-                        ApplicationArea = All;
                         Caption = 'Ship-to Name 2';
                         Editable = false;
                         ToolTip = 'Specifies the shipping address of the current Whse. Shipment.';
                     }
                     field(ShipToAddress; WarehouseShipmentHeader_GT."BET FN Ship To Address")
                     {
-                        ApplicationArea = All;
                         Caption = 'Ship-to Address';
                         Editable = false;
                         ToolTip = 'Specifies the shipping address of the current Whse. Shipment.';
                     }
                     field(ShipToAddress2; WarehouseShipmentHeader_GT."BET FN Ship To Address 2")
                     {
-                        ApplicationArea = All;
                         Caption = 'Ship-to Address 2';
                         Editable = false;
                         ToolTip = 'Specifies the shipping address of the current Whse. Shipment.';
                     }
                     field(ShipToPostCode; WarehouseShipmentHeader_GT."BET FN Ship To Posting Code")
                     {
-                        ApplicationArea = All;
                         Caption = 'Ship-to Post Code';
                         Editable = false;
                         ToolTip = 'Specifies the shipping address of the current Whse. Shipment.';
                     }
                     field(ShipToCity; WarehouseShipmentHeader_GT."BET FN Ship To City")
                     {
-                        ApplicationArea = All;
                         Caption = 'Ship-to City';
                         Editable = false;
                         ToolTip = 'Specifies the shipping address of the current Whse. Shipment.';
                     }
                     field(ShipToCounty; WarehouseShipmentHeader_GT."BET FN Ship To County")
                     {
-                        ApplicationArea = All;
                         Caption = 'Ship-to County';
                         Editable = false;
                         ToolTip = 'Specifies the shipping address of the current Whse. Shipment.';
@@ -220,28 +202,24 @@ page 5407704 "BET FN Scnp Repack Multi Order"
                     Caption = 'Package Informations';
                     field("ShippingUnit_GT.Code"; ShippingUnit_GT.Code)
                     {
-                        ApplicationArea = All;
                         Caption = 'Package Type';
                         Editable = false;
                         ToolTip = 'Specifies the Package Type of the current Package.';
                     }
                     field("ShippingUnit_GT.Description"; ShippingUnit_GT.Description)
                     {
-                        ApplicationArea = All;
                         Caption = 'Package Type Descr.';
                         Editable = false;
                         ToolTip = 'Specifies the Package Type of the current Package.';
                     }
                     field(PackageNo; PackageHeader_GT."No.")
                     {
-                        ApplicationArea = All;
                         Caption = 'Package No.';
                         Editable = false;
                         ToolTip = 'Specifies the Package Number.';
                     }
                     field("PackageHeader_GT.Weight"; PackageHeader_GT.Weight)
                     {
-                        ApplicationArea = All;
                         BlankZero = true;
                         Caption = 'Package Weight';
                         DecimalPlaces = 0 : 2;
@@ -250,7 +228,6 @@ page 5407704 "BET FN Scnp Repack Multi Order"
                     }
                     field("PackageHeader_GT.Quantity"; PackageHeader_GT.Quantity)
                     {
-                        ApplicationArea = All;
                         BlankZero = true;
                         Caption = 'Items in Package';
                         DecimalPlaces = 0 : 2;
@@ -261,15 +238,13 @@ page 5407704 "BET FN Scnp Repack Multi Order"
             }
             part(PackageLines; "BET FN Scan Package Lines")
             {
-                ApplicationArea = All;
                 Editable = false;
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(CustShipCommentsFactBox; "BET FN Cust Pick Cmts FactB")
             {
-                ApplicationArea = All;
                 Visible = ShowCustShipComments_G;
             }
         }
@@ -296,48 +271,48 @@ page 5407704 "BET FN Scnp Repack Multi Order"
 
     var
         BEWarehouseSetup_GT: Record "BET FN BE Warehouse Setup";
+        EAN_GT: Record "BET FN EAN";
         PackageHeader_GT: Record "BET FN Package Header";
-        WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
+        PickingCarriageLine_GT: Record "BET FN Picking Carriage Line";
         ShippingUnit_GT: Record "BET FN Shipping Unit";
         Customer_GT: Record Customer;
-        EAN_GT: Record "BET FN EAN";
-        PickingCarriageLine_GT: Record "BET FN Picking Carriage Line";
+        WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
         GeneralScanMgt_GC: Codeunit "BET FN General Scan Mgt";
         MDEMultiPickWhseMgt_GC: Codeunit "BET FN MDE Multi Pick Whse Mgt";
-        Information_G: Text[250];
-        Multiplier_G: Integer;
         MultiplierEditable_G: Boolean;
         ShowCustShipComments_G: Boolean;
-        OpenShipment_G: Code[20];
         OpenPackage_G: Code[20];
-        Input_G: Text;
-        ErrorMsg_G: Text;
-        Hint_G: Text;
-        QuantityExceededErr: Label 'Qty. for Shipment %1 exceeded.', Comment = '%1';
-        ScanAtFirstWhsShipmentErr: Label 'Scan at first a Whse. Shipment.';
-        InvalidValueErr: Label 'Invalid Value. %1', Comment = '%1';
-        TwoPlaceHolderLbl: Label '%1 / %2', Comment = '%1 %2';
-        ScanAtFirstPackTypErr: Label 'At first scan package type or select package manually.';
-        NoPackageChooseErr: Label 'No package selected';
-        PackageWasChooseLbl: Label 'Chosen package %1 manually', Comment = '%1';
-        PackageHasNoTypErr: Label 'Package %1 has no package type', Comment = '%1';
-        PackageNotExistsErr: Label 'Package %1 does not exist', Comment = '%1';
-        NoPackageForWhsShipErr: Label 'No packages available for Shipment %1', Comment = '%1';
-        CanceldChooseManPackageErr: Label 'Manual Package Choice aborted';
-        PacktypNotExistsErr: Label 'Package type %1 does not exist', Comment = '%1';
-        ThreePlaceHolderErr: Label 'Field %1 in %2 %3 is not entered.', Comment = '%1 %2 %3';
-        WhsShipNoReleasedErr: Label 'Shipment %1 is not released.', Comment = '%1';
-        QtyTotal_G: Decimal;
-        QtyTotalPacked_G: Decimal;
+        OpenShipment_G: Code[20];
         QtyEanPacked_G: Decimal;
         QtyEanTotal_G: Decimal;
+        QtyTotal_G: Decimal;
+        QtyTotalPacked_G: Decimal;
         QtyTotalToPack_G: Decimal;
+        Multiplier_G: Integer;
         PackageCount_G: Integer;
-        InformationLbl: Label 'Repack Container to Package (1. Scan Container / 2. Scan Shipping Unit)';
-        ContainerNoLbl: Label 'Container No. %1 scanned', Comment = '%1';
-        PackageTypeLbl: Label 'Packagetype %1 scanned', Comment = '%1';
+        CanceldChooseManPackageErr: Label 'Manual Package Choice aborted';
         ContainerNoErr: Label 'Please, scan Containerno. ';
+        ContainerNoLbl: Label 'Container No. %1 scanned', Comment = '%1';
         ContainerPackageNoErr: Label 'For Containernr %1 dont found a package.', Comment = '%1';
+        InformationLbl: Label 'Repack Container to Package (1. Scan Container / 2. Scan Shipping Unit)';
+        InvalidValueErr: Label 'Invalid Value. %1', Comment = '%1';
+        NoPackageChooseErr: Label 'No package selected';
+        NoPackageForWhsShipErr: Label 'No packages available for Shipment %1', Comment = '%1';
+        PackageHasNoTypErr: Label 'Package %1 has no package type', Comment = '%1';
+        PackageNotExistsErr: Label 'Package %1 does not exist', Comment = '%1';
+        PackageTypeLbl: Label 'Packagetype %1 scanned', Comment = '%1';
+        PackageWasChooseLbl: Label 'Chosen package %1 manually', Comment = '%1';
+        PacktypNotExistsErr: Label 'Package type %1 does not exist', Comment = '%1';
+        QuantityExceededErr: Label 'Qty. for Shipment %1 exceeded.', Comment = '%1';
+        ScanAtFirstPackTypErr: Label 'At first scan package type or select package manually.';
+        ScanAtFirstWhsShipmentErr: Label 'Scan at first a Whse. Shipment.';
+        ThreePlaceHolderErr: Label 'Field %1 in %2 %3 is not entered.', Comment = '%1 %2 %3';
+        TwoPlaceHolderLbl: Label '%1 / %2', Comment = '%1 %2';
+        WhsShipNoReleasedErr: Label 'Shipment %1 is not released.', Comment = '%1';
+        ErrorMsg_G: Text;
+        Hint_G: Text;
+        Input_G: Text;
+        Information_G: Text[250];
 
     local procedure InitOpenPage()
     begin
@@ -365,10 +340,10 @@ page 5407704 "BET FN Scnp Repack Multi Order"
 
     procedure EvaluateInput()
     var
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
-        ShippingUnit_LT: Record "BET FN Shipping Unit";
-        PickingCarriageLine_LT: Record "BET FN Picking Carriage Line";
         PickingCarriageHeader_LT: Record "BET FN Picking Carriage Header";
+        PickingCarriageLine_LT: Record "BET FN Picking Carriage Line";
+        ShippingUnit_LT: Record "BET FN Shipping Unit";
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         MDEMultiPickWhseMgt_LC: Codeunit "BET FN MDE Multi Pick Whse Mgt";
         PickingCarriageFunctions_LC: Codeunit "BET FN Picking Carriage Funcs";
         ScanpageControlScanning_LP: Page "BET FN Scanpage Control Scng";
@@ -615,9 +590,9 @@ page 5407704 "BET FN Scnp Repack Multi Order"
 
     local procedure UpdateQuantities()
     var
+        PackageHeader_LT: Record "BET FN Package Header";
         PackageLine_LT: Record "BET FN Package Line";
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-        PackageHeader_LT: Record "BET FN Package Header";
     begin
         QtyEanPacked_G := 0;
         QtyEanTotal_G := 0;

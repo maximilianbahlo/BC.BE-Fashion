@@ -15,45 +15,41 @@ page 5407694 "BET FN MDE Package Statistic"
     SourceTable = "Integer";
     SourceTableView = where(Number = const(1));
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(InfoFrame)
             {
                 Caption = 'Information';
                 field(PackageNo; PackageHeader_GT."No.")
                 {
-                    ApplicationArea = All;
                     Caption = 'Package No.';
                     Editable = false;
                     ToolTip = 'Specifies the Packagenumber.';
                 }
                 field(PictureForContainer; PackageHeader_GT."Picking Container Picture")
                 {
-                    ApplicationArea = All;
                     Caption = 'Picture';
                     Editable = false;
                     ToolTip = 'Specifies the picture for container. Only for Multi Orders or One Item Orders.';
                 }
                 field(CustNo_N; Customer_GT."No.")
                 {
-                    ApplicationArea = All;
                     Caption = 'Customer No.';
                     Editable = false;
                     ToolTip = 'Specifies the current Customer Number.';
                 }
                 field(CustName_N; Customer_GT.Name)
                 {
-                    ApplicationArea = All;
                     Caption = 'Customer Name';
                     Editable = false;
                     ToolTip = 'Specifies the current Customer Name.';
                 }
                 field(PackageWeight_N; PWeight_G)
                 {
-                    ApplicationArea = All;
                     BlankZero = true;
                     Caption = 'Packageweight';
                     DecimalPlaces = 0 : 2;
@@ -62,7 +58,6 @@ page 5407694 "BET FN MDE Package Statistic"
                 }
                 field(TotalQuantity_N; PQuantity_G)
                 {
-                    ApplicationArea = All;
                     BlankZero = true;
                     Caption = 'Total Quantity';
                     DecimalPlaces = 0 : 2;
@@ -71,7 +66,6 @@ page 5407694 "BET FN MDE Package Statistic"
                 }
                 field(NumberPackge_N; NumberOfPackage_G)
                 {
-                    ApplicationArea = All;
                     BlankZero = true;
                     Caption = 'Total Number of Packages WS';
                     //The DecimalPlaces property is only supported on fields of type Decimal.
@@ -81,7 +75,6 @@ page 5407694 "BET FN MDE Package Statistic"
                 }
                 field(TrackingID; PackageHeader_GT."Tracking ID")
                 {
-                    ApplicationArea = All;
                     Caption = 'Tracking ID';
                     Editable = false;
                     ToolTip = 'Specifies the current Tracking ID from Shipping Agent.';
@@ -92,11 +85,10 @@ page 5407694 "BET FN MDE Package Statistic"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("&Details")
             {
-                ApplicationArea = All;
                 Caption = 'Details';
                 Image = Statistics;
                 ToolTip = 'Specifies the Package Line for one Package.';
@@ -130,21 +122,21 @@ page 5407694 "BET FN MDE Package Statistic"
     end;
 
     var
-        WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
-        Customer_GT: Record Customer;
-        PackageHeader_GT: Record "BET FN Package Header";
         PackageHeader2_GT: Record "BET FN Package Header";
+        PackageHeader_GT: Record "BET FN Package Header";
         PackageLine_GT: Record "BET FN Package Line";
+        Customer_GT: Record Customer;
+        WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
         LogisticMgt_GC: Codeunit "BET FN General Scan Mgt";
+        ActionEnabled_G: Boolean;
         CustNo_G: Code[20];
-        CustFromCompany_G: Text[30];
-        NumberOfLines_G: Integer;
-        NumberOfPackage_G: Integer;
-        TotalWeight_G: Decimal;
-        TotalPQuantity_G: Decimal;
         PQuantity_G: Decimal;
         PWeight_G: Decimal;
-        ActionEnabled_G: Boolean;
+        TotalPQuantity_G: Decimal;
+        TotalWeight_G: Decimal;
+        NumberOfLines_G: Integer;
+        NumberOfPackage_G: Integer;
+        CustFromCompany_G: Text[30];
 
 
     procedure SetPackage(PackageNo_P: Code[20])

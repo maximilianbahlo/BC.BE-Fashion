@@ -69,8 +69,8 @@ codeunit 5079225 "BET FN Sales Post IC Post Func"
         ICSetup_LT: Record "BET FN Intercompany Setup";
         ReturnShipmentHeader_LT: Record "Return Shipment Header";
         SalesLine_LT: Record "Sales Line";
-        OnlyDocumentTypesCanBeTransferredIcErr: Label 'Only document types %1, %2, or %3 can be transferred intercompany.', Comment = '%1 %2 %3';
         CannotBeInvoicedIcErr: Label 'Only shipped Items and not shipped G/L Accounts can be invoiced intercompany.';
+        OnlyDocumentTypesCanBeTransferredIcErr: Label 'Only document types %1, %2, or %3 can be transferred intercompany.', Comment = '%1 %2 %3';
     begin
         ICSetup_LT.Get();
         if not ICSetup_LT."Use Fashion IC" then

@@ -250,7 +250,7 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
             Caption = 'Invoice Discount Calculation';
             Editable = false;
             OptionCaption = 'None,%,Amount';
-            OptionMembers = "None","%",Amount;
+            OptionMembers = None,"%",Amount;
         }
         field(5079481; "BET FN Invoice Discount Value"; Decimal)
         {

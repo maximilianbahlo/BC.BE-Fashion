@@ -18,7 +18,7 @@ report 5079373 "BET FN Commission List SalePn"
     {
         dataitem("Salesperson/Purchaser"; "Salesperson/Purchaser")
         {
-            DataItemTableView = SORTING(Code);
+            DataItemTableView = sorting(Code);
             PrintOnlyIfDetail = true;
             RequestFilterFields = "Code";
             column(FORMAT_TODAY_0_4_; Format(Today(), 0, 4))
@@ -216,7 +216,7 @@ report 5079373 "BET FN Commission List SalePn"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -242,30 +242,30 @@ report 5079373 "BET FN Commission List SalePn"
 
     var
         CompanyInfo_GT: Record "Company Information";
-        ItemCat_GT: Record "Item Category";
         Item_GT: Record Item;
-        ProvWert_G: Decimal;
-        ProvBasis_G: Decimal;
+        ItemCat_GT: Record "Item Category";
         OnlySum_G: Boolean;
-        Salesperson_Commission_ListCaptionLbl: Label 'Salesperson Commission List';
-        Example_EvaluationCaptionLbl: Label 'Example Evaluation';
+        ProvBasis_G: Decimal;
+        ProvWert_G: Decimal;
         BEDAV_Microsoft_Dynamics_NAV_FashionCaptionLbl: Label 'BEDAV Microsoft Dynamics NAV Fashion';
-        Detailed_list_of_the_salesCaptionLbl: Label 'Detailed list of the sales';
-        with_calculation_of_the_commission_CaptionLbl: Label 'with calculation of the commission.';
-        Here_on_commission_basis_gross_sales_CaptionLbl: Label '(Here on commission basis gross sales)';
-        Salesperson_Commission_ListCaption_Control1Lbl: Label 'Salesperson Commission List';
-        CurrReport_PAGENOCaptionLbl: Label 'Page';
-        CommissionCaptionLbl: Label 'Commission';
-        Comm__BaseCaptionLbl: Label 'Comm. Base';
-        Qty_CaptionLbl: Label 'Qty.';
-        CostCaptionLbl: Label 'Cost';
         C_CaptionLbl: Label 'C%';
+        ColourCaptionLbl: Label 'Colour';
+        Comm__BaseCaptionLbl: Label 'Comm. Base';
+        CommissionCaptionLbl: Label 'Commission';
+        CostCaptionLbl: Label 'Cost';
+        CurrReport_PAGENOCaptionLbl: Label 'Page';
+        DateCaptionLbl: Label 'Date';
+        Detailed_list_of_the_salesCaptionLbl: Label 'Detailed list of the sales';
+        Example_EvaluationCaptionLbl: Label 'Example Evaluation';
+        Here_on_commission_basis_gross_sales_CaptionLbl: Label '(Here on commission basis gross sales)';
         ICCaptionLbl: Label 'IC';
         Ident_No_CaptionLbl: Label 'Ident No.';
-        SizeCaptionLbl: Label 'Size';
-        ColourCaptionLbl: Label 'Colour';
         ItemCaptionLbl: Label 'Item';
-        DateCaptionLbl: Label 'Date';
         Loc_CaptionLbl: Label 'Loc.';
+        Qty_CaptionLbl: Label 'Qty.';
+        Salesperson_Commission_ListCaption_Control1Lbl: Label 'Salesperson Commission List';
+        Salesperson_Commission_ListCaptionLbl: Label 'Salesperson Commission List';
+        SizeCaptionLbl: Label 'Size';
+        with_calculation_of_the_commission_CaptionLbl: Label 'with calculation of the commission.';
 }
 

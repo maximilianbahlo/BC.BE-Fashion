@@ -13,113 +13,95 @@ page 5079486 "BET FN OUT ORDRSP"
     PageType = Document;
     SourceTable = "BET FN OUT ORDRSP Header";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Creation Date.';
+                    ToolTip = 'Specifies the Creation Date.';
                 }
                 field("Creation Time"; Rec."Creation Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Creation Time.';
+                    ToolTip = 'Specifies the Creation Time.';
                 }
                 field("File created"; Rec."File created")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the File created.';
+                    ToolTip = 'Specifies the File created.';
                 }
                 field("File Creation Date"; Rec."File Creation Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the File Creation Date.';
+                    ToolTip = 'Specifies the File Creation Date.';
                 }
                 field("File Creation Time"; Rec."File Creation Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the File Creation Time.';
+                    ToolTip = 'Specifies the File Creation Time.';
                 }
                 field("File Name"; Rec."File Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the File Name.';
+                    ToolTip = 'Specifies the File Name.';
                 }
                 field("Event No."; Rec."Event No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Event No.';
+                    ToolTip = 'Specifies the Event No.';
                 }
                 field("Source Type"; Rec."Source Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Type.';
+                    ToolTip = 'Specifies the Source Type.';
                 }
                 field("Source Subtype"; Rec."Source Subtype")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Subtype.';
+                    ToolTip = 'Specifies the Source Subtype.';
                 }
                 field("Source No."; Rec."Source No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source No.';
+                    ToolTip = 'Specifies the Source No.';
                 }
                 field("Record Key"; Rec."Record Key")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Record Key.';
+                    ToolTip = 'Specifies the Record Key.';
                 }
                 field("Message Name"; Rec."Message Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Message Name.';
+                    ToolTip = 'Specifies the Message Name.';
                 }
                 field("ID Receiver"; Rec."ID Receiver")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Receiver ID.';
+                    ToolTip = 'Specifies the Receiver ID.';
                 }
                 field("ID Sender"; Rec."ID Sender")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sender ID.';
+                    ToolTip = 'Specifies the Sender ID.';
                 }
             }
             part(Control1000000042; "BET FN OUT ORDRSP Subpage")
             {
-                ApplicationArea = All;
                 Editable = false;
                 SubPageLink = "Document No." = field("No.");
                 SubPageView = sorting("Document No.", "Line No.");
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -127,14 +109,13 @@ page 5079486 "BET FN OUT ORDRSP"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("&Export to file")
                 {
-                    ApplicationArea = All;
                     Caption = 'Export to file';
                     ToolTip = 'Export to file';
                     Image = Export;
@@ -153,7 +134,6 @@ page 5079486 "BET FN OUT ORDRSP"
             }
             action(DownloadFile)
             {
-                ApplicationArea = All;
                 Caption = 'Download file';
                 ToolTip = 'Downloads the file';
                 Image = Export;

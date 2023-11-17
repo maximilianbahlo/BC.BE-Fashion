@@ -15,46 +15,39 @@ page 5407861 "BET FN External Links"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Type; Rec.Type)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Type.';
+                    ToolTip = 'Specifies the Type.';
                 }
                 field(Path1; Rec.Path1)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Path1.';
+                    ToolTip = 'Specifies the Path1.';
                 }
                 field(Path2; Rec.Path2)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Path2.';
+                    ToolTip = 'Specifies the Path2.';
                 }
                 field(Path3; Rec.Path3)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Path3.';
+                    ToolTip = 'Specifies the Path3.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079208; MyNotes)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079209; Links)
             {
-                ApplicationArea = All;
             }
         }
     }

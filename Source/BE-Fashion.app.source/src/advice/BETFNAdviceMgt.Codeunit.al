@@ -4,29 +4,7 @@
 /// </summary>
 codeunit 5079203 "BET FN Advice Mgt"
 {
-    // Fashion LDIFF
-    // 
-    // USC 01.07.2015 - in Fkt. CreateAdvDocFromPostedWhseRcpt nicht notwendiger Code entfernt, da je Wareneingang je ein Avis erstellt werden muss.
-    // SF  22.02.2016 - Zentrale EAN FKT.
-    // SF  09.03.2016 - Umbau Avise.
-    // FD  15.03.2016 - Ergänzung Avisinformationen WE.
-    //                - Umlagerung 2. Wahl zentral in "Whse.-Post Receipt" ausgelagert.
-    //                - GetUnitCostLCY über Variante statt FN-Attribute.
-    // FD  21.03.2016 - Prüfung, ob Avis noch vorhanden (Teilbuchung).
-    // TK  07.04.2016 - sonst rekursive Fehlermeldung.
-    // SF  18.05.2016 - geb. Herkunfsnr. füllen.
-    // DAN 22.11.2016 - Löschen Avis in Finish Funktion verschoben, Erstellung gebuchter Beleg - Sicherstellung Schreiben der Liefermengen bei gleichzeitigem Abschluss des Avis.
-    // FD  01.02.2017 - Korrektur Basismengen aus CM.
-    // USC 06.04.2017 - in Fkt. UpdateOrderTypeAdvHeader Verhinderung eines Typüberlaufs (#895).
-    // MTH 31.05.2018 - Anp. Fehlertext in GetUnitCostLCY.
-    // CLI 25.10.2018 - #1191 - Anpassung Menge Basis in Fkt. CreatePostedDocument.
-    // CLI 25.07.2019 - Code-Isolierung: Code aus COD5751 in COD5138703 ausgelagert, Funktionsaufruf angepasst.
-    // KWE 09.12.2019 - Fashion Publisher angelegt.
-    // SKe 27.08.2021 - #15221 Bugfix abweichende Unit of Measure in Einkaufsbestellung.
 
-    trigger OnRun()
-    begin
-    end;
 
     var
         WhseReceiptHeader_GT: Record "Warehouse Receipt Header";
@@ -36,14 +14,14 @@ codeunit 5079203 "BET FN Advice Mgt"
 
     procedure CreateAdvDocFromPostedWhseRcpt(PostedWhseRcptNo_P: Code[20])
     var
-        PostedWhseReceiptHeader_LT: Record "Posted Whse. Receipt Header";
-        PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
         AdviceHeader_LT: Record "BET FN Advice Header";
         AdviceLine_LT: Record "BET FN Advice Line";
         Location_LT: Record Location;
-        Index_L: Integer;
-        Count_L: Integer;
+        PostedWhseReceiptHeader_LT: Record "Posted Whse. Receipt Header";
+        PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
         Window_L: Dialog;
+        Count_L: Integer;
+        Index_L: Integer;
         LocationCodeEqualErr: Label 'Location Code and Advice Default Target Location Code are equal.';
     begin
         OnBeforeCreateAdvDocFromPostedWhseRcpt(PostedWhseRcptNo_P);
@@ -167,9 +145,9 @@ codeunit 5079203 "BET FN Advice Mgt"
     local procedure CreateAdvLine(AdviceHeader_PT: Record "BET FN Advice Header"; PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line"; var AdviceLine_PT: Record "BET FN Advice Line")
     var
         EAN_LT: Record "BET FN EAN";
+        FashionSetup_LT: Record "BET FN Fashion Setup";
         Item_LT: Record Item;
         PurchLine_LT: Record "Purchase Line";
-        FashionSetup_LT: Record "BET FN Fashion Setup";
         NextLineNo_L: Integer;
     begin
         NextLineNo_L := AdviceLine_PT."Line No.";
@@ -297,26 +275,26 @@ codeunit 5079203 "BET FN Advice Mgt"
     var
         AdviceHeader_LT: Record "BET FN Advice Header";
         AdviceLine_LT: Record "BET FN Advice Line";
+        CheckAdviceLineOverShip_LT: Record "BET FN Advice Line";
         FashionSetup_LT: Record "BET FN Fashion Setup";
         ItemJournalLine_LT: Record "Item Journal Line";
-        WhseReceiptLine_LT: Record "Warehouse Receipt Line";
+        PostedWhseReceiptHeader_LT: Record "Posted Whse. Receipt Header";
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
         TempTrackingSpecificationTemp_LTT: Record "Tracking Specification" temporary;
         WhseReceiptHeader_LT: Record "Warehouse Receipt Header";
-        PostedWhseReceiptHeader_LT: Record "Posted Whse. Receipt Header";
-        CheckAdviceLineOverShip_LT: Record "BET FN Advice Line";
-        ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
-        WhsePostReceipt_LC: Codeunit "Whse.-Post Receipt";
+        WhseReceiptLine_LT: Record "Warehouse Receipt Line";
         WHSPostMgt_LC: Codeunit "BET FN Whse Posting Mgt";
+        ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
         NoSeriesManagement_LC: Codeunit NoSeriesManagement;
-        Index_L: Integer;
-        Count_L: Integer;
-        Window_L: Dialog;
-        DateBuffer_L: Date;
+        WhsePostReceipt_LC: Codeunit "Whse.-Post Receipt";
+        FinishAdviceAfterTransfer_L: Boolean;
         CodeBuffer_L: Code[20];
+        DateBuffer_L: Date;
         QtyPosAdj_L: Decimal;
         UnitCostLCY_L: Decimal;
-        FinishAdviceAfterTransfer_L: Boolean;
+        Window_L: Dialog;
+        Count_L: Integer;
+        Index_L: Integer;
         NoQtyToShipInsertedErr: Label 'No quantity to ship inserted.';
         PostToTargetLocationTxt: Label 'Post to target location @1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
     begin
@@ -479,8 +457,8 @@ codeunit 5079203 "BET FN Advice Mgt"
 
     procedure CreateItemJnlLineTransfer(AdviceHeader_PT: Record "BET FN Advice Header"; AdviceLine_PT: Record "BET FN Advice Line"; var ItemJnlIne_PT: Record "Item Journal Line"; DocumentNo_P: Code[20])
     var
-        Location_LT: Record Location;
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        Location_LT: Record Location;
     begin
         Clear(ItemJnlIne_PT);
         ItemJnlIne_PT.Reset();
@@ -529,8 +507,8 @@ codeunit 5079203 "BET FN Advice Mgt"
 
     procedure CreateItemJnlLineTransferQM(AdviceHeader_PT: Record "BET FN Advice Header"; AdviceLine_PT: Record "BET FN Advice Line"; var ItemJnlIne_PT: Record "Item Journal Line"; DocumentNo_P: Code[20])
     var
-        Location_LT: Record Location;
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        Location_LT: Record Location;
     begin
         AdviceHeader_PT.TestField("Target Location Code");
         Location_LT.Get(AdviceHeader_PT."Target Location Code");
@@ -593,8 +571,8 @@ codeunit 5079203 "BET FN Advice Mgt"
     var
         AdviceLine_LT: Record "BET FN Advice Line";
         ItemJnlLine_LT: Record "Item Journal Line";
-        ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
         Dialog_LC: Codeunit "BET FN Dialog Mgt";
+        ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
         QtyToReduce_L: Decimal;
         CheckMissingQtyOrdersInTransitTxt: Label 'Check missing qty. orders in transit';
         QtyToShipNotZeroErr: Label 'Advice not complete posted. Quantity to ship is not zero.';
@@ -644,8 +622,8 @@ codeunit 5079203 "BET FN Advice Mgt"
 
     procedure CreateItemJnlLinePosAdj(AdviceLine_PT: Record "BET FN Advice Line"; var ItemJnlIne_PT: Record "Item Journal Line"; ReasonCode_P: Code[10]; UnitCostLCY_P: Decimal; Quantity_P: Decimal; GenBusPostingGroup_P: Code[20]; DocumentNo_P: Code[20])
     var
-        GLSetup_LT: Record "General Ledger Setup";
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        GLSetup_LT: Record "General Ledger Setup";
         QuantityNegativeErr: Label 'Quantity is negative.';
     begin
         FashionSetup_LT.Get();
@@ -716,8 +694,8 @@ codeunit 5079203 "BET FN Advice Mgt"
     procedure CreateItemJnlLineNegAdj(AdviceLine_PT: Record "BET FN Advice Line"; var ItemJnlIne_PT: Record "Item Journal Line"; ReasonCode_P: Code[10]; Quantity_P: Decimal; GenBusPostingGroup_P: Code[20]; DocumentNo_P: Code[20])
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        QuantityPositiveErr: Label 'Quantity is positive.';
         QuantityNegativeErr: Label 'Quantity is negative.';
+        QuantityPositiveErr: Label 'Quantity is positive.';
     begin
         FashionSetup_LT.Get();
 
@@ -844,8 +822,8 @@ codeunit 5079203 "BET FN Advice Mgt"
 
     local procedure UndoCompleteReceipt(var PurchRcptHeader_PT: Record "Purch. Rcpt. Header")
     var
-        UserSetup_LT: Record "User Setup";
         PurchRcptLine2_LT: Record "Purch. Rcpt. Line";
+        UserSetup_LT: Record "User Setup";
         UndoPurchaseReceiptLine_LC: Codeunit "Undo Purchase Receipt Line";
         NothingToUndoMsg: Label 'Es gibt nichts zu stornieren.';
     begin
@@ -918,10 +896,10 @@ codeunit 5079203 "BET FN Advice Mgt"
 
     procedure CreatePostedDocument(AdviceHeader: Record "BET FN Advice Header"; Finish: Boolean)
     var
+        BETFNAdviceLine: Record "BET FN Advice Line";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNPostedAdviceHeader: Record "BET FN Posted Advice Header";
         BETFNPostedAdviceLine: Record "BET FN Posted Advice Line";
-        BETFNAdviceLine: Record "BET FN Advice Line";
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
     begin
         BETFNFashionSetup.Get();
@@ -984,9 +962,9 @@ codeunit 5079203 "BET FN Advice Mgt"
     procedure FinishAdvice(var AdviceHeader_PT: Record "BET FN Advice Header"; SkipCheckQtyToReceive_P: Boolean)
     var
         AdviceLine_LT: Record "BET FN Advice Line";
+        FashionSetup_LT: Record "BET FN Fashion Setup";
         UserSetup_LT: Record "User Setup";
         WhseRequest_LT: Record "Warehouse Request";
-        FashionSetup_LT: Record "BET FN Fashion Setup";
         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
         NoSeriesManagement_LC: Codeunit NoSeriesManagement;
         RecordRef_LRR: RecordRef;
@@ -1045,8 +1023,8 @@ codeunit 5079203 "BET FN Advice Mgt"
         WhseRqst_LT: Record "Warehouse Request";
         GetSourceAdvices_LR: Report "BET FN Get Source Advices";
         WhseReceiptCreated_L: Boolean;
-        CreateWhseRecQst: Label 'Would you like to create a whs. receipt for advice %1?', Comment = '%1';
         CancelledByUserErr: Label 'Canceled by user.';
+        CreateWhseRecQst: Label 'Would you like to create a whs. receipt for advice %1?', Comment = '%1';
     begin
         if AskConfirm_P then
             if not Confirm(StrSubstNo(CreateWhseRecQst, AdviceHeader_PT."No.")) then
@@ -1075,10 +1053,10 @@ codeunit 5079203 "BET FN Advice Mgt"
 
     procedure GetUnitCostLCY(Orderno_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]): Decimal
     var
-        PurchaseLine_LT: Record "Purchase Line";
-        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
-        ValueEntry_LT: Record "Value Entry";
         ItemVariant_LT: Record "Item Variant";
+        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
+        PurchaseLine_LT: Record "Purchase Line";
+        ValueEntry_LT: Record "Value Entry";
         UnitCostLCY_L: Decimal;
         NoPurchaseLineFoundErr: Label 'No purchase line found for item %1, colour %2, size run %3, size %4 order %5 %6.', Comment = '%1: item, %2: colour, %3: size run, %4: size, %5: order, %6: order';
     begin
@@ -1117,8 +1095,8 @@ codeunit 5079203 "BET FN Advice Mgt"
 
     procedure FinishAdviceAfterPostingWhsReceipt(PostedWhseReceiptHeader_PT: Record "Posted Whse. Receipt Header")
     var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
         AdviceHeader_LT: Record "BET FN Advice Header";
+        FashionSetup_LT: Record "BET FN Fashion Setup";
         PostedAdvPerPostedWhsRecNo_LQ: Query "BET FN Pstd Advc Whse Rcpt No";
     begin
         if PostedWhseReceiptHeader_PT."BET FN Create Advice" then

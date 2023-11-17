@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407807 "BET FN T7320WarehouseShptHdrEH"
 {
-    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", "OnAfterValidateEvent", 'BET FN Customer Block Rsn Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", OnAfterValidateEvent, 'BET FN Customer Block Rsn Code', false, false)]
     local procedure OnAfterValidateWhseShptBlockReason_FN(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
     var
         CustomerBlockReasonMgt_LC: Codeunit "BET FN Customer Block Rsn Mgt";
@@ -13,7 +13,7 @@ codeunit 5407807 "BET FN T7320WarehouseShptHdrEH"
         CustomerBlockReasonMgt_LC.CreateChangeLogEntryForWhseShipHeader(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", "OnBeforeErrorIfUserIsNotWhseEmployee", '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", OnBeforeErrorIfUserIsNotWhseEmployee, '', false, false)]
     local procedure OnBeforeErrorIfUserIsNotWhseEmployee(LocationCode: Code[10]; var IsHandled: Boolean)
     var
         WMSManagementFunctions_LC: Codeunit "BET FN WMS Mgt Functions";
@@ -22,7 +22,7 @@ codeunit 5407807 "BET FN T7320WarehouseShptHdrEH"
         WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", "OnAfterValidateEvent", 'Location Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", OnAfterValidateEvent, 'Location Code', false, false)]
     local procedure OnAfterValidateLocationCode_FN(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
     var
         WhseShpmtHeaderFunctions_LC: Codeunit "BET FN Whse Shpt Hdr Funcs";
@@ -31,7 +31,7 @@ codeunit 5407807 "BET FN T7320WarehouseShptHdrEH"
         WhseShpmtHeaderFunctions_LC.GetPickingZone_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", "OnAfterValidateEvent", 'Assigned User ID', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", OnAfterValidateEvent, 'Assigned User ID', false, false)]
     local procedure OnAfterValidateAssignedUserID_FN(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
     var
         WhseShpmtHeaderFunctions_LC: Codeunit "BET FN Whse Shpt Hdr Funcs";
@@ -40,7 +40,7 @@ codeunit 5407807 "BET FN T7320WarehouseShptHdrEH"
         WhseShpmtHeaderFunctions_LC.UpdateWhsShptLines_FN(Rec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", "OnAfterValidateEvent", 'Shipping Agent Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", OnAfterValidateEvent, 'Shipping Agent Code', false, false)]
     local procedure OnAfterValidateShippingAgentCode(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -50,7 +50,7 @@ codeunit 5407807 "BET FN T7320WarehouseShptHdrEH"
         PackageHeader_LT.UpdatePackageFieldsFromWhseShipment(Rec, Rec.FieldNo(Rec."Shipping Agent Service Code"));
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", "OnBeforeValidateEvent", 'Shipping Agent Service Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", OnBeforeValidateEvent, 'Shipping Agent Service Code', false, false)]
     local procedure OnBeforeValidateShippingAgentServiceCode(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -59,12 +59,12 @@ codeunit 5407807 "BET FN T7320WarehouseShptHdrEH"
         PackageHeader_LT.UpdatePackageFieldsFromWhseShipment(Rec, Rec.FieldNo(Rec."Shipping Agent Service Code"));
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", "OnAfterDeleteEvent", '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", OnAfterDeleteEvent, '', false, false)]
     local procedure OnAfterDelete(var Rec: Record "Warehouse Shipment Header"; RunTrigger: Boolean)
     var
-        WhseShpmtHeaderFunctions_LC: Codeunit "BET FN Whse Shpt Hdr Funcs";
         PrepaymentFNMgt_LC: Codeunit "BET FN Prepayment Fashion Mgt";
         BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
+        WhseShpmtHeaderFunctions_LC: Codeunit "BET FN Whse Shpt Hdr Funcs";
     begin
         if RunTrigger and (not Rec.IsTemporary) then begin
             // [prepayment]
@@ -82,7 +82,7 @@ codeunit 5407807 "BET FN T7320WarehouseShptHdrEH"
         end;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", "OnBeforeInsertEvent", '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", OnBeforeInsertEvent, '', false, false)]
     local procedure OnBeforeInsert(var Rec: Record "Warehouse Shipment Header"; RunTrigger: Boolean)
     var
         WhseShpmtHeaderFunctions_LC: Codeunit "BET FN Whse Shpt Hdr Funcs";
@@ -93,7 +93,7 @@ codeunit 5407807 "BET FN T7320WarehouseShptHdrEH"
 
     end;
 
-    [EventSubscriber(ObjectType::Table, 7320, "OnAfterValidateEvent", 'BET FN Picking Type', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Shipment Header", OnAfterValidateEvent, 'BET FN Picking Type', false, false)]
     local procedure OnAfterValidatePickingType(var Rec: Record "Warehouse Shipment Header"; var xRec: Record "Warehouse Shipment Header"; CurrFieldNo: Integer)
     var
         WhseShpmtHeaderFunctions_LC: Codeunit "BET FN Whse Shpt Hdr Funcs";

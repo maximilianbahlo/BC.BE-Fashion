@@ -14,14 +14,14 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     var
         LabelPrintJobHeader: Record "BET FN Label Print Job Header";
         PhysInvtRecordHeader: Record "Phys. Invt. Record Header";
+        PurchaseHeader: Record "Purchase Header";
         TransferHeader: Record "Transfer Header";
         TransferReceiptHeader: Record "Transfer Receipt Header";
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
-        PurchaseHeader: Record "Purchase Header";
         RecordRef: RecordRef;
         ScanDocumentNo: Code[20];
-        TableNotValidErr: Label 'Table %1 has to be implemented.', Comment = '%1';
         InputNoTValidErr: Label 'You can only use tables for input.';
+        TableNotValidErr: Label 'Table %1 has to be implemented.', Comment = '%1';
     begin
         if not Variant.IsRecord() then
             Error(InputNoTValidErr);
@@ -85,6 +85,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     local procedure CreateDocumentFromTransferOrder(TransferHeader: Record "Transfer Header"): Code[20]
     var
+        BETFNPullBackHeader: Record "BET FN Pull Back Header";
         BETFNScanCheckHeader: Record "BET FN Scan Check Header";
         BETFNScanCheckLine: Record "BET FN Scan Check Line";
         BETFNScanCheckLineColour: Record "BET FN Scan Check Line";
@@ -92,7 +93,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         BETFNScanCheckLineVariant: Record "BET FN Scan Check Line";
         BETFNScanCheckSourceTable: Record "BET FN Scan Check Source Table";
         TransferLine: Record "Transfer Line";
-        BETFNPullBackHeader: Record "BET FN Pull Back Header";
         LineNo: Integer;
         NotValidTypeErr: Label 'The Type %1 is not valid for the Document %2', Comment = '%1; %2';
     begin
@@ -127,9 +127,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         end;
 
         case BETFNScanCheckProcessType of
-            BETFNScanCheckProcessType::"Shipment":
-                BETFNScanCheckHeader."Scan Check Process Type" := BETFNScanCheckHeader."Scan Check Process Type"::"Shipment";
-            BETFNScanCheckProcessType::"Receive":
+            BETFNScanCheckProcessType::Shipment:
+                BETFNScanCheckHeader."Scan Check Process Type" := BETFNScanCheckHeader."Scan Check Process Type"::Shipment;
+            BETFNScanCheckProcessType::Receive:
                 BETFNScanCheckHeader."Scan Check Process Type" := BETFNScanCheckHeader."Scan Check Process Type"::Receive;
             else
                 Error(NotValidTypeErr, BETFNScanCheckProcessType, TransferHeader."No.");
@@ -140,7 +140,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             repeat
                 //sum lines 
                 case BETFNScanCheckHeader."Scan Check Process Type" of
-                    BETFNScanCheckHeader."Scan Check Process Type"::"Shipment": // --> Take Outstanding Quantity
+                    BETFNScanCheckHeader."Scan Check Process Type"::Shipment: // --> Take Outstanding Quantity
                         begin
                             if BETFNScanCheckSourceTable."Scan Check Sum Item" then
                                 CreateItemLine(BETFNScanCheckLineItem, BETFNScanCheckHeader, TransferLine."Item No.", TransferLine."Outstanding Quantity", LineNo);
@@ -178,13 +178,13 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     // TODO refactor!
     local procedure CreateDocumentFromTransferReceipt(TransferReceiptHeader: Record "Transfer Receipt Header"): Code[20]
     var
-        TempItemLedgerEntry: Record "Item Ledger Entry" temporary;
         BETFNScanCheckHeader: Record "BET FN Scan Check Header";
         BETFNScanCheckLine: Record "BET FN Scan Check Line";
         BETFNScanCheckLineColour: Record "BET FN Scan Check Line";
-        ScanCheckLineItem: Record "BET FN Scan Check Line";
         BETFNScanCheckLineVariant: Record "BET FN Scan Check Line";
+        ScanCheckLineItem: Record "BET FN Scan Check Line";
         BETFNScanCheckSourceTable: Record "BET FN Scan Check Source Table";
+        TempItemLedgerEntry: Record "Item Ledger Entry" temporary;
         TransferReceiptLine: Record "Transfer Receipt Line";
         LineNo: Integer;
     begin
@@ -239,13 +239,13 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     local procedure CreateDocumentFromWarehouseReceipt(WarehouseReceiptHeader: Record "Warehouse Receipt Header"): Code[20]
     var
-        Item: Record Item;
         BETFNScanCheckHeader: Record "BET FN Scan Check Header";
         BETFNScanCheckLine: Record "BET FN Scan Check Line";
         BETFNScanCheckLineColour: Record "BET FN Scan Check Line";
         BETFNScanCheckLineItem: Record "BET FN Scan Check Line";
         BETFNScanCheckLineVariant: Record "BET FN Scan Check Line";
         BETFNScanCheckSourceTable: Record "BET FN Scan Check Source Table";
+        Item: Record Item;
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
         LineNo: Integer;
     begin
@@ -335,13 +335,13 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     // TODO refactor!
     local procedure CreateDocumentFromPhysInvRecording(PhysInvtRecordHeader: Record "Phys. Invt. Record Header"): Code[20]
     var
-        PhysInvtRecordLine: Record "Phys. Invt. Record Line";
         BETFNScanCheckHeader: Record "BET FN Scan Check Header";
         BETFNScanCheckLine: Record "BET FN Scan Check Line";
         BETFNScanCheckLineColour: Record "BET FN Scan Check Line";
         BETFNScanCheckLineItem: Record "BET FN Scan Check Line";
         BETFNScanCheckLineVariant: Record "BET FN Scan Check Line";
         BETFNScanCheckSourceTable: Record "BET FN Scan Check Source Table";
+        PhysInvtRecordLine: Record "Phys. Invt. Record Line";
         LineNo: Integer;
     begin
         BETFNScanCheckSourceTable.Get(Database::"Phys. Invt. Record Header");
@@ -399,14 +399,14 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     local procedure CreateDocumentFromPurchaseHeader(PurchaseHeader: Record "Purchase Header"): Code[20]
     var
+        BETFNBETFNPullBackHeader: Record "BET FN Pull Back Header";
         BETFNScanCheckHeader: Record "BET FN Scan Check Header";
-        BETFNPurchaseLine: Record "Purchase Line";
-        BETFNScanCheckSourceTable: Record "BET FN Scan Check Source Table";
         BETFNScanCheckLine: Record "BET FN Scan Check Line";
         BETFNScanCheckLineColour: Record "BET FN Scan Check Line";
         BETFNScanCheckLineItem: Record "BET FN Scan Check Line";
         BETFNScanCheckLineVariant: Record "BET FN Scan Check Line";
-        BETFNBETFNPullBackHeader: Record "BET FN Pull Back Header";
+        BETFNScanCheckSourceTable: Record "BET FN Scan Check Source Table";
+        BETFNPurchaseLine: Record "Purchase Line";
         LineNo: Integer;
         NotValidTypeErr: Label 'The Type %1 is not valid for the Document %2', Comment = '%1; %2';
     begin
@@ -442,9 +442,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         end;
 
         case BETFNScanCheckProcessType of
-            BETFNScanCheckProcessType::"Shipment":
-                BETFNScanCheckHeader."Scan Check Process Type" := BETFNScanCheckHeader."Scan Check Process Type"::"Shipment";
-            BETFNScanCheckProcessType::"Invoice":
+            BETFNScanCheckProcessType::Shipment:
+                BETFNScanCheckHeader."Scan Check Process Type" := BETFNScanCheckHeader."Scan Check Process Type"::Shipment;
+            BETFNScanCheckProcessType::Invoice:
                 BETFNScanCheckHeader."Scan Check Process Type" := BETFNScanCheckHeader."Scan Check Process Type"::Invoice;
             BETFNScanCheckProcessType::"Shipment & Invoice":
                 BETFNScanCheckHeader."Scan Check Process Type" := BETFNScanCheckHeader."Scan Check Process Type"::"Shipment & Invoice";
@@ -469,7 +469,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             PurchaseHeader."Document Type"::"Return Order":
 
                 case BETFNScanCheckProcessType of
-                    BETFNScanCheckProcessType::"Shipment", BETFNScanCheckProcessType::"Shipment & Invoice":
+                    BETFNScanCheckProcessType::Shipment, BETFNScanCheckProcessType::"Shipment & Invoice":
                         begin
                             if BETFNPurchaseLine.FindSet() then
                                 repeat
@@ -675,7 +675,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         BETFNScanCheckLine."EAN-Code" := TransferLine."BET FN EAN Code";
 
         case BETFNScanCheckProcessType of
-            BETFNScanCheckProcessType::"Shipment":
+            BETFNScanCheckProcessType::Shipment:
                 BETFNScanCheckLine.Validate("Qty. Expected", TransferLine."Outstanding Quantity");
 
             BETFNScanCheckProcessType::Receive:
@@ -720,7 +720,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     begin
         BETFNScanCheckLine."Location Code" := PurchaseLine."Location Code";
         case BETFNScanCheckProcessType of
-            BETFNScanCheckProcessType::"Shipment", BETFNScanCheckProcessType::"Shipment & Invoice":
+            BETFNScanCheckProcessType::Shipment, BETFNScanCheckProcessType::"Shipment & Invoice":
                 BETFNScanCheckLine.Validate("Qty. Expected", PurchaseLine."Outstanding Quantity");
 
             BETFNScanCheckProcessType::Invoice:
@@ -772,17 +772,17 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     /// <returns>LineNo of BETFNScanCheckLine</returns>
     procedure ControlScan(Barcode: Code[20]; Cancel: Boolean; Qty: Decimal; BETFNScanCheckHeader: Record "BET FN Scan Check Header"): Integer
     var
+        BETFNEAN: Record "BET FN EAN";
         BETFNIdentificationCard: Record "BET FN Identification Card";
         BETFNScanCheckLine: Record "BET FN Scan Check Line";
         BETFNWhseReceiptPHeader: Record "BET FN Whse. Receipt P. Header";
         BETFNWhseReceiptPLine: Record "BET FN Whse. Receipt P. Line";
-        BETFNEAN: Record "BET FN EAN";
         BarcodeScanMgt: Codeunit "BET FN Barcode Scan Mgt";
+        Size: Code[10];
+        SizeRun: Code[10];
         VarCode: Code[10];
         ItemNo: Code[20];
         Colour: Code[35];
-        SizeRun: Code[10];
-        Size: Code[10];
         TableID: Integer;
         NotAllowedToScanErr: Label 'Not allowed to scan item "%1" (colour: "%2", size: "%3 - %4").', Comment = 'item %1, colour %2, sizerun %3, size %4';
         QtyNotValidErr: Label 'Quantity must be 1 for single ident items.';
@@ -925,13 +925,13 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     local procedure ChecksOnScanning(BETFNScanCheckHeader: Record "BET FN Scan Check Header"; ItemNo: Code[20]; VarCode: Code[10])
     var
         Item: Record Item;
+        ItemVariant: Record "Item Variant";
         PurchaseHeader: Record "Purchase Header";
         TransferHeader: Record "Transfer Header";
-        ItemVariant: Record "Item Variant";
         Notification: Notification;
         Quantity: Decimal;
-        ItemNotFromVendorMsg: Label 'Item No. %1 is connected with Vendor %2 Vendor Item %3. Current Vendor is %4', Comment = '%1, %2, %3, %4';
         ItemHasNoInvErr: Label 'Item %1 (Variant Code %2) has no inventory on location %3', Comment = '%1, %2, %3';
+        ItemNotFromVendorMsg: Label 'Item No. %1 is connected with Vendor %2 Vendor Item %3. Current Vendor is %4', Comment = '%1, %2, %3, %4';
     begin
 
         case BETFNScanCheckHeader."Source Type" of
@@ -967,16 +967,16 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     local procedure AddNewLineFromControlScan(var BETFNScanCheckLine: Record "BET FN Scan Check Line"; BETFNScanCheckHeader: Record "BET FN Scan Check Header"; TableID: Integer; ItemNo: Code[20]; ItemVariant: Code[10]; Barcode: Code[20]; Qty: Decimal)
     var
-        ScanCheckSourceTable: Record "BET FN Scan Check Source Table";
-        ScanCheckLineItem: Record "BET FN Scan Check Line";
-        ScanCheckLineColour: Record "BET FN Scan Check Line";
-        ScanCheckLineVariant: Record "BET FN Scan Check Line";
-        ItemVariant_LT: Record "Item Variant";
         BETFNIdentificationCard: Record "BET FN Identification Card";
-        LineNo: Integer;
-        SerialNo: Code[20];
-        LotNo: Code[20];
+        ScanCheckLineColour: Record "BET FN Scan Check Line";
+        ScanCheckLineItem: Record "BET FN Scan Check Line";
+        ScanCheckLineVariant: Record "BET FN Scan Check Line";
+        ScanCheckSourceTable: Record "BET FN Scan Check Source Table";
+        ItemVariant_LT: Record "Item Variant";
         EAN: Code[20];
+        LotNo: Code[20];
+        SerialNo: Code[20];
+        LineNo: Integer;
     begin
         BETFNScanCheckLine.Reset();
         BETFNScanCheckLine.SetRange("Document No.", BETFNScanCheckHeader."Document No.");
@@ -1124,8 +1124,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     procedure ReOpenScanCheck(var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; ShowDialog: Boolean)
     var
-        NotFinishedErr: Label 'The scan page cannot be reopened because the scan page is not finished!';
         AlreadyPostedErr: Label 'The scan page cannot be reopened because the document to scan for is already posted!';
+        NotFinishedErr: Label 'The scan page cannot be reopened because the scan page is not finished!';
         ReopenQst: Label 'Do You really want to reopen %1 "%2"?', Comment = '%1 %2';
     begin
         if ShowDialog then
@@ -1166,8 +1166,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     local procedure CheckApprovalTransferReceipt(var BETFNScanCheckHeader: Record "BET FN Scan Check Header")
     var
         BETFNScanCheckLine: Record "BET FN Scan Check Line";
-        UnknownSKUTxt: Label 'Unknown SKU';
         OvershipmentTxt: Label 'Overshipment';
+        UnknownSKUTxt: Label 'Unknown SKU';
     begin
         BETFNScanCheckLine.SetRange("Document No.", BETFNScanCheckHeader."Document No.");
         BETFNScanCheckLine.SetRange("Line Type", BETFNScanCheckLine."Line Type"::SKU);
@@ -1188,8 +1188,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     local procedure CheckApprovalWarehouseReceipt(var BETFNScanCheckHeader: Record "BET FN Scan Check Header")
     var
         BETFNScanCheckLine: Record "BET FN Scan Check Line";
-        UnknownSKUTxt: Label 'Unknown SKU';
         OvershipmentTxt: Label 'Overshipment';
+        UnknownSKUTxt: Label 'Unknown SKU';
     begin
         BETFNScanCheckLine.Reset();
         BETFNScanCheckLine.SetRange("Document No.", BETFNScanCheckHeader."Document No.");
@@ -1211,8 +1211,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     local procedure CheckApprovalPrintjob(var BETFNScanCheckHeader: Record "BET FN Scan Check Header")
     var
         BETFNScanCheckLine: Record "BET FN Scan Check Line";
-        NoVariantErr: Label 'No variant chosen for item %1 %2.', Comment = '%1 %2';
         NoLineFoundErr: Label 'No line found.';
+        NoVariantErr: Label 'No variant chosen for item %1 %2.', Comment = '%1 %2';
     begin
         BETFNScanCheckLine.Reset();
         BETFNScanCheckLine.SetRange("Document No.", BETFNScanCheckHeader."Document No.");
@@ -1244,8 +1244,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     var
         BETFNScanCheckLine: Record "BET FN Scan Check Line";
         NoLineFoundErr: Label 'No line found.';
-        UnknownSKUTxt: Label 'Unknown SKU';
         OvershipmentTxt: Label 'Overshipment';
+        UnknownSKUTxt: Label 'Unknown SKU';
     begin
         BETFNScanCheckLine.Reset();
         BETFNScanCheckLine.SetRange("Document No.", BETFNScanCheckHeader."Document No.");
@@ -1281,8 +1281,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     procedure ApproveScanCheck(var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; ShowDialog: Boolean)
     var
         ConfResultQst: Label 'You will approve %1 \Confirm scan inputs?', Comment = '%1';
-        ScanUnfinishedErr: Label 'Scan must be finished.';
         NoAppNeededErr: Label 'No approval needed.';
+        ScanUnfinishedErr: Label 'Scan must be finished.';
     begin
         if not BETFNScanCheckHeader."Scan Finished" then
             if ShowDialog then
@@ -1311,8 +1311,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     #region Posting
     procedure PostScanCheck(var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; ShowDialog: Boolean)
     var
-        DocPostedErr: Label 'Document already posted.';
         DocNotApprErr: Label 'Document not approved.';
+        DocPostedErr: Label 'Document already posted.';
         FinishQst: Label 'Do You really want to post document %1 "%2" with %3 "%4"?', Comment = '%1 %2 %3 %4';
         ScanFinishedErr: Label 'Scan must be finished.';
     begin
@@ -1372,8 +1372,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     local procedure PostScanDocTransferHeader(var BETFNScanCheckHeader: Record "BET FN Scan Check Header")
     var
-        ScanCheckLine2: Record "BET FN Scan Check Line";
         BETFNScanCheckLine: Record "BET FN Scan Check Line";
+        ScanCheckLine2: Record "BET FN Scan Check Line";
         TransferHeader: Record "Transfer Header";
         TransferLine: Record "Transfer Line";
         DialogMgt: Codeunit "BET FN Dialog Mgt";
@@ -1381,9 +1381,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         BETFNTransOrdPostShptFct: Codeunit "BET FN Trans Ord Post Shpt Fct";
         Assignable, QtyToAssign : Decimal;
         NewLineNo: Integer;
+        NotScannedErr: Label 'Please Scan Items first!';
         NotValidTypeErr: Label 'The Type %1 is not valid for the Document %2', Comment = '%1; %2';
         ProcessLineTxt: Label 'Processing lines';
-        NotScannedErr: Label 'Please Scan Items first!';
     begin
         ResetQtyOnLines(BETFNScanCheckHeader);
 
@@ -1427,7 +1427,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
             // Fill Qty on Transfer Lines depending on ship vs receive 
             case BETFNScanCheckHeader."Scan Check Process Type" of
-                BETFNScanCheckHeader."Scan Check Process Type"::"Shipment":
+                BETFNScanCheckHeader."Scan Check Process Type"::Shipment:
                     begin
                         // Set max. possible assignable qty 
                         Assignable := TransferLine."Outstanding Quantity";
@@ -1468,7 +1468,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         TransferHeader.Get(TransferLine."Document No.");
         case BETFNScanCheckHeader."Scan Check Process Type" of
             BETFNScanCheckHeader."Scan Check Process Type"::"Shipment":
-                BETFNTransOrdPostShptFct.CallTransOrdPostShipmentWithSupressedCommit(TransferHeader);
+
+                 BETFNTransOrdPostShptFct.CallTransOrdPostShipmentWithSupressedCommit(TransferHeader);
             BETFNScanCheckHeader."Scan Check Process Type"::Receive:
                 BETFNTransOrdPostRcptFct.CallTransOrdPostReceiptWithSupressedCommit(TransferHeader);
             else
@@ -1481,15 +1482,15 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     local procedure PostScanDocTransferReceipt(var BETFNScanCheckHeader: Record "BET FN Scan Check Header")
     var
         BETFNIdentificationCard: Record "BET FN Identification Card";
-        ItemJournalLine: Record "Item Journal Line";
-        ScanCheckLine2: Record "BET FN Scan Check Line";
         BETFNScanCheckLine: Record "BET FN Scan Check Line";
+        ScanCheckLine2: Record "BET FN Scan Check Line";
         ScanCheckSourceTable: Record "BET FN Scan Check Source Table";
+        ItemJournalLine: Record "Item Journal Line";
         DialogMgt: Codeunit "BET FN Dialog Mgt";
         BETFNIdentificationNoMgt: Codeunit "BET FN Identification No Mgt";
         LineNo: Integer;
-        ProcessLineTxt: Label 'Processing lines';
         NotScannedErr: Label 'Please Scan Items first!';
+        ProcessLineTxt: Label 'Processing lines';
     begin
         ScanCheckSourceTable.Get(BETFNScanCheckHeader."Source Type");
         ScanCheckSourceTable.TestField("Correction Journal Template");
@@ -1566,8 +1567,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     local procedure PostScanDocWarehouseReceipt(var BETFNScanCheckHeader: Record "BET FN Scan Check Header")
     var
-        BETFNScanCheckLine2: Record "BET FN Scan Check Line";
         BETFNScanCheckLine: Record "BET FN Scan Check Line";
+        BETFNScanCheckLine2: Record "BET FN Scan Check Line";
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
         DialogMgt: Codeunit "BET FN Dialog Mgt";
@@ -1575,8 +1576,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         Assignable, QtyToAssign : Decimal;
         NewLineNo: Integer;
         NoLineFoundErr: Label 'No line found for item %1 variant %2. Please change warehouse receipt manually.', Comment = '%1 %2';
-        ProcessLineTxt: Label 'Processing lines';
         NotScannedErr: Label 'Please Scan Items first!';
+        ProcessLineTxt: Label 'Processing lines';
     begin
         ResetQtyOnLines(BETFNScanCheckHeader);
 
@@ -1688,16 +1689,16 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     // TODO refactor!
     local procedure PostScanDocPhysInvRecording(var BETFNScanCheckHeader: Record "BET FN Scan Check Header")
     var
+        BETFNScanCheckLine: Record "BET FN Scan Check Line";
+        BETFNScanCheckLine2: Record "BET FN Scan Check Line";
         PhysInvtRecordingHeader: Record "Phys. Invt. Record Header";
         PhysInvtRecordingLine: Record "Phys. Invt. Record Line";
-        BETFNScanCheckLine2: Record "BET FN Scan Check Line";
-        BETFNScanCheckLine: Record "BET FN Scan Check Line";
         DialogMgt: Codeunit "BET FN Dialog Mgt";
         Barcode: Code[20];
         QtyToAssign: Decimal;
         BarcodeNotFoundErr: Label 'No Barcode found in line %1', Comment = '%1';
-        ProcessLineTxt: Label 'Processing lines';
         NotScannedErr: Label 'Please Scan Items first!';
+        ProcessLineTxt: Label 'Processing lines';
     begin
         PhysInvtRecordingHeader.Get(BETFNScanCheckHeader."Source No.", BETFNScanCheckHeader."Source Subtype");
         BETFNScanCheckLine.Reset();
@@ -1746,18 +1747,18 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     local procedure PostScanDocPurchaseHeaderReturnOrder(var BETFNScanCheckHeader: Record "BET FN Scan Check Header")
     var
-        BETFNScanCheckSourceTable: Record "BET FN Scan Check Source Table";
         BETFNScanCheckLine: Record "BET FN Scan Check Line";
         BETFNScanCheckLine2: Record "BET FN Scan Check Line";
+        BETFNScanCheckSourceTable: Record "BET FN Scan Check Source Table";
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
         Assignable, QtyToAssign : Decimal;
         NewLineNo: Integer;
+        NotScannedErr: Label 'Please Scan Items first!';
         NotValidTypeErr: Label 'The Type %1 is not valid for the Document %2', Comment = '%1; %2';
         ProcessLineTxt: Label 'Processing lines';
-        NotScannedErr: Label 'Please Scan Items first!';
     begin
         ResetQtyOnLines(BETFNScanCheckHeader);
 
@@ -1800,7 +1801,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
             // Set the scanned Qty on the Return Order Lines
             case BETFNScanCheckHeader."Scan Check Process Type" of
-                BETFNScanCheckHeader."Scan Check Process Type"::"Shipment", BETFNScanCheckHeader."Scan Check Process Type"::"Shipment & Invoice":
+                BETFNScanCheckHeader."Scan Check Process Type"::Shipment, BETFNScanCheckHeader."Scan Check Process Type"::"Shipment & Invoice":
                     begin
                         // Set max. possible assignable qty 
                         Assignable := PurchaseLine."Outstanding Quantity";
@@ -2057,8 +2058,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     var
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
-        NextLineNo: Integer;
         ReturnReasonCode: Code[10];
+        NextLineNo: Integer;
     begin
         Clear(PurchaseLine);
         PurchaseLine.Reset();
@@ -2297,12 +2298,12 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     /// <param name="BETFNScanCheckHeader"></param>
     local procedure ResetQtyOnLines(var BETFNScanCheckHeader: Record "BET FN Scan Check Header")
     var
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
         TransferHeader: Record "Transfer Header";
         TransferLine: Record "Transfer Line";
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
-        PurchaseHeader: Record "Purchase Header";
-        PurchaseLine: Record "Purchase Line";
         LineModified: Boolean;
     begin
         case BETFNScanCheckHeader."Source Type" of
@@ -2413,12 +2414,12 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     local procedure GetPostingOptionMenuWindow(SourceType: Integer; var ScanDocumentNo: Code[20]; var OpenPage: Boolean): Boolean
     var
         BETFNScanCheckHeader: Record "BET FN Scan Check Header";
+        HideDialog, IsHandled, Result : Boolean;
+        DefaultValue: Integer;
         Selection: Integer;
         InstructionTxt: Label 'Select an option for which you want to scan:';
-        TransferOptionTxt: Label 'Shipment,Receive';
         PurchaseOptionTxt: Label 'Shipment, Invoice, Shipment & Invoice';
-        DefaultValue: Integer;
-        HideDialog, IsHandled, Result : Boolean;
+        TransferOptionTxt: Label 'Shipment,Receive';
     begin
         if not OpenPage then
             exit(true);
@@ -2447,7 +2448,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                             end;
                         1: // Shipment
                             begin
-                                BETFNScanCheckProcessType := BETFNScanCheckProcessType::"Shipment";
+                                BETFNScanCheckProcessType := BETFNScanCheckProcessType::Shipment;
 
                                 // Del Scan Check for receive if user wants to scan shipment.
                                 if ScanDocumentNo <> '' then begin
@@ -2467,7 +2468,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                                 // Del Scan Check for shippment if user wants to scan receive.
                                 if ScanDocumentNo <> '' then begin
                                     BETFNScanCheckHeader.Get(ScanDocumentNo);
-                                    if BETFNScanCheckHeader."Scan Check Process Type" = BETFNScanCheckHeader."Scan Check Process Type"::"Shipment" then
+                                    if BETFNScanCheckHeader."Scan Check Process Type" = BETFNScanCheckHeader."Scan Check Process Type"::Shipment then
                                         if not BETFNScanCheckHeader.IsEmpty() then begin
                                             BETFNScanCheckHeader.Delete(true);
                                             ScanDocumentNo := '';
@@ -2497,7 +2498,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                             end;
                         1: // Shipment
                             begin
-                                BETFNScanCheckProcessType := BETFNScanCheckProcessType::"Shipment";
+                                BETFNScanCheckProcessType := BETFNScanCheckProcessType::Shipment;
 
                                 // Del Scan Check for invoice or shipment & invoice if user wants to scan shipment.
                                 if ScanDocumentNo <> '' then begin
@@ -2518,7 +2519,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                                 // Del Scan Check for shipment or shipment & invoice if user wants to scan invoice.
                                 if ScanDocumentNo <> '' then begin
                                     BETFNScanCheckHeader.Get(ScanDocumentNo);
-                                    if (BETFNScanCheckHeader."Scan Check Process Type" = BETFNScanCheckHeader."Scan Check Process Type"::"Shipment")
+                                    if (BETFNScanCheckHeader."Scan Check Process Type" = BETFNScanCheckHeader."Scan Check Process Type"::Shipment)
                                     or (BETFNScanCheckHeader."Scan Check Process Type" = BETFNScanCheckHeader."Scan Check Process Type"::"Shipment & Invoice") then
                                         if not BETFNScanCheckHeader.IsEmpty() then begin
                                             BETFNScanCheckHeader.Delete(true);
@@ -2534,7 +2535,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                                 // Del Scan Check for shipment or invoice if user wants to scan shippment & invoice.
                                 if ScanDocumentNo <> '' then begin
                                     BETFNScanCheckHeader.Get(ScanDocumentNo);
-                                    if (BETFNScanCheckHeader."Scan Check Process Type" = BETFNScanCheckHeader."Scan Check Process Type"::"Shipment")
+                                    if (BETFNScanCheckHeader."Scan Check Process Type" = BETFNScanCheckHeader."Scan Check Process Type"::Shipment)
                                     or (BETFNScanCheckHeader."Scan Check Process Type" = BETFNScanCheckHeader."Scan Check Process Type"::Invoice) then
                                         if not BETFNScanCheckHeader.IsEmpty() then begin
                                             BETFNScanCheckHeader.Delete(true);
@@ -2602,7 +2603,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ItemLedgerEntry.SetRange("Variant Code", ItemVariantCode);
         ItemLedgerEntry.SetRange("Location Code", LocationCode);
 
-        if not ItemLedgerEntry.isEmpty then begin
+        if not ItemLedgerEntry.IsEmpty then begin
             ItemLedgerEntry.CalcSums(Quantity);
             Quantity := ItemLedgerEntry.Quantity;
         end;

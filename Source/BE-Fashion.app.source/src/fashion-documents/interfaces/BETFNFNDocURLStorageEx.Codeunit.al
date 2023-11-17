@@ -14,12 +14,12 @@ codeunit 5079313 "BET FN FN Doc URL Storage Ex" implements "BET FN Fashion Doc S
     procedure FetchFileFromRemote(BETFNFashionDocument: Record "BET FN Fashion Document"; var ResponseTempBlob: Codeunit "Temp Blob")
     var
         BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
-        ResponseOutStream: OutStream;
-        ResponseInStream: InStream;
         HttpClient: HttpClient;
         HttpResponseMessage: HttpResponseMessage;
+        ResponseInStream: InStream;
         HttpResponseErr: Label 'Http GET Error.';
         HttpStatusErr: Label 'Http status: %1.', Comment = '%1: HTTP status';
+        ResponseOutStream: OutStream;
     begin
         HttpClient.Clear();
 

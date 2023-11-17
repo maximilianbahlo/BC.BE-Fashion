@@ -12,10 +12,11 @@ page 5079294 "BET FN Distribution Order Subp"
     InsertAllowed = false;
     PageType = ListPart;
     SourceTable = "BET FN Distribution Line Sale";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
@@ -23,66 +24,56 @@ page 5079294 "BET FN Distribution Order Subp"
                 ShowCaption = false;
                 field("Line Type"; Rec."Line Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Line Type.';
+                    ToolTip = 'Specifies the Line Type.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Line No."; Rec."Line No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Line No.';
+                    ToolTip = 'Specifies the Line No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Attached to"; Rec."Attached to")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Line No. where this line is attached to.';
+                    ToolTip = 'Specifies the Line No. where this line is attached to.';
                     Editable = false;
                     Visible = false;
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                     Editable = false;
                 }
                 field("Description 2"; Rec."Description 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description 2.';
+                    ToolTip = 'Specifies the Description 2.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Order Created"; Rec."Order Created")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Created.';
+                    ToolTip = 'Specifies the Order Created.';
                     Editable = false;
                 }
                 field("Order No."; Rec."Order No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order No.';
+                    ToolTip = 'Specifies the Order No.';
                     Editable = OrderNoEditable_G;
                 }
                 field(Lot; Rec.Lot)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Lot.';
+                    ToolTip = 'Specifies the Lot.';
                     Editable = LotEditable_G;
                     Visible = LotVisible_G;
                 }
                 field("Lot Quantity"; Rec."Lot Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Lot Quantity.';
+                    ToolTip = 'Specifies the Lot Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Editable = LotEditable_G;
@@ -95,14 +86,12 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
                     Editable = false;
                 }
                 field("Field 1"; Rec."Field 1")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 1.';
+                    ToolTip = 'Specifies the Field 1.';
                     CaptionClass = GetCaptionClassValue(1);
                     Editable = Field1Editable_G;
                     Style = Strong;
@@ -112,8 +101,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 2"; Rec."Field 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 2.';
+                    ToolTip = 'Specifies the Field 2.';
                     CaptionClass = GetCaptionClassValue(2);
                     Editable = Field2Editable_G;
                     Style = Strong;
@@ -123,8 +111,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 3"; Rec."Field 3")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 3.';
+                    ToolTip = 'Specifies the Field 3.';
                     CaptionClass = GetCaptionClassValue(3);
                     Editable = Field3Editable_G;
                     Style = Strong;
@@ -134,8 +121,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 4"; Rec."Field 4")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 4.';
+                    ToolTip = 'Specifies the Field 4.';
                     CaptionClass = GetCaptionClassValue(4);
                     Editable = Field4Editable_G;
                     Style = Strong;
@@ -145,8 +131,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 5"; Rec."Field 5")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 5.';
+                    ToolTip = 'Specifies the Field 5.';
                     CaptionClass = GetCaptionClassValue(5);
                     Editable = Field5Editable_G;
                     Style = Strong;
@@ -156,8 +141,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 6"; Rec."Field 6")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 6.';
+                    ToolTip = 'Specifies the Field 6.';
                     CaptionClass = GetCaptionClassValue(6);
                     Editable = Field6Editable_G;
                     Style = Strong;
@@ -167,8 +151,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 7"; Rec."Field 7")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 7.';
+                    ToolTip = 'Specifies the Field 7.';
                     CaptionClass = GetCaptionClassValue(7);
                     Editable = Field7Editable_G;
                     Style = Strong;
@@ -178,8 +161,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 8"; Rec."Field 8")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 8.';
+                    ToolTip = 'Specifies the Field 8.';
                     CaptionClass = GetCaptionClassValue(8);
                     Editable = Field8Editable_G;
                     Style = Strong;
@@ -189,8 +171,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 9"; Rec."Field 9")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 9.';
+                    ToolTip = 'Specifies the Field 9.';
                     CaptionClass = GetCaptionClassValue(9);
                     Editable = Field9Editable_G;
                     Style = Strong;
@@ -200,8 +181,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 10"; Rec."Field 10")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 10.';
+                    ToolTip = 'Specifies the Field 10.';
                     CaptionClass = GetCaptionClassValue(10);
                     Editable = Field10Editable_G;
                     Style = Strong;
@@ -211,8 +191,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 11"; Rec."Field 11")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 11.';
+                    ToolTip = 'Specifies the Field 11.';
                     CaptionClass = GetCaptionClassValue(11);
                     Editable = Field11Editable_G;
                     Style = Strong;
@@ -222,8 +201,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 12"; Rec."Field 12")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 12.';
+                    ToolTip = 'Specifies the Field 12.';
                     CaptionClass = GetCaptionClassValue(12);
                     Editable = Field12Editable_G;
                     Style = Strong;
@@ -233,8 +211,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 13"; Rec."Field 13")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 13.';
+                    ToolTip = 'Specifies the Field 13.';
                     CaptionClass = GetCaptionClassValue(13);
                     Editable = Field13Editable_G;
                     Style = Strong;
@@ -244,8 +221,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 14"; Rec."Field 14")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 14.';
+                    ToolTip = 'Specifies the Field 14.';
                     CaptionClass = GetCaptionClassValue(14);
                     Editable = Field14Editable_G;
                     Style = Strong;
@@ -255,8 +231,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 15"; Rec."Field 15")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 15.';
+                    ToolTip = 'Specifies the Field 15.';
                     CaptionClass = GetCaptionClassValue(15);
                     Editable = Field15Editable_G;
                     Style = Strong;
@@ -266,8 +241,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 16"; Rec."Field 16")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 16.';
+                    ToolTip = 'Specifies the Field 16.';
                     CaptionClass = GetCaptionClassValue(16);
                     Editable = Field16Editable_G;
                     Style = Strong;
@@ -277,8 +251,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 17"; Rec."Field 17")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 17.';
+                    ToolTip = 'Specifies the Field 17.';
                     CaptionClass = GetCaptionClassValue(17);
                     Editable = Field17Editable_G;
                     Style = Strong;
@@ -288,8 +261,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 18"; Rec."Field 18")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 18.';
+                    ToolTip = 'Specifies the Field 18.';
                     CaptionClass = GetCaptionClassValue(18);
                     Editable = Field18Editable_G;
                     Style = Strong;
@@ -299,8 +271,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 19"; Rec."Field 19")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 19.';
+                    ToolTip = 'Specifies the Field 19.';
                     CaptionClass = GetCaptionClassValue(19);
                     Editable = Field19Editable_G;
                     Style = Strong;
@@ -310,8 +281,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 20"; Rec."Field 20")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 20.';
+                    ToolTip = 'Specifies the Field 20.';
                     CaptionClass = GetCaptionClassValue(20);
                     Editable = Field20Editable_G;
                     Style = Strong;
@@ -321,8 +291,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 21"; Rec."Field 21")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 21.';
+                    ToolTip = 'Specifies the Field 21.';
                     CaptionClass = GetCaptionClassValue(21);
                     Editable = Field21Editable_G;
                     Style = Strong;
@@ -332,8 +301,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 22"; Rec."Field 22")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 22.';
+                    ToolTip = 'Specifies the Field 22.';
                     CaptionClass = GetCaptionClassValue(22);
                     Editable = Field22Editable_G;
                     Style = Strong;
@@ -343,8 +311,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 23"; Rec."Field 23")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 23.';
+                    ToolTip = 'Specifies the Field 23.';
                     CaptionClass = GetCaptionClassValue(23);
                     Editable = Field23Editable_G;
                     Style = Strong;
@@ -354,8 +321,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 24"; Rec."Field 24")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 24.';
+                    ToolTip = 'Specifies the Field 24.';
                     CaptionClass = GetCaptionClassValue(24);
                     Editable = Field24Editable_G;
                     Style = Strong;
@@ -365,8 +331,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 25"; Rec."Field 25")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 25.';
+                    ToolTip = 'Specifies the Field 25.';
                     CaptionClass = GetCaptionClassValue(25);
                     Editable = Field25Editable_G;
                     Style = Strong;
@@ -376,8 +341,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 26"; Rec."Field 26")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 26.';
+                    ToolTip = 'Specifies the Field 26.';
                     CaptionClass = GetCaptionClassValue(26);
                     Editable = Field26Editable_G;
                     Style = Strong;
@@ -387,8 +351,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 27"; Rec."Field 27")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 27.';
+                    ToolTip = 'Specifies the Field 27.';
                     CaptionClass = GetCaptionClassValue(27);
                     Editable = Field27Editable_G;
                     Style = Strong;
@@ -398,8 +361,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 28"; Rec."Field 28")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 28.';
+                    ToolTip = 'Specifies the Field 28.';
                     CaptionClass = GetCaptionClassValue(28);
                     Editable = Field28Editable_G;
                     Style = Strong;
@@ -409,8 +371,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 29"; Rec."Field 29")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 29.';
+                    ToolTip = 'Specifies the Field 29.';
                     CaptionClass = GetCaptionClassValue(29);
                     Editable = Field29Editable_G;
                     Style = Strong;
@@ -420,8 +381,7 @@ page 5079294 "BET FN Distribution Order Subp"
                 }
                 field("Field 30"; Rec."Field 30")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 30.';
+                    ToolTip = 'Specifies the Field 30.';
                     CaptionClass = GetCaptionClassValue(30);
                     Editable = Field30Editable_G;
                     Style = Strong;
@@ -471,74 +431,74 @@ page 5079294 "BET FN Distribution Order Subp"
 
     var
         DistributionLine_GRR: RecordRef;
-        Name_G: array[30] of Text[30];
-        xAttachedTo_G: Integer;
+        Field1Editable_G: Boolean;
+        Field1Visible_G: Boolean;
+        Field2Editable_G: Boolean;
+        Field2Visible_G: Boolean;
+        Field3Editable_G: Boolean;
+        Field3Visible_G: Boolean;
+        Field4Editable_G: Boolean;
+        Field4Visible_G: Boolean;
+        Field5Editable_G: Boolean;
+        Field5Visible_G: Boolean;
+        Field6Editable_G: Boolean;
+        Field6Visible_G: Boolean;
+        Field7Editable_G: Boolean;
+        Field7Visible_G: Boolean;
+        Field8Editable_G: Boolean;
+        Field8Visible_G: Boolean;
+        Field9Editable_G: Boolean;
+        Field9Visible_G: Boolean;
+        Field10Editable_G: Boolean;
+        Field10Visible_G: Boolean;
+        Field11Editable_G: Boolean;
+        Field11Visible_G: Boolean;
+        Field12Editable_G: Boolean;
+        Field12Visible_G: Boolean;
+        Field13Editable_G: Boolean;
+        Field13Visible_G: Boolean;
+        Field14Editable_G: Boolean;
+        Field14Visible_G: Boolean;
+        Field15Editable_G: Boolean;
+        Field15Visible_G: Boolean;
+        Field16Editable_G: Boolean;
+        Field16Visible_G: Boolean;
+        Field17Editable_G: Boolean;
+        Field17Visible_G: Boolean;
+        Field18Editable_G: Boolean;
+        Field18Visible_G: Boolean;
+        Field19Editable_G: Boolean;
+        Field19Visible_G: Boolean;
+        Field20Editable_G: Boolean;
+        Field20Visible_G: Boolean;
+        Field21Editable_G: Boolean;
+        Field21Visible_G: Boolean;
+        Field22Editable_G: Boolean;
+        Field22Visible_G: Boolean;
+        Field23Editable_G: Boolean;
+        Field23Visible_G: Boolean;
+        Field24Editable_G: Boolean;
+        Field24Visible_G: Boolean;
+        Field25Editable_G: Boolean;
+        Field25Visible_G: Boolean;
+        Field26Editable_G: Boolean;
+        Field26Visible_G: Boolean;
+        Field27Editable_G: Boolean;
+        Field27Visible_G: Boolean;
+        Field28Editable_G: Boolean;
+        Field28Visible_G: Boolean;
+        Field29Editable_G: Boolean;
+        Field29Visible_G: Boolean;
+        Field30Editable_G: Boolean;
+        Field30Visible_G: Boolean;
+        FieldEmphasize_G: Boolean;
+        IsQuantityLineType_G: Boolean;
         LotEditable_G: Boolean;
         LotVisible_G: Boolean;
         OrderNoEditable_G: Boolean;
-        IsQuantityLineType_G: Boolean;
         VisibilityProcessed_G: Boolean;
-        FieldEmphasize_G: Boolean;
-        Field1Editable_G: Boolean;
-        Field2Editable_G: Boolean;
-        Field3Editable_G: Boolean;
-        Field4Editable_G: Boolean;
-        Field5Editable_G: Boolean;
-        Field6Editable_G: Boolean;
-        Field7Editable_G: Boolean;
-        Field8Editable_G: Boolean;
-        Field9Editable_G: Boolean;
-        Field10Editable_G: Boolean;
-        Field11Editable_G: Boolean;
-        Field12Editable_G: Boolean;
-        Field13Editable_G: Boolean;
-        Field14Editable_G: Boolean;
-        Field15Editable_G: Boolean;
-        Field16Editable_G: Boolean;
-        Field17Editable_G: Boolean;
-        Field18Editable_G: Boolean;
-        Field19Editable_G: Boolean;
-        Field20Editable_G: Boolean;
-        Field21Editable_G: Boolean;
-        Field22Editable_G: Boolean;
-        Field23Editable_G: Boolean;
-        Field24Editable_G: Boolean;
-        Field25Editable_G: Boolean;
-        Field26Editable_G: Boolean;
-        Field27Editable_G: Boolean;
-        Field28Editable_G: Boolean;
-        Field29Editable_G: Boolean;
-        Field30Editable_G: Boolean;
-        Field1Visible_G: Boolean;
-        Field2Visible_G: Boolean;
-        Field3Visible_G: Boolean;
-        Field4Visible_G: Boolean;
-        Field5Visible_G: Boolean;
-        Field6Visible_G: Boolean;
-        Field7Visible_G: Boolean;
-        Field8Visible_G: Boolean;
-        Field9Visible_G: Boolean;
-        Field10Visible_G: Boolean;
-        Field11Visible_G: Boolean;
-        Field12Visible_G: Boolean;
-        Field13Visible_G: Boolean;
-        Field14Visible_G: Boolean;
-        Field15Visible_G: Boolean;
-        Field16Visible_G: Boolean;
-        Field17Visible_G: Boolean;
-        Field18Visible_G: Boolean;
-        Field19Visible_G: Boolean;
-        Field20Visible_G: Boolean;
-        Field21Visible_G: Boolean;
-        Field22Visible_G: Boolean;
-        Field23Visible_G: Boolean;
-        Field24Visible_G: Boolean;
-        Field25Visible_G: Boolean;
-        Field26Visible_G: Boolean;
-        Field27Visible_G: Boolean;
-        Field28Visible_G: Boolean;
-        Field29Visible_G: Boolean;
-        Field30Visible_G: Boolean;
+        xAttachedTo_G: Integer;
+        Name_G: array[30] of Text[30];
 
     procedure SetFieldsEditable()
     var
@@ -710,8 +670,8 @@ page 5079294 "BET FN Distribution Order Subp"
 
     local procedure UpdateSizeCaption()
     var
-        DistributionLine_LT: Record "BET FN Distribution Line Sale";
         DistributionLine2_LT: Record "BET FN Distribution Line Sale";
+        DistributionLine_LT: Record "BET FN Distribution Line Sale";
         RecRef_LTR: RecordRef;
         FieldRef_L: FieldRef;
         i_L: Integer;

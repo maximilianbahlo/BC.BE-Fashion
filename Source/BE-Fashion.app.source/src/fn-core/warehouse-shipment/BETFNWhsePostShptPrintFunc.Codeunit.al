@@ -5,19 +5,16 @@
 codeunit 5138661 "BET FN WhsePostShpt Print Func"
 {
 
-    trigger OnRun()
-    begin
-    end;
 
     procedure WhsePostShipmentPrint_FN(var WhseShptLine_PT: Record "Warehouse Shipment Line"; HideDialog_P: Boolean; Invoice_P: Boolean; var IsPosted_P: Boolean)
     var
-        WhsePostShipYesNoFun_LC: Codeunit "BET FN WhsePostShpt YesNo Func";
         WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt";
-        Selection: Integer;
-        Invoice: Boolean;
+        WhsePostShipYesNoFun_LC: Codeunit "BET FN WhsePostShpt YesNo Func";
         CreateInvoice_L: Boolean;
-        ShipShipAndCreateInvoiceLbl: Label '&Ship,,Ship and &Create Invoice';
+        Invoice: Boolean;
+        Selection: Integer;
         ShipLbl: Label '&Ship,,';
+        ShipShipAndCreateInvoiceLbl: Label '&Ship,,Ship and &Create Invoice';
     begin
         // beterna SKe 16.05.2019
         // Warenausgang buchen und drucken. Ersetzt COD5765 Whse.-Post Shipment + Print

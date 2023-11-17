@@ -4,25 +4,7 @@
 /// </summary>
 codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
 {
-    // CLI 01.08.2019 - Objekt angelegt, Code-Isolierung: - FN-Funktionen aus TAB5876 "Phys. Invt. Order Line" ausgelagert:
-    //                                                    - GetVariant_FN
-    //                                                    - CheckChangeOK_FN
-    //                                                    - GetEANValues_FN
-    //                                                    - CalcCostAmount_FN
-    //                                                    - GetEAN_FN
-    //                                                    - Kommentare aus TAB5876 "Phys. Invt. Order Line" übernommen:
-    //                                                    - BEDAV SF 22.02.16 Zentrale EAN FKT.
-    // CLI 19.08.2019 - Code-Isolierung: FN-Code aus Triggern ausgelagert.
-    // CLI 21.08.2019 - Code-Isolierung: FN-Code aus Triggern ausgelagert.
-    // KWE 05.09.2019 - "OnCreateDim_FN" aus TAB5876 ausgelagert.
-    // KWE 06.09.2019 - "OnAfterValidateLocationCode_FN" erweitert.
-    // KWE 06.01.2020 - Event aus bc15cu2 angepasst.
-    // FD  16.07.2021 - #14998 Setzen der Description nach Variantenvalidierung in OnAfterValidateVariantCode().
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure GetVariant_FN(var PhysInvOrderLine_PT: Record "Phys. Invt. Order Line")
     var
@@ -108,12 +90,12 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
 
     procedure OnAfterValidateItemNo(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
     var
-        Item_LT: Record Item;
-        SizeRunAssi_LT: Record "BET FN Size Runs Assigned";
         ColourAssi_LT: Record "BET FN Colours Assigned";
+        SizeRunAssi_LT: Record "BET FN Size Runs Assigned";
+        Item_LT: Record Item;
         PhysInvtOrderHeader_LT: Record "Phys. Invt. Order Header";
-        SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
+        SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
     begin
         // beterna CLI 19.08.19 aus TAB5876 "Phys Invt.Order Line" Item No. - OnValidate
         Item_LT.Get(PhysInvtOrderLine_PT."Item No.");
@@ -129,7 +111,7 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
         if ColourAssi_LT.FindFirst() and (ColourAssi_LT.Next() = 0) then
             PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Colour", ColourAssi_LT."Colour Code");
 
-        PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", PhysInvtOrderLine_PT."Item No.", PhysInvtOrderLine_PT."Variant Code", PhysInvtOrderLine_PT."Location Code", PhysInvtOrderHeader_LT."Order Date"));
+        PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, PhysInvtOrderLine_PT."Item No.", PhysInvtOrderLine_PT."Variant Code", PhysInvtOrderLine_PT."Location Code", PhysInvtOrderHeader_LT."Order Date"));
         //--> für Standardartikel
         PhysInvtOrderLine_PT."BET FN Label Price" := Item_LT."BET FN Label Price LCY";
         PhysInvtOrderLine_PT."BET FN Brand" := Item_LT."BET FN Brand";
@@ -145,9 +127,9 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
 
     procedure OnAfterValidateVariantCode(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
     var
-        PhysInvtOrderHeader_LT: Record "Phys. Invt. Order Header";
+        Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
-        Item_LT: Record "Item";
+        PhysInvtOrderHeader_LT: Record "Phys. Invt. Order Header";
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
     begin
         // beterna CLI 19.08.19 aus TAB5876 "Phys Invt.Order Line" Variant Code - OnValidate
@@ -159,7 +141,7 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
             PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Size", ItemVariant_LT."BET FN Size");
         end;
 
-        PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", PhysInvtOrderLine_PT."Item No.", PhysInvtOrderLine_PT."Variant Code", PhysInvtOrderLine_PT."Location Code", PhysInvtOrderHeader_LT."Order Date"));
+        PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, PhysInvtOrderLine_PT."Item No.", PhysInvtOrderLine_PT."Variant Code", PhysInvtOrderLine_PT."Location Code", PhysInvtOrderHeader_LT."Order Date"));
         //--> für Standardartikel
         GetEAN_FN(PhysInvtOrderLine_PT);
 
@@ -178,7 +160,7 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
     begin
         // beterna CLI 19.08.19 aus TAB5876 "Phys Invt.Order Line" Location Code - OnValidate
         PhysInvtOrderHeader_LT.Get(PhysInvtOrderLine_PT."Document No.");
-        PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", PhysInvtOrderLine_PT."Item No.", PhysInvtOrderLine_PT."Variant Code", PhysInvtOrderLine_PT."Location Code", PhysInvtOrderHeader_LT."Order Date"));
+        PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, PhysInvtOrderLine_PT."Item No.", PhysInvtOrderLine_PT."Variant Code", PhysInvtOrderLine_PT."Location Code", PhysInvtOrderHeader_LT."Order Date"));
         //--> für Standardartikel
     end;
 

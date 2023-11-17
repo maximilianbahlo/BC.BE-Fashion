@@ -9,7 +9,7 @@ page 5407538 "BET FN Purchase Order Split Lt"
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Purchase Order Splits';
-    CardPageID = "BET FN Purchase Order Spt Crd";
+    CardPageId = "BET FN Purchase Order Spt Crd";
     DataCaptionFields = "No.", Description;
     DeleteAllowed = false;
     InsertAllowed = false;
@@ -19,7 +19,7 @@ page 5407538 "BET FN Purchase Order Split Lt"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
@@ -27,25 +27,21 @@ page 5407538 "BET FN Purchase Order Split Lt"
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                 }
                 field("Source Document No."; Rec."Source Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Document No.';
+                    ToolTip = 'Specifies the Source Document No.';
                     Editable = false;
                 }
                 field("Destination Document No."; Rec."Destination Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Destination Document No.';
+                    ToolTip = 'Specifies the Destination Document No.';
                     Editable = false;
                 }
                 field(Finished; Rec.Finished)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if a new split purchase order has been created.';
+                    ToolTip = 'Specifies if a new split purchase order has been created.';
                 }
             }
         }

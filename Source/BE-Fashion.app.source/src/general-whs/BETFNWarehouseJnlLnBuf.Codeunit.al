@@ -10,27 +10,24 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
 
     SingleInstance = true;
 
-    trigger OnRun()
-    begin
-    end;
 
     var
-        TempWhseJournalLine_GTT: Record "Warehouse Journal Line" temporary;
-        TempWhseJnlLine_GTT: Record "Warehouse Journal Line" temporary;
-        FashionSetup_GT: Record "BET FN Fashion Setup";
         BEWarehouseSetup_GT: Record "BET FN BE Warehouse Setup";
+        FashionSetup_GT: Record "BET FN Fashion Setup";
         ItemUnitOfMeasure_GT: Record "Item Unit of Measure";
-        GotFashionSetup_G: Boolean;
+        TempWhseJnlLine_GTT: Record "Warehouse Journal Line" temporary;
+        TempWhseJournalLine_GTT: Record "Warehouse Journal Line" temporary;
         GotBEWarehouseSetup_G: Boolean;
+        GotFashionSetup_G: Boolean;
         ItemEntryRelationCreated_G: Boolean;
 
     procedure FashionWhsePostingForWhseShipment_FN(var PostedWhseShptLine: Record "Posted Whse. Shipment Line"; var TempHandlingSpecification: Record "Tracking Specification"; var IsPosted: Boolean)
     var
         Location_LT: Record Location;
-        TempWhseJnlLine_LTT: Record "Warehouse Journal Line" temporary;
         TempWhseJnlLine2_LTT: Record "Warehouse Journal Line" temporary;
-        WMSMgt_LC: Codeunit "WMS Management";
+        TempWhseJnlLine_LTT: Record "Warehouse Journal Line" temporary;
         ItemTrackingMgt_LC: Codeunit "Item Tracking Management";
+        WMSMgt_LC: Codeunit "WMS Management";
         NextLineNo_L: Integer;
     begin
         // beterna SKe 06.06.2019
@@ -201,8 +198,8 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
     [Obsolete('replaced by C5407869', '21.0')]
     local procedure InsertWhseItemEntryRelation_FN(var PostedWhseRcptHeader_PT: Record "Posted Whse. Receipt Header"; var PostedWhseRcptLine_PT: Record "Posted Whse. Receipt Line"; var TempWhseSplitSpecification_PT: Record "Tracking Specification" temporary)
     var
-        WhseItemEntryRelation_LT: Record "Whse. Item Entry Relation";
         TempWhseItemEntryRelation_LT: Record "Whse. Item Entry Relation" temporary;
+        WhseItemEntryRelation_LT: Record "Whse. Item Entry Relation";
     begin
         // beterna SKe 14.06.2019
         // Analog "Whse.-Post Receipt" InsertWhseItemEntryRelation()
@@ -234,8 +231,8 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
         WhseItemTrackingSetup: Record "Item Tracking Setup";
         Location: Record Location;
         SourceCodeSetup_LT: Record "Source Code Setup";
-        ItemTrackingMgt_LC: Codeunit "Item Tracking Management";
         BETFNWhsePostRcptFuncs: Codeunit "BET FN Whse Post Rcpt Funcs";
+        ItemTrackingMgt_LC: Codeunit "Item Tracking Management";
         WMSMgt_LC: Codeunit "WMS Management";
     begin
 #pragma warning disable AL0432

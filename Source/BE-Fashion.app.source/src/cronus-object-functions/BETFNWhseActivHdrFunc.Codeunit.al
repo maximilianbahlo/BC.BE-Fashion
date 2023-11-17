@@ -4,13 +4,7 @@
 /// </summary>
 codeunit 5138725 "BET FN Whse Activ Hdr Func"
 {
-    // beterna CLI 01.08.19 Objekt angelegt, Code-Isolierung: FN-Funktionen aus TAB5766 "Warehouse Activity Header" ausgelagert:
-    //                                             - UpdateLines_FN
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure UpdateLines_FN(WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; FieldNo_P: Integer)
     var

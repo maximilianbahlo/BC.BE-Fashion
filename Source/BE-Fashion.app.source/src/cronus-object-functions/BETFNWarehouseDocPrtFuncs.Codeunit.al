@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5079450 "BET FN Warehouse Doc Prt Funcs"
 {
-    // beterna CLI 10.05.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD5776 ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure PrintRcptHeader_FN(var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; var IsHandled_P: Boolean)
     begin

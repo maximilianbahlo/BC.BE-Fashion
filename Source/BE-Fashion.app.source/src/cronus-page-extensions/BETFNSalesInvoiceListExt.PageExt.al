@@ -11,7 +11,7 @@ pageextension 5407898 "BET FN Sales Invoice List Ext" extends "Sales Invoice Lis
             field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Payment Terms Description.';
+                ToolTip = 'Specifies the Payment Terms Description.';
             }
         }
 
@@ -20,7 +20,7 @@ pageextension 5407898 "BET FN Sales Invoice List Ext" extends "Sales Invoice Lis
             field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Shipment Method Description.';
+                ToolTip = 'Specifies the Shipment Method Description.';
             }
         }
 
@@ -29,12 +29,12 @@ pageextension 5407898 "BET FN Sales Invoice List Ext" extends "Sales Invoice Lis
             field("BET FN Payment Method Code"; Rec."Payment Method Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Payment Method Code.';
+                ToolTip = 'Specifies the Payment Method Code.';
             }
             field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Payment Method Description.';
+                ToolTip = 'Specifies the Payment Method Description.';
             }
         }
 
@@ -43,12 +43,12 @@ pageextension 5407898 "BET FN Sales Invoice List Ext" extends "Sales Invoice Lis
             field("BET FN Prices Including VAT"; Rec."Prices Including VAT")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies if the prices include VAT.';
+                ToolTip = 'Specifies if the prices include VAT.';
             }
             field("BET FN Order Quantity"; Rec."BET FN Order Quantity")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Order Quantity.';
+                ToolTip = 'Specifies the Order Quantity.';
             }
         }
 
@@ -62,18 +62,18 @@ pageextension 5407898 "BET FN Sales Invoice List Ext" extends "Sales Invoice Lis
             field("BET FN Amount Including VAT"; Rec."Amount Including VAT")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Amount Including VAT.';
+                ToolTip = 'Specifies the Amount Including VAT.';
                 BlankZero = true;
             }
             field("BET FN Outstanding Order Qty"; Rec."BET FN Outstanding Order Qty")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Outstanding Order Quantity.';
+                ToolTip = 'Specifies the Outstanding Order Quantity.';
             }
             field("BET FN Net Outstanding Ord Amt"; Rec."BET FN Net Outstanding Ord Amt")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Net Outstanding Order Amount.';
+                ToolTip = 'Specifies the Net Outstanding Order Amount.';
                 BlankZero = true;
             }
         }
@@ -87,7 +87,7 @@ pageextension 5407898 "BET FN Sales Invoice List Ext" extends "Sales Invoice Lis
             {
                 ApplicationArea = All;
                 Caption = 'Post and print marked Invoices (Selection)';
-                Tooltip = 'Post and print marked Invoices (Selection)';
+                ToolTip = 'Post and print marked Invoices (Selection)';
                 Image = PostOrder;
 
                 trigger OnAction()
@@ -105,7 +105,7 @@ pageextension 5407898 "BET FN Sales Invoice List Ext" extends "Sales Invoice Lis
             {
                 ApplicationArea = All;
                 Caption = 'Post and print marked Invoices (Selection)';
-                Tooltip = 'Post and print marked Invoices (Selection)';
+                ToolTip = 'Post and print marked Invoices (Selection)';
                 Image = PostPrint;
 
                 trigger OnAction()

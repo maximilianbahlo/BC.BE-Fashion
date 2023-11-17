@@ -20,36 +20,32 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("Prod. Bom Header No."; ProdBomHeader_GT."No.")
                 {
-                    Tooltip = 'Specifies the value of the Prod. Bom Header No. field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Prod. Bom Header No. field.';
                     Caption = ' BOM No.';
                     Editable = false;
                 }
                 field("Model No."; ProdBomHeader_GT."BET FN Model No")
                 {
-                    Tooltip = 'Specifies the value of the Model No. field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Model No. field.';
                     Caption = 'Modell No.';
                     Editable = false;
                 }
                 field("Model No. 2"; ProdBomHeader_GT."BET FN Model No 2")
                 {
-                    Tooltip = 'Specifies the value of the Model No. 2 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Model No. 2 field.';
                     Caption = 'Modell No.';
                     Editable = false;
                 }
                 field("Item Description"; ProdBomHeader_GT.Description)
                 {
-                    Tooltip = 'Specifies the value of the Item Description field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Item Description field.';
                     Caption = 'Item Description';
                     Editable = false;
                 }
@@ -60,32 +56,27 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    Tooltip = 'Specifies the value of the No. field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the No. field.';
                     Editable = false;
                 }
                 field("No. 2"; Rec."BET FN No 2")
                 {
-                    Tooltip = 'Specifies the value of the No. 2 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the No. 2 field.';
                     Editable = false;
                 }
                 field(Description; Rec.Description)
                 {
-                    Tooltip = 'Specifies the value of the Description field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Description field.';
                     Editable = false;
                 }
                 field("Unit of Measure Code"; Rec."Unit of Measure Code")
                 {
-                    Tooltip = 'Specifies the value of the Unit of Measure Code field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Unit of Measure Code field.';
                     Editable = false;
                 }
                 field(Column1; MATRIX_CellData[1] [1])
                 {
-                    Tooltip = 'Specifies the value of the column 1.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the column 1.';
                     CaptionClass = '3,' + MATRIX_ColumnCaption[1];
                     Editable = MATRIX_CellEditable1;
                     Visible = MATRIX_CellEditable1;
@@ -102,8 +93,7 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
                 }
                 field(Column2; MATRIX_CellData[2] [1])
                 {
-                    Tooltip = 'Specifies the value of the column 2.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the column 2.';
                     CaptionClass = '3,' + MATRIX_ColumnCaption[2];
                     Editable = MATRIX_CellEditable2;
                     Visible = MATRIX_CellEditable2;
@@ -120,8 +110,7 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
                 }
                 field(Column3; MATRIX_CellData[3] [1])
                 {
-                    Tooltip = 'Specifies the value of the column 3.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the column 3.';
                     CaptionClass = '3,' + MATRIX_ColumnCaption[3];
                     Editable = MATRIX_CellEditable3;
                     Visible = MATRIX_CellEditable3;
@@ -138,8 +127,7 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
                 }
                 field(Column4; MATRIX_CellData[4] [1])
                 {
-                    Tooltip = 'Specifies the value of the column 4.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the column 4.';
                     CaptionClass = '3,' + MATRIX_ColumnCaption[4];
                     Editable = MATRIX_CellEditable4;
                     Visible = MATRIX_CellEditable4;
@@ -156,8 +144,7 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
                 }
                 field(Column5; MATRIX_CellData[5] [1])
                 {
-                    Tooltip = 'Specifies the value of the column 5.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the column 5.';
                     CaptionClass = '3,' + MATRIX_ColumnCaption[5];
                     Editable = MATRIX_CellEditable5;
                     Visible = MATRIX_CellEditable5;
@@ -174,8 +161,7 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
                 }
                 field(Column6; MATRIX_CellData[6] [1])
                 {
-                    Tooltip = 'Specifies the value of the column 6.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the column 6.';
                     CaptionClass = '3,' + MATRIX_ColumnCaption[6];
                     Editable = MATRIX_CellEditable6;
                     Visible = MATRIX_CellEditable6;
@@ -192,8 +178,7 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
                 }
                 field(Column7; MATRIX_CellData[7] [1])
                 {
-                    Tooltip = 'Specifies the value of the column 7.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the column 7.';
                     CaptionClass = '3,' + MATRIX_ColumnCaption[7];
                     Editable = MATRIX_CellEditable7;
                     Visible = MATRIX_CellEditable7;
@@ -210,8 +195,7 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
                 }
                 field(Column8; MATRIX_CellData[8] [1])
                 {
-                    Tooltip = 'Specifies the value of the column 8.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the column 8.';
                     CaptionClass = '3,' + MATRIX_ColumnCaption[8];
                     Editable = MATRIX_CellEditable8;
                     Visible = MATRIX_CellEditable8;
@@ -228,8 +212,7 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
                 }
                 field(Column9; MATRIX_CellData[9] [1])
                 {
-                    Tooltip = 'Specifies the value of the column 9.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the column 9.';
                     CaptionClass = '3,' + MATRIX_ColumnCaption[9];
                     Editable = MATRIX_CellEditable9;
                     Visible = MATRIX_CellEditable9;
@@ -246,8 +229,7 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
                 }
                 field(Column10; MATRIX_CellData[10] [1])
                 {
-                    Tooltip = 'Specifies the value of the column 10.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the column 10.';
                     CaptionClass = '3,' + MATRIX_ColumnCaption[10];
                     Editable = MATRIX_CellEditable10;
                     Visible = MATRIX_CellEditable10;
@@ -264,8 +246,7 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
                 }
                 field(Column11; MATRIX_CellData[11] [1])
                 {
-                    Tooltip = 'Specifies the value of the column 11.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the column 11.';
                     CaptionClass = '3,' + MATRIX_ColumnCaption[11];
                     Editable = MATRIX_CellEditable11;
                     Visible = MATRIX_CellEditable11;
@@ -282,8 +263,7 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
                 }
                 field(Column12; MATRIX_CellData[12] [1])
                 {
-                    Tooltip = 'Specifies the value of the column 12.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the column 12.';
                     CaptionClass = '3,' + MATRIX_ColumnCaption[12];
                     Editable = MATRIX_CellEditable12;
                     Visible = MATRIX_CellEditable12;
@@ -300,30 +280,26 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(ItemPicturePart; "BET FN Item Picture Part")
             {
-                ApplicationArea = All;
                 SubPageLink = "No." = field("BET FN Model No");
                 SubPageView = sorting("No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
-                ApplicationArea = All;
                 Visible = UseAssignedColours;
                 SubPageLink = "Item No." = field("No."),
                               "Colour Code" = field("BET FN Model Colour");
             }
             systempart(Control5079201; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -331,13 +307,12 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Previous Set")
             {
-                ApplicationArea = All;
                 Caption = 'Previous Set';
-                Tooltip = 'Previous Set';
+                ToolTip = 'Previous Set';
                 Enabled = Prev_Enabled_G;
                 Image = PreviousSet;
 
@@ -348,9 +323,8 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
             }
             action("Previous Column")
             {
-                ApplicationArea = All;
                 Caption = 'Previous Column';
-                Tooltip = 'Previous Column';
+                ToolTip = 'Previous Column';
                 Enabled = Prev_Enabled_G;
                 Image = PreviousRecord;
 
@@ -361,9 +335,8 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
             }
             action("Next Column")
             {
-                ApplicationArea = All;
                 Caption = 'Next Column';
-                Tooltip = 'Next Column';
+                ToolTip = 'Next Column';
                 Enabled = Next_Enabled_G;
                 Image = NextRecord;
 
@@ -374,9 +347,8 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
             }
             action("Next Set")
             {
-                ApplicationArea = All;
                 Caption = 'Next Set';
-                Tooltip = 'Next Set';
+                ToolTip = 'Next Set';
                 Enabled = Next_Enabled_G;
                 Image = NextSet;
 
@@ -387,9 +359,8 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
             }
             action("Initialize (if only one colour for ingredient)")
             {
-                ApplicationArea = All;
                 Caption = 'Initialize (if only one colour for ingredient)';
-                Tooltip = 'Initialize (if only one colour for ingredient)';
+                ToolTip = 'Initialize (if only one colour for ingredient)';
                 Image = Insert;
 
                 trigger OnAction()
@@ -460,17 +431,6 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         ProdBomHeader_GT: Record "Production BOM Header";
         ProdBOMMgt_GC: Codeunit "BET FN Prod BOM Mgt";
-        xColour_G: Code[35];
-        MATRIX_SetWanted: Option Initial,Previous,Same,Next,PreviousColumn,NextColumn;
-        MATRIX_ColumnCaption: array[12] of Text[80];
-        MATRIX_CellData: array[12, 2] of Code[35];
-        MATRIX_FirstCode: Code[35];
-        MATRIX_LastCode: Code[35];
-        MATRIX_LeftCode: Code[35];
-        MATRIX_RightCode: Code[35];
-        MATRIX_ColCount: Integer;
-        Prev_Enabled_G: Boolean;
-        Next_Enabled_G: Boolean;
         MATRIX_CellEditable1: Boolean;
         MATRIX_CellEditable2: Boolean;
         MATRIX_CellEditable3: Boolean;
@@ -483,7 +443,18 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
         MATRIX_CellEditable10: Boolean;
         MATRIX_CellEditable11: Boolean;
         MATRIX_CellEditable12: Boolean;
+        Next_Enabled_G: Boolean;
+        Prev_Enabled_G: Boolean;
         UseAssignedColours: Boolean;
+        MATRIX_CellData: array[12, 2] of Code[35];
+        MATRIX_FirstCode: Code[35];
+        MATRIX_LastCode: Code[35];
+        MATRIX_LeftCode: Code[35];
+        MATRIX_RightCode: Code[35];
+        xColour_G: Code[35];
+        MATRIX_ColCount: Integer;
+        MATRIX_SetWanted: Option Initial,Previous,Same,Next,PreviousColumn,NextColumn;
+        MATRIX_ColumnCaption: array[12] of Text[80];
 
     procedure SetProdBom(var ProdHeader_PT: Record "Production BOM Header")
     begin

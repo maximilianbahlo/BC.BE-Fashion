@@ -14,14 +14,13 @@ page 5407797 "BET FN Admeas Prod Rec Txt"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
             }
         }
@@ -29,15 +28,14 @@ page 5407797 "BET FN Admeas Prod Rec Txt"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(EditText)
             {
-                ApplicationArea = All;
                 Caption = 'Edit Text';
                 ToolTip = 'Edit Text';
                 Image = EditLines;
-                ShortCutKey = 'Ctrl+E';
+                ShortcutKey = 'Ctrl+E';
 
                 trigger OnAction()
                 begin

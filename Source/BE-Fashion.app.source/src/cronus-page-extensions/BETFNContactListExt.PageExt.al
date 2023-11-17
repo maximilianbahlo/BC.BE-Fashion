@@ -12,7 +12,7 @@ pageextension 5407694 "BET FN Contact List Ext" extends "Contact List"
             field("BET FN City"; Rec.City)
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the City.';
+                ToolTip = 'Specifies the City.';
             }
         }
     }

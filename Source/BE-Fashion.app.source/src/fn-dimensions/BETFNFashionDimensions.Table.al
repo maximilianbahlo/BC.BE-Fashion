@@ -7,28 +7,27 @@ table 5079367 "BET FN Fashion Dimensions"
     // BEDAV USC 24.06.14 Fkt. GetFashDimCaption
 
     Caption = 'Fashion Dimensions';
-    DrillDownPageID = "BET FN Fashion Dimensions";
-    LookupPageID = "BET FN Fashion Dimensions";
+    DrillDownPageId = "BET FN Fashion Dimensions";
+    LookupPageId = "BET FN Fashion Dimensions";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
 
             trigger OnValidate()
             var
-                GLAcc: Record "G/L Account";
                 BusUnit: Record "Business Unit";
+                GLAcc: Record "G/L Account";
                 Item: Record Item;
                 Location: Record Location;
-                PeriodLbl: Label 'Period';
                 CannotBeXOrPeriodErr: Label '%1 can not be %2, %3, %4, %5 or Period. These names are used internally by the system.', Comment = '%1, %2, %3, %4, %5';
                 CodeLbl: Label 'Code';
                 FilterLbl: Label 'Filter';
+                PeriodLbl: Label 'Period';
             begin
                 if (UpperCase(Code) = UpperCase(GLAcc.TableCaption())) or
                   (UpperCase(Code) = UpperCase(BusUnit.TableCaption())) or
@@ -45,17 +44,14 @@ table 5079367 "BET FN Fashion Dimensions"
         }
         field(2; Name; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "Code Caption"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code Caption';
         }
         field(4; "Filter Caption"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Filter Caption';
         }
     }
@@ -116,8 +112,8 @@ table 5079367 "BET FN Fashion Dimensions"
 
     procedure GetFashDimCaption(DimNo_P: Integer): Text
     var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
         FashionDimensions_LT: Record "BET FN Fashion Dimensions";
+        FashionSetup_LT: Record "BET FN Fashion Setup";
         RecRefFNSetup_LRR: RecordRef;
         DimensionLbl: Label 'Dimension';
     begin

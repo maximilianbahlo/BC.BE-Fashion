@@ -208,9 +208,9 @@ report 5079301 "BET FN Quality Check Report"
 
                 trigger OnAfterGetRecord()
                 var
+                    ColoursAssigned_LT: Record "BET FN Colours Assigned";
                     QualityCheck_LT: Record "BET FN Quality Check Header";
                     ItemVariant_LT: Record "Item Variant";
-                    ColoursAssigned_LT: Record "BET FN Colours Assigned";
                     ColourText_L: Text[60];
                 begin
                     QualityCheck_LT.Get("Document No.");
@@ -280,40 +280,40 @@ report 5079301 "BET FN Quality Check Report"
     end;
 
     var
-        CompanyInfo_GT: Record "Company Information";
         QualityCheckHeader_GT: Record "BET FN Quality Check Header";
-        OK_G: array[4] of Text;
-        Comment_G: Text[1024];
-        SupplierText_G: Text[100];
-        OrderText_G: Text[100];
-        ItemText_G: Text[100];
-        AttributeText_G: Text[1024];
-        ItemNameText_G: Text[200];
-        QuantityText_G: Text[1024];
-        WeightText1_G: Text[100];
-        WeightText2_G: Text[100];
-        Criteria_G: Text[30];
-        FormatTxt: Label '%1 (%2)', Comment = '%1 %2';
+        CompanyInfo_GT: Record "Company Information";
+        ApprBy_Lbl: Label 'Approved By';
+        ArtAttributesLbl: Label 'Article Attributes';
+        ArtNoLbl: Label 'Article No.';
+        CheckBy_Lbl: Label 'Checked By';
+        CheckDate_Lbl: Label 'Check Date';
+        CheckMinorLbl: Label 'Minor Defects';
+        CheckNotOkLbl: Label 'Not accepted';
+        CheckOkLbl: Label 'Accepted';
+        CheckRevLbl: Label 'Revision Needed';
+        CriteriaLbl: Label 'Inspection Remarks';
+        DelivQtyLbl: Label 'Delivered Quantity';
+        DelReleasedLbl: Label 'Delivery Released (Yes/No) / Release Date';
         Format2Txt: Label '%1 / %2', Comment = '%1 %2';
         Format3Txt: Label '%1', Comment = '%1';
         Format4Txt: Label 'col. %1 %2, size run %3, size %4', Comment = '%1 %2 %3 %4';
-        WeightLbl: Label '%1 kg', Comment = '%1';
-        QualityCheckNoLbl: Label 'Quality Check No.';
-        SupplierLbl: Label 'Supplier';
-        OrderWhseReceiptLbl: Label 'Oder/Whse. Receipt';
-        DelivQtyLbl: Label 'Delivered Quantity';
-        ArtAttributesLbl: Label 'Article Attributes';
-        ArtNoLbl: Label 'Article No.';
-        ReportLbl: Label 'INSPECTION Report';
-        CriteriaLbl: Label 'Inspection Remarks';
-        CheckOkLbl: Label 'Accepted';
-        CheckMinorLbl: Label 'Minor Defects';
-        CheckNotOkLbl: Label 'Not accepted';
-        CheckRevLbl: Label 'Revision Needed';
-        DelReleasedLbl: Label 'Delivery Released (Yes/No) / Release Date';
+        FormatTxt: Label '%1 (%2)', Comment = '%1 %2';
         MeasBy_Lbl: Label 'Measured By';
-        ApprBy_Lbl: Label 'Approved By';
-        CheckBy_Lbl: Label 'Checked By';
-        CheckDate_Lbl: Label 'Check Date';
+        OrderWhseReceiptLbl: Label 'Oder/Whse. Receipt';
+        QualityCheckNoLbl: Label 'Quality Check No.';
+        ReportLbl: Label 'INSPECTION Report';
+        SupplierLbl: Label 'Supplier';
+        WeightLbl: Label '%1 kg', Comment = '%1';
+        OK_G: array[4] of Text;
+        Criteria_G: Text[30];
+        ItemText_G: Text[100];
+        OrderText_G: Text[100];
+        SupplierText_G: Text[100];
+        WeightText1_G: Text[100];
+        WeightText2_G: Text[100];
+        ItemNameText_G: Text[200];
+        AttributeText_G: Text[1024];
+        Comment_G: Text[1024];
+        QuantityText_G: Text[1024];
 }
 

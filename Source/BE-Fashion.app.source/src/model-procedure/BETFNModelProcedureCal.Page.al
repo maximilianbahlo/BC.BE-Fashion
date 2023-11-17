@@ -13,81 +13,69 @@ page 5138688 "BET FN Model Procedure Cal"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("Due Date"; Rec."Due Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Due Date.';
+                    ToolTip = 'Specifies the Due Date.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Item_LT.Description"; Item_LT.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                     Caption = 'Description';
                     Editable = false;
                 }
                 field("Description 2"; Item_LT."Description 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description 2.';
+                    ToolTip = 'Specifies the Description 2.';
                     Caption = 'Description 2';
                     Editable = false;
                     Visible = false;
                 }
                 field("Task Code"; Rec."Task Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Task Code.';
+                    ToolTip = 'Specifies the Task Code.';
                     Visible = false;
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Status.';
+                    ToolTip = 'Specifies the Status.';
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No.';
+                    ToolTip = 'Specifies the Document No.';
                     Visible = false;
                 }
                 field("Preparation Date"; Rec."Preparation Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Preparation Date.';
+                    ToolTip = 'Specifies the Preparation Date.';
                     Visible = false;
                 }
                 field(Responsibility; Rec.Responsibility)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Responsibility.';
+                    ToolTip = 'Specifies the Responsibility.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }

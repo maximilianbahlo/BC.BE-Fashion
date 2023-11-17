@@ -4,9 +4,6 @@ codeunit 5079272 "BET FN Lib. Random"
 
     SingleInstance = true;
 
-    trigger OnRun()
-    begin
-    end;
 
     var
         Seed: Integer;
@@ -24,8 +21,8 @@ codeunit 5079272 "BET FN Lib. Random"
 
     procedure RandDecInDecimalRange("Min": Decimal; "Max": Decimal; Precision: Integer): Decimal
     var
-        Min2: Integer;
         Max2: Integer;
+        Min2: Integer;
         Pow: Integer;
     begin
         Pow := Power(10, Precision);
@@ -113,7 +110,7 @@ codeunit 5079272 "BET FN Lib. Random"
         exit((Seed mod 137) / 137);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"CAL Test Runner Publisher", "OnSetSeed", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"CAL Test Runner Publisher", OnSetSeed, '', false, false)]
     local procedure OnSetSeedHandler(NewSeed: Integer)
     begin
         SetSeed(NewSeed);

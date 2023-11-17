@@ -14,43 +14,39 @@ page 5079311 "BET FN Item Distribution Lines"
     RefreshOnActivate = true;
     SourceTable = "BET FN Distribution Line Purch";
     SourceTableView = sorting("Allocation Type", "Distribution No.", "Line No.", "Line Type");
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control5079251)
             {
                 ShowCaption = false;
                 field("Allocation Type"; Rec."Allocation Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Allocation Type.';
+                    ToolTip = 'Specifies the Allocation Type.';
                     Visible = false;
                 }
                 field("Distribution No."; Rec."Distribution No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Distribution No.';
+                    ToolTip = 'Specifies the Distribution No.';
                     Visible = false;
                 }
                 field("Line Type"; Rec."Line Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Line Type.';
+                    ToolTip = 'Specifies the Line Type.';
                     Visible = false;
                 }
                 field(Bezeichnung; Descr_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                     Caption = 'Description';
                     Editable = false;
                 }
                 field(ProposalColumn; Rec."Qty. Proposal")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the quantity proposal.';
+                    ToolTip = 'Specifies the quantity proposal.';
                     Editable = ProposalColumnEditable;
                     Visible = ProposalColumnVisible;
 
@@ -61,8 +57,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field(NosOfProposalColumn; Rec."Numbers Of Qty. Proposal")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Numbers Of quantity proposals.';
+                    ToolTip = 'Specifies the Numbers Of quantity proposals.';
                     Visible = NosOfProposalColumnVisible;
 
                     trigger OnValidate()
@@ -72,28 +67,24 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Code.';
+                    ToolTip = 'Specifies the Location Code.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Line No."; Rec."Line No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Line No.';
+                    ToolTip = 'Specifies the Line No.';
                     Visible = false;
                 }
                 field("Shop Class Code"; Rec."Shop Class Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shop Class Code.';
+                    ToolTip = 'Specifies the Shop Class Code.';
                     Editable = false;
                     Visible = ShopClassVisibile;
                 }
                 field(RankingColumn; Rec.Ranking)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ranking.';
+                    ToolTip = 'Specifies the Ranking.';
                     DecimalPlaces = 0 : 3;
                     Editable = RankingColumnEditable;
                     Visible = RankingColumnVisible;
@@ -105,21 +96,18 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field(RankingTotalColumn; Rec."Ranking Total")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ranking Total.';
+                    ToolTip = 'Specifies the Ranking Total.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Ranking%Column"; Rec."Ranking %")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ranking %.';
+                    ToolTip = 'Specifies the Ranking %.';
                     Visible = "Ranking%ColumnVisible";
                 }
                 field(PackingUnitsColumn; Rec."Packing Units")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Packing Units.';
+                    ToolTip = 'Specifies the Packing Units.';
                     Visible = PackingUnitsColumnVisible;
 
                     trigger OnValidate()
@@ -129,74 +117,62 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Lot Code"; Rec."Lot Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Lot Code.';
+                    ToolTip = 'Specifies the Lot Code.';
                     Editable = false;
                     Visible = LotVisible_G;
                 }
                 field("Lot Quantity"; Rec."Lot Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Lot Quantity.';
+                    ToolTip = 'Specifies the Lot Quantity.';
                     Editable = false;
                     Visible = LotVisible_G;
                 }
                 field("Attached to"; Rec."Attached to")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the attachment target.';
+                    ToolTip = 'Specifies the attachment target.';
                     Visible = false;
                 }
                 field("Direct Shipment"; Rec."Direct Shipment")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if a direct shipment is used.';
+                    ToolTip = 'Specifies if a direct shipment is used.';
                     Editable = FieldEditable_G and DirectShipVisible_G;
                     Visible = DirectShipVisible_G;
                 }
                 field(Stored; Rec.Stored)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if Stored.';
+                    ToolTip = 'Specifies if Stored.';
                     Visible = false;
                 }
                 field("Transfer Order Created"; Rec."Transfer Order Created")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the a transfer order was created.';
+                    ToolTip = 'Specifies the a transfer order was created.';
                 }
                 field("Purchase Order Created"; Rec."Purchase Order Created")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if a purchase order was created.';
+                    ToolTip = 'Specifies if a purchase order was created.';
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No.';
+                    ToolTip = 'Specifies the Document No.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                     Visible = false;
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour.';
+                    ToolTip = 'Specifies the Colour.';
                     Visible = false;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
                     Visible = false;
                 }
                 field("Field 1"; Rec."Field 1")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 1.';
+                    ToolTip = 'Specifies the Field 1.';
                     CaptionClass = GetCaptionClassValue(1);
                     Editable = Field1Editable_G;
                     Style = Strong;
@@ -206,8 +182,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 2"; Rec."Field 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 2.';
+                    ToolTip = 'Specifies the Field 2.';
                     CaptionClass = GetCaptionClassValue(2);
                     Editable = Field2Editable_G;
                     Style = Strong;
@@ -217,8 +192,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 3"; Rec."Field 3")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 3.';
+                    ToolTip = 'Specifies the Field 3.';
                     CaptionClass = GetCaptionClassValue(3);
                     Editable = Field3Editable_G;
                     Style = Strong;
@@ -228,8 +202,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 4"; Rec."Field 4")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 4.';
+                    ToolTip = 'Specifies the Field 4.';
                     CaptionClass = GetCaptionClassValue(4);
                     Editable = Field4Editable_G;
                     Style = Strong;
@@ -239,8 +212,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 5"; Rec."Field 5")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 5.';
+                    ToolTip = 'Specifies the Field 5.';
                     CaptionClass = GetCaptionClassValue(5);
                     Editable = Field5Editable_G;
                     Style = Strong;
@@ -250,8 +222,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 6"; Rec."Field 6")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 6.';
+                    ToolTip = 'Specifies the Field 6.';
                     CaptionClass = GetCaptionClassValue(6);
                     Editable = Field6Editable_G;
                     Style = Strong;
@@ -261,8 +232,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 7"; Rec."Field 7")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 7.';
+                    ToolTip = 'Specifies the Field 7.';
                     CaptionClass = GetCaptionClassValue(7);
                     Editable = Field7Editable_G;
                     Style = Strong;
@@ -272,8 +242,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 8"; Rec."Field 8")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 8.';
+                    ToolTip = 'Specifies the Field 8.';
                     CaptionClass = GetCaptionClassValue(8);
                     Editable = Field8Editable_G;
                     Style = Strong;
@@ -283,8 +252,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 9"; Rec."Field 9")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 9.';
+                    ToolTip = 'Specifies the Field 9.';
                     CaptionClass = GetCaptionClassValue(9);
                     Editable = Field9Editable_G;
                     Style = Strong;
@@ -294,8 +262,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 10"; Rec."Field 10")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 10.';
+                    ToolTip = 'Specifies the Field 10.';
                     CaptionClass = GetCaptionClassValue(10);
                     Editable = Field10Editable_G;
                     Style = Strong;
@@ -305,8 +272,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 11"; Rec."Field 11")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 11.';
+                    ToolTip = 'Specifies the Field 11.';
                     CaptionClass = GetCaptionClassValue(11);
                     Editable = Field11Editable_G;
                     Style = Strong;
@@ -316,8 +282,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 12"; Rec."Field 12")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 12.';
+                    ToolTip = 'Specifies the Field 12.';
                     CaptionClass = GetCaptionClassValue(12);
                     Editable = Field12Editable_G;
                     Style = Strong;
@@ -327,8 +292,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 13"; Rec."Field 13")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 13.';
+                    ToolTip = 'Specifies the Field 13.';
                     CaptionClass = GetCaptionClassValue(13);
                     Editable = Field13Editable_G;
                     Style = Strong;
@@ -338,8 +302,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 14"; Rec."Field 14")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 14.';
+                    ToolTip = 'Specifies the Field 14.';
                     CaptionClass = GetCaptionClassValue(14);
                     Editable = Field14Editable_G;
                     Style = Strong;
@@ -349,8 +312,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 15"; Rec."Field 15")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 15.';
+                    ToolTip = 'Specifies the Field 15.';
                     CaptionClass = GetCaptionClassValue(15);
                     Editable = Field15Editable_G;
                     Style = Strong;
@@ -360,8 +322,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 16"; Rec."Field 16")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 16.';
+                    ToolTip = 'Specifies the Field 16.';
                     CaptionClass = GetCaptionClassValue(16);
                     Editable = Field16Editable_G;
                     Style = Strong;
@@ -371,8 +332,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 17"; Rec."Field 17")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 17.';
+                    ToolTip = 'Specifies the Field 17.';
                     CaptionClass = GetCaptionClassValue(17);
                     Editable = Field17Editable_G;
                     Style = Strong;
@@ -382,8 +342,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 18"; Rec."Field 18")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 18.';
+                    ToolTip = 'Specifies the Field 18.';
                     CaptionClass = GetCaptionClassValue(18);
                     Editable = Field18Editable_G;
                     Style = Strong;
@@ -393,8 +352,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 19"; Rec."Field 19")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 19.';
+                    ToolTip = 'Specifies the Field 19.';
                     CaptionClass = GetCaptionClassValue(19);
                     Editable = Field19Editable_G;
                     Style = Strong;
@@ -404,8 +362,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 20"; Rec."Field 20")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 20.';
+                    ToolTip = 'Specifies the Field 20.';
                     CaptionClass = GetCaptionClassValue(20);
                     Editable = Field20Editable_G;
                     Style = Strong;
@@ -415,8 +372,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 21"; Rec."Field 21")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 21.';
+                    ToolTip = 'Specifies the Field 21.';
                     CaptionClass = GetCaptionClassValue(21);
                     Editable = Field21Editable_G;
                     Style = Strong;
@@ -426,8 +382,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 22"; Rec."Field 22")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 22.';
+                    ToolTip = 'Specifies the Field 22.';
                     CaptionClass = GetCaptionClassValue(22);
                     Editable = Field22Editable_G;
                     Style = Strong;
@@ -437,8 +392,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 23"; Rec."Field 23")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 23.';
+                    ToolTip = 'Specifies the Field 23.';
                     CaptionClass = GetCaptionClassValue(23);
                     Editable = Field23Editable_G;
                     Style = Strong;
@@ -448,8 +402,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 24"; Rec."Field 24")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 24.';
+                    ToolTip = 'Specifies the Field 24.';
                     CaptionClass = GetCaptionClassValue(24);
                     Editable = Field24Editable_G;
                     Style = Strong;
@@ -459,8 +412,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 25"; Rec."Field 25")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 25.';
+                    ToolTip = 'Specifies the Field 25.';
                     CaptionClass = GetCaptionClassValue(25);
                     Editable = Field25Editable_G;
                     Style = Strong;
@@ -470,8 +422,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 26"; Rec."Field 26")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 26.';
+                    ToolTip = 'Specifies the Field 26.';
                     CaptionClass = GetCaptionClassValue(26);
                     Editable = Field26Editable_G;
                     Style = Strong;
@@ -481,8 +432,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 27"; Rec."Field 27")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 27.';
+                    ToolTip = 'Specifies the Field 27.';
                     CaptionClass = GetCaptionClassValue(27);
                     Editable = Field27Editable_G;
                     Style = Strong;
@@ -492,8 +442,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 28"; Rec."Field 28")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 28.';
+                    ToolTip = 'Specifies the Field 28.';
                     CaptionClass = GetCaptionClassValue(28);
                     Editable = Field28Editable_G;
                     Style = Strong;
@@ -503,8 +452,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 29"; Rec."Field 29")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 29.';
+                    ToolTip = 'Specifies the Field 29.';
                     CaptionClass = GetCaptionClassValue(29);
                     Editable = Field29Editable_G;
                     Style = Strong;
@@ -514,8 +462,7 @@ page 5079311 "BET FN Item Distribution Lines"
                 }
                 field("Field 30"; Rec."Field 30")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 30.';
+                    ToolTip = 'Specifies the Field 30.';
                     CaptionClass = GetCaptionClassValue(30);
                     Editable = Field30Editable_G;
                     Style = Strong;
@@ -529,17 +476,16 @@ page 5079311 "BET FN Item Distribution Lines"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group(Line)
             {
                 Caption = 'Line';
                 action("Show Keep in Stock Qty.")
                 {
-                    ApplicationArea = All;
                     Caption = 'Show Keep in Stock Qty.';
-                    Tooltip = 'Show Keep in Stock Qty.';
-                    RunObject = Page "BET FN Keep In Stock Qty Lt";
+                    ToolTip = 'Show Keep in Stock Qty.';
+                    RunObject = page "BET FN Keep In Stock Qty Lt";
                     RunPageLink = "Item No." = field("Item No."),
                                   Colour = field(Colour),
                                   "Size Run" = field("Size Run"),
@@ -553,10 +499,10 @@ page 5079311 "BET FN Item Distribution Lines"
 
     trigger OnAfterGetRecord()
     var
-        Location_LT: Record Location;
         DistribLineSize_LT: Record "BET FN Distribution Line Purch";
-        PackingUnitTxt: Label 'Packing Unit';
+        Location_LT: Record Location;
         BranchTxt: Label 'Branch';
+        PackingUnitTxt: Label 'Packing Unit';
         ProposalTxt: Label 'Proposal';
         ShopClassTxt: Label 'Shop Class';
     begin
@@ -628,81 +574,81 @@ page 5079311 "BET FN Item Distribution Lines"
 
     var
         DistributionLine_GRR: RecordRef;
-        SizeCaption_G: array[30] of Code[30];
-        Descr_G: Text[80];
-        VisibilityProcessed_G: Boolean;
+        DirectShipVisible_G: Boolean;
+        Field1Editable_G: Boolean;
+        Field1Visible_G: Boolean;
+        Field2Editable_G: Boolean;
+        Field2Visible_G: Boolean;
+        Field3Editable_G: Boolean;
+        Field3Visible_G: Boolean;
+        Field4Editable_G: Boolean;
+        Field4Visible_G: Boolean;
+        Field5Editable_G: Boolean;
+        Field5Visible_G: Boolean;
+        Field6Editable_G: Boolean;
+        Field6Visible_G: Boolean;
+        Field7Editable_G: Boolean;
+        Field7Visible_G: Boolean;
+        Field8Editable_G: Boolean;
+        Field8Visible_G: Boolean;
+        Field9Editable_G: Boolean;
+        Field9Visible_G: Boolean;
+        Field10Editable_G: Boolean;
+        Field10Visible_G: Boolean;
+        Field11Editable_G: Boolean;
+        Field11Visible_G: Boolean;
+        Field12Editable_G: Boolean;
+        Field12Visible_G: Boolean;
+        Field13Editable_G: Boolean;
+        Field13Visible_G: Boolean;
+        Field14Editable_G: Boolean;
+        Field14Visible_G: Boolean;
+        Field15Editable_G: Boolean;
+        Field15Visible_G: Boolean;
+        Field16Editable_G: Boolean;
+        Field16Visible_G: Boolean;
+        Field17Editable_G: Boolean;
+        Field17Visible_G: Boolean;
+        Field18Editable_G: Boolean;
+        Field18Visible_G: Boolean;
+        Field19Editable_G: Boolean;
+        Field19Visible_G: Boolean;
+        Field20Editable_G: Boolean;
+        Field20Visible_G: Boolean;
+        Field21Editable_G: Boolean;
+        Field21Visible_G: Boolean;
+        Field22Editable_G: Boolean;
+        Field22Visible_G: Boolean;
+        Field23Editable_G: Boolean;
+        Field23Visible_G: Boolean;
+        Field24Editable_G: Boolean;
+        Field24Visible_G: Boolean;
+        Field25Editable_G: Boolean;
+        Field25Visible_G: Boolean;
+        Field26Editable_G: Boolean;
+        Field26Visible_G: Boolean;
+        Field27Editable_G: Boolean;
+        Field27Visible_G: Boolean;
+        Field28Editable_G: Boolean;
+        Field28Visible_G: Boolean;
+        Field29Editable_G: Boolean;
+        Field29Visible_G: Boolean;
+        Field30Editable_G: Boolean;
+        Field30Visible_G: Boolean;
+        FieldEditable_G: Boolean;
+        FieldEmphasize_G: Boolean;
+        LotVisible_G: Boolean;
         NosOfProposalColumnVisible: Boolean;
-        ProposalColumnVisible: Boolean;
-        RankingColumnVisible: Boolean;
-        "Ranking%ColumnVisible": Boolean;
         PackingUnitsColumnVisible: Boolean;
         ProposalColumnEditable: Boolean;
+        ProposalColumnVisible: Boolean;
+        "Ranking%ColumnVisible": Boolean;
         RankingColumnEditable: Boolean;
+        RankingColumnVisible: Boolean;
         ShopClassVisibile: Boolean;
-        DirectShipVisible_G: Boolean;
-        LotVisible_G: Boolean;
-        FieldEmphasize_G: Boolean;
-        FieldEditable_G: Boolean;
-        Field1Editable_G: Boolean;
-        Field2Editable_G: Boolean;
-        Field3Editable_G: Boolean;
-        Field4Editable_G: Boolean;
-        Field5Editable_G: Boolean;
-        Field6Editable_G: Boolean;
-        Field7Editable_G: Boolean;
-        Field8Editable_G: Boolean;
-        Field9Editable_G: Boolean;
-        Field10Editable_G: Boolean;
-        Field11Editable_G: Boolean;
-        Field12Editable_G: Boolean;
-        Field13Editable_G: Boolean;
-        Field14Editable_G: Boolean;
-        Field15Editable_G: Boolean;
-        Field16Editable_G: Boolean;
-        Field17Editable_G: Boolean;
-        Field18Editable_G: Boolean;
-        Field19Editable_G: Boolean;
-        Field20Editable_G: Boolean;
-        Field21Editable_G: Boolean;
-        Field22Editable_G: Boolean;
-        Field23Editable_G: Boolean;
-        Field24Editable_G: Boolean;
-        Field25Editable_G: Boolean;
-        Field26Editable_G: Boolean;
-        Field27Editable_G: Boolean;
-        Field28Editable_G: Boolean;
-        Field29Editable_G: Boolean;
-        Field30Editable_G: Boolean;
-        Field1Visible_G: Boolean;
-        Field2Visible_G: Boolean;
-        Field3Visible_G: Boolean;
-        Field4Visible_G: Boolean;
-        Field5Visible_G: Boolean;
-        Field6Visible_G: Boolean;
-        Field7Visible_G: Boolean;
-        Field8Visible_G: Boolean;
-        Field9Visible_G: Boolean;
-        Field10Visible_G: Boolean;
-        Field11Visible_G: Boolean;
-        Field12Visible_G: Boolean;
-        Field13Visible_G: Boolean;
-        Field14Visible_G: Boolean;
-        Field15Visible_G: Boolean;
-        Field16Visible_G: Boolean;
-        Field17Visible_G: Boolean;
-        Field18Visible_G: Boolean;
-        Field19Visible_G: Boolean;
-        Field20Visible_G: Boolean;
-        Field21Visible_G: Boolean;
-        Field22Visible_G: Boolean;
-        Field23Visible_G: Boolean;
-        Field24Visible_G: Boolean;
-        Field25Visible_G: Boolean;
-        Field26Visible_G: Boolean;
-        Field27Visible_G: Boolean;
-        Field28Visible_G: Boolean;
-        Field29Visible_G: Boolean;
-        Field30Visible_G: Boolean;
+        VisibilityProcessed_G: Boolean;
+        SizeCaption_G: array[30] of Code[30];
+        Descr_G: Text[80];
 
     procedure SetColumnVisible(TypeOfDistribution_P: Option Proposal,"Packing Unit",Ranking,"Shop Class")
     begin

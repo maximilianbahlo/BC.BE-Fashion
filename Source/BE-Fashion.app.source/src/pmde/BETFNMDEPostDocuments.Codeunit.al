@@ -69,7 +69,7 @@ codeunit 5407671 "BET FN MDE Post Documents"
             BETFNMDEProcess.Type::"One Item Picking":
                 exit(ProcessInputOneItemPicking(BETFNMDEProcess));
             else
-                Error(StrSubstNo(TypeInProgressErr, Format(BETFNMDEProcess.Type)));
+                Error(TypeInProgressErr, Format(BETFNMDEProcess.Type));
         end;
         exit(true);
     end;
@@ -81,16 +81,16 @@ codeunit 5407671 "BET FN MDE Post Documents"
     /// <returns></returns>
     procedure ProcessInputWhseReceipt(var BETFNMDEProcess: Record "BET FN MDE Process"): Boolean
     var
+        BETFNScanCheckHeader: Record "BET FN Scan Check Header";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
-        BETFNScanCheckHeader: Record "BET FN Scan Check Header";
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
         MissingLocationErr: Label 'Bitte Lagerort angeben.';
-        MissingWhseRecNoErr: Label 'Bitte Wareneingang angeben.';
         MissingQtyErr: Label 'Please insert Quantity.';
         MissingScanCheckHeaderErr: Label 'Scan header not found.';
+        MissingWhseRecNoErr: Label 'Bitte Wareneingang angeben.';
     begin
         // Reihenfolge immer
         // 1. Barcode
@@ -141,9 +141,9 @@ codeunit 5407671 "BET FN MDE Post Documents"
         Bin: Record Bin;
         ItemVariant: Record "Item Variant";
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
-        BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
-        IsHandled: Boolean;
         HasError: Boolean;
+        IsHandled: Boolean;
+        BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
 
     begin
         OnBeforeProcessInputPutAwayWhseReceipt(BETFNMDEProcess, HasError, IsHandled);
@@ -244,10 +244,10 @@ codeunit 5407671 "BET FN MDE Post Documents"
         Bin: Record Bin;
         ItemVariant: Record "Item Variant";
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
+        HasError: Boolean;
+        IsHandled: Boolean;
         BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
         ErrorText: Text;
-        IsHandled: Boolean;
-        HasError: Boolean;
     begin
         OnBeforeProcessInputFreeTake(TempBETFNMDEProcess, HasError, IsHandled);
         if IsHandled then
@@ -445,10 +445,10 @@ codeunit 5407671 "BET FN MDE Post Documents"
     procedure ProcessInputFreePutAway(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary): Boolean
     var
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
+        HasError: Boolean;
+        IsHandled: Boolean;
         BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
         ErrorText: Text;
-        IsHandled: Boolean;
-        HasError: Boolean;
     begin
         // Reihenfolge freie Einlagerung
         // 1. Quellstellplatz (Transport)
@@ -655,9 +655,9 @@ codeunit 5407671 "BET FN MDE Post Documents"
         ItemVariant: Record "Item Variant";
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         BETFNMDEPickWhseMgt: Codeunit "BET FN MDE Pick Whse Mgt";
+        IsHandled: Boolean;
         BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
         ErrorText: Text;
-        IsHandled: Boolean;
     begin
         OnBeforeProcessInputPicking(BETFNMDEProcess, IsHandled);
         if IsHandled then
@@ -752,17 +752,17 @@ codeunit 5407671 "BET FN MDE Post Documents"
     /// <returns></returns>
     procedure ProcessInputMultiPicking(var BETFNMDEProcess: Record "BET FN MDE Process"): Boolean
     var
+        BETFNPickingCarriageLine: Record "BET FN Picking Carriage Line";
         Bin: Record Bin;
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         CurrentWarehouseActivityLine: Record "Warehouse Activity Line";
-        BETFNPickingCarriageLine: Record "BET FN Picking Carriage Line";
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         BETFNMDEMultiPickWhseMgt: Codeunit "BET FN MDE Multi Pick Whse Mgt";
         BETFNMDEPickWhseMgt: Codeunit "BET FN MDE Pick Whse Mgt";
-        MissingQtyErr: Label 'Please insert Quantity.';
         MissingBinErr: Label 'Please scan bin first.';
         MissingEANErr: Label 'Please scan EAN first.';
+        MissingQtyErr: Label 'Please insert Quantity.';
         SystemErr: Label 'System error';
         WrongBarcodeErr: Label 'Wrong barcode.';
         WrongContErr: Label 'Wrong container no. scanned.';
@@ -873,19 +873,19 @@ codeunit 5407671 "BET FN MDE Post Documents"
     /// <returns></returns>
     procedure ProcessInputOneItemPicking(var BETFNMDEProcess: Record "BET FN MDE Process"): Boolean
     var
+        BETFNPickingCarriageLine: Record "BET FN Picking Carriage Line";
         Bin: Record Bin;
         Item: Record Item;
         ItemVariant: Record "Item Variant";
-        BETFNPickingCarriageLine: Record "BET FN Picking Carriage Line";
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         BETFNMDEMultiPickWhseMgt: Codeunit "BET FN MDE Multi Pick Whse Mgt";
         BETFNMDEPickWhseMgt: Codeunit "BET FN MDE Pick Whse Mgt";
-        ErrorText: Text;
         ContNotExistingErr: Label 'Container does not exist for current picking document.';
-        MissingQtyErr: Label 'Please insert quantity.';
         MissingBinErr: Label 'Please scan bin first.';
         MissingContNoErr: Label 'Please scan container no.';
         MissingEANErr: Label 'Please scan EAN first.';
+        MissingQtyErr: Label 'Please insert quantity.';
+        ErrorText: Text;
     begin
         //Behälter könnte entfallen, da es für solche Wagen nur ein Behälter existiert
         //copy from ProcessInputMultiPicking
@@ -1003,14 +1003,14 @@ codeunit 5407671 "BET FN MDE Post Documents"
         BinContent: Record "Bin Content";
         Location: Record Location;
         WarehouseJournalLine: Record "Warehouse Journal Line";
-        WhseJnlRegister: Codeunit "Whse. Jnl.-Register Line";
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
+        WhseJnlRegister: Codeunit "Whse. Jnl.-Register Line";
+        IsHandled: Boolean;
         InventoryBuffer: Decimal;
-        MissingInvErr: Label 'Insufficient inventory on bin "%1", location code "%2" for item no. "%3", variant code "%4" with inventory "%5"', Comment = '%1: bin, %2: location code, %3: item no., %4: variant code, %5: inventory buffer';
-        MissingInvBinContErr: Label 'Insufficient inventory on bin "%1", location code "%2" for item no. "%3", variant code "%4"', Comment = '%1: bin, %2: location code, %3: item no., %4: variant code';
 
         InternalErr: Label 'Internal error';
-        IsHandled: boolean;
+        MissingInvBinContErr: Label 'Insufficient inventory on bin "%1", location code "%2" for item no. "%3", variant code "%4"', Comment = '%1: bin, %2: location code, %3: item no., %4: variant code';
+        MissingInvErr: Label 'Insufficient inventory on bin "%1", location code "%2" for item no. "%3", variant code "%4" with inventory "%5"', Comment = '%1: bin, %2: location code, %3: item no., %4: variant code, %5: inventory buffer';
     begin
         BETFNMDEGeneralMgt.CheckMDEProcessContainer(BETFNMDEProcess);
 
@@ -1302,11 +1302,11 @@ codeunit 5407671 "BET FN MDE Post Documents"
     /// <param name="ToBinCode"></param>
     procedure FillWarehouseJournalLineFromMDEProcess(var WarehouseJournalLine: Record "Warehouse Journal Line"; var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; FromBinCode: Code[20]; ToBinCode: Code[20])
     var
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         FromBin: Record Bin;
         ToBin: Record Bin;
-        Location: Record Location;
-        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         ItemVariant: Record "Item Variant";
+        Location: Record Location;
         WarehouseJnlLnFuncs: Codeunit "BET FN Warehouse Jnl Ln Funcs";
     begin
         //Warehouse Journal Line aus MDE Process Container füllen. Entry Type muss außerhalb gefüllt werden
@@ -1352,10 +1352,10 @@ codeunit 5407671 "BET FN MDE Post Documents"
     /// <param name="ToBinCode"></param>
     procedure FillWarehouseJournalLineFromBinContent(BinContent: Record "Bin Content"; var WarehouseJournalLine: Record "Warehouse Journal Line"; FromBinCode: Code[20]; ToBinCode: Code[20])
     var
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         FromBin: Record Bin;
         ToBin: Record Bin;
         Location: Record Location;
-        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
     begin
         //Warehouse Journal Line aus Bin Content füllen. Entry Type muss außerhalb gefüllt werden
         BETFNBEWarehouseSetup.Get();
@@ -1418,28 +1418,28 @@ codeunit 5407671 "BET FN MDE Post Documents"
     /// <param name="TempBETFNMDEProcess"></param>
     procedure FillLastScannedFields(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary)
     var
+        BETFNScanCheckHeader: Record "BET FN Scan Check Header";
+        BETFNScanCheckLine: Record "BET FN Scan Check Line";
         Bin: Record Bin;
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         Location: Record Location;
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
-        BETFNScanCheckHeader: Record "BET FN Scan Check Header";
-        BETFNScanCheckLine: Record "BET FN Scan Check Line";
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
-        ScanWhsReceiptLastText3Lbl: Label '%1 | %2 (Outst.: %3)', Comment = '%1 %2 %3';
         FreeTakeLastTextLbl: Label '%1 | %2 | %3', Comment = '%1 %2 %3';
-        LastTextLbl: Label '%1 | %2 | %3', Comment = '%1 %2 %3';
-        PickLastTextLbl: Label '%1 | %2 | %3', Comment = '%1 %2 %3';
-        MultiLastTextLbl: Label '%1 | %2 | %3 | %4', Comment = '%1 %2 %3 %4';
-        OneItemLastTextLbl: Label '%1 | %2 | %3 | %4', Comment = '%1 %2 %3 %4';
         LastText2Lbl: Label '%1 | %2 | %3 | %4 | %5 | %6', Comment = '%1 %2 %3 %4 %5 %6';
         LastText3Lbl: Label '%1 | %2 | %3 | %4 | %5 | %6', Comment = '%1 %2 %3 %4 %5 %6';
-        ScanWhsReceiptLastTextLbl: Label '%1 Quantity %2', Comment = '%1 %2';
+        LastTextLbl: Label '%1 | %2 | %3', Comment = '%1 %2 %3';
+        MultiLastTextLbl: Label '%1 | %2 | %3 | %4', Comment = '%1 %2 %3 %4';
+        OneItemLastTextLbl: Label '%1 | %2 | %3 | %4', Comment = '%1 %2 %3 %4';
+        PickLastTextLbl: Label '%1 | %2 | %3', Comment = '%1 %2 %3';
+        ScanWhsReceiptLastText3Lbl: Label '%1 | %2 (Outst.: %3)', Comment = '%1 %2 %3';
         ScanWhsReceiptLastTextCancelLbl: Label '%1 Quantity -%2', Comment = '%1 %2';
-        FillLastTextArray: array[6] of Text;
+        ScanWhsReceiptLastTextLbl: Label '%1 Quantity %2', Comment = '%1 %2';
         FillLastText2Array: array[6] of Text;
         FillLastText3Array: array[6] of Text;
+        FillLastTextArray: array[6] of Text;
         LastText: Text;
         LastText2: Text;
         LastText3: Text;
@@ -1659,12 +1659,12 @@ codeunit 5407671 "BET FN MDE Post Documents"
     /// <param name="BETFNMDEProcess"></param>
     procedure SetFirstCurrentBin(var BETFNMDEProcess: Record "BET FN MDE Process")
     var
+        BETFNZoneGroup: Record "BET FN Zone Group";
         BinContent: Record "Bin Content";
         Location: Record Location;
-        BETFNZoneGroup: Record "BET FN Zone Group";
-        ZoneFilter: Text;
         MoreBinsTxt: Label ' (%1 more bins)', Comment = '%1';
         QtyOnBinTxt: Label 'lies %1 times on %2', Comment = '%1 %2';
+        ZoneFilter: Text;
     begin
         if (BETFNMDEProcess."Item No." = '') or (BETFNMDEProcess."Variant Code" = '') then
             exit;
@@ -1727,9 +1727,9 @@ codeunit 5407671 "BET FN MDE Post Documents"
     /// <param name="Bin"></param>
     local procedure CheckBlockValues(BETFNMDEProcess: Record "BET FN MDE Process"; Bin: Record Bin)
     var
+        BinBlockedPickingErr: Label 'Bin %1 is block for picking.', Comment = '%1: bin';
         BinBlockedTakingErr: Label 'Bin %1 blocked for taking.', Comment = '%1: bin';
         BinBlockedTransferErr: Label 'Bin %1 blocked for to-bin transfer.', Comment = '%1: bin';
-        BinBlockedPickingErr: Label 'Bin %1 is block for picking.', Comment = '%1: bin';
     begin
         //Sperrkennzeichen prüfen
         case BETFNMDEProcess.Type of

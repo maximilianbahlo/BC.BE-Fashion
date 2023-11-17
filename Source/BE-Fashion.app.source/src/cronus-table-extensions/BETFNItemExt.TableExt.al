@@ -372,7 +372,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         field(5079372; "BET FN No Of Variants"; Integer)
         {
 
-            CalcFormula = count("Item Variant" WHERE("Item No." = field("No.")));
+            CalcFormula = count("Item Variant" where("Item No." = field("No.")));
             Caption = 'Nos. of Variants';
             Editable = false;
             FieldClass = FlowField;
@@ -432,7 +432,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
                                                                                   "Drop Shipment" = field("Drop Shipment Filter"),
                                                                                   "Variant Code" = field("Variant Filter"),
                                                                                   "Posting Date" = field("Date Filter"),
-                                                                                  "BET FN Colour" = FIELD("BET FN Colour Filter"),
+                                                                                  "BET FN Colour" = field("BET FN Colour Filter"),
                                                                                   "BET FN Size Run" = field("BET FN Size Run Filter"),
                                                                                   "BET FN Size" = field("BET FN Sizes Filter")));
             Caption = 'Gross Sales (LCY)';
@@ -759,7 +759,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         }
         field(5138673; "BET FN Colour Break Down"; Boolean)
         {
-            CalcFormula = exist("BET FN Colour Position" WHERE("Item No." = field("No.")));
+            CalcFormula = exist("BET FN Colour Position" where("Item No." = field("No.")));
             Caption = 'Colour Break Down';
             Editable = false;
             FieldClass = FlowField;
@@ -799,7 +799,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         }
         field(5138683; "BET FN Price Class. Text"; Text[30])
         {
-            CalcFormula = lookup("BET FN Price Classification".Description where(code = field("BET FN Price Classification")));
+            CalcFormula = lookup("BET FN Price Classification".Description where(Code = field("BET FN Price Classification")));
             Caption = 'Price Classification Text';
             Editable = false;
             FieldClass = FlowField;
@@ -807,11 +807,11 @@ tableextension 5407857 "BET FN Item Ext" extends Item
 
 
         #endregion FN PDM
-        field(5138678; "BET FN Preview Picture"; BLOB)
+        field(5138678; "BET FN Preview Picture"; Blob)
         {
             DataClassification = CustomerContent;
             Caption = 'Picture';
-            SubType = Bitmap;
+            Subtype = Bitmap;
             ObsoleteState = Pending;
             ObsoleteReason = '#15365 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
@@ -899,7 +899,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         key("BET FN Key22"; "BET FN Ingredient")
         {
         }
-        key("BET FN Key23"; "BET FN NOS", "BET FN Replenishment by")
+        key("BET FN Key23"; "BET FN NOS", "BET FN Replenishment By")
         {
         }
         key("BET FN Key24"; "BET FN Collection")

@@ -12,43 +12,37 @@ table 5138681 "BET FN Material"
     // BEDAV FD 01.02.17 Löschen der Beschreibungszeilen
 
     Caption = 'Material';
-    LookupPageID = "BET FN Material List";
+    LookupPageId = "BET FN Material List";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
             Description = 'BEDAV USC 30.04.2013 Property NotBlank YES';
             NotBlank = true;
         }
         field(2; Description; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
             Description = 'BEDAV USC 22.07.15 Text30 => Text50';
         }
         field(3; Function; Text[80])
         {
-            DataClassification = CustomerContent;
             Caption = 'Function';
         }
         field(4; "Date of Change"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Date of Change';
         }
         field(5; "Class of Material"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Class of Material';
             TableRelation = "BET FN Material Classification";
         }
         field(12; "Ingredient Content"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Ingredient Content';
             TableRelation = "BET FN Ingredient Content";
         }
@@ -61,11 +55,10 @@ table 5138681 "BET FN Material"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(20; Picture; BLOB)
+        field(20; Picture; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
     }
 

@@ -22,34 +22,32 @@ table 5079216 "BET FN Colours Assigned"
 
     Caption = 'Colours Assigned';
     DataCaptionFields = "Item No.", "Colour Code";
-    DrillDownPageID = "BET FN Assigned Colours";
-    LookupPageID = "BET FN Assigned Colours";
+    DrillDownPageId = "BET FN Assigned Colours";
+    LookupPageId = "BET FN Assigned Colours";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(2; "Colour Code"; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'Code10=> Code35;';
             TableRelation = "BET FN Colour";
 
             trigger OnValidate()
             var
-                Vendor_LT: Record Vendor;
-                Item_LT: Record Item;
-                FashionSetup_LT: Record "BET FN Fashion Setup";
-                VendorColours_LT: Record "BET FN Vendor Colour";
                 Colour_LT: Record "BET FN Colour";
+                FashionSetup_LT: Record "BET FN Fashion Setup";
                 StatisticColour_LT: Record "BET FN Statistic Colour";
+                VendorColours_LT: Record "BET FN Vendor Colour";
                 VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
+                Item_LT: Record Item;
+                Vendor_LT: Record Vendor;
                 IsHandled: Boolean;
             begin
                 IsHandled := false;
@@ -102,7 +100,6 @@ table 5079216 "BET FN Colours Assigned"
         }
         field(4; "Colour Description"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Description = 'Text30=>Text50';
         }
@@ -116,18 +113,17 @@ table 5079216 "BET FN Colours Assigned"
         }
         field(20; "Statistic Colour Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Statistic Colour Code';
             TableRelation = "BET FN Statistic Colour";
 
             trigger OnValidate()
             var
-                StatisticColour_LT: Record "BET FN Statistic Colour";
                 FashionSetup_LT: Record "BET FN Fashion Setup";
-                ItemVariant_LT: Record "Item Variant";
-                Vendor_LT: Record Vendor;
+                StatisticColour_LT: Record "BET FN Statistic Colour";
                 VendorColours_LT: Record "BET FN Vendor Colour";
                 VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
+                ItemVariant_LT: Record "Item Variant";
+                Vendor_LT: Record Vendor;
                 IsHandled: Boolean;
             begin
                 IsHandled := false;
@@ -180,19 +176,16 @@ table 5079216 "BET FN Colours Assigned"
         }
         field(33; "Restocking by"; Enum "BET FN Replenishment By")
         {
-            DataClassification = CustomerContent;
             Caption = 'Restocking by';
             Description = 'NOS';
         }
         field(34; NOS; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'NOS';
             Description = 'NOS';
         }
         field(35; "NOS Starting Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'NOS Starting Date';
             Description = 'NOS';
 
@@ -206,7 +199,6 @@ table 5079216 "BET FN Colours Assigned"
         }
         field(36; "NOS Ending Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'NOS Ending Date';
             Description = 'NOS';
 
@@ -220,13 +212,11 @@ table 5079216 "BET FN Colours Assigned"
         }
         field(50; Picture; Media)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture';
             Description = 'PDM';
         }
         field(51; "RGB Value (Red)"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'RGB Value (Red)';
             Description = 'PDM';
 
@@ -238,7 +228,6 @@ table 5079216 "BET FN Colours Assigned"
         }
         field(52; "RGB Value (Green)"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'RGB Value (Green)';
             Description = 'PDM';
 
@@ -250,7 +239,6 @@ table 5079216 "BET FN Colours Assigned"
         }
         field(53; "RGB Value (Blue)"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'RGB Value (Blue)';
             Description = 'PDM';
 
@@ -262,12 +250,10 @@ table 5079216 "BET FN Colours Assigned"
         }
         field(54; "Picture (Media)"; MediaSet)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture (Media)';
         }
         field(5138670; "RGB Value"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'RGB Value';
             Description = 'PDM';
 
@@ -277,7 +263,7 @@ table 5079216 "BET FN Colours Assigned"
                 if CurrFieldNo = FieldNo("RGB Value") then
                     ColorFunctions_GC.RgbFromNavColorValue("RGB Value", "RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)");
 
-                ColorFunctions_GC.ImportColourImagetoColourAssigned("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)", Rec);
+                ColorFunctions_GC.ImportColourImageToColourAssigned("RGB Value (Red)", "RGB Value (Green)", "RGB Value (Blue)", Rec);
             end;
         }
     }
@@ -292,10 +278,10 @@ table 5079216 "BET FN Colours Assigned"
 
     fieldgroups
     {
-        fieldgroup(DropDown; "Colour Code", "Picture", "Colour Description", "Picture (Media)")
+        fieldgroup(DropDown; "Colour Code", Picture, "Colour Description", "Picture (Media)")
         {
         }
-        fieldgroup(Brick; "Colour Code", "Colour Description", "Picture")
+        fieldgroup(Brick; "Colour Code", "Colour Description", Picture)
         {
         }
     }
@@ -357,13 +343,13 @@ table 5079216 "BET FN Colours Assigned"
     trigger OnRename()
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        Vendor_LT: Record Vendor;
-        Item_LT: Record Item;
         VendorColour_LT: Record "BET FN Vendor Colour";
         VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
+        Item_LT: Record Item;
         PurchaseLine_LT: Record "Purchase Line";
-        RenameNotAllowedErr: Label 'Rename not allowed.';
+        Vendor_LT: Record Vendor;
         ColourCodeMustNotBeEmptyErr: Label 'Colour Code cannot be empty.';
+        RenameNotAllowedErr: Label 'Rename not allowed.';
     begin
         // beterna DAN 17.11.17 Kreditorfarben..
         FashionSetup_LT.Get();
@@ -393,8 +379,8 @@ table 5079216 "BET FN Colours Assigned"
 
     var
         Item_GT: Record Item;
-        FashCheckMgt_GC: Codeunit "BET FN Fashion Check Mgt";
         ColorFunctions_GC: Codeunit "BET FN Colour Functions FN";
+        FashCheckMgt_GC: Codeunit "BET FN Fashion Check Mgt";
         RecRefToCheck_GTR: RecordRef;
 
     procedure ValidateColour(Color_P: Integer)

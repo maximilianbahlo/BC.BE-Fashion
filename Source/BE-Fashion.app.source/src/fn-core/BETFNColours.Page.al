@@ -18,71 +18,60 @@ page 5079215 "BET FN Colours"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Statistic Colour Code.';
+                    ToolTip = 'Specifies the Statistic Colour Code.';
                     Visible = false;
                 }
                 field(Picture; Rec.Picture)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture.';
+                    ToolTip = 'Specifies the Picture.';
                 }
                 field("RGB Value"; Rec."RGB Value")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the RGB-Value.';
+                    ToolTip = 'Specifies the RGB-Value.';
                 }
                 field("RGB Value (Red)"; Rec."RGB Value (Red)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the RGB-Value (Red).';
+                    ToolTip = 'Specifies the RGB-Value (Red).';
                 }
                 field("RGB Value (Green)"; Rec."RGB Value (Green)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the RGB-Value (Green).';
+                    ToolTip = 'Specifies the RGB-Value (Green).';
                 }
                 field("RGB Value (Blue)"; Rec."RGB Value (Blue)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the RGB-Value (Blue).';
+                    ToolTip = 'Specifies the RGB-Value (Blue).';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(ColorPicker; "BET FN Color Picker")
             {
                 Caption = 'Color Picker';
-                ApplicationArea = All;
                 Visible = true;
                 SubPageLink = Code = field(Code);
             }
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -90,18 +79,17 @@ page 5079215 "BET FN Colours"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("Co&lours")
             {
                 Caption = 'Colours';
                 action("Vendor Colours")
                 {
-                    ApplicationArea = All;
                     Caption = 'Vendor Colours';
-                    Tooltip = 'Vendor Colours';
+                    ToolTip = 'Vendor Colours';
                     Image = Category;
-                    RunObject = Page "BET FN Vendor Colours";
+                    RunObject = page "BET FN Vendor Colours";
                     RunPageLink = "Colour Code" = field(Code);
                     RunPageView = sorting("Colour Code");
                     Visible = true;
@@ -115,16 +103,15 @@ page 5079215 "BET FN Colours"
                 Caption = 'Validate Colour Pictures';
                 action("Run Validate Colour Pictures")
                 {
-                    ApplicationArea = All;
                     Caption = 'Run Validate Colour Pictures';
-                    Tooltip = 'Run Validate Colour Pictures';
+                    ToolTip = 'Run Validate Colour Pictures';
                     Image = UpdateDescription;
 
                     trigger OnAction()
                     var
                         BETFNColourFunctionsFN: Codeunit "BET FN Colour Functions FN";
                     begin
-                        BETFNColourFunctionsFN.ValidateColourPictureINColourList()
+                        BETFNColourFunctionsFN.ValidateColourPictureInColourList()
                     end;
                 }
             }

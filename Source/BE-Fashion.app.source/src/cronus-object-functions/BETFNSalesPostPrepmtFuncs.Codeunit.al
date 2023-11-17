@@ -4,13 +4,7 @@
 /// </summary>
 codeunit 5079453 "BET FN Sales Post Prepmt Funcs"
 {
-    // beterna CLI 16.05.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD442 ausgelagert
-    // beterna CLI 17.05.19 Code-Isolierung: Aufruf COD442 mit unterdrücktem COMMIT
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure FillFNFieldsInLineBuffer(var PrepmtInvLineBuf_PT: Record "Prepayment Inv. Line Buffer"; SalesHeader_PT: Record "Sales Header"; SalesLine_PT: Record "Sales Line")
     begin

@@ -27,7 +27,7 @@ report 5079204 "BET FN Pstd Phys Invt Ord Diff"
                 column(USERID; UserId)
                 {
                 }
-                column(COMPANYNAME; COMPANYPROPERTY.DisplayName())
+                column(COMPANYNAME; CompanyProperty.DisplayName())
                 {
                 }
                 column(FORMAT_TODAY_0_4_; Format(Today, 0, 4))
@@ -319,7 +319,7 @@ report 5079204 "BET FN Pstd Phys Invt Ord Diff"
                     }
                     dataitem(LineDimensionLoop; "Integer")
                     {
-                        DataItemTableView = sorting(Number) where(Number = FILTER(1 ..));
+                        DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                         column(DimText; DimText)
                         {
                         }
@@ -380,7 +380,7 @@ report 5079204 "BET FN Pstd Phys Invt Ord Diff"
                     }
                     dataitem("Integer"; "Integer")
                     {
-                        DataItemTableView = sorting(Number) where(Number = CONST(1));
+                        DataItemTableView = sorting(Number) where(Number = const(1));
 
                         trigger OnPreDataItem()
                         begin
@@ -441,7 +441,7 @@ report 5079204 "BET FN Pstd Phys Invt Ord Diff"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -466,55 +466,55 @@ report 5079204 "BET FN Pstd Phys Invt Ord Diff"
     }
 
     var
-        TempPhysInvtCountBuffer: Record "Phys. Invt. Count Buffer" temporary;
         DimSetEntry: Record "Dimension Set Entry";
-        DimText: Text[120];
-        OldDimText: Text[120];
-        NoOfBufferLinesGlobal: Integer;
-        LineCount: Integer;
-        QtyPos: Decimal;
-        QtyNeg: Decimal;
-        AmountPos: Decimal;
-        AmountNeg: Decimal;
-        ShowDim: Boolean;
+        TempPhysInvtCountBuffer: Record "Phys. Invt. Count Buffer" temporary;
         Continue: Boolean;
         LineIsEmpty: Boolean;
         PrintAnEmptyLine: Boolean;
-        NewAmountPos: Decimal;
+        ShowDim: Boolean;
+        AmountNeg: Decimal;
+        AmountPos: Decimal;
         NewAmountNeg: Decimal;
-        CurrReport_PAGENOCaptionLbl: Label 'Page';
-        Posted_Phys__Inventory_Order_Difference_ListCaptionLbl: Label 'Posted Phys. Inventory Order Difference List';
-        Post__Phys__Invt__Order_Header___Posting_Date_CaptionLbl: Label 'Posting Date';
-        QtyPosCaptionLbl: Label 'Qty. Pos.';
-        QtyNegCaptionLbl: Label 'Qty. Neg.';
-        AmountPosCaptionLbl: Label 'Amount Pos.';
+        NewAmountPos: Decimal;
+        QtyNeg: Decimal;
+        QtyPos: Decimal;
+        LineCount: Integer;
+        NoOfBufferLinesGlobal: Integer;
         AmountNegCaptionLbl: Label 'Amount Neg.';
-        Posted_Phys__Invt__Order_Line__Recorded_without_Order_CaptionLbl: Label 'Recorded Without Order';
-        TotalsCaptionLbl: Label 'Totals';
-        Item_Tracking_LinesCaptionLbl: Label 'Item Tracking Lines';
-        TempPhysInvtCountBuffer__Track__Qty__Pos___Base__CaptionLbl: Label 'Qty. Pos. (Base)';
-        TempPhysInvtCountBuffer__Track__Qty__Neg___Base__CaptionLbl: Label 'Qty Neg. (Base)';
-        TempPhysInvtCountBuffer__Track__Lot_No__CaptionLbl: Label 'Lot No.';
-        TempPhysInvtCountBuffer__Track__Serial_No__CaptionLbl: Label 'Serial No.';
-        TempPhysInvtCountBuffer__Rec__Qty___Base__CaptionLbl: Label 'Recorded Qty. (Base)';
-        Recording_LinesCaptionLbl: Label 'Recording Lines';
-        TempPhysInvtCountBuffer__Rec__Lot_No__CaptionLbl: Label 'Lot No.';
-        TempPhysInvtCountBuffer__Rec__Serial_No__CaptionLbl: Label 'Serial No.';
-        TempPhysInvtCountBuffer__Rec__No__CaptionLbl: Label 'Recording No.';
-        TempPhysInvtCountBuffer__Exp__Qty___Base__CaptionLbl: Label 'Exp. Qty. (Base)';
-        Expected_Tracking_LinesCaptionLbl: Label 'Expected Item Tracking';
-        TempPhysInvtCountBuffer__Exp__Lot_No__CaptionLbl: Label 'Lot No.';
-        TempPhysInvtCountBuffer__Exp__Serial_No__CaptionLbl: Label 'Serial No.';
-        TotalsCaption_Control91Lbl: Label 'Totals';
+        AmountPosCaptionLbl: Label 'Amount Pos.';
+        CurrReport_PAGENOCaptionLbl: Label 'Page';
         DimTextCaptionLbl: Label 'Line Dimensions';
+        Expected_Tracking_LinesCaptionLbl: Label 'Expected Item Tracking';
+        Item_Tracking_LinesCaptionLbl: Label 'Item Tracking Lines';
+        Post__Phys__Invt__Order_Header___Posting_Date_CaptionLbl: Label 'Posting Date';
+        Posted_Phys__Inventory_Order_Difference_ListCaptionLbl: Label 'Posted Phys. Inventory Order Difference List';
+        Posted_Phys__Invt__Order_Line__Recorded_without_Order_CaptionLbl: Label 'Recorded Without Order';
+        QtyNegCaptionLbl: Label 'Qty. Neg.';
+        QtyPosCaptionLbl: Label 'Qty. Pos.';
+        Recording_LinesCaptionLbl: Label 'Recording Lines';
+        TempPhysInvtCountBuffer__Exp__Lot_No__CaptionLbl: Label 'Lot No.';
+        TempPhysInvtCountBuffer__Exp__Qty___Base__CaptionLbl: Label 'Exp. Qty. (Base)';
+        TempPhysInvtCountBuffer__Exp__Serial_No__CaptionLbl: Label 'Serial No.';
+        TempPhysInvtCountBuffer__Rec__Lot_No__CaptionLbl: Label 'Lot No.';
+        TempPhysInvtCountBuffer__Rec__No__CaptionLbl: Label 'Recording No.';
+        TempPhysInvtCountBuffer__Rec__Qty___Base__CaptionLbl: Label 'Recorded Qty. (Base)';
+        TempPhysInvtCountBuffer__Rec__Serial_No__CaptionLbl: Label 'Serial No.';
+        TempPhysInvtCountBuffer__Track__Lot_No__CaptionLbl: Label 'Lot No.';
+        TempPhysInvtCountBuffer__Track__Qty__Neg___Base__CaptionLbl: Label 'Qty Neg. (Base)';
+        TempPhysInvtCountBuffer__Track__Qty__Pos___Base__CaptionLbl: Label 'Qty. Pos. (Base)';
+        TempPhysInvtCountBuffer__Track__Serial_No__CaptionLbl: Label 'Serial No.';
+        TotalsCaption_Control91Lbl: Label 'Totals';
+        TotalsCaptionLbl: Label 'Totals';
+        DimText: Text[120];
+        OldDimText: Text[120];
 
     procedure CreateDiffListBuffer(PstdPhysInvtOrderLine: Record "Pstd. Phys. Invt. Order Line"; var NoOfBufferLines: Integer)
     var
+        PhysInvtCountBuffer: Record "Phys. Invt. Count Buffer";
         PstdExpPhysInvtTrack: Record "Pstd. Exp. Phys. Invt. Track";
         PstdPhysInvtRecordLine: Record "Pstd. Phys. Invt. Record Line";
-        PhysInvtCountBuffer: Record "Phys. Invt. Count Buffer";
-        NextLineNo: Integer;
         LastLineNo: Integer;
+        NextLineNo: Integer;
     begin
         NoOfBufferLines := 0;
 

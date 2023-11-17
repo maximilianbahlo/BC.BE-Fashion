@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5079444 "BET FN Purchase Posting Funcs"
 {
-    // beterna SKe 06.05.2019 - erstellt.
-    // beterna CLI 09.08.2019 - setzen Whse. Allow Change Qty. in EK-Kopf
 
-    trigger OnRun()
-    begin
-    end;
 
     /// <summary>
     /// Run codeunit "Purch.-Post" without commits
@@ -96,11 +91,11 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
 
     procedure CreateAndPostCrMemo_FN(PurchInvHeaderNo_P: Code[20])
     var
+        GLAccount_LT: Record "G/L Account";
         PurchInvHeader_LT: Record "Purch. Inv. Header";
+        PurchInvLine_LT: Record "Purch. Inv. Line";
         PurchaseHeader_LT: Record "Purchase Header";
         PurchaseLine_LT: Record "Purchase Line";
-        PurchInvLine_LT: Record "Purch. Inv. Line";
-        GLAccount_LT: Record "G/L Account";
         NextLineNo_L: Integer;
     begin
         // beterna SKe 07.05.2019
@@ -212,8 +207,8 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
 
     local procedure ModifyPurchRcptHeaders_FN(var PurchRcptHeader_PTT: Record "Purch. Rcpt. Header" temporary)
     var
-        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
         PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
+        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
     begin
         // beterna SKe 07.05.2019
         // "Received Not Invoiced" auf Einkaufslieferung setzen
@@ -343,8 +338,8 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
 
     procedure DeleteDropShipmentLinksOnAssocSalesLine(var PurchaseLine_PT: Record "Purchase Line")
     var
-        SalesOrderLine_LT: Record "Sales Line";
         PurchaseLine_LT: Record "Purchase Line";
+        SalesOrderLine_LT: Record "Sales Line";
     begin
         // beterna SKe 09.05.2019
         // Löschen der (Drop Shipment) Verknüpfung zur Sales Line
@@ -461,13 +456,13 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
     procedure OvershipQtyCorrection_FN(var PurchaseHeader_PT: Record "Purchase Header")
     var
         PurchaseLine_LT: Record "Purchase Line";
-        ReleasePurchaseDocument_LC: Codeunit "Release Purchase Document";
         PurchaseLineFlags_LC: Codeunit "BET FN Purchase Line Flags";
+        ReleasePurchaseDocument_LC: Codeunit "Release Purchase Document";
+        AtLeastOneLineCorrected_L: Boolean;
+        IsHandled: Boolean;
         QtyToCorrect_L: Decimal;
         QtyToReceive_L: Decimal;
         SourceQty_L: Decimal;
-        AtLeastOneLineCorrected_L: Boolean;
-        IsHandled: Boolean;
     begin
         // beterna SKe 10.05.2019 - aus COD90
         // Überlieferte Menge aktualisieren
@@ -525,8 +520,8 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
 
     procedure CheckReturnReason_FN(PurchHeader_PT: Record "Purchase Header")
     var
-        PurchLine_LT: Record "Purchase Line";
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        PurchLine_LT: Record "Purchase Line";
         ItemLinesExistingWithoutReturnCodeErr: Label 'Item lines existing without return reason code.';
     begin
         // beterna SKe 10.05.2019 - aus COD90
@@ -561,9 +556,9 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
 
     procedure CheckPurchaseInvoiceOrCRMemoItemWithoutShipment_FN(PurchaseHeader_PT: Record "Purchase Header")
     var
-        PurchaseLine_LT: Record "Purchase Line";
-        Location_LT: Record Location;
         Item_LT: Record Item;
+        Location_LT: Record Location;
+        PurchaseLine_LT: Record "Purchase Line";
         ItemsWithoutShipmentNotAllowedErr: Label 'Document with items without a shipment is not allowed (Document %1, line %2) for location %3.', Comment = '%1 %2 %3';
     begin
         // beterna CLI 17.10.2018...

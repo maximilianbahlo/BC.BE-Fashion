@@ -7,10 +7,11 @@ page 5407617 "BET FN BI Test Tool CardPart"
     Caption = 'Comparison Sales and Purchase';
     PageType = CardPart;
     SourceTable = "BET FN BI Test Tool Results";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Sale)
             {
@@ -29,7 +30,6 @@ page 5407617 "BET FN BI Test Tool CardPart"
                         Caption = 'Sale Quantity';
                         field("NAV Sale Quantity"; Rec."NAV Sale Quantity")
                         {
-                            ApplicationArea = All;
                             Caption = 'NAV Sale Quantity';
                             Style = Unfavorable;
                             StyleExpr = ErrorSaleQuantity;
@@ -37,7 +37,6 @@ page 5407617 "BET FN BI Test Tool CardPart"
                         }
                         field("BI Sale Quantity"; Rec."BI Sale Quantity")
                         {
-                            ApplicationArea = All;
                             Caption = 'BI Sale Quantity';
                             Style = Unfavorable;
                             StyleExpr = ErrorSaleQuantity;
@@ -50,7 +49,6 @@ page 5407617 "BET FN BI Test Tool CardPart"
 
                         field("NAV Sale Cost Amount"; Rec."NAV Sale Cost Amount")
                         {
-                            ApplicationArea = All;
                             Caption = 'NAV Sale Cost Amount';
                             Style = Unfavorable;
                             StyleExpr = ErrorSaleCostAmount;
@@ -58,7 +56,6 @@ page 5407617 "BET FN BI Test Tool CardPart"
                         }
                         field("BI Sale Cost Amount"; Rec."BI Sale Cost Amount")
                         {
-                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorSaleCostAmount;
                             ToolTip = 'Specifies the value of the BI Sale Cost Amount field.';
@@ -71,7 +68,6 @@ page 5407617 "BET FN BI Test Tool CardPart"
 
                         field("NAV Sale Gross Amount"; Rec."NAV Sale Gross Amount")
                         {
-                            ApplicationArea = All;
                             Caption = 'NAV Sale Gross Value';
                             Style = Unfavorable;
                             StyleExpr = ErrorSaleGrossValue;
@@ -79,7 +75,6 @@ page 5407617 "BET FN BI Test Tool CardPart"
                         }
                         field("BI Sale Gross Amount"; Rec."BI Sale Gross Amount")
                         {
-                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorSaleGrossValue;
                             ToolTip = 'Specifies the value of the BI Sale Gross Amount field.';
@@ -92,7 +87,6 @@ page 5407617 "BET FN BI Test Tool CardPart"
 
                         field("NAV Sale Margin"; Rec."NAV Sale Margin")
                         {
-                            ApplicationArea = All;
                             Caption = 'NAV Sale Margin';
                             Style = Unfavorable;
                             StyleExpr = ErrorSaleMargin;
@@ -100,7 +94,6 @@ page 5407617 "BET FN BI Test Tool CardPart"
                         }
                         field("BI Sale Margin"; Rec."BI Sale Margin")
                         {
-                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorSaleMargin;
                             ToolTip = 'Specifies the value of the BI Sale Margin field.';
@@ -113,7 +106,6 @@ page 5407617 "BET FN BI Test Tool CardPart"
 
                         field("NAV Sale Average Gross Price"; Rec."NAV Sale Average Gross Price")
                         {
-                            ApplicationArea = All;
                             Caption = 'NAV Sale Average Gross Price';
                             Style = Unfavorable;
                             StyleExpr = ErrorSaleAvgGrossPrice;
@@ -121,7 +113,6 @@ page 5407617 "BET FN BI Test Tool CardPart"
                         }
                         field("BI Sale Average Gross Price"; Rec."BI Sale Average Gross Price")
                         {
-                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorSaleAvgGrossPrice;
                             ToolTip = 'Specifies the value of the BI Sale Average Gross Price field.';
@@ -134,7 +125,6 @@ page 5407617 "BET FN BI Test Tool CardPart"
 
                         field("NAV Sale Disc Amount Gross"; Rec."NAV Sale Disc Amount Gross")
                         {
-                            ApplicationArea = All;
                             Caption = 'NAV Sale Disc Amount Gross';
                             Style = Unfavorable;
                             StyleExpr = ErrorSaleDiscAmountGross;
@@ -142,7 +132,6 @@ page 5407617 "BET FN BI Test Tool CardPart"
                         }
                         field("BI Sale Disc Amount Gross"; Rec."BI Sale Disc Amount Gross")
                         {
-                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorSaleDiscAmountGross;
                             ToolTip = 'Specifies the value of the BI Sale Disc Amount Gross field.';
@@ -163,7 +152,6 @@ page 5407617 "BET FN BI Test Tool CardPart"
                         Caption = 'Purchase Quantity (incl. Credit Memo)';
                         field("NAV Purch Quantity Incl CrMemo"; Rec."NAV Purch Quantity Incl CrMemo")
                         {
-                            ApplicationArea = All;
                             Caption = 'NAV Purch Quantity Incl CrMemo';
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchQuantityInclCrMemo;
@@ -171,7 +159,6 @@ page 5407617 "BET FN BI Test Tool CardPart"
                         }
                         field("BI Purch Quantity Incl CrMemo"; Rec."BI Purch Quantity Incl CrMemo")
                         {
-                            ApplicationArea = All;
                             Caption = 'BI Purch Quantity Incl CrMemo';
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchQuantityInclCrMemo;
@@ -183,7 +170,6 @@ page 5407617 "BET FN BI Test Tool CardPart"
                         Caption = 'Value EP (incl. Return)';
                         field("NAV Purch Cost Amt Incl CrMemo"; Rec."NAV Purch Cost Amt Incl CrMemo")
                         {
-                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchCostAmtInclCrMemo;
                             ToolTip = 'Specifies the value of the NAV Purch Cost Amt Incl CrMemo field.';
@@ -191,7 +177,6 @@ page 5407617 "BET FN BI Test Tool CardPart"
                         }
                         field("BI Purch Cost Amt Incl CrMemo"; Rec."BI Purch Cost Amt Incl CrMemo")
                         {
-                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchCostAmtInclCrMemo;
                             ToolTip = 'Specifies the value of the BI Purch Cost Amt Incl CrMemo field.';
@@ -203,7 +188,6 @@ page 5407617 "BET FN BI Test Tool CardPart"
                         Caption = 'Value VK (incl. Return)';
                         field("NAV Purch Gross Value Incl CrM"; Rec."NAV Purch Gross Value Incl CrM")
                         {
-                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchGrossValueInclCrMemo;
                             ToolTip = 'Specifies the value of the NAV Purch Gross Value Incl CrMemo field.';
@@ -211,7 +195,6 @@ page 5407617 "BET FN BI Test Tool CardPart"
                         }
                         field("BI Purch Gross Value Incl CrM"; Rec."BI Purch Gross Value Incl CrM")
                         {
-                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchGrossValueInclCrMemo;
                             ToolTip = 'Specifies the value of the BI Purch Gross Value Incl CrMemo field.';
@@ -223,7 +206,6 @@ page 5407617 "BET FN BI Test Tool CardPart"
                         Caption = 'Span (incl. Return)';
                         field("NAV Purch Margin Sale Incl CrM"; Rec."NAV Purch Margin Sale Incl CrM")
                         {
-                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchMarginInclCrMemo;
                             ToolTip = 'Specifies the value of the NAV Purch Margin Sale Incl CrM field.';
@@ -231,7 +213,6 @@ page 5407617 "BET FN BI Test Tool CardPart"
                         }
                         field("BI Purch Margin Sale Incl CrM"; Rec."BI Purch Margin Sale Incl CrM")
                         {
-                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchMarginInclCrMemo;
                             ToolTip = 'Specifies the value of the BI Purch Margin Sale Incl CrM field.';
@@ -243,7 +224,6 @@ page 5407617 "BET FN BI Test Tool CardPart"
                         Caption = 'Amount (incl. Rearrangement)';
                         field("NAV Purch Quantity Incl Trans"; Rec."NAV Purch Quantity Incl Trans")
                         {
-                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchQuantityInclTrans;
                             ToolTip = 'Specifies the value of the NAV Purch Quantity Incl Transfer field.';
@@ -251,7 +231,6 @@ page 5407617 "BET FN BI Test Tool CardPart"
                         }
                         field("BI Purch Quantity Incl Trans"; Rec."BI Purch Quantity Incl Trans")
                         {
-                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchQuantityInclTrans;
                             ToolTip = 'Specifies the value of the BI Purch Quantity Incl Transfer field.';
@@ -263,7 +242,6 @@ page 5407617 "BET FN BI Test Tool CardPart"
                         Caption = 'Value EP (incl. Rearrangement)';
                         field("NAV Purch Cost Amt Incl Trans"; Rec."NAV Purch Cost Amt Incl Trans")
                         {
-                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchCostAmtInclTrans;
                             ToolTip = 'Specifies the value of the NAV Purch Cost Amt Incl Transfer field.';
@@ -271,7 +249,6 @@ page 5407617 "BET FN BI Test Tool CardPart"
                         }
                         field("BI Purch Cost Amt Incl Trans"; Rec."BI Purch Cost Amt Incl Trans")
                         {
-                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchCostAmtInclTrans;
                             ToolTip = 'Specifies the value of the BI Purch Cost Amt Incl Transfer field.';
@@ -283,7 +260,6 @@ page 5407617 "BET FN BI Test Tool CardPart"
                         Caption = 'Value VK (incl. Rearrangement)';
                         field("NAV Purch Gross Value Incl Tra"; Rec."NAV Purch Gross Value Incl Tra")
                         {
-                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchGrossValueInclTrans;
                             ToolTip = 'Specifies the value of the NAV Purch Gross Value Incl Transfer field.';
@@ -291,7 +267,6 @@ page 5407617 "BET FN BI Test Tool CardPart"
                         }
                         field("BI Purch Gross Value Incl Tra"; Rec."BI Purch Gross Value Incl Tra")
                         {
-                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchGrossValueInclTrans;
                             ToolTip = 'Specifies the value of the BI Purch Gross Value Incl Transfer field.';
@@ -303,7 +278,6 @@ page 5407617 "BET FN BI Test Tool CardPart"
                         Caption = 'Span (incl. Rearrangement)';
                         field("NAV Purch Margin Sale Incl Tra"; Rec."NAV Purch Margin Sale Incl Tra")
                         {
-                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchMarginInclTrans;
                             ToolTip = 'Specifies the value of the NAV Purch Margin Sale Incl Tra field.';
@@ -311,7 +285,6 @@ page 5407617 "BET FN BI Test Tool CardPart"
                         }
                         field("BI Purch Margin Sale Incl Tra"; Rec."BI Purch Margin Sale Incl Tra")
                         {
-                            ApplicationArea = All;
                             Style = Unfavorable;
                             StyleExpr = ErrorPurchMarginInclTrans;
                             ToolTip = 'Specifies the value of the BI Purch Margin Sale Incl Tra field.';
@@ -333,20 +306,20 @@ page 5407617 "BET FN BI Test Tool CardPart"
     end;
 
     var
-        ErrorSaleQuantity: Boolean;
-        ErrorSaleCostAmount: Boolean;
-        ErrorSaleGrossValue: Boolean;
-        ErrorSaleMargin: Boolean;
-        ErrorSaleAvgGrossPrice: Boolean;
-        ErrorSaleDiscAmountGross: Boolean;
-        ErrorPurchQuantityInclCrMemo: Boolean;
-        ErrorPurchQuantityInclTrans: Boolean;
         ErrorPurchCostAmtInclCrMemo: Boolean;
         ErrorPurchCostAmtInclTrans: Boolean;
         ErrorPurchGrossValueInclCrMemo: Boolean;
         ErrorPurchGrossValueInclTrans: Boolean;
         ErrorPurchMarginInclCrMemo: Boolean;
         ErrorPurchMarginInclTrans: Boolean;
+        ErrorPurchQuantityInclCrMemo: Boolean;
+        ErrorPurchQuantityInclTrans: Boolean;
+        ErrorSaleAvgGrossPrice: Boolean;
+        ErrorSaleCostAmount: Boolean;
+        ErrorSaleDiscAmountGross: Boolean;
+        ErrorSaleGrossValue: Boolean;
+        ErrorSaleMargin: Boolean;
+        ErrorSaleQuantity: Boolean;
 
     local procedure SetStyle()
     begin

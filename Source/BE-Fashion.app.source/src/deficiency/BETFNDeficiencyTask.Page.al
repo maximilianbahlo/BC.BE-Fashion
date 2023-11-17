@@ -12,48 +12,41 @@ page 5594095 "BET FN Deficiency Task"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control5079208)
             {
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Description 2"; Rec."Description 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description 2.';
+                    ToolTip = 'Specifies the Description 2.';
                 }
                 field("Base Quantity"; Rec."Base Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Base Quantity.';
+                    ToolTip = 'Specifies the Base Quantity.';
                 }
                 field("Price (LCY)"; Rec."Price (LCY)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Price (LCY).';
+                    ToolTip = 'Specifies the Price (LCY).';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079201; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }

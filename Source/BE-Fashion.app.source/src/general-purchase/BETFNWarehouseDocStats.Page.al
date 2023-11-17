@@ -14,83 +14,72 @@ page 5232534 "BET FN Warehouse Doc Stats"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Control1117300001)
             {
                 ShowCaption = false;
                 label(OutstandingQuantity)
                 {
-                    ApplicationArea = All;
                     Caption = 'Outstanding Quantity';
                     Visible = OutstandingQuantityVisible;
                 }
                 label(Quantity)
                 {
-                    ApplicationArea = All;
                     Caption = 'Quantity';
                     Visible = QuantityVisible;
                 }
                 field(Quantity_G; VarQuantity_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity.';
+                    ToolTip = 'Specifies the Quantity.';
                     BlankZero = true;
                     Caption = 'Quantity';
                     DecimalPlaces = 0 : 5;
                 }
                 field(Amount_G; VarAmount_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Amount.';
+                    ToolTip = 'Specifies the Amount.';
                     BlankZero = true;
                     Caption = 'Amount';
                 }
                 field(CurrencyCode_G; VarCurrencyCode_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Currency Code.';
+                    ToolTip = 'Specifies the Currency Code.';
                     Caption = 'Currency Code';
                 }
                 field(AmountLCY_G; VarAmountLCY_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Amount (LCY).';
+                    ToolTip = 'Specifies the Amount (LCY).';
                     BlankZero = true;
                     Caption = 'Amount (LCY)';
                 }
                 field(DelivStatus12; DeliveryStatus_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Delivery Status %.';
+                    ToolTip = 'Specifies the Delivery Status %.';
                     Caption = 'Delivery Status %';
                     Visible = DelivStatus12Visible;
                 }
                 field(DelivStatus22; TotalOrderAmtLCY_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Outstanding Order Amount net (LCY).';
+                    ToolTip = 'Specifies the Outstanding Order Amount net (LCY).';
                     Caption = 'Outst. Order Amount net (LCY)';
                     Visible = DelivStatus22Visible;
                 }
                 field(DelivStatus32; TotalOrderAmtWorkdateLCY_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the outstanding net Order Amount (LCY).';
+                    ToolTip = 'Specifies the outstanding net Order Amount (LCY).';
                     Caption = 'Upto today outst. Order Amount net (LCY)';
                     Visible = DelivStatus32Visible;
                 }
                 field(DelivStatus42; OtherAllocatedAmtLCY_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Already allocated net Order Amount (LCY).';
+                    ToolTip = 'Specifies the Already allocated net Order Amount (LCY).';
                     Caption = 'Already allocated Order Amount net (LCY)';
                     Visible = DelivStatus42Visible;
                 }
                 field(DelivStatus52; NotAllocOrdersDueLCY_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the not allocated, due Order Amount net (LCY).';
+                    ToolTip = 'Specifies the not allocated, due Order Amount net (LCY).';
                     Caption = 'Not allocated, due Order Amount net (LCY)';
                     Visible = DelivStatus52Visible;
                 }
@@ -100,14 +89,12 @@ page 5232534 "BET FN Warehouse Doc Stats"
                 ShowCaption = false;
                 label(LabelToShip)
                 {
-                    ApplicationArea = All;
                     Caption = 'Quantity to ship / to receive';
                     Visible = LabelToShipVisible;
                 }
                 field(QuantityShip; QuantityShip_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity.';
+                    ToolTip = 'Specifies the Quantity.';
                     BlankZero = true;
                     Caption = 'Quantity';
                     DecimalPlaces = 0 : 5;
@@ -115,23 +102,20 @@ page 5232534 "BET FN Warehouse Doc Stats"
                 }
                 field(AmountShip; AmountShip_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Amount.';
+                    ToolTip = 'Specifies the Amount.';
                     BlankZero = true;
                     Caption = 'Amount';
                     Visible = AmountShipVisible;
                 }
                 field(CurrencyCode; VarCurrencyCode_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Currency Code.';
+                    ToolTip = 'Specifies the Currency Code.';
                     Caption = 'Currency Code';
                     Visible = CurrencyCodeVisible;
                 }
                 field(AmountLCYShip; AmountLCYShip_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Amount (LCY).';
+                    ToolTip = 'Specifies the Amount (LCY).';
                     BlankZero = true;
                     Caption = 'Amount (LCY)';
                     Visible = AmountLCYShipVisible;
@@ -171,26 +155,9 @@ page 5232534 "BET FN Warehouse Doc Stats"
     end;
 
     var
-        VarQuantity_G: Decimal;
-        VarAmount_G: Decimal;
-        VarCurrencyCode_G: Code[10];
-        VarAmountLCY_G: Decimal;
-        QuantityShip_G: Decimal;
-        AmountShip_G: Decimal;
-        AmountLCYShip_G: Decimal;
-        IsCalledFromPostedDoc_G: Boolean;
-        TotalOrderAmtLCY_G: Decimal;
-        TotalOrderAmtWorkdateLCY_G: Decimal;
-        OtherAllocatedAmtLCY_G: Decimal;
-        NotAllocOrdersDueLCY_G: Decimal;
-        DeliveryStatus_G: Decimal;
-        LabelToShipVisible: Boolean;
-        OutstandingQuantityVisible: Boolean;
-        QuantityShipVisible: Boolean;
+        AmountLCYShipVisible: Boolean;
         AmountShipVisible: Boolean;
         CurrencyCodeVisible: Boolean;
-        AmountLCYShipVisible: Boolean;
-        QuantityVisible: Boolean;
         DelivStatus11Visible: Boolean;
         DelivStatus12Visible: Boolean;
         DelivStatus21Visible: Boolean;
@@ -201,17 +168,34 @@ page 5232534 "BET FN Warehouse Doc Stats"
         DelivStatus42Visible: Boolean;
         DelivStatus51Visible: Boolean;
         DelivStatus52Visible: Boolean;
+        IsCalledFromPostedDoc_G: Boolean;
+        LabelToShipVisible: Boolean;
+        OutstandingQuantityVisible: Boolean;
+        QuantityShipVisible: Boolean;
+        QuantityVisible: Boolean;
+        VarCurrencyCode_G: Code[10];
+        AmountLCYShip_G: Decimal;
+        AmountShip_G: Decimal;
+        DeliveryStatus_G: Decimal;
+        NotAllocOrdersDueLCY_G: Decimal;
+        OtherAllocatedAmtLCY_G: Decimal;
+        QuantityShip_G: Decimal;
+        TotalOrderAmtLCY_G: Decimal;
+        TotalOrderAmtWorkdateLCY_G: Decimal;
+        VarAmount_G: Decimal;
+        VarAmountLCY_G: Decimal;
+        VarQuantity_G: Decimal;
 
     procedure CalculateValues(DocumentNo_P: Code[20]; TableID_P: Integer; var Quantity_P: Decimal; var Amount_P: Decimal; var CurrencyCode_P: Code[10]; var AmountLCY_P: Decimal)
     var
-        WhseShpmtLineTotal_LT: Record "Warehouse Shipment Line";
-        PostedWhseShpmtLineTotal_LT: Record "Posted Whse. Shipment Line";
-        WhseShpmtHeader_LT: Record "Warehouse Shipment Header";
-        PostedWhseShpmtHeader_LT: Record "Posted Whse. Shipment Header";
-        WhseRcptLineTotal_LT: Record "Warehouse Receipt Line";
-        PostedWhseRcptLineTotal_LT: Record "Posted Whse. Receipt Line";
-        WhseRcptHeader_LT: Record "Warehouse Receipt Header";
         PostedWhseRcptHeader_LT: Record "Posted Whse. Receipt Header";
+        PostedWhseRcptLineTotal_LT: Record "Posted Whse. Receipt Line";
+        PostedWhseShpmtHeader_LT: Record "Posted Whse. Shipment Header";
+        PostedWhseShpmtLineTotal_LT: Record "Posted Whse. Shipment Line";
+        WhseRcptHeader_LT: Record "Warehouse Receipt Header";
+        WhseRcptLineTotal_LT: Record "Warehouse Receipt Line";
+        WhseShpmtHeader_LT: Record "Warehouse Shipment Header";
+        WhseShpmtLineTotal_LT: Record "Warehouse Shipment Line";
         WhseShpmtHeaderFunctions_LC: Codeunit "BET FN Whse Shpt Hdr Funcs";
     begin
         Quantity_P := 0;

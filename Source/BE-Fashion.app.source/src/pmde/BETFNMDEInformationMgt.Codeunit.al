@@ -5,9 +5,6 @@
 codeunit 5407680 "BET FN MDE Information Mgt"
 {
 
-    trigger OnRun()
-    begin
-    end;
 
 
     procedure GetMDEScanTitle(): Text[20]
@@ -52,9 +49,9 @@ codeunit 5407680 "BET FN MDE Information Mgt"
     var
         TempWarehouseActivityHeader_LTT: Record "Warehouse Activity Header" temporary;
         MDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
-        NoOfDocumentsAllow_L: Integer;
-        DocsCounter_L: Integer;
         EnoughDocs_L: Boolean;
+        DocsCounter_L: Integer;
+        NoOfDocumentsAllow_L: Integer;
     begin
         NoOfDocumentsAllow_L := 0; //all Anzeigen
         if InputBarcode_P <> '' then begin
@@ -110,8 +107,8 @@ codeunit 5407680 "BET FN MDE Information Mgt"
 
     local procedure CheckAndChooseWhseActivityHeader(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"): Boolean
     var
-        WarehouseActivityLine_LT: Record "Warehouse Activity Line";
         TempWarehouseActivityHeader_LTT: Record "Warehouse Activity Header" temporary;
+        WarehouseActivityLine_LT: Record "Warehouse Activity Line";
     begin
         //Existiert nur ein Warehouse Activity, wenn nicht Auswählen lassen
         WarehouseActivityLine_LT.Reset();
@@ -199,8 +196,8 @@ codeunit 5407680 "BET FN MDE Information Mgt"
 
     procedure ShowCalcValueLines(WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
-        WarehouseActivityLine_LT: Record "Warehouse Activity Line";
         TempWarehouseActivityLine_LTT: Record "Warehouse Activity Line" temporary;
+        WarehouseActivityLine_LT: Record "Warehouse Activity Line";
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
     begin
         //die berechneten Werte aus CalcValues auf POS Ebene anzeigen

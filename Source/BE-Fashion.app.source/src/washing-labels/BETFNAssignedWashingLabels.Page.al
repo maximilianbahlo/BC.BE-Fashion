@@ -17,21 +17,19 @@ page 5079345 "BET FN Assigned Washing Labels"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                     Visible = false;
                 }
                 field("Washing Label Code"; Rec."Washing Label Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Washing Label Code.';
+                    ToolTip = 'Specifies the Washing Label Code.';
 
                     trigger OnValidate()
                     begin
@@ -40,23 +38,19 @@ page 5079345 "BET FN Assigned Washing Labels"
                 }
                 field("Washing Label Type"; Rec."Washing Label Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Washing Label Type.';
+                    ToolTip = 'Specifies the Washing Label Type.';
                 }
                 field("Washing Label Description"; Rec."Washing Label Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Washing Label Description.';
+                    ToolTip = 'Specifies the Washing Label Description.';
                 }
                 field(Picture; Rec.Picture)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture.';
+                    ToolTip = 'Specifies the Picture.';
                 }
                 field(Sequence; Rec.Sequence)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sequence.';
+                    ToolTip = 'Specifies the Sequence.';
                 }
             }
         }

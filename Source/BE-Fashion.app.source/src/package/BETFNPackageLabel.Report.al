@@ -135,14 +135,14 @@ report 5407507 "BET FN Package Label"
             var
                 BETFNFashionSetup: Record "BET FN Fashion Setup";
                 Customer_LT: Record Customer;
-                ShippingAgent_LT: Record "Shipping Agent";
                 Location_LT: Record Location;
-                FormatAddress_LC: Codeunit "BET FN Format Address Funcs";
+                ShippingAgent_LT: Record "Shipping Agent";
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
+                FormatAddress_LC: Codeunit "BET FN Format Address Funcs";
                 BETFNICDSShipmentMgt: Codeunit "BET FN ICDS Shipment Mgt.";
-                VatIdNoLbl: Label 'VAT-ID No.: ';
                 PackageFromLbl: Label 'Package %1 of %2', Comment = '%1 %2';
+                VatIdNoLbl: Label 'VAT-ID No.: ';
             begin
                 WhseShipmentHeader_GT.Get("Shipment No.");
 
@@ -227,31 +227,31 @@ report 5407507 "BET FN Package Label"
     }
 
     var
-        WhseShipmentHeader_GT: Record "Warehouse Shipment Header";
         CompanyInfo_GT: Record "Company Information";
         Customer_GT: Record Customer;
+        WhseShipmentHeader_GT: Record "Warehouse Shipment Header";
         FormatAddr: Codeunit "Format Address";
-        ShipToAddr: array[8] of Text[50];
-        ShippingAgentText_G: Text[250];
+        CountPackages_G: Boolean;
         CustomerNo_G: Code[20];
-        CompTextArr_G: array[2] of Text[50];
-        CustomerTextArr_G: array[2] of Text[50];
-        CompanyAddr_G: array[8] of Text[50];
-        ConsigneeAddr: array[8] of Text[50];
-        PackageNoText_G: Text[30];
         CurrentPackageNo_G: Integer;
         PackageCount_G: Integer;
-        CountPackages_G: Boolean;
-        Name_G: Text[50];
-        Kunde_CaptionLbl: Label 'Customer:';
-        Lieferdatum_CaptionLbl: Label 'Deliv. Date.:';
-        Paketnr__CaptionLbl: Label 'Package No.:';
-        WA_Nr_CaptionLbl: Label 'Whs.No.';
-        Lieferung_an_CaptionLbl: Label 'Delivery adress:';
-        WhseShptNoBarcodeBase64: Text;
-        PackageNoBarcodeBase64: Text;
         Absender_CaptionLbl: Label 'Sender:';
         Consignee_CaptionLbl: Label 'Consignee address:';
+        Kunde_CaptionLbl: Label 'Customer:';
+        Lieferdatum_CaptionLbl: Label 'Deliv. Date.:';
+        Lieferung_an_CaptionLbl: Label 'Delivery adress:';
+        Paketnr__CaptionLbl: Label 'Package No.:';
+        WA_Nr_CaptionLbl: Label 'Whs.No.';
+        PackageNoBarcodeBase64: Text;
+        WhseShptNoBarcodeBase64: Text;
+        PackageNoText_G: Text[30];
+        CompanyAddr_G: array[8] of Text[50];
+        CompTextArr_G: array[2] of Text[50];
+        ConsigneeAddr: array[8] of Text[50];
+        CustomerTextArr_G: array[2] of Text[50];
+        Name_G: Text[50];
+        ShipToAddr: array[8] of Text[50];
+        ShippingAgentText_G: Text[250];
 
     procedure SetPackageCount(CountPackages_P: Boolean; CurrentPackageNo_P: Integer; PackageCount_P: Integer)
     begin

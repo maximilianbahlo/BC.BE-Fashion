@@ -8,12 +8,13 @@ page 5407560 "BET FN Mobile Storemngr Act2"
     PageType = CardPart;
     RefreshOnActivate = true;
     SourceTable = "BET FN Store Mgt Cue";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
-            cuegroup("Item")
+            cuegroup(Item)
             {
                 Caption = 'Item';
                 Visible = ItemActionsVisible;
@@ -22,23 +23,21 @@ page 5407560 "BET FN Mobile Storemngr Act2"
                 {
                     action("Item Information")
                     {
-                        ApplicationArea = All;
                         Caption = 'Item Information';
                         ToolTip = 'Let''s you scan a barcode and shows you available information for that item variant.';
                         Image = TileInfo;
-                        RunObject = Page "BET FN Mobile Item Inf Scn";
+                        RunObject = page "BET FN Mobile Item Inf Scn";
                     }
                     action("Item Search")
                     {
-                        ApplicationArea = All;
                         Caption = 'Item Search';
                         ToolTip = 'Open the item search';
                         Image = TileInfo;
-                        RunObject = Page "BET FN Item Search Mobile";
+                        RunObject = page "BET FN Item Search Mobile";
                     }
                 }
             }
-            cuegroup("Documents")
+            cuegroup(Documents)
             {
                 Caption = 'Documents';
                 Visible = DocumentActionsVisible;
@@ -47,7 +46,6 @@ page 5407560 "BET FN Mobile Storemngr Act2"
                 {
                     action("Create New Transfer Order")
                     {
-                        ApplicationArea = All;
                         Caption = 'New Transfer Order';
                         ToolTip = 'Creates a new transfer order in order to perform a manual transfer.';
                         Image = TileNew;
@@ -72,16 +70,14 @@ page 5407560 "BET FN Mobile Storemngr Act2"
                     }
                     action("New Item Request")
                     {
-                        ApplicationArea = All;
                         Caption = 'New Item Request';
                         ToolTip = 'Create a new item request.';
-                        RunObject = Page "BET FN Item Request";
+                        RunObject = page "BET FN Item Request";
                         RunPageMode = Create;
                         Image = TileNew;
                     }
                     action("Create New Print Job")
                     {
-                        ApplicationArea = All;
                         Caption = 'New Label Print Job';
                         ToolTip = 'Create a new label print job that let''s you print price labels.';
                         Image = TileNew;
@@ -95,33 +91,30 @@ page 5407560 "BET FN Mobile Storemngr Act2"
                     }
                     action("Replenishment Document")
                     {
-                        ApplicationArea = All;
                         Caption = 'New Replenishment Document';
                         ToolTip = 'Create a new Replenishment Document';
                         Image = TileNew;
-                        RunObject = Page "BET FN Replenishment";
+                        RunObject = page "BET FN Replenishment";
                         RunPageMode = Create;
                     }
                     action("Document Search")
                     {
-                        ApplicationArea = All;
                         Caption = 'Document Search';
                         ToolTip = 'Opens the document search.';
                         Image = TileInfo;
-                        RunObject = Page "BET FN Document Search Fashion";
+                        RunObject = page "BET FN Document Search Fashion";
                     }
                     action("Posted Documents")
                     {
-                        ApplicationArea = All;
                         Caption = 'Posted Documents';
                         ToolTip = 'Opens Posted Docuemnts Cues.';
                         Image = TileInfo;
-                        RunObject = Page "BET FN Posted Documents Activs";
+                        RunObject = page "BET FN Posted Documents Activs";
                         RunPageMode = View;
                     }
                 }
             }
-            cuegroup("Contact")
+            cuegroup(Contact)
             {
                 Caption = 'Contacts';
                 Visible = ContactActionsVisible;
@@ -130,37 +123,33 @@ page 5407560 "BET FN Mobile Storemngr Act2"
                 {
                     action("Customer Search")
                     {
-                        ApplicationArea = All;
                         Caption = 'Customer Search';
                         ToolTip = 'Search a customer.';
                         Image = TileInfo;
-                        RunObject = Page "BET FN Customer Search";
+                        RunObject = page "BET FN Customer Search";
                     }
                     action("Contact List")
                     {
-                        ApplicationArea = All;
                         Caption = 'Contacts';
                         ToolTip = 'Shows the contact list.';
                         Image = TilePeople;
-                        RunObject = Page "BET FN Mobile Contact List";
+                        RunObject = page "BET FN Mobile Contact List";
                         RunPageMode = View;
                     }
                     action("Create Contact")
                     {
-                        ApplicationArea = All;
                         Caption = 'New Contact';
                         ToolTip = 'Creates a new contact.';
                         Image = TileNew;
-                        RunObject = Page "BET FN Mobile Contact Creation";
+                        RunObject = page "BET FN Mobile Contact Creation";
                         RunPageMode = Create;
                     }
                     action("Mobile Storemanager Setup")
                     {
-                        ApplicationArea = All;
                         Caption = 'Setup';
                         ToolTip = 'Opens the mobile storemanager setup.';
                         Image = TileSettings;
-                        RunObject = Page "BET FN Mob Storemanager Setup";
+                        RunObject = page "BET FN Mob Storemanager Setup";
                         RunPageMode = View;
                         Visible = SetupVisible;
                     }
@@ -175,7 +164,6 @@ page 5407560 "BET FN Mobile Storemngr Act2"
                 {
                     action("Store Delivery Package Receipt")
                     {
-                        ApplicationArea = All;
                         Caption = 'Store Delivery - Package Receipt';
                         Image = TileNew;
                         ToolTip = 'Open a new package scan document to receive arriving packages for the multi-channel process "delivery to store".';
@@ -190,7 +178,6 @@ page 5407560 "BET FN Mobile Storemngr Act2"
                     }
                     action("Store Delivery Package Claim")
                     {
-                        ApplicationArea = All;
                         Caption = 'Store Delivery - Package Claim';
                         Image = TilePeople;
                         ToolTip = 'Open a new package scan document to process a package claim for the multi-channel process "delivery to store".';
@@ -205,7 +192,6 @@ page 5407560 "BET FN Mobile Storemngr Act2"
                     }
                     action("Click Collect Collect")
                     {
-                        ApplicationArea = All;
                         Caption = 'Click & Collect - Collect';
                         Image = TilePeople;
                         ToolTip = 'Open a new package scan document to process an in-house collection for the multi-channel process "click and collect".';
@@ -220,11 +206,10 @@ page 5407560 "BET FN Mobile Storemngr Act2"
                     }
                     action("Multi-Channel Return")
                     {
-                        ApplicationArea = All;
                         Caption = 'Multi-Channel - Return';
                         Image = TileCurrency;
                         ToolTip = 'Create a sales return order to process store returns of multi-channel orders.';
-                        RunObject = Page "BET FN Store S. Return Order";
+                        RunObject = page "BET FN Store S. Return Order";
                         RunPageMode = Create;
                     }
                 }
@@ -246,12 +231,12 @@ page 5407560 "BET FN Mobile Storemngr Act2"
 
     var
         BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
-        SetupVisible: Boolean;
-        LocationFilter: Text;
         ContactActionsVisible: Boolean;
         DocumentActionsVisible: Boolean;
         ItemActionsVisible: Boolean;
         MultiChannelActionsVisible: Boolean;
+        SetupVisible: Boolean;
+        LocationFilter: Text;
 
     procedure GetFilterValues()
     var

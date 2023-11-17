@@ -20,7 +20,7 @@ page 5138691 "BET FN Admeasurement Scale"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -31,8 +31,7 @@ page 5138691 "BET FN Admeasurement Scale"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the No.';
+                        ToolTip = 'Specifies the No.';
 
                         trigger OnAssistEdit()
                         begin
@@ -44,25 +43,21 @@ page 5138691 "BET FN Admeasurement Scale"
                     }
                     field("Item No."; Rec."Item No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Item No.';
+                        ToolTip = 'Specifies the Item No.';
                         Editable = false;
                     }
                     field("Size Run"; Rec."Size Run")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Size Run.';
+                        ToolTip = 'Specifies the Size Run.';
                         Editable = false;
                     }
                     field(Description; Rec.Description)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Description.';
+                        ToolTip = 'Specifies the Description.';
                     }
                     field("Template Name"; Rec."Template Name")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Template Name.';
+                        ToolTip = 'Specifies the Template Name.';
 
                         trigger OnValidate()
                         begin
@@ -71,19 +66,16 @@ page 5138691 "BET FN Admeasurement Scale"
                     }
                     field("Template Description"; Rec."Template Description")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Template Description.';
+                        ToolTip = 'Specifies the Template Description.';
                     }
                     field("Gradin Size Run"; Rec."Gradin Size Run")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Gradin Size Run.';
+                        ToolTip = 'Specifies the Gradin Size Run.';
                         Lookup = false;
                     }
                     field("Gradin Reference Size"; Rec."Gradin Reference Size")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Gradin Reference Size.';
+                        ToolTip = 'Specifies the Gradin Reference Size.';
                         Lookup = false;
                     }
                 }
@@ -92,72 +84,61 @@ page 5138691 "BET FN Admeasurement Scale"
                     ShowCaption = false;
                     field("Version No."; Rec."Version No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Version No.';
+                        ToolTip = 'Specifies the Version No.';
                     }
                     field("Active Version"; Rec."Active Version")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Active Version.';
+                        ToolTip = 'Specifies the Active Version.';
                         Editable = false;
                     }
                     field(Status; Rec.Status)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Status.';
+                        ToolTip = 'Specifies the Status.';
                         Editable = false;
                     }
                     field("Creation Date/Time"; Rec."Creation Date/Time")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the creation date and the creation time.';
+                        ToolTip = 'Specifies the creation date and the creation time.';
                         Editable = false;
                     }
                     field("Created by User"; Rec."Created by User")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the creating user.';
+                        ToolTip = 'Specifies the creating user.';
                         Editable = false;
                     }
                     field("Last Date/Time Modified"; Rec."Last Date/Time Modified")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the timestamp of the last modification.';
+                        ToolTip = 'Specifies the timestamp of the last modification.';
                         Editable = false;
                     }
                     field("Last Modified by User"; Rec."Last Modified by User")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Last Modified User.';
+                        ToolTip = 'Specifies the Last Modified User.';
                         Editable = false;
                     }
                 }
             }
             part(SubForm; "BET FN Admeasurement Scale Ln")
             {
-                ApplicationArea = All;
                 Editable = PageEditable_G;
                 SubPageLink = "Document No." = field("No."),
                               "Line Type" = const(Admeasurement);
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control5079201; "BET FN Fashion Doc Prevw Part")
             {
-                ApplicationArea = All;
                 SubPageLink = "Source Table" = const(5138689),
                             "Source SystemId" = field(SystemId),
                             "Default Picture" = const(true);
             }
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -165,23 +146,21 @@ page 5138691 "BET FN Admeasurement Scale"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Admeasurement Scale")
             {
                 Caption = 'Admeasurement Scale';
                 action(Text)
                 {
-                    ApplicationArea = All;
                     Caption = 'Text';
-                    Tooltip = 'Text';
+                    ToolTip = 'Text';
                     Image = Text;
-                    RunObject = Page "BET FN Admeasurement Scale Txt";
+                    RunObject = page "BET FN Admeasurement Scale Txt";
                     RunPageLink = "Document No." = field("No.");
                 }
                 action("&External Procedures")
                 {
-                    ApplicationArea = All;
                     Caption = 'External Procedures';
                     ToolTip = 'External Procedures';
                     Image = ExternalDocument;
@@ -197,14 +176,13 @@ page 5138691 "BET FN Admeasurement Scale"
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("Create &New Version")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create New Version';
                     ToolTip = 'Create New Version';
                     Image = NewDocument;
@@ -218,9 +196,8 @@ page 5138691 "BET FN Admeasurement Scale"
                 }
                 action(Release)
                 {
-                    ApplicationArea = All;
                     Caption = 'Release';
-                    Tooltip = 'Release';
+                    ToolTip = 'Release';
                     Image = ReleaseDoc;
 
                     trigger OnAction()
@@ -231,9 +208,8 @@ page 5138691 "BET FN Admeasurement Scale"
                 }
                 action("Reset Status")
                 {
-                    ApplicationArea = All;
                     Caption = 'Reset Status';
-                    Tooltip = 'Reset Status';
+                    ToolTip = 'Reset Status';
                     Image = ReOpen;
 
                     trigger OnAction()
@@ -246,7 +222,6 @@ page 5138691 "BET FN Admeasurement Scale"
             }
             action("&Print")
             {
-                ApplicationArea = All;
                 Caption = 'Print';
                 ToolTip = 'Print';
                 Image = Print;

@@ -15,76 +15,63 @@ page 5232566 "BET FN Email Document Entries"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 Editable = false;
                 field("Entry No."; Rec."Entry No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Entry No.';
+                    ToolTip = 'Specifies the Entry No.';
                     Visible = false;
                 }
                 field("Source Type"; Rec."Source Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Type.';
+                    ToolTip = 'Specifies the Source Type.';
                 }
                 field("Source Type Name"; Rec."Source Type Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Type Name.';
+                    ToolTip = 'Specifies the Source Type Name.';
                 }
                 field("Source SystemId"; Rec."Source SystemId")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Source SystemId.';
                 }
                 field("Created At"; Rec.SystemCreatedAt)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the creation date.';
+                    ToolTip = 'Specifies the creation date.';
                 }
                 field("Error Email Sent"; Rec."Error Email Sent")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if an error occured while sending the email.';
+                    ToolTip = 'Specifies if an error occured while sending the email.';
                 }
                 field("Email Sent"; Rec."Email Sent")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the email was sent.';
+                    ToolTip = 'Specifies if the email was sent.';
                 }
                 field("Email Sent at"; Rec."Email Sent at")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the email sending date.';
+                    ToolTip = 'Specifies the email sending date.';
                 }
                 field("Email Sent time"; Rec."Email Sent time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the email sending time.';
+                    ToolTip = 'Specifies the email sending time.';
                 }
                 field("Reset Email Send"; Rec."Reset Email Send")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if "Email Sending" is resetted.';
+                    ToolTip = 'Specifies if "Email Sending" is resetted.';
                 }
                 field("Reset Email Send at"; Rec."Reset Email Send at")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the reset date.';
+                    ToolTip = 'Specifies the reset date.';
                 }
                 field("Reset Email Send time"; Rec."Reset Email Send time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the reset time.';
+                    ToolTip = 'Specifies the reset time.';
                 }
                 field("Created Entry Manual"; Rec."Created Entry Manual")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the entry was created manually.';
+                    ToolTip = 'Specifies if the entry was created manually.';
                 }
             }
         }
@@ -96,9 +83,8 @@ page 5232566 "BET FN Email Document Entries"
         {
             action("Reset Entry")
             {
-                ApplicationArea = All;
                 Caption = 'Reset Entry';
-                Tooltip = 'Reset Entry';
+                ToolTip = 'Reset Entry';
                 Image = ResetStatus;
 
                 trigger OnAction()
@@ -107,14 +93,13 @@ page 5232566 "BET FN Email Document Entries"
                     BETFNEmailDocumentMgt: Codeunit "BET FN Email Document Mgt";
                 begin
                     CurrPage.SetSelectionFilter(BETFNEmailDocumentEntry);
-                    BETFNEmailDocumentMgt.ResetEMailDocumentEntryBatch(BETFNEmailDocumentEntry, true);
+                    BETFNEmailDocumentMgt.ResetEmailDocumentEntryBatch(BETFNEmailDocumentEntry, true);
                 end;
             }
             action("Send Entries")
             {
-                ApplicationArea = All;
                 Caption = 'Send Entries (Selection)';
-                Tooltip = 'Send the selected emails';
+                ToolTip = 'Send the selected emails';
                 Image = SendEmailPDF;
 
                 trigger OnAction()
@@ -123,7 +108,7 @@ page 5232566 "BET FN Email Document Entries"
                     BETFNEmailDocumentMgt: Codeunit "BET FN Email Document Mgt";
                 begin
                     CurrPage.SetSelectionFilter(BETFNEmailDocumentEntry);
-                    BETFNEmailDocumentMgt.SendEMailDocumentEntryBatch(BETFNEmailDocumentEntry, true);
+                    BETFNEmailDocumentMgt.SendEmailDocumentEntryBatch(BETFNEmailDocumentEntry, true);
                 end;
             }
         }
@@ -132,9 +117,8 @@ page 5232566 "BET FN Email Document Entries"
             #region [fashion-documents]
             action(BETFNExtDocs)
             {
-                ApplicationArea = All;
                 Caption = 'External Documents';
-                Tooltip = 'Open the list of attached external documents.';
+                ToolTip = 'Open the list of attached external documents.';
                 Image = ExternalDocument;
 
                 trigger OnAction()
@@ -149,9 +133,8 @@ page 5232566 "BET FN Email Document Entries"
             #endregion [fashion-documents]
             action("Open Source Document")
             {
-                ApplicationArea = All;
                 Caption = 'Open Source Document';
-                Tooltip = 'Open Source Document';
+                ToolTip = 'Open Source Document';
                 Image = ShowList;
 
                 trigger OnAction()

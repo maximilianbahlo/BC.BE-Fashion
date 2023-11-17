@@ -17,8 +17,8 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
     var
         CurrPriceCalculationSetup: Record "Price Calculation Setup";
         CurrLineWithPrice: Interface "Line With Price";
-        TempTableErr: Label 'The table passed as a parameter must be temporary.';
         PickedWrongMinQtyErr: Label 'The quantity in the line is below the minimum quantity of the picked price list line.';
+        TempTableErr: Label 'The table passed as a parameter must be temporary.';
 
     procedure GetLine(var Line: Variant)
     begin
@@ -34,11 +34,11 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
     procedure ApplyDiscount()
     var
         TempPriceListLine: Record "Price List Line" temporary;
-        PriceCalculationBufferMgt: Codeunit "Price Calculation Buffer Mgt.";
-        BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
         BETFNPurchPriceCalcFuncs: Codeunit "BET FN Purch Price Calc Funcs";
-        AmountType: Enum "Price Amount Type";
+        BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
+        PriceCalculationBufferMgt: Codeunit "Price Calculation Buffer Mgt.";
         FoundPrice: Boolean;
+        AmountType: Enum "Price Amount Type";
     begin
         if not HasAccess(CurrLineWithPrice.GetPriceType(), AmountType::Discount) then
             exit;
@@ -67,12 +67,12 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
     procedure ApplyPrice(CalledByFieldNo: Integer)
     var
         TempPriceListLine: Record "Price List Line" temporary;
-        PriceCalculationBufferMgt: Codeunit "Price Calculation Buffer Mgt.";
         BETFNPurchPriceCalcFuncs: Codeunit "BET FN Purch Price Calc Funcs";
-        AmountType: Enum "Price Amount Type";
+        PriceCalculationBufferMgt: Codeunit "Price Calculation Buffer Mgt.";
         FoundLines: Boolean;
         FoundPrice: Boolean;
         FoundSurcharge: Boolean;
+        AmountType: Enum "Price Amount Type";
     begin
         if not HasAccess(CurrLineWithPrice.GetPriceType(), AmountType::Price) then
             exit;
@@ -176,23 +176,23 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
 
     procedure PickDiscount()
     var
-        AmountType: enum "Price Amount Type";
+        AmountType: Enum "Price Amount Type";
     begin
         Pick(AmountType::Discount, true);
     end;
 
     procedure PickPrice()
     var
-        AmountType: enum "Price Amount Type";
+        AmountType: Enum "Price Amount Type";
     begin
         Pick(AmountType::Price, true);
     end;
 
-    local procedure Pick(AmountType: enum "Price Amount Type"; ShowAll: Boolean)
+    local procedure Pick(AmountType: Enum "Price Amount Type"; ShowAll: Boolean)
     var
         TempPriceListLine: Record "Price List Line" temporary;
-        PriceCalculationBufferMgt: Codeunit "Price Calculation Buffer Mgt.";
         PriceAssetList: Codeunit "Price Asset List";
+        PriceCalculationBufferMgt: Codeunit "Price Calculation Buffer Mgt.";
         GetPriceLine: Page "Get Price Line";
     begin
         if not HasAccess(CurrLineWithPrice.GetPriceType(), AmountType) then
@@ -310,7 +310,7 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
     end;
 
     [Obsolete('AmountType::Cost is replaced by the combination of AmountType::Price with PriceType::Purchase.', '17.0')]
-    procedure AmountTypeFromPriceType(PriceType: enum "Price Type") AmountType: Enum "Price Amount Type";
+    procedure AmountTypeFromPriceType(PriceType: Enum "Price Type") AmountType: Enum "Price Amount Type";
     begin
         case PriceType of
             PriceType::Sale:
@@ -330,8 +330,8 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
         PriceSource: Record "Price Source";
         PriceAssetList: Codeunit "Price Asset List";
         PriceSourceList: Codeunit "Price Source List";
-        Level: array[2] of Integer;
         CurrLevel: Integer;
+        Level: array[2] of Integer;
     begin
         if not TempPriceListLine.IsTemporary() then
             Error(TempTableErr);
@@ -364,8 +364,8 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
         var TempPriceListLine: Record "Price List Line" temporary) FoundLines: Boolean;
     var
         PriceAsset: Record "Price Asset";
-        Level: array[2] of Integer;
         CurrLevel: Integer;
+        Level: array[2] of Integer;
     begin
         PriceAssetList.GetMinMaxLevel(Level);
         for CurrLevel := Level[2] downto Level[1] do
@@ -404,13 +404,13 @@ codeunit 5079243 "BET FN Price Calculation" implements "Price Calculation"
             PriceListLine := BestPriceListLine;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Price Calculation Mgt.", "OnFindSupportedSetup", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Price Calculation Mgt.", OnFindSupportedSetup, '', false, false)]
     local procedure OnFindImplementationHandler(var TempPriceCalculationSetup: Record "Price Calculation Setup" temporary)
     begin
         AddSupportedSetup(TempPriceCalculationSetup);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Company-Initialize", "OnCompanyInitialize", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Company-Initialize", OnCompanyInitialize, '', false, false)]
     local procedure OnCompanyInitializeHandler()
     var
         PriceCalculationMgt: Codeunit "Price Calculation Mgt.";

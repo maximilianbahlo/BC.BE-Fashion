@@ -7,25 +7,22 @@ table 5407729 "BET FN Admeas Prod Rcdg Hdr"
     // beterna FD 25.07.17  - Übertragung Toleranz
 
     Caption = 'Admeas. Prod. Recording Header';
-    DrillDownPageID = "BET FN Admeas Prod Rcdg Lt";
-    LookupPageID = "BET FN Admeas Prod Rcdg Lt";
+    DrillDownPageId = "BET FN Admeas Prod Rcdg Lt";
+    LookupPageId = "BET FN Admeas Prod Rcdg Lt";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Admeas. Prod. Dev. Doc. No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Admeas. Prod. Dev. Doc. No.';
         }
         field(2; "Recording No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Recording No.';
         }
         field(3; "Sample Type"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Sample Type';
             TableRelation = "BET FN Sample Type";
 
@@ -39,18 +36,15 @@ table 5407729 "BET FN Admeas Prod Rcdg Hdr"
         }
         field(4; Description; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(5; "Admeasurement Scale No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Admeasurement Scale No.';
             Editable = false;
         }
         field(6; Status; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Status';
             Editable = false;
             OptionCaption = 'Open,Finished';
@@ -58,34 +52,28 @@ table 5407729 "BET FN Admeas Prod Rcdg Hdr"
         }
         field(7; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(8; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(10; "Last Date/Time Modified"; DateTime)
         {
-            DataClassification = CustomerContent;
             Caption = 'Last Date/Time Modified';
         }
         field(11; "Last Modified by User"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Last Modified by User';
         }
         field(12; "Creation Date/Time"; DateTime)
         {
-            DataClassification = CustomerContent;
             Caption = 'Creation Date/Time';
         }
         field(13; "Created by User"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Created by User';
         }
     }
@@ -179,10 +167,10 @@ table 5407729 "BET FN Admeas Prod Rcdg Hdr"
         AdmeasProdRecordingLine_LT: Record "BET FN Admeas Prod Rcdg Ln";
         AdmeasScale_LT: Record "BET FN Admeasurement Scale";
         AdmeasScaleLine_LT: Record "BET FN Admeasurement Scale Ln";
-        RecordRefSource_LRR: RecordRef;
         RecordRefDest_LRR: RecordRef;
-        FieldRefSource_LFR: FieldRef;
+        RecordRefSource_LRR: RecordRef;
         FieldRefDest_LFR: FieldRef;
+        FieldRefSource_LFR: FieldRef;
         CodeBuffer_L: Code[20];
         i: Integer;
         NextLineNo_L: Integer;

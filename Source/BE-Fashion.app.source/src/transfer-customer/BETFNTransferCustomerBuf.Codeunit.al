@@ -6,15 +6,12 @@ codeunit 5232620 "BET FN Transfer Customer Buf"
 {
     SingleInstance = true;
 
-    trigger OnRun()
-    begin
-    end;
 
     var
-        PostAsInvoiceSalesHeader_GT: Record "Sales Header";
         PostAsInvoicePurchHeader_GT: Record "Purchase Header";
-        InvoiceLineNo_G: Integer;
+        PostAsInvoiceSalesHeader_GT: Record "Sales Header";
         HeaderCreated_G: Boolean;
+        InvoiceLineNo_G: Integer;
 
     procedure GetHeaderCreated(var HeaderCreated_P: Boolean): Boolean
     begin

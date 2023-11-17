@@ -16,28 +16,24 @@ page 5581076 "BET FN Supplier Activities"
 
                 field("Open Package Preacquisitions"; Rec."Open Package Preacquisitions")
                 {
-                    ApplicationArea = All;
                     DrillDownPageId = "BET FN Package Preacquisitions";
                     ToolTip = 'Opens a list of all your not finished package acquisitions.';
                 }
 
                 field("Open Whse. Rcpt. Freight Lists"; Rec."Open Whse. Rcpt. Freight Lists")
                 {
-                    ApplicationArea = All;
                     DrillDownPageId = "BET FN Whse. Rcpt. Fr. Lists";
                     ToolTip = 'Opens a list of all your warehouse receipt freight lists in open status.';
                 }
 
                 field("Released Whse. Rcpt. Freight Lists"; Rec."Released Whse. Rcpt. Fr. Lists")
                 {
-                    ApplicationArea = All;
                     DrillDownPageId = "BET FN Whse. Rcpt. Fr. Lists";
                     ToolTip = 'Opens a list of all your warehouse receipt freight lists in released status.';
                 }
 
                 field("Open Whse. Receipt Packages"; Rec."Open Whse. Receipt Packages")
                 {
-                    ApplicationArea = All;
                     DrillDownPageId = "BET FN Whse. Receipt Packages";
                     ToolTip = 'Opens a list of all your warehouse receipt packages that are not related to a freight list.';
                 }
@@ -51,7 +47,6 @@ page 5581076 "BET FN Supplier Activities"
         {
             action(NewPackagePreacquisition)
             {
-                ApplicationArea = All;
                 Caption = 'New Package Preacquisition';
                 ToolTip = 'Opens a new Package Preacquisition document.';
                 Image = ItemAvailability;
@@ -61,7 +56,6 @@ page 5581076 "BET FN Supplier Activities"
 
             action(WhseRcptFreightList)
             {
-                ApplicationArea = All;
                 Caption = 'New Whse. Rcpt. Freight List';
                 ToolTip = 'Opens a new Warehouse Receipt Freight List document.';
                 Image = ItemLines;

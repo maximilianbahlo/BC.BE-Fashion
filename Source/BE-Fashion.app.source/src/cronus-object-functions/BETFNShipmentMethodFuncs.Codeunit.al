@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5232546 "BET FN Shipment Method Funcs"
 {
-    // beterna KWE 07.08.2019 - angelegt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure CheckIfDeleteIsAllowed(var ShipmentMethod_PT: Record "Shipment Method")
     var

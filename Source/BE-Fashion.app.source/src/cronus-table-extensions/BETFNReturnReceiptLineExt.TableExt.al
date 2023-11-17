@@ -55,7 +55,7 @@ tableextension 5232563 "BET FN Return Receipt Line Ext" extends "Return Receipt 
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = if (Type = const(Item),
-                                "No." = FILTER(<> '')) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("No."))
+                                "No." = filter(<> '')) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("No."))
             else
             if (Type = const(Item),
                                          "No." = filter(= '')) "BET FN Colour";
@@ -86,7 +86,7 @@ tableextension 5232563 "BET FN Return Receipt Line Ext" extends "Return Receipt 
             TableRelation = if (Type = const(Item),
                                 "No." = filter(<> '')) "BET FN EAN".Code where("Item No." = field("No."))
             else
-            if (Type = CONST(Item),
+            if (Type = const(Item),
                                          "No." = filter(= '')) "BET FN EAN".Code;
             ValidateTableRelation = false;
         }
@@ -339,7 +339,7 @@ tableextension 5232563 "BET FN Return Receipt Line Ext" extends "Return Receipt 
             DataClassification = CustomerContent;
             Caption = 'From Return Order No.';
             TableRelation = "Sales Header" where("Document Type" = const("Return Order"),
-                                                  "No." = FIELD("BET FN From Return Order No"));
+                                                  "No." = field("BET FN From Return Order No"));
         }
         field(5079393; "BET FN From Return Order Ln No"; Integer)
         {
@@ -396,7 +396,7 @@ tableextension 5232563 "BET FN Return Receipt Line Ext" extends "Return Receipt 
         field(5079402; "BET FN Comment"; Boolean)
         {
 
-            CalcFormula = Exist("Sales Comment Line" where("Document Type" = const("Posted Return Receipt"),
+            CalcFormula = exist("Sales Comment Line" where("Document Type" = const("Posted Return Receipt"),
                                                             "No." = field("Document No."),
                                                             "Document Line No." = field("Line No.")));
             Caption = 'Comment';

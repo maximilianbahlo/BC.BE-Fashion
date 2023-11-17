@@ -28,40 +28,35 @@ table 5079330 "BET FN Purchase Line Matrix"
 
     Caption = 'Purchase Line Matrix';
     DataCaptionFields = "Document Type", "Document No.";
-    DrillDownPageID = "BET FN Purchase Line Matrix";
-    LookupPageID = "BET FN Purchase Line Matrix";
+    DrillDownPageId = "BET FN Purchase Line Matrix";
+    LookupPageId = "BET FN Purchase Line Matrix";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Document Type"; Enum "Purchase Document Type")
         {
-            DataClassification = CustomerContent;
             Caption = 'Document Type';
             Editable = false;
         }
         field(2; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
             Editable = false;
         }
         field(3; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             Editable = false;
             TableRelation = Item;
         }
         field(4; "Entry No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Entry No.';
             Editable = false;
         }
         field(5; "Line Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line Type';
             Editable = false;
             OptionCaption = 'Qty.,Size,Size Run,Unit Cost,Gross Sales Price,Label Price,Print Size,Total,Amount,----------,Source Qty.,Reference Size';
@@ -69,7 +64,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(6; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'ValidateTableRelation=No, BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = if ("Line Type" = const("Qty.")) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
@@ -77,8 +71,8 @@ table 5079330 "BET FN Purchase Line Matrix"
 
             trigger OnValidate()
             var
-                ColourAss_LT: Record "BET FN Colours Assigned";
                 Colours_LT: Record "BET FN Colour";
+                ColourAss_LT: Record "BET FN Colours Assigned";
             begin
                 // BEDAV USC 06.11.15..
                 if Colour = '' then begin
@@ -107,13 +101,11 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(7; Number; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Number';
             Editable = false;
         }
         field(8; "Colour Description"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Description = 'BEDAV USC 15.10.15 Text30 => Text50';
 
@@ -132,19 +124,16 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(9; Transmitted; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Transmitted';
             Editable = false;
         }
         field(10; Text; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Text';
             Editable = false;
         }
         field(11; "Direct Unit Cost"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Direct Unit Cost';
             Editable = false;
 
@@ -157,40 +146,34 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(12; "Gross Sales Price (LCY)"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Gross Sales Amount (LCY)';
             Editable = false;
         }
         field(13; "Vendor Item No."; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor Item No.';
             Description = 'Fashion Code20 -> Code35';
             Editable = false;
         }
         field(15; Calculation; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Calculation';
             Editable = false;
         }
         field(16; "Buy-from Vendor No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Buy-from Vendor No.';
             Editable = false;
             TableRelation = Vendor;
         }
         field(18; "Lot Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Lot Code';
             Editable = false;
             TableRelation = "BET FN Lot Header"."Lot Code" where("Item No." = field("Item No."));
         }
         field(19; "Lot Quantity"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Lot Quantity';
             DecimalPlaces = 0 : 3;
@@ -199,7 +182,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(25; "Item Category Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             Editable = false;
@@ -207,14 +189,12 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(27; "Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Code';
             Editable = false;
             TableRelation = Location;
         }
         field(40; "Total Qty."; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Total Qty.';
             DecimalPlaces = 0 : 3;
@@ -222,27 +202,23 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(42; Amount; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Amount';
             Editable = false;
         }
         field(53; "Assigned Order Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Assigned Order Line No.';
             Editable = false;
         }
         field(60; "Statistic Colour Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Statistic Colour Code';
             Description = 'BEDAV USC 15.10.15';
             TableRelation = "BET FN Statistic Colour";
         }
         field(61; "Vendor Colour Code"; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor Colour';
             Description = 'BEDAV USC 15.10.15';
             Editable = true;
@@ -250,9 +226,9 @@ table 5079330 "BET FN Purchase Line Matrix"
 
             trigger OnValidate()
             var
-                Vendor_LT: Record Vendor;
                 VendorColour_LT: Record "BET FN Vendor Colour";
                 VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
+                Vendor_LT: Record Vendor;
             begin
                 // BEDAV USC 08.11.15..
                 if "Vendor Colour Code" = '' then
@@ -298,15 +274,14 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(62; "Vendor Colour Description"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor Colour Description';
             Description = 'BEDAV USC 15.10.15';
 
             trigger OnValidate()
             var
-                Vendor_LT: Record Vendor;
                 VendorColour_LT: Record "BET FN Vendor Colour";
                 VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
+                Vendor_LT: Record Vendor;
             begin
                 // BEDAV USC 06.11.15
                 if "Vendor Colour Description" <> xRec."Vendor Colour Description" then begin
@@ -325,14 +300,12 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(92; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             Editable = false;
             TableRelation = "BET FN Size Runs Total";
         }
         field(100; "Document Class"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Document Class';
             Editable = false;
             OptionCaption = 'Purchase,Sale';
@@ -340,31 +313,26 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(101; "Size Line Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Line Line No.';
             Editable = false;
         }
         field(103; "Label Price (LCY)"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Label Price (LCY)';
             Editable = false;
         }
         field(106; "Line Discount %"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line Discount %';
             Editable = false;
         }
         field(108; Prefacing; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Prefacing';
             Editable = false;
         }
         field(401; "Field 1"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 1';
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
@@ -379,7 +347,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(402; "Field 2"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 2';
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
@@ -394,7 +361,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(403; "Field 3"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 3';
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
@@ -409,7 +375,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(404; "Field 4"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 4';
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
@@ -424,7 +389,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(405; "Field 5"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 5';
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
@@ -439,7 +403,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(406; "Field 6"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 6';
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
@@ -454,11 +417,10 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(407; "Field 7"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 7';
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             var
@@ -469,7 +431,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(408; "Field 8"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 8';
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
@@ -484,7 +445,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(409; "Field 9"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 9';
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
@@ -499,7 +459,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(410; "Field 10"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 10';
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
@@ -514,7 +473,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(411; "Field 11"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 11';
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
@@ -529,7 +487,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(412; "Field 12"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 12';
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
@@ -544,7 +501,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(413; "Field 13"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 13';
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
@@ -559,7 +515,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(414; "Field 14"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 14';
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
@@ -574,7 +529,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(415; "Field 15"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 15';
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
@@ -589,7 +543,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(416; "Field 16"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 16';
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
@@ -604,7 +557,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(417; "Field 17"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 17';
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
@@ -619,9 +571,8 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(418; "Field 18"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 18';
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
@@ -634,7 +585,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(419; "Field 19"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 19';
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
@@ -649,7 +599,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         }
         field(420; "Field 20"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 20';
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
@@ -666,10 +615,9 @@ table 5079330 "BET FN Purchase Line Matrix"
         {
 
             Caption = 'Size 21';
-            DataClassification = CustomerContent;
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             var
@@ -682,7 +630,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         {
 
             Caption = 'Size 22';
-            DataClassification = CustomerContent;
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
@@ -698,7 +645,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         {
 
             Caption = 'Size 23';
-            DataClassification = CustomerContent;
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
@@ -714,7 +660,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         {
 
             Caption = 'Size 24';
-            DataClassification = CustomerContent;
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
@@ -730,7 +675,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         {
 
             Caption = 'Size 25';
-            DataClassification = CustomerContent;
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
@@ -746,7 +690,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         {
 
             Caption = 'Size 26';
-            DataClassification = CustomerContent;
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
@@ -762,7 +705,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         {
 
             Caption = 'Size 27';
-            DataClassification = CustomerContent;
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
@@ -778,7 +720,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         {
 
             Caption = 'Size 28';
-            DataClassification = CustomerContent;
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
@@ -794,10 +735,9 @@ table 5079330 "BET FN Purchase Line Matrix"
         {
 
             Caption = 'Size 29';
-            DataClassification = CustomerContent;
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
-            if ("Line Type" = CONST("Size Run")) "BET FN Size Runs Total".Code;
+            if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
             trigger OnValidate()
             var
@@ -810,7 +750,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         {
 
             Caption = 'Size 30';
-            DataClassification = CustomerContent;
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
@@ -826,7 +765,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         {
 
             Caption = 'Size 31';
-            DataClassification = CustomerContent;
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
@@ -842,7 +780,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         {
 
             Caption = 'Size 32';
-            DataClassification = CustomerContent;
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
@@ -858,7 +795,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         {
 
             Caption = 'Size 33';
-            DataClassification = CustomerContent;
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
@@ -874,8 +810,7 @@ table 5079330 "BET FN Purchase Line Matrix"
         {
 
             Caption = 'Size 34';
-            DataClassification = CustomerContent;
-            TableRelation = if ("Line Type" = FILTER(Size | "Print Size")) "BET FN Sizes Total".Code
+            TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
 
@@ -890,7 +825,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         {
 
             Caption = 'Size 35';
-            DataClassification = CustomerContent;
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
@@ -906,7 +840,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         {
 
             Caption = 'Size 36';
-            DataClassification = CustomerContent;
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
@@ -922,7 +855,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         {
 
             Caption = 'Size 37';
-            DataClassification = CustomerContent;
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
@@ -938,7 +870,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         {
 
             Caption = 'Size 38';
-            DataClassification = CustomerContent;
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
@@ -954,7 +885,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         {
 
             Caption = 'Size 39';
-            DataClassification = CustomerContent;
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;
@@ -970,7 +900,6 @@ table 5079330 "BET FN Purchase Line Matrix"
         {
 
             Caption = 'Size 40';
-            DataClassification = CustomerContent;
             TableRelation = if ("Line Type" = filter(Size | "Print Size")) "BET FN Sizes Total".Code
             else
             if ("Line Type" = const("Size Run")) "BET FN Size Runs Total".Code;

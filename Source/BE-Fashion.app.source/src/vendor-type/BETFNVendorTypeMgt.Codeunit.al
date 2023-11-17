@@ -4,15 +4,7 @@
 /// </summary>
 codeunit 5407718 "BET FN Vendor Type Mgt"
 {
-    // FD  09.03.2017 - #867 New object.
-    // FD  10.03.2017 - temporary.
-    // FD  23.05.2017 - Umstellung auf extended Tabellen.
-    // DAN 16.10.2017 - Absicherung, wenn Validate Vendor vor Insert.
-    // SKe 01.09.2021 - #14891 refactoring vendor type.
 
-    trigger OnRun()
-    begin
-    end;
 
     procedure CheckIfChangeOfVendorTypeIsAllowed(var Vendor: Record Vendor; var xVendor: Record Vendor)
     var

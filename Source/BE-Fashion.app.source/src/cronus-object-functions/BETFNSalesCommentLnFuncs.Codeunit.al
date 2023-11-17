@@ -4,18 +4,12 @@
 /// </summary>
 codeunit 5138708 "BET FN Sales Comment Ln Funcs"
 {
-    // beterna KWE 05.08.2019 - angelegt
-    // beterna KWE 08.08.2019 - OnInsert_FN() angelegt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure CopyDiffDocsCommentLines_FN(FromDocumentType_P: Enum "Sales Comment Document Type"; ToDocumentType_P: Enum "Sales Comment Document Type"; FromNo_P: Code[20]; ToNo_P: Code[20])
     var
-        SalesCommentLine_LT: Record "Sales Comment Line";
         NewSalesCommentLine_LT: Record "Sales Comment Line";
+        SalesCommentLine_LT: Record "Sales Comment Line";
         NextLineNo_L: Integer;
     begin
         // beterna KWE 05.08.2019
@@ -58,8 +52,8 @@ codeunit 5138708 "BET FN Sales Comment Ln Funcs"
 
     procedure CopyExtCommentLines_FN(FromDocumentType_P: Enum "Sales Comment Document Type"; ToDocumentType_P: Enum "Sales Comment Document Type"; FromNo_P: Code[20]; ToNo_P: Code[20]; FromLineNo_P: Integer; ToLineNo_P: Integer)
     var
-        SalesCommentLine_LT: Record "Sales Comment Line";
         NewSalesCommentLine_LT: Record "Sales Comment Line";
+        SalesCommentLine_LT: Record "Sales Comment Line";
     begin
         // beterna KWE 05.08.2019
         // Übernommen aus TAB44

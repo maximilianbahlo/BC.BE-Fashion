@@ -14,7 +14,6 @@ table 5232581 "BET FN Logistician Cue"
     {
         field(1; "Primary Key"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Primary Key';
         }
         field(10; "Due Date Filter"; Date)
@@ -77,14 +76,14 @@ table 5232581 "BET FN Logistician Cue"
         }
         field(50; "Label Print Jobs - All"; Integer)
         {
-            CalcFormula = Count("BET FN Label Print Job Header");
+            CalcFormula = count("BET FN Label Print Job Header");
             Caption = 'Label Print Jobs - All';
             Editable = false;
             FieldClass = FlowField;
         }
         field(53; "Transfer Orders to Location"; Integer)
         {
-            CalcFormula = count("Transfer Header" where("Transfer-to Code" = FIELD("Location Filter"),
+            CalcFormula = count("Transfer Header" where("Transfer-to Code" = field("Location Filter"),
                                                          Status = const(Released)));
             Caption = 'Transfer Orders';
             Editable = false;
@@ -164,14 +163,14 @@ table 5232581 "BET FN Logistician Cue"
         }
         field(5079265; "BET FN Whse Shpt Open"; Integer)
         {
-            CalcFormula = count("Warehouse Shipment Header" WHERE(Status = const(Open)));
+            CalcFormula = count("Warehouse Shipment Header" where(Status = const(Open)));
             Caption = 'Warehouse Shipments - Open';
             Editable = false;
             FieldClass = FlowField;
         }
         field(5079266; "BET FN Whse Shpt Overdued"; Integer)
         {
-            CalcFormula = count("Warehouse Shipment Header" WHERE(Status = const(Open),
+            CalcFormula = count("Warehouse Shipment Header" where(Status = const(Open),
                                                                  "Shipment Date" = field("Overdue Date Filter")));
             Caption = 'Warehouse Shipments - Overdue';
             Editable = false;

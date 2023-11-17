@@ -11,13 +11,11 @@ table 5594102 "BET FN Pull Back From Location"
         field(1; "Document No."; Code[20])
         {
             Caption = 'Document No.';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Pull Back Header";
         }
         field(2; "From Location Code"; Code[10])
         {
             Caption = 'From Location Code';
-            DataClassification = CustomerContent;
             TableRelation = Location;
 
             trigger OnValidate()
@@ -40,17 +38,14 @@ table 5594102 "BET FN Pull Back From Location"
         field(10; Name; Text[100])
         {
             Caption = 'Name';
-            DataClassification = CustomerContent;
         }
         field(11; Address; Text[100])
         {
             Caption = 'Address';
-            DataClassification = CustomerContent;
         }
         field(12; City; Text[30])
         {
             Caption = 'City';
-            DataClassification = CustomerContent;
         }
     }
 
@@ -89,9 +84,9 @@ table 5594102 "BET FN Pull Back From Location"
     var
         PullBackHeader_LT: Record "BET FN Pull Back Header";
         Vendor: Record Vendor;
-        VendorBlocked_Err: Label 'Vendor %1 is blocked for all actions.', Comment = '%1 = Vendor No.';
-        StatusNotOpenOrPrepared_Err: Label 'Status not open or prepared!';
         InsertFields_Err: Label 'Please insert one of the fields: %1, %2!', Comment = '%1 = PullBackHeader_LT.FieldCaption("Pull Back to Location"), %2 = PullBackHeader_LT.FieldCaption("Pull Back to all. Block. Loc.")';
+        StatusNotOpenOrPrepared_Err: Label 'Status not open or prepared!';
+        VendorBlocked_Err: Label 'Vendor %1 is blocked for all actions.', Comment = '%1 = Vendor No.';
     begin
         PullBackHeader_LT.Get(PullBackFromLocation_PT."Document No.");
         if not (PullBackHeader_LT.Status in [PullBackHeader_LT.Status::Open, PullBackHeader_LT.Status::Prepared, PullBackHeader_LT.Status::"SKU per Location calculated"])

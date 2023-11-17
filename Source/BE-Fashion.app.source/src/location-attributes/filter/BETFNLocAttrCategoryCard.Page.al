@@ -5,17 +5,17 @@ page 5079408 "BET FN Loc Attr Category Card"
     PageType = Card;
     RefreshOnActivate = true;
     SourceTable = "BET FN Location Attr Category";
+    ApplicationArea = "Basic, Suite";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = Basic, Suite;
                     NotBlank = true;
                     ToolTip = 'Specifies the location category.';
 
@@ -27,12 +27,10 @@ page 5079408 "BET FN Loc Attr Category Card"
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies a description of the location category.';
                 }
                 field("Parent Category"; Rec."Parent Category")
                 {
-                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the location category that this location category belongs to. Location attributes that are assigned to a parent location category also apply to the child location category.';
 
                     trigger OnValidate()
@@ -44,7 +42,6 @@ page 5079408 "BET FN Loc Attr Category Card"
             }
             part("BET FN Loc Category Attributes"; "BET FN Loc Category Attributes")
             {
-                ApplicationArea = Basic, Suite;
                 Caption = 'Attributes';
                 ShowFilter = false;
             }
@@ -53,11 +50,10 @@ page 5079408 "BET FN Loc Attr Category Card"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(Delete)
             {
-                ApplicationArea = Basic, Suite;
                 Caption = 'Delete';
                 Enabled = CanDelete;
                 Image = Delete;
@@ -112,8 +108,8 @@ page 5079408 "BET FN Loc Attr Category Card"
 
     var
         LocationCategoryManagement: Codeunit "BET FN Loc Category Mgt";
-        DeleteQst: Label 'Delete %1?', Comment = '%1 - location category name';
         CanDelete: Boolean;
+        DeleteQst: Label 'Delete %1?', Comment = '%1 - location category name';
 
     local procedure PersistCategoryAttributes()
     begin

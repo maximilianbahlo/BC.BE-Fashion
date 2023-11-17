@@ -17,10 +17,11 @@ page 5079335 "BET FN Reorganize Stats Tabs"
     PageType = Card;
     SourceTable = "BET FN Fashion Setup";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Control1)
             {
@@ -33,8 +34,7 @@ page 5079335 "BET FN Reorganize Stats Tabs"
                         Caption = 'Add';
                         field("Item Cat. Vendor Create"; ItemCatVendorCreate_G)
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies if Item Category for the Vendor is created.';
+                            ToolTip = 'Specifies if Item Category for the Vendor is created.';
                             Caption = 'Item Category Vendor';
 
                             trigger OnValidate()
@@ -44,8 +44,7 @@ page 5079335 "BET FN Reorganize Stats Tabs"
                         }
                         field("Item Cat. Size Run Create"; ItemCatSizeRunCreate_G)
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies if Item Category Size Runs are created.';
+                            ToolTip = 'Specifies if Item Category Size Runs are created.';
                             Caption = 'Item Category Size Runs';
 
                             trigger OnValidate()
@@ -59,14 +58,12 @@ page 5079335 "BET FN Reorganize Stats Tabs"
                         Caption = 'Delete at first';
                         field("Item Cat. Vendor Del"; ItemCatVendorDel_G)
                         {
-                            ApplicationArea = All;
                             Caption = 'Item Category Vendor Deletion.';
-                            Tooltip = 'Specifies if Item Category Vendor Deletion.';
+                            ToolTip = 'Specifies if Item Category Vendor Deletion.';
                         }
                         field("Item Cat. Size Run Del"; ItemCatSizeRunDel_G)
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies if Item Category Size Run Deletion';
+                            ToolTip = 'Specifies if Item Category Size Run Deletion';
                             Caption = 'Item Category Size Run Deletion';
 
                             trigger OnValidate()
@@ -82,11 +79,10 @@ page 5079335 "BET FN Reorganize Stats Tabs"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("&Start")
             {
-                ApplicationArea = All;
                 Caption = 'Start';
                 ToolTip = 'Start';
                 Image = Start;
@@ -94,11 +90,11 @@ page 5079335 "BET FN Reorganize Stats Tabs"
                 trigger OnAction()
                 var
                     Item_LT: Record Item;
+                    DeleteLbl: Label 'Delete #1###############################', Comment = '#1';
+                    ItemCategorySizeRunsTxt: Label 'Item Category Size Runs';
+                    ItemCategoryVendorTxt: Label 'Item category Vendor';
                     ItemLedgerEntriesLbl: Label 'Item Ledger Entries @1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
                     StartQst: Label 'Start?';
-                    DeleteLbl: Label 'Delete #1###############################', Comment = '#1';
-                    ItemCategoryVendorTxt: Label 'Item category Vendor';
-                    ItemCategorySizeRunsTxt: Label 'Item Category Size Runs';
                 begin
                     if not Confirm(StartQst, false) then
                         exit;
@@ -173,16 +169,16 @@ page 5079335 "BET FN Reorganize Stats Tabs"
     }
 
     var
-        ItemCatVendor_GT: Record "BET FN Item Category Vendor";
         ItemCatSizeRun_GT: Record "BET FN Item Category Size Run";
+        ItemCatVendor_GT: Record "BET FN Item Category Vendor";
         ItemLedgerEntry_GT: Record "Item Ledger Entry";
-        ItemCatVendorCreate_G: Boolean;
         ItemCatSizeRunCreate_G: Boolean;
-        ItemCatVendorDel_G: Boolean;
         ItemCatSizeRunDel_G: Boolean;
-        DialWindow_G: Dialog;
-        TotalQty_G: Decimal;
+        ItemCatVendorCreate_G: Boolean;
+        ItemCatVendorDel_G: Boolean;
         i_G: Decimal;
+        TotalQty_G: Decimal;
+        DialWindow_G: Dialog;
 
     local procedure ItemCatVendorCreateGOnPush()
     begin

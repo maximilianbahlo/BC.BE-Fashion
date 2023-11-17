@@ -29,8 +29,8 @@ report 5079351 "BET FN Calculate Stock Depr"
                     var
                         AgeGroup_LT: Record "BET FN Stock Depr Age Group";
                         Item_LT: Record Item;
-                        QuantBuffer_L: Decimal;
                         AgeGroupOrSeason_L: Code[10];
+                        QuantBuffer_L: Decimal;
                         Reduction_L: Decimal;
                     begin
                         Count_G := Count_G + 1;
@@ -275,16 +275,16 @@ report 5079351 "BET FN Calculate Stock Depr"
     }
 
     var
-        ItemCat_GT: Record "Item Category";
         StocktakingItemCatSeason_GT: Record "BET FN Stock Depr Item Cat Prd";
         StocktakingInventory_GT: Record "BET FN Stocktaking Depr Invt";
-        Window_G: Dialog;
+        ItemCat_GT: Record "Item Category";
         LastStockTaking_G: Code[20];
         ActualPrice_G: Decimal;
         TotalLines_G: Decimal;
+        Window_G: Dialog;
+        Count_G: Integer;
         Total_G: Integer;
         Total_i_G: Integer;
-        Count_G: Integer;
 
 }
 

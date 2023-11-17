@@ -15,7 +15,7 @@ page 5079257 "BET FN Retail Action"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -25,8 +25,7 @@ page 5079257 "BET FN Retail Action"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the No.';
+                        ToolTip = 'Specifies the No.';
 
                         trigger OnAssistEdit()
                         begin
@@ -36,23 +35,19 @@ page 5079257 "BET FN Retail Action"
                     }
                     field(Description; Rec.Description)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Description.';
+                        ToolTip = 'Specifies the Description.';
                     }
                     field("Starting Date"; Rec."Starting Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Starting Date.';
+                        ToolTip = 'Specifies the Starting Date.';
                     }
                     field("Ending Date"; Rec."Ending Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Ending Date.';
+                        ToolTip = 'Specifies the Ending Date.';
                     }
                     field("Salesperson Code"; Rec."Salesperson Code")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Salesperson Code.';
+                        ToolTip = 'Specifies the Salesperson Code.';
                         Caption = 'Purchaser Code';
                     }
                 }
@@ -61,39 +56,32 @@ page 5079257 "BET FN Retail Action"
                     ShowCaption = false;
                     field(Matchcode; Rec."BET FN Matchcode")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Matchcode.';
+                        ToolTip = 'Specifies the Matchcode.';
                     }
                     field("Items included"; Rec."BET FN Items Included")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Items included.';
+                        ToolTip = 'Specifies the Items included.';
                     }
                     field("Action Price Type"; Rec."BET FN Action Price Type")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Action Price Type.';
+                        ToolTip = 'Specifies the Action Price Type.';
                     }
                     field("Action Reduction %"; Rec."BET FN Action Reduction Pctg")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Action Reduction %.';
+                        ToolTip = 'Specifies the Action Reduction %.';
                     }
                     field("Rounded Prices"; Rec."BET FN Rounded Prices")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Rounded Prices.';
+                        ToolTip = 'Specifies the Rounded Prices.';
                     }
                     field(Status; Rec."BET FN Status")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Status.';
+                        ToolTip = 'Specifies the Status.';
                     }
                 }
             }
             part(VerteilZei; "BET FN Retail Action Subpage")
             {
-                ApplicationArea = All;
                 SubPageLink = Action = field("No.");
             }
             group(Advertisement)
@@ -101,48 +89,40 @@ page 5079257 "BET FN Retail Action"
                 Caption = 'Advertisement';
                 field("Advertising medium"; Rec."BET FN Advertising Medium")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Advertising medium.';
+                    ToolTip = 'Specifies the Advertising medium.';
                 }
                 field("Editorial Date"; Rec."BET FN Editorial Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Editorial Date.';
+                    ToolTip = 'Specifies the Editorial Date.';
                 }
                 field(Circulation; Rec."BET FN Circulation")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Circulation.';
+                    ToolTip = 'Specifies the Circulation.';
                 }
                 field("Marketing Costs"; Rec."BET FN Marketing Costs")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Marketing Costs.';
+                    ToolTip = 'Specifies the Marketing Costs.';
                 }
                 field("Action Type"; Rec."BET FN Action Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Action Type.';
+                    ToolTip = 'Specifies the Action Type.';
                 }
                 field("Price relevant"; Rec."BET FN Price Relevant")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Price relevant.';
+                    ToolTip = 'Specifies the Price relevant.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control50792015; "BET FN Item Picture Part")
             {
-                ApplicationArea = All;
                 Provider = VerteilZei;
                 SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
-                ApplicationArea = All;
                 Provider = VerteilZei;
                 Visible = UseAssignedColours;
                 SubPageLink = "Item No." = field("Item No."),
@@ -150,12 +130,10 @@ page 5079257 "BET FN Retail Action"
             }
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -163,57 +141,52 @@ page 5079257 "BET FN Retail Action"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("C&ampaign")
             {
                 Caption = 'Campaign';
                 action(Card)
                 {
-                    ApplicationArea = All;
                     Caption = 'Campaign Card';
-                    Tooltip = 'Campaign Card';
+                    ToolTip = 'Campaign Card';
                     Image = Card;
-                    RunObject = Page "Campaign Card";
+                    RunObject = page "Campaign Card";
                     RunPageLink = "No." = field("No.");
                 }
                 action("E&ntries")
                 {
-                    ApplicationArea = All;
                     Caption = 'Entries';
                     ToolTip = 'Entries';
                     Image = EntriesList;
-                    RunObject = Page "Campaign Entries";
+                    RunObject = page "Campaign Entries";
                     RunPageLink = "Campaign No." = field("No.");
-                    RunPageView = SORTING("Campaign No.");
-                    ShortCutKey = 'Ctrl+F7';
+                    RunPageView = sorting("Campaign No.");
+                    ShortcutKey = 'Ctrl+F7';
                 }
                 action("Co&mments")
                 {
-                    ApplicationArea = All;
                     Caption = 'Comments';
                     ToolTip = 'Comments';
                     Image = ViewComments;
-                    RunObject = Page "Rlshp. Mgt. Comment Sheet";
+                    RunObject = page "Rlshp. Mgt. Comment Sheet";
                     RunPageLink = "Table Name" = const(Campaign),
                                   "No." = field("No."),
                                   "Sub No." = const(0);
                 }
                 action(Statistics)
                 {
-                    ApplicationArea = All;
                     Caption = 'Statistics';
-                    Tooltip = 'Statistics';
+                    ToolTip = 'Statistics';
                     Image = Statistics;
-                    RunObject = Page "Campaign Statistics";
+                    RunObject = page "Campaign Statistics";
                     RunPageLink = "No." = field("No.");
-                    ShortCutKey = 'F7';
+                    ShortcutKey = 'F7';
                 }
                 action("Branch Retail Action Scheduling")
                 {
-                    ApplicationArea = All;
                     Caption = 'Branch Retail Action Scheduling';
-                    Tooltip = 'Branch Retail Action Scheduling';
+                    ToolTip = 'Branch Retail Action Scheduling';
                     Image = CalculateCalendar;
 
                     trigger OnAction()
@@ -236,18 +209,16 @@ page 5079257 "BET FN Retail Action"
                     Image = Dimensions;
                     action("Dimensions-Single")
                     {
-                        ApplicationArea = All;
                         Caption = 'Dimensions-Single';
-                        Tooltip = 'Dimensions-Single';
+                        ToolTip = 'Dimensions-Single';
                         Image = Dimensions;
-                        RunObject = Page "Default Dimensions";
+                        RunObject = page "Default Dimensions";
                         RunPageLink = "Table ID" = const(5071),
                                       "No." = field("No.");
-                        ShortCutKey = 'Shift+Ctrl+D';
+                        ShortcutKey = 'Shift+Ctrl+D';
                     }
                     action("Dimensions-Multiple")
                     {
-                        ApplicationArea = All;
                         Caption = 'Dimensions-Multiple';
                         ToolTip = 'Dimensions-Multiple';
                         Image = DimensionSets;
@@ -265,22 +236,20 @@ page 5079257 "BET FN Retail Action"
                 }
                 action("T&o-dos")
                 {
-                    ApplicationArea = All;
                     Caption = 'To-dos';
                     ToolTip = 'To-dos';
                     Image = TaskList;
-                    RunObject = Page "Task List";
+                    RunObject = page "Task List";
                     RunPageLink = "Campaign No." = field("No."),
                                   "System To-do Type" = filter(Organizer);
                     RunPageView = sorting("Campaign No.");
                 }
                 action("S&egments")
                 {
-                    ApplicationArea = All;
                     Caption = 'Segments';
                     ToolTip = 'Segments';
                     Image = Segment;
-                    RunObject = Page Segment;
+                    RunObject = page Segment;
                     RunPageLink = "Campaign No." = field("No.");
                     RunPageView = sorting("Campaign No.");
                 }
@@ -290,11 +259,10 @@ page 5079257 "BET FN Retail Action"
                     Image = OpportunityList;
                     action(List)
                     {
-                        ApplicationArea = All;
                         Caption = 'List';
-                        Tooltip = 'List';
+                        ToolTip = 'List';
                         Image = OpportunitiesList;
-                        RunObject = Page "Opportunity List";
+                        RunObject = page "Opportunity List";
                         RunPageLink = "Campaign No." = field("No.");
                         RunPageView = sorting("Campaign No.");
                     }
@@ -315,14 +283,13 @@ page 5079257 "BET FN Retail Action"
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             group(Functions)
             {
                 Caption = 'Functions';
                 action("&Get Items")
                 {
-                    ApplicationArea = All;
                     Caption = 'Get Items';
                     ToolTip = 'Get Items';
                     Image = Item;
@@ -343,7 +310,6 @@ page 5079257 "BET FN Retail Action"
                 }
                 action("&Activate Sales Prices")
                 {
-                    ApplicationArea = All;
                     Caption = 'Activate Sales Prices';
                     ToolTip = 'Activate Sales Prices';
                     Image = ActivateDiscounts;
@@ -357,7 +323,6 @@ page 5079257 "BET FN Retail Action"
                 }
                 action("&Freigeben")
                 {
-                    ApplicationArea = All;
                     Caption = 'Release';
                     ToolTip = 'Release';
                     Image = ReleaseDoc;
@@ -376,7 +341,6 @@ page 5079257 "BET FN Retail Action"
                 }
                 action("%Release")
                 {
-                    ApplicationArea = All;
                     Caption = 'Release';
                     ToolTip = 'Release';
                     Image = ReleaseDoc;
@@ -390,7 +354,6 @@ page 5079257 "BET FN Retail Action"
                 }
                 action("Status &zurücksetzen")
                 {
-                    ApplicationArea = All;
                     Caption = 'Reset Status';
                     ToolTip = 'Reset Status';
                     Image = ResetStatus;
@@ -409,9 +372,8 @@ page 5079257 "BET FN Retail Action"
                 }
                 action("Reset Status")
                 {
-                    ApplicationArea = All;
                     Caption = 'Reset Status';
-                    Tooltip = 'Reset Status.';
+                    ToolTip = 'Reset Status.';
                     Image = ResetStatus;
 
                     trigger OnAction()
@@ -482,11 +444,11 @@ page 5079257 "BET FN Retail Action"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         Campaign_GT: Record Campaign;
         RetailActionMgt_GC: Codeunit "BET FN Retail Action Mgt";
-        SalesPriceListsText: Text;
-        PurchPriceListsText: Text;
+        UseAssignedColours: Boolean;
         CreateNewTxt: Label 'Create New...';
         ViewExistingTxt: Label 'View Existing Prices and Discounts...';
-        UseAssignedColours: Boolean;
+        PurchPriceListsText: Text;
+        SalesPriceListsText: Text;
 
     local procedure UpdateSpecialPriceListsTxt(PriceType: Enum "Price Type")
     begin
@@ -501,8 +463,8 @@ page 5079257 "BET FN Retail Action"
         PriceListLine: Record "Price List Line";
         PriceAssetList: Codeunit "Price Asset List";
         PriceUXManagement: Codeunit "Price UX Management";
-        AssetType: Enum "Price Asset Type";
         AmountType: Enum "Price Amount Type";
+        AssetType: Enum "Price Asset Type";
     begin
         PriceAssetList.Add(AssetType::Item, Rec."No.");
         PriceUXManagement.SetPriceListLineFilters(PriceListLine, PriceAssetList, PriceType, AmountType::Any);

@@ -13,20 +13,19 @@ page 5232583 "BET FN Item Picture Part"
     ModifyAllowed = false;
     PageType = CardPart;
     SourceTable = Item;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             field(Picture; Rec.Picture)
             {
-                ApplicationArea = All;
                 ShowCaption = false;
                 ToolTip = 'Specifies the picture of the item.';
             }
             field(NoOfPicturesText; NoOfPicturesText)
             {
-                ApplicationArea = All;
                 ShowCaption = false;
                 ToolTip = 'Specifies the number of pictures assigned to the item.';
 
@@ -44,7 +43,6 @@ page 5232583 "BET FN Item Picture Part"
         {
             action(OpenFashionDocumentsForItemAction)
             {
-                ApplicationArea = All;
                 Caption = 'Show Item Pictures';
                 Image = Documents;
                 ToolTip = 'Show all pictures for this item.';
@@ -56,7 +54,6 @@ page 5232583 "BET FN Item Picture Part"
             }
             action(OpenFashionDocumentsForColoursAssignedAction)
             {
-                ApplicationArea = All;
                 Caption = 'Show Assigned Colours Pictures';
                 Image = Documents;
                 ToolTip = 'Show all pictures for colours that are assigned to this item.';
@@ -68,7 +65,6 @@ page 5232583 "BET FN Item Picture Part"
             }
             action(EditFashionDocuments)
             {
-                ApplicationArea = All;
                 Image = Edit;
                 Caption = 'Edit External Documents';
                 ToolTip = 'Edit External Documents for this item, e.g. set a new default picture.';
@@ -212,12 +208,12 @@ page 5232583 "BET FN Item Picture Part"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeOpenFashionDocumentsForItem(Item: Record "Item"; var IsHandled: Boolean)
+    local procedure OnBeforeOpenFashionDocumentsForItem(Item: Record Item; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeOpenFashionDocumentsForColoursAssigned(Item: Record "Item"; var IsHandled: Boolean)
+    local procedure OnBeforeOpenFashionDocumentsForColoursAssigned(Item: Record Item; var IsHandled: Boolean)
     begin
     end;
 }

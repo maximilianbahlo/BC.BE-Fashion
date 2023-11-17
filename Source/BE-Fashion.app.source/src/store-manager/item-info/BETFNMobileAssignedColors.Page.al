@@ -15,29 +15,26 @@ page 5232697 "BET FN Mobile Assigned Colors"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control5079214)
             {
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
                     Caption = 'Item No.';
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                     Visible = false;
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
-                    ApplicationArea = All;
                     Caption = 'Colour Code';
-                    Tooltip = 'Specifies the Colour Code.';
+                    ToolTip = 'Specifies the Colour Code.';
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ApplicationArea = All;
                     Caption = 'Colour Description';
-                    Tooltip = 'Specifies the Colour Description.';
+                    ToolTip = 'Specifies the Colour Description.';
                 }
             }
         }

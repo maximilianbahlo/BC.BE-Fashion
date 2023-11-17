@@ -8,22 +8,21 @@ page 5407545 "BET FN Notif Temp Rcpt Assgd"
     Caption = 'Receip. assigned';
     PageType = ListPart;
     SourceTable = "BET FN Notif Temp Rcpt Assgd";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("User ID"; Rec."User ID")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the User ID.';
+                    ToolTip = 'Specifies the User ID.';
                 }
                 field("Receiver Type"; Rec."Receiver Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Receiver Type.';
+                    ToolTip = 'Specifies the Receiver Type.';
                 }
             }
         }

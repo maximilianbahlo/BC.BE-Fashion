@@ -4,18 +4,13 @@
 /// </summary>
 codeunit 5138718 "BET FN Warehouse Ee Funcs"
 {
-    // beterna CLI 31.07.19 Objekt angelegt, Code-Isolierung: FN-Funktion "CreateWhseEmployee_FN" aus TAB7301 "Warehouse Employee" ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure CreateWhseEmployee_FN(WarehouseEmployee_PT: Record "Warehouse Employee")
     var
         User_LT: Record User;
-        WarehouseEmployee_LT: Record "Warehouse Employee";
         NewWarehouseEmployee_LT: Record "Warehouse Employee";
+        WarehouseEmployee_LT: Record "Warehouse Employee";
         Users_LP: Page Users;
         ChooseNewWhseEmployeeMsg: Label 'Choose New Warehouse Employee.';
     begin

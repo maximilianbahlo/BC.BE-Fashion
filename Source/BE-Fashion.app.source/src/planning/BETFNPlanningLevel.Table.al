@@ -5,15 +5,14 @@
 table 5138641 "BET FN Planning Level"
 {
     Caption = 'Planning Level';
-    DrillDownPageID = "BET FN Planning Levels List";
-    LookupPageID = "BET FN Planning Levels List";
+    DrillDownPageId = "BET FN Planning Levels List";
+    LookupPageId = "BET FN Planning Levels List";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Index Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Index Code';
 
             trigger OnValidate()
@@ -25,18 +24,16 @@ table 5138641 "BET FN Planning Level"
         }
         field(2; "Index Description"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Index Description';
         }
         field(3; "Index Table No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Index Table No.';
             TableRelation = AllObj."Object ID" where("Object Type" = const(Table));
 
             trigger OnValidate()
             var
-                Object_LT: Record "AllObjWithCaption";
+                Object_LT: Record AllObjWithCaption;
             begin
                 if xRec."Index Table No." <> Rec."Index Table No." then
                     if CheckUsed(xRec) then
@@ -48,7 +45,6 @@ table 5138641 "BET FN Planning Level"
         }
         field(4; "Assigned to Index"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Assigned to Index';
             TableRelation = "BET FN Planning Level"."Index Code";
 
@@ -63,7 +59,6 @@ table 5138641 "BET FN Planning Level"
         }
         field(7; "Primary Key Field No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Primary Key Field No.';
             TableRelation = Field."No." where(TableNo = field("Index Table No."));
 
@@ -81,7 +76,6 @@ table 5138641 "BET FN Planning Level"
         }
         field(8; "Description Field No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Description Field No.';
             TableRelation = Field."No." where(TableNo = field("Index Table No."));
 
@@ -99,7 +93,6 @@ table 5138641 "BET FN Planning Level"
         }
         field(20; "Planning Statistic Field"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Planning Statistic Field';
             TableRelation = Field."No." where(TableNo = const(5138652));
 
@@ -117,12 +110,10 @@ table 5138641 "BET FN Planning Level"
         }
         field(21; Activated; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Activated';
         }
         field(31; "Export Field No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Export Field No.';
             TableRelation = Field."No." where(TableNo = const(5138634));
 
@@ -140,7 +131,6 @@ table 5138641 "BET FN Planning Level"
         }
         field(32; "Fash. Stat. Entry Field"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Fash. Stat. Entry Field';
             TableRelation = Field."No." where(TableNo = const(5138632));
 
@@ -158,13 +148,11 @@ table 5138641 "BET FN Planning Level"
         }
         field(40; "Assigned to Index Field No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Assigned to Index Field No.';
             Description = 'Feldnummer der zugeordneten Ebene (z.B. HWG-Feld in WG-Tabelle)';
         }
         field(41; "Description in Document"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Description in Document';
             Description = 'optional im Beleg anzeigen: Code oder Beschreibung oder beides';
             OptionCaption = 'Code,Description,Both';
@@ -172,31 +160,26 @@ table 5138641 "BET FN Planning Level"
         }
         field(42; "Check Dim. Assign. Table"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Check Dim. Assign. Table';
             Description = 'use complex assignment with assignment table';
         }
         field(43; "Dim. Assign. Field No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Dim. Assign. Field No.';
             Description = 'field no. in assignment table';
         }
         field(44; "Use Dummy"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Use Dummy';
             Description = 'use additional dummy element in buffer and levels';
         }
         field(45; "Filter Field"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Filter Field';
             Description = 'fix filter field for this level';
         }
         field(46; "Filter Value"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Filter Value';
             Description = 'fix filter value for this level';
         }
@@ -225,9 +208,9 @@ table 5138641 "BET FN Planning Level"
     end;
 
     var
-        RenameNotAllowedErr: Label 'Rename not possible. Please delete and create new.';
         IndexAlreadyInUseErr: Label 'Index allready in use.';
         IndexTableNotFoundErr: Label 'Index table not found.';
+        RenameNotAllowedErr: Label 'Rename not possible. Please delete and create new.';
 
     procedure CheckUsed(PlanLevel_P: Record "BET FN Planning Level"): Boolean
     // var

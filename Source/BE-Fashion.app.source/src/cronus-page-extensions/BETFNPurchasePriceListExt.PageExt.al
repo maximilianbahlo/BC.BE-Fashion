@@ -11,13 +11,13 @@ pageextension 5079265 "BET FN Purchase Price List Ext" extends "Purchase Price L
             field("BET FN Source Type"; Rec."BET FN Source Type")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the source of this price line.';
+                ToolTip = 'Specifies the source of this price line.';
                 Editable = false;
             }
             field("BET FN Source No"; Rec."BET FN Source No")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the source no. of this price line.';
+                ToolTip = 'Specifies the source no. of this price line.';
                 Editable = false;
             }
         }
@@ -29,7 +29,7 @@ pageextension 5079265 "BET FN Purchase Price List Ext" extends "Purchase Price L
         {
             action("BET FN Show Source Document")
             {
-                AccessByPermission = TableData "Sales Price Access" = R;
+                AccessByPermission = tabledata "Sales Price Access" = R;
                 ApplicationArea = Basic, Suite;
                 Caption = 'Open Source Document';
                 Image = Price;

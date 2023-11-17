@@ -8,17 +8,17 @@ page 5407684 "BET FN Scan Check Source Tabs"
     PageType = List;
     SourceTable = "BET FN Scan Check Source Table";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Source Table No."; Rec."Source Table No.")
                 {
-                    Tooltip = 'Specifies the value of the Source Table No. field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Source Table No. field.';
 
                     trigger OnValidate()
                     begin
@@ -28,39 +28,33 @@ page 5407684 "BET FN Scan Check Source Tabs"
                 field(SourceTable_G; SourceTable_G)
                 {
                     Caption = 'Source Table';
-                    Tooltip = 'Specifies the value of the source table field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the source table field.';
                     Editable = false;
                 }
                 field("Scan Check Sum Item"; Rec."Scan Check Sum Item")
                 {
                     Caption = 'Scan Check Sum Item';
-                    Tooltip = 'Specifies the value of the Sum Item field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Sum Item field.';
                 }
                 field("Scan Check Sum Item Colour"; Rec."Scan Check Sum Item Colour")
                 {
                     Caption = 'Scan Check Sum Item Colour';
-                    Tooltip = 'Specifies the value of the Sum Colour field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Sum Colour field.';
                 }
                 field("Scan Check Sum Item Variant"; Rec."Scan Check Sum Item Variant")
                 {
                     Caption = 'Scan Check Sum Item Variant';
-                    Tooltip = 'Specifies the value of the Sum Item Variant field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Sum Item Variant field.';
                 }
                 field("Default View"; Rec."Default View")
                 {
                     Caption = 'Default View';
-                    Tooltip = 'Specifies the value of the Default View field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Default View field.';
                 }
                 field("Allow unknown SKU"; Rec."Allow unknown SKU")
                 {
                     Caption = 'Allow unknown SKU';
-                    Tooltip = 'Specifies the value of the Allow unknown SKU field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Allow unknown SKU field.';
 
                     trigger OnValidate()
                     begin
@@ -70,30 +64,25 @@ page 5407684 "BET FN Scan Check Source Tabs"
                 field("Allow complete confirmation"; Rec."Allow complete confirmation")
                 {
                     Caption = 'Allow complete confirmation';
-                    Tooltip = 'Specifies the value of the Allow complete confirmation field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Allow complete confirmation field.';
                 }
                 field("Create also for empty document"; Rec."Create also for empty document")
                 {
                     Caption = 'Create also for empty document';
-                    Tooltip = 'Specifies the value of the Create also for empty document field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Create also for empty document field.';
                 }
                 field("Allow to change Variant"; Rec."Allow to change Variant")
                 {
                     Caption = 'Allow to change Variant';
-                    Tooltip = 'Specifies the value of the Allow to change Variant field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Allow to change Variant field.';
                 }
                 field("Allow manual quantity input"; Rec."Allow manual quantity input")
                 {
                     Caption = 'Allow manual quantity input';
-                    Tooltip = 'Specifies the value of the Allow manual quantity input field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Allow manual quantity input field.';
                 }
                 field("Allow Overship"; Rec."Allow Overship")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies if overshipping should be allowed.';
 
                     trigger OnValidate()
@@ -109,58 +98,48 @@ page 5407684 "BET FN Scan Check Source Tabs"
                 field("Info Field No. 1"; Rec."Info Field No. 1")
                 {
                     Caption = 'Info Field No. 1';
-                    Tooltip = 'Specifies the value of the information field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the information field.';
                     // LookupPageID = "Fields";
                 }
                 field("Info Field Name 1"; Rec."Info Field Name 1")
                 {
                     Caption = 'Info Field Name 1';
-                    Tooltip = 'Specifies the value of the information field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the information field.';
                 }
                 field("Info Field No. 2"; Rec."Info Field No. 2")
                 {
-                    Tooltip = 'Specifies the value of the information field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the information field.';
                     // LookupPageID = "Fields";
                 }
                 field("Info Field Name 2"; Rec."Info Field Name 2")
                 {
-                    Tooltip = 'Specifies the value of the information field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the information field.';
                 }
                 field("Info Field No. 3"; Rec."Info Field No. 3")
                 {
-                    Tooltip = 'Specifies the value of the information field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the information field.';
                     // LookupPageID = "Fields";
                 }
                 field("Info Field Name 3"; Rec."Info Field Name 3")
                 {
-                    Tooltip = 'Specifies the value of the information field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the information field.';
                 }
                 field("Info Field No. 4"; Rec."Info Field No. 4")
                 {
-                    Tooltip = 'Specifies the value of the information field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the information field.';
                     // LookupPageID = "Fields";
                 }
                 field("Info Field Name 4"; Rec."Info Field Name 4")
                 {
-                    Tooltip = 'Specifies the value of the information field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the information field.';
                 }
                 field("Correction Journal Template"; Rec."Correction Journal Template")
                 {
-                    Tooltip = 'Specifies the value of the Correction Journal Template field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Correction Journal Template field.';
                 }
                 field("Correction Journal Batch"; Rec."Correction Journal Batch")
                 {
-                    Tooltip = 'Specifies the value of the Correction Journal Batch field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Correction Journal Batch field.';
                 }
             }
         }
@@ -175,9 +154,6 @@ page 5407684 "BET FN Scan Check Source Tabs"
         SetGlobals();
     end;
 
-    trigger OnOpenPage()
-    begin
-    end;
 
     var
         SourceTable_G: Text;

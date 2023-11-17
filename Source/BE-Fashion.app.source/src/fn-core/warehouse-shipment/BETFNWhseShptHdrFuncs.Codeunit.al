@@ -4,29 +4,7 @@
 /// </summary>
 codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
 {
-    // beterna CLI 05.03.19 Objekt angelegt, Code-Isolierung: Code aus COD12 ausgelagert
-    // beterna CLI 30.07.19 Code-Isolierung: - FN-Funktionen aus TAB7320 "Warehouse Shipment Header" eingefügt:
-    //                                             - FillWhseShpmtHeaderFields_FN
-    //                                             - DeletePackages_FN
-    //                                             - CalcDeliveryStatus_FN
-    //                                             - FillWhseShpmtHeaderFieldsTrans_FN
-    //                                             - UpdateWhsShptLines_FN
-    //                                             - DeleteWhseShipFreightCost_FN
-    //                                             - GetPickingZone_FN
-    //                                       - Kommentare aus TAB7320 "Warehouse Shipment Header" eingefügt:
-    //                                             - BEDAV LT 18.07.14 FillWhseShpmtHeaderFields_FN: Zusteller/-transport von Auftragskopf, da bei Zuteilung Suche nach WA Kopf mit diesen Feldern
-    //                                             - BEDAV FL 24.06.15 Feld 5079201, inkl. Zuweisung
-    //                                             - Fashion WHS 14.03.16 Fkt. GetPickingZone(rec);
-    //                                             - BEDAV SF 26.02.16 DeleteWhseShipFreightCost_FN  + Aufruf Delete Trigger
-    //                                             - BEDAV SF 15.03.16 new fields 5079300..5079307, Vorauszahlung
-    // beterna CLI 23.08.19 Code-Isolierung: FN-Code aus TAB7320 "Warehouse Shipment Header" ausgelagert
-    // beterna KWE 26.08.2019 - "OnAfterValidateShippingAgentCode_FN", "OnBeforeValidateShippingAgentServiceCode_FN",
-    //                          "OnAfterDelete_FN" aus TAB7320 ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure FindAndSetWhsShipFromCustLedgerEntry(var DtldCustLedgEntry_PT: Record "Detailed Cust. Ledg. Entry")
     var
@@ -38,9 +16,9 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
 
     procedure FillWhseShpmtHeaderFields_FN(var WhseShpmtHeader_PT: Record "Warehouse Shipment Header"; SalesLine_PT: Record "Sales Line")
     var
-        SalesHeader_LT: Record "Sales Header";
-        PaymentMethod_LT: Record "Payment Method";
         BETFNSalesChannel: Record "BET FN Sales Channel";
+        PaymentMethod_LT: Record "Payment Method";
+        SalesHeader_LT: Record "Sales Header";
     begin
         // beterna CLI 30.07.19
         SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
@@ -283,8 +261,8 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
     #region [pmde]
     procedure DeleteWarehouseActivityHeaders(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")
     var
-        WarehouseActivityHeader_LT: Record "Warehouse Activity Header";
         TempWarehouseActivityHeader_LTT: Record "Warehouse Activity Header" temporary;
+        WarehouseActivityHeader_LT: Record "Warehouse Activity Header";
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";
     begin
         // beterna SFI 18.04.20
@@ -333,7 +311,7 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
         WarehouseActivityLine_LT.SetRange("Whse. Document Type", WarehouseActivityLine_LT."Whse. Document Type"::Shipment);
         WarehouseActivityLine_LT.SetRange("Whse. Document No.", Rec."No.");
         if not WarehouseActivityLine_LT.IsEmpty() then
-            Error(StrSubstNo(PickingDocumentAlreadyExistsErr, Rec."No."));
+            Error(PickingDocumentAlreadyExistsErr, Rec."No.");
     end;
     #endregion [pmde]
 

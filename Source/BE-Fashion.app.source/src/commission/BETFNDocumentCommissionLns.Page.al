@@ -15,159 +15,135 @@ page 5232630 "BET FN Document Commission Lns"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Agent No."; Rec."Agent No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Agent No.';
+                    ToolTip = 'Specifies the Agent No.';
                     Editable = false;
                 }
                 field("Agent Name"; Rec."Agent Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Agent Name.';
+                    ToolTip = 'Specifies the Agent Name.';
                 }
                 field("Main Agent"; Rec."Main Agent")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Main Agent.';
+                    ToolTip = 'Specifies the Main Agent.';
                 }
                 field("Commission Code"; Rec."Commission Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Commission Code.';
+                    ToolTip = 'Specifies the Commission Code.';
                     Editable = Editable_G;
                 }
                 field("Commission %"; Rec."Commission %")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Commission.';
+                    ToolTip = 'Specifies the Commission.';
                     Editable = Editable_G;
                 }
                 field("Calculated Commission %"; Rec."Calculated Commission %")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Calculated Commission.';
+                    ToolTip = 'Specifies the Calculated Commission.';
                     Editable = false;
                 }
                 field("Manual Commission"; Rec."Manual Commission")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Manual Commission.';
+                    ToolTip = 'Specifies the Manual Commission.';
                     Editable = false;
                 }
                 field("Original Commission %"; Rec."Original Commission %")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Original Commission.';
+                    ToolTip = 'Specifies the Original Commission.';
                     Editable = Editable_G;
                 }
                 field("Original Commission Code"; Rec."Original Commission Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Original Commission Code.';
+                    ToolTip = 'Specifies the Original Commission Code.';
                     Editable = false;
                 }
                 field("Changed by"; Rec."Changed by")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the changing user.';
+                    ToolTip = 'Specifies the changing user.';
                     Editable = false;
                 }
                 field("Changing Date"; Rec."Changing Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Changing Date.';
+                    ToolTip = 'Specifies the Changing Date.';
                     Editable = false;
                 }
                 field(Amount; Rec.Amount)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Amount.';
+                    ToolTip = 'Specifies the Amount.';
                     Editable = false;
                 }
                 field("Amount Including VAT"; Rec."Amount Including VAT")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Amount Including VAT.';
+                    ToolTip = 'Specifies the Amount Including VAT.';
                     Editable = false;
                 }
                 field("Discount Amount"; Rec."Discount Amount")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Discount Amount.';
+                    ToolTip = 'Specifies the Discount Amount.';
                     Editable = false;
                 }
                 field("Base Amount"; Rec."Base Amount")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Base Amount.';
+                    ToolTip = 'Specifies the Base Amount.';
                     Editable = false;
                 }
                 field("Commission Amount"; Rec."Commission Amount")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Commission Amount.';
+                    ToolTip = 'Specifies the Commission Amount.';
                     Editable = false;
                 }
                 field("Currency Code"; Rec."Currency Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Currency Code.';
+                    ToolTip = 'Specifies the Currency Code.';
                     Editable = false;
                 }
                 field("Posting Date"; Rec."Posting Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Posting Date.';
+                    ToolTip = 'Specifies the Posting Date.';
                     Editable = false;
                 }
                 field("Manually Created Line"; Rec."Manually Created Line")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the if line is manually created.';
+                    ToolTip = 'Specifies the if line is manually created.';
                     Editable = false;
                 }
                 field("Manually Created Line by"; Rec."Manually Created Line by")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the creation user.';
+                    ToolTip = 'Specifies the creation user.';
                     Editable = false;
                 }
                 field("Manually Created Line at"; Rec."Manually Created Line at")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the creation date.';
+                    ToolTip = 'Specifies the creation date.';
                     Editable = false;
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079208; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079207; Notes)
             {
-                ApplicationArea = All;
             }
         }
     }
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Manually Create Line")
             {
-                ApplicationArea = All;
                 Caption = 'Manually Create Line';
-                Tooltip = 'Manually Create Line';
+                ToolTip = 'Manually Create Line';
                 Image = CreateDocument;
 
                 trigger OnAction()

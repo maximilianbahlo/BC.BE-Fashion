@@ -117,11 +117,11 @@ codeunit 5079304 "BET FN Pack Hdr Ar S Type" implements "BET SAL Source Type Han
 
     local procedure GetAddressDateFromWhseShpmtHeader(PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header"; var TempBETSALShLabelBufHeader: Record "BET SAL Sh. Label Buf. Header" temporary)
     var
-        PostedWhseShipmentLine: Record "Posted Whse. Shipment Line";
-        SalesShipmentHeader: Record "Sales Shipment Header";
-        ReturnShipmentHeader: Record "Return Shipment Header";
-        TransferShipmentHeader: Record "Transfer Shipment Header";
         Location: Record Location;
+        PostedWhseShipmentLine: Record "Posted Whse. Shipment Line";
+        ReturnShipmentHeader: Record "Return Shipment Header";
+        SalesShipmentHeader: Record "Sales Shipment Header";
+        TransferShipmentHeader: Record "Transfer Shipment Header";
         BETSALShippingLabelMgt: Codeunit "BET SAL Shipping Label Mgt.";
         InvalidSourceDocumentErr: Label 'The posted source document ''%1'' of posted warehouse shipment ''%2'' is invalid.', Comment = '%1 source type, %2 warehouse shipment no.';
     begin

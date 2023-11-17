@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5138714 "BET FN Crt Prod Ord Frm Func"
 {
-    // beterna CLI 29.07.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD99000792 ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure FillTimeStampsOnProductionOrder(var ProductionOrder_PT: Record "Production Order")
     begin

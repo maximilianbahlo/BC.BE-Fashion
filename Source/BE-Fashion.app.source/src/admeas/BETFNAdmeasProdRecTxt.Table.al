@@ -12,22 +12,18 @@ table 5407731 "BET FN Admeas Prod Rec Txt"
     {
         field(1; "Admeas. Prod. Dev. Doc. No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Admeas. Prod. Dev. Doc. No.';
         }
         field(2; "Recording No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Recording No.';
         }
         field(3; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(4; Description; Text[80])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
     }
@@ -46,11 +42,11 @@ table 5407731 "BET FN Admeas Prod Rec Txt"
 
     procedure EditTextLines()
     var
-        TempCommentLine_LTT: Record "Comment Line" temporary;
         AdmeasurementScaleText_LT: Record "BET FN Admeas Prod Rec Txt";
+        TempCommentLine_LTT: Record "Comment Line" temporary;
         BigtextDialog_LP: Page "BET FN BigText Dialog";
-        LineDistance_L: Integer;
         IntBuffer_L: Integer;
+        LineDistance_L: Integer;
     begin
         LineDistance_L := 10000;
 

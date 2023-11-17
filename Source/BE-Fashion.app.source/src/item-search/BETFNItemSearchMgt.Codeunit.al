@@ -4,28 +4,25 @@
 codeunit 5079232 "BET FN Item Search Mgt."
 {
 
-    trigger OnRun()
-    begin
-    end;
 
     var
-        Window_G: Dialog;
-        ParaTallSmall_G: Code[10];
-        Count_G: Integer;
-        Total_G: Integer;
-        MaxNoOfEntries_G: Integer;
-        SearchOption_G: Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen";
         OnlyWithInventory_G: Boolean;
-        StepLbl: Label 'Step';
-        ItemLbl: Label 'Item';
+        ParaTallSmall_G: Code[10];
+        Window_G: Dialog;
+        Count_G: Integer;
+        MaxNoOfEntries_G: Integer;
+        Total_G: Integer;
         FilteringItemsLbl: Label 'Filtering Items';
         GettingItemsLbl: Label 'Getting Items';
+        ItemLbl: Label 'Item';
+        StepLbl: Label 'Step';
+        SearchOption_G: Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen";
 
     procedure GetCustomers(var SearchTable_PT: Record "BET FN Item Search"; var RelatedCustomers_PT: Record "BET FN Related Customers Buf")
     var
-        SalesLine_LT: Record "Sales Line";
-        SalesLine2_LT: Record "Sales Line";
         SalesInvLine_LT: Record "Sales Invoice Line";
+        SalesLine2_LT: Record "Sales Line";
+        SalesLine_LT: Record "Sales Line";
         UserMgt_LC: Codeunit "User Setup Management";
     begin
         RelatedCustomers_PT.Reset();
@@ -92,8 +89,8 @@ codeunit 5079232 "BET FN Item Search Mgt."
     procedure GetOrders(var SearchTable_PT: Record "BET FN Item Search"; var RelatedOrders_PT: Record "BET FN Related Sales Order Buf")
     var
         SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
         SalesLine2_LT: Record "Sales Line";
+        SalesLine_LT: Record "Sales Line";
         UserMgt_LC: Codeunit "User Setup Management";
     begin
         RelatedOrders_PT.Reset();
@@ -178,17 +175,17 @@ codeunit 5079232 "BET FN Item Search Mgt."
 
     local procedure DetailSearchItems(var SearchTable_PT: Record "BET FN Item Search"; var Item_PT: Record Item): Boolean
     var
-        ItemVariant_LT: Record "Item Variant";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         SeasonColour_LT: Record "BET FN Season Colour";
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
-        SalesLine_LT: Record "Sales Line";
-        SalesInvLine_LT: Record "Sales Invoice Line";
-        SalesLineArchive_LT: Record "Sales Line Archive";
+        ItemVariant_LT: Record "Item Variant";
         PurchLine_LT: Record "Purchase Line";
         PurchLineArchive_LT: Record "Purchase Line Archive";
-        UnitPrice_L: Decimal;
+        SalesInvLine_LT: Record "Sales Invoice Line";
+        SalesLine_LT: Record "Sales Line";
+        SalesLineArchive_LT: Record "Sales Line Archive";
         Copy_L: Boolean;
+        UnitPrice_L: Decimal;
     begin
         Copy_L := true;
 
@@ -479,17 +476,17 @@ codeunit 5079232 "BET FN Item Search Mgt."
     procedure CreateLabelPrintJob(var BETFNItemSearch: Record "BET FN Item Search" temporary; LocationCode: Code[10])
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
         BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header";
         BETFNLabelPrintJobLine: Record "BET FN Label Print Job Line";
+        BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
         Location: Record Location;
         UserSetup: Record "User Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
-        SalesCode: Code[20];
         Labelype: Code[10];
+        SalesCode: Code[20];
         NextLineNo: Integer;
     begin
         if LocationCode = '' then
@@ -533,7 +530,7 @@ codeunit 5079232 "BET FN Item Search Mgt."
                                             BETFNItemSearch."Item No.", ItemVariant.Code, '', 1, LocationCode, '', '', 0, 0,
                                             '');
                 until ItemVariant.Next() = 0;
-        until BETFNItemSearch.Next = 0;
+        until BETFNItemSearch.Next() = 0;
         CreateLPJNotification(BETFNLabelPrintJobHeader."No.");
         Page.Run(Page::"BET FN Label Print Job", BETFNLabelPrintJobHeader);
     end;

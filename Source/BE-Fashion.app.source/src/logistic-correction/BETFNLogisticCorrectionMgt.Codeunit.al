@@ -5,9 +5,6 @@
 codeunit 5407653 "BET FN Logistic Correction Mgt"
 {
 
-    trigger OnRun()
-    begin
-    end;
 
     procedure InsertEANFromBarcodeToLogisticCorrDocumentline(var Barcode_P: Code[20]; IsCancel_P: Boolean; LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr")
     var
@@ -79,8 +76,8 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
     [Obsolete('Pending removal - replaced by procedure GetLastScanInfo with ColourCode Code[35]', '21.5')]
     procedure GetLastScanInformation(LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr"; EAN_P: Code[20]; var LastScanItemNo_P: Code[20]; var LastScanItemDescription_P: Text[50]; var LastScanSize_P: Code[10]; var LastScanColour_P: Code[10]; var LastScanColourText_P: Text[50]; var LastEAN_P: Code[20]; var QtyScannedLastSKU_P: Decimal; var QtyTotalScanned_P: Decimal)
     var
-        EAN_LT: Record "BET FN EAN";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        EAN_LT: Record "BET FN EAN";
         LogisticCorrectionLine_LT: Record "BET FN Logistic Correction Ln";
     begin
         EAN_LT.Get(EAN_P);
@@ -105,8 +102,8 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
 
     procedure GetLastScanInfo(LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr"; EAN_P: Code[20]; var LastScanItemNo_P: Code[20]; var LastScanItemDescription_P: Text[50]; var LastScanSize_P: Code[10]; var LastScanColour_P: Code[35]; var LastScanColourText_P: Text[50]; var LastEAN_P: Code[20]; var QtyScannedLastSKU_P: Decimal; var QtyTotalScanned_P: Decimal)
     var
-        EAN_LT: Record "BET FN EAN";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        EAN_LT: Record "BET FN EAN";
         LogisticCorrectionLine_LT: Record "BET FN Logistic Correction Ln";
     begin
         EAN_LT.Get(EAN_P);
@@ -134,13 +131,13 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
         LogisticCorrectionLine_LT: Record "BET FN Logistic Correction Ln";
         Item_LT: Record Item;
         InventoryPerLocation_LQ: Query "BET FN Inventory Per Location";
-        NextLineNo_L: Integer;
         Window_L: Dialog;
-        LinesAlreadyExistErr: Label 'There are already lines existing.';
+        NextLineNo_L: Integer;
         CalculateInventoryTxt: Label 'Calculate Inventory';
-        PasteToTransferOrderQst: Label 'Do you want to paste the completly inventory of the Location %1 in to a  transfer order? Continue.', Comment = '%1';
         CancelledByUserErr: Label 'Cancelled by User.';
         FinishedTxt: Label 'Finished.';
+        LinesAlreadyExistErr: Label 'There are already lines existing.';
+        PasteToTransferOrderQst: Label 'Do you want to paste the completly inventory of the Location %1 in to a  transfer order? Continue.', Comment = '%1';
     begin
         LogisticCorrectionHeader_PT.TestField("Location Code");
         LogisticCorrectionHeader_PT.TestField("Gen. Bus. Posting Group");

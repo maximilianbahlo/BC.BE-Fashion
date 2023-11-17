@@ -16,15 +16,14 @@ table 5079311 "BET FN Distribution Hdr Purch"
 
     Caption = 'Distribution Header';
     DataCaptionFields = "Allocation Type", "No.";
-    DrillDownPageID = "BET FN Item Distribution List";
-    LookupPageID = "BET FN Item Distribution List";
+    DrillDownPageId = "BET FN Item Distribution List";
+    LookupPageId = "BET FN Item Distribution List";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Allocation Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Allocation Type';
             Editable = false;
             OptionCaption = 'Inventory,Purchase,Receipt';
@@ -32,7 +31,6 @@ table 5079311 "BET FN Distribution Hdr Purch"
         }
         field(2; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -46,19 +44,17 @@ table 5079311 "BET FN Distribution Hdr Purch"
         }
         field(3; Description; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(4; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
             trigger OnValidate()
             var
-                SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
                 ColoursAssigned_LT: Record "BET FN Colours Assigned";
+                SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
                 Item_LT: Record Item;
             begin
                 Validate("Size Run", '');
@@ -81,7 +77,6 @@ table 5079311 "BET FN Distribution Hdr Purch"
         }
         field(5; "Distribute %"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Distribute %';
             InitValue = 100;
 
@@ -97,7 +92,6 @@ table 5079311 "BET FN Distribution Hdr Purch"
         }
         field(6; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned" where("Item No." = field("Item No."));
 
@@ -107,7 +101,7 @@ table 5079311 "BET FN Distribution Hdr Purch"
             begin
                 Clear(ItemDistributionMgt_LC);
 
-                if (Rec."size run" <> xRec."Size Run")
+                if (Rec."Size Run" <> xRec."Size Run")
                 and (Rec."Item No." <> '')
                 and (Rec."Size Run" <> '')
                 and (Rec.Colour <> '')
@@ -118,7 +112,6 @@ table 5079311 "BET FN Distribution Hdr Purch"
         }
         field(7; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
@@ -140,7 +133,6 @@ table 5079311 "BET FN Distribution Hdr Purch"
         }
         field(8; "Distribute from Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Distribute from Location Code';
             TableRelation = Location;
 
@@ -161,25 +153,22 @@ table 5079311 "BET FN Distribution Hdr Purch"
         }
         field(9; "Inventory Filter"; Text[250])
         {
-            DataClassification = CustomerContent;
             Caption = 'Inventory Filter';
         }
         field(16; "Source Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Document No.';
         }
         field(17; Stored; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Stored';
 
             trigger OnValidate()
             var
                 DistributionLine_LT: Record "BET FN Distribution Line Purch";
                 TransferHeader_LT: Record "Transfer Header";
-                UseFunctionErr: Label 'To store please use the Function.';
                 DoYouWantToResetQst: Label 'Do You want reset distribution header %1? ', Comment = '%1';
+                UseFunctionErr: Label 'To store please use the Function.';
             begin
                 if xRec.Stored and not Stored then begin
                     if not Confirm(DoYouWantToResetQst, false, "No.") then
@@ -218,7 +207,6 @@ table 5079311 "BET FN Distribution Hdr Purch"
         }
         field(18; "Purchasers Distribution Ranki."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Purchasers Distribution Ranki.';
 
             trigger OnValidate()
@@ -229,26 +217,22 @@ table 5079311 "BET FN Distribution Hdr Purch"
         }
         field(19; "Purchaser Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Purchaser Code';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
         }
         field(20; "Distribution Key"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Distribution Key';
             TableRelation = if ("Purchasers Distribution Ranki." = const(true)) "BET FN Branch Ranking";
         }
         field(21; "Qty. of Proposal Lines"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Qty. Of Proposal Lines';
             InitValue = 2;
         }
         field(23; "Distribution Option"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Distribution Option';
             InitValue = Ranking;
             OptionCaption = 'Proposal,Packing Unit,Ranking,Shop Class';
@@ -292,17 +276,14 @@ table 5079311 "BET FN Distribution Hdr Purch"
         }
         field(50; "Transfer Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Transfer Date';
         }
         field(52; "Transfer Posted"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Transfer Posted';
         }
         field(66; "No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             Editable = false;
@@ -310,18 +291,15 @@ table 5079311 "BET FN Distribution Hdr Purch"
         }
         field(67; "Distribute Rests"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Distribute Rests';
         }
         field(500; "Date Filter for Keep in Stock"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Date Filter for Keep in Stock';
             Description = 'BEDAV YB 29.11.16 NUR FÜR FILTERPAGE VERWENDEN!!.';
         }
         field(501; "Delete ex. Keep in Stock Qty"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Delete existing Keep in Stock Qty.';
             Description = 'BEDAV YB 29.11.16 NUR FÜR FILTERPAGE VERWENDEN!!.';
         }
@@ -341,8 +319,8 @@ table 5079311 "BET FN Distribution Hdr Purch"
 
     trigger OnDelete()
     var
-        DistributionLine_LT: Record "BET FN Distribution Line Purch";
         DistributionEntry_LT: Record "BET FN Distribution Entry";
+        DistributionLine_LT: Record "BET FN Distribution Line Purch";
     begin
         TestField(Stored, false);    // BEDAV MTH 01.07.15
 

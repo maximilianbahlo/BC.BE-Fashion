@@ -155,8 +155,8 @@ tableextension 5079433 "BET FN Production Order Ln Ext" extends "Prod. Order Lin
 
             trigger OnValidate()
             var
-                YouCannotProduceMoreThanErr: Label 'You can not produce more than %1 %2.', Comment = '%1, %2';
                 YouCannotProduceLessThanErr: Label 'You cannot produce less than %1 %2, which is already finished.', Comment = '%1, %2';
+                YouCannotProduceMoreThanErr: Label 'You can not produce more than %1 %2.', Comment = '%1, %2';
             begin
                 if "BET FN Quantity To Produce" > Quantity then
                     Error(YouCannotProduceMoreThanErr, Quantity, "Unit of Measure Code");

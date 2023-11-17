@@ -4,17 +4,7 @@
 /// </summary>
 codeunit 5138726 "BET FN Prod Ord Comp Func"
 {
-    // beterna CLI 02.08.19 Code-Isolierung: - FN-Funktionen aus TAB5704 "Prod. Order Component" ausgelagert:
-    //                                                 - GetVariant_FN
-    //                                                 - GetEANValues_FN
-    //                                                 - GetItem_FN
-    //                                       - Kommentare aus TAB5704 "Prod. Order Component" übernommen:
-    //                                                 - BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure GetVariant_FN(var ProdLine_PT: Record "Prod. Order Component")
     var

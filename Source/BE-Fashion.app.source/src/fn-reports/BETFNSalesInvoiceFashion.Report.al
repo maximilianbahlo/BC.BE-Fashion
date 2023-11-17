@@ -37,7 +37,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
     RDLCLayout = 'layout/SalesInvoiceFN.rdlc';
     EnableHyperlinks = true;
     Caption = 'Sales - Invoice';
-    Permissions = TableData "Sales Shipment Buffer" = rimd;
+    Permissions = tabledata "Sales Shipment Buffer" = rimd;
     PreviewMode = PrintLayout;
 
     dataset
@@ -735,7 +735,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
                     }
                     dataitem(DimensionLoop2; "Integer")
                     {
-                        DataItemTableView = sorting(Number) where(Number = FILTER(1 ..));
+                        DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                         column(Number_DimensionLoop2; Number)
                         {
                         }
@@ -971,7 +971,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
                 }
                 dataitem(Line_TariffLoop; "Integer")
                 {
-                    DataItemTableView = SORTING(Number);
+                    DataItemTableView = sorting(Number);
                     column(TariffTable_Caption; TariffTableLbl)
                     {
                     }
@@ -1752,7 +1752,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
                         }
                         dataitem("Sales Comment Line 3"; "Sales Comment Line")
                         {
-                            DataItemTableView = SORTING("No.", "Document Line No.", "Line No.", "Document Type");
+                            DataItemTableView = sorting("No.", "Document Line No.", "Line No.", "Document Type");
                             column(SizeFromComment; SizeFromComment_G)
                             {
                             }
@@ -1843,9 +1843,9 @@ report 5079401 "BET FN Sales Invoice Fashion"
                     var
                         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                         RecRef_LTR: RecordRef;
+                        LastLineWasItemLine_L: Boolean;
                         InStream_L: InStream;
                         OutStream_L: OutStream;
-                        LastLineWasItemLine_L: Boolean;
                     begin
                         // FN TB 10.06.14 ...
                         if Number = 1 then begin
@@ -2362,7 +2362,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -2554,190 +2554,190 @@ report 5079401 "BET FN Sales Invoice Fashion"
     end;
 
     var
-        GLSetup: Record "General Ledger Setup";
-        ShipmentMethod: Record "Shipment Method";
-        PaymentTerms: Record "Payment Terms";
-        SalesPurchPerson: Record "Salesperson/Purchaser";
+        FashionSetup_GT: Record "BET FN Fashion Setup";
+        TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
+        TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
+        TempTariffNoBuffer_GTT: Record "BET FN Print Matrix Container" temporary;
         CompanyInfo: Record "Company Information";
         CompanyInfo1: Record "Company Information";
         CompanyInfo2: Record "Company Information";
         CompanyInfo3: Record "Company Information";
-        SalesSetup: Record "Sales & Receivables Setup";
+        CountryRegionOfOrigin_GT: Record "Country/Region";
+        CurrExchRate: Record "Currency Exchange Rate";
         Cust: Record Customer;
-        TempVATAmountLine: Record "VAT Amount Line" temporary;
+        Customer_GT: Record Customer;
         DimSetEntry1: Record "Dimension Set Entry";
         DimSetEntry2: Record "Dimension Set Entry";
-        RespCenter: Record "Responsibility Center";
-        CurrExchRate: Record "Currency Exchange Rate";
-        TempPostedAsmLine: Record "Posted Assembly Line" temporary;
-        VATClause: Record "VAT Clause";
-        TempSalesShipmentBuffer: Record "Sales Shipment Buffer" temporary;
-        Customer_GT: Record Customer;
-        FashionSetup_GT: Record "BET FN Fashion Setup";
-        TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
-        TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
-        TempTariffNoBuffer_GTT: Record "BET FN Print Matrix Container" temporary;
+        GLSetup: Record "General Ledger Setup";
         Item_GT: Record Item;
+        PaymentTerms: Record "Payment Terms";
+        TempPostedAsmLine: Record "Posted Assembly Line" temporary;
+        RespCenter: Record "Responsibility Center";
+        SalesSetup: Record "Sales & Receivables Setup";
         SalesInvoiceLine_GT: Record "Sales Invoice Line";
         TempTariffBufferInvoiceLine_GTT: Record "Sales Invoice Line" temporary;
-        TempTenantMedia_GTT: Record "Tenant Media" temporary;
+        SalesPurchPerson: Record "Salesperson/Purchaser";
+        TempSalesShipmentBuffer: Record "Sales Shipment Buffer" temporary;
+        ShipmentMethod: Record "Shipment Method";
         TariffNumber_GT: Record "Tariff Number";
-        CountryRegionOfOrigin_GT: Record "Country/Region";
-        TempBlob_GC: Codeunit "Temp Blob";
+        TempTenantMedia_GTT: Record "Tenant Media" temporary;
+        TempVATAmountLine: Record "VAT Amount Line" temporary;
+        VATClause: Record "VAT Clause";
         FashionLayoutMgt_GC: Codeunit "BET FN Fashion Layout Mgt";
         MatrixMgt_GC: Codeunit "BET FN Matrix Mgt";
-        SalesInvCountPrinted: Codeunit "Sales Inv.-Printed";
         FormatAddr: Codeunit "Format Address";
         FormatDocument: Codeunit "Format Document";
+        SalesInvCountPrinted: Codeunit "Sales Inv.-Printed";
         SegManagement: Codeunit SegManagement;
-        PrintMatrix_G: Boolean;
-        PrintItemPicture_G: Boolean;
-        PrintCompanyLogo_G: Boolean;
-        ShowPrintCompanyLogo_G: Boolean;
-        PrintSecondMatrixLine_G: Boolean;
-        PrintThirdMatrixLine_G: Boolean;
-        PrintFourthMatrixLine_G: Boolean;
-        PrintNonItemLineCaptions_G: Boolean;
-        PrintAllSizes_G: Boolean;
+        TempBlob_GC: Codeunit "Temp Blob";
         CompressSizes_G: Boolean;
-        FirstComment_G: Boolean;
-        PrintNonItemDiscountCaption_G: Boolean;
-        PrintTarifInfo_G: Boolean;
-        UseEpostLayout_G: Boolean;
-        FooterArray_G: array[4, 4] of Text[50];
-        ExternalDocumentNoCaption_G: Text[50];
-        ItemReferenceNoCaption_G: Text[50];
-        SizeFromComment_G: Text[50];
-        CurrencyCode_G: Code[10];
-        PostedShipmentDate: Date;
-        CustAddr: array[8] of Text[50];
-        ShipToAddr: array[8] of Text[50];
-        CompanyAddr: array[8] of Text[50];
-        OrderNoText: Text[80];
-        SalesPersonText: Text[30];
-        VATNoText: Text[80];
-        ReferenceText: Text[80];
-        TotalText: Text[50];
-        TotalExclVATText: Text[50];
-        TotalInclVATText: Text[50];
-        MoreLines: Boolean;
-        NoOfCopies: Integer;
-        NoOfLoops: Integer;
-        CopyText: Text[30];
-        ShowShippingAddr: Boolean;
-        NextEntryNo: Integer;
-        FirstValueEntryNo: Integer;
-        DimText: Text[120];
-        OldDimText: Text[75];
-        ShowInternalInfo: Boolean;
         Continue: Boolean;
-        LogInteraction: Boolean;
-        VALVATBaseLCY: Decimal;
-        VALVATAmountLCY: Decimal;
-        VALSpecLCYHeader: Text[80];
-        VALExchRate: Text[50];
-        RemainingAmountTxt: Text;
-        CalculatedExchRate: Decimal;
-        TotalSubTotal: Decimal;
-        TotalAmount: Decimal;
-        TotalAmountInclVAT: Decimal;
-        TotalAmountVAT: Decimal;
-        TotalInvoiceDiscountAmt: Decimal;
-        RemainingAmount: Decimal;
-        TotalPaymentDiscountOnVAT: Decimal;
-        LogInteractionEnable: Boolean;
         DisplayAssemblyInformation: Boolean;
-        CopyLbl: Label ' COPY';
-        SalesInvoiceLbl: Label 'Sales - Invoice%1', Comment = '%1';
-        PageCaptionCapLbl: Label 'Page %1 of %2', Comment = '%1 %2';
-        VatAmountSpecLbl: Label 'VAT Amount Specification in ';
-        LocalCurrencyLbl: Label 'Local Currency';
-        ExchangeRateLbl: Label 'Exchange rate: %1/%2', Comment = '%1 %2';
-        SalesPrepInvoiceLbl: Label 'Sales - Prepayment Invoice %1', Comment = '%1';
-        PhoneNoCaptionLbl: Label 'Phone No.';
-        HomePageCaptionLbl: Label 'Home Page';
-        VATRegNoCaptionLbl: Label 'VAT Registration No.';
-        GiroNoCaptionLbl: Label 'Giro No.';
-        BankNameCaptionLbl: Label 'Bank';
-        BankAccountNoCaptionLbl: Label 'Account No.';
-        DueDateCaptionLbl: Label 'Due Date';
-        InvoiceNoCaptionLbl: Label 'Invoice No.';
-        PostingDateCaptionLbl: Label 'Posting Date';
-        RegNoCaptionLbl: Label 'Registration No.';
-        DimensionsCaptionLbl: Label 'Header Dimensions';
-        UnitPriceCaptionLbl: Label 'Price';
-        DiscountCaptionLbl: Label 'Disc. %';
-        DiscountLongCaptionLbl: Label 'Discount %';
-        AmountCaptionLbl: Label 'Amount';
-        VATClausesLbl: Label 'VAT Clause';
-        PostedShipmentDateCaptionLbl: Label 'Ship. Date';
-        SubtotalCaptionLbl: Label 'Subtotal';
-        PaymentDiscVATCaptionLbl: Label 'Payment Discount on VAT';
-        ShipmentCaptionLbl: Label 'Shipment';
-        LineDimensionsCaptionLbl: Label 'Line Dimensions';
-        VATAmntSpecificCaptionLbl: Label 'VAT Amount Specification';
-        InvDiscBaseAmtCaptionLbl: Label 'Invoice Discount Base Amount';
-        LineAmountCaptionLbl: Label 'Line Amount';
-        ShipToAddressCaptionLbl: Label 'Ship-to Address';
-        EMailCaptionLbl: Label 'E-Mail';
-        InvDiscountAmountCaptionLbl: Label 'Invoice Discount Amount';
-        VATCaptionLbl: Label 'VAT %';
-        VATBaseCaptionLbl: Label 'VAT Base';
-        VATAmountCaptionLbl: Label 'VAT Amount';
-        VATIdentifierCaptionLbl: Label 'VAT Identifier';
-        TotalCaptionLbl: Label 'Total';
-        PaymentTermsCaptionLbl: Label 'Payment Terms';
-        ShipmentMethodCaptionLbl: Label 'Shipment Method';
-        DocumentDateCaptionLbl: Label 'Document Date';
-        PaymentDateLbl: Label 'Payment Date';
-        PayableAmountLbl: Label 'Payable Amount';
-        TariffTableLbl: Label 'Summing up for Customs Clearance';
-        SrLbl: Label 'SR';
-        ShptDateLbl: Label 'Shpt. Date';
-        DiscLbl: Label 'Disc. %';
-        LocLbl: Label 'Loc';
-        UomLbl: Label 'UOM';
-        SubtotalLbl: Label 'Subtotal';
-        QtyLbl: Label 'Qty';
-        AmountLbl: Label 'Amount';
-        ExtDocNoLbl: Label 'Ext. Doc. No.';
-        SizeLbl: Label 'Size';
-        YourRefLbl: Label 'Your Reference';
-        ColourLbl: Label 'Colour';
-        ItemTarifNoLbl: Label 'Item Tarif No.:';
-        NetWeightLbl: Label 'Net Weight:';
-        CountryOfOriginLbl: Label 'Country of Origin';
-        ItemTariffNoLbl: Label 'Item Tariff No.';
-        DescriptionLbl: Label 'Description';
-        WeightLbl: Label 'Weight';
-        QuantitiyLbl: Label 'Quantity';
-        Quantity_G: Decimal;
+        FirstComment_G: Boolean;
+        LogInteraction: Boolean;
+        LogInteractionEnable: Boolean;
+        MoreLines: Boolean;
+        PrintAllSizes_G: Boolean;
+        PrintCompanyLogo_G: Boolean;
+        PrintFourthMatrixLine_G: Boolean;
+        PrintItemPicture_G: Boolean;
+        PrintMatrix_G: Boolean;
+        PrintNonItemDiscountCaption_G: Boolean;
+        PrintNonItemLineCaptions_G: Boolean;
+        PrintReferenceSize_G: Boolean;
+        PrintSecondMatrixLine_G: Boolean;
+        PrintTarifInfo_G: Boolean;
+        PrintThirdMatrixLine_G: Boolean;
+        ShowInternalInfo: Boolean;
+        ShowPrintCompanyLogo_G: Boolean;
+        ShowShippingAddr: Boolean;
+        UseEpostLayout_G: Boolean;
+        CurrencyCode_G: Code[10];
         ReportNo_G: Code[20];
-        TotalQty_G: Decimal;
-        TotalQuantityLbl: Label 'Total Quantity';
-        OrderNoLbl: Label 'Order No.';
-        VatRegNoLbl: Label 'VAT Registration No.';
-        BillToCustNoLbl: Label 'Bill-to Customer No.';
-        PricesInclVatLbl: Label 'Prices Including VAT';
-        VatIdentifierLbl: Label 'VAT Identifier';
-        NumberLbl: Label 'No.';
-        PriceLbl: Label 'Price';
-        ItemRefNoLbl: Label 'Item Reference No.';
-        SellToCustNoLbl: Label 'Sell-to Customer No.';
-        AlreadyPaidLbl: Label 'The invoice has been paid.';
-        PartiallyPaidLbl: Label 'The invoice has been partially paid. The remaining amount is %1', Comment = '%1=an amount';
+        DueDate_G: Date;
         PayDate1_G: Date;
         PayDate2_G: Date;
         PayDate3_G: Date;
         PayDate4_G: Date;
         PayDate5_G: Date;
-        DueDate_G: Date;
-        LastLine_PaymentTerms_G: Integer;
-        PrintReferenceSize_G: Boolean;
+        PostedShipmentDate: Date;
+        CalculatedExchRate: Decimal;
         OPPDisc2_G: Decimal;
         OPPDisc3_G: Decimal;
         OPPDisc4_G: Decimal;
         OPPDisc5_G: Decimal;
+        Quantity_G: Decimal;
+        RemainingAmount: Decimal;
+        TotalAmount: Decimal;
+        TotalAmountInclVAT: Decimal;
+        TotalAmountVAT: Decimal;
+        TotalInvoiceDiscountAmt: Decimal;
+        TotalPaymentDiscountOnVAT: Decimal;
+        TotalQty_G: Decimal;
+        TotalSubTotal: Decimal;
+        VALVATAmountLCY: Decimal;
+        VALVATBaseLCY: Decimal;
+        FirstValueEntryNo: Integer;
+        LastLine_PaymentTerms_G: Integer;
+        NextEntryNo: Integer;
+        NoOfCopies: Integer;
+        NoOfLoops: Integer;
+        AlreadyPaidLbl: Label 'The invoice has been paid.';
+        AmountCaptionLbl: Label 'Amount';
+        AmountLbl: Label 'Amount';
+        BankAccountNoCaptionLbl: Label 'Account No.';
+        BankNameCaptionLbl: Label 'Bank';
+        BillToCustNoLbl: Label 'Bill-to Customer No.';
+        ColourLbl: Label 'Colour';
+        CopyLbl: Label ' COPY';
+        CountryOfOriginLbl: Label 'Country of Origin';
+        DescriptionLbl: Label 'Description';
+        DimensionsCaptionLbl: Label 'Header Dimensions';
+        DiscLbl: Label 'Disc. %';
+        DiscountCaptionLbl: Label 'Disc. %';
+        DiscountLongCaptionLbl: Label 'Discount %';
+        DocumentDateCaptionLbl: Label 'Document Date';
+        DueDateCaptionLbl: Label 'Due Date';
+        EMailCaptionLbl: Label 'E-Mail';
+        ExchangeRateLbl: Label 'Exchange rate: %1/%2', Comment = '%1 %2';
+        ExtDocNoLbl: Label 'Ext. Doc. No.';
+        GiroNoCaptionLbl: Label 'Giro No.';
+        HomePageCaptionLbl: Label 'Home Page';
+        InvDiscBaseAmtCaptionLbl: Label 'Invoice Discount Base Amount';
+        InvDiscountAmountCaptionLbl: Label 'Invoice Discount Amount';
+        InvoiceNoCaptionLbl: Label 'Invoice No.';
+        ItemRefNoLbl: Label 'Item Reference No.';
+        ItemTariffNoLbl: Label 'Item Tariff No.';
+        ItemTarifNoLbl: Label 'Item Tarif No.:';
+        LineAmountCaptionLbl: Label 'Line Amount';
+        LineDimensionsCaptionLbl: Label 'Line Dimensions';
+        LocalCurrencyLbl: Label 'Local Currency';
+        LocLbl: Label 'Loc';
+        NetWeightLbl: Label 'Net Weight:';
+        NumberLbl: Label 'No.';
+        OrderNoLbl: Label 'Order No.';
+        PageCaptionCapLbl: Label 'Page %1 of %2', Comment = '%1 %2';
+        PartiallyPaidLbl: Label 'The invoice has been partially paid. The remaining amount is %1', Comment = '%1=an amount';
+        PayableAmountLbl: Label 'Payable Amount';
+        PaymentDateLbl: Label 'Payment Date';
+        PaymentDiscVATCaptionLbl: Label 'Payment Discount on VAT';
+        PaymentTermsCaptionLbl: Label 'Payment Terms';
+        PhoneNoCaptionLbl: Label 'Phone No.';
+        PostedShipmentDateCaptionLbl: Label 'Ship. Date';
+        PostingDateCaptionLbl: Label 'Posting Date';
+        PriceLbl: Label 'Price';
+        PricesInclVatLbl: Label 'Prices Including VAT';
+        QtyLbl: Label 'Qty';
+        QuantitiyLbl: Label 'Quantity';
+        RegNoCaptionLbl: Label 'Registration No.';
+        SalesInvoiceLbl: Label 'Sales - Invoice%1', Comment = '%1';
+        SalesPrepInvoiceLbl: Label 'Sales - Prepayment Invoice %1', Comment = '%1';
+        SellToCustNoLbl: Label 'Sell-to Customer No.';
+        ShipmentCaptionLbl: Label 'Shipment';
+        ShipmentMethodCaptionLbl: Label 'Shipment Method';
+        ShipToAddressCaptionLbl: Label 'Ship-to Address';
+        ShptDateLbl: Label 'Shpt. Date';
+        SizeLbl: Label 'Size';
+        SrLbl: Label 'SR';
+        SubtotalCaptionLbl: Label 'Subtotal';
+        SubtotalLbl: Label 'Subtotal';
+        TariffTableLbl: Label 'Summing up for Customs Clearance';
+        TotalCaptionLbl: Label 'Total';
+        TotalQuantityLbl: Label 'Total Quantity';
+        UnitPriceCaptionLbl: Label 'Price';
+        UomLbl: Label 'UOM';
+        VATAmntSpecificCaptionLbl: Label 'VAT Amount Specification';
+        VATAmountCaptionLbl: Label 'VAT Amount';
+        VatAmountSpecLbl: Label 'VAT Amount Specification in ';
+        VATBaseCaptionLbl: Label 'VAT Base';
+        VATCaptionLbl: Label 'VAT %';
+        VATClausesLbl: Label 'VAT Clause';
+        VATIdentifierCaptionLbl: Label 'VAT Identifier';
+        VatIdentifierLbl: Label 'VAT Identifier';
+        VATRegNoCaptionLbl: Label 'VAT Registration No.';
+        VatRegNoLbl: Label 'VAT Registration No.';
+        WeightLbl: Label 'Weight';
+        YourRefLbl: Label 'Your Reference';
+        RemainingAmountTxt: Text;
+        CopyText: Text[30];
+        SalesPersonText: Text[30];
+        CompanyAddr: array[8] of Text[50];
+        CustAddr: array[8] of Text[50];
+        ExternalDocumentNoCaption_G: Text[50];
+        FooterArray_G: array[4, 4] of Text[50];
+        ItemReferenceNoCaption_G: Text[50];
+        ShipToAddr: array[8] of Text[50];
+        SizeFromComment_G: Text[50];
+        TotalExclVATText: Text[50];
+        TotalInclVATText: Text[50];
+        TotalText: Text[50];
+        VALExchRate: Text[50];
+        OldDimText: Text[75];
+        OrderNoText: Text[80];
+        ReferenceText: Text[80];
+        VALSpecLCYHeader: Text[80];
+        VATNoText: Text[80];
+        DimText: Text[120];
 
     procedure InitLogInteraction()
     begin
@@ -2746,8 +2746,8 @@ report 5079401 "BET FN Sales Invoice Fashion"
 
     procedure FindPostedShipmentDate(): Date
     var
-        SalesShipmentHeader: Record "Sales Shipment Header";
         TempSalesShipmentBuffer2: Record "Sales Shipment Buffer" temporary;
+        SalesShipmentHeader: Record "Sales Shipment Header";
     begin
         NextEntryNo := 1;
         if "Sales Invoice Line"."Shipment No." <> '' then
@@ -2789,10 +2789,10 @@ report 5079401 "BET FN Sales Invoice Fashion"
 
     procedure GenerateBufferFromValueEntry(SalesInvoiceLine2: Record "Sales Invoice Line")
     var
-        ValueEntry: Record "Value Entry";
         ItemLedgerEntry: Record "Item Ledger Entry";
-        TotalQuantity: Decimal;
+        ValueEntry: Record "Value Entry";
         Quantity: Decimal;
+        TotalQuantity: Decimal;
     begin
         TotalQuantity := SalesInvoiceLine2."Quantity (Base)";
         ValueEntry.SetCurrentKey("Document No.");
@@ -2823,8 +2823,8 @@ report 5079401 "BET FN Sales Invoice Fashion"
         SalesInvoiceLine2: Record "Sales Invoice Line";
         SalesShipmentHeader: Record "Sales Shipment Header";
         SalesShipmentLine: Record "Sales Shipment Line";
-        TotalQuantity: Decimal;
         Quantity: Decimal;
+        TotalQuantity: Decimal;
     begin
         TotalQuantity := 0;
 
@@ -2959,11 +2959,11 @@ report 5079401 "BET FN Sales Invoice Fashion"
 
     procedure CollectAsmInformation(SalesInvoiceLine_PT: Record "Sales Invoice Line")
     var
-        ValueEntry: Record "Value Entry";
         ItemLedgerEntry: Record "Item Ledger Entry";
         PostedAsmHeader: Record "Posted Assembly Header";
         PostedAsmLine: Record "Posted Assembly Line";
         SalesShipmentLine: Record "Sales Shipment Line";
+        ValueEntry: Record "Value Entry";
     begin
         // FN TB 10.06.14 : neuer Parameter SalesInvoiceLine_PT
         //                  "Sales Invoice Line" durch SalesInvoiceLine_PT ersetzt
@@ -3073,9 +3073,9 @@ report 5079401 "BET FN Sales Invoice Fashion"
 
     local procedure FindPostedShipmentDateForMatrixLine(var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"): Date
     var
-        SalesShipmentHeader: Record "Sales Shipment Header";
-        TempSalesShipmentBuffer2: Record "Sales Shipment Buffer" temporary;
         SalesInvoiceLine_LT: Record "Sales Invoice Line";
+        TempSalesShipmentBuffer2: Record "Sales Shipment Buffer" temporary;
+        SalesShipmentHeader: Record "Sales Shipment Header";
     begin
         // FN TB 11.06.14 ...
         NextEntryNo := 1;

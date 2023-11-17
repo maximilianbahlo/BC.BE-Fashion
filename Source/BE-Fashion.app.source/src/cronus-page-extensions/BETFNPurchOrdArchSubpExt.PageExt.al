@@ -11,17 +11,17 @@ pageextension 5407877 "BET FN Purch Ord Arch Subp Ext" extends "Purchase Order A
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Colour.';
+                ToolTip = 'Specifies the Colour.';
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size Run.';
+                ToolTip = 'Specifies the Size Run.';
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size.';
+                ToolTip = 'Specifies the Size.';
             }
         }
     }
@@ -34,9 +34,9 @@ pageextension 5407877 "BET FN Purch Ord Arch Subp Ext" extends "Purchase Order A
             {
                 ApplicationArea = All;
                 Caption = 'Commission Lines';
-                Tooltip = 'Commission Lines';
+                ToolTip = 'Commission Lines';
                 Image = LineDiscount;
-                RunObject = Page "BET FN Document Comm Lns Arch";
+                RunObject = page "BET FN Document Comm Lns Arch";
                 RunPageLink = Type = const(Purchase),
                                   "Document Type" = field("Document Type"),
                                   "Document No." = field("Document No."),

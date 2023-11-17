@@ -14,7 +14,7 @@ page 5407507 "BET FN Scanpage"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Control5079213)
             {
@@ -24,7 +24,6 @@ page 5407507 "BET FN Scanpage"
                     ShowCaption = false;
                     label("The following scan functions are available:")
                     {
-                        ApplicationArea = All;
                         Caption = 'The following scan functions are available:';
                         Editable = false;
                         Enabled = false;
@@ -33,54 +32,44 @@ page 5407507 "BET FN Scanpage"
                     }
                     label("- Control scanning in packages of goods issue")
                     {
-                        ApplicationArea = All;
                         Caption = '- Control scanning in packages of goods issue';
                     }
                     label(" - Repack Multi Order")
                     {
-                        ApplicationArea = All;
                         Caption = ' - Repack Multi Order';
                     }
                     label(" - Repack One Item Orders")
                     {
-                        ApplicationArea = All;
                         Caption = ' - Repack One Item Orders';
                     }
                     label("- Create package for goods issue")
                     {
-                        ApplicationArea = All;
                         Caption = '- Create package for goods issue';
                         Enabled = false;
                         StyleExpr = true;
                     }
                     label("- Unpack from package")
                     {
-                        ApplicationArea = All;
                         Caption = '- Unpack from package';
                     }
                     label("- Weigh the package")
                     {
-                        ApplicationArea = All;
                         Caption = '- Weigh the package';
                     }
                     label("- Scan Tracking")
                     {
-                        ApplicationArea = All;
                         Caption = '- Scan Tracking';
                     }
                     label("- Package Statistic")
                     {
-                        ApplicationArea = All;
                         Caption = '- Package Statistic';
                     }
                     label("- Warehouse Shipment Statistic")
                     {
-                        ApplicationArea = All;
                         Caption = '- Warehouse Shipment Statistic';
                     }
                     label("- Post Warehouse Shipment")
                     {
-                        ApplicationArea = All;
                         Caption = '- Post Warehouse Shipment';
                     }
                 }
@@ -89,8 +78,7 @@ page 5407507 "BET FN Scanpage"
                     ShowCaption = false;
                     field(Picture; Rec.Picture)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Picture.';
+                        ToolTip = 'Specifies the Picture.';
                         Editable = false;
                         ShowCaption = false;
                     }
@@ -101,13 +89,12 @@ page 5407507 "BET FN Scanpage"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(ControlScan_N)
             {
-                ApplicationArea = All;
                 Caption = 'Main Scanpage';
-                Tooltip = 'Main Scanpage';
+                ToolTip = 'Main Scanpage';
                 Image = BarCode;
 
                 trigger OnAction()
@@ -119,7 +106,6 @@ page 5407507 "BET FN Scanpage"
             }
             action(CreatePackage_N)
             {
-                ApplicationArea = All;
                 Caption = 'Create Package';
                 ToolTip = 'Create Package';
                 Image = NewItem;
@@ -133,7 +119,6 @@ page 5407507 "BET FN Scanpage"
             }
             action(RetoureScan_N)
             {
-                ApplicationArea = All;
                 Caption = 'Retoure Scanning';
                 ToolTip = 'Retoure Scanning';
                 Image = Delete;
@@ -147,7 +132,6 @@ page 5407507 "BET FN Scanpage"
             }
             action(PackageWeighing_N)
             {
-                ApplicationArea = All;
                 Caption = 'Weighing Package';
                 ToolTip = 'Weighing Package';
                 Image = Balance;
@@ -161,7 +145,6 @@ page 5407507 "BET FN Scanpage"
             }
             action(PackageTracking_N)
             {
-                ApplicationArea = All;
                 Caption = 'Scan Tracking';
                 ToolTip = 'Scan Tracking';
                 Image = Track;
@@ -179,7 +162,6 @@ page 5407507 "BET FN Scanpage"
                 Caption = 'Repack Container to Package';
                 ToolTip = 'Repack Container to Package.';
                 Image = PickLines;
-                ApplicationArea = All;
 
                 trigger OnAction()
                 var
@@ -193,7 +175,6 @@ page 5407507 "BET FN Scanpage"
                 Caption = 'Repack One Item Orders';
                 ToolTip = 'Repack One Item Orders.';
                 Image = PickWorksheet;
-                ApplicationArea = All;
 
                 trigger OnAction()
                 var
@@ -205,7 +186,6 @@ page 5407507 "BET FN Scanpage"
             #endregion [pmde]
             action(PStatistic_N)
             {
-                ApplicationArea = All;
                 Caption = 'Pack. Statistic';
                 ToolTip = 'Pack. Statistic';
                 Image = Statistics;
@@ -219,7 +199,6 @@ page 5407507 "BET FN Scanpage"
             }
             action(Statistic_N)
             {
-                ApplicationArea = All;
                 Caption = 'WS Statistic';
                 ToolTip = 'WS Statistic';
                 Image = Statistics;
@@ -233,9 +212,8 @@ page 5407507 "BET FN Scanpage"
             }
             action(PostWhse_N)
             {
-                ApplicationArea = All;
                 Caption = 'Post WS';
-                Tooltip = 'Post WS';
+                ToolTip = 'Post WS';
                 Image = PostedOrder;
 
                 trigger OnAction()

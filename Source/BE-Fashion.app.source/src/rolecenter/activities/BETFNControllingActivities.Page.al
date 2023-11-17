@@ -14,22 +14,22 @@ page 5232612 "BET FN Controlling Activities"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             cuegroup(Purchase)
             {
                 Caption = 'Purchase';
                 field("Open Purchase Orders"; Rec."Open Purchase Orders")
                 {
-                    Tooltip = 'Specifies the value of the Open Purchase Orders field.';
+                    ToolTip = 'Specifies the value of the Open Purchase Orders field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "Purchase Order List";
+                    DrillDownPageId = "Purchase Order List";
                 }
                 field("Released Purchase Orders"; Rec."Released Purchase Orders")
                 {
-                    Tooltip = 'Specifies the value of the Released Purchase Orders field.';
+                    ToolTip = 'Specifies the value of the Released Purchase Orders field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "Purchase Order List";
+                    DrillDownPageId = "Purchase Order List";
                 }
             }
         }
@@ -37,7 +37,7 @@ page 5232612 "BET FN Controlling Activities"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Set Up Cues")
             {
@@ -59,36 +59,36 @@ page 5232612 "BET FN Controlling Activities"
             {
                 ApplicationArea = All;
                 Caption = 'New Vendor';
-                Tooltip = 'New Vendor';
+                ToolTip = 'New Vendor';
                 Image = Vendor;
-                RunObject = Page "Vendor Card";
+                RunObject = page "Vendor Card";
                 RunPageMode = Create;
             }
             action("New Purchase Order")
             {
                 ApplicationArea = All;
                 Caption = 'New Purchase Order';
-                Tooltip = 'New Purchase Order';
+                ToolTip = 'New Purchase Order';
                 Image = NewOrder;
-                RunObject = Page "Purchase Order";
+                RunObject = page "Purchase Order";
                 RunPageMode = Create;
             }
             action("Order Planning")
             {
                 ApplicationArea = All;
                 Caption = 'Order Planning';
-                Tooltip = 'Order Planning';
+                ToolTip = 'Order Planning';
                 Image = PlannedOrder;
-                RunObject = Page "Order Planning";
+                RunObject = page "Order Planning";
                 RunPageMode = Create;
             }
             action("Production Forecast")
             {
                 ApplicationArea = All;
                 Caption = 'Production Forecast';
-                Tooltip = 'Production Forecast';
+                ToolTip = 'Production Forecast';
                 Image = Forecast;
-                RunObject = Page "Demand Forecast Card";
+                RunObject = page "Demand Forecast Card";
                 RunPageMode = Create;
             }
         }

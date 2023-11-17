@@ -6,7 +6,7 @@ page 5407575 "BET FN Mobile Transfer Orders"
 {
     ApplicationArea = All;
     Caption = 'Transfer Orders';
-    CardPageID = "BET FN Mobile Transfer Order";
+    CardPageId = "BET FN Mobile Transfer Order";
     Editable = false;
     InsertAllowed = false;
     DeleteAllowed = false;
@@ -68,13 +68,12 @@ page 5407575 "BET FN Mobile Transfer Orders"
         area(Processing)
         {
             #region [scancheck]
-            group("Scan")
+            group(Scan)
             {
                 Caption = 'Scan';
                 Image = BarCode;
                 action("BET FN Scan Document")
                 {
-                    ApplicationArea = All;
                     Caption = 'Scan';
                     ToolTip = 'Creates a new scan document.';
                     Image = BarCode;
@@ -89,7 +88,6 @@ page 5407575 "BET FN Mobile Transfer Orders"
                 }
                 action("BET FN Delete Scan Document")
                 {
-                    ApplicationArea = All;
                     Caption = 'Delete Scan Document';
                     ToolTip = 'Deletes the current scan document. This is necessary if you want to post the document without the scan document!';
                     Image = Delete;

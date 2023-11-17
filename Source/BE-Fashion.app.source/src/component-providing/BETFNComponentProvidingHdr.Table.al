@@ -7,15 +7,14 @@ table 5407832 "BET FN Component Providing Hdr"
     // beterna MTH 25.07.18 erstellt für Komponentenbeistellung (KBS)
 
     Caption = 'Component Providing Header';
-    DrillDownPageID = "BET FN Component Providing Lt";
-    LookupPageID = "BET FN Component Providing Lt";
+    DrillDownPageId = "BET FN Component Providing Lt";
+    LookupPageId = "BET FN Component Providing Lt";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
             Description = 'PK';
 
@@ -31,12 +30,10 @@ table 5407832 "BET FN Component Providing Hdr"
         }
         field(2; Description; Text[250])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(10; "Vendor No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             TableRelation = Vendor;
 
@@ -61,12 +58,10 @@ table 5407832 "BET FN Component Providing Hdr"
         {
 
             Caption = 'Vendor Component Location Code';
-            DataClassification = CustomerContent;
             TableRelation = Location;
         }
         field(21; "Shipment Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Shipment Date';
 
             trigger OnValidate()
@@ -79,7 +74,6 @@ table 5407832 "BET FN Component Providing Hdr"
         }
         field(22; "Initial Shipment Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Initial Shipment Date';
         }
         field(50; "Vendor Name"; Text[100])
@@ -92,14 +86,12 @@ table 5407832 "BET FN Component Providing Hdr"
         }
         field(100; "No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Editable = false;
             TableRelation = "No. Series";
         }
         field(200; "Providing Registered"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Providing Registered';
 
             trigger OnValidate()

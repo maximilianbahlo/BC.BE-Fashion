@@ -12,10 +12,11 @@ page 5079261 "BET FN Order Correction"
     PageType = Document;
     SourceTable = "BET FN Order Correction Header";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -25,8 +26,7 @@ page 5079261 "BET FN Order Correction"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the No.';
+                        ToolTip = 'Specifies the No.';
                         Importance = Promoted;
 
                         trigger OnAssistEdit()
@@ -37,8 +37,7 @@ page 5079261 "BET FN Order Correction"
                     }
                     field(Type; Rec.Type)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Type.';
+                        ToolTip = 'Specifies the Type.';
                         Importance = Promoted;
 
                         trigger OnValidate()
@@ -53,8 +52,7 @@ page 5079261 "BET FN Order Correction"
                     }
                     field(Description; Rec.Description)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Description.';
+                        ToolTip = 'Specifies the Description.';
                         Importance = Promoted;
                     }
                     group(Control5079236)
@@ -64,8 +62,7 @@ page 5079261 "BET FN Order Correction"
                         Visible = CancelReasonCodeVISIBLE_G;
                         field("Cancel Reason Code"; Rec."Cancel Reason Code")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Cancel Reason Code.';
+                            ToolTip = 'Specifies the Cancel Reason Code.';
 
                             trigger OnValidate()
                             begin
@@ -80,8 +77,7 @@ page 5079261 "BET FN Order Correction"
                         Visible = CancelReasonDescVISIBLE_G;
                         field("Cancel Reason Description"; Rec."Cancel Reason Description")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the Cancel Reason Description.';
+                            ToolTip = 'Specifies the Cancel Reason Description.';
                         }
                     }
                     group(Control5079239)
@@ -91,8 +87,7 @@ page 5079261 "BET FN Order Correction"
                         Visible = NewShipmentDateVISIBLE_G;
                         field("New Shipment Date"; Rec."New Shipment Date")
                         {
-                            ApplicationArea = All;
-                            Tooltip = 'Specifies the New Shipment Date.';
+                            ToolTip = 'Specifies the New Shipment Date.';
                         }
                     }
                 }
@@ -101,25 +96,21 @@ page 5079261 "BET FN Order Correction"
                     ShowCaption = false;
                     field("Processing Date"; Rec."Processing Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Processing Date.';
+                        ToolTip = 'Specifies the Processing Date.';
                         Editable = false;
                     }
                     field("Shipment Date Filter"; Rec."Shipment Date Filter")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Shipment Date Filter.';
+                        ToolTip = 'Specifies the Shipment Date Filter.';
                         Caption = 'Shipment Date Filter';
                     }
                     field("Order Type (variable)"; Rec."Order Type (variable)")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Order Type (variable).';
+                        ToolTip = 'Specifies the Order Type (variable).';
                     }
                     field("By Substitute Save Price/Disc"; Rec."By Substitute Save Price/Disc")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the By Substitute Save Price/Disc.';
+                        ToolTip = 'Specifies the By Substitute Save Price/Disc.';
                     }
                 }
                 group(Control5079215)
@@ -127,65 +118,54 @@ page 5079261 "BET FN Order Correction"
                     ShowCaption = false;
                     field("Process Sales Orders"; Rec."Process Sales Orders")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Process Sales Orders.';
+                        ToolTip = 'Specifies the Process Sales Orders.';
                     }
                     field("From Order No."; Rec."From Order No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the From Order No.';
+                        ToolTip = 'Specifies the From Order No.';
                     }
                     field("To Order No."; Rec."To Order No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the To Order No.';
+                        ToolTip = 'Specifies the To Order No.';
                     }
                     field("Customer Filter"; Rec."Customer Filter")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Customer Filter.';
+                        ToolTip = 'Specifies the Customer Filter.';
                     }
                     field("Location Filter"; Rec."Location Filter")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Location Filter.';
+                        ToolTip = 'Specifies the Location Filter.';
                     }
                     field("Agent Filter"; Rec."Agent Filter")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Agent Filter.';
+                        ToolTip = 'Specifies the Agent Filter.';
                     }
                     field("Order Season"; Rec."Order Season")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Order Season.';
+                        ToolTip = 'Specifies the Order Season.';
                     }
                     field(Status; Rec.Status)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Status.';
+                        ToolTip = 'Specifies the Status.';
                     }
                 }
             }
             part(DocLines; "BET FN Order Correction Subp")
             {
-                ApplicationArea = All;
                 SubPageLink = "Document No." = field("No.");
                 UpdatePropagation = Both;
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control5079204; "BET FN Item Picture Part")
             {
-                ApplicationArea = All;
                 Provider = DocLines;
                 SubPageLink = "No." = field("Item No.");
                 Visible = false;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
-                ApplicationArea = All;
                 Provider = DocLines;
                 Visible = not UseAssignedColours;
                 SubPageLink = "Item No." = field("Item No."),
@@ -193,26 +173,22 @@ page 5079261 "BET FN Order Correction"
             }
             part(Control5079203; "BET FN Model Assgd Colrs FactB")
             {
-                ApplicationArea = All;
                 Provider = DocLines;
                 SubPageLink = "Item No." = field("Item No.");
                 Visible = UseAssignedColours;
             }
             part(Control5079202; "BET FN Model Variants FactB")
             {
-                ApplicationArea = All;
                 Provider = DocLines;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = true;
             }
             systempart(Control5079201; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
             systempart(Control5079200; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -220,19 +196,18 @@ page 5079261 "BET FN Order Correction"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             action("Affected Customers")
             {
-                ApplicationArea = All;
                 Caption = 'Affected Customers';
-                Tooltip = 'Affected Customers';
+                ToolTip = 'Affected Customers';
                 Image = CustomerList;
 
                 trigger OnAction()
                 var
-                    OrderCorrectionLine_LT: Record "BET FN Order Correction Line";
                     TempCorrectionDocInfoBuffer_LTT: Record "BET FN Order Correction Buffer" temporary;
+                    OrderCorrectionLine_LT: Record "BET FN Order Correction Line";
                     OrderCorrectionMgt_LC: Codeunit "BET FN Order Correction Mgt";
                 begin
                     OrderCorrectionMgt_LC.CreateStatisticBuffer(Rec, OrderCorrectionLine_LT, TempCorrectionDocInfoBuffer_LTT, 0, true);
@@ -240,30 +215,28 @@ page 5079261 "BET FN Order Correction"
             }
             action("Affected Customers / Items")
             {
-                ApplicationArea = All;
                 Caption = 'Affected Customers / Items';
-                Tooltip = 'Affected Customers / Items';
+                ToolTip = 'Affected Customers / Items';
                 Image = ItemLines;
 
                 trigger OnAction()
                 var
-                    OrderCorrectionLine_LT: Record "BET FN Order Correction Line";
                     TempCorrectionDocInfoBuffer_LTT: Record "BET FN Order Correction Buffer" temporary;
+                    OrderCorrectionLine_LT: Record "BET FN Order Correction Line";
                     OrderCorrectionMgt_LC: Codeunit "BET FN Order Correction Mgt";
                 begin
                     OrderCorrectionMgt_LC.CreateStatisticBuffer(Rec, OrderCorrectionLine_LT, TempCorrectionDocInfoBuffer_LTT, 1, true);
                 end;
             }
         }
-        area(processing)
+        area(Processing)
         {
             action(Release)
             {
-                ApplicationArea = All;
                 Caption = 'Release';
                 ToolTip = 'Release';
                 Image = ReleaseDoc;
-                ShortCutKey = 'Ctrl+F9';
+                ShortcutKey = 'Ctrl+F9';
 
                 trigger OnAction()
                 var
@@ -274,7 +247,6 @@ page 5079261 "BET FN Order Correction"
             }
             action("Re&open")
             {
-                ApplicationArea = All;
                 Caption = 'Reopen';
                 ToolTip = 'Reopen';
                 Image = ReOpen;
@@ -288,11 +260,10 @@ page 5079261 "BET FN Order Correction"
             }
             action(Post)
             {
-                ApplicationArea = All;
                 Caption = 'Post';
-                Tooltip = 'Post';
+                ToolTip = 'Post';
                 Image = Post;
-                ShortCutKey = 'F9';
+                ShortcutKey = 'F9';
 
                 trigger OnAction()
                 var
@@ -338,7 +309,7 @@ page 5079261 "BET FN Order Correction"
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         EnableFields();
-        
+
         BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
         if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
             UseAssignedColours := true
@@ -348,10 +319,10 @@ page 5079261 "BET FN Order Correction"
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        CustomerFilter_G: Code[20];
-        NewShipmentDateVISIBLE_G: Boolean;
         CancelReasonCodeVISIBLE_G: Boolean;
         CancelReasonDescVISIBLE_G: Boolean;
+        NewShipmentDateVISIBLE_G: Boolean;
+        CustomerFilter_G: Code[20];
 
     procedure EnableFields()
     begin

@@ -16,68 +16,59 @@ page 5079353 "BET FN Stocktaking Depr Invt"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = true;
                 }
                 field("Stocktaking Date"; Rec."Stocktaking Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Stocktaking Date.';
+                    ToolTip = 'Specifies the Stocktaking Date.';
                     Editable = false;
                 }
                 field("Comparison Stocktaking"; Rec."Comparison Stocktaking")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Comparison Stocktaking.';
+                    ToolTip = 'Specifies the Comparison Stocktaking.';
                     Visible = false;
                 }
                 field("Season Age Group"; Rec."Season Age Group")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Season Age Group.';
+                    ToolTip = 'Specifies the Season Age Group.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = true;
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Category Code.';
+                    ToolTip = 'Specifies the Item Category Code.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                     Editable = false;
                 }
                 field("Average Unit Cost"; Rec."Average Unit Cost")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Average Unit Cost.';
+                    ToolTip = 'Specifies the Average Unit Cost.';
                     Editable = false;
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                     Editable = false;
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity.';
+                    ToolTip = 'Specifies the Quantity.';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                     Style = Strong;
@@ -85,30 +76,25 @@ page 5079353 "BET FN Stocktaking Depr Invt"
                 }
                 field("Item Category Text"; Rec."Item Category Text")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Category Text.';
+                    ToolTip = 'Specifies the Item Category Text.';
                 }
                 field("Fashion Risk Group"; Rec."Fashion Risk Group")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Fashion Risk Group.';
+                    ToolTip = 'Specifies the Fashion Risk Group.';
                 }
                 field("Valuation Price"; Rec."Valuation Price")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Valuation Price.';
+                    ToolTip = 'Specifies the Valuation Price.';
                     Editable = false;
                 }
                 field("Value before Depreciation"; Rec."Value before Depreciation")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value before Depreciation.';
+                    ToolTip = 'Specifies the Value before Depreciation.';
                     Editable = false;
                 }
                 field("Item Category Depreciation %"; Rec."Item Category Depreciation %")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Category Depreciation %.';
+                    ToolTip = 'Specifies the Item Category Depreciation %.';
 
                     trigger OnValidate()
                     begin
@@ -117,8 +103,7 @@ page 5079353 "BET FN Stocktaking Depr Invt"
                 }
                 field("Fashion Risk %"; Rec."Fashion Risk %")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Fashion Risk %.';
+                    ToolTip = 'Specifies the Fashion Risk %.';
 
                     trigger OnValidate()
                     begin
@@ -127,25 +112,21 @@ page 5079353 "BET FN Stocktaking Depr Invt"
                 }
                 field(Manual; Rec.Manual)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Manual.';
+                    ToolTip = 'Specifies the Manual.';
                 }
                 field("Valuation Price after Depr."; Rec."Valuation Price after Depr.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Valuation Price after Depr.';
+                    ToolTip = 'Specifies the Valuation Price after Depr.';
                     Editable = false;
                 }
                 field("Value after Depreciation"; Rec."Value after Depreciation")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value after Depreciation.';
+                    ToolTip = 'Specifies the Value after Depreciation.';
                     Editable = false;
                 }
                 field("Depreciation Amount"; Rec."Depreciation Amount")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Depreciation Amount.';
+                    ToolTip = 'Specifies the Depreciation Amount.';
                     Editable = false;
                 }
             }

@@ -153,7 +153,7 @@ report 5079366 "BET FN Purchase Invt Per Vend"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -178,20 +178,20 @@ report 5079366 "BET FN Purchase Invt Per Vend"
     }
 
     var
-        Vendor_GT: Record Vendor;
         CompanyInfo_GT: Record "Company Information";
+        Vendor_GT: Record Vendor;
         OnlySum_G: Boolean;
         CurrReport_PAGENOCaptionLbl: Label 'Page';
-        Purchase_Inventory_per_VendorCaptionLbl: Label 'Purchase Inventory per Vendor';
-        Order_remaining_Qty_CaptionLbl: Label 'Order remaining Qty.';
+        Document_No_CaptionLbl: Label 'Document No.';
+        Exp__Shipm_DateCaptionLbl: Label 'Exp. Shipm-Date';
+        fromCaptionLbl: Label 'from';
         ItemCaptionLbl: Label 'Item';
+        Order_remaining_Qty_CaptionLbl: Label 'Order remaining Qty.';
+        Part_Caption_Control22Lbl: Label 'Part.';
+        Part_Caption_Control30Lbl: Label 'Part.';
+        Part_CaptionLbl: Label 'Part.';
+        Purchase_Inventory_per_VendorCaptionLbl: Label 'Purchase Inventory per Vendor';
         Remaining_Amount__net_CaptionLbl: Label 'Remaining Amount (net)';
         Shipm___DateCaptionLbl: Label 'Shipm.- Date';
-        Document_No_CaptionLbl: Label 'Document No.';
-        fromCaptionLbl: Label 'from';
-        Exp__Shipm_DateCaptionLbl: Label 'Exp. Shipm-Date';
-        Part_CaptionLbl: Label 'Part.';
-        Part_Caption_Control30Lbl: Label 'Part.';
-        Part_Caption_Control22Lbl: Label 'Part.';
 }
 

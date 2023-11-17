@@ -155,13 +155,13 @@ report 5079350 "BET FN Prepare Stock Depr"
     }
 
     var
-        ItemCategory_GT: Record "Item Category";
         Season_GT: Record "BET FN Season";
         AgeGroup_GT: Record "BET FN Stock Depr Age Group";
-        StocktDeprPercDivisionPeriod_G: Record "BET FN Stock Depr Div Prd";
-        StocktDeprPercItemCatPeriod_GT: Record "BET FN Stock Depr Item Cat Prd";
         StocktDeprDivision_GT: Record "BET FN Stock Depr Div";
+        StocktDeprPercDivisionPeriod_G: Record "BET FN Stock Depr Div Prd";
         StocktDeprItemCategory_GT: Record "BET FN Stock Depr Item Cat";
+        StocktDeprPercItemCatPeriod_GT: Record "BET FN Stock Depr Item Cat Prd";
+        ItemCategory_GT: Record "Item Category";
         Window_GT: Dialog;
 }
 

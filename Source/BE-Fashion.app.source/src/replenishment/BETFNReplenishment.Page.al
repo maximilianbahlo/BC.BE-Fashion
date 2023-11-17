@@ -11,18 +11,18 @@ page 5079363 "BET FN Replenishment"
     PageType = Document;
     SourceTable = "BET FN Replenishment Header";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
@@ -32,13 +32,11 @@ page 5079363 "BET FN Replenishment"
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Type of Replenishment"; Rec."Type of Replenishment")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Type of Replenishment.';
+                    ToolTip = 'Specifies the Type of Replenishment.';
 
                     trigger OnValidate()
                     begin
@@ -47,28 +45,23 @@ page 5079363 "BET FN Replenishment"
                 }
                 field("Turnover Time Calc. Formula"; Rec."Turnover Time Calc. Formula")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Turnover Time Calculation Formula.';
+                    ToolTip = 'Specifies the Turnover Time Calculation Formula.';
                 }
                 field("Order Time Calc. Formula"; Rec."Order Time Calc. Formula")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Time Calculation Formula.';
+                    ToolTip = 'Specifies the Order Time Calculation Formula.';
                 }
                 field("Location Group Filter"; Rec."Location Group Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Group Filter.';
+                    ToolTip = 'Specifies the Location Group Filter.';
                 }
                 field("Location Filter"; Rec."Location Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Filter.';
+                    ToolTip = 'Specifies the Location Filter.';
                 }
                 field("Delete after Processing"; Rec."Delete after Processing")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the replenishment lines will be deleted after the documents are created.';
+                    ToolTip = 'Specifies if the replenishment lines will be deleted after the documents are created.';
                 }
                 group("New Purchase Order")
                 {
@@ -76,34 +69,28 @@ page 5079363 "BET FN Replenishment"
                     Editable = SetFieldsForOrderEditable_G;
                     field("Purchaser Code"; Rec."Purchaser Code")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Purchaser Code.';
+                        ToolTip = 'Specifies the Purchaser Code.';
                     }
                     field("Order Date"; Rec."Order Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Order Date.';
+                        ToolTip = 'Specifies the Order Date.';
                     }
                     field("Expected Receipt Date Order"; Rec."Expected Receipt Date Order")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Expected Receipt Date Order.';
+                        ToolTip = 'Specifies the Expected Receipt Date Order.';
                     }
                     field("Purch. Order to Location"; Rec."Purch. Order to Location")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Purch. Order to Location.';
+                        ToolTip = 'Specifies the Purch. Order to Location.';
                     }
                     field("Create Type of Purchase Order"; Rec."Create Type of Purchase Order")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the order type of the purchase order.';
+                        ToolTip = 'Specifies the order type of the purchase order.';
                     }
                 }
             }
             part(Control5079209; "BET FN Replenishment Line Subp")
             {
-                ApplicationArea = All;
                 SubPageLink = "Document No." = field("No.");
             }
             group(Information)
@@ -111,70 +98,59 @@ page 5079363 "BET FN Replenishment"
                 Caption = 'Information';
                 field("Create Date"; Rec."Create Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Creation Date.';
+                    ToolTip = 'Specifies the Creation Date.';
                     Editable = false;
                 }
                 field("Create Time"; Rec."Create Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the creation time.';
+                    ToolTip = 'Specifies the creation time.';
                     Editable = false;
                 }
                 field("Create from User ID"; Rec."Create from User ID")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the User ID that has created the document.';
+                    ToolTip = 'Specifies the User ID that has created the document.';
                     Editable = false;
                 }
                 field("Sales Datefilter Text"; Rec."Sales Datefilter Text")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Datefilter Text.';
+                    ToolTip = 'Specifies the Sales Datefilter Text.';
                 }
                 field("Purch. Order Datefilter Text"; Rec."Purch. Order Datefilter Text")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purch. Order Datefilter Text.';
+                    ToolTip = 'Specifies the Purch. Order Datefilter Text.';
                 }
                 field("Documents Created"; Rec."Documents Created")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Documents Created.';
+                    ToolTip = 'Specifies the Documents Created.';
                     Editable = false;
                 }
                 field("Documents Created From User"; Rec."Documents Created From User")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Documents Created From User.';
+                    ToolTip = 'Specifies the Documents Created From User.';
                     Editable = false;
                 }
                 field("Documents Created Date"; Rec."Documents Created Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Documents Created Date.';
+                    ToolTip = 'Specifies the Documents Created Date.';
                     Editable = false;
                 }
                 field("Documents Created Time"; Rec."Documents Created Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Documents Created Time.';
+                    ToolTip = 'Specifies the Documents Created Time.';
                     Enabled = false;
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control5079231; "BET FN Item Picture Part")
             {
-                ApplicationArea = All;
                 Provider = Control5079209;
                 SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
-                ApplicationArea = All;
                 Provider = Control5079209;
                 Visible = UseAssignedColours;
                 SubPageLink = "Item No." = field("Item No."),
@@ -182,26 +158,22 @@ page 5079363 "BET FN Replenishment"
             }
             part(Control5079233; "BET FN Model Assgd Colrs FactB")
             {
-                ApplicationArea = All;
                 Provider = Control5079209;
                 SubPageLink = "Item No." = field("Item No.");
                 Visible = true;
             }
             part(Control5079232; "BET FN Model Variants FactB")
             {
-                ApplicationArea = All;
                 Provider = Control5079209;
                 SubPageLink = "No." = field("Item No.");
                 Visible = true;
             }
             systempart(Control5079230; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
             systempart(Control50001; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -209,28 +181,26 @@ page 5079363 "BET FN Replenishment"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group(Replacement)
             {
                 Caption = 'Replacement';
                 action(Statistic)
                 {
-                    ApplicationArea = All;
                     Caption = 'Statistic';
-                    Tooltip = 'Statistic';
+                    ToolTip = 'Statistic';
                     Image = Statistics;
-                    RunObject = Page "BET FN Replenishment Statistic";
+                    RunObject = page "BET FN Replenishment Statistic";
                     RunPageLink = "No." = field("No.");
-                    ShortCutKey = 'F7';
+                    ShortcutKey = 'F7';
                 }
                 action("Purchase Orders")
                 {
-                    ApplicationArea = All;
                     Caption = 'Purchase Orders';
-                    Tooltip = 'Purchase Orders';
+                    ToolTip = 'Purchase Orders';
                     Image = Document;
-                    RunObject = Page "Purchase List";
+                    RunObject = page "Purchase List";
                     RunPageLink = "Document Type" = const(Order),
                                   "BET FN Replenishment No" = field("No.");
                     Visible = false;
@@ -240,46 +210,42 @@ page 5079363 "BET FN Replenishment"
                 }
                 action("Purchase Orders - new")
                 {
-                    ApplicationArea = All;
                     Caption = 'Purchase Orders';
-                    Tooltip = 'Purchase Orders';
+                    ToolTip = 'Purchase Orders';
                     Image = Document;
-                    RunObject = Page "Purchase Order List";
+                    RunObject = page "Purchase Order List";
                     RunPageLink = "Document Type" = const(Order),
                                   "BET FN Replenishment No" = field("No.");
                 }
                 action("Transfer Orders")
                 {
-                    ApplicationArea = All;
                     Caption = 'Transfer Orders';
-                    Tooltip = 'Transfer Orders';
+                    ToolTip = 'Transfer Orders';
                     Image = Document;
-                    RunObject = Page "Transfer Orders";
+                    RunObject = page "Transfer Orders";
                     RunPageLink = "BET FN Source Type" = const(5079396),
                                   "BET FN Source No" = field("No.");
                 }
                 action("Sales Orders")
                 {
-                    ApplicationArea = All;
                     Caption = 'Sales Orders';
-                    Tooltip = 'Sales Orders';
+                    ToolTip = 'Sales Orders';
                     Image = Document;
-                    RunObject = Page "Sales Order List";
+                    RunObject = page "Sales Order List";
                     RunPageLink = "BET FN Source Type" = const(5079396),
                                   "BET FN Source No" = field("No.");
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("Calculate Proposal")
                 {
-                    ApplicationArea = All;
                     Caption = 'Calculate Proposal';
-                    Tooltip = 'Calculate Proposal';
+                    ToolTip = 'Calculate Proposal';
                     Image = Calculate;
 
                     trigger OnAction()
@@ -292,9 +258,8 @@ page 5079363 "BET FN Replenishment"
                 }
                 action("Create Documents")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Documents';
-                    Tooltip = 'Create Documents';
+                    ToolTip = 'Create Documents';
                     Image = CreateDocument;
 
                     trigger OnAction()

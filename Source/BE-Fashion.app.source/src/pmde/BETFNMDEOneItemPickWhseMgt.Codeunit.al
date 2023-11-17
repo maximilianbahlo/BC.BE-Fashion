@@ -5,9 +5,6 @@
 codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
 {
 
-    trigger OnRun()
-    begin
-    end;
 
     var
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
@@ -18,8 +15,8 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
     var
         MDEMultiPickWhseMgt_LC: Codeunit "BET FN MDE Multi Pick Whse Mgt";
         MDEPickWhseMgt_LC: Codeunit "BET FN MDE Pick Whse Mgt";
-        WhseDocAssignedErr: Label '%1 %2 was assigned User %3.', Comment = '%1 %2 %3';
         PickCarrStatusErr: Label 'Picking Carriage %1 is in Status %2 and can not used.', Comment = '%1 %2';
+        WhseDocAssignedErr: Label '%1 %2 was assigned User %3.', Comment = '%1 %2 %3';
     begin
         //Steuerung TEMP extern
 
@@ -33,7 +30,7 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
             exit;
 
         if PickingCarriageHeader_PT.Status in [PickingCarriageHeader_PT.Status::"Picking Complete", PickingCarriageHeader_PT.Status::Pack] then
-            Error(StrSubstNo(PickCarrStatusErr, PickingCarriageHeader_PT."No.", Format(PickingCarriageHeader_PT.Status)));
+            Error(PickCarrStatusErr, PickingCarriageHeader_PT."No.", Format(PickingCarriageHeader_PT.Status));
 
         PickingCarriageHeader_PT.TestField(Type, PickingCarriageHeader_PT.Type::"One Item Order");
         PickingCarriageHeader_PT.CalcFields("No. Of Container");
@@ -64,7 +61,7 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
                     WarehouseActivityHeader_PT.Get(WarehouseActivityHeader_PT.Type::Pick, MDEProcess_PT."Source Document No.");
                 end;
             else
-                Error(StrSubstNo(PickCarrStatusErr, PickingCarriageHeader_PT."No.", Format(PickingCarriageHeader_PT.Status)));
+                Error(PickCarrStatusErr, PickingCarriageHeader_PT."No.", Format(PickingCarriageHeader_PT.Status));
         end;
 
         //Zueghöriger Benutzer schreiben / aktualisieren
@@ -85,9 +82,9 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
     var
         MDEMultiPickWhseMgt_LC: Codeunit "BET FN MDE Multi Pick Whse Mgt";
         MDEPickWhseMgt_LC: Codeunit "BET FN MDE Pick Whse Mgt";
-        WhseDocAssigned2Err: Label '%1 %2 was assigned User %3.', Comment = '%1 %2 %3';
         PickCarrStatus2Err: Label 'Picking Carriage %1 is in Status %2 and can not used.', Comment = '%1 %2';
         PickingCarriageTestFieldErr: Label '%1 must be %2', Comment = '%1 Fieldname, %2 expected value';
+        WhseDocAssigned2Err: Label '%1 %2 was assigned User %3.', Comment = '%1 %2 %3';
     begin
         //Steuerung TEMP extern
 
@@ -166,9 +163,9 @@ codeunit 5407677 "BET FN MDE One ItemPickWhseMgt"
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-        NoOfLines_L: Integer;
-        NoOfSumQuantity_L: Decimal;
         IsOneItemOrder_L: Boolean;
+        NoOfSumQuantity_L: Decimal;
+        NoOfLines_L: Integer;
     begin
         //WA prüfen ob ggfs. als Ein Artikel Auftrag durch geht.
         BEWarehouseSetup_LT.Get();

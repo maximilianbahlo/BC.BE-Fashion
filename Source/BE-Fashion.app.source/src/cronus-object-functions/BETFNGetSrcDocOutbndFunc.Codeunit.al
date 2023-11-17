@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5138704 "BET FN Get Src Doc Outbnd Func"
 {
-    // beterna CLI 25.07.19 Objekt angelegt, Fkt. CreateFromSalesOrderForLogist_FN gelöscht
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure GetSingleOutboundDoc_FN(var WhseShptHeader_PT: Record "Warehouse Shipment Header"; var IsHandled_P: Boolean)
     var

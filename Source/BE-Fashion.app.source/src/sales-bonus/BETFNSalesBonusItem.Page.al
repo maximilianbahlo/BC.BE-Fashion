@@ -12,92 +12,78 @@ page 5079348 "BET FN Sales Bonus Item"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field(Type; Rec.Type)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Type.';
+                    ToolTip = 'Specifies the Type.';
                 }
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field("Item Variant"; Rec."Item Variant")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Variant.';
+                    ToolTip = 'Specifies the Item Variant.';
                     Editable = "Item VariantEditable";
                     Visible = false;
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour.';
+                    ToolTip = 'Specifies the Colour.';
                     Editable = ColourEditable;
                     Visible = false;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
                     Editable = "Size RunEditable";
                     Visible = false;
                 }
                 field(Size; Rec.Size)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size.';
+                    ToolTip = 'Specifies the Size.';
                     Editable = SizeEditable;
                     Visible = false;
                 }
                 field(Subtype; Rec.Subtype)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Subtype.';
+                    ToolTip = 'Specifies the Subtype.';
                     Editable = SubtypeEditable;
                 }
                 field("Sub Code"; Rec."Sub Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sub Code.';
+                    ToolTip = 'Specifies the Sub Code.';
                     Editable = "Sub CodeEditable";
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Code.';
+                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Start Date"; Rec."Start Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Start Date.';
+                    ToolTip = 'Specifies the Start Date.';
                 }
                 field("End Date"; Rec."End Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the End Date.';
+                    ToolTip = 'Specifies the End Date.';
                 }
                 field("Bonus Code"; Rec."Bonus Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Bonus Code.';
+                    ToolTip = 'Specifies the Bonus Code.';
                 }
                 field("Sales Bonus Type"; Rec."Sales Bonus Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Bonus Type.';
+                    ToolTip = 'Specifies the Bonus Type.';
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Bonus Amount"; Rec."Bonus Amount")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Bonus Amount.';
+                    ToolTip = 'Specifies the Bonus Amount.';
                 }
             }
         }
@@ -118,12 +104,12 @@ page 5079348 "BET FN Sales Bonus Item"
     end;
 
     var
-        "Item VariantEditable": Boolean;
         ColourEditable: Boolean;
-        "Size RunEditable": Boolean;
+        "Item VariantEditable": Boolean;
         SizeEditable: Boolean;
-        SubtypeEditable: Boolean;
+        "Size RunEditable": Boolean;
         "Sub CodeEditable": Boolean;
+        SubtypeEditable: Boolean;
 
     local procedure ItemVariantOnBeforeInput()
     begin

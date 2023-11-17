@@ -22,7 +22,7 @@ report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -164,17 +164,17 @@ report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
 
     var
         WhsRecLine_GT: Record "Warehouse Receipt Line";
-        ItemNo_G: Code[20];
-        VendorItemNo_G: Code[35];
-        ItemDescription_G: Text[30];
-        OrderNo_G: Code[20];
-        SizeRun_G: Code[10];
         Size_G: Code[10];
-        Colour_G: Code[35];
-        Quantity_G: Decimal;
-        PurchPrice_G: Decimal;
-        GrossSalesPrice_G: Decimal;
+        SizeRun_G: Code[10];
+        ItemNo_G: Code[20];
+        OrderNo_G: Code[20];
         Vendor_G: Code[20];
+        Colour_G: Code[35];
+        VendorItemNo_G: Code[35];
+        GrossSalesPrice_G: Decimal;
+        PurchPrice_G: Decimal;
+        Quantity_G: Decimal;
+        ItemDescription_G: Text[30];
 
     procedure GetWhsReceiptLine(WhsRecLine_PT: Record "Warehouse Receipt Line")
     var
@@ -195,18 +195,18 @@ report 5079411 "BET FN Whse Rcpt Not Ordrd Pos"
 
     procedure InsertNewOrderLine()
     var
-        PurchHeader_LT: Record "Purchase Header";
-        WhsRecHeader_LT: Record "Warehouse Receipt Header";
-        PurchLine_LT: Record "Purchase Line";
         ColoursAss_LT: Record "BET FN Colours Assigned";
+        PurchHeader_LT: Record "Purchase Header";
+        PurchLine_LT: Record "Purchase Line";
+        WhsRecHeader_LT: Record "Warehouse Receipt Header";
         WhsRecLine_LT: Record "Warehouse Receipt Line";
-        ReleasePurchDoc_LC: Codeunit "Release Purchase Document";
         PurchasesWarehouseMgt: Codeunit "Purchases Warehouse Mgt.";
+        ReleasePurchDoc_LC: Codeunit "Release Purchase Document";
         DocIsToRelease_L: Boolean;
-        LineNo_L: Integer;
         Window_L: Dialog;
-        InsertNewLineLbl: Label 'Insert new Line.';
+        LineNo_L: Integer;
         DeclareOrderNoSizeRunErr: Label 'You have to declare Order No., Size Run, Size, Colour, Quantity, Unit Cost and Sales Price.';
+        InsertNewLineLbl: Label 'Insert new Line.';
     begin
         if (SizeRun_G = '') or
            (Size_G = '') or

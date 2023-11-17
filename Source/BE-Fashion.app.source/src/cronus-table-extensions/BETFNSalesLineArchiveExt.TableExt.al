@@ -357,7 +357,7 @@ tableextension 5232700 "BET FN Sales Line Archive Ext" extends "Sales Line Archi
             DataClassification = CustomerContent;
             Caption = 'Substitute Order No.';
             TableRelation = "Sales Header"."No." where("Document Type" = const(Order),
-                                                        "No." = FIELD("BET FN Substitute Order No"));
+                                                        "No." = field("BET FN Substitute Order No"));
         }
         field(5079391; "BET FN Substitute Order Ln No"; Integer)
         {
@@ -415,7 +415,7 @@ tableextension 5232700 "BET FN Sales Line Archive Ext" extends "Sales Line Archi
             DataClassification = CustomerContent;
             Caption = 'Price from Sls. Inv. Line No.';
             Editable = false;
-            TableRelation = "Sales Invoice Line"."Line No." where("Document No." = FIELD("BET FN Price From Sales Inv No"));
+            TableRelation = "Sales Invoice Line"."Line No." where("Document No." = field("BET FN Price From Sales Inv No"));
         }
         field(5079399; "BET FN Net Outstanding Amount"; Decimal)
         {
@@ -478,7 +478,7 @@ tableextension 5232700 "BET FN Sales Line Archive Ext" extends "Sales Line Archi
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Code';
-            TableRelation = "Ship-to Address".Code WHERE("Customer No." = field("Sell-to Customer No."));
+            TableRelation = "Ship-to Address".Code where("Customer No." = field("Sell-to Customer No."));
         }
         field(5079410; "BET FN Ship To Cntry Rgn Code"; Code[10])
         {

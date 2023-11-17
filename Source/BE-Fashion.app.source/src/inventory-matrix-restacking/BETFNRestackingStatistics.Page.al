@@ -11,18 +11,16 @@ page 5407807 "BET FN Restacking Statistics"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             field(USERID; UserId())
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the User.';
+                ToolTip = 'Specifies the User.';
                 Caption = 'User';
             }
             field("No. Of Items In Restacking"; NoOfItemsInRestacking_G)
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the number of Items.';
+                ToolTip = 'Specifies the number of Items.';
                 Caption = 'No. of Items';
 
                 trigger OnDrillDown()
@@ -32,8 +30,7 @@ page 5407807 "BET FN Restacking Statistics"
             }
             field("No. Of Transfers In Restacking"; NoOfTransfersInRestacking_G)
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the number of Transfers.';
+                ToolTip = 'Specifies the number of Transfers.';
                 Caption = 'No. of Transfers';
 
                 trigger OnDrillDown()
@@ -43,8 +40,7 @@ page 5407807 "BET FN Restacking Statistics"
             }
             field("Qty. In Restacking"; QtyInRestacking_G)
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Quantity.';
+                ToolTip = 'Specifies the Quantity.';
                 Caption = 'Quantity';
 
                 trigger OnDrillDown()
@@ -65,15 +61,15 @@ page 5407807 "BET FN Restacking Statistics"
     end;
 
     var
-        NoOfItemsInRestacking_G: Integer;
         QtyInRestacking_G: Decimal;
+        NoOfItemsInRestacking_G: Integer;
         NoOfTransfersInRestacking_G: Integer;
 
     procedure UpdateRestackingStatistics()
     var
         InvRestackingLines_LT: Record "BET FN Inventory Rstkg Lns";
-        TempItem_LTT: Record Item temporary;
         TempInvRestackingLines_LTT: Record "BET FN Inventory Rstkg Lns" temporary;
+        TempItem_LTT: Record Item temporary;
         NextLineNo_L: Integer;
     begin
         NoOfItemsInRestacking_G := 0;

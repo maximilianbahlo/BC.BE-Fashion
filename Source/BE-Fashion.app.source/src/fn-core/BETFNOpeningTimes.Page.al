@@ -13,66 +13,56 @@ page 5079265 "BET FN Opening Times"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("Location Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Code.';
+                    ToolTip = 'Specifies the Location Code.';
                 }
                 field(Weekday; Rec.Weekday)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Weekday.';
+                    ToolTip = 'Specifies the Weekday.';
                 }
                 field("Start Date"; Rec."Start Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Start Date.';
+                    ToolTip = 'Specifies the Start Date.';
                     Visible = false;
                 }
                 field("Open from"; Rec."Open from")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the opening time.';
+                    ToolTip = 'Specifies the opening time.';
                 }
                 field("Open till"; Rec."Open till")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the closing time.';
+                    ToolTip = 'Specifies the closing time.';
                 }
                 field("Open from (2)"; Rec."Open from (2)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the opening time (2).';
+                    ToolTip = 'Specifies the opening time (2).';
                     Visible = false;
                 }
                 field("Open till (2)"; Rec."Open till (2)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the closing time (2).';
+                    ToolTip = 'Specifies the closing time (2).';
                     Visible = false;
                 }
                 field(Hours; Rec.Hours)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the opening hours.';
+                    ToolTip = 'Specifies the opening hours.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }

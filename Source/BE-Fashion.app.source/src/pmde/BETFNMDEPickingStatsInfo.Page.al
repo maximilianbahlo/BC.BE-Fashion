@@ -7,18 +7,17 @@ page 5407726 "BET FN MDE Picking Stats Info"
     Caption = 'MDE Bin Information';
     Editable = false;
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
             {
-                ApplicationArea = All;
             }
             usercontrol(BETADDButton; "BET ADD Button")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -32,7 +31,6 @@ page 5407726 "BET FN MDE Picking Stats Info"
             }
             usercontrol(BETFNScanField; "BET ADD ScanField")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -46,7 +44,6 @@ page 5407726 "BET FN MDE Picking Stats Info"
             }
             usercontrol(BETADDToggleSwitch; "BET ADD ToggleSwitch")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -60,51 +57,43 @@ page 5407726 "BET FN MDE Picking Stats Info"
             }
             field(PickingDocument; WarehouseActivityHeader_GT."No.")
             {
-                ApplicationArea = All;
                 Caption = 'Picking Document';
                 ToolTip = 'Specifies the current Warehouse Activity.';
             }
             field(WhseShipmentNo; WarehouseShipmentHeader_GT."No.")
             {
-                ApplicationArea = All;
                 Caption = 'Whse. Shipment No.';
                 ToolTip = 'Specifies the current Warehouse Shipment.';
             }
             field(PickingType; WarehouseActivityHeader_GT."BET FN Picking Type")
             {
-                ApplicationArea = All;
                 Caption = 'Picking Type';
                 ToolTip = 'Specifies the current Picking Type.';
             }
             field(EmptyLineLbl; EmptyLineLbl)
             {
-                ApplicationArea = All;
                 ShowCaption = false;
             }
             field(Quantity_G; Quantity_G)
             {
-                ApplicationArea = All;
                 Caption = 'Total Quantity';
                 DecimalPlaces = 0 : 2;
                 ToolTip = 'Specifies total quantity of current Logistic Document.';
             }
             field(OutstandingQuantity_G; OutstandingQuantity_G)
             {
-                ApplicationArea = All;
                 Caption = 'Outstanding Quantity';
                 DecimalPlaces = 0 : 2;
                 ToolTip = 'Specifies outstanding quantity of current Logistic Document.';
             }
             field(Picked_G; Picked_G)
             {
-                ApplicationArea = All;
                 Caption = 'picked Quantity';
                 DecimalPlaces = 0 : 2;
                 ToolTip = 'Specifies picked quantity of current Logistic Document.';
             }
             field(ToPick_G; ToPick_G)
             {
-                ApplicationArea = All;
                 Caption = 'quantity to pick';
                 DecimalPlaces = 0 : 2;
                 ToolTip = 'Specifies open picked quantity of current Logistic Document.';
@@ -114,13 +103,12 @@ page 5407726 "BET FN MDE Picking Stats Info"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             action(Positionen)
             {
-                ApplicationArea = All;
                 Caption = 'Positionen';
-                Tooltip = 'Positionen';
+                ToolTip = 'Positionen';
                 Image = WarehouseRegisters;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Positions';
@@ -135,9 +123,8 @@ page 5407726 "BET FN MDE Picking Stats Info"
             }
             action(Positions)
             {
-                ApplicationArea = All;
                 Caption = 'Positions';
-                Tooltip = 'Positions.';
+                ToolTip = 'Positions.';
                 Image = WarehouseRegisters;
 
                 trigger OnAction()
@@ -167,15 +154,15 @@ page 5407726 "BET FN MDE Picking Stats Info"
         MDEGeneralMgt_GC: Codeunit "BET FN MDE General Mgt";
         MDEInformationMgt_GC: Codeunit "BET FN MDE Information Mgt";
         DeactivateScan_G: Boolean;
-        ValueIsNotValidErr: Label '%1 %2 is not valid.', Comment = '%1 %2';
-        BinContentLbl: Label 'Bin';
-        LogisticDocumentLbl: Label 'Logistic Document';
-        LogisticType_G: Option WarehouseShipment,WarehouseActivity;
-        Quantity_G: Decimal;
         OutstandingQuantity_G: Decimal;
-        ToPick_G: Decimal;
         Picked_G: Decimal;
+        Quantity_G: Decimal;
+        ToPick_G: Decimal;
+        BinContentLbl: Label 'Bin';
         EmptyLineLbl: Label '';
+        LogisticDocumentLbl: Label 'Logistic Document';
+        ValueIsNotValidErr: Label '%1 %2 is not valid.', Comment = '%1 %2';
+        LogisticType_G: Option WarehouseShipment,WarehouseActivity;
 
     local procedure InitializeButton()
     begin

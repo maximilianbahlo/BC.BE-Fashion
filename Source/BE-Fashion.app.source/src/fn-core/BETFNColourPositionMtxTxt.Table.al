@@ -7,21 +7,19 @@ table 5138674 "BET FN Colour Position Mtx Txt"
     // BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
 
     Caption = 'Colour Position Matrix Text';
-    DrillDownPageID = "BET FN Colour Position Mtx Txt";
-    LookupPageID = "BET FN Colour Position Mtx Txt";
+    DrillDownPageId = "BET FN Colour Position Mtx Txt";
+    LookupPageId = "BET FN Colour Position Mtx Txt";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(2; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
@@ -31,17 +29,14 @@ table 5138674 "BET FN Colour Position Mtx Txt"
         }
         field(3; "Colour Postion Matrix Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Postion Matrix Line No.';
         }
         field(4; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(5; Description; Text[250])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
     }

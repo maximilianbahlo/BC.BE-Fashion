@@ -11,30 +11,30 @@ pageextension 5407888 "BET FN Regd Whse Actl Lt Ext" extends "Registered Whse. A
             field("BET FN Process Type"; Rec."BET FN Process Type")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Process Type.';
+                ToolTip = 'Specifies the Process Type.';
             }
             field("BET FN Registering Date"; Rec."Registering Date")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Registering Date.';
+                ToolTip = 'Specifies the Registering Date.';
                 Visible = false;
             }
             field("BET FN Registering Time"; Rec."BET FN Registering Time")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Registering Time.';
+                ToolTip = 'Specifies the Registering Time.';
                 Visible = false;
             }
             field("BET FN Registering By User"; Rec."BET FN Registering By User")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the user that has registered the document.';
+                ToolTip = 'Specifies the user that has registered the document.';
                 Visible = false;
             }
             field("BET FN Transport Medium"; Rec."BET FN Transport Medium")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Transport Medium.';
+                ToolTip = 'Specifies the Transport Medium.';
                 Visible = false;
                 Enabled = false;
                 ObsoleteState = Pending;
@@ -44,7 +44,7 @@ pageextension 5407888 "BET FN Regd Whse Actl Lt Ext" extends "Registered Whse. A
             field("BET FN Transport Medium Desc"; Rec."BET FN Transport Medium Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Transport Medium Description.';
+                ToolTip = 'Specifies the Transport Medium Description.';
                 Visible = false;
                 Enabled = false;
                 ObsoleteState = Pending;

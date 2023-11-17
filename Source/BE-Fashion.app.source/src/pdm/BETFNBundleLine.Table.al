@@ -15,31 +15,26 @@ table 5138700 "BET FN Bundle Line"
     {
         field(1; "Bundle No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Bundle No.';
             TableRelation = Item;
         }
         field(3; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(4; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(5; "Line Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line Type';
             OptionCaption = 'Colour,Size';
             OptionMembers = Colour,Size;
         }
         field(6; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
@@ -62,7 +57,6 @@ table 5138700 "BET FN Bundle Line"
         }
         field(7; "Packing Units"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Packing Units';
 
             trigger OnValidate()
@@ -89,7 +83,6 @@ table 5138700 "BET FN Bundle Line"
         }
         field(8; "Lot Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Lot Code';
 
             trigger OnValidate()
@@ -106,7 +99,6 @@ table 5138700 "BET FN Bundle Line"
         }
         field(9; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
 
@@ -130,12 +122,10 @@ table 5138700 "BET FN Bundle Line"
         }
         field(10; Text; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Text';
         }
         field(11; "Unit Cost"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Unit Cost';
 
             trigger OnValidate()
@@ -145,19 +135,16 @@ table 5138700 "BET FN Bundle Line"
         }
         field(12; "Gross Sales Price"; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatType = 2;
             Caption = 'Gross Sales Price';
         }
         field(13; "Vendor Item No."; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor Item No.';
             Description = 'Fashion Code20 -> Code35';
         }
         field(30; "Field 1"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 1';
 
             trigger OnValidate()
@@ -181,7 +168,6 @@ table 5138700 "BET FN Bundle Line"
         }
         field(31; "Field 2"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 2';
 
             trigger OnValidate()
@@ -205,7 +191,6 @@ table 5138700 "BET FN Bundle Line"
         }
         field(32; "Field 3"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 3';
 
             trigger OnValidate()
@@ -229,7 +214,6 @@ table 5138700 "BET FN Bundle Line"
         }
         field(33; "Field 4"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 4';
 
             trigger OnValidate()
@@ -253,7 +237,6 @@ table 5138700 "BET FN Bundle Line"
         }
         field(34; "Field 5"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 5';
 
             trigger OnValidate()
@@ -277,7 +260,6 @@ table 5138700 "BET FN Bundle Line"
         }
         field(35; "Field 6"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 6';
 
             trigger OnValidate()
@@ -301,7 +283,6 @@ table 5138700 "BET FN Bundle Line"
         }
         field(36; "Field 7"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 7';
 
             trigger OnValidate()
@@ -325,7 +306,6 @@ table 5138700 "BET FN Bundle Line"
         }
         field(37; "Field 8"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 8';
 
             trigger OnValidate()
@@ -349,7 +329,6 @@ table 5138700 "BET FN Bundle Line"
         }
         field(38; "Field 9"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 9';
 
             trigger OnValidate()
@@ -373,7 +352,6 @@ table 5138700 "BET FN Bundle Line"
         }
         field(39; "Field 10"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 10';
 
             trigger OnValidate()
@@ -397,7 +375,6 @@ table 5138700 "BET FN Bundle Line"
         }
         field(40; "Field 11"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 11';
 
             trigger OnValidate()
@@ -421,7 +398,6 @@ table 5138700 "BET FN Bundle Line"
         }
         field(41; "Field 12"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 12';
 
             trigger OnValidate()
@@ -445,7 +421,6 @@ table 5138700 "BET FN Bundle Line"
         }
         field(42; "Field 13"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 13';
 
             trigger OnValidate()
@@ -469,7 +444,6 @@ table 5138700 "BET FN Bundle Line"
         }
         field(43; "Field 14"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 14';
 
             trigger OnValidate()
@@ -493,7 +467,6 @@ table 5138700 "BET FN Bundle Line"
         }
         field(44; "Field 15"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 15';
 
             trigger OnValidate()
@@ -517,7 +490,6 @@ table 5138700 "BET FN Bundle Line"
         }
         field(45; "Field 16"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 16';
 
             trigger OnValidate()
@@ -541,7 +513,6 @@ table 5138700 "BET FN Bundle Line"
         }
         field(46; "Field 17"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 17';
 
             trigger OnValidate()
@@ -565,7 +536,6 @@ table 5138700 "BET FN Bundle Line"
         }
         field(47; "Field 18"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 18';
 
             trigger OnValidate()
@@ -589,7 +559,6 @@ table 5138700 "BET FN Bundle Line"
         }
         field(48; "Field 19"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 19';
 
             trigger OnValidate()
@@ -613,7 +582,6 @@ table 5138700 "BET FN Bundle Line"
         }
         field(49; "Field 20"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 20';
 
             trigger OnValidate()
@@ -637,7 +605,6 @@ table 5138700 "BET FN Bundle Line"
         }
         field(60; "Qty. per Lot Colour"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Qty. per Lot Colour';
             DecimalPlaces = 0 : 3;
             Description = 'Anzahl=1';
@@ -656,7 +623,6 @@ table 5138700 "BET FN Bundle Line"
         }
         field(62; "Amount per Lot Colour"; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatType = 2;
             Caption = 'Amount per Lot Colour';
             Description = 'Anzahl=1';
@@ -667,7 +633,7 @@ table 5138700 "BET FN Bundle Line"
 
             AutoFormatType = 2;
             BlankZero = true;
-            CalcFormula = sum("BET FN Bundle Line"."Amount per Lot Colour" WHERE("Bundle No." = field("Bundle No."),
+            CalcFormula = sum("BET FN Bundle Line"."Amount per Lot Colour" where("Bundle No." = field("Bundle No."),
                                                                            "Line Type" = const(Colour)));
             Caption = 'Sales Amount per Lot';
             Description = 'Anzahl=1 FF';
@@ -676,14 +642,12 @@ table 5138700 "BET FN Bundle Line"
         }
         field(65; "Total Quantity (Colour,Base)"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Total Quantity (Colour,Base)';
             Description = 'Anzahl>1';
             Editable = false;
         }
         field(66; "Sales Amount (Colour,Base)"; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatType = 1;
             Caption = 'Sales Amount (Colour,Base)';
             Description = 'Anzahl>1';
@@ -691,7 +655,6 @@ table 5138700 "BET FN Bundle Line"
         }
         field(68; "Purchase Amount (Colour,Base)"; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatType = 1;
             Caption = 'Purchase Amount (Colour,Base)';
             Description = 'Anzahl>1';
@@ -699,14 +662,12 @@ table 5138700 "BET FN Bundle Line"
         }
         field(72; "Unit Price"; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatType = 2;
             Caption = 'Unit Price';
             Description = 'pro Teil';
         }
         field(73; Status; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Status';
             OptionCaption = 'Open,Released';
             OptionMembers = Open,Released;
@@ -755,11 +716,11 @@ table 5138700 "BET FN Bundle Line"
     end;
 
     var
-        ColAssi: Record "BET FN Colours Assigned";
         LotLineSizeRun: Record "BET FN Bundle Line";
         LotMatrix: Record "BET FN Bundle Line";
         Lotmatrix2: Record "BET FN Bundle Line";
         LotmatrixOld: Record "BET FN Bundle Line";
+        ColAssi: Record "BET FN Colours Assigned";
         FashCheckMgt_GC: Codeunit "BET FN Fashion Check Mgt";
         RecRefToCheck_GTR: RecordRef;
         NewQty: Decimal;
@@ -819,8 +780,8 @@ table 5138700 "BET FN Bundle Line"
     procedure FillSizes(var BundleLine_PT: Record "BET FN Bundle Line")
     var
         SizesAssi_LT: Record "BET FN Sizes Assigned";
-        Counter_L: Integer;
         SizeTab_L: array[20] of Code[10];
+        Counter_L: Integer;
     begin
         SizesAssi_LT.SetCurrentKey("Size Run", Sequence, Size);
         SizesAssi_LT.SetRange(SizesAssi_LT."Size Run", BundleLine_PT."Size Run");
@@ -857,21 +818,21 @@ table 5138700 "BET FN Bundle Line"
 
     procedure CreateBOM(Bundle_PT: Record "BET FN Bundle Line")
     var
-        SizeRuns_LT: Record "BET FN Size Runs Total";
-        SizeRunsAssi_LT: Record "BET FN Size Runs Assigned";
-        SizesAssi_LT: Record "BET FN Sizes Assigned";
         BundleColour_LT: Record "BET FN Bundle Line";
         BundleSize_LT: Record "BET FN Bundle Line";
+        SizeRunsAssi_LT: Record "BET FN Size Runs Assigned";
+        SizeRuns_LT: Record "BET FN Size Runs Total";
+        SizesAssi_LT: Record "BET FN Sizes Assigned";
         BOM_LT: Record "BOM Component";
         Item_LT: Record Item;
         ItemVar_LT: Record "Item Variant";
         BundleColourRef_L: RecordRef;
-        BundleColourFieldRef_L: FieldRef;
         BundleSizeRef_L: RecordRef;
+        BundleColourFieldRef_L: FieldRef;
         BundleSizeFieldRef_L: FieldRef;
+        Size_L: Code[10];
         Qty_L: Decimal;
         i: Integer;
-        Size_L: Code[10];
         LineNo_L: Integer;
     begin
         TestField(Status, Status::Open);
@@ -934,8 +895,8 @@ table 5138700 "BET FN Bundle Line"
 
     procedure DeleteBOM(Bundle_PT: Record "BET FN Bundle Line")
     var
-        BOM_LT: Record "BOM Component";
         Bundle_LT: Record "BET FN Bundle Line";
+        BOM_LT: Record "BOM Component";
     begin
         TestField(Status, Status::Released);
 

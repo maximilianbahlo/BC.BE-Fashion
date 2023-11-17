@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407870 "BET FN C5704TransOrdPostShptEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", "OnBeforePostItemJournalLine", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnBeforePostItemJournalLine, '', false, false)]
     local procedure OnBeforePostItemJournalLine_FN(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line"; TransferShipmentHeader: Record "Transfer Shipment Header"; TransferShipmentLine: Record "Transfer Shipment Line"; CommitIsSuppressed: Boolean)
     var
         ItemJnlLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs 2";
@@ -13,7 +13,7 @@ codeunit 5407870 "BET FN C5704TransOrdPostShptEH"
         ItemJnlLineFunctions_LC.OnBeforePostItemJournalLine_FN(ItemJournalLine, TransferLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", "OnAfterCreateItemJnlLine", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnAfterCreateItemJnlLine, '', false, false)]
     local procedure OnAfterCreateItemJnlLine_FN(var ItemJournalLine: Record "Item Journal Line"; TransferLine: Record "Transfer Line"; TransferShipmentHeader: Record "Transfer Shipment Header"; TransferShipmentLine: Record "Transfer Shipment Line")
     var
         ItemJnlLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs 2";
@@ -22,7 +22,7 @@ codeunit 5407870 "BET FN C5704TransOrdPostShptEH"
         ItemJnlLineFunctions_LC.OnAfterCreateItemJnlLine_FN(ItemJournalLine, TransferLine, TransferShipmentLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", "OnBeforeCheckDimValuePosting", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnBeforeCheckDimValuePosting, '', false, false)]
     local procedure OnBeforeCheckDimValuePosting_FN(TransferHeader: Record "Transfer Header"; TransferLine: Record "Transfer Line"; var IsHandled: Boolean)
     var
         DimensionMgtFunctions_LC: Codeunit "BET FN Dimension Mgt Funcs";
@@ -31,11 +31,11 @@ codeunit 5407870 "BET FN C5704TransOrdPostShptEH"
         DimensionMgtFunctions_LC.CheckDimValuePostingForTransferOrderPost_FN(TransferHeader, TransferLine, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", "OnBeforeTransferOrderPostShipment", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnBeforeTransferOrderPostShipment, '', false, false)]
     local procedure OnBeforeTransferOrderPostShipment_FN(var TransferHeader: Record "Transfer Header"; CommitIsSuppressed: Boolean)
     var
-        BETFNTransOrdPostShptFct: Codeunit "BET FN Trans Ord Post Shpt Fct";
         InnercompanyPostingMgt_LC: Codeunit "BET FN Innercompany Post Mgt";
+        BETFNTransOrdPostShptFct: Codeunit "BET FN Trans Ord Post Shpt Fct";
     begin
         // [fn-core] Show error if cronus posting codeunit is used without commit.
         BETFNTransOrdPostShptFct.ShowNoSuppressCommitError(CommitIsSuppressed);
@@ -47,7 +47,7 @@ codeunit 5407870 "BET FN C5704TransOrdPostShptEH"
         BETFNTransOrdPostShptFct.CheckDirectTransferWithFN(TransferHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", "OnBeforePostItem", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnBeforePostItem, '', false, false)]
     local procedure OnBeforePostItem_FN(var TransferShipmentHeader: Record "Transfer Shipment Header"; var IsHandled: Boolean)
     var
         InnercompanyPostingMgt_LC: Codeunit "BET FN Innercompany Post Mgt";
@@ -56,7 +56,7 @@ codeunit 5407870 "BET FN C5704TransOrdPostShptEH"
         InnercompanyPostingMgt_LC.CheckPostItemShipment(TransferShipmentHeader, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", "OnAfterTransLineModify", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Shipment", OnAfterTransLineModify, '', false, false)]
     local procedure OnAfterTransLineModify(var TransferLine: Record "Transfer Line")
     var
         BETFNItemRequestProcess: Codeunit "BET FN Item Request Process";

@@ -86,8 +86,8 @@ report 5079285 "BET FN Area Difference List"
                     trigger OnAfterGetRecord()
                     var
                         StocktakingAreaLines_LT: Record "BET FN Stock Shlf Prot Ent";
-                        TimesInSameAreaTxt: Label ' times in the same area.';
                         TimesInDiffAreasTxt: Label ' times in different areas.';
+                        TimesInSameAreaTxt: Label ' times in the same area.';
                     begin
                         Clear(DoubleText_G);
                         Clear(DoubleIdentAreas_G);
@@ -133,7 +133,7 @@ report 5079285 "BET FN Area Difference List"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -158,12 +158,12 @@ report 5079285 "BET FN Area Difference List"
     }
 
     var
-        DoubleText_G: Text[100];
-        DoubleIdentAreas_G: Text[30];
         Show_G: Boolean;
         ShowAllLines_G: Boolean;
         Area_Difference_ListCaptionLbl: Label 'Area Difference List';
         CurrReport_PAGENOCaptionLbl: Label 'Page';
         TotalCaptionLbl: Label 'Total';
+        DoubleIdentAreas_G: Text[30];
+        DoubleText_G: Text[100];
 }
 

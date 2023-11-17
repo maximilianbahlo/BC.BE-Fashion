@@ -5,15 +5,14 @@
 table 5594090 "BET FN Deficiency Header"
 {
     Caption = 'Deficiency Header';
-    DrillDownPageID = "BET FN Deficiency List";
-    LookupPageID = "BET FN Deficiency List";
+    DrillDownPageId = "BET FN Deficiency List";
+    LookupPageId = "BET FN Deficiency List";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -27,7 +26,6 @@ table 5594090 "BET FN Deficiency Header"
         }
         field(2; "Order No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Purchase Order No.';
             TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
 
@@ -42,7 +40,6 @@ table 5594090 "BET FN Deficiency Header"
         }
         field(3; "Vendor No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             Editable = false;
             TableRelation = Vendor;
@@ -58,25 +55,21 @@ table 5594090 "BET FN Deficiency Header"
         }
         field(4; "Creation Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Created at';
             Editable = false;
         }
         field(5; "No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No. Series';
             TableRelation = "No. Series";
         }
         field(6; "Vendor Name"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor Name';
             Editable = false;
         }
         field(7; Description; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
 
             trigger OnValidate()
@@ -86,7 +79,6 @@ table 5594090 "BET FN Deficiency Header"
         }
         field(8; "Deficiency Template No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Deficiency Template No.';
             TableRelation = "BET FN Deficiency Tmplt Header";
 
@@ -106,7 +98,7 @@ table 5594090 "BET FN Deficiency Header"
         {
 
             CalcFormula = exist("Purchase Header" where("Document Type" = const("Credit Memo"),
-                                                         "BET FN Source Type" = CONST(5594090),
+                                                         "BET FN Source Type" = const(5594090),
                                                          "BET FN Source No" = field("No.")));
             Caption = 'Credit Memo created';
             Editable = false;
@@ -123,14 +115,12 @@ table 5594090 "BET FN Deficiency Header"
         }
         field(11; Status; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Status';
             OptionCaption = 'Open,Released,Finished';
             OptionMembers = Open,Released,Finished;
         }
         field(12; Comment; Text[80])
         {
-            DataClassification = CustomerContent;
             Caption = 'Comment';
         }
         field(13; "Total Amount"; Decimal)
@@ -145,26 +135,23 @@ table 5594090 "BET FN Deficiency Header"
         {
 
             CalcFormula = count("BET FN Deficiency Line" where("Document No." = field("No."),
-                                                       Fault = CONST(true)));
+                                                       Fault = const(true)));
             Caption = 'No. of Faults';
             Editable = false;
             FieldClass = FlowField;
         }
         field(15; "Source Type"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Type';
             Editable = false;
         }
         field(16; "Source No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source No.';
             Editable = false;
         }
         field(17; "Purchaser Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Purchaser Code';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser" where("BET FN Purchaser Yes No" = const(true));
@@ -182,7 +169,7 @@ table 5594090 "BET FN Deficiency Header"
         }
         key(Key3; "Source No.", "Source Type")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
     }
 
@@ -212,8 +199,8 @@ table 5594090 "BET FN Deficiency Header"
 
     var
         FashionSetup: Record "BET FN Fashion Setup";
-        NoSeriesMgt: Codeunit NoSeriesManagement;
         DeficiencyMgt: Codeunit "BET FN Deficiency Mgt";
+        NoSeriesMgt: Codeunit NoSeriesManagement;
 
     procedure AssistEdit(): Boolean
     begin

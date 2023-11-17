@@ -31,8 +31,8 @@ report 5079252 "BET FN Gross Sales Price Mods"
             }
             dataitem("Price Management Detail Line"; "BET FN Price Mgt Detail Line")
             {
-                DataItemLink = "Document No." = FIELD("No.");
-                DataItemTableView = SORTING("Document No.", "Item No.", "Colour Code");
+                DataItemLink = "Document No." = field("No.");
+                DataItemTableView = sorting("Document No.", "Item No.", "Colour Code");
                 column(LineNo_PriceManagementDetailLine; "Line No.")
                 {
                 }
@@ -119,8 +119,8 @@ report 5079252 "BET FN Gross Sales Price Mods"
     }
 
     var
-        Colour_G: Text[50];
         AggregationLevel_G: Option Variant,Colour,Item;
+        Colour_G: Text[50];
 
     local procedure SetAggregationLevel(PriceManagementDetailLine_PT: Record "BET FN Price Mgt Detail Line")
     var

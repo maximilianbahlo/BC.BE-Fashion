@@ -16,85 +16,73 @@ page 5079283 "BET FN ID No Reserv Entrs"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("Reservation Status"; Rec."Reservation Status")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Reservation Status.';
+                    ToolTip = 'Specifies the Reservation Status.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                     Editable = false;
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Variant Code.';
+                    ToolTip = 'Specifies the Item Variant Code.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Code.';
+                    ToolTip = 'Specifies the Location Code.';
                     Editable = false;
                 }
                 field(Colour; Rec."BET FN Colour")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour.';
+                    ToolTip = 'Specifies the Colour.';
                     Editable = false;
                 }
                 field("Size Run"; Rec."BET FN Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
                     Editable = false;
                 }
                 field(Size; Rec."BET FN Size")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size.';
+                    ToolTip = 'Specifies the Size.';
                     Editable = false;
                 }
                 field("Serial No."; Rec."Serial No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Serial No.';
+                    ToolTip = 'Specifies the Serial No.';
                     Editable = false;
                 }
                 field("Lot No."; Rec."Lot No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Lot No.';
+                    ToolTip = 'Specifies the Lot No.';
                     Editable = false;
                 }
                 field("Expected Receipt Date"; Rec."Expected Receipt Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Expected Receipt Date.';
+                    ToolTip = 'Specifies the Expected Receipt Date.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Shipment Date"; Rec."Shipment Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipment Date.';
+                    ToolTip = 'Specifies the Shipment Date.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Quantity (Base)"; Rec."Quantity (Base)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity (Base).';
+                    ToolTip = 'Specifies the Quantity (Base).';
                     Editable = false;
 
                     trigger OnValidate()
@@ -105,76 +93,65 @@ page 5079283 "BET FN ID No Reserv Entrs"
                 }
                 field(Printed; Rec."BET FN Printed")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the entry was printed.';
+                    ToolTip = 'Specifies the entry was printed.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                     Visible = false;
                 }
                 field("Source Type"; Rec."Source Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Type.';
+                    ToolTip = 'Specifies the Source Type.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Source Subtype"; Rec."Source Subtype")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Subtype.';
+                    ToolTip = 'Specifies the Source Subtype.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Source ID"; Rec."Source ID")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source ID.';
+                    ToolTip = 'Specifies the Source ID.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Source Batch Name"; Rec."Source Batch Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Batch Name.';
+                    ToolTip = 'Specifies the Source Batch Name.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Source Ref. No."; Rec."Source Ref. No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Ref. No.';
+                    ToolTip = 'Specifies the Source Ref. No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Entry No."; Rec."Entry No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Entry No.';
+                    ToolTip = 'Specifies the Entry No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Creation Date.';
+                    ToolTip = 'Specifies the Creation Date.';
                     Editable = false;
                     Visible = false;
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -185,14 +162,14 @@ page 5079283 "BET FN ID No Reserv Entrs"
     }
 
     var
-        SalesLine_GT: Record "Sales Line";
-        ReqLine_GT: Record "Requisition Line";
-        PurchLine_GT: Record "Purchase Line";
         ItemJnlLine_GT: Record "Item Journal Line";
         ItemLedgEntry_GT: Record "Item Ledger Entry";
-        ProdOrderLine_GT: Record "Prod. Order Line";
-        ProdOrderComp_GT: Record "Prod. Order Component";
         PlanningComponent_GT: Record "Planning Component";
+        ProdOrderComp_GT: Record "Prod. Order Component";
+        ProdOrderLine_GT: Record "Prod. Order Line";
+        PurchLine_GT: Record "Purchase Line";
+        ReqLine_GT: Record "Requisition Line";
+        SalesLine_GT: Record "Sales Line";
         ServiceInvLine_GT: Record "Service Line";
         TransLine_GT: Record "Transfer Line";
         ReservEngineMgt_GC: Codeunit "Reservation Engine Mgt.";

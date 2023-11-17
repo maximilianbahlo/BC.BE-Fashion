@@ -23,20 +23,18 @@ page 5407553 "BET FN Job Queue Statistic"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 FreezeColumn = "Company Name";
                 field("Company Name"; Rec."Company Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Company Name.';
+                    ToolTip = 'Specifies the Company Name.';
                 }
                 field("Entry Count 1"; Rec."Entry Count 1")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of entries of the job queue.';
+                    ToolTip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(1, 1);
                     Visible = Vis1_G;
 
@@ -47,8 +45,7 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Error Count 1"; Rec."Error Count 1")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of errors of the job queue.';
+                    ToolTip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(1, 2);
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -61,15 +58,13 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Started 1"; Rec."Started 1")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue was started.';
+                    ToolTip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(1, 3);
                     Visible = Vis1_G;
                 }
                 field("Entry Count 2"; Rec."Entry Count 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of entries of the job queue.';
+                    ToolTip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(2, 1);
                     Visible = Vis2_G;
 
@@ -80,8 +75,7 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Error Count 2"; Rec."Error Count 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of errors of the job queue.';
+                    ToolTip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(2, 2);
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -94,15 +88,13 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Started 2"; Rec."Started 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue was started.';
+                    ToolTip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(2, 3);
                     Visible = Vis2_G;
                 }
                 field("Entry Count 3"; Rec."Entry Count 3")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of entries of the job queue.';
+                    ToolTip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(3, 1);
                     Visible = Vis3_G;
 
@@ -113,8 +105,7 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Error Count 3"; Rec."Error Count 3")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of errors of the job queue.';
+                    ToolTip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(3, 2);
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -127,15 +118,13 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Started 3"; Rec."Started 3")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue was started.';
+                    ToolTip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(3, 3);
                     Visible = Vis3_G;
                 }
                 field("Entry Count 4"; Rec."Entry Count 4")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of entries of the job queue.';
+                    ToolTip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(4, 1);
                     Visible = Vis4_G;
 
@@ -146,8 +135,7 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Error Count 4"; Rec."Error Count 4")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of errors of the job queue.';
+                    ToolTip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(4, 2);
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -160,15 +148,13 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Started 4"; Rec."Started 4")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue was started.';
+                    ToolTip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(4, 3);
                     Visible = Vis4_G;
                 }
                 field("Entry Count 5"; Rec."Entry Count 5")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of entries of the job queue.';
+                    ToolTip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(5, 1);
                     Visible = Vis5_G;
 
@@ -179,8 +165,7 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Error Count 5"; Rec."Error Count 5")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of errors of the job queue.';
+                    ToolTip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(5, 2);
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -193,15 +178,13 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Started 5"; Rec."Started 5")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue was started.';
+                    ToolTip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(5, 3);
                     Visible = Vis5_G;
                 }
                 field("Entry Count 6"; Rec."Entry Count 6")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of entries of the job queue.';
+                    ToolTip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(6, 1);
                     Visible = Vis6_G;
 
@@ -212,8 +195,7 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Error Count 6"; Rec."Error Count 6")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of errors of the job queue.';
+                    ToolTip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(6, 2);
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -226,15 +208,13 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Started 6"; Rec."Started 6")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue was started.';
+                    ToolTip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(6, 3);
                     Visible = Vis6_G;
                 }
                 field("Entry Count 7"; Rec."Entry Count 7")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of entries of the job queue.';
+                    ToolTip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(7, 1);
                     Visible = Vis7_G;
 
@@ -245,8 +225,7 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Error Count 7"; Rec."Error Count 7")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of errors of the job queue.';
+                    ToolTip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(7, 2);
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -259,15 +238,13 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Started 7"; Rec."Started 7")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue was started.';
+                    ToolTip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(7, 3);
                     Visible = Vis7_G;
                 }
                 field("Entry Count 8"; Rec."Entry Count 8")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of entries of the job queue.';
+                    ToolTip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(8, 1);
                     Visible = Vis8_G;
 
@@ -278,8 +255,7 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Error Count 8"; Rec."Error Count 8")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of errors of the job queue.';
+                    ToolTip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(8, 2);
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -292,15 +268,13 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Started 8"; Rec."Started 8")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue was started.';
+                    ToolTip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(8, 3);
                     Visible = Vis8_G;
                 }
                 field("Entry Count 9"; Rec."Entry Count 9")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of entries of the job queue.';
+                    ToolTip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(9, 1);
                     Visible = Vis9_G;
 
@@ -311,8 +285,7 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Error Count 9"; Rec."Error Count 9")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of errors of the job queue.';
+                    ToolTip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(9, 2);
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -325,15 +298,13 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Started 9"; Rec."Started 9")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue was started.';
+                    ToolTip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(9, 3);
                     Visible = Vis9_G;
                 }
                 field("Entry Count 10"; Rec."Entry Count 10")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of entries of the job queue.';
+                    ToolTip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(10, 1);
                     Visible = Vis10_G;
 
@@ -344,8 +315,7 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Error Count 10"; Rec."Error Count 10")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of errors of the job queue.';
+                    ToolTip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(10, 2);
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -358,15 +328,13 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Started 10"; Rec."Started 10")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue was started.';
+                    ToolTip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(10, 3);
                     Visible = Vis10_G;
                 }
                 field("Entry Count 11"; Rec."Entry Count 11")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of entries of the job queue.';
+                    ToolTip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(11, 1);
                     Visible = Vis11_G;
 
@@ -377,8 +345,7 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Error Count 11"; Rec."Error Count 11")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of errors of the job queue.';
+                    ToolTip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(111, 2);
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -391,15 +358,13 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Started 11"; Rec."Started 11")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue was started.';
+                    ToolTip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(11, 3);
                     Visible = Vis11_G;
                 }
                 field("Entry Count 12"; Rec."Entry Count 12")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of entries of the job queue.';
+                    ToolTip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(12, 1);
                     Visible = Vis12_G;
 
@@ -410,8 +375,7 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Error Count 12"; Rec."Error Count 12")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of errors of the job queue.';
+                    ToolTip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(12, 2);
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -424,15 +388,13 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Started 12"; Rec."Started 12")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue was started.';
+                    ToolTip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(12, 3);
                     Visible = Vis12_G;
                 }
                 field("Entry Count 13"; Rec."Entry Count 13")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of entries of the job queue.';
+                    ToolTip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(13, 1);
                     Visible = Vis13_G;
 
@@ -443,8 +405,7 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Error Count 13"; Rec."Error Count 13")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of errors of the job queue.';
+                    ToolTip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(13, 2);
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -457,15 +418,13 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Started 13"; Rec."Started 13")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue was started.';
+                    ToolTip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(13, 3);
                     Visible = Vis13_G;
                 }
                 field("Entry Count 14"; Rec."Entry Count 14")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of entries of the job queue.';
+                    ToolTip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(14, 1);
                     Visible = Vis14_G;
 
@@ -476,8 +435,7 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Error Count 14"; Rec."Error Count 14")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of errors of the job queue.';
+                    ToolTip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(14, 2);
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -490,15 +448,13 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Started 14"; Rec."Started 14")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue was started.';
+                    ToolTip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(14, 4);
                     Visible = Vis14_G;
                 }
                 field("Entry Count 15"; Rec."Entry Count 15")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of entries of the job queue.';
+                    ToolTip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(15, 1);
                     Visible = Vis15_G;
 
@@ -509,8 +465,7 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Error Count 15"; Rec."Error Count 15")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of errors of the job queue.';
+                    ToolTip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(15, 2);
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -523,15 +478,13 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Started 15"; Rec."Started 15")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue was started.';
+                    ToolTip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(15, 3);
                     Visible = Vis15_G;
                 }
                 field("Entry Count 16"; Rec."Entry Count 16")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of entries of the job queue.';
+                    ToolTip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(16, 1);
                     Visible = Vis16_G;
 
@@ -542,8 +495,7 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Error Count 16"; Rec."Error Count 16")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of errors of the job queue.';
+                    ToolTip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(16, 2);
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -556,15 +508,13 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Started 16"; Rec."Started 16")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue was started.';
+                    ToolTip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(16, 3);
                     Visible = Vis16_G;
                 }
                 field("Entry Count 17"; Rec."Entry Count 17")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of entries of the job queue.';
+                    ToolTip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(17, 1);
                     Visible = Vis17_G;
 
@@ -575,8 +525,7 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Error Count 17"; Rec."Error Count 17")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of errors of the job queue.';
+                    ToolTip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(17, 2);
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -589,15 +538,13 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Started 17"; Rec."Started 17")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue was started.';
+                    ToolTip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(17, 3);
                     Visible = Vis17_G;
                 }
                 field("Entry Count 18"; Rec."Entry Count 18")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of entries of the job queue.';
+                    ToolTip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(18, 1);
                     Visible = Vis18_G;
 
@@ -608,8 +555,7 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Error Count 18"; Rec."Error Count 18")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of errors of the job queue.';
+                    ToolTip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(18, 2);
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -622,15 +568,13 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Started 18"; Rec."Started 18")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue was started.';
+                    ToolTip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(18, 3);
                     Visible = Vis18_G;
                 }
                 field("Entry Count 19"; Rec."Entry Count 19")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of entries of the job queue.';
+                    ToolTip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(19, 1);
                     Visible = Vis19_G;
 
@@ -641,8 +585,7 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Error Count 19"; Rec."Error Count 19")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of errors of the job queue.';
+                    ToolTip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(19, 2);
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -655,15 +598,13 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Started 19"; Rec."Started 19")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue was started.';
+                    ToolTip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(19, 3);
                     Visible = Vis19_G;
                 }
                 field("Entry Count 20"; Rec."Entry Count 20")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of entries of the job queue.';
+                    ToolTip = 'Specifies the number of entries of the job queue.';
                     CaptionClass = GetCaption(20, 1);
                     Visible = Vis20_G;
 
@@ -674,8 +615,7 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Error Count 20"; Rec."Error Count 20")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of errors of the job queue.';
+                    ToolTip = 'Specifies the number of errors of the job queue.';
                     CaptionClass = GetCaption(20, 2);
                     Style = Unfavorable;
                     StyleExpr = true;
@@ -688,8 +628,7 @@ page 5407553 "BET FN Job Queue Statistic"
                 }
                 field("Started 20"; Rec."Started 20")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue was started.';
+                    ToolTip = 'Specifies if the job queue was started.';
                     CaptionClass = GetCaption(20, 3);
                     Visible = Vis20_G;
                 }
@@ -699,13 +638,12 @@ page 5407553 "BET FN Job Queue Statistic"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Update statistics")
             {
-                ApplicationArea = All;
                 Caption = 'Update statistics';
-                Tooltip = 'Update statistics';
+                ToolTip = 'Update statistics';
                 Image = UpdateXML;
 
                 trigger OnAction()
@@ -764,8 +702,8 @@ page 5407553 "BET FN Job Queue Statistic"
 
     local procedure GetCaption(FieldNo_P: Integer; Dimension_P: Integer) return: Text
     var
-        ReadyTxt: Label 'Ready';
         ErrorTxt: Label 'Error';
+        ReadyTxt: Label 'Ready';
         StartedTxt: Label 'Started';
     begin
         TempJobQueueStatisticFieldNo_GTT.Reset();

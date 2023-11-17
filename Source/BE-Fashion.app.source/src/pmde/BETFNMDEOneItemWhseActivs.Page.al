@@ -10,18 +10,17 @@ page 5407708 "BET FN MDE One Item WhseActivs"
     ModifyAllowed = false;
     PageType = Document;
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
             {
-                ApplicationArea = All;
             }
             usercontrol(BETADDButton; "BET ADD Button")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -35,7 +34,6 @@ page 5407708 "BET FN MDE One Item WhseActivs"
             }
             usercontrol(BETFNScanField; "BET ADD ScanField")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -49,7 +47,6 @@ page 5407708 "BET FN MDE One Item WhseActivs"
             }
             field("MDEProcess_GTT.Quantity"; TempMDEProcess_GTT.Quantity)
             {
-                ApplicationArea = All;
                 Caption = 'Quantity';
                 DecimalPlaces = 0 : 2;
                 Editable = false;
@@ -67,7 +64,6 @@ page 5407708 "BET FN MDE One Item WhseActivs"
             }
             field(NextScanInformation; TempMDEProcess_GTT."Next Scan Information 1")
             {
-                ApplicationArea = All;
                 Caption = 'Next Scan (Container | Bin | EAN | Quantity)';
                 Editable = false;
                 StyleExpr = StyleNextEAN_G;
@@ -75,42 +71,36 @@ page 5407708 "BET FN MDE One Item WhseActivs"
             }
             field(NextItem; TempMDEProcess_GTT."Next Scan Information 2")
             {
-                ApplicationArea = All;
                 Caption = 'next Item';
                 Editable = false;
                 ToolTip = 'Specifies the next element to scan';
             }
             field(ItemDescription; TempMDEProcess_GTT."Next Scan Information 3")
             {
-                ApplicationArea = All;
                 Caption = 'Item Description';
                 Editable = false;
                 ToolTip = 'Specifies the next element to scan';
             }
             field(ColourContainerNo; TempMDEProcess_GTT."Next Container Pic. For Pick")
             {
-                ApplicationArea = All;
                 Caption = 'Colour Container No.';
                 Editable = false;
                 ToolTip = 'Specifies the colour of container, to add the item.';
             }
             field(NextScan; TempMDEProcess_GTT."Container No." + ' |  ' + TempMDEProcess_GTT."Bin Code" + ' |  ' + TempMDEProcess_GTT.Barcode)
             {
-                ApplicationArea = All;
                 Caption = 'Next Scan (Container | Bin | EAN | Quantity)';
                 Editable = false;
                 ToolTip = 'Specifies the last scanned element.';
             }
             field(LastScanText; TempMDEProcess_GTT."Last Scan Text")
             {
-                ApplicationArea = All;
                 Caption = 'letzter Scan (Container | Bin | EAN | Quantity)';
                 Editable = false;
                 ToolTip = 'Specifies the last scanned element.';
             }
             field(LastLine_G; LastLine_G)
             {
-                ApplicationArea = All;
                 ToolTip = 'Specifies the last scanned element.';
                 Caption = 'Last scanned element';
                 Editable = false;
@@ -120,7 +110,7 @@ page 5407708 "BET FN MDE One Item WhseActivs"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group(Information)
             {
@@ -128,7 +118,6 @@ page 5407708 "BET FN MDE One Item WhseActivs"
                 Image = Shipment;
                 action(ShowBinContent)
                 {
-                    ApplicationArea = All;
                     Caption = 'Bins';
                     Image = Bins;
                     ToolTip = 'Show the bin from the current barcode.';
@@ -141,7 +130,6 @@ page 5407708 "BET FN MDE One Item WhseActivs"
                 }
                 action(Picture)
                 {
-                    ApplicationArea = All;
                     Caption = 'Picture';
                     Image = Picture;
                     ToolTip = 'Show the picture from the current Item.';
@@ -163,7 +151,6 @@ page 5407708 "BET FN MDE One Item WhseActivs"
                 Image = Shipment;
                 action(AllPStatistic_N)
                 {
-                    ApplicationArea = All;
                     Caption = 'Pack. Statistic';
                     Image = Statistics;
                     ToolTip = 'Show all assigned Package (Container) there are in use.';
@@ -175,10 +162,9 @@ page 5407708 "BET FN MDE One Item WhseActivs"
                 }
                 action("Package Statistic &Details")
                 {
-                    ApplicationArea = All;
                     Caption = 'Package Statistic Details';
                     Image = Statistics;
-                    ShortCutKey = 'F6';
+                    ShortcutKey = 'F6';
                     ToolTip = 'Show current statistic incl. lines and quantities for current package.';
 
                     trigger OnAction()
@@ -188,11 +174,10 @@ page 5407708 "BET FN MDE One Item WhseActivs"
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             action("Next SKU")
             {
-                ApplicationArea = All;
                 Caption = 'Next SKU';
                 Image = NextRecord;
                 ToolTip = 'Show next picking item';
@@ -204,7 +189,6 @@ page 5407708 "BET FN MDE One Item WhseActivs"
             }
             action(Fehlmenge)
             {
-                ApplicationArea = All;
                 Caption = 'Fehlmenge';
                 ToolTip = 'Current Item  Bin ist empty and confirm. Inventory would be set to zero. ';
                 Image = UntrackedQuantity;
@@ -231,7 +215,6 @@ page 5407708 "BET FN MDE One Item WhseActivs"
             }
             action("Missing Quantity")
             {
-                ApplicationArea = All;
                 Caption = 'Missing Quantity';
                 ToolTip = 'Current Item  Bin ist empty and confirm. Inventory would be set to zero. ';
                 Image = UntrackedQuantity;
@@ -308,17 +291,17 @@ page 5407708 "BET FN MDE One Item WhseActivs"
         PickingCarriageHeader_GT: Record "BET FN Picking Carriage Header";
         WarehouseActivityHeader_GT: Record "Warehouse Activity Header";
         MDEGeneralMgt_GC: Codeunit "BET FN MDE General Mgt";
+        MDEMultiPickWhseMgt_GC: Codeunit "BET FN MDE Multi Pick Whse Mgt";
         MDEOneItemPickWhseMgt_GC: Codeunit "BET FN MDE One ItemPickWhseMgt";
         MDEPickWhseMgt_GC: Codeunit "BET FN MDE Pick Whse Mgt";
-        MDEMultiPickWhseMgt_GC: Codeunit "BET FN MDE Multi Pick Whse Mgt";
-        ErrorText: Text;
         DeactivateScan_G: Boolean;
-        StyleNextEAN_G: Text;
         FromExternal_G: Boolean;
-        LastLine_G: Text;
         ScanQty_G: Decimal;
         TotalQty_G: Decimal;
         LastLineCapLbl: Label '%1 | %2 (%3 | %4)', Comment = '%1 %2 %3 %4';
+        ErrorText: Text;
+        LastLine_G: Text;
+        StyleNextEAN_G: Text;
 
     local procedure InitializeButton()
     begin
@@ -365,10 +348,10 @@ page 5407708 "BET FN MDE One Item WhseActivs"
                                                                                         , Value
                                                                                         , ErrorText)
             then begin
-                PlaySound(enum::"BET ADD AudioType"::ErrorScan, ErrorText);
+                PlaySound(Enum::"BET ADD AudioType"::ErrorScan, ErrorText);
                 exit;
             end else
-                PlaySound(enum::"BET ADD AudioType"::Success, '');
+                PlaySound(Enum::"BET ADD AudioType"::Success, '');
         end;
 
         UpdateXpansionControls();
@@ -418,7 +401,7 @@ page 5407708 "BET FN MDE One Item WhseActivs"
             PickingCarriageHeader_GT.Get(WarehouseActivityHeader_GT."BET FN Picking Carriage No");
         //Notwendig? MDEGeneralMgt_GC.LookUpActivityHeader(WarehouseActivityHeader_GT,MDEProcess_GTT,WarehouseActivityHeader_GT."No.",2);
         if not MDEOneItemPickWhseMgt_GC.InitMDEProcessFromOneItemPicking(TempMDEProcess_GTT, PickingCarriageHeader_GT, WarehouseActivityHeader_GT, ErrorText) then begin
-            PlaySound(ENUm::"BET ADD AudioType"::Error, ErrorText);
+            PlaySound(Enum::"BET ADD AudioType"::Error, ErrorText);
             exit;
         end;
         UpdateQuantities();
@@ -439,9 +422,9 @@ page 5407708 "BET FN MDE One Item WhseActivs"
 
     local procedure CheckAndUpdateClosePage()
     var
+        Selection_L: Integer;
         CancelQst: Label 'Picking Closed,Break,Cancel';
         ErrorMsg: Label 'Cancel by User.';
-        Selection_L: Integer;
     begin
         // beterna SFI 11.05.20
         //Wenn Kommissionierung beendet wird (und es noch Zeilen gibt dann Hinweise geben)

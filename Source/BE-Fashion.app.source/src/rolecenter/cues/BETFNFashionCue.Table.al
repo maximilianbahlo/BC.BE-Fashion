@@ -15,13 +15,12 @@ table 5232580 "BET FN Fashion Cue"
     {
         field(1; "Primary Key"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Primary Key';
         }
         field(2; "Released Sales Quotes"; Integer)
         {
 
-            CalcFormula = count("Sales Header" where("Document Type" = CONST(Quote),
+            CalcFormula = count("Sales Header" where("Document Type" = const(Quote),
                                                       Status = filter(Released)));
             Caption = 'Released Sales Quotes';
             Editable = false;
@@ -133,9 +132,9 @@ table 5232580 "BET FN Fashion Cue"
         {
 
             CalcFormula = count("Purchase Header" where("Document Type" = filter(Order),
-                                                         Status = FILTER(Released),
+                                                         Status = filter(Released),
                                                          "Expected Receipt Date" = field("Date Filter"),
-                                                         "Location Code" = FIELD("Location Filter")));
+                                                         "Location Code" = field("Location Filter")));
             Caption = 'Expected Purchase Orders - Today';
             Editable = false;
             FieldClass = FlowField;
@@ -143,8 +142,8 @@ table 5232580 "BET FN Fashion Cue"
         field(26; "Posted Purch. Receipts - Today"; Integer)
         {
 
-            CalcFormula = count("Purch. Rcpt. Header" WHERE("Posting Date" = FIELD("Date Filter2"),
-                                                             "Location Code" = FIELD("Location Filter")));
+            CalcFormula = count("Purch. Rcpt. Header" where("Posting Date" = field("Date Filter2"),
+                                                             "Location Code" = field("Location Filter")));
             Caption = 'Posted Purchase Receipts - Today';
             Editable = false;
             FieldClass = FlowField;
@@ -162,7 +161,7 @@ table 5232580 "BET FN Fashion Cue"
         field(28; "Inventory Put-aways - Today"; Integer)
         {
 
-            CalcFormula = count("Warehouse Activity Header" WHERE(Type = filter("Invt. Put-away"),
+            CalcFormula = count("Warehouse Activity Header" where(Type = filter("Invt. Put-away"),
                                                                    "Shipment Date" = field("Date Filter"),
                                                                    "Location Code" = field("Location Filter")));
             Caption = 'Inventory Put-aways - Today';
@@ -172,7 +171,7 @@ table 5232580 "BET FN Fashion Cue"
         field(32; "Open Phys. Invt. Orders"; Integer)
         {
 
-            CalcFormula = count("Phys. Invt. Order Header" WHERE(Status = const(Open)));
+            CalcFormula = count("Phys. Invt. Order Header" where(Status = const(Open)));
             Caption = 'Open Phys. Invt. Orders';
             Editable = false;
             FieldClass = FlowField;
@@ -198,7 +197,7 @@ table 5232580 "BET FN Fashion Cue"
         field(35; "Expected Purchase Orders"; Integer)
         {
 
-            CalcFormula = count("Purchase Header" where("Document Type" = FILTER(Order),
+            CalcFormula = count("Purchase Header" where("Document Type" = filter(Order),
                                                          Status = filter(Released),
                                                          "Expected Receipt Date" = field("Date Filter"),
                                                          "Location Code" = field("Location Filter")));
@@ -289,7 +288,7 @@ table 5232580 "BET FN Fashion Cue"
         field(301; "No. of Errors EMail CrMemo"; Integer)
         {
 
-            CalcFormula = Count("BET FN Email Document Entry" where("Source Type" = const(114),
+            CalcFormula = count("BET FN Email Document Entry" where("Source Type" = const(114),
                                                                  "Email Sent" = const(false),
                                                                  "Error Email Sent" = const(true)));
             Caption = 'No. of Errors EMail CrMemo';

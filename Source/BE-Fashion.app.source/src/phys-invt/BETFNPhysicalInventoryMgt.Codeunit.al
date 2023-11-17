@@ -4,24 +4,15 @@
 /// </summary>
 codeunit 5407530 "BET FN Physical Inventory Mgt"
 {
-    // aus blutsgeschwister
-    // KWE 09.05.2019 - Code-Isolierung: File-Import auf TempBlob umgestellt.
-    // CLI 23.05.2019 - Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt.
-    // KWE 06.09.2019 - CreateDim() Funktionsaufruf angepasst.
-    // SKe 30.08.2019 - #13509 CheckIfPhysInvtLineCalcIsAllowed(). 
 
-
-    trigger OnRun()
-    begin
-    end;
 
     var
         CalledByScheduler_G: Boolean;
         HideDialog_G: Boolean;
-        OpenFileFailedErr: Label 'Open File failed';
         DifferenceDocumentLineAndDocumentNoErr: Label '%1 in Document Line differs from %1 in Document Header', Comment = '%1';
         ErrorInLinesErr: Label 'Error in lines.';
         FileHasAlreadyBeenImportedErr: Label 'The file has already been imported. (Phys. Invt. document no. : %1, Phys. Invt. Recording no.: %2).', Comment = '%1 %2';
+        OpenFileFailedErr: Label 'Open File failed';
 
     procedure CreateJournalLine(var PhysInventoryMgtLine_PT: Record "BET FN Physical Inventory Mgt"; CreateSinglePhysInventory_P: Boolean)
     // var
@@ -205,8 +196,8 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
     procedure CreatePhysInvTransit(var PhysInventoryMgtLine_PT: Record "BET FN Physical Inventory Mgt")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        TransferRoute_LT: Record "Transfer Route";
         PhysInventoryMgtLine_LT: Record "BET FN Physical Inventory Mgt";
+        TransferRoute_LT: Record "Transfer Route";
     begin
         FashionSetup_LT.Get();
         FashionSetup_LT.TestField("Central Warehouse Retail");
@@ -236,8 +227,8 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
     procedure TestPhysInventoryCreated(var PhysInventoryMgtLine_PT: Record "BET FN Physical Inventory Mgt"; var JnlBatchName_P: Code[10]; var PostingDate_P: Text[30]): Boolean
     var
-        ItemJnlLine_LT: Record "Item Journal Line";
         PhysInventoryMgt_LT: Record "BET FN Physical Inventory Mgt";
+        ItemJnlLine_LT: Record "Item Journal Line";
     begin
         ItemJnlLine_LT.Reset();
         ItemJnlLine_LT.SetCurrentKey("Journal Template Name", "Journal Batch Name", "Location Code");
@@ -362,8 +353,8 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
     procedure UpdateDocumentNo(var PhysInventoryMgt_PT: Record "BET FN Physical Inventory Mgt"; Transit_P: Boolean)
     var
-        ItemJnlLine_LT: Record "Item Journal Line";
         ItemJnlBatch_LT: Record "Item Journal Batch";
+        ItemJnlLine_LT: Record "Item Journal Line";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
         NextDocNo_L: Code[20];
     begin
@@ -791,9 +782,9 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
     procedure DeletePhysInvtOrderByInvtMgt(PhysInventoryManagement_PT: Record "BET FN Physical Inventory Mgt")
     var
+        PhysInventoryCommentLine_LT: Record "Phys. Invt. Comment Line";
         PhysInventoryOrderHeader_LT: Record "Phys. Invt. Order Header";
         PhysInventoryOrderLine_LT: Record "Phys. Invt. Order Line";
-        PhysInventoryCommentLine_LT: Record "Phys. Invt. Comment Line";
         PhysInvtRecordingHeader_LT: Record "Phys. Invt. Record Header";
         PstdPhysInvtRecordHdr_LT: Record "Pstd. Phys. Invt. Record Hdr";
         ExistingForErr: Label '%1 existing for %2 %3.', Comment = '%1 %2 %3';
@@ -828,8 +819,8 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
     procedure DeletePhysInvtMgtByInvtOrder(PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header")
     var
-        ItemJournalBatch_LT: Record "Item Journal Batch";
         PhysInventoryManagement_LT: Record "BET FN Physical Inventory Mgt";
+        ItemJournalBatch_LT: Record "Item Journal Batch";
     begin
         PhysInventoryManagement_LT.Reset();
         PhysInventoryManagement_LT.SetRange("Document No.", PhysInventoryOrderHeader_PT."No.");
@@ -920,9 +911,9 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
     procedure BLOBImportWithFilter_FN(var TempBlob: Codeunit "Temp Blob"; DialogCaption: Text; Name: Text; FileFilter: Text; ExtFilter: Text): Text
     var
         FileManagement_LC: Codeunit "File Management";
+        UploadResult: Boolean;
         NVInStream: InStream;
         NVOutStream: OutStream;
-        UploadResult: Boolean;
         ErrorMessage: Text;
     begin
         // beterna FD 16.07.2021 übernommen aus FileManagement
@@ -949,30 +940,30 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
     procedure ReadPhysInventoryFile(FileName_P: Text; CreateNewRecording_P: Boolean; PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header"; var PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header"; TempBlob_PC: Codeunit "Temp Blob")
     var
         PhysInvtRecordingHeader_LT: Record "Phys. Invt. Record Header";
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        InStream_L: InStream;
-        Date_L: Date;
-        Counter_L: Integer;
-        NextLineNo_L: Integer;
-        StringRead_L: Text;
-        StringReadSmall: Text[1024];
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        HeaderCreated_L: Boolean;
+        ConstSeparator_L: Code[1];
         LocationCode_L: Code[10];
-        EAN_L: Code[20];
-        QtyCount_L: Code[10];
         PhysInventoryDate_L: Code[10];
         PhysInventoryTime_L: Code[10];
+        QtyCount_L: Code[10];
         RespEmployee_L: Code[10];
         ShelfBinCode_L: Code[10];
-        ConstSeparator_L: Code[1];
-        HeaderCreated_L: Boolean;
+        EAN_L: Code[20];
+        Date_L: Date;
+        InStream_L: InStream;
+        Counter_L: Integer;
+        NextLineNo_L: Integer;
         ImportFileTxt: Label 'Import File.';
+        StringRead_L: Text;
+        StringReadSmall: Text[1024];
     begin
         if not CheckIfAlreadyImported(FileName_P) then
             exit;
 
         Clear(Counter_L);
-        if not Tempblob_PC.HasValue() then
+        if not TempBlob_PC.HasValue() then
             Error(OpenFileFailedErr);
 
         ConstSeparator_L := ';';
@@ -1153,8 +1144,8 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
     procedure CheckInventoryRecordingLine(PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header"; var PhysInvtRecordingLine_PT: Record "Phys. Invt. Record Line"): Boolean
     var
-        Location_LT: Record Location;
         EAN_LT: Record "BET FN EAN";
+        Location_LT: Record Location;
         DecimalBuffer_L: Decimal;
     begin
         PhysInvtRecordingLine_PT."BET FN Has Error" := false;
@@ -1207,15 +1198,15 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
     procedure CreatePhysInvRecFromReceipt(ReceiptNo_P: Code[20]; PhysInvOrderHeader_PT: Record "Phys. Invt. Order Header"; var PhysInvRecHeader_PT: Record "Phys. Invt. Record Header"; LocationCode_P: Code[10])
     var
-        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
         PstPhysInvRecHeader_LT: Record "Pstd. Phys. Invt. Record Hdr";
-        LineNo_L: Integer;
+        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
         Dialog: Dialog;
-        CreatePhysInvtRecordingLbl: Label 'Create phys. inventory recording...\#1#################', Comment = '%1';
+        LineNo_L: Integer;
         CreateHeaderLbl: Label 'create header';
+        CreatePhysInvtRecordingLbl: Label 'Create phys. inventory recording...\#1#################', Comment = '%1';
+        FromReceiptLbl: Label 'from receipt %1', Comment = '%1';
         LineLbl: Label 'line';
         ReceiptHasAlreadyBeenCopiedErr: Label 'The receipt %1 for location %2 has already been copied in recording %3.', Comment = '%1 %2 %3';
-        FromReceiptLbl: Label 'from receipt %1', Comment = '%1';
     begin
         PurchRcptLine_LT.SetRange("Document No.", ReceiptNo_P);
         PurchRcptLine_LT.SetRange(Type, PurchRcptLine_LT.Type::Item);
@@ -1317,14 +1308,14 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
     var
         PhysInventoryOrderLine_LT: Record "Phys. Invt. Order Line";
         PhysInventoryItemLocation_LQ: Query "BET FN Phys Invt Item Location";
-        NextLineNo_L: Integer;
-        Dia_L: Dialog;
+        First_L: Boolean;
         DateTime1_L: DateTime;
         DateTime2_L: DateTime;
-        First_L: Boolean;
-        ErrorText_L: Text;
+        Dia_L: Dialog;
+        NextLineNo_L: Integer;
         CalculateDeviancesLbl: Label 'Calculate Deviances #1#', Comment = '%1';
         QueryDataLbl: Label 'Query Data';
+        ErrorText_L: Text;
     begin
         // Berechnet die laut System vorh. Artikel und deren erw. Mengen
 

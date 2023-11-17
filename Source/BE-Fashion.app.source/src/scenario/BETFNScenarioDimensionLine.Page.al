@@ -15,28 +15,25 @@ page 5138656 "BET FN Scenario Dimension Line"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field("Dimension Code"; Rec."Dimension Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Dimension Code.';
+                    ToolTip = 'Specifies the Dimension Code.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                     Editable = false;
                 }
                 field(Active; Rec.Active)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Active flag.';
+                    ToolTip = 'Specifies the Active flag.';
 
                     trigger OnValidate()
                     begin
@@ -45,14 +42,12 @@ page 5138656 "BET FN Scenario Dimension Line"
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                     Editable = false;
                 }
                 field(Weight; Rec.Weight)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Weight.';
+                    ToolTip = 'Specifies the Weight.';
                     Editable = WeightEditable;
 
                     trigger OnValidate()
@@ -62,8 +57,7 @@ page 5138656 "BET FN Scenario Dimension Line"
                 }
                 field(Percentage; Rec.Percentage)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Percentage.';
+                    ToolTip = 'Specifies the Percentage.';
                     Editable = PercentageEditable;
 
                     trigger OnValidate()
@@ -73,8 +67,7 @@ page 5138656 "BET FN Scenario Dimension Line"
                 }
                 field("Avg. Price"; Rec."Avg. Price")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Avg. Price.';
+                    ToolTip = 'Specifies the Avg. Price.';
                     Editable = "Avg. PriceEditable";
                     Visible = "Avg. PriceVisible";
                 }
@@ -84,13 +77,12 @@ page 5138656 "BET FN Scenario Dimension Line"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(SelectAllLines)
             {
-                ApplicationArea = All;
                 Caption = 'Select all lines';
-                Tooltip = 'Select all lines';
+                ToolTip = 'Select all lines';
                 Image = AllLines;
 
                 trigger OnAction()
@@ -100,9 +92,8 @@ page 5138656 "BET FN Scenario Dimension Line"
             }
             action(SelectMarkedLines)
             {
-                ApplicationArea = All;
                 Caption = 'Select marked lines';
-                Tooltip = 'Select marked lines';
+                ToolTip = 'Select marked lines';
                 Image = Allocations;
 
                 trigger OnAction()
@@ -180,12 +171,12 @@ page 5138656 "BET FN Scenario Dimension Line"
     end;
 
     var
-        DateLine_G: Boolean;
-        SumPercent_G: Decimal;
-        WeightEditable: Boolean;
-        "Avg. PriceVisible": Boolean;
         "Avg. PriceEditable": Boolean;
+        "Avg. PriceVisible": Boolean;
+        DateLine_G: Boolean;
         PercentageEditable: Boolean;
+        WeightEditable: Boolean;
+        SumPercent_G: Decimal;
 
     procedure CalcSumPercent()
     var

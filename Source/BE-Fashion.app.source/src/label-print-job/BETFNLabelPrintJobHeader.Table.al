@@ -5,8 +5,8 @@
 table 5079320 "BET FN Label Print Job Header"
 {
     Caption = 'Label Print Job Header';
-    DrillDownPageID = "BET FN Label Print Jobs";
-    LookupPageID = "BET FN Label Print Jobs";
+    DrillDownPageId = "BET FN Label Print Jobs";
+    LookupPageId = "BET FN Label Print Jobs";
     DataClassification = CustomerContent;
 
     fields
@@ -14,7 +14,6 @@ table 5079320 "BET FN Label Print Job Header"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             var
@@ -31,52 +30,43 @@ table 5079320 "BET FN Label Print Job Header"
         field(2; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            DataClassification = CustomerContent;
             TableRelation = "No. Series";
         }
         field(3; "Source Type"; Integer)
         {
             Caption = 'Source Type';
-            DataClassification = CustomerContent;
         }
         field(4; "Source Subtype"; Integer)
         {
             Caption = 'Source Subtype';
-            DataClassification = CustomerContent;
         }
         field(5; "Source No."; Code[20])
         {
             Caption = 'Source No.';
-            DataClassification = CustomerContent;
         }
         field(6; "Label Type"; Code[10])
         {
             Caption = 'Label Type';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Label Type";
         }
         field(7; "Printer Name"; Text[250])
         {
             Caption = 'Printer Name';
-            DataClassification = CustomerContent;
             TableRelation = Printer;
         }
         field(8; Status; Option)
         {
             Caption = 'Status';
-            DataClassification = CustomerContent;
             OptionCaption = 'Open,Released,Printed';
             OptionMembers = Open,Released,Printed;
         }
         field(9; "Document Date"; Date)
         {
             Caption = 'Document Date';
-            DataClassification = CustomerContent;
         }
         field(10; "Sales Type"; Option)
         {
             Caption = 'Sales Type';
-            DataClassification = CustomerContent;
             OptionCaption = 'Customer,Customer Price Group,All Customers,Campaign';
             OptionMembers = Customer,"Customer Price Group","All Customers",Campaign;
 
@@ -89,7 +79,6 @@ table 5079320 "BET FN Label Print Job Header"
         field(11; "Sales Code"; Code[20])
         {
             Caption = 'Sales Code';
-            DataClassification = CustomerContent;
             TableRelation = if ("Sales Type" = const("Customer Price Group")) "Customer Price Group"
             else
             if ("Sales Type" = const(Customer)) Customer
@@ -101,8 +90,8 @@ table 5079320 "BET FN Label Print Job Header"
                 Customer_LT: Record Customer;
                 CustomerPriceGroup_LT: Record "Customer Price Group";
                 IsHandled_L: Boolean;
-                SalesCodeBlankErr: Label '%1 must be blank.', Comment = '%1';
                 CampaignPriceMsg: Label 'The FN Sales Price Calculation is currently not useable to find campaign prices.';
+                SalesCodeBlankErr: Label '%1 must be blank.', Comment = '%1';
             begin
                 if "Sales Code" <> '' then
                     case "Sales Type" of
@@ -131,18 +120,15 @@ table 5079320 "BET FN Label Print Job Header"
         field(12; "Sales Price Date"; Date)
         {
             Caption = 'Sales Price Date';
-            DataClassification = CustomerContent;
         }
         field(13; "Currency Code"; Code[10])
         {
             Caption = 'Currency Code';
-            DataClassification = CustomerContent;
             TableRelation = Currency;
         }
         field(14; "Location Code"; Code[10])
         {
             Caption = 'Location Code';
-            DataClassification = CustomerContent;
             TableRelation = Location;
         }
         field(15; "Label Type Description"; Text[30])

@@ -13,25 +13,22 @@ page 5079245 "BET FN Label Type"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Weighting Base"; Rec."Weighting Base")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Weighting Base.';
+                    ToolTip = 'Specifies the Weighting Base.';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -40,33 +37,28 @@ page 5079245 "BET FN Label Type"
                 }
                 field("Label Type Process"; Rec."Label Type Process")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Process.';
+                    ToolTip = 'Specifies the Process.';
                 }
                 #region [label-print-job]
                 field("Report ID"; Rec."Report ID")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the report id that is used to print the label.';
+                    ToolTip = 'Specifies the report id that is used to print the label.';
                 }
                 field("Report Caption"; Rec."Report Caption")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the report caption.';
+                    ToolTip = 'Specifies the report caption.';
                 }
                 #endregion [label-print-job]                
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }

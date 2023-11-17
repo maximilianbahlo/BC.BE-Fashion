@@ -7,22 +7,20 @@ table 5407713 "BET FN EDI Ptnr ItemHrchy Conv"
     // BEDAV BL 10.03.2016 : erstellt
 
     Caption = 'EDI Item Partner Hierarchy Conversion';
-    DrillDownPageID = "BET FN EDI Ptnr ItemHrchy Conv";
-    LookupPageID = "BET FN EDI Ptnr ItemHrchy Conv";
+    DrillDownPageId = "BET FN EDI Ptnr ItemHrchy Conv";
+    LookupPageId = "BET FN EDI Ptnr ItemHrchy Conv";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "EDI Partner Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'EDI Partner Code';
             NotBlank = true;
             TableRelation = "BET FN EDI Partner";
         }
         field(2; "Allocation Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Allocation Type';
             OptionCaption = 'All Items,,Division,Main Waregroup,Item Category,Item';
             OptionMembers = "All Items",,Division,"Main Waregroup","Item Category",Item;
@@ -35,7 +33,6 @@ table 5407713 "BET FN EDI Ptnr ItemHrchy Conv"
         }
         field(3; "Allocation No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Allocation No.';
             TableRelation = if ("Allocation Type" = const(Division)) "BET FN Division".Code
             else
@@ -47,7 +44,6 @@ table 5407713 "BET FN EDI Ptnr ItemHrchy Conv"
         }
         field(4; "EDI Partner Waregroup"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'EDI Partner Waregroup';
         }
     }

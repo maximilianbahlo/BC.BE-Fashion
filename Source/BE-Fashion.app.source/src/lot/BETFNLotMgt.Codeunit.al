@@ -4,17 +4,12 @@
 /// </summary>
 codeunit 5079210 "BET FN Lot Mgt"
 {
-    // BEDAV THK 14.04.16 - Ticket 665: Lot-Funktionalitäten in CU ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure DisbandLotLine(var LotLine_PT: Record "BET FN Lot Line"; var LotSizeLine_PT: Record "BET FN Lot Line"; FieldNo_P: Integer)
     var
-        RecRefSize_LTR: RecordRef;
         RecRefColour_LTR: RecordRef;
+        RecRefSize_LTR: RecordRef;
         ItemVariantCode_L: Code[10];
         DecBuffer_L: Decimal;
     begin
@@ -30,8 +25,8 @@ codeunit 5079210 "BET FN Lot Mgt"
 
     procedure CreateLotDetailLine(ItemNo_P: Code[20]; LotCode_P: Code[10]; ItemVariantCode_P: Code[10]; Quantity_P: Decimal)
     var
-        LotHeader_LT: Record "BET FN Lot Header";
         LotDetailLine_LT: Record "BET FN Lot Detail Line";
+        LotHeader_LT: Record "BET FN Lot Header";
     begin
         if Quantity_P = 0 then
             DeleteLotDetailLine(ItemNo_P, LotCode_P, ItemVariantCode_P);
@@ -47,8 +42,8 @@ codeunit 5079210 "BET FN Lot Mgt"
 
     procedure InsertLotDetailLine(ItemNo_P: Code[20]; LotCode_P: Code[10]; ItemVariantCode_P: Code[10]; Quantity_P: Decimal; LotVariantCode_P: Code[10])
     var
-        LotDetailLine_LT: Record "BET FN Lot Detail Line";
         LotDetailLine2_LT: Record "BET FN Lot Detail Line";
+        LotDetailLine_LT: Record "BET FN Lot Detail Line";
     begin
         LotDetailLine_LT.Init();
         LotDetailLine_LT."Item No." := ItemNo_P;
@@ -104,8 +99,8 @@ codeunit 5079210 "BET FN Lot Mgt"
 
     procedure CreateTempLotLines(ItemNo_P: Code[20]; LotCode_P: Code[10]; var LotLine_PT: Record "BET FN Lot Line"; SizeRun_P: Code[10]; var LotSizeLine_PT: Record "BET FN Lot Line"; AllColours_P: Boolean)
     var
-        LotDetailLine_LT: Record "BET FN Lot Detail Line";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        LotDetailLine_LT: Record "BET FN Lot Detail Line";
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
         RecRefSize_LTR: RecordRef;
         NextLineNo_L: Integer;
@@ -279,8 +274,8 @@ codeunit 5079210 "BET FN Lot Mgt"
 
     procedure GetLotColoutText(ItemNo_P: Code[20]; LotCode_P: Code[10]) ColourText_R: Text
     var
-        LotDetailLine_LT: Record "BET FN Lot Detail Line";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        LotDetailLine_LT: Record "BET FN Lot Detail Line";
     begin
         Clear(ColourText_R);
         LotDetailLine_LT.Reset();
@@ -331,8 +326,8 @@ codeunit 5079210 "BET FN Lot Mgt"
 
     procedure DeleteLotFromSalesLine_FN(SalesLine_PT: Record "Sales Line")
     var
-        SalesLine_LT: Record "Sales Line";
         SalesLine2_LT: Record "Sales Line";
+        SalesLine_LT: Record "Sales Line";
         LotCodeToDelete_L: Code[10];
         DeleteAllSalesLinesQst: Label 'The Sales line contains a %1 ''%2''. Should all Sales Lines be deleted?', Comment = '%1 %2';
     begin
@@ -365,8 +360,8 @@ codeunit 5079210 "BET FN Lot Mgt"
 
     procedure DeleteLotFromPurchaseLine_FN(PurchaseLine_PT: Record "Purchase Line")
     var
-        PurchaseLine_LT: Record "Purchase Line";
         PurchaseLine2_LT: Record "Purchase Line";
+        PurchaseLine_LT: Record "Purchase Line";
         LotCodeToDelete_L: Code[10];
         DeleteAllPurchaseLinesQst: Label 'The Purchase line contains a %1 ''%2''. Should all Purchase Lines be deleted?', Comment = '%1 %2';
     begin

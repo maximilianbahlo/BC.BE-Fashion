@@ -6,15 +6,14 @@ table 5079235 "BET FN Rounded Prices Header"
 {
     Caption = 'Rounded Prices Header';
     DataCaptionFields = "Code";
-    DrillDownPageID = "BET FN Rounded Prices List";
-    LookupPageID = "BET FN Rounded Prices List";
+    DrillDownPageId = "BET FN Rounded Prices List";
+    LookupPageId = "BET FN Rounded Prices List";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
 
             trigger OnValidate()
@@ -28,17 +27,14 @@ table 5079235 "BET FN Rounded Prices Header"
         }
         field(2; Description; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; Date; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Date';
         }
         field(4; "Currency Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Currency Code';
             TableRelation = Currency;
         }
@@ -70,13 +66,13 @@ table 5079235 "BET FN Rounded Prices Header"
     end;
 
     var
-        Currency_GT: Record Currency;
         RoundedPricesLine_GT: Record "BET FN Rounded Prices Line";
+        Currency_GT: Record Currency;
 
     procedure GetRoundedPrice(RPCode_P: Code[10]; CalcPrice_P: Decimal) RoundedPriceChosed: Decimal
     var
-        RoundedPricesLine_LT: Record "BET FN Rounded Prices Line";
         RoundedPricesHeader_LT: Record "BET FN Rounded Prices Header";
+        RoundedPricesLine_LT: Record "BET FN Rounded Prices Line";
     begin
         RoundedPricesHeader_LT.Get(RPCode_P);
         RoundedPricesLine_LT.SetCurrentKey("Rounded Price Code", "Price To");

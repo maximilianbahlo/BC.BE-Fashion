@@ -17,7 +17,7 @@ page 5407577 "BET FN Sched Feature Data Upd"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Step1)
             {
@@ -135,11 +135,10 @@ page 5407577 "BET FN Sched Feature Data Upd"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(Back)
             {
-                ApplicationArea = All;
                 Caption = '&Back';
                 Enabled = BackEnable;
                 Image = PreviousRecord;
@@ -155,7 +154,6 @@ page 5407577 "BET FN Sched Feature Data Upd"
             }
             action(Next)
             {
-                ApplicationArea = All;
                 Caption = '&Next';
                 Enabled = NextEnable;
                 Image = NextRecord;
@@ -171,7 +169,6 @@ page 5407577 "BET FN Sched Feature Data Upd"
             }
             action(Update)
             {
-                ApplicationArea = All;
                 Caption = '&Update';
                 Visible = not Rec."Background Task";
                 Enabled = FinishEnable;
@@ -186,7 +183,6 @@ page 5407577 "BET FN Sched Feature Data Upd"
             }
             action(Schedule)
             {
-                ApplicationArea = All;
                 Caption = '&Schedule';
                 Visible = Rec."Background Task";
                 Enabled = FinishEnable;
@@ -220,20 +216,20 @@ page 5407577 "BET FN Sched Feature Data Upd"
 
     var
         BETFNFeatureMgtFacade: Codeunit "BET FN Feature Mgt Facade";
-        Description: Text;
         Agreed: Boolean;
-        RunNow: Boolean;
+        BackEnable: Boolean;
         CanCreateTask: Boolean;
-        ReviewDataTok: Label 'Review affected data';
-        NoDataMsg: Label 'There is no data to be updated. Complete the update in the current session to enable the feature.';
-        NotImplementedMsg: Label 'The feature %1 cannot be enabled because data update handling is not implemented.', Comment = '%1 - feature key id';
         DataUpdateImplemented: Boolean;
+        FinishEnable: Boolean;
+        NextEnable: Boolean;
+        RunNow: Boolean;
         Step1Visible: Boolean;
         Step2Visible: Boolean;
-        NextEnable: Boolean;
-        BackEnable: Boolean;
-        FinishEnable: Boolean;
         WizardStep: Integer;
+        NoDataMsg: Label 'There is no data to be updated. Complete the update in the current session to enable the feature.';
+        NotImplementedMsg: Label 'The feature %1 cannot be enabled because data update handling is not implemented.', Comment = '%1 - feature key id';
+        ReviewDataTok: Label 'Review affected data';
+        Description: Text;
 
     local procedure ConfirmTask()
     var

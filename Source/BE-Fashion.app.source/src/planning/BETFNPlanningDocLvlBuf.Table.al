@@ -5,36 +5,31 @@
 table 5138645 "BET FN Planning Doc Lvl Buf"
 {
     Caption = 'Planning Document Level Buffer';
-    DrillDownPageID = "BET FN Planning Doc Lvl Buf";
-    LookupPageID = "BET FN Planning Doc Lvl Buf";
+    DrillDownPageId = "BET FN Planning Doc Lvl Buf";
+    LookupPageId = "BET FN Planning Doc Lvl Buf";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Planning Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Planning Document No.';
             TableRelation = "BET FN Planning Document";
         }
         field(2; "Planning Document Level"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Planning Document Level';
         }
         field(1000; "Index Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Index Code';
         }
         field(1001; "Index Description"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Index Description';
         }
         field(1003; Percentage; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Percentage';
 
             ObsoleteState = Pending;
@@ -43,12 +38,10 @@ table 5138645 "BET FN Planning Doc Lvl Buf"
         }
         field(1007; Active; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Active';
         }
         field(1008; Weight; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Weight';
 
             ObsoleteState = Pending;
@@ -64,7 +57,6 @@ table 5138645 "BET FN Planning Doc Lvl Buf"
         }
         field(1009; Dummy; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Dummy';
         }
     }
@@ -75,7 +67,7 @@ table 5138645 "BET FN Planning Doc Lvl Buf"
         key(Key1; "Planning Document No.", "Planning Document Level", "Index Code")
         {
             Clustered = true;
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
             SumIndexFields = Weight;
         }
 #pragma warning restore AL0432
@@ -94,8 +86,8 @@ table 5138645 "BET FN Planning Doc Lvl Buf"
     procedure CheckPercentage(UseRecWeight_P: Boolean)
     var
         LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
-        WeightTotal_L: Decimal;
         PercentTotal_L: Decimal;
+        WeightTotal_L: Decimal;
     begin
         LevelBuffer_LT.Reset();
         LevelBuffer_LT.SetRange("Planning Document No.", "Planning Document No.");

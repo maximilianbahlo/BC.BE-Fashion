@@ -3,10 +3,11 @@ page 5079415 "BET FN Filter Loc AssistEdit"
     Caption = 'Specify Filter Value';
     PageType = StandardDialog;
     SourceTable = "BET FN Location Attribute";
+    ApplicationArea = "Basic, Suite";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Control14)
             {
@@ -17,14 +18,12 @@ page 5079415 "BET FN Filter Loc AssistEdit"
                     Visible = TextGroupVisible;
                     field(TextConditions; TextConditions)
                     {
-                        ApplicationArea = Basic, Suite;
                         Caption = 'Condition';
                         OptionCaption = 'Contains,Starts With,Ends With,Exact Match';
                         ToolTip = 'Specifies the condition for the filter value. Example: To specify that the value for a Material Description attribute must start with blue, fill the fields as follows: Condition field = Starts With. Value field = blue.';
                     }
                     field(TextValue; TextValueGlobal)
                     {
-                        ApplicationArea = Basic, Suite;
                         Caption = 'Value';
                         ToolTip = 'Specifies the filter value that the condition applies to.';
                     }
@@ -35,7 +34,6 @@ page 5079415 "BET FN Filter Loc AssistEdit"
                     Visible = NumericGroupVisible;
                     field(NumericConditions; NumericConditions)
                     {
-                        ApplicationArea = Basic, Suite;
                         Caption = 'Condition';
                         OptionCaption = '=  - Equals,..  - Range,<  - Less,<= - Less or Equal,>  - Greater,>= - Greater or Equal';
                         ToolTip = 'Specifies the condition for the filter value. Example: To specify that the value for a Quantity attribute must be higher than 10, fill the fields as follows: Condition field > Greater. Value field = 10.';
@@ -47,7 +45,6 @@ page 5079415 "BET FN Filter Loc AssistEdit"
                     }
                     field(NumericValue; NumericValue)
                     {
-                        ApplicationArea = Basic, Suite;
                         Caption = 'Value';
                         ToolTip = 'Specifies the filter value that the condition applies to.';
 
@@ -62,7 +59,6 @@ page 5079415 "BET FN Filter Loc AssistEdit"
                         Visible = NumericGroupMaxValueVisible;
                         field(MaxNumericValue; MaxNumericValue)
                         {
-                            ApplicationArea = Basic, Suite;
                             Caption = 'To Value';
                             ToolTip = 'Specifies the end value in the range.';
 
@@ -87,14 +83,14 @@ page 5079415 "BET FN Filter Loc AssistEdit"
     end;
 
     var
-        TextValueGlobal: Text[240];
-        TextConditions: Option Contains,"Starts With","Ends With","Exact Match";
-        NumericConditions: Option "=  - Equals","..  - Range","<  - Less","<= - Less or Equal",">  - Greater",">= - Greater or Equal";
-        NumericValue: Text;
-        MaxNumericValue: Text;
-        NumericGroupVisible: Boolean;
         NumericGroupMaxValueVisible: Boolean;
+        NumericGroupVisible: Boolean;
         TextGroupVisible: Boolean;
+        NumericConditions: Option "=  - Equals","..  - Range","<  - Less","<= - Less or Equal",">  - Greater",">= - Greater or Equal";
+        TextConditions: Option Contains,"Starts With","Ends With","Exact Match";
+        MaxNumericValue: Text;
+        NumericValue: Text;
+        TextValueGlobal: Text[240];
 
     local procedure UpdateGroupVisiblity()
     begin

@@ -21,10 +21,10 @@ codeunit 5079238 "BET FN Purch Price Calc Funcs"
     /// <returns>true if discount from header is used.</returns>
     procedure SetTotalDiscountOnPurchaseLineV16(var TempPriceListLine: Record "Price List Line" temporary; var CurrLineWithPrice: Interface "Line With Price"): Boolean
     var
-        PurchaseLine: Record "Purchase Line";
         PurchaseHeader: Record "Purchase Header";
-        Line: Variant;
+        PurchaseLine: Record "Purchase Line";
         Header: Variant;
+        Line: Variant;
     begin
         // beterna SKe 02.02.2022
         if (CurrLineWithPrice.GetTableNo() = Database::"Purchase Line") then begin
@@ -50,10 +50,10 @@ codeunit 5079238 "BET FN Purch Price Calc Funcs"
     procedure VendorOversizeSurchargeV16(var TempPriceListLine: Record "Price List Line" temporary; var CurrLineWithPrice: Interface "Line With Price"): Boolean
     var
         BETFNVendorOversizes: Record "BET FN Vendor Oversizes";
-        PurchaseLine: Record "Purchase Line";
         PurchaseHeader: Record "Purchase Header";
-        Line: Variant;
+        PurchaseLine: Record "Purchase Line";
         Header: Variant;
+        Line: Variant;
     begin
         // beterna SKe 02.02.2022
         if (CurrLineWithPrice.GetTableNo() = Database::"Purchase Line") then begin

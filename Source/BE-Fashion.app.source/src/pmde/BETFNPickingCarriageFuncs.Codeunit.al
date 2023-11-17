@@ -5,9 +5,6 @@
 codeunit 5407674 "BET FN Picking Carriage Funcs"
 {
 
-    trigger OnRun()
-    begin
-    end;
 
     #region Picking Carriage
 
@@ -117,7 +114,7 @@ codeunit 5407674 "BET FN Picking Carriage Funcs"
                 begin
                     PickingCarriageHeader_LT.CalcFields("No. Of Container");
                     if PickingCarriageHeader_LT."No. Of Container" > 1 then
-                        Error(StrSubstNo(SetOnlyOneContErr, PickingCarriageHeader_LT.FieldCaption(Type), Format(PickingCarriageHeader_LT.Type)));//Bei Ein Artikelaufträge nur eine Wanne / Paket! Damit schnell umgepackt werden kann
+                        Error(SetOnlyOneContErr, PickingCarriageHeader_LT.FieldCaption(Type), Format(PickingCarriageHeader_LT.Type));//Bei Ein Artikelaufträge nur eine Wanne / Paket! Damit schnell umgepackt werden kann
                 end;
         end;
     end;
@@ -138,8 +135,8 @@ codeunit 5407674 "BET FN Picking Carriage Funcs"
 
     procedure CheckReOpenPickingCarriage(var PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header"): Boolean
     var
-        PickingCarriageLine_LT: Record "BET FN Picking Carriage Line";
         PackageHeader_LT: Record "BET FN Package Header";
+        PickingCarriageLine_LT: Record "BET FN Picking Carriage Line";
     begin
         Clear(PickingCarriageLine_LT);
         PickingCarriageLine_LT.SetRange("Document No.", PickingCarriageHeader_PT."No.");

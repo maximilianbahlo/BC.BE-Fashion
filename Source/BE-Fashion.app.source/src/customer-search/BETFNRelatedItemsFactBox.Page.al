@@ -11,66 +11,57 @@ page 5407527 "BET FN Related Items FactBox"
     PageType = ListPart;
     SourceTable = "BET FN Related Items Buffer";
     SourceTableTemporary = true;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control5079210)
             {
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Description.';
+                    ToolTip = 'Specifies the Item Description.';
                 }
                 field("No. of Orders (FF)"; Rec."No. of Orders")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Orders.';
+                    ToolTip = 'Specifies the number of Orders.';
                 }
                 field("Item No. 2"; Rec."Item No. 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No. 2.';
+                    ToolTip = 'Specifies the Item No. 2.';
                     Visible = false;
                 }
                 field("Vendor Item No."; Rec."Vendor Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Item No.';
+                    ToolTip = 'Specifies the Vendor Item No.';
                     Visible = false;
                 }
                 field(Brand; Rec.Brand)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Brand.';
+                    ToolTip = 'Specifies the Brand.';
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Category Code.';
+                    ToolTip = 'Specifies the Item Category Code.';
                 }
                 field("Item Category Description"; Rec."Item Category Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Category Description.';
+                    ToolTip = 'Specifies the Item Category Description.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor No.';
+                    ToolTip = 'Specifies the Vendor No.';
                     Visible = false;
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Name.';
+                    ToolTip = 'Specifies the Vendor Name.';
                     Visible = false;
                 }
             }
@@ -79,13 +70,12 @@ page 5407527 "BET FN Related Items FactBox"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(OpenItemCard)
             {
-                ApplicationArea = All;
                 Caption = 'Card';
-                Tooltip = 'Card';
+                ToolTip = 'Card';
                 Image = Card;
 
                 trigger OnAction()

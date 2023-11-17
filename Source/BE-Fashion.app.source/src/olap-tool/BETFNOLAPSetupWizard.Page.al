@@ -8,10 +8,11 @@ page 5407802 "BET FN OLAP Setup Wizard"
     PageType = NavigatePage;
     SourceTable = "BET FN OLAP Setup";
     SourceTableTemporary = true;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(StandardBanner)
             {
@@ -20,7 +21,6 @@ page 5407802 "BET FN OLAP Setup Wizard"
                 Visible = TopBannerVisible and not FinishActionEnabled;
                 field(MediaResourcesStandard; MediaResourcesStandard."Media Reference")
                 {
-                    ApplicationArea = All;
                     Editable = false;
                     ShowCaption = false;
                 }
@@ -32,7 +32,6 @@ page 5407802 "BET FN OLAP Setup Wizard"
                 Visible = TopBannerVisible and FinishActionEnabled;
                 field(MediaResourcesDone; MediaResourcesDone."Media Reference")
                 {
-                    ApplicationArea = All;
                     Editable = false;
                     ShowCaption = false;
                 }
@@ -65,7 +64,6 @@ page 5407802 "BET FN OLAP Setup Wizard"
                         field("OLAP Data Settings"; SetDataSettings)
                         {
                             Caption = 'Use Default Settings';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies if the default settings will be used.';
 
                             trigger OnValidate()
@@ -79,37 +77,31 @@ page 5407802 "BET FN OLAP Setup Wizard"
                         field("List ID"; ListID)
                         {
                             Caption = 'Setting List ID';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies the List ID';
                         }
-                        field(Description; Description)
+                        field(Description; Rec.Description)
                         {
                             Caption = 'Setting description';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies the description';
                         }
                         field("OLEDB User"; OLEDBUSER)
                         {
                             Caption = 'Setting the OLEDB User';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies the OLEDB User';
                         }
                         field("OLEPW User"; OLEPWUSER)
                         {
                             Caption = 'Setting the OLEPW for User.';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies the OLEPW for User';
                         }
                         field("Connection Timeout"; ConnectionTimeout)
                         {
                             Caption = 'Setting the connection timeout';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies the connecetion timeout';
                         }
                         field("Command Timeout"; CommandTimeout)
                         {
                             Caption = 'Setting the command timeout';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies the command timeout';
                         }
 
@@ -129,11 +121,10 @@ page 5407802 "BET FN OLAP Setup Wizard"
     }
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(ActionBack)
             {
-                ApplicationArea = All;
                 Caption = 'Back';
                 Enabled = BackActionEnabled;
                 Image = PreviousRecord;
@@ -145,7 +136,6 @@ page 5407802 "BET FN OLAP Setup Wizard"
             }
             action(ActionNext)
             {
-                ApplicationArea = All;
                 Caption = 'Next';
                 Enabled = NextActionEnabled;
                 Image = NextRecord;
@@ -157,7 +147,6 @@ page 5407802 "BET FN OLAP Setup Wizard"
             }
             action(ActionFinish)
             {
-                ApplicationArea = All;
                 Caption = 'Finish';
                 Enabled = FinishActionEnabled;
                 Image = Approve;
@@ -180,20 +169,20 @@ page 5407802 "BET FN OLAP Setup Wizard"
         MediaResourcesStandard: Record "Media Resources";
         BackActionEnabled: Boolean;
         FinishActionEnabled: Boolean;
-        SetDataSettings: Boolean;
         NextActionEnabled: Boolean;
-        ListID: Text[30];
-        Description: Text[30];
-        OLEDBUSER: Text[30];
-        OLEPWUSER: Text[30];
-        ConnectionTimeout: Integer;
-        CommandTimeout: Integer;
+        SetDataSettings: Boolean;
         StartVisible: Boolean;
         Step1Visible: Boolean;
         StepFinalVisible: Boolean;
         TopBannerVisible: Boolean;
-        QuitQst: Label 'Do you want to exit and lose all progress?';
         Step: Enum "BET FN OLAP Setup Steps";
+        CommandTimeout: Integer;
+        ConnectionTimeout: Integer;
+        QuitQst: Label 'Do you want to exit and lose all progress?';
+        Description: Text[30];
+        ListID: Text[30];
+        OLEDBUSER: Text[30];
+        OLEPWUSER: Text[30];
 
     trigger OnInit();
     begin
@@ -242,7 +231,7 @@ page 5407802 "BET FN OLAP Setup Wizard"
 
     local procedure NextStep(Backwards: Boolean);
     begin
-        if backwards then
+        if Backwards then
             case Step of
                 Step::Start:
                     Step := Step::Start;

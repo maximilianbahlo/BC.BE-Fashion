@@ -3,17 +3,17 @@ page 5594063 "BET FN Whse. Cockpit Statistic"
     Caption = 'Whse. Cockpit Statistics';
     Editable = false;
     PageType = CardPart;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Login)
             {
                 Caption = 'Login';
                 field(USERID; UserId())
                 {
-                    ApplicationArea = All;
                     Caption = 'User';
                     ToolTip = 'Specifies the User.';
                     Editable = false;
@@ -22,14 +22,12 @@ page 5594063 "BET FN Whse. Cockpit Statistic"
                 }
                 field(WORKDATE; WorkDate())
                 {
-                    ApplicationArea = All;
                     Caption = 'Date';
                     ToolTip = 'Specifies the Date.';
                     Editable = false;
                 }
                 field(TIME; Time())
                 {
-                    ApplicationArea = All;
                     Caption = 'Time';
                     ToolTip = 'Specifies the Time.';
                     Editable = false;
@@ -40,28 +38,24 @@ page 5594063 "BET FN Whse. Cockpit Statistic"
                 Caption = 'Warehouse';
                 field(LoadFactor_G2; LoadFactor_G)
                 {
-                    ApplicationArea = All;
                     Caption = 'Bin Load';
                     ToolTip = 'Specifies the Bin Load.';
                     ExtendedDatatype = Ratio;
                 }
                 field(NoOfBins_G2; NoOfBins_G)
                 {
-                    ApplicationArea = All;
                     Caption = 'No. of Bins';
                     ToolTip = 'Specifies the No. of Bins.';
                     Editable = false;
                 }
                 field(NoOfEmptyBins_G2; NoOfEmptyBins_G)
                 {
-                    ApplicationArea = All;
                     Caption = 'No. of empty Bins';
                     ToolTip = 'Specifies the No. of empty Bins.';
                     Editable = false;
                 }
                 field(AvgBin_G2; AvgBin_G)
                 {
-                    ApplicationArea = All;
                     Caption = 'Avg. Inventory on Bin';
                     ToolTip = 'Specifies the Avg. Inventory on Bin.';
                     DecimalPlaces = 1 : 1;
@@ -69,7 +63,6 @@ page 5594063 "BET FN Whse. Cockpit Statistic"
                 }
                 field(Inventory_G2; Inventory_G)
                 {
-                    ApplicationArea = All;
                     Caption = 'Inventory';
                     ToolTip = 'Specifies the Inventory.';
                     DecimalPlaces = 0 : 5;
@@ -81,7 +74,6 @@ page 5594063 "BET FN Whse. Cockpit Statistic"
                 Caption = 'Picking';
                 field(Picks_G2; Picks_G)
                 {
-                    ApplicationArea = All;
                     Caption = 'No. of Picks';
                     ToolTip = 'Specifies the No. of Picks.';
                     DecimalPlaces = 0 : 0;
@@ -107,19 +99,19 @@ page 5594063 "BET FN Whse. Cockpit Statistic"
     var
         Location_GT: Record Location;
         LocationCode_G: Code[10];
+        AvgBin_G: Decimal;
+        Inventory_G: Decimal;
+        LoadFactor_G: Decimal;
+        Picks_G: Decimal;
         NoOfBins_G: Integer;
         NoOfEmptyBins_G: Integer;
-        LoadFactor_G: Decimal;
-        Inventory_G: Decimal;
-        AvgBin_G: Decimal;
-        Picks_G: Decimal;
 
     procedure UpdateInfoVars()
     var
-        Bin_LT: Record Bin;
-        ItemLedgerEntry_LT: Record "Item Ledger Entry";
         PackageLine_LT: Record "BET FN Package Line";
         PackageLineArchive_LT: Record "BET FN Package Line Archive";
+        Bin_LT: Record Bin;
+        ItemLedgerEntry_LT: Record "Item Ledger Entry";
         BinTypeFilter_L: Text;
     begin
         Location_GT.Get(LocationCode_G);

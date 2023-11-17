@@ -123,8 +123,8 @@ pageextension 5079252 "BET FN Copy Item Ext" extends "Copy Item"
     end;
 
     var
-        ColourPositionEditable: Boolean;
         ColourMatrixEditable: Boolean;
+        ColourPositionEditable: Boolean;
 
     /// <summary>
     /// Check Copy Colour Position. If no Colours are copied, reset copy colour position flag.

@@ -5,25 +5,22 @@
 table 5079406 "BET FN Shipment Date"
 {
     Caption = 'Shipment Date';
-    DrillDownPageID = "BET FN Shipment Dates";
-    LookupPageID = "BET FN Shipment Dates";
+    DrillDownPageId = "BET FN Shipment Dates";
+    LookupPageId = "BET FN Shipment Dates";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Shipment Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Shipment Date';
         }
         field(2; "Latest Shipment Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Latest Shipment Date';
         }
         field(3; "Entry No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Entry No.';
         }
     }

@@ -27,8 +27,8 @@ tableextension 5232697 "BET FN Return Receipt Hdr Ext" extends "Return Receipt H
         field(5079235; "BET FN Not Complete In Invoice"; Boolean)
         {
 
-            CalcFormula = Exist("Sales Shipment Line" where("Document No." = FIELD("No."),
-                                                             Type = FILTER(Item),
+            CalcFormula = exist("Sales Shipment Line" where("Document No." = field("No."),
+                                                             Type = filter(Item),
                                                              "BET FN Complete In Invoice" = const(false)));
             Caption = 'Not Complete in Invoice';
             Enabled = false;
@@ -71,7 +71,7 @@ tableextension 5232697 "BET FN Return Receipt Hdr Ext" extends "Return Receipt H
             DataClassification = CustomerContent;
             Caption = 'Supplier Condition';
             TableRelation = "BET FN Supplier Condition".Code where(Type = const(Customer),
-                                                             "Source No." = FIELD("Sell-to Customer No."));
+                                                             "Source No." = field("Sell-to Customer No."));
         }
         field(5079256; "BET FN Order Season"; Code[10])
         {

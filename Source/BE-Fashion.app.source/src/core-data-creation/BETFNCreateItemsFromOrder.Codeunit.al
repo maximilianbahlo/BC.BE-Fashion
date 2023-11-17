@@ -39,26 +39,26 @@ codeunit 5079300 "BET FN Create Items From Order"
     end;
 
     var
-        BETFNVendorColour: Record "BET FN Vendor Colour";
-        CurrencyExchangeRate: Record "Currency Exchange Rate";
         //DefaultDimension: Record "Default Dimension";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNRetailActionAssigned: Record "BET FN Retail Action Assigned";
+        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
+        BETFNVendorColour: Record "BET FN Vendor Colour";
+        CurrencyExchangeRate: Record "Currency Exchange Rate";
         CustomerPriceGroup: Record "Customer Price Group";
         GeneralLedgerSetup: Record "General Ledger Setup";
         Item: Record Item;
         ItemCategory: Record "Item Category";
         PurchaseHeader: Record "Purchase Header";
-        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
-        BETFNRetailActionAssigned: Record "BET FN Retail Action Assigned";
         xPurchaseLine: Record "Purchase Line";
-        NewNoItemNo: Code[20];
         CalledFromEDI: Boolean;
         SkipPriceCreation: Boolean;
-        ItemAlreadyExistsErr: Label 'Item %1 already exists. Check number series.', Comment = '%1';
-        PriceListBETFNSourceType: Enum "BET FN Price List Source Type";
+        NewNoItemNo: Code[20];
         PriceListBETFNSourceNo: Code[20];
-        PriceListBETFNSourceLineNo: Integer;
+        PriceListBETFNSourceType: Enum "BET FN Price List Source Type";
         PriceListBETFNSourceID: Guid;
+        PriceListBETFNSourceLineNo: Integer;
+        ItemAlreadyExistsErr: Label 'Item %1 already exists. Check number series.', Comment = '%1';
 
     /// <summary>
     /// Creates an item with the values of the purchase line.
@@ -67,11 +67,11 @@ codeunit 5079300 "BET FN Create Items From Order"
     procedure CreateItemFromOrderLine(var PurchaseLine: Record "Purchase Line")
     var
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
-        Vendor: Record Vendor;
         BETFNVendorColoursAssigned: Record "BET FN Vendor Colours Assigned";
+        Vendor: Record Vendor;
         BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
-        NoSeries: Code[10];
         IsHandled: Boolean;
+        NoSeries: Code[10];
     begin
         IsHandled := false;
         OnBeforeCreateItemFromOrderLine(PurchaseLine, IsHandled);
@@ -413,8 +413,8 @@ codeunit 5079300 "BET FN Create Items From Order"
     var
         PriceListLine: Record "Price List Line";
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
-        NextLineNo: Integer;
         IsHandled: Boolean;
+        NextLineNo: Integer;
         Description: Text[250];
     begin
         IsHandled := false;
@@ -462,7 +462,7 @@ codeunit 5079300 "BET FN Create Items From Order"
                                     PriceListBETFNSourceType, // BET FN Source Type
                                     PriceListBETFNSourceNo, // BET FN Source No
                                     PriceListBETFNSourceLineNo, // BET FN Source Line No
-                                    PriceListBETFNSourceId // BET FN Source ID
+                                    PriceListBETFNSourceID // BET FN Source ID
                                     );
         // end;
         OnAfterInsertSalesPrice(PriceListHeader, PriceListLine, PurchaseLine);
@@ -472,9 +472,9 @@ codeunit 5079300 "BET FN Create Items From Order"
     var
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
         PriceListManagement: Codeunit "Price List Management";
-        Description: Text[250];
         DefaultPriceListCode: Code[20];
         PriceListMissingErr: Label 'Price List %1 does not exist. Please update the default code in %2.', Comment = '%1 price list no., %2 setup table name.';
+        Description: Text[250];
     begin
         OnBeforeCreateSalesPriceListHeader(PriceListHeader, PurchaseLine, Description);
 
@@ -501,7 +501,7 @@ codeunit 5079300 "BET FN Create Items From Order"
                                                             PriceListBETFNSourceType, // BET FN Source Type
                                                             PriceListBETFNSourceNo, // BET FN Source No
                                                             PriceListBETFNSourceLineNo, // BET FN Source Line No
-                                                            PriceListBETFNSourceId, // BET FN Source ID
+                                                            PriceListBETFNSourceID, // BET FN Source ID
                                                             false);
             BETFNFashionSetup."Item Creation Sales Price"::"Existing Price List":
                 if not BETFNHelpersPriceCalc.FindPriceListHeader(PriceListHeader,
@@ -531,7 +531,7 @@ codeunit 5079300 "BET FN Create Items From Order"
                                                                 PriceListBETFNSourceType, // BET FN Source Type
                                                                 PriceListBETFNSourceNo, // BET FN Source No
                                                                 PriceListBETFNSourceLineNo, // BET FN Source Line No
-                                                                PriceListBETFNSourceId, // BET FN Source ID
+                                                                PriceListBETFNSourceID, // BET FN Source ID
                                                                 false);
             else
                 OnCreateSalesPriceListHeaderPriceListType(PriceListHeader, PurchaseLine, Description);
@@ -573,7 +573,7 @@ codeunit 5079300 "BET FN Create Items From Order"
                                                                         PriceListBETFNSourceType, // BET FN Source Type
                                                                         PriceListBETFNSourceNo, // BET FN Source No
                                                                         PriceListBETFNSourceLineNo, // BET FN Source Line No
-                                                                        PriceListBETFNSourceId, // BET FN Source ID
+                                                                        PriceListBETFNSourceID, // BET FN Source ID
                                                                         false);
             BETFNFashionSetup."Item Creation Purchase Price"::"Existing Price List":
                 if not BETFNHelpersPriceCalc.FindPriceListHeader(PriceListHeader,
@@ -603,7 +603,7 @@ codeunit 5079300 "BET FN Create Items From Order"
                                                                 PriceListBETFNSourceType, // BET FN Source Type
                                                                 PriceListBETFNSourceNo, // BET FN Source No
                                                                 PriceListBETFNSourceLineNo, // BET FN Source Line No
-                                                                PriceListBETFNSourceId, // BET FN Source ID
+                                                                PriceListBETFNSourceID, // BET FN Source ID
                                                                 false);
             else
                 OnCreatePurchasePriceListHeaderPriceListType(PriceListHeader, PurchaseLine, Description);
@@ -617,8 +617,8 @@ codeunit 5079300 "BET FN Create Items From Order"
     var
         PriceListLine: Record "Price List Line";
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
-        NextLineNo: Integer;
         IsHandled: Boolean;
+        NextLineNo: Integer;
         Description: Text[250];
     begin
         IsHandled := false;
@@ -650,7 +650,7 @@ codeunit 5079300 "BET FN Create Items From Order"
                                     PriceListBETFNSourceType, // BET FN Source Type
                                     PriceListBETFNSourceNo, // BET FN Source No
                                     PriceListBETFNSourceLineNo, // BET FN Source Line No
-                                    PriceListBETFNSourceId // BET FN Source ID
+                                    PriceListBETFNSourceID // BET FN Source ID
                                     );
 
         OnAfterInsertPurchasePrice(PriceListHeader, PriceListLine, PurchaseLine);
@@ -667,7 +667,7 @@ codeunit 5079300 "BET FN Create Items From Order"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeInsertNewItemFromOrderLine(var Item: Record "Item")
+    local procedure OnBeforeInsertNewItemFromOrderLine(var Item: Record Item)
     begin
     end;
 
@@ -702,7 +702,7 @@ codeunit 5079300 "BET FN Create Items From Order"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCreateItemFromOrderLine(PurchaseLine: Record "Purchase Line"; Item: Record "Item")
+    local procedure OnAfterCreateItemFromOrderLine(PurchaseLine: Record "Purchase Line"; Item: Record Item)
     begin
     end;
 

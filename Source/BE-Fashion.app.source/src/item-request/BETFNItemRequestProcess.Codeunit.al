@@ -82,9 +82,9 @@ codeunit 5079298 "BET FN Item Request Process"
     /// <param name="TransferLine"></param>
     procedure UpdateItemRequestOnTransferReceipt(var TransferLine: Record "Transfer Line")
     var
-        TransferHeader: Record "Transfer Header";
-        BETFNItemRequestLine: Record "BET FN Item Request Line";
         BETFNItemRequestHeader: Record "BET FN Item Request Header";
+        BETFNItemRequestLine: Record "BET FN Item Request Line";
+        TransferHeader: Record "Transfer Header";
     begin
         if TransferLine."BET FN Source Type" <> Database::"BET FN Item Request Line" then
             exit;
@@ -254,8 +254,8 @@ codeunit 5079298 "BET FN Item Request Process"
     var
         BETFNItemRequestLine: Record "BET FN Item Request Line";
         TempLocationBuffer: Record Location temporary;
-        TransferOrderCreatedMsg: Label '%1 Transfer orders created.', Comment = '%1: No. of transfer orders';
         Counter: Integer;
+        TransferOrderCreatedMsg: Label '%1 Transfer orders created.', Comment = '%1: No. of transfer orders';
     begin
         BETFNItemRequestLine.Reset();
         BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");

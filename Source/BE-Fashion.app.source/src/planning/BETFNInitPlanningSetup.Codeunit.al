@@ -144,8 +144,8 @@ codeunit 5079353 "BET FN Init Planning Setup"
 
     local procedure InitPlanSetup()
     var
-        PlanningSetup_LT: Record "BET FN Planning Setup";
         PlanEntry_LT: Record "BET FN Planning Entry (DWH)";
+        PlanningSetup_LT: Record "BET FN Planning Setup";
     begin
         if PlanningSetup_LT.Get() then
             exit;
@@ -195,8 +195,8 @@ codeunit 5079353 "BET FN Init Planning Setup"
     local procedure InitPlanPeriod()
     var
         PlanningPeriod_LT: Record "BET FN Financial Year";
-        StartYear_L, Year_L : Integer;
         LastYear_L: Code[10];
+        StartYear_L, Year_L : Integer;
     begin
         PlanningPeriod_LT.Reset();
         if PlanningPeriod_LT.FindFirst() then
@@ -218,20 +218,20 @@ codeunit 5079353 "BET FN Init Planning Setup"
 
     local procedure InitPlanLevels()
     var
+        Agent_LT: Record "BET FN Agent";
+        Brand_LT: Record "BET FN Brand";
+        Division_LT: Record "BET FN Division";
+        FashStatEntry_LT: Record "BET FN Fashion Statistic Entry";
+        LocationGroup_LT: Record "BET FN Location Group";
+        MainWaregroup_LT: Record "BET FN Main Waregroup";
+        PlanningEntry_LT: Record "BET FN Planning Entry (DWH)";
         PlanningLevel_LT: Record "BET FN Planning Level";
         PlanningStatistic_LT: Record "BET FN Planning Statistic";
-        PlanningEntry_LT: Record "BET FN Planning Entry (DWH)";
-        FashStatEntry_LT: Record "BET FN Fashion Statistic Entry";
-        Division_LT: Record "BET FN Division";
-        MainWaregroup_LT: Record "BET FN Main Waregroup";
+        CountryRegion_LT: Record "Country/Region";
+        Customer_LT: Record Customer;
         ItemCategory_LT: Record "Item Category";
         Location_LT: Record Location;
-        LocationGroup_LT: Record "BET FN Location Group";
-        Agent_LT: Record "BET FN Agent";
-        Customer_LT: Record Customer;
-        CountryRegion_LT: Record "Country/Region";
         Vendor_LT: Record Vendor;
-        Brand_LT: Record "BET FN Brand";
     begin
         PlanningLevel_LT.Reset();
         if PlanningLevel_LT.FindFirst() then

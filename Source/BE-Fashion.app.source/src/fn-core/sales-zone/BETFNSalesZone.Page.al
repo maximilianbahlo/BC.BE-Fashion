@@ -12,49 +12,42 @@ page 5079388 "BET FN Sales Zone"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1000000000)
             {
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field(Brand; Rec.Brand)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Brand.';
+                    ToolTip = 'Specifies the Brand.';
                     Visible = false;
                 }
                 field("Area Type"; Rec."Area Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Area Type.';
+                    ToolTip = 'Specifies the Area Type.';
                 }
                 field("Sales Area"; Rec."Sales Area")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Area.';
+                    ToolTip = 'Specifies the Sales Area.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -62,24 +55,23 @@ page 5079388 "BET FN Sales Zone"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Sales Area")
             {
                 Caption = 'Sales Area';
                 action("Area")
                 {
-                    ApplicationArea = All;
                     Caption = 'Area';
-                    Tooltip = 'Area';
+                    ToolTip = 'Area';
                     Image = WorkCenter;
-                    RunObject = Page "BET FN Sales Area";
+                    RunObject = page "BET FN Sales Area";
                     RunPageLink = "Area Code" = field(Code);
                     RunPageView = sorting("Area Code", "Location Code", "Start Date", Type, Code);
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
@@ -90,7 +82,6 @@ page 5079388 "BET FN Sales Zone"
                     Image = CreateDocument;
                     action("Initialize &Sales Area level")
                     {
-                        ApplicationArea = All;
                         Caption = 'Initialize Sales Area level';
                         ToolTip = 'Initialize Sales Area level';
                         Image = CreateDocument;
@@ -123,7 +114,6 @@ page 5079388 "BET FN Sales Zone"
                     }
                     action("Initialize &Division level")
                     {
-                        ApplicationArea = All;
                         Caption = 'Initialize Division level';
                         ToolTip = 'Initialize Division level';
                         Image = CreateDocument;
@@ -160,7 +150,6 @@ page 5079388 "BET FN Sales Zone"
                     }
                     action("Initialize &Main Waregroup level")
                     {
-                        ApplicationArea = All;
                         Caption = 'Initialize Main Waregroup level';
                         ToolTip = 'Initialize Main Waregroup level';
                         Image = CreateDocument;
@@ -197,7 +186,6 @@ page 5079388 "BET FN Sales Zone"
                     }
                     action("Initialize &Item Category level")
                     {
-                        ApplicationArea = All;
                         Caption = 'Initialize Item Category level';
                         ToolTip = 'Initialize Item Category level';
                         Image = CreateDocument;
@@ -261,10 +249,10 @@ page 5079388 "BET FN Sales Zone"
     }
 
     var
-        Location_GT: Record Location;
-        SalesArea_GT: Record "BET FN Sales Area";
         Division_GT: Record "BET FN Division";
         MWGroup_GT: Record "BET FN Main Waregroup";
+        SalesArea_GT: Record "BET FN Sales Area";
         ItemCat_GT: Record "Item Category";
+        Location_GT: Record Location;
 }
 

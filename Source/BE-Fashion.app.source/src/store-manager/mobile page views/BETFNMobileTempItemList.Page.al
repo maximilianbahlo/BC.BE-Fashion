@@ -1,7 +1,7 @@
 page 5407568 "BET FN Temp Item List"
 {
     Caption = 'Item List';
-    CardPageID = "Item Card";
+    CardPageId = "Item Card";
     Editable = false;
     PageType = List;
     PromotedActionCategories = 'New,Process,Report,Item,History,Special Prices & Discounts,Request Approval,Periodic Activities,Inventory,Attributes';
@@ -11,7 +11,7 @@ page 5407568 "BET FN Temp Item List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Item)
             {
@@ -144,7 +144,7 @@ page 5407568 "BET FN Temp Item List"
         //             end;
         //         }
         //     }
-        area(processing)
+        area(Processing)
         {
             action(ShowInventoryLoc)
             {
@@ -198,11 +198,6 @@ page 5407568 "BET FN Temp Item List"
         }
     }
 
-    trigger OnAfterGetCurrRecord()
-    var
-        CRMCouplingManagement: Codeunit "CRM Coupling Management";
-    begin
-    end;
 
     trigger OnOpenPage()
     begin
@@ -223,15 +218,15 @@ page 5407568 "BET FN Temp Item List"
     var
         Item: Record Item;
     begin
-        Rec.Reset;
-        Rec.DeleteAll;
+        Rec.Reset();
+        Rec.DeleteAll();
 
-        if ItemParam.FindSet then begin
+        if ItemParam.FindSet() then begin
             repeat
                 Item.Get(Item."No.");
                 Rec := Item;
-                Rec.Insert;
-            until Item.Next = 0;
+                Rec.Insert();
+            until Item.Next() = 0;
         end;
     end;
 
@@ -239,15 +234,15 @@ page 5407568 "BET FN Temp Item List"
     var
         Item: Record Item;
     begin
-        Rec.Reset;
-        Rec.DeleteAll;
+        Rec.Reset();
+        Rec.DeleteAll();
         BEStoreStatisticView.SetRange("Source Table", Database::Item);
-        if BEStoreStatisticView.FindSet then begin
+        if BEStoreStatisticView.FindSet() then begin
             repeat
                 Item.Get(BEStoreStatisticView."Source No.");
                 Rec := Item;
-                Rec.Insert;
-            until BEStoreStatisticView.Next = 0;
+                Rec.Insert();
+            until BEStoreStatisticView.Next() = 0;
         end;
     end;
 

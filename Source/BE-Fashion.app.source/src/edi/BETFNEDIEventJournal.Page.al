@@ -19,80 +19,67 @@ page 5079499 "BET FN EDI Event Journal"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field("Event No."; Rec."Event No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Event No.';
+                    ToolTip = 'Specifies the Event No.';
                 }
                 field("Event Type"; Rec."Event Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Event Type.';
+                    ToolTip = 'Specifies the Event Type.';
                 }
                 field("Event Date"; Rec."Event Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Event Date.';
+                    ToolTip = 'Specifies the Event Date.';
                 }
                 field("Event Time"; Rec."Event Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Event Time.';
+                    ToolTip = 'Specifies the Event Time.';
                 }
                 field("File Name"; Rec."File Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the File Name.';
+                    ToolTip = 'Specifies the File Name.';
                 }
                 field("Start Time"; Rec."Start Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Start Time.';
+                    ToolTip = 'Specifies the Start Time.';
                     Visible = false;
                 }
                 field("End Time"; Rec."End Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the End Time.';
+                    ToolTip = 'Specifies the End Time.';
                     Visible = false;
                 }
                 field("Error Text"; Rec."Error Text")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Error Text.';
+                    ToolTip = 'Specifies the Error Text.';
                 }
                 field("Document Type"; Rec."Document Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Type.';
+                    ToolTip = 'Specifies the Document Type.';
                 }
                 field(Finished; Rec.Finished)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the process is finished.';
+                    ToolTip = 'Specifies if the process is finished.';
                 }
                 field("Finished By"; Rec."Finished By")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the user that has finished the process.';
+                    ToolTip = 'Specifies the user that has finished the process.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -100,13 +87,12 @@ page 5079499 "BET FN EDI Event Journal"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Öffne zugeh. Belege")
             {
-                ApplicationArea = All;
                 Caption = 'Open assigned Documents';
-                Tooltip = 'Open assigned Documents';
+                ToolTip = 'Open assigned Documents';
                 Image = OpenJournal;
                 Visible = false;
                 Enabled = false;
@@ -122,9 +108,8 @@ page 5079499 "BET FN EDI Event Journal"
             }
             action("Open Assigned Documents")
             {
-                ApplicationArea = All;
                 Caption = 'Open assigned Documents';
-                Tooltip = 'Open assigned Documents';
+                ToolTip = 'Open assigned Documents';
                 Image = OpenJournal;
 
                 trigger OnAction()
@@ -135,9 +120,8 @@ page 5079499 "BET FN EDI Event Journal"
             }
             action("Öffne archivierte Belege")
             {
-                ApplicationArea = All;
                 Caption = 'Open archived Documents';
-                Tooltip = 'Open archived Documents';
+                ToolTip = 'Open archived Documents';
                 Image = OpenWorksheet;
                 Visible = false;
                 Enabled = false;
@@ -153,9 +137,8 @@ page 5079499 "BET FN EDI Event Journal"
             }
             action("Open Archived Documents")
             {
-                ApplicationArea = All;
                 Caption = 'Open archived Documents';
-                Tooltip = 'Open archived Documents';
+                ToolTip = 'Open archived Documents';
                 Image = OpenWorksheet;
 
                 trigger OnAction()
@@ -166,9 +149,8 @@ page 5079499 "BET FN EDI Event Journal"
             }
             action("Set Error Entries Finished By")
             {
-                ApplicationArea = All;
                 Caption = 'Set Error Entries Finished By';
-                Tooltip = 'Set Error Entries Finished By';
+                ToolTip = 'Set Error Entries Finished By';
                 Image = CompleteLine;
 
                 trigger OnAction()
@@ -221,20 +203,20 @@ page 5079499 "BET FN EDI Event Journal"
 
     procedure OpenDocuments()
     var
-        INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
+        INDESADVHeader_LT: Record "BET FN IN DESADV Header";
+        ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
+        ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
         INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
         INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
-        INDESADVHeader_LT: Record "BET FN IN DESADV Header";
+        INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
         INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
-        ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
-        ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
-        OUTPRICATHeader_LT: Record "BET FN OUT PRICAT Header";
+        OUTDESADVHeader_LT: Record "BET FN OUT DESADV Header";
+        OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header";
+        OUTINVRPTHeader_LT: Record "BET FN OUT INVRPT Header";
         OUTORDERSHeader_LT: Record "BET FN OUT ORDERS Header";
         OUTORDRSPHeader_LT: Record "BET FN OUT ORDRSP Header";
-        OUTDESADVHeader_LT: Record "BET FN OUT DESADV Header";
+        OUTPRICATHeader_LT: Record "BET FN OUT PRICAT Header";
         OUTSLSRPTHeader_LT: Record "BET FN OUT SLSRPT Header";
-        OUTINVRPTHeader_LT: Record "BET FN OUT INVRPT Header";
-        OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header";
     begin
         // BEDAV OL CZ 21.01.15
         case Rec."Document Type" of
@@ -330,11 +312,11 @@ page 5079499 "BET FN EDI Event Journal"
 
     procedure OpenArchivedDocuments()
     var
-        INPRICATLineArchive_LT: Record "BET FN IN PRICAT Line Archive";
-        INORDRSPHeaderArchive_LT: Record "BET FN IN ORDRSP Hdr Archive";
         INDESADVHeaderArchive_LT: Record "BET FN IN DESADV Header Arch";
         ININVOICHeaderArchive_LT: Record "BET FN IN INVOIC Header Arch";
         INORDERSHeaderArchive_LT: Record "BET FN IN ORDERS Header Arch";
+        INORDRSPHeaderArchive_LT: Record "BET FN IN ORDRSP Hdr Archive";
+        INPRICATLineArchive_LT: Record "BET FN IN PRICAT Line Archive";
     begin
         case Rec."Document Type" of
             Rec."Document Type"::"IN PRICAT":

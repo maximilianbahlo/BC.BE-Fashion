@@ -4,26 +4,7 @@
 /// </summary>
 codeunit 5079405 "BET FN Transfer Header Funcs"
 {
-    // beterna USC 01.02.2018 - Objekt angelegt
-    //                            - Auslagerung aus T5744
-    //                              BEDAV CZ 22.04.15 Geschäftsbuchungsgruppe
-    //                              BEDAV SF 30.05.16 Source Felder auf Köpfe
-    //                            - Auslagerung aus T5746
-    //                              BEDAV CZ 22.04.15 Geschäftsbuchungsgruppe
-    //                              BEDAV SF 30.05.16 Source Felder auf Köpfe
-    // 
-    // beterna CLI 24.07.2019 - Code-Isolierung: FN-Code aus COD5704 und COD5705 ausgelagert
-    //                            - BEDAV TJ 13.02.17 Innercompany Umlagerungen, die über VK- und EK-Rechnung gehen müssen
-    // beterna CLI 02.08.2019 - Code-Isolierung: FN-Funktionen aus TAB5740 "Transfer Header" ausgelagert:
-    //                                                   - GetLastScannInformation_FN
-    //                                                   - GetCompletlyInventory_FN
-    //                                                   - GetAvailableQuantityWithItemFilter_FN
-    //                                                   - InsertTransferLineFromItemNo2_FN
 
-
-    trigger OnRun()
-    begin
-    end;
 
     [Obsolete('moved to codeunit "BET FN Trans Ord Post Shpt Fct"', '22.0')]
     procedure CheckDirectTransferWithFN(TransferHeader_PT: Record "Transfer Header")
@@ -61,8 +42,8 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
     procedure CheckDirectTransfer(var TransferHeader_PT: Record "Transfer Header")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        Location_LT: Record Location;
         InventorySetup_LT: Record "Inventory Setup";
+        Location_LT: Record Location;
         IsHandled: Boolean;
     begin
         // "Direkte Umlagerung" automatisch setzen, wenn kein Transitlagerort angegeben ist
@@ -147,13 +128,13 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
 
     procedure GetLastScannInformation_FN(TransferHeader_PT: Record "Transfer Header"; EAN_P: Code[20]; var LastScanItemNo_P: Code[20]; var LastScanItemDescription_P: Text[50]; var LastScanSize_P: Code[10]; var LastScanColour_P: Code[35]; var LastScanColourText_P: Text[50]; var LastEAN_P: Code[20]; var QtyScannedLastSKU_P: Decimal; var QtyTotalScanned_P: Decimal)
     var
-        EAN_LT: Record "BET FN EAN";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        TransferLine_LT: Record "Transfer Line";
+        EAN_LT: Record "BET FN EAN";
         IdentCard_LT: Record "BET FN Identification Card";
+        TransferLine_LT: Record "Transfer Line";
         BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
-        ItemNo_L: Code[20];
         VariantCode_L: Code[10];
+        ItemNo_L: Code[20];
         SourceTable_L: Integer;
     begin
         // beterna CLI 02.08.2019 aus TAB5740 Transfer Header
@@ -203,16 +184,16 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
 
     procedure GetCompletlyInventory_FN(TransferHeader_PT: Record "Transfer Header"; Confirm_P: Boolean)
     var
-        TransferLine_LT: Record "Transfer Line";
         Item_LT: Record Item;
+        TransferLine_LT: Record "Transfer Line";
         InventoryPerLocation_LQ: Query "BET FN Inventory Per Location";
-        NextLineNo_L: Integer;
         Window_L: Dialog;
-        LinesAreAlreadyExistingErr: Label 'Lines are already existing.';
+        NextLineNo_L: Integer;
         CalculateInventoryLbl: Label 'Calculate Inventory';
-        PasteCompleteInventoryToTransferOrderQst: Label 'Do you want to paste the complete inventory of the location %1 to a transfer order? \Continue.', Comment = '%1';
         CancelledByUserErr: Label 'Canceled by User.';
         FinishedMsg: Label 'Finished.';
+        LinesAreAlreadyExistingErr: Label 'Lines are already existing.';
+        PasteCompleteInventoryToTransferOrderQst: Label 'Do you want to paste the complete inventory of the location %1 to a transfer order? \Continue.', Comment = '%1';
     begin
         // beterna CLI 02.08.2019 aus TAB5740 Transfer Header
         // BEDAV SF 27.04.15
@@ -263,20 +244,20 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
 
     procedure GetAvailableQuantityWithItemFilter_FN(TransferHeader_PT: Record "Transfer Header")
     var
-        TransferLine_LT: Record "Transfer Line";
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
+        TransferLine_LT: Record "Transfer Line";
         SetItemFilter_LR: Report "BET FN Set Item Filter";
         AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         AvailQty_L: Decimal;
         NextLineNo_L: Integer;
-        LinesExistErr: Label 'There are already lines existing.';
         CalculateInventoryLbl: Label 'Calculate Inventory';
-        PasteInventoryIntoTransferOrderQst: Label 'Do you want to paste the complete inventory of the location %1 into a transfer order? \Continue.', Comment = '%1';
         CancelledByUserErr: Label 'Canceled by User.';
-        FinishedMsg: Label 'Finished.';
         EnterMinOneFilterErr: Label 'Please, give minimum one Filter.';
+        FinishedMsg: Label 'Finished.';
+        LinesExistErr: Label 'There are already lines existing.';
+        PasteInventoryIntoTransferOrderQst: Label 'Do you want to paste the complete inventory of the location %1 into a transfer order? \Continue.', Comment = '%1';
     begin
         // beterna CLI 02.08.2019 aus TAB5740 Transfer Header
         // BEDAV SF 27.04.15
@@ -328,10 +309,10 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         Message(FinishedMsg);
     end;
 
-    procedure InsertTransferLineFromItemNo2_FN(var ItemNo2_P: Code[20]; TransferHeader_PT: Record "Transfer Header"; OpenMatrix_P: Boolean; ItemNo_P: code[20])
+    procedure InsertTransferLineFromItemNo2_FN(var ItemNo2_P: Code[20]; TransferHeader_PT: Record "Transfer Header"; OpenMatrix_P: Boolean; ItemNo_P: Code[20])
     var
-        TransferLine_LT: Record "Transfer Line";
         Item_LT: Record Item;
+        TransferLine_LT: Record "Transfer Line";
         TransferLineFunctions_LC: Codeunit "BET FN Transfer Line Functions";
         TransferLineMatrix_LP: Page "BET FN Transfer Line Matrix";
         NextLineNo_L: Integer;

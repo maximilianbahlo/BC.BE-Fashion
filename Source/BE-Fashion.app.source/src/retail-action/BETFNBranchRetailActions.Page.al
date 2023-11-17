@@ -15,29 +15,25 @@ page 5407860 "BET FN Branch Retail Actions"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Campaign No."; Rec."Campaign No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Campaign No.';
+                    ToolTip = 'Specifies the Campaign No.';
                 }
                 field("Campaign Description"; Rec."Campaign Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Campaign Description.';
+                    ToolTip = 'Specifies the Campaign Description.';
                 }
                 field("Starting Date"; Rec."Starting Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Starting Date.';
+                    ToolTip = 'Specifies the Starting Date.';
                 }
                 field("Ending Date"; Rec."Ending Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ending Date.';
+                    ToolTip = 'Specifies the Ending Date.';
                 }
             }
         }
@@ -45,15 +41,14 @@ page 5407860 "BET FN Branch Retail Actions"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(Card)
             {
-                ApplicationArea = All;
                 Caption = 'Card';
-                Tooltip = 'Card';
+                ToolTip = 'Card';
                 Image = Card;
-                RunObject = Page "BET FN Retail Action";
+                RunObject = page "BET FN Retail Action";
                 RunPageLink = "No." = field("Campaign No.");
             }
         }

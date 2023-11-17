@@ -4,23 +4,12 @@
 /// </summary>
 codeunit 5079252 "BET FN Price Mgt"
 {
-    // BEDAV FD 18.12.15 Abschriften auf Farbebene --> Variante
-    // 
-    // BEDAV CZ 12.02.16 Erstellung Preisverwaltung aus IN PRICAT
-    // beterna TK 13.09.2017 #1003 Preisverwaltung beachtet Preisgruppe nicht
-    // beterna MTH 27.11.17 Preisanlage von Artikelkarte -> aus camano
-    // beterna FN TB 04.01.18 #1072 Anpassung RecalcDetailLine: Berechnung neuer Preis bei Reduction %
-    // beterna KWE 09.12.2019 - Fashion Publisher added
 
-
-    trigger OnRun()
-    begin
-    end;
 
     var
         HideDialog_G: Boolean;
-        SourceParameter_G: Integer;
         ReductionDate_G: Date;
+        SourceParameter_G: Integer;
 
     procedure DeleteDetailLines(PriceManagementLine_PT: Record "BET FN Price Mgt Line")
     var
@@ -339,14 +328,14 @@ codeunit 5079252 "BET FN Price Mgt"
     /// <param name="PriceManagement_PT"></param>
     procedure ReleasePriceManagement(var PriceManagement_PT: Record "BET FN Price Mgt Header")
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
         BETFNPriceMgtLine: Record "BET FN Price Mgt Line";
         PriceManagementLine_LT: Record "BET FN Price Mgt Line";
+        BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
+        CustomerPriceGroup: Record "Customer Price Group";
         Item: Record Item;
         VATPostingSetup: Record "VAT Posting Setup";
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-        CustomerPriceGroup: Record "Customer Price Group";
-        BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         IsHandled: Boolean;
@@ -354,8 +343,8 @@ codeunit 5079252 "BET FN Price Mgt"
         AlreadyReleasedMsg: Label '%1 %2 is already released.', Comment = '%1, %2';
         CalculateTxt: Label 'Calculate: ';
         DoYouWantToReleaseQst: Label 'Do you really want to release %1 %2?', Comment = '%1, %2';
-        ProcessingHasToBeFinishedMsg: Label 'Processing of %1 %2 has to be finished.', Comment = '%1, %2';
         NothingToReleaseErr: Label 'There is nothing to release.';
+        ProcessingHasToBeFinishedMsg: Label 'Processing of %1 %2 has to be finished.', Comment = '%1, %2';
     begin
         IsHandled := false;
         OnBeforeReleasePriceManagement(PriceManagement_PT, IsHandled);
@@ -433,11 +422,11 @@ codeunit 5079252 "BET FN Price Mgt"
     var
         PriceManagementLine_LT: Record "BET FN Price Mgt Line";
         IsHandled: Boolean;
-        IsAlreadyReleasedErr: Label '%1 %2 is already released.', Comment = '%1 %2';
         ChangeStatusQst: Label 'Do you really want to change the status from %1 to %2?', Comment = '%1 %2';
+        IsAlreadyReleasedErr: Label '%1 %2 is already released.', Comment = '%1 %2';
     begin
         IsHandled := false;
-        OnBeforeReopenPriceManagement(PriceManagement_PT, IsHandled);
+        OnBeforeReopenPricemanagement(PriceManagement_PT, IsHandled);
         if IsHandled then
             exit;
 
@@ -608,13 +597,13 @@ codeunit 5079252 "BET FN Price Mgt"
     procedure CreatePriceNotificationForDetailLine(PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line"; var NextEntryNo: Integer)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        Location_LT: Record Location;
-        ValueEntry_LT: Record "Value Entry";
-        TransferRoute_LT: Record "Transfer Route";
         PriceNotifEntry_LT: Record "BET FN Price Notif. Entry";
+        Location_LT: Record Location;
+        TransferRoute_LT: Record "Transfer Route";
+        ValueEntry_LT: Record "Value Entry";
+        IsHandled: Boolean;
         Inventory_L: Decimal;
         TransferInventory_L: Decimal;
-        IsHandled: Boolean;
     begin
         IsHandled := false;
         OnBeforeFillLocationsPerPriceMgtDetailLine(PriceMgtDetailLine_PT, IsHandled);
@@ -728,9 +717,9 @@ codeunit 5079252 "BET FN Price Mgt"
     /// <param name="Item_PT"></param>
     procedure CreatePriceMgtFromItem(Item_PT: Record Item)
     var
+        ColoursAssigned_LT: Record "BET FN Colours Assigned";
         PriceManagement_LT: Record "BET FN Price Mgt Header";
         PriceManagementLine_LT: Record "BET FN Price Mgt Line";
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
         CreateRedLines_LR: Report "BET FN Create Price Mgt Lns";
         ItemIsAlreadyInAnotherPriceManagementDocumentMsg: Label 'Item %1 is already recorded in Price Management document %2 line %3.', Comment = '%1 %2 %3';
     begin
@@ -794,10 +783,10 @@ codeunit 5079252 "BET FN Price Mgt"
 
     local procedure CreateOrUpdatePriceListLines(BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; var BETFNPriceMgtLine: Record "BET FN Price Mgt Line"; Item: Record Item; VATPostingSetup: Record "VAT Posting Setup"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CustomerPriceGroup: Record "Customer Price Group")
     var
-        PriceListLine: Record "Price List Line";
         PriceListHeader: Record "Price List Header";
-        VariantCode: Code[10];
+        PriceListLine: Record "Price List Line";
         IsHandled: Boolean;
+        VariantCode: Code[10];
     begin
         OnBeforeCreateOrUpdatePriceListLines(BETFNPriceMgtDetailLine, BETFNPriceMgtLine, Item, VATPostingSetup, PriceMgtSalesPriceList, CustomerPriceGroup, IsHandled);
         if IsHandled then
@@ -908,8 +897,8 @@ codeunit 5079252 "BET FN Price Mgt"
     var
         PriceListLine: Record "Price List Line";
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
-        NextLineNo: Integer;
         IsHandled: Boolean;
+        NextLineNo: Integer;
     begin
         IsHandled := false;
         OnBeforeCreateSalesPriceListLine(PriceListHeader, ItemNo, VariantCode, UOMCode, CurrencyCode, PriceSourceType, SourceNo, StartingDate, GrSalesPrice, SuggestedRetailPrice, IsHandled, PriceIncludesVAT, BETFNSourceType, BETFNSourceNo, BETFNSourceLineNo, BETFNSourceId);
@@ -954,9 +943,9 @@ codeunit 5079252 "BET FN Price Mgt"
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
         PriceListManagement: Codeunit "Price List Management";
-        Description: Text[250];
         DefaultPriceListCode: Code[20];
         PriceListMissingErr: Label 'Price List %1 does not exist. Please update the default code in %2.', Comment = '%1 price list no., %2 setup table name.';
+        Description: Text[250];
     begin
         OnBeforeCreateSalesPriceListHeader(PriceListHeader, Description, PriceMgtSalesPriceList, CurrencyCode, PriceSourceType, SourceNo, StartingDate);
 
@@ -1112,8 +1101,8 @@ codeunit 5079252 "BET FN Price Mgt"
         PriceListLine: Record "Price List Line";
         TempSalesLine: Record "Sales Line" temporary;
         SalesPriceCalcFunctions: Codeunit "BET FN Sales Price Calc Funcs";
-        VariantPriceExists: Boolean;
         IsHandled: Boolean;
+        VariantPriceExists: Boolean;
     begin
 
         IsHandled := false;
@@ -1155,8 +1144,8 @@ codeunit 5079252 "BET FN Price Mgt"
 
     procedure CheckVariantsIncluded(var PriceManagementLine_PT: Record "BET FN Price Mgt Line"): Boolean
     var
-        ItemVariant_LT: Record "Item Variant";
         PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
+        ItemVariant_LT: Record "Item Variant";
     begin
         // Check if all variants are included in price management
         ItemVariant_LT.Reset();
@@ -1187,12 +1176,12 @@ codeunit 5079252 "BET FN Price Mgt"
 
     procedure CalcPriceMatrix(PriceMgtLine_PT: Record "BET FN Price Mgt Line"; var MatrixBuffer_PTT: Record "BET FN Matrix Buffer" temporary)
     var
-        PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
-        Item_LT: Record Item;
-        TempColoursAssigned_LTT: Record "BET FN Colours Assigned" temporary;
-        TempSizeRunsAssigned_LTT: Record "BET FN Size Runs Assigned" temporary;
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        TempColoursAssigned_LTT: Record "BET FN Colours Assigned" temporary;
+        PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
+        TempSizeRunsAssigned_LTT: Record "BET FN Size Runs Assigned" temporary;
+        Item_LT: Record Item;
         EntryNo_L: Integer;
     begin
         PriceMgtDetailLine_LT.Reset();
@@ -1386,9 +1375,9 @@ codeunit 5079252 "BET FN Price Mgt"
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
         RecRef_LTR: RecordRef;
         FieldRef_L: FieldRef;
-        FieldNo_L: Integer;
-        Value_L: Code[10];
         IsHandled: Boolean;
+        Value_L: Code[10];
+        FieldNo_L: Integer;
     begin
         IsHandled := false;
         OnBeforeSetSizePrice(MatrixBuffer_PTT, PriceMgtDetailLine_PT, IsHandled);
@@ -1424,14 +1413,14 @@ codeunit 5079252 "BET FN Price Mgt"
 
     procedure DisbandPriceMatrixIntoDetLine(var MatrixBuffer_PTT: Record "BET FN Matrix Buffer"; PriceMgtLine_PT: Record "BET FN Price Mgt Line")
     var
-        PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
         PriceMgtDetailLine2_LT: Record "BET FN Price Mgt Detail Line";
+        PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
         SizesAssigned_LT: Record "BET FN Sizes Assigned";
         RecRef_LTR: RecordRef;
         FieldRef_L: FieldRef;
+        IsHandled: Boolean;
         FieldNo_L: Integer;
         ItemVariantNotFoundErr: Label 'The Item Variant for Item %1 in %2 %3, %4 %5 and %6 %7 could not be found.', Comment = '%1 %2 %3 %4 %5 %6 %7';
-        IsHandled: Boolean;
     begin
 
         IsHandled := false;
@@ -1491,9 +1480,9 @@ codeunit 5079252 "BET FN Price Mgt"
     var
         RecRef_LTR: RecordRef;
         FieldRef_L: FieldRef;
-        OldEntryNo_L: Integer;
         IsHandled: Boolean;
         Result: Boolean;
+        OldEntryNo_L: Integer;
     begin
 
         IsHandled := false;
@@ -1515,8 +1504,8 @@ codeunit 5079252 "BET FN Price Mgt"
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
         RecRef_LTR: RecordRef;
         FieldRef_L: FieldRef;
-        FieldNo_L: Integer;
         Value_L: Code[10];
+        FieldNo_L: Integer;
     begin
         SizesAssigned_LT.Reset();
         SizesAssigned_LT.SetCurrentKey("Size Run", Sequence, Size);
@@ -1555,14 +1544,14 @@ codeunit 5079252 "BET FN Price Mgt"
     /// <param name="ReleaseDocument_P"></param>
     procedure CreatePriceMgtDoc(ItemNo_P: Code[20]; VariantCode_P: Code[10]; SalesPrice_P: Decimal; SourceType_P: Integer; SourceSubType_P: Option; SourceNo_P: Code[20]; FinishProcessing_P: Boolean; ReleaseDocument_P: Boolean)
     var
+        PriceManagementDetailLine_LT: Record "BET FN Price Mgt Detail Line";
         PriceManagement_LT: Record "BET FN Price Mgt Header";
         PriceManagementLine_LT: Record "BET FN Price Mgt Line";
-        PriceManagementDetailLine_LT: Record "BET FN Price Mgt Detail Line";
-        ItemVariant_LT: Record "Item Variant";
         Item_LT: Record Item;
+        ItemVariant_LT: Record "Item Variant";
+        IsHandled: Boolean;
         EntryNo_L: Integer;
         LineNo_L: Integer;
-        IsHandled: Boolean;
     begin
         IsHandled := false;
         OnBeforeCreatePriceMgtDoc(ItemNo_P, VariantCode_P, SalesPrice_P, SourceType_P, SourceSubType_P, SourceNo_P, FinishProcessing_P, ReleaseDocument_P, IsHandled);
@@ -1707,10 +1696,10 @@ codeunit 5079252 "BET FN Price Mgt"
     procedure CompleteOpenYesNo(var BETFNPriceNotifBuffer: Record "BET FN Price Notif. Buffer"; Complete: Boolean)
     var
         Selection: Integer;
-        SelectPriceMgtsToCompleteQst: Label ',Active Location,Active Price Management';
-        SelectItemsToCompleteQst: Label ',Active Location,Active Price Management,Active Item';
-        OpenAllLocationQst: Label 'Do you want to open all Price Managements for Location %1?', Comment = '%1 = Location Code';
         CompleteAllLocationQst: Label 'Do you want to complete all Price Managements for Location %1?', Comment = '%1 = Location Code';
+        OpenAllLocationQst: Label 'Do you want to open all Price Managements for Location %1?', Comment = '%1 = Location Code';
+        SelectItemsToCompleteQst: Label ',Active Location,Active Price Management,Active Item';
+        SelectPriceMgtsToCompleteQst: Label ',Active Location,Active Price Management';
         AllLocationQst: Text;
     begin
         if BETFNPriceNotifBuffer.IsEmpty() then
@@ -1877,8 +1866,8 @@ codeunit 5079252 "BET FN Price Mgt"
     /// <param name="Complete">If true the status will be set to Completed, if false it will be set to Open</param>
     procedure CompleteOpenSelection(var BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry"; Complete: Boolean)
     var
-        OpenQst: Label 'Do you want to open labeling for %1 Price Notifications?', Comment = '%1 = number of Price Notifications';
         CompleteQst: Label 'Do you want to complete labeling for %1 Price Notifications?', Comment = '%1 = number of Price Notifications';
+        OpenQst: Label 'Do you want to open labeling for %1 Price Notifications?', Comment = '%1 = number of Price Notifications';
         Qst: Text;
     begin
         if Complete then

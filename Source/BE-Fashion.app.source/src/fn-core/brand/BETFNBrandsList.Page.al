@@ -16,50 +16,43 @@ page 5079226 "BET FN Brands List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Code.';
                 }
                 field(Picture2; Rec.Picture2)
                 {
-                    ApplicationArea = All;
                     Editable = false;
                     ToolTip = 'Specifies the Picture.';
                 }
                 field("Own Brand"; Rec."Own Brand")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies if the brand is a home brand.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Description.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control1906398807; "BET FN Brand Picture Part")
             {
-                ApplicationArea = All;
                 SubPageLink = Code = field(Code);
                 Visible = true;
             }
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -67,11 +60,10 @@ page 5079226 "BET FN Brands List"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Upload Picture")
             {
-                ApplicationArea = All;
                 Caption = 'Upload Picture';
                 Ellipsis = true;
                 Image = Import;
@@ -87,7 +79,6 @@ page 5079226 "BET FN Brands List"
             }
             action("Download Picture")
             {
-                ApplicationArea = All;
                 Caption = 'Download Picture';
                 Image = ExportAttachment;
                 ToolTip = 'Download Picture';
@@ -99,14 +90,13 @@ page 5079226 "BET FN Brands List"
                 end;
             }
         }
-        area(navigation)
+        area(Navigation)
         {
             action("&Vendors")
             {
-                ApplicationArea = All;
                 Caption = 'Vendors';
                 Image = Vendor;
-                RunObject = Page "BET FN Brands Assigned";
+                RunObject = page "BET FN Brands Assigned";
                 RunPageLink = "Brand Code" = field(Code);
                 RunPageView = sorting("Brand Code");
                 ToolTip = 'Vendors';

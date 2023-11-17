@@ -4,10 +4,7 @@
 /// </summary>
 codeunit 5232579 "BET FN Job Queue Functions"
 {
-    trigger OnRun()
-    begin
 
-    end;
 
     procedure CalcNextRunTimeForRecurringJob_FN(JobQueueEntry: Record "Job Queue Entry"; StartingDateTime: DateTime; var NewRunDateTime: DateTime; var IsHandled: Boolean)
     var
@@ -61,12 +58,12 @@ codeunit 5232579 "BET FN Job Queue Functions"
 
     local procedure CalcRunTimeForRecurringJob(var JobQueueEntry: Record "Job Queue Entry"; StartingDateTime: DateTime): DateTime
     var
-        NewRunDateTime: DateTime;
-        RunOnDate: array[7] of Boolean;
-        StartingWeekDay: Integer;
-        NoOfExtraDays: Integer;
-        NoOfDays: Integer;
         Found: Boolean;
+        RunOnDate: array[7] of Boolean;
+        NewRunDateTime: DateTime;
+        NoOfDays: Integer;
+        NoOfExtraDays: Integer;
+        StartingWeekDay: Integer;
     begin
         JobQueueEntry.TestField(JobQueueEntry."Recurring Job");
         RunOnDate[1] := JobQueueEntry."Run on Mondays";

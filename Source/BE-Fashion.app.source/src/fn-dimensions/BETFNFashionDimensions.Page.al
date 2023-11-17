@@ -12,43 +12,37 @@ page 5079387 "BET FN Fashion Dimensions"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Name; Rec.Name)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Name.';
+                    ToolTip = 'Specifies the Name.';
                 }
                 field("Code Caption"; Rec."Code Caption")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code Caption.';
+                    ToolTip = 'Specifies the Code Caption.';
                 }
                 field("Filter Caption"; Rec."Filter Caption")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Filter Caption.';
+                    ToolTip = 'Specifies the Filter Caption.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -56,14 +50,13 @@ page 5079387 "BET FN Fashion Dimensions"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("Di&mension")
             {
                 Caption = 'Dimension';
                 action("&Values")
                 {
-                    ApplicationArea = All;
                     Caption = 'Values';
                     ToolTip = 'Values';
                     Image = View;
@@ -166,8 +159,8 @@ page 5079387 "BET FN Fashion Dimensions"
     }
 
     var
-        FashionSetup_GT: Record "BET FN Fashion Setup";
         FashDim_GT: Record "BET FN Fashion Dimensions";
+        FashionSetup_GT: Record "BET FN Fashion Setup";
         Dim1_GP: Page "BET FN Fashion Dimension 1";
         Dim2_GP: Page "BET FN Fashion Dimension 2";
         Dim3_GP: Page "BET FN Fashion Dimension 3";

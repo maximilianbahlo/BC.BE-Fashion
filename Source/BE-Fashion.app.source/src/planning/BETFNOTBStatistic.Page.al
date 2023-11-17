@@ -11,10 +11,11 @@ page 5138634 "BET FN OTB Statistic"
     PageType = Card;
     SourceTable = "Purchase Header";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -24,26 +25,22 @@ page 5138634 "BET FN OTB Statistic"
                     ShowCaption = false;
                     field("Document Type"; Rec."Document Type")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Document Type.';
+                        ToolTip = 'Specifies the Document Type.';
                         Editable = false;
                     }
                     field("No."; Rec."No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the No.';
+                        ToolTip = 'Specifies the No.';
                         Editable = false;
                     }
                     field("Buy-from Vendor No."; Rec."Buy-from Vendor No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Buy-from Vendor No.';
+                        ToolTip = 'Specifies the Buy-from Vendor No.';
                         Editable = false;
                     }
                     field("Season_GT.Code"; Season_GT.Code)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Season_GT.Code.';
+                        ToolTip = 'Specifies the Season_GT.Code.';
                         Caption = 'Order Season';
                         Editable = false;
                         TableRelation = "BET FN Season";
@@ -55,15 +52,13 @@ page 5138634 "BET FN OTB Statistic"
                     }
                     field("Expected Receipt Date"; Rec."Expected Receipt Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Expected Receipt Date.';
+                        ToolTip = 'Specifies the Expected Receipt Date.';
                         Caption = 'Expected Receipt Date';
                         Editable = false;
                     }
                     field("Until Receipt Date"; UntilReceiptDate_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Until Receipt Date.';
+                        ToolTip = 'Specifies the Until Receipt Date.';
                         Caption = 'Until Receipt Date';
 
                         trigger OnValidate()
@@ -77,8 +72,7 @@ page 5138634 "BET FN OTB Statistic"
                     ShowCaption = false;
                     field(LevelControl1; LevelCodeArray_G[1])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the LevelControl1.';
+                        ToolTip = 'Specifies the LevelControl1.';
                         Caption = 'Level1';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -99,8 +93,7 @@ page 5138634 "BET FN OTB Statistic"
                     field("FiltertextArray_G[1]"; FiltertextArray_G[1])
                     {
                         Caption = 'Filter text';
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Filter text.';
+                        ToolTip = 'Specifies the Filter text.';
                         Visible = false;
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -118,8 +111,7 @@ page 5138634 "BET FN OTB Statistic"
                     }
                     field(LevelControl2; LevelCodeArray_G[2])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the LevelControl2.';
+                        ToolTip = 'Specifies the LevelControl2.';
                         Caption = 'Level2';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -139,8 +131,7 @@ page 5138634 "BET FN OTB Statistic"
                     }
                     field("FiltertextArray_G[2]"; FiltertextArray_G[2])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Filter text.';
+                        ToolTip = 'Specifies the Filter text.';
                         Caption = 'Filter text';
                         Visible = false;
 
@@ -159,8 +150,7 @@ page 5138634 "BET FN OTB Statistic"
                     }
                     field(LevelControl3; LevelCodeArray_G[3])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the LevelControl3.';
+                        ToolTip = 'Specifies the LevelControl3.';
                         Caption = 'Level3';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -180,9 +170,8 @@ page 5138634 "BET FN OTB Statistic"
                     }
                     field("FiltertextArray_G[3]"; FiltertextArray_G[3])
                     {
-                        ApplicationArea = All;
                         Caption = 'Filter text';
-                        Tooltip = 'Specifies the Filter text.';
+                        ToolTip = 'Specifies the Filter text.';
                         Visible = false;
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -200,8 +189,7 @@ page 5138634 "BET FN OTB Statistic"
                     }
                     field(LevelControl4; LevelCodeArray_G[4])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the LevelControl4.';
+                        ToolTip = 'Specifies the LevelControl4.';
                         Caption = 'Level4';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -221,8 +209,7 @@ page 5138634 "BET FN OTB Statistic"
                     }
                     field("FiltertextArray_G[4]"; FiltertextArray_G[4])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Filter text.';
+                        ToolTip = 'Specifies the Filter text.';
                         Caption = 'Filter text';
                         Visible = false;
 
@@ -243,7 +230,6 @@ page 5138634 "BET FN OTB Statistic"
             }
             part(SubPage; "BET FN OTB Statistic Subpage")
             {
-                ApplicationArea = All;
             }
         }
     }
@@ -281,10 +267,10 @@ page 5138634 "BET FN OTB Statistic"
     var
         TempOTBStatLine_GTT: Record "BET FN OTB Statistic Line" temporary;
         Season_GT: Record "BET FN Season";
-        PrevNo_G: Code[20];
-        LevelCodeArray_G: array[10] of Code[20];
-        FiltertextArray_G: array[10] of Text[250];
         UntilReceiptDate_G: Boolean;
+        LevelCodeArray_G: array[10] of Code[20];
+        PrevNo_G: Code[20];
+        FiltertextArray_G: array[10] of Text[250];
 
     procedure UpdateStatisticLines()
     begin
@@ -298,17 +284,17 @@ page 5138634 "BET FN OTB Statistic"
 
     procedure CreateStatisticLines(PurchHeader_PT: Record "Purchase Header")
     var
-        Season_LT: Record "BET FN Season";
-        PlanStat_LT: Record "BET FN Planning Statistic";
-        PurchLine_LT: Record "Purchase Line";
         PlanLevel_LT: Record "BET FN Planning Level";
+        PlanStat_LT: Record "BET FN Planning Statistic";
         PurchStatEntry_LT: Record "BET FN Purchase Statistic Ent";
-        i_L: Integer;
-        LevelDoesNotExistErr: Label 'Level %1 does not exist.', Comment = '%1';
+        Season_LT: Record "BET FN Season";
+        PurchLine_LT: Record "Purchase Line";
         Window_L: Dialog;
-        Total_L: Integer;
         Counter_L: Integer;
+        i_L: Integer;
+        Total_L: Integer;
         CalcLimitLbl: Label 'Calculate limit\@1@@@@@@@@@@@@';
+        LevelDoesNotExistErr: Label 'Level %1 does not exist.', Comment = '%1';
     begin
         Season_LT.Get(PurchHeader_PT."BET FN Order Season");
         TempOTBStatLine_GTT.LockTable();
@@ -530,13 +516,13 @@ page 5138634 "BET FN OTB Statistic"
 
     procedure OpenLevelForm(LevelCode_P: Code[20]; var FilterText_VP: Text[30])
     var
-        Division_LT: Record "BET FN Division";
-        Location_LT: Record Location;
-        MainWaregroup_LT: Record "BET FN Main Waregroup";
-        Vendor_LT: Record Vendor;
         Brands_LT: Record "BET FN Brand";
+        Division_LT: Record "BET FN Division";
+        MainWaregroup_LT: Record "BET FN Main Waregroup";
         Season_LT: Record "BET FN Season";
         ItemCategory_LT: Record "Item Category";
+        Location_LT: Record Location;
+        Vendor_LT: Record Vendor;
     begin
         case LevelCode_P of
             'ABTEILUNG':

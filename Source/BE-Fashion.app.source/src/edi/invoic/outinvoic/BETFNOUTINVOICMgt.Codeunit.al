@@ -28,29 +28,29 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
     procedure ExportGlobalTempRecToFile(SummarizedExport_P: Boolean)
     var
-        EDISetup_LT: Record "BET FN EDI Setup";
-        TempOUTINVOICHeaderTemp_LTT: Record "BET FN OUT INVOIC Header" temporary;
-        OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header";
-        OUTINVOICHeader2_LT: Record "BET FN OUT INVOIC Header";
-        OUTINVOICHeaderExtension_LT: Record "BET FN OUT INVOIC Hdr Ext";
-        OUTINVOICLine_LT: Record "BET FN OUT INVOIC Line";
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
+        EDISetup_LT: Record "BET FN EDI Setup";
+        OUTINVOICHeaderExtension_LT: Record "BET FN OUT INVOIC Hdr Ext";
+        OUTINVOICHeader2_LT: Record "BET FN OUT INVOIC Header";
+        OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header";
+        TempOUTINVOICHeaderTemp_LTT: Record "BET FN OUT INVOIC Header" temporary;
+        OUTINVOICLine_LT: Record "BET FN OUT INVOIC Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         RecRef_LTR: RecordRef;
-        BETFNEDIStorage: Interface "BET FN EDI Storage";
-        ExportFileList: List of [Text];
         WriteStatus: Boolean;
         LastFieldNo_L: Integer;
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
         ExportingToFileTxt: Label 'Exporting to file';
+        ExportFileList: List of [Text];
         ConstSeparator_L: Text;
-        ErrorResponse: Text[250];
         FileName_L: Text;
         FullFileName: Text;
         LastReceiverID: Text;
         Line_L: Text;
+        ErrorResponse: Text[250];
         StartTime: Time;
     begin
         if TempOUTINVOICHeader_GTT.IsEmpty() then
@@ -67,7 +67,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
             repeat
                 if SummarizedExport_P then begin
                     if (LastReceiverID <> '') and (LastReceiverID <> TempOUTINVOICHeader_GTT."ID Receiver") then begin
-                        TempOUTINVOICHeaderTemp_LTT.reset();
+                        TempOUTINVOICHeaderTemp_LTT.Reset();
                         if TempOUTINVOICHeaderTemp_LTT.FindSet() then begin
                             FileName_L := EDIMgt_LC.GetFileName(TempOUTINVOICHeaderTemp_LTT."Message Name", TempOUTINVOICHeaderTemp_LTT."No.");
                             BETFNEDIStorage := EDISetup_LT."Storage Provider";
@@ -93,7 +93,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                             until TempOUTINVOICHeaderTemp_LTT.Next() = 0;
                         end;
 
-                        clear(ExportFileList);
+                        Clear(ExportFileList);
                         TempOUTINVOICHeaderTemp_LTT.Reset();
                         TempOUTINVOICHeaderTemp_LTT.DeleteAll();
                     end;
@@ -174,12 +174,12 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                     if OUTINVOICHeader2_LT.IsEmpty() then
                         EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTINVOICHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
 
-                    clear(ExportFileList);
+                    Clear(ExportFileList);
                 end;
             until TempOUTINVOICHeader_GTT.Next() = 0;
 
         if SummarizedExport_P then begin
-            TempOUTINVOICHeaderTemp_LTT.reset();
+            TempOUTINVOICHeaderTemp_LTT.Reset();
             if TempOUTINVOICHeaderTemp_LTT.FindSet() then begin
                 FileName_L := EDIMgt_LC.GetFileName(TempOUTINVOICHeaderTemp_LTT."Message Name", TempOUTINVOICHeaderTemp_LTT."No.");
                 BETFNEDIStorage := EDISetup_LT."Storage Provider";
@@ -204,14 +204,14 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
                         EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTINVOICHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
                 until TempOUTINVOICHeaderTemp_LTT.Next() = 0;
             end;
-            clear(ExportFileList);
+            Clear(ExportFileList);
         end;
     end;
 
     procedure AddINVOICToGlobalTempRec(OUTINVOICHeader_PT: Record "BET FN OUT INVOIC Header")
     var
-        OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header";
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
+        OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header";
     begin
         if not OUTINVOICHeader_LT.Get(OUTINVOICHeader_PT."No.") then
             exit;
@@ -231,8 +231,8 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         SalesInvoiceLine_LT: Record "Sales Invoice Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        ErrorText_L: Text;
         NoLinesInErr: Label 'No %1-Lines in %2 %3.', Comment = '%1 %2 %3';
+        ErrorText_L: Text;
     begin
         //Check bevor das Dokument erstellt wird
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
@@ -271,12 +271,12 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         EDIPartner_LT: Record "BET FN EDI Partner";
         OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        ErrorText_L: Text;
-        Parameter_L: Code[10];
         EDIPartnerCode_L: Code[10];
+        Parameter_L: Code[10];
+        CannotBeEarlierThanErr: Label '%1 (%2) cannot be earlier than %3 (%4).', Comment = '%1 %2 %3 %4';
         CannotBeEmptyErr: Label '%1 in %2 %3 cannot be empty', Comment = '%1 %2 %3';
         CannotBeFoundOrIsEmptyErr: Label '%1 cannot be found or is empty', Comment = '%1';
-        CannotBeEarlierThanErr: Label '%1 (%2) cannot be earlier than %3 (%4).', Comment = '%1 %2 %3 %4';
+        ErrorText_L: Text;
     begin
         EDIErrorCodesSetup_LT.Get();
         Parameter_L := ''; //muss nicht gefüllt sein
@@ -405,10 +405,10 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
     local procedure CheckEDIInfoOnSlsInvHeaderExtension(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesInvoiceHeader_PT: Record "Sales Invoice Header"; EDIMgt_PC: Codeunit "BET FN EDI Mgt")
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
-        CompanyInformation_LT: Record "Company Information";
         OUTINVOICHeaderExtension_LT: Record "BET FN OUT INVOIC Hdr Ext";
-        ErrorText_L: Text;
+        CompanyInformation_LT: Record "Company Information";
         CannotBeEmptyErr: Label '%1 in %2 %3 cannot be empty.', Comment = '%1 %2 %3';
+        ErrorText_L: Text;
     begin
         //Extension
         //Rechnungssteller Adresse
@@ -490,9 +490,9 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         OUTINVOICLine_LT: Record "BET FN OUT INVOIC Line";
         RecRef_L: RecordRef;
-        ErrorText_L: Text;
         CannotBeEmptyErr: Label '%1 in %2 %3 cannot be empty', Comment = '%1 %2 %3';
         CannotBeFoundOrIsEmptyErr: Label '%1 in %2 %3 cannot be found or is empty.', Comment = '%1 %2 %3';
+        ErrorText_L: Text;
     begin
         EDIErrorCodesSetup_LT.Get();
 
@@ -569,8 +569,8 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        ErrorText_L: Text;
         NoXInYErr: Label 'No %1 in %2 %3.', Comment = '%1 %2 %3';
+        ErrorText_L: Text;
     begin
         //Check bevor das Dokument erstellt wird
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.");
@@ -609,12 +609,12 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         EDIPartner_LT: Record "BET FN EDI Partner";
         OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        ErrorText_L: Text;
-        Parameter_L: Code[10];
         EDIPartnerCode_L: Code[10];
+        Parameter_L: Code[10];
+        CannotBeEarlierThanErr: Label '%1 (%2) cannot be earlier than %3 (%4).', Comment = '%1 %2 %3 %4';
         CannotBeEmptyErr: Label '%1 in %2 %3 cannot be empty', Comment = '%1 %2 %3';
         CannotBeFoundOrIsEmptyErr: Label '%1 cannot be found or is empty', Comment = '%1';
-        CannotBeEarlierThanErr: Label '%1 (%2) cannot be earlier than %3 (%4).', Comment = '%1 %2 %3 %4';
+        ErrorText_L: Text;
     begin
         EDIErrorCodesSetup_LT.Get();
         Parameter_L := ''; //muss nicht gefüllt sein
@@ -743,10 +743,10 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
     local procedure CheckEDIInfoOnSlsCrMemoHeaderExtension(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"; EDIMgt_PC: Codeunit "BET FN EDI Mgt")
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
-        CompanyInformation_LT: Record "Company Information";
         OUTINVOICHeaderExtension_LT: Record "BET FN OUT INVOIC Hdr Ext";
-        ErrorText_L: Text;
+        CompanyInformation_LT: Record "Company Information";
         CannotBeEmptyErr: Label '%1 in %2 %3 cannot be empty', Comment = '%1 %2 %3';
+        ErrorText_L: Text;
     begin
         //Extension
         //Rechnungssteller Adresse
@@ -828,9 +828,9 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         OUTINVOICLine_LT: Record "BET FN OUT INVOIC Line";
         RecRef_L: RecordRef;
-        ErrorText_L: Text;
         CannotBeEmptyErr: Label '%1 in %2 %3 cannot be empty', Comment = '%1 %2 %3';
         CannotBeFoundOrIsEmptyErr: Label '%1 in %2 %3 cannot be found or is empty.', Comment = '%1 %2 %3';
+        ErrorText_L: Text;
     begin
         EDIErrorCodesSetup_LT.Get();
 
@@ -903,8 +903,8 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
     procedure CreateOUTINVOICFromSlsInvoice(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesInvoiceHeader_PT: Record "Sales Invoice Header")
     var
-        SalesInvoiceLine_LT: Record "Sales Invoice Line";
         OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header";
+        SalesInvoiceLine_LT: Record "Sales Invoice Line";
         NextLineNo_L: Integer;
     begin
         NextLineNo_L := 1;
@@ -929,8 +929,8 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         Parameter_L: Code[10];
-        ErrorText_L: Text;
         ValutaDate_L: Date;
+        ErrorText_L: Text;
     begin
         EDISetup_LT.Get();
 
@@ -1051,11 +1051,11 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
     local procedure CreateOUTINVOICLineFromSlsInvoiceLine(OUTINVOICHeader_PT: Record "BET FN OUT INVOIC Header"; NextLineNo_P: Integer; SalesInvoiceHeader_PT: Record "Sales Invoice Header"; SalesInvoiceLine_PT: Record "Sales Invoice Line")
     var
-        OUTINVOICLine_LT: Record "BET FN OUT INVOIC Line";
-        Item_LT: Record Item;
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         EDIChargeSign_LT: Record "BET FN EDI Charge Sign";
         EDISetup_LT: Record "BET FN EDI Setup";
+        OUTINVOICLine_LT: Record "BET FN OUT INVOIC Line";
+        Item_LT: Record Item;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         RecRef_L: RecordRef;
     begin
@@ -1155,10 +1155,10 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
     local procedure CreateOUTINVOICExtensionFromSlsInvoice(OUTINVOICHeader_PT: Record "BET FN OUT INVOIC Header"; SalesInvoiceHeader_PT: Record "Sales Invoice Header")
     var
-        BillToCustomer_LT: Record Customer;
-        SellToCustomer_LT: Record Customer;
         OUTINVOICHeaderExtension_LT: Record "BET FN OUT INVOIC Hdr Ext";
         CompanyInformation_LT: Record "Company Information";
+        BillToCustomer_LT: Record Customer;
+        SellToCustomer_LT: Record Customer;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         Parameter_L: Code[10];
         ErrorText_L: Text;
@@ -1273,15 +1273,15 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
     local procedure GetResourcesFromSalesInvoice(var OUTINVOICHeader_PT: Record "BET FN OUT INVOIC Header"; SalesInvoiceHeader_PT: Record "Sales Invoice Header"; var ErrorText_P: Text)
     var
-        SalesInvoiceLine_LT: Record "Sales Invoice Line";
-        EDISetup_LT: Record "BET FN EDI Setup";
         TempEDIChargeSign_LTT: Record "BET FN EDI Charge Sign" temporary;
+        EDISetup_LT: Record "BET FN EDI Setup";
         Resource_LT: Record Resource;
+        SalesInvoiceLine_LT: Record "Sales Invoice Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         ChargeIndex_L: Integer;
+        CannotBeEmptyErr: Label '%1 in %2 cannot be empty.', Comment = '%1 %2';
         NotDefinedForExportErr: Label '%1 %2 in %3 %4 %5 is not defined for export', Comment = '%1 %2 %3 %4 %5';
         NotMoreThanThreeChargeTypesAllowedErr: Label 'Not more then 3 Charge Types allowed';
-        CannotBeEmptyErr: Label '%1 in %2 cannot be empty.', Comment = '%1 %2';
     begin
         TempEDIChargeSign_LTT.Reset();
         TempEDIChargeSign_LTT.DeleteAll();
@@ -1384,8 +1384,8 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         Parameter_L: Code[10];
-        ErrorText_L: Text;
         ValutaDate_L: Date;
+        ErrorText_L: Text;
     begin
         EDISetup_LT.Get();
 
@@ -1500,11 +1500,11 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
     local procedure CreateOUTINVOICLineFromSlsCrMemoLine(OUTINVOICHeader_PT: Record "BET FN OUT INVOIC Header"; NextLineNo_P: Integer; SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"; SalesCreditMemoLine_PT: Record "Sales Cr.Memo Line")
     var
-        OUTINVOICLine_LT: Record "BET FN OUT INVOIC Line";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        Item_LT: Record Item;
-        EDISetup_LT: Record "BET FN EDI Setup";
         EDIChargeSign_LT: Record "BET FN EDI Charge Sign";
+        EDISetup_LT: Record "BET FN EDI Setup";
+        OUTINVOICLine_LT: Record "BET FN OUT INVOIC Line";
+        Item_LT: Record Item;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         RecRef_L: RecordRef;
     begin
@@ -1603,10 +1603,10 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
     local procedure CreateOUTINVOICExtensionFromSlsCrMemo(OUTINVOICHeader_PT: Record "BET FN OUT INVOIC Header"; SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header")
     var
+        OUTINVOICHeaderExtension_LT: Record "BET FN OUT INVOIC Hdr Ext";
+        CompanyInformation_LT: Record "Company Information";
         BillToCustomer_LT: Record Customer;
         SellToCustomer_LT: Record Customer;
-        CompanyInformation_LT: Record "Company Information";
-        OUTINVOICHeaderExtension_LT: Record "BET FN OUT INVOIC Hdr Ext";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         Parameter_L: Code[10];
         ErrorText_L: Text;
@@ -1721,15 +1721,15 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
     local procedure GetResourcesFromSalesCrMemo(var OUTINVOICHeader_PT: Record "BET FN OUT INVOIC Header"; SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"; var ErrorText_P: Text)
     var
-        SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
+        TempEDIChargeSign_LTT: Record "BET FN EDI Charge Sign" temporary;
         EDISetup_LT: Record "BET FN EDI Setup";
         Resource_LT: Record Resource;
-        TempEDIChargeSign_LTT: Record "BET FN EDI Charge Sign" temporary;
+        SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         ChargeIndex_L: Integer;
+        CannotBeEmptyErr: Label '%1 in %2 cannot be empty.', Comment = '%1 %2';
         NotDefinedForExportErr: Label '%1 %2 in %3 %4 %5 is not defined for export', Comment = '%1 %2 %3 %4 %5';
         NotMoreThanThreeChargeTypesAllowedErr: Label 'Not more then 3 Charge Types allowed.';
-        CannotBeEmptyErr: Label '%1 in %2 cannot be empty.', Comment = '%1 %2';
     begin
         TempEDIChargeSign_LTT.Reset();
         TempEDIChargeSign_LTT.DeleteAll();
@@ -1859,10 +1859,10 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
     local procedure GetShipmentInformation(RecRef_P: RecordRef; var ShipmentNo_P: Text[35]; var ShipmentDate_P: Text[8])
     var
         EDISetup_LT: Record "BET FN EDI Setup";
-        SalesInvoiceLine_LT: Record "Sales Invoice Line";
-        SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
         PostedWhseShipmentLine_LT: Record "Posted Whse. Shipment Line";
         ReturnReceiptLine_LT: Record "Return Receipt Line";
+        SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
+        SalesInvoiceLine_LT: Record "Sales Invoice Line";
         SalesShipmentLine_LT: Record "Sales Shipment Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
     begin

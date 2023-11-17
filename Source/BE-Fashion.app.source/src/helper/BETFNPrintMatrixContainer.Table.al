@@ -45,1116 +45,922 @@ table 5079403 "BET FN Print Matrix Container"
     {
         field(1; "Entry No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Entry No.';
         }
         field(2; "Document Type"; Enum "BET FN Print Mtx Cnt Doc Typ")
         {
-            DataClassification = CustomerContent;
             Caption = 'Document Type';
         }
         field(3; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
         }
         field(5; Type; Enum "BET FN Print Matrix Cntr Typ")
         {
-            DataClassification = CustomerContent;
             Caption = 'Type';
         }
         field(6; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
             TableRelation = Item."No.";
         }
         field(7; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 16.10.15 Code10 => Code35';
         }
         field(8; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
         }
         field(9; "Date 1"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Date 1';
         }
         field(10; Price; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatType = 2;
             Caption = 'Price';
         }
         field(11; "Line Discount %"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line Discount %';
             DecimalPlaces = 0 : 5;
         }
         field(12; "Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(13; Description; Text[250])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(14; "Description 2"; Text[250])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description 2';
         }
         field(15; "Shipment No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Shipment No.';
         }
         field(16; "Date 2"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Date 2';
         }
         field(17; "Order No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Order No.';
         }
         field(18; "Reason Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Reason Code';
         }
         field(19; "Return Receipt No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Return Receipt No.';
         }
         field(20; "Unit of Measure"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Unit of Measure';
         }
         field(21; "Suggested Retail Price"; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatType = 2;
             Caption = 'Suggested Retail Price';
         }
         field(22; "Amount incl. VAT"; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatType = 1;
             Caption = 'Betrag incl. VAT';
             Description = 'FN TB 13.06.14: Price inc. VAT -> Amount incl. VAT';
         }
         field(23; "Allow Invoice Disc."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Allow Invoice Disc.';
             InitValue = true;
         }
         field(24; "Lot Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Lotcode';
         }
         field(25; "Lot Quantity"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Lot Quantity';
             DecimalPlaces = 0 : 0;
         }
         field(26; "VAT Calculation Type"; Enum "Tax Calculation Type")
         {
-            DataClassification = CustomerContent;
             Caption = 'VAT Calculation Type';
             Description = 'FN TB 20.05.14';
             Editable = false;
         }
         field(27; "Inv. Discount Amount"; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatType = 1;
             Caption = 'Invoice Discount';
             Description = 'FN TB 20.05.14, 13.06.14 umbenannt';
         }
         field(28; Amount; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatType = 1;
             Caption = 'Amount';
         }
         field(29; "Line Amount"; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatType = 1;
             Caption = 'Line Amount';
         }
         field(30; "VAT Identifier"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'VAT Identifier';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
         }
         field(101; "Quantity 1"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 1';
             DecimalPlaces = 0 : 2;
         }
         field(102; "Quantity 2"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 2';
             DecimalPlaces = 0 : 2;
         }
         field(103; "Quantity 3"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 3';
             DecimalPlaces = 0 : 2;
         }
         field(104; "Quantity 4"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 4';
             DecimalPlaces = 0 : 2;
         }
         field(105; "Quantity 5"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 5';
             DecimalPlaces = 0 : 2;
         }
         field(106; "Quantity 6"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 6';
             DecimalPlaces = 0 : 2;
         }
         field(107; "Quantity 7"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 7';
             DecimalPlaces = 0 : 2;
         }
         field(108; "Quantity 8"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 8';
             DecimalPlaces = 0 : 2;
         }
         field(109; "Quantity 9"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 9';
             DecimalPlaces = 0 : 2;
         }
         field(110; "Quantity 10"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 10';
             DecimalPlaces = 0 : 2;
         }
         field(111; "Quantity 11"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 11';
             DecimalPlaces = 0 : 2;
         }
         field(112; "Quantity 12"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 12';
             DecimalPlaces = 0 : 2;
         }
         field(113; "Quantity 13"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 13';
             DecimalPlaces = 0 : 2;
         }
         field(114; "Quantity 14"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 14';
             DecimalPlaces = 0 : 2;
         }
         field(115; "Quantity 15"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 15';
             DecimalPlaces = 0 : 2;
         }
         field(116; "Quantity 16"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 16';
             DecimalPlaces = 0 : 2;
         }
         field(117; "Quantity 17"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 17';
             DecimalPlaces = 0 : 2;
         }
         field(118; "Quantity 18"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 18';
             DecimalPlaces = 0 : 2;
         }
         field(119; "Quantity 19"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 19';
             DecimalPlaces = 0 : 2;
         }
         field(120; "Quantity 20"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 20';
             DecimalPlaces = 0 : 2;
         }
         field(121; "Quantity 21"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 21';
             DecimalPlaces = 0 : 2;
         }
         field(122; "Quantity 22"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 22';
             DecimalPlaces = 0 : 2;
         }
         field(123; "Quantity 23"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 23';
             DecimalPlaces = 0 : 2;
         }
         field(124; "Quantity 24"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 24';
             DecimalPlaces = 0 : 2;
         }
         field(125; "Quantity 25"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 25';
             DecimalPlaces = 0 : 2;
         }
         field(126; "Quantity 26"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 26';
             DecimalPlaces = 0 : 2;
         }
         field(127; "Quantity 27"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 27';
             DecimalPlaces = 0 : 2;
         }
         field(128; "Quantity 28"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 28';
             DecimalPlaces = 0 : 2;
         }
         field(129; "Quantity 29"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 29';
             DecimalPlaces = 0 : 2;
         }
         field(130; "Quantity 30"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 30';
             DecimalPlaces = 0 : 2;
         }
         field(131; "Quantity 31"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 31';
             DecimalPlaces = 0 : 2;
         }
         field(132; "Quantity 32"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 32';
             DecimalPlaces = 0 : 2;
         }
         field(133; "Quantity 33"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 33';
             DecimalPlaces = 0 : 2;
         }
         field(134; "Quantity 34"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 34';
             DecimalPlaces = 0 : 2;
         }
         field(135; "Quantity 35"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 35';
             DecimalPlaces = 0 : 2;
         }
         field(136; "Quantity 36"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 36';
             DecimalPlaces = 0 : 2;
         }
         field(137; "Quantity 37"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 37';
             DecimalPlaces = 0 : 2;
         }
         field(138; "Quantity 38"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 38';
             DecimalPlaces = 0 : 2;
         }
         field(139; "Quantity 39"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 39';
             DecimalPlaces = 0 : 2;
         }
         field(140; "Quantity 40"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity 40';
             DecimalPlaces = 0 : 2;
         }
         field(201; "Size 1"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 1';
         }
         field(202; "Size 2"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 2';
         }
         field(203; "Size 3"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 3';
         }
         field(204; "Size 4"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 4';
         }
         field(205; "Size 5"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 5';
         }
         field(206; "Size 6"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 6';
         }
         field(207; "Size 7"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 7';
         }
         field(208; "Size 8"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 8';
         }
         field(209; "Size 9"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 9';
         }
         field(210; "Size 10"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 10';
         }
         field(211; "Size 11"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 11';
         }
         field(212; "Size 12"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 12';
         }
         field(213; "Size 13"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 13';
         }
         field(214; "Size 14"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 14';
         }
         field(215; "Size 15"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 15';
         }
         field(216; "Size 16"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 16';
         }
         field(217; "Size 17"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 17';
         }
         field(218; "Size 18"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 18';
         }
         field(219; "Size 19"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 19';
         }
         field(220; "Size 20"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 20';
         }
         field(221; "Size 21"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 21';
         }
         field(222; "Size 22"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 22';
         }
         field(223; "Size 23"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 23';
         }
         field(224; "Size 24"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 24';
         }
         field(225; "Size 25"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 25';
         }
         field(226; "Size 26"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 26';
         }
         field(227; "Size 27"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 27';
         }
         field(228; "Size 28"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 28';
         }
         field(229; "Size 29"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 29';
         }
         field(230; "Size 30"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 30';
         }
         field(231; "Size 31"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 31';
         }
         field(232; "Size 32"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 32';
         }
         field(233; "Size 33"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 33';
         }
         field(234; "Size 34"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 34';
         }
         field(235; "Size 35"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 35';
         }
         field(236; "Size 36"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 36';
         }
         field(237; "Size 37"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 37';
         }
         field(238; "Size 38"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 38';
         }
         field(239; "Size 39"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 39';
         }
         field(240; "Size 40"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 40';
         }
         field(301; "Reference Size 1"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 1';
         }
         field(302; "Reference Size 2"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 2';
         }
         field(303; "Reference Size 3"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 3';
         }
         field(304; "Reference Size 4"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 4';
         }
         field(305; "Reference Size 5"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 5';
         }
         field(306; "Reference Size 6"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 6';
         }
         field(307; "Reference Size 7"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 7';
         }
         field(308; "Reference Size 8"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 8';
         }
         field(309; "Reference Size 9"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 9';
         }
         field(310; "Reference Size 10"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 10';
         }
         field(311; "Reference Size 11"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 11';
         }
         field(312; "Reference Size 12"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 12';
         }
         field(313; "Reference Size 13"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 13';
         }
         field(314; "Reference Size 14"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 14';
         }
         field(315; "Reference Size 15"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 15';
         }
         field(316; "Reference Size 16"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 16';
         }
         field(317; "Reference Size 17"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 17';
         }
         field(318; "Reference Size 18"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 18';
         }
         field(319; "Reference Size 19"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 19';
         }
         field(320; "Reference Size 20"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 20';
         }
         field(321; "Reference Size 21"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 21';
         }
         field(322; "Reference Size 22"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 22';
         }
         field(323; "Reference Size 23"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 23';
         }
         field(324; "Reference Size 24"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 24';
         }
         field(325; "Reference Size 25"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 25';
         }
         field(326; "Reference Size 26"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 26';
         }
         field(327; "Reference Size 27"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 27';
         }
         field(328; "Reference Size 28"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 28';
         }
         field(329; "Reference Size 29"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 29';
         }
         field(330; "Reference Size 30"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 30';
         }
         field(331; "Reference Size 31"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 31';
         }
         field(332; "Reference Size 32"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 32';
         }
         field(333; "Reference Size 33"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 33';
         }
         field(334; "Reference Size 34"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 34';
         }
         field(335; "Reference Size 35"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 35';
         }
         field(336; "Reference Size 36"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 36';
         }
         field(337; "Reference Size 37"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 37';
         }
         field(338; "Reference Size 38"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 38';
         }
         field(339; "Reference Size 39"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 39';
         }
         field(340; "Reference Size 40"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 40';
         }
         field(401; "Print Size 1"; Code[10])
         {
 
             Caption = 'Print Size 1';
-            DataClassification = CustomerContent;
         }
         field(402; "Print Size 2"; Code[10])
         {
 
             Caption = 'Print Size 2';
-            DataClassification = CustomerContent;
         }
         field(403; "Print Size 3"; Code[10])
         {
 
             Caption = 'Print Size 3';
-            DataClassification = CustomerContent;
         }
         field(404; "Print Size 4"; Code[10])
         {
 
             Caption = 'Print Size 4';
-            DataClassification = CustomerContent;
         }
         field(405; "Print Size 5"; Code[10])
         {
 
             Caption = 'Print Size 5';
-            DataClassification = CustomerContent;
         }
         field(406; "Print Size 6"; Code[10])
         {
 
             Caption = 'Print Size 6';
-            DataClassification = CustomerContent;
         }
         field(407; "Print Size 7"; Code[10])
         {
 
             Caption = 'Print Size 7';
-            DataClassification = CustomerContent;
         }
         field(408; "Print Size 8"; Code[10])
         {
 
             Caption = 'Print Size 8';
-            DataClassification = CustomerContent;
         }
         field(409; "Print Size 9"; Code[10])
         {
 
             Caption = 'Print Size 9';
-            DataClassification = CustomerContent;
         }
         field(410; "Print Size 10"; Code[10])
         {
 
             Caption = 'Print Size 10';
-            DataClassification = CustomerContent;
         }
         field(411; "Print Size 11"; Code[10])
         {
 
             Caption = 'Print Size 11';
-            DataClassification = CustomerContent;
         }
         field(412; "Print Size 12"; Code[10])
         {
 
             Caption = 'Print Size 12';
-            DataClassification = CustomerContent;
         }
         field(413; "Print Size 13"; Code[10])
         {
 
             Caption = 'Print Size 13';
-            DataClassification = CustomerContent;
         }
         field(414; "Print Size 14"; Code[10])
         {
 
             Caption = 'Print Size 14';
-            DataClassification = CustomerContent;
         }
         field(415; "Print Size 15"; Code[10])
         {
 
             Caption = 'Print Size 15';
-            DataClassification = CustomerContent;
         }
         field(416; "Print Size 16"; Code[10])
         {
 
             Caption = 'Print Size 16';
-            DataClassification = CustomerContent;
         }
         field(417; "Print Size 17"; Code[10])
         {
 
             Caption = 'Print Size 17';
-            DataClassification = CustomerContent;
         }
         field(418; "Print Size 18"; Code[10])
         {
 
             Caption = 'Print Size 18';
-            DataClassification = CustomerContent;
         }
         field(419; "Print Size 19"; Code[10])
         {
 
             Caption = 'Print Size 19';
-            DataClassification = CustomerContent;
         }
         field(420; "Print Size 20"; Code[10])
         {
 
             Caption = 'Print Size 20';
-            DataClassification = CustomerContent;
         }
         field(421; "Print Size 21"; Code[10])
         {
 
             Caption = 'Print Size 21';
-            DataClassification = CustomerContent;
         }
         field(422; "Print Size 22"; Code[10])
         {
 
             Caption = 'Print Size 22';
-            DataClassification = CustomerContent;
         }
         field(423; "Print Size 23"; Code[10])
         {
 
             Caption = 'Print Size 23';
-            DataClassification = CustomerContent;
         }
         field(424; "Print Size 24"; Code[10])
         {
 
             Caption = 'Print Size 24';
-            DataClassification = CustomerContent;
         }
         field(425; "Print Size 25"; Code[10])
         {
 
             Caption = 'Print Size 25';
-            DataClassification = CustomerContent;
         }
         field(426; "Print Size 26"; Code[10])
         {
 
             Caption = 'Print Size 26';
-            DataClassification = CustomerContent;
         }
         field(427; "Print Size 27"; Code[10])
         {
 
             Caption = 'Print Size 27';
-            DataClassification = CustomerContent;
         }
         field(428; "Print Size 28"; Code[10])
         {
 
             Caption = 'Print Size 28';
-            DataClassification = CustomerContent;
         }
         field(429; "Print Size 29"; Code[10])
         {
 
             Caption = 'Print Size 29';
-            DataClassification = CustomerContent;
         }
         field(430; "Print Size 30"; Code[10])
         {
 
             Caption = 'Print Size 30';
-            DataClassification = CustomerContent;
         }
         field(431; "Print Size 31"; Code[10])
         {
 
             Caption = 'Print Size 31';
-            DataClassification = CustomerContent;
         }
         field(432; "Print Size 32"; Code[10])
         {
 
             Caption = 'Print Size 32';
-            DataClassification = CustomerContent;
         }
         field(433; "Print Size 33"; Code[10])
         {
 
             Caption = 'Print Size 33';
-            DataClassification = CustomerContent;
         }
         field(434; "Print Size 34"; Code[10])
         {
 
             Caption = 'Print Size 34';
-            DataClassification = CustomerContent;
         }
         field(435; "Print Size 35"; Code[10])
         {
 
             Caption = 'Print Size 35';
-            DataClassification = CustomerContent;
         }
         field(436; "Print Size 36"; Code[10])
         {
 
             Caption = 'Print Size 36';
-            DataClassification = CustomerContent;
         }
         field(437; "Print Size 37"; Code[10])
         {
 
             Caption = 'Print Size 37';
-            DataClassification = CustomerContent;
         }
         field(438; "Print Size 38"; Code[10])
         {
 
             Caption = 'Print Size 38';
-            DataClassification = CustomerContent;
         }
         field(439; "Print Size 39"; Code[10])
         {
 
             Caption = 'Print Size 39';
-            DataClassification = CustomerContent;
         }
         field(440; "Print Size 40"; Code[10])
         {
 
             Caption = 'Print Size 40';
-            DataClassification = CustomerContent;
         }
         field(500; "Country/Region Ref.Size Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Country/Region Ref.Size Code';
             NotBlank = true;
             TableRelation = "Country/Region".Code;
         }
         field(1000; "Sum"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Sum';
             DecimalPlaces = 0 : 2;
         }
         field(31; "Colour Description"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Description = 'BEDAV USC 16.10.15 Text30 => Text50';
             Editable = true;
         }
         field(32; "No. 2"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No. 2';
             TableRelation = Item."No.";
         }
         field(33; "Statistic Colour Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Statistic Colour Code';
             Description = 'BEDAV USC 16.10.15';
             Editable = false;
@@ -1162,7 +968,6 @@ table 5079403 "BET FN Print Matrix Container"
         }
         field(34; "Source Document"; Enum "Warehouse Activity Source Document")
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Document';
             Description = 'FN CLI 15.03.18';
             Editable = false;
@@ -1171,7 +976,6 @@ table 5079403 "BET FN Print Matrix Container"
         {
 
             Caption = 'Source Table';
-            DataClassification = CustomerContent;
             TableRelation = AllObj."Object ID" where("Object Type" = const(Table));
         }
     }
@@ -1625,8 +1429,8 @@ table 5079403 "BET FN Print Matrix Container"
     var
         RecRef_LTR: RecordRef;
         FieldRef_LFR: FieldRef;
-        SizeNo_L: Integer;
         DecimalBuffer_L: Decimal;
+        SizeNo_L: Integer;
     begin
         // FN TB 22.05.14 ...
         RecRef_LTR.GetTable(PrintMatrixContainer_PT);
@@ -1662,8 +1466,8 @@ table 5079403 "BET FN Print Matrix Container"
     local procedure GetSizeFieldNo(PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; Size_P: Code[10]): Integer
     var
         RecRef_LTR: RecordRef;
-        LoopCounter_L: Integer;
         SizeBuffer_L: Code[10];
+        LoopCounter_L: Integer;
         SizeCount_L: Integer;
     begin
         // FN TB 22.05.14 ...
@@ -1690,8 +1494,8 @@ table 5079403 "BET FN Print Matrix Container"
         ItemVariant_LT: Record "Item Variant";
         RecRef_LTR: RecordRef;
         FieldRef_LFR: FieldRef;
-        FieldCounter_L: Integer;
         InsertSize_L: Boolean;
+        FieldCounter_L: Integer;
     begin
 
         // FN TB 22.05.14 ...

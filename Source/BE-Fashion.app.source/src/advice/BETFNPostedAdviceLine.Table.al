@@ -16,115 +16,95 @@ table 5079420 "BET FN Posted Advice Line"
     {
         field(1; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
             TableRelation = "BET FN Posted Advice Header"."No.";
         }
         field(2; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(3; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(4; "Variant Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant Code';
-            TableRelation = "Item Variant".Code WHERE("Item No." = FIELD("Item No."));
+            TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(5; Description; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(7; "EAN-Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Barode';
             TableRelation = "BET FN EAN";
             ValidateTableRelation = false;
         }
         field(8; "Posted Whse. Receipt No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Posted Whse. Receipt No.';
             TableRelation = "Posted Whse. Receipt Header";
         }
         field(9; "Posted Whse. Receipt Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Posted Whse. Receipt Line No.';
         }
         field(10; "Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Code';
-            TableRelation = Location WHERE("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(12; "Quantity Received"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Quantity Received';
             DecimalPlaces = 0 : 5;
         }
         field(14; "Posting Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Posting Date';
         }
         field(15; "Expected Receipt Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'ETA';
         }
         field(16; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(17; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(19; Size; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(20; "Source No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source No.';
             TableRelation = "Purchase Header"."No." where("Document Type" = const(Order),
                                                            "No." = field("Source No."));
         }
         field(21; "Source Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Line No.';
         }
         field(22; "Not orderd"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Not orderd';
         }
         field(24; "Ignore in Availability"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ignore in Availability';
         }
         field(29; "Item No. 2"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No. 2';
         }
         field(30; "Colour Description"; Text[50])
@@ -138,7 +118,6 @@ table 5079420 "BET FN Posted Advice Line"
         }
         field(32; "Qty. Received Part QM"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Qty. Received Part QM';
         }
         field(33; Comment; Boolean)
@@ -153,27 +132,23 @@ table 5079420 "BET FN Posted Advice Line"
         }
         field(34; "Order Type (variable)"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
             TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
         }
         field(35; "Shortcut Dimension 1 Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = '1,2,1';
             Caption = 'Shortcut Dimension 1 Code';
             TableRelation = "Dimension Value".Code where("Global Dimension No." = const(1));
         }
         field(36; "Shortcut Dimension 2 Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = '1,2,2';
             Caption = 'Shortcut Dimension 2 Code';
             TableRelation = "Dimension Value".Code where("Global Dimension No." = const(2));
         }
         field(37; "Dimension Set ID"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Dimension Set ID';
             Editable = false;
             TableRelation = "Dimension Set Entry";
@@ -185,63 +160,53 @@ table 5079420 "BET FN Posted Advice Line"
         }
         field(38; "Target Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Receiving Location Code';
             TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(39; Canceled; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Storniert';
         }
         field(40; "Canceled Qty."; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Menge storniert';
             DecimalPlaces = 0 : 5;
         }
         field(41; "Origin Order No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Ursprungsbestellnr.';
         }
         field(42; "Gen. Bus. Posting Group"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Gen. Bus. Posting Group';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Gen. Business Posting Group";
         }
         field(43; "Reason Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Reason Code';
             TableRelation = "Reason Code";
         }
         field(44; "Missing Qty. in Adv.Finished"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Missing Qty. in Advice Finished';
             DecimalPlaces = 0 : 2;
         }
         field(45; "Quantity (Base)"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Quantity (Base)';
             DecimalPlaces = 0 : 5;
             Editable = false;
         }
         field(49; "Unit of Measure Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Unit of Measure Code';
             Editable = false;
-            TableRelation = "Item Unit of Measure".Code WHERE("Item No." = field("Item No."));
+            TableRelation = "Item Unit of Measure".Code where("Item No." = field("Item No."));
         }
         field(50; "Qty. per Unit of Measure"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Qty. per Unit of Measure';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -249,7 +214,6 @@ table 5079420 "BET FN Posted Advice Line"
         }
         field(200; Finished; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Finished';
         }
     }
@@ -259,7 +223,7 @@ table 5079420 "BET FN Posted Advice Line"
         key(Key1; "Document No.", "Line No.")
         {
             Clustered = true;
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
             SumIndexFields = "Quantity Received";
         }
         key(Key2; "Item No.", Colour, "Size Run", "Expected Receipt Date")
@@ -267,12 +231,12 @@ table 5079420 "BET FN Posted Advice Line"
         }
         key(Key3; "Item No.", "Variant Code", "Location Code", "Expected Receipt Date")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
             SumIndexFields = "Quantity Received";
         }
         key(Key4; "Source No.", "Source Line No.")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
             SumIndexFields = "Quantity Received";
         }
     }

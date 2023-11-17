@@ -4,25 +4,7 @@
 /// </summary>
 codeunit 5079462 "BET FN IN SLSRPT Mgt"
 {
-    // CZ  14.03.2016 - RemoveBom.
-    //                - FinishEventJournalEntry um Parameter erweitert.
-    //                - UTF-8 Files ergänzt.
-    //                - ArchiveFile.
-    //                - Commit nach Dateitransaktion.
-    // YB  30.11.2016 - Benutzung von Dialog Mgt. statt Dialog ("if GUIALLOWED then" gelöscht)  (Ticket 758).
-    // BL  23.12.2016 - Fkt. CheckINSLSRPTLine angepasst, Get() auf Customer ergänzt (#759).
-    // BL  24.01.2017 - SalesHeader.Find() vor SalesPost.Run().
-    // BL  27.02.2017 - Reklamationsgrund bei Reklamation in Zeilen füllen, Lagerort muss leer oder gleich Umlagerungslagerort sein.
-    // BL  30.07.2018 - CreateItemJournalLine - Real. Brutto VK mitschreiben (#1031).
-    //                - #1056 - Fehlermeldungen angepasst.
-    //                - Anp. CreateItemJournalLine - Geschäftsbuchungsgrp. vom Debitoren verwenden.
-    // SKe 26.08.2021 - FN Ticket 1587 #15263 Batch Processing.
-    // SKe 27.08.2021 - FN Ticket 1579 #15270 Anp. CreateSalesInvoiceHeader().
 
-
-    trigger OnRun()
-    begin
-    end;
 
     var
         HideDialog_G: Boolean;
@@ -35,29 +17,29 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
     procedure ImportFromFile2(FileName_P: Text[2048])
     var
-        INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
-        INSLSRPTHeaderBuffer_LT: Record "BET FN IN SLSRPT Header";
-        INSLSRPTLine_LT: Record "BET FN IN SLSRPT Line";
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";
         EDISetup_LT: Record "BET FN EDI Setup";
+        INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
+        INSLSRPTHeaderBuffer_LT: Record "BET FN IN SLSRPT Header";
         TempINSLSRPTHeader_LTT: Record "BET FN IN SLSRPT Header" temporary;
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        INSLSRPTLine_LT: Record "BET FN IN SLSRPT Line";
         DialogMgt_L: Codeunit "BET FN Dialog Mgt";
-        BETFNEDIStorage: Interface "BET FN EDI Storage";
-        ImportFileList: List of [Text];
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         LineIndex_L: Integer;
-        RecordKey_L: Text[6];
         NextLineNo_L: Integer;
-        PreviousRecordKey_L: Text[6];
-        ConstSeparator_L: Text[1];
-        ConstKeyInformation_L: Text[6];
-        ConstKeyHeader_L: Text[6];
-        ConstKeyLine_L: Text[6];
-        Line_L: Text[1024];
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
         CouldNotBeOpenedErr: Label 'Could not be opened.';
-        UnexpectedRecordKeyErr: Label 'Unexpected Record Key on line %1', Comment = '%1';
         ImportFromFileTxt: Label 'Import from file';
+        UnexpectedRecordKeyErr: Label 'Unexpected Record Key on line %1', Comment = '%1';
         UnknownRecordKeyErr: Label 'Unknown Record Key on line %1', Comment = '%1';
+        ImportFileList: List of [Text];
+        ConstSeparator_L: Text[1];
+        ConstKeyHeader_L: Text[6];
+        ConstKeyInformation_L: Text[6];
+        ConstKeyLine_L: Text[6];
+        PreviousRecordKey_L: Text[6];
+        RecordKey_L: Text[6];
+        Line_L: Text[1024];
     begin
         EDISetup_LT.Get();
         EDISetup_LT.TestField(Separator);
@@ -236,11 +218,11 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         TempCheckedCustomer_LTT: Record Customer temporary;
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        ErrorText_L: Text;
         HasAtLeastOneError_L: Boolean;
-        NoLinesFoundErr: Label 'No lines found';
-        ErrorInLineErr: Label 'Error in line %1', Comment = '%1';
         CheckLinesTxt: Label 'Check Lines: ';
+        ErrorInLineErr: Label 'Error in line %1', Comment = '%1';
+        NoLinesFoundErr: Label 'No lines found';
+        ErrorText_L: Text;
     begin
 
         INSLSPRTHeader_PT."Has Error" := false;
@@ -305,16 +287,16 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         EDISetup_LT: Record "BET FN EDI Setup";
-        INSLSRPTHeaderArchive_LT: Record "BET FN IN SLSRPT Header Arch";
         INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
+        INSLSRPTHeaderArchive_LT: Record "BET FN IN SLSRPT Header Arch";
         GLSetup_LT: Record "General Ledger Setup";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        DateBuffer_L: Date;
-        ErrorText_L: Text;
-        TextText_L: Text;
         CodeBuffer_L: Code[20];
+        DateBuffer_L: Date;
         IDReceiverDoesNotMatchErr: Label 'ID Receiver does not match to Own GLN (%1 %2).', Comment = '%1 %2';
         IsNotValidErr: Label '%1 is not valid for Field %2.', Comment = '%1 %2';
+        ErrorText_L: Text;
+        TextText_L: Text;
     begin
         EDISetup_LT.Get();
 
@@ -420,18 +402,18 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
     procedure CheckINSLSRPTLine(var INSLSPRTHeader_PT: Record "BET FN IN SLSRPT Header"; var INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; var CheckedCustomer_PTT: Record Customer temporary): Boolean
     var
+        EAN_LT: Record "BET FN EAN";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         EDIPartner_LT: Record "BET FN EDI Partner";
-        EAN_LT: Record "BET FN EAN";
         Customer_LT: Record Customer;
-        GenJnlCheckLine_LC: Codeunit "Gen. Jnl.-Check Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        GenJnlCheckLine_LC: Codeunit "Gen. Jnl.-Check Line";
         DateBuffer_L: Date;
-        ErrorText_L: Text;
         DecimalBuffer_L: Decimal;
-        PostingDateNotAllowedErr: Label 'Posting Date not allowed';
-        NotValidErr: Label '%1 not valid.', Comment = '%1';
         DoesNotExistErr: Label '%1 %2 does not exist.', Comment = '%1 %2';
+        NotValidErr: Label '%1 not valid.', Comment = '%1';
+        PostingDateNotAllowedErr: Label 'Posting Date not allowed';
+        ErrorText_L: Text;
     begin
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.");
         EDIErrorCodesSetup_LT.Get();
@@ -545,8 +527,8 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        InternalParticipantNo_L: Code[20];
         Parameter_L: Code[10];
+        InternalParticipantNo_L: Code[20];
         ErrorText_L: Text;
     begin
         //Verk. an -> GLN Verkaufsort + Abteilung, Abteilung ist Optional
@@ -571,22 +553,22 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
     procedure CheckInternalCustomerCodes(var INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; var INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; var CheckedCustomer_PTT: Record Customer temporary): Boolean
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
-        Customer_LT: Record Customer;
         EDIPartner_LT: Record "BET FN EDI Partner";
-        Location_LT: Record Location;
         EDISetup_LT: Record "BET FN EDI Setup";
+        Customer_LT: Record Customer;
+        Location_LT: Record Location;
         ReturnReason_LT: Record "Return Reason";
-        GenJnlCheckLine_LC: Codeunit "Gen. Jnl.-Check Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
+        GenJnlCheckLine_LC: Codeunit "Gen. Jnl.-Check Line";
         DateNotAllowed_L: Boolean;
-        ErrorText_L: Text;
         DoesNotExistErr: Label '%1 %2 does not exist', Comment = '%1 %2';
+        HasToBeEmptyErr: Label '%1 has to be empty or %2 in %3 %4', Comment = '%1 %2 %3 %4';
         IsNotAssignedErr: Label '%1 not assigned to %2 %3', Comment = '%1 %2 %3';
         IsNotDefinedErr: Label '%1 not defined', Comment = '%1';
         IsNotEqualToMasterDataErr: Label '%1 is not equal to Master Data', Comment = '%1';
         PostingDateNotAllowedErr: Label 'Posting Date not allowed.';
-        HasToBeEmptyErr: Label '%1 has to be empty or %2 in %3 %4', Comment = '%1 %2 %3 %4';
+        ErrorText_L: Text;
     begin
 
         EDIErrorCodesSetup_LT.Get();
@@ -790,14 +772,14 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
     procedure CalculateUnitPrice(var INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; var INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; Customer_PT: Record Customer): Boolean
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
-        TempSalesLine_LTT: Record "Sales Line" temporary;
         Currency_LT: Record Currency;
         ItemVariant_LT: Record "Item Variant";
+        TempSalesLine_LTT: Record "Sales Line" temporary;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
-        ErrorText_L: Text;
-        UnitPriceNotFoundErr: Label 'Unit Price not found';
         CannotCalculateRealizedGrossSalesPriceErr: Label 'not able to calculate Relaized Gross Sales Price';
+        UnitPriceNotFoundErr: Label 'Unit Price not found';
+        ErrorText_L: Text;
     begin
         EDIErrorCodesSetup_LT.Get();
 
@@ -976,21 +958,21 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
     procedure ProcessSLSRPTwithSalesOrder(var INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; Invoice_P: Boolean)
     var
         INSLSRPTLine_LT: Record "BET FN IN SLSRPT Line";
-        SalesHeader_LT: Record "Sales Header";
-        SalesShipmentHeader_LT: Record "Sales Shipment Header";
-        SalesShipmentLine_LT: Record "Sales Shipment Line";
         ReturnReceiptHeader_LT: Record "Return Receipt Header";
         ReturnReceiptLine_LT: Record "Return Receipt Line";
+        SalesHeader_LT: Record "Sales Header";
         TempSalesHeaderCreated_LTT: Record "Sales Header" temporary;
         TempSalesInvoiceBuffer_LTT: Record "Sales Header" temporary;
+        SalesShipmentHeader_LT: Record "Sales Shipment Header";
+        SalesShipmentLine_LT: Record "Sales Shipment Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
-        SalesGetShipment_LC: Codeunit "Sales-Get Shipment";
         SalesGetReturnRec_LC: Codeunit "Sales-Get Return Receipts";
+        SalesGetShipment_LC: Codeunit "Sales-Get Shipment";
         NextLineNo_L: Integer;
         CreateDocumentTxt: Label 'Create Document';
-        PostShipmentTxt: Label 'Post Shipment';
         PostInvoiceTxt: Label 'Post Invoice';
+        PostShipmentTxt: Label 'Post Shipment';
     begin
         TempSalesHeaderCreated_LTT.Reset();
         TempSalesHeaderCreated_LTT.DeleteAll();
@@ -1139,8 +1121,8 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
     procedure CreateSalesOrderHeader(INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; Invoice_P: Boolean; var SalesHeaderCreated_LTT: Record "Sales Header" temporary; var SalesHeader_PT: Record "Sales Header")
     var
-        INSLSRPTLine_LT: Record "BET FN IN SLSRPT Line";
         EDISetup_LT: Record "BET FN EDI Setup";
+        INSLSRPTLine_LT: Record "BET FN IN SLSRPT Line";
         Customer_LT: Record Customer;
         CreateReturnOrder_L: Boolean;
     begin
@@ -1270,8 +1252,8 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
     procedure CreateSalesLine(var INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; SalesHeader_PT: Record "Sales Header"; var NextLineNo_P: Integer)
     var
-        SalesLine_LT: Record "Sales Line";
         EDISetup_LT: Record "BET FN EDI Setup";
+        SalesLine_LT: Record "Sales Line";
     begin
         if NextLineNo_P = 0 then begin
             SalesLine_LT.Reset();
@@ -1333,8 +1315,8 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
     var
         INSLSRPTLine_LT: Record "BET FN IN SLSRPT Line";
         ItemJournalLine_LT: Record "Item Journal Line";
-        ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
         CreateDocumentLbl: Label 'Create Document';
     begin
         INSLSRPTLine_LT.Reset();
@@ -1448,10 +1430,10 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
     procedure FillStatisticEntry(var INSLSRPTStatisticEntry_PT: Record "BET FN IN SLSRPT Statistic Ent"; INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; var NextEntryNo_P: Integer)
     var
+        EAN_LT: Record "BET FN EAN";
         INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
         CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
         GLSetup_LT: Record "General Ledger Setup";
-        EAN_LT: Record "BET FN EAN";
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
     begin

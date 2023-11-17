@@ -41,11 +41,11 @@ codeunit 5079375 "BET FN ICDS Delete Purchase"
     local procedure CheckICSalesDocCanBeDeleted(SalesHeader: Record "Sales Header")
     var
         SalesLine: Record "Sales Line";
-        WarehouseShipmentLine: Record "Warehouse Shipment Line";
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
         ShippedNotInvoicedErr: Label 'You can not delete sales document %1. The corresponding sales document %2 in company %3 is not fully invoiced.', Comment = '%1 Sales Doc. No., %2 IC Sales Doc. No., %3 Company Name';
-        WhseShipmentExistsErr: Label 'You can not delete sales order %1. The shipping process in company %2 is in progress.', Comment = '%1 Sales Order No., %2 Company Name';
         WhseReceiptExistsErr: Label 'You can not delete sales return order %1. The receiving process in company %2 is in progress.', Comment = '%1 Sales Return Order No., %2 Company Name';
+        WhseShipmentExistsErr: Label 'You can not delete sales order %1. The shipping process in company %2 is in progress.', Comment = '%1 Sales Order No., %2 Company Name';
     begin
         SalesLine.Reset();
         SalesLine.ChangeCompany(SalesHeader."BET FN ICDS Company Name");

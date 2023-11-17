@@ -5,13 +5,13 @@
 
 codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", "OnBeforeReleaseSalesDoc", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", OnBeforeReleaseSalesDoc, '', false, false)]
     local procedure OnBeforeReleaseSalesDoc_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; SkipCheckReleaseRestrictions: Boolean)
     var
         CustomerBlockReasonMgt_LC: Codeunit "BET FN Customer Block Rsn Mgt";
         ReleaseSalesDocumentFcts_LC: Codeunit "BET FN Release Sales Doc Funcs";
-        SalesPostFunctions_LC: Codeunit "BET FN Sales Posting Functions";
         SalesPostICPostingFunct_LC: Codeunit "BET FN Sales Post IC Post Func";
+        SalesPostFunctions_LC: Codeunit "BET FN Sales Posting Functions";
     begin
         OnBeforeOnBeforeReleaseSalesDoc(SalesHeader, PreviewMode, SkipCheckReleaseRestrictions);
 
@@ -38,15 +38,15 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
         OnBeforeOnAfterReleaseSalesDoc(SalesHeader, PreviewMode, SkipCheckReleaseRestrictions);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", "OnAfterReleaseSalesDoc", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", OnAfterReleaseSalesDoc, '', false, false)]
     local procedure OnAfterReleaseSalesDoc_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; var LinesWereModified: Boolean)
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
-        ReleaseSalesDocumentFcts_LC: Codeunit "BET FN Release Sales Doc Funcs";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
-        BETFNPrepaymentFashionMgt: Codeunit "BET FN Prepayment Fashion Mgt";
-        BETFNMultiChannelMgt: Codeunit "BET FN Multi-Channel Mgt.";
         BETFNICDSPurchaseMgt: Codeunit "BET FN ICDS Purchase Mgt.";
+        BETFNMultiChannelMgt: Codeunit "BET FN Multi-Channel Mgt.";
+        BETFNPrepaymentFashionMgt: Codeunit "BET FN Prepayment Fashion Mgt";
+        ReleaseSalesDocumentFcts_LC: Codeunit "BET FN Release Sales Doc Funcs";
     begin
         OnAfterOnBeforeReleaseSalesDoc(SalesHeader, PreviewMode, LinesWereModified);
 
@@ -78,12 +78,12 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
         OnAfterOnAfterReleaseSalesDoc(SalesHeader, PreviewMode, LinesWereModified);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", "OnAfterReopenSalesDoc", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", OnAfterReopenSalesDoc, '', false, false)]
     local procedure OnAfterReopenSalesDoc_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean)
     var
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
-        ReleaseSalesDocumentFcts_LC: Codeunit "BET FN Release Sales Doc Funcs";
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
+        ReleaseSalesDocumentFcts_LC: Codeunit "BET FN Release Sales Doc Funcs";
     begin
         // [commission] Provisionszeilen zurücksetzen.
         CommissionMgt_LC.ResetSalesCommissionLines(SalesHeader);
@@ -95,7 +95,7 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
         ICPostingMgt_LC.ResetICSourceCompanyInSalesDoc(SalesHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", "OnAfterManualReleaseSalesDoc", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", OnAfterManualReleaseSalesDoc, '', false, false)]
     local procedure OnAfterManualReleaseSalesDoc_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean)
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
@@ -105,11 +105,11 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
             ICPostingMgt_LC.SendICSalesOrderOnRelease(SalesHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", "OnBeforeManualReOpenSalesDoc", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", OnBeforeManualReOpenSalesDoc, '', false, false)]
     local procedure OnBeforeManualReOpenSalesDoc_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean)
     var
-        ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
         BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
+        ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
     begin
         // [intercompany] Prüfen, ob Inbox verarbeitet ist.
         ICPostingMgt_LC.CheckIfInboxIsProcessedBeforeReopen(SalesHeader);
@@ -119,7 +119,7 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
         BETFNICDSSalesMgt.CreateICTransToReOpenSalesDocument(SalesHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", "OnBeforeManualReleaseSalesDoc", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", OnBeforeManualReleaseSalesDoc, '', false, false)]
     local procedure OnBeforeManualReleaseSalesDoc_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean)
     var
         ReleaseSalesDocumentFcts_LC: Codeunit "BET FN Release Sales Doc Funcs";
@@ -128,7 +128,7 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
         ReleaseSalesDocumentFcts_LC.CheckIfUnpostedPrepaymentExists(SalesHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", "OnPerformManualReleaseOnBeforeTestSalesPrepayment", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", OnPerformManualReleaseOnBeforeTestSalesPrepayment, '', false, false)]
     local procedure OnPerformManualReleaseOnBeforeTestSalesPrepayment_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; var IsHandled: Boolean)
     var
         ReleaseSalesDocumentFcts_LC: Codeunit "BET FN Release Sales Doc Funcs";
@@ -137,7 +137,7 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
         ReleaseSalesDocumentFcts_LC.OnPerformManualReleaseOnBeforeTestSalesPrepayment(SalesHeader, PreviewMode, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", "OnCodeOnAfterCalcShouldSetStatusPrepayment", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", OnCodeOnAfterCalcShouldSetStatusPrepayment, '', false, false)]
     local procedure OnCodeOnAfterCalcShouldSetStatusPrepayment_FN(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; var ShouldSetStatusPrepayment: Boolean)
     var
         ReleaseSalesDocumentFcts_LC: Codeunit "BET FN Release Sales Doc Funcs";
@@ -146,7 +146,7 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
         ReleaseSalesDocumentFcts_LC.OnCodeOnAfterCalcShouldSetStatusPrepayment(SalesHeader, PreviewMode, ShouldSetStatusPrepayment);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", "OnBeforeModifySalesDoc", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", OnBeforeModifySalesDoc, '', false, false)]
     local procedure OnBeforeModifySalesDoc(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; var IsHandled: Boolean)
     var
         BETFNMultiChannelMgt: Codeunit "BET FN Multi-Channel Mgt.";
@@ -155,7 +155,7 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
         BETFNMultiChannelMgt.CheckAvailabilityWithItemRequest(SalesHeader, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", "OnBeforeSalesLineFind", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Sales Document", OnBeforeSalesLineFind, '', false, false)]
     local procedure OnBeforeSalesLineFind(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header"; var LinesWereModified: Boolean; var IsHandled: Boolean)
     var
         BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";

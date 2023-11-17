@@ -13,109 +13,93 @@ page 5079450 "BET FN IN PRICAT"
     PageType = Document;
     SourceTable = "BET FN IN PRICAT Header";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Import Date"; Rec."Import Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Import Date.';
+                    ToolTip = 'Specifies the Import Date.';
                     Editable = false;
                 }
                 field("Import Time"; Rec."Import Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Import Time.';
+                    ToolTip = 'Specifies the Import Time.';
                     Editable = false;
                 }
                 field("File Name"; Rec."File Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the File Name.';
+                    ToolTip = 'Specifies the File Name.';
                     Editable = false;
                 }
                 field("Event No."; Rec."Event No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Event No.';
+                    ToolTip = 'Specifies the Event No.';
                     Editable = false;
                 }
                 field("Has Error"; Rec."Has Error")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the document has an error.';
+                    ToolTip = 'Specifies if the document has an error.';
                     Editable = false;
                 }
                 field("Error Text"; Rec."Error Text")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Error Text.';
+                    ToolTip = 'Specifies the Error Text.';
                     Editable = false;
                 }
                 field("Record Key"; Rec."Record Key")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Record Key.';
+                    ToolTip = 'Specifies the Record Key.';
                     Editable = false;
                 }
                 field("Message Name"; Rec."Message Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Message Name.';
+                    ToolTip = 'Specifies the Message Name.';
                     Editable = false;
                 }
                 field("ID Receiver"; Rec."ID Receiver")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Receiver ID.';
+                    ToolTip = 'Specifies the Receiver ID.';
                 }
                 field("Receiver Name"; Rec."Receiver Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Receiver Name.';
+                    ToolTip = 'Specifies the Receiver Name.';
                 }
                 field("ID Sender"; Rec."ID Sender")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sender ID.';
+                    ToolTip = 'Specifies the Sender ID.';
                 }
                 field("GLN Participant Name"; Rec."GLN Participant Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the GLN Participant Name.';
+                    ToolTip = 'Specifies the GLN Participant Name.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor No.';
+                    ToolTip = 'Specifies the Vendor No.';
                 }
             }
             part(Control7; "BET FN IN PRICAT Subpage")
             {
-                ApplicationArea = All;
                 SubPageLink = "Document No." = field("No.");
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part("EDI Sender Information"; "BET FN EDI Participant FactBox")
             {
-                ApplicationArea = All;
                 Caption = 'EDI Sender Information';
                 Provider = Control7;
                 SubPageLink = GLN = field("GLN Vendor"),
@@ -124,7 +108,6 @@ page 5079450 "BET FN IN PRICAT"
             }
             part("EDI ungemappte Informationen"; "BET FN EDI Unmapped Info")
             {
-                ApplicationArea = All;
                 Caption = 'EDI ungemappte Informationen';
                 Provider = Control7;
                 SubPageLink = GLN = field("GLN Vendor"),
@@ -132,15 +115,13 @@ page 5079450 "BET FN IN PRICAT"
             }
             part("EDI Pricat FactBox"; "BET FN EDI PRICAT FactBox")
             {
-                ApplicationArea = All;
                 Caption = 'EDI Pricat FactBox';
                 Provider = Control7;
-                SubPageLink = "Document No." = FIELD("Document No."),
+                SubPageLink = "Document No." = field("Document No."),
                               "Line No." = field("Line No.");
             }
             part("EDI Error Code FactBox"; "BET FN EDI Error Codes Assgd")
             {
-                ApplicationArea = All;
                 Caption = 'EDI Error Code FactBox';
                 Provider = Control7;
                 SubPageLink = "Source Type" = const(5079451),
@@ -149,19 +130,16 @@ page 5079450 "BET FN IN PRICAT"
             }
             part("EDI Item Information"; "BET FN EDI Item Information")
             {
-                ApplicationArea = All;
                 Caption = 'EDI Item Information';
                 Provider = Control7;
                 SubPageLink = Code = field("EAN (internal)");
             }
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -169,27 +147,26 @@ page 5079450 "BET FN IN PRICAT"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("Check &PRICAT")
                 {
-                    ApplicationArea = All;
                     Caption = 'Check PRICAT';
                     ToolTip = 'Check PRICAT';
                     Image = Approve;
-                    ShortCutKey = 'Ctrl+1';
+                    ShortcutKey = 'Ctrl+1';
 
                     trigger OnAction()
                     var
-                        BETFNINPRICATHeader: Record "BET FN IN PRICAT Header";
                         BETFNEDISetup: Record "BET FN EDI Setup";
-                        RecordVariant: Variant;
+                        BETFNINPRICATHeader: Record "BET FN IN PRICAT Header";
                         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
                         //INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
                         CreateConversionsQst: Label 'Check %1 %2 and create possible conversions?', Comment = '%1 %2';
+                        RecordVariant: Variant;
                     begin
                         if Confirm(CreateConversionsQst, false, Rec.TableCaption(), Rec."No.") then begin
                             //INPRICATMgt_LC.CheckINPRICAT(Rec);
@@ -206,11 +183,10 @@ page 5079450 "BET FN IN PRICAT"
                 }
                 action("&Verarbeite IN PRICAT")
                 {
-                    ApplicationArea = All;
                     Caption = 'Verarbeite IN PRICAT';
                     ToolTip = 'Verarbeite IN PRICAT';
                     Image = New;
-                    ShortCutKey = 'Ctrl+2';
+                    ShortcutKey = 'Ctrl+2';
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -226,11 +202,10 @@ page 5079450 "BET FN IN PRICAT"
                 }
                 action("&Process IN PRICAT")
                 {
-                    ApplicationArea = All;
                     Caption = 'Process IN PRICAT';
                     ToolTip = 'Process IN PRICAT';
                     Image = New;
-                    ShortCutKey = 'Ctrl+2';
+                    ShortcutKey = 'Ctrl+2';
 
                     trigger OnAction()
                     //var
@@ -242,7 +217,6 @@ page 5079450 "BET FN IN PRICAT"
                 }
                 action("&Process without Errors")
                 {
-                    ApplicationArea = All;
                     Caption = 'Process without Errors';
                     ToolTip = 'Process without Errors';
                     Image = New;
@@ -257,7 +231,6 @@ page 5079450 "BET FN IN PRICAT"
                 }
                 action("&Beleg manuell archivieren")
                 {
-                    ApplicationArea = All;
                     Caption = 'Beleg manuell archivieren';
                     ToolTip = 'Beleg manuell archivieren';
                     Image = DeleteAllBreakpoints;
@@ -280,9 +253,8 @@ page 5079450 "BET FN IN PRICAT"
                 }
                 action("Archive Document Manually")
                 {
-                    ApplicationArea = All;
                     Caption = 'Archive Document Manually';
-                    Tooltip = 'Archive Document Manually';
+                    ToolTip = 'Archive Document Manually';
                     Image = DeleteAllBreakpoints;
 
                     trigger OnAction()
@@ -302,62 +274,56 @@ page 5079450 "BET FN IN PRICAT"
                 Caption = 'Mapping';
                 action("&Item Categories")
                 {
-                    ApplicationArea = All;
                     Caption = 'Item Categories';
                     ToolTip = 'Item Categories';
                     Image = ItemGroup;
-                    RunObject = Page "BET FN EDI Item Category Conv";
+                    RunObject = page "BET FN EDI Item Category Conv";
                     RunPageView = sorting("Vendor No. internal", "Vendor Item Category Code", "BTE Item Category Code", "MODA Item Category Code");
-                    ShortCutKey = 'Ctrl+3';
+                    ShortcutKey = 'Ctrl+3';
                 }
                 action("&Sizes")
                 {
-                    ApplicationArea = All;
                     Caption = 'Sizes';
                     ToolTip = 'Sizes';
                     Image = Segment;
-                    RunObject = Page "BET FN EDI Size Conversion";
+                    RunObject = page "BET FN EDI Size Conversion";
                     RunPageLink = "Vendor No. internal" = field("Vendor No.");
                     RunPageView = sorting("Vendor No. internal", "Vendor Size Run", "Vendor Size");
-                    ShortCutKey = 'Ctrl+4';
+                    ShortcutKey = 'Ctrl+4';
                 }
                 action("&Brands")
                 {
-                    ApplicationArea = All;
                     Caption = 'Brands';
                     ToolTip = 'Brands';
                     Image = Relationship;
-                    RunObject = Page "BET FN EDI Brand Conversion";
+                    RunObject = page "BET FN EDI Brand Conversion";
                     RunPageLink = "Vendor No. internal" = field("Vendor No.");
                     RunPageView = sorting("Vendor No. internal", "Vendor Brand");
-                    ShortCutKey = 'Ctrl+5';
+                    ShortcutKey = 'Ctrl+5';
                 }
                 action("Seas&ons")
                 {
-                    ApplicationArea = All;
                     Caption = 'Seasons';
                     ToolTip = 'Seasons';
                     Image = Calendar;
-                    RunObject = Page "BET FN EDI Season Conversion";
+                    RunObject = page "BET FN EDI Season Conversion";
                     RunPageLink = "Vendor No. internal" = field("Vendor No.");
                     RunPageView = sorting("Vendor No. internal", "Vendor Season");
-                    ShortCutKey = 'Ctrl+6';
+                    ShortcutKey = 'Ctrl+6';
                 }
                 action("&Colours")
                 {
-                    ApplicationArea = All;
                     Caption = 'Colours';
                     ToolTip = 'Colours';
                     Image = Category;
-                    RunObject = Page "BET FN EDI Colour Conversion";
+                    RunObject = page "BET FN EDI Colour Conversion";
                     RunPageLink = "Vendor No. internal" = field("Vendor No.");
                     RunPageView = sorting("Vendor No. internal", "Vendor Colour", "Vendor Colour Text");
-                    ShortCutKey = 'Ctrl+7';
+                    ShortcutKey = 'Ctrl+7';
                 }
             }
             action(DownloadFile)
             {
-                ApplicationArea = All;
                 Caption = 'Download file';
                 ToolTip = 'Downloads the file';
                 Image = Export;
@@ -425,8 +391,8 @@ page 5079450 "BET FN IN PRICAT"
     var
         BETFNEDISetup: Record "BET FN EDI Setup";
         BETFNINPRICATHeader2: Record "BET FN IN PRICAT Header";
-        RecordVariant: Variant;
         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+        RecordVariant: Variant;
     begin
         BETFNINPRICATHeader2 := BETFNINPRICATHeader;
         BETFNINPRICATHeader2.SetRecFilter();

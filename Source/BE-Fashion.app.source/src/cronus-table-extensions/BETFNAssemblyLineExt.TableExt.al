@@ -75,8 +75,8 @@ tableextension 5407842 "BET FN Assembly Line Ext" extends "Assembly Line"
 
             trigger OnValidate()
             var
-                EAN_LT: Record "BET FN EAN";
                 AssemblyLine_LT: Record "Assembly Line";
+                EAN_LT: Record "BET FN EAN";
                 FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
             begin
                 TestField(Type, Type::Item);

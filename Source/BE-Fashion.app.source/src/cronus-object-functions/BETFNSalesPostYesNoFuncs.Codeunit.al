@@ -4,9 +4,7 @@
 /// </summary>
 codeunit 5079430 "BET FN Sales Post Yes No Funcs"
 {
-    trigger OnRun()
-    begin
-    end;
+
 
     procedure SalesPostYesNo_FN(var SalesHeader_PT: Record "Sales Header"; var HideDialog_P: Boolean; var IsHandled_P: Boolean)
     var
@@ -45,9 +43,9 @@ codeunit 5079430 "BET FN Sales Post Yes No Funcs"
     local procedure ConfirmPost(var SalesHeader: Record "Sales Header"): Boolean
     var
         Selection: Integer;
-        ShipInvoiceQst: Label '&Ship,&Invoice,Ship &and Invoice';
         PostConfirmQst: Label 'Do you want to post the %1?', Comment = '%1 = Document Type';
         ReceiveInvoiceQst: Label '&Receive,&Invoice,Receive &and Invoice';
+        ShipInvoiceQst: Label '&Ship,&Invoice,Ship &and Invoice';
         ShipTxt: Label '&Ship';
     begin
         // beterna SKe 24.04.2019

@@ -13,60 +13,52 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("No."; Rec."No.")
                 {
-                    Tooltip = 'Specifies the value of the No. field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the No. field.';
                     Editable = false;
                     Importance = Promoted;
                 }
                 field("Model No."; Rec."BET FN Model No")
                 {
-                    Tooltip = 'Specifies the value of the Model No. field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Model No. field.';
                     Editable = false;
                     Importance = Promoted;
                 }
                 field("Model No. 2"; Rec."BET FN Model No 2")
                 {
-                    Tooltip = 'Specifies the value of the Model No. 2 field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Model No. 2 field.';
                     Editable = false;
                 }
                 field(Description; Rec.Description)
                 {
-                    Tooltip = 'Specifies the value of the Description field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Description field.';
                     Editable = false;
                 }
             }
             part(SubPage; "BET FN Prod BOM Colour VrntsS")
             {
-                ApplicationArea = All;
                 SubPageLink = "Item No." = field("BET FN Model No");
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control50000; "BET FN Item Picture Part")
             {
-                ApplicationArea = All;
-                SubPageLink = "No." = FIELD("BET FN Model No");
+                SubPageLink = "No." = field("BET FN Model No");
                 SubPageView = sorting("No.");
             }
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -74,18 +66,17 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("Model &BOM")
             {
                 Caption = 'Model BOM';
                 action("Prod. &BOM (Details)")
                 {
-                    ApplicationArea = All;
                     Caption = 'Prod. BOM (Details)';
                     ToolTip = 'Prod. BOM (Details)';
                     Image = BOM;
-                    RunObject = Page "BET FN Prod BOM Variant";
+                    RunObject = page "BET FN Prod BOM Variant";
                     RunPageLink = "No." = field("No.");
                 }
                 separator(Action1117300013)
@@ -93,7 +84,6 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
                 }
                 action("&Colour Matrix")
                 {
-                    ApplicationArea = All;
                     Caption = 'Colour Matrix';
                     ToolTip = 'Colour Matrix';
                     Image = AnalysisViewDimension;
@@ -108,7 +98,6 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
                 }
                 action("Size &matrix")
                 {
-                    ApplicationArea = All;
                     Caption = 'Size matrix';
                     ToolTip = 'Size matrix';
                     Image = AnalysisView;
@@ -123,9 +112,8 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
                 }
                 action("&Größenverbrauch")
                 {
-                    ApplicationArea = All;
                     Caption = 'Sizes Consumption';
-                    Tooltip = 'Sizes Consumption';
+                    ToolTip = 'Sizes Consumption';
                     Image = ConsumptionJournal;
                     Visible = false;
                     Enabled = false;
@@ -147,9 +135,8 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
                 }
                 action("Sizes Consumption")
                 {
-                    ApplicationArea = All;
                     Caption = 'Sizes Consumption';
-                    Tooltip = 'Sizes Consumption';
+                    ToolTip = 'Sizes Consumption';
                     Image = ConsumptionJournal;
 
                     trigger OnAction()
@@ -166,14 +153,13 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             group("&Functions")
             {
                 Caption = 'Functions';
                 action("&BOM Model Variants create")
                 {
-                    ApplicationArea = All;
                     Caption = 'BOM Model Variants create';
                     ToolTip = 'BOM Model Variants create';
                     Image = BulletList;

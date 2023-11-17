@@ -17,7 +17,7 @@ report 5581062 "BET FN Whse Rcpt Freight List"
             }
             dataitem(SendHeaderFields; "Integer")
             {
-                DataItemTableView = SORTING(Number) WHERE(Number = const(1));
+                DataItemTableView = sorting(Number) where(Number = const(1));
                 column(ShipToAddr1; BuyfromAddr[1])
                 {
                 }
@@ -238,8 +238,8 @@ report 5581062 "BET FN Whse Rcpt Freight List"
 
                     trigger OnAfterGetRecord()
                     var
-                        Item: Record Item;
                         SizesAssigned: Record "BET FN Sizes Assigned";
+                        Item: Record Item;
                     begin
                         Item.Get("Item No.");
                         ItemDescription := Item.Description;
@@ -279,29 +279,29 @@ report 5581062 "BET FN Whse Rcpt Freight List"
     var
         CompanyInformation: Record "Company Information";
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
-        FormatAddress: Codeunit "Format Address";
         FashionLayoutMgt: Codeunit "BET FN Fashion Layout Mgt";
-        FooterArray: array[4, 4] of Text[50];
-        BuyfromAddr: array[8] of Text[50];
-        CompAddr: array[8] of Text[50];
-        ItemDescription: Text[100];
-        TotalQty: Decimal;
+        FormatAddress: Codeunit "Format Address";
         PrintLogo: Boolean;
         ItemNo: Code[20];
-        WhseRcptFreightListLbl: Label 'Warehouse Receipt Freight List';
-        WhseRcptFreightListNoLbl: Label 'Whse. Reciept Freight List No.';
-        PhoneNoLbl: Label 'Phone No.';
+        TotalQty: Decimal;
+        ColourLbl: Label 'Colour';
+        DescriptionLbl: Label 'Description';
+        EmailLbl: Label 'E-Mail';
         FaxNoLbl: Label 'Fax No.';
         HomepageLbl: Label 'Homepage';
-        EmailLbl: Label 'E-Mail';
-        SrLbl: Label 'Size Run';
+        ItemNoLbl: Label 'Item No.';
+        PhoneNoLbl: Label 'Phone No.';
         QuantityLbl: Label 'Quantity';
         SizeLbl: Label 'Size';
+        SrLbl: Label 'Size Run';
         UomLbl: Label 'Unit of Measure';
-        ColourLbl: Label 'Colour';
-        ItemNoLbl: Label 'Item No.';
-        DescriptionLbl: Label 'Description';
+        WhseRcptFreightListLbl: Label 'Warehouse Receipt Freight List';
+        WhseRcptFreightListNoLbl: Label 'Whse. Reciept Freight List No.';
         WhseRcptPackageNoLbl: Label 'Whse. Receipt Package No.';
+        BuyfromAddr: array[8] of Text[50];
+        CompAddr: array[8] of Text[50];
+        FooterArray: array[4, 4] of Text[50];
+        ItemDescription: Text[100];
 
     local procedure FormatAddressFields(VendorNo: Code[20])
     var

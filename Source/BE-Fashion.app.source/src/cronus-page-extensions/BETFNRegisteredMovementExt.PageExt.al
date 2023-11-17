@@ -11,7 +11,7 @@ pageextension 5407886 "BET FN Registered Movement Ext" extends "Registered Movem
             field("BET FN Transport Medium"; Rec."BET FN Transport Medium")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Transport Medium.';
+                ToolTip = 'Specifies the Transport Medium.';
                 Editable = false;
                 Visible = false;
                 Enabled = false;
@@ -22,7 +22,7 @@ pageextension 5407886 "BET FN Registered Movement Ext" extends "Registered Movem
             field("BET FN Transport Medium Desc"; Rec."BET FN Transport Medium Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Transport Medium Description.';
+                ToolTip = 'Specifies the Transport Medium Description.';
                 Visible = false;
                 Enabled = false;
                 ObsoleteState = Pending;
@@ -32,7 +32,7 @@ pageextension 5407886 "BET FN Registered Movement Ext" extends "Registered Movem
             field("BET FN Warehouse Status"; Rec."BET FN Warehouse Status")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Whse. Status.';
+                ToolTip = 'Specifies the Whse. Status.';
                 Editable = false;
                 Visible = false;
                 Enabled = false;
@@ -46,13 +46,13 @@ pageextension 5407886 "BET FN Registered Movement Ext" extends "Registered Movem
                 field("BET FN Registering By User"; Rec."BET FN Registering By User")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the user that has registered the document.';
+                    ToolTip = 'Specifies the user that has registered the document.';
                     Editable = false;
                 }
                 field("BET FN Registering Time"; Rec."BET FN Registering Time")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Registering Time.';
+                    ToolTip = 'Specifies the Registering Time.';
                     Editable = false;
                     Importance = Additional;
                 }
@@ -71,7 +71,7 @@ pageextension 5407886 "BET FN Registered Movement Ext" extends "Registered Movem
                 field("BET FN Whse Rplnsht Frm Zn"; Rec."BET FN Whse Rplnsht Frm Zn")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the "Whse. Replenishment from Zone".';
+                    ToolTip = 'Specifies the "Whse. Replenishment from Zone".';
                     Caption = 'Whse. Replenishment from Zone';
                     Editable = false;
                 }

@@ -16,7 +16,7 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
             field("BET FN No Commission"; Rec."BET FN No Commission")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies if the document has no commission.';
+                ToolTip = 'Specifies if the document has no commission.';
                 Editable = false;
             }
         }
@@ -26,7 +26,7 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
             field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Payment Terms Description.';
+                ToolTip = 'Specifies the Payment Terms Description.';
             }
         }
 
@@ -35,7 +35,7 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
             field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Payment Method Description.';
+                ToolTip = 'Specifies the Payment Method Description.';
             }
         }
 
@@ -44,7 +44,7 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
             field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Shipment Method Description.';
+                ToolTip = 'Specifies the Shipment Method Description.';
             }
         }
     }
@@ -60,7 +60,7 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
                 {
                     ApplicationArea = All;
                     Caption = 'Create OUT INVOIC';
-                    Tooltip = 'Create OUT INVOIC';
+                    ToolTip = 'Create OUT INVOIC';
                     Image = CreateDocument;
 
                     trigger OnAction()
@@ -84,7 +84,7 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
             {
                 ApplicationArea = All;
                 Caption = 'Create E-Mail Batch';
-                Tooltip = 'Create E-Mail Batch';
+                ToolTip = 'Create E-Mail Batch';
                 Image = MailAttachment;
 
                 trigger OnAction()
@@ -104,7 +104,7 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
             {
                 ApplicationArea = All;
                 Caption = 'No Commission';
-                Tooltip = 'No Commission';
+                ToolTip = 'No Commission';
                 Image = DeactivateDiscounts;
 
                 trigger OnAction()
@@ -121,7 +121,7 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
             {
                 ApplicationArea = All;
                 Caption = 'Commission allowed';
-                Tooltip = 'Commission allowed';
+                ToolTip = 'Commission allowed';
                 Image = ActivateDiscounts;
 
                 trigger OnAction()
@@ -175,9 +175,9 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
             {
                 ApplicationArea = All;
                 Caption = 'E-Mail Entries';
-                Tooltip = 'E-Mail Entries';
+                ToolTip = 'E-Mail Entries';
                 Image = Entries;
-                RunObject = Page "BET FN Email Document Entries";
+                RunObject = page "BET FN Email Document Entries";
                 RunPageLink = "Source Type" = const(112), "Source SystemId" = field(SystemId);
             }
         }
@@ -191,13 +191,13 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
                 {
                     ApplicationArea = All;
                     Caption = 'OUT INVOIC';
-                    Tooltip = 'OUT INVOIC';
+                    ToolTip = 'OUT INVOIC';
                     Image = List;
-                    RunObject = Page "BET FN EDI Export Handler List";
+                    RunObject = page "BET FN EDI Export Handler List";
                     RunPageLink = "Source Type" = const(112),
                                   "Source No." = field("No."),
                                   "Source Subtype" = const(0);
-                    RunPageView = SORTING("Entry No.");
+                    RunPageView = sorting("Entry No.");
                 }
             }
         }
@@ -208,9 +208,9 @@ pageextension 5407815 "BET FN Posted Sales Inv Ext" extends "Posted Sales Invoic
             {
                 ApplicationArea = All;
                 Caption = 'Email Document Entries';
-                Tooltip = 'Show the assigned emails for this document.';
+                ToolTip = 'Show the assigned emails for this document.';
                 Image = Email;
-                RunObject = Page "BET FN Email Document Entries";
+                RunObject = page "BET FN Email Document Entries";
                 RunPageLink = "Source Type" = const(112),
                               "Source SystemId" = field(SystemId);
             }

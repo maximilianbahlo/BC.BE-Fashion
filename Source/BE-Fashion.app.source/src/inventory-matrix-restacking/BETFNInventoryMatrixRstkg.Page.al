@@ -12,10 +12,11 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
     PageType = Document;
     SourceTable = Item;
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Allgemein)
             {
@@ -24,45 +25,38 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the No.';
+                        ToolTip = 'Specifies the No.';
                         Editable = false;
                     }
                     field(Description; Rec.Description)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Description.';
+                        ToolTip = 'Specifies the Description.';
                         Editable = false;
                     }
                     field("Item Category Code"; Rec."Item Category Code")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Item Category Code.';
+                        ToolTip = 'Specifies the Item Category Code.';
                         Editable = false;
                     }
                     field("Vendor No."; Rec."Vendor No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Vendor No.';
+                        ToolTip = 'Specifies the Vendor No.';
                         Editable = false;
                     }
                     field("Vendor Item No."; Rec."Vendor Item No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Vendor Item No.';
+                        ToolTip = 'Specifies the Vendor Item No.';
                         Editable = false;
                     }
                     field("Lines Existing"; LinesExisting_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if lines are existing.';
+                        ToolTip = 'Specifies if lines are existing.';
                         Caption = 'Lines Existing (F9)';
                         Editable = false;
                     }
                     field("Restacking Quantity"; Restacking_Quantity)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Restacking Quantity.';
+                        ToolTip = 'Specifies the Restacking Quantity.';
                         Caption = 'Current Quantity';
 
                         trigger OnValidate()
@@ -76,8 +70,7 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                     ShowCaption = false;
                     field("Colour Filter Text"; ColourFilterText_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Colour Filter.';
+                        ToolTip = 'Specifies the Colour Filter.';
                         Caption = 'Colourfilter';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -105,8 +98,7 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                     }
                     field("Size Run Filter Text"; SizeRunFilterText_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Size Run Filter.';
+                        ToolTip = 'Specifies the Size Run Filter.';
                         Caption = 'Size Run Filter';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -135,8 +127,7 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                     }
                     field("Date Filter Text"; DateFilterText_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Date Filter for Purchase Orders.';
+                        ToolTip = 'Specifies the Date Filter for Purchase Orders.';
                         Caption = 'Date Filter Purchase Orders';
 
                         trigger OnValidate()
@@ -149,19 +140,16 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                     }
                     field("Show Inventory"; ShowInventory_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if the inventory will be shown.';
+                        ToolTip = 'Specifies if the inventory will be shown.';
                         Caption = 'Inventory';
                     }
                     field(Inventory; Rec.Inventory)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Inventory.';
+                        ToolTip = 'Specifies the Inventory.';
                     }
                     field("Show Sale"; ShowSale_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if the sales will be shown.';
+                        ToolTip = 'Specifies if the sales will be shown.';
                         Caption = 'Sale';
 
                         trigger OnValidate()
@@ -171,13 +159,11 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                     }
                     field("Sales (Qty.)"; Rec."Sales (Qty.)")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the quantity of sales.';
+                        ToolTip = 'Specifies the quantity of sales.';
                     }
                     field("Show Purchase Order"; ShowPurchaseOrder_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if purchase orders will be shown.';
+                        ToolTip = 'Specifies if purchase orders will be shown.';
                         Caption = 'Purchase Order';
 
                         trigger OnValidate()
@@ -187,15 +173,13 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                     }
                     field("Qty. on Purch. Order"; Rec."Qty. on Purch. Order")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the quantity in purchase orders.';
+                        ToolTip = 'Specifies the quantity in purchase orders.';
                     }
                 }
             }
             part(MatrixSub; "BET FN Invt Mtx Subp Rstkg")
             {
-                ApplicationArea = All;
-                SubPageLink = "Item No." = FIELD("No.");
+                SubPageLink = "Item No." = field("No.");
             }
             group(Lieferdaten)
             {
@@ -204,30 +188,26 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                     ShowCaption = false;
                     field("First Shipment"; FirstShipment)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the date of the First Shipment.';
+                        ToolTip = 'Specifies the date of the First Shipment.';
                         Caption = 'First Shipment';
                         Editable = false;
                     }
                     field("First Shipped Qty."; FirstShippedQty)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the quantity of the First Shipment.';
+                        ToolTip = 'Specifies the quantity of the First Shipment.';
                         Caption = 'Qty. First Shipment';
                         DecimalPlaces = 0 : 2;
                         Editable = false;
                     }
                     field("Last Shipment"; LastShipment)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the date of the Last Shipment.';
+                        ToolTip = 'Specifies the date of the Last Shipment.';
                         Caption = 'Last Shipment';
                         Editable = false;
                     }
                     field("Last Shipped Qty."; LastShippedQty)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Quantity of the Last Shipment.';
+                        ToolTip = 'Specifies the Quantity of the Last Shipment.';
                         Caption = 'Qty. Last Shipment';
                         DecimalPlaces = 0 : 2;
                         Editable = false;
@@ -238,15 +218,13 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                     ShowCaption = false;
                     field("Next Shipment"; NextShipment)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the date of the Next Shipment.';
+                        ToolTip = 'Specifies the date of the Next Shipment.';
                         Caption = 'Next Shipment';
                         Editable = false;
                     }
                     field("Purch Qty."; PurchQty)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Quantity of the Next Shipment.';
+                        ToolTip = 'Specifies the Quantity of the Next Shipment.';
                         Caption = 'Qty. Next Shipment';
                         DecimalPlaces = 0 : 2;
                         Editable = false;
@@ -254,7 +232,7 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             // part(AttachmentPreviewPart; "Attachment Preview Part")
             // {
@@ -266,7 +244,6 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
             // }
             part(ItemPicturePart; "BET FN Item Picture Part")
             {
-                ApplicationArea = All;
                 Provider = MatrixSub;
                 SubPageLink = "No." = field("Item No.");
                 SubPageView = sorting("No.");
@@ -274,7 +251,6 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
-                ApplicationArea = All;
                 Provider = MatrixSub;
                 Visible = UseAssignedColours;
                 SubPageLink = "Item No." = field("Item No."),
@@ -282,7 +258,6 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
             }
             part(Control5079240; "BET FN Fashion Item Dtl Part")
             {
-                ApplicationArea = All;
                 SubPageLink = "No." = field("No."),
                               "Date Filter" = field("Date Filter"),
                               "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
@@ -299,13 +274,12 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(UpdateMatrixAction)
             {
-                ApplicationArea = All;
                 Caption = 'Update Inventory Matrix';
-                Tooltip = 'Update Inventory Matrix';
+                ToolTip = 'Update Inventory Matrix';
                 Image = Refresh;
 
                 trigger OnAction()
@@ -315,11 +289,10 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
             }
             action(Statistics)
             {
-                ApplicationArea = All;
                 Caption = 'Statistics';
-                Tooltip = 'Statistics';
+                ToolTip = 'Statistics';
                 Image = Statistics;
-                ShortCutKey = 'F7';
+                ShortcutKey = 'F7';
 
                 trigger OnAction()
                 var
@@ -333,9 +306,8 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                 Caption = 'Release';
                 action(ReleasePrint)
                 {
-                    ApplicationArea = All;
                     Caption = 'Release and Print';
-                    Tooltip = 'Release and Print';
+                    ToolTip = 'Release and Print';
                     Image = ReleaseDoc;
 
                     trigger OnAction()
@@ -350,9 +322,8 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                 }
                 action(ReleaseMail)
                 {
-                    ApplicationArea = All;
                     Caption = 'Release and Send Mail';
-                    Tooltip = 'Release and Send Mail';
+                    ToolTip = 'Release and Send Mail';
                     Image = ReleaseDoc;
 
                     trigger OnAction()
@@ -367,13 +338,12 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                 }
             }
         }
-        area(navigation)
+        area(Navigation)
         {
             action(RegRestocking)
             {
-                ApplicationArea = All;
                 Caption = 'reg. Restockings';
-                Tooltip = 'Show Reg. Inv. Restacking Lines';
+                ToolTip = 'Show Reg. Inv. Restacking Lines';
                 Image = RegisteredDocs;
 
                 trigger OnAction()
@@ -387,13 +357,12 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
                 end;
             }
         }
-        area(reporting)
+        area(Reporting)
         {
             action(Preview)
             {
-                ApplicationArea = All;
                 Caption = 'Preview';
-                Tooltip = 'Preview';
+                ToolTip = 'Preview';
                 Image = "Report";
 
                 trigger OnAction()
@@ -569,26 +538,26 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         FashionEntry: Record "Item Ledger Entry";
         PurchaseLine: Record "Purchase Line";
-        FirstShippedQty: Decimal;
-        LastShippedQty: Decimal;
-        PurchQty: Decimal;
-        FirstShipment: Date;
-        LastShipment: Date;
-        NextShipment: Date;
-        ColourFilterText_G: Text[30];
-        SizeRunFilterText_G: Text[30];
-        DateFilterText_G: Text[60];
-        ShowInventory_G: Boolean;
-        ShowSale_G: Boolean;
-        ShowPurchase_G: Boolean;
-        ShowPurchaseOrder_G: Boolean;
-        Restacking_Type: Option Deliver,Receive;
-        Restacking_Quantity: Integer;
         // LinesCalculated_G: Boolean;
         // ItemPosition_GT: Record Item;
         LinesExisting_G: Boolean;
+        ShowInventory_G: Boolean;
+        ShowPurchase_G: Boolean;
+        ShowPurchaseOrder_G: Boolean;
+        ShowSale_G: Boolean;
         UpdateMatrix_G: Boolean;
         UseAssignedColours: Boolean;
+        FirstShipment: Date;
+        LastShipment: Date;
+        NextShipment: Date;
+        FirstShippedQty: Decimal;
+        LastShippedQty: Decimal;
+        PurchQty: Decimal;
+        Restacking_Quantity: Integer;
+        Restacking_Type: Option Deliver,Receive;
+        ColourFilterText_G: Text[30];
+        SizeRunFilterText_G: Text[30];
+        DateFilterText_G: Text[60];
 
     procedure UpdateLinesExisting()
     var

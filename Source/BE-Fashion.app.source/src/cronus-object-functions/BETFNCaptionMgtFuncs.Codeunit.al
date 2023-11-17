@@ -5,11 +5,6 @@
 codeunit 5079429 "BET FN Caption Mgt Funcs"
 {
 
-    // Codeunit contains functions from COD42, COD343 (C/AL)
-
-    trigger OnRun()
-    begin
-    end;
 
     /// <summary>
     /// Get shortcut/ global dimension as caption
@@ -130,11 +125,11 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
     local procedure GetSizeAndTranslate(CaptionExpr_P: Text[80]): Text[30]
     var
         Size_LT: Record "BET FN Sizes Assigned";
-        SizeRunType_L: Text[80];
-        SizeFieldRef_L: Text[80];
         CommaPosition_L: Integer;
-        k_L: Integer;
         i_L: Integer;
+        k_L: Integer;
+        SizeFieldRef_L: Text[80];
+        SizeRunType_L: Text[80];
     begin
         CommaPosition_L := StrPos(CaptionExpr_P, ',');
         if (CommaPosition_L > 0) then begin
@@ -159,10 +154,10 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
 
     local procedure SizeTranslate_FN(CaptionExpr_P: Text[80]): Text[30]
     var
-        SizeRunType_L: Text[80];
-        SizeFieldRef_L: Text[80];
-        SizeText_L: Text[80];
         CommaPosition_L: Integer;
+        SizeFieldRef_L: Text[80];
+        SizeRunType_L: Text[80];
+        SizeText_L: Text[80];
     begin
         CommaPosition_L := StrPos(CaptionExpr_P, ',');
         if (CommaPosition_L > 0) then begin
@@ -182,9 +177,9 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
     local procedure DimTranslate(CaptionExpr_P: Text[80]): Text[30]
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        CommaPosition_L: Integer;
         DimFieldRef_L: Text[80];
         DimText_L: Text[80];
-        CommaPosition_L: Integer;
     begin
         CommaPosition_L := StrPos(CaptionExpr_P, ',');
         if (CommaPosition_L > 0) then begin
@@ -373,11 +368,11 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
         RR_L: RecordRef;
         FR_L: FieldRef;
         PlanningDocumentNo_L: Code[20];
+        CommaPosition_L: Integer;
+        PlanningDocumentIndexNo_L: Integer;
         PlanningDocumentLevelvert_L: Text[30];
         FieldCaptionText_L: array[3] of Text[50];
         Filtertext_L: Text[1024];
-        PlanningDocumentIndexNo_L: Integer;
-        CommaPosition_L: Integer;
     begin
         CommaPosition_L := StrPos(CaptionExpr_P, ',');
         if (CommaPosition_L > 0) then begin
@@ -414,11 +409,11 @@ codeunit 5079429 "BET FN Caption Mgt Funcs"
     local procedure DimCaptionClassTranslate(Language: Integer; CaptionExpr: Text): Text
     var
         GeneralLedgerSetup_LT: Record "General Ledger Setup";
-        DimCaptionType: Text[80];
+        CommaPosition: Integer;
         DimCaptionRef: Text[80];
+        DimCaptionType: Text[80];
         DimOptionalParam1: Text[80];
         DimOptionalParam2: Text[80];
-        CommaPosition: Integer;
     begin
         // DIMCAPTIONTYPE
         // <DataType>   := [SubString]

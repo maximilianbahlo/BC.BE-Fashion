@@ -5,20 +5,18 @@
 table 5138686 "BET FN Property Template"
 {
     Caption = 'Property Template';
-    DrillDownPageID = "BET FN Property Template";
-    LookupPageID = "BET FN Property Template";
+    DrillDownPageId = "BET FN Property Template";
+    LookupPageId = "BET FN Property Template";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(2; Description; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
     }

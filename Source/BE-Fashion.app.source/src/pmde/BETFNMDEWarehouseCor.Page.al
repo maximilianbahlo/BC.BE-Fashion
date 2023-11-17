@@ -13,18 +13,17 @@ page 5407716 "BET FN MDE Warehouse Cor"
     SourceTable = "BET FN MDE Process";
     SourceTableTemporary = true;
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
             {
-                ApplicationArea = All;
             }
             usercontrol(BETADDButton; "BET ADD Button")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -38,7 +37,6 @@ page 5407716 "BET FN MDE Warehouse Cor"
             }
             usercontrol(BETFNScanField; "BET ADD ScanField")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -52,7 +50,6 @@ page 5407716 "BET FN MDE Warehouse Cor"
             }
             usercontrol(BETADDToggleSwitch; "BET ADD ToggleSwitch")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -66,48 +63,39 @@ page 5407716 "BET FN MDE Warehouse Cor"
             }
             field("Reason Code"; Rec."Reason Code")
             {
-                Tooltip = 'Specifies the value of the Reason Code field.';
-                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the Reason Code field.';
             }
             field("Location Code"; Rec."Location Code")
             {
-                Tooltip = 'Specifies the value of the Location Code field.';
-                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the Location Code field.';
             }
             field("Zone Code"; Rec."Zone Code")
             {
-                Tooltip = 'Specifies the value of the Zone Code field.';
-                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the Zone Code field.';
             }
             field("Bin Code"; Rec."Bin Code")
             {
-                Tooltip = 'Specifies the value of the Bin Code field.';
-                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the Bin Code field.';
             }
             field("Item No."; Rec."Item No.")
             {
-                Tooltip = 'Specifies the value of the Item No. field.';
-                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the Item No. field.';
             }
             field(Colour; Rec.Colour)
             {
-                Tooltip = 'Specifies the value of the Colour field.';
-                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the Colour field.';
             }
             field("Size Run"; Rec."Size Run")
             {
-                Tooltip = 'Specifies the value of the Size Run field.';
-                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the Size Run field.';
             }
             field(Size; Rec.Size)
             {
-                Tooltip = 'Specifies the value of the Size field.';
-                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the Size field.';
             }
             field(Quantity; Rec.Quantity)
             {
-                Tooltip = 'Specifies the value of the Quantity field.';
-                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the Quantity field.';
 
                 trigger OnAssistEdit()
                 begin
@@ -116,21 +104,19 @@ page 5407716 "BET FN MDE Warehouse Cor"
             }
             field("Total Quantity"; Rec."Total Quantity")
             {
-                Tooltip = 'Specifies the value of the Total Quantity field.';
-                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the Total Quantity field.';
             }
         }
     }
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Select Location")
             {
-                ApplicationArea = All;
                 Caption = 'Select Location';
-                Tooltip = 'Select Location';
+                ToolTip = 'Select Location';
                 Image = Warehouse;
 
                 trigger OnAction()
@@ -140,9 +126,8 @@ page 5407716 "BET FN MDE Warehouse Cor"
             }
             action("Select Reason Code")
             {
-                ApplicationArea = All;
                 Caption = 'Select Reason Code';
-                Tooltip = 'Select Reason Code';
+                ToolTip = 'Select Reason Code';
                 Image = AdjustEntries;
 
                 trigger OnAction()
@@ -152,9 +137,8 @@ page 5407716 "BET FN MDE Warehouse Cor"
             }
             action("Insert Quantity")
             {
-                ApplicationArea = All;
                 Caption = 'Insert Quantity';
-                Tooltip = 'Insert Quantity';
+                ToolTip = 'Insert Quantity';
                 Image = Calculate;
 
                 trigger OnAction()
@@ -163,13 +147,12 @@ page 5407716 "BET FN MDE Warehouse Cor"
                 end;
             }
         }
-        area(navigation)
+        area(Navigation)
         {
             action("Scan Result")
             {
-                ApplicationArea = All;
                 Caption = 'Scan Result';
-                Tooltip = 'Scan Result';
+                ToolTip = 'Scan Result';
                 Image = BarCode;
 
                 trigger OnAction()
@@ -179,11 +162,10 @@ page 5407716 "BET FN MDE Warehouse Cor"
             }
             action("Bin Content")
             {
-                ApplicationArea = All;
                 Caption = 'Bin Content';
-                Tooltip = 'Bin Content';
+                ToolTip = 'Bin Content';
                 Image = BinContent;
-                RunObject = Page "BET FN MDE Bin Content PI";
+                RunObject = page "BET FN MDE Bin Content PI";
                 RunPageLink = "Location Code" = field("Location Code"),
                               "Bin Code" = field("Bin Code");
             }
@@ -260,20 +242,20 @@ page 5407716 "BET FN MDE Warehouse Cor"
 
     var
         TempMDEProcess_GTT: Record "BET FN MDE Process" temporary;
-        ScanState_G: Option Bin,Item,Location;
-        NegativeAdjusmentLbl: Label 'Neg. Adjustment';
         Cancel_G: Boolean;
         NegAdjustment_G: Boolean;
-        ConfirmBeforeCloseQst: Label 'The negative Adjustment was not registered.\Do you really want to close, because the Scan results will be  lost.';
-        CanceldbyUserErr: Label 'Canceld by User.';
-        PostLbl: Label 'Post';
         BinLbl: Label 'Bin';
+        CanceldbyUserErr: Label 'Canceld by User.';
         CancelScanLbl: Label 'Cancel';
+        ConfirmBeforeCloseQst: Label 'The negative Adjustment was not registered.\Do you really want to close, because the Scan results will be  lost.';
         ItemLbl: Label 'Item';
         LocationLbl: Label 'Location';
-        ScannedNoItemErr: Label 'No items scanned.';
+        NegativeAdjusmentLbl: Label 'Neg. Adjustment';
+        PostLbl: Label 'Post';
         ScannedNoBinErr: Label 'A bin must be selected first.';
+        ScannedNoItemErr: Label 'No items scanned.';
         WasPostedMsg: Label 'Warehouse Correction posted.';
+        ScanState_G: Option Bin,Item,Location;
 
     /// <summary>
     /// Initializes the Button controladdin.

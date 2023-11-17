@@ -15,40 +15,40 @@ page 5232607 "BET FN Store Manager Activs"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             cuegroup(Receipts)
             {
                 Caption = 'Receipts';
                 field("Purchase Orders"; Rec."Purchase Orders")
                 {
-                    Tooltip = 'Specifies the value of the Purchase Orders field.';
+                    ToolTip = 'Specifies the value of the Purchase Orders field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "Purchase Order List";
+                    DrillDownPageId = "Purchase Order List";
                 }
                 field("Warehouse Receipts"; Rec."Warehouse Receipts")
                 {
-                    Tooltip = 'Specifies the value of the Warehouse Receipts field.';
+                    ToolTip = 'Specifies the value of the Warehouse Receipts field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "Warehouse Receipts";
+                    DrillDownPageId = "Warehouse Receipts";
                 }
                 field("Sales Return Orders"; Rec."Sales Return Orders")
                 {
-                    Tooltip = 'Specifies the value of the Sales Return Orders field.';
+                    ToolTip = 'Specifies the value of the Sales Return Orders field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "Sales Return Order List";
+                    DrillDownPageId = "Sales Return Order List";
                 }
                 field("Transfer Orders to Location"; Rec."Transfer Orders to Location")
                 {
-                    Tooltip = 'Specifies the value of the Transfer Orders field.';
+                    ToolTip = 'Specifies the value of the Transfer Orders field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "Transfer Orders";
+                    DrillDownPageId = "Transfer Orders";
                 }
                 field(Packages; Rec.Packages)
                 {
-                    Tooltip = 'Specifies the value of the Packages field.';
+                    ToolTip = 'Specifies the value of the Packages field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "BET FN Package List";
+                    DrillDownPageId = "BET FN Package List";
                 }
             }
             cuegroup(Shipments)
@@ -56,39 +56,39 @@ page 5232607 "BET FN Store Manager Activs"
                 Caption = 'Shipments';
                 field("Warehouse Shipments"; Rec."Warehouse Shipments")
                 {
-                    Tooltip = 'Specifies the value of the Warehouse Shipments field.';
+                    ToolTip = 'Specifies the value of the Warehouse Shipments field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "Warehouse Shipment List";
+                    DrillDownPageId = "Warehouse Shipment List";
                 }
                 field("Purchase Return Orders"; Rec."Purchase Return Orders")
                 {
-                    Tooltip = 'Specifies the value of the Purchase Return Orders field.';
+                    ToolTip = 'Specifies the value of the Purchase Return Orders field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "Purchase Return Order List";
+                    DrillDownPageId = "Purchase Return Order List";
                 }
                 field("Transfer Orders from Location"; Rec."Transfer Orders from Location")
                 {
-                    Tooltip = 'Specifies the value of the Transfer Orders field.';
+                    ToolTip = 'Specifies the value of the Transfer Orders field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "Transfer Orders";
+                    DrillDownPageId = "Transfer Orders";
                 }
                 field("Item Request To Ship"; Rec."Item Request To Ship")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the amount of released transfer orders with an outstanding quantity for an item request.';
-                    DrillDownPageID = "Transfer Orders";
+                    DrillDownPageId = "Transfer Orders";
                 }
                 field("Received not informed"; Rec."Received not informed")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the amount of item requests in which the customer has not been informed about the receipt of the item.';
-                    DrillDownPageID = "BET FN Item Requests";
+                    DrillDownPageId = "BET FN Item Requests";
                 }
                 field("Canceled not informed"; Rec."Canceled not informed")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the amount of item requests in which the customer has not been informed about the cancellation.';
-                    DrillDownPageID = "BET FN Item Requests";
+                    DrillDownPageId = "BET FN Item Requests";
                 }
             }
             cuegroup("Price Management/Restacking")
@@ -97,15 +97,15 @@ page 5232607 "BET FN Store Manager Activs"
                 {
                     ApplicationArea = All;
                     Caption = 'Price Mgt. - Posted';
-                    Tooltip = 'Specifies how many prices are posted.';
-                    DrillDownPageID = "BET FN Posted Price Mgt Lt";
+                    ToolTip = 'Specifies how many prices are posted.';
+                    DrillDownPageId = "BET FN Posted Price Mgt Lt";
                 }
                 field("Price Management Completed"; Rec."Price Management Completed")
                 {
                     ApplicationArea = All;
                     Caption = 'Price Mgt. Completed';
-                    Tooltip = 'Specifies how many prices are completed.';
-                    DrillDownPageID = "BET FN Price Mgt";
+                    ToolTip = 'Specifies how many prices are completed.';
+                    DrillDownPageId = "BET FN Price Mgt";
                 }
             }
             cuegroup("Label Print Jobs")
@@ -113,15 +113,15 @@ page 5232607 "BET FN Store Manager Activs"
                 Caption = 'Label Print Jobs';
                 field("Label Print Jobs - Open"; Rec."Label Print Jobs - Open")
                 {
-                    Tooltip = 'Specifies the value of the Label Print Jobs - Open field.';
+                    ToolTip = 'Specifies the value of the Label Print Jobs - Open field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "BET FN Label Print Jobs";
+                    DrillDownPageId = "BET FN Label Print Jobs";
                 }
                 field("Label Print Jobs - Released"; Rec."Label Print Jobs - Released")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the value of the Label Print Jobs - Released field.';
-                    DrillDownPageID = "BET FN Label Print Jobs";
+                    ToolTip = 'Specifies the value of the Label Print Jobs - Released field.';
+                    DrillDownPageId = "BET FN Label Print Jobs";
                 }
             }
         }
@@ -129,7 +129,7 @@ page 5232607 "BET FN Store Manager Activs"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Set Up Cues")
             {
@@ -152,7 +152,7 @@ page 5232607 "BET FN Store Manager Activs"
                 ApplicationArea = All;
                 Caption = 'New Campaign';
                 Image = Campaign;
-                RunObject = Page "Campaign Card";
+                RunObject = page "Campaign Card";
                 RunPageMode = Create;
                 ToolTip = 'New Campaign';
             }
@@ -161,7 +161,7 @@ page 5232607 "BET FN Store Manager Activs"
                 ApplicationArea = All;
                 Caption = 'New Salesperson';
                 Image = SalesPerson;
-                RunObject = Page "Salesperson/Purchaser Card";
+                RunObject = page "Salesperson/Purchaser Card";
                 RunPageMode = Create;
                 ToolTip = 'New Salesperson';
             }

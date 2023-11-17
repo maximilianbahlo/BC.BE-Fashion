@@ -13,16 +13,14 @@ page 5079413 "BET FN Outstd Ords ItemCat Prd"
 
     layout
     {
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }

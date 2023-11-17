@@ -21,29 +21,29 @@ pageextension 5079224 "BET FN Value Entries Ext" extends "Value Entries"
             field("BET FN Variant Code"; Rec."Variant Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Variant Code.';
+                ToolTip = 'Specifies the Variant Code.';
                 Visible = false;
             }
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Colour.';
+                ToolTip = 'Specifies the Colour.';
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size Run.';
+                ToolTip = 'Specifies the Size Run.';
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size.';
+                ToolTip = 'Specifies the Size.';
             }
 
             field("BET FN Reason Code"; Rec."Reason Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Reason Code.';
+                ToolTip = 'Specifies the Reason Code.';
             }
         }
 
@@ -57,33 +57,33 @@ pageextension 5079224 "BET FN Value Entries Ext" extends "Value Entries"
             field("BET FN Cost Amount Change LCY"; Rec."BET FN Cost Amount Change LCY")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Cost Amount Change (LCY).';
+                ToolTip = 'Specifies the Cost Amount Change (LCY).';
                 Visible = false;
             }
             field("BET FN Real Gs Sales Pr LCY"; Rec."BET FN Real Gs Sales Pr LCY")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Realized Gross Sales Price (LCY).';
+                ToolTip = 'Specifies the Realized Gross Sales Price (LCY).';
             }
             field("BET FN Gross Sales Amount LCY"; Rec."BET FN Gross Sales Amount LCY")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Gross Sales Amount (LCY).';
+                ToolTip = 'Specifies the Gross Sales Amount (LCY).';
             }
             field("BET FN Discount Amount Gs LCY"; Rec."BET FN Discount Amount Gs LCY")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Discount Amount Gross (LCY).';
+                ToolTip = 'Specifies the Discount Amount Gross (LCY).';
             }
             field("BET FN Realized Gs Sales Amt"; Rec."BET FN Realized Gs Sales Amt")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Realized Gross Sales Amount.';
+                ToolTip = 'Specifies the Realized Gross Sales Amount.';
             }
             field("BET FN Cost Amount LCY"; Rec."BET FN Cost Amount LCY")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Cost Amount (LCY).';
+                ToolTip = 'Specifies the Cost Amount (LCY).';
             }
         }
 
@@ -92,7 +92,7 @@ pageextension 5079224 "BET FN Value Entries Ext" extends "Value Entries"
             field("BET FN Item Category Code"; Rec."BET FN Item Category Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Item Category Code.';
+                ToolTip = 'Specifies the Item Category Code.';
             }
         }
 
@@ -135,9 +135,9 @@ pageextension 5079224 "BET FN Value Entries Ext" extends "Value Entries"
                 Caption = 'Item Ledger Entries';
                 ToolTip = 'Item Ledger Entries';
                 Image = ItemLedger;
-                RunObject = Page "Item Ledger Entries";
+                RunObject = page "Item Ledger Entries";
                 RunPageLink = "Entry No." = field("Item Ledger Entry No.");
-                ShortCutKey = 'Ctrl+F7';
+                ShortcutKey = 'Ctrl+F7';
             }
             action("BET FN &Sales Value Entries")
             {
@@ -145,10 +145,10 @@ pageextension 5079224 "BET FN Value Entries Ext" extends "Value Entries"
                 Caption = 'Sales Value Entries';
                 ToolTip = 'Sales Value Entries';
                 Image = ValueLedger;
-                RunObject = Page "BET FN Stock Value Entries";
+                RunObject = page "BET FN Stock Value Entries";
                 RunPageLink = "Item Ledger Entry No." = field("Entry No.");
                 RunPageView = sorting("Item Ledger Entry No.", Adjustment, "Posting Date");
-                ShortCutKey = 'Ctrl+F6';
+                ShortcutKey = 'Ctrl+F6';
             }
         }
     }

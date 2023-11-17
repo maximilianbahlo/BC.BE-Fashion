@@ -4,38 +4,7 @@
 /// </summary>
 codeunit 5079406 "BET FN Transfer Line Functions"
 {
-    // beterna USC 01.02.2018 - Objekt angelegt
-    // beterna USC 01.02.2018 - Auslagerung aus T5745
-    //   BEDAV FL 29.09.14 DIM vom Lagerort
-    //   BEDAV CZ 22.04.15 Geschäftsbuchungsgruppe mit durchbuchen
-    //   BEDAV TK 30.06.15 Ticket 459 Source Felder durchbuchen
-    //   BEDAV CZ 12.02.16 Konsignation
-    // beterna USC 01.02.2018 - Auslagerung aus T5747
-    //   BEDAV FL 29.09.14 DIM vom Lagerort
-    //   BEDAV USC 28.01.15 fehlende Fashion-Felder mit durchbuchen
-    //   BEDAV CZ 22.04.15 Geschäftsbuchungsgruppe mit durchbuchen
-    //   BEDAV TK 30.06.15 Ticket 459 Source Felder durchbuchen
-    //   BEDAV CZ 12.02.16 Konsignation
-    // beterna CLI 02.08.19 Code-Isolierung: - FN-Funktionen aus TAB5741 "Transfer Line" ausgelagert:
-    //                                             - GetVariant_FN
-    //                                             - GetEAN_FN
-    //                                             - GetSingleFashionAttributes_FN
-    //                                             - ReservationIsDisabled_FN
-    //                                             - CreateNewDim_FN
-    //                                             - CreateTransitDim_FN
-    //                                             - ShowNewDimensions_FN
-    //                                             - ShowTransitDimensions_FN
-    //                                             - CalcGrossSalesPrices_FN
-    //                                             - ShowReclasDimensions_FN
-    //                                       - Kommentare aus TAB5741 "Transfer Line" übernommen:
-    //                                             - BEDAV SF 22.02.16 Zentrale EAN FKT.
-    //                                             - BEDAV CLI 01.04.16 Ticket 651: Funktion "GetVariant_FN" angepasst
-    // beterna KWE 22.08.2019 - "OnAfterGetTransHeader_FN" aus TAB5741 ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure FillGenBusPostGroupOnTransLine(var TransferLine_PT: Record "Transfer Line"; TransferHeader_PT: Record "Transfer Header")
     begin
@@ -87,7 +56,7 @@ codeunit 5079406 "BET FN Transfer Line Functions"
 
         CreateDim_FN(Rec, TransferHeader_LT, Database::Item, Rec."Item No.", Database::Location, Rec."Transfer-from Code");
         DimMgt_LC.UpdateGlobalDimFromDimSetID(Rec."Dimension Set ID", Rec."Shortcut Dimension 1 Code", Rec."Shortcut Dimension 2 Code");
-        
+
         CreateNewDim_FN(Rec, TransferHeader_LT, Database::Item, Rec."Item No.", Database::Location, Rec."Transfer-to Code");
         DimMgt_LC.UpdateGlobalDimFromDimSetID(Rec."BET FN New Dim Set ID", Rec."BET FN New Shortcut Dim 1 Code", Rec."BET FN New Shortcut Dim 2 Code");
         // BEDAV AxS 29.10.15 Ticket 534
@@ -198,7 +167,7 @@ codeunit 5079406 "BET FN Transfer Line Functions"
     begin
         // beterna KWE 03.01.2020
         // Übernommen aus TAB5741 "Transfer Line" - Transfer-to Bin Code - OnValidate().
-        Bin_LT.Get(Rec."Transfer-to Code", Rec."Transfer-to Bin Code");
+        Bin_LT.Get(Rec."Transfer-to Code", Rec."Transfer-To Bin Code");
 
         if Rec."Transfer-To Bin Code" <> xRec."Transfer-To Bin Code" then
             if Rec."Transfer-To Bin Code" <> '' then
@@ -380,7 +349,7 @@ codeunit 5079406 "BET FN Transfer Line Functions"
                 DimSource, SourceCodeSetup.Transfer, TransferLine_PT."Shortcut Dimension 1 Code", TransferLine_PT."Shortcut Dimension 2 Code", TransHeader_PT."Dimension Set ID", Database::Item
             );
     end;
-    
+
     procedure CreateNewDim_FN(var TransferLine_PT: Record "Transfer Line"; TransHeader_PT: Record "Transfer Header"; Type1: Integer; No1: Code[20]; Type2: Integer; No2: Code[20])
     var
         SourceCodeSetup: Record "Source Code Setup";
@@ -449,10 +418,10 @@ codeunit 5079406 "BET FN Transfer Line Functions"
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
     begin
         // beterna CLI 02.08.19 aus TAB5741 Transfer Line
-        TransferLine_PT.Validate(TransferLine_PT."BET FN New Gross Sales Pr LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", TransferLine_PT."Item No.", TransferLine_PT."Variant Code", TransferLine_PT."Transfer-to Code", TransferLine_PT."Shipment Date"));
+        TransferLine_PT.Validate(TransferLine_PT."BET FN New Gross Sales Pr LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, TransferLine_PT."Item No.", TransferLine_PT."Variant Code", TransferLine_PT."Transfer-to Code", TransferLine_PT."Shipment Date"));
 
         if TransferLine_PT."In-Transit Code" <> '' then
-            TransferLine_PT.Validate(TransferLine_PT."BET FN Transit Gs Sales Pr LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", TransferLine_PT."Item No.", TransferLine_PT."Variant Code", TransferLine_PT."In-Transit Code", TransferLine_PT."Shipment Date"));
+            TransferLine_PT.Validate(TransferLine_PT."BET FN Transit Gs Sales Pr LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, TransferLine_PT."Item No.", TransferLine_PT."Variant Code", TransferLine_PT."In-Transit Code", TransferLine_PT."Shipment Date"));
 
     end;
 
@@ -488,8 +457,8 @@ codeunit 5079406 "BET FN Transfer Line Functions"
 
     procedure ConfirmShippedDimChange_FN(TransferLine_PT: Record "Transfer Line"): Boolean
     var
-        KeepChangedDimensionQst: Label 'You have changed one or more dimensions on the %1, which is already shipped. When you post the line with the changed dimension to General Ledger, amounts on the Inventory Interim account will be out of balance when reported per dimension.\\Do you want to keep the changed dimension?', Comment = '%1';
         CancelledErr: Label 'Cancelled.';
+        KeepChangedDimensionQst: Label 'You have changed one or more dimensions on the %1, which is already shipped. When you post the line with the changed dimension to General Ledger, amounts on the Inventory Interim account will be out of balance when reported per dimension.\\Do you want to keep the changed dimension?', Comment = '%1';
     begin
         // beterna CLI 02.08.19 aus TAB5741 Transfer Line
         if not Confirm(KeepChangedDimensionQst, false, TransferLine_PT.TableCaption()) then

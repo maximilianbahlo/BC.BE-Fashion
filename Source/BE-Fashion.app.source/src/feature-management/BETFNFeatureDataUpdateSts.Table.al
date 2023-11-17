@@ -5,33 +5,29 @@
 table 5079376 "BET FN Feature Data Update Sts"
 {
     DataPerCompany = false;
+    DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Feature Key"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Feature Key';
         }
         field(2; "Company Name"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Company Name';
             TableRelation = Company;
         }
         field(3; "Data Update Required"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Data Update Required';
         }
         field(4; "Feature Status"; Enum "BET FN Feature Status")
         {
-            DataClassification = CustomerContent;
             Caption = 'Current Company Status';
         }
         field(5; "Start Date/Time"; DateTime)
         {
-            DataClassification = CustomerContent;
             Caption = 'Start Date/Time';
 
             trigger OnLookup()
@@ -69,7 +65,6 @@ table 5079376 "BET FN Feature Data Update Sts"
         }
         field(10; "Background Task"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Background Task';
 
             trigger OnValidate()

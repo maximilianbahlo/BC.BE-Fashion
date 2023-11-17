@@ -101,23 +101,23 @@ report 5138646 "BET FN Component Usage"
     }
 
     var
-        TempProdBOMLine_GTT: Record "Production BOM Line" temporary;
         Item_GT: Record Item;
+        TempProdBOMLine_GTT: Record "Production BOM Line" temporary;
         FirstLine_G: Boolean;
-        VendorName_G: Text[30];
-        ModelCaptionLbl: Label 'Model';
-        Model_ColourCaptionLbl: Label 'Model Colour';
-        Vendorno_CaptionLbl: Label 'Vendorno.';
         Componentusage_for_CaptionLbl: Label 'Componentusage for:';
+        Model_ColourCaptionLbl: Label 'Model Colour';
+        ModelCaptionLbl: Label 'Model';
         Vendor_NameCaptionLbl: Label 'Vendor Name';
+        Vendorno_CaptionLbl: Label 'Vendorno.';
+        VendorName_G: Text[30];
 
     procedure GetUsage(ComponentnNo_P: Code[20])
     var
         ProdBOMHeader_LT: Record "Production BOM Header";
         ProdBOMLine_LT: Record "Production BOM Line";
         F_L: Dialog;
-        I_L: Integer;
         Ges_L: Integer;
+        I_L: Integer;
     begin
         Item_GT.Get(ComponentnNo_P);
 

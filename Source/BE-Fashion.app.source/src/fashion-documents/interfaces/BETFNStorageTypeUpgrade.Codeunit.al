@@ -16,8 +16,8 @@ codeunit 5079314 "BET FN Storage Type Upgrade"
 
     local procedure PerformUpgrade()
     var
-        BETFNFashionDocument: Record "BET FN Fashion Document";
         BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
+        BETFNFashionDocument: Record "BET FN Fashion Document";
     begin
         BETFNFashionDocument.Reset();
 

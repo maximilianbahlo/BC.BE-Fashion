@@ -13,40 +13,35 @@ page 5079210 "BET FN Item Category Size Runs"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("Item Category Code"; Rec."Item Category Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Category Code.';
+                    ToolTip = 'Specifies the Item Category Code.';
                     Visible = false;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
                 }
                 field("Description Size Run"; Rec."Description Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run Description.';
+                    ToolTip = 'Specifies the Size Run Description.';
                     Caption = 'Description Size Run';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1117300000; Notes)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }

@@ -4,15 +4,7 @@
 /// </summary>
 codeunit 5079434 "BET FN General Jnl Ln Funcs"
 {
-    // beterna CLI 03.04.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD13 ausgelagert
-    // beterna CLI 15.05.19 Fkt. "OnBeforeCopyFromGenJnlAllocation_FN" aufgrund Umstellung auf Standard-Event in "OnPostAllocationsOnBeforeCopyFromGenJnlAlloc_FN" umbenannt
-    // beterna KWE 19.07.2019 - Fkt. "SetCommit_FN" angelegt
-    // beterna KWE 05.08.2019 - Fkt. "OnAfterCopyGenJnlLineFromPurchHeader", "OnAfterCopyGenJnlLineFromSalesHeader" angelegt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure FillExtDocNo(var GenJnlLine_PT: Record "Gen. Journal Line"; var AllocateGenJnlLine_PT: Record "Gen. Journal Line")
     begin

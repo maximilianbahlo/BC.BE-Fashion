@@ -37,7 +37,7 @@ tableextension 5407841 "BET FN Assembly Header Ext" extends "Assembly Header"
         field(5079201; "BET FN Colour Description"; Text[50])
         {
 
-            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = field("Item No."),
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
                                                                                 "Colour Code" = field("BET FN Colour")));
             Caption = 'Colour Description';
             Editable = false;
@@ -81,8 +81,8 @@ tableextension 5407841 "BET FN Assembly Header Ext" extends "Assembly Header"
 
             trigger OnValidate()
             var
-                EAN_LT: Record "BET FN EAN";
                 AssemblyHeader_LT: Record "Assembly Header";
+                EAN_LT: Record "BET FN EAN";
                 FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
             begin
                 if ("BET FN EAN Code" <> '') and ("BET FN EAN Code" <> xRec."BET FN EAN Code") then begin

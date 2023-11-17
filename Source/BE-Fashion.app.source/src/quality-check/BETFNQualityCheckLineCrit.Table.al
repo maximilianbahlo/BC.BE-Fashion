@@ -13,32 +13,26 @@ table 5407595 "BET FN Quality Check Line Crit"
     {
         field(1; "Source Type"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Type';
         }
         field(2; "Source No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source No.';
         }
         field(3; "Source Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Line No.';
         }
         field(4; "Source Document"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Document';
         }
         field(5; "Criteria Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Criteria Line No.';
         }
         field(10; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
@@ -52,18 +46,15 @@ table 5407595 "BET FN Quality Check Line Crit"
         }
         field(12; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
         }
         field(13; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(14; Size; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
@@ -78,18 +69,15 @@ table 5407595 "BET FN Quality Check Line Crit"
         }
         field(20; "Quality Check Type"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Quality Check Type';
             TableRelation = "BET FN Quality Check Type";
         }
         field(21; "Vendor No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
         }
         field(30; "Check not o.k."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Check not o.k.';
 
             trigger OnValidate()
@@ -101,27 +89,22 @@ table 5407595 "BET FN Quality Check Line Crit"
         }
         field(31; Checked; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Checked';
         }
         field(32; "Check Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Check Date';
         }
         field(33; "Check Time"; Time)
         {
-            DataClassification = CustomerContent;
             Caption = 'Check Time';
         }
         field(34; "Checked by User"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Checked by User';
         }
         field(35; "Check o.k. (minor defects)"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Check o.k. (minor defects)';
 
             trigger OnValidate()
@@ -133,7 +116,6 @@ table 5407595 "BET FN Quality Check Line Crit"
         }
         field(36; "Check o.k."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Check o.k.';
 
             trigger OnValidate()
@@ -145,7 +127,6 @@ table 5407595 "BET FN Quality Check Line Crit"
         }
         field(37; "Measured By Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Measured By Code';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
@@ -160,12 +141,10 @@ table 5407595 "BET FN Quality Check Line Crit"
         }
         field(40; "Post Processing Needed"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Post Processing Needed';
         }
         field(50; "Approved By Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Approved By Code';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
@@ -180,7 +159,6 @@ table 5407595 "BET FN Quality Check Line Crit"
         }
         field(60; "Quality Check Criteria"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Quality Check Criteria';
             TableRelation = "BET FN Quality Check Criteria";
         }
@@ -194,20 +172,17 @@ table 5407595 "BET FN Quality Check Line Crit"
         }
         field(100; "Revision No."; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Revision No.';
         }
         field(110; "Assigned Document Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Assigned Document Type';
             OptionCaption = 'Item,Purch. Order,Whs. Receipt,Job';
             OptionMembers = Item,"Purch. Order","Whs. Receipt",Job;
         }
         field(111; "Assigned Doc. No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Assigned Doc. No.';
             TableRelation = if ("Assigned Document Type" = const(Item)) Item
             else
@@ -219,7 +194,6 @@ table 5407595 "BET FN Quality Check Line Crit"
         }
         field(112; Comment; Text[250])
         {
-            DataClassification = CustomerContent;
             Caption = 'Comment';
         }
     }

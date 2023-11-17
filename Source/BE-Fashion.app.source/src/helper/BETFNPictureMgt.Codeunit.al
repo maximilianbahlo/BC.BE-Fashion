@@ -4,18 +4,16 @@
 /// </summary>
 codeunit 5079206 "BET FN Picture Mgt"
 {
-    trigger OnRun()
-    begin
-    end;
+
 
     procedure GetColourPicture(var RecordRef: RecordRef)
     var
-        TenantMedia: Record "Tenant Media";
         BETFNColour: Record "BET FN Colour";
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        TenantMedia: Record "Tenant Media";
         TempBlob: Codeunit "Temp Blob";
-        FieldRefItemNo: FieldRef;
         FieldRefColourCode: FieldRef;
+        FieldRefItemNo: FieldRef;
         FieldRefPicture: FieldRef;
         PictureInStream: InStream;
         PictureOutStream: OutStream;
@@ -66,8 +64,8 @@ codeunit 5079206 "BET FN Picture Mgt"
     procedure GetWashingLabelPicture(var RecRef_PRR: RecordRef)
     var
         BETFNWashingLabels: Record "BET FN Washing Labels";
-        FieldRefWashingLabelCode: FieldRef;
         FieldRefPicture: FieldRef;
+        FieldRefWashingLabelCode: FieldRef;
     begin
         case RecRef_PRR.Number() of
             Database::"BET FN Washing Labels Assigned":  // Washing Labels assigned

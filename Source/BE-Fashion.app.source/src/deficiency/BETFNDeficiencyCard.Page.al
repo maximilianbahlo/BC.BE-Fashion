@@ -12,15 +12,14 @@ page 5594090 "BET FN Deficiency Card"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                     Importance = Promoted;
 
                     trigger OnAssistEdit()
@@ -31,47 +30,39 @@ page 5594090 "BET FN Deficiency Card"
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                     Importance = Promoted;
                 }
                 field("Deficiency Template No."; Rec."Deficiency Template No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Deficiency Template No.';
+                    ToolTip = 'Specifies the Deficiency Template No.';
                     Caption = 'Deficiency Template No.';
                 }
                 field(Comment; Rec.Comment)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Comment.';
+                    ToolTip = 'Specifies the Comment.';
                 }
                 field("Credit Memo created"; Rec."Credit Memo created")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if a Purchase Credit Memo was created.';
+                    ToolTip = 'Specifies if a Purchase Credit Memo was created.';
                 }
                 field("Credit Memo posted"; Rec."Credit Memo posted")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if a Purchase Credit Memo was posted.';
+                    ToolTip = 'Specifies if a Purchase Credit Memo was posted.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Status.';
+                    ToolTip = 'Specifies the Status.';
                     Editable = false;
                     Importance = Promoted;
                 }
                 field("Total Amount"; Rec."Total Amount")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Total Amount.';
+                    ToolTip = 'Specifies the Total Amount.';
                 }
             }
             part(Lines; "BET FN Deficiency Subpage")
             {
-                ApplicationArea = All;
                 Caption = 'Lines';
                 SubPageLink = "Document No." = field("No.");
             }
@@ -80,45 +71,38 @@ page 5594090 "BET FN Deficiency Card"
                 Caption = 'Information';
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor No.';
+                    ToolTip = 'Specifies the Vendor No.';
                     Importance = Promoted;
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Name.';
+                    ToolTip = 'Specifies the Vendor Name.';
                     Importance = Promoted;
                 }
                 field("Order No."; Rec."Order No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchase Order No.';
+                    ToolTip = 'Specifies the Purchase Order No.';
                     Importance = Promoted;
                 }
                 field("Purchaser Code"; Rec."Purchaser Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchaser Code.';
+                    ToolTip = 'Specifies the Purchaser Code.';
                     Importance = Promoted;
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Creation Date.';
+                    ToolTip = 'Specifies the Creation Date.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079201; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -126,18 +110,17 @@ page 5594090 "BET FN Deficiency Card"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group(Functions)
             {
                 Caption = 'Functions';
                 action(Release)
                 {
-                    ApplicationArea = All;
                     Caption = 'Release';
-                    Tooltip = 'Release';
+                    ToolTip = 'Release';
                     Image = ReleaseDoc;
-                    ShortCutKey = 'Ctrl+F9';
+                    ShortcutKey = 'Ctrl+F9';
 
                     trigger OnAction()
                     begin
@@ -146,9 +129,8 @@ page 5594090 "BET FN Deficiency Card"
                 }
                 action(Reopen)
                 {
-                    ApplicationArea = All;
                     Caption = 'Reopen';
-                    Tooltip = 'Reopen';
+                    ToolTip = 'Reopen';
                     Image = ChangeStatus;
 
                     trigger OnAction()
@@ -158,9 +140,8 @@ page 5594090 "BET FN Deficiency Card"
                 }
                 action(Close)
                 {
-                    ApplicationArea = All;
                     Caption = 'Close';
-                    Tooltip = 'Close';
+                    ToolTip = 'Close';
                     Image = Close;
 
                     trigger OnAction()
@@ -170,9 +151,8 @@ page 5594090 "BET FN Deficiency Card"
                 }
                 action("Create Credit Memo")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Credit Memo';
-                    Tooltip = 'Create Credit Memo';
+                    ToolTip = 'Create Credit Memo';
                     Image = CreateCreditMemo;
 
                     trigger OnAction()
@@ -182,34 +162,31 @@ page 5594090 "BET FN Deficiency Card"
                 }
             }
         }
-        area(navigation)
+        area(Navigation)
         {
             action("Credit Memos")
             {
-                ApplicationArea = All;
                 Caption = 'Credit Memos';
-                Tooltip = 'Credit Memos';
+                ToolTip = 'Credit Memos';
                 Image = CreditMemo;
-                RunObject = Page "Purchase Credit Memos";
+                RunObject = page "Purchase Credit Memos";
                 RunPageLink = "Document Type" = const("Credit Memo"),
                               "BET FN Source Type" = const(5594090),
                               "BET FN Source No" = field("No.");
             }
             action("Posted Purch. Credit Memos")
             {
-                ApplicationArea = All;
                 Caption = 'Posted Purch. Credit Memos';
-                Tooltip = 'Posted Purch. Credit Memos';
+                ToolTip = 'Posted Purch. Credit Memos';
                 Image = PostedMemo;
-                RunObject = Page "Posted Purchase Credit Memos";
+                RunObject = page "Posted Purchase Credit Memos";
                 RunPageLink = "BET FN Source Type" = const(5594090),
                               "BET FN Source No" = field("No.");
             }
             action(BETFNExtDocsNew)
             {
-                ApplicationArea = All;
                 Caption = 'External Documents';
-                Tooltip = 'Open the list of attached external documents.';
+                ToolTip = 'Open the list of attached external documents.';
                 Image = NewSparkle;
                 Visible = ExtDocsNewVisible;
 
@@ -224,9 +201,8 @@ page 5594090 "BET FN Deficiency Card"
             }
             action(BETFNExtDocs)
             {
-                ApplicationArea = All;
                 Caption = 'External Documents';
-                Tooltip = 'Open the list of attached external documents.';
+                ToolTip = 'Open the list of attached external documents.';
                 Image = Approve;
                 Visible = ExtDocsVisible;
 
@@ -270,8 +246,8 @@ page 5594090 "BET FN Deficiency Card"
 
     var
         BETFNDeficiencyMgt: Codeunit "BET FN Deficiency Mgt";
-        ExtDocsVisible: Boolean;
         ExtDocsNewVisible: Boolean;
+        ExtDocsVisible: Boolean;
 
     local procedure SetActionsVisible()
     var

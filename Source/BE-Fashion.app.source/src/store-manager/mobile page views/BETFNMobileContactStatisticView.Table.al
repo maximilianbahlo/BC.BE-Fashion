@@ -4,6 +4,7 @@
 table 5079429 "BET FN Contact Statistic View"
 {
     TableType = Temporary;
+    DataClassification = CustomerContent;
 
     fields
     {
@@ -155,7 +156,7 @@ table 5079429 "BET FN Contact Statistic View"
         BETFNContactStatisticView: Record "BET FN Contact Statistic View";
     begin
         if "Entry No." = 0 then
-            if BETFNContactStatisticView.FindLast then
+            if BETFNContactStatisticView.FindLast() then
                 "Entry No." := BETFNContactStatisticView."Entry No." + 1
             else
                 "Entry No." := 1;

@@ -10,15 +10,14 @@ table 5138666 "BET FN Calculation Header"
     // SKe 24.08.2021 - removed fields "Create from User", "Create Date". Replaced with system fields.
 
     Caption = 'Calculation Header';
-    DrillDownPageID = "BET FN Calculation List";
-    LookupPageID = "BET FN Calculation List";
+    DrillDownPageId = "BET FN Calculation List";
+    LookupPageId = "BET FN Calculation List";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
 
             trigger OnValidate()
@@ -32,12 +31,10 @@ table 5138666 "BET FN Calculation Header"
         }
         field(2; Description; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item where("BET FN Ingredient" = const(false),
                                         "BET FN Item Type" = const(Production));
@@ -52,14 +49,12 @@ table 5138666 "BET FN Calculation Header"
         }
         field(6; "No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
         }
         field(7; Season; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Season Code';
             TableRelation = "BET FN Season";
         }
@@ -73,7 +68,6 @@ table 5138666 "BET FN Calculation Header"
         }
         field(9; Status; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Status';
             OptionCaption = 'Preparation,Active,Finished';
             OptionMembers = Preparation,Active,Finished;
@@ -95,12 +89,10 @@ table 5138666 "BET FN Calculation Header"
         }
         field(11; "Final Caculation"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Final Calculation';
         }
         field(15; "Compare Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Compare Type';
             OptionCaption = ' ,Vendor,Material,Colour,Country,Shipping Method';
             OptionMembers = " ",Vendor,Material,Colour,Country,"Shipping Method";
@@ -120,7 +112,6 @@ table 5138666 "BET FN Calculation Header"
         }
         field(16; "Compare Code 1"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Compare Code 1';
             TableRelation = if ("Compare Type" = const(Vendor)) Vendor
             else
@@ -128,17 +119,17 @@ table 5138666 "BET FN Calculation Header"
             else
             if ("Compare Type" = const(Colour)) "BET FN Colour"
             else
-            if ("Compare Type" = CONST(Material)) "BET FN Material"
+            if ("Compare Type" = const(Material)) "BET FN Material"
             else
-            if ("Compare Type" = CONST("Shipping Method")) "Shipment Method";
+            if ("Compare Type" = const("Shipping Method")) "Shipment Method";
 
             trigger OnValidate()
             var
-                Vend_LT: Record Vendor;
+                Colour_LT: Record "BET FN Colour";
+                Mat_LT: Record "BET FN Material";
                 Country_LT: Record "Country/Region";
                 ShipMeth_LT: Record "Shipment Method";
-                Mat_LT: Record "BET FN Material";
-                Colour_LT: Record "BET FN Colour";
+                Vend_LT: Record Vendor;
             begin
                 // ,Vendor,Material,Colour,Country,Shipping Method
 
@@ -179,7 +170,6 @@ table 5138666 "BET FN Calculation Header"
         }
         field(17; "Compare Code 2"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Compare Code 2';
             TableRelation = if ("Compare Type" = const(Vendor)) Vendor
             else
@@ -193,11 +183,11 @@ table 5138666 "BET FN Calculation Header"
 
             trigger OnValidate()
             var
-                Vend_LT: Record Vendor;
+                Colour_LT: Record "BET FN Colour";
+                Mat_LT: Record "BET FN Material";
                 Country_LT: Record "Country/Region";
                 ShipMeth_LT: Record "Shipment Method";
-                Mat_LT: Record "BET FN Material";
-                Colour_LT: Record "BET FN Colour";
+                Vend_LT: Record Vendor;
             begin
                 // ,Vendor,Material,Colour,Country,Shipping Method
 
@@ -238,7 +228,6 @@ table 5138666 "BET FN Calculation Header"
         }
         field(18; "Compare Code 3"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Compare Code 3';
             TableRelation = if ("Compare Type" = const(Vendor)) Vendor
             else
@@ -252,11 +241,11 @@ table 5138666 "BET FN Calculation Header"
 
             trigger OnValidate()
             var
-                Vend_LT: Record Vendor;
+                Colour_LT: Record "BET FN Colour";
+                Mat_LT: Record "BET FN Material";
                 Country_LT: Record "Country/Region";
                 ShipMeth_LT: Record "Shipment Method";
-                Mat_LT: Record "BET FN Material";
-                Colour_LT: Record "BET FN Colour";
+                Vend_LT: Record Vendor;
             begin
                 // ,Vendor,Material,Colour,Country,Shipping Method
 
@@ -297,7 +286,6 @@ table 5138666 "BET FN Calculation Header"
         }
         field(19; "Compare Code 4"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Compare Code 4';
             TableRelation = if ("Compare Type" = const(Vendor)) Vendor
             else
@@ -311,11 +299,11 @@ table 5138666 "BET FN Calculation Header"
 
             trigger OnValidate()
             var
-                Vend_LT: Record Vendor;
+                Colour_LT: Record "BET FN Colour";
+                Mat_LT: Record "BET FN Material";
                 Country_LT: Record "Country/Region";
                 ShipMeth_LT: Record "Shipment Method";
-                Mat_LT: Record "BET FN Material";
-                Colour_LT: Record "BET FN Colour";
+                Vend_LT: Record Vendor;
             begin
                 // ,Vendor,Material,Colour,Country,Shipping Method
 
@@ -356,7 +344,6 @@ table 5138666 "BET FN Calculation Header"
         }
         field(20; "Compare Code 5"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Compare Code 5';
             TableRelation = if ("Compare Type" = const(Vendor)) Vendor
             else
@@ -370,11 +357,11 @@ table 5138666 "BET FN Calculation Header"
 
             trigger OnValidate()
             var
-                Vend_LT: Record Vendor;
+                Colour_LT: Record "BET FN Colour";
+                Mat_LT: Record "BET FN Material";
                 Country_LT: Record "Country/Region";
                 ShipMeth_LT: Record "Shipment Method";
-                Mat_LT: Record "BET FN Material";
-                Colour_LT: Record "BET FN Colour";
+                Vend_LT: Record Vendor;
             begin
                 // ,Vendor,Material,Colour,Country,Shipping Method
 
@@ -415,34 +402,28 @@ table 5138666 "BET FN Calculation Header"
         }
         field(25; "Base Amount Source"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Base Amount Source';
             OptionCaption = 'Calculation BOM,Purchase Price';
             OptionMembers = "Calculation BOM","Purchase Price";
         }
         field(100; "Description Calculation 1"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description Calculation 1';
         }
         field(101; "Description Calculation 2"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description Calculation 2';
         }
         field(102; "Description Calculation 3"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description Calculation 3';
         }
         field(103; "Description Calculation 4"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description Calculation 4';
         }
         field(104; "Description Calculation 5"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description Calculation 5';
         }
         field(200; "Total BOM Amount (LCY) 1"; Decimal)
@@ -504,7 +485,6 @@ table 5138666 "BET FN Calculation Header"
         }
         field(504; "Calculation from Template"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Calculation Template';
             Editable = false;
             TableRelation = "BET FN Calculation Tmplt Hdr";
@@ -519,43 +499,36 @@ table 5138666 "BET FN Calculation Header"
         }
         field(506; "Calculation Templ. Descr."; Text[250])
         {
-            DataClassification = CustomerContent;
             Caption = 'Calculation Template Description';
             Editable = false;
         }
         field(600; "Start Date for Sales Price"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Sales Price Starting Date';
             Description = 'BEDAV SF 18.07.16';
         }
         field(601; "Create Sales Price Calc 1"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Create Sales Price 1';
             Description = 'BEDAV SF 18.07.16';
         }
         field(602; "Create Sales Price Calc 2"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Create Sales Price 2';
             Description = 'BEDAV SF 18.07.16';
         }
         field(603; "Create Sales Price Calc 3"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Create Sales Price 3';
             Description = 'BEDAV SF 18.07.16';
         }
         field(604; "Create Sales Price Calc 4"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Create Sales Price 4';
             Description = 'BEDAV SF 18.07.16';
         }
         field(605; "Create Sales Price Calc 5"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Create Sales Price 5';
             Description = 'BEDAV SF 18.07.16';
         }
@@ -621,8 +594,8 @@ table 5138666 "BET FN Calculation Header"
 
     trigger OnDelete()
     var
-        CalcLine_LT: Record "BET FN Calculation Line";
         CalcBOM_LT: Record "BET FN Calcu BOM";
+        CalcLine_LT: Record "BET FN Calculation Line";
     begin
         TestField(Status, Status::Preparation);
 

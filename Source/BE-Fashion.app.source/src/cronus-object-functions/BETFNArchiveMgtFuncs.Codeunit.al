@@ -5,9 +5,7 @@
 /// </summary>
 codeunit 5138683 "BET FN Archive Mgt Funcs"
 {
-    trigger OnRun()
-    begin
-    end;
+
 
     /// <summary>
     /// Korrektur der Mengen auf Sales Line bei direkter Buchung eines VK-Auftrages (lief. fakt.).
@@ -102,8 +100,8 @@ codeunit 5138683 "BET FN Archive Mgt Funcs"
     /// <param name="SalesHeaderArchive_PT"></param>
     procedure ResetLastSalesArchiv_FN(var SalesHeaderArchive_PT: Record "Sales Header Archive")
     var
-        SalesLineArchive_LT: Record "Sales Line Archive";
         SalesHeaderArchive_LT: Record "Sales Header Archive";
+        SalesLineArchive_LT: Record "Sales Line Archive";
     begin
         SalesHeaderArchive_LT.LockTable();
         if SalesHeaderArchive_LT.Get(SalesHeaderArchive_PT."Document Type",

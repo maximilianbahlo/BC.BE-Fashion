@@ -13,15 +13,14 @@ table 5232711 "BET FN Order Proposal Line"
     // beterna MTH 17.08.18 div. Optmierungen
 
     Caption = 'Order Proposal Line';
-    DrillDownPageID = "BET FN Order Proposal Lines";
-    LookupPageID = "BET FN Order Proposal Lines";
+    DrillDownPageId = "BET FN Order Proposal Lines";
+    LookupPageId = "BET FN Order Proposal Lines";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Order Proposal No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Order Proposal No.';
             Editable = false;
             NotBlank = true;
@@ -29,106 +28,91 @@ table 5232711 "BET FN Order Proposal Line"
         }
         field(2; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
             Editable = false;
         }
         field(7; "Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Code';
             Editable = false;
             TableRelation = Location;
         }
         field(8; "Vendor No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             Editable = false;
             TableRelation = Vendor;
         }
         field(9; "Vendor Name"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor Name';
             Editable = false;
         }
         field(10; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             Editable = false;
             TableRelation = Item;
         }
         field(11; "Item No. 2"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No. 2';
             Editable = false;
             TableRelation = Item."No. 2";
         }
         field(12; Description; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
             Description = 'BEDAV USC 22.07.15 Text30 => Text50';
             Editable = false;
         }
         field(13; "Description 2"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description 2';
             Description = 'BEDAV USC 22.07.15 Text30 => Text50';
             Editable = false;
         }
         field(14; "Size Sequence"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Size Sequence';
             MinValue = 0;
         }
         field(15; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             Editable = false;
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(16; Size; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Code';
             Editable = false;
             TableRelation = if ("Size Run" = filter(<> '')) "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"))
             else
-            if ("Size Run" = FILTER(= '')) "BET FN Sizes Total".Code;
+            if ("Size Run" = filter(= '')) "BET FN Sizes Total".Code;
         }
         field(17; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             Editable = false;
-            TableRelation = "BET FN Colours Assigned"."Colour Code" WHERE("Item No." = field("Item No."));
+            TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(18; "Colour Description"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Description = 'BEDAV USC 21.10.15 Text30 => Text50';
             Editable = false;
         }
         field(19; "Variant Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             Editable = false;
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(21; "Item Category Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             Editable = false;
@@ -136,14 +120,12 @@ table 5232711 "BET FN Order Proposal Line"
         }
         field(25; "Purch. Unit of Measure"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Purch. Unit of Measure';
             Description = 'beterna MTH 10.09.18';
-            TableRelation = "Item Unit of Measure".Code where("Item No." = FIELD("Item No."));
+            TableRelation = "Item Unit of Measure".Code where("Item No." = field("Item No."));
         }
         field(26; "Qty. per Unit of Measure"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Qty. per Unit of Measure';
             DecimalPlaces = 0 : 5;
             Description = 'beterna MTH 10.09.18';
@@ -152,7 +134,6 @@ table 5232711 "BET FN Order Proposal Line"
         }
         field(100; "Inventory Quantity"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Inventory Quantity';
             DecimalPlaces = 0 : 5;
@@ -160,7 +141,6 @@ table 5232711 "BET FN Order Proposal Line"
         }
         field(101; "Outs. Qty. Sales Order (Base)"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Sales Order Outst. Qty. (Base)';
             DecimalPlaces = 0 : 5;
@@ -168,7 +148,6 @@ table 5232711 "BET FN Order Proposal Line"
         }
         field(102; "Outs. Qty. Purch. Order (Base)"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Purch Order Outst. Qty. (Base)';
             DecimalPlaces = 0 : 5;
@@ -176,7 +155,6 @@ table 5232711 "BET FN Order Proposal Line"
         }
         field(103; "Outs. Qty. Advice (Base)"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Advice Outst. Qty. (Base)';
             DecimalPlaces = 0 : 5;
@@ -187,14 +165,12 @@ table 5232711 "BET FN Order Proposal Line"
 
             BlankZero = true;
             Caption = 'Outstanding Qty. To Provide (Base)';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
             Description = 'KBS beterna MTH 25.07.18';
             Editable = false;
         }
         field(110; "Balance (Base)"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Balance (Base)';
             DecimalPlaces = 0 : 5;
@@ -202,7 +178,6 @@ table 5232711 "BET FN Order Proposal Line"
         }
         field(111; Balance; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Balance (Base)';
             DecimalPlaces = 0 : 5;
@@ -210,7 +185,6 @@ table 5232711 "BET FN Order Proposal Line"
         }
         field(120; "Replenishment Qty."; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Replenishment Qty.';
             DecimalPlaces = 0 : 5;
@@ -232,7 +206,6 @@ table 5232711 "BET FN Order Proposal Line"
         }
         field(201; "Create Replenishment"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Create Replenishment';
 
             trigger OnValidate()
@@ -253,38 +226,32 @@ table 5232711 "BET FN Order Proposal Line"
         }
         field(202; "Replenishment Created"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Replenishment Created';
             Editable = false;
         }
         field(203; "Replenishment No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Replenishment No.';
             Editable = false;
-            TableRelation = "Purchase Header"."No." where("Document Type" = CONST(Order));
+            TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
         }
         field(204; "Component Line"; Boolean)
         {
 
             Caption = 'Component Line';
-            DataClassification = CustomerContent;
             Description = 'KBS beterna MTH 25.07.18';
         }
         field(300; Indention; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Indention';
         }
         field(301; "Sum"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Sum';
             Editable = false;
         }
         field(302; "Sum Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Sum Line No.';
         }
     }
@@ -313,8 +280,8 @@ table 5232711 "BET FN Order Proposal Line"
 
     trigger OnDelete()
     var
-        OrderProposalLine_LT: Record "BET FN Order Proposal Line";
         OrderProposalLine2_LT: Record "BET FN Order Proposal Line";
+        OrderProposalLine_LT: Record "BET FN Order Proposal Line";
     begin
         TestField("Replenishment Created", false);
 

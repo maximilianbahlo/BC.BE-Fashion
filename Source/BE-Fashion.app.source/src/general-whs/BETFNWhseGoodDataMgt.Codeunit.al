@@ -4,13 +4,7 @@
 /// </summary>
 codeunit 5232650 "BET FN Whse Good Data Mgt"
 {
-    // BEDAV USC 04.11.15 Anpassung an neues Farbdatenmodell
-    // beterna SKe 06.05.2019 - Div. Captions angepasst.
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure GetItemVariant_FN(var ItemVariant_PT: Record "Item Variant"; ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]; ThrowError_P: Boolean): Boolean
     var
@@ -152,8 +146,8 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
 
     procedure VerifyFashionAttributesBinContent_FN(var BinContent_PT: Record "Bin Content"; CalledByFieldNo_P: Integer)
     var
-        ItemVariant_LT: Record "Item Variant";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        ItemVariant_LT: Record "Item Variant";
     begin
         if BinContent_PT."Item No." = '' then
             exit;
@@ -239,14 +233,14 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
 
     procedure DeleteBinContent(var BinContent_PT: Record "Bin Content"; OnlyActuallRec_P: Boolean)
     var
-        BinContent_LT: Record "Bin Content";
         Bin_LT: Record Bin;
-        QuestionText_L: Text[250];
-        NoOfTotalRecToDelete_L: Integer;
+        BinContent_LT: Record "Bin Content";
         NoOfDeletedRec_L: Integer;
-        DeleteItemBinContentQst: Label 'Delete Item Bin Content?';
-        DeleteBinContentQst: Label 'Delete %1 Bin Contents. Continue?', Comment = '%1';
+        NoOfTotalRecToDelete_L: Integer;
         BinContentsDeletedMsg: Label '%1 of %2 Bin Contents are deleted.', Comment = '%1 %2';
+        DeleteBinContentQst: Label 'Delete %1 Bin Contents. Continue?', Comment = '%1';
+        DeleteItemBinContentQst: Label 'Delete Item Bin Content?';
+        QuestionText_L: Text[250];
     begin
         if OnlyActuallRec_P then begin
             BinContent_PT.CalcFields("BET FN Colour Description");
@@ -336,13 +330,13 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
         Location_LT: Record Location;
         WarehouseJournalLine_LT: Record "Warehouse Journal Line";
         Window_L: Dialog;
+        a: Integer;
         Count1: Integer;
         Count2: Integer;
-        a: Integer;
+        BinCheckingLineLbl: Label 'Bin checking Line #1######## @2@@@@@@@@@@@@@@@@@@', Comment = '%1 %2';
         BinIsMissingErr: Label 'Bin is missing for line %1 (Item %2, variant %3).', Comment = '%1 %2 %3';
         BinToIsMissingErr: Label 'Bin-to is missing for line %1 (Item %2, variant %3, %4).', Comment = '%1 %2 %3 %4';
         FromBinIsMissingErr: Label 'From-Bin is missing for line %1 (Item %2, variant %3).', Comment = '%1 %2 %3';
-        BinCheckingLineLbl: Label 'Bin checking Line #1######## @2@@@@@@@@@@@@@@@@@@', Comment = '%1 %2';
     begin
         WarehouseJournalLine_LT.CopyFilters(WarehouseJournalLine_PT);
         Window_L.Open(BinCheckingLineLbl);
@@ -395,12 +389,12 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
     var
         Location_LT: Record Location;
         Window_L: Dialog;
+        a: Integer;
         Count1: Integer;
         Count2: Integer;
-        a: Integer;
+        BinCheckingLineNoLbl: Label 'Bin checking Line No. #1######## @2@@@@@@@@@@@@@@@@@@', Comment = '%1 %2';
         BinNotDefinedErr: Label 'Bin is not defined for line no. %1 (item no. %2, variant %3).', Comment = '%1 %2 %3';
         NotDefinedForLineErr: Label 'No defined for line %1 (item %2, variant %3).', Comment = '%1 %2 %3';
-        BinCheckingLineNoLbl: Label 'Bin checking Line No. #1######## @2@@@@@@@@@@@@@@@@@@', Comment = '%1 %2';
     begin
         if (ItemJournalLine_PT."Value Entry Type" <> ItemJournalLine_PT."Value Entry Type"::Revaluation) and
          (not ItemJournalLine_PT."Phys. Inventory")
@@ -496,11 +490,11 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
 
     procedure RegWhseJnlLineAfterPostItemJnlLine(ItemJournalLine_PT: Record "Item Journal Line"; var WarehouseJournalLine_PT: Record "Warehouse Journal Line"; var IsHandled_P: Boolean)
     var
-        WarehouseJournalLine_LT: Record "Warehouse Journal Line";
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
         Location_LT: Record Location;
-        WarehouseJournalTemplate_LT: Record "Warehouse Journal Template";
         WarehouseJournalBatch_LT: Record "Warehouse Journal Batch";
+        WarehouseJournalLine_LT: Record "Warehouse Journal Line";
+        WarehouseJournalTemplate_LT: Record "Warehouse Journal Template";
         WhseJnlRegisterBatch_LC: Codeunit "Whse. Jnl.-Register Batch";
         WhseJnlRegisterLine_LC: Codeunit "Whse. Jnl.-Register Line";
     begin

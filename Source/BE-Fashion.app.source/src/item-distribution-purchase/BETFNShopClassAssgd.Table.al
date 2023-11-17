@@ -7,34 +7,30 @@ table 5079314 "BET FN Shop Class Assgd"
     // beterna USC 01.03.2018 - #1074 Code10 => Code20 bei Item Category Code
 
     Caption = 'Shop Classes Assigned';
-    DrillDownPageID = "BET FN Shop Class Assgd";
-    LookupPageID = "BET FN Shop Class Assgd";
+    DrillDownPageId = "BET FN Shop Class Assgd";
+    LookupPageId = "BET FN Shop Class Assgd";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Location Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = Location.Code where("BET FN Shop" = const(true));
         }
         field(2; "Item Category Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             TableRelation = "Item Category";
         }
         field(5; "Shop Class Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Shop Class Code';
             TableRelation = "BET FN Shop Classification";
         }
         field(50; "Location Turnover"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Turnover';
         }
         field(100; "Location Active"; Boolean)
@@ -72,25 +68,25 @@ table 5079314 "BET FN Shop Class Assgd"
 
     procedure CalcTurnoverDistribution(LocFilter_P: Text; CatFilter_P: Text)
     var
-        ShopClass_LT: Record "BET FN Shop Classification";
-        ShopClassesAssigned_LT: Record "BET FN Shop Class Assgd";
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        ValueEntry_LT: Record "Value Entry";
+        ShopClassesAssigned_LT: Record "BET FN Shop Class Assgd";
+        ShopClass_LT: Record "BET FN Shop Classification";
         ItemCategory_LT: Record "Item Category";
         Location_LT: Record Location;
+        ValueEntry_LT: Record "Value Entry";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        OverallTurnover_L: Decimal;
-        "LocTurnover%_L": Decimal;
+        TempItemCat_L: Code[10];
         Date_L: Date;
         EndDate_L: Date;
         StartDate_L: Date;
-        TempItemCat_L: Code[10];
+        "LocTurnover%_L": Decimal;
+        OverallTurnover_L: Decimal;
+        CalculateLinesTxt: Label 'Calculate lines';
+        RefillTable2Qst: Label 'Do You want to refill table %1 for\ \ %2 \ \ before calculation?', Comment = '%1, %2';
+        RefillTableQst: Label 'Do You want to refill table %1 before calculation?', Comment = '%1';
+        TextLbl: Label '%1: %2', Comment = '%1, %2';
         ConfirmText_L: Text;
         TempText_L: Text;
-        RefillTableQst: Label 'Do You want to refill table %1 before calculation?', Comment = '%1';
-        RefillTable2Qst: Label 'Do You want to refill table %1 for\ \ %2 \ \ before calculation?', Comment = '%1, %2';
-        TextLbl: Label '%1: %2', Comment = '%1, %2';
-        CalculateLinesTxt: Label 'Calculate lines';
     begin
 
         Clear(TempText_L);
@@ -225,13 +221,13 @@ table 5079314 "BET FN Shop Class Assgd"
 
     local procedure CreateClassification(ItemCatCode_P: Code[20])
     var
-        ShopClass_LT: Record "BET FN Shop Classification";
         ShopClassesAssigned_LT: Record "BET FN Shop Class Assgd";
+        ShopClass_LT: Record "BET FN Shop Classification";
+        LastClassCode_L: Code[10];
+        SumOfShare_L: Decimal;
         ShopClassLimit_L: Integer;
         ShopCount_L: Integer;
         ShopIndex_L: Integer;
-        LastClassCode_L: Code[10];
-        SumOfShare_L: Decimal;
     begin
         ShopClass_LT.TestShare();
 

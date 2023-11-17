@@ -12,19 +12,17 @@ page 5232554 "BET FN Location Assigned"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control5079202)
             {
                 ShowCaption = false;
                 field("Location Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the location code.';
                 }
                 field("Location Name"; Rec."Location Name")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the location name.';
                 }
             }

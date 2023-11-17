@@ -34,7 +34,7 @@ tableextension 5407874 "BET FN Posted Assembly Ln Ext" extends "Posted Assembly 
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = FIELD("BET FN Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
         }
         field(5079204; "BET FN EAN Code"; Code[20])
         {

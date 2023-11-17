@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
 {
-    // beterna CLI 27.02.19 Objekt erstellt, Code-Isolierung: FN-Fkt aus COD46 ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure GetSelectionFilterForBrand_FN(var Brand_PT: Record "BET FN Brand"): Text
     var

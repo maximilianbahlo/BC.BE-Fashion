@@ -41,7 +41,7 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
         {
             DataClassification = CustomerContent;
             Caption = 'Transfer Cust. Location Code';
-            TableRelation = Location where("Use As In-Transit" = CONST(false));
+            TableRelation = Location where("Use As In-Transit" = const(false));
 
             trigger OnValidate()
             begin
@@ -170,8 +170,8 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
 
             trigger OnValidate()
             var
-                TypeofSendDocument_LT: Record "BET FN Type Of Send Document";
                 EDIPartner_LT: Record "BET FN EDI Partner";
+                TypeofSendDocument_LT: Record "BET FN Type Of Send Document";
             begin
                 if "BET FN Type Of Send Cr Memo" <> '' then begin
                     TypeofSendDocument_LT.Get("BET FN Type Of Send Cr Memo");
@@ -195,8 +195,8 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
 
             trigger OnValidate()
             var
-                TypeofSendDocument_LT: Record "BET FN Type Of Send Document";
                 EDIPartner_LT: Record "BET FN EDI Partner";
+                TypeofSendDocument_LT: Record "BET FN Type Of Send Document";
             begin
                 if "BET FN Type Of Send Invoice" <> '' then begin
                     TypeofSendDocument_LT.Get("BET FN Type Of Send Invoice");

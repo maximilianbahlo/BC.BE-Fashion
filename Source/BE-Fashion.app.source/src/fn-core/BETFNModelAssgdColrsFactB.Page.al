@@ -14,63 +14,55 @@ page 5232579 "BET FN Model Assgd Colrs FactB"
     Editable = false;
     PageType = ListPart;
     SourceTable = "BET FN Colours Assigned";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                     Visible = false;
                 }
                 field(Picture; Rec.Picture)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture.';
+                    ToolTip = 'Specifies the Picture.';
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Code.';
+                    ToolTip = 'Specifies the Colour Code.';
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Description.';
+                    ToolTip = 'Specifies the Colour Description.';
                 }
                 field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Statistic Colour Code.';
+                    ToolTip = 'Specifies the Statistic Colour Code.';
                     Visible = false;
                 }
                 field("RGB Value"; Rec."RGB Value")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the RGB-Value.';
+                    ToolTip = 'Specifies the RGB-Value.';
                     Visible = false;
                 }
                 field("RGB Value (Red)"; Rec."RGB Value (Red)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the RGB-Value (Red).';
+                    ToolTip = 'Specifies the RGB-Value (Red).';
                     Visible = false;
                 }
                 field("RGB Value (Green)"; Rec."RGB Value (Green)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the RGB-Value (Green).';
+                    ToolTip = 'Specifies the RGB-Value (Green).';
                     Visible = false;
                 }
                 field("RGB Value (Blue)"; Rec."RGB Value (Blue)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the RGB-Value (Blue).';
+                    ToolTip = 'Specifies the RGB-Value (Blue).';
                     Visible = false;
                 }
             }
@@ -79,25 +71,23 @@ page 5232579 "BET FN Model Assgd Colrs FactB"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
 
             action(Show)
             {
-                ApplicationArea = All;
                 Caption = 'Assigned Colours';
-                Tooltip = 'Assigned Colours';
+                ToolTip = 'Assigned Colours';
                 Image = List;
-                RunObject = Page "BET FN Model Assigned Colours";
+                RunObject = page "BET FN Model Assigned Colours";
                 RunPageLink = "Item No." = field("Item No.");
             }
             action("Season Colours")
             {
-                ApplicationArea = All;
                 Caption = 'Season Colours';
-                Tooltip = 'Season Colours';
+                ToolTip = 'Season Colours';
                 Image = List;
-                RunObject = Page "BET FN Season Colours";
+                RunObject = page "BET FN Season Colours";
                 RunPageLink = "Item No." = field("Item No."),
                                   "Colour Code" = field("Colour Code");
                 RunPageView = sorting("Item No.", "Colour Code", "Season Code");

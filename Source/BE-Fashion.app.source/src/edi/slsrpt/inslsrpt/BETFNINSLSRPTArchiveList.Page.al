@@ -9,7 +9,7 @@ page 5407779 "BET FN IN SLSRPT Archive List"
 
     ApplicationArea = All;
     Caption = 'IN SLSRPT Archives';
-    CardPageID = "BET FN IN SLSRPT Archive";
+    CardPageId = "BET FN IN SLSRPT Archive";
     DeleteAllowed = false;
     Editable = false;
     InsertAllowed = false;
@@ -20,216 +20,176 @@ page 5407779 "BET FN IN SLSRPT Archive List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control71535)
             {
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                 }
                 field("Version No."; Rec."Version No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Version No.';
+                    ToolTip = 'Specifies the Version No.';
                 }
                 field("Has Error"; Rec."Has Error")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the document has an error.';
+                    ToolTip = 'Specifies if the document has an error.';
                 }
                 field("Error Text"; Rec."Error Text")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Error Text.';
+                    ToolTip = 'Specifies the Error Text.';
                 }
                 field("Document created"; Rec."Document created")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the Document has been created.';
+                    ToolTip = 'Specifies if the Document has been created.';
                 }
                 field("Document Type"; Rec."Document Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Type.';
+                    ToolTip = 'Specifies the Document Type.';
                     Visible = false;
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No.';
+                    ToolTip = 'Specifies the Document No.';
                 }
                 field("Document Creation Date"; Rec."Document Creation Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Creation Date.';
+                    ToolTip = 'Specifies the Document Creation Date.';
                 }
                 field("Document Creation Time"; Rec."Document Creation Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Creation Time.';
+                    ToolTip = 'Specifies the Document Creation Time.';
                 }
                 field("Manual Archived"; Rec."Manual Archived")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the document was manually archived.';
+                    ToolTip = 'Specifies if the document was manually archived.';
                 }
                 field("Time Archived"; Rec."Time Archived")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Archive Time.';
+                    ToolTip = 'Specifies the Archive Time.';
                 }
                 field("Date Archived"; Rec."Date Archived")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Archive Date.';
+                    ToolTip = 'Specifies the Archive Date.';
                 }
                 field("Archived By"; Rec."Archived By")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the user that has archived the document.';
+                    ToolTip = 'Specifies the user that has archived the document.';
                 }
                 field("Import Date"; Rec."Import Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Import Date.';
+                    ToolTip = 'Specifies the Import Date.';
                 }
                 field("Import Time"; Rec."Import Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Import Time.';
+                    ToolTip = 'Specifies the Import Time.';
                 }
                 field("File Name"; Rec."File Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the File Name.';
+                    ToolTip = 'Specifies the File Name.';
                 }
                 field("Event No."; Rec."Event No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Event No.';
+                    ToolTip = 'Specifies the Event No.';
                 }
                 field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the EDI Partner Code.';
+                    ToolTip = 'Specifies the EDI Partner Code.';
                 }
                 field("Document Date (internal)"; Rec."Document Date (internal)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Date (internal).';
+                    ToolTip = 'Specifies the Document Date (internal).';
                 }
                 field("Sales Period Beginning (int.)"; Rec."Sales Period Beginning (int.)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Period Beginning (internal).';
+                    ToolTip = 'Specifies the Sales Period Beginning (internal).';
                 }
                 field("Sales Period End (internal)"; Rec."Sales Period End (internal)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Period End (internal).';
+                    ToolTip = 'Specifies the Sales Period End (internal).';
                 }
                 field("Bill-to Customer No."; Rec."Bill-to Customer No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Bill-to Customer No.';
+                    ToolTip = 'Specifies the Bill-to Customer No.';
                 }
                 field("Currency Code (internal)"; Rec."Currency Code (internal)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Currency Code (internal).';
+                    ToolTip = 'Specifies the Currency Code (internal).';
                 }
                 field("Record Key"; Rec."Record Key")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Record Key.';
+                    ToolTip = 'Specifies the Record Key.';
                 }
                 field("Message Name"; Rec."Message Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Message Name.';
+                    ToolTip = 'Specifies the Message Name.';
                 }
                 field("Message Version"; Rec."Message Version")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Message Version.';
+                    ToolTip = 'Specifies the Message Version.';
                 }
                 field("Message Release"; Rec."Message Release")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Message Release.';
+                    ToolTip = 'Specifies the Message Release.';
                 }
                 field("ID Receiver"; Rec."ID Receiver")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Receiver ID.';
+                    ToolTip = 'Specifies the Receiver ID.';
                 }
                 field("ID Sender"; Rec."ID Sender")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sender ID.';
+                    ToolTip = 'Specifies the Sender ID.';
                 }
                 field("Record Key 2"; Rec."Record Key 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Record Key 2.';
+                    ToolTip = 'Specifies the Record Key 2.';
                 }
                 field("Salesreport No."; Rec."Salesreport No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Salesreport No.';
+                    ToolTip = 'Specifies the Salesreport No.';
                 }
                 field("Document Date"; Rec."Document Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Date.';
+                    ToolTip = 'Specifies the Document Date.';
                 }
                 field("Sales Period Beginning"; Rec."Sales Period Beginning")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Period Beginning.';
+                    ToolTip = 'Specifies the Sales Period Beginning.';
                 }
                 field("Sales Period End"; Rec."Sales Period End")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Period End.';
+                    ToolTip = 'Specifies the Sales Period End.';
                 }
                 field("GLN Sender/Seller"; Rec."GLN Sender/Seller")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the GLN Sender/Seller.';
+                    ToolTip = 'Specifies the GLN Sender/Seller.';
                 }
                 field("GLN Receiver/Supplier"; Rec."GLN Receiver/Supplier")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the GLN Receiver/Supplier.';
+                    ToolTip = 'Specifies the GLN Receiver/Supplier.';
                     Visible = false;
                 }
                 field("Currency Code"; Rec."Currency Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Currency Code.';
+                    ToolTip = 'Specifies the Currency Code.';
                 }
                 field("Purchasing Department"; Rec."Purchasing Department")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchasing Department.';
+                    ToolTip = 'Specifies the Purchasing Department.';
                     Visible = false;
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control71501; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control71500; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -237,13 +197,12 @@ page 5407779 "BET FN IN SLSRPT Archive List"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Open Document")
             {
-                ApplicationArea = All;
                 Caption = 'Open Sales Invoice Documents';
-                Tooltip = 'Open Sales Invoice Documents';
+                ToolTip = 'Open Sales Invoice Documents';
                 Image = OpenJournal;
 
                 trigger OnAction()
@@ -272,9 +231,8 @@ page 5407779 "BET FN IN SLSRPT Archive List"
             }
             action("Open Document 2")
             {
-                ApplicationArea = All;
                 Caption = 'Open Sales Cr.Memo Documents';
-                Tooltip = 'Open Sales Cr.Memo Documents';
+                ToolTip = 'Open Sales Cr.Memo Documents';
                 Image = OpenWorksheet;
 
                 trigger OnAction()

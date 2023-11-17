@@ -11,7 +11,6 @@ table 5079234 "BET FN Store Mgt Cue"
     {
         field(1; "Primary Key"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Primary Key';
         }
         field(10; "Date Filter"; Date)
@@ -124,7 +123,7 @@ table 5079234 "BET FN Store Mgt Cue"
         }
         field(57; "Transfer Orders from Location"; Integer)
         {
-            CalcFormula = count("Transfer Header" WHERE("Transfer-from Code" = field("Location Filter"),
+            CalcFormula = count("Transfer Header" where("Transfer-from Code" = field("Location Filter"),
                                                          Status = filter(Released),
                                                          "BET FN Outstanding Quantity" = filter(> 0)));
             Caption = 'Transfer Orders - To Ship';
@@ -175,7 +174,7 @@ table 5079234 "BET FN Store Mgt Cue"
         }
         field(64; "Packages to be Claimed"; Integer)
         {
-            CalcFormula = Count("BET FN Package Header Archive" where("Package Received" = const(true),
+            CalcFormula = count("BET FN Package Header Archive" where("Package Received" = const(true),
                                                                       "Package Claimed" = const(false),
                                                                       "BET FN Receiving Location Code" = field("Location Filter")));
             Caption = 'Packages to be Claimed';
@@ -212,7 +211,7 @@ table 5079234 "BET FN Store Mgt Cue"
         #endregion Multi-Channel
         field(3; "Item Requests not received"; Integer)
         {
-            CalcFormula = Count("BET FN Item Request Header" where("Location Code" = field("Location Filter"),
+            CalcFormula = count("BET FN Item Request Header" where("Location Code" = field("Location Filter"),
                                                                     "Quantity Received" = const(0)));
             Caption = 'Item Requests';
             Editable = false;

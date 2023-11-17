@@ -12,10 +12,11 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
     PageType = ListPart;
     SourceTable = "BET FN Picking Proposal Presel";
     SourceTableView = sorting("Document No.", "Line No.", "Line Type");
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control5079232)
             {
@@ -23,92 +24,79 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                 ShowCaption = false;
                 field("Line Type"; Rec."Line Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Line Type.';
+                    ToolTip = 'Specifies the Line Type.';
                     Editable = false;
                     Visible = false;
                 }
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = NoEmphasize;
                 }
                 field("Sell-to Customer No."; Rec."Sell-to Customer No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sell-to Customer No.';
+                    ToolTip = 'Specifies the Sell-to Customer No.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = SelltoCustomerNoEmphasize;
                 }
                 field("Sell-to Name"; Rec."Sell-to Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sell-to Name.';
+                    ToolTip = 'Specifies the Sell-to Name.';
                     Visible = SelltoNameVisible;
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = DescriptionEmphasize;
                 }
                 field("Ship-to Code"; Rec."Ship-to Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ship-to Code.';
+                    ToolTip = 'Specifies the Ship-to Code.';
                     Editable = false;
                 }
                 field("Logistic Special Handling"; Rec."Logistic Special Handling")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Logistic Special Handling.';
+                    ToolTip = 'Specifies the Logistic Special Handling.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Allocation Comment"; Rec."Allocation Comment")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Allocation Comment.';
+                    ToolTip = 'Specifies the Allocation Comment.';
                     Visible = false;
                 }
                 field("Shipping Agent"; Rec."Shipping Agent")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipping Agent.';
+                    ToolTip = 'Specifies the Shipping Agent.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Shipping Agent Name"; Rec."Shipping Agent Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipping Agent Name.';
+                    ToolTip = 'Specifies the Shipping Agent Name.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Shipping Advice"; Rec."Shipping Advice")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipping Advice.';
+                    ToolTip = 'Specifies the Shipping Advice.';
                     Editable = false;
                     Visible = false;
                 }
                 field(Priority; Rec.Priority)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Priority.';
+                    ToolTip = 'Specifies the Priority.';
                     BlankZero = true;
                     Editable = false;
                 }
                 field("Block Allocation"; Rec."Block Allocation")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Block Allocation.';
+                    ToolTip = 'Specifies the Block Allocation.';
 
                     trigger OnValidate()
                     begin
@@ -117,45 +105,38 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                 }
                 field("Blocking Code"; Rec."Blocking Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Blocking Code.';
+                    ToolTip = 'Specifies the Blocking Code.';
                 }
                 field("Blocking Code Description"; Rec."Blocking Code Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Blocking Code Description.';
+                    ToolTip = 'Specifies the Blocking Code Description.';
                 }
                 field("Order Date"; Rec."Order Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Date.';
+                    ToolTip = 'Specifies the Order Date.';
                     Editable = false;
                 }
                 field("Shipment Date"; Rec."Shipment Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipment Date.';
+                    ToolTip = 'Specifies the Shipment Date.';
                     Editable = false;
                 }
                 field("Fixed Shipment Date"; Rec."Fixed Shipment Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Fixed Shipment Date.';
+                    ToolTip = 'Specifies the Fixed Shipment Date.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Outstanding Quantity"; Rec."Outstanding Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Outstanding Quantity.';
+                    ToolTip = 'Specifies the Outstanding Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                 }
                 field("Outstanding Amount (LCY)"; Rec."Outstanding Amount (LCY)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Outstanding Amount (LCY).';
+                    ToolTip = 'Specifies the Outstanding Amount (LCY).';
                     BlankZero = true;
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -164,8 +145,7 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                 }
                 field("Max. Shipment Quantity"; Rec."Max. Shipment Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Max. Shipment Quantity.';
+                    ToolTip = 'Specifies the Max. Shipment Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -173,8 +153,7 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                 }
                 field("Max. Shipment Amount (LCY)"; Rec."Max. Shipment Amount (LCY)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Max. Shipment Amount (LCY).';
+                    ToolTip = 'Specifies the Max. Shipment Amount (LCY).';
                     BlankZero = true;
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -184,59 +163,51 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                 }
                 field(Allocated; Rec.Allocated)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Allocated.';
+                    ToolTip = 'Specifies the Allocated.';
                     Editable = false;
                 }
                 field("Allocable Quantity"; Rec."Allocable Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Allocable Quantity.';
+                    ToolTip = 'Specifies the Allocable Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
                 field("Allocable Amount (LCY)"; Rec."Allocable Amount (LCY)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Allocable Amount (LCY).';
+                    ToolTip = 'Specifies the Allocable Amount (LCY).';
                     BlankZero = true;
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                 }
                 field(Allocable; Allocable_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Allocable.';
+                    ToolTip = 'Specifies the Allocable.';
                     Caption = 'Allocatable Amount (LCY) %';
                     ExtendedDatatype = Ratio;
                 }
                 field("Not complete Allocated"; Rec."Not complete Allocated")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Not complete Allocated.';
+                    ToolTip = 'Specifies the Not complete Allocated.';
                     Editable = false;
                 }
                 field("Not Allocable Quantity"; Rec."Not Allocable Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Not Allocable Quantity.';
+                    ToolTip = 'Specifies the Not Allocable Quantity.';
                     BlankZero = true;
                     DecimalPlaces = 0 : 2;
                     Editable = false;
                 }
                 field("Not Allocable Amount (LCY)"; Rec."Not Allocable Amount (LCY)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Not Allocable Amount (LCY).';
+                    ToolTip = 'Specifies the Not Allocable Amount (LCY).';
                     BlankZero = true;
                     DecimalPlaces = 0 : 0;
                     Editable = false;
                 }
                 field("Whs. Shipment created"; Rec."Whs. Shipment created")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Whs. Shipment created.';
+                    ToolTip = 'Specifies the Whs. Shipment created.';
                     Editable = false;
                 }
             }
@@ -245,19 +216,18 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("Picking Proposal")
             {
                 Caption = 'Picking Proposal';
                 action("Allocatable Detail")
                 {
-                    ApplicationArea = All;
                     Caption = 'Allocatable Detail';
-                    Tooltip = 'Allocatable Detail';
+                    ToolTip = 'Allocatable Detail';
                     Image = View;
-                    RunObject = Page "BET FN Picking Proposal Lines";
-                    RunPageLink = "Document No." = FIELD("Document No.");
+                    RunObject = page "BET FN Picking Proposal Lines";
+                    RunPageLink = "Document No." = field("Document No.");
                 }
             }
             group("<Action1906587504>")
@@ -271,9 +241,8 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                 Enabled = false;
                 action("<Action1906493804>")
                 {
-                    ApplicationArea = All;
                     Caption = 'Allocation Proposal';
-                    Tooltip = 'Allocation Proposal';
+                    ToolTip = 'Allocation Proposal';
                     Image = AutofillQtyToHandle;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Allocation Proposal';
@@ -288,9 +257,8 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                 }
                 action("<Action1905476504>")
                 {
-                    ApplicationArea = All;
                     Caption = 'Reset Allocation Proposal';
-                    Tooltip = 'Reset Allocation Proposal';
+                    ToolTip = 'Reset Allocation Proposal';
                     Image = DeleteQtyToHandle;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Reset Allocation Proposal';
@@ -305,9 +273,8 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                 }
                 action("<Action1903441304>")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Warehouse Shipments';
-                    Tooltip = 'Create Warehouse Shipments';
+                    ToolTip = 'Create Warehouse Shipments';
                     Image = NewWarehouseShipment;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Create Warehouse Shipments';
@@ -327,9 +294,8 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                 Image = "Action";
                 action("Allocation Proposal")
                 {
-                    ApplicationArea = All;
                     Caption = 'Allocation Proposal';
-                    Tooltip = 'Allocation Proposal.';
+                    ToolTip = 'Allocation Proposal.';
                     Image = AutofillQtyToHandle;
 
                     trigger OnAction()
@@ -339,9 +305,8 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                 }
                 action("Reset Allocation Proposal")
                 {
-                    ApplicationArea = All;
                     Caption = 'Reset Allocation Proposal';
-                    Tooltip = 'Reset Allocation Proposal.';
+                    ToolTip = 'Reset Allocation Proposal.';
                     Image = DeleteQtyToHandle;
 
                     trigger OnAction()
@@ -351,9 +316,8 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                 }
                 action("Create Warehouse Shipments")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Warehouse Shipments';
-                    Tooltip = 'Create Warehouse Shipments.';
+                    ToolTip = 'Create Warehouse Shipments.';
                     Image = NewWarehouseShipment;
 
                     trigger OnAction()
@@ -373,9 +337,8 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                 Enabled = false;
                 action("<Action1903701704>")
                 {
-                    ApplicationArea = All;
                     Caption = 'Sales Order Lines';
-                    Tooltip = 'Sales Order Lines';
+                    ToolTip = 'Sales Order Lines';
                     Image = SourceDocLine;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Sales Order Lines';
@@ -390,9 +353,8 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                 }
                 action("<Action1905137104>")
                 {
-                    ApplicationArea = All;
                     Caption = 'Allocable Detail';
-                    Tooltip = 'Allocable Detail';
+                    ToolTip = 'Allocable Detail';
                     Image = View;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Allocable Detail';
@@ -412,9 +374,8 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                 Image = Line;
                 action("Sales Order Lines")
                 {
-                    ApplicationArea = All;
                     Caption = 'Sales Order Lines';
-                    Tooltip = 'Sales Order Lines.';
+                    ToolTip = 'Sales Order Lines.';
                     Image = SourceDocLine;
 
                     trigger OnAction()
@@ -424,9 +385,8 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                 }
                 action("Allocable Detail")
                 {
-                    ApplicationArea = All;
                     Caption = 'Allocable Detail';
-                    Tooltip = 'Allocable Detail.';
+                    ToolTip = 'Allocable Detail.';
                     Image = View;
 
                     trigger OnAction()
@@ -482,16 +442,16 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
     end;
 
     var
-        Allocable_G: Decimal;
-        PreselectionSubActive_G: Boolean;
-        NoEmphasize: Boolean;
-        SelltoCustomerNoEmphasize: Boolean;
         DescriptionEmphasize: Boolean;
-        OutstandingAmountLCYEmphasize: Boolean;
         MaxShipmentAmountLCYEmphasize: Boolean;
-        SelltoNameVisible: Boolean;
-        MaxShipmentQuantityVisible: Boolean;
         MaxShipmentAmountLCYVisible: Boolean;
+        MaxShipmentQuantityVisible: Boolean;
+        NoEmphasize: Boolean;
+        OutstandingAmountLCYEmphasize: Boolean;
+        PreselectionSubActive_G: Boolean;
+        SelltoCustomerNoEmphasize: Boolean;
+        SelltoNameVisible: Boolean;
+        Allocable_G: Decimal;
 
     procedure GetSelectedLines(var PickingProposalPreselection_PT: Record "BET FN Picking Proposal Presel")
     begin
@@ -519,8 +479,8 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
 
     procedure CallAllocationProposal()
     var
-        PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
         PickingProposalHeader_LT: Record "BET FN Picking Proposal Header";
+        PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
         PickingProposalMgt_LC: Codeunit "BET FN Picking Proposal Mgt";
     begin
         if not PreselectionSubActive_G then
@@ -535,8 +495,8 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
 
     procedure CallResetAllocationProposal()
     var
-        PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
         PickingProposalHeader_LT: Record "BET FN Picking Proposal Header";
+        PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
         PickingProposalMgt_LC: Codeunit "BET FN Picking Proposal Mgt";
     begin
         if not PreselectionSubActive_G then
@@ -551,8 +511,8 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
 
     procedure CallCreateWhseShipment()
     var
-        PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
         PickingProposalHeader_LT: Record "BET FN Picking Proposal Header";
+        PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
         PickingProposalMgt_LC: Codeunit "BET FN Picking Proposal Mgt";
     begin
         if not PreselectionSubActive_G then

@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407823 "BET FN T337ReservationEntryEH"
 {
-    [EventSubscriber(ObjectType::Table, Database::"Reservation Entry", "OnAfterInsertEvent", '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Reservation Entry", OnAfterInsertEvent, '', false, false)]
     local procedure OnAfterInsertReservationEntry(var Rec: Record "Reservation Entry"; RunTrigger: Boolean)
     var
         IdentNoMgmt_LC: Codeunit "BET FN Identification No Mgt";

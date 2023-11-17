@@ -6,11 +6,8 @@ codeunit 5079438 "BET FN Undo Sales Shpt Ln Func"
 {
     // beterna SKe 16.04.2019 - erstellt.
 
-    Permissions = TableData "Sales Shipment Header" = rm;
+    Permissions = tabledata "Sales Shipment Header" = rm;
 
-    trigger OnRun()
-    begin
-    end;
 
     procedure CancelGLAndResourceLines(var SalesShipmentLine_PT: Record "Sales Shipment Line"; var IsHandled_P: Boolean)
     begin
@@ -49,8 +46,8 @@ codeunit 5079438 "BET FN Undo Sales Shpt Ln Func"
 
     local procedure ModifySalesShpmtHeaders_FN(var SalesShptHeader_PTT: Record "Sales Shipment Header" temporary)
     var
-        SalesShptLine_LT: Record "Sales Shipment Line";
         SalesShptHeader_LT: Record "Sales Shipment Header";
+        SalesShptLine_LT: Record "Sales Shipment Line";
     begin
         // beterna SKe 16.04.2019
         // "Shipped Not Invoiced" auf VK-Lieferkopf setzen. Übernommen aus CU 80.

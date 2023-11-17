@@ -215,10 +215,10 @@ report 5079335 "BET FN Create Consignment Inv"
 
             trigger OnPreDataItem()
             var
-                VendorLbl: Label 'Vendor      #1########\', Comment = '%1';
                 ItemLbl: Label 'Item          #2########\', Comment = '%2';
-                ReceiptNoLbl: Label 'Receipt No.    #3########\', Comment = '%3';
                 LineNoLbl: Label 'Line No.     #4########.', Comment = '%4';
+                ReceiptNoLbl: Label 'Receipt No.    #3########\', Comment = '%3';
+                VendorLbl: Label 'Vendor      #1########\', Comment = '%1';
             begin
                 DialWindow_G.Open(VendorLbl +
                                 ItemLbl +
@@ -233,7 +233,7 @@ report 5079335 "BET FN Create Consignment Inv"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -258,30 +258,30 @@ report 5079335 "BET FN Create Consignment Inv"
     }
 
     var
+        ConsignInvEntry_GT: Record "BET FN Consignment Invoice Ent";
         FashSetup_GT: Record "BET FN Fashion Setup";
         ItemLedgEntry_GT: Record "Item Ledger Entry";
-        SalesLedgEntry_GT: Record "Item Ledger Entry";
         SalesLedgEntry2_GT: Record "Item Ledger Entry";
+        SalesLedgEntry_GT: Record "Item Ledger Entry";
         TempSalesLedgEntry_GT: Record "Item Ledger Entry" temporary;
         InvHead_GT: Record "Purchase Header";
-        InvLine_GT: Record "Purchase Line";
         OrdHead_GT: Record "Purchase Header";
-        OrdLine_GT: Record "Purchase Line";
         RetOrdHead_GT: Record "Purchase Header";
+        InvLine_GT: Record "Purchase Line";
+        OrdLine_GT: Record "Purchase Line";
         RetOrdLine_GT: Record "Purchase Line";
+        PurchSetup_GT: Record "Purchases & Payables Setup";
         ReservEntry_GT: Record "Reservation Entry";
         TempReservEntry_GT: Record "Reservation Entry" temporary;
-        ConsignInvEntry_GT: Record "BET FN Consignment Invoice Ent";
-        PurchSetup_GT: Record "Purchases & Payables Setup";
-        SalesLineSum_G: Decimal;
-        TrackingLinesSum_G: Decimal;
-        ReadyToInvoice_G: Decimal;
         InvLineInserted_G: Boolean;
         RestBackToVendor_G: Boolean;
         TrackingLinesExists_G: Boolean;
+        ReadyToInvoice_G: Decimal;
+        SalesLineSum_G: Decimal;
+        TrackingLinesSum_G: Decimal;
+        DialWindow_G: Dialog;
         LastEntryNo_G: Integer;
         RetOrdLineNo_G: Integer;
-        DialWindow_G: Dialog;
 
     procedure CreateInvoiceHeader()
     begin
@@ -385,9 +385,9 @@ report 5079335 "BET FN Create Consignment Inv"
 
     procedure FindOpenEntries(OrdLine_GT_PT: Record "Purchase Line")
     var
+        Item_LT: Record Item;
         InventEntry_LT: Record "Item Ledger Entry";
         ReservEntry_GT_LT: Record "Reservation Entry";
-        Item_LT: Record Item;
     begin
         InventEntry_LT.Reset();
         InventEntry_LT.SetRange("Item No.", OrdLine_GT_PT."No.");
@@ -406,7 +406,7 @@ report 5079335 "BET FN Create Consignment Inv"
                 RetOrdLine_GT.SetRange("No.", InventEntry_LT."Item No.");
                 RetOrdLine_GT.SetRange("Location Code", InventEntry_LT."Location Code");
                 RetOrdLine_GT.SetRange("Variant Code", InventEntry_LT."Variant Code");
-                RetOrdLine_GT.SetRange("BET FN Identification Nos Type", Item_lt."BET FN Identification Nos Type");
+                RetOrdLine_GT.SetRange("BET FN Identification Nos Type", Item_LT."BET FN Identification Nos Type");
                 if RetOrdLine_GT.Find('-') then begin
                     RetOrdLine_GT.Validate(Quantity, RetOrdLine_GT.Quantity + InventEntry_LT."Remaining Quantity");
                     RetOrdLine_GT.Modify();

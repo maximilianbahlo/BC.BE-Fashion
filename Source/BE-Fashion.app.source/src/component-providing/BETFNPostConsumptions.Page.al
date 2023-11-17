@@ -9,7 +9,7 @@ page 5407610 "BET FN Post Consumptions"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(General)
             {
@@ -74,16 +74,15 @@ page 5407610 "BET FN Post Consumptions"
     }
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("Function")
             {
                 Caption = 'Function';
                 action(ResetError)
                 {
-                    ApplicationArea = All;
                     Caption = 'Reset Error';
-                    Tooltip = 'Reset the current error. Then it is possible to post manually or with NAS.';
+                    ToolTip = 'Reset the current error. Then it is possible to post manually or with NAS.';
                     Ellipsis = true;
                     Image = GetLines;
 
@@ -98,9 +97,8 @@ page 5407610 "BET FN Post Consumptions"
 
                 action(PostLine)
                 {
-                    ApplicationArea = All;
                     Caption = 'Post Line';
-                    Tooltip = 'Post the line manually.';
+                    ToolTip = 'Post the line manually.';
                     Ellipsis = true;
                     Image = Post;
 

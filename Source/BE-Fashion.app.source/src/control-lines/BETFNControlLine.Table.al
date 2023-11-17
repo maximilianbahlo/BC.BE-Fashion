@@ -18,13 +18,11 @@ table 5232609 "BET FN Control Line"
     {
         field(1; Company; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Company';
             TableRelation = Company;
         }
         field(11; "IC Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IC Errors';
             Description = 'IC';
@@ -43,7 +41,6 @@ table 5232609 "BET FN Control Line"
         }
         field(12; "IC Queue"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IC Queue';
             Description = 'IC';
@@ -62,7 +59,6 @@ table 5232609 "BET FN Control Line"
         }
         field(13; "IC Handled Transactions"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IC Handled Transactions';
             Description = 'IC';
@@ -81,7 +77,6 @@ table 5232609 "BET FN Control Line"
         }
         field(14; "IC Canceled Transactions"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IC Canceled Transactions';
             Description = 'IC';
@@ -100,7 +95,6 @@ table 5232609 "BET FN Control Line"
         }
         field(20; "IN PRICAT Without Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN PRICAT Without Error';
             Description = 'EDI';
@@ -119,7 +113,6 @@ table 5232609 "BET FN Control Line"
         }
         field(21; "IN PRICAT Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN PRICAT Error';
             Description = 'EDI';
@@ -138,7 +131,6 @@ table 5232609 "BET FN Control Line"
         }
         field(30; "IN ORDRSP Without Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN ORDRSP Without Error';
             Description = 'EDI';
@@ -157,7 +149,6 @@ table 5232609 "BET FN Control Line"
         }
         field(31; "IN ORDRSP Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN ORDRSP Error';
             Description = 'EDI';
@@ -176,7 +167,6 @@ table 5232609 "BET FN Control Line"
         }
         field(40; "IN DESADV Without Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN DESADV Without Error';
             Description = 'EDI';
@@ -195,7 +185,6 @@ table 5232609 "BET FN Control Line"
         }
         field(41; "IN DESADV Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN DESADV Error';
             Description = 'EDI';
@@ -214,7 +203,6 @@ table 5232609 "BET FN Control Line"
         }
         field(50; "IN SLSRPT Without Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN SLSRPT Without Error';
             Description = 'EDI';
@@ -233,7 +221,6 @@ table 5232609 "BET FN Control Line"
         }
         field(51; "IN SLSRPT Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN SLSRPT Error';
             Description = 'EDI';
@@ -252,7 +239,6 @@ table 5232609 "BET FN Control Line"
         }
         field(60; "IN INVRPT Without Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN INVRPT Without Error';
             Description = 'EDI';
@@ -271,7 +257,6 @@ table 5232609 "BET FN Control Line"
         }
         field(61; "IN INVRPT Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN INVRPT Error';
             Description = 'EDI';
@@ -290,7 +275,6 @@ table 5232609 "BET FN Control Line"
         }
         field(70; "IN INVOIC Without Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN INVOIC Without Error';
             Description = 'EDI';
@@ -309,7 +293,6 @@ table 5232609 "BET FN Control Line"
         }
         field(71; "IN INVOIC Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN INVOIC Error';
             Description = 'EDI';
@@ -328,7 +311,6 @@ table 5232609 "BET FN Control Line"
         }
         field(80; "OUT ORDERS To Create"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT ORDERS To Create';
             Description = 'EDI';
@@ -349,7 +331,6 @@ table 5232609 "BET FN Control Line"
         }
         field(81; "OUT ORDERS To Export"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT ORDERS To Export';
             Description = 'EDI';
@@ -370,7 +351,6 @@ table 5232609 "BET FN Control Line"
         }
         field(82; "OUT ORDERS To Create Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT ORDERS To Create Error';
             Description = 'EDI';
@@ -391,7 +371,6 @@ table 5232609 "BET FN Control Line"
         }
         field(83; "OUT ORDERS To Export Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT ORDERS To Export Error';
             Description = 'EDI';
@@ -412,7 +391,6 @@ table 5232609 "BET FN Control Line"
         }
         field(90; "IN ORDERS Without Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN ORDERS Without Error';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -431,7 +409,6 @@ table 5232609 "BET FN Control Line"
         }
         field(91; "IN ORDERS Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'IN ORDERS Error';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -450,7 +427,6 @@ table 5232609 "BET FN Control Line"
         }
         field(100; "JobQueue Ready"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'JobQueue Ready';
             Description = 'JobQueue';
@@ -469,7 +445,6 @@ table 5232609 "BET FN Control Line"
         }
         field(101; "JobQueue In Process"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'JobQueue In Process';
             Description = 'JobQueue';
@@ -488,7 +463,6 @@ table 5232609 "BET FN Control Line"
         }
         field(102; "JobQueue Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'JobQueue Error';
             Description = 'JobQueue';
@@ -507,7 +481,6 @@ table 5232609 "BET FN Control Line"
         }
         field(103; "JobQueue On Hold"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'JobQueue On Hold';
             Description = 'JobQueue';
@@ -526,7 +499,6 @@ table 5232609 "BET FN Control Line"
         }
         field(104; "JobQueue Finished"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'JobQueue Finished';
             Description = 'JobQueue';
@@ -545,7 +517,6 @@ table 5232609 "BET FN Control Line"
         }
         field(105; "JobQueue Total"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'JobQueue Total';
             Description = 'JobQueue';
@@ -563,7 +534,6 @@ table 5232609 "BET FN Control Line"
         }
         field(110; "OUT PRICAT To Create"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT PRICAT To Create';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -584,7 +554,6 @@ table 5232609 "BET FN Control Line"
         }
         field(111; "OUT PRICAT To Export"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT PRICAT To Export';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -605,7 +574,6 @@ table 5232609 "BET FN Control Line"
         }
         field(112; "OUT PRICAT To Create Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT PRICAT To Create Error';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -626,7 +594,6 @@ table 5232609 "BET FN Control Line"
         }
         field(113; "OUT PRICAT To Export Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT PRICAT To Export Error';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -647,7 +614,6 @@ table 5232609 "BET FN Control Line"
         }
         field(120; "OUT ORDRSP To Create"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT ORDRSP To Create';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -668,7 +634,6 @@ table 5232609 "BET FN Control Line"
         }
         field(121; "OUT ORDRSP To Export"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT ORDRSP To Export';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -689,7 +654,6 @@ table 5232609 "BET FN Control Line"
         }
         field(122; "OUT ORDRSP To Create Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT ORDRSP To Create Error';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -710,7 +674,6 @@ table 5232609 "BET FN Control Line"
         }
         field(123; "OUT ORDRSP To Export Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT ORDRSP To Export Error';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -731,7 +694,6 @@ table 5232609 "BET FN Control Line"
         }
         field(130; "OUT DESADV To Create"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT DESADV To Create';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -752,7 +714,6 @@ table 5232609 "BET FN Control Line"
         }
         field(131; "OUT DESADV To Export"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT DESADV To Export';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -773,7 +734,6 @@ table 5232609 "BET FN Control Line"
         }
         field(132; "OUT DESADV To Create Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT DESADV To Create Error';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -794,7 +754,6 @@ table 5232609 "BET FN Control Line"
         }
         field(133; "OUT DESADV To Export Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT DESADV To Export Error';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -815,7 +774,6 @@ table 5232609 "BET FN Control Line"
         }
         field(140; "OUT INVOIC To Create"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT INVOIC To Create';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -836,7 +794,6 @@ table 5232609 "BET FN Control Line"
         }
         field(141; "OUT INVOIC To Export"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT INVOIC To Export';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -857,7 +814,6 @@ table 5232609 "BET FN Control Line"
         }
         field(142; "OUT INVOIC To Create Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT INVOIC To Create Error';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -878,7 +834,6 @@ table 5232609 "BET FN Control Line"
         }
         field(143; "OUT INVOIC To Export Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT INVOIC To Export Error';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -899,7 +854,6 @@ table 5232609 "BET FN Control Line"
         }
         field(150; "OUT INVRPT To Create"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT INVRPT To Create';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -920,7 +874,6 @@ table 5232609 "BET FN Control Line"
         }
         field(151; "OUT INVRPT To Export"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT INVRPT To Export';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -941,7 +894,6 @@ table 5232609 "BET FN Control Line"
         }
         field(152; "OUT INVRPT To Create Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT INVRPT To Create Error';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -962,7 +914,6 @@ table 5232609 "BET FN Control Line"
         }
         field(153; "OUT INVRPT To Export Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT INVRPT To Export Error';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -983,7 +934,6 @@ table 5232609 "BET FN Control Line"
         }
         field(160; "OUT SLSRPT To Create"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT SLSRPT To Create';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -1004,7 +954,6 @@ table 5232609 "BET FN Control Line"
         }
         field(161; "OUT SLSRPT To Export"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT SLSRPT To Export';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -1025,7 +974,6 @@ table 5232609 "BET FN Control Line"
         }
         field(162; "OUT SLSRPT To Create Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT SLSRPT To Create Error';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -1046,7 +994,6 @@ table 5232609 "BET FN Control Line"
         }
         field(163; "OUT SLSRPT To Export Error"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'OUT SLSRPT To Export Error';
             Description = 'EDI, beterna BL 29.08.2017';
@@ -1067,7 +1014,6 @@ table 5232609 "BET FN Control Line"
         }
         field(202; "S. Shpt. Shipped Not Invoiced"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Sales Shipment - Shipped Not Invoiced';
             Description = 'WWS';
@@ -1089,7 +1035,6 @@ table 5232609 "BET FN Control Line"
         }
         field(203; "P. Rcpt. Received Not Invoiced"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Purchase Receipt - Received Not Invoiced';
             Description = 'WWS';
@@ -1111,7 +1056,6 @@ table 5232609 "BET FN Control Line"
         }
         field(400; "Allow Posting From"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Allow Posting From';
             Description = 'FICO, #807 BE.Terna FN FL 21.03.17';
 
@@ -1128,7 +1072,6 @@ table 5232609 "BET FN Control Line"
         }
         field(401; "Allow Posting To"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Allow Posting To';
             Description = 'FICO, #807 BE.Terna FN FL 21.03.17';
 
@@ -1145,7 +1088,6 @@ table 5232609 "BET FN Control Line"
         }
         field(402; "Last Open Inv. Period Name"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Last Open Inv. Period Name';
             Description = 'FICO, #807 BE.Terna FN FL 21.03.17';
 
@@ -1162,7 +1104,6 @@ table 5232609 "BET FN Control Line"
         }
         field(403; "Last Open Inv. Period End Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Last Open Inv. Period Ending Date';
             Description = 'FICO, #807 BE.Terna FN FL 21.03.17';
 
@@ -1192,26 +1133,26 @@ table 5232609 "BET FN Control Line"
     }
 
     var
-        INPRICATHeader_GT: Record "BET FN IN PRICAT Header";
-        INORDRSPHeader_GT: Record "BET FN IN ORDRSP Header";
-        INDESADVHeader_GT: Record "BET FN IN DESADV Header";
-        INSLSRPTHeader_GT: Record "BET FN IN SLSRPT Header";
-        ININVRPTHeader_GT: Record "BET FN IN INVRPT Header";
-        ININVOICHeader_GT: Record "BET FN IN INVOIC Header";
-        INORDERSHeader_GT: Record "BET FN IN ORDERS Header";
         EDIExportHandler_GT: Record "BET FN EDI Export Handler";
-        ICInboxTransaction_GT: Record "IC Inbox Transaction";
-        JobQueueEntry_GT: Record "Job Queue Entry";
+        INDESADVHeader_GT: Record "BET FN IN DESADV Header";
+        ININVOICHeader_GT: Record "BET FN IN INVOIC Header";
+        ININVRPTHeader_GT: Record "BET FN IN INVRPT Header";
+        INORDERSHeader_GT: Record "BET FN IN ORDERS Header";
+        INORDRSPHeader_GT: Record "BET FN IN ORDRSP Header";
+        INPRICATHeader_GT: Record "BET FN IN PRICAT Header";
+        INSLSRPTHeader_GT: Record "BET FN IN SLSRPT Header";
         GeneralLedgerSetup_GT: Record "General Ledger Setup";
+        ICInboxTransaction_GT: Record "IC Inbox Transaction";
         InventoryPeriod_GT: Record "Inventory Period";
+        JobQueueEntry_GT: Record "Job Queue Entry";
         RecordRef_GTR: RecordRef;
 
     procedure CreateICControlLines(var ControlLine_PT: Record "BET FN Control Line"; InitLines_P: Boolean)
     var
         ControlLineCompanySetup_LT: Record "BET FN Control Line Co Setup";
         ICSetup_LT: Record "BET FN Intercompany Setup";
-        ICInboxTransaction_LT: Record "IC Inbox Transaction";
         HandledICInboxTrans_LT: Record "Handled IC Inbox Trans.";
+        ICInboxTransaction_LT: Record "IC Inbox Transaction";
     begin
         DeleteLinesBefore(ControlLine_PT, InitLines_P);
 
@@ -1299,13 +1240,13 @@ table 5232609 "BET FN Control Line"
     procedure CreateEDIControlLines(var ControlLine_PT: Record "BET FN Control Line"; InitLines_P: Boolean)
     var
         ControlLineCompanySetup_LT: Record "BET FN Control Line Co Setup";
-        INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
-        INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
-        INDESADVHeader_LT: Record "BET FN IN DESADV Header";
-        INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
-        ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
-        ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
+        INDESADVHeader_LT: Record "BET FN IN DESADV Header";
+        ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
+        ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
+        INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
+        INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
+        INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
     begin
         DeleteLinesBefore(ControlLine_PT, InitLines_P);
 
@@ -1482,11 +1423,11 @@ table 5232609 "BET FN Control Line"
     procedure CreateWWSControlLines(var ControlLine_PT: Record "BET FN Control Line"; InitLines_P: Boolean)
     var
         ControlLineCompanySetup_LT: Record "BET FN Control Line Co Setup";
-        SalesShipmentHeader_LT: Record "Sales Shipment Header";
         PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
+        SalesShipmentHeader_LT: Record "Sales Shipment Header";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        LocationFilter_L: Text;
         UpdateListMsg: Label 'Update List: ';
+        LocationFilter_L: Text;
     begin
         LocationFilter_L := '';
         LocationFilter_L := ControlLine_PT.CalcTransitLocationFilter();
@@ -1528,8 +1469,8 @@ table 5232609 "BET FN Control Line"
         GeneralLedgerSetup_LT: Record "General Ledger Setup";
         InventoryPeriod_LT: Record "Inventory Period";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        LocationFilter_L: Text;
         UpdateListMsg: Label 'Update List: ';
+        LocationFilter_L: Text;
     begin
         // beterna FL 20.03.17 #807...
         LocationFilter_L := '';
@@ -1608,20 +1549,20 @@ table 5232609 "BET FN Control Line"
 
     procedure CreateURL(ClientType_P: Option Current,Default,Windows,Web,SOAP,ODATA; Company_P: Text; ObjectType_P: Option "Table","Page","Report","Codeunit","Query","XMLport"; ObjectID_P: Integer; RecordID_P: Integer; var RecRef_PTR: RecordRef)
     var
-        INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
-        INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
+        EDIExportHandler_LT: Record "BET FN EDI Export Handler";
         INDESADVHeader_LT: Record "BET FN IN DESADV Header";
         ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
-        JobQueueEntry_LT: Record "Job Queue Entry";
-        ICInboxTransaction_LT: Record "IC Inbox Transaction";
-        HandledICInboxTrans_LT: Record "Handled IC Inbox Trans.";
-        PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
-        INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
         ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
-        EDIExportHandler_LT: Record "BET FN EDI Export Handler";
-        SalesShipmentHeader_LT: Record "Sales Shipment Header";
+        INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
+        INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
+        INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
         GeneralLedgerSetup_LT: Record "General Ledger Setup";
+        HandledICInboxTrans_LT: Record "Handled IC Inbox Trans.";
+        ICInboxTransaction_LT: Record "IC Inbox Transaction";
         InventoryPeriod_LT: Record "Inventory Period";
+        JobQueueEntry_LT: Record "Job Queue Entry";
+        PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
+        SalesShipmentHeader_LT: Record "Sales Shipment Header";
         URL_L: Text;
     begin
         // BEDAV YB 22.02.2017 #874 ...
@@ -1873,7 +1814,7 @@ table 5232609 "BET FN Control Line"
     begin
         // BEDAV YB 22.02.2017 #874...
         if URL_P <> '' then
-            HyperLink(URL_P);
+            Hyperlink(URL_P);
         // ...BEDAV YB 22.02.2017
     end;
 }

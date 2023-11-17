@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407799 "BET FN P344NavigateEH"
 {
-    [EventSubscriber(ObjectType::Page, Page::Navigate, "OnAfterNavigateFindRecords", '', false, false)]
+    [EventSubscriber(ObjectType::Page, Page::Navigate, OnAfterNavigateFindRecords, '', false, false)]
     local procedure OnAfterNavigateFindRecords_FN(var DocumentEntry: Record "Document Entry"; DocNoFilter: Text; PostingDateFilter: Text)
     var
         NavigateFunctions_LC: Codeunit "BET FN Navigate Functions";
@@ -16,7 +16,7 @@ codeunit 5407799 "BET FN P344NavigateEH"
         NavigateFunctions_LC.FindStockValueEntries(DocumentEntry, DocNoFilter, PostingDateFilter);
     end;
 
-    [EventSubscriber(ObjectType::Page, Page::Navigate, "OnAfterNavigateShowRecords", '', false, false)]
+    [EventSubscriber(ObjectType::Page, Page::Navigate, OnAfterNavigateShowRecords, '', false, false)]
     local procedure OnAfterNavigateShowRecords_FN(TableID: Integer; DocNoFilter: Text; PostingDateFilter: Text; ItemTrackingSearch: Boolean)
     var
         NavigateFunctions_LC: Codeunit "BET FN Navigate Functions";

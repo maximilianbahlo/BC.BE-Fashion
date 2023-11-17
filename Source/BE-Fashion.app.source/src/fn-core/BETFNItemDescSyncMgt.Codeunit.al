@@ -5,8 +5,8 @@ codeunit 5079270 "BET FN Item Desc Sync Mgt"
 {
 
     var
-        ResetFlagQst: Label 'Do you want to reset the manual description flag for %1 item variants?', Comment = '%2: No. of item variants"';
         CopyDescQst: Label 'Do you want to copy the item description to %1 item variants?', Comment = '%2: No. of item variants"';
+        ResetFlagQst: Label 'Do you want to reset the manual description flag for %1 item variants?', Comment = '%2: No. of item variants"';
 
     #region trigger
 

@@ -7,20 +7,18 @@ table 5232603 "BET FN Advanced Text Mgt Cat"
     // BEDAV FD 26.05.16  - LookupPageID und DrillDownPageID nachgetragen
 
     Caption = 'Text Management Category';
-    DrillDownPageID = "BET FN Advanced Text Mgt Cats";
-    LookupPageID = "BET FN Advanced Text Mgt Cats";
+    DrillDownPageId = "BET FN Advanced Text Mgt Cats";
+    LookupPageId = "BET FN Advanced Text Mgt Cats";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(2; Description; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
     }

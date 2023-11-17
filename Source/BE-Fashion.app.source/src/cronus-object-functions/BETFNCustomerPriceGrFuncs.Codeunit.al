@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5232544 "BET FN Customer Price Gr Funcs"
 {
-    // beterna KWE 07.08.2019 - angelegt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure CheckIfDeletionIsAllowed(var CustomerPriceGroup_PT: Record "Customer Price Group")
     var

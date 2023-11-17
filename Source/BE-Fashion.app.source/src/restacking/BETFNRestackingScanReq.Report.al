@@ -270,7 +270,7 @@ report 5594111 "BET FN Restacking Scan Req."
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Optionen)
                 {
@@ -315,48 +315,48 @@ report 5594111 "BET FN Restacking Scan Req."
     end;
 
     var
+        ColoursAssigned_GT: Record "BET FN Colours Assigned";
         RestackingHeader_GT: Record "BET FN Restacking Header";
         Company_GT: Record "Company Information";
         Item_GT: Record Item;
         ItemCategory_GT: Record "Item Category";
-        ColoursAssigned_GT: Record "BET FN Colours Assigned";
-        Copy_Lbl: Label 'COPY';
-        CalculationDate_Lbl: Label '(Date from calculation %1 )', Comment = '%1 = RestackingHeader_GT."Update outbound Qty. Date"';
+        PrintQty_G: Boolean;
+        ItemNo: Code[20];
         NoOfCopies_G: Integer;
         NoOfLoops_G: Integer;
-        CompanyToUse_G: Text;
-        SKUCalcAtDate_G: Text;
-        CopyText_G: Text;
-        ItemCategory_Lbl: Label 'Item Category';
-        ItemNo2_Lbl: Label 'Item No.';
+        CalculationDate_Lbl: Label '(Date from calculation %1 )', Comment = '%1 = RestackingHeader_GT."Update outbound Qty. Date"';
         Colour_Lbl: Label 'Colour';
-        Description_Lbl: Label 'Description';
-        QtyCalc_Lbl: Label 'Quantity (calc.)';
         Comment_Lbl: Label 'Comment';
+        Company_Lbl: Label 'Company';
+        Complete_Lbl: Label 'complete';
+        Copy_Lbl: Label 'COPY';
+        Description_Lbl: Label 'Description';
+        DocNo_Lbl: Label 'Document No.';
+        EndDate_Lbl: Label 'End Date:';
+        FinishedDate_Lbl: Label 'Finished at: ____________________';
         FinishedFromLetters_Lbl: Label 'Finished from (letters): _______________________';
         FinishedFromSignature_Lbl: Label 'Finished from (signature): ____________________';
-        FinishedDate_Lbl: Label 'Finished at: ____________________';
-        RestackingDocument_Lbl: Label 'Restacking Document';
-        DocNo_Lbl: Label 'Document No.';
-        StartDate_Lbl: Label 'Start Date:';
-        EndDate_Lbl: Label 'End Date:';
         FromLocation_Lbl: Label 'From Location:';
-        ToLocatiopn_Lbl: Label 'To Location:';
-        Company_Lbl: Label 'Company';
+        ItemCategory_Lbl: Label 'Item Category';
+        ItemNo2_Lbl: Label 'Item No.';
+        Of_Lbl: Label 'of';
+        Page_Lbl: Label 'Page';
         PrintDate_Lbl: Label 'Print Date';
         PrintTime_Lbl: Label 'Print Time';
         PrintUser_Lbl: Label 'Print User';
+        Proportionally_Lbl: Label 'proportionally';
+        QtyCalc_Lbl: Label 'Quantity (calc.)';
+        RestackingDocument_Lbl: Label 'Restacking Document';
         Size_Lbl: Label 'Size';
         SizeRun_Lbl: Label 'Size Run';
-        Page_Lbl: Label 'Page';
+        StartDate_Lbl: Label 'Start Date:';
+        ToLocatiopn_Lbl: Label 'To Location:';
         TotalQtyCalc_Lbl: Label 'Total Quantity (calc.):';
-        Of_Lbl: Label 'of';
-        LineDescription_G: Text;
-        PrintQty_G: Boolean;
-        Complete_Lbl: Label 'complete';
-        Proportionally_Lbl: Label 'proportionally';
+        CompanyToUse_G: Text;
+        CopyText_G: Text;
         DocNoBarcodeBase64: Text;
-        ItemNo: Code[20];
+        LineDescription_G: Text;
+        SKUCalcAtDate_G: Text;
 
     local procedure GetQty(RestackingInboundQuantity_PT: Record "BET FN Restacking Inbound"): Text
     begin

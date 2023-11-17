@@ -4,9 +4,7 @@
 /// </summary>
 codeunit 5138668 "BET FN WhsePostRcpt PP Funcs"
 {
-    trigger OnRun()
-    begin
-    end;
+
 
     /// <summary>
     /// Ersetzt COD5766 Whse.-Post Receipt + Pr. Pos.
@@ -15,16 +13,16 @@ codeunit 5138668 "BET FN WhsePostRcpt PP Funcs"
     /// <param name="IsPosted_P"></param>
     procedure WhsePostReceiptPrPos_FN(WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; var IsPosted_P: Boolean)
     var
-        WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         PostedWhseRcptHeader_LT: Record "Posted Whse. Receipt Header";
-        WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt Ex";
+        WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
-        Selection_L: Integer;
-        Ship_L: Boolean;
+        WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt Ex";
         CreateInvoice_L: Boolean;
-        ShipShipAndCreateInvoiceLbl: Label '&Ship,Ship &and Create Invoice';
-        PostAndPrintReceiptQst: Label 'Do you want to post and print the receipt?';
+        Ship_L: Boolean;
+        Selection_L: Integer;
         NoOfPostedWhseReceiptsPrintedTxt: Label 'Number of posted whse. receipts printed: 1.';
+        PostAndPrintReceiptQst: Label 'Do you want to post and print the receipt?';
+        ShipShipAndCreateInvoiceLbl: Label '&Ship,Ship &and Create Invoice';
     begin
         IsPosted_P := true;
 

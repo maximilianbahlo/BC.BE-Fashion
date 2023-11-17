@@ -12,43 +12,35 @@ table 5079321 "BET FN Label Print Job Line"
         field(1; "Document No."; Code[20])
         {
             Caption = 'Document No.';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Label Print Job Header";
         }
         field(2; "Line No."; Integer)
         {
             Caption = 'Line No.';
-            DataClassification = CustomerContent;
         }
         field(3; "Source Type"; Integer)
         {
             Caption = 'Source Type';
-            DataClassification = CustomerContent;
         }
         field(4; "Source Subtype"; Integer)
         {
             Caption = 'Source Subtype';
-            DataClassification = CustomerContent;
         }
         field(5; "Source No."; Code[20])
         {
             Caption = 'Source No.';
-            DataClassification = CustomerContent;
         }
         field(6; "Source Line No."; Integer)
         {
             Caption = 'Source Line No.';
-            DataClassification = CustomerContent;
         }
         field(7; "Source Subline No."; Integer)
         {
             Caption = 'Source Subline No.';
-            DataClassification = CustomerContent;
         }
         field(8; "Item No."; Code[20])
         {
             Caption = 'Item No.';
-            DataClassification = CustomerContent;
             TableRelation = Item;
 
             trigger OnValidate()
@@ -69,14 +61,13 @@ table 5079321 "BET FN Label Print Job Line"
         field(9; "Variant Code"; Code[10])
         {
             Caption = 'Variant Code';
-            DataClassification = CustomerContent;
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
-                ItemVariant_LT: Record "Item Variant";
-                SizesAssigned_LT: Record "BET FN Sizes Assigned";
                 ColoursAssigned_LT: Record "BET FN Colours Assigned";
+                SizesAssigned_LT: Record "BET FN Sizes Assigned";
+                ItemVariant_LT: Record "Item Variant";
             begin
                 CheckItemTrackingLinesExist(Rec, FieldCaption("Variant Code"));
                 if "Variant Code" <> xRec."Variant Code" then
@@ -112,37 +103,31 @@ table 5079321 "BET FN Label Print Job Line"
         field(10; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(11; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(12; Size; Code[10])
         {
             Caption = 'Size Code';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(13; "Print Size"; Code[10])
         {
             Caption = 'Print Size';
-            DataClassification = CustomerContent;
         }
         field(14; Status; Option)
         {
             Caption = 'Status';
-            DataClassification = CustomerContent;
             OptionCaption = 'Open,Released,Printed';
             OptionMembers = Open,Released,Printed;
         }
         field(15; "Location Code"; Code[10])
         {
             Caption = 'Location Code';
-            DataClassification = CustomerContent;
             TableRelation = Location;
 
             trigger OnValidate()
@@ -156,7 +141,6 @@ table 5079321 "BET FN Label Print Job Line"
         field(16; "Zone Code"; Code[10])
         {
             Caption = 'Zone Code';
-            DataClassification = CustomerContent;
             TableRelation = Zone.Code where("Location Code" = field("Location Code"));
 
             trigger OnValidate()
@@ -168,21 +152,18 @@ table 5079321 "BET FN Label Print Job Line"
         field(17; "Bin Code"; Code[20])
         {
             Caption = 'Bin Code';
-            DataClassification = CustomerContent;
             TableRelation = Bin.Code where("Location Code" = field("Location Code"));
         }
         field(18; Quantity; Decimal)
         {
             BlankZero = true;
             Caption = 'Quantity';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 0;
             MinValue = 0;
         }
         field(19; "Unit Price"; Decimal)
         {
             Caption = 'Unit Price';
-            DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
         }
         field(20; "Label Price (LCY)"; Decimal)
@@ -190,29 +171,24 @@ table 5079321 "BET FN Label Print Job Line"
             AutoFormatType = 2;
             BlankZero = true;
             Caption = 'Label Price (LCY)';
-            DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
         }
         field(21; "Currency Code"; Code[10])
         {
             Caption = 'Currency Code';
-            DataClassification = CustomerContent;
             TableRelation = Currency;
         }
         field(22; "Item Description"; Text[100])
         {
             Caption = 'Item Description';
-            DataClassification = CustomerContent;
         }
         field(23; "Colour Description"; Text[50])
         {
             Caption = 'Colour Description';
-            DataClassification = CustomerContent;
         }
         field(24; EAN; Code[20])
         {
             Caption = 'EAN';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN EAN";
 
             trigger OnValidate()
@@ -235,7 +211,6 @@ table 5079321 "BET FN Label Print Job Line"
         field(25; "Size Sequence"; Integer)
         {
             Caption = 'Size Sequence';
-            DataClassification = CustomerContent;
         }
     }
 

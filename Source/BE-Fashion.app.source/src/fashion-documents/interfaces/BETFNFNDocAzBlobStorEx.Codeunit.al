@@ -15,8 +15,8 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         ABSOperationResponse: Codeunit "ABS Operation Response";
         TempBlob: Codeunit "Temp Blob";
         FileInStream: InStream;
-        FileName: Text;
         DialogTitleTxt: Label 'Download file';
+        FileName: Text;
     begin
         BETFNFashionDocTypAssgd.Get(BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type");
         InitializeABSClient(BETFNFashionDocTypAssgd, ABSBlobClient);
@@ -54,12 +54,12 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
     var
         BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
         ABSBlobClient: Codeunit "ABS Blob Client";
-        ABSOptionalParameters: Codeunit "ABS Optional Parameters";
         ABSOperationResponse: Codeunit "ABS Operation Response";
+        ABSOptionalParameters: Codeunit "ABS Optional Parameters";
         SourceInStream: InStream;
-        FullBlobName: Text;
-        FileName: Text;
         SelectPictureTxt: Label 'Select a file to upload';
+        FileName: Text;
+        FullBlobName: Text;
     begin
         ThrowErrorIfStoragePointerNotEmpty(BETFNFashionDocument);
         BETFNFashionDocTypAssgd.Get(BETFNFashionDocument."Source Table", BETFNFashionDocument."Attachment Type");
@@ -148,8 +148,8 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
     var
         StorageServiceAuthorization: Codeunit "Storage Service Authorization";
         Authorization: Interface "Storage Service Authorization";
-        MissingKeysErr: Label 'Missing ''%1'' or ''%2'' in External Document Setup.', Comment = '%1: Az Shared Access Signature, %2: Az Shared Key';
         DoubleKeysErr: Label 'Please use either ''%1'' or ''%2'' in External Document Setup', Comment = '%1: Az Shared Access Signature, %2: Az Shared Key';
+        MissingKeysErr: Label 'Missing ''%1'' or ''%2'' in External Document Setup.', Comment = '%1: Az Shared Access Signature, %2: Az Shared Key';
     begin
         BETFNFashionDocTypAssgd.TestField("Az Storage Account");
         BETFNFashionDocTypAssgd.TestField("Az Storage Container");
@@ -183,8 +183,8 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
     var
         FileManagement: Codeunit "File Management";
         RecordRef: RecordRef;
-        FriendlyName: Text;
         P: Integer;
+        FriendlyName: Text;
     begin
         RecordRef.Open(BETFNFashionDocument."Source Table");
         RecordRef.GetBySystemId(BETFNFashionDocument."Source SystemId");
@@ -272,10 +272,10 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         FileManagement: Codeunit "File Management";
         TempBlob: Codeunit "Temp Blob";
         FileInStream: InStream;
+        FileNameLbl: Label 'connection_test_%1.txt', Locked = true;
         FileOutStream: OutStream;
         FileContent: Text;
         TempFileName: Text;
-        FileNameLbl: Label 'connection_test_%1.txt', Locked = true;
     begin
         Clear(TempBlob);
         TempFileName := FileManagement.GetSafeFileName(StrSubstNo(FileNameLbl, Format(CurrentDateTime())));

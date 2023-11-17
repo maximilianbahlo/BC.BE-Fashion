@@ -11,10 +11,10 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         MatrixLineRefSize_GTR: RecordRef;
         MatrixLineFieldRef_G: FieldRef;
         MatrixLineFieldRefSize_G: FieldRef;
-        NewOrderLineNo_G: Integer;
-        UseVendorColours_G: Boolean;
         Prefacing_G: Boolean;
+        UseVendorColours_G: Boolean;
         CurrentColour_G: Code[35];
+        NewOrderLineNo_G: Integer;
 
     /// <summary>
     /// Open matrix from purchase documents
@@ -66,8 +66,8 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
 
     procedure AddColourLine(SizeLineNo: Integer; xBETFNPurchaseLineMatrix: Record "BET FN Purchase Line Matrix"; var BETFNPurchaseLineMatrix: Record "BET FN Purchase Line Matrix")
     var
-        MatrixLineSize: Record "BET FN Purchase Line Matrix";
         BETFNPurchaseLineMatrixFilter: Record "BET FN Purchase Line Matrix";
+        MatrixLineSize: Record "BET FN Purchase Line Matrix";
         LineNo: Integer;
     begin
         MatrixLineSize.SetRange("Document Class", BETFNPurchaseLineMatrix."Document Class");
@@ -110,22 +110,22 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
 
     procedure AddUp(MatrixLine_PT: Record "BET FN Purchase Line Matrix")
     var
+        EKMatrixLine_LT: Record "BET FN Purchase Line Matrix";
         MatrixLine_LT: Record "BET FN Purchase Line Matrix";
         SumMatrixLine_LT: Record "BET FN Purchase Line Matrix";
-        EKMatrixLine_LT: Record "BET FN Purchase Line Matrix";
         EKMatrixLineRef_LTR: RecordRef;
         SumMatrixLineRef_LTR: RecordRef;
         EKMatrixLineFieldRef_L: FieldRef;
         SumMatrixLineFieldRef_L: FieldRef;
-        FieldNo_L: Integer;
-        xSizeLine_L: Integer;
-        Quantity_L: Decimal;
-        Total_L: Decimal;
         Amount_L: Decimal;
         FieldSum_L: Decimal;
-        LineTotal_L: Decimal;
         LineAmount_L: Decimal;
+        LineTotal_L: Decimal;
+        Quantity_L: Decimal;
+        Total_L: Decimal;
         UnitCost_L: Decimal;
+        FieldNo_L: Integer;
+        xSizeLine_L: Integer;
     begin
         // Column Sum
         SumMatrixLine_LT.Reset();
@@ -221,16 +221,16 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
 
     procedure CreateLines(PurchLine_PT: Record "Purchase Line"; Prefacing_P: Boolean)
     var
-        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
         MatrixLine_LT: Record "BET FN Purchase Line Matrix";
-        PurchLine_LT: Record "Purchase Line";
-        PurchHeader_LT: Record "Purchase Header";
+        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
         Item_LT: Record Item;
+        PurchHeader_LT: Record "Purchase Header";
+        PurchLine_LT: Record "Purchase Line";
         Vendor_LT: Record Vendor;
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
         RecordRef_LRR: RecordRef;
-        SizeLineNo_L: Integer;
         LineNo_L: Integer;
+        SizeLineNo_L: Integer;
         NoSizeRunFoundErr: Label 'No Size Run to Item %1 found.', Comment = '%1';
     begin
         PurchLine_PT.TestField(Type, PurchLine_PT.Type::Item);
@@ -431,9 +431,9 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
 
     procedure CreateColourLinesFromLot(var PurchLine_PT: Record "Purchase Line"; var SizeRunsAssigned_PT: Record "BET FN Size Runs Assigned"; LineNo_P: Integer)
     var
+        ColoursAssigned_LT: Record "BET FN Colours Assigned";
         LotLines_LT: Record "BET FN Lot Line";
         MatrixLine_LT: Record "BET FN Purchase Line Matrix";
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
         SizeLineNo_L: Integer;
     begin
         SizeLineNo_L := LineNo_P;
@@ -530,10 +530,10 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
 
     procedure CreateColourLines(var PurchLine_PT: Record "Purchase Line"; var SizeRunsAssigned_PT: Record "BET FN Size Runs Assigned"; LineNo_P: Integer)
     var
-        PurchLineColour_LT: Record "Purchase Line";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         MatrixLine_LT: Record "BET FN Purchase Line Matrix";
         VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
+        PurchLineColour_LT: Record "Purchase Line";
         ShowLine_L: Boolean;
         SizeLineNo_L: Integer;
     begin
@@ -798,17 +798,17 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
 
     procedure PickPrice(var MatrixLine_PT: Record "BET FN Purchase Line Matrix"; PurchLine_PT: Record "Purchase Line")
     var
-        MatrixLineSize_LT: Record "BET FN Purchase Line Matrix";
         MatrixLine_LT: Record "BET FN Purchase Line Matrix";
+        MatrixLineSize_LT: Record "BET FN Purchase Line Matrix";
         PurchLine_LT: Record "Purchase Line";
         TempPurchLine2_LT: Record "Purchase Line" temporary;
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
         MatrixLineRefEKPrice_LTR: RecordRef;
-        MatrixLineFieldEKRefPrice_L: FieldRef;
-        MatrixLineRefVKPrice_LTR: RecordRef;
-        MatrixLineFieldVKRefPrice_L: FieldRef;
         MatrixLineRefLPrice_LTR: RecordRef;
+        MatrixLineRefVKPrice_LTR: RecordRef;
+        MatrixLineFieldEKRefPrice_L: FieldRef;
         MatrixLineFieldLRefPrice_L: FieldRef;
+        MatrixLineFieldVKRefPrice_L: FieldRef;
         FieldNo_L: Integer;
     begin
         PurchLine_LT.Reset();
@@ -959,15 +959,15 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
     procedure PickQuantity(var MatrixLine_PT: Record "BET FN Purchase Line Matrix"; PurchLine_PT: Record "Purchase Line")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        Vendor_LT: Record Vendor;
-        ItemVariant_LT: Record "Item Variant";
         MatrixLineSize_LT: Record "BET FN Purchase Line Matrix";
+        ItemVariant_LT: Record "Item Variant";
         PurchLine_LT: Record "Purchase Line";
-        FieldNo_L: Integer;
+        Vendor_LT: Record Vendor;
+        LotConsistency_L: Boolean;
+        SizeCode_L: Code[10];
         TempLotQty_L: Decimal;
         TempTotalQty_L: Decimal;
-        SizeCode_L: Code[10];
-        LotConsistency_L: Boolean;
+        FieldNo_L: Integer;
         LineNotFoundErr: Label 'Line not found with Lot Code %1 Colour %2 Size%3.', Comment = '%1 %2 %3';
         QuantityNotLotQuantityErr: Label 'Quantity <> Lot Quantity (Base) * Lot Quantity.';
     begin
@@ -1058,14 +1058,14 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
 
     procedure TestCell(MatrixLine_PT: Record "BET FN Purchase Line Matrix"; FieldNo_P: Integer)
     var
-        MatrixLineSize_LT: Record "BET FN Purchase Line Matrix";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        MatrixLineSize_LT: Record "BET FN Purchase Line Matrix";
         VendorColours_LT: Record "BET FN Vendor Colour";
         MatrixLineRef_LTR: RecordRef;
         MatrixLineFieldRef_L: FieldRef;
         Number_L: Decimal;
-        SizeMustNotBeEmptyErr: Label 'Size must not be empty.';
         InputMustBeNumericErr: Label 'The Input must be numeric.';
+        SizeMustNotBeEmptyErr: Label 'Size must not be empty.';
     begin
         MatrixLineSize_LT.SetRange("Document Class", MatrixLine_PT."Document Class");
         MatrixLineSize_LT.SetRange("Document Type", MatrixLine_PT."Document Type");
@@ -1111,9 +1111,9 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
 
     procedure WriteOrderline(MatrixLine_PT: Record "BET FN Purchase Line Matrix"; SizeLine_PT: Record "BET FN Purchase Line Matrix"; Quant_P: Decimal; Size_P: Code[10]; DirectCost_P: Decimal; VKPrice_P: Decimal; LPrice_P: Decimal; DisbandAtCurrPos_P: Boolean)
     var
-        PurchLine_LT: Record "Purchase Line";
-        NewPurchLine_LT: Record "Purchase Line";
         ItemIdentifier_LT: Record "BET FN EAN";
+        NewPurchLine_LT: Record "Purchase Line";
+        PurchLine_LT: Record "Purchase Line";
         PurchaseLineFlags_LC: Codeunit "BET FN Purchase Line Flags";
         QuantBase_L: Decimal;
     begin
@@ -1264,12 +1264,12 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
     procedure CheckLotIncludesVariant(MatrixLine_PT: Record "BET FN Purchase Line Matrix"; ToCheckSizeCode_P: Code[10]) CheckThisSize: Boolean
     var
         LotHead_LT: Record "BET FN Lot Header";
-        LotSizeLine_LT: Record "BET FN Lot Line";
         LotColourLine_LT: Record "BET FN Lot Line";
-        LotSizeLineRef_LTR: RecordRef;
+        LotSizeLine_LT: Record "BET FN Lot Line";
         LotColourLineRef_LTR: RecordRef;
-        LotSizeFieldRef_L: FieldRef;
+        LotSizeLineRef_LTR: RecordRef;
         LotColourFieldRef_L: FieldRef;
+        LotSizeFieldRef_L: FieldRef;
         SizeCode_L: Code[10];
         SizeQty_L: Decimal;
         i_L: Integer;
@@ -1322,8 +1322,8 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         MatrixLine_LFR: FieldRef;
         SizeMxLine_LFR: FieldRef;
         FieldVal_L: Code[10];
-        k: Integer;
         Size_L: Code[10];
+        k: Integer;
     begin
         if MatrixLine_LT."Line Type" in [3, 4, 5, 6] then begin
             SizeMxLine_LT.Reset();
@@ -1362,15 +1362,15 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
     procedure CheckItemVariant(var PurchLineMatrix_PT: Record "BET FN Purchase Line Matrix")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        ItemVariant_LT: Record "Item Variant";
         PurchMatrixSizeLine_LT: Record "BET FN Purchase Line Matrix";
-        RecRefSizeLine_LRR: RecordRef;
+        ItemVariant_LT: Record "Item Variant";
         RecRefSize_LRR: RecordRef;
-        FieldRefSizeLine_LFR: FieldRef;
+        RecRefSizeLine_LRR: RecordRef;
         FieldRefSize_LFR: FieldRef;
+        FieldRefSizeLine_LFR: FieldRef;
         HasChanged_L: Boolean;
-        Index_L: Integer;
         Size_L: Code[10];
+        Index_L: Integer;
     begin
         // BEDAV CLI 14.08.15 ..
         FashionSetup_LT.Get();
@@ -1422,12 +1422,12 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         BETFNPurchaseLineMatrix: Record "BET FN Purchase Line Matrix";
         BETFNPurchaseLineMatrixSize: Record "BET FN Purchase Line Matrix";
         Vendor: Record Vendor;
-        LineNo: Integer;
-        ColourCode: Code[35];
-        ColourDescription: Text[50];
         StatisticColour: Code[10];
-        ColourExistsErr: Label 'Colour %1 %2 is already existing in table %3', Comment = '%1 %2 %3';
+        ColourCode: Code[35];
         VendorColourCode: Code[35];
+        LineNo: Integer;
+        ColourExistsErr: Label 'Colour %1 %2 is already existing in table %3', Comment = '%1 %2 %3';
+        ColourDescription: Text[50];
         VendorColourDescription: Text[50];
     begin
         // BEDAV USC 06.11.15 ..

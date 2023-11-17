@@ -3,9 +3,7 @@
 /// </summary>
 codeunit 5594111 "BET FN Restacking Mgt."
 {
-    trigger OnRun()
-    begin
-    end;
+
 
     var
         ChangeNotAllowed_Err: Label 'You can not change %1 %2 because %3 is present.', Comment = '%1 = RestackingInboundQuantity_PT.TableCaption; %2 = RestackingInboundQuantity_PT.GetPosition; %3 = RestackingScanRequest_LT.TableCaption';
@@ -13,22 +11,22 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
     procedure GetItemColours(var RestackingHeader_PT: Record "BET FN Restacking Header")
     var
+        ColourAssigned_LT: Record "BET FN Colours Assigned";
+        KeepInStockQuantities_LT: Record "BET FN Keep In Stock Qties";
         RestackingItemColour_LT: Record "BET FN Restacking Item Colour";
         Item_LT: Record Item;
-        ColourAssigned_LT: Record "BET FN Colours Assigned";
         ItemVariant_LT: Record "Item Variant";
-        KeepInStockQuantities_LT: Record "BET FN Keep In Stock Qties";
         PullBackGetItem_LR: Report "BET FN Pull Back Get Item";
         Dialog_LC: Codeunit "BET FN Dialog Mgt";
-        DeleteExistingValues_Qst: Label 'Item Colours assigned. Would you like to delete the existing values?';
+        AllowItemsWithKeepInStock_L: Boolean;
+        AllowItemsWithNOS_L: Boolean;
         CanceledByUser_Err: Label 'Canceled by User!';
+        DeleteExistingValues_Qst: Label 'Item Colours assigned. Would you like to delete the existing values?';
+        GetItemColours_Lbl: Label 'Get Item Colours';
         GetItemColoursForDoc_Qst: Label 'Would you like to get item colours for the document?';
         InsertFilter_Err: Label 'Please insert a filter!';
-        GetItemColours_Lbl: Label 'Get Item Colours';
         StatusNotOpenOrPrepared_Err: Label 'Status not open or prepared!';
         SeasonFilter_L: Text;
-        AllowItemsWithNOS_L: Boolean;
-        AllowItemsWithKeepInStock_L: Boolean;
     begin
         RestackingHeader_PT."Keep in Stock Qty. Date" := WorkDate();
         if not (RestackingHeader_PT.Status in [RestackingHeader_PT.Status::Open, RestackingHeader_PT.Status::Prepared]) then
@@ -116,19 +114,19 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
     procedure GetFromLocations(var RestackingHeader_PT: Record "BET FN Restacking Header"; GetLocationGroupFilterByList_P: Boolean)
     var
+        LocationGroup_LT: Record "BET FN Location Group";
         FromLocation_LT: Record "BET FN Restacking From-Loc.";
         Location_LT: Record Location;
-        LocationGroup_LT: Record "BET FN Location Group";
         PullBackGetLocations_LR: Report "BET FN Pull Back Get Locations";
         Dialog_LC: Codeunit "BET FN Dialog Mgt";
-        GetFromLocationsForDoc_Qst: Label 'Would you like to get from-locations for the document?';
-        DeleteExistingValues_Qst: Label 'From-Locations are assigned. Would you like to delete the existing values?';
         CanceledByUser_Err: Label 'Canceled by User!';
-        InsertLocationFilter_Err: Label 'Please insert a location filter or location group!';
+        DeleteExistingValues_Qst: Label 'From-Locations are assigned. Would you like to delete the existing values?';
         GetFromLocations_Lbl: Label 'Get From-Locations';
-        LocationGroupFilter_L: Text;
-        LocationFilter_L: Text;
+        GetFromLocationsForDoc_Qst: Label 'Would you like to get from-locations for the document?';
+        InsertLocationFilter_Err: Label 'Please insert a location filter or location group!';
         StatusNotOpenOrPrepared_Err: Label 'Status not open or prepared!';
+        LocationFilter_L: Text;
+        LocationGroupFilter_L: Text;
     begin
         // Von-Lagerorte holen
         if not (RestackingHeader_PT.Status in [RestackingHeader_PT.Status::Open, RestackingHeader_PT.Status::Prepared]) then
@@ -143,7 +141,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         Clear(PullBackGetLocations_LR);
         Clear(Location_LT);
         Location_LT.SetRange("BET FN Active", true);
-        Location_LT.SetRange(Location_LT."BET FN Posting not allowed", false);
+        Location_LT.SetRange(Location_LT."BET FN Posting Not Allowed", false);
         Location_LT.SetRange("BET FN Shop", true);
 
         PullBackGetLocations_LR.SetTableView(Location_LT);
@@ -192,19 +190,19 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
     procedure GetToLocations(var RestackingHeader_PT: Record "BET FN Restacking Header"; GetLocationGroupFilterByList_P: Boolean)
     var
+        LocationGroup_LT: Record "BET FN Location Group";
         RestackingLocation_LT: Record "BET FN Restacking To-Loc.";
         Location_LT: Record Location;
-        LocationGroup_LT: Record "BET FN Location Group";
         PullBackGetLocations_LR: Report "BET FN Pull Back Get Locations";
         Dialog_LC: Codeunit "BET FN Dialog Mgt";
-        DeleteExistingValues_Qst: Label 'To-Locations are assigned. Would you like to delete the existing values?';
         CanceledByUser_Err: Label 'Canceled by User!';
+        DeleteExistingValues_Qst: Label 'To-Locations are assigned. Would you like to delete the existing values?';
         GetFromLocationsForDoc_Qst: Label 'Would you like to get to-locations for the document?';
-        InsertLocationFilter_Err: Label 'Please insert a location filter or location group!';
         GetToLocations_Lbl: Label 'Get To-Locations';
+        InsertLocationFilter_Err: Label 'Please insert a location filter or location group!';
+        StatusNotOpenOrPrepared_Err: Label 'Status not open or prepared!';
         LocationGroupFilter_L: Text;
         LocationFilter_L: Text[1024];
-        StatusNotOpenOrPrepared_Err: Label 'Status not open or prepared!';
     begin
         // Nach-Lagerorte holen
         if not (RestackingHeader_PT.Status in [RestackingHeader_PT.Status::Open, RestackingHeader_PT.Status::Prepared]) then
@@ -219,7 +217,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         Clear(PullBackGetLocations_LR);
         Clear(Location_LT);
         Location_LT.SetRange("BET FN Active", true);
-        Location_LT.SetRange("BET FN Posting not allowed", false);
+        Location_LT.SetRange("BET FN Posting Not Allowed", false);
         Location_LT.SetRange("BET FN Shop", true);
 
         PullBackGetLocations_LR.SetTableView(Location_LT);
@@ -270,17 +268,17 @@ codeunit 5594111 "BET FN Restacking Mgt."
     var
         FromLocation_LT: Record "BET FN Restacking From-Loc.";
         RestackingItemColour_LT: Record "BET FN Restacking Item Colour";
-        OutboundQuantity_LT: Record "BET FN Restacking Outbound";
         BETFNRestackingOutbound2: Record "BET FN Restacking Outbound";
+        OutboundQuantity_LT: Record "BET FN Restacking Outbound";
         ItemVariant: Record "Item Variant";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         RestackingCalcLoop_LQ: Query "BET FN Restacking Calc Loop";
-        LineNo_L: Integer;
-        DistrQty_L: Decimal;
         VariantsFound_L: Boolean;
+        DistrQty_L: Decimal;
+        LineNo_L: Integer;
+        CalcColoursPerLocation_Lbl: Label 'Calculate colours per Location';
         CalcColoursPerLocation_Qst: Label 'Would you like to calculate the colours per location?';
         CalcSortingSequence_Lbl: Label 'Calculate sorting of sequence...\';
-        CalcColoursPerLocation_Lbl: Label 'Calculate colours per Location';
         StatusNotPrepared_Lbl: Label 'Status not prepared or colours per Location calculated!';
     begin
         if RestackingHeader_PT."Ending Date Sales Rate" = 0D then
@@ -421,17 +419,17 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
     procedure UpdateColourFromLocation(var ColourFromLocation_PT: Record "BET FN Restacking Outbound"; RestackingHeader_PT: Record "BET FN Restacking Header") Return: Boolean
     var
+        FirstReceiptDate_LT: Record "BET FN First Receipt Date";
+        Item_LT: Record Item;
+        ItemVariant_LT: Record "Item Variant";
         TempPurchaseLine_LTT: Record "Purchase Line" temporary;
         SalesLine_LT: Record "Sales Line";
         TransferLine_LT: Record "Transfer Line";
-        ItemVariant_LT: Record "Item Variant";
-        Item_LT: Record Item;
-        FirstReceiptDate_LT: Record "BET FN First Receipt Date";
-        SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
         PurchPriceCalcFunctions_LC: Codeunit "BET FN Purchase Pr Calc Funcs";
-        AvqEndDate_L: Date;
-        MinQtyOk_L: Boolean;
+        SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
         MaxQtyOk_L: Boolean;
+        MinQtyOk_L: Boolean;
+        AvqEndDate_L: Date;
     begin
         Return := true;
         ColourFromLocation_PT.TestField(ColourFromLocation_PT."Cust. Price Group");
@@ -685,14 +683,14 @@ codeunit 5594111 "BET FN Restacking Mgt."
     [Obsolete('obsolete, use WriteColourToLocationEx instead', '21.4')]
     procedure WriteColourToLocationLine(RestackingHeader_PT: Record "BET FN Restacking Header"; RestToLoc_PT: Record "BET FN Restacking To-Loc."; RestItemColour_PT: Record "BET FN Restacking Item Colour")
     var
+        FirstReceiptDate_LT: Record "BET FN First Receipt Date";
         ColourToLocation_LT: Record "BET FN Restacking Col. To-Loc.";
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
-        SalesLine_LT: Record "Sales Line";
         TempPurchaseLine_LTT: Record "Purchase Line" temporary;
-        FirstReceiptDate_LT: Record "BET FN First Receipt Date";
-        SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
+        SalesLine_LT: Record "Sales Line";
         PurchPriceCalcFunctions_LC: Codeunit "BET FN Purchase Pr Calc Funcs";
+        SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
         LineNo_L: Integer;
     begin
         RestToLoc_PT.TestField("Customer Price Group");
@@ -897,14 +895,14 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
     procedure WriteColourToLocationLineEx(RestackingHeader_PT: Record "BET FN Restacking Header"; RestToLoc_PT: Record "BET FN Restacking To-Loc."; RestItemColour_PT: Record "BET FN Restacking Item Colour"; SizeRun_P: Code[10]; Size_P: Code[10]; VariantCode_P: Code[10])
     var
+        FirstReceiptDate_LT: Record "BET FN First Receipt Date";
         ColourToLocation_LT: Record "BET FN Restacking Col. To-Loc.";
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
-        SalesLine_LT: Record "Sales Line";
         TempPurchaseLine_LTT: Record "Purchase Line" temporary;
-        FirstReceiptDate_LT: Record "BET FN First Receipt Date";
-        SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
+        SalesLine_LT: Record "Sales Line";
         PurchPriceCalcFunctions_LC: Codeunit "BET FN Purchase Pr Calc Funcs";
+        SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
         LineNo_L: Integer;
     begin
         RestToLoc_PT.TestField("Customer Price Group");
@@ -1137,9 +1135,9 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
     procedure UpdateColourToLocation(var RestToLoc_PT: Record "BET FN Restacking To-Loc."; var RestItemColour_PT: Record "BET FN Restacking Item Colour"; InsertColour_P: Boolean; InsertLocation_P: Boolean)
     var
-        RestackingHeader_LT: Record "BET FN Restacking Header";
-        ColourToLocation_LT: Record "BET FN Restacking Col. To-Loc.";
         ColourToLocation2_LT: Record "BET FN Restacking Col. To-Loc.";
+        ColourToLocation_LT: Record "BET FN Restacking Col. To-Loc.";
+        RestackingHeader_LT: Record "BET FN Restacking Header";
         Seqence_L: Integer;
     begin
         if InsertColour_P then begin
@@ -1224,19 +1222,19 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
     procedure CalcInboundQty(var RestackingHeader_PT: Record "BET FN Restacking Header")
     var
-        OutboundQuantity_LT: Record "BET FN Restacking Outbound";
-        BETFNRestackingOutbound: Record "BET FN Restacking Outbound";
-        InboundQuantity_LT: Record "BET FN Restacking Inbound";
-        ColourToLocation_LT: Record "BET FN Restacking Col. To-Loc.";
         ColourToLocation2_LT: Record "BET FN Restacking Col. To-Loc.";
+        ColourToLocation_LT: Record "BET FN Restacking Col. To-Loc.";
+        InboundQuantity_LT: Record "BET FN Restacking Inbound";
+        BETFNRestackingOutbound: Record "BET FN Restacking Outbound";
+        OutboundQuantity_LT: Record "BET FN Restacking Outbound";
         RestackToLocation_LT: Record "BET FN Restacking To-Loc.";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        CalcTransferQuantities_Qst: Label 'Do you want to calculate the transfer quantities?';
-        NoLinesExisting_Err: Label 'No lines "%1" existing!', Comment = '%1 = RestackToLocation_LT.TableCaption';
-        CalcRestacking_Lbl: Label 'Calculate restacking...\';
-        NoColourPerlOcationLines_Err: Label 'No lines existing!';
-        LineNo_L: Integer;
         MaxInboundOk_L: Boolean;
+        LineNo_L: Integer;
+        CalcRestacking_Lbl: Label 'Calculate restacking...\';
+        CalcTransferQuantities_Qst: Label 'Do you want to calculate the transfer quantities?';
+        NoColourPerlOcationLines_Err: Label 'No lines existing!';
+        NoLinesExisting_Err: Label 'No lines "%1" existing!', Comment = '%1 = RestackToLocation_LT.TableCaption';
     begin
         if not Confirm(CalcTransferQuantities_Qst, true) then
             exit;
@@ -1390,15 +1388,15 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
     procedure ReleaseForScan(var RestackingHeader_PT: Record "BET FN Restacking Header")
     var
-        ScanRequest_LT: Record "BET FN Restacking Scan Request";
-        ScanRequest2_LT: Record "BET FN Restacking Scan Request";
-        TransferQty_LT: Record "BET FN Restacking Inbound";
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        TransferQty_LT: Record "BET FN Restacking Inbound";
+        ScanRequest2_LT: Record "BET FN Restacking Scan Request";
+        ScanRequest_LT: Record "BET FN Restacking Scan Request";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
         CreateScanRequests_Lbl: Label 'Create Scan Requests';
-        ScanRequestsExist_Err: Label 'Scan requests exists!';
         ReleaseDocForScan_Qst: Label 'Would you like to release the document for scan?';
+        ScanRequestsExist_Err: Label 'Scan requests exists!';
     begin
         if not Confirm(ReleaseDocForScan_Qst) then
             exit;
@@ -1506,8 +1504,8 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
     procedure GetSalesQty(RestFromLoc_PT: Record "BET FN Restacking From-Loc."; StartDate_P: Date; EndDate_P: Date) Return: Decimal
     var
-        ValueEntry_LT: Record "Value Entry";
         BETFNRestackingItemColour: Record "BET FN Restacking Item Colour";
+        ValueEntry_LT: Record "Value Entry";
     begin
         RestFromLoc_PT.CalcFields("Attached to Company");
         Return := GetInventoryQty(RestFromLoc_PT."Attached to Company",                  // CompanyName_P
@@ -1568,8 +1566,8 @@ codeunit 5594111 "BET FN Restacking Mgt."
     procedure CalcSalesMargin(var RestFromLoc_PT: Record "BET FN Restacking From-Loc."; StartDate_P: Date; EndDate_P: Date; ShowMessage_P: Boolean)
     var
         ValueEntry_LT: Record "Value Entry";
-        SalesValue_P: Decimal;
         PurchValue_P: Decimal;
+        SalesValue_P: Decimal;
         SalesMargin_Lbl: Label 'Sales Margin last 30 Days =\(Sales Value - Purch. Value) / Sales Value * 100\%1 = (%2 - %3) / %2 * 100\\From Date: %4\To Date: %5', Comment = '%1 = "Sales Margin last 30 Days"; %2 = SalesValue_P; %3 = PurchValue_P; %4 = StartDate_P; %5 = EndDate_P';
     begin
         // Handelsspanne der letzten 30 Tage
@@ -1616,10 +1614,10 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
     procedure SplitInboundQty(var RestackingInboundQuantity_PT: Record "BET FN Restacking Inbound")
     var
-        RestackingInboundQuantity_LT: Record "BET FN Restacking Inbound";
+        BETFNRestackingInbound: Record "BET FN Restacking Inbound";
         RestackingInboundQuantity2_LT: Record "BET FN Restacking Inbound";
         RestackingInboundQuantity3_LT: Record "BET FN Restacking Inbound";
-        BETFNRestackingInbound: Record "BET FN Restacking Inbound";
+        RestackingInboundQuantity_LT: Record "BET FN Restacking Inbound";
         SaveRecPos_LT: Record "BET FN Restacking Inbound";
         RestackingScanRequest_LT: Record "BET FN Restacking Scan Request";
         LineNo_L: Integer;
@@ -1710,10 +1708,10 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
     procedure ChangeInboundLocation(var RestackingInboundQuantity_PT: Record "BET FN Restacking Inbound")
     var
-        SaveRecPos_LT: Record "BET FN Restacking Inbound";
-        RestackingInboundQuantity_LT: Record "BET FN Restacking Inbound";
         BETFNRestackingInbound: Record "BET FN Restacking Inbound";
         BETFNRestackingInbound2: Record "BET FN Restacking Inbound";
+        RestackingInboundQuantity_LT: Record "BET FN Restacking Inbound";
+        SaveRecPos_LT: Record "BET FN Restacking Inbound";
         RestackingScanRequest_LT: Record "BET FN Restacking Scan Request";
         ChangeInboundLocation_Qst: Label 'Do you want to change the inbound locations for %1?', Comment = '%1 = RestackingInboundQuantity_PT."Document No."';
     begin
@@ -1817,8 +1815,8 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
     procedure UpdateToSeq_OutQty(RestackingHeader_PT: Record "BET FN Restacking Header"; OutboundQuantity_PT: Record "BET FN Restacking Outbound")
     var
-        ColourToLocation_LT: Record "BET FN Restacking Col. To-Loc.";
         BETFNRestackingColToLoc: Record "BET FN Restacking Col. To-Loc.";
+        ColourToLocation_LT: Record "BET FN Restacking Col. To-Loc.";
         Seqence_L: Integer;
     begin
         ColourToLocation_LT.SetRange(ColourToLocation_LT."Document No.", OutboundQuantity_PT."Document No.");
@@ -1851,13 +1849,13 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
     procedure UpdateToSeq_AllLines(RestackingHeader_PT: Record "BET FN Restacking Header"; ShowDialog_P: Boolean)
     var
-        ColourToLocation_LT: Record "BET FN Restacking Col. To-Loc.";
         BETFNRestackingColToLoc: Record "BET FN Restacking Col. To-Loc.";
+        ColourToLocation_LT: Record "BET FN Restacking Col. To-Loc.";
         Dialog_LC: Codeunit "BET FN Dialog Mgt";
+        Count_L: Integer;
         Seqence_L: Integer;
         CalcSalesQuote_Lbl: Label 'Calculate sales quote...\';
         CalcSequence_Lbl: Label 'Calculate sequence...\';
-        Count_L: Integer;
     begin
         ColourToLocation_LT.SetRange(ColourToLocation_LT."Document No.", RestackingHeader_PT."No.");
         if ColourToLocation_LT.FindSet() then begin
@@ -1922,7 +1920,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
     procedure GetInventoryQty(Company_P: Text[30]; ItemNo_P: Code[20]; VariantCode_P: Code[10]; ColourCode_P: Code[35]; SizeRun_P: Code[10]; Size_P: Code[10]; LocationFilter_P: Text[1024]; SetItemLederEntryTypeFilter_P: Boolean; ItemLederEntryTypeFilter_P: Text[1024]; SetIsICSaleFilter_P: Boolean; IsICSale_P: Boolean; StartDate_P: Date; EndDate_P: Date; ForVendorNo_P: Code[20]; ForPOID_P: Code[20]; ForReservationNoLVS_P: Code[20]; ForQuality_P: Code[10]; ForConditioning_P: Code[20]; ForOldNew_P: Code[10]) Quantity_RP: Decimal
     var
         ValueEntry_LT: Record "Value Entry";
-        InventoryPerLocation_LQ: Query "BET FN Inventory per Location";
+        InventoryPerLocation_LQ: Query "BET FN Inventory Per Location";
     begin
         if Company_P in ['', CompanyName()] then begin
             // Query um Bestand aus diesem Mandanten rechnen zu können
@@ -1996,11 +1994,11 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
     procedure CalcAVQ(CompanyName_P: Text[30]; ItemNo_P: Code[20]; ColourCode_P: Code[35]; SizeRun_P: Code[10]; Size_P: Code[10]; LocationCode_P: Text[1024]; SetIsICSaleFilter_P: Boolean; IsICSale_P: Boolean; StartDate_P: Date; EndDate_P: Date; ForVendorNo_P: Code[20]; ForPOID_P: Code[20]; ForReservationNoLVS_P: Code[20]; ForQuality_P: Code[10]; ForConditioning_P: Code[20]; ForOldNew_P: Code[10]; SuspendRound_P: Boolean): Decimal
     var
-        ValueEntry_LT: Record "Value Entry";
         ItemVariant: Record "Item Variant";
+        ValueEntry_LT: Record "Value Entry";
+        AVQ_L: Decimal;
         Inventory_L: Decimal;
         Sale_L: Decimal;
-        AVQ_L: Decimal;
     begin
         AVQ_L := 0;
         //Verkauf Menge
@@ -2073,12 +2071,12 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
     procedure ResetStatus(var RestackingHeader_PT: Record "BET FN Restacking Header")
     var
+        TransferQty_LT: Record "BET FN Restacking Inbound";
         ColourFromLocation_LT: Record "BET FN Restacking Outbound";
         RestackingScanRequest_LT: Record "BET FN Restacking Scan Request";
-        TransferQty_LT: Record "BET FN Restacking Inbound";
-        DeleteExistingTransferProposals_Qst: Label 'Transfer Proposals exists. Would you like to delete the existing values?';
-        DeleteExistingScanRequests_Qst: Label 'Scan Request exists. Would you like to delete the existing values?';
         CanceledByUser_Err: Label 'Canceled by User!';
+        DeleteExistingScanRequests_Qst: Label 'Scan Request exists. Would you like to delete the existing values?';
+        DeleteExistingTransferProposals_Qst: Label 'Transfer Proposals exists. Would you like to delete the existing values?';
         ResetStatus_Qst: Label 'Would you like to reset the status?';
         ResetStatusNotAllowed_Err: Label 'Reset Status not allowed.';
     begin
@@ -2176,8 +2174,8 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
     procedure SetStatus(var RestackingHeader_PT: Record "BET FN Restacking Header"): Boolean
     var
-        RestackingItemColour_LT: Record "BET FN Restacking Item Colour";
         RestackingFromLocation_LT: Record "BET FN Restacking From-Loc.";
+        RestackingItemColour_LT: Record "BET FN Restacking Item Colour";
         RestackingToLocation_LT: Record "BET FN Restacking To-Loc.";
     begin
         case RestackingHeader_PT.Status of
@@ -2237,9 +2235,9 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
     procedure AddTransferLines(BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request"; var TransferHeader: Record "Transfer Header")
     var
-        TransferLine: Record "Transfer Line";
         BETFNRestackingHeader: Record "BET FN Restacking Header";
         BETFNRestackingInbound: Record "BET FN Restacking Inbound";
+        TransferLine: Record "Transfer Line";
         LineNo: Integer;
     begin
         BETFNRestackingScanRequest.TestField("Document No.");
@@ -2278,7 +2276,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
             TransferLine.Validate("Qty. to Ship", 0);    // 0 here, since we want to scan into this field
             TransferLine."BET FN Source Type" := TransferHeader."BET FN Source Type";
             TransferLine."BET FN Source Subtype" := TransferHeader."BET FN Source Type";
-            transferline."BET FN Source No" := TransferHeader."BET FN Source No";
+            TransferLine."BET FN Source No" := TransferHeader."BET FN Source No";
             TransferLine.Insert(true);
 
             LineNo := LineNo + 10000;
@@ -2290,8 +2288,8 @@ codeunit 5594111 "BET FN Restacking Mgt."
     var
         TransferLine: Record "Transfer Line";
         LineDoesNotExistErr: Label 'There is no transfer line with Item No. %1 and Variant Code %2 in the transfer document %3.';
-        QtyToShipTooHigh: Label 'The maximum Qty. to Ship is %1.';
         QtyToShipIsZeroErr: Label 'The minimum Qty. to Ship is 0.';
+        QtyToShipTooHigh: Label 'The maximum Qty. to Ship is %1.';
     begin
         if not TransferHeader."BET FN Scan into Qty. to Ship" then
             exit(false);
@@ -2372,10 +2370,10 @@ codeunit 5594111 "BET FN Restacking Mgt."
             if not Confirm(FinishRestackingScanQst, false, BETFNRestackingScanRequest."Document No.") then
                 exit;
 
-        if not BETFNRestackingScanRequest."Scan Started" then
-            BETFNRestackingScanRequest.Validate("Scan Started", true);
+        if not BETFNRestackingScanRequest."Scan started" then
+            BETFNRestackingScanRequest.Validate("Scan started", true);
 
-        BETFNRestackingScanRequest.Validate("Scan Finished", true);
+        BETFNRestackingScanRequest.Validate("Scan finished", true);
         BETFNRestackingScanRequest.Modify();
     end;
 
@@ -2384,8 +2382,8 @@ codeunit 5594111 "BET FN Restacking Mgt."
         TransferHeader: Record "Transfer Header";
         BETFNPullBackMgt: Codeunit "BET FN Pull Back Mgt.";
         BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
-        SourceDocumentType: Option " ","Pull Back Document","Restacking Document";
         NoTransferDocumentErr: Label 'No Transfer Document was created.';
+        SourceDocumentType: Option " ","Pull Back Document","Restacking Document";
     begin
         BETFNRestackingScanRequest.TestField("Document No.");
         BETFNRestackingScanRequest.TestField("Sub Document No.");

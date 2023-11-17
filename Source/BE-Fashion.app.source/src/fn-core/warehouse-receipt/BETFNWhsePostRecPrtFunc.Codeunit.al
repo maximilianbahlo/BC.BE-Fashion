@@ -4,9 +4,7 @@
 /// </summary>
 codeunit 5138665 "BET FN Whse Post Rec Prt Func"
 {
-    trigger OnRun()
-    begin
-    end;
+
 
     /// <summary>
     /// Wareneingang buchen und drucken. Ersetzt COD5762 Whse.-Post Receipt + Print.
@@ -15,17 +13,17 @@ codeunit 5138665 "BET FN Whse Post Rec Prt Func"
     /// <param name="IsHandled_P"></param>
     procedure WhsePostReceiptPrint_FN(var WhseReceiptLine_PT: Record "Warehouse Receipt Line"; var IsHandled_P: Boolean)
     var
-        WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         WhseActivHeader_LT: Record "Warehouse Activity Header";
-        WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt Ex";
+        WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
-        Selection_L: Integer;
-        PrintedDocuments_L: Integer;
-        Ship_L: Boolean;
+        WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt Ex";
         CreateInvoice_L: Boolean;
-        ShipShipAndCreateInvoiceLbl: Label '&Ship,Ship &and Create Invoice';
+        Ship_L: Boolean;
+        PrintedDocuments_L: Integer;
+        Selection_L: Integer;
         NumberOfPutawayActivitiesPrintedLbl: Label 'Number of put-away activities printed: %1.', Comment = '%1';
         PostAndPrintReceiptQst: Label 'Do you want to post and print the receipt?';
+        ShipShipAndCreateInvoiceLbl: Label '&Ship,Ship &and Create Invoice';
     begin
         IsHandled_P := true;
 

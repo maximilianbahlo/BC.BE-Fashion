@@ -4,13 +4,7 @@
 /// </summary>
 codeunit 5232651 "BET FN Whse Posting Mgt"
 {
-    // BEDAV USC 03.11.14 - EXIT, wenn es keine stellplatzgeführten Lagerorte gibt
-    // BEDAV CLI 05.10.15 - Ticket #552: Fkt. AdvicePostingPreparePosting Änderung Textkonstante Text002_L -> Text003_L
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure SalesHeaderCheckBinMandantoryLocation(SalesHeader_PT: Record "Sales Header")
     var
@@ -325,19 +319,19 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
 
     procedure FillInvJournalLineFromAdjBins(var ItemJournalLine_PT: Record "Item Journal Line")
     var
-        WarehouseEntry_LT: Record "Warehouse Entry";
         Item_LT: Record Item;
-        ItemJournalBatch_LT: Record "Item Journal Batch";
         TempItem_LTT: Record Item temporary;
+        ItemJournalBatch_LT: Record "Item Journal Batch";
         Location_LT: Record Location;
+        WarehouseEntry_LT: Record "Warehouse Entry";
         CalcQtyOnHand: Report "Calculate Inventory";
         Window_L: Dialog;
+        a: Integer;
         Count1: Integer;
         Count2: Integer;
-        a: Integer;
-        JournalLineNotEmptyErr: Label 'Journal Line not empty.';
-        ItemPreparationLbl: Label 'Preparation\item #1######## @2@@@@@@@@@@@@@@@@@@\line   #3######## @4@@@@@@@@@@@@@@@@@@', Comment = '%1 %2 %3 %4';
         GetItemsFromAssignedBinQst: Label 'Get Items from Assigned Bin?';
+        ItemPreparationLbl: Label 'Preparation\item #1######## @2@@@@@@@@@@@@@@@@@@\line   #3######## @4@@@@@@@@@@@@@@@@@@', Comment = '%1 %2 %3 %4';
+        JournalLineNotEmptyErr: Label 'Journal Line not empty.';
     begin
         if not Confirm(GetItemsFromAssignedBinQst, false) then
             exit;

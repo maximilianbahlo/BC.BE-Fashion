@@ -41,16 +41,16 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
 
     procedure GetContactStatistic(SourceType: Enum "BET FN Cont Stat Source Type"; ContactNo: Code[20]; var BETFNContactStatisticView: Record "BET FN Contact Statistic View"; DateFrom: Date; DateTo: Date)
     var
-        ValueEntry: Record "Value Entry";
-        Item: Record Item;
-        SizesAssigned: Record "BET FN Sizes Assigned";
-        ItemCategory: Record "Item Category";
-        Location: Record Location;
         ColoursAssigned: Record "BET FN Colours Assigned";
         BETFNMainWaregroup: Record "BET FN Main Waregroup";
-        LastEntry: Integer;
-        Qty: Decimal;
+        SizesAssigned: Record "BET FN Sizes Assigned";
+        Item: Record Item;
+        ItemCategory: Record "Item Category";
+        Location: Record Location;
+        ValueEntry: Record "Value Entry";
         Amount: Decimal;
+        Qty: Decimal;
+        LastEntry: Integer;
     begin
         if not BETFNContactStatisticView.IsTemporary then
             exit;
@@ -162,11 +162,11 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
 
     procedure GetSalesperson(ShowError: Boolean): Code[20]
     var
-        UserSetup: Record "User Setup";
         SalespersonPurchaser: Record "Salesperson/Purchaser";
-        UserNotFoundErr: Label 'No %2 found for User %1.', Comment = '%1, %2';
+        UserSetup: Record "User Setup";
         NoSalesPerErr: Label 'User %1 has no salesperson assigned in %2.', Comment = '%1, %2';
         SalesPersNotFoundErr: Label 'Salesperson %1 not found.', Comment = '%1';
+        UserNotFoundErr: Label 'No %2 found for User %1.', Comment = '%1, %2';
     begin
         if not UserSetup.Get(UserId()) then
             if ShowError then
@@ -430,9 +430,9 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
         BETFNLabelPrintJob: Page "BET FN Label Print Job";
-        SalesCode: Code[20];
-        LocationFilter: Code[10];
         LabelType: Code[10];
+        LocationFilter: Code[10];
+        SalesCode: Code[20];
     begin
         // Find Price Group for Location
         LocationFilter := GetStore(true);

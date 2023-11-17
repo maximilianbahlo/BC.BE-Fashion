@@ -8,38 +8,35 @@ page 5079339 "BET FN Location Attr Factbox"
     RefreshOnActivate = true;
     SourceTable = "BET FN Loc Attr Value";
     SourceTableTemporary = true;
+    ApplicationArea = "Basic, Suite";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control2)
             {
                 ShowCaption = false;
                 field(Attribute; Rec.GetAttributeNameInCurrentLanguage())
                 {
-                    ApplicationArea = Basic, Suite;
                     Caption = 'Attribute';
                     ToolTip = 'Specifies the name of the location attribute.';
                     Visible = TranslatedValuesVisible;
                 }
                 field(Value; Rec.GetValueInCurrentLanguage())
                 {
-                    ApplicationArea = Basic, Suite;
                     Caption = 'Value';
                     ToolTip = 'Specifies the value of the location attribute.';
                     Visible = TranslatedValuesVisible;
                 }
                 field("Attribute Name"; Rec."Attribute Name")
                 {
-                    ApplicationArea = Basic, Suite;
                     Caption = 'Attribute';
                     ToolTip = 'Specifies the name of the location attribute.';
                     Visible = not TranslatedValuesVisible;
                 }
                 field(RawValue; Rec.Value)
                 {
-                    ApplicationArea = Basic, Suite;
                     Caption = 'Value';
                     ToolTip = 'Specifies the value of the location attribute.';
                     Visible = not TranslatedValuesVisible;
@@ -50,12 +47,11 @@ page 5079339 "BET FN Location Attr Factbox"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(Edit)
             {
-                AccessByPermission = TableData "BET FN Location Attribute" = R;
-                ApplicationArea = Basic, Suite;
+                AccessByPermission = tabledata "BET FN Location Attribute" = R;
                 Caption = 'Edit';
                 Image = Edit;
                 ToolTip = 'Edit Locations attributes that help to describe the location.';
@@ -71,7 +67,7 @@ page 5079339 "BET FN Location Attr Factbox"
                         exit;
                     Page.RunModal(Page::"BET FN Loc Attr Value Editor", Location);
                     CurrPage.SaveRecord();
-                    LoadlocationAttributesData(ContextValue);
+                    LoadLocationAttributesData(ContextValue);
                 end;
             }
         }
@@ -95,13 +91,13 @@ page 5079339 "BET FN Location Attr Factbox"
 
     var
         ClientTypeManagement: Codeunit "Client Type Management";
-        TranslatedValuesVisible: Boolean;
-        ContextType: Option "None",Location,Category;
-        ContextValue: Code[20];
         IsLocation: Boolean;
         IsVisible: Boolean;
-        LocationAttrCode: Code[20];
+        TranslatedValuesVisible: Boolean;
         CategoryAttrCode: Code[20];
+        ContextValue: Code[20];
+        LocationAttrCode: Code[20];
+        ContextType: Option None,Location,Category;
 
     procedure LoadLocationAttributesData(KeyValue: Code[20])
     begin

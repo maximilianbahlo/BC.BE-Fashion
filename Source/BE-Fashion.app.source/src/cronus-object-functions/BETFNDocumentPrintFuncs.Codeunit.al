@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5079448 "BET FN Document Print Funcs"
 {
-    // beterna CLI 10.05.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD229 ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure EmailPurchOrderDirectly(PurchaseHeader_PT: Record "Purchase Header")
     begin

@@ -5,9 +5,6 @@
 codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 {
 
-    trigger OnRun()
-    begin
-    end;
 
     var
         BETFNMDEGeneralMgtGlobal: Codeunit "BET FN MDE General Mgt";
@@ -15,8 +12,8 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     procedure InitMDEProcessFromMultiOrder(var MDEProcess_PT: Record "BET FN MDE Process"; var PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header"; var WarehouseActivityHeader_PT: Record "Warehouse Activity Header")
     var
         MDEPickWhseMgt_LC: Codeunit "BET FN MDE Pick Whse Mgt";
-        WhseDocAssignedErr: Label '%1 %2 was assigned User %3.', Comment = '%1 %2 %3';
         PickCarrStatusErr: Label 'Picking Carriage %1 is in Status %2 and can not used.', Comment = '%1 %2';
+        WhseDocAssignedErr: Label '%1 %2 was assigned User %3.', Comment = '%1 %2 %3';
     begin
         //Steuerung TEMP extern
 
@@ -57,7 +54,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
                     WarehouseActivityHeader_PT.Get(WarehouseActivityHeader_PT.Type::Pick, MDEProcess_PT."Source Document No.");
                 end
             else
-                Error(StrSubstNo(PickCarrStatusErr, PickingCarriageHeader_PT."No.", Format(PickingCarriageHeader_PT.Status)));
+                Error(PickCarrStatusErr, PickingCarriageHeader_PT."No.", Format(PickingCarriageHeader_PT.Status));
         end;
 
         //Zueghöriger Benutzer schreiben / aktualisieren
@@ -243,9 +240,9 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         FindFreeContainer_L: Boolean;
         CurrContainerNo_L: Code[10];
         FreeContNotFoundErr: Label 'Es wasn''t found a %1.', Comment = '%1';
-        PickCarrNoErr: Label 'For Picking No. %1 was assigned a picking carriage %2.', Comment = '%1 %2';
         InternalErr: Label 'internal Error!';
         MultipleContAssignedErr: Label 'One Whse.Shipment was assigned more than one %1.', Comment = '%1';
+        PickCarrNoErr: Label 'For Picking No. %1 was assigned a picking carriage %2.', Comment = '%1 %2';
     begin
         // prüfen das alle KommZeilen je WA einen Container zugewiesen haben
         //1. Wurde auf dem Kopf bereits ein Waagen gesetzt
@@ -400,7 +397,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         WarehouseActivityLine_LT.SetFilter("No.", '<>%1', WarehouseActivityHeader_PT."No.");
         WarehouseActivityLine_LT.SetRange("BET FN Picking Container No", CurrContainerNo_P);
         if not WarehouseActivityLine_LT.IsEmpty() then begin
-            Error(StrSubstNo(PickContAlreadyUsedErr, WarehouseActivityLine_LT.FieldCaption("BET FN Picking Container No"), CurrContainerNo_P));
+            Error(PickContAlreadyUsedErr, WarehouseActivityLine_LT.FieldCaption("BET FN Picking Container No"), CurrContainerNo_P);
             exit(true);
         end;
 
@@ -474,12 +471,12 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
         PickingCarriageLine_LT: Record "BET FN Picking Carriage Line";
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         TempWarehouseShipmentHeader_LTT: Record "Warehouse Shipment Header" temporary;
-        NoOfKLTs_L: Integer;
-        NoOfWhseShipmentsToCollect_L: Integer;
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         IsHandled: Boolean;
         ReturnValue: Code[20];
+        NoOfKLTs_L: Integer;
+        NoOfWhseShipmentsToCollect_L: Integer;
     begin
         OnBeforeCollectWhseShipmentsForMultiPicking(PickingCarriageHeader_PT, LocationCode_P, ReturnValue, IsHandled);
         if IsHandled then
@@ -567,8 +564,8 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
         WhseShipmentsCreatePick_LR: Report "BET FN Whse Shipments Crt Pick";
         FirstActivityNo_L: Code[20];
         LastActivityNo_L: Code[20];
-        PickDocNotCreatedErr: Label 'Didn''t create a Picking Document.';
         MUltiplePickDocCreatedErr: Label 'More than one Picking Documents was created.';
+        PickDocNotCreatedErr: Label 'Didn''t create a Picking Document.';
     begin
         // beterna SFI 22.04.20
         //gesammelte WA's in den Standard Komm Vorschlag übernehmen
@@ -839,8 +836,8 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
     procedure GetPutBoxLabelPickMulitOrder(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary): Text
     var
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
-        ScanRecordPickingCarriageLbl: Label 'Scan/Record Picking Carriage';
         ScanContainerLbl: Label 'Scan Container';
+        ScanRecordPickingCarriageLbl: Label 'Scan/Record Picking Carriage';
     begin
 
         case true of

@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232624 "BET FN C448JobQueueDispatEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Job Queue Dispatcher", "OnBeforeCalcNextRunTimeForRecurringJob", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Job Queue Dispatcher", OnBeforeCalcNextRunTimeForRecurringJob, '', false, false)]
     local procedure OnBeforeCalcNextRunTimeForRecurringJob_FN(JobQueueEntry: Record "Job Queue Entry"; StartingDateTime: DateTime; var NewRunDateTime: DateTime; var IsHandled: Boolean)
     var
         JobQueueFunctions_LC: Codeunit "BET FN Job Queue Functions";

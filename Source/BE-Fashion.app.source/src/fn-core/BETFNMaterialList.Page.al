@@ -6,7 +6,7 @@ page 5138712 "BET FN Material List"
 {
     ApplicationArea = All;
     Caption = 'Materials';
-    CardPageID = "BET FN Material Card";
+    CardPageId = "BET FN Material Card";
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Material";
@@ -14,49 +14,42 @@ page 5138712 "BET FN Material List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control5079208)
             {
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Nos. Description Lines"; Rec."Nos. Description Lines")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No of Description Lines.';
+                    ToolTip = 'Specifies the No of Description Lines.';
                     DrillDown = false;
                 }
                 field("Class of Material"; Rec."Class of Material")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Class of Material.';
+                    ToolTip = 'Specifies the Class of Material.';
                 }
                 field("Ingredient Content"; Rec."Ingredient Content")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ingredient Content.';
+                    ToolTip = 'Specifies the Ingredient Content.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079201; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }

@@ -60,7 +60,7 @@ page 5232693 "BET FN Mobile Item Info"
                     Caption = 'Unit Price';
                     Importance = Promoted;
                     Style = StandardAccent;
-                    Tooltip = 'Specifies the Unit Price.';
+                    ToolTip = 'Specifies the Unit Price.';
                 }
                 field("Inventory on Store"; Rec."Inventory on Store")
                 {
@@ -99,13 +99,13 @@ page 5232693 "BET FN Mobile Item Info"
                     Caption = 'Main Material';
                     ToolTip = 'Specifies the value of the Main Material field.';
                 }
-                field("Brand"; Rec."Brand Description")
+                field(Brand; Rec."Brand Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Brand';
                     ToolTip = 'Specifies the value of the Brand field.';
                 }
-                field("Season"; Rec."Season Description")
+                field(Season; Rec."Season Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Season';
@@ -116,7 +116,7 @@ page 5232693 "BET FN Mobile Item Info"
             group(ItemHierarchy)
             {
                 Caption = 'Item Hierarchy';
-                field("Division"; Rec."Division Description")
+                field(Division; Rec."Division Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Division';
@@ -143,76 +143,76 @@ page 5232693 "BET FN Mobile Item Info"
                 {
                     ApplicationArea = All;
                     Caption = 'Fashion Dimension 1';
-                    Tooltip = 'Specifies the Fashion Dimension 1.';
+                    ToolTip = 'Specifies the Fashion Dimension 1.';
                     Visible = FDim1Visible;
                 }
                 field("Fashion Dimension 2"; Rec."FDim2 Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Fashion Dimension 2';
-                    Tooltip = 'Specifies the Fashion Dimension 2.';
+                    ToolTip = 'Specifies the Fashion Dimension 2.';
                     Visible = FDim2Visible;
                 }
                 field("Fashion Dimension 3"; Rec."FDim3 Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Fashion Dimension 3';
-                    Tooltip = 'Specifies the Fashion Dimension 3.';
+                    ToolTip = 'Specifies the Fashion Dimension 3.';
                     Visible = FDim3Visible;
                 }
                 field("Fashion Dimension 4"; Rec."FDim4 Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Fashion Dimension 4';
-                    Tooltip = 'Specifies the Fashion Dimension 4.';
+                    ToolTip = 'Specifies the Fashion Dimension 4.';
                     Visible = FDim4Visible;
                 }
                 field("Fashion Dimension 5"; Rec."FDim5 Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Fashion Dimension 5';
-                    Tooltip = 'Specifies the Fashion Dimension 5.';
+                    ToolTip = 'Specifies the Fashion Dimension 5.';
                     Visible = FDim5Visible;
                 }
                 field("Fashion Dimension 6"; Rec."FDim6 Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Fashion Dimension 6';
-                    Tooltip = 'Specifies the Fashion Dimension 6.';
+                    ToolTip = 'Specifies the Fashion Dimension 6.';
                     Visible = FDim6Visible;
                 }
                 field("Fashion Dimension 7"; Rec."FDim7 Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Fashion Dimension 7';
-                    Tooltip = 'Specifies the Fashion Dimension 7.';
+                    ToolTip = 'Specifies the Fashion Dimension 7.';
                     Visible = FDim7Visible;
                 }
                 field("Fashion Dimension 8"; Rec."FDim8 Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Fashion Dimension 8';
-                    Tooltip = 'Specifies the Fashion Dimension 8.';
+                    ToolTip = 'Specifies the Fashion Dimension 8.';
                     Visible = FDim8Visible;
                 }
                 field("Fashion Dimension 9"; Rec."FDim9 Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Fashion Dimension 9';
-                    Tooltip = 'Specifies the Fashion Dimension 9.';
+                    ToolTip = 'Specifies the Fashion Dimension 9.';
                     Visible = FDim9Visible;
                 }
                 field("Fashion Dimension 10"; Rec."FDim10 Description")
                 {
                     ApplicationArea = All;
                     Caption = 'Fashion Dimension 10';
-                    Tooltip = 'Specifies the Fashion Dimension 10.';
+                    ToolTip = 'Specifies the Fashion Dimension 10.';
                     Visible = FDim10Visible;
                 }
             }
         }
 
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control1117300138; "BET FN Item Picture Part")
             {
@@ -333,8 +333,8 @@ page 5232693 "BET FN Mobile Item Info"
 
                 trigger OnAction()
                 var
-                    WarehouseEmployee: Record "Warehouse Employee";
                     ItemVariant: Record "Item Variant";
+                    WarehouseEmployee: Record "Warehouse Employee";
                     BETFNMobileItemInfoMgt: Codeunit "BET FN Mobile Item Info Mgt";
                     BETFNMobileItemLocation: Page "BET FN Mobile Item Location";
                 begin
@@ -354,7 +354,7 @@ page 5232693 "BET FN Mobile Item Info"
             {
                 ApplicationArea = All;
                 Caption = 'Inventory Matrix';
-                Tooltip = 'Inventory Matrix';
+                ToolTip = 'Inventory Matrix';
 
                 Promoted = true;
                 PromotedCategory = Process;
@@ -389,7 +389,7 @@ page 5232693 "BET FN Mobile Item Info"
                 Caption = 'Model Card';
                 Image = Card;
                 ToolTip = 'Shows Model Card for the current Item No.';
-                RunObject = Page "BET FN Model Card";
+                RunObject = page "BET FN Model Card";
                 RunPageLink = "No." = field("Item No.");
 
                 Promoted = true;
@@ -407,7 +407,7 @@ page 5232693 "BET FN Mobile Item Info"
                 Image = ShowList;
                 ToolTip = 'Shows Item Variants for current Item No.';
                 RunPageMode = View;
-                RunObject = Page "BET FN Item Search Mob. Vrnts.";
+                RunObject = page "BET FN Item Search Mob. Vrnts.";
                 RunPageLink = "Item No." = field("Item No.");
 
                 Promoted = true;
@@ -435,7 +435,7 @@ page 5232693 "BET FN Mobile Item Info"
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
 
-        CurrPage.ItemAttributesFactBox.Page.LoadItemAttributesData(Rec."Item No.");
+        CurrPage.ItemAttributesFactbox.Page.LoadItemAttributesData(Rec."Item No.");
         if Rec."FDim1 Description" <> ' ' then
             FDim1Visible := true;
         if Rec."FDim2 Description" <> ' ' then

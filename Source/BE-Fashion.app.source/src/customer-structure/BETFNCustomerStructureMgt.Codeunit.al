@@ -4,42 +4,36 @@
 /// </summary>
 codeunit 5407529 "BET FN Customer Structure Mgt"
 {
-    // BEDAV LT 01.07.16 UpdateDCAdressData-->EDI Feld nicht mehr vorhanden
-    // beterna SFI 10.08.18 Anp. Handling, Wenn Orga oder Stammhaus geändert wird, muss Adresse vorher gelöscht werden
 
-
-    trigger OnRun()
-    begin
-    end;
 
     var
         CompanyFilter_GT: Record Company;
-        CustNoFilter_G: Text[100];
-        CustNameFilter_G: Text[250];
-        CustSearchNameFilter_G: Text[100];
+        ShowCase0InSingleLine_G: Boolean;
         ShowCompleteStructure_G: Boolean;
         ShowShipToAdresses_G: Boolean;
-        CustEDIPartnerCodeFilter_G: Text[100];
-        DivisionNoFilter_G: Text[100];
-        BranchNoFilter_G: Text[100];
-        PostCodeFilter_G: Text[100];
-        CountryRegionCodeFilter_G: Text[100];
-        ShowCase0InSingleLine_G: Boolean;
-        SearchOption_G: Option "Teil des Feldinhaltes suchen","Nur ganzes Feld suchen","Am Beginn des Feldes";
         ParaTallSmall_G: Code[10];
-        CityFilter_G: Text[100];
         InsertCounter_G: Integer;
+        SearchOption_G: Option "Teil des Feldinhaltes suchen","Nur ganzes Feld suchen","Am Beginn des Feldes";
+        BranchNoFilter_G: Text[100];
+        CityFilter_G: Text[100];
+        CountryRegionCodeFilter_G: Text[100];
+        CustEDIPartnerCodeFilter_G: Text[100];
+        CustNoFilter_G: Text[100];
+        CustSearchNameFilter_G: Text[100];
+        DivisionNoFilter_G: Text[100];
+        PostCodeFilter_G: Text[100];
+        CustNameFilter_G: Text[250];
 
     // Customer Functions
 
     procedure TraverseCustomers(var CustStructBuffer_PTT: Record "BET FN Customer Structure Buf" temporary)
     var
-        Customer_LT: Record Customer;
         Customer2_LT: Record Customer;
+        Customer_LT: Record Customer;
         TempCustomerHeadEstablishBuffer_LTT: Record Customer temporary;
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        EntryNo_L: Integer;
         IsHandled: Boolean;
+        EntryNo_L: Integer;
         NoCustomersFoundErr: Label 'No customers found that match the search criteria.';
     begin
         //erstellt Kundenbaumstruktur.
@@ -241,9 +235,9 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
 
     procedure CreateOneHeadEstablishmentStructure(var CustStructBuffer_PTT: Record "BET FN Customer Structure Buf" temporary; Customer_PT: Record Customer; var EntryNo_P: Integer)
     var
+        TempCustStructBuffer_LTT: Record "BET FN Customer Structure Buf" temporary;
         Customer2_LT: Record Customer;
         Customer3_LT: Record Customer;
-        TempCustStructBuffer_LTT: Record "BET FN Customer Structure Buf" temporary;
     begin
         //erstellt einen Stammhaus-Knoten mit abgehaengten zugehoerigen Org.Einheiten und Kunden.
         InsertBufferLine(CustStructBuffer_PTT, EntryNo_P, 0, TempCustStructBuffer_LTT."Line Type"::"Head Establishment", Customer_PT);
@@ -389,10 +383,10 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
 
     procedure InsertNewCustomer(SourceCustomer_PT: Record Customer; LineType_P: Option "Head Establishment","Organization Unit",Customer,"Ship-to Address")
     var
-        Customer_LT: Record Customer;
-        ShipToAddress_LT: Record "Ship-to Address";
-        ShipToAddress2_LT: Record "Ship-to Address";
         Customer2_LT: Record Customer;
+        Customer_LT: Record Customer;
+        ShipToAddress2_LT: Record "Ship-to Address";
+        ShipToAddress_LT: Record "Ship-to Address";
         InsertBeneathQst: Label 'Customer cannot be created beneath level ''%1''. Insert beneath %2 ''%3''?', Comment = '%1 %2 %3';
     begin
         //Pruefung Erstellungsebene
@@ -467,10 +461,10 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
 
     procedure SetDCAddress(Customer_PT: Record Customer)
     var
-        ShipToAddress_LT: Record "Ship-to Address";
         ShipToAddress2_LT: Record "Ship-to Address";
-        Index_L: Integer;
+        ShipToAddress_LT: Record "Ship-to Address";
         CheckDCAddress_L: Boolean;
+        Index_L: Integer;
     begin
         //Nicht mehr aktuelle Lieferadressen löschen
         ShipToAddress_LT.Reset();
@@ -657,9 +651,9 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
     var
         SalesHeader_LT: Record "Sales Header";
         FashionSalesOrder_LP: Page "Sales Order";
-        CreateSalesOrderForCustomerQst: Label 'Would you like to Create an Sales Order for Customer %1 (%2)?\Continue?', Comment = '%1 %2';
         CancelledByUserErr: Label 'Canceled by User.';
         CreatedSalesOrderMsg: Label 'Sales Order %1 was created.', Comment = '%1';
+        CreateSalesOrderForCustomerQst: Label 'Would you like to Create an Sales Order for Customer %1 (%2)?\Continue?', Comment = '%1 %2';
     begin
         CustomerStructureBuffer_PTT.TestField("Customer No.");
         CustomerStructureBuffer_PTT.TestField("Line Type", CustomerStructureBuffer_PTT."Line Type"::Customer);

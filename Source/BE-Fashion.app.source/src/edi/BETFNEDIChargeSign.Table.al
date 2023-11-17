@@ -5,26 +5,23 @@
 table 5407725 "BET FN EDI Charge Sign"
 {
     Caption = 'EDI Charge Sign';
-    DrillDownPageID = "BET FN EDI Charge Signs";
-    LookupPageID = "BET FN EDI Charge Signs";
+    DrillDownPageId = "BET FN EDI Charge Signs";
+    LookupPageId = "BET FN EDI Charge Signs";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
         }
         field(2; "Charge Sign"; Text[3])
         {
-            DataClassification = CustomerContent;
             Caption = 'Charge Sign';
         }
         field(3; "Decimal Buffer"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Decimal Buffer';
             Description = 'Temporär';
         }

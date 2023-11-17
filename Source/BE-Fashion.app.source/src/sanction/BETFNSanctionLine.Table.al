@@ -14,36 +14,30 @@ table 5407666 "BET FN Sanction Line"
     {
         field(1; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
         }
         field(2; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(3; Type; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Type';
             OptionCaption = 'Headline,Task';
             OptionMembers = Headline,Task;
         }
         field(4; "Task No."; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Task No.';
             TableRelation = "BET FN Sanction Task";
         }
         field(5; Description; Text[80])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
             Editable = false;
         }
         field(6; Fault; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Fault';
 
             trigger OnValidate()
@@ -57,7 +51,6 @@ table 5407666 "BET FN Sanction Line"
         }
         field(7; Quantity; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
@@ -70,7 +63,6 @@ table 5407666 "BET FN Sanction Line"
         }
         field(8; "Unit Price (LCY)"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Unit Price (LCY)';
             Editable = false;
 
@@ -81,18 +73,15 @@ table 5407666 "BET FN Sanction Line"
         }
         field(9; Indentation; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Indentation';
         }
         field(11; "Amount (LCY)"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Amount (LCY)';
             Editable = false;
         }
         field(12; "Description 2"; Text[80])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description 2';
             Editable = false;
         }

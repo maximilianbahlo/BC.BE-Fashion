@@ -47,7 +47,7 @@ page 5232602 "BET FN Purchaser Role Center"
             part(Control5079241; "Generic Chart")
             {
                 ApplicationArea = All;
-                AccessByPermission = TableData "Acc. Schedule Name" = R;
+                AccessByPermission = tabledata "Acc. Schedule Name" = R;
                 ObsoleteState = Pending;
                 ObsoleteReason = 'Replaced by BusinessPerformance';
                 Visible = false;
@@ -62,7 +62,7 @@ page 5232602 "BET FN Purchaser Role Center"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group(New)
             {
@@ -72,7 +72,7 @@ page 5232602 "BET FN Purchaser Role Center"
                     ApplicationArea = All;
                     Caption = 'New Vendor';
                     Image = Vendor;
-                    RunObject = Page "Vendor Card";
+                    RunObject = page "Vendor Card";
                     RunPageMode = Create;
                     ToolTip = 'Specifies a new Vendor.';
                 }
@@ -81,7 +81,7 @@ page 5232602 "BET FN Purchaser Role Center"
                     ApplicationArea = All;
                     Caption = 'New Purchase Order';
                     Image = Document;
-                    RunObject = Page "Purchase Order";
+                    RunObject = page "Purchase Order";
                     RunPageMode = Create;
                     ToolTip = 'Specifies a new Purchase Order.';
                 }
@@ -90,7 +90,7 @@ page 5232602 "BET FN Purchaser Role Center"
                     ApplicationArea = All;
                     Caption = 'New Item';
                     Image = NewItem;
-                    RunObject = Page "Item Card";
+                    RunObject = page "Item Card";
                     RunPageMode = Create;
                     ToolTip = 'Specifies a New Item.';
                 }
@@ -103,7 +103,7 @@ page 5232602 "BET FN Purchaser Role Center"
                     ApplicationArea = All;
                     Caption = 'Items by colours and sizes';
                     Image = ItemTrackingLines;
-                    RunObject = Page "BET FN Inventory Matrix";
+                    RunObject = page "BET FN Inventory Matrix";
                     ToolTip = 'Items by colours and sizes';
                 }
                 action("Advanced Inventory Information")
@@ -111,7 +111,7 @@ page 5232602 "BET FN Purchaser Role Center"
                     ApplicationArea = All;
                     Caption = 'Advanced Inventory Information';
                     Image = ItemTracing;
-                    RunObject = Page "BET FN Advanced Inventory Info";
+                    RunObject = page "BET FN Advanced Inventory Info";
                     ToolTip = 'Advanced Inventory Information';
                 }
                 action("Item Availibilitymatrix")
@@ -119,15 +119,15 @@ page 5232602 "BET FN Purchaser Role Center"
                     ApplicationArea = All;
                     Caption = 'Item Availibility Matrix';
                     Image = ItemAvailability;
-                    RunObject = Page "BET FN Item Availability Mtx";
-                    Tooltip = 'View the availability for an item.';
+                    RunObject = page "BET FN Item Availability Mtx";
+                    ToolTip = 'View the availability for an item.';
                 }
                 action("Wholesale Availibility")
                 {
                     ApplicationArea = All;
                     Caption = 'Wholesale Availibility';
                     Image = ItemAvailability;
-                    RunObject = Page "BET FN Whole Sale Availability";
+                    RunObject = page "BET FN Whole Sale Availability";
                     ToolTip = 'Wholesale Availibility';
                 }
                 action("Purchase Order Statistic")
@@ -135,7 +135,7 @@ page 5232602 "BET FN Purchaser Role Center"
                     ApplicationArea = All;
                     Caption = 'Purchase Order Statistic';
                     Image = Statistics;
-                    RunObject = Page "BET FN Purchase Ord Stats Fltr";
+                    RunObject = page "BET FN Purchase Ord Stats Fltr";
                     ToolTip = 'Purchase Order Statistic';
                 }
                 action("Purchase Lines Selection")
@@ -143,7 +143,7 @@ page 5232602 "BET FN Purchaser Role Center"
                     ApplicationArea = All;
                     Caption = 'Purchase Lines Selection';
                     Image = FilterLines;
-                    RunObject = Page "BET FN Purchase Lines Selctn";
+                    RunObject = page "BET FN Purchase Lines Selctn";
                     ToolTip = 'Purchase Lines Selection';
                 }
                 action(Availability)
@@ -151,7 +151,7 @@ page 5232602 "BET FN Purchaser Role Center"
                     ApplicationArea = All;
                     Caption = 'Availability';
                     Image = "Report";
-                    RunObject = Page "BET FN Availability List";
+                    RunObject = page "BET FN Availability List";
                     ToolTip = 'Availability';
                 }
                 action("Item Search")
@@ -159,7 +159,7 @@ page 5232602 "BET FN Purchaser Role Center"
                     ApplicationArea = All;
                     Caption = 'Item Search';
                     Image = Item;
-                    RunObject = Page "BET FN Item Search";
+                    RunObject = page "BET FN Item Search";
                     ToolTip = 'Item Search';
                 }
                 action("Advice Import Info")
@@ -167,7 +167,7 @@ page 5232602 "BET FN Purchaser Role Center"
                     ApplicationArea = All;
                     Caption = 'Expected Whse. Receipts';
                     Image = Item;
-                    RunObject = Codeunit "BET FN Advice Import Info Mgt";
+                    RunObject = codeunit "BET FN Advice Import Info Mgt";
                     ToolTip = 'Expected Whse. Receipts';
                 }
             }
@@ -179,7 +179,7 @@ page 5232602 "BET FN Purchaser Role Center"
                     ApplicationArea = All;
                     Caption = 'Purchases & Payables Setup';
                     Image = ReceivablesPayablesSetup;
-                    RunObject = Page "Purchases & Payables Setup";
+                    RunObject = page "Purchases & Payables Setup";
                     ToolTip = 'Purchases & Payables Setup';
                 }
                 action("Providing Setup")
@@ -187,7 +187,7 @@ page 5232602 "BET FN Purchaser Role Center"
                     ApplicationArea = All;
                     Caption = 'Providing Setup';
                     Image = ProductionSetup;
-                    RunObject = Page "BET FN Providing Setup";
+                    RunObject = page "BET FN Providing Setup";
                     ToolTip = 'Providing Setup';
                 }
                 action("Fashion Setup")
@@ -195,7 +195,7 @@ page 5232602 "BET FN Purchaser Role Center"
                     ApplicationArea = All;
                     Caption = 'BE-terna Fashion Setup';
                     Image = Setup;
-                    RunObject = Page "BET FN Fashion Setup";
+                    RunObject = page "BET FN Fashion Setup";
                     ToolTip = 'BE-terna Fashion Setup';
                 }
             }
@@ -207,12 +207,12 @@ page 5232602 "BET FN Purchaser Role Center"
                     ApplicationArea = All;
                     Caption = 'Navigate';
                     Image = Navigate;
-                    RunObject = Page Navigate;
+                    RunObject = page Navigate;
                     ToolTip = 'Navigate';
                 }
             }
         }
-        area(reporting)
+        area(Reporting)
         {
         }
         area(embedding)
@@ -221,126 +221,126 @@ page 5232602 "BET FN Purchaser Role Center"
             {
                 ApplicationArea = All;
                 Caption = 'Control Lines WWS';
-                RunObject = Page "BET FN Control Lines WWS";
+                RunObject = page "BET FN Control Lines WWS";
                 ToolTip = 'Control Lines WWS';
             }
             action(Vendors)
             {
                 ApplicationArea = All;
                 Caption = 'Vendors';
-                RunObject = Page "Vendor List";
+                RunObject = page "Vendor List";
                 ToolTip = 'Vendors';
             }
             action("Purchase Quotes")
             {
                 ApplicationArea = All;
                 Caption = 'Purchase Quotes';
-                RunObject = Page "Purchase Quotes";
+                RunObject = page "Purchase Quotes";
                 ToolTip = 'Purchase Quotes';
             }
             action("Blanket Purchase Orders")
             {
                 ApplicationArea = All;
                 Caption = 'Blanket Purchase Orders';
-                RunObject = Page "Blanket Purchase Orders";
+                RunObject = page "Blanket Purchase Orders";
                 ToolTip = 'Blanket Purchase Orders';
             }
             action("Order Proposals")
             {
                 ApplicationArea = All;
                 Caption = 'Order Proposals';
-                RunObject = Page "BET FN Order Proposal List";
+                RunObject = page "BET FN Order Proposal List";
                 ToolTip = 'Order Proposals';
             }
             action("Purchase Orders")
             {
                 ApplicationArea = All;
                 Caption = 'Purchase Orders';
-                RunObject = Page "Purchase Order List";
+                RunObject = page "Purchase Order List";
                 ToolTip = 'Purchase Orders';
             }
             action("Purchase Invoices")
             {
                 ApplicationArea = All;
                 Caption = 'Purchase Invoices';
-                RunObject = Page "Purchase Invoices";
+                RunObject = page "Purchase Invoices";
                 ToolTip = 'Purchase Invoices';
             }
             action("Purchase Return Orders")
             {
                 ApplicationArea = All;
                 Caption = 'Purchase Return Orders';
-                RunObject = Page "Purchase Return Order List";
+                RunObject = page "Purchase Return Order List";
                 ToolTip = 'Purchase Return Orders';
             }
             action("Purchase Credit Memos")
             {
                 ApplicationArea = All;
                 Caption = 'Purchase Credit Memos';
-                RunObject = Page "Purchase Credit Memos";
+                RunObject = page "Purchase Credit Memos";
                 ToolTip = 'Purchase Credit Memos';
             }
             action("Label Print Jobs")
             {
                 ApplicationArea = All;
                 Caption = 'Label Print Jobs';
-                RunObject = Page "BET FN Label Print Jobs";
+                RunObject = page "BET FN Label Print Jobs";
                 ToolTip = 'Label Print Jobs';
             }
             action(Advices)
             {
                 ApplicationArea = All;
                 Caption = 'Advices';
-                RunObject = Page "BET FN Advice List";
+                RunObject = page "BET FN Advice List";
                 ToolTip = 'Advices';
             }
             action("Warehouse Receipts")
             {
                 ApplicationArea = All;
                 Caption = 'Warehouse Receipts';
-                RunObject = Page "Warehouse Receipts";
+                RunObject = page "Warehouse Receipts";
                 ToolTip = 'Warehouse Receipts';
             }
             action("Receipt Difference")
             {
                 ApplicationArea = All;
                 Caption = 'Receipt Differences';
-                Tooltip = 'Management of Receipt Differences.';
-                RunObject = Page "BET FN Receipt Difference";
+                ToolTip = 'Management of Receipt Differences.';
+                RunObject = page "BET FN Receipt Difference";
             }
             action("Quality Checks")
             {
                 ApplicationArea = All;
                 Caption = 'Quality Checks';
-                RunObject = Page "BET FN Quality Checksum";
+                RunObject = page "BET FN Quality Checksum";
                 ToolTip = 'Quality Checks';
             }
             action("Component Providings")
             {
                 ApplicationArea = All;
                 Caption = 'Component Providings';
-                RunObject = Page "BET FN Component Providing Lt";
+                RunObject = page "BET FN Component Providing Lt";
                 ToolTip = 'Component Providings';
             }
             action(Models)
             {
                 ApplicationArea = All;
                 Caption = 'Models';
-                RunObject = Page "BET FN Model List";
+                RunObject = page "BET FN Model List";
                 ToolTip = 'Models';
             }
             action(Items)
             {
                 ApplicationArea = All;
                 Caption = 'Items';
-                RunObject = Page "Item List";
+                RunObject = page "Item List";
                 ToolTip = 'Items';
             }
             action(Ingredients)
             {
                 ApplicationArea = All;
                 Caption = 'Ingredients';
-                RunObject = Page "BET FN Ingredient List";
+                RunObject = page "BET FN Ingredient List";
                 ToolTip = 'Ingredients';
             }
         }
@@ -354,49 +354,49 @@ page 5232602 "BET FN Purchaser Role Center"
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Purchase Receipts';
-                    RunObject = Page "Posted Purchase Receipts";
+                    RunObject = page "Posted Purchase Receipts";
                     ToolTip = 'Posted Purchase Receipts';
                 }
                 action("Posted Whse. Receipts")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Whse. Receipts';
-                    RunObject = Page "Posted Whse. Receipt List";
+                    RunObject = page "Posted Whse. Receipt List";
                     ToolTip = 'Posted Whse. Receipts';
                 }
                 action("Posted Advices")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Advices';
-                    RunObject = Page "BET FN Posted Advice List";
+                    RunObject = page "BET FN Posted Advice List";
                     ToolTip = 'Posted Advices';
                 }
                 action("Posted Purchase Invoices")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Purchase Invoices';
-                    RunObject = Page "Posted Purchase Invoices";
+                    RunObject = page "Posted Purchase Invoices";
                     ToolTip = 'Posted Purchase Invoices';
                 }
                 action("Posted Return Shipments")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Return Shipments';
-                    RunObject = Page "Posted Return Shipments";
+                    RunObject = page "Posted Return Shipments";
                     ToolTip = 'Posted Return Shipments';
                 }
                 action("Posted Purchase Credit Memos")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Purchase Credit Memos';
-                    RunObject = Page "Posted Purchase Credit Memos";
+                    RunObject = page "Posted Purchase Credit Memos";
                     ToolTip = 'Posted Purchase Credit Memos';
                 }
                 action("Posted Assembly Orders")
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Assembly Orders';
-                    RunObject = Page "Posted Assembly Orders";
+                    RunObject = page "Posted Assembly Orders";
                     ToolTip = 'Posted Assembly Orders';
                 }
             }
@@ -408,7 +408,7 @@ page 5232602 "BET FN Purchaser Role Center"
                 {
                     ApplicationArea = All;
                     Caption = 'Salespeople/Purchasers';
-                    RunObject = Page "Salespersons/Purchasers";
+                    RunObject = page "Salespersons/Purchasers";
                     Visible = false;
                     ToolTip = 'Salespeople/Purchasers';
                 }
@@ -416,84 +416,84 @@ page 5232602 "BET FN Purchaser Role Center"
                 {
                     ApplicationArea = All;
                     Caption = 'Cancel Reasons';
-                    RunObject = Page "BET FN Cancel Reason";
+                    RunObject = page "BET FN Cancel Reason";
                     ToolTip = 'Cancel Reasons';
                 }
                 action("Order Types")
                 {
                     ApplicationArea = All;
                     Caption = 'Order Types';
-                    RunObject = Page "BET FN Order Types";
+                    RunObject = page "BET FN Order Types";
                     ToolTip = 'Order Types';
                 }
                 action("Payment Terms")
                 {
                     ApplicationArea = All;
                     Caption = 'Payment Terms';
-                    RunObject = Page "Payment Terms";
+                    RunObject = page "Payment Terms";
                     ToolTip = 'Payment Terms';
                 }
                 action("Payment Methods")
                 {
                     ApplicationArea = All;
                     Caption = 'Payment Methods';
-                    RunObject = Page "Payment Methods";
+                    RunObject = page "Payment Methods";
                     ToolTip = 'Payment Methods';
                 }
                 action("Shipping Agents")
                 {
                     ApplicationArea = All;
                     Caption = 'Shipping Agents';
-                    RunObject = Page "Shipping Agents";
+                    RunObject = page "Shipping Agents";
                     ToolTip = 'Shipping Agents';
                 }
                 action("Shipment Methods")
                 {
                     ApplicationArea = All;
                     Caption = 'Shipment Methods';
-                    RunObject = Page "Shipment Methods";
+                    RunObject = page "Shipment Methods";
                     ToolTip = 'Shipment Methods';
                 }
                 action("Entry/Exit Points")
                 {
                     ApplicationArea = All;
                     Caption = 'Entry/Exit Points';
-                    RunObject = Page "Entry/Exit Points";
+                    RunObject = page "Entry/Exit Points";
                     ToolTip = 'Entry/Exit Points';
                 }
                 action("Countries/Regions")
                 {
                     ApplicationArea = All;
                     Caption = 'Countries/Regions';
-                    RunObject = Page "Countries/Regions";
+                    RunObject = page "Countries/Regions";
                     ToolTip = 'Countries/Regions';
                 }
                 action("Transport Methods")
                 {
                     ApplicationArea = All;
                     Caption = 'Transport Methods';
-                    RunObject = Page "Transport Methods";
+                    RunObject = page "Transport Methods";
                     ToolTip = 'Transport Methods';
                 }
                 action("Quality Check Types")
                 {
                     ApplicationArea = All;
                     Caption = 'Quality Check Types';
-                    RunObject = Page "BET FN Quality Check Types";
+                    RunObject = page "BET FN Quality Check Types";
                     ToolTip = 'Quality Check Types';
                 }
                 action("Quality Check Criterias")
                 {
                     ApplicationArea = All;
                     Caption = 'Quality Check Criterias';
-                    RunObject = Page "BET FN Quality Check Criterias";
+                    RunObject = page "BET FN Quality Check Criterias";
                     ToolTip = 'Quality Check Criterias';
                 }
                 action("Quality Check Ratings")
                 {
                     ApplicationArea = All;
                     Caption = 'Quality Check Ratings';
-                    RunObject = Page "BET FN Quality Check Ratings";
+                    RunObject = page "BET FN Quality Check Ratings";
                     ToolTip = 'Quality Check Ratings';
                 }
 
@@ -505,7 +505,7 @@ page 5232602 "BET FN Purchaser Role Center"
                 {
                     ApplicationArea = All;
                     Caption = 'Control Lines WWS';
-                    RunObject = Page "BET FN Control Lines WWS";
+                    RunObject = page "BET FN Control Lines WWS";
                     ToolTip = 'Control Lines WWS';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Control Lines WWS2';
@@ -518,34 +518,34 @@ page 5232602 "BET FN Purchaser Role Center"
                     ApplicationArea = All;
                     Caption = 'Control Lines WWS';
                     ToolTip = 'Control Lines WWS.';
-                    RunObject = Page "BET FN Control Lines WWS";
+                    RunObject = page "BET FN Control Lines WWS";
                 }
                 action("Control Lines EDI")
                 {
                     ApplicationArea = All;
                     Caption = 'Control Lines EDI';
-                    RunObject = Page "BET FN Control Lines EDI";
+                    RunObject = page "BET FN Control Lines EDI";
                     ToolTip = 'Control Lines EDI';
                 }
                 action("Control Lines IC")
                 {
                     ApplicationArea = All;
                     Caption = 'Control Lines IC';
-                    RunObject = Page "BET FN Control Lines IC";
+                    RunObject = page "BET FN Control Lines IC";
                     ToolTip = 'Control Lines IC';
                 }
                 action("Control Lines NAS")
                 {
                     ApplicationArea = All;
                     Caption = 'Control Lines NAS';
-                    RunObject = Page "BET FN Control Lines Job Queue";
+                    RunObject = page "BET FN Control Lines Job Queue";
                     ToolTip = 'Control Lines NAS';
                 }
                 action("Control Lines FICO")
                 {
                     ApplicationArea = All;
                     Caption = 'Control Lines FICO';
-                    RunObject = Page "BET FN Control Lines Fico";
+                    RunObject = page "BET FN Control Lines Fico";
                     ToolTip = 'Control Lines FICO';
                 }
                 action("<Page Control Line Company Setup>")
@@ -553,7 +553,7 @@ page 5232602 "BET FN Purchaser Role Center"
                     ApplicationArea = All;
                     Caption = 'Controll Line Company Setup';
                     Image = SetupList;
-                    RunObject = Page "BET FN Control Line Co Setup";
+                    RunObject = page "BET FN Control Line Co Setup";
                     ToolTip = 'Controll Line Company Setup';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Controll Line Company Setup';
@@ -567,7 +567,7 @@ page 5232602 "BET FN Purchaser Role Center"
                     Caption = 'Controll Line Company Setup';
                     ToolTip = 'Controll Line Company Setup.';
                     Image = SetupList;
-                    RunObject = Page "BET FN Control Line Co Setup";
+                    RunObject = page "BET FN Control Line Co Setup";
                 }
             }
         }

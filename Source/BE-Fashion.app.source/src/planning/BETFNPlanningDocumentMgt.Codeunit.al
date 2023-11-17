@@ -5,15 +5,13 @@
 #pragma warning disable AL0432
 codeunit 5138633 "BET FN Planning Document Mgt"
 {
-    trigger OnRun()
-    begin
-    end;
+
 
     procedure CreateRefDateTab(PlanDoc_PT: Record "BET FN Planning Document")
     var
         PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
-        Date_LT: Record Date;
         Date2_LT: Record Date;
+        Date_LT: Record Date;
         Counter_L: Integer;
         NoOfDateLinesMustBeEqualErr: Label 'No of date lines in planning period and reference period must be equal.';
     begin
@@ -60,16 +58,16 @@ codeunit 5138633 "BET FN Planning Document Mgt"
     procedure CreateBufferNew(PlanningDocumentNo_P: Code[20]; Level_P: Integer)
     var
         PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
+        PlanDoc_LT: Record "BET FN Planning Document";
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanLevel_LT: Record "BET FN Planning Level";
-        PlanDoc_LT: Record "BET FN Planning Document";
         PlanType_LT: Record "BET FN Planning Type";
         PlanDimAssignMgt_LC: Codeunit "BET FN Plan. Dim. Assign. Mgt.";
         RecRef_L: RecordRef;
         FieldRef_L: FieldRef;
+        IndexOK_L: Boolean;
         Index_L: Code[20];
         Description_L: Text[50];
-        IndexOK_L: Boolean;
     begin
         PlanDocLevel_LT.Reset();
         PlanDocLevel_LT.SetRange("Planning Document No.", PlanningDocumentNo_P);
@@ -144,8 +142,8 @@ codeunit 5138633 "BET FN Planning Document Mgt"
     local procedure InsertDummyElement(PlanLevel_PT: Record "BET FN Planning Level"; PlanDocNo_P: Code[20]; LevelIndex_P: Integer)
     var
         PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
-        DummyIndexLbl: Label 'DUMMY';
         DummyDescriptionLbl: Label 'Dummy - ';
+        DummyIndexLbl: Label 'DUMMY';
     begin
         // Einfügen von Dummy-Elementen in die Buffer-Tabelle:
         if PlanLevel_PT."Use Dummy" then begin
@@ -182,11 +180,11 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         Location_LT: Record Location;
         RecRef_L: RecordRef;
         FieldRef_L: FieldRef;
-        Index_L: Code[20];
-        Description_L: Text[50];
         Location_OK_L: Boolean;
+        Index_L: Code[20];
         Window_L: Dialog;
         CheckItemHierarchyTxt: Label 'Check item hierarchy...';
+        Description_L: Text[50];
     begin
         Window_L.Open(CheckItemHierarchyTxt);
 
@@ -250,10 +248,10 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
     procedure BufferElementIsValid(PlanDocLevel_PT: Record "BET FN Planning Document Level"; IndexCode_P: Code[20]): Boolean
     var
-        PlanLevelCurrent_LT: Record "BET FN Planning Level";
-        PlanLevel_LT: Record "BET FN Planning Level";
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
+        PlanDocLevel_LT: Record "BET FN Planning Document Level";
+        PlanLevel_LT: Record "BET FN Planning Level";
+        PlanLevelCurrent_LT: Record "BET FN Planning Level";
         RR_L: RecordRef;
         FR_L: FieldRef;
         FoundLevel_L: Boolean;
@@ -335,14 +333,14 @@ codeunit 5138633 "BET FN Planning Document Mgt"
     [Obsolete('Pending removal', '22.4')]
     procedure BufferIsValid(PlanDocLevelBuffer_PT: Record "BET FN Planning Doc Lvl Buf"; PlanView_PT: Record "BET FN Planning View"): Boolean
     var
-        PlanDocLevelNew_LT: Record "BET FN Planning Document Level";
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
-        PlanLevelCurrent_LT: Record "BET FN Planning Level";
+        PlanDocLevelNew_LT: Record "BET FN Planning Document Level";
         PlanLevel_LT: Record "BET FN Planning Level";
+        PlanLevelCurrent_LT: Record "BET FN Planning Level";
         RR_L: RecordRef;
         FR_L: FieldRef;
-        FoundLevel_L: Boolean;
         CheckAgain_L: Boolean;
+        FoundLevel_L: Boolean;
         RelatedCode_L: Code[20];
     begin
         //### durchlaufe alle höheren ebenen (vert. > akt. vert.) von UNTEN nach OBEN
@@ -443,18 +441,18 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
     procedure BufferIsValid(PlanDocLevelBuffer_PT: Record "BET FN Planning Doc Lvl Buf"; PlanView_PT: Record "BET FN Planning View"; PlanDoc_PT: Record "BET FN Planning Document"; PlanDocLevel_PT: Record "BET FN Planning Document Level"): Boolean
     var
-        PlanDocLevelNew_LT: Record "BET FN Planning Document Level";
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
-        PlanLevelCurrent_LT: Record "BET FN Planning Level";
+        PlanDocLevelNew_LT: Record "BET FN Planning Document Level";
         PlanLevel_LT: Record "BET FN Planning Level";
+        PlanLevelCurrent_LT: Record "BET FN Planning Level";
         PlanDimAssignMgt_LC: Codeunit "BET FN Plan. Dim. Assign. Mgt.";
         RR_L: RecordRef;
         FR_L: FieldRef;
-        FoundLevel_L: Boolean;
-        CheckAgain_L: Boolean;
-        RelatedCode_L: Code[20];
-        IsHandled: Boolean;
         BufferIsValidResult: Boolean;
+        CheckAgain_L: Boolean;
+        FoundLevel_L: Boolean;
+        IsHandled: Boolean;
+        RelatedCode_L: Code[20];
     begin
         OnBeforeBufferIsValid(PlanDocLevelBuffer_PT, PlanView_PT, PlanDoc_PT, PlanDocLevel_PT, BufferIsValidResult, IsHandled);
         if IsHandled then
@@ -599,8 +597,8 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
     procedure CreateNewLevelLine(PlanDocLevel_PT: Record "BET FN Planning Document Level")
     var
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanDoc_LT: Record "BET FN Planning Document";
+        PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanLevel_LT: Record "BET FN Planning Level";
         ChangingLevelsNotAllowedErr: Label 'Planning document already created.\Changing levels is not allowed.';
         InsertNewLevelBelowQst: Label 'Insert New Level Below %1 ?', Comment = '%1';
@@ -628,9 +626,9 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
     procedure CreateStructureTemplate(var PlanDoc_RT: Record "BET FN Planning Document"; PlanType_P: Code[20]; ShowDialog_P: Boolean)
     var
-        PlanType_LT: Record "BET FN Planning Type";
-        PlanLevelInsert_LT: Record "BET FN Planning Level";
         TotalDocLevel_LT: Record "BET FN Planning Document Level";
+        PlanLevelInsert_LT: Record "BET FN Planning Level";
+        PlanType_LT: Record "BET FN Planning Type";
         Window: Dialog;
         CouldNotCreateReceiptLevelErr: Label 'Document levels could not be created.';
         CreateLevelTxt: Label 'Create level #1#######', Comment = '%1';
@@ -738,10 +736,10 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
     procedure CreateLevel(DateTime_P: DateTime; IndexCode_P: Code[20]; IndexTableNo_P: Integer; IndexDescription_P: Text[30]; DocNo_P: Code[20]; Level_P: Integer)
     var
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
         ParentPlanDocLevel_LT: Record "BET FN Planning Document Level";
-        PlanLevel_LT: Record "BET FN Planning Level";
+        PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanLevel2_LT: Record "BET FN Planning Level";
+        PlanLevel_LT: Record "BET FN Planning Level";
         RR1_L: RecordRef;
         RR2_L: RecordRef;
         FR1_L: FieldRef;
@@ -831,13 +829,13 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
     procedure DeleteLevelLine(PlanDocLevel_PT: Record "BET FN Planning Document Level")
     var
+        LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
         PlanDoc_LT: Record "BET FN Planning Document";
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
-        LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
-        DeleteLowestLevelFirstErr: Label 'Delete lowest level first.';
-        LevelZeroCannotBeDeletedErr: Label 'Level 0 can not be deleted.';
         DeleteLevelQst: Label 'Really delete level %1 ?', Comment = '%1';
+        DeleteLowestLevelFirstErr: Label 'Delete lowest level first.';
         LevelChangeNotAllowedErr: Label 'Planning document already created.\Changing levels is not allowed.';
+        LevelZeroCannotBeDeletedErr: Label 'Level 0 can not be deleted.';
     begin
         if PlanDoc_LT.Get(PlanDocLevel_PT."Planning Document No.") and (PlanDoc_LT."Planning Document Created" = 0DT) then begin
             if not PlanDocLevel_PT."Path End" then
@@ -868,33 +866,33 @@ codeunit 5138633 "BET FN Planning Document Mgt"
     [Obsolete('Pending removal', '22.4')]
     procedure CreatePlanningDocumentLevels(PlanDoc_PT: Record "BET FN Planning Document")
     var
-        PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
         PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
+        PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
         ParentLevel_LT: Record "BET FN Planning Document Level";
+        PlanDocLevel_LT: Record "BET FN Planning Document Level";
+        LayoutTemplate_LT: Record "BET FN Planning Layout Tmplt";
         PlanSetup_LT: Record "BET FN Planning Setup";
         PlanView_LT: Record "BET FN Planning View";
         Date_LT: Record Date;
-        LayoutTemplate_LT: Record "BET FN Planning Layout Tmplt";
         CalcRefValue_LC: Codeunit "BET FN Reference Value Mgt";
-        RR_Template_L: RecordRef;
         RR_Doc_L: RecordRef;
-        FR_Template_L: FieldRef;
+        RR_Template_L: RecordRef;
         FR_Doc_L: FieldRef;
-        Counter_L: Integer;
-        TotalLevels_L: Integer;
-        CounterProgress1_L: Integer;
-        Total2_L: Integer;
-        CounterProgress2_L: Integer;
+        FR_Template_L: FieldRef;
         firstmonth_L: Boolean;
-        i_L: Integer;
-        Window_L: Dialog;
         LastDatePlan_L: Date;
         LastDateRef_L: Date;
+        Window_L: Dialog;
+        Counter_L: Integer;
+        CounterProgress1_L: Integer;
+        CounterProgress2_L: Integer;
+        i_L: Integer;
         PlanCubeEntryNo_L: Integer;
+        Total2_L: Integer;
+        TotalLevels_L: Integer;
         CreatingPlanningDocumentLbl: Label 'Creating planning document';
-        LevelLbl: Label 'Level %1', Comment = '%1';
         LevelHasNoActiveElementsErr: Label 'Level %1 has no active elements.', Comment = '%1';
+        LevelLbl: Label 'Level %1', Comment = '%1';
         ProgressTxt: Label '#1####################\#2####################\@3@@@@@@@@@@@@@@@@@@@@\@4@@@@@@@@@@@@@@@@@@@@', Comment = '%1 %2 %3 %4';
     begin
         //### Datumstabelle anlegen
@@ -1059,20 +1057,20 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
     procedure DeleteInvalidCombinations(PlanDoc_PT: Record "BET FN Planning Document")
     var
+        PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanDocLevelPathend_LT: Record "BET FN Planning Document Level";
         PlanView_LT: Record "BET FN Planning View";
-        PlanViewPathend_LT: Record "BET FN Planning View";
         PlanViewDelete_LT: Record "BET FN Planning View";
-        PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
-        DeleteCounter_L: Integer;
-        DeleteCounterDate_L: Integer;
-        BufferChanged_L: Integer;
+        PlanViewPathend_LT: Record "BET FN Planning View";
         Window_L: Dialog;
-        TotalA_L: Integer;
-        TotalB_L: Integer;
+        BufferChanged_L: Integer;
         counterA_L: Integer;
         counterB_L: Integer;
+        DeleteCounter_L: Integer;
+        DeleteCounterDate_L: Integer;
+        TotalA_L: Integer;
+        TotalB_L: Integer;
         DeleteInvalidLinesLbl: Label 'Delete invalid lines\@1@@@@@@@@@@@@@@@@\@2@@@@@@@@@@@@@@@@';
     begin
         //### 070814
@@ -1186,9 +1184,9 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
     procedure CountLinesPerLevel(PlanDoc_PT: Record "BET FN Planning Document")
     var
+        PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanView_LT: Record "BET FN Planning View";
-        PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
     begin
         PlanDocLevel_LT.Reset();
         PlanDocLevel_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
@@ -1215,8 +1213,8 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
     procedure CountBufferPerLevel(DocNo_P: Code[20])
     var
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
         LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
+        PlanDocLevel_LT: Record "BET FN Planning Document Level";
     begin
         //### 080820 : Anzahl der aktiven Elemente pro Ebene ermitteln
         PlanDocLevel_LT.Reset();
@@ -1336,8 +1334,8 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
     procedure InsertIntoPlanningValueCube(PlanView_PT: Record "BET FN Planning View"; PlanDocLevelBuffer_PT: Record "BET FN Planning Doc Lvl Buf"; DateVar_P: Date; firstmonth_P: Boolean; LastDatePlan_P: Date; var PlanCubeEntryNo_R: Integer)
     var
-        PlanCube_LT: Record "BET FN Planning Value Cube";
         PlanDoc_LT: Record "BET FN Planning Document";
+        PlanCube_LT: Record "BET FN Planning Value Cube";
     begin
         case PlanDocLevelBuffer_PT."Planning Document Level" of
             //### Sonderfall Gesamtzeile:
@@ -1395,8 +1393,8 @@ codeunit 5138633 "BET FN Planning Document Mgt"
     [Obsolete('Pending removal', '22.4')]
     procedure InsertIntoReferenceValueCube(PlanView_PT: Record "BET FN Planning View"; PlanDocLevelBuffer_PT: Record "BET FN Planning Doc Lvl Buf"; DateVar_P: Date; firstmonth_P: Boolean; RowOther_P: Boolean; LastDateRef_P: Date; PlanCubeEntryNo_P: Integer)
     var
-        RefCube_LT: Record "BET FN Reference Value Cube";
         PlanDoc_LT: Record "BET FN Planning Document";
+        RefCube_LT: Record "BET FN Reference Value Cube";
     begin
         case PlanDocLevelBuffer_PT."Planning Document Level" of
             //### Sonderfall Gesamtzeile:
@@ -1501,18 +1499,18 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
     procedure CheckViewDataValidity(var PlanView_RT: Record "BET FN Planning View")
     var
-        PlanCube_LT: Record "BET FN Planning Value Cube";
         PlanDoc_LT: Record "BET FN Planning Document";
+        PlanDocLevel_LT: Record "BET FN Planning Document Level";
+        PlanCube_LT: Record "BET FN Planning Value Cube";
         PlanView1_LT: Record "BET FN Planning View";
         PlanView2_LT: Record "BET FN Planning View";
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
-        i_L: Integer;
-        counter_L: Integer;
+        updatefromdatelevel_L: Boolean;
         dec_var_L: Decimal;
+        Window_L: Dialog;
+        counter_L: Integer;
+        i_L: Integer;
         mcounter1_L: Integer;
         mcounter2_L: Integer;
-        Window_L: Dialog;
-        updatefromdatelevel_L: Boolean;
         CheckActualityLbl: Label 'Check actuality\@1@@@@@@@@@@@@@@';
     begin
         PlanView1_LT.Reset();
@@ -1626,15 +1624,15 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
     procedure UpdateViewData(var PlanView_RT: Record "BET FN Planning View")
     var
-        PlanView1_LT: Record "BET FN Planning View";
-        PlanView2_LT: Record "BET FN Planning View";
-        PlanStat_LT: Record "BET FN Planning Statistic";
         PlanDoc_LT: Record "BET FN Planning Document";
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanLayoutTemplate_LT: Record "BET FN Planning Layout Tmplt";
+        PlanStat_LT: Record "BET FN Planning Statistic";
+        PlanView1_LT: Record "BET FN Planning View";
+        PlanView2_LT: Record "BET FN Planning View";
         CalcPlanValues_LC: Codeunit "BET FN Calculate Planning Vals";
-        i_L: Integer;
         Window_L: Dialog;
+        i_L: Integer;
         total_L: Integer;
         VertLevel_L: Integer;
         UpdateValuesLbl: Label 'Update values\@1@@@@@@@@@@@@@@';
@@ -1798,17 +1796,17 @@ codeunit 5138633 "BET FN Planning Document Mgt"
     [Obsolete('Pending removal', '22.4')]
     procedure UpdateViewDataControlDoc(var PlanView_RT: Record "BET FN Planning View")
     var
-        PlanView1_LT: Record "BET FN Planning View";
-        PlanView2_LT: Record "BET FN Planning View";
-        PlanStat_LT: Record "BET FN Planning Statistic";
         PlanDoc_LT: Record "BET FN Planning Document";
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
+        PlanStat_LT: Record "BET FN Planning Statistic";
+        PlanView1_LT: Record "BET FN Planning View";
+        PlanView2_LT: Record "BET FN Planning View";
         CalcPlanValues_LC: Codeunit "BET FN Calculate Planning Vals";
-        i_L: Integer;
         updatefromdatelevel_L: Boolean;
-        Total_L: Integer;
         DateFilterInv_L: Date;
         Window_L: Dialog;
+        i_L: Integer;
+        Total_L: Integer;
         UpdateValuesLbl: Label 'Update values\@1@@@@@@@@@@@@@@';
     begin
         PlanDoc_LT.Get(PlanView_RT.GetFilter("Planning Document No."));
@@ -2012,9 +2010,9 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanView_LT: Record "BET FN Planning View";
         Window_L: Dialog;
-        StrMenuText_L: Text[1024];
         selection_L: Integer;
         SearchUnsavedLinesLbl: Label 'Search for unsaved lines...';
+        StrMenuText_L: Text[1024];
     begin
         PlanDoc_LT.Get(DocNo_P);
 
@@ -2108,15 +2106,15 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
     procedure UpdateDescriptions(DocNo_P: Code[20])
     var
+        LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanLevel_LT: Record "BET FN Planning Level";
-        LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
         PlanView_LT: Record "BET FN Planning View";
         RecRef_L: RecordRef;
         FieldRef_L: FieldRef;
-        total_L: Integer;
-        i_L: Integer;
         Window_L: Dialog;
+        i_L: Integer;
+        total_L: Integer;
         UpdateDescriptionsLbl: Label 'Update descriptions\@1@@@@@@@@@@@@@@@@@@@@@';
     begin
         //### BEDAV ASH 141104...
@@ -2218,11 +2216,11 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
     procedure ResetPlanningDocument(PlanDoc_PT: Record "BET FN Planning Document")
     var
-        PlanView_LT: Record "BET FN Planning View";
-        PlanCube_LT: Record "BET FN Planning Value Cube";
-        RefCube_LT: Record "BET FN Reference Value Cube";
-        OTB_LT: Record "BET FN Planning Entry (DWH)";
         DateRef_LT: Record "BET FN Planning Document D Ref";
+        OTB_LT: Record "BET FN Planning Entry (DWH)";
+        PlanCube_LT: Record "BET FN Planning Value Cube";
+        PlanView_LT: Record "BET FN Planning View";
+        RefCube_LT: Record "BET FN Reference Value Cube";
         Window_L: Dialog;
         DeletingPlanningDocumentLevelsLbl: Label 'Deleting Planning Document Levels';
     begin
@@ -2266,12 +2264,12 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
     procedure CopyLevelsFromPlanningDocument(PlanDoc_PT: Record "BET FN Planning Document"; ShowConfirm_P: Boolean)
     var
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
-        PlanDocLevelNew_LT: Record "BET FN Planning Document Level";
-        PlanDocLevel2_LT: Record "BET FN Planning Document Level";
         PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
         PlanDocLevelBufferNew_LT: Record "BET FN Planning Doc Lvl Buf";
         PlanDoc_LT: Record "BET FN Planning Document";
+        PlanDocLevel2_LT: Record "BET FN Planning Document Level";
+        PlanDocLevel_LT: Record "BET FN Planning Document Level";
+        PlanDocLevelNew_LT: Record "BET FN Planning Document Level";
         UseLevelSettingsFromOtherPlanningDocumentQst: Label 'Use level settings from other planning document?\Existing levels will be deleted.';
     begin
         //### Kopieren einer Ebenenstruktur in einen anderen Beleg
@@ -2354,29 +2352,29 @@ codeunit 5138633 "BET FN Planning Document Mgt"
     [Obsolete('Pending removal', '22.4')]
     procedure CopyPlanningDocument(PlanDocSrc_PT: Record "BET FN Planning Document"; UseConfirm_P: Boolean): Code[20]
     var
-        PlanSetup_LT: Record "BET FN Planning Setup";
-        PlanDocDest_LT: Record "BET FN Planning Document";
-        PlanDocLevelSrc_LT: Record "BET FN Planning Document Level";
-        PlanDocLevelDest_LT: Record "BET FN Planning Document Level";
-        LevelBufferSrc_LT: Record "BET FN Planning Doc Lvl Buf";
         LevelBufferDest_LT: Record "BET FN Planning Doc Lvl Buf";
-        PlanViewSrc_LT: Record "BET FN Planning View";
-        PlanViewDest_LT: Record "BET FN Planning View";
-        PlanCubeSrc_LT: Record "BET FN Planning Value Cube";
-        PlanCubeDest_LT: Record "BET FN Planning Value Cube";
-        RefCubeSrc_LT: Record "BET FN Reference Value Cube";
-        RefCubeDest_LT: Record "BET FN Reference Value Cube";
-        PlanDocDateRefSrc_LT: Record "BET FN Planning Document D Ref";
+        LevelBufferSrc_LT: Record "BET FN Planning Doc Lvl Buf";
+        PlanDocDest_LT: Record "BET FN Planning Document";
         PlanDocDateRefDest_LT: Record "BET FN Planning Document D Ref";
+        PlanDocDateRefSrc_LT: Record "BET FN Planning Document D Ref";
+        PlanDocLevelDest_LT: Record "BET FN Planning Document Level";
+        PlanDocLevelSrc_LT: Record "BET FN Planning Document Level";
+        PlanSetup_LT: Record "BET FN Planning Setup";
+        PlanCubeDest_LT: Record "BET FN Planning Value Cube";
+        PlanCubeSrc_LT: Record "BET FN Planning Value Cube";
+        PlanViewDest_LT: Record "BET FN Planning View";
+        PlanViewSrc_LT: Record "BET FN Planning View";
+        RefCubeDest_LT: Record "BET FN Reference Value Cube";
+        RefCubeSrc_LT: Record "BET FN Reference Value Cube";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
-        Window_L: Dialog;
         PlanDocNoNew_L: Code[20];
+        Window_L: Dialog;
         LastNo_L: Integer;
+        lines_L: Integer;
         TotalLines_L: Integer;
         windowcounter_L: Integer;
-        lines_L: Integer;
-        CreateCopyOfPlanningDocumentQst: Label 'Create copy of this planning document?';
         CountLinesToCopyLbl: Label 'Count lines to copy...';
+        CreateCopyOfPlanningDocumentQst: Label 'Create copy of this planning document?';
         ProgressLbl: Label 'Progress:  \@1@@@@@@@@@@@@@@@@@@@@@@@';
     begin
         //### Kopieren eines kompletten Belegs
@@ -2583,14 +2581,14 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             PlanDocLevel_LT.FilterGroup := 2;
             PlanDocLevel_LT.SetRange("Planning Document No.", PlanDoc_PT."No.");
             PlanDocLevel_LT.FilterGroup := 0;
-            Page.RunModal(5138644, PlanDocLevel_LT);
+            Page.RunModal(Page::"BET FN Planning Document Lvls", PlanDocLevel_LT);
         end;
     end;
 
     procedure OpenPlanningView(PlanDoc_PT: Record "BET FN Planning Document")
     var
-        PlanView_LT: Record "BET FN Planning View";
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
+        PlanView_LT: Record "BET FN Planning View";
         IsHandled: Boolean;
     begin
         OnBeforeOpenPlanningView(PlanDoc_PT, IsHandled);
@@ -2616,26 +2614,26 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
     procedure CreatePlanningDocumentLevels(PlanDoc_PT: Record "BET FN Planning Document"; ShowConfirm_P: Boolean)
     var
-        PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
         PlanDocLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
-        PlanView_LT: Record "BET FN Planning View";
-        Date_LT: Record Date;
+        PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
+        ParentLevel_LT: Record "BET FN Planning Document Level";
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanSetup_LT: Record "BET FN Planning Setup";
-        ParentLevel_LT: Record "BET FN Planning Document Level";
+        PlanView_LT: Record "BET FN Planning View";
+        Date_LT: Record Date;
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        DialogArray_L: array[2] of Text;
-        PlanCubeEntryNo_L: Integer;
         firstmonth_L: Boolean;
-        TotalLevels_L: Integer;
         IsHandled: Boolean;
         LastDatePlan_L: Date;
         LastDateRef_L: Date;
+        PlanCubeEntryNo_L: Integer;
+        TotalLevels_L: Integer;
         CreateLevelsForPlanDocQst: Label 'Create Levels for Planning Document ?';
         CreatingPlanDocLbl: Label 'Creating planning document';
+        LevelHasNoActiveElementErr: Label 'Level %1 has no active elements.', Comment = '%1';
         LevelTextLbl: Label 'Level';
         LineTextLbl: Label 'Lines';
-        LevelHasNoActiveElementErr: Label 'Level %1 has no active elements.', Comment = '%1';
+        DialogArray_L: array[2] of Text;
     begin
         IsHandled := false;
         OnBeforeCreatePlanningDocumentLevels(PlanDoc_PT, ShowConfirm_P, IsHandled);
@@ -2810,8 +2808,8 @@ codeunit 5138633 "BET FN Planning Document Mgt"
     var
         PlanSetup_LT: Record "BET FN Planning Setup";
         PlanType_LT: Record "BET FN Planning Type";
-        PlanFunctions_LC: Codeunit "BET FN Planning Functions";
         ExportPlanResult_LC: Codeunit "BET FN Export Planning Result";
+        PlanFunctions_LC: Codeunit "BET FN Planning Functions";
         IsHandled: Boolean;
         ExportPlanningDataQst: Label 'Release document and export planning values?';
     begin
@@ -2856,7 +2854,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         PlanDoc_LT.Reset();
         PlanDoc_LT.SetRange("Planning Version", PlanDoc_LT."Planning Version"::Forecast);
         PlanDoc_LT.SetRange("Related Planning Document No.", PlanDoc_PT."No.");
-        if not PlanDoc_LT.Isempty then
+        if not PlanDoc_LT.IsEmpty then
             exit;
 
         CopyPlanningDocument(PlanDoc_PT, false, true);
@@ -2864,28 +2862,28 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
     procedure CopyPlanningDocument(PlanDocSrc_PT: Record "BET FN Planning Document"; UseConfirm_P: Boolean; CreateForecast_P: Boolean): Code[20]
     var
-        PlanCubeDest_LT: Record "BET FN Planning Value Cube";
-        RefCubeDest_LT: Record "BET FN Reference Value Cube";
-        PlanDocDateRefDest_LT: Record "BET FN Planning Document D Ref";
-        PlanSetup_LT: Record "BET FN Planning Setup";
-        PlanDocLevelSrc_LT: Record "BET FN Planning Document Level";
-        LevelBufferSrc_LT: Record "BET FN Planning Doc Lvl Buf";
-        PlanViewSrc_LT: Record "BET FN Planning View";
-        PlanCubeSrc_LT: Record "BET FN Planning Value Cube";
-        RefCubeSrc_LT: Record "BET FN Reference Value Cube";
-        PlanDocDateRefSrc_LT: Record "BET FN Planning Document D Ref";
-        PlanDocDest_LT: Record "BET FN Planning Document";
-        PlanDocLevelDest_LT: Record "BET FN Planning Document Level";
         LevelBufferDest_LT: Record "BET FN Planning Doc Lvl Buf";
+        LevelBufferSrc_LT: Record "BET FN Planning Doc Lvl Buf";
+        PlanDocDest_LT: Record "BET FN Planning Document";
+        PlanDocDateRefDest_LT: Record "BET FN Planning Document D Ref";
+        PlanDocDateRefSrc_LT: Record "BET FN Planning Document D Ref";
+        PlanDocLevelDest_LT: Record "BET FN Planning Document Level";
+        PlanDocLevelSrc_LT: Record "BET FN Planning Document Level";
+        PlanSetup_LT: Record "BET FN Planning Setup";
+        PlanCubeDest_LT: Record "BET FN Planning Value Cube";
+        PlanCubeSrc_LT: Record "BET FN Planning Value Cube";
         PlanViewDest_LT: Record "BET FN Planning View";
+        PlanViewSrc_LT: Record "BET FN Planning View";
+        RefCubeDest_LT: Record "BET FN Reference Value Cube";
+        RefCubeSrc_LT: Record "BET FN Reference Value Cube";
 
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
-        PlanDocNoNew_L: Code[20];
-        TotalLines_L: Integer;
-        lines_L: Integer;
         IsHandled: Boolean;
+        PlanDocNoNew_L: Code[20];
         LastNo_L: Integer;
+        lines_L: Integer;
+        TotalLines_L: Integer;
         ConfirmCreateCopyLbl: Label 'Create copy of this planning document?';
         CountCopyLinesLbl: Label 'Count lines to copy...';
         ProgressCopyLbl: Label 'Copy planning document';

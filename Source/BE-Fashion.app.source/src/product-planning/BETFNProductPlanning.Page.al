@@ -10,10 +10,11 @@ page 5079305 "BET FN Product Planning"
     PageType = Card;
     SourceTable = "BET FN Product Planning";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -23,8 +24,7 @@ page 5079305 "BET FN Product Planning"
                     ShowCaption = false;
                     field("Code"; Rec.Code)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Code.';
+                        ToolTip = 'Specifies the Code.';
 
                         trigger OnAssistEdit()
                         begin
@@ -34,8 +34,7 @@ page 5079305 "BET FN Product Planning"
                     }
                     field("Plan Type"; Rec."Plan Type")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Plan Type.';
+                        ToolTip = 'Specifies the Plan Type.';
 
                         trigger OnValidate()
                         begin
@@ -44,8 +43,7 @@ page 5079305 "BET FN Product Planning"
                     }
                     field(Season; Rec.Season)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Season.';
+                        ToolTip = 'Specifies the Season.';
 
                         trigger OnValidate()
                         begin
@@ -54,38 +52,32 @@ page 5079305 "BET FN Product Planning"
                     }
                     field("Item No."; Rec."Item No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Item No.';
+                        ToolTip = 'Specifies the Item No.';
                         Editable = "Item No.Editable";
                     }
                     field(Colour; Rec.Colour)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Colour.';
+                        ToolTip = 'Specifies the Colour.';
                         Editable = ColourEditable;
                     }
                     field("Vendor No."; Rec."Vendor No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Vendor No.';
+                        ToolTip = 'Specifies the Vendor No.';
                         Editable = "Vendor No.Editable";
                     }
                     field(Division; Rec.Division)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Division.';
+                        ToolTip = 'Specifies the Division.';
                         Editable = DivisionEditable;
                     }
                     field("Item Category Code"; Rec."Item Category Code")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Item Category Code.';
+                        ToolTip = 'Specifies the Item Category Code.';
                         Editable = "Item Category CodeEditable";
                     }
                     field("Delivery Type"; Rec."Delivery Type")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Delivery Type.';
+                        ToolTip = 'Specifies the Delivery Type.';
 
                         trigger OnValidate()
                         begin
@@ -94,14 +86,12 @@ page 5079305 "BET FN Product Planning"
                     }
                     field("1. Delivery Date"; Rec."1. Delivery Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the first Delivery Date.';
+                        ToolTip = 'Specifies the first Delivery Date.';
                         Editable = "1. Delivery DateEditable";
                     }
                     field("Delivery Rhythm"; Rec."Delivery Rhythm")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Delivery Rhythm.';
+                        ToolTip = 'Specifies the Delivery Rhythm.';
                         Editable = "Delivery RhythmEditable";
                     }
                 }
@@ -110,32 +100,27 @@ page 5079305 "BET FN Product Planning"
                     ShowCaption = false;
                     field("Creating Date"; Rec."Creating Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Creating Date.';
+                        ToolTip = 'Specifies the Creating Date.';
                     }
                     field("End Date"; Rec."End Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the End Date.';
+                        ToolTip = 'Specifies the End Date.';
                     }
                     field("Not activ"; Rec."Not activ")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if product planning is inactive.';
+                        ToolTip = 'Specifies if product planning is inactive.';
                     }
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -164,14 +149,14 @@ page 5079305 "BET FN Product Planning"
     end;
 
     var
-        "Item No.Editable": Boolean;
+        "1. Delivery DateEditable": Boolean;
         ColourEditable: Boolean;
-        "Vendor No.Editable": Boolean;
+        "Delivery RhythmEditable": Boolean;
         DivisionEditable: Boolean;
         "Item Category CodeEditable": Boolean;
+        "Item No.Editable": Boolean;
         "Product Group CodeEditable": Boolean;
-        "Delivery RhythmEditable": Boolean;
-        "1. Delivery DateEditable": Boolean;
+        "Vendor No.Editable": Boolean;
 
     procedure SetPlanTypeEditable()
     begin

@@ -5,10 +5,7 @@
 /// </summary>
 codeunit 5079276 "BET FN Brand Management"
 {
-    trigger OnRun()
-    begin
 
-    end;
 
     procedure DownloadBrandPictures(BETFNBrand: Record "BET FN Brand")
     var
@@ -16,9 +13,9 @@ codeunit 5079276 "BET FN Brand Management"
         DataCompression: Codeunit "Data Compression";
         TempBlob: Codeunit "Temp Blob";
         PicInStream, ZipInStream : InStream;
+        Index, PicCount : Integer;
         ZipOutStream: OutStream;
         ZipFileName: Text;
-        Index, PicCount : Integer;
     begin
         ZipFileName := BETFNBrand."Code" + '_Picture.zip';
         DataCompression.CreateZipArchive();
@@ -28,7 +25,7 @@ codeunit 5079276 "BET FN Brand Management"
                 if TenantMedia.Get(BETFNBrand.Picture2.Item(Index)) then begin
                     TenantMedia.CalcFields(Content);
                     if TenantMedia.Content.HasValue() then begin
-                        TenantMedia.Content.CreateInStream(PicInstream);
+                        TenantMedia.Content.CreateInStream(PicInStream);
                         DataCompression.AddEntry(PicInStream, BETFNBrand."Code" + Format(PicCount) + '.png');
                     end;
                 end;
@@ -46,9 +43,9 @@ codeunit 5079276 "BET FN Brand Management"
     /// </summary>
     procedure UploadBrandPicture(BETFNBrand: Record "BET FN Brand")
     var
-        ClientFileName: Text;
-        SelectPictureTxt: Label 'Select a file to upload';
         FileInStream: InStream;
+        SelectPictureTxt: Label 'Select a file to upload';
+        ClientFileName: Text;
     begin
         if not UploadIntoStream(SelectPictureTxt, '', '', ClientFileName, FileInStream) then
             exit; // user cancelled upload

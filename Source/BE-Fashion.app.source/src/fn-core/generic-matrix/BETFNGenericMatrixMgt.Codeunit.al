@@ -5,22 +5,22 @@
 codeunit 5079299 "BET FN Generic Matrix Mgt"
 {
     var
-        BETFNLocationGroup: Record "BET FN Location Group";
-        Location: Record Location;
-        Item: Record "Item";
-        BETFNSizeRunAssigned: Record "BET FN Size Runs Assigned";
         BETFNColourAssigned: Record "BET FN Colours Assigned";
-        DateFilter: Date;
-        SizeLineNo: Integer; // refers to the last line with sizes 
+        BETFNLocationGroup: Record "BET FN Location Group";
+        BETFNSizeRunAssigned: Record "BET FN Size Runs Assigned";
+        Item: Record Item;
+        Location: Record Location;
         LastSizeRun: Code[10];
         TransferToLocation: Code[10];
+        DateFilter: Date;
+        SizeLineNo: Integer; // refers to the last line with sizes 
+        ColourNotFoundErr: Label 'Colour %1 not found for item %2 in %3.', Comment = '%1 = Colour code, %2 = Item code, %3 = Table caption';
+        ItemNoisEmptyErr: Label 'Item number not found. Please specify a item.';
+        ItemNotFoundErr: Label 'Item %1 not found in %2.', Comment = '%1 = Item code, %2 = Table caption';
+        LocationGroupCodeisEmptyErr: Label 'Location Group Code not found. Please specify a location group.';
 
         LocationGroupNotFoundErr: Label 'Location group %1 not found in %2.', Comment = '%1 = location group code, %2 = Table caption';
-        LocationGroupCodeisEmptyErr: Label 'Location Group Code not found. Please specify a location group.';
-        ItemNotFoundErr: Label 'Item %1 not found in %2.', Comment = '%1 = Item code, %2 = Table caption';
-        ItemNoisEmptyErr: Label 'Item number not found. Please specify a item.';
         SizeRunNotFoundErr: Label 'Size Run %1 not found for item %2 in %3.', Comment = '%1 = Size run code, %2 = Item code, %3 = Table caption';
-        ColourNotFoundErr: Label 'Colour %1 not found for item %2 in %3.', Comment = '%1 = Colour code, %2 = Item code, %3 = Table caption';
 
 
     // ------------------------------------ Setter Functions ------------------------------------
@@ -93,7 +93,7 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
     local procedure SetDateFilter(Date: Date)
     begin
         if Date = 0D then
-            DateFilter := Workdate()
+            DateFilter := WorkDate()
         else
             DateFilter := Date;
     end;
@@ -112,8 +112,8 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
     procedure CreateMatrix(var BETFNGenericMatrix: Record "BET FN Generic Matrix") MaxNoOfSizes: Integer
     var
         TempBETFNGenericMatrixCopy: Record "BET FN Generic Matrix" temporary; // To save all needed data to calculate and fill the fields
-        NoOfSizes: Integer;
         hasQuantityLine: Boolean; // true = has availability or inventory line, false = no availability or inventory line
+        NoOfSizes: Integer;
     begin
         BETFNGenericMatrix.DeleteAll();
         BETFNGenericMatrix.Reset();
@@ -130,7 +130,7 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
                         // 1. Set up TempBETFNGenericMatrixCopy.
                         Clear(TempBETFNGenericMatrixCopy);
                         TempBETFNGenericMatrixCopy."Item No." := Item."No.";
-                        TempBETFNGenericMatrixCopy."Item Description" := Item."Description";
+                        TempBETFNGenericMatrixCopy."Item Description" := Item.Description;
                         TempBETFNGenericMatrixCopy."Size Run" := BETFNSizeRunAssigned."Size Run";
                         NoOfSizes := GetSizeFields(TempBETFNGenericMatrixCopy, BETFNSizeRunAssigned."Size Run");
                         if NoOfSizes > MaxNoOfSizes then
@@ -188,7 +188,7 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
                                                     GetSizeFields(TempBETFNGenericMatrixCopy, BETFNSizeRunAssigned."Size Run");
                                                     TempBETFNGenericMatrixCopy."Location Code" := Location.Code;
                                                     TempBETFNGenericMatrixCopy."Item No." := Item."No.";
-                                                    TempBETFNGenericMatrixCopy."Item Description" := Item."Description";
+                                                    TempBETFNGenericMatrixCopy."Item Description" := Item.Description;
                                                     TempBETFNGenericMatrixCopy."Size Run" := BETFNSizeRunAssigned."Size Run";
                                                     if GetInventoryFields(TempBETFNGenericMatrixCopy) then begin
                                                         TempBETFNGenericMatrixCopy."Location Code" := '';
@@ -246,11 +246,11 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
     procedure ModifyLine(var BETFNGenericMatrix: Record "BET FN Generic Matrix"; TempBETFNGenericMatrixCopy: Record "BET FN Generic Matrix" temporary)
     var
         GenericMatrixRecRef: RecordRef;
-        GenericMatrixFieldRef: FieldRef;
         TempMatrixRecRef: RecordRef;
+        GenericMatrixFieldRef: FieldRef;
         TempMatrixFieldRef: FieldRef;
-        str: Text[1024];
         I: Integer;
+        str: Text[1024];
     begin
         GenericMatrixRecRef.GetTable(BETFNGenericMatrix);
         TempMatrixRecRef.GetTable(TempBETFNGenericMatrixCopy);
@@ -310,8 +310,8 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
         ItemVariant: Record "Item Variant";
         RecRef: RecordRef;
         FieldRef: FieldRef;
-        TotalQuantity: Decimal;
         Quantity: Decimal;
+        TotalQuantity: Decimal;
         i: Integer;
         str: Text;
     begin
@@ -352,7 +352,7 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
         ItemLedgerEntry.SetRange("Variant Code", ItemVariant.Code);
         ItemLedgerEntry.SetRange("Location Code", TempBETFNGenericMatrixCopy."Location Code");
 
-        if not ItemLedgerEntry.isEmpty then begin
+        if not ItemLedgerEntry.IsEmpty then begin
             ItemLedgerEntry.CalcSums(Quantity);
             Quantity := ItemLedgerEntry.Quantity;
         end;
@@ -371,8 +371,8 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
         BETFNAvailabilityCalcMgt: Codeunit "BET FN Availability Calc Mgt";
         RecRef: RecordRef;
         FieldRef: FieldRef;
-        TotalQuantity: Decimal;
         Quantity: Decimal;
+        TotalQuantity: Decimal;
         i: Integer;
         str: Text;
     begin

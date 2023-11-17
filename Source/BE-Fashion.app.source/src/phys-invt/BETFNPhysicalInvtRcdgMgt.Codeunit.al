@@ -4,30 +4,23 @@
 /// </summary>
 codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
 {
-    // BEDAV USC 03.11.15 Anpassung an neues Farbdatenmodell
-    // BEDAV FD 29.04.16  ColourCode_G Code10 -> Code35
-    // beterna CLI 24.05.19 Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     var
+        SizeCode_G: Code[10];
+        SizeRunCode_G: Code[10];
         ItemNo_G: Code[20];
         ColourCode_G: Code[35];
-        SizeRunCode_G: Code[10];
-        SizeCode_G: Code[10];
-        Description_G: Text[30];
         DestinationNotFoundErr: Label 'Destination not found.';
+        Description_G: Text[30];
 
     procedure RecordIntoItemJournalLine(ItemJournalLine_PT: Record "Item Journal Line"; Barcode_P: Code[18]; Multiplicator_P: Decimal)
     var
-        ItemJournalLine_LT: Record "Item Journal Line";
         EAN_LT: Record "BET FN EAN";
+        ItemJournalLine_LT: Record "Item Journal Line";
         LineNo_L: Integer;
-        BarcodeType_L: Option Default,"Single Ident","Group Ident",EAN;
         MoreThanOneLineFoundForBarcodeMsg: Label 'More than one line found for Barcode %1.', Comment = '%1';
+        BarcodeType_L: Option Default,"Single Ident","Group Ident",EAN;
     begin
         if (ItemJournalLine_PT."Journal Template Name" = '') or (ItemJournalLine_PT."Journal Batch Name" = '') then
             Error(DestinationNotFoundErr);
@@ -122,8 +115,8 @@ codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
 
     procedure RecordIntoPhysInvRecordingLine(PhysInvRecordingLine_PT: Record "Phys. Invt. Record Line"; Barcode_P: Code[18]; Multiplicator_P: Decimal): Boolean
     var
-        PhysInvRecordingLine_LT: Record "Phys. Invt. Record Line";
         EAN_LT: Record "BET FN EAN";
+        PhysInvRecordingLine_LT: Record "Phys. Invt. Record Line";
         LineNo_L: Integer;
         BarcodeType_L: Option Default,"Single Ident","Group Ident",EAN;
     begin
@@ -211,8 +204,8 @@ codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
     var
         StocktShelfProtEntry_LT: Record "BET FN Stock Shlf Prot Ent";
         StocktShelfProtLine_LT: Record "BET FN Stock Shlf Prot Ln";
-        BarcodeType_L: Option Default,"Single Ident","Group Ident",EAN;
         LineNo_L: Integer;
+        BarcodeType_L: Option Default,"Single Ident","Group Ident",EAN;
     begin
         if StocktShelfProtEntry_PT."Document No." = '' then
             Error(DestinationNotFoundErr);
@@ -263,8 +256,8 @@ codeunit 5079392 "BET FN Physical Invt Rcdg Mgt"
         EAN_LT: Record "BET FN EAN";
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
-        SerialNoInformation_LT: Record "Serial No. Information";
         LotNoInformation_LT: Record "Lot No. Information";
+        SerialNoInformation_LT: Record "Serial No. Information";
         UnknownBarcodeErr: Label 'Unknown Barcode';
     begin
         if Barcode_P = '' then

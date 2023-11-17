@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407647 "BET FN T99ItemVendorEH"
 {
-    [EventSubscriber(ObjectType::Table, Database::"Item Vendor", "OnBeforeValidateEvent", 'Vendor Item No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Item Vendor", OnBeforeValidateEvent, 'Vendor Item No.', false, false)]
     local procedure OnBeforeValidateVendorItemNo(var Rec: Record "Item Vendor"; var xRec: Record "Item Vendor"; CurrFieldNo: Integer)
     var
         ItemVendorFunctions_LC: Codeunit "BET FN Item Vendor Functions";

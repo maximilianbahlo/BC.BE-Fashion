@@ -16,38 +16,33 @@ page 5407774 "BET FN EDI Partner Seas Convs"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control5079201)
             {
                 ShowCaption = false;
                 field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the EDI Partner Code.';
+                    ToolTip = 'Specifies the EDI Partner Code.';
                 }
                 field("Season Code (int.)"; Rec."Season Code (int.)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Season Code (internal).';
+                    ToolTip = 'Specifies the Season Code (internal).';
                 }
                 field("EDI Partner Season Code"; Rec."EDI Partner Season Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the EDI Partner Season Code.';
+                    ToolTip = 'Specifies the EDI Partner Season Code.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079203; Notes)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079202; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }

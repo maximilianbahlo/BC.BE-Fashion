@@ -15,7 +15,7 @@ page 5079295 "BET FN Distribution Shipment D"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -23,48 +23,39 @@ page 5079295 "BET FN Distribution Shipment D"
                 Editable = false;
                 field("Sell-to Customer No."; Rec."Sell-to Customer No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sell-to Customer No.';
+                    ToolTip = 'Specifies the Sell-to Customer No.';
                 }
                 field("Sell-to Customer Name"; Rec."Sell-to Customer Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sell-to Customer Name.';
+                    ToolTip = 'Specifies the Sell-to Customer Name.';
                 }
                 field("Document Type"; Rec."Document Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Type.';
+                    ToolTip = 'Specifies the Document Type.';
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No.';
+                    ToolTip = 'Specifies the Document No.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Description.';
+                    ToolTip = 'Specifies the Item Description.';
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour.';
+                    ToolTip = 'Specifies the Colour.';
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Description.';
+                    ToolTip = 'Specifies the Colour Description.';
                 }
             }
             repeater(Control1117300000)
@@ -72,46 +63,39 @@ page 5079295 "BET FN Distribution Shipment D"
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                     Editable = false;
                 }
                 field("Orders created"; Rec."Orders created")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Orders created.';
+                    ToolTip = 'Specifies the Orders created.';
                 }
                 field("Shipment Date"; Rec."Shipment Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipment Date.';
+                    ToolTip = 'Specifies the Shipment Date.';
                     Style = Strong;
                     StyleExpr = true;
                 }
                 field("Item Allocation Type"; Rec."Item Allocation Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Allocation Type.';
+                    ToolTip = 'Specifies the Item Allocation Type.';
                     Style = Strong;
                     StyleExpr = true;
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -119,11 +103,10 @@ page 5079295 "BET FN Distribution Shipment D"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("&Input Quantities")
             {
-                ApplicationArea = All;
                 Caption = 'Input Quantities';
                 ToolTip = 'Input Quantities';
                 Image = EditLines;

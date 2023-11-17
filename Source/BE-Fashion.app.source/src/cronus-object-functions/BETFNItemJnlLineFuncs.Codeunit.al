@@ -4,20 +4,7 @@
 /// </summary>
 codeunit 5079407 "BET FN Item Jnl Line Funcs"
 {
-    // beterna USC 01.02.2018 - Objekt angelegt
-    // beterna USC 01.02.2018 - Quellcode aus C22 ausgelagert
-    // beterna CLI 12.10.2018 - #1215 MwSt.-Produktbuchungsgruppe in Artikelbuchblatt übernehmen
-    // beterna CLI 03.04.2019 - Code-Isolierung: FN-Code aus COD5895 ausgelagert
-    // beterna SKe 24.04.2019 - CopyItemJnlLineFromSalesHeader_FN().
-    // beterna KWE 05.08.2019 - Fkt. "InitFields_FN", "GetVariant_FN", "GetEANValues_FN", "GetSalesBonus_FN",
-    //                          "GetEAN_FN", "ReservationIsDisabled_FN", "ShowNewDimensions_FN", "CalcGrossSalesPrices_FN",
-    //                          "CreateNewDim_FN" aus TAB83 ausgelagert
-    //                        - "CopyFromPurchLineToItemJrnlLine_FN", "CopyItemJnlLineFromPurchHeader_FN": FN-Code aus TAB83 ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure FillFNFieldsInItemJrnlLineFromSalesLine(var ItemJournalLine_PT: Record "Item Journal Line"; SalesLine_PT: Record "Sales Line")
     var
@@ -376,10 +363,10 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         if ItemJournalLine_PT."Item No." = '' then
             exit;
         // ... beterna BL 30.07.2018
-        ItemJournalLine_PT.Validate(ItemJournalLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", ItemJournalLine_PT."Item No.", ItemJournalLine_PT."Variant Code", ItemJournalLine_PT."Location Code", ItemJournalLine_PT."Posting Date"));
+        ItemJournalLine_PT.Validate(ItemJournalLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, ItemJournalLine_PT."Item No.", ItemJournalLine_PT."Variant Code", ItemJournalLine_PT."Location Code", ItemJournalLine_PT."Posting Date"));
 
         if ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::Transfer then
-            ItemJournalLine_PT.Validate(ItemJournalLine_PT."BET FN New Gross Sales Pr LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::"Item", ItemJournalLine_PT."Item No.", ItemJournalLine_PT."Variant Code", ItemJournalLine_PT."New Location Code", ItemJournalLine_PT."Posting Date"));
+            ItemJournalLine_PT.Validate(ItemJournalLine_PT."BET FN New Gross Sales Pr LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, ItemJournalLine_PT."Item No.", ItemJournalLine_PT."Variant Code", ItemJournalLine_PT."New Location Code", ItemJournalLine_PT."Posting Date"));
     end;
 
     [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
@@ -458,8 +445,8 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 
     procedure FillFNFieldsInItemJnlLineFromItemVariant(var ItemJournalLine_PT: Record "Item Journal Line"; var xItemJournalLine_PT: Record "Item Journal Line");
     var
-        ItemVariant_LT: Record "Item Variant";
         ColourAssi_LT: Record "BET FN Colours Assigned";
+        ItemVariant_LT: Record "Item Variant";
     begin
         // beterna SKe 28.01.2020
         // Fill FN fields
@@ -553,12 +540,12 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 
     procedure CalcUnitCostConsignment(var ItemJnlLine: Record "Item Journal Line"): Boolean
     var
+        BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition";
+        GeneralLedgerSetup: Record "General Ledger Setup";
         Item: Record Item;
         VATPostingSetup: Record "VAT Posting Setup";
-        GeneralLedgerSetup: Record "General Ledger Setup";
-        BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition";
         BETFNConsgtCalcMgtDef: Codeunit "BET FN Consgt Calc Mgt Def";
-        UnitCost, RealizedItemJnlLineAmount : Decimal;
+        RealizedItemJnlLineAmount, UnitCost : Decimal;
     begin
         // [consignment]
         if (ItemJnlLine."Entry Type" <> ItemJnlLine."Entry Type"::Sale) then
@@ -765,8 +752,8 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
 
     procedure UseVendorCurrency(var PriceCalculationBuffer: Record "Price Calculation Buffer"; ItemJournalLine: Record "Item Journal Line")
     var
-        Vendor: Record Vendor;
         Item: Record Item;
+        Vendor: Record Vendor;
     begin
         Item.Get(PriceCalculationBuffer."Asset No.");
         if Item."Vendor No." <> '' then begin

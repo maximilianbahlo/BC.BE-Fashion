@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407883 "BET FN C74PurchGetReceiptEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Get Receipt", "OnCreateInvLinesOnBeforeFind", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Get Receipt", OnCreateInvLinesOnBeforeFind, '', false, false)]
     local procedure OnCreateInvLinesOnBeforeFind_FN(var PurchRcptLine: Record "Purch. Rcpt. Line")
     var
         PurchGetReceiptFunctions_LC: Codeunit "BET FN Purchase Get Rcpt Funcs";
@@ -13,7 +13,7 @@ codeunit 5407883 "BET FN C74PurchGetReceiptEH"
         PurchGetReceiptFunctions_LC.SetCompleteInInvoice2(PurchRcptLine, false);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Get Receipt", "OnAfterPurchRcptLineSetFilters", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Get Receipt", OnAfterPurchRcptLineSetFilters, '', false, false)]
     local procedure OnAfterPurchRcptLineSetFilters_FN(var PurchRcptLine: Record "Purch. Rcpt. Line"; PurchaseHeader: Record "Purchase Header")
     var
         PurchGetReceiptFunctions_LC: Codeunit "BET FN Purchase Get Rcpt Funcs";

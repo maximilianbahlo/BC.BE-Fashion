@@ -7,13 +7,13 @@ pageextension 5079202 "BET FN Posted Trans Shpt Ext" extends "Posted Transfer Sh
             field("BET FN Source Type"; Rec."BET FN Source Type2")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Source Type.';
+                ToolTip = 'Specifies the Source Type.';
                 Editable = false;
             }
             field("BET FN Source No"; Rec."BET FN Source No")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Source No.';
+                ToolTip = 'Specifies the Source No.';
                 Editable = false;
 
                 trigger OnDrillDown()

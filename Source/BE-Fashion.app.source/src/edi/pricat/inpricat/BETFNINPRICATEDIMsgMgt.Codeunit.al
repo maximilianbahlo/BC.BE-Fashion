@@ -1,8 +1,6 @@
 codeunit 5079333 "BET FN IN PRICAT EDI Msg. Mgt." implements "BET FN IN EDI Message"
 {
-    trigger OnRun()
-    begin
-    end;
+
 
     procedure Import(FileName: Text; HideDialog: Boolean)
     var
@@ -36,8 +34,8 @@ codeunit 5079333 "BET FN IN PRICAT EDI Msg. Mgt." implements "BET FN IN EDI Mess
 
     procedure Archive(var RecordVariant: Variant; HideDialog: Boolean): Boolean
     var
-        RecordRef: RecordRef;
         BETFNINPRICATHeader: Record "BET FN IN PRICAT Header";
+        RecordRef: RecordRef;
         WasArchived: Boolean;
         RecordVariantIsNotINPRICATHeaderErr: Label 'The given RecordVariant is not a valid IN PRICAT Header or IN PRICAT Line record.';
     begin

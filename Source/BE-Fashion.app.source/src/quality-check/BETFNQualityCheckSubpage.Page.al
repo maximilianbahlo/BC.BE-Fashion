@@ -12,123 +12,104 @@ page 5232672 "BET FN Quality Check Subpage"
     InsertAllowed = false;
     PageType = ListPart;
     SourceTable = "BET FN Quality Check Line";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 FreezeColumn = "Qty. Received";
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                     Editable = false;
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Description.';
+                    ToolTip = 'Specifies the Item Description.';
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Variant Code.';
+                    ToolTip = 'Specifies the Variant Code.';
                     Editable = false;
                     Visible = false;
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour.';
+                    ToolTip = 'Specifies the Colour.';
                     Editable = false;
                 }
                 field("Colour Text"; Rec."Colour Text")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Text.';
+                    ToolTip = 'Specifies the Colour Text.';
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
                     Editable = false;
                 }
                 field(Size; Rec.Size)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size.';
+                    ToolTip = 'Specifies the Size.';
                     Editable = false;
                 }
                 field("Comments Exists"; Rec."Comments Exists")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if comments exist.';
+                    ToolTip = 'Specifies if comments exist.';
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity.';
+                    ToolTip = 'Specifies the Quantity.';
                     Editable = false;
                 }
                 field("Qty. Received"; Rec."Qty. Received")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the received quantity.';
+                    ToolTip = 'Specifies the received quantity.';
                 }
                 field("Quality Check Type"; Rec."Quality Check Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quality Check Type.';
+                    ToolTip = 'Specifies the Quality Check Type.';
                 }
                 field("No. of Check Lines"; Rec."No. of Check Lines")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Check Lines.';
+                    ToolTip = 'Specifies the number of Check Lines.';
                 }
                 field("No. of Lines to Check"; Rec."No. of Lines to Check")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Lines to Check.';
+                    ToolTip = 'Specifies the number of Lines to Check.';
                 }
                 field("Gross Weight in kg"; Rec."Gross Weight in kg")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Gross Weight in kg.';
+                    ToolTip = 'Specifies the Gross Weight in kg.';
                 }
                 field("Net Weight in kg"; Rec."Net Weight in kg")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Net Weight in kg.';
+                    ToolTip = 'Specifies the Net Weight in kg.';
                     Editable = false;
                 }
                 field("Short Comment"; Rec."Short Comment")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Short Comment.';
+                    ToolTip = 'Specifies the Short Comment.';
                 }
                 field("Neg. Adjustment Posted"; Rec."Neg. Adjustment Posted")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if a negative adjustment was posted.';
+                    ToolTip = 'Specifies if a negative adjustment was posted.';
                     Editable = false;
                 }
                 field("Post Neg. Adjustment"; Rec."Post Neg. Adjustment")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if a negative adjustment will be posted.';
+                    ToolTip = 'Specifies if a negative adjustment will be posted.';
                     Editable = false;
                 }
                 field("Qty. Neg. Adjustment"; Rec."Qty. Neg. Adjustment")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the quantity for a negative adjustment.';
+                    ToolTip = 'Specifies the quantity for a negative adjustment.';
                 }
                 field("Neg. Adj. Reason Code"; Rec."Neg. Adj. Reason Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Reason Code for posting a negative adjustment.';
+                    ToolTip = 'Specifies the Reason Code for posting a negative adjustment.';
 
                     trigger OnValidate()
                     begin
@@ -137,8 +118,7 @@ page 5232672 "BET FN Quality Check Subpage"
                 }
                 field("Neg. Adj. Reason Descr."; Rec."Neg. Adj. Reason Descr.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Reason Code Description.';
+                    ToolTip = 'Specifies the Reason Code Description.';
                 }
             }
         }
@@ -146,16 +126,15 @@ page 5232672 "BET FN Quality Check Subpage"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group(Functions)
             {
                 Caption = 'Functions';
                 action(PostNegAdj)
                 {
-                    ApplicationArea = All;
                     Caption = 'Post neg. Adjustment';
-                    Tooltip = 'Post neg. Adjustment';
+                    ToolTip = 'Post neg. Adjustment';
                     Image = PostDocument;
 
                     trigger OnAction()
@@ -174,11 +153,10 @@ page 5232672 "BET FN Quality Check Subpage"
                 Caption = 'Lines';
                 action("Co&mments")
                 {
-                    ApplicationArea = All;
                     Caption = 'Comments';
                     ToolTip = 'Comments';
                     Image = ViewComments;
-                    RunObject = Page "BET FN Quality Check Comments";
+                    RunObject = page "BET FN Quality Check Comments";
                     RunPageLink = "No." = field("Document No."),
                                   "Document Line No." = field("Line No.");
                 }

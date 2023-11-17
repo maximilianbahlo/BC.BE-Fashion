@@ -7,54 +7,48 @@ page 5079209 "BET FN Sizes Assigned Subpage"
     Caption = 'Sizes Assigned';
     PageType = ListPart;
     SourceTable = "BET FN Sizes Assigned";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field(Size; Rec.Size)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size.';
+                    ToolTip = 'Specifies the Size.';
                 }
                 field(Sequence; Rec.Sequence)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sequence.';
+                    ToolTip = 'Specifies the Sequence.';
                     BlankZero = true;
                 }
                 field("Print Size"; Rec."Print Size")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Print Size.';
+                    ToolTip = 'Specifies the Print Size.';
                     Visible = false;
                 }
                 field(Descrip; Descrip_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description';
+                    ToolTip = 'Specifies the Description';
                     Caption = 'Description';
                     Editable = false;
                 }
                 field("Statistic Size Run"; Rec."Statistic Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Statistic Size Run.';
+                    ToolTip = 'Specifies the Statistic Size Run.';
                     Visible = false;
                 }
                 field("Statistic Size"; Rec."Statistic Size")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Statistic Size.';
+                    ToolTip = 'Specifies the Statistic Size.';
                     Visible = false;
                 }
                 field("Country Size 1"; SizeTranslationArray_G[1])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Country Size 1.';
+                    ToolTip = 'Specifies the Country Size 1.';
                     CaptionClass = CountryArray_G[1];
                     Visible = FieldCaptionVisible1_G;
 
@@ -66,8 +60,7 @@ page 5079209 "BET FN Sizes Assigned Subpage"
                 }
                 field("Country Size 2"; SizeTranslationArray_G[2])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Country Size 2.';
+                    ToolTip = 'Specifies the Country Size 2.';
                     CaptionClass = CountryArray_G[2];
                     Visible = FieldCaptionVisible2_G;
 
@@ -79,8 +72,7 @@ page 5079209 "BET FN Sizes Assigned Subpage"
                 }
                 field("Country Size 3"; SizeTranslationArray_G[3])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Country Size 3.';
+                    ToolTip = 'Specifies the Country Size 3.';
                     CaptionClass = CountryArray_G[3];
                     Visible = FieldCaptionVisible3_G;
 
@@ -92,8 +84,7 @@ page 5079209 "BET FN Sizes Assigned Subpage"
                 }
                 field("Country Size 4"; SizeTranslationArray_G[4])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Country Size 4.';
+                    ToolTip = 'Specifies the Country Size 4.';
                     CaptionClass = CountryArray_G[4];
                     Visible = FieldCaptionVisible4_G;
 
@@ -105,8 +96,7 @@ page 5079209 "BET FN Sizes Assigned Subpage"
                 }
                 field("Country Size 5"; SizeTranslationArray_G[5])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Country Size 5.';
+                    ToolTip = 'Specifies the Country Size 5.';
                     CaptionClass = CountryArray_G[5];
                     Visible = FieldCaptionVisible5_G;
 
@@ -118,8 +108,7 @@ page 5079209 "BET FN Sizes Assigned Subpage"
                 }
                 field("Country Size 6"; SizeTranslationArray_G[6])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Country Size 6.';
+                    ToolTip = 'Specifies the Country Size 6.';
                     CaptionClass = CountryArray_G[6];
                     Visible = FieldCaptionVisible6_G;
 
@@ -131,8 +120,7 @@ page 5079209 "BET FN Sizes Assigned Subpage"
                 }
                 field("Country Size 7"; SizeTranslationArray_G[7])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Country Size 7.';
+                    ToolTip = 'Specifies the Country Size 7.';
                     CaptionClass = CountryArray_G[7];
                     Visible = FieldCaptionVisible7_G;
 
@@ -144,8 +132,7 @@ page 5079209 "BET FN Sizes Assigned Subpage"
                 }
                 field("Country Size 8"; SizeTranslationArray_G[8])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Country Size 8.';
+                    ToolTip = 'Specifies the Country Size 8.';
                     CaptionClass = CountryArray_G[8];
                     Visible = FieldCaptionVisible8_G;
 
@@ -157,8 +144,7 @@ page 5079209 "BET FN Sizes Assigned Subpage"
                 }
                 field("Country Size 9"; SizeTranslationArray_G[9])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Country Size 9.';
+                    ToolTip = 'Specifies the Country Size 9.';
                     CaptionClass = CountryArray_G[9];
                     Visible = FieldCaptionVisible9_G;
 
@@ -170,8 +156,7 @@ page 5079209 "BET FN Sizes Assigned Subpage"
                 }
                 field("Country Size 10"; SizeTranslationArray_G[10])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Country Size 10.';
+                    ToolTip = 'Specifies the Country Size 10.';
                     CaptionClass = CountryArray_G[10];
                     Visible = FieldCaptionVisible10_G;
 
@@ -213,9 +198,6 @@ page 5079209 "BET FN Sizes Assigned Subpage"
     var
         SizeRunsTotal_GT: Record "BET FN Size Runs Total";
         MatrixMgt_GC: Codeunit "BET FN Matrix Mgt";
-        Descrip_G: Text[250];
-        SizeTranslationArray_G: array[10] of Code[10];
-        CountryArray_G: array[10] of Code[10];
         FieldCaptionVisible1_G: Boolean;
         FieldCaptionVisible2_G: Boolean;
         FieldCaptionVisible3_G: Boolean;
@@ -226,10 +208,13 @@ page 5079209 "BET FN Sizes Assigned Subpage"
         FieldCaptionVisible8_G: Boolean;
         FieldCaptionVisible9_G: Boolean;
         FieldCaptionVisible10_G: Boolean;
+        CountryArray_G: array[10] of Code[10];
+        SizeTranslationArray_G: array[10] of Code[10];
+        Descrip_G: Text[250];
 
     local procedure RefreshVisibility()
     begin
-        ReSetVisibility();
+        ResetVisibility();
         SetVisibility();
     end;
 

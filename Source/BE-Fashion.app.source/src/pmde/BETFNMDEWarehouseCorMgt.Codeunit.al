@@ -5,15 +5,12 @@
 codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
 {
 
-    trigger OnRun()
-    begin
-    end;
 
 
     procedure InitMDEWarehouseCorrection(var MDEProcess_PT: Record "BET FN MDE Process")
     var
-        WarehouseEmployee_LT: Record "Warehouse Employee";
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        WarehouseEmployee_LT: Record "Warehouse Employee";
     begin
         MDEProcess_PT."Entry No." := 10000;
         MDEProcess_PT.Type := MDEProcess_PT.Type::"Warehouse Correction";
@@ -33,8 +30,8 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
     var
         Location_LT: Record Location;
         WarehouseEmployee_LT: Record "Warehouse Employee";
-        NoWhseEmplMsg: Label 'There is no warehouse employee setup for User %1.', Comment = '%1';
         NoLocationsMsg: Label 'The user %1 assigned locations are not setup to use with an ADCS.', Comment = '%1';
+        NoWhseEmplMsg: Label 'There is no warehouse employee setup for User %1.', Comment = '%1';
         LocationFilter_L: Text;
     begin
         MDEProcess_PT.TestField("Item No.", '');
@@ -230,10 +227,10 @@ codeunit 5407679 "BET FN MDE Warehouse Cor Mgt"
         ItemTrackingCode_LT: Record "Item Tracking Code";
         ItemVariant_LT: Record "Item Variant";
         NextLineNo_L: Integer;
+        CantCancelErr: Label 'There is nothing to cancel.';
         MissingLotNoErr: Label 'Lot No. must be inserted.';
         MissingQtyErr: Label 'Quantity must be 0 or 1 for serial no. tracking.';
         MissingSerialNoErr: Label 'Serial No. must be inserted.';
-        CantCancelErr: Label 'There is nothing to cancel.';
     begin
         Item_LT.Get(ItemNo_P);
         if ItemTrackingCode_LT.Get(Item_LT."Item Tracking Code") then begin

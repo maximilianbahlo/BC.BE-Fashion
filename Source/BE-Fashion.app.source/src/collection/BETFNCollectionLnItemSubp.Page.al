@@ -7,41 +7,37 @@ page 5138729 "BET FN Collection Ln Item Subp"
     Caption = 'Prototypes';
     PageType = ListPart;
     SourceTable = Item;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field(Division; Rec."BET FN Division")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Division.';
+                    ToolTip = 'Specifies the Division.';
                     Visible = false;
                 }
                 field("Main Waregroup"; Rec."BET FN Main Waregroup")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Main Waregroup.';
+                    ToolTip = 'Specifies the Main Waregroup.';
                     Visible = false;
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Category Code.';
+                    ToolTip = 'Specifies the Item Category Code.';
                     Visible = false;
                 }
                 field("Model Status"; Rec."BET FN Model Status")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Model Status.';
+                    ToolTip = 'Specifies the Model Status.';
                 }
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                     Style = Strong;
                     StyleExpr = "No.Emphasize";
 
@@ -52,30 +48,25 @@ page 5138729 "BET FN Collection Ln Item Subp"
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field(Season; Rec."BET FN Season")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Season.';
+                    ToolTip = 'Specifies the Season.';
                 }
                 field("Target Group"; Rec."BET FN Target Group")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Target Group.';
+                    ToolTip = 'Specifies the Target Group.';
                     Editable = false;
                 }
                 field("Price Level"; Rec."BET FN Price Level")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Price Level.';
+                    ToolTip = 'Specifies the Price Level.';
                     Editable = false;
                 }
                 field("Unit Price"; Rec."Unit Price")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Unit Price.';
+                    ToolTip = 'Specifies the Unit Price.';
                     Visible = false;
                 }
             }
@@ -84,11 +75,10 @@ page 5138729 "BET FN Collection Ln Item Subp"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("&Model Card")
             {
-                ApplicationArea = All;
                 Caption = 'Model Card';
                 ToolTip = 'Model Card';
                 Image = ViewPage;
@@ -107,9 +97,9 @@ page 5138729 "BET FN Collection Ln Item Subp"
     end;
 
     var
-        DimCaption: array[10] of Text[30];
         "No.Attention": Boolean;
         "No.Emphasize": Boolean;
+        DimCaption: array[10] of Text[30];
 
     procedure ShowDim()
     var

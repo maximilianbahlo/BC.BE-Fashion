@@ -11,18 +11,15 @@ table 5138687 "BET FN Property Template Line"
     {
         field(1; "Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
             TableRelation = "BET FN Property Template".Code;
         }
         field(2; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(3; Property; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Property';
             TableRelation = "BET FN Property Definition";
 
@@ -38,19 +35,16 @@ table 5138687 "BET FN Property Template Line"
         }
         field(4; Description; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(5; Type; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Type';
             OptionCaption = 'Text,Number,Material,Accessoire';
             OptionMembers = Text,Number,Material,Accessoire;
         }
         field(7; "Property Group"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Property Group';
             TableRelation = "BET FN Property Groups";
         }

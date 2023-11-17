@@ -2,9 +2,6 @@ codeunit 5079292 "BET FN Loc Category Mgt"
 {
     EventSubscriberInstance = Manual;
 
-    trigger OnRun()
-    begin
-    end;
 
     var
         TempLocationCategory: Record "BET FN Location Attr Category" temporary;
@@ -31,12 +28,12 @@ codeunit 5079292 "BET FN Loc Category Mgt"
     local procedure UpdatePresentationOrderIterative()
     var
         LocationCategory: Record "BET FN Location Attr Category";
-        TempStack: Record TempStack temporary;
         TempCurLocationCategory: Record "BET FN Location Attr Category" temporary;
-        CurLocationCategoryID: RecordID;
-        PresentationOrder: Integer;
-        Indentation: Integer;
+        TempStack: Record TempStack temporary;
+        CurLocationCategoryID: RecordId;
         HasChildren: Boolean;
+        Indentation: Integer;
+        PresentationOrder: Integer;
     begin
         PresentationOrder := 0;
 
@@ -94,11 +91,11 @@ codeunit 5079292 "BET FN Loc Category Mgt"
 
     procedure CalcPresentationOrder(var LocationCategory: Record "BET FN Location Attr Category")
     var
-        LocationCategorySearch: Record "BET FN Location Attr Category";
-        LocationCategoryPrev: Record "BET FN Location Attr Category";
         LocationCategoryNext: Record "BET FN Location Attr Category";
-        LocationCategoryPrevExists: Boolean;
+        LocationCategoryPrev: Record "BET FN Location Attr Category";
+        LocationCategorySearch: Record "BET FN Location Attr Category";
         LocationCategoryNextExists: Boolean;
+        LocationCategoryPrevExists: Boolean;
     begin
         if LocationCategory.HasChildren() then begin
             LocationCategory."Presentation Order" := 0;
@@ -153,9 +150,9 @@ codeunit 5079292 "BET FN Loc Category Mgt"
 
     local procedure GetLastChildCode(ParentCode: Code[20]) ChildCode: Code[20]
     var
-        TempStack: Record TempStack temporary;
         LocationCategory: Record "BET FN Location Attr Category";
-        RecId: RecordID;
+        TempStack: Record TempStack temporary;
+        RecId: RecordId;
     begin
         ChildCode := ParentCode;
 

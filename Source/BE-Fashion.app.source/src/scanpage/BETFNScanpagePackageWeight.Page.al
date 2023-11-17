@@ -14,7 +14,7 @@ page 5407511 "BET FN Scanpage Package Weight"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(ScanFrame_N)
             {
@@ -24,20 +24,19 @@ page 5407511 "BET FN Scanpage Package Weight"
                     ShowCaption = false;
                     field(Input; Input_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Input.';
+                        ToolTip = 'Specifies the Input.';
                         Caption = 'Input';
 
                         trigger OnValidate()
                         var
-                            WhsShipHeader_LT: Record "Warehouse Shipment Header";
-                            Customer_LT: Record Customer;
                             PackageLine_LT: Record "BET FN Package Line";
+                            Customer_LT: Record Customer;
+                            WhsShipHeader_LT: Record "Warehouse Shipment Header";
                             LogisticMgt_LC: Codeunit "BET FN General Scan Mgt";
-                            CustomerNo_L: Code[20];
-                            CompanyName_L: Text[30];
-                            DecimalBuffer_L: Decimal;
                             IsHandled: Boolean;
+                            CustomerNo_L: Code[20];
+                            DecimalBuffer_L: Decimal;
+                            CompanyName_L: Text[30];
                         begin
                             case ExpectedInput_G of
                                 ExpectedInput_G::Paket:
@@ -93,8 +92,7 @@ page 5407511 "BET FN Scanpage Package Weight"
                     }
                     field("Expected Input"; ExpectedInput_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Expected Input.';
+                        ToolTip = 'Specifies the Expected Input.';
                         Caption = 'Expected Input';
                         Editable = false;
                     }
@@ -108,22 +106,19 @@ page 5407511 "BET FN Scanpage Package Weight"
                     ShowCaption = false;
                     field("Package No."; PackageHeader_GT."No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Package No.';
+                        ToolTip = 'Specifies the Package No.';
                         Caption = 'Package No.';
                         Editable = false;
                     }
                     field("Shipment No."; PackageHeader_GT."Shipment No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Shipment No.';
+                        ToolTip = 'Specifies the Shipment No.';
                         Caption = 'Shipment No.';
                         Editable = false;
                     }
                     field("Document No."; WarehouseShipmentHeader_GT."No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Document No.';
+                        ToolTip = 'Specifies the Document No.';
                         Caption = 'Document No.';
                         Editable = false;
                         Style = Strong;
@@ -131,8 +126,7 @@ page 5407511 "BET FN Scanpage Package Weight"
                     }
                     field("Cust. No."; CustNo_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Cust. No.';
+                        ToolTip = 'Specifies the Cust. No.';
                         Caption = 'Customer No.';
                         Editable = false;
                         Style = Strong;
@@ -140,15 +134,13 @@ page 5407511 "BET FN Scanpage Package Weight"
                     }
                     field("Customer_GT.Name"; Customer_GT.Name)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Customer_GT.Name.';
+                        ToolTip = 'Specifies the Customer_GT.Name.';
                         Caption = 'Customer Name';
                         Editable = false;
                     }
                     field("PackageHeader_GT.Weight"; PackageHeader_GT.Weight)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the PackageHeader_GT.Weight.';
+                        ToolTip = 'Specifies the PackageHeader_GT.Weight.';
                         BlankZero = true;
                         Caption = 'Weight';
                         DecimalPlaces = 0 : 5;
@@ -158,8 +150,7 @@ page 5407511 "BET FN Scanpage Package Weight"
                     }
                     field("Last Package No."; LastPackageNo_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Last Package No.';
+                        ToolTip = 'Specifies the Last Package No.';
                         Caption = 'Last Packageno. scanned';
                         Editable = false;
                     }
@@ -170,7 +161,7 @@ page 5407511 "BET FN Scanpage Package Weight"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Shipment")
             {
@@ -179,7 +170,6 @@ page 5407511 "BET FN Scanpage Package Weight"
             }
             action(PackageTracking_N)
             {
-                ApplicationArea = All;
                 Caption = 'Scan Tracking';
                 ToolTip = 'Scan Tracking';
                 Image = Track;
@@ -227,11 +217,11 @@ page 5407511 "BET FN Scanpage Package Weight"
         Customer_GT: Record Customer;
         WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
         ScanpagePackageTracking_GP: Page "BET FN Scanpage Package Trkg";
-        LastPackageNo_G: Code[20];
-        Input_G: Text[30];
-        ExpectedInput_G: Option Paket,Gewicht;
         CustNo_G: Code[20];
+        LastPackageNo_G: Code[20];
+        ExpectedInput_G: Option Paket,Gewicht;
         CustFromCompany_G: Text[30];
+        Input_G: Text[30];
 
     [IntegrationEvent(false, false)]
     local procedure OnValidateInputWeightBeforePrintPackageContentLine(var BETFNPackageHeader: Record "BET FN Package Header"; var IsHandled: Boolean);

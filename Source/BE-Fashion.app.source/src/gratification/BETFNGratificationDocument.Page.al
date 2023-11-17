@@ -11,10 +11,11 @@ page 5079244 "BET FN Gratification Document"
     PageType = Document;
     SourceTable = "BET FN Gratification Header";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -24,40 +25,33 @@ page 5079244 "BET FN Gratification Document"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the No.';
+                        ToolTip = 'Specifies the No.';
                     }
                     field(Description; Rec.Description)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Description.';
+                        ToolTip = 'Specifies the Description.';
                     }
                     field("Evaluation Period"; Rec."Evaluation Period")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Evaluation Period.';
+                        ToolTip = 'Specifies the Evaluation Period.';
                         Enabled = false;
                         Visible = false;
                     }
                     field(Status; Rec.Status)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Status.';
+                        ToolTip = 'Specifies the Status.';
                     }
                     field("Starting Date"; Rec."Starting Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Starting Date.';
+                        ToolTip = 'Specifies the Starting Date.';
                     }
                     field("Ending Date"; Rec."Ending Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Ending Date.';
+                        ToolTip = 'Specifies the Ending Date.';
                     }
                     field("Gratification Type"; Rec."Gratification Type")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Gratification Type.';
+                        ToolTip = 'Specifies the Gratification Type.';
                         Enabled = false;
                         Visible = false;
                     }
@@ -67,44 +61,37 @@ page 5079244 "BET FN Gratification Document"
                     ShowCaption = false;
                     field("Created by"; Rec."Created by")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Created by.';
+                        ToolTip = 'Specifies the Created by.';
                         Editable = false;
                     }
                     field("Creation Date"; Rec."Creation Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Creation Date.';
+                        ToolTip = 'Specifies the Creation Date.';
                         Editable = false;
                     }
                     field("No. Lines"; Rec."No. Lines")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the No. Lines.';
+                        ToolTip = 'Specifies the No. Lines.';
                     }
                     field("No. with Gratification"; Rec."No. with Gratification")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the No. with Gratification.';
+                        ToolTip = 'Specifies the No. with Gratification.';
                         Enabled = false;
                         Visible = false;
                     }
                     field("No. without Gratification"; Rec."No. without Gratification")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the No. without Gratification.';
+                        ToolTip = 'Specifies the No. without Gratification.';
                         Enabled = false;
                         Visible = false;
                     }
                     field("Calculated Grat. Amount (LCY)"; Rec."Calculated Grat. Amount (LCY)")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Calculated Grat. Amount (LCY).';
+                        ToolTip = 'Specifies the Calculated Grat. Amount (LCY).';
                     }
                     field("Create Voucher"; Rec."Create Voucher")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if Voucher is created.';
+                        ToolTip = 'Specifies if Voucher is created.';
                         Enabled = false;
                         Visible = false;
                     }
@@ -112,21 +99,18 @@ page 5079244 "BET FN Gratification Document"
             }
             part(SubForm; "BET FN Gratification Lns Subp")
             {
-                ApplicationArea = All;
                 SubPageLink = "Document No." = field("No.");
                 SubPageView = sorting("Document No.", "Contact No.");
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -134,18 +118,17 @@ page 5079244 "BET FN Gratification Document"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Gratification")
             {
                 Caption = 'Gratification';
                 action("Gratification Steps")
                 {
-                    ApplicationArea = All;
                     Caption = 'Gratification Steps';
-                    Tooltip = 'Gratification Steps';
+                    ToolTip = 'Gratification Steps';
                     Image = View;
-                    RunObject = Page "BET FN Gratification";
+                    RunObject = page "BET FN Gratification";
                     RunPageLink = Type = const(Contact),
                                   Code = field("No.");
                 }
@@ -155,22 +138,20 @@ page 5079244 "BET FN Gratification Document"
                 Caption = 'Documents';
                 action("Posted Gratification Document")
                 {
-                    ApplicationArea = All;
                     Caption = 'Posted Gratification Document';
-                    Tooltip = 'Posted Gratification Document';
+                    ToolTip = 'Posted Gratification Document';
                     Image = PostedVoucherGroup;
-                    RunObject = Page "BET FN Posted Grat Doc";
+                    RunObject = page "BET FN Posted Grat Doc";
                     RunPageLink = "Source Document No." = field("No.");
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             action(Release)
             {
-                ApplicationArea = All;
                 Caption = 'Release';
-                Tooltip = 'Release';
+                ToolTip = 'Release';
                 Image = ReleaseDoc;
 
                 trigger OnAction()
@@ -181,9 +162,8 @@ page 5079244 "BET FN Gratification Document"
             }
             action(Reopen)
             {
-                ApplicationArea = All;
                 Caption = 'Reopen';
-                Tooltip = 'Reopen';
+                ToolTip = 'Reopen';
                 Image = ReOpen;
 
                 trigger OnAction()
@@ -197,9 +177,8 @@ page 5079244 "BET FN Gratification Document"
                 Caption = 'Functions';
                 action("Create Gratification Detail Lines")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Gratification Detail Lines';
-                    Tooltip = 'Create Gratification Detail Lines';
+                    ToolTip = 'Create Gratification Detail Lines';
                     Image = GetEntries;
 
                     trigger OnAction()
@@ -220,11 +199,10 @@ page 5079244 "BET FN Gratification Document"
                 Caption = 'Posting';
                 action("&Post")
                 {
-                    ApplicationArea = All;
                     Caption = 'Post';
-                    Tooltip = 'Post Gratification Document';
+                    ToolTip = 'Post Gratification Document';
                     Image = Post;
-                    ShortCutKey = 'F9';
+                    ShortcutKey = 'F9';
 
                     trigger OnAction()
                     var

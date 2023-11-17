@@ -11,7 +11,6 @@ table 5232651 "BET FN BE Warehouse Cue"
     {
         field(1; "Primary Key"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Primary Key';
         }
         field(20; "Date Filter"; Date)

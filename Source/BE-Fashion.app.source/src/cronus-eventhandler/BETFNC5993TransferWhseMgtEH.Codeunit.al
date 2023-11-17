@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079379 "BET FN C5993TransferWhseMgtEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Transfer Warehouse Mgt.", "OnFromTransLine2ShptLineOnAfterInitNewLine", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Transfer Warehouse Mgt.", OnFromTransLine2ShptLineOnAfterInitNewLine, '', false, false)]
     local procedure OnFromTransLine2ShptLineOnAfterInitNewLine_FN(WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var WarehouseShipmentLine: Record "Warehouse Shipment Line"; TransferLine: Record "Transfer Line")
     var
         BETFNWarehouseShptLnFuncs: Codeunit "BET FN Warehouse Shpt Ln Funcs";
@@ -13,7 +13,7 @@ codeunit 5079379 "BET FN C5993TransferWhseMgtEH"
         BETFNWarehouseShptLnFuncs.FillFNFieldsInTransLine2ShptLine(WarehouseShipmentLine, TransferLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Transfer Warehouse Mgt.", "OnTransLine2ReceiptLineOnAfterInitNewLine", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Transfer Warehouse Mgt.", OnTransLine2ReceiptLineOnAfterInitNewLine, '', false, false)]
     local procedure OnTransLine2ReceiptLineOnAfterInitNewLine_FN(WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var WarehouseReceiptLine: Record "Warehouse Receipt Line"; TransferLine: Record "Transfer Line")
     var
         BETFNWarehouseRcptLnFuncs: Codeunit "BET FN Warehouse Rcpt Ln Funcs";

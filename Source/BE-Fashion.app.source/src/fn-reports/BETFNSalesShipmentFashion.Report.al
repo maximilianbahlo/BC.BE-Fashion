@@ -390,7 +390,7 @@ report 5079402 "BET FN Sales Shipment Fashion"
                     }
                     dataitem(DimensionLoop2; "Integer")
                     {
-                        DataItemTableView = sorting(Number) where(Number = FILTER(1 ..));
+                        DataItemTableView = sorting(Number) where(Number = filter(1 ..));
                         column(Number_DimensionLoop2; Number)
                         {
                         }
@@ -496,8 +496,8 @@ report 5079402 "BET FN Sales Shipment Fashion"
                         SizesAssigned_LT: Record "BET FN Sizes Assigned";
                         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                         RecRef_LTR: RecordRef;
-                        OutStream_L: OutStream;
                         InStream_L: InStream;
+                        OutStream_L: OutStream;
                     begin
                         if not ShowCorrectionLines and Correction then
                             CurrReport.Skip();
@@ -1076,9 +1076,9 @@ report 5079402 "BET FN Sales Shipment Fashion"
                     var
                         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                         RecRef_LTR: RecordRef;
-                        OutStream_L: OutStream;
-                        InStream_L: InStream;
                         LastLineWasItemLine_L: Boolean;
+                        InStream_L: InStream;
+                        OutStream_L: OutStream;
                     begin
                         if Number = 1 then begin
                             TempPrintMatrixContainer_GTT.FindSet();
@@ -1387,7 +1387,7 @@ report 5079402 "BET FN Sales Shipment Fashion"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -1584,118 +1584,118 @@ report 5079402 "BET FN Sales Shipment Fashion"
     end;
 
     var
-        SalesPurchPerson: Record "Salesperson/Purchaser";
+        TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
+        TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
         CompanyInfo: Record "Company Information";
         CompanyInfo1: Record "Company Information";
         CompanyInfo2: Record "Company Information";
         CompanyInfo3: Record "Company Information";
-        SalesSetup: Record "Sales & Receivables Setup";
+        Customer_GT: Record Customer;
         DimSetEntry1: Record "Dimension Set Entry";
         DimSetEntry2: Record "Dimension Set Entry";
-        TempTrackingSpecBuffer_GTT: Record "Tracking Specification" temporary;
-        RespCenter: Record "Responsibility Center";
+        Item_GT: Record Item;
         PostedAsmHeader: Record "Posted Assembly Header";
         PostedAsmLine: Record "Posted Assembly Line";
-        TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
-        TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
-        Customer_GT: Record Customer;
-        Item_GT: Record Item;
+        RespCenter: Record "Responsibility Center";
+        SalesSetup: Record "Sales & Receivables Setup";
+        SalesPurchPerson: Record "Salesperson/Purchaser";
         SalesShipmentLine_GT: Record "Sales Shipment Line";
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
+        TempTrackingSpecBuffer_GTT: Record "Tracking Specification" temporary;
         ItemTrackingAppendix: Report "Item Tracking Appendix";
-        TempBlob_GC: Codeunit "Temp Blob";
-        ShptCountPrinted: Codeunit "Sales Shpt.-Printed";
-        SegManagement: Codeunit SegManagement;
-        ItemTrackingDocMgt: Codeunit "Item Tracking Doc. Management";
+        FashionLayoutMgt_GC: Codeunit "BET FN Fashion Layout Mgt";
         FormatAddr: Codeunit "Format Address";
         FormatDocument: Codeunit "Format Document";
-        FashionLayoutMgt_GC: Codeunit "BET FN Fashion Layout Mgt";
-        UnitPriceCaption_G: Text[50];
-        SuggestedRetailPriceCaption_G: Text[50];
-        SizeFromComment_G: Text[50];
-        TotalAmountCaption_G: Text[50];
-        FooterArray_G: array[4, 4] of Text[50];
-        ItemReferenceNoCaption_G: Text[50];
-        TotalAmount_G: Decimal;
-        PrintMatrix_G: Boolean;
-        PrintAllSizes_G: Boolean;
+        ItemTrackingDocMgt: Codeunit "Item Tracking Doc. Management";
+        ShptCountPrinted: Codeunit "Sales Shpt.-Printed";
+        SegManagement: Codeunit SegManagement;
+        TempBlob_GC: Codeunit "Temp Blob";
+        AsmHeaderExists: Boolean;
         CompressSizes_G: Boolean;
+        Continue: Boolean;
+        DisplayAssemblyInformation: Boolean;
+        FirstComment_G: Boolean;
+        LogInteraction: Boolean;
+        LogInteractionEnable: Boolean;
+        MoreLines: Boolean;
+        PrintAllSizes_G: Boolean;
+        PrintFourthMatrixLine_G: Boolean;
+        PrintItemPicture_G: Boolean;
+        PrintLogo_G: Boolean;
+        PrintMatrix_G: Boolean;
+        PrintNonItemLineCaptions_G: Boolean;
         PrintSecondMatrixLine_G: Boolean;
         PrintThirdMatrixLine_G: Boolean;
-        PrintFourthMatrixLine_G: Boolean;
-        PrintLogo_G: Boolean;
-        ShowPrintLogo_G: Boolean;
-        PrintItemPicture_G: Boolean;
         PrintUnitPrices_G: Boolean;
-        CustAddr: array[8] of Text[50];
-        ShipToAddr: array[8] of Text[50];
-        CompanyAddr: array[8] of Text[50];
-        SalesPersonText: Text[20];
-        ReferenceText: Text[80];
-        MoreLines: Boolean;
+        ShowCorrectionLines: Boolean;
+        ShowCustAddr: Boolean;
+        ShowGroup: Boolean;
+        ShowInternalInfo: Boolean;
+        ShowLotSN: Boolean;
+        ShowPrintLogo_G: Boolean;
+        ShowTotal: Boolean;
+        UseEpostLayout_G: Boolean;
+        OldNo: Code[20];
+        ReportNo_G: Code[20];
+        TotalAmount_G: Decimal;
+        TotalQty: Decimal;
+        TotalQty_G: Decimal;
         NoOfCopies: Integer;
         NoOfLoops: Integer;
-        TrackingSpecCount: Integer;
         OldRefNo: Integer;
-        OldNo: Code[20];
-        CopyText: Text[30];
-        ShowCustAddr: Boolean;
-        DimText: Text[120];
-        OldDimText: Text[75];
-        ShowInternalInfo: Boolean;
-        Continue: Boolean;
-        LogInteraction: Boolean;
-        ShowCorrectionLines: Boolean;
-        ShowLotSN: Boolean;
-        ShowTotal: Boolean;
-        ShowGroup: Boolean;
-        TotalQty: Decimal;
-        LogInteractionEnable: Boolean;
-        DisplayAssemblyInformation: Boolean;
-        AsmHeaderExists: Boolean;
-        FirstComment_G: Boolean;
-        PrintNonItemLineCaptions_G: Boolean;
-        UseEpostLayout_G: Boolean;
-        ReportNo_G: Code[20];
-        TotalQty_G: Decimal;
-        CopyLbl: Label 'COPY';
-        SalesShipmentLbl: Label 'Sales - Shipment %1', Comment = '%1';
-        ItemTrackingAppendixCaptionLbl: Label 'Item Tracking - Appendix';
-        PhoneNoCaptionLbl: Label 'Phone No.';
-        VATRegNoCaptionLbl: Label 'VAT Reg. No.';
-        GiroNoCaptionLbl: Label 'Giro No.';
-        BankNameCaptionLbl: Label 'Bank';
+        TrackingSpecCount: Integer;
         BankAccNoCaptionLbl: Label 'Account No.';
-        ShipmentNoCaptionLbl: Label 'Shipment No.';
-        ShipmentDateCaptionLbl: Label 'Shipment Date';
-        HomePageCaptionLbl: Label 'Home Page';
-        EmailCaptionLbl: Label 'E-Mail';
-        DocumentDateCaptionLbl: Label 'Document Date';
-        HeaderDimensionsCaptionLbl: Label 'Header Dimensions';
-        LineDimensionsCaptionLbl: Label 'Line Dimensions';
+        BankNameCaptionLbl: Label 'Bank';
         BilltoAddressCaptionLbl: Label 'Bill-to Address';
-        QuantityCaptionLbl: Label 'Quantity';
-        SerialNoCaptionLbl: Label 'Serial No.';
-        LotNoCaptionLbl: Label 'Lot No.';
-        DescriptionCaptionLbl: Label 'Description';
-        NoCaptionLbl: Label 'No.';
-        PageCaptionCapLbl: Label 'Page %1 of %2', Comment = '%1 %2';
-        SuggRetailPriceLbl: Label 'Sugg. Retail Price';
-        ColourLbl: Label 'Colour';
-        SrLbl: Label 'SR';
-        TotalLbl: Label 'Total';
-        QuantityLbl: Label 'Quantity';
-        SizeLbl: Label 'Size';
-        PriceLbl: Label 'Price';
-        UomLbl: Label 'UOM';
-        TotalValueLbl: Label 'Total Value';
-        YourReferenceLbl: Label 'Your Reference';
-        SellToCustomerNoLbl: Label 'Sell-to Customer No.';
-        NoLbl: Label 'No.';
-        DescriptionLbl: Label 'Description';
         BillToCustomerNoLbl: Label 'Bill-to Customer No.';
+        ColourLbl: Label 'Colour';
+        CopyLbl: Label 'COPY';
+        DescriptionCaptionLbl: Label 'Description';
+        DescriptionLbl: Label 'Description';
+        DocumentDateCaptionLbl: Label 'Document Date';
+        EmailCaptionLbl: Label 'E-Mail';
+        GiroNoCaptionLbl: Label 'Giro No.';
+        HeaderDimensionsCaptionLbl: Label 'Header Dimensions';
+        HomePageCaptionLbl: Label 'Home Page';
         ItemReferenceNoLbl: Label 'Item Reference No.';
+        ItemTrackingAppendixCaptionLbl: Label 'Item Tracking - Appendix';
+        LineDimensionsCaptionLbl: Label 'Line Dimensions';
+        LotNoCaptionLbl: Label 'Lot No.';
+        NoCaptionLbl: Label 'No.';
+        NoLbl: Label 'No.';
+        PageCaptionCapLbl: Label 'Page %1 of %2', Comment = '%1 %2';
+        PhoneNoCaptionLbl: Label 'Phone No.';
+        PriceLbl: Label 'Price';
+        QuantityCaptionLbl: Label 'Quantity';
+        QuantityLbl: Label 'Quantity';
+        SalesShipmentLbl: Label 'Sales - Shipment %1', Comment = '%1';
+        SellToCustomerNoLbl: Label 'Sell-to Customer No.';
+        SerialNoCaptionLbl: Label 'Serial No.';
+        ShipmentDateCaptionLbl: Label 'Shipment Date';
+        ShipmentNoCaptionLbl: Label 'Shipment No.';
+        SizeLbl: Label 'Size';
+        SrLbl: Label 'SR';
+        SuggRetailPriceLbl: Label 'Sugg. Retail Price';
+        TotalLbl: Label 'Total';
         TotalQuantityLbl: Label 'Total Quantity';
+        TotalValueLbl: Label 'Total Value';
+        UomLbl: Label 'UOM';
+        VATRegNoCaptionLbl: Label 'VAT Reg. No.';
+        YourReferenceLbl: Label 'Your Reference';
+        SalesPersonText: Text[20];
+        CopyText: Text[30];
+        CompanyAddr: array[8] of Text[50];
+        CustAddr: array[8] of Text[50];
+        FooterArray_G: array[4, 4] of Text[50];
+        ItemReferenceNoCaption_G: Text[50];
+        ShipToAddr: array[8] of Text[50];
+        SizeFromComment_G: Text[50];
+        SuggestedRetailPriceCaption_G: Text[50];
+        TotalAmountCaption_G: Text[50];
+        UnitPriceCaption_G: Text[50];
+        OldDimText: Text[75];
+        ReferenceText: Text[80];
+        DimText: Text[120];
 
     procedure InitLogInteraction()
     begin

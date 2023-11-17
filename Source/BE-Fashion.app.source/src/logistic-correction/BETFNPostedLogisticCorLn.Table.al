@@ -15,51 +15,43 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
     {
         field(1; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
             TableRelation = "BET FN Posted Logistic Cor Hdr";
         }
         field(2; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
             Editable = false;
         }
         field(4; "Entry Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Entry Type';
             OptionCaption = 'Positive Adjmt.,Negative Adjmt.';
             OptionMembers = "Positive Adjmt.","Negative Adjmt.";
         }
         field(5; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(6; "Variant Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(7; "Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(8; Quantity; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
         }
         field(9; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = if ("Item No." = filter(<> '')) "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."))
             else
@@ -67,13 +59,11 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
         }
         field(10; Size; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(11; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV FD 29.04.16';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
@@ -99,20 +89,18 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
         field(14; "Item Description"; Text[100])
         {
 
-            CalcFormula = lookup(Item.Description where("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item.Description where("No." = field("Item No.")));
             Caption = 'Item Description';
             Editable = false;
             FieldClass = FlowField;
         }
         field(15; "EAN-Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'EAN Code';
             TableRelation = "BET FN EAN";
         }
         field(16; "Reason Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Reason Code';
             TableRelation = "Reason Code";
         }
@@ -126,30 +114,25 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
         }
         field(18; "Item No. 2"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No. 2';
         }
         field(19; "Posting Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Posting Date';
         }
         field(20; "Gen. Bus. Posting Group"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Gen. Bus. Posting Group';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Gen. Business Posting Group";
         }
         field(21; "Unit Cost (LCY)"; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatType = 2;
             Caption = 'Unit Cost (LCY)';
         }
         field(22; "Dimension Set ID"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Dimension Set ID';
             Editable = false;
             TableRelation = "Dimension Set Entry";
@@ -161,21 +144,18 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
         }
         field(23; "Shortcut Dimension 1 Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = '1,2,1';
             Caption = 'Shortcut Dimension 1 Code';
             TableRelation = "Dimension Value".Code where("Global Dimension No." = const(1));
         }
         field(24; "Shortcut Dimension 2 Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = '1,2,2';
             Caption = 'Shortcut Dimension 2 Code';
             TableRelation = "Dimension Value".Code where("Global Dimension No." = const(2));
         }
         field(25; "Unit of Measure Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Unit of Measure Code';
             TableRelation = "Item Unit of Measure".Code where("Item No." = field("Item No."));
         }
@@ -183,7 +163,6 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
         field(26; "Zone Code"; Code[10])
         {
             Caption = 'Zone Code';
-            DataClassification = CustomerContent;
             Description = 'beterna THK 06.05.2020';
             TableRelation = Zone.Code where("Location Code" = field("Location Code"));
 
@@ -197,7 +176,6 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
         field(27; "Bin Code"; Code[20])
         {
             Caption = 'Bin Code';
-            DataClassification = CustomerContent;
             Description = 'beterna THK 06.05.2020';
             TableRelation = if ("Zone Code" = filter(<> '')) Bin.Code where("Location Code" = field("Location Code"),
                                                                           "Zone Code" = field("Zone Code"))
@@ -217,37 +195,31 @@ table 5407656 "BET FN Posted Logistic Cor Ln"
         #endregion [pmde]
         field(100; "Source Type"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Type';
             Editable = false;
         }
         field(101; "Source Subtype"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Subtype';
             Editable = false;
         }
         field(102; "Source No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source No.';
             Editable = false;
         }
         field(103; "Source Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Source Line No.';
             Editable = false;
         }
         field(900; "Source Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Document No.';
         }
         field(901; "Source Document Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Document Line No.';
         }
     }

@@ -8,7 +8,6 @@ table 5079356 "BET FN Standard Unit Cost"
         field(1; Type; Option)
         {
             Caption = 'Type';
-            DataClassification = CustomerContent;
             OptionCaption = 'Season,Date';
             OptionMembers = Season,Date;
         }
@@ -16,7 +15,6 @@ table 5079356 "BET FN Standard Unit Cost"
         {
             Caption = 'Season';
             TableRelation = "BET FN Season";
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -29,7 +27,6 @@ table 5079356 "BET FN Standard Unit Cost"
         field(3; "Start Date"; Date)
         {
             Caption = 'start date';
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -43,7 +40,6 @@ table 5079356 "BET FN Standard Unit Cost"
         {
             Caption = 'Item No.';
             TableRelation = Item."No.";
-            DataClassification = CustomerContent;
             NotBlank = true;
         }
         field(5; "Colour Code"; Code[20])
@@ -52,7 +48,6 @@ table 5079356 "BET FN Standard Unit Cost"
             TableRelation = if ("Item No." = filter(<> '')) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."))
             else
             if ("Item No." = filter(= '')) "BET FN Colour";
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -63,7 +58,6 @@ table 5079356 "BET FN Standard Unit Cost"
         {
             Caption = 'Variant';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -73,7 +67,6 @@ table 5079356 "BET FN Standard Unit Cost"
         field(10; "Size Run Code"; Code[20])
         {
             Caption = 'Size Run';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
 
             trigger OnValidate()
@@ -84,7 +77,6 @@ table 5079356 "BET FN Standard Unit Cost"
         field(11; "Size Code"; Code[20])
         {
             Caption = 'Size';
-            DataClassification = CustomerContent;
             TableRelation = if ("Size Run Code" = filter(<> '')) "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run Code"))
             else
             if ("Size Run Code" = filter(= '')) "BET FN Sizes Total".Code;
@@ -97,7 +89,6 @@ table 5079356 "BET FN Standard Unit Cost"
         field(12; "Unit Cost (LCY)"; Decimal)
         {
             Caption = 'Unit Cost (LCY)';
-            DataClassification = CustomerContent;
             BlankZero = true;
         }
     }
@@ -190,10 +181,6 @@ table 5079356 "BET FN Standard Unit Cost"
         end;
     end;
 
-    trigger OnDelete()
-    begin
-
-    end;
 
     trigger OnInsert()
     var

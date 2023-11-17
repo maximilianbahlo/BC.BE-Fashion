@@ -4,13 +4,7 @@
 /// </summary>
 codeunit 5138669 "BET FN Release Sales Doc Funcs"
 {
-    // beterna SKe 21.05.2019 - erstellt.
-    // beterna CLI 30.07.19 Code-Isolierung: Funktionsaufruf in Fklt. "UpdateWhseShipment_FN" angepasst
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure GeneralFNChecks(SalesHeader_PT: Record "Sales Header")
     var
@@ -32,10 +26,10 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
 
     procedure CheckExistsNotExplodeCombiItems_FN(var SalesHeader_PT: Record "Sales Header")
     var
-        SalesLine_LT: Record "Sales Line";
         BOMComponent_LT: Record "BOM Component";
-        NoExplodingCombinationExistingErr: Label 'Not exploded combination tem %1 existing in sales order line %2.', Comment = '%1 %2';
+        SalesLine_LT: Record "Sales Line";
         IsHandled: Boolean;
+        NoExplodingCombinationExistingErr: Label 'Not exploded combination tem %1 existing in sales order line %2.', Comment = '%1 %2';
     begin
         // Fashion BEDAV USC 27.07.15
         // Prüfung auf nicht aufgelöste Kombiartikel
@@ -59,8 +53,8 @@ codeunit 5138669 "BET FN Release Sales Doc Funcs"
 
     procedure CheckPriceExists_FN(SalesHeader_PT: Record "Sales Header")
     var
-        SalesLine_LT: Record "Sales Line";
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        SalesLine_LT: Record "Sales Line";
         IsHandled: Boolean;
         NoXForDocumentNoErr: Label 'No %5 for Document No. %1 Line No. %2 (Item No. %3, Variant %4).', Comment = '%1 %2 %3 %4 %5';
     begin

@@ -11,7 +11,7 @@ pageextension 5407821 "BET FN Pstd TransRcpt Subp Ext" extends "Posted Transfer 
             field("BET FN Item No 2"; Rec."BET FN Item No 2")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Item No. 2.';
+                ToolTip = 'Specifies the Item No. 2.';
                 Visible = false;
             }
         }

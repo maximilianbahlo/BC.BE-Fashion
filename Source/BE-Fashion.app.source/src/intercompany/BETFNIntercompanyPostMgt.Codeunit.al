@@ -84,20 +84,20 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     procedure UpdateICDocsFromSourceDoc(ICInboxTransaction_PT: Record "IC Inbox Transaction")
     var
-        SalesHeader_LT: Record "Sales Header";
-        SourcePurchHeader_LT: Record "Purchase Header";
-        ICPartner_LT: Record "IC Partner";
-        SalesLine_LT: Record "Sales Line";
-        SourcePurchLine_LT: Record "Purchase Line";
-        SalesLineForDelete_LT: Record "Sales Line";
-        PurchHeader_LT: Record "Purchase Header";
         FashionSetup_LT: Record "BET FN Fashion Setup";
         SourceFashionSetup_LT: Record "BET FN Fashion Setup";
-        SourceGLSetup_LT: Record "General Ledger Setup";
         GLSetup_LT: Record "General Ledger Setup";
-        ReleaseSalesDocument_LC: Codeunit "Release Sales Document";
-        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+        SourceGLSetup_LT: Record "General Ledger Setup";
+        ICPartner_LT: Record "IC Partner";
+        PurchHeader_LT: Record "Purchase Header";
+        SourcePurchHeader_LT: Record "Purchase Header";
+        SourcePurchLine_LT: Record "Purchase Line";
+        SalesHeader_LT: Record "Sales Header";
+        SalesLine_LT: Record "Sales Line";
+        SalesLineForDelete_LT: Record "Sales Line";
         BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
+        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
+        ReleaseSalesDocument_LC: Codeunit "Release Sales Document";
         AtLeastOneLineCreated_L: Boolean;
     begin
         GetICPartner(ICInboxTransaction_PT."IC Partner Code", ICPartner_LT);
@@ -327,8 +327,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     procedure CreateOutboxPurchDocTrans_FN(PurchHeader_PT: Record "Purchase Header"; Rejection_P: Boolean; Post_P: Boolean; IsDelete_P: Boolean; var ICOutboxTransaction_PT: Record "IC Outbox Transaction")
     var
-        Vendor_LT: Record Vendor;
         GLSetup_LT: Record "General Ledger Setup";
+        Vendor_LT: Record Vendor;
         TransactionNo_L: Integer;
     begin
         // beterna SKe 02.07.2019
@@ -450,14 +450,14 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     procedure PurchLineCheckChange(NewPurchLine_PT: Record "Purchase Line"; ChangedFieldNo_P: Integer)
     var
-        SalesLine_LT: Record "Sales Line";
-        PurchLine_LT: Record "Purchase Line";
         Field_LT: Record "Field";
-        MustNotBeLessThanErr: Label 'must not be less than %1 + %2 in company %3', Comment = '%1 %2 %3';
+        PurchLine_LT: Record "Purchase Line";
+        SalesLine_LT: Record "Sales Line";
         CannotChangeWasAlreadyAdvisedOrPostedErr: Label 'You cannot change %1, because the %2 was already advised or posted in company %3.', Comment = '%1 %2 %3';
         CannotChangeWasAlreadyAllocatedOrPostedErr: Label 'You cannot change %1, because the %2 was already allocated or posted in company %3.', Comment = '%1 %2 %3';
         CannotDeleteWasAlreadyAdvisedOrPostedErr: Label 'You cannot delete the %1 because it was already advised or posted in company %2.', Comment = '%1 %2';
         CannotDeleteWasAlreadyAllocatedOrPostedErr: Label 'You cannot delete the %1 because it was already allocated or posted in company %2.', Comment = '%1 %2';
+        MustNotBeLessThanErr: Label 'must not be less than %1 + %2 in company %3', Comment = '%1 %2 %3';
     begin
         if (NewPurchLine_PT."Document Type" <> NewPurchLine_PT."Document Type"::Order) or
            (NewPurchLine_PT."BET FN Intercompany Dest Co" = '')
@@ -541,9 +541,9 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     procedure CreateSalesShpmtTrans(SalesShpmtHeader_PT: Record "Sales Shipment Header")
     var
-        ICOutboxTransaction_LT: Record "IC Outbox Transaction";
         Customer_LT: Record Customer;
         GLSetup_LT: Record "General Ledger Setup";
+        ICOutboxTransaction_LT: Record "IC Outbox Transaction";
         ICOutboxExportFunctions_LC: Codeunit "BET FN IC Outbx Expt Funcs";
         TransactionNo_L: Integer;
     begin
@@ -576,15 +576,15 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     procedure CreateWhseRcptFromInboxTrans(var ICInboxTransaction_PT: Record "IC Inbox Transaction")
     var
+        ICSetup_LT: Record "BET FN Intercompany Setup";
+        ICInboxTransaction_LT: Record "IC Inbox Transaction";
+        ICPartner_LT: Record "IC Partner";
         SalesShpmtHeader_LT: Record "Sales Shipment Header";
         SalesShpmtLine_LT: Record "Sales Shipment Line";
-        ICPartner_LT: Record "IC Partner";
         WhseRcptHeader_LT: Record "Warehouse Receipt Header";
         WhseRcptLine_LT: Record "Warehouse Receipt Line";
-        ICInboxTransaction_LT: Record "IC Inbox Transaction";
-        ICSetup_LT: Record "BET FN Intercompany Setup";
-        BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex";
         BETFNICDSFNICMgt: Codeunit "BET FN ICDS FN IC Mgt.";
+        BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex";
     begin
         if BETFNICDSFNICMgt.IsICDropShippingPurchaseReceipt(ICInboxTransaction_PT) then
             exit;
@@ -761,9 +761,9 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     procedure CreateSalesInvoiceTrans(SalesInvoiceHeader_PT: Record "Sales Invoice Header")
     var
-        ICOutboxTransaction_LT: Record "IC Outbox Transaction";
         Customer_LT: Record Customer;
         GLSetup_LT: Record "General Ledger Setup";
+        ICOutboxTransaction_LT: Record "IC Outbox Transaction";
         ICOutboxExportFunctions_LC: Codeunit "BET FN IC Outbx Expt Funcs";
         TransactionNo_L: Integer;
     begin
@@ -799,21 +799,21 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     procedure CreatePurchInvFromInboxTrans(ICInboxTransaction_PT: Record "IC Inbox Transaction")
     var
-        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
-        ICPartner_LT: Record "IC Partner";
-        SalesInvoiceLine_LT: Record "Sales Invoice Line";
-        PurchHeader_LT: Record "Purchase Header";
-        SalesShpmtLine_LT: Record "Sales Shipment Line";
-        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
-        PurchLine_LT: Record "Purchase Line";
-        GLSetup_LT: Record "General Ledger Setup";
         ICSetup_LT: Record "BET FN Intercompany Setup";
-        DestGLSetup_LT: Record "General Ledger Setup";
         GLEntry_LT: Record "G/L Entry";
+        DestGLSetup_LT: Record "General Ledger Setup";
+        GLSetup_LT: Record "General Ledger Setup";
+        ICPartner_LT: Record "IC Partner";
+        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
+        PurchHeader_LT: Record "Purchase Header";
+        PurchLine_LT: Record "Purchase Line";
+        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
+        SalesInvoiceLine_LT: Record "Sales Invoice Line";
         TempSalesInvoiceLine_LTT: Record "Sales Invoice Line" temporary;
-        PurchGetReceipt_LC: Codeunit "Purch.-Get Receipt";
-        ICInboxOutboxMgt_LC: Codeunit ICInboxOutboxMgt;
+        SalesShpmtLine_LT: Record "Sales Shipment Line";
         BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
+        ICInboxOutboxMgt_LC: Codeunit ICInboxOutboxMgt;
+        PurchGetReceipt_LC: Codeunit "Purch.-Get Receipt";
         AtLeastOneLineCreated_L: Boolean;
         NextLineNo_L: Integer;
     begin
@@ -1077,9 +1077,9 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     procedure CreateReturnShpmtTrans(ReturnShpmtHeader_PT: Record "Return Shipment Header")
     var
+        GLSetup_LT: Record "General Ledger Setup";
         ICOutboxTransaction_LT: Record "IC Outbox Transaction";
         Vendor_LT: Record Vendor;
-        GLSetup_LT: Record "General Ledger Setup";
         ICOutboxExportFunctions_LC: Codeunit "BET FN IC Outbx Expt Funcs";
         TransactionNo_L: Integer;
     begin
@@ -1114,14 +1114,14 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     procedure CreateRetOrderFromInboxTrans(ICInboxTransaction_PT: Record "IC Inbox Transaction")
     var
-        ReturnShpmtHeader_LT: Record "Return Shipment Header";
+        GLSetup_LT: Record "General Ledger Setup";
+        SourceGLSetup_LT: Record "General Ledger Setup";
         ICPartner_LT: Record "IC Partner";
+        PurchLine_LT: Record "Purchase Line";
+        ReturnShpmtHeader_LT: Record "Return Shipment Header";
         ReturnShpmtLine_LT: Record "Return Shipment Line";
         SalesHeader_LT: Record "Sales Header";
         SalesLine_LT: Record "Sales Line";
-        PurchLine_LT: Record "Purchase Line";
-        SourceGLSetup_LT: Record "General Ledger Setup";
-        GLSetup_LT: Record "General Ledger Setup";
         BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
         NextLineNo_L: Integer;
     begin
@@ -1216,9 +1216,9 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     procedure CreateCanceledReturnRcptTrans(ReturnRcptHeader_PT: Record "Return Receipt Header")
     var
-        ICOutboxTransaction_LT: Record "IC Outbox Transaction";
         Customer_LT: Record Customer;
         GLSetup_LT: Record "General Ledger Setup";
+        ICOutboxTransaction_LT: Record "IC Outbox Transaction";
         ICOutboxExportFunctions_LC: Codeunit "BET FN IC Outbx Expt Funcs";
         TransactionNo_L: Integer;
     begin
@@ -1263,9 +1263,9 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     procedure CreateSalesCrMemoTrans(SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header")
     var
-        ICOutboxTransaction_LT: Record "IC Outbox Transaction";
         Customer_LT: Record Customer;
         GLSetup_LT: Record "General Ledger Setup";
+        ICOutboxTransaction_LT: Record "IC Outbox Transaction";
         ICOutboxExportFunctions_LC: Codeunit "BET FN IC Outbx Expt Funcs";
         TransactionNo_L: Integer;
     begin
@@ -1300,20 +1300,20 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     procedure CreatePurchCrMemFromInboxTrans(ICInboxTransaction_PT: Record "IC Inbox Transaction")
     var
         ICSetup_LT: Record "BET FN Intercompany Setup";
-        SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
+        GLEntry_LT: Record "G/L Entry";
+        DestGLSetup_LT: Record "General Ledger Setup";
+        GLSetup_LT: Record "General Ledger Setup";
         ICPartner_LT: Record "IC Partner";
-        SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
         PurchHeader_LT: Record "Purchase Header";
+        PurchLine_LT: Record "Purchase Line";
         ReturnReceiptLine_LT: Record "Return Receipt Line";
         ReturnShipmentLine_LT: Record "Return Shipment Line";
-        DestGLSetup_LT: Record "General Ledger Setup";
-        GLEntry_LT: Record "G/L Entry";
+        SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
+        SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
         TempSalesCrMemoLine_LTT: Record "Sales Cr.Memo Line" temporary;
-        PurchLine_LT: Record "Purchase Line";
-        GLSetup_LT: Record "General Ledger Setup";
-        PurchGetReturnShipments_LC: Codeunit "Purch.-Get Return Shipments";
-        ICInboxOutboxMgt_LC: Codeunit ICInboxOutboxMgt;
         BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
+        ICInboxOutboxMgt_LC: Codeunit ICInboxOutboxMgt;
+        PurchGetReturnShipments_LC: Codeunit "Purch.-Get Return Shipments";
         AtLeastOneLineCreated_L: Boolean;
         NextLineNo_L: Integer;
     begin
@@ -1568,11 +1568,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     procedure CallCreateSalesShpmtTrans(PostedWhseDocNo_P: Code[20]; IsCalledByReceipt_P: Boolean)
     var
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
-        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
-        TempPurchRcptHeader_LTT: Record "Purch. Rcpt. Header" temporary;
-        TempSalesShpmtHeader_LTT: Record "Sales Shipment Header" temporary;
-        SalesShpmtHeader_LT: Record "Sales Shipment Header";
         PostedWhseShipmentLine_LT: Record "Posted Whse. Shipment Line";
+        TempPurchRcptHeader_LTT: Record "Purch. Rcpt. Header" temporary;
+        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
+        SalesShpmtHeader_LT: Record "Sales Shipment Header";
+        TempSalesShpmtHeader_LTT: Record "Sales Shipment Header" temporary;
     begin
         if IsCalledByReceipt_P then begin
             PostedWhseReceiptLine_LT.Reset();
@@ -1621,14 +1621,14 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     procedure CheckIfAllICShpmtsPosted(SalesInvoiceHeader_PT: Record "Sales Invoice Header"; CompanyName_P: Text[30]; CurrentWhseRcptNo_P: Code[20]): Boolean
     var
+        Customer_LT: Record Customer;
+        ICInboxTransaction_LT: Record "IC Inbox Transaction";
+        ICPartner_LT: Record "IC Partner";
+        ICSetup: Record "IC Setup";
         SalesInvoiceLine_LT: Record "Sales Invoice Line";
+        SalesShipmentHeader_LT: Record "Sales Shipment Header";
         TempSalesShipmentHeader_LTT: Record "Sales Shipment Header" temporary;
         WhseRcptHeader_LT: Record "Warehouse Receipt Header";
-        Customer_LT: Record Customer;
-        ICPartner_LT: Record "IC Partner";
-        ICInboxTransaction_LT: Record "IC Inbox Transaction";
-        SalesShipmentHeader_LT: Record "Sales Shipment Header";
-        ICSetup: Record "IC Setup";
     begin
         SalesInvoiceLine_LT.Reset();
 
@@ -1703,12 +1703,12 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     procedure CheckIfInvoicesToUnpark(PostedWhseRcptHeader_PT: Record "Posted Whse. Receipt Header")
     var
         HandledICInboxTrans_LT: Record "Handled IC Inbox Trans.";
-        SalesInvoiceLine_LT: Record "Sales Invoice Line";
-        ICPartner_LT: Record "IC Partner";
-        TempSalesInvoiceHeader_LTT: Record "Sales Invoice Header" temporary;
-        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
-        ICInboxTransaction_LT: Record "IC Inbox Transaction";
         ICInboxTransaction2: Record "IC Inbox Transaction";
+        ICInboxTransaction_LT: Record "IC Inbox Transaction";
+        ICPartner_LT: Record "IC Partner";
+        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
+        TempSalesInvoiceHeader_LTT: Record "Sales Invoice Header" temporary;
+        SalesInvoiceLine_LT: Record "Sales Invoice Line";
         ICPartnerCode_L: Code[20];
     begin
         if not PostedWhseRcptHeader_PT."BET FN Crtd Frm ICInbx Transac" then
@@ -1904,17 +1904,17 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     procedure UpdateICDocsFromDestinationDoc(ICInboxTransaction_PT: Record "IC Inbox Transaction")
     var
-        PurchHeader_LT: Record "Purchase Header";
-        DestSalesHeader_LT: Record "Sales Header";
-        ICPartner_LT: Record "IC Partner";
-        PurchLine_LT: Record "Purchase Line";
-        DestSalesLine_LT: Record "Sales Line";
-        PurchLineForDelete_LT: Record "Purchase Line";
-        ICSetup_LT: Record "BET FN Intercompany Setup";
-        FashionSetup_LT: Record "BET FN Fashion Setup";
         DestFashionSetup_LT: Record "BET FN Fashion Setup";
+        FashionSetup_LT: Record "BET FN Fashion Setup";
+        ICSetup_LT: Record "BET FN Intercompany Setup";
         DestGLSetup_LT: Record "General Ledger Setup";
         GLSetup_LT: Record "General Ledger Setup";
+        ICPartner_LT: Record "IC Partner";
+        PurchHeader_LT: Record "Purchase Header";
+        PurchLine_LT: Record "Purchase Line";
+        PurchLineForDelete_LT: Record "Purchase Line";
+        DestSalesHeader_LT: Record "Sales Header";
+        DestSalesLine_LT: Record "Sales Line";
         ReleasePurchaseDocument_LC: Codeunit "Release Purchase Document";
         AtLeastOneLineCreated_L: Boolean;
         IsHandled: Boolean;
@@ -2235,8 +2235,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     procedure CheckPurchHeaderOrderType(PurchHeader_PT: Record "Purchase Header")
     var
-        ICPartner_LT: Record "IC Partner";
         ICSetup_LT: Record "BET FN Intercompany Setup";
+        ICPartner_LT: Record "IC Partner";
     begin
         if (PurchHeader_PT."Document Type" <> PurchHeader_PT."Document Type"::Order) or
            (PurchHeader_PT."Buy-from IC Partner Code" = '')
@@ -2350,9 +2350,9 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     procedure SalesLineCheckChange(NewSalesLine_PT: Record "Sales Line"; ChangedFieldNo_P: Integer)
     var
-        SalesLine_LT: Record "Sales Line";
-        PurchLine_LT: Record "Purchase Line";
         Field_LT: Record "Field";
+        PurchLine_LT: Record "Purchase Line";
+        SalesLine_LT: Record "Sales Line";
         MustNotBeLessThanErr: Label 'must not be less than %1 + %2 in company %3', Comment = '%1 %2 %3';
         YouCannotChangeAlreadyAdvisedOrPostedErr: Label 'You cannot change %1, because the %2 was already advised or posted in company %3.', Comment = '%1 %2 %3';
         YouCannotChangeAlreadyAllocatedOrPostedErr: Label 'You cannot change %1, because the %2 was already allocated or posted in company %3.', Comment = '%1 %2 %3';
@@ -2417,17 +2417,17 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     procedure CreateItemChargeAssPurch(ICInboxTransaction_PT: Record "IC Inbox Transaction"; PurchaseLine_PT: Record "Purchase Line")
     var
-        ICInboxItemChargeAs_LT: Record "BET FN IC Inbox Item Chrg";
         ICInboxItemChargeAs2_LT: Record "BET FN IC Inbox Item Chrg";
-        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
-        ItemChargeAssignmentPurch_LT: Record "Item Charge Assignment (Purch)";
-        ItemChargeAssignmentPurch2_LT: Record "Item Charge Assignment (Purch)";
+        ICInboxItemChargeAs_LT: Record "BET FN IC Inbox Item Chrg";
         ICPartner_LT: Record "IC Partner";
+        ItemChargeAssignmentPurch2_LT: Record "Item Charge Assignment (Purch)";
+        ItemChargeAssignmentPurch_LT: Record "Item Charge Assignment (Purch)";
+        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
+        PurchaseLine_LT: Record "Purchase Line";
         DestSalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
         DestSalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
         DestSalesInvoiceHeader_LT: Record "Sales Invoice Header";
         DestSalesInvoiceLine_LT: Record "Sales Invoice Line";
-        PurchaseLine_LT: Record "Purchase Line";
         ItemChargeAssgntPurch_LC: Codeunit "Item Charge Assgnt. (Purch.)";
         TotalQty_L: Decimal;
     begin
@@ -2555,8 +2555,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     procedure CreateICInboxOutboxItemChargeAss(Type_P: Integer; DocType_P: Integer; DocNo_P: Code[20]; ICTransactionNo_P: Integer)
     var
-        ItemChargeAssignmentSales_LT: Record "Item Charge Assignment (Sales)";
         ICOutboxItemChargeAs_LT: Record "BET FN IC Outbx Item Chrg";
+        ItemChargeAssignmentSales_LT: Record "Item Charge Assignment (Sales)";
         SalesLine_LT: Record "Sales Line";
         SalesShipmentLine_LT: Record "Sales Shipment Line";
     begin
@@ -2634,9 +2634,9 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     procedure ItemChargeAssBelongsToICLine(Type_P: Integer; AppliesToDocType_P: Integer; AppliesToDocNo_P: Code[20]; AppliesToDocLineNo_P: Integer): Boolean
     var
+        Customer_LT: Record Customer;
         SalesLine_LT: Record "Sales Line";
         SalesShipmentHeader_LT: Record "Sales Shipment Header";
-        Customer_LT: Record Customer;
     begin
         // BEDAV THK 17.02.17
         case Type_P of

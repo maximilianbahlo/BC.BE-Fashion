@@ -4,30 +4,14 @@
 /// </summary>
 codeunit 5138687 "BET FN Copy Document Mgt Funcs"
 {
-    // [intercompany],[commission]
-    // 
-    // BEDAV SF 20.03.15 CopyTransferDocument_FN, InsertTransferLines_FN
-    // BEDAV SF 17.04.15 BC
-    // BEDAV SF 18.02.16 new fkt. CopySalesHeaderComment,CopySalesLineComment
-    // BEDAV SF 19.02.16 fkt. ClearPurchLineFashionFields_FN eingebunden
-    // BEDAV CZ 24.05.15 Fkt. ClearSalesEDIFields_FN,ClearPurchEDIFields_FN gel÷scht
-    // beterna BL 16.05.2017 : Fkt. ClearSalesLineFashionFields_FN ang. (#915)
-    // beterna MTH 25.07.18 KBS
-    // beterna CLI 18.07.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD6620 ausgelagert
-    // beterna CLI 22.07.19 Code-Isolierung: FN-Code aus COD6620 ausgelagert
-    // beterna CLI 23.07.19 Code-Isolierung: FN-Code aus COD6620 ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     var
         TransferOldExtLines: Codeunit "Transfer Old Ext. Text Lines";
         CreateToHeader: Boolean;
         IncludeHeader: Boolean;
-        SelectPostedShipmentQst: Label 'The posted sales invoice %1 covers more than one shipment of linked assembly orders that potentially have different assembly components. Select Posted Shipment as document type, and then select a specific shipment of assembled items.', Comment = '%1';
         EnterDocNoTxt: Label 'Please enter a Document No.';
+        SelectPostedShipmentQst: Label 'The posted sales invoice %1 covers more than one shipment of linked assembly orders that potentially have different assembly components. Select Posted Shipment as document type, and then select a specific shipment of assembled items.', Comment = '%1';
 
     procedure FillFNFieldsOnAfterInitSalesLine(var SalesLine_PT: Record "Sales Line")
     begin
@@ -316,8 +300,8 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
 
     procedure CopyTransferDocument_FN(FromDocNo: Code[20]; DocType_P: Option "Transfer Order","Transfer Shpt","Transfer Rcpt."; var ToTransferHeader_PT: Record "Transfer Header"; LinesWithoutQuantity_P: Boolean)
     var
-        ToTransferLine_LT: Record "Transfer Line";
         FromTransferHeader_LT: Record "Transfer Header";
+        ToTransferLine_LT: Record "Transfer Line";
         FromTransferRcptHeader_LT: Record "Transfer Receipt Header";
         FromTransferShptHeader_LT: Record "Transfer Shipment Header";
         ReleaseDocument: Boolean;
@@ -494,9 +478,9 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     procedure InsertTransferLines_FN(FromDocNo_P: Code[20]; DocType_P: Option "Transfer Order","Transfer Shpt","Transfer Rcpt"; var ToTransferHeader_PT: Record "Transfer Header"; LinesWithoutQuantity_P: Boolean)
     var
         FromTransferLine_LT: Record "Transfer Line";
-        FromTransferShptLine_LT: Record "Transfer Shipment Line";
-        FromTransferRcptLine_LT: Record "Transfer Receipt Line";
         ToTransferLine_LT: Record "Transfer Line";
+        FromTransferRcptLine_LT: Record "Transfer Receipt Line";
+        FromTransferShptLine_LT: Record "Transfer Shipment Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         CopyTransferOrderTxt: Label 'Kopiere Umlagerungsauftrag';
     begin

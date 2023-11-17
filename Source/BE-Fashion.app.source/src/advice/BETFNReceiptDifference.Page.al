@@ -17,15 +17,14 @@ page 5407710 "BET FN Receipt Difference"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group("Filter")
             {
                 Caption = 'Filter';
                 field(OrderFilter; RcptDiffBufferFilter_GT."Order No. Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Filter.';
+                    ToolTip = 'Specifies the Order Filter.';
                     Caption = 'Order Filter';
                     TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
 
@@ -36,8 +35,7 @@ page 5407710 "BET FN Receipt Difference"
                 }
                 field(BuyFromFilter; RcptDiffBufferFilter_GT."Buy-from Vendor No. Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Buy-from Vendor No. Filter.';
+                    ToolTip = 'Specifies the Buy-from Vendor No. Filter.';
                     Caption = 'Buy-from Vendor No. Filter';
                     TableRelation = Vendor;
 
@@ -48,8 +46,7 @@ page 5407710 "BET FN Receipt Difference"
                 }
                 field(PayToFilter; RcptDiffBufferFilter_GT."Pay-to Vendor No. Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Pay-to Vendor No. Filter.';
+                    ToolTip = 'Specifies the Pay-to Vendor No. Filter.';
                     Caption = 'Pay-to Vendor No. Filter';
                     TableRelation = Vendor;
 
@@ -60,8 +57,7 @@ page 5407710 "BET FN Receipt Difference"
                 }
                 field(ItemFilter; RcptDiffBufferFilter_GT."Item No. Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Filter.';
+                    ToolTip = 'Specifies the Item Filter.';
                     Caption = 'Item Filter';
                     TableRelation = Item;
 
@@ -72,16 +68,14 @@ page 5407710 "BET FN Receipt Difference"
                 }
                 field(PostingDate; PostingDateInput)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchase Credit Memo Posting Date.';
+                    ToolTip = 'Specifies the Purchase Credit Memo Posting Date.';
                     Caption = 'Posting Date';
 
 
                 }
                 field(DateFilter; RcptDiffBufferFilter_GT."Date Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Date Filter.';
+                    ToolTip = 'Specifies the Date Filter.';
                     Caption = 'Date Filter';
 
                     trigger OnValidate()
@@ -92,8 +86,7 @@ page 5407710 "BET FN Receipt Difference"
                 }
                 field(ShowFinished; ShowFinished_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if finished differences are shown.';
+                    ToolTip = 'Specifies if finished differences are shown.';
                     Caption = 'Show finished Differences';
                 }
             }
@@ -104,90 +97,76 @@ page 5407710 "BET FN Receipt Difference"
                 ShowAsTree = true;
                 field("Order No."; Rec."Order No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order No.';
+                    ToolTip = 'Specifies the Order No.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = FontBold_G;
                 }
                 field("Whse. Receipt Date"; Rec."Whse. Receipt Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Whse. Receipt Date.';
+                    ToolTip = 'Specifies the Whse. Receipt Date.';
                 }
                 field("Buy-From Vendor No."; Rec."Buy-From Vendor No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Buy-From Vendor No.';
+                    ToolTip = 'Specifies the Buy-From Vendor No.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = FontBold_G;
                 }
                 field("Buy-From Vendor Name"; Rec."Buy-From Vendor Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Buy-From Vendor Name.';
+                    ToolTip = 'Specifies the Buy-From Vendor Name.';
                 }
                 field("Pay-To Vendor No."; Rec."Pay-To Vendor No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Pay-to Vendor No.';
+                    ToolTip = 'Specifies the Pay-to Vendor No.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = FontBold_G;
                 }
                 field("Pay-To Vendor Name"; Rec."Pay-To Vendor Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Pay-to Vendor Name.';
+                    ToolTip = 'Specifies the Pay-to Vendor Name.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                     Editable = false;
                 }
                 field("Item No. 2"; Item_GT."No. 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No. 2.';
+                    ToolTip = 'Specifies the Item No. 2.';
                     Caption = 'Item No. 2';
                     Editable = false;
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Description.';
+                    ToolTip = 'Specifies the Item Description.';
                     Editable = false;
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour.';
+                    ToolTip = 'Specifies the Colour.';
                     Editable = false;
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Description.';
+                    ToolTip = 'Specifies the Colour Description.';
                     Editable = false;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
                     Editable = false;
                 }
                 field(Size; Rec.Size)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size.';
+                    ToolTip = 'Specifies the Size.';
                     Editable = false;
                 }
                 field("Qty. Overshipment"; Rec."Qty. Overshipment")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the overshipment quantity.';
+                    ToolTip = 'Specifies the overshipment quantity.';
                     BlankZero = true;
                     Editable = false;
                     Style = Strong;
@@ -195,8 +174,7 @@ page 5407710 "BET FN Receipt Difference"
                 }
                 field("Qty. Undershipment"; Rec."Qty. Undershipment")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the undershipment quantity.';
+                    ToolTip = 'Specifies the undershipment quantity.';
                     BlankZero = true;
                     Editable = false;
                     Style = Strong;
@@ -204,51 +182,44 @@ page 5407710 "BET FN Receipt Difference"
                 }
                 field("Total Difference"; Rec."Total Difference")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Total Difference.';
+                    ToolTip = 'Specifies the Total Difference.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = FontBold_G;
                 }
                 field("Total Amount"; Rec."Total Amount")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Total Amount.';
+                    ToolTip = 'Specifies the Total Amount.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = FontBold_G;
                 }
                 field("Total Amount (LCY)"; Rec."Total Amount (LCY)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Total Amount (LCY).';
+                    ToolTip = 'Specifies the Total Amount (LCY).';
                     Editable = false;
                 }
                 field("Cost Amount (Actual)"; Rec."Cost Amount (Actual)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cost Amount (Actual).';
+                    ToolTip = 'Specifies the Cost Amount (Actual).';
                     Editable = false;
                 }
                 field("Item Ledger Entry No."; Rec."Item Ledger Entry No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Ledger Entry No.';
+                    ToolTip = 'Specifies the Item Ledger Entry No.';
                     BlankZero = true;
                     Editable = false;
                     Visible = false;
                 }
                 field(Invoiced; Rec.Invoiced)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the position is invoiced.';
+                    ToolTip = 'Specifies if the position is invoiced.';
                     HideValue = InvoicedHide_G;
                     StyleExpr = InvoicedStyle_G;
                 }
                 field("Create Cr. Memo"; Rec."Create Cr. Memo")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if a Credit Memo will be created.';
+                    ToolTip = 'Specifies if a Credit Memo will be created.';
 
                     trigger OnValidate()
                     var
@@ -293,14 +264,12 @@ page 5407710 "BET FN Receipt Difference"
                 }
                 field("Cr. Memo Created"; Rec."Cr. Memo Created")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if a Credit Memo is created.';
+                    ToolTip = 'Specifies if a Credit Memo is created.';
                     Editable = false;
                 }
                 field(Finished; Rec.Finished)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the process is finished.';
+                    ToolTip = 'Specifies if the process is finished.';
 
                     trigger OnValidate()
                     var
@@ -335,13 +304,12 @@ page 5407710 "BET FN Receipt Difference"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Get Receipt Differences")
             {
-                ApplicationArea = All;
                 Caption = 'Get Receipt Differences';
-                Tooltip = 'Get Receipt Differences';
+                ToolTip = 'Get Receipt Differences';
                 Image = CalculateLines;
 
                 trigger OnAction()
@@ -351,9 +319,8 @@ page 5407710 "BET FN Receipt Difference"
             }
             action("Create Credit Memo")
             {
-                ApplicationArea = All;
                 Caption = 'Create Credit Memo';
-                Tooltip = 'Create Credit Memo';
+                ToolTip = 'Create Credit Memo';
                 Ellipsis = true;
                 Image = CreateCreditMemo;
 
@@ -370,24 +337,22 @@ page 5407710 "BET FN Receipt Difference"
                 end;
             }
         }
-        area(navigation)
+        area(Navigation)
         {
             action("Credit Memos")
             {
-                ApplicationArea = All;
                 Caption = 'Credit Memos';
-                Tooltip = 'Credit Memos';
+                ToolTip = 'Credit Memos';
                 Image = CreditMemo;
-                RunObject = Page "Purchase Credit Memos";
+                RunObject = page "Purchase Credit Memos";
                 RunPageView = where("BET FN Source Type" = const(5407690));
             }
             action("Pstd Purch. Credit Memos")
             {
-                ApplicationArea = All;
                 Caption = 'Pstd Purch. Credit Memos';
-                Tooltip = 'Pstd Purch. Credit Memos';
+                ToolTip = 'Pstd Purch. Credit Memos';
                 Image = CreditMemo;
-                RunObject = Page "Posted Purchase Credit Memos";
+                RunObject = page "Posted Purchase Credit Memos";
                 RunPageView = where("BET FN Source Type" = const(5407690));
             }
         }
@@ -421,14 +386,14 @@ page 5407710 "BET FN Receipt Difference"
     end;
 
     var
-        TempRcptDiffBuffer_GTT: Record "BET FN Receipt Difference Buf" temporary;
         RcptDiffBufferFilter_GT: Record "BET FN Receipt Difference Buf";
+        TempRcptDiffBuffer_GTT: Record "BET FN Receipt Difference Buf" temporary;
         Item_GT: Record Item;
         FilterTokens_GC: Codeunit "Filter Tokens";
-        ShowFinished_G: Boolean;
         FontBold_G: Boolean;
-        InvoicedStyle_G: Text;
         InvoicedHide_G: Boolean;
+        ShowFinished_G: Boolean;
+        InvoicedStyle_G: Text;
 
     procedure ControlOnFormat()
     begin

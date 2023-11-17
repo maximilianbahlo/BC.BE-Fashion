@@ -4,14 +4,7 @@
 /// </summary>
 codeunit 5079404 "BET FN Global Dimension Funcs"
 {
-    // beterna USC 01.02.2018 - Objekt angelegt
-    // beterna USC 01.02.2018 - Auslagerung Quellcode aus T352
-    //                        - Auslagerung Fkt. UpdateLocationGlobalDimCode_FN aus T352
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure UpdateLocationGlobalDimCode_FN(GlobalDimCodeNo_P: Integer; LocationCode_P: Code[20]; NewDimValue_P: Code[20])
     var

@@ -7,17 +7,17 @@ codeunit 5407701 "BET FN EDI Process Batch Mgt"
 
     trigger OnRun()
     var
-        INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
-        INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
+        EDISetup_LT: Record "BET FN EDI Setup";
         INDESADVHeader_LT: Record "BET FN IN DESADV Header";
         ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
         INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
-        EDISetup_LT: Record "BET FN EDI Setup";
+        INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
+        INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
+        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
         ININVOICMgt_LC: Codeunit "BET FN IN INVOIC Mgt";
         INORDERSMgt_LC: Codeunit "BET FN IN ORDERS Mgt";
-        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-        RecordVariant: Variant;
         MessageTypeNotAllowedErr: Label 'Message Type not allowed.';
+        RecordVariant: Variant;
     begin
         EDISetup_LT.Get();
 
@@ -70,9 +70,9 @@ codeunit 5407701 "BET FN EDI Process Batch Mgt"
     end;
 
     var
-        SourceType_G: Text[6];
         FromImport_G: Boolean;
         HideDialog_G: Boolean;
+        SourceType_G: Text[6];
 
     procedure SetSourceType(SourceType_P: Text[6]; FromImport_P: Boolean; HideDialog_P: Boolean)
     begin

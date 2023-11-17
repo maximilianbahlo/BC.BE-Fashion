@@ -11,54 +11,45 @@ table 5079340 "BET FN Fashion Analy View Ent"
     {
         field(1; "Analysis View Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Analysis View Code';
             NotBlank = true;
             TableRelation = "BET FN Fashion Analysis View".Code;
         }
         field(3; "Item Entry Type"; Code[40])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item Entry Type';
             TableRelation = "BET FN Fashion Ansis View Txt"."Item Analysis View Code";
         }
         field(4; "Dimension 1 Value Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = GetCaptionClass(1);
             Caption = 'Dimension 1 Value Code';
         }
         field(5; "Dimension 2 Value Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = GetCaptionClass(2);
             Caption = 'Dimension 2 Value Code';
         }
         field(6; "Dimension 3 Value Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = GetCaptionClass(3);
             Caption = 'Dimension 3 Value Code';
         }
         field(7; "Dimension 4 Value Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = GetCaptionClass(4);
             Caption = 'Dimension 4 Value Code';
         }
         field(8; "Posting Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Posting Date';
         }
         field(9; "Entry No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Entry No.';
         }
         field(10; Amount; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatType = 1;
             Caption = 'Amount';
         }

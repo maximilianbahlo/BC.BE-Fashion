@@ -13,34 +13,34 @@ page 5232616 "BET FN EDI Retail Activities"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             cuegroup(Open)
             {
                 Caption = 'Open';
                 field("EDI IN PRICAT"; Rec."EDI IN PRICAT")
                 {
-                    Tooltip = 'Specifies the value of the EDI IN PRICAT field.';
+                    ToolTip = 'Specifies the value of the EDI IN PRICAT field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "BET FN IN PRICAT List";
+                    DrillDownPageId = "BET FN IN PRICAT List";
                 }
                 field("EDI IN ORDRSP"; Rec."EDI IN ORDRSP")
                 {
-                    Tooltip = 'Specifies the value of the EDI IN ORDRSP field.';
+                    ToolTip = 'Specifies the value of the EDI IN ORDRSP field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "BET FN IN ORDRSP List";
+                    DrillDownPageId = "BET FN IN ORDRSP List";
                 }
                 field("EDI IN DESADV"; Rec."EDI IN DESADV")
                 {
-                    Tooltip = 'Specifies the value of the EDI IN DESADV field.';
+                    ToolTip = 'Specifies the value of the EDI IN DESADV field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "BET FN IN DESADV List";
+                    DrillDownPageId = "BET FN IN DESADV List";
                 }
                 field("EDI IN INVOIC"; Rec."EDI IN INVOIC")
                 {
-                    Tooltip = 'Specifies the value of the EDI IN INVOIC field.';
+                    ToolTip = 'Specifies the value of the EDI IN INVOIC field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "BET FN IN INVOIC List";
+                    DrillDownPageId = "BET FN IN INVOIC List";
                 }
             }
             cuegroup(Error)
@@ -48,27 +48,27 @@ page 5232616 "BET FN EDI Retail Activities"
                 Caption = 'Error';
                 field("EDI IN PRICAT Error"; Rec."EDI IN PRICAT Error")
                 {
-                    Tooltip = 'Specifies the value of the EDI IN PRICAT Error field.';
+                    ToolTip = 'Specifies the value of the EDI IN PRICAT Error field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "BET FN IN PRICAT List";
+                    DrillDownPageId = "BET FN IN PRICAT List";
                 }
                 field("EDI IN ORDRSP Error"; Rec."EDI IN ORDRSP Error")
                 {
-                    Tooltip = 'Specifies the value of the EDI IN ORDRSP Error field.';
+                    ToolTip = 'Specifies the value of the EDI IN ORDRSP Error field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "BET FN IN ORDRSP List";
+                    DrillDownPageId = "BET FN IN ORDRSP List";
                 }
                 field("EDI IN DESADV Error"; Rec."EDI IN DESADV Error")
                 {
-                    Tooltip = 'Specifies the value of the EDI IN DESADV Error field.';
+                    ToolTip = 'Specifies the value of the EDI IN DESADV Error field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "BET FN IN DESADV List";
+                    DrillDownPageId = "BET FN IN DESADV List";
                 }
                 field("EDI IN INVOIC Error"; Rec."EDI IN INVOIC Error")
                 {
-                    Tooltip = 'Specifies the value of the EDI IN INVOIC Error field.';
+                    ToolTip = 'Specifies the value of the EDI IN INVOIC Error field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "BET FN IN INVOIC List";
+                    DrillDownPageId = "BET FN IN INVOIC List";
                 }
             }
             cuegroup("To Create")
@@ -76,15 +76,15 @@ page 5232616 "BET FN EDI Retail Activities"
                 Caption = 'To Create';
                 field("EDI Export Cont. To Create"; Rec."EDI Export Cont. To Create")
                 {
-                    Tooltip = 'Specifies the value of the Export Container to Create field.';
+                    ToolTip = 'Specifies the value of the Export Container to Create field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "BET FN EDI Export Handler List";
+                    DrillDownPageId = "BET FN EDI Export Handler List";
                 }
                 field("EDI Export Con To Create Error"; Rec."EDI Export Con To Create Error")
                 {
-                    Tooltip = 'Specifies the value of the Export Container to Create with Error field.';
+                    ToolTip = 'Specifies the value of the Export Container to Create with Error field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "BET FN EDI Export Handler List";
+                    DrillDownPageId = "BET FN EDI Export Handler List";
                 }
             }
             cuegroup("To Export")
@@ -92,9 +92,9 @@ page 5232616 "BET FN EDI Retail Activities"
                 Caption = 'To Export';
                 field("EDI Export Cont. To Export"; Rec."EDI Export Cont. To Export")
                 {
-                    Tooltip = 'Specifies the value of the Export Container zu exportieren without Error field.';
+                    ToolTip = 'Specifies the value of the Export Container zu exportieren without Error field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "BET FN EDI Export Handler List";
+                    DrillDownPageId = "BET FN EDI Export Handler List";
                 }
             }
             cuegroup("Fehler EDI Vorgangsposten")
@@ -102,7 +102,7 @@ page 5232616 "BET FN EDI Retail Activities"
                 Caption = 'Fehler EDI Vorgangsposten';
                 field("EDI Event Journal Error"; Rec."EDI Event Journal Error")
                 {
-                    Tooltip = 'Specifies the value of the EDI Event Journal Error field.';
+                    ToolTip = 'Specifies the value of the EDI Event Journal Error field.';
                     ApplicationArea = All;
                     Caption = 'EDI Event Journal Entries';
                 }
@@ -112,7 +112,7 @@ page 5232616 "BET FN EDI Retail Activities"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Set Up Cues")
             {

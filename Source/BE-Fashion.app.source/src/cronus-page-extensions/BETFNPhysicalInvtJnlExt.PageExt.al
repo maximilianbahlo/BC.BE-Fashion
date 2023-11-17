@@ -11,32 +11,32 @@ pageextension 5407722 "BET FN Physical Invt Jnl Ext" extends "Phys. Inventory Jo
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Colour.';
+                ToolTip = 'Specifies the Colour.';
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size Run.';
+                ToolTip = 'Specifies the Size Run.';
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size.';
+                ToolTip = 'Specifies the Size.';
             }
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the EAN Code.';
+                ToolTip = 'Specifies the EAN Code.';
             }
             field("BET FN Serial No."; Rec."Serial No.")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Serial No.';
+                ToolTip = 'Specifies the Serial No.';
             }
             field("BET FN Lot No."; Rec."Lot No.")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Lot No.';
+                ToolTip = 'Specifies the Lot No.';
             }
         }
     }
@@ -49,7 +49,7 @@ pageextension 5407722 "BET FN Physical Invt Jnl Ext" extends "Phys. Inventory Jo
             {
                 ApplicationArea = All;
                 Caption = 'Calculate Inventory - mandatory bins  directed put-away';
-                Tooltip = 'Calculate Inventory';
+                ToolTip = 'Calculate Inventory';
                 Image = CalculateBinReplenishment;
                 Scope = Repeater;
 
@@ -69,7 +69,7 @@ pageextension 5407722 "BET FN Physical Invt Jnl Ext" extends "Phys. Inventory Jo
             {
                 ApplicationArea = All;
                 Caption = 'Record Phys. Inventory';
-                Tooltip = 'Record Phys. Inventory';
+                ToolTip = 'Record Phys. Inventory';
                 Image = PhysicalInventoryLedger;
                 Visible = false;
 
@@ -89,7 +89,7 @@ pageextension 5407722 "BET FN Physical Invt Jnl Ext" extends "Phys. Inventory Jo
             {
                 ApplicationArea = All;
                 Caption = 'Phys. Inventory Diff. List';
-                Tooltip = 'Phys. Inventory Diff. List';
+                ToolTip = 'Phys. Inventory Diff. List';
                 Ellipsis = true;
                 Image = Print;
 
@@ -106,7 +106,7 @@ pageextension 5407722 "BET FN Physical Invt Jnl Ext" extends "Phys. Inventory Jo
             {
                 ApplicationArea = All;
                 Caption = 'Inventory List';
-                Tooltip = 'Inventory List';
+                ToolTip = 'Inventory List';
                 Ellipsis = true;
                 Image = Print;
 
@@ -123,7 +123,7 @@ pageextension 5407722 "BET FN Physical Invt Jnl Ext" extends "Phys. Inventory Jo
             {
                 ApplicationArea = All;
                 Caption = 'Inventory List Location / Item Category';
-                Tooltip = 'Inventory List Location / Item Category';
+                ToolTip = 'Inventory List Location / Item Category';
                 Ellipsis = true;
                 Image = Print;
 

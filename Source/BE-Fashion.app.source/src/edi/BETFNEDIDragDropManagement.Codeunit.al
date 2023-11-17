@@ -18,8 +18,8 @@ codeunit 5079259 "BET FN EDI DragDrop Management" implements "BET ADD DragDrop"
         ABSOperationResponse: Codeunit "ABS Operation Response";
         Base64Convert: Codeunit "Base64 Convert";
         TempBlob: Codeunit "Temp Blob";
-        OutStream: OutStream;
         FileInStream: InStream;
+        OutStream: OutStream;
     begin
         // stream base64 data in blob
         TempBlob.CreateOutStream(OutStream);
@@ -81,8 +81,8 @@ codeunit 5079259 "BET FN EDI DragDrop Management" implements "BET ADD DragDrop"
     [NonDebuggable]
     local procedure GetAuth(): Interface "Storage Service Authorization"
     var
-        StorageServiceAuthorization: Codeunit "Storage Service Authorization";
         BETFNEDIAzBlobStorage: Codeunit "BET FN EDI Az Blob Storage";
+        StorageServiceAuthorization: Codeunit "Storage Service Authorization";
         Authorization: Interface "Storage Service Authorization";
     begin
         GetEDISetup();

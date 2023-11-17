@@ -19,23 +19,19 @@ table 5079262 "BET FN Order Correction Line"
     {
         field(1; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
             TableRelation = "BET FN Order Correction Header";
         }
         field(2; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(4; "Posting Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Posting Date';
         }
         field(10; Type; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Type';
             OptionCaption = 'Substitute,Cancel,New Shipment Date,,,,,Order Text';
             OptionMembers = Substitute,Cancel,"New Shipment Date",,,,,"Order Text";
@@ -54,7 +50,6 @@ table 5079262 "BET FN Order Correction Line"
         }
         field(11; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -88,7 +83,6 @@ table 5079262 "BET FN Order Correction Line"
         }
         field(12; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
@@ -101,7 +95,6 @@ table 5079262 "BET FN Order Correction Line"
         }
         field(13; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
 
@@ -113,7 +106,6 @@ table 5079262 "BET FN Order Correction Line"
         }
         field(14; Size; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
 
@@ -125,7 +117,6 @@ table 5079262 "BET FN Order Correction Line"
         }
         field(15; "Variant Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
 
@@ -156,7 +147,6 @@ table 5079262 "BET FN Order Correction Line"
         }
         field(20; "Substitute Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Substitute Item No.';
             TableRelation = Item;
 
@@ -185,7 +175,6 @@ table 5079262 "BET FN Order Correction Line"
         }
         field(21; "Substitute Colour"; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Substitute Colour';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Substitute Item No."));
@@ -197,7 +186,6 @@ table 5079262 "BET FN Order Correction Line"
         }
         field(22; "Substitute Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Substitute Size Run';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Substitute Item No."));
 
@@ -208,7 +196,6 @@ table 5079262 "BET FN Order Correction Line"
         }
         field(23; "Substitute Size"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Substitute Size';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Substitute Size Run"));
 
@@ -219,7 +206,6 @@ table 5079262 "BET FN Order Correction Line"
         }
         field(25; "Substitute Variant Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Substitute Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Substitute Item No."));
 
@@ -250,7 +236,6 @@ table 5079262 "BET FN Order Correction Line"
         }
         field(27; "New Shipment Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'New Shipment Date';
 
             trigger OnValidate()
@@ -263,17 +248,14 @@ table 5079262 "BET FN Order Correction Line"
         }
         field(30; Description; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(31; "Description 2"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description 2';
         }
         field(40; "Item No. 2"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No. 2';
 
             trigger OnLookup()
@@ -306,7 +288,6 @@ table 5079262 "BET FN Order Correction Line"
         }
         field(41; "Substitute Item No. 2"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Substitute Item No. 2';
 
             trigger OnLookup()
@@ -339,7 +320,6 @@ table 5079262 "BET FN Order Correction Line"
         }
         field(42; "Substitute Item Description"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Substitute Item Description';
         }
     }
@@ -530,8 +510,8 @@ table 5079262 "BET FN Order Correction Line"
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
-        ItemVariant_LT: Record "Item Variant";
         SizesAss_LT: Record "BET FN Sizes Assigned";
+        ItemVariant_LT: Record "Item Variant";
     begin
         if CorrectionDocumentLine_PT."Item No." = '' then
             exit;
@@ -563,8 +543,8 @@ table 5079262 "BET FN Order Correction Line"
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
-        ItemVariant_LT: Record "Item Variant";
         SizesAss_LT: Record "BET FN Sizes Assigned";
+        ItemVariant_LT: Record "Item Variant";
     begin
         if CorrectionDocumentLine_PT."Item No." = '' then
             exit;

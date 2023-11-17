@@ -271,7 +271,7 @@ report 5079376 "BET FN Physical Invt Lt FN"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -301,34 +301,34 @@ report 5079376 "BET FN Physical Invt Lt FN"
     end;
 
     var
-        MBLZ_GT: Record "Item Journal Line";
         EAN_GT: Record "BET FN EAN";
+        MBLZ_GT: Record "Item Journal Line";
         ShowCalculateQuantity_G: Boolean;
+        IdentNo_G: Code[20];
+        PostingDate_G: Date;
         CalcPurchAmount_G: Decimal;
         CalcSalesAmount_G: Decimal;
-        IdentNo_G: Code[20];
         Alternatively_with_or_without_Calculated_QuantityCaptionLbl: Label 'Alternatively with or without Calculated Quantity';
-        List_of_the_calculated_Inventory_Items_with_Ident_Numbers_EANCaptionLbl: Label 'List of the calculated Inventory Items with Ident Numbers/EAN';
-        Physical_Inventory_List_with_Ident_No__EANCaptionLbl: Label 'Physical Inventory List with Ident No./EAN';
         BEDAV_Microsoft_Dynamics_NAV_FashionCaptionLbl: Label 'BEDAV Microsoft Dynamics NAV Fashion';
-        Example_EvaluationCaptionLbl: Label 'Example Evaluation';
-        Physical_Inventory_ListCaptionLbl: Label 'Physical Inventory List';
-        PageCaptionLbl: Label 'Page';
-        Vendor_Item_No_CaptionLbl: Label 'Vendor Item No.';
-        Item_No_CaptionLbl: Label 'Item No.';
+        ColourCaptionLbl: Label 'Colour';
         DescriptionCaptionLbl: Label 'Description';
+        Div_CaptionLbl: Label 'Div.';
+        Example_EvaluationCaptionLbl: Label 'Example Evaluation';
         Ident_No__EANCaptionLbl: Label 'Ident No./EAN';
+        Item_No_CaptionLbl: Label 'Item No.';
+        List_of_the_calculated_Inventory_Items_with_Ident_Numbers_EANCaptionLbl: Label 'List of the calculated Inventory Items with Ident Numbers/EAN';
+        PageCaptionLbl: Label 'Page';
+        Physical_Inventory_List_with_Ident_No__EANCaptionLbl: Label 'Physical Inventory List with Ident No./EAN';
+        Physical_Inventory_ListCaptionLbl: Label 'Physical Inventory List';
+        Purch__AmountCaptionLbl: Label 'Purch. Amount';
+        Qty___Inv__CaptionLbl: Label 'Qty. (Inv.)';
+        Qty__Calc__CaptionLbl: Label 'Qty.(Calc.)';
         Rec__DateCaptionLbl: Label 'Rec. Date';
         SizeCaptionLbl: Label 'Size';
-        Div_CaptionLbl: Label 'Div.';
-        Qty__Calc__CaptionLbl: Label 'Qty.(Calc.)';
-        Purch__AmountCaptionLbl: Label 'Purch. Amount';
-        Whole_Sales_AmountCaptionLbl: Label 'Whole Sales Amount';
-        Qty___Inv__CaptionLbl: Label 'Qty. (Inv.)';
-        ColourCaptionLbl: Label 'Colour';
-        TotalCaptionLbl: Label 'Total';
         TotalCaption_Control1117300026Lbl: Label 'Total';
-        PostingDate_G: Date;
+        TotalCaptionLbl: Label 'Total';
+        Vendor_Item_No_CaptionLbl: Label 'Vendor Item No.';
+        Whole_Sales_AmountCaptionLbl: Label 'Whole Sales Amount';
 
     procedure SetRec(var MBLZ_PT: Record "Item Journal Line")
     begin

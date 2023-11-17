@@ -8,60 +8,51 @@ page 5232725 "BET FN Pickg Prpsl Line FactB"
     Editable = false;
     PageType = CardPart;
     SourceTable = "BET FN Picking Proposal Line";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             field("Item No."; Rec."Item No.")
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Item No.';
+                ToolTip = 'Specifies the Item No.';
             }
             field("Item No. 2"; Rec."Item No. 2")
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Item No. 2.';
+                ToolTip = 'Specifies the Item No. 2.';
             }
             field("Colour Code"; Rec."Colour Code")
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Colour Code.';
+                ToolTip = 'Specifies the Colour Code.';
             }
             field("Size Run Code"; Rec."Size Run Code")
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Size Run Code.';
+                ToolTip = 'Specifies the Size Run Code.';
             }
             field(Size; Rec.Size)
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Size.';
+                ToolTip = 'Specifies the Size.';
             }
             field(Quantity; Rec.Quantity)
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Quantity.';
+                ToolTip = 'Specifies the Quantity.';
             }
             field("Source Quantity"; Rec."Source Quantity")
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Source Quantity.';
+                ToolTip = 'Specifies the Source Quantity.';
             }
             field("Outst. Qty. in Whse. Shipment"; Rec."Outst. Qty. in Whse. Shipment")
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Outstanding Quantity in Warehouse Shipment.';
+                ToolTip = 'Specifies the Outstanding Quantity in Warehouse Shipment.';
             }
             field("Qty. not allocated"; Rec."Qty. not allocated")
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the quantity that is not allocated.';
+                ToolTip = 'Specifies the quantity that is not allocated.';
             }
             field("Allocateable Qty."; AllocateableQty_G)
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Allocateable Quantity.';
+                ToolTip = 'Specifies the Allocateable Quantity.';
                 BlankZero = true;
                 Caption = 'Quantity Allocateable';
                 DecimalPlaces = 0 : 2;

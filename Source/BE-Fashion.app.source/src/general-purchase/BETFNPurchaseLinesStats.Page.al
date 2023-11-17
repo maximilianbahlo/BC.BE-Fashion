@@ -11,12 +11,11 @@ page 5232543 "BET FN Purchase Lines Stats"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             field(Quantity; Quantity_G)
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Quantity.';
+                ToolTip = 'Specifies the Quantity.';
                 BlankZero = true;
                 Caption = 'Quantity';
                 DecimalPlaces = 0 : 5;
@@ -24,8 +23,7 @@ page 5232543 "BET FN Purchase Lines Stats"
             }
             field("Outstanding Quantity"; OutstandingQuantity_G)
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Outstanding Quantity.';
+                ToolTip = 'Specifies the Outstanding Quantity.';
                 BlankZero = true;
                 Caption = 'Outstanding Quantity';
                 DecimalPlaces = 0 : 5;
@@ -33,8 +31,7 @@ page 5232543 "BET FN Purchase Lines Stats"
             }
             field("Received Quantity"; ReceivedQuantity_G)
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Received Quantity.';
+                ToolTip = 'Specifies the Received Quantity.';
                 BlankZero = true;
                 Caption = 'Quantity Received';
                 DecimalPlaces = 0 : 5;
@@ -42,8 +39,7 @@ page 5232543 "BET FN Purchase Lines Stats"
             }
             field("Received Not Inv. Quantity"; ReceivedNotInvQuantity_G)
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Received Not Inv. Quantity.';
+                ToolTip = 'Specifies the Received Not Inv. Quantity.';
                 BlankZero = true;
                 Caption = 'Quantity Received not Invoiced';
                 DecimalPlaces = 0 : 5;
@@ -51,8 +47,7 @@ page 5232543 "BET FN Purchase Lines Stats"
             }
             field("Overshipped Quantity"; OvershippedQuantity_G)
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Overshipped Quantity.';
+                ToolTip = 'Specifies the Overshipped Quantity.';
                 BlankZero = true;
                 Caption = 'Quantity overship';
                 DecimalPlaces = 0 : 5;
@@ -60,40 +55,35 @@ page 5232543 "BET FN Purchase Lines Stats"
             }
             field("Amount (LCY)"; AmountLCY_G)
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Amount (LCY).';
+                ToolTip = 'Specifies the Amount (LCY).';
                 BlankZero = true;
                 Caption = 'Amount (LCY)';
                 Editable = false;
             }
             field("Outstanding Amount (LCY)"; OutstandingAmountLCY_G)
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Outstanding Amount (LCY).';
+                ToolTip = 'Specifies the Outstanding Amount (LCY).';
                 BlankZero = true;
                 Caption = 'Amount Outstanding (LCY)';
                 Editable = false;
             }
             field("Received Amount (LCY)"; ReceivedAmountLCY_G)
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Received Amount (LCY).';
+                ToolTip = 'Specifies the Received Amount (LCY).';
                 BlankZero = true;
                 Caption = 'Amount (LCY) received';
                 Editable = false;
             }
             field("Received Not Invoiced Amount (LCY)"; ReceivedNotInvoicedAmountLCY_G)
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Received Not Invoiced Amount (LCY).';
+                ToolTip = 'Specifies the Received Not Invoiced Amount (LCY).';
                 BlankZero = true;
                 Caption = 'Amount (LCY) received not invoiced';
                 Editable = false;
             }
             field("Overshipped Amount (LCY)"; OvershippedAmountLCY_G)
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Overshipped Amount (LCY).';
+                ToolTip = 'Specifies the Overshipped Amount (LCY).';
                 BlankZero = true;
                 Caption = 'Amount (LCY) overship';
                 Editable = false;
@@ -106,23 +96,23 @@ page 5232543 "BET FN Purchase Lines Stats"
     }
 
     var
-        Quantity_G: Decimal;
-        OutstandingQuantity_G: Decimal;
-        ReceivedQuantity_G: Decimal;
-        ReceivedNotInvQuantity_G: Decimal;
-        OvershippedQuantity_G: Decimal;
         AmountLCY_G: Decimal;
         OutstandingAmountLCY_G: Decimal;
+        OutstandingQuantity_G: Decimal;
+        OvershippedAmountLCY_G: Decimal;
+        OvershippedQuantity_G: Decimal;
+        Quantity_G: Decimal;
         ReceivedAmountLCY_G: Decimal;
         ReceivedNotInvoicedAmountLCY_G: Decimal;
-        OvershippedAmountLCY_G: Decimal;
+        ReceivedNotInvQuantity_G: Decimal;
+        ReceivedQuantity_G: Decimal;
 
     procedure CalculateTotals(var PurchaseLine_PT: Record "Purchase Line"): Boolean
     var
-        Window_L: Dialog;
-        Index_L: Integer;
-        Count_L: Integer;
         Price_L: Decimal;
+        Window_L: Dialog;
+        Count_L: Integer;
+        Index_L: Integer;
         LineCount_L: Integer;
         ContinueQst: Label 'You have filtered %1 lines.Calcualtion can need a few minutes. Continue?', Comment = '%1';
     begin

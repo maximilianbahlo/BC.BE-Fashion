@@ -4,50 +4,39 @@
 /// </summary>
 codeunit 5138641 "BET FN Scenario Mgt"
 {
-    // 090624 : Monatswerte des aktuellen Monats werden nur anteilig ermittelt (Bsp.: bei 10.000 Euro Gesamtumsatz
-    //          für den Juni wird am 20.06. ein Wert von 6.666,67 Euro ermittelt)
-    // 090624_2 : Initialisierung der Prozentverteilung bei Monaten, wenn Datumsangaben geändert werden
-    // 090630 : vor dem Erstellen der Posten prüfen, ob auch alle aktiven Dimensionszeilen einen Prozentanteil <> 0 haben
-    // 090701 : es darf nur ein Szenario aktiv sein
-    // 
-    // BEDAV LINK 120224 : bei Verwendung von Artikeln: Artikelpreis verwenden
 
-
-    trigger OnRun()
-    begin
-    end;
 
     var
-        DateTime_G: DateTime;
-        Window_G: Dialog;
-        Window2_G: Dialog;
-        LinesWithoutDate_G: Integer;
-        LinesComplete_G: Integer;
-        Counter_G: Integer;
-        MonthPercentArray_G: array[12] of Decimal;
-        PastDays_G: Integer;
-        NextDays_G: Integer;
         CurrentMonth_G: Date;
+        DateTime_G: DateTime;
+        MonthPercentArray_G: array[12] of Decimal;
+        Window2_G: Dialog;
+        Window_G: Dialog;
+        Counter_G: Integer;
+        LinesComplete_G: Integer;
+        LinesWithoutDate_G: Integer;
+        NextDays_G: Integer;
+        PastDays_G: Integer;
 
     procedure CreateFashionStatisticEntries(Scenario_P: Code[20])
     var
+        FSE_LT: Record "BET FN Fashion Statistic Entry";
         Scenario_LT: Record "BET FN Scenario";
         ScenarioDimension_LT: Record "BET FN Scenario Dimension";
         ScenarioDimLine_LT: Record "BET FN Scenario Dimension Line";
-        FSE_LT: Record "BET FN Fashion Statistic Entry";
         Date_LT: Record Date;
-        LfdNo_L: Integer;
-        Fluctuation_L: Decimal;
-        Time1_L: Time;
-        Time2_L: Time;
-        RandomFactor_L: Decimal;
         DimWithZeroLine_L: Code[20];
+        Fluctuation_L: Decimal;
+        RandomFactor_L: Decimal;
+        LfdNo_L: Integer;
+        CreateStatisticsEntriesForScenarioQst: Label 'Create statistic entries for scenario %1?', Comment = '%1';
         CreatingInventoryForScenarioLbl: Label 'Creating inventory for scenario #1##########\@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@', Comment = '%1 %2';
         CreatingStatisticsEntriesForScenarioLbl: Label 'Creating statistic entries for scenario #1##########\@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@', Comment = '%1 %2';
-        DimensionHasActiveLinesWithPercentileQst: Label 'Dimension %1 has active lines with percentage = 0.\Continue anyway?', Comment = '%1';
-        DeleteStatisticsEntriesQst: Label 'Delete all statistic entries?';
         DeleteEntriesLbl: Label 'Deleting entries...';
-        CreateStatisticsEntriesForScenarioQst: Label 'Create statistic entries for scenario %1?', Comment = '%1';
+        DeleteStatisticsEntriesQst: Label 'Delete all statistic entries?';
+        DimensionHasActiveLinesWithPercentileQst: Label 'Dimension %1 has active lines with percentage = 0.\Continue anyway?', Comment = '%1';
+        Time1_L: Time;
+        Time2_L: Time;
     begin
         Time1_L := Time();
 
@@ -178,16 +167,16 @@ codeunit 5138641 "BET FN Scenario Mgt"
     procedure CreateFSELines(var LfdNo_R: Integer; var FSE_RT: Record "BET FN Fashion Statistic Entry"; Scenario_P: Code[20]; Dimension_P: Code[20]; var Fluctuation_P: Decimal)
     var
         Scenario_LT: Record "BET FN Scenario";
-        ScenarioDimension_LT: Record "BET FN Scenario Dimension";
         ScenarioDimension2_LT: Record "BET FN Scenario Dimension";
+        ScenarioDimension_LT: Record "BET FN Scenario Dimension";
         ScenarioDimLine_LT: Record "BET FN Scenario Dimension Line";
         Item_LT: Record Item;
         InsertMode_L: Boolean;
-        Fluctuation_L: Decimal;
+        AvgPrice_L: Decimal;
         Calculation_L: Decimal;
         CalculationWR_L: Decimal;
-        AvgPrice_L: Decimal;
         Factor_L: Decimal;
+        Fluctuation_L: Decimal;
     begin
         Scenario_LT.Get(Scenario_P);
         ScenarioDimension_LT.Get(Scenario_P, Dimension_P);
@@ -334,14 +323,14 @@ codeunit 5138641 "BET FN Scenario Mgt"
     procedure CreateFSEInventoryLines(var LfdNo_R: Integer; var FSE_RT: Record "BET FN Fashion Statistic Entry"; Scenario_P: Code[20]; Dimension_P: Code[20]; var Fluctuation_P: Decimal)
     var
         Scenario_LT: Record "BET FN Scenario";
-        ScenarioDimension_LT: Record "BET FN Scenario Dimension";
         ScenarioDimension2_LT: Record "BET FN Scenario Dimension";
+        ScenarioDimension_LT: Record "BET FN Scenario Dimension";
         ScenarioDimLine_LT: Record "BET FN Scenario Dimension Line";
         Item_LT: Record Item;
         InsertMode_L: Boolean;
-        Fluctuation_L: Decimal;
-        Calculation_L: Decimal;
         AvgPrice_L: Decimal;
+        Calculation_L: Decimal;
+        Fluctuation_L: Decimal;
     begin
         //### rekursives Durchlaufen aller Dimensionen (außer Datum) und Anlegen der Bestandszeilen:
         Scenario_LT.Get(Scenario_P);
@@ -410,22 +399,22 @@ codeunit 5138641 "BET FN Scenario Mgt"
 
     procedure CreatePurchaseStatisticEntries(Scenario_P: Code[20])
     var
+        PSE_LT: Record "BET FN Purchase Statistic Ent";
         Scenario_LT: Record "BET FN Scenario";
         ScenarioDimension_LT: Record "BET FN Scenario Dimension";
         ScenarioDimLine_LT: Record "BET FN Scenario Dimension Line";
-        PSE_LT: Record "BET FN Purchase Statistic Ent";
         Date_LT: Record Date;
-        LfdNo_L: Integer;
-        Fluctuation_L: Decimal;
-        Time1_L: Time;
-        Time2_L: Time;
-        PurchaseValueCost_L: Decimal;
-        OutstAmNet_L: Decimal;
-        MonthCount_L: Integer;
         DimWithZeroLine_L: Code[20];
-        DimensionHasActiveLinesWithPercentileQst: Label 'Dimension %1 has active lines with percentage = 0.\Continue anyway?', Comment = '%1';
+        Fluctuation_L: Decimal;
+        OutstAmNet_L: Decimal;
+        PurchaseValueCost_L: Decimal;
+        LfdNo_L: Integer;
+        MonthCount_L: Integer;
         DeleteEntriesLbl: Label 'Deleting entries...';
         DeleteOrderEntriesAndCreateValuesForScenarioQst: Label 'Delete all order entries and create new values for scenario %1?', Comment = '%1';
+        DimensionHasActiveLinesWithPercentileQst: Label 'Dimension %1 has active lines with percentage = 0.\Continue anyway?', Comment = '%1';
+        Time1_L: Time;
+        Time2_L: Time;
     begin
         //### - akt. + 4 Monate zurück + 7 Monate vorwärts = 12 Monate mit 100%
         //### - %-Satz des in Bestellungen befindlichen gesamten Jahres-WE: 40%
@@ -511,13 +500,13 @@ codeunit 5138641 "BET FN Scenario Mgt"
     procedure CreatePSELines(var LfdNo_R: Integer; var PSE_RT: Record "BET FN Purchase Statistic Ent"; Scenario_P: Code[20]; Dimension_P: Code[20]; var Fluctuation_P: Decimal; OutstAmNet_P: Decimal; MonthCount_P: Integer)
     var
         Scenario_LT: Record "BET FN Scenario";
-        ScenarioDimension_LT: Record "BET FN Scenario Dimension";
         ScenarioDimension2_LT: Record "BET FN Scenario Dimension";
+        ScenarioDimension_LT: Record "BET FN Scenario Dimension";
         ScenarioDimLine_LT: Record "BET FN Scenario Dimension Line";
         Item_LT: Record Item;
-        Fluctuation_L: Decimal;
-        Calculation_L: Decimal;
         AvgPrice_L: Decimal;
+        Calculation_L: Decimal;
+        Fluctuation_L: Decimal;
     begin
         Scenario_LT.Get(Scenario_P);
 
@@ -612,9 +601,9 @@ codeunit 5138641 "BET FN Scenario Mgt"
         ScenarioDimLineNew_LT: Record "BET FN Scenario Dimension Line";
         InputPage_LP: Page "BET FN Planning Input Page";
         NewScenarioCode_L: Code[10];
-        EmptyScenarioCodeNotAllowedErr: Label 'Empty scenario code not allowed.';
         CopyScenarioQst: Label 'Copy scenario %1 to scenario %2?', Comment = '%1 %2';
         CreateCopyFromScenarioQst: Label 'Create copy of scenario %1?', Comment = '%1';
+        EmptyScenarioCodeNotAllowedErr: Label 'Empty scenario code not allowed.';
         InsertNewScenarioCodeLbl: Label 'Insert new scenario code.';
     begin
         if not Confirm(CreateCopyFromScenarioQst, false, Scenario_P) then
@@ -669,9 +658,9 @@ codeunit 5138641 "BET FN Scenario Mgt"
 
     procedure GetRandomFluctuation(Scenario_PT: Record "BET FN Scenario"): Decimal
     var
-        RandomNo_L: Integer;
-        NewFluctuation_L: Decimal;
         DateTime_L: DateTime;
+        NewFluctuation_L: Decimal;
+        RandomNo_L: Integer;
     begin
         //### hier erfolgt die Zufallszahlengenerierung für die Abweichungen:
 
@@ -694,12 +683,12 @@ codeunit 5138641 "BET FN Scenario Mgt"
 
     procedure SetFashStatEntryDimension(ScenarioDimension_PT: Record "BET FN Scenario Dimension"; var FSE_RT: Record "BET FN Fashion Statistic Entry"; DimLineCode_P: Code[20])
     var
-        PlanLevel_LT: Record "BET FN Planning Level";
-        ItemCat_LT: Record "Item Category";
         MainWG_LT: Record "BET FN Main Waregroup";
-        Item_LT: Record Item;
-        Location_LT: Record Location;
+        PlanLevel_LT: Record "BET FN Planning Level";
         Customer_LT: Record Customer;
+        Item_LT: Record Item;
+        ItemCat_LT: Record "Item Category";
+        Location_LT: Record Location;
         RR_L: RecordRef;
         FR_L: FieldRef;
     begin
@@ -775,10 +764,10 @@ codeunit 5138641 "BET FN Scenario Mgt"
 
     procedure SetPSEDimension(ScenarioDimension_PT: Record "BET FN Scenario Dimension"; var PSE_RT: Record "BET FN Purchase Statistic Ent"; DimLineCode_P: Code[20])
     var
-        PlanLevel_LT: Record "BET FN Planning Level";
-        ItemCat_LT: Record "Item Category";
         MainWG_LT: Record "BET FN Main Waregroup";
+        PlanLevel_LT: Record "BET FN Planning Level";
         Item_LT: Record Item;
+        ItemCat_LT: Record "Item Category";
         RR_L: RecordRef;
         FR_L: FieldRef;
     begin

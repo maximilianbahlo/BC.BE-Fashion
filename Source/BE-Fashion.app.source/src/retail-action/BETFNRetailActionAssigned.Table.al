@@ -10,22 +10,20 @@ table 5079257 "BET FN Retail Action Assigned"
     //                      - Erweiterung Primärschlüssel um Colour Code (Feld war bereits vorhanden)
 
     Caption = 'Retail Action Assigned';
-    DrillDownPageID = "BET FN Retail Actions";
-    LookupPageID = "BET FN Retail Actions";
+    DrillDownPageId = "BET FN Retail Actions";
+    LookupPageId = "BET FN Retail Actions";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             NotBlank = true;
             TableRelation = Item;
         }
         field(2; "Action"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Action';
             NotBlank = true;
             TableRelation = Campaign;
@@ -40,7 +38,6 @@ table 5079257 "BET FN Retail Action Assigned"
         }
         field(4; "Page"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Page';
         }
         field(5; "Item Description"; Text[100])
@@ -89,7 +86,6 @@ table 5079257 "BET FN Retail Action Assigned"
         }
         field(21; "Unit Price"; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 2;
             Caption = 'Unit Price';
@@ -97,13 +93,11 @@ table 5079257 "BET FN Retail Action Assigned"
         }
         field(22; "Price Includes VAT"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Price Includes VAT';
             InitValue = true;
         }
         field(23; "Currency Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Currency Code';
             TableRelation = Currency;
         }
@@ -117,7 +111,6 @@ table 5079257 "BET FN Retail Action Assigned"
         }
         field(25; "Colour Code"; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
@@ -126,7 +119,6 @@ table 5079257 "BET FN Retail Action Assigned"
         {
 
             Caption = 'Campaign Starting Date';
-            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
             Editable = false;
         }
@@ -134,7 +126,6 @@ table 5079257 "BET FN Retail Action Assigned"
         {
 
             Caption = 'Campaign Ending Date';
-            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
             Editable = false;
         }
@@ -142,7 +133,6 @@ table 5079257 "BET FN Retail Action Assigned"
         {
 
             Caption = 'Status';
-            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
             Editable = false;
             OptionCaption = 'Open,Released,Finished';
@@ -152,28 +142,24 @@ table 5079257 "BET FN Retail Action Assigned"
         {
 
             Caption = 'Canceled';
-            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
         }
         field(30; "Action Profit %"; Decimal)
         {
 
             Caption = 'Action Profit %';
-            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
         }
         field(31; "Gross Sales Profit %"; Decimal)
         {
 
             Caption = 'Gross Sales Profit %';
-            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
         }
         field(32; "Action Reduction %"; Decimal)
         {
 
             Caption = 'Action Reduction %';
-            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
             MaxValue = 100;
             MinValue = 0;
@@ -182,42 +168,36 @@ table 5079257 "BET FN Retail Action Assigned"
         {
 
             Caption = 'Rounded Prices';
-            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
         }
         field(34; "Vendor Item No."; Code[35])
         {
 
             Caption = 'Vendor Item No.';
-            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
         }
         field(35; "Enter Sequence No."; Integer)
         {
 
             Caption = 'Enter Sequence No.';
-            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
         }
         field(36; "Unit Cost"; Decimal)
         {
 
             Caption = 'Unit Cost';
-            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
         }
         field(37; "Campaign Unit Price"; Decimal)
         {
 
             Caption = 'Campaign Unit Price';
-            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
         }
         field(38; "Expected Receipt Date"; Date)
         {
 
             Caption = 'Expected Receipt Date';
-            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
             Editable = false;
         }
@@ -225,7 +205,6 @@ table 5079257 "BET FN Retail Action Assigned"
         {
 
             Caption = 'Purchase Order No.';
-            DataClassification = CustomerContent;
             Description = 'beterna FD 05.09.18';
             TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
             //This property is currently not supported
@@ -236,7 +215,6 @@ table 5079257 "BET FN Retail Action Assigned"
         {
 
             Caption = 'Reduction';
-            DataClassification = CustomerContent;
             DecimalPlaces = 1 : 1;
             Description = 'beterna FD 05.09.18';
         }

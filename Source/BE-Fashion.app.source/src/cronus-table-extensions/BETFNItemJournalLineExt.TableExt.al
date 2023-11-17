@@ -64,7 +64,7 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
         {
             DataClassification = CustomerContent;
             Caption = 'Size Code';
-            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = FIELD("BET FN Size Run"));
+            TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("BET FN Size Run"));
 
             trigger OnValidate()
             var
@@ -292,8 +292,8 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
 
             trigger OnValidate()
             var
-                ItemCat_LT: Record "Item Category";
                 Item_LT: Record Item;
+                ItemCat_LT: Record "Item Category";
                 VATPostingSetup_LT: Record "VAT Posting Setup";
                 BETFNItemJnlLineFunctions: Codeunit "BET FN Item Jnl Line Funcs";
             begin
@@ -346,12 +346,12 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
 
             trigger OnValidate()
             var
-                ItemCat_LT: Record "Item Category";
                 Item_LT: Record Item;
+                ItemCat_LT: Record "Item Category";
                 VATPostingSetup_LT: Record "VAT Posting Setup";
                 BETFNItemJnlLineFunctions: Codeunit "BET FN Item Jnl Line Funcs";
-                OldUnitPrice_L: Decimal;
                 NewUnitPrice_L: Decimal;
+                OldUnitPrice_L: Decimal;
             begin
                 if "Entry Type" = "Entry Type"::Sale then begin
                     Item_LT.Get("Item No.");
@@ -541,9 +541,9 @@ tableextension 5079201 "BET FN Item Journal Line Ext" extends "Item Journal Line
         {
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
-            TableRelation = if ("Entry Type" = CONST(Purchase)) "BET FN Order Type".Code where(Type = CONST(Purchase))
+            TableRelation = if ("Entry Type" = const(Purchase)) "BET FN Order Type".Code where(Type = const(Purchase))
             else
-            if ("Entry Type" = CONST(Sale)) "BET FN Order Type".Code where(Type = const(Sale));
+            if ("Entry Type" = const(Sale)) "BET FN Order Type".Code where(Type = const(Sale));
         }
         field(5079368; "BET FN Discount Amount Gs LCY"; Decimal)
         {

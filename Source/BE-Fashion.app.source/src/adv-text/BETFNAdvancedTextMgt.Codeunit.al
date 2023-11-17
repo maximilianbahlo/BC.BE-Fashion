@@ -22,17 +22,17 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
 
     procedure InsertAdvancedTexts(DstRecRef_PRR: RecordRef; Unconditionally_P: Boolean; FieldNo_P: Integer; DeleteManuallyTexts_P: Boolean)
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseLine_LT: Record "Purchase Line";
         GLAccount_LT: Record "G/L Account";
         Item_LT: Record Item;
+        PurchaseHeader_LT: Record "Purchase Header";
+        PurchaseLine_LT: Record "Purchase Line";
         Resource_LT: Record Resource;
+        SalesHeader_LT: Record "Sales Header";
+        SalesLine_LT: Record "Sales Line";
         SrcRecRef_LRR: RecordRef;
         AutoText_L: Boolean;
-        Date_L: Date;
         LanguageCode_L: Code[10];
+        Date_L: Date;
     begin
         AutoText_L := false;
 
@@ -114,15 +114,15 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
 
     procedure AttachAdvancedText(SrcRecRef_PRR: RecordRef; DstRecRef_PRR: RecordRef; Date_P: Date; LanguageCode_P: Code[10]; Unconditionally_P: Boolean; DeleteManuallyTexts_P: Boolean)
     var
-        SrcAdvancedTextMgtHeader_LT: Record "BET FN Advanced Text Mgt Hdr";
-        SrcAdvancedTextMgtLine_LT: Record "BET FN Advanced Text Mgt Ln";
         DstAdvancedTextMgtHeader_LT: Record "BET FN Advanced Text Mgt Hdr";
+        SrcAdvancedTextMgtHeader_LT: Record "BET FN Advanced Text Mgt Hdr";
         DstAdvancedTextMgtLine_LT: Record "BET FN Advanced Text Mgt Ln";
-        SrcArray_L: array[4, 3] of Text;
-        DstArray_L: array[4, 3] of Text;
-        OverwriteTextsQst: Label 'There are already texts recorded. Do you want to overwrite this texts?';
-        EditTextsQst: Label 'Do you want to edit the texts?';
+        SrcAdvancedTextMgtLine_LT: Record "BET FN Advanced Text Mgt Ln";
         EditExistingTextsQst: Label 'There are already texts recorded. Do you want to edit this texts?';
+        EditTextsQst: Label 'Do you want to edit the texts?';
+        OverwriteTextsQst: Label 'There are already texts recorded. Do you want to overwrite this texts?';
+        DstArray_L: array[4, 3] of Text;
+        SrcArray_L: array[4, 3] of Text;
     begin
         //Textbausteine von Quelltabelle in Zieltabelle kopieren
         //Quell-RecRef
@@ -207,8 +207,8 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
 
     procedure IsAdvancedTextInFilter(var AdvancedTextMgtHeader_PT: Record "BET FN Advanced Text Mgt Hdr"; SrcRecRef_PRR: RecordRef; DstRecRef_PRR: RecordRef; Array_P: array[4, 3] of Text; Date_P: Date; LanguageCode_P: Code[10]): Boolean
     var
-        SalesLine_LT: Record "Sales Line";
         PurchaseLine_LT: Record "Purchase Line";
+        SalesLine_LT: Record "Sales Line";
         i: Integer;
     begin
         //Quelltexte abfiltern...
@@ -338,9 +338,9 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
     var
         ConfigValidateManagement_LC: Codeunit "Config. Validate Management";
         FieldRef_LFR: FieldRef;
-        KeyRef_LKR: KeyRef;
         i: Integer;
         OptionValue_L: Integer;
+        KeyRef_LKR: KeyRef;
         OnlyForOneKeyFieldErr: Label 'Fashion Extended Text is currently designed only for %1 key fields.', Comment = '%1';
     begin
         //Text-Array befüllen
@@ -370,9 +370,9 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
 
     procedure CreateFailureMessage(AdvancedTextArray_P: array[4, 3] of Text) FailureMessage: Text
     var
+        i: Integer;
         ForTxt: Label 'For';
         NoTextsRecordedTxt: Label 'are no texts recorded.';
-        i: Integer;
     begin
         FailureMessage := ForTxt;
 
@@ -432,17 +432,17 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
 
     procedure CheckSelectedFields(TableNo_P: Integer; FieldNo_P: Integer)
     var
+        Object_LT: Record AllObjWithCaption;
         AdvancedTextMgtTable_LT: Record "BET FN Advanced Text Mgt Tab";
         AdvTextMgtTableCatAss_LT: Record "BET FN Adv Txt Mgt Tab Cat";
-        Object_LT: Record "AllObjWithCaption";
         RecRef_LRR: RecordRef;
         FieldRef_LFR: FieldRef;
-        TableCaption_L: Text;
-        FromFieldNo_L: Integer;
-        ToFieldNo_L: Integer;
-        i: Integer;
-        CannotBeSetForTableErr: Label '%1 cannot be set for Table %2 in %3.', Comment = '%1, %2, %3';
         BooleanBuffer_L: Boolean;
+        FromFieldNo_L: Integer;
+        i: Integer;
+        ToFieldNo_L: Integer;
+        CannotBeSetForTableErr: Label '%1 cannot be set for Table %2 in %3.', Comment = '%1, %2, %3';
+        TableCaption_L: Text;
     begin
         if TableNo_P = 0 then
             exit;

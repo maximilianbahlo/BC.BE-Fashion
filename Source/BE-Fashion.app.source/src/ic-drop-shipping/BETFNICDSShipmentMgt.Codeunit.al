@@ -13,9 +13,9 @@ codeunit 5079374 "BET FN ICDS Shipment Mgt."
 
     procedure SetFinalCustomerForICDSSalesOrder(var BETFNPickgPrpslPreselDtl: Record "BET FN Pickg Prpsl Presel Dtl"; SalesLine: Record "Sales Line"; var DecBuffer: Decimal)
     var
+        BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
         SalesHeader: Record "Sales Header";
         SalesLine2: Record "Sales Line";
-        BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
     begin
         if BETFNIntercompanySetup.Get() and BETFNIntercompanySetup."IC Drop Shipping" then
             if SalesHeader.Get(SalesLine."Document Type", SalesLine."Document No.") and SalesHeader."BET FN IC Drop Shipping" and (SalesHeader."BET FN Final Customer No." <> '') then begin
@@ -29,8 +29,8 @@ codeunit 5079374 "BET FN ICDS Shipment Mgt."
 
     procedure SetFinalCustomerInPstdWhseShptPrint(PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header"; var DestinationNo: Code[20]): Boolean
     var
-        SalesHeader: Record "Sales Header";
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
+        SalesHeader: Record "Sales Header";
     begin
         if BETFNIntercompanySetup.Get() and BETFNIntercompanySetup."IC Drop Shipping" then
             if SalesHeader.Get(PostedWhseShipmentHeader."BET FN Source Subtype", PostedWhseShipmentHeader."BET FN Source No") and SalesHeader."BET FN IC Drop Shipping" and
@@ -44,9 +44,9 @@ codeunit 5079374 "BET FN ICDS Shipment Mgt."
 
     procedure SetFinalCustomerNoInPackageLabel(WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var CustomerNo: Code[20]; var CustomerName: Text[50])
     var
+        BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
         Customer: Record Customer;
         SalesHeader: Record "Sales Header";
-        BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
     begin
         if WarehouseShipmentHeader."BET FN Destination Type" = WarehouseShipmentHeader."BET FN Destination Type"::Customer then
             if BETFNIntercompanySetup.Get() and BETFNIntercompanySetup."IC Drop Shipping" then

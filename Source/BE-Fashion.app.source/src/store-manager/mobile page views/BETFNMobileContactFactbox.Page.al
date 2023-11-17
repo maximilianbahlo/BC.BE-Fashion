@@ -9,7 +9,7 @@ page 5594150 "BET FN Contact FactBox"
     UsageCategory = None;
     layout
     {
-        area(content)
+        area(Content)
         {
             group(SalesHistory1Year)
             {
@@ -20,7 +20,7 @@ page 5594150 "BET FN Contact FactBox"
                     ToolTip = 'Specifies how many purchases the contact made in the last year.';
                     ApplicationArea = All;
                     Visible = false;
-                    enabled = false;
+                    Enabled = false;
 
                     trigger OnDrillDown()
                     begin
@@ -61,7 +61,7 @@ page 5594150 "BET FN Contact FactBox"
                     ToolTip = 'Specifies how many purchases the contact made.';
                     ApplicationArea = All;
                     Visible = false;
-                    enabled = false;
+                    Enabled = false;
 
                     trigger OnDrillDown()
                     begin
@@ -102,8 +102,8 @@ page 5594150 "BET FN Contact FactBox"
                     DecimalPlaces = 0 : 1;
                     ToolTip = 'Specifies the average items per receipt.';
                     ApplicationArea = All;
-                    visible = false;
-                    enabled = false;
+                    Visible = false;
+                    Enabled = false;
                     // to be implemented in BE-POS
                 }
                 field(AmoutPerReceipt2; AmoutPerReceipt)
@@ -112,8 +112,8 @@ page 5594150 "BET FN Contact FactBox"
                     DecimalPlaces = 0 : 0;
                     ToolTip = 'Specifies the average amout per receipt.';
                     ApplicationArea = All;
-                    visible = false;
-                    enabled = false;
+                    Visible = false;
+                    Enabled = false;
                     // to be implemented in BE-POS
                 }
                 field(OpenVoucher2; OpenVoucher)
@@ -121,8 +121,8 @@ page 5594150 "BET FN Contact FactBox"
                     Caption = 'Open Vouchers';
                     ToolTip = 'Specifies the number of open vouchers.';
                     ApplicationArea = All;
-                    visible = false;
-                    enabled = false;
+                    Visible = false;
+                    Enabled = false;
                     // to be implemented in BE-Voucher/BE-POS
                 }
                 field(NoOfIItem2; NoOfIItem)

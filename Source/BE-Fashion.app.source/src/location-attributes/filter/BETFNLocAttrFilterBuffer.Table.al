@@ -28,8 +28,8 @@ table 5079275 "BET FN Loc Attr Filter Buffer"
 
             trigger OnValidate()
             var
-                LocationAttributeValue: Record "BET FN Loc Attr Value";
                 LocationAttribute: Record "BET FN Location Attribute";
+                LocationAttributeValue: Record "BET FN Loc Attr Value";
             begin
                 if Value <> '' then
                     if FindLocationAttributeCaseSensitive(LocationAttribute) then

@@ -22,7 +22,7 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
         {
 
             CalcFormula = exist("Purchase Line" where("Document Type" = const(Order),
-                                                       Type = CONST(Item),
+                                                       Type = const(Item),
                                                        "Item Category Code" = field(Code)));
             Caption = 'Open Purchase Orders exists';
             Editable = false;
@@ -81,8 +81,8 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
 
             trigger OnValidate()
             var
-                MainWaregroup_LT: Record "BET FN Main Waregroup";
                 FashionSetup_LT: Record "BET FN Fashion Setup";
+                MainWaregroup_LT: Record "BET FN Main Waregroup";
             begin
                 if "BET FN Division" <> '' then begin
                     FashionSetup_LT.Get();
@@ -104,8 +104,8 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
 
             trigger OnValidate()
             var
-                MainWaregroup_LT: Record "BET FN Main Waregroup";
                 FashionSetup_LT: Record "BET FN Fashion Setup";
+                MainWaregroup_LT: Record "BET FN Main Waregroup";
             begin
                 if "BET FN Main Waregroup" <> '' then begin
                     FashionSetup_LT.Get();

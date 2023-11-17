@@ -6,7 +6,7 @@ page 5407544 "BET FN Notification Tmplt View"
 {
     ApplicationArea = All;
     Caption = 'Notification Template View';
-    CardPageID = "BET FN Notification Tmplt Crd";
+    CardPageId = "BET FN Notification Tmplt Crd";
     DeleteAllowed = false;
     InsertAllowed = false;
     ModifyAllowed = false;
@@ -16,37 +16,32 @@ page 5407544 "BET FN Notification Tmplt View"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("No. of Receipents"; Rec."No. of Receipents")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Receipents.';
+                    ToolTip = 'Specifies the number of Receipents.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079201; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
-                ApplicationArea = All;
             }
         }
     }

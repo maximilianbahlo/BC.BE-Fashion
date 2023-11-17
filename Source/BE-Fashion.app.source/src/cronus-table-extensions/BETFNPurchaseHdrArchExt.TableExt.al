@@ -183,7 +183,7 @@ tableextension 5232569 "BET FN Purchase Hdr Arch Ext" extends "Purchase Header A
         field(5079447; "BET FN Total Quantity Items"; Decimal)
         {
 
-            CalcFormula = sum("Purchase Line".Quantity where("Document Type" = FIELD("Document Type"),
+            CalcFormula = sum("Purchase Line".Quantity where("Document Type" = field("Document Type"),
                                                               "Document No." = field("No."),
                                                               Type = const(Item)));
             Caption = 'Total Quantity Items';

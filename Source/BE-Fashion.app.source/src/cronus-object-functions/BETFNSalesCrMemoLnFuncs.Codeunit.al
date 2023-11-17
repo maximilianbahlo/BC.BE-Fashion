@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5138709 "BET FN Sales Cr Memo Ln Funcs"
 {
-    // beterna KWE 05.08.2019 - angelegt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure DeletePstdDocCommissionLines_FN(SalesCrMemoLine_PT: Record "Sales Cr.Memo Line")
     var

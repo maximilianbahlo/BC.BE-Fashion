@@ -25,9 +25,9 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
 
     procedure EDIErrorCodesArchive_DeleteOldData()
     var
-        EDISetup_LT: Record "BET FN EDI Setup";
-        Record2Delete_LT: Record "BET FN EDI Error Codes  Arch";
         Record2Delete2_LT: Record "BET FN EDI Error Codes  Arch";
+        Record2Delete_LT: Record "BET FN EDI Error Codes  Arch";
+        EDISetup_LT: Record "BET FN EDI Setup";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         DeleteDate_L: Date;
         i: Integer;
@@ -64,8 +64,8 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
     procedure INPRICATArchive_DeleteOldData()
     var
         EDISetup_LT: Record "BET FN EDI Setup";
-        Record2Delete_LT: Record "BET FN IN PRICAT Line Archive";
         Record2Delete2_LT: Record "BET FN IN PRICAT Line Archive";
+        Record2Delete_LT: Record "BET FN IN PRICAT Line Archive";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         DeleteDate_L: Date;
         i: Integer;
@@ -101,8 +101,8 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
     procedure INORDRSPArchive_DeleteOldData()
     var
         EDISetup_LT: Record "BET FN EDI Setup";
-        Record2Delete_LT: Record "BET FN IN ORDRSP Hdr Archive";
         Record2Delete2_LT: Record "BET FN IN ORDRSP Hdr Archive";
+        Record2Delete_LT: Record "BET FN IN ORDRSP Hdr Archive";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         DeleteDate_L: Date;
         i: Integer;
@@ -139,8 +139,8 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
     procedure INDESADVArchive_DeleteOldData()
     var
         EDISetup_LT: Record "BET FN EDI Setup";
-        Record2Delete_LT: Record "BET FN IN DESADV Header Arch";
         Record2Delete2_LT: Record "BET FN IN DESADV Header Arch";
+        Record2Delete_LT: Record "BET FN IN DESADV Header Arch";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         DeleteDate_L: Date;
         i: Integer;
@@ -177,8 +177,8 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
     procedure INREMADVArchive_DeleteOldData()
     var
         EDISetup_LT: Record "BET FN EDI Setup";
-        Record2Delete_LT: Record "BET FN IN REMADV Header Arch";
         Record2Delete2_LT: Record "BET FN IN REMADV Header Arch";
+        Record2Delete_LT: Record "BET FN IN REMADV Header Arch";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         DeleteDate_L: Date;
         i: Integer;
@@ -215,8 +215,8 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
     procedure INSLSRPTArchive_DeleteOldData()
     var
         EDISetup_LT: Record "BET FN EDI Setup";
-        Record2Delete_LT: Record "BET FN IN SLSRPT Header Arch";
         Record2Delete2_LT: Record "BET FN IN SLSRPT Header Arch";
+        Record2Delete_LT: Record "BET FN IN SLSRPT Header Arch";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         DeleteDate_L: Date;
         i: Integer;
@@ -253,8 +253,8 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
     procedure ININVOICEArchive_DeleteOldData()
     var
         EDISetup_LT: Record "BET FN EDI Setup";
-        Record2Delete_LT: Record "BET FN IN INVOIC Header Arch";
         Record2Delete2_LT: Record "BET FN IN INVOIC Header Arch";
+        Record2Delete_LT: Record "BET FN IN INVOIC Header Arch";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         DeleteDate_L: Date;
         i: Integer;
@@ -291,8 +291,8 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
     procedure ININVRPTArchive_DeleteOldData()
     var
         EDISetup_LT: Record "BET FN EDI Setup";
-        Record2Delete_LT: Record "BET FN IN INVRPT Header Arch";
         Record2Delete2_LT: Record "BET FN IN INVRPT Header Arch";
+        Record2Delete_LT: Record "BET FN IN INVRPT Header Arch";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         DeleteDate_L: Date;
         i: Integer;
@@ -329,8 +329,8 @@ codeunit 5079471 "BET FN Delete EDI Data Archive"
     procedure INORDERSArchive_DeleteOldData()
     var
         EDISetup_LT: Record "BET FN EDI Setup";
-        Record2Delete_LT: Record "BET FN IN ORDERS Header Arch";
         Record2Delete2_LT: Record "BET FN IN ORDERS Header Arch";
+        Record2Delete_LT: Record "BET FN IN ORDERS Header Arch";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         DeleteDate_L: Date;
         i: Integer;

@@ -7,34 +7,30 @@ table 5079388 "BET FN Sales Zone"
     // BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt
 
     Caption = 'Sales Zone';
-    DrillDownPageID = "BET FN Sales Zone";
-    LookupPageID = "BET FN Sales Zone";
+    DrillDownPageId = "BET FN Sales Zone";
+    LookupPageId = "BET FN Sales Zone";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
             Description = 'BEDAV USC 30.04.2013 Property NotBlank YES';
             NotBlank = true;
         }
         field(2; Description; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "Area Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Area Type';
             OptionCaption = 'Area,Corner,Shop';
             OptionMembers = "Area",Corner,Shop;
         }
         field(5; Brand; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Brand Code';
             Description = 'USC 30.11.11 Text => Code';
             TableRelation = "BET FN Brand";

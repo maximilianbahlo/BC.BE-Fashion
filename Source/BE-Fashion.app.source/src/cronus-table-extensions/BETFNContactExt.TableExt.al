@@ -29,8 +29,8 @@ tableextension 5407849 "BET FN Contact Ext" extends Contact
         {
 
             CalcFormula = sum("Value Entry"."BET FN Realized Gs Sales Amt" where("Source Type" = const(Customer),
-                                                                                 "Source No." = FIELD("BET FN Customer Number"),
-                                                                                 "Posting Date" = FIELD("Date Filter")));
+                                                                                 "Source No." = field("BET FN Customer Number"),
+                                                                                 "Posting Date" = field("Date Filter")));
             Caption = 'Turnover as Customer';
             Editable = false;
             FieldClass = FlowField;
@@ -50,7 +50,7 @@ tableextension 5407849 "BET FN Contact Ext" extends Contact
         }
         field(5079210; "BET FN Retail Actions"; Integer)
         {
-            CalcFormula = Count("Segment Line" WHERE("Contact No." = field("No.")));
+            CalcFormula = count("Segment Line" where("Contact No." = field("No.")));
             Caption = 'Retail Actions';
             Editable = false;
             FieldClass = FlowField;

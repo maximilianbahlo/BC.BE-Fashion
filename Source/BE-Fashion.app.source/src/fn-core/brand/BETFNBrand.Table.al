@@ -7,32 +7,28 @@ table 5079226 "BET FN Brand"
     // BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt
 
     Caption = 'Brand Code';
-    DrillDownPageID = "BET FN Brands List";
-    LookupPageID = "BET FN Brands List";
+    DrillDownPageId = "BET FN Brands List";
+    LookupPageId = "BET FN Brands List";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
             Description = 'USC 30.11.11 Text => Code, 30.04.2013 Property NotBlank YES';
             NotBlank = true;
         }
         field(2; "Own Brand"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Own Brand';
         }
         field(3; Description; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(5; Picture2; MediaSet)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture';
         }
     }

@@ -5,9 +5,6 @@
 codeunit 5407678 "BET FN MDE Control Line Mgt"
 {
 
-    trigger OnRun()
-    begin
-    end;
 
 
     procedure CreateControlLines(var MDEControlLine_PT: Record "BET FN MDE Control Line"; InitLines_P: Boolean)

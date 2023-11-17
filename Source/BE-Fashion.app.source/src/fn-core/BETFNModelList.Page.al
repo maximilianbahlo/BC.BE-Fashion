@@ -13,7 +13,7 @@ page 5138689 "BET FN Model List"
 
     ApplicationArea = All;
     Caption = 'Models';
-    CardPageID = "BET FN Model Card";
+    CardPageId = "BET FN Model Card";
     Editable = false;
     PageType = List;
     SourceTable = Item;
@@ -23,7 +23,7 @@ page 5138689 "BET FN Model List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
@@ -31,179 +31,147 @@ page 5138689 "BET FN Model List"
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                 }
                 field("No. 2"; Rec."No. 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No. 2.';
+                    ToolTip = 'Specifies the No. 2.';
                     Visible = false;
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Description 2"; Rec."Description 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description 2.';
+                    ToolTip = 'Specifies the Description 2.';
                     Visible = false;
                 }
                 field(Brand; Rec."BET FN Brand")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Brand.';
+                    ToolTip = 'Specifies the Brand.';
                 }
                 field("Brand Description"; Rec."BET FN Brand Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Brand Description.';
+                    ToolTip = 'Specifies the Brand Description.';
                 }
                 field(Collection; Rec."BET FN Collection")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Collection.';
+                    ToolTip = 'Specifies the Collection.';
                 }
                 field("Collection Description"; Rec."BET FN Collection Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Collection Description.';
+                    ToolTip = 'Specifies the Collection Description.';
                 }
                 field("Model Status"; Rec."BET FN Model Status")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Model Status.';
+                    ToolTip = 'Specifies the Model Status.';
                     Visible = false;
                 }
                 field("Division Description"; Rec."BET FN Division Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Division Description.';
+                    ToolTip = 'Specifies the Division Description.';
                     Visible = DivisionVisible;
                 }
                 field(Division; Rec."BET FN Division")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Division.';
+                    ToolTip = 'Specifies the Division.';
                     Visible = DivisionVisible;
                 }
                 field("Main Waregroup"; Rec."BET FN Main Waregroup")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Main Waregroup.';
+                    ToolTip = 'Specifies the Main Waregroup.';
                     Visible = MainWaregroupVisible;
                 }
                 field("Main Waregroup Description"; Rec."BET FN Main Waregroup Desc")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Main Waregroup Description.';
+                    ToolTip = 'Specifies the Main Waregroup Description.';
                     Visible = MainWaregroupVisible;
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Category Code.';
+                    ToolTip = 'Specifies the Item Category Code.';
                 }
                 field("Item Category Description"; Rec."BET FN Item Category Desc")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Category Description.';
+                    ToolTip = 'Specifies the Item Category Description.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor No.';
+                    ToolTip = 'Specifies the Vendor No.';
                 }
                 field("Vendor Name"; Rec."BET FN Vendor Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Name.';
+                    ToolTip = 'Specifies the Vendor Name.';
                 }
                 field("Vendor Item No."; Rec."Vendor Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Item No.';
+                    ToolTip = 'Specifies the Vendor Item No.';
                 }
                 field(Season; Rec."BET FN Season")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Season.';
+                    ToolTip = 'Specifies the Season.';
                 }
                 field("Routing No."; Rec."Routing No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Routing Number of the item.';
+                    ToolTip = 'Specifies the Routing Number of the item.';
                     Visible = false;
                 }
                 field("Base Unit of Measure"; Rec."Base Unit of Measure")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the base unit used to measure the item, such as piece, box, or pallet. The base unit of measure also serves as the conversion basis for alternate units of measure.';
+                    ToolTip = 'Specifies the base unit used to measure the item, such as piece, box, or pallet. The base unit of measure also serves as the conversion basis for alternate units of measure.';
                 }
                 field("Costing Method"; Rec."Costing Method")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies how the item''s cost flow is recorded and whether an actual or budgeted value is capitalized and used in the cost calculation.';
+                    ToolTip = 'Specifies how the item''s cost flow is recorded and whether an actual or budgeted value is capitalized and used in the cost calculation.';
                     Visible = false;
                 }
                 field("Cost is Adjusted"; Rec."Cost is Adjusted")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies whether the item''s unit cost has been adjusted, either automatically or manually.';
+                    ToolTip = 'Specifies whether the item''s unit cost has been adjusted, either automatically or manually.';
                 }
                 field("Inventory Posting Group"; Rec."Inventory Posting Group")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies links between business transactions made for the item and an inventory account in the general ledger, to group amounts for that item type.';
+                    ToolTip = 'Specifies links between business transactions made for the item and an inventory account in the general ledger, to group amounts for that item type.';
                     Visible = false;
                 }
                 field("Gen. Prod. Posting Group"; Rec."Gen. Prod. Posting Group")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the General Product Posting Group.';
+                    ToolTip = 'Specifies the General Product Posting Group.';
                     Visible = false;
                 }
                 field("VAT Prod. Posting Group"; Rec."VAT Prod. Posting Group")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the VAT Product Posting Group.';
+                    ToolTip = 'Specifies the VAT Product Posting Group.';
                     Visible = false;
                 }
                 field("Tariff No."; Rec."Tariff No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Tariff No.';
+                    ToolTip = 'Specifies the Tariff No.';
                 }
                 field("Country/Region of Origin Code"; Rec."Country/Region of Origin Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the code of the Country/Region of Origin.';
+                    ToolTip = 'Specifies the code of the Country/Region of Origin.';
                 }
                 field("Country/Region Purchased Code"; Rec."Country/Region Purchased Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the code of the Country/Region where the item was purchased.';
+                    ToolTip = 'Specifies the code of the Country/Region where the item was purchased.';
                 }
                 field("Gross Weight"; Rec."Gross Weight")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Gross Weight.';
+                    ToolTip = 'Specifies the Gross Weight.';
                 }
                 field("Net Weight"; Rec."Net Weight")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Net Weight.';
+                    ToolTip = 'Specifies the Net Weight.';
                 }
                 field("Production BOM No."; Rec."Production BOM No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Production BOM No.';
+                    ToolTip = 'Specifies the Production BOM No.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             // part(Control1901181707; "Item Picture Part")
             // {
@@ -212,30 +180,25 @@ page 5138689 "BET FN Model List"
             // }
             part(Control1905559407; "BET FN Model Assgd Colrs FactB")
             {
-                ApplicationArea = All;
                 SubPageLink = "Item No." = field("No.");
                 Visible = true;
             }
             part(Control1905559507; "BET FN Model Variants FactB")
             {
-                ApplicationArea = All;
                 SubPageLink = "No." = field("No.");
                 Visible = true;
             }
             part("Quality Checks"; "BET FN Quality Check Ovv FactB")
             {
-                ApplicationArea = All;
                 Caption = 'Quality Checks';
                 SubPageLink = "Item No." = field("No.");
             }
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -243,16 +206,15 @@ page 5138689 "BET FN Model List"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group(Model)
             {
                 Caption = 'Model';
                 action(BETFNExtDocsNew)
                 {
-                    ApplicationArea = All;
                     Caption = 'External Documents';
-                    Tooltip = 'Open the list of attached external documents.';
+                    ToolTip = 'Open the list of attached external documents.';
                     Image = NewSparkle;
                     Visible = ExtDocsNewVisible_G;
 
@@ -269,9 +231,8 @@ page 5138689 "BET FN Model List"
                 }
                 action(BETFNExtDocs)
                 {
-                    ApplicationArea = All;
                     Caption = 'External Documents';
-                    Tooltip = 'Open the list of attached external documents.';
+                    ToolTip = 'Open the list of attached external documents.';
                     Image = Approve;
                     Visible = ExtDocsVisible_G;
 
@@ -288,9 +249,8 @@ page 5138689 "BET FN Model List"
                 }
                 action(ProcessChainNew)
                 {
-                    ApplicationArea = All;
                     Caption = 'Process Chain';
-                    Tooltip = 'Process Chain';
+                    ToolTip = 'Process Chain';
                     Image = NewSparkle;
                     Visible = ProcessChainNewVisible_G;
 
@@ -313,42 +273,38 @@ page 5138689 "BET FN Model List"
                 }
                 action(ProcessChain)
                 {
-                    ApplicationArea = All;
                     Caption = 'Process Chain';
-                    Tooltip = 'Process Chain';
+                    ToolTip = 'Process Chain';
                     Image = Approve;
-                    RunObject = Page "BET FN Process Chain List";
+                    RunObject = page "BET FN Process Chain List";
                     RunPageLink = "Item No." = field("No.");
                     RunPageView = sorting("Item No.");
                     Visible = ProcessChainVisible_G;
                 }
                 action(PropertiesNew)
                 {
-                    ApplicationArea = All;
                     Caption = 'Properties';
-                    Tooltip = 'Properties';
+                    ToolTip = 'Properties';
                     Image = NewSparkle;
-                    RunObject = Page "BET FN Model Property";
+                    RunObject = page "BET FN Model Property";
                     RunPageLink = "Item No." = field("No.");
                     RunPageView = sorting("Item No.", "Line No.");
                     Visible = PropertiesNewVisible_G;
                 }
                 action(Properties)
                 {
-                    ApplicationArea = All;
                     Caption = 'Properties';
-                    Tooltip = 'Properties';
+                    ToolTip = 'Properties';
                     Image = Approve;
-                    RunObject = Page "BET FN Model Property";
+                    RunObject = page "BET FN Model Property";
                     RunPageLink = "Item No." = field("No.");
                     RunPageView = sorting("Item No.", "Line No.");
                     Visible = PropertiesVisible_G;
                 }
                 action(MaterialNew)
                 {
-                    ApplicationArea = All;
                     Caption = 'Main Material';
-                    Tooltip = 'Main Material';
+                    ToolTip = 'Main Material';
                     Image = NewSparkle;
                     Visible = MaterialNewVisible_G;
 
@@ -359,11 +315,10 @@ page 5138689 "BET FN Model List"
                 }
                 action(Material)
                 {
-                    ApplicationArea = All;
                     Caption = 'Main Material';
-                    Tooltip = 'Main Material';
+                    ToolTip = 'Main Material';
                     Image = Approve;
-                    RunObject = Page "BET FN Material Card";
+                    RunObject = page "BET FN Material Card";
                     RunPageLink = Code = field("BET FN Main Material");
                     Visible = MaterialVisible_G;
                 }
@@ -373,44 +328,40 @@ page 5138689 "BET FN Model List"
                     Image = Category;
                     action(ColourPosNew)
                     {
-                        ApplicationArea = All;
                         Caption = 'Colour Positions';
-                        Tooltip = 'Colour Positions';
+                        ToolTip = 'Colour Positions';
                         Image = NewSparkle;
-                        RunObject = Page "BET FN Colour Position";
+                        RunObject = page "BET FN Colour Position";
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Item No.", "Colour Position");
-                        Visible = ColourPosnewVisible_G;
+                        Visible = ColourPosNewVisible_G;
                     }
                     action(ColourPos)
                     {
-                        ApplicationArea = All;
                         Caption = 'Colour Positions';
-                        Tooltip = 'Colour Positions';
+                        ToolTip = 'Colour Positions';
                         Image = Approve;
-                        RunObject = Page "BET FN Colour Position";
+                        RunObject = page "BET FN Colour Position";
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Item No.", "Colour Position");
                         Visible = ColourPosVisible_G;
                     }
                     action(ColourMatrixNew)
                     {
-                        ApplicationArea = All;
                         Caption = 'Colour Matrix';
-                        Tooltip = 'Colour Matrix';
+                        ToolTip = 'Colour Matrix';
                         Image = NewSparkle;
-                        RunObject = Page "BET FN Colour Position Matrix";
+                        RunObject = page "BET FN Colour Position Matrix";
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Item No.", Colour, "Line No.");
                         Visible = ColourMatrixNewVisible_G;
                     }
                     action(ColourMatrix)
                     {
-                        ApplicationArea = All;
                         Caption = 'Colour Matrix';
-                        Tooltip = 'Colour Matrix';
+                        ToolTip = 'Colour Matrix';
                         Image = Approve;
-                        RunObject = Page "BET FN Colour Position Matrix";
+                        RunObject = page "BET FN Colour Position Matrix";
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Item No.", Colour, "Line No.");
                         Visible = ColourMatrixVisible_G;
@@ -422,9 +373,8 @@ page 5138689 "BET FN Model List"
                     Image = ListPage;
                     action(AdmScaleDesignNew)
                     {
-                        ApplicationArea = All;
                         Caption = 'Design';
-                        Tooltip = 'Design';
+                        ToolTip = 'Design';
                         Image = NewSparkle;
                         Visible = AdmScaleDesignNewVisible_G;
 
@@ -446,19 +396,17 @@ page 5138689 "BET FN Model List"
                     }
                     action(AdmScaleDesign)
                     {
-                        ApplicationArea = All;
                         Caption = 'Design';
-                        Tooltip = 'Design';
+                        ToolTip = 'Design';
                         Image = Approve;
-                        RunObject = Page "BET FN Admeasurement Scale Lt";
+                        RunObject = page "BET FN Admeasurement Scale Lt";
                         RunPageLink = "Item No." = field("No.");
                         Visible = AdmScaleDesignVisible_G;
                     }
                     action(AdmScaleMonitoringNew)
                     {
-                        ApplicationArea = All;
                         Caption = 'Monitoring';
-                        Tooltip = 'Monitoring';
+                        ToolTip = 'Monitoring';
                         Image = NewSparkle;
                         Visible = AdmScaleMonitoringNewVisible_G;
 
@@ -471,20 +419,18 @@ page 5138689 "BET FN Model List"
                     }
                     action(AdmScaleMonitoring)
                     {
-                        ApplicationArea = All;
                         Caption = 'Monitoring';
-                        Tooltip = 'Monitoring';
+                        ToolTip = 'Monitoring';
                         Image = Approve;
-                        RunObject = Page "BET FN Admeas Prod Dvlpmt Lt";
+                        RunObject = page "BET FN Admeas Prod Dvlpmt Lt";
                         RunPageLink = "Item No." = field("No.");
                         Visible = AdmScaleMonitoringVisible_G;
                     }
                 }
                 action(CalcNew)
                 {
-                    ApplicationArea = All;
                     Caption = 'Calculation';
-                    Tooltip = 'Calculation';
+                    ToolTip = 'Calculation';
                     Image = NewSparkle;
                     Visible = CalcNewVisible_G;
 
@@ -507,22 +453,20 @@ page 5138689 "BET FN Model List"
                 }
                 action(Calc)
                 {
-                    ApplicationArea = All;
                     Caption = 'Calculation';
                     ToolTip = 'Calculation';
                     Image = Approve;
-                    RunObject = Page "BET FN Calculation List";
+                    RunObject = page "BET FN Calculation List";
                     RunPageLink = "Item No." = field("No.");
                     RunPageView = sorting("Item No.", Season);
                     Visible = CalcVisible_G;
                 }
                 action("Show Picture")
                 {
-                    ApplicationArea = All;
                     Caption = 'Show Picture';
-                    Tooltip = 'Show Picture';
+                    ToolTip = 'Show Picture';
                     Image = Picture;
-                    RunObject = Page "BET FN Model Picture";
+                    RunObject = page "BET FN Model Picture";
                     RunPageLink = "No." = field("No.");
                     Visible = false;
                     Enabled = false;
@@ -532,9 +476,8 @@ page 5138689 "BET FN Model List"
                 }
                 action(AdvancedTexts)
                 {
-                    ApplicationArea = All;
                     Caption = 'Advanced Texts';
-                    Tooltip = 'Advanced Texts';
+                    ToolTip = 'Advanced Texts';
                     Image = Text;
 
                     trigger OnAction()
@@ -553,11 +496,10 @@ page 5138689 "BET FN Model List"
                 Caption = 'Item';
                 action("Item Card")
                 {
-                    ApplicationArea = All;
                     Caption = 'Item Card';
-                    Tooltip = 'Item Card';
+                    ToolTip = 'Item Card';
                     Image = ViewPage;
-                    RunObject = Page "Item Card";
+                    RunObject = page "Item Card";
                     RunPageLink = "No." = field("No.");
                 }
                 group(Entries)
@@ -566,71 +508,64 @@ page 5138689 "BET FN Model List"
                     Image = Entries;
                     action("Ledger E&ntries")
                     {
-                        ApplicationArea = All;
                         Caption = 'Ledger Entries';
-                        Tooltip = 'Ledger Entries';
+                        ToolTip = 'Ledger Entries';
                         Image = ItemLedger;
-                        RunObject = Page "Item Ledger Entries";
+                        RunObject = page "Item Ledger Entries";
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Item No.");
-                        ShortCutKey = 'Ctrl+F7';
+                        ShortcutKey = 'Ctrl+F7';
                     }
                     action("&Reservation Entries")
                     {
-                        ApplicationArea = All;
                         Caption = 'Reservation Entries';
-                        Tooltip = 'Reservation Entries';
+                        ToolTip = 'Reservation Entries';
                         Image = ReservationLedger;
-                        RunObject = Page "Reservation Entries";
+                        RunObject = page "Reservation Entries";
                         RunPageLink = "Reservation Status" = const(Reservation),
                                       "Item No." = field("No.");
                         RunPageView = sorting("Reservation Status", "Item No.", "Variant Code", "Location Code");
                     }
                     action("&Phys. Inventory Ledger Entries")
                     {
-                        ApplicationArea = All;
                         Caption = 'Phys. Inventory Ledger Entries';
-                        Tooltip = 'Phys. Inventory Ledger Entries';
+                        ToolTip = 'Phys. Inventory Ledger Entries';
                         Image = PhysicalInventoryLedger;
-                        RunObject = Page "Phys. Inventory Ledger Entries";
+                        RunObject = page "Phys. Inventory Ledger Entries";
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Item No.");
                     }
                     action("&Value Entries")
                     {
-                        ApplicationArea = All;
                         Caption = 'Value Entries';
-                        Tooltip = 'Value Entries';
+                        ToolTip = 'Value Entries';
                         Image = ValueLedger;
-                        RunObject = Page "Value Entries";
+                        RunObject = page "Value Entries";
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Item No.");
                     }
                     action("Warehouse Entries")
                     {
-                        ApplicationArea = All;
                         Caption = 'Warehouse Entries';
-                        Tooltip = 'Warehouse Entries';
+                        ToolTip = 'Warehouse Entries';
                         Image = Warehouse;
-                        RunObject = Page "Warehouse Entries";
+                        RunObject = page "Warehouse Entries";
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Item No.", "Location Code", "Variant Code", "Bin Type Code", "Unit of Measure Code", "Lot No.", "Serial No.", Dedicated);
                     }
                     action("Stock Value Entry")
                     {
-                        ApplicationArea = All;
                         Caption = 'Stock Value Entry';
-                        Tooltip = 'Stock Value Entry';
+                        ToolTip = 'Stock Value Entry';
                         Image = CostLedger;
-                        RunObject = Page "BET FN Stock Value Entries";
+                        RunObject = page "BET FN Stock Value Entries";
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Item No.");
                     }
                     action("Item &Tracking Entries")
                     {
-                        ApplicationArea = All;
                         Caption = 'Item Tracking Entries';
-                        Tooltip = 'Item Tracking Entries';
+                        ToolTip = 'Item Tracking Entries';
                         Image = ItemTrackingLedger;
 
                         trigger OnAction()
@@ -642,21 +577,19 @@ page 5138689 "BET FN Model List"
                     }
                     action("Deducer Entries")
                     {
-                        ApplicationArea = All;
                         Caption = 'Deducer Entries';
-                        Tooltip = 'Deducer Entries';
+                        ToolTip = 'Deducer Entries';
                         Image = EntriesList;
-                        RunObject = Page "BET FN Price Mgt Entries";
+                        RunObject = page "BET FN Price Mgt Entries";
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Entry No.");
                     }
                     action("Sales Bonus Entries")
                     {
-                        ApplicationArea = All;
                         Caption = 'Sales Bonus Entries';
-                        Tooltip = 'Sales Bonus Entries';
+                        ToolTip = 'Sales Bonus Entries';
                         Image = EntriesList;
-                        RunObject = Page "BET FN Sales Bonus Entries";
+                        RunObject = page "BET FN Sales Bonus Entries";
                         RunPageLink = "Item No." = field("No.");
                     }
                 }
@@ -666,11 +599,10 @@ page 5138689 "BET FN Model List"
                     Image = Statistics;
                     action(Action1117300024)
                     {
-                        ApplicationArea = All;
                         Caption = 'Statistics';
-                        Tooltip = 'Statistics';
+                        ToolTip = 'Statistics';
                         Image = Statistics;
-                        ShortCutKey = 'F7';
+                        ShortcutKey = 'F7';
                         ObsoleteState = Pending;
                         ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Item Statistics';
                         ObsoleteTag = '21.4';
@@ -687,11 +619,10 @@ page 5138689 "BET FN Model List"
                     }
                     action("Item Statistics")
                     {
-                        ApplicationArea = All;
                         Caption = 'Statistics';
-                        Tooltip = 'Statistics.';
+                        ToolTip = 'Statistics.';
                         Image = Statistics;
-                        ShortCutKey = 'F7';
+                        ShortcutKey = 'F7';
 
                         trigger OnAction()
                         var
@@ -703,11 +634,10 @@ page 5138689 "BET FN Model List"
                     }
                     action("Entry Statistics")
                     {
-                        ApplicationArea = All;
                         Caption = 'Entry Statistics';
-                        Tooltip = 'Entry Statistics';
+                        ToolTip = 'Entry Statistics';
                         Image = EntryStatistics;
-                        RunObject = Page "Item Entry Statistics";
+                        RunObject = page "Item Entry Statistics";
                         RunPageLink = "No." = field("No."),
                                       "Date Filter" = field("Date Filter"),
                                       "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
@@ -718,12 +648,11 @@ page 5138689 "BET FN Model List"
                     }
                     action("T&urnover")
                     {
-                        ApplicationArea = All;
                         Caption = 'Turnover';
-                        Tooltip = 'Turnover';
+                        ToolTip = 'Turnover';
                         Image = Turnover;
-                        RunObject = Page "Item Turnover";
-                        RunPageLink = "No." = FIELD("No."),
+                        RunObject = page "Item Turnover";
+                        RunPageLink = "No." = field("No."),
                                       "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
                                       "Global Dimension 2 Filter" = field("Global Dimension 2 Filter"),
                                       "Location Filter" = field("Location Filter"),
@@ -737,9 +666,8 @@ page 5138689 "BET FN Model List"
                     Image = Inventory;
                     action("Items b&y Location")
                     {
-                        ApplicationArea = All;
                         Caption = 'Items by Location';
-                        Tooltip = 'Items by Location';
+                        ToolTip = 'Items by Location';
                         Image = ItemAvailbyLoc;
 
                         trigger OnAction()
@@ -752,11 +680,10 @@ page 5138689 "BET FN Model List"
                     }
                     action("Items b&y colours and sizes")
                     {
-                        ApplicationArea = All;
                         Caption = 'Items by colours and sizes';
-                        Tooltip = 'Items by colours and sizes';
+                        ToolTip = 'Items by colours and sizes';
                         Image = ItemTrackingLines;
-                        RunObject = Page "BET FN Inventory Matrix";
+                        RunObject = page "BET FN Inventory Matrix";
                         RunPageLink = "Item No. Filter" = field("No.");
                         RunPageView = sorting("Item No.", "Size Run", Colour);
                     }
@@ -767,9 +694,8 @@ page 5138689 "BET FN Model List"
                     Image = AvailableToPromise;
                     action("<Action5>")
                     {
-                        ApplicationArea = All;
                         Caption = 'Event';
-                        Tooltip = 'Event';
+                        ToolTip = 'Event';
                         Image = "Event";
 
                         trigger OnAction()
@@ -779,11 +705,10 @@ page 5138689 "BET FN Model List"
                     }
                     action(Period)
                     {
-                        ApplicationArea = All;
                         Caption = 'Period';
-                        Tooltip = 'Period';
+                        ToolTip = 'Period';
                         Image = ItemAvailabilitybyPeriod;
-                        RunObject = Page "Item Availability by Periods";
+                        RunObject = page "Item Availability by Periods";
                         RunPageLink = "No." = field("No."),
                                       "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
                                       "Global Dimension 2 Filter" = field("Global Dimension 2 Filter"),
@@ -793,11 +718,10 @@ page 5138689 "BET FN Model List"
                     }
                     action(Variant)
                     {
-                        ApplicationArea = All;
                         Caption = 'Variant';
-                        Tooltip = 'Variant';
+                        ToolTip = 'Variant';
                         Image = ItemAvailability;
-                        RunObject = Page "Item Availability by Variant";
+                        RunObject = page "Item Availability by Variant";
                         RunPageLink = "No." = field("No."),
                                       "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
                                       "Global Dimension 2 Filter" = field("Global Dimension 2 Filter"),
@@ -807,11 +731,10 @@ page 5138689 "BET FN Model List"
                     }
                     action(Location)
                     {
-                        ApplicationArea = All;
                         Caption = 'Location';
-                        Tooltip = 'Location';
+                        ToolTip = 'Location';
                         Image = ItemAvailbyLoc;
-                        RunObject = Page "Item Availability by Location";
+                        RunObject = page "Item Availability by Location";
                         RunPageLink = "No." = field("No."),
                                       "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
                                       "Global Dimension 2 Filter" = field("Global Dimension 2 Filter"),
@@ -821,9 +744,8 @@ page 5138689 "BET FN Model List"
                     }
                     action("BOM Level")
                     {
-                        ApplicationArea = All;
                         Caption = 'BOM Level';
-                        Tooltip = 'BOM Level';
+                        ToolTip = 'BOM Level';
                         Image = BOMLevel;
 
                         trigger OnAction()
@@ -833,9 +755,8 @@ page 5138689 "BET FN Model List"
                     }
                     action(Timeline)
                     {
-                        ApplicationArea = All;
                         Caption = 'Timeline';
-                        Tooltip = 'Timeline';
+                        ToolTip = 'Timeline';
                         Image = Timeline;
                         ObsoleteState = Pending;
                         ObsoleteReason = '#28322 - Pending removal - action will be removed in the future';
@@ -852,19 +773,17 @@ page 5138689 "BET FN Model List"
                     }
                     action(Calculated)
                     {
-                        ApplicationArea = All;
                         Caption = 'Calculated';
-                        Tooltip = 'Calculated';
+                        ToolTip = 'Calculated';
                         Image = ItemAvailability;
-                        RunObject = Page "BET FN Whole Sale Availability";
+                        RunObject = page "BET FN Whole Sale Availability";
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Item No.", "Colour Code");
                     }
                     action("Item Availibilitymatrix")
                     {
-                        ApplicationArea = All;
                         Caption = 'Item Availibility Matrix';
-                        Tooltip = 'View the availability for an item.';
+                        ToolTip = 'View the availability for an item.';
                         Image = ItemAvailability;
 
                         trigger OnAction()
@@ -879,11 +798,10 @@ page 5138689 "BET FN Model List"
                 }
                 action("&Bin Contents")
                 {
-                    ApplicationArea = All;
                     Caption = 'Bin Contents';
-                    Tooltip = 'Bin Contents';
+                    ToolTip = 'Bin Contents';
                     Image = BinContent;
-                    RunObject = Page "Bin Content";
+                    RunObject = page "Bin Content";
                     RunPageLink = "Item No." = field("No."),
                                   "Unit of Measure Code" = field("Base Unit of Measure");
                     RunPageView = sorting("Item No.");
@@ -891,33 +809,30 @@ page 5138689 "BET FN Model List"
                 }
                 action("Co&mments")
                 {
-                    ApplicationArea = All;
                     Caption = 'Comments';
                     ToolTip = 'Comments';
                     Image = ViewComments;
-                    RunObject = Page "Comment Sheet";
+                    RunObject = page "Comment Sheet";
                     RunPageLink = "Table Name" = const(Item),
                                   "No." = field("No.");
                 }
                 action(Dimensions)
                 {
-                    ApplicationArea = All;
                     Caption = 'Dimensions';
-                    Tooltip = 'Dimensions';
+                    ToolTip = 'Dimensions';
                     Image = Dimensions;
-                    RunObject = Page "Default Dimensions";
+                    RunObject = page "Default Dimensions";
                     RunPageLink = "Table ID" = const(27),
                                   "No." = field("No.");
-                    ShortCutKey = 'Shift+Ctrl+D';
+                    ShortcutKey = 'Shift+Ctrl+D';
                     Visible = false;
                 }
                 action("&Picture")
                 {
-                    ApplicationArea = All;
                     Caption = 'Picture';
-                    Tooltip = 'Picture';
+                    ToolTip = 'Picture';
                     Image = Picture;
-                    RunObject = Page "BET FN Item Picture Part";
+                    RunObject = page "BET FN Item Picture Part";
                     RunPageLink = "No." = field("No."),
                                   "Date Filter" = field("Date Filter"),
                                   "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
@@ -933,97 +848,87 @@ page 5138689 "BET FN Model List"
                     Image = ViewDetails;
                     action(Colours)
                     {
-                        ApplicationArea = All;
                         Caption = 'Colours';
-                        Tooltip = 'Colours';
+                        ToolTip = 'Colours';
                         Image = Category;
-                        RunObject = Page "BET FN Assigned Colours";
+                        RunObject = page "BET FN Assigned Colours";
                         RunPageLink = "Item No." = field("No.");
                     }
                     action("Size Runs")
                     {
-                        ApplicationArea = All;
                         Caption = 'Size Runs';
-                        Tooltip = 'Size Runs';
+                        ToolTip = 'Size Runs';
                         Image = ShowMatrix;
-                        RunObject = Page "BET FN Assigned Size Runs";
+                        RunObject = page "BET FN Assigned Size Runs";
                         RunPageLink = "Item No." = field("No.");
                     }
                     action(Lots)
                     {
-                        ApplicationArea = All;
                         Caption = 'Lots';
-                        Tooltip = 'Lots';
+                        ToolTip = 'Lots';
                         Image = Lot;
-                        RunObject = Page "BET FN Lot List";
+                        RunObject = page "BET FN Lot List";
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Item No.", "Lot Code");
                     }
                     action("Ident Nos.")
                     {
-                        ApplicationArea = All;
                         Caption = 'Ident Nos.';
-                        Tooltip = 'Ident Nos.';
+                        ToolTip = 'Ident Nos.';
                         Image = SerialNo;
-                        RunObject = Page "BET FN Identification Nos Lt";
+                        RunObject = page "BET FN Identification Nos Lt";
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Item No.");
                     }
                     action(EAN)
                     {
-                        ApplicationArea = All;
                         Caption = 'EAN';
-                        Tooltip = 'EAN';
+                        ToolTip = 'EAN';
                         Image = BarCode;
-                        RunObject = Page "BET FN EAN List";
+                        RunObject = page "BET FN EAN List";
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Item No.");
                     }
                     action("&Oversizes")
                     {
-                        ApplicationArea = All;
                         Caption = 'Oversizes';
-                        Tooltip = 'Oversizes';
+                        ToolTip = 'Oversizes';
                         Image = Segment;
-                        RunObject = Page "BET FN Item Oversizes";
+                        RunObject = page "BET FN Item Oversizes";
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Item No.", "Size Run", Size);
                     }
                     action("Retail Actions")
                     {
-                        ApplicationArea = All;
                         Caption = 'Retail Actions';
-                        Tooltip = 'Retail Actions';
+                        ToolTip = 'Retail Actions';
                         Image = Action;
-                        RunObject = Page "BET FN Retail Actions";
+                        RunObject = page "BET FN Retail Actions";
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Item No.", Action);
                     }
                     action("&Units of Measure")
                     {
-                        ApplicationArea = All;
                         Caption = 'Units of Measure';
-                        Tooltip = 'Units of Measure';
+                        ToolTip = 'Units of Measure';
                         Image = UnitOfMeasure;
-                        RunObject = Page "Item Units of Measure";
+                        RunObject = page "Item Units of Measure";
                         RunPageLink = "Item No." = field("No.");
                     }
                     action("Va&riants")
                     {
-                        ApplicationArea = All;
                         Caption = 'Variants';
-                        Tooltip = 'Item Variants';
+                        ToolTip = 'Item Variants';
                         Image = ItemVariant;
-                        RunObject = Page "Item Variants";
+                        RunObject = page "Item Variants";
                         RunPageLink = "Item No." = field("No.");
                     }
                     action("&Keep in Stock Quantities")
                     {
-                        ApplicationArea = All;
                         Caption = 'Keep in Stock Quantities';
-                        Tooltip = 'Keep in Stock Quantities';
+                        ToolTip = 'Keep in Stock Quantities';
                         Image = SKU;
-                        RunObject = Page "BET FN Keep In Stock Qty Lt";
+                        RunObject = page "BET FN Keep In Stock Qty Lt";
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Variant Code", "Item No.", "Location Code");
                     }
@@ -1032,60 +937,55 @@ page 5138689 "BET FN Model List"
                         ApplicationArea = Suite;
                         Caption = 'Item References';
                         Image = Change;
-                        RunObject = Page "Item Reference Entries";
+                        RunObject = page "Item Reference Entries";
                         RunPageLink = "Item No." = field("No.");
                         Scope = Repeater;
                         ToolTip = 'Set up a customer''s or vendor''s own identification of the selected item. Cross-references to the customer''s item number means that the item number is automatically shown on sales documents instead of the number that you use.';
                     }
                     action("Substituti&ons")
                     {
-                        ApplicationArea = All;
                         Caption = 'Substitutions';
-                        Tooltip = 'Substitutions';
+                        ToolTip = 'Substitutions';
                         Image = ItemSubstitution;
-                        RunObject = Page "Item Substitution Entry";
+                        RunObject = page "Item Substitution Entry";
                         RunPageLink = Type = const(Item),
                                       "No." = field("No.");
                     }
                     action("Nonstoc&k Items")
                     {
-                        ApplicationArea = All;
                         Caption = 'Nonstock Items';
-                        Tooltip = 'Nonstock Items';
+                        ToolTip = 'Nonstock Items';
                         Image = NonStockItem;
-                        RunObject = Page "Catalog Item List";
+                        RunObject = page "Catalog Item List";
                     }
                     action(Action5079203)
                     {
-                        ApplicationArea = All;
                         Caption = 'Bin Contents';
-                        Tooltip = 'Bin Contents';
+                        ToolTip = 'Bin Contents';
                         Image = BinContent;
                         ObsoleteState = Pending;
                         ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Bin Contents';
                         ObsoleteTag = '21.4';
                         Visible = false;
                         Enabled = false;
-                        RunObject = Page "Bin Content";
+                        RunObject = page "Bin Content";
                         RunPageLink = "Item No." = field("No.");
                     }
                     action("Bin Contents")
                     {
-                        ApplicationArea = All;
                         Caption = 'Bin Contents';
-                        Tooltip = 'Bin Contents.';
+                        ToolTip = 'Bin Contents.';
                         Image = BinContent;
-                        RunObject = Page "Bin Content";
+                        RunObject = page "Bin Content";
                         RunPageLink = "Item No." = field("No.");
                     }
                 }
                 action(Translations)
                 {
-                    ApplicationArea = All;
                     Caption = 'Translations';
-                    Tooltip = 'Translations';
+                    ToolTip = 'Translations';
                     Image = Translations;
-                    RunObject = Page "Item Translations";
+                    RunObject = page "Item Translations";
                     RunPageLink = "Item No." = field("No.");
                 }
                 group("Assembly List")
@@ -1094,32 +994,29 @@ page 5138689 "BET FN Model List"
                     Image = BOM;
                     action("Bill of Materials")
                     {
-                        ApplicationArea = All;
                         Caption = 'Bill of Materials';
-                        Tooltip = 'Bill of Materials';
+                        ToolTip = 'Bill of Materials';
                         Image = BOM;
-                        RunObject = Page "Assembly BOM";
+                        RunObject = page "Assembly BOM";
                         RunPageLink = "Parent Item No." = field("No.");
                     }
                     action("Where-Used List")
                     {
-                        ApplicationArea = All;
                         Caption = 'Where-Used List';
-                        Tooltip = 'Where-Used List';
+                        ToolTip = 'Where-Used List';
                         Image = "Where-Used";
-                        RunObject = Page "Where-Used List";
+                        RunObject = page "Where-Used List";
                         RunPageLink = Type = const(Item),
-                                      "No." = FIELD("No.");
+                                      "No." = field("No.");
                         RunPageView = sorting(Type, "No.");
                     }
                 }
                 action(Identifiers)
                 {
-                    ApplicationArea = All;
                     Caption = 'Identifiers';
-                    Tooltip = 'Identifiers';
+                    ToolTip = 'Identifiers';
                     Image = BarCode;
-                    RunObject = Page "Item Identifiers";
+                    RunObject = page "Item Identifiers";
                     RunPageLink = "Item No." = field("No.");
                     RunPageView = sorting("Item No.", "Variant Code", "Unit of Measure Code");
                 }
@@ -1130,7 +1027,7 @@ page 5138689 "BET FN Model List"
                 Image = Sales;
                 action(SalesPriceLists)
                 {
-                    AccessByPermission = TableData "Sales Price Access" = R;
+                    AccessByPermission = tabledata "Sales Price Access" = R;
                     ApplicationArea = Basic, Suite;
                     Caption = 'Sales Prices';
                     Image = Price;
@@ -1147,7 +1044,7 @@ page 5138689 "BET FN Model List"
                 }
                 action(SalesPriceListsDiscounts)
                 {
-                    AccessByPermission = TableData "Sales Discount Access" = R;
+                    AccessByPermission = tabledata "Sales Discount Access" = R;
                     ApplicationArea = Basic, Suite;
                     Caption = 'Sales Discounts';
                     Image = LineDiscount;
@@ -1164,11 +1061,10 @@ page 5138689 "BET FN Model List"
                 }
                 action("Sales Bonus")
                 {
-                    ApplicationArea = All;
                     Caption = 'Sales Bonus';
-                    Tooltip = 'Sales Bonus';
+                    ToolTip = 'Sales Bonus';
                     Image = ContractPayment;
-                    RunObject = Page "BET FN Sales Bonus Item";
+                    RunObject = page "BET FN Sales Bonus Item";
                     RunPageLink = Type = const(Item),
                                   Code = field("No.");
                     RunPageView = sorting(Type, Code)
@@ -1180,22 +1076,20 @@ page 5138689 "BET FN Model List"
                     Image = Documents;
                     action(Orders)
                     {
-                        ApplicationArea = All;
                         Caption = 'Sales Orders';
-                        Tooltip = 'Sales Orders';
+                        ToolTip = 'Sales Orders';
                         Image = "Order";
-                        RunObject = Page "Sales Orders";
+                        RunObject = page "Sales Orders";
                         RunPageLink = Type = const(Item),
                                       "No." = field("No.");
                         RunPageView = sorting("Document Type", Type, "No.");
                     }
                     action("Return Orders")
                     {
-                        ApplicationArea = All;
                         Caption = 'Return Orders';
                         ToolTip = 'Open the list of ongoing return orders.';
                         Image = ReturnOrder;
-                        RunObject = Page "Sales Return Orders";
+                        RunObject = page "Sales Return Orders";
                         RunPageLink = Type = const(Item),
                                       "No." = field("No.");
                         RunPageView = sorting("Document Type", Type, "No.");
@@ -1207,17 +1101,16 @@ page 5138689 "BET FN Model List"
                 Caption = 'Purchases';
                 action("Ven&dors")
                 {
-                    ApplicationArea = All;
                     Caption = 'Vendors';
-                    Tooltip = 'Vendors';
+                    ToolTip = 'Vendors';
                     Image = Vendor;
-                    RunObject = Page "Item Vendor Catalog";
+                    RunObject = page "Item Vendor Catalog";
                     RunPageLink = "Item No." = field("No.");
                     RunPageView = sorting("Item No.");
                 }
                 action(PurchPriceLists)
                 {
-                    AccessByPermission = TableData "Purchase Price Access" = R;
+                    AccessByPermission = tabledata "Purchase Price Access" = R;
                     ApplicationArea = Suite;
                     Caption = 'Purchase Prices';
                     Image = Price;
@@ -1234,7 +1127,7 @@ page 5138689 "BET FN Model List"
                 }
                 action(PurchPriceListsDiscounts)
                 {
-                    AccessByPermission = TableData "Purchase Price Access" = R;
+                    AccessByPermission = tabledata "Purchase Price Access" = R;
                     ApplicationArea = Suite;
                     Caption = 'Purchase Discounts';
                     Image = LineDiscount;
@@ -1251,9 +1144,8 @@ page 5138689 "BET FN Model List"
                 }
                 action("Pla&nned Delivery Dates")
                 {
-                    ApplicationArea = All;
                     Caption = 'Planned Delivery Dates';
-                    Tooltip = 'Planned Delivery Dates';
+                    ToolTip = 'Planned Delivery Dates';
                     Image = ChangeDate;
 
                     trigger OnAction()
@@ -1280,23 +1172,21 @@ page 5138689 "BET FN Model List"
                     Enabled = false;
                     action(Action1117300092)
                     {
-                        ApplicationArea = All;
                         Caption = 'Purchase Orders';
-                        Tooltip = 'Purchase Orders';
+                        ToolTip = 'Purchase Orders';
                         Image = Document;
                         ObsoleteState = Pending;
                         ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Purchase Orders';
                         ObsoleteTag = '21.4';
                         Visible = false;
                         Enabled = false;
-                        RunObject = Page "Purchase Orders";
+                        RunObject = page "Purchase Orders";
                         RunPageLink = Type = const(Item),
                                       "No." = field("No.");
                         RunPageView = sorting("Document Type", Type, "No.");
                     }
                     action(Action1117300093)
                     {
-                        ApplicationArea = All;
                         Caption = 'Return Orders';
                         ToolTip = 'Open the list of ongoing return orders.';
                         Image = ReturnOrder;
@@ -1305,7 +1195,7 @@ page 5138689 "BET FN Model List"
                         ObsoleteTag = '21.4';
                         Visible = false;
                         Enabled = false;
-                        RunObject = Page "Purchase Return Orders";
+                        RunObject = page "Purchase Return Orders";
                         RunPageLink = Type = const(Item),
                                       "No." = field("No.");
                         RunPageView = sorting("Document Type", Type, "No.");
@@ -1317,43 +1207,39 @@ page 5138689 "BET FN Model List"
                     Image = Documents;
                     action("Purchase Orders")
                     {
-                        ApplicationArea = All;
                         Caption = 'Purchase Orders';
-                        Tooltip = 'Purchase Orders.';
+                        ToolTip = 'Purchase Orders.';
                         Image = Document;
-                        RunObject = Page "Purchase Orders";
+                        RunObject = page "Purchase Orders";
                         RunPageLink = Type = const(Item),
                                       "No." = field("No.");
                         RunPageView = sorting("Document Type", Type, "No.");
                     }
                     action("Return Orders2")
                     {
-                        ApplicationArea = All;
                         Caption = 'Return Orders';
                         ToolTip = 'Return orders.';
                         Image = ReturnOrder;
-                        RunObject = Page "Purchase Return Orders";
+                        RunObject = page "Purchase Return Orders";
                         RunPageLink = Type = const(Item),
                                       "No." = field("No.");
                         RunPageView = sorting("Document Type", Type, "No.");
                     }
                     action(Advices)
                     {
-                        ApplicationArea = All;
                         Caption = 'Advices';
-                        Tooltip = 'Advices';
+                        ToolTip = 'Advices';
                         Image = ViewDocumentLine;
-                        RunObject = Page "BET FN Advice Lines";
+                        RunObject = page "BET FN Advice Lines";
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Item No.", Colour, "Size Run", "Expected Receipt Date", "Location Code", Size);
                     }
                     action("Quality Check Documents")
                     {
-                        ApplicationArea = All;
                         Caption = 'Quality Checks';
-                        Tooltip = 'Quality Checks';
+                        ToolTip = 'Quality Checks';
                         Image = Documents;
-                        RunObject = Page "BET FN Quality Checksum";
+                        RunObject = page "BET FN Quality Checksum";
                         RunPageLink = "Item No." = field("No.");
                     }
                 }
@@ -1363,52 +1249,48 @@ page 5138689 "BET FN Model List"
                     Image = PostDocument;
                     action(Shipments)
                     {
-                        ApplicationArea = All;
                         Caption = 'Shipments';
-                        Tooltip = 'Shipments';
+                        ToolTip = 'Shipments';
                         Image = Shipment;
-                        RunObject = Page "Posted Purchase Receipt Lines";
+                        RunObject = page "Posted Purchase Receipt Lines";
                         RunPageLink = "No." = field("No.");
                     }
                     action("Posted Invoices")
                     {
-                        ApplicationArea = All;
                         Caption = 'Posted Invoices';
-                        Tooltip = 'Posted Invoices';
+                        ToolTip = 'Posted Invoices';
                         Image = PostedTaxInvoice;
-                        RunObject = Page "Posted Purchase Invoice Lines";
+                        RunObject = page "Posted Purchase Invoice Lines";
                         RunPageLink = "No." = field("No.");
                         RunPageView = sorting(Type, "No.", "Variant Code");
                     }
                     action("Posted Credit Memos")
                     {
-                        ApplicationArea = All;
                         Caption = 'Posted Credit Memos';
-                        Tooltip = 'Posted Credit Memos';
+                        ToolTip = 'Posted Credit Memos';
                         Image = PostedCreditMemo;
-                        RunObject = Page "Posted Purchase Cr. Memo Lines";
+                        RunObject = page "Posted Purchase Cr. Memo Lines";
                         RunPageLink = "No." = field("No.");
                     }
                     action("Posted Advices")
                     {
-                        ApplicationArea = All;
                         Caption = 'Posted Advices';
-                        Tooltip = 'Posted Advices';
+                        ToolTip = 'Posted Advices';
                         Image = ViewDocumentLine;
-                        RunObject = Page "BET FN Posted Advice Lines";
+                        RunObject = page "BET FN Posted Advice Lines";
                         RunPageLink = "Item No." = field("No.");
                     }
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action(CopyItem)
                 {
-                    AccessByPermission = TableData Item = I;
+                    AccessByPermission = tabledata Item = I;
                     ApplicationArea = Basic, Suite;
                     Caption = 'Copy Item';
                     Image = Copy;
@@ -1421,9 +1303,8 @@ page 5138689 "BET FN Model List"
                 }
                 action("Create &Variants")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Variants';
-                    Tooltip = 'Create Item Variants';
+                    ToolTip = 'Create Item Variants';
                     Image = ItemVariant;
 
                     trigger OnAction()
@@ -1445,9 +1326,8 @@ page 5138689 "BET FN Model List"
                 }
                 action("Create &EAN Numbers")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create EAN Codes';
-                    Tooltip = 'Create EAN Codes';
+                    ToolTip = 'Create EAN Codes';
                     Image = BarCode;
 
                     trigger OnAction()
@@ -1462,9 +1342,8 @@ page 5138689 "BET FN Model List"
                 }
                 action("Create &Lot's")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Lot''s';
-                    Tooltip = 'Create Lot''s';
+                    ToolTip = 'Create Lot''s';
                     Image = NewLotProperties;
 
                     trigger OnAction()
@@ -1569,9 +1448,6 @@ page 5138689 "BET FN Model List"
         }
     }
 
-    trigger OnAfterGetCurrRecord()
-    begin
-    end;
 
     trigger OnAfterGetRecord()
     begin
@@ -1620,11 +1496,11 @@ page 5138689 "BET FN Model List"
     procedure GetSelectionFilter(): Code[80]
     var
         Item_LT: Record Item;
+        More: Boolean;
         FirstItem: Code[30];
         LastItem: Code[30];
         SelectionFilter: Code[250];
         ItemCount: Integer;
-        More: Boolean;
     begin
         CurrPage.SetSelectionFilter(Item_LT);
         ItemCount := Item_LT.Count();
@@ -1670,8 +1546,8 @@ page 5138689 "BET FN Model List"
 
     procedure ShowDim_FN()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
         Dim_LT: Record "BET FN Fashion Dimensions";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         FashionSetup.Reset();
         FashionSetup.Get();
@@ -1773,13 +1649,13 @@ page 5138689 "BET FN Model List"
 
     procedure SetActionsVisible(Item_PT: Record Item)
     var
-        ProcessChainHeader_LT: Record "BET FN Process Chain Header";
-        ModelProperty_LT: Record "BET FN Model Property";
+        AdmeasProdDevelopm_LT: Record "BET FN Admeas Prod Dvlpmt";
+        AdmeasurementScale_LT: Record "BET FN Admeasurement Scale";
+        CalcHead_LT: Record "BET FN Calculation Header";
         ColourPosition_LT: Record "BET FN Colour Position";
         ColourPositionMatrix_LT: Record "BET FN Colour Position Matrix";
-        AdmeasurementScale_LT: Record "BET FN Admeasurement Scale";
-        AdmeasProdDevelopm_LT: Record "BET FN Admeas Prod Dvlpmt";
-        CalcHead_LT: Record "BET FN Calculation Header";
+        ModelProperty_LT: Record "BET FN Model Property";
+        ProcessChainHeader_LT: Record "BET FN Process Chain Header";
         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
         RecRef_LRR: RecordRef;
     begin
@@ -1916,7 +1792,7 @@ page 5138689 "BET FN Model List"
     end;
 
     var
-        MainWaregroupVisible: Boolean;
         DivisionVisible: Boolean;
+        MainWaregroupVisible: Boolean;
 }
 

@@ -11,7 +11,7 @@ pageextension 5079205 "BET FN Sales Quotes Ext" extends "Sales Quotes"
             field("BET FN Prices Including VAT"; Rec."Prices Including VAT")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies if the prices include VAT.';
+                ToolTip = 'Specifies if the prices include VAT.';
             }
         }
 
@@ -25,23 +25,23 @@ pageextension 5079205 "BET FN Sales Quotes Ext" extends "Sales Quotes"
             field("BET FN Order Quantity"; Rec."BET FN Order Quantity")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Order Quantity.';
+                ToolTip = 'Specifies the Order Quantity.';
             }
             field("BET FN Amount Including VAT"; Rec."Amount Including VAT")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Amount Including VAT.';
+                ToolTip = 'Specifies the Amount Including VAT.';
                 BlankZero = true;
             }
             field("BET FN Outstanding Order Qty"; Rec."BET FN Outstanding Order Qty")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Outstanding Order Quantity.';
+                ToolTip = 'Specifies the Outstanding Order Quantity.';
             }
             field("BET FN Net Outstanding Ord Amt"; Rec."BET FN Net Outstanding Ord Amt")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Net Outstanding Order Amount.';
+                ToolTip = 'Specifies the Net Outstanding Order Amount.';
                 BlankZero = true;
             }
         }

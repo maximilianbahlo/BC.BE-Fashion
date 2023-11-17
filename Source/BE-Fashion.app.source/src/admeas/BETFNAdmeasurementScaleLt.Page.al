@@ -10,80 +10,70 @@ page 5138700 "BET FN Admeasurement Scale Lt"
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Admeasurement Scale List';
-    CardPageID = "BET FN Admeasurement Scale";
+    CardPageId = "BET FN Admeasurement Scale";
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Admeasurement Scale";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Version No."; Rec."Version No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Version No.';
+                    ToolTip = 'Specifies the Version No.';
                 }
                 field("Active Version"; Rec."Active Version")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Active Version.';
+                    ToolTip = 'Specifies the Active Version.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control5079200; "BET FN Fashion Doc Prevw Part")
             {
-                ApplicationArea = All;
                 SubPageLink = "Source Table" = const(5138689),
                               "Source SystemId" = field(SystemId),
                               "Default Picture" = const(true);
             }
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
             }
         }
     }
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(BETFNExtDocs)
             {
-                ApplicationArea = All;
                 Caption = 'External Documents';
-                Tooltip = 'Open the list of attached external documents.';
+                ToolTip = 'Open the list of attached external documents.';
                 Image = ExternalDocument;
 
                 trigger OnAction()

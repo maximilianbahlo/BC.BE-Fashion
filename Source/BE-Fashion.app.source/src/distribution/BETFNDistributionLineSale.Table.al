@@ -10,15 +10,14 @@ table 5079292 "BET FN Distribution Line Sale"
 
     Caption = 'Distribution Sale';
     DataCaptionFields = "Allocation Type", "Distribution No.";
-    DrillDownPageID = "BET FN Distribution Ln Ord Lt";
-    LookupPageID = "BET FN Distribution Ln Ord Lt";
+    DrillDownPageId = "BET FN Distribution Ln Ord Lt";
+    LookupPageId = "BET FN Distribution Ln Ord Lt";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Allocation Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Allocation Type';
             Editable = false;
             OptionCaption = 'Inventory,Receivable';
@@ -26,48 +25,40 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(2; "Distribution No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
         }
         field(3; "Line Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line Type';
             OptionCaption = 'Size,Inventory,Distribute,Lot,Hold,Rest,Branch,Proposal, ,Item,Size Run,Colour,Branch Lot';
             OptionMembers = Size,Inventory,Distribute,Lot,Hold,Rest,Branch,Proposal," ",Item,"Size Run",Colour,"Branch Lot";
         }
         field(4; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(5; "Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(6; Ranking; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Ranking';
         }
         field(7; "Ranking %"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Ranking %';
             Editable = false;
         }
         field(8; "Attached to"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Attached to';
         }
         field(9; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
@@ -84,7 +75,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(11; "Packing Units"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Packing Units';
 
@@ -113,30 +103,25 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(12; Category; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Category';
             OptionCaption = ' ,F,A,B,L,E,D';
             OptionMembers = " ",F,A,B,L,E,D;
         }
         field(13; "Qty. (Distributed)"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Qty. (Distributed)';
         }
         field(14; "Ship directly"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ship directly';
         }
         field(15; "Order Created"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Sales Order Created';
             Editable = false;
         }
         field(16; "Order No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Sales Order No.';
             Editable = false;
             TableRelation = "Sales Header"."No." where("Document Type" = const(Order));
@@ -156,7 +141,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(17; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             Editable = false;
@@ -164,14 +148,12 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(18; "Distribute from Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Distribute from Location Code';
             Editable = false;
             TableRelation = Location;
         }
         field(20; "Qty. Proposal"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Qty. Proposal';
 
@@ -187,7 +169,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(21; "Numbers Of Qty. Proposal"; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Numbers Of Qty. Proposal';
 
@@ -199,29 +180,24 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(22; Sorting; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Sorting';
         }
         field(23; "Shipment Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Shipment Date';
         }
         field(24; "Branch No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Branch No.';
             Description = 'BEDAV AD 12.12.09 Table relation';
         }
         field(25; Description; Text[150])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
             Description = 'BEDAV AD 12.12.09 Länge erw.';
         }
         field(26; Lot; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Lot';
             TableRelation = "BET FN Lot Header"."Lot Code" where("Item No." = field("Item No."));
 
@@ -232,7 +208,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(27; "Lot Quantity"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Lot Quantity';
 
             trigger OnValidate()
@@ -243,39 +218,33 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(100; "Document Type"; Enum "Sales Document Type")
         {
-            DataClassification = CustomerContent;
             Caption = 'Document Type';
             Editable = false;
         }
         field(101; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
             Editable = false;
-            TableRelation = "Sales Header"."No." WHERE("Document Type" = field("Document Type"));
+            TableRelation = "Sales Header"."No." where("Document Type" = field("Document Type"));
         }
         field(102; "Sell-to Customer No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Sell-to Customer No.';
             TableRelation = Customer;
         }
         field(103; "Item Allocation Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Item Allocation Type';
             OptionCaption = 'Size,Lot';
             OptionMembers = Size,Lot,Branch;
         }
         field(199; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned" where("Item No." = field("Item No."));
         }
         field(200; "Field 1"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 1';
 
             trigger OnValidate()
@@ -291,7 +260,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(201; "Field 2"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 2';
 
             trigger OnValidate()
@@ -307,7 +275,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(202; "Field 3"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 3';
 
             trigger OnValidate()
@@ -323,7 +290,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(203; "Field 4"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 4';
 
             trigger OnValidate()
@@ -339,7 +305,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(204; "Field 5"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 5';
 
             trigger OnValidate()
@@ -355,7 +320,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(205; "Field 6"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 6';
 
             trigger OnValidate()
@@ -371,7 +335,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(206; "Field 7"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 7';
 
             trigger OnValidate()
@@ -387,7 +350,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(207; "Field 8"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 8';
 
             trigger OnValidate()
@@ -403,7 +365,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(208; "Field 9"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 9';
 
             trigger OnValidate()
@@ -419,7 +380,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(209; "Field 10"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 10';
 
             trigger OnValidate()
@@ -435,7 +395,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(210; "Field 11"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 11';
 
             trigger OnValidate()
@@ -451,7 +410,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(211; "Field 12"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 12';
 
             trigger OnValidate()
@@ -467,7 +425,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(212; "Field 13"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 13';
 
             trigger OnValidate()
@@ -483,7 +440,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(213; "Field 14"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 14';
 
             trigger OnValidate()
@@ -499,7 +455,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(214; "Field 15"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 15';
 
             trigger OnValidate()
@@ -515,7 +470,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(215; "Field 16"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 16';
 
             trigger OnValidate()
@@ -531,7 +485,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(216; "Field 17"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 17';
 
             trigger OnValidate()
@@ -547,7 +500,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(217; "Field 18"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 18';
 
             trigger OnValidate()
@@ -563,7 +515,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(218; "Field 19"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 19';
 
             trigger OnValidate()
@@ -579,7 +530,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(219; "Field 20"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 20';
 
             trigger OnValidate()
@@ -595,7 +545,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(220; "Field 21"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 21';
 
             trigger OnValidate()
@@ -611,7 +560,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(221; "Field 22"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 22';
 
             trigger OnValidate()
@@ -627,7 +575,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(222; "Field 23"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 23';
 
             trigger OnValidate()
@@ -643,7 +590,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(223; "Field 24"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 24';
 
             trigger OnValidate()
@@ -659,7 +605,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(224; "Field 25"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 25';
 
             trigger OnValidate()
@@ -675,7 +620,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(225; "Field 26"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 26';
 
             trigger OnValidate()
@@ -691,7 +635,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(226; "Field 27"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 27';
 
             trigger OnValidate()
@@ -707,7 +650,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(227; "Field 28"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 28';
 
             trigger OnValidate()
@@ -723,7 +665,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(228; "Field 29"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 29';
 
             trigger OnValidate()
@@ -739,7 +680,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(229; "Field 30"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 30';
 
             trigger OnValidate()
@@ -755,7 +695,6 @@ table 5079292 "BET FN Distribution Line Sale"
         }
         field(250; "Description 2"; Text[150])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description 2';
             Editable = false;
         }
@@ -821,9 +760,9 @@ table 5079292 "BET FN Distribution Line Sale"
     end;
 
     var
-        Location_GT: Record Location;
         NewDistribLine_GT: Record "BET FN Distribution Line Sale";
         xDistribLine_GT: Record "BET FN Distribution Line Sale";
+        Location_GT: Record Location;
         BelongsTo_G: Integer;
         LineNo_G: Integer;
         NotEnoughInventoryErr: Label 'Not enough inventory.';
@@ -1058,9 +997,9 @@ table 5079292 "BET FN Distribution Line Sale"
 
     procedure "CalculateDistribLine%"(DistributionHeader_PT: Record "BET FN Distribution Hdr Sale")
     var
-        InventoryLine_LT: Record "BET FN Distribution Line Sale";
         DistributedLine_LT: Record "BET FN Distribution Line Sale";
         HoldLine_LT: Record "BET FN Distribution Line Sale";
+        InventoryLine_LT: Record "BET FN Distribution Line Sale";
         b_L: Decimal;
         v_L: Decimal;
         z_L: Integer;
@@ -1266,12 +1205,12 @@ table 5079292 "BET FN Distribution Line Sale"
 
     procedure CalculateLotQty(DistributionHeader_PT: Record "BET FN Distribution Hdr Sale")
     var
+        DistributedLine_LT: Record "BET FN Distribution Line Sale";
         InventoryLine_LT: Record "BET FN Distribution Line Sale";
         LotLine_LT: Record "BET FN Distribution Line Sale";
-        DistributedLine_LT: Record "BET FN Distribution Line Sale";
-        s_L: Decimal;
-        s1_L: Decimal;
         b_L: Decimal;
+        s1_L: Decimal;
+        s_L: Decimal;
         LM_L: Integer;
     begin
         InventoryLine_LT.SetRange("Allocation Type", DistributionHeader_PT."Allocation Type");
@@ -1862,8 +1801,8 @@ table 5079292 "BET FN Distribution Line Sale"
     var
         DistribLine1_LT: Record "BET FN Distribution Line Sale";
         DistribLine2_LT: Record "BET FN Distribution Line Sale";
-        xBelongsTo_L: Integer;
         RankingSummary_L: Decimal;
+        xBelongsTo_L: Integer;
     begin
         DistribLine1_LT.SetCurrentKey("Attached to");
         DistribLine1_LT.SetRange("Allocation Type", DistributionHeader_PT."Allocation Type");
@@ -1905,14 +1844,14 @@ table 5079292 "BET FN Distribution Line Sale"
     procedure CalculateRest(DistributionHeader_PT: Record "BET FN Distribution Hdr Sale")
     var
         BranchLine_LT: Record "BET FN Distribution Line Sale";
-        RestLine_LT: Record "BET FN Distribution Line Sale";
-        InventorLine_LT: Record "BET FN Distribution Line Sale";
         DistributedLine_LT: Record "BET FN Distribution Line Sale";
-        ToDistributeLine_LT: Record "BET FN Distribution Line Sale";
+        InventorLine_LT: Record "BET FN Distribution Line Sale";
         LotLine_LT: Record "BET FN Distribution Line Sale";
-        Summary_L: array[30] of Decimal;
-        QtyInventory_L: Decimal;
+        RestLine_LT: Record "BET FN Distribution Line Sale";
+        ToDistributeLine_LT: Record "BET FN Distribution Line Sale";
         Qty_L: array[30] of Decimal;
+        QtyInventory_L: Decimal;
+        Summary_L: array[30] of Decimal;
         ZM_L: Decimal;
     begin
         RestLine_LT.SetRange("Allocation Type", DistributionHeader_PT."Allocation Type");
@@ -2353,8 +2292,8 @@ table 5079292 "BET FN Distribution Line Sale"
     procedure CalculateRestLine(OldLine_PT: Record "BET FN Distribution Line Sale"; NewLine_PT: Record "BET FN Distribution Line Sale")
     var
         RestLine_LT: Record "BET FN Distribution Line Sale";
-        OldQuantity_L: Decimal;
         NewQuantity_L: Decimal;
+        OldQuantity_L: Decimal;
         RestQuantity_L: Decimal;
         RemainingQtyMustBeGreaterThanZeroErr: Label 'Remaining Quantity must be >= 0.';
     begin
@@ -2715,11 +2654,11 @@ table 5079292 "BET FN Distribution Line Sale"
 
     procedure CreateInventoryLine(DistributionHeader_PT: Record "BET FN Distribution Hdr Sale")
     var
+        DistribLine2_LT: Record "BET FN Distribution Line Sale";
+        DistributionLine_LT: Record "BET FN Distribution Line Sale";
         SizeRunsAssi_LT: Record "BET FN Size Runs Assigned";
         SizesAssi_LT: Record "BET FN Sizes Assigned";
-        DistributionLine_LT: Record "BET FN Distribution Line Sale";
         Item2_LT: Record Item;
-        DistribLine2_LT: Record "BET FN Distribution Line Sale";
         i_L: Integer;
     begin
         DistributionLine_LT.SetRange("Allocation Type", DistributionHeader_PT."Allocation Type");
@@ -3143,10 +3082,10 @@ table 5079292 "BET FN Distribution Line Sale"
 
     procedure Distribute1PieceByRanking(DistributionHeader_PT: Record "BET FN Distribution Hdr Sale")
     var
-        RestLine_LT: Record "BET FN Distribution Line Sale";
         BranchLine_LT: Record "BET FN Distribution Line Sale";
-        RM_L: Decimal;
+        RestLine_LT: Record "BET FN Distribution Line Sale";
         FM_L: Decimal;
+        RM_L: Decimal;
     begin
         RestLine_LT.SetRange("Allocation Type", DistributionHeader_PT."Allocation Type");
         RestLine_LT.SetRange("Distribution No.", DistributionHeader_PT."No.");
@@ -3353,8 +3292,8 @@ table 5079292 "BET FN Distribution Line Sale"
     var
         BranchLine_LT: Record "BET FN Distribution Line Sale";
         RestLine_LT: Record "BET FN Distribution Line Sale";
-        UQuantity_L: Decimal;
         "Ranking%_L": Decimal;
+        UQuantity_L: Decimal;
         VM_L: Decimal;
     begin
         RestLine_LT.SetRange("Allocation Type", DistributionHeader_PT."Allocation Type");
@@ -3392,12 +3331,12 @@ table 5079292 "BET FN Distribution Line Sale"
 
     procedure DistributeQty(DistributionHeader_PT: Record "BET FN Distribution Hdr Sale")
     var
-        RestLine_LT: Record "BET FN Distribution Line Sale";
         BranchLine_LT: Record "BET FN Distribution Line Sale";
-        URM_L: array[30] of Decimal;
-        RM_L: Decimal;
-        VM_L: Decimal;
+        RestLine_LT: Record "BET FN Distribution Line Sale";
         "Ranking%_L": Decimal;
+        RM_L: Decimal;
+        URM_L: array[30] of Decimal;
+        VM_L: Decimal;
     begin
         RestLine_LT.SetRange("Allocation Type", DistributionHeader_PT."Allocation Type");
         RestLine_LT.SetRange("Distribution No.", DistributionHeader_PT."No.");
@@ -3668,18 +3607,18 @@ table 5079292 "BET FN Distribution Line Sale"
     procedure CalcRestQty(ChangedFieldNo_P: Integer; Value_P: Code[10])
     var
         DistribHeader_LT: Record "BET FN Distribution Hdr Sale";
-        DistribLineRestQty_LT: Record "BET FN Distribution Line Sale";
         DistribLineActualQty_LT: Record "BET FN Distribution Line Sale";
         DistribLineBranch_LT: Record "BET FN Distribution Line Sale";
-        Recref_LTR: RecordRef;
+        DistribLineRestQty_LT: Record "BET FN Distribution Line Sale";
         Recref1_LTR: RecordRef;
         Recref2_LTR: RecordRef;
-        Fieldref_L: FieldRef;
+        Recref_LTR: RecordRef;
         Fieldref1_L: FieldRef;
         Fieldref2_L: FieldRef;
+        Fieldref_L: FieldRef;
+        tmp_L: Code[10];
         FieldAmount_L: Decimal;
         RecAmount_L: Decimal;
-        tmp_L: Code[10];
         tmp1_L: Decimal;
         YouCanOnlyDistributeRemainingQtyErr: Label 'You can only distribute the remaining quantity.';
     begin
@@ -3735,7 +3674,7 @@ table 5079292 "BET FN Distribution Line Sale"
             if Recref_LTR.FindSet(false) then    // BEDAV DAN #790 Findset erst hier
                 repeat
                     Fieldref_L := Recref_LTR.Field(ChangedFieldNo_P);
-                    tmp_L := FieldRef_L.Value();
+                    tmp_L := Fieldref_L.Value();
                     if Evaluate(tmp1_L, tmp_L) then
                         FieldAmount_L -= tmp1_L;
                 until Recref_LTR.Next() = 0;
@@ -3812,25 +3751,25 @@ table 5079292 "BET FN Distribution Line Sale"
 
     procedure LotsDistribution(DistributionLine_PT: Record "BET FN Distribution Line Sale")
     var
-        DistribLine_LT: Record "BET FN Distribution Line Sale";
         DistribLine1_LT: Record "BET FN Distribution Line Sale";
-        LotLineSizeRun_LT: Record "BET FN Lot Line";
+        DistribLine_LT: Record "BET FN Distribution Line Sale";
         LotlineQuantity_LT: Record "BET FN Lot Line";
-        RecRef_LTR: RecordRef;
-        FieldRef_L: FieldRef;
+        LotLineSizeRun_LT: Record "BET FN Lot Line";
         RecRef1_LTR: RecordRef;
-        FieldRef1_L: FieldRef;
         RecRef2_LTR: RecordRef;
+        RecRef_LTR: RecordRef;
+        FieldRef1_L: FieldRef;
         FieldRef2_L: FieldRef;
-        i_L: Integer;
-        SizeFromLotLine_L: array[30] of Text[30];
-        SizeFromDistribLine_L: array[30] of Text[30];
+        FieldRef_L: FieldRef;
         Tmp_L: Code[10];
         Tmp1_L: Decimal;
+        i_L: Integer;
         j_L: Integer;
         LotCodeEmptyErr: Label 'Lotcode is empty.';
         NoLotLinesForItemErr: Label 'No Lotlines for this Item with Lotcode %1.', Comment = '%1';
         NoSizeRunAssignedToLotErr: Label 'No Size Run assigned to the Lot.';
+        SizeFromDistribLine_L: array[30] of Text[30];
+        SizeFromLotLine_L: array[30] of Text[30];
     begin
         DistribLine_LT := DistributionLine_PT;
         DistribLine1_LT := DistributionLine_PT;

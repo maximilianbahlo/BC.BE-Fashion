@@ -20,29 +20,29 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
 
     procedure ExportGlobalTempRecToFile(SummarizedExport_P: Boolean)
     var
-        EDISetup_LT: Record "BET FN EDI Setup";
-        TempOUTORDERSHeaderTemp_LTT: Record "BET FN OUT ORDERS Header" temporary;
-        OUTORDERSHeader_LT: Record "BET FN OUT ORDERS Header";
-        OUTORDERSHeader2_LT: Record "BET FN OUT ORDERS Header";
-        OUTORDERSLine_LT: Record "BET FN OUT ORDERS Line";
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
+        EDISetup_LT: Record "BET FN EDI Setup";
+        OUTORDERSHeader2_LT: Record "BET FN OUT ORDERS Header";
+        OUTORDERSHeader_LT: Record "BET FN OUT ORDERS Header";
+        TempOUTORDERSHeaderTemp_LTT: Record "BET FN OUT ORDERS Header" temporary;
+        OUTORDERSLine_LT: Record "BET FN OUT ORDERS Line";
+        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         RecRef_LTR: RecordRef;
-        BETFNEDIStorage: Interface "BET FN EDI Storage";
-        ExportFileList: List of [Text];
         IsHandled: Boolean;
         WriteStatus: Boolean;
         LastFieldNo_L: Integer;
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
         ExportingToFileTxt: Label 'Exporting to file';
+        ExportFileList: List of [Text];
         ConstSeparator_L: Text;
-        ErrorResponse: Text[250];
         FileName_L: Text;
         FullFileName: Text;
         LastReceiverID: Text;
         Line_L: Text;
+        ErrorResponse: Text[250];
         StartTime: Time;
     begin
         IsHandled := false;
@@ -63,7 +63,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
                 repeat
                     if SummarizedExport_P then begin
                         if (LastReceiverID <> '') and (LastReceiverID <> TempOUTORDERSHeaderTemp_GTT."ID Receiver") then begin
-                            TempOUTORDERSHeaderTemp_LTT.reset();
+                            TempOUTORDERSHeaderTemp_LTT.Reset();
                             if TempOUTORDERSHeaderTemp_LTT.FindSet() then begin
                                 FileName_L := EDIMgt_LC.GetFileName(TempOUTORDERSHeaderTemp_LTT."Message Name", TempOUTORDERSHeaderTemp_LTT."No.");
                                 BETFNEDIStorage := EDISetup_LT."Storage Provider";
@@ -89,7 +89,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
                                 until TempOUTORDERSHeaderTemp_LTT.Next() = 0;
                             end;
 
-                            clear(ExportFileList);
+                            Clear(ExportFileList);
                             TempOUTORDERSHeaderTemp_LTT.Reset();
                             TempOUTORDERSHeaderTemp_LTT.DeleteAll();
                         end;
@@ -163,12 +163,12 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
                         if OUTORDERSHeader2_LT.IsEmpty() then
                             EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTORDERSHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
 
-                        clear(ExportFileList);
+                        Clear(ExportFileList);
                     end;
                 until TempOUTORDERSHeaderTemp_GTT.Next() = 0;
 
             if SummarizedExport_P then begin
-                TempOUTORDERSHeaderTemp_LTT.reset();
+                TempOUTORDERSHeaderTemp_LTT.Reset();
                 if TempOUTORDERSHeaderTemp_LTT.FindSet() then begin
                     FileName_L := EDIMgt_LC.GetFileName(TempOUTORDERSHeaderTemp_LTT."Message Name", TempOUTORDERSHeaderTemp_LTT."No.");
                     BETFNEDIStorage := EDISetup_LT."Storage Provider";
@@ -193,15 +193,15 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
                             EDIExportMgt_LC.UpdateStatusEdiExportHandler(OUTORDERSHeader_LT."Export Entry No.", EDIExportHandler_LT.Status::Processed);
                     until TempOUTORDERSHeaderTemp_LTT.Next() = 0;
                 end;
-                clear(ExportFileList);
+                Clear(ExportFileList);
             end;
         end;
     end;
 
     procedure AddORDERSToGlobalTempRec(OUTORDERSHeader_PT: Record "BET FN OUT ORDERS Header")
     var
-        OUTORDERSHeader_LT: Record "BET FN OUT ORDERS Header";
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
+        OUTORDERSHeader_LT: Record "BET FN OUT ORDERS Header";
     begin
         if not OUTORDERSHeader_LT.Get(OUTORDERSHeader_PT."No.") then
             exit;
@@ -223,9 +223,9 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
 
     procedure CreateORDERSFromPurchaseOrder(var PurchaseHeader_PT: Record "Purchase Header"; EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
-        PurchaseLine_LT: Record "Purchase Line";
         OUTORDERSHeader_LT: Record "BET FN OUT ORDERS Header";
         TempOUTORDERSHeader_LTT: Record "BET FN OUT ORDERS Header" temporary;
+        PurchaseLine_LT: Record "Purchase Line";
         xLocationCode_L: Code[10];
         NextLineNo_L: Integer;
     begin
@@ -266,17 +266,17 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
 
     procedure CreateORDERSHeader(var OUTORDERSHeader_PT: Record "BET FN OUT ORDERS Header"; var PurchaseHeader_PT: Record "Purchase Header"; var PurchaseLine_PT: Record "Purchase Line"; EDIExportHandler_PT: Record "BET FN EDI Export Handler")
     var
+        EDIPartnerOUTORDERTypes_LT: Record "BET FN EDI Partner Order Type";
         EDISetup_LT: Record "BET FN EDI Setup";
         PurchaseLine_LT: Record "Purchase Line";
-        EDIPartnerOUTORDERTypes_LT: Record "BET FN EDI Partner Order Type";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        ConstMessageName_L: Text[6];
-        ConstKeyInformation_L: Text[6];
-        ConstKeyHeader_L: Text[6];
-        ConstKeySum_L: Text[6];
-        ErrorText_L: Text;
         Parameter_L: Code[10];
+        ErrorText_L: Text;
+        ConstKeyHeader_L: Text[6];
+        ConstKeyInformation_L: Text[6];
+        ConstKeySum_L: Text[6];
+        ConstMessageName_L: Text[6];
     begin
         //Neue Funktion zu Erstellung von OUT ORDERS
 
@@ -363,9 +363,9 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
     var
         OUTORDERSLine_LT: Record "BET FN OUT ORDERS Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        ConstKeyLine_L: Text[6];
-        ErrorText_L: Text;
         Parameter_L: Code[10];
+        ErrorText_L: Text;
+        ConstKeyLine_L: Text[6];
     begin
         //Neue Funktion zu Erstellung von OUT ORDERS
         ConstKeyLine_L := 'POSORD';
@@ -398,14 +398,14 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
 
     procedure CheckEDIInformation(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; PurchaseHeader_PT: Record "Purchase Header"): Boolean
     var
-        PurchaseLine_LT: Record "Purchase Line";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         OUTORDERSHeader_LT: Record "BET FN OUT ORDERS Header";
+        PurchaseLine_LT: Record "Purchase Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         Parameter_L: Code[10];
         xLocationCode_L: Code[10];
-        ErrorText_L: Text;
         PurchaseOrderStatusErr: Label 'Puchase Order %1 status is not %2.', Comment = '%1 %2';
+        ErrorText_L: Text;
     begin
         // Prüft den Export Entry auf Fehler
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.");

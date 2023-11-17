@@ -16,46 +16,40 @@ page 5232709 "BET FN Control Lines IC"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field(Company; Rec.Company)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Company.';
+                    ToolTip = 'Specifies the Company.';
                 }
                 field("IC Error"; Rec."IC Error")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies No. of IC Errors.';
+                    ToolTip = 'Specifies No. of IC Errors.';
                     Style = Unfavorable;
                     StyleExpr = true;
                 }
                 field("IC Queue"; Rec."IC Queue")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies No. of IC Queues.';
+                    ToolTip = 'Specifies No. of IC Queues.';
                     Style = Unfavorable;
                     StyleExpr = true;
                 }
                 field("IC Handled Transactions"; Rec."IC Handled Transactions")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies No. of Handled IC Transactions.';
+                    ToolTip = 'Specifies No. of Handled IC Transactions.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079206; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079207; Notes)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -63,13 +57,12 @@ page 5232709 "BET FN Control Lines IC"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Update View")
             {
-                ApplicationArea = All;
                 Caption = 'Update View';
-                Tooltip = 'Update View';
+                ToolTip = 'Update View';
                 Image = Recalculate;
 
                 trigger OnAction()
@@ -78,15 +71,14 @@ page 5232709 "BET FN Control Lines IC"
                 end;
             }
         }
-        area(navigation)
+        area(Navigation)
         {
             action("Controll Line Company Setup")
             {
-                ApplicationArea = All;
                 Caption = 'Controll Line Company Setup';
-                Tooltip = 'Controll Line Company Setup';
+                ToolTip = 'Controll Line Company Setup';
                 Image = SetupLines;
-                RunObject = Page "BET FN Control Line Co Setup";
+                RunObject = page "BET FN Control Line Co Setup";
             }
         }
         area(Promoted)

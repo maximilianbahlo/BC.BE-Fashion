@@ -26,16 +26,16 @@ codeunit 5079207 "BET FN Email Document Mgt"
 
     procedure CreateAndSendEmailDocumentEntryFromDocument(SourceType: Integer; SourceSystemId: Guid)
     var
-        SalesInvoiceHeader: Record "Sales Invoice Header";
-        SalesCrMemoHeader: Record "Sales Cr.Memo Header";
         BETFNEmailDocumentEntry: Record "BET FN Email Document Entry";
-        TableCaption: Text;
-        EntryNo: Integer;
-        SourceNo: Code[20];
-        EmailEntryExistsQst: Label 'For %1 %2 already exists an email entry.\Do you want to continue?', Comment = '%1 %2';
-        SendEmailQst: Label 'Do you want to send an email for document %1 %2?\Continue?', Comment = '%1 %2';
-        EmailWasSentMsg: Label 'Email was sent.';
+        SalesCrMemoHeader: Record "Sales Cr.Memo Header";
+        SalesInvoiceHeader: Record "Sales Invoice Header";
         IsHandled: Boolean;
+        SourceNo: Code[20];
+        EntryNo: Integer;
+        EmailEntryExistsQst: Label 'For %1 %2 already exists an email entry.\Do you want to continue?', Comment = '%1 %2';
+        EmailWasSentMsg: Label 'Email was sent.';
+        SendEmailQst: Label 'Do you want to send an email for document %1 %2?\Continue?', Comment = '%1 %2';
+        TableCaption: Text;
     begin
         //Aufruf aus Beleg (geb. Gutschrift / geb. Rechnung)
         //Posten Erzeugen
@@ -133,8 +133,8 @@ codeunit 5079207 "BET FN Email Document Mgt"
     /// <param name="BETFNEmailDocumentEntry"></param>
     procedure OpenSourceDocuments(BETFNEmailDocumentEntry: Record "BET FN Email Document Entry")
     var
-        SalesInvoiceHeader: Record "Sales Invoice Header";
         SalesCrMemoHeader: Record "Sales Cr.Memo Header";
+        SalesInvoiceHeader: Record "Sales Invoice Header";
     begin
         case BETFNEmailDocumentEntry."Source Type" of
             Database::"Sales Invoice Header":
@@ -178,8 +178,8 @@ codeunit 5079207 "BET FN Email Document Mgt"
     /// <param name="AskConfirm">True if should ask for confirmation, false otherwise.</param>
     procedure SendEmailDocumentEntryBatch(var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; AskConfirm: Boolean)
     var
-        WrongFunctionCallErr: Label 'Wrong function call.';
         SendMailsQst: Label 'Do you want to send the emails (no. of records: %1)?', Comment = '%1';
+        WrongFunctionCallErr: Label 'Wrong function call.';
     begin
         //Gefiltert von Page
         if BETFNEmailDocumentEntry.GetFilters() = '' then
@@ -319,8 +319,8 @@ codeunit 5079207 "BET FN Email Document Mgt"
     local procedure GetEmailBodyTextForCust(var OStream: OutStream; ReportUsage: Enum "Report Selection Usage"; SourceRecord: RecordRef;
                                                                                                CustNo: Code[20]; var CustEmailAddress: Text[250]; EmailBodyText: Text): Boolean
     var
-        TempBodyReportSelections: Record "Report Selections" temporary;
         ReportSelections: Record "Report Selections";
+        TempBodyReportSelections: Record "Report Selections" temporary;
     begin
         // analog table 77 report selection GetEmailBodyTextForCust()
         if not ReportSelections.FindEmailBodyUsageForCust(ReportUsage, CustNo, TempBodyReportSelections) then
@@ -376,30 +376,33 @@ codeunit 5079207 "BET FN Email Document Mgt"
     /// <param name="CalledFromNAS">True if called from NAS, false otherwise.</param>
     local procedure SendEmailDocumentEntry(var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; CalledFromNAS: Boolean)
     var
+        BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
         TempEmailItem: Record "Email Item" temporary;
+        PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
         ReportSelections: Record "Report Selections";
         TempReportSelections: Record "Report Selections" temporary;
-        SalesHeader: Record "Sales Header";
         SalesCrMemoHeader: Record "Sales Cr.Memo Header";
+        SalesHeader: Record "Sales Header";
         SalesInvoiceHeader: Record "Sales Invoice Header";
-        BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
-        PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
+        BETFNMultiChannelMgt: Codeunit "BET FN Multi-Channel Mgt.";
+        BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
         DocumentMailing: Codeunit "Document-Mailing";
         MailManagement: Codeunit "Mail Management";
         ReportDistributionMgt: Codeunit "Report Distribution Management";
-        BETFNPackageScanMgt: Codeunit "BET FN Package Scan Mgt.";
-        BETFNMultiChannelMgt: Codeunit "BET FN Multi-Channel Mgt.";
         AttachmentBlob: Codeunit "Temp Blob";
         BodyBlob: Codeunit "Temp Blob";
         SourceRecord: RecordRef;
-        IsTestEmail: Boolean;
         HasAttachment: Boolean;
+        IsTestEmail: Boolean;
         CustomerNo: Code[20];
         DocumentNo: Code[20];
         EmailScenario: Enum "Email Scenario";
         ReportSelectionUsage: Enum "Report Selection Usage";
         AttachmentStream: InStream;
         BodyInStream: InStream;
+        InhouseCollectionDocNameLbl: Label 'Order';
+        ItemReqDocNameLbl: Label 'Order';
+        RecPackageDocNameLbl: Label 'Received Package';
         BodyOutStream: OutStream;
         OStream: OutStream;
         BodyText: Text;
@@ -409,9 +412,6 @@ codeunit 5079207 "BET FN Email Document Mgt"
         EmailAddress: Text[250];
         EmailSubject: Text[250];
         FileName: Text[250];
-        RecPackageDocNameLbl: Label 'Received Package';
-        InhouseCollectionDocNameLbl: Label 'Order';
-        ItemReqDocNameLbl: Label 'Order';
     begin
         BETFNEmailDocumentEntry.TestField("Email Sent", false);
         BETFNEmailDocumentEntry.TestField("Reset Email Send", false);

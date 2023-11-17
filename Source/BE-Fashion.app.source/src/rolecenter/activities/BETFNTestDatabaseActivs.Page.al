@@ -10,12 +10,13 @@ page 5407736 "BET FN Test Database Activs"
     ObsoleteState = Pending;
     ObsoleteReason = 'replaced by demo data/performance testing app.';
     ObsoleteTag = '23.0';
+    ApplicationArea = All;
 
 #pragma warning disable AL0432
 
     layout
     {
-        area(content)
+        area(Content)
         {
             cuegroup("Testcenter Einkauf")
             {
@@ -29,9 +30,8 @@ page 5407736 "BET FN Test Database Activs"
                 {
                     action("Whse. Receipt")
                     {
-                        ApplicationArea = All;
                         Caption = 'Whse. Receipt';
-                        Tooltip = 'Whse. Receipt.';
+                        ToolTip = 'Whse. Receipt.';
                         Image = TileBlue;
                         ObsoleteState = Pending;
                         ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Whse. Receipt2';
@@ -54,9 +54,8 @@ page 5407736 "BET FN Test Database Activs"
                 {
                     action("Whse. Receipt2")
                     {
-                        ApplicationArea = All;
                         Caption = 'Whse. Receipt';
-                        Tooltip = 'Whse. Receipt.';
+                        ToolTip = 'Whse. Receipt.';
                         Image = TileBlue;
 
                         trigger OnAction()
@@ -79,9 +78,8 @@ page 5407736 "BET FN Test Database Activs"
                 {
                     action("Aufträge erstellen")
                     {
-                        ApplicationArea = All;
                         Caption = 'Create Sales Orders';
-                        Tooltip = 'Create Sales Orders';
+                        ToolTip = 'Create Sales Orders';
                         Image = TileRed;
                         ObsoleteState = Pending;
                         ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Create Sales Orders';
@@ -111,9 +109,8 @@ page 5407736 "BET FN Test Database Activs"
                 {
                     action("Create Sales Orders")
                     {
-                        ApplicationArea = All;
                         Caption = 'Create Sales Orders';
-                        Tooltip = 'Create Sales Orders.';
+                        ToolTip = 'Create Sales Orders.';
                         Image = TileRed;
 
                         trigger OnAction()
@@ -131,9 +128,8 @@ page 5407736 "BET FN Test Database Activs"
                 {
                     action("Post Inventory / Sales")
                     {
-                        ApplicationArea = All;
                         Caption = 'Post Inventory / Sales';
-                        Tooltip = 'Post Inventory / Sales.';
+                        ToolTip = 'Post Inventory / Sales.';
                         Image = TileYellow;
 
                         trigger OnAction()
@@ -157,9 +153,8 @@ page 5407736 "BET FN Test Database Activs"
                 {
                     action("Bestand / Abverkäufe buchen")
                     {
-                        ApplicationArea = All;
                         Caption = 'Post Inventory / Sales';
-                        Tooltip = 'Post Inventory / Sales';
+                        ToolTip = 'Post Inventory / Sales';
                         Image = TileYellow;
                         ObsoleteState = Pending;
                         ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Post Inventory / Sales';

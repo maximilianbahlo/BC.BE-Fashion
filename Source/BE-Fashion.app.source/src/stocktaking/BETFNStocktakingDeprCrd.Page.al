@@ -10,18 +10,18 @@ page 5079359 "BET FN Stocktaking Depr Crd"
     PageType = Card;
     SourceTable = "BET FN Stocktaking Depr";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
@@ -31,59 +31,48 @@ page 5079359 "BET FN Stocktaking Depr Crd"
                 }
                 field("Stocktaking Date"; Rec."Stocktaking Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Stocktaking Date.';
+                    ToolTip = 'Specifies the Stocktaking Date.';
                 }
                 field("Calculation Base"; Rec."Calculation Base")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Calculation Base.';
+                    ToolTip = 'Specifies the Calculation Base.';
                     Editable = "Calculation BaseEditable";
                 }
                 field(Status; Rec.Status)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Status.';
+                    ToolTip = 'Specifies the Status.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Depreciation Type"; Rec."Depreciation Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Depreciation Type.';
+                    ToolTip = 'Specifies the Depreciation Type.';
                 }
                 field("Number of Item Categories"; Rec."Number of Item Categories")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Number of Item Categories.';
+                    ToolTip = 'Specifies the Number of Item Categories.';
                 }
                 field("No. of Divisions"; Rec."No. of Divisions")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Divisions.';
+                    ToolTip = 'Specifies the number of Divisions.';
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity.';
+                    ToolTip = 'Specifies the Quantity.';
                 }
                 field("Value before Depreciation"; Rec."Value before Depreciation")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value before Depreciation.';
+                    ToolTip = 'Specifies the Value before Depreciation.';
                 }
                 field("Value after Depreciation"; Rec."Value after Depreciation")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value after Depreciation.';
+                    ToolTip = 'Specifies the Value after Depreciation.';
                 }
                 field("Depreciation Amount"; Rec."Depreciation Amount")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Depreciation Amount.';
+                    ToolTip = 'Specifies the Depreciation Amount.';
                 }
             }
         }
@@ -91,51 +80,47 @@ page 5079359 "BET FN Stocktaking Depr Crd"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Stockt. Depreciation")
             {
                 Caption = 'Stockt. Depreciation';
                 action("&Division")
                 {
-                    ApplicationArea = All;
                     Caption = 'Division';
                     ToolTip = 'Division';
                     Image = Help;
-                    RunObject = Page "BET FN Stocktaking Depr Div Lt";
+                    RunObject = page "BET FN Stocktaking Depr Div Lt";
                     RunPageLink = "No." = field("No.");
                 }
                 action("Item &Category")
                 {
-                    ApplicationArea = All;
                     Caption = 'Item Category';
                     ToolTip = 'Item Category';
                     Image = Category;
-                    RunObject = Page "BET FN Stock Depr Item Cat Lt";
+                    RunObject = page "BET FN Stock Depr Item Cat Lt";
                     RunPageLink = "No." = field("No."),
                                   "Stocktaking Date" = field("Stocktaking Date");
                 }
                 action("&Items")
                 {
-                    ApplicationArea = All;
                     Caption = 'Items';
                     ToolTip = 'Items';
                     Image = Item;
-                    RunObject = Page "BET FN Stocktaking Depr Invt";
+                    RunObject = page "BET FN Stocktaking Depr Invt";
                     RunPageLink = "No." = field("No.");
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("Prepare Evaluation")
                 {
-                    ApplicationArea = All;
                     Caption = 'Prepare Evaluation';
-                    Tooltip = 'Prepare Evaluation';
+                    ToolTip = 'Prepare Evaluation';
                     Image = Evaluate;
                     Ellipsis = true;
 
@@ -151,7 +136,6 @@ page 5079359 "BET FN Stocktaking Depr Crd"
                 }
                 action("&Calculate Values")
                 {
-                    ApplicationArea = All;
                     Caption = 'Calculate Values';
                     ToolTip = 'Calculate Values';
                     Image = Calculate;
@@ -169,7 +153,6 @@ page 5079359 "BET FN Stocktaking Depr Crd"
                 Caption = 'Print';
                 action("&Print Stocktaking")
                 {
-                    ApplicationArea = All;
                     Caption = 'Print Stocktaking';
                     ToolTip = 'Print Stocktaking';
                     Image = PrintReport;
@@ -184,7 +167,6 @@ page 5079359 "BET FN Stocktaking Depr Crd"
                 }
                 action("Print &Stocktaking Item Category/Season")
                 {
-                    ApplicationArea = All;
                     Caption = 'Print Stocktaking Item Category/Season';
                     ToolTip = 'Print Stocktaking Item Category/Season';
                     Image = PrintReport;

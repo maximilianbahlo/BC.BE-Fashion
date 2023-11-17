@@ -26,7 +26,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
             part("Help And Chart Wrapper"; "Help And Chart Wrapper")
             {
                 ApplicationArea = All;
-                AccessByPermission = TableData "Acc. Schedule Name" = R;
+                AccessByPermission = tabledata "Acc. Schedule Name" = R;
                 Caption = 'Key Performance Indicators';
             }
             part(PowerBIEmbeddedReportPart; "Power BI Embedded Report Part")
@@ -48,12 +48,12 @@ page 5232590 "BET FN Mobile Storemanager RC"
     {
         area(Embedding)
         {
-            action("Items")
+            action(Items)
             {
                 ApplicationArea = All;
                 Caption = 'Items';
                 ToolTip = 'Opens the item list.';
-                RunObject = Page "Item List";
+                RunObject = page "Item List";
                 RunPageMode = View;
                 Visible = false;
             }
@@ -62,27 +62,27 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 ApplicationArea = All;
                 Caption = 'Item Requests';
                 ToolTip = 'Opens the item request list.';
-                RunObject = Page "BET FN Item Requests";
+                RunObject = page "BET FN Item Requests";
                 RunPageMode = View;
                 Visible = false;
             }
-            action("Contacts")
+            action(Contacts)
             {
                 ApplicationArea = All;
                 Caption = 'Contacts';
                 ToolTip = 'Opens the contact list.';
-                RunObject = Page "Contact List";
+                RunObject = page "Contact List";
                 RunPageLink = "Type" = const(Person),
                             "Contact Business Relation" = const(Customer);
                 RunPageMode = View;
                 Visible = false;
             }
-            action("Customers")
+            action(Customers)
             {
                 ApplicationArea = All;
                 Caption = 'Customers';
                 ToolTip = 'Opens the customer list.';
-                RunObject = Page "Customer List";
+                RunObject = page "Customer List";
                 RunPageMode = View;
                 Visible = false;
             }
@@ -91,7 +91,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 ApplicationArea = All;
                 Caption = 'Sales Orders';
                 ToolTip = 'Record your agreements with customers to sell certain products on certain delivery and payment terms. Sales orders, unlike sales invoices, allow you to ship partially, deliver directly from your vendor to your customer, initiate warehouse handling, and print various customer-facing documents. Sales invoicing is integrated in the sales order process.';
-                RunObject = Page "Sales Order List";
+                RunObject = page "Sales Order List";
                 RunPageMode = Edit;
                 Visible = false;
             }
@@ -100,7 +100,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 ApplicationArea = All;
                 Caption = 'Shops';
                 ToolTip = 'Shops';
-                RunObject = Page "Location List";
+                RunObject = page "Location List";
                 RunPageLink = "BET FN Shop" = const(true),
                               "BET FN Active" = const(true);
                 Visible = false;
@@ -110,7 +110,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 ApplicationArea = All;
                 Caption = 'Price Management Locations';
                 ToolTip = 'Price Management Locations';
-                RunObject = Page "BET FN Price Mgt Locs";
+                RunObject = page "BET FN Price Mgt Locs";
                 Visible = false;
                 Enabled = false;
                 ObsoleteState = Pending;
@@ -121,7 +121,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
             {
                 ApplicationArea = All;
                 Caption = 'Price Notification Worksheet';
-                RunObject = Page "BET FN Price Notif. Worksheet";
+                RunObject = page "BET FN Price Notif. Worksheet";
                 ToolTip = 'Price Notification Worksheet';
                 Visible = false;
             }
@@ -130,7 +130,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 ApplicationArea = All;
                 Caption = 'Restacking Requests';
                 ToolTip = 'Restacking Requests.';
-                RunObject = Page "BET FN Restacking Scan Reqs.";
+                RunObject = page "BET FN Restacking Scan Reqs.";
                 Visible = false;
             }
             action(PullBackRequests)
@@ -138,7 +138,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 ApplicationArea = All;
                 Caption = 'Pull Back Requests';
                 ToolTip = 'Pull Back Requests.';
-                RunObject = Page "BET FN Pull Back Scan Req.s";
+                RunObject = page "BET FN Pull Back Scan Req.s";
                 Visible = false;
             }
             action("Label Print Jobs")
@@ -146,7 +146,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 ApplicationArea = All;
                 Caption = 'Label Print Jobs';
                 ToolTip = 'Label Print Jobs';
-                RunObject = Page "BET FN Label Print Jobs";
+                RunObject = page "BET FN Label Print Jobs";
                 Visible = false;
                 Enabled = false;
                 ObsoleteState = Pending;
@@ -159,7 +159,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 ApplicationArea = All;
                 Caption = 'Price Managements';
                 ToolTip = 'Price Managements';
-                RunObject = Page "BET FN Price Mgt List";
+                RunObject = page "BET FN Price Mgt List";
                 ObsoleteState = Pending;
                 ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Price Management2';
                 ObsoleteTag = '21.4';
@@ -171,7 +171,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 ApplicationArea = All;
                 Caption = 'Price Managements';
                 ToolTip = 'Price Managements.';
-                RunObject = Page "BET FN Price Mgt List";
+                RunObject = page "BET FN Price Mgt List";
                 Visible = false;
             }
             action(Campaigns)
@@ -179,7 +179,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 ApplicationArea = All;
                 Caption = 'Campaigns';
                 ToolTip = 'Campaigns';
-                RunObject = Page "Campaign List";
+                RunObject = page "Campaign List";
                 Visible = false;
             }
             action(Segments)
@@ -188,7 +188,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 Caption = 'Segments';
                 ToolTip = 'Segments';
                 Image = Segment;
-                RunObject = Page "Segment List";
+                RunObject = page "Segment List";
                 Visible = false;
             }
             action(Salespeople)
@@ -197,7 +197,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 Caption = 'Salespeople';
                 ToolTip = 'Salespeople';
                 Image = ExportSalesPerson;
-                RunObject = Page "Salespersons/Purchasers";
+                RunObject = page "Salespersons/Purchasers";
                 Visible = false;
             }
         }
@@ -212,7 +212,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
                     Caption = 'Replenishment Document';
                     ToolTip = 'Replenishment Document';
                     Image = NewDocument;
-                    RunObject = Page "BET FN Replenishment";
+                    RunObject = page "BET FN Replenishment";
                     RunPageMode = Create;
                     Visible = false;
                     Enabled = false;
@@ -227,7 +227,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
                     Caption = 'Transfer Order';
                     ToolTip = 'Transfer Order';
                     Image = NewTransferOrder;
-                    RunObject = Page "Transfer Order";
+                    RunObject = page "Transfer Order";
                     RunPageMode = Create;
                     Visible = false;
                     Enabled = false;
@@ -242,7 +242,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
                     Caption = 'Price Management';
                     ToolTip = 'Price Management';
                     Image = NewDocument;
-                    RunObject = Page "BET FN Price Mgt";
+                    RunObject = page "BET FN Price Mgt";
                     RunPageMode = Create;
                     Visible = false;
                     Enabled = false;
@@ -261,7 +261,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
                     Caption = 'Inventory Matrix';
                     ToolTip = 'Inventory Matrix';
                     Image = ShowMatrix;
-                    RunObject = Page "BET FN Mobile Inventory Matrix";
+                    RunObject = page "BET FN Mobile Inventory Matrix";
                     Visible = false;
                     Enabled = false;
 
@@ -275,7 +275,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
                     Caption = 'Item Search';
                     ToolTip = 'Item Search';
                     Image = Item;
-                    RunObject = Page "BET FN Item Search Mobile";
+                    RunObject = page "BET FN Item Search Mobile";
                     Visible = false;
                     Enabled = false;
 
@@ -289,7 +289,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
                     Caption = 'Document Search';
                     ToolTip = 'Document Search';
                     Image = Find;
-                    RunObject = Page "BET FN Document Search Fashion";
+                    RunObject = page "BET FN Document Search Fashion";
                     Visible = false;
                     Enabled = false;
 
@@ -303,7 +303,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
                     Caption = 'Customer Search';
                     ToolTip = 'Customer Search';
                     Image = Find;
-                    RunObject = Page "BET FN Customer Search";
+                    RunObject = page "BET FN Customer Search";
 
                     Visible = false;
                     Enabled = false;
@@ -323,7 +323,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
                     Caption = 'Posted Whse. Receipts';
                     ToolTip = 'Posted Whse. Receipts';
                     Image = PostedReceipts;
-                    RunObject = Page "Posted Whse. Receipt List";
+                    RunObject = page "Posted Whse. Receipt List";
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -336,7 +336,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
                     ToolTip = 'Posted Transfer Shipments';
                     Caption = 'Posted Transfer Shipments';
                     Image = PostedShipment;
-                    RunObject = Page "Posted Transfer Shipments";
+                    RunObject = page "Posted Transfer Shipments";
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -349,7 +349,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
                     Caption = 'Posted Transfer Receipts';
                     ToolTip = 'Posted Transfer Receipts';
                     Image = PostedReceipts;
-                    RunObject = Page "Posted Transfer Receipts";
+                    RunObject = page "Posted Transfer Receipts";
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
@@ -362,7 +362,7 @@ page 5232590 "BET FN Mobile Storemanager RC"
                     Caption = 'Posted Price Management';
                     ToolTip = 'Posted Price Management';
                     Image = PostedPayment;
-                    RunObject = Page "BET FN Posted Price Mgt Lt";
+                    RunObject = page "BET FN Posted Price Mgt Lt";
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;

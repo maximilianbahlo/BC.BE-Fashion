@@ -29,7 +29,6 @@ page 5407566 "BET FN IN EDI Message Setup"
         {
             action(InitSetup)
             {
-                ApplicationArea = All;
                 Caption = 'Initialize IN EDI Message Implentations';
                 Image = Setup;
                 Promoted = true;

@@ -29,8 +29,8 @@ codeunit 5079370 "BET FN IC Drop Shipping Mgt."
 
     procedure CheckValidateLocationCodeInSalesHeader(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header")
     var
-        SalesLine: Record "Sales Line";
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
+        SalesLine: Record "Sales Line";
     begin
         if BETFNIntercompanySetup.Get() and BETFNIntercompanySetup."IC Drop Shipping" then
             if (SalesHeader."Document Type" in [SalesHeader."Document Type"::Order, SalesHeader."Document Type"::"Return Order"]) and (SalesHeader."Location Code" <> xSalesHeader."Location Code") then begin
@@ -94,12 +94,12 @@ codeunit 5079370 "BET FN IC Drop Shipping Mgt."
 
     procedure GetICDropShippingDocuments(var SalesHeader: Record "Sales Header"; var SalesHeader2: Record "Sales Header"; var PurchaseHeader: Record "Purchase Header"; SourceRecordVariant: Variant)
     var
-        SalesHeader3: Record "Sales Header";
         PurchaseHeader2: Record "Purchase Header";
+        SalesHeader3: Record "Sales Header";
         SourceRecordRef: RecordRef;
         DocTypeFieldRef: FieldRef;
-        SalesDocumentType: Enum "Sales Document Type";
         PurchaseDocumentType: Enum "Purchase Document Type";
+        SalesDocumentType: Enum "Sales Document Type";
     begin
         Clear(SalesHeader);
         Clear(SalesHeader2);

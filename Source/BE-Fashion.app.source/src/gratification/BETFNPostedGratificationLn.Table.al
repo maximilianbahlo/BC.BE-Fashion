@@ -9,27 +9,24 @@ table 5079243 "BET FN Posted Gratification Ln"
 
     Caption = 'Posted Gratification Line';
     DataCaptionFields = "Document No.";
-    DrillDownPageID = "BET FN Gratification Lns Subp";
-    LookupPageID = "BET FN Gratification Lns Subp";
+    DrillDownPageId = "BET FN Gratification Lns Subp";
+    LookupPageId = "BET FN Gratification Lns Subp";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
             TableRelation = "BET FN Posted Grat Hdr";
         }
         field(2; "Contact No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Contact No.';
             TableRelation = Contact;
         }
         field(3; "Gratification Amount (LCY)"; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatType = 1;
             Caption = 'Gratification Amount (LCY)';
         }
@@ -45,12 +42,10 @@ table 5079243 "BET FN Posted Gratification Ln"
         }
         field(5; "Gratification %"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Gratification %';
         }
         field(6; "Creation Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Creation Date';
         }
         field(10; Name; Text[100])
@@ -64,7 +59,7 @@ table 5079243 "BET FN Posted Gratification Ln"
         field(11; City; Text[30])
         {
 
-            CalcFormula = lookup(Contact.City where("No." = FIELD("Contact No.")));
+            CalcFormula = lookup(Contact.City where("No." = field("Contact No.")));
             Caption = 'City';
             Editable = false;
             FieldClass = FlowField;
@@ -80,22 +75,18 @@ table 5079243 "BET FN Posted Gratification Ln"
         }
         field(21; "Posting Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Posting Date';
         }
         field(22; "Source Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Document No.';
         }
         field(25; "Voucher No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Voucher No.';
         }
         field(26; Status; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Status';
             OptionCaption = 'Open,Released,Posted';
             OptionMembers = Open,Released,Posted;
@@ -112,19 +103,17 @@ table 5079243 "BET FN Posted Gratification Ln"
         field(28; "Calculated Grat. Amount (LCY)"; Decimal)
         {
 
-            CalcFormula = sum("BET FN Gratification Entry"."Gratification Amount (Exp.)" WHERE("Document No." = FIELD("Document No."),
+            CalcFormula = sum("BET FN Gratification Entry"."Gratification Amount (Exp.)" where("Document No." = field("Document No."),
                                                                                          "Contact No." = field("Contact No.")));
             Caption = 'Calculated Grat. Amount (LCY)';
             FieldClass = FlowField;
         }
         field(29; "Given Gratification (Expected)"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Given Gratification (Expected)';
         }
         field(30; "Given Gratification (Actual)"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Given Gratification (Actual)';
         }
     }
@@ -138,11 +127,11 @@ table 5079243 "BET FN Posted Gratification Ln"
         }
         key(Key2; "Contact No.", "Creation Date")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
         key(Key3; "Document No.", "Gratification Amount (LCY)")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
     }
 

@@ -15,41 +15,34 @@ table 5407691 "BET FN Receipt Difference Buf"
     {
         field(1; "Entry No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Entry No.';
         }
         field(2; Indentation; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Indentation';
         }
         field(3; "Buy-From Vendor No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Buy-from Vendor No.';
             TableRelation = Vendor;
         }
         field(4; "Pay-To Vendor No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Pay-to Vendor No.';
             TableRelation = Vendor;
         }
         field(5; "Order No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Purchase Order No.';
             TableRelation = "Purchase Header"."No.";
         }
         field(6; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(7; "Variant Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
@@ -63,7 +56,6 @@ table 5407691 "BET FN Receipt Difference Buf"
         }
         field(9; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 19.04.16 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
@@ -80,52 +72,43 @@ table 5407691 "BET FN Receipt Difference Buf"
         }
         field(11; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(12; Size; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(13; "Qty. Overshipment"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Qty. Overshipment';
             DecimalPlaces = 0 : 5;
         }
         field(14; "Qty. Undershipment"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Qty. Undershipment';
             DecimalPlaces = 0 : 5;
         }
         field(15; "Total Difference"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Total Difference';
             DecimalPlaces = 0 : 5;
         }
         field(16; "Cr. Memo Created"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Cr. Memo Created';
         }
         field(17; Finished; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Finished';
         }
         field(18; "Create Cr. Memo"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Create Cr. Memo';
         }
         field(19; "Diff. Entry No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Diff. Entry No.';
         }
         field(20; Invoiced; Boolean)
@@ -141,55 +124,45 @@ table 5407691 "BET FN Receipt Difference Buf"
         }
         field(21; "Total Amount"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Total Amount';
         }
         field(22; "Currency Factor"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Currency Factor';
         }
         field(23; "Currency Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Currency Code';
         }
         field(24; "Buy-From Vendor Name"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Buy-From Vendor Name';
         }
         field(25; "Whse. Receipt Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Whse. Receipt Date';
         }
         field(26; "Pay-To Vendor Name"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Pay-To Vendor Name';
         }
         field(27; "Item Ledger Entry No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Item Ledger Entry No.';
             TableRelation = "Item Ledger Entry";
         }
         field(28; "Cost Amount (Actual)"; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatType = 1;
             Caption = 'Cost Amount (Actual)';
             Editable = false;
         }
         field(29; "Total Amount (LCY)"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Total Amount (LCY)';
         }
         field(30; Comment; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Comment';
         }
         field(1000; "Order No. Filter"; Code[20])
@@ -228,7 +201,6 @@ table 5407691 "BET FN Receipt Difference Buf"
         }
         field(1005; "Item No. 2"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No. 2';
             TableRelation = Item;
         }
@@ -240,12 +212,12 @@ table 5407691 "BET FN Receipt Difference Buf"
         key(Key1; "Entry No.")
         {
             Clustered = true;
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
         key(Key2; "Buy-From Vendor No.", "Pay-To Vendor No.", "Currency Code", "Currency Factor")
         {
-            MaintainSIFTIndex = false;
-            MaintainSQLIndex = false;
+            MaintainSiftIndex = false;
+            MaintainSqlIndex = false;
         }
     }
 
@@ -258,25 +230,25 @@ table 5407691 "BET FN Receipt Difference Buf"
 
     procedure FillTempTable(var RcptDiffBuffer_PT: Record "BET FN Receipt Difference Buf")
     var
-        RcptDifferences_LT: Record "BET FN Receipt Difference";
+        FashionSetup_LT: Record "BET FN Fashion Setup";
         RcptDifferences2_LT: Record "BET FN Receipt Difference";
+        RcptDifferences_LT: Record "BET FN Receipt Difference";
         RcptDiffBuffer_LT: Record "BET FN Receipt Difference Buf";
-        PurchInvLine_LT: Record "Purch. Inv. Line";
         ItemVariant_LT: Record "Item Variant";
-        Vendor_LT: Record Vendor;
-        PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
         PostedWhseReceiptHeader_LT: Record "Posted Whse. Receipt Header";
         TempPostedWhseReceiptHeader_LTT: Record "Posted Whse. Receipt Header" temporary;
-        FashionSetup_LT: Record "BET FN Fashion Setup";
+        PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
+        PurchInvLine_LT: Record "Purch. Inv. Line";
+        Vendor_LT: Record Vendor;
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         ShowFinished_L: Boolean;
+        xOrderNo_L: Code[20];
+        WhseReceiptDate_L: Date;
         Counter_L: Integer;
         NextEntryNo_L: Integer;
-        xOrderNo_L: Code[20];
+        ProcessDifferencePostingsTxt: Label 'Process Difference Postings';
         BuyFromName_L: Text;
         PayToName_L: Text;
-        WhseReceiptDate_L: Date;
-        ProcessDifferencePostingsTxt: Label 'Process Difference Postings';
     begin
         FashionSetup_LT.Get();
 
@@ -497,32 +469,32 @@ table 5407691 "BET FN Receipt Difference Buf"
 
     procedure CreateCreditMemoFromRcptDiff(var RcptDiffBuffer_PT: Record "BET FN Receipt Difference Buf"; PostingDate_P: Date)
     var
-        Vendor_LT: Record Vendor;
-        Item_LT: Record Item;
         RcptDifferences_LT: Record "BET FN Receipt Difference";
+        TempRcptDiffBuffer_LTT: Record "BET FN Receipt Difference Buf" temporary;
+        GeneralPostingSetup_LT: Record "General Posting Setup";
+        Item_LT: Record Item;
+        PurchInvHeader_LT: Record "Purch. Inv. Header";
+        TempPurchInvHeader_LTT: Record "Purch. Inv. Header" temporary;
+        PurchInvLine_LT: Record "Purch. Inv. Line";
         PurchaseHeader_LT: Record "Purchase Header";
         PurchaseLine_LT: Record "Purchase Line";
-        PurchInvLine_LT: Record "Purch. Inv. Line";
-        GeneralPostingSetup_LT: Record "General Posting Setup";
-        TempRcptDiffBuffer_LTT: Record "BET FN Receipt Difference Buf" temporary;
-        TempPurchInvHeader_LTT: Record "Purch. Inv. Header" temporary;
-        PurchInvHeader_LT: Record "Purch. Inv. Header";
+        Vendor_LT: Record Vendor;
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         FilterTokens_LC: Codeunit "Filter Tokens";
+        xCurrency_L: Code[10];
+        xBuyFrom_L: Code[20];
+        xOrderNo_L: Code[20];
+        xPayTo_L: Code[20];
+        CredMemoPostingDate_L: Date;
+        TotalAmount_L: Decimal;
+        xCurrFactor_L: Decimal;
         Counter_L: Integer;
         NextLineNo_L: Integer;
-        TotalAmount_L: Decimal;
-        xBuyFrom_L: Code[20];
-        xPayTo_L: Code[20];
-        xOrderNo_L: Code[20];
-        xCurrency_L: Code[10];
-        xCurrFactor_L: Decimal;
-        AssignedDocString_L: Text[250];
-        CredMemoPostingDate_L: Date;
         CreateCreditMemosTxt: Label 'Create Credit Memos';
-        DiffTxt: Label 'DIFF';
-        DiffItemTxt: Label 'Diff. Artikel %1, Farbe %2-%3 Größe %4', Comment = '%1, %2, %3, %4';
         DiffItem2Txt: Label 'Diff. Item %1, Colour %2-%3 Size %4', Comment = '%1, %2, %3, %4';
+        DiffItemTxt: Label 'Diff. Artikel %1, Farbe %2-%3 Größe %4', Comment = '%1, %2, %3, %4';
+        DiffTxt: Label 'DIFF';
+        AssignedDocString_L: Text[250];
     begin
         TempRcptDiffBuffer_LTT.Reset();
         TempRcptDiffBuffer_LTT.DeleteAll();

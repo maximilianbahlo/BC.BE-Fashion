@@ -5,20 +5,18 @@
 table 5138684 "BET FN Property Text Header"
 {
     Caption = 'Property Text Header';
-    DrillDownPageID = "BET FN Property Text Header";
-    LookupPageID = "BET FN Property Text Header";
+    DrillDownPageId = "BET FN Property Text Header";
+    LookupPageId = "BET FN Property Text Header";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(2; Description; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
             ObsoleteState = Pending;
             ObsoleteTag = '22.4';
@@ -26,13 +24,11 @@ table 5138684 "BET FN Property Text Header"
         }
         field(3; Textclass; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Textclass';
             TableRelation = "BET FN Property Text Class";
         }
         field(4; Description2; Text[80])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
     }

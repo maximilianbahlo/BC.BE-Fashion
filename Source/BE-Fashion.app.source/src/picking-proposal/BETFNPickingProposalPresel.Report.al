@@ -59,8 +59,8 @@ report 5232714 "BET FN Picking Proposal Presel"
 
     var
         PickingProposalHeader_GT: Record "BET FN Picking Proposal Header";
-        OrdersWithItemNo2_G: Code[200];
         OrdersItemCat_G: Code[200];
+        OrdersWithItemNo2_G: Code[200];
         OrdersWithItemNo_G: Code[200];
 
     procedure SetPickPropHeader(PickingProposalHeader_PT: Record "BET FN Picking Proposal Header")

@@ -5,14 +5,11 @@
 codeunit 5594090 "BET FN Deficiency Mgt"
 {
 
-    trigger OnRun()
-    begin
-    end;
 
     procedure GetTemplate(DeficiencyTemplNo: Code[20]; var BETFNDeficiencyHeader: Record "BET FN Deficiency Header")
     var
-        BETFNDeficiencyTmpltLine: Record "BET FN Deficiency Tmplt Line";
         BETFNDeficiencyLine: Record "BET FN Deficiency Line";
+        BETFNDeficiencyTmpltLine: Record "BET FN Deficiency Tmplt Line";
         NextEntryNo: Integer;
     begin
         BETFNDeficiencyHeader.TestField(Status, BETFNDeficiencyHeader.Status::Open);
@@ -67,9 +64,9 @@ codeunit 5594090 "BET FN Deficiency Mgt"
     var
         BETFNAdviceLine: Record "BET FN Advice Line";
         BETFNDeficiencyHeader: Record "BET FN Deficiency Header";
-        OrderNo: Code[20];
-        OneDeficiencyPerOrder: Boolean;
         IsHandled: Boolean;
+        OneDeficiencyPerOrder: Boolean;
+        OrderNo: Code[20];
         CreateDeficiencyListQst: Label 'More than one Purchase Order were found to %1 %2.\Do you want to create a Deficiency List per Purchase Order?', Comment = '%1, %2';
         NoDeficiencyListCanBeCreatedErr: Label 'No Deficiency List can be created for %1 %2.', Comment = '%1, %2';
     begin
@@ -127,9 +124,9 @@ codeunit 5594090 "BET FN Deficiency Mgt"
     local procedure CreateDeficiency(OrderNo: Code[20]; BETFNReceiptBook: Record "BET FN Receipt Book")
     var
         BETFNDeficiencyHeader: Record "BET FN Deficiency Header";
-        Vendor: Record Vendor;
         BETFNDeficiencyTmpltHeader: Record "BET FN Deficiency Tmplt Header";
         PurchaseHeader: Record "Purchase Header";
+        Vendor: Record Vendor;
     begin
         PurchaseHeader.Get(PurchaseHeader."Document Type"::Order, OrderNo);
 
@@ -160,25 +157,25 @@ codeunit 5594090 "BET FN Deficiency Mgt"
 
     procedure CreateCreditMemo(BETFNDeficiencyHeader_PT: Record "BET FN Deficiency Header")
     var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-        GeneralLedgerSetup: Record "General Ledger Setup";
-        PurchaseHeader: Record "Purchase Header";
-        PurchaseLine: Record "Purchase Line";
-        CreditMemo: Record "Purch. Cr. Memo Hdr.";
         BETFNDeficiencyHeader: Record "BET FN Deficiency Header";
         BETFNDeficiencyLine: Record "BET FN Deficiency Line";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        CreditMemo: Record "Purch. Cr. Memo Hdr.";
+        PurchaseHeader: Record "Purchase Header";
+        PurchaseLine: Record "Purchase Line";
         Vendor: Record Vendor;
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
-        PurchaseCreditMemo: Page "Purchase Credit Memo";
         PostedPurchaseCreditMemo: Page "Posted Purchase Credit Memo";
+        PurchaseCreditMemo: Page "Purchase Credit Memo";
+        IsHandled: Boolean;
         NextLineNo: Integer;
         PurchLineCount: Integer;
-        NothingToCreateErr: Label 'There is nothing to create.';
-        DeficiencyListAlreadyHasCreditMemoMsg: Label 'This Deficiency List already has a Credit Memo.';
         CreateCreditMemoQst: Label 'Do you really want to create a Credit Memo to this Deficiency List?';
-        CreditMemoHasBeenPostedMsg: Label 'A Credit Memo has already been posted to this Deficiency List.';
         CreatingCreditMemoMsg: Label 'Creating Credit Memo';
-        IsHandled: Boolean;
+        CreditMemoHasBeenPostedMsg: Label 'A Credit Memo has already been posted to this Deficiency List.';
+        DeficiencyListAlreadyHasCreditMemoMsg: Label 'This Deficiency List already has a Credit Memo.';
+        NothingToCreateErr: Label 'There is nothing to create.';
     begin
         if BETFNDeficiencyHeader_PT.Status = BETFNDeficiencyHeader_PT.Status::Open then
             BETFNDeficiencyHeader_PT.FieldError(Status);
@@ -293,8 +290,8 @@ codeunit 5594090 "BET FN Deficiency Mgt"
 
     local procedure GetDirectUnitCost(PurchaseHeader: Record "Purchase Header"; DirectUnitCostLCY: Decimal): Decimal
     var
-        GeneralLedgerSetup: Record "General Ledger Setup";
         CurrencyExchangeRate: Record "Currency Exchange Rate";
+        GeneralLedgerSetup: Record "General Ledger Setup";
     begin
         GeneralLedgerSetup.Get();
         if (PurchaseHeader."Currency Code" = '') or (PurchaseHeader."Currency Code" = GeneralLedgerSetup."LCY Code") then

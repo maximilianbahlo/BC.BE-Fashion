@@ -1,7 +1,7 @@
 table 5079274 "BET FN Location Attr Category"
 {
     Caption = 'Location Attribute Category';
-    LookupPageID = "BET FN Loc Attr Categories";
+    LookupPageId = "BET FN Loc Attr Categories";
     DataClassification = CustomerContent;
 
     fields
@@ -10,13 +10,11 @@ table 5079274 "BET FN Location Attr Category"
         {
             Caption = 'Code';
             NotBlank = true;
-            DataClassification = CustomerContent;
         }
         field(2; "Parent Category"; Code[20])
         {
             Caption = 'Parent Category';
             TableRelation = "BET FN Location Attr Category";
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             var
@@ -37,29 +35,24 @@ table 5079274 "BET FN Location Attr Category"
         field(3; Description; Text[100])
         {
             Caption = 'Description';
-            DataClassification = CustomerContent;
         }
         field(9; Indentation; Integer)
         {
             Caption = 'Indentation';
             MinValue = 0;
-            DataClassification = CustomerContent;
         }
         field(10; "Presentation Order"; Integer)
         {
             Caption = 'Presentation Order';
-            DataClassification = CustomerContent;
         }
         field(11; "Has Children"; Boolean)
         {
             Caption = 'Has Children';
-            DataClassification = CustomerContent;
         }
         field(12; "Last Modified Date Time"; DateTime)
         {
             Caption = 'Last Modified Date Time';
             Editable = false;
-            DataClassification = CustomerContent;
         }
         // field(8000; Id; Guid)
         // {
@@ -121,8 +114,8 @@ table 5079274 "BET FN Location Attr Category"
     var
         LocationCategoryManagement: Codeunit "BET FN Loc Category Mgt";
         CyclicInheritanceErr: Label 'An location category cannot be a parent of itself or any of its children.';
-        DeleteWithChildrenErr: Label 'You cannot delete this location category because it has child location categories.';
         DeleteLocationInheritedAttributesQst: Label 'One or more locations belong to location category ''''%1''''.\\Do you want to delete the inherited location attributes for the locations in question? ', Comment = '%1 - location category code';
+        DeleteWithChildrenErr: Label 'You cannot delete this location category because it has child location categories.';
 
     procedure HasChildren(): Boolean
     var
@@ -145,8 +138,8 @@ table 5079274 "BET FN Location Attr Category"
 
     local procedure UpdateDeletedCategoryLocations()
     var
-        CategoryLocation: Record Location;
         TempCategoryLocationAttributeValue: Record "BET FN Loc Attr Value" temporary;
+        CategoryLocation: Record Location;
         LocationAttributeManagement: Codeunit "BET FN Loc Attr Mgt";
         DeleteLocationInheritedAttributes: Boolean;
     begin

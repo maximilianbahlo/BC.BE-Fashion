@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407812 "BET FN T27ItemEH"
 {
-    [EventSubscriber(ObjectType::Table, Database::Item, "OnAfterValidateEvent", 'Net Weight', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, OnAfterValidateEvent, 'Net Weight', false, false)]
     local procedure OnAfterValidateNetWeight(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
@@ -13,7 +13,7 @@ codeunit 5407812 "BET FN T27ItemEH"
         ItemFunctions_LC.UpdateWeights(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Item, "OnAfterValidateEvent", 'Gross Weight', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, OnAfterValidateEvent, 'Gross Weight', false, false)]
     local procedure OnAfterValidateGrossWeight(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
@@ -22,7 +22,7 @@ codeunit 5407812 "BET FN T27ItemEH"
         ItemFunctions_LC.UpdateWeights(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Item, "OnAfterValidateEvent", 'No. 2', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, OnAfterValidateEvent, 'No. 2', false, false)]
     local procedure OnAfterValidateNo2(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
@@ -31,7 +31,7 @@ codeunit 5407812 "BET FN T27ItemEH"
         ItemFunctions_LC.CheckIfItemNo2IsUnique(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Item, "OnAfterValidateEvent", 'Description', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, OnAfterValidateEvent, 'Description', false, false)]
     local procedure OnAfterValidateDescription(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         BETFNItemDescSyncMgt: Codeunit "BET FN Item Desc Sync Mgt";
@@ -40,7 +40,7 @@ codeunit 5407812 "BET FN T27ItemEH"
         BETFNItemDescSyncMgt.CopyDescriptionToItemVariant(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Item, "OnAfterValidateEvent", 'Description 2', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, OnAfterValidateEvent, 'Description 2', false, false)]
     local procedure OnAfterValidateDescription2(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         BETFNItemDescSyncMgt: Codeunit "BET FN Item Desc Sync Mgt";
@@ -49,7 +49,7 @@ codeunit 5407812 "BET FN T27ItemEH"
         BETFNItemDescSyncMgt.CopyDescription2ToItemVariant(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Item, "OnAfterValidateEvent", 'Vendor Item No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, OnAfterValidateEvent, 'Vendor Item No.', false, false)]
     local procedure OnAfterValidateVendorItemNo(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         CorrectionMgtItem_LC: Codeunit "BET FN Correction Mgt Item";
@@ -58,7 +58,7 @@ codeunit 5407812 "BET FN T27ItemEH"
         CorrectionMgtItem_LC.CreateCorrectionEntryLineForVendorItemNo(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Item, "OnAfterValidateEvent", 'BET FN Identification Nos Type', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, OnAfterValidateEvent, 'BET FN Identification Nos Type', false, false)]
     local procedure OnAfterValidateIdentNumbersType(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
@@ -67,7 +67,7 @@ codeunit 5407812 "BET FN T27ItemEH"
         ItemFunctions_LC.CheckIfChangedIdentNoTypeIsAllowed(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Item, "OnAfterDeleteRelatedData", '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, OnAfterDeleteRelatedData, '', false, false)]
     local procedure OnAfterDeleteRelatedData(Item: Record Item)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
@@ -76,7 +76,7 @@ codeunit 5407812 "BET FN T27ItemEH"
         ItemFunctions_LC.DeleteRelatedData_FN(Item);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Item, "OnAfterValidateEvent", 'Item Category Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, OnAfterValidateEvent, 'Item Category Code', false, false)]
     local procedure OnAfterValidateItemCategoryCode(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
@@ -84,7 +84,7 @@ codeunit 5407812 "BET FN T27ItemEH"
         ItemFunctions_LC.OnAfterValidateItemCategoryCode_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Item, "OnAfterValidateEvent", 'Vendor No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, OnAfterValidateEvent, 'Vendor No.', false, false)]
     local procedure OnAfterValidateVendorNo(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";
@@ -92,7 +92,7 @@ codeunit 5407812 "BET FN T27ItemEH"
         ItemFunctions_LC.OnAfterValidateVendorNo_FN(Rec, xRec, CurrFieldNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Item, "OnBeforeValidateEvent", 'Base Unit of Measure', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Item, OnBeforeValidateEvent, 'Base Unit of Measure', false, false)]
     local procedure OnBeforeValidateBaseUnitOfMeasure(var Rec: Record Item; var xRec: Record Item; CurrFieldNo: Integer)
     var
         ItemFunctions_LC: Codeunit "BET FN Item Functions";

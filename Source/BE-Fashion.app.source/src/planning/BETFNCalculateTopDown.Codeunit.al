@@ -4,57 +4,31 @@
 /// </summary>
 codeunit 5138639 "BET FN Calculate Top Down"
 {
-    // 070731 : Warnmeldung bei Verteilung <> Planwerte detailiert
-    // 070802 : Ersetzung SetFilter durch SetRange
-    // 070921 : Top-Down-Verteilung bei Berechnung ohne Beständen muß anders vorgenommen werden!
-    // 071214 : verwendeter Schlüssel abhängig von Tiefe des Beleges (Performance+)
-    // 071217 : bei VJ alles nach Umsatz EK verteilen
-    // 090626 : in Kontrollbeleg Endbestand mit speichern
-    // 
-    // BEDAV LINK 110329 : es darf nicht die komplette Ebene auf aktualisiert = ja gesetzt werden, da sonst bei Verwendung
-    //                     von Filtern die Aktualisierung nur einmal ausgeführt wird (alle anderen Zeilen werden dann nicht
-    //                     aktualisiert)
-    // 
-    // BEDAV LINK 111014 : bei Verteilung nach VJ ohne Bestände: Limit Menge verteilen, sonst werden neg.
-    //                     Bestände in den Mengen berechnet!
-    // 
-    // BEDAV LINK 120502 : neues Konzept für Top-Down-Funktion zum Vermeiden von Gleichverteilungen
-    //                     (z.B. bei späterer Mengenplanung)
-    // 
-    // BEDAV LINK 120502_2 : Fixierung von Zeilen berücksichtigen
-    // BEDAV ASH 130123 : Limitaufteilung in Limitarten (TODO: muß noch optimiert werden)
-    // BEDAV ASH 150722 : in EB-Felder die Bestandsdifferenzen eintragen
-    // BEDAV ASH 160108 : Umsatzanteile nach Top-Down aktualisieren
-    // BEDAV ASH 160307 : initiale Top-Down-Verteilung direkt nach erster Berechnung der VJ-Werte für Vorbelegung ALLER Ebenen/Elemente mit Anteiligkeiten
 
-
-    trigger OnRun()
-    begin
-    end;
 
     var
         RR_G: RecordRef;
         FR_G: FieldRef;
-        Window_G: Dialog;
-        Filtertext_G: Text[1024];
-        NoOfLines_G: Integer;
         BaseValue_G: Decimal;
+        Window_G: Dialog;
+        NoOfLines_G: Integer;
+        Filtertext_G: Text[1024];
 
     procedure CalcTopDown(var PlanView_RT: Record "BET FN Planning View")
     var
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanDoc_LT: Record "BET FN Planning Document";
-        PlanView2_LT: Record "BET FN Planning View";
+        PlanDocLevel_LT: Record "BET FN Planning Document Level";
         BETFNPlanningType: Record "BET FN Planning Type";
+        PlanView2_LT: Record "BET FN Planning View";
         CalcPlanValues_LC: Codeunit "BET FN Calculate Planning Vals";
         datetime_L: DateTime;
-        i_L: Integer;
         Count_L: Integer;
+        i_L: Integer;
         NoOfLines_L: Integer;
-        DistributeQst: Label 'Distribute %1 ?\Attention: manually added values on lower levels will be overwritten.', Comment = '%1';
-        CalculateTopDownTxt: Label 'Calculate top down\@2@@@@@@@@@@@@@@@@@';
-        PlanningDocumentNotFoundErr: Label 'Planning document not found.';
         CalculateTopDown2Txt: Label 'Calculate top down\@1@@@@@@@@@@@@@@@@@\@2@@@@@@@@@@@@@@@@@';
+        CalculateTopDownTxt: Label 'Calculate top down\@2@@@@@@@@@@@@@@@@@';
+        DistributeQst: Label 'Distribute %1 ?\Attention: manually added values on lower levels will be overwritten.', Comment = '%1';
+        PlanningDocumentNotFoundErr: Label 'Planning document not found.';
     begin
         datetime_L := CurrentDateTime();
 
@@ -144,18 +118,18 @@ codeunit 5138639 "BET FN Calculate Top Down"
     procedure BreakTopDown(PlanView_PT: Record "BET FN Planning View"; PlanDoc_PT: Record "BET FN Planning Document"; datetime_P: DateTime; UseDateLevel_P: Boolean)
     var
         PlanSetup_LT: Record "BET FN Planning Setup";
-        PlanCube_LT: Record "BET FN Planning Value Cube";
         PlanStat_LT: Record "BET FN Planning Statistic";
+        PlanCube_LT: Record "BET FN Planning Value Cube";
         RefCube_LT: Record "BET FN Reference Value Cube";
-        lines_L: Integer;
-        i_L: Integer;
-        count_L: Integer;
-        FilterText_L: Text[1024];
         SumArray_L: array[30] of Decimal;
-        SumArrayFixed_L: array[30] of Decimal;
         SumArrayDelta_L: array[30] of Decimal;
         SumArrayDistr_L: array[30] of Decimal;
+        SumArrayFixed_L: array[30] of Decimal;
+        count_L: Integer;
+        i_L: Integer;
+        lines_L: Integer;
         PlanCubeNotFoundErr: Label 'PlanCube not found';
+        FilterText_L: Text[1024];
     begin
         PlanSetup_LT.Get();
 
@@ -291,9 +265,9 @@ codeunit 5138639 "BET FN Calculate Top Down"
     var
         PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
         PlanStat_LT: Record "BET FN Planning Statistic";
+        pos_L: Integer;
         Filtertext2_L: Text[1024];
         Filtertext_L: Text[1024];
-        pos_L: Integer;
     begin
 
         Filtertext_L := Filtertext_G;
@@ -381,9 +355,9 @@ codeunit 5138639 "BET FN Calculate Top Down"
 
     procedure DistributePreviousYear(var PlanCube_RT: Record "BET FN Planning Value Cube"; var RefCube_RT: Record "BET FN Reference Value Cube"; PlanView_PT: Record "BET FN Planning View"; Sum_Array_P: array[30] of Decimal; lines_P: Integer; datetime_P: DateTime; NoOfDateRecords_P: Integer)
     var
+        PlanDoc_LT: Record "BET FN Planning Document";
         PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
         PlanViewSum_LT: Record "BET FN Planning View";
-        PlanDoc_LT: Record "BET FN Planning Document";
         DefaultValue_L: Decimal;
         RefRecNotFoundErr: Label 'Ref.-Record not found';
     begin
@@ -902,9 +876,9 @@ codeunit 5138639 "BET FN Calculate Top Down"
     procedure CalcTotalsPlan(PlanCube_PT: Record "BET FN Planning Value Cube"; PlanDoc_PT: Record "BET FN Planning Document"; PlanView_PT: Record "BET FN Planning View"; var Sum_Array_R: array[30] of Decimal)
     var
         PlanStat_LT: Record "BET FN Planning Statistic";
+        pos_L: Integer;
         Filtertext2_L: Text[1024];
         Filtertext_L: Text[1024];
-        pos_L: Integer;
     begin
         if PlanCube_PT.Date = 0D then begin
             FR_G := RR_G.Field(PlanStat_LT.FieldNo("Plan VK Anfangsbestand"));
@@ -1009,9 +983,9 @@ codeunit 5138639 "BET FN Calculate Top Down"
     procedure CalcTotalsPlanFixed(PlanCube_PT: Record "BET FN Planning Value Cube"; PlanDoc_PT: Record "BET FN Planning Document"; PlanView_PT: Record "BET FN Planning View"; var SumArray_R: array[30] of Decimal)
     var
         PlanStat_LT: Record "BET FN Planning Statistic";
-        Filtertext_L: Text[1024];
-        Filtertext2_L: Text[1024];
         pos_L: Integer;
+        Filtertext2_L: Text[1024];
+        Filtertext_L: Text[1024];
     begin
         //### BEDAV LINK 120502_2...
 
@@ -1216,8 +1190,8 @@ codeunit 5138639 "BET FN Calculate Top Down"
     procedure DistributePlan(var PlanCube_RT: Record "BET FN Planning Value Cube"; PlanView_PT: Record "BET FN Planning View"; Sum_Array_P: array[30] of Decimal; lines_P: Integer; datetime_P: DateTime; NoOfDateRecords_P: Integer)
     var
         PlanDoc_LT: Record "BET FN Planning Document";
-        PlanViewSum_LT: Record "BET FN Planning View";
         PlanCubePrev_LT: Record "BET FN Planning Value Cube";
+        PlanViewSum_LT: Record "BET FN Planning View";
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
     begin
 #pragma warning disable AL0432

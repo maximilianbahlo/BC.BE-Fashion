@@ -11,7 +11,7 @@ pageextension 5079230 "BET FN Warehouse Movement Ext" extends "Warehouse Movemen
             field("BET FN Location Code"; Rec."Location Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Location Code.';
+                ToolTip = 'Specifies the Location Code.';
                 Editable = EditWhseMovRequests_G;
             }
         }
@@ -26,19 +26,19 @@ pageextension 5079230 "BET FN Warehouse Movement Ext" extends "Warehouse Movemen
             field("BET FN Process Type"; Rec."BET FN Process Type")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Process Type.';
+                ToolTip = 'Specifies the Process Type.';
                 Editable = false;
             }
             field("BET FN Warehouse Rplnsht No"; Rec."BET FN Warehouse Rplnsht No")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Whse. Replenishment No.';
+                ToolTip = 'Specifies the Whse. Replenishment No.';
                 Editable = false;
             }
             field("BET FN Transport Medium"; Rec."BET FN Transport Medium")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Transport Medium.';
+                ToolTip = 'Specifies the Transport Medium.';
                 Visible = false;
                 Enabled = false;
                 ObsoleteState = Pending;
@@ -48,7 +48,7 @@ pageextension 5079230 "BET FN Warehouse Movement Ext" extends "Warehouse Movemen
             field("BET FN Transport Medium Desc"; Rec."BET FN Transport Medium Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Transport Medium Description.';
+                ToolTip = 'Specifies the Transport Medium Description.';
                 Visible = false;
                 Enabled = false;
                 ObsoleteState = Pending;
@@ -58,7 +58,7 @@ pageextension 5079230 "BET FN Warehouse Movement Ext" extends "Warehouse Movemen
             field("BET FN Warehouse Status"; Rec."BET FN Warehouse Status")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Whse. Status.';
+                ToolTip = 'Specifies the Whse. Status.';
                 Visible = false;
                 Enabled = false;
                 ObsoleteState = Pending;
@@ -72,7 +72,7 @@ pageextension 5079230 "BET FN Warehouse Movement Ext" extends "Warehouse Movemen
             field("BET FN Created Date"; Rec."BET FN Created Date")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the creation date.';
+                ToolTip = 'Specifies the creation date.';
                 Importance = Additional;
                 Visible = false;
                 ObsoleteState = Pending;
@@ -82,7 +82,7 @@ pageextension 5079230 "BET FN Warehouse Movement Ext" extends "Warehouse Movemen
             field("BET FN Created Time"; Rec."BET FN Created Time")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Creation Time.';
+                ToolTip = 'Specifies the Creation Time.';
                 Importance = Additional;
                 Visible = false;
                 ObsoleteState = Pending;
@@ -92,7 +92,7 @@ pageextension 5079230 "BET FN Warehouse Movement Ext" extends "Warehouse Movemen
             field("BET FN Created By User"; Rec."BET FN Created By User")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the creating user.';
+                ToolTip = 'Specifies the creating user.';
                 Importance = Additional;
                 Visible = false;
                 ObsoleteState = Pending;
@@ -127,7 +127,7 @@ pageextension 5079230 "BET FN Warehouse Movement Ext" extends "Warehouse Movemen
     end;
 
     var
-        ShowWhseMovRequests_G: Boolean;
         EditWhseMovRequests_G: Boolean;
+        ShowWhseMovRequests_G: Boolean;
         ShowWhsePickRequests_G: Boolean;
 }

@@ -237,7 +237,7 @@ report 5407609 "BET FN Brief Info By Mth"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group("Evaluation Period")
                 {
@@ -554,25 +554,25 @@ report 5407609 "BET FN Brief Info By Mth"
     end;
 
     var
-        BETFNResultsBrfInfoByMth: Record "BET FN Results Brf Info By Mth";
-        BETFNParamBrfInfoByMth: Record "BET FN Param Brf Info By Mth";
         BETFNOLAPSetup: Record "BET FN OLAP Setup";
+        BETFNParamBrfInfoByMth: Record "BET FN Param Brf Info By Mth";
+        BETFNResultsBrfInfoByMth: Record "BET FN Results Brf Info By Mth";
         BETFNOLAPMgt: Codeunit "BET FN OLAP Mgt";
         Apostrophe: Char;
         EndDate: Date;
         StartDate: Date;
         RequestID: Integer;
+        CompanyName: Text;
+        ObjectID: Text;
+        ReportName: Text;
+        ServerName: Text;
         BrandFilterText: Text[250];
         DivisionFilterText: Text[250];
-        ItemFilterText: Text[250];
         ItemCategoryFilterText: Text[250];
+        ItemFilterText: Text[250];
         LocationFilterText: Text[250];
         MainWaregroupFilterText: Text[250];
         SeasonFilterText: Text[250];
         VendorFilterText: Text[250];
-        ReportName: Text;
-        ServerName: Text;
-        CompanyName: Text;
-        ObjectID: Text;
 }
 

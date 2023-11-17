@@ -4,80 +4,38 @@
 /// </summary>
 codeunit 5079202 "BET FN Matrix Mgt"
 {
-    // Fashion EKM
-    // 
-    // BEDAV USC 24.06.14 Farbpreisanlage entfernt
-    // BEDAV USC 17.07.14 Auftragsmatrix: abweichenden Lagerort auf Zeile beachten
-    // BEDAV SF 28.05.15 Transfer Matrix bei mehreren GG zeigt nur eine G
-    // BEDAV CLI 07.08.15 Nicht vorhandene Varianten mit eingerichteter Zeichenfolge belegen
-    // BEDAV USC 16.10.15 + 03.11.15 Anpassungen an neues Farbdatenmodell (noch nicht fertig!!)
-    // BEDAV CLI 23.11.15 Nicht vorhandene Varianten mit eingerichteter Zeichenfolge belegen
-    // BEDAV THK 29.12.15 - Überarbeitung Aufbau EK-Matrix
-    // BEDAV THK 30.12.15 - Anpassung Kreditorenfarben und Farbdarstellung
-    // BEDAV SF 18.02.16 Preis aus Matrix nur Zurück schreiben, wenn nicht Preis aus letzter Rechnung geholt wurde (Retouren)
-    // BEDAV SF 04.03.16 new fkt. SetMatrixViewForNonEditable  ->Verwendung Vk,EK,Transfer
-    // BEDAV THK 14.04.16 - Ticket 665: Überarbeitung Lot-Datenmodell
-    // BEDAV FD 29.04.16  - SetColourEntryBuffer ColourCode_P Code10 -> Code35
-    //                    - SetupNewPurchMatrixLine LastColourCode_L Code10 -> Code35
-    // BEDAV SF 06.02.16 Anp. Fkt. CheckIfVariantExists für EK auf Feld "Gesperrt für Variante"
-    // BEDAV USC 27.02.2017 Korrektur in Fkt. CheckIfVariantExists (#878)
-    // beterna USC 07.04.17 Filter auflösen, damit alle Größen/Spalten zu einem Artikel angezeigt werden (#889)
-    // beterna StK 30.06.17 - In GetLotHeader() ENU fuer Text001_L gepflegt
-    // beterna THK 07.07.17 - #869: Auf Lagerorte aus Gruppe erfassen
-    // beterna DAN 05.09.17 - Passende Anzeige bei abweichendem oder mehreren erw. WE-Daten in den Zeilen
-    // beterna DAN 17.11.17 - Fehlerbehebung bei Summenrechnung in Einkaufsmatrix wenn mehr als 1 GG
-    // beterna MTH 15.02.17 Statistikfarbe auf Bestellzeile
-    // beterna ROP 12.06.18 Anp. UpdateSizeCaptions, DisbandMatrixIntoTransferLine, SetQuantitiesFromPurchaseLine,DisbandMatrixIntoPurchaseLine,SetQuantitiesFromSalesLine,
-    //                           DisbandMatrixIntoSalesLine, CopyQuantitiesToShpmtDate, DeleteQuantitiesForShpmtDate, CopyQuantitiesToColourSizeRun, DeleteQuantitiesForColSizeRun, CreateTotalsForField,
-    //                           UpdateTotalLineAmount, UpdateLineFromLot, SaveLotLine, SetLotLineQtyInMatrix, SetBaseQuantitiesFromLotLine, SetMatrixViewForNonEditable, SetQuantitiesFromTransferLine, UpdateTotals, SetTotals
-    // beterna ROP 29.06.18 #1139, Fkt. GetCountrySizeTranslations, SetCountrySizeTranslation, GetCountriesForSizeTranslation, CheckCountryForSizeTranslation, SetReferenceSizes,SetReferenceSizesPurch,GetPurchLineMatrixValueForSizeTranslation
-    //                             Fkt. GetSizeTranslationByCountry, GetSizeRunExtensionTranslationByCountry, ExistsCountrySizeTranslation,GetCountryForSizeTranslation_FN
-    // beterna SFI 29.06.18 Verkaufsmatrix mit N GG's
-    // beterna ROP 03.07.18 #1139, Anp. CreateMatrixFromPurchaseLineSize
-    // beterna SFI 09.07.18 #1172 Anp. Saisonfarben in Fkt. CreateMatrixFromSalesLine
-    // beterna SFI 01.08.18 Anp VK Matrix (N Größengängen)--> Summen (Total)
-    // beterna MTH 09.08.18 Anp. EK-Matrix mit mehr als 2 GG
-    // beterna CLI 05.11.2018 #1087 GetPrintSize_FN, SetSizes_FN
-    // beterna CLI 04.03.19 Code-Isolierung, eingefügt aus COD9200
-    // beterna CLI 06.08.19 Code-Isolierung, Funktionsaufrufe angepasst
-    // beterna CLI 07.08.19 Code-Isolierung, Funktionsaufrufe angepasst
-    // SKe 31.08.2021 #15164.
 
-
-    trigger OnRun()
-    begin
-    end;
 
     var
-        SalesHeader_GT: Record "Sales Header";
+        TempColourEntryBuffer_GTT: Record "BET FN Colour Entry Buffer" temporary;
         PurchaseHeader_GT: Record "Purchase Header";
         PurchLine_GT: Record "Purchase Line";
-        TempColourEntryBuffer_GTT: Record "BET FN Colour Entry Buffer" temporary;
+        SalesHeader_GT: Record "Sales Header";
         DialogMgt_GC: Codeunit "BET FN Dialog Mgt";
         NoWindows_G: Boolean;
-        ColourFilter_G: Text[80];
-        SizeRunFilter_G: Text[80];
-        SizeCode_G: Code[10];
         SalesHeaderSet_G: Boolean;
+        SizeCode_G: Code[10];
         Counter_G: array[5] of Integer;
-        LotsLbl: Label 'Lots:';
         CalculateLotsLbl: Label 'Calculate Lots:';
-        DisbandMatrixLbl: Label 'Disband Matrix:';
         CalculateMatrixLbl: Label 'Calculate Matrix:';
+        DisbandMatrixLbl: Label 'Disband Matrix:';
+        LotsLbl: Label 'Lots:';
         SingleQuantitiesLbl: Label 'Single Quantities:';
         MatrixLocationFilter: Text;
+        ColourFilter_G: Text[80];
+        SizeRunFilter_G: Text[80];
 
     procedure CreateMatrixFromItem(ItemNo_P: Code[20]; ColourFilter_P: Text; LocationCode_P: Code[10]; var MatrixBuffer_PT: Record "BET FN Matrix Buffer")
     var
-        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
         Item_LT: Record Item;
         RecRef_LTR: RecordRef;
         RecRefCurrentSize_LTR: RecordRef;
         RecRefTotal_LTR: RecordRef;
-        NextEntryNo_L: Integer;
-        CurrentEntryNoSize_L: Integer;
         OneLoop_L: Boolean;
+        CurrentEntryNoSize_L: Integer;
+        NextEntryNo_L: Integer;
     begin
         Item_LT.Get(ItemNo_P);
 
@@ -187,15 +145,15 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure CreateMatrixFromTransferLine(var TransferLine_PT: Record "Transfer Line"; var MatrixBuffer_PT: Record "BET FN Matrix Buffer")
     var
-        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
         Item_LT: Record Item;
         RecRef_LTR: RecordRef;
         RecRefCurrentSize_LTR: RecordRef;
         RecRefTotal_LTR: RecordRef;
-        NextEntryNo_L: Integer;
-        CurrentEntryNoSize_L: Integer;
         OneLoop_L: Boolean;
+        CurrentEntryNoSize_L: Integer;
+        NextEntryNo_L: Integer;
     begin
         TransferLine_PT.TestField("Item No.");
         Item_LT.Get(TransferLine_PT."Item No.");
@@ -307,8 +265,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure SetSizes(var RecRef_PTR: RecordRef; Item_PT: Record Item)
     var
-        SizesAssigned_LT: Record "BET FN Sizes Assigned";
         MatrixBuffer_LT: Record "BET FN Matrix Buffer";
+        SizesAssigned_LT: Record "BET FN Sizes Assigned";
         ItemVariant_LT: Record "Item Variant";
         FieldRef_LFR: FieldRef;
         NextFieldNo_L: Integer;
@@ -353,12 +311,12 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure SetQuantitiesFromTransferLine(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; Item_PT: Record Item; RecRefCurrentSize_PTR: RecordRef)
     var
-        TransferLine_LT: Record "Transfer Line";
         ItemVariant_LT: Record "Item Variant";
+        TransferLine_LT: Record "Transfer Line";
         RecRefQuantity_LTR: RecordRef;
         FieldRef_LFR: FieldRef;
-        Index_L: Integer;
         HasChanged_L: Boolean;
+        Index_L: Integer;
     begin
         TransferLine_LT.Reset();
         TransferLine_LT.SetCurrentKey("Document No.", "Item No.", "Variant Code");
@@ -413,13 +371,13 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure DisbandMatrixIntoTransferLine(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; TransferLine_PT: Record "Transfer Line")
     var
-        TransferLine_LT: Record "Transfer Line";
         TempMatrixBuffer_LTT: Record "BET FN Matrix Buffer" temporary;
+        TransferLine_LT: Record "Transfer Line";
         AvailCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
-        RecRefSize_LTR: RecordRef;
         RecRefQuantity_LTR: RecordRef;
-        DecimalBuffer_L: Decimal;
+        RecRefSize_LTR: RecordRef;
         VariantCode_L: Code[10];
+        DecimalBuffer_L: Decimal;
         Index_L: Integer;
     begin
         if TransferLine_LT.Get(TransferLine_PT."Document No.", TransferLine_PT."Line No.") and
@@ -519,9 +477,9 @@ codeunit 5079202 "BET FN Matrix Mgt"
         RecRef_LTR: RecordRef;
         FieldRef_LFR: FieldRef;
         DecimalBuffer_L: Decimal;
-        Index_L: Integer;
-        DecimalBufferTotal_L: Decimal;
         DecimalBufferColsTotal_L: Decimal;
+        DecimalBufferTotal_L: Decimal;
+        Index_L: Integer;
     begin
         RecRef_LTR.GetTable(MatrixBuffer_PT);
 
@@ -557,9 +515,9 @@ codeunit 5079202 "BET FN Matrix Mgt"
     var
         RecRef_LTR: RecordRef;
         FieldRef_LFR: FieldRef;
-        Index_L: Integer;
         DecimalBuffer_L: Decimal;
         DecimalBufferColsTotal_L: Decimal;
+        Index_L: Integer;
     begin
         RecRef_LTR.GetTable(MatrixBuffer_PT);
 
@@ -666,11 +624,11 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure CheckIfVariantExists(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; CurrentMatrixBuffer_PT: Record "BET FN Matrix Buffer"; FieldNo_P: Integer): Boolean
     var
-        ItemVariant_LT: Record "Item Variant";
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        Item_LT: Record Item;
+        ItemVariant_LT: Record "Item Variant";
         PurchaseHeader_LT: Record "Purchase Header";
         Vendor_LT: Record Vendor;
-        Item_LT: Record Item;
         RecRef_LTR: RecordRef;
     begin
         if not (CurrentMatrixBuffer_PT."Line Type" in [CurrentMatrixBuffer_PT."Line Type"::Quantity,
@@ -734,9 +692,9 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure CheckInventory(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; CurrentMatrixBuffer_PT: Record "BET FN Matrix Buffer"; FieldNo_P: Integer)
     var
-        ItemVariant_LT: Record "Item Variant";
-        Item_LT: Record Item;
         Item2_LT: Record Item;
+        Item_LT: Record Item;
+        ItemVariant_LT: Record "Item Variant";
         RecRef_LTR: RecordRef;
         DecimalBuffer_L: Decimal;
         YouCanTransferMaximumXItemsErr: Label 'You can transfer maximum %1 item(s).', Comment = '%1';
@@ -780,8 +738,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure CreateMatrixFromPurchaseLine(var PurchaseLine_PT: Record "Purchase Line"; var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; IsCompleteDocument_P: Boolean; ShowAllColours_P: Boolean)
     var
-        PurchaseHeader_LT: Record "Purchase Header";
         Item_LT: Record Item;
+        PurchaseHeader_LT: Record "Purchase Header";
         NextEntryNo_L: Integer;
     begin
         // BEDAV THK 29.12.15 überarbeitet
@@ -816,13 +774,13 @@ codeunit 5079202 "BET FN Matrix Mgt"
     procedure SetQuantitiesFromPurchaseLine(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; Item_PT: Record Item; RecRefCurrentSize_PTR: RecordRef)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        Vendor_LT: Record Vendor;
-        PurchaseLine_LT: Record "Purchase Line";
         ItemVariant_LT: Record "Item Variant";
+        PurchaseLine_LT: Record "Purchase Line";
+        Vendor_LT: Record Vendor;
         RecRefQuantity_LTR: RecordRef;
         FieldRef_LFR: FieldRef;
-        Index_L: Integer;
         HasChanged_L: Boolean;
+        Index_L: Integer;
     begin
         FashionSetup_LT.Get();
 
@@ -915,14 +873,14 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure SetBaseQuantitiesFromPurchaseLine(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; Item_PT: Record Item; RecRefCurrentSize_PTR: RecordRef)
     var
-        PurchaseLine_LT: Record "Purchase Line";
         ItemVariant_LT: Record "Item Variant";
+        PurchaseLine_LT: Record "Purchase Line";
         RecRefQuantity_LTR: RecordRef;
         FieldRef_LFR: FieldRef;
-        Index_L: Integer;
         HasChanged_L: Boolean;
-        QtyperLot_L: Decimal;
         AmountPerLot_L: Decimal;
+        QtyperLot_L: Decimal;
+        Index_L: Integer;
     begin
         PurchaseLine_LT.Reset();
         PurchaseLine_LT.SetCurrentKey("Document No.", Type, "No.", "Variant Code", "Location Code", "Expected Receipt Date", "Direct Unit Cost", "Line Discount %", "BET FN Lot Code");
@@ -990,17 +948,17 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure DisbandMatrixIntoPurchaseLine(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; PurchaseLine_PT: Record "Purchase Line")
     var
-        PurchaseLine_LT: Record "Purchase Line";
-        TempMatrixBuffer_LTT: Record "BET FN Matrix Buffer" temporary;
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        TempMatrixBuffer_LTT: Record "BET FN Matrix Buffer" temporary;
+        PurchaseLine_LT: Record "Purchase Line";
         Vendor_LT: Record Vendor;
         AvailCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
         CreateVariants_LC: Codeunit "BET FN Create Vrnts And More";
-        RecRefSize_LTR: RecordRef;
         RecRefQuantity_LTR: RecordRef;
-        Index_L: Integer;
-        DecimalBuffer_L: Decimal;
+        RecRefSize_LTR: RecordRef;
         VariantCode_L: Code[10];
+        DecimalBuffer_L: Decimal;
+        Index_L: Integer;
     begin
         if PurchaseLine_LT.Get(PurchaseLine_PT."Document Type", PurchaseLine_PT."Document No.", PurchaseLine_PT."Line No.") and
          (not DefaultItemHasNoItemVariant(PurchaseLine_LT."No.")) and (PurchaseLine_LT."Variant Code" = '') then
@@ -1346,20 +1304,20 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure SetUpNewPurchMatrixLine(var NewMatrixBuffer_PT: Record "BET FN Matrix Buffer"; LastMatrixBuffer_PT: Record "BET FN Matrix Buffer"; var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; ActiveFieldNo_P: Integer)
     var
-        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
-        PurchaseHeader_LT: Record "Purchase Header";
-        Item_LT: Record Item;
         TempColourEntryBuffer_LTT: Record "BET FN Colour Entry Buffer" temporary;
+        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
+        Item_LT: Record Item;
+        PurchaseHeader_LT: Record "Purchase Header";
         RecRef_LTR: RecordRef;
         RecRefCurrentSize_LTR: RecordRef;
-        xSizeRunGroup_L: Code[10];
-        NextEntryNo_L: Integer;
-        CurrentEntryNoSize_L: Integer;
-        NewMatrix_L: Boolean;
-        TotalPerColour_L: Boolean;
         CreateMatrixLine_L: Boolean;
-        SingleSizeFound_L: Boolean;
         MatrixLineCreated_L: Boolean;
+        NewMatrix_L: Boolean;
+        SingleSizeFound_L: Boolean;
+        TotalPerColour_L: Boolean;
+        xSizeRunGroup_L: Code[10];
+        CurrentEntryNoSize_L: Integer;
+        NextEntryNo_L: Integer;
     begin
         //BEDAV THK 15.12.15 - überarbeitet
         //BEDAV FD 29.04.16 LastColourCode_L Code10 -> Code35
@@ -1538,9 +1496,9 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure CheckIfColourIsToCreate(var MatrixBuffer_PT: Record "BET FN Matrix Buffer")
     var
+        ColoursAssigned_LT: Record "BET FN Colours Assigned";
         VendorColours_LT: Record "BET FN Vendor Colour";
         PurchaseHeader_LT: Record "Purchase Header";
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
     begin
         if MatrixBuffer_PT.Colour = '' then
             exit;
@@ -1656,9 +1614,9 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure CreateMatrixCompleteDocument(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; TableID_P: Integer; DocumentType_P: Enum "Purchase Document Type"; DocumentNo_P: Code[20])
     var
-        SalesLine_LT: Record "Sales Line";
-        PurchLine_LT: Record "Purchase Line";
         TempItem_LTT: Record Item temporary;
+        PurchLine_LT: Record "Purchase Line";
+        SalesLine_LT: Record "Sales Line";
     begin
         case TableID_P of
             Database::"Sales Line":
@@ -1712,33 +1670,33 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure CreateMatrixFromSalesLine(var SalesLine_PT: Record "Sales Line"; var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; IsCompleteDocument_P: Boolean; ShowAllColours_P: Boolean)
     var
-        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        SalesLine_LT: Record "Sales Line";
-        TempSalesLine_LTT: Record "Sales Line" temporary;
-        SalesHeader_LT: Record "Sales Header";
+        TempColoursAssigned_LTT: Record "BET FN Colours Assigned" temporary;
+        FashionSetup_LT: Record "BET FN Fashion Setup";
+        SeasonColour_LT: Record "BET FN Season Colour";
+        ShipmentDate_LT: Record "BET FN Shipment Date";
+        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
         SizeRunsTotal_LT: Record "BET FN Size Runs Total";
         TempSizeRunsTotal_LTT: Record "BET FN Size Runs Total" temporary;
-        ShipmentDate_LT: Record "BET FN Shipment Date";
         Item_LT: Record Item;
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        TempColoursAssigned_LTT: Record "BET FN Colours Assigned" temporary;
-        SeasonColour_LT: Record "BET FN Season Colour";
         Location_LT: Record Location;
+        SalesHeader_LT: Record "Sales Header";
+        SalesLine_LT: Record "Sales Line";
+        TempSalesLine_LTT: Record "Sales Line" temporary;
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
         RecRef_LTR: RecordRef;
         RecRefCurrentSize_LTR: RecordRef;
         RecRefTotal_LTR: RecordRef;
-        LinesWritten_L: Boolean;
-        NextEntryNo_L: Integer;
-        CurrentEntryNoSize_L: Integer;
-        SalesLineFound_L: Boolean;
-        FilterSizeRunCode_L: Code[10];
         IsSizeRunGroup_L: Boolean;
-        NextLineNo_L: Integer;
+        LinesWritten_L: Boolean;
         OneLoop_L: Boolean;
-        LocationFilter_L: Text;
+        SalesLineFound_L: Boolean;
         SkipPrintReferences_L: Boolean;
+        FilterSizeRunCode_L: Code[10];
+        CurrentEntryNoSize_L: Integer;
+        NextEntryNo_L: Integer;
+        NextLineNo_L: Integer;
+        LocationFilter_L: Text;
     begin
         FashionSetup_LT.Get();
 
@@ -2207,12 +2165,12 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure SetQuantitiesFromSalesLine(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; Item_PT: Record Item; RecRefCurrentSize_PTR: RecordRef)
     var
-        SalesLine_LT: Record "Sales Line";
         ItemVariant_LT: Record "Item Variant";
+        SalesLine_LT: Record "Sales Line";
         RecRefQuantity_LTR: RecordRef;
         FieldRef_LFR: FieldRef;
-        Index_L: Integer;
         HasChanged_L: Boolean;
+        Index_L: Integer;
     begin
         SalesLine_LT.Reset();
         SalesLine_LT.SetCurrentKey("Document No.", "No.", "Variant Code", "Location Code", "Shipment Date",
@@ -2270,15 +2228,15 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure DisbandMatrixIntoSalesLine(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; SalesLine_PT: Record "Sales Line"): Boolean
     var
-        SalesLine_LT: Record "Sales Line";
         TempMatrixBuffer_LTT: Record "BET FN Matrix Buffer" temporary;
         SalesHeader_LT: Record "Sales Header";
+        SalesLine_LT: Record "Sales Line";
         AvailCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
-        RecRefSize_LTR: RecordRef;
         RecRefQuantity_LTR: RecordRef;
-        Index_L: Integer;
-        DecimalBuffer_L: Decimal;
+        RecRefSize_LTR: RecordRef;
         VariantCode_L: Code[10];
+        DecimalBuffer_L: Decimal;
+        Index_L: Integer;
     begin
         SalesLine_LT.LockTable();
         if SalesLine_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.", SalesLine_PT."Line No.") and
@@ -2356,15 +2314,15 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure CreateOrModifySalesLine(MatrixBuffer_PT: Record "BET FN Matrix Buffer"; VariantCode_P: Code[10]; Quantity_P: Decimal)
     var
-        SalesLine_LT: Record "Sales Line";
-        SalesLineCheck_LT: Record "Sales Line";
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
-        NextLineNo_L: Integer;
-        SavePrice_P: Decimal;
-        SaveDiscount_P: Decimal;
+        SalesLine_LT: Record "Sales Line";
+        SalesLineCheck_LT: Record "Sales Line";
         ModifyLine_L: Boolean;
+        SaveDiscount_P: Decimal;
+        SavePrice_P: Decimal;
         SaveSuggestedRetailPrice_P: Decimal;
+        NextLineNo_L: Integer;
         MustBeLessThanErr: Label 'must not be less than %1', Comment = '%1';
     begin
         Item_LT.Get(MatrixBuffer_PT."Item No.");
@@ -2543,13 +2501,13 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure CopyQuantitiesToShpmtDate(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; FromShipmentDate_P: Date; FromLatestShipmentDate_P: Date; ToShipmentDate_P: Date; ToLatestShipmentDate_P: Date; var Integer_PT: Record "Integer")
     var
-        TempMatrixBuffer_LTT: Record "BET FN Matrix Buffer" temporary;
         MatrixBuffer_LT: Record "BET FN Matrix Buffer";
+        TempMatrixBuffer_LTT: Record "BET FN Matrix Buffer" temporary;
         RecRefFrom_LTR: RecordRef;
         RecRefTo_LTR: RecordRef;
         FieldRef_LFR: FieldRef;
-        Index_L: Integer;
         DecimalBuffer_L: Decimal;
+        Index_L: Integer;
         CopyAllQuantitiesQst: Label 'Copying all quantities from %1 till %2 to %3 till %4. Continue?', Comment = '%1 %2 %3 %4';
     begin
         if not Confirm(CopyAllQuantitiesQst, false, FromShipmentDate_P, FromLatestShipmentDate_P, ToShipmentDate_P, ToLatestShipmentDate_P) then
@@ -2626,8 +2584,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
     var
         RecRef_LTR: RecordRef;
         FieldRef_LFR: FieldRef;
-        Index_L: Integer;
         DecimalBuffer_L: Decimal;
+        Index_L: Integer;
         DeleteAllQuantitiesQst: Label 'Deleting all quantities for Order %1 Item %2, %3 till %4. Continue?', Comment = '%1 %2 %3 %4';
     begin
         if not Confirm(DeleteAllQuantitiesQst, false, MatrixBuffer_PT."Source No.", MatrixBuffer_PT."Item No.", ShipmentDate_P, LatestShipmentDate_P) then
@@ -2667,13 +2625,13 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure CopyQuantitiesToColourSizeRun(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; FromColour_P: Code[35]; FromSizeRun_P: Code[10]; ToColour_P: Code[35]; ToSizeRun_P: Code[10])
     var
-        TempMatrixBuffer_LTT: Record "BET FN Matrix Buffer" temporary;
         MatrixBuffer_LT: Record "BET FN Matrix Buffer";
+        TempMatrixBuffer_LTT: Record "BET FN Matrix Buffer" temporary;
         RecRefFrom_LTR: RecordRef;
         RecRefTo_LTR: RecordRef;
         FieldRef_LFR: FieldRef;
-        Index_L: Integer;
         DecimalBuffer_L: Decimal;
+        Index_L: Integer;
     begin
         // BEDAV USC 03.11.15 FromColour_P, ToColour_P  Code 10=>Code35
         MatrixBuffer_PT.Reset();
@@ -2738,8 +2696,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
     var
         RecRef_LTR: RecordRef;
         FieldRef_LFR: FieldRef;
-        Index_L: Integer;
         DecimalBuffer_L: Decimal;
+        Index_L: Integer;
         DeleteAllQuantitiesQst: Label 'Delete all quantities for Order %1 Item %2, Colour %3, Size Run %4. Continue?', Comment = '%1 %2 %3 %4';
     begin
         // BEDAV USC 03.11.15 Colour_P Code 10=>Code35
@@ -2806,14 +2764,14 @@ codeunit 5079202 "BET FN Matrix Mgt"
     var
         TempMatrixBuffer_LTT: Record "BET FN Matrix Buffer" temporary;
         RecRefQuantityLine_LTR: RecordRef;
-        xRecRefQuantityLine_LTR: RecordRef;
         RecRefSumLine_LTR: RecordRef;
-        FieldRefSumLine_LFR: FieldRef;
+        xRecRefQuantityLine_LTR: RecordRef;
         FieldRefQuantityLine_LFR: FieldRef;
+        FieldRefSumLine_LFR: FieldRef;
         xFieldRefQuantityLine_LFR: FieldRef;
         DecimalBuffer_L: Decimal;
-        xDecimalBuffer_L: Decimal;
         SumDecimalBuffer_L: Decimal;
+        xDecimalBuffer_L: Decimal;
     begin
         TempMatrixBuffer_LTT.CopyFilters(MatrixBuffer_PT);
         TempMatrixBuffer_LTT := MatrixBuffer_PT;
@@ -2892,32 +2850,32 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure UpdateLineAmountForField(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; FieldNo_P: Integer; xQuantity_P: Decimal; Quantity_P: Decimal)
     var
-        SalesHeader_LT: Record "Sales Header";
-        PurchHeader_LT: Record "Purchase Header";
-        WhseRcptLine_LT: Record "Warehouse Receipt Line";
         AdviceHeader_LT: Record "BET FN Advice Header";
-        TempSalesLine_LTT: Record "Sales Line" temporary;
-        TempPurchLine_LTT: Record "Purchase Line" temporary;
         ItemVariant_LT: Record "Item Variant";
-        SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
+        PurchHeader_LT: Record "Purchase Header";
+        TempPurchLine_LTT: Record "Purchase Line" temporary;
+        SalesHeader_LT: Record "Sales Header";
+        TempSalesLine_LTT: Record "Sales Line" temporary;
+        WhseRcptLine_LT: Record "Warehouse Receipt Line";
         PurchPriceCalcFunctions_LC: Codeunit "BET FN Purchase Pr Calc Funcs";
+        SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
         RecRef_LTR: RecordRef;
-        RecRefSize_LTR: RecordRef;
         RecRefPrice_LTR: RecordRef;
+        RecRefSize_LTR: RecordRef;
+        CalcPrices_L: Boolean;
+        Location_L: Code[10];
+        Size_L: Code[10];
+        SizeRun_L: Code[10];
+        VendorNo_L: Code[20];
+        Colour_L: Code[35];
         DecimalBuffer_L: Decimal;
+        LineAmountTotal_L: Decimal;
         Price_L: Decimal;
         RetPrice_L: Decimal;
-        LineAmountTotal_L: Decimal;
-        Size_L: Code[10];
-        Index_L: Integer;
         CurrentEntryNo_L: Integer;
         EntryNoPrice_L: Integer;
         EntryNoSize_L: Integer;
-        CalcPrices_L: Boolean;
-        VendorNo_L: Code[20];
-        Colour_L: Code[35];
-        SizeRun_L: Code[10];
-        Location_L: Code[10];
+        Index_L: Integer;
     begin
         // BEDAV USC 03.11.15 Colour_L Code 10=>Code35
         if (MatrixBuffer_PT."Source Type" = Database::"Transfer Line") or
@@ -3044,33 +3002,33 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure UpdateTotalLineAmount(var MatrixBuffer_PT: Record "BET FN Matrix Buffer")
     var
-        SalesHeader_LT: Record "Sales Header";
-        PurchHeader_LT: Record "Purchase Header";
-        WhseRcptLine_LT: Record "Warehouse Receipt Line";
         AdviceHeader_LT: Record "BET FN Advice Header";
-        TempSalesLine_LTT: Record "Sales Line" temporary;
-        TempPurchLine_LTT: Record "Purchase Line" temporary;
         ItemVariant_LT: Record "Item Variant";
-        SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
+        PurchHeader_LT: Record "Purchase Header";
+        TempPurchLine_LTT: Record "Purchase Line" temporary;
+        SalesHeader_LT: Record "Sales Header";
+        TempSalesLine_LTT: Record "Sales Line" temporary;
+        WhseRcptLine_LT: Record "Warehouse Receipt Line";
         PurchPriceCalcFunctions_LC: Codeunit "BET FN Purchase Pr Calc Funcs";
+        SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
         RecRef_LTR: RecordRef;
-        RecRefSize_LTR: RecordRef;
         RecRefPrice_LTR: RecordRef;
+        RecRefSize_LTR: RecordRef;
+        CalcPrices_L: Boolean;
+        LocationCode_L: Code[10];
+        Size_L: Code[10];
+        SizeRun_L: Code[10];
+        VendorNo_L: Code[20];
+        Colour_L: Code[35];
         DecimalBuffer_L: Decimal;
-        Price_L: Decimal;
-        RetPrice_L: Decimal;
         LineAmountTotal_L: Decimal;
         LineDiscountAmount_L: Decimal;
-        Size_L: Code[10];
-        Index_L: Integer;
+        Price_L: Decimal;
+        RetPrice_L: Decimal;
         CurrentEntryNo_L: Integer;
         EntryNoPrice_L: Integer;
         EntryNoSize_L: Integer;
-        CalcPrices_L: Boolean;
-        VendorNo_L: Code[20];
-        Colour_L: Code[35];
-        SizeRun_L: Code[10];
-        LocationCode_L: Code[10];
+        Index_L: Integer;
     begin
         if MatrixBuffer_PT."Source Type" = Database::"Transfer Line" then
             exit;
@@ -3402,9 +3360,9 @@ codeunit 5079202 "BET FN Matrix Mgt"
     [Obsolete('Pending removal - replaced by procedure CheckMatrixForInsertRefSize', '22.1')]
     procedure CheckMatrixForInsertRefSizes(RecordRefSize_PRR: RecordRef; var MatrixBuffer_PTT: Record "BET FN Matrix Buffer" temporary; ItemNo_P: Code[20]; SizeRun_P: Code[10]; Colour_P: Code[10]; CountryRegionCode_P: Code[10]): Boolean
     var
+        CountrySizeTranslation_LT: Record "BET FN Country Size Tranln";
         MatrixBuffer_LT: Record "BET FN Matrix Buffer";
         MatrixBufferSize_LT: Record "BET FN Matrix Buffer";
-        CountrySizeTranslation_LT: Record "BET FN Country Size Tranln";
         ReadyToInsert_L: Boolean;
     begin
         CountrySizeTranslation_LT.Reset();
@@ -3435,9 +3393,9 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure CheckMatrixForInsertRefSize(RecordRefSize_PRR: RecordRef; var MatrixBuffer_PTT: Record "BET FN Matrix Buffer" temporary; ItemNo_P: Code[20]; SizeRun_P: Code[10]; Colour_P: Code[35]; CountryRegionCode_P: Code[10]): Boolean
     var
+        CountrySizeTranslation_LT: Record "BET FN Country Size Tranln";
         MatrixBuffer_LT: Record "BET FN Matrix Buffer";
         MatrixBufferSize_LT: Record "BET FN Matrix Buffer";
-        CountrySizeTranslation_LT: Record "BET FN Country Size Tranln";
         ReadyToInsert_L: Boolean;
     begin
         CountrySizeTranslation_LT.Reset();
@@ -3472,8 +3430,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
         RecordRef_LRR: RecordRef;
         FieldRef_LFR: FieldRef;
         FieldRefSize_LFR: FieldRef;
-        Index_L: Integer;
         Size_L: Code[10];
+        Index_L: Integer;
     begin
         CountrySizeTranslation_LT.Reset();
         CountrySizeTranslation_LT.SetFilter("Size Run", MatrixBuffer_PTT.GetFilter("Size Run"));
@@ -3503,14 +3461,14 @@ codeunit 5079202 "BET FN Matrix Mgt"
     procedure SetReferenceSizesPurch(RecordRef_PRR: RecordRef; PurchaseLineMatrix_PT: Record "BET FN Purchase Line Matrix"; Item_PT: Record Item; var NextEntryNo_P: Integer; CountryRegionCode_P: Code[10])
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        PurchaseLineMatrix_LT: Record "BET FN Purchase Line Matrix";
-        PurchaseLineMatrix2_LT: Record "BET FN Purchase Line Matrix";
         CountrySizeTranslation_LT: Record "BET FN Country Size Tranln";
+        PurchaseLineMatrix2_LT: Record "BET FN Purchase Line Matrix";
+        PurchaseLineMatrix_LT: Record "BET FN Purchase Line Matrix";
         RecordRef_LRR: RecordRef;
         FieldRef_LFR: FieldRef;
         FieldRefSize_LFR: FieldRef;
-        Index_L: Integer;
         Size_L: Code[10];
+        Index_L: Integer;
     begin
         //Aufruf aus Tabelle Purchase Line Matrix
         Clear(PurchaseLineMatrix_LT);
@@ -3605,17 +3563,17 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure UpdateLineFromLot(var MatrixBufferTemp_PT: Record "BET FN Matrix Buffer"; var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; xMatrixBuffer_PT: Record "BET FN Matrix Buffer"; EntryNoSize_P: Integer; CallFromQtyLotBase_P: Boolean)
     var
-        TempMatrixBufferSave_LTTT: Record "BET FN Matrix Buffer" temporary;
-        xMatrixBuffer_LT: Record "BET FN Matrix Buffer";
         CurrMatrixBuffer_LT: Record "BET FN Matrix Buffer";
         TempMatrixBuffer_LTT: Record "BET FN Matrix Buffer" temporary;
-        MatrixSizeRecRef_LRR: RecordRef;
+        TempMatrixBufferSave_LTTT: Record "BET FN Matrix Buffer" temporary;
+        xMatrixBuffer_LT: Record "BET FN Matrix Buffer";
         MatrixQtyLotBaseRecRef_LRR: RecordRef;
         MatrixQtyRecRef_LRR: RecordRef;
+        MatrixSizeRecRef_LRR: RecordRef;
         FieldRef_LFR: FieldRef;
         Size_L: Code[10];
-        QtyBase_L: Decimal;
         Qty_L: Decimal;
+        QtyBase_L: Decimal;
         i: Integer;
     begin
         if (MatrixBuffer_PT."Line Type" <> MatrixBuffer_PT."Line Type"::Quantity) or (MatrixBuffer_PT."Lot Code" = '') then
@@ -3738,13 +3696,13 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure UpdateColoursToPurchLine(var ColourEntryBuffer_PT: Record "BET FN Colour Entry Buffer"; PurchLine_PT: Record "Purchase Line")
     var
-        PurchLine_LT: Record "Purchase Line";
-        PurchHeader_LT: Record "Purchase Header";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         TempMatrixBuffer_LTT: Record "BET FN Matrix Buffer" temporary;
-        NextLineNo_L: Integer;
+        PurchHeader_LT: Record "Purchase Header";
+        PurchLine_LT: Record "Purchase Line";
         Found_L: Boolean;
         UpdateColour_L: Boolean;
+        NextLineNo_L: Integer;
     begin
         PurchHeader_LT.Get(PurchLine_PT."Document Type", PurchLine_PT."Document No.");
 
@@ -3856,29 +3814,29 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure CreateLotFromPurchMatrix(CurrMatrixBuffer_PT: Record "BET FN Matrix Buffer"; var MatrixBuffer_PT: Record "BET FN Matrix Buffer")
     var
-        PurchaseHeader_LT: Record "Purchase Header";
-        LotHeader_LT: Record "BET FN Lot Header";
-        Item_LT: Record Item;
-        SizeRunsTotal_LT: Record "BET FN Size Runs Total";
-        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
-        ColourEntryBuffer_LT: Record "BET FN Colour Entry Buffer";
         ColourEntryBuffer2_LT: Record "BET FN Colour Entry Buffer";
+        ColourEntryBuffer_LT: Record "BET FN Colour Entry Buffer";
+        LotHeader_LT: Record "BET FN Lot Header";
+        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
+        SizeRunsTotal_LT: Record "BET FN Size Runs Total";
+        Item_LT: Record Item;
+        PurchaseHeader_LT: Record "Purchase Header";
         ColourEntryBuffer_LP: Page "BET FN Colour Entry Buffer";
         RecRef_LTR: RecordRef;
         RecRefCurrentSize_LTR: RecordRef;
-        LotCode_L: Code[10];
-        xSizeRunGroup_L: Code[10];
-        xSizeRun_L: Code[10];
-        CurrSizeLineSizeRun_L: Code[10];
-        xLotCode_L: Code[10];
-        HowCreate_L: Integer;
-        NextEntryNo_L: Integer;
-        CurrentEntryNoSize_L: Integer;
-        NextEntryNoBase_L: Integer;
-        NewMatrix_L: Boolean;
-        NewLot_L: Boolean;
         CreateMatrixLine_L: Boolean;
         LotFound_L: Boolean;
+        NewLot_L: Boolean;
+        NewMatrix_L: Boolean;
+        CurrSizeLineSizeRun_L: Code[10];
+        LotCode_L: Code[10];
+        xLotCode_L: Code[10];
+        xSizeRun_L: Code[10];
+        xSizeRunGroup_L: Code[10];
+        CurrentEntryNoSize_L: Integer;
+        HowCreate_L: Integer;
+        NextEntryNo_L: Integer;
+        NextEntryNoBase_L: Integer;
         ColourMenuLbl: Label '&je Farbe ein Lot,&Mehrfarblot,&Einfarblot';
     begin
         //BEDAV THK 15.12.15 - überarbeitet
@@ -4107,22 +4065,22 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure CreateMatrixFromPurchaseLineLot(var PurchaseLine_PT: Record "Purchase Line"; var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; var NextEntryNo_P: Integer)
     var
+        TempTempColourEntryBuffer_LTTT: Record "BET FN Colour Entry Buffer" temporary;
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        Item_LT: Record Item;
-        PurchaseLine_LT: Record "Purchase Line";
-        TempPurchaseLine_LTT: Record "Purchase Line" temporary;
-        PurchaseHeader_LT: Record "Purchase Header";
+        LotHeader_LT: Record "BET FN Lot Header";
         TempLotHeader_LTT: Record "BET FN Lot Header" temporary;
         LotLine_LT: Record "BET FN Lot Line";
-        LotHeader_LT: Record "BET FN Lot Header";
-        TempTempColourEntryBuffer_LTTT: Record "BET FN Colour Entry Buffer" temporary;
         SizeRunsTotal_LT: Record "BET FN Size Runs Total";
+        Item_LT: Record Item;
+        PurchaseHeader_LT: Record "Purchase Header";
+        PurchaseLine_LT: Record "Purchase Line";
+        TempPurchaseLine_LTT: Record "Purchase Line" temporary;
+        RecRef_LTR: RecordRef;
         RecRefCurrentSize_LTR: RecordRef;
         RecRefTotal_LTR: RecordRef;
-        RecRef_LTR: RecordRef;
+        PurchaseLineFound_L: Boolean;
         CurrentEntryNoSize_L: Integer;
         NextEntryNoBase_L: Integer;
-        PurchaseLineFound_L: Boolean;
     begin
         //BEDAV THK 17.12.15 - überarbeitet
         PurchaseLine_PT.TestField(Type, PurchaseLine_PT.Type::Item);
@@ -4383,8 +4341,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
         RecRefMatrixSize_LRR: RecordRef;
         MatrixSize_L: Code[10];
         VariantCode_L: Code[10];
-        FieldIndex_L: Integer;
         QuantityBuffer_L: Decimal;
+        FieldIndex_L: Integer;
     begin
         TempMatrixBufferSave_LTTT.Reset();
         TempMatrixBufferSave_LTTT.DeleteAll();
@@ -4449,20 +4407,20 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure CreateMatrixFromPurchaseLineSize(var PurchaseLine_PT: Record "Purchase Line"; var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; var NextEntryNo_P: Integer)
     var
-        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
-        PurchaseHeader_LT: Record "Purchase Header";
-        SizeRunsTotal_LT: Record "BET FN Size Runs Total";
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
         TempTempColourEntryBuffer_LTTT: Record "BET FN Colour Entry Buffer" temporary;
-        Item_LT: Record Item;
+        ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
+        SizeRunsTotal_LT: Record "BET FN Size Runs Total";
         TempDateBuffer_LTT: Record Date temporary;
+        Item_LT: Record Item;
+        PurchaseHeader_LT: Record "Purchase Header";
         Vendor_LT: Record Vendor;
+        RecRef_LTR: RecordRef;
         RecRefCurrentSize_LTR: RecordRef;
         RecRefTotal_LTR: RecordRef;
-        RecRef_LTR: RecordRef;
         MatrixLineExists_L: Boolean;
-        CurrentEntryNoSize_L: Integer;
         MultiDate_L: Boolean;
+        CurrentEntryNoSize_L: Integer;
     begin
         // BEDAV THK 29.12.15
         Item_LT.Get(PurchaseLine_PT."No.");
@@ -4640,8 +4598,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     local procedure CreateMatrixLot(PurchaseLine_PT: Record "Purchase Line"; var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; var NextEntryNo_P: Integer)
     var
-        PurchaseLine_LT: Record "Purchase Line";
         TempLotHeader_LTT: Record "BET FN Lot Header" temporary;
+        PurchaseLine_LT: Record "Purchase Line";
     begin
         // BEDAV THK 29.12.15
         PurchaseLine_LT.Reset();
@@ -4671,20 +4629,20 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure CreateMatrixFromLotBase(var PurchaseLine_PT: Record "Purchase Line"; var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; var NextEntryNo_P: Integer; LotCode_P: Code[10])
     var
+        TempTempColourEntryBuffer_LTTT: Record "BET FN Colour Entry Buffer" temporary;
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        LotDetailLine_LT: Record "BET FN Lot Detail Line";
+        LotHeader_LT: Record "BET FN Lot Header";
+        TempMatrixBuffer_LTT: Record "BET FN Matrix Buffer" temporary;
+        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
+        SizeRunsTotal_LT: Record "BET FN Size Runs Total";
         Item_LT: Record Item;
         PurchaseHeader_LT: Record "Purchase Header";
-        LotHeader_LT: Record "BET FN Lot Header";
-        TempTempColourEntryBuffer_LTTT: Record "BET FN Colour Entry Buffer" temporary;
-        SizeRunsTotal_LT: Record "BET FN Size Runs Total";
-        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
-        LotDetailLine_LT: Record "BET FN Lot Detail Line";
-        TempMatrixBuffer_LTT: Record "BET FN Matrix Buffer" temporary;
+        RecRef_LTR: RecordRef;
         RecRefCurrentSize_LTR: RecordRef;
         RecRefTotal_LTR: RecordRef;
-        RecRef_LTR: RecordRef;
-        CurrentEntryNoSize_L: Integer;
         MatrixLotLineExists_L: Boolean;
+        CurrentEntryNoSize_L: Integer;
     begin
         // BEDAV THK 29.12.15
         Item_LT.Get(PurchaseLine_PT."No.");
@@ -4810,23 +4768,23 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure CreateLotFromPurchaseMatrix(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; PurchaseLine_PT: Record "Purchase Line"; HowCreate_P: Integer)
     var
-        PurchaseHeader_LT: Record "Purchase Header";
-        TempLotHeader_LTT: Record "BET FN Lot Header" temporary;
-        Item_LT: Record Item;
-        SizeRunsTotal_LT: Record "BET FN Size Runs Total";
-        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
         ColourEntryBuffer_LT: Record "BET FN Colour Entry Buffer";
         TempColourEntryBuffer_LTT: Record "BET FN Colour Entry Buffer" temporary;
+        TempLotHeader_LTT: Record "BET FN Lot Header" temporary;
+        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
+        SizeRunsTotal_LT: Record "BET FN Size Runs Total";
+        Item_LT: Record Item;
+        PurchaseHeader_LT: Record "Purchase Header";
         ColourEntryBuffer_LP: Page "BET FN Colour Entry Buffer";
         RecRef_LTR: RecordRef;
         RecRefCurrentSize_LTR: RecordRef;
+        MatrixLotLineExists_L: Boolean;
         LotCode_L: Code[10];
-        NextEntryNo_L: Integer;
         CurrentEntryNoSize_L: Integer;
+        LotType_L: Integer;
+        NextEntryNo_L: Integer;
         NextEntryNoBase_L: Integer;
         NextEntryNoLine_L: Integer;
-        LotType_L: Integer;
-        MatrixLotLineExists_L: Boolean;
     begin
         // BEDAV THK 29.12.15
         TempColourEntryBuffer_GTT.Reset();
@@ -5033,8 +4991,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
         RecRefLot_LRR: RecordRef;
         RecRefMatrix_LRR: RecordRef;
         FieldRef_LFR: FieldRef;
-        FieldIndex_L: Integer;
         FieldIndex2_L: Integer;
+        FieldIndex_L: Integer;
     begin
         // BEDAV THK 29.12.15
         RecRefLot_LRR.GetTable(LotLine_PT);
@@ -5078,16 +5036,16 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure SetBaseQuantitiesFromLotLine(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; Item_PT: Record Item; RecRefCurrentSize_PTR: RecordRef; LotDetailLine_PT: Record "BET FN Lot Detail Line")
     var
-        PurchaseLine_LT: Record "Purchase Line";
-        ItemVariant_LT: Record "Item Variant";
-        Vendor_LT: Record Vendor;
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        ItemVariant_LT: Record "Item Variant";
+        PurchaseLine_LT: Record "Purchase Line";
+        Vendor_LT: Record Vendor;
         RecRefQuantity_LTR: RecordRef;
         FieldRef_LFR: FieldRef;
-        Index_L: Integer;
-        QtyperLot_L: Decimal;
-        AmountPerLot_L: Decimal;
         HasChanged_L: Boolean;
+        AmountPerLot_L: Decimal;
+        QtyperLot_L: Decimal;
+        Index_L: Integer;
     begin
         // BEDAV THK 29.12.15
         // BEDAV THK 14.04.16 - Komplett überarbeitet, Anpassung an neues Lot-Datenmodell
@@ -5220,8 +5178,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
         CurrentMatrixBuffer_LT: Record "BET FN Matrix Buffer";
         RecRefQuantity_LTR: RecordRef;
         FieldRef_LFR: FieldRef;
-        Index_L: Integer;
         HasChanged_L: Boolean;
+        Index_L: Integer;
     begin
         //BEDAV SF 04.03.16
         //Für nicht editierbare Felder in der Matrix ein Trennzeichen einfügen. Bessere Optik
@@ -5255,8 +5213,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     local procedure GetLocationFilter(LocationCode_P: Code[10]; var LocationFilter_P: Text)
     var
-        Location_LT: Record Location;
         LocationGroup_LT: Record "BET FN Location Group";
+        Location_LT: Record Location;
     begin
         // beterna THK 07.07.17
         Clear(LocationFilter_P);
@@ -5318,11 +5276,11 @@ codeunit 5079202 "BET FN Matrix Mgt"
         TempVATAmountLine_LTT: Record "VAT Amount Line" temporary;
         SalesPost_LC: Codeunit "Sales-Post";
         RecRef_LTR: RecordRef;
-        NextEntryNo_L: Integer;
-        QuantityBuffer_L: Decimal;
         CreateNewLine_L: Boolean;
         MoreLines_L: Boolean;
         CountryCode_L: Code[10];
+        QuantityBuffer_L: Decimal;
+        NextEntryNo_L: Integer;
     begin
         PrintMatrixContainer_PT.Reset();
         if PrintMatrixContainer_PT.FindLast() then
@@ -5474,11 +5432,11 @@ codeunit 5079202 "BET FN Matrix Mgt"
         TempSalesLine_LTT: Record "Sales Line" temporary;
         TempVATAmountLine_LTT: Record "VAT Amount Line" temporary;
         SalesPost_LC: Codeunit "Sales-Post";
-        QuantityType_L: Option Quantity,"Outstanding Quantity";
-        NextEntryNo_L: Integer;
-        QuantityBuffer_L: Decimal;
         CreateNewLine_L: Boolean;
         MoreLines_L: Boolean;
+        QuantityBuffer_L: Decimal;
+        NextEntryNo_L: Integer;
+        QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
         PrintMatrixContainer_PT.Reset();
         if PrintMatrixContainer_PT.FindLast() then
@@ -5594,13 +5552,13 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure FillPrintContainerFromT110_FN(SalesShipmentHeader_PT: Record "Sales Shipment Header"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"; PrintAllSizes_P: Boolean; CompressSizes_P: Boolean)
     var
-        SalesShipmentLine_LT: Record "Sales Shipment Line";
         PrintMatrixContainerBuffer_LT: Record "BET FN Print Matrix Container";
-        QuantityType_L: Option Quantity,"Outstanding Quantity";
-        NextEntryNo_L: Integer;
-        QuantityBuffer_L: Decimal;
+        SalesShipmentLine_LT: Record "Sales Shipment Line";
         CreateNewLine_L: Boolean;
         MoreLines_L: Boolean;
+        QuantityBuffer_L: Decimal;
+        NextEntryNo_L: Integer;
+        QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
         PrintMatrixContainer_PT.Reset();
         if PrintMatrixContainer_PT.FindLast() then
@@ -5703,15 +5661,15 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure FillPrintContainerFromT112_FN(SalesInvoiceHeader_PT: Record "Sales Invoice Header"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"; var TariffnoBuffer_PT: Record "BET FN Print Matrix Container"; PrintAllSizes_P: Boolean; CompressSizes_P: Boolean; PrintReferenceSize_P: Boolean)
     var
-        SalesInvoiceLine_LT: Record "Sales Invoice Line";
         PrintMatrixContainerBuffer_LT: Record "BET FN Print Matrix Container";
+        SalesInvoiceLine_LT: Record "Sales Invoice Line";
         RecRef_LTR: RecordRef;
-        NextEntryNo_L: Integer;
-        QuantityBuffer_L: Decimal;
-        MoreLines_L: Boolean;
         CreateNewLine_L: Boolean;
-        QuantityType_L: Option Quantity,"Outstanding Quantity";
+        MoreLines_L: Boolean;
         CountryCode_L: Code[10];
+        QuantityBuffer_L: Decimal;
+        NextEntryNo_L: Integer;
+        QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
         PrintMatrixContainer_PT.Reset();
         if PrintMatrixContainer_PT.FindLast() then
@@ -5854,15 +5812,15 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure FillPrintContainerFromT114_FN(SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"; var TariffnoBuffer_PT: Record "BET FN Print Matrix Container"; PrintAllSizes_P: Boolean; CompressSizes_P: Boolean; PrintReferenceSize_P: Boolean)
     var
-        SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
         PrintMatrixContainerBuffer_LT: Record "BET FN Print Matrix Container";
+        SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
         RecRef_LTR: RecordRef;
-        NextEntryNo_L: Integer;
-        QuantityBuffer_L: Decimal;
-        MoreLines_L: Boolean;
         CreateNewLine_L: Boolean;
-        QuantityType_L: Option Quantity,"Outstanding Quantity";
+        MoreLines_L: Boolean;
         CountryCode_L: Code[10];
+        QuantityBuffer_L: Decimal;
+        NextEntryNo_L: Integer;
+        QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
         PrintMatrixContainer_PT.Reset();
         if PrintMatrixContainer_PT.FindLast() then
@@ -5990,12 +5948,12 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure FillPrintContainerFromT6660_FN(ReturnReceiptHeader_PT: Record "Return Receipt Header"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"; PrintAllSizes_P: Boolean; CompressSizes_P: Boolean)
     var
-        ReturnReceiptLine_LT: Record "Return Receipt Line";
         PrintMatrixContainerBuffer_LT: Record "BET FN Print Matrix Container";
-        NextEntryNo_L: Integer;
-        QuantityBuffer_L: Decimal;
-        MoreLines_L: Boolean;
+        ReturnReceiptLine_LT: Record "Return Receipt Line";
         CreateNewLine_L: Boolean;
+        MoreLines_L: Boolean;
+        QuantityBuffer_L: Decimal;
+        NextEntryNo_L: Integer;
         QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
         // FN TB 11.07.14: neue Funktion
@@ -6096,19 +6054,19 @@ codeunit 5079202 "BET FN Matrix Mgt"
     procedure FillPrintContainerDeliveryInfo_FN(WhsShipHeader_PT: Record "Warehouse Shipment Header"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent")
     var
         PrintContainerCompSetup_LT: Record "BET FN Print Container Setup";
-        WhsShipLine_LT: Record "Warehouse Shipment Line";
         PrintMatrixContainerBuffer_LT: Record "BET FN Print Matrix Container";
         SalesHeader_LT: Record "Sales Header";
         SalesLine_LT: Record "Sales Line";
+        WhsShipLine_LT: Record "Warehouse Shipment Line";
         RecRef_LTR: RecordRef;
         FieldRef_L: FieldRef;
-        NextEntryNo_L: Integer;
-        QuantityBuffer_L: Decimal;
-        i_L: Integer;
         SizeBuffer_L: Code[10];
-        SizeCount_L: Integer;
         DecimalBuffer_L: Decimal;
         "LineDiscount%_L": Decimal;
+        QuantityBuffer_L: Decimal;
+        i_L: Integer;
+        NextEntryNo_L: Integer;
+        SizeCount_L: Integer;
         QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
         PrintMatrixContainer_PT.Reset();
@@ -6243,10 +6201,10 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure FillPrintContainerPickingDoc_FN(WhsShipHeader_PT: Record "Warehouse Shipment Header"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"; PrintAllSizes_P: Boolean; CompressSizes_P: Boolean)
     var
-        WhsShipLine_LT: Record "Warehouse Shipment Line";
         PrintMatrixContainerBuffer_LT: Record "BET FN Print Matrix Container";
-        NextEntryNo_L: Integer;
+        WhsShipLine_LT: Record "Warehouse Shipment Line";
         QuantityBuffer_L: Decimal;
+        NextEntryNo_L: Integer;
         QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
         // FN TB 18.06.14: Verwendung von PrintContainerCompSetup_LT ausgebaut, neuer Parameter PrintAllSizes_P
@@ -6320,13 +6278,13 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure FillPrintContainerFromT7322_FN(PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"; PrintAllSizes_P: Boolean; CompressSizes_P: Boolean; PrintReferenceSize_G: Boolean)
     var
-        PostedWhseShipmentLine_LT: Record "Posted Whse. Shipment Line";
         PrintMatrixContainerBuffer_LT: Record "BET FN Print Matrix Container";
+        PostedWhseShipmentLine_LT: Record "Posted Whse. Shipment Line";
         RecRef_LTR: RecordRef;
-        NextEntryNo_L: Integer;
-        QuantityBuffer_L: Decimal;
-        QuantityType_L: Option Quantity,"Outstanding Quantity";
         Country_L: Code[10];
+        QuantityBuffer_L: Decimal;
+        NextEntryNo_L: Integer;
+        QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
         // FN TB 18.06.14: Verwendung von PrintContainerCompSetup_LT ausgebaut, neuer Parameter PrintAllSizes_P
         //PrintContainerCompSetup_LT.Get();
@@ -6423,10 +6381,10 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure FillPrintContainerFromT7316_FN(WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"; PrintAllSizes_P: Boolean; CompressSizes_P: Boolean)
     var
-        WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
         PrintMatrixContainerBuffer_LT: Record "BET FN Print Matrix Container";
-        NextEntryNo_L: Integer;
+        WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
         QuantityBuffer_L: Decimal;
+        NextEntryNo_L: Integer;
         QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
         //PrintContainerCompSetup_LT.Get();
@@ -6496,10 +6454,10 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure FillPrintContainerFromT7318_FN(PostedWhseReceiptHeader_PT: Record "Posted Whse. Receipt Header"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"; PrintAllSizes_P: Boolean; CompressSizes_P: Boolean)
     var
-        PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
         PrintMatrixContainerBuffer_LT: Record "BET FN Print Matrix Container";
-        NextEntryNo_L: Integer;
+        PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
         QuantityBuffer_L: Decimal;
+        NextEntryNo_L: Integer;
         QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
         //PrintContainerCompSetup_LT.Get();
@@ -6571,15 +6529,15 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure FillPrintContainerFromT38_FN(PurchaseHeader_PT: Record "Purchase Header"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"; QuantityType_P: Option Quantity,"Outstanding Quantity"; PrintAllSizes_P: Boolean; CompressSizes_P: Boolean; PrintReferenceSize_P: Boolean)
     var
+        PrintMatrixContainerBuffer_LT: Record "BET FN Print Matrix Container";
         TempPurchaseLine_LTT: Record "Purchase Line" temporary;
         TempVATAmountLine_LTT: Record "VAT Amount Line" temporary;
-        PrintMatrixContainerBuffer_LT: Record "BET FN Print Matrix Container";
         PurchPost_LC: Codeunit "Purch.-Post";
         RecRef_LTR: RecordRef;
-        NextEntryNo_L: Integer;
-        QuantityBuffer_L: Decimal;
         CreateNewLine_L: Boolean;
         CountryCode_L: Code[10];
+        QuantityBuffer_L: Decimal;
+        NextEntryNo_L: Integer;
     begin
         PrintMatrixContainer_PT.Reset();
         if PrintMatrixContainer_PT.FindLast() then
@@ -6699,17 +6657,17 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure IC_FillPrintContainerFromT38_FN(PurchaseHeader_PT: Record "Purchase Header"; CompanyName_P: Text[30]; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"; QuantityType_P: Option Quantity,"Outstanding Quantity")
     var
-        PurchaseLine_LT: Record "Purchase Line";
         PrintContainerCompSetup_LT: Record "BET FN Print Container Setup";
         PrintMatrixContainerBuffer_LT: Record "BET FN Print Matrix Container";
+        PurchaseLine_LT: Record "Purchase Line";
         RecRef_LTR: RecordRef;
         FieldRef_L: FieldRef;
-        NextEntryNo_L: Integer;
-        i_L: Integer;
-        QuantityBuffer_L: Decimal;
-        SizeCount_L: Integer;
         SizeBuffer_L: Code[10];
         DecimalBuffer_L: Decimal;
+        QuantityBuffer_L: Decimal;
+        i_L: Integer;
+        NextEntryNo_L: Integer;
+        SizeCount_L: Integer;
     begin
         PrintContainerCompSetup_LT.ChangeCompany(CompanyName_P);
         PrintContainerCompSetup_LT.Get();
@@ -6849,9 +6807,9 @@ codeunit 5079202 "BET FN Matrix Mgt"
         TempPurchaseLine_LTT: Record "Purchase Line" temporary;
         TempVATAmountLine_LTT: Record "VAT Amount Line" temporary;
         PurchPost_LC: Codeunit "Purch.-Post";
-        NextEntryNo_L: Integer;
-        QuantityBuffer_L: Decimal;
         CreateNewLine_L: Boolean;
+        QuantityBuffer_L: Decimal;
+        NextEntryNo_L: Integer;
         QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
         PrintMatrixContainer_PT.Reset();
@@ -7192,13 +7150,13 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure FillPrintContainerFromT6650_FN(ReturnShipmentHeader_PT: Record "Return Shipment Header"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"; PrintAllSizes_P: Boolean; CompressSizes_P: Boolean)
     var
-        ReturnShipmentLine_LT: Record "Return Shipment Line";
         PrintMatrixContainerBuffer_LT: Record "BET FN Print Matrix Container";
-        NextEntryNo_L: Integer;
-        QuantityBuffer_L: Decimal;
+        ReturnShipmentLine_LT: Record "Return Shipment Line";
         CreateNewLine_L: Boolean;
-        QuantityType_L: Option Quantity,"Outstanding Quantity";
+        QuantityBuffer_L: Decimal;
         PrintMatrixContDocType_LE: Enum "BET FN Print Mtx Cnt Doc Typ";
+        NextEntryNo_L: Integer;
+        QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
         //PrintContainerCompSetup_LT.Get();
 
@@ -7282,8 +7240,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
         PackageLine_LT: Record "BET FN Package Line";
         PrintMatrixContainerBuffer_LT: Record "BET FN Print Matrix Container";
         Item_LT: Record Item;
-        NextEntryNo_L: Integer;
         QuantityBuffer_L: Decimal;
+        NextEntryNo_L: Integer;
         QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
         // FN TB 24.06.14 ...
@@ -7361,8 +7319,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
         PackageLineArchive_LT: Record "BET FN Package Line Archive";
         PrintMatrixContainerBuffer_LT: Record "BET FN Print Matrix Container";
         Item_LT: Record Item;
-        NextEntryNo_L: Integer;
         QuantityBuffer_L: Decimal;
+        NextEntryNo_L: Integer;
         QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
         // FN TB 24.06.14 ...
@@ -7437,10 +7395,10 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure FillPrintContainerFromT5740_FN(TransferHeader_PT: Record "Transfer Header"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"; PrintAllSizes_P: Boolean; CompressSizes_P: Boolean)
     var
-        TransferLine_LT: Record "Transfer Line";
         PrintMatrixContainerBuffer_LT: Record "BET FN Print Matrix Container";
-        NextEntryNo_L: Integer;
+        TransferLine_LT: Record "Transfer Line";
         QuantityBuffer_L: Decimal;
+        NextEntryNo_L: Integer;
         QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
         // FN TB 25.06.14 ...
@@ -7510,10 +7468,10 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure FillPrintContainerFromT5744_FN(TransferShipmentHeader_PT: Record "Transfer Shipment Header"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"; PrintAllSizes_P: Boolean; CompressSizes_P: Boolean)
     var
-        TransferShipmentLine_LT: Record "Transfer Shipment Line";
         PrintMatrixContainerBuffer_LT: Record "BET FN Print Matrix Container";
-        NextEntryNo_L: Integer;
+        TransferShipmentLine_LT: Record "Transfer Shipment Line";
         QuantityBuffer_L: Decimal;
+        NextEntryNo_L: Integer;
         QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
         // FN TB 25.06.14 ...
@@ -7585,10 +7543,10 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure FillPrintContainerFromT5746_FN(TransferReceiptHeader_PT: Record "Transfer Receipt Header"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent"; PrintAllSizes_P: Boolean; CompressSizes_P: Boolean)
     var
-        TransferReceiptLine_LT: Record "Transfer Receipt Line";
         PrintMatrixContainerBuffer_LT: Record "BET FN Print Matrix Container";
-        NextEntryNo_L: Integer;
+        TransferReceiptLine_LT: Record "Transfer Receipt Line";
         QuantityBuffer_L: Decimal;
+        NextEntryNo_L: Integer;
         QuantityType_L: Option Quantity,"Outstanding Quantity";
     begin
         // FN TB 09.07.14 ...
@@ -7734,8 +7692,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure CreateLineTariffNo_FN(DocumentNo_P: Code[20]; ItemNo_P: Code[20]; Quantity_P: Decimal; Amount_P: Decimal; Weight_P: Decimal; var TariffNoBuffer_PT: Record "BET FN Print Matrix Container")
     var
-        Item_LT: Record Item;
         Country_LT: Record "Country/Region";
+        Item_LT: Record Item;
         NextEntryNo_L: Integer;
     begin
         if not Item_LT.Get(ItemNo_P) then
@@ -7816,8 +7774,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
     var
         RecRef_LTR: RecordRef;
         FieldRef_LFR: FieldRef;
-        SizeNo_L: Integer;
         DecimalBuffer_L: Decimal;
+        SizeNo_L: Integer;
     begin
         RecRef_LTR.GetTable(PrintMatrixContainer_PT);
 
@@ -7845,8 +7803,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
     local procedure GetSizeFieldNo_FN(PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; Size_P: Code[10]): Integer
     var
         RecRef_LTR: RecordRef;
-        LoopCounter_L: Integer;
         SizeBuffer_L: Code[10];
+        LoopCounter_L: Integer;
         SizeCount_L: Integer;
     begin
         // FN TB 22.05.14 ...
@@ -7873,8 +7831,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
         ItemVariant_LT: Record "Item Variant";
         RecRef_LTR: RecordRef;
         FieldRef_LFR: FieldRef;
-        FieldCounter_L: Integer;
         InsertSize_L: Boolean;
+        FieldCounter_L: Integer;
     begin
         if not (PrintMatrixContainer_PT.Type = PrintMatrixContainer_PT.Type::Item) then
             exit;
@@ -7936,8 +7894,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
         SizesAssigned_LT: Record "BET FN Sizes Assigned";
         RecRef_LTR: RecordRef;
         FieldRef_LFR: FieldRef;
-        FieldCounter_L: Integer;
         SizeBuffer_L: Code[10];
+        FieldCounter_L: Integer;
     begin
         // FN TB 22.05.14 ...
         if PrintMatrixContainer_PT.Type <> PrintMatrixContainer_PT.Type::Item then
@@ -7982,12 +7940,12 @@ codeunit 5079202 "BET FN Matrix Mgt"
     procedure GetCountryForSizeTranslation_FN(var RecordRef_PTT: RecordRef) CountryCode_R: Code[10]
     var
         Customer_LT: Record Customer;
-        Vendor_LT: Record Vendor;
         PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
         PurchaseHeader_LT: Record "Purchase Header";
+        SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
         SalesHeader_LT: Record "Sales Header";
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";
-        SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
+        Vendor_LT: Record Vendor;
     begin
         case RecordRef_PTT.Number() of
             Database::"Posted Whse. Shipment Header":
@@ -8046,22 +8004,22 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure CheckSourceTblForInsertItemVariant_FN(var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; PrintAllSizes_P: Boolean; CompressSizes_P: Boolean; QuantityType_P: Option Quantity,"Outstanding Quantity"; Size_P: Code[10]): Boolean
     var
-        PurchaseLine_LT: Record "Purchase Line";
+        PackageLine_LT: Record "BET FN Package Line";
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
         PostedWhseShipmentLine_LT: Record "Posted Whse. Shipment Line";
-        ReturnShipmentLine_LT: Record "Return Shipment Line";
         PurchCrMemoLine_LT: Record "Purch. Cr. Memo Line";
-        SalesLine_LT: Record "Sales Line";
-        WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
-        TransferLine_LT: Record "Transfer Line";
-        TransferShipmentLine_LT: Record "Transfer Shipment Line";
-        TransferReceiptLine_LT: Record "Transfer Receipt Line";
+        PurchaseLine_LT: Record "Purchase Line";
+        ReturnReceiptLine_LT: Record "Return Receipt Line";
+        ReturnShipmentLine_LT: Record "Return Shipment Line";
         SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
         SalesInvoiceLine_LT: Record "Sales Invoice Line";
+        SalesLine_LT: Record "Sales Line";
         SalesShipmentLine_LT: Record "Sales Shipment Line";
-        ReturnReceiptLine_LT: Record "Return Receipt Line";
+        TransferLine_LT: Record "Transfer Line";
+        TransferReceiptLine_LT: Record "Transfer Receipt Line";
+        TransferShipmentLine_LT: Record "Transfer Shipment Line";
+        WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-        PackageLine_LT: Record "BET FN Package Line";
     begin
         if PrintAllSizes_P then
             exit(true);
@@ -8347,8 +8305,8 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure GetItemRefSalesOrder(var ItemReference_PT: Record "Item Reference"; var PrintMatrixContainer_PT: Record "BET FN Print Matrix Container"; var PrintMatrixContainerEntry_PT: Record "BET FN Print Matrix Cntr Ent")
     var
-        SalesLine_LT: Record "Sales Line";
         PrintMatrixContainer_LT: Record "BET FN Print Matrix Container";
+        SalesLine_LT: Record "Sales Line";
     begin
         ItemReference_PT.Reset();
         ItemReference_PT.DeleteAll();

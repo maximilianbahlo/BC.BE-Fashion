@@ -13,7 +13,6 @@ table 5079491 "BET FN EDI Cue"
     {
         field(1; PK; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Primary Key';
         }
         field(2; "Date Filter"; Date)
@@ -55,7 +54,7 @@ table 5079491 "BET FN EDI Cue"
         field(12; "EDI IN ORDRSP"; Integer)
         {
 
-            CalcFormula = Count("BET FN IN ORDRSP Header" where("Has Error" = const(false)));
+            CalcFormula = count("BET FN IN ORDRSP Header" where("Has Error" = const(false)));
             Caption = 'EDI IN ORDRSP';
             Editable = false;
             FieldClass = FlowField;
@@ -159,7 +158,7 @@ table 5079491 "BET FN EDI Cue"
         field(27; "EDI IN ORDRSP To Process"; Integer)
         {
 
-            CalcFormula = Count("BET FN IN ORDRSP Header" where("Document created" = const(false),
+            CalcFormula = count("BET FN IN ORDRSP Header" where("Document created" = const(false),
                                                           "Has Error" = const(false)));
             Caption = 'EDI IN ORDRSP Error';
             Editable = false;
@@ -168,7 +167,7 @@ table 5079491 "BET FN EDI Cue"
         field(28; "EDI IN DESADV Processed"; Integer)
         {
 
-            CalcFormula = count("BET FN IN DESADV Header" WHERE("Document created" = const(true)));
+            CalcFormula = count("BET FN IN DESADV Header" where("Document created" = const(true)));
             Caption = 'EDI IN DESADV Error';
             Editable = false;
             FieldClass = FlowField;
@@ -193,7 +192,7 @@ table 5079491 "BET FN EDI Cue"
         field(31; "EDI IN INVOIC To Process"; Integer)
         {
 
-            CalcFormula = count("BET FN IN INVOIC Header" WHERE("Document created" = CONST(false),
+            CalcFormula = count("BET FN IN INVOIC Header" where("Document created" = const(false),
                                                           "Has Error" = const(false)));
             Caption = 'EDI IN INVOIC Error';
             Editable = false;
@@ -261,7 +260,7 @@ table 5079491 "BET FN EDI Cue"
         field(41; "EDI OUT ORDERS Error"; Integer)
         {
 
-            CalcFormula = Count("BET FN OUT ORDERS Header" where("Has Error" = const(true)));
+            CalcFormula = count("BET FN OUT ORDERS Header" where("Has Error" = const(true)));
             Caption = 'EDI OUT ORDERS Error';
             Editable = false;
             FieldClass = FlowField;
@@ -277,7 +276,7 @@ table 5079491 "BET FN EDI Cue"
         field(43; "EDI OUT PRICAT Error"; Integer)
         {
 
-            CalcFormula = Count("BET FN OUT PRICAT Header" where("Has Error" = const(true)));
+            CalcFormula = count("BET FN OUT PRICAT Header" where("Has Error" = const(true)));
             Caption = 'EDI OUT PRICAT Error';
             Editable = false;
             FieldClass = FlowField;
@@ -317,7 +316,7 @@ table 5079491 "BET FN EDI Cue"
         field(48; "EDI OUT ORDRSP"; Integer)
         {
 
-            CalcFormula = count("BET FN OUT ORDRSP Header" where("Has Error" = CONST(false)));
+            CalcFormula = count("BET FN OUT ORDRSP Header" where("Has Error" = const(false)));
             Caption = 'EDI OUT ORDRSP';
             Editable = false;
             FieldClass = FlowField;
@@ -341,7 +340,7 @@ table 5079491 "BET FN EDI Cue"
         field(51; "EDI OUT INVOICE Error"; Integer)
         {
 
-            CalcFormula = count("BET FN OUT INVOIC Header" WHERE("Has Error" = const(true)));
+            CalcFormula = count("BET FN OUT INVOIC Header" where("Has Error" = const(true)));
             Caption = 'EDI OUT INVOICE Error';
             Editable = false;
             FieldClass = FlowField;
@@ -424,7 +423,7 @@ table 5079491 "BET FN EDI Cue"
         field(61; "EDI OUT INVRPT To Export"; Integer)
         {
 
-            CalcFormula = count("BET FN OUT INVRPT Header" where("File created" = CONST(false),
+            CalcFormula = count("BET FN OUT INVRPT Header" where("File created" = const(false),
                                                            "Has Error" = const(false)));
             Caption = 'EDI OUT INVRPT Error';
             Editable = false;
@@ -475,7 +474,7 @@ table 5079491 "BET FN EDI Cue"
         field(67; "EDI OUT DESADV To Export"; Integer)
         {
 
-            CalcFormula = count("BET FN OUT DESADV Header" where("File created" = CONST(false),
+            CalcFormula = count("BET FN OUT DESADV Header" where("File created" = const(false),
                                                            "Has Error" = const(false)));
             Caption = 'EDI OUT DESADV Error';
             Editable = false;
@@ -517,7 +516,7 @@ table 5079491 "BET FN EDI Cue"
         field(101; "EDI IN PRICAT Processed"; Integer)
         {
 
-            CalcFormula = count("BET FN IN PRICAT Header" WHERE("Document created" = const(true)));
+            CalcFormula = count("BET FN IN PRICAT Header" where("Document created" = const(true)));
             Caption = 'EDI IN PRICAT Processed';
             Editable = false;
             FieldClass = FlowField;
@@ -525,7 +524,7 @@ table 5079491 "BET FN EDI Cue"
         field(102; "EDI IN REMADV"; Integer)
         {
 
-            CalcFormula = count("BET FN IN REMADV Header" WHERE("Has Error" = CONST(false)));
+            CalcFormula = count("BET FN IN REMADV Header" where("Has Error" = const(false)));
             Caption = 'EDI IN REMADV';
             Editable = false;
             FieldClass = FlowField;
@@ -533,7 +532,7 @@ table 5079491 "BET FN EDI Cue"
         field(103; "EDI IN REMADV Error"; Integer)
         {
 
-            CalcFormula = Count("BET FN IN REMADV Header" where("Has Error" = const(true)));
+            CalcFormula = count("BET FN IN REMADV Header" where("Has Error" = const(true)));
             Caption = 'EDI IN REMADV Error';
             Editable = false;
             FieldClass = FlowField;

@@ -8,42 +8,37 @@ page 5407760 "BET FN EDI Participant FactBox"
     Editable = false;
     PageType = CardPart;
     SourceTable = "BET FN GLN Participants";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Allgemein)
             {
                 field(GLN; Rec.GLN)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the GLN.';
+                    ToolTip = 'Specifies the GLN.';
                 }
                 field("Source No."; Rec."Source No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source No.';
+                    ToolTip = 'Specifies the Source No.';
                 }
                 field("Source Type"; Rec."Source Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Type.';
+                    ToolTip = 'Specifies the Source Type.';
                 }
                 field("Source No. 2"; Rec."Source No. 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source No. 2.';
+                    ToolTip = 'Specifies the Source No. 2.';
                 }
                 field("Source Name"; Rec."Source Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Name.';
+                    ToolTip = 'Specifies the Source Name.';
                 }
                 field("Source Name 2"; Rec."Source Name 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Name 2.';
+                    ToolTip = 'Specifies the Source Name 2.';
                 }
             }
             group("Ungemappte Informationen")
@@ -51,46 +46,41 @@ page 5407760 "BET FN EDI Participant FactBox"
                 Visible = false;
                 field("Unmapped Item Category"; UnmappedItemCategory_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Unmapped Item Category.';
+                    ToolTip = 'Specifies the Unmapped Item Category.';
                     Caption = 'Unmapped Item Categories';
-                    LookupPageID = "BET FN EDI Item Category Conv";
+                    LookupPageId = "BET FN EDI Item Category Conv";
                     TableRelation = "BET FN EDI Item Category Conv" where("Vendor No. internal" = field("Source No."),
                                                                           "Item Category Code" = const(''));
                 }
                 field("Unmapped Sizes"; UnmappedSizes_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Unmapped Sizes.';
+                    ToolTip = 'Specifies the Unmapped Sizes.';
                     Caption = 'Unmapped Sizes';
-                    LookupPageID = "BET FN EDI Size Conversion";
+                    LookupPageId = "BET FN EDI Size Conversion";
                     TableRelation = "BET FN EDI Size Conversion" where("Vendor No. internal" = field("Source No."),
                                                                  "Size (internal)" = const(''));
                 }
                 field("Unmapped Seasons"; UnmappedSeasons_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Unmapped Seasons.';
+                    ToolTip = 'Specifies the Unmapped Seasons.';
                     Caption = 'Unmapped Seasons';
-                    LookupPageID = "BET FN EDI Season Conversion";
+                    LookupPageId = "BET FN EDI Season Conversion";
                     TableRelation = "BET FN EDI Season Conversion" where("Vendor No. internal" = field("Source No."),
                                                                    "Season (internal)" = const(''));
                 }
                 field("Unmapped Brands"; UnmappedBrands_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Unmapped Brands.';
+                    ToolTip = 'Specifies the Unmapped Brands.';
                     Caption = 'Unmapped Brands';
-                    LookupPageID = "BET FN EDI Brand Conversion";
+                    LookupPageId = "BET FN EDI Brand Conversion";
                     TableRelation = "BET FN EDI Brand Conversion" where("Vendor No. internal" = field("Source No."),
                                                                   "Brand (internal)" = const(''));
                 }
                 field("Unmapped Colours"; UnmappedColours_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Unmapped Colours.';
+                    ToolTip = 'Specifies the Unmapped Colours.';
                     Caption = 'Unmapped Colours';
-                    LookupPageID = "BET FN EDI Colour Conversion";
+                    LookupPageId = "BET FN EDI Colour Conversion";
                     TableRelation = "BET FN EDI Colour Conversion" where("Vendor No. internal" = field("Source No."),
                                                                    "Colour (internal)" = const(''));
                 }
@@ -115,19 +105,19 @@ page 5407760 "BET FN EDI Participant FactBox"
     end;
 
     var
-        UnmappedItemCategory_G: Integer;
-        UnmappedSizes_G: Integer;
-        UnmappedSeasons_G: Integer;
         UnmappedBrands_G: Integer;
         UnmappedColours_G: Integer;
+        UnmappedItemCategory_G: Integer;
+        UnmappedSeasons_G: Integer;
+        UnmappedSizes_G: Integer;
 
     procedure CalcValues()
     var
-        EDIItemCategoryConversion_LT: Record "BET FN EDI Item Category Conv";
-        EDISizeConversion_LT: Record "BET FN EDI Size Conversion";
-        EDISeasonConversion_LT: Record "BET FN EDI Season Conversion";
         EDIBrandConversion_LT: Record "BET FN EDI Brand Conversion";
         EDIColourConversion_LT: Record "BET FN EDI Colour Conversion";
+        EDIItemCategoryConversion_LT: Record "BET FN EDI Item Category Conv";
+        EDISeasonConversion_LT: Record "BET FN EDI Season Conversion";
+        EDISizeConversion_LT: Record "BET FN EDI Size Conversion";
     begin
         EDIItemCategoryConversion_LT.Reset();
         EDIItemCategoryConversion_LT.SetRange("Vendor No. internal", Rec."Source No.");

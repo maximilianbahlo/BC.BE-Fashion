@@ -8,22 +8,20 @@ table 5079209 "BET FN Item Category Size Run"
 
     Caption = 'Item Category Size Run';
     DataCaptionFields = "Item Category Code", "Size Run";
-    DrillDownPageID = "BET FN Item Category Size Runs";
-    LookupPageID = "BET FN Item Category Size Runs";
+    DrillDownPageId = "BET FN Item Category Size Runs";
+    LookupPageId = "BET FN Item Category Size Runs";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Item Category Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'USC 28.02.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
         field(2; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Total";
         }

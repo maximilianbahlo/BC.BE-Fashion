@@ -14,34 +14,30 @@ page 5138642 "BET FN Planning Document D Ref"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field("Planning Document No."; Rec."Planning Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Planning Document No.';
+                    ToolTip = 'Specifies the Planning Document No.';
                     Editable = false;
                 }
                 field(Date; Rec.Date)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Date.';
+                    ToolTip = 'Specifies the Date.';
                     Editable = false;
                 }
                 field("Reference Date"; Rec."Reference Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Reference Date.';
+                    ToolTip = 'Specifies the Reference Date.';
                     Editable = false;
                 }
 #pragma warning disable AL0432
                 field(Weight; Rec.Weight)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Weight.';
+                    ToolTip = 'Specifies the Weight.';
 
                     trigger OnValidate()
                     begin
@@ -52,8 +48,7 @@ page 5138642 "BET FN Planning Document D Ref"
 #pragma warning disable AL0432
                 field(Percentage; Rec.Percentage)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Percentage.';
+                    ToolTip = 'Specifies the Percentage.';
                     Editable = false;
 
                     trigger OnValidate()
@@ -73,8 +68,8 @@ page 5138642 "BET FN Planning Document D Ref"
     trigger OnOpenPage()
     var
         PlanDoc_LT: Record "BET FN Planning Document";
-        FilterText_L: Text[250];
         PlanDocNotFoundErr: Label 'Planning Document not found.';
+        FilterText_L: Text[250];
     begin
         if not PlanDoc_LT.Get(Rec."Planning Document No.") then
             Error(PlanDocNotFoundErr);

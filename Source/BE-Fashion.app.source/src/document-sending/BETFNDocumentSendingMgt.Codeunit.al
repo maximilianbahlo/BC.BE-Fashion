@@ -5,8 +5,8 @@
 /// </summary>
 codeunit 5079279 "BET FN Document Sending Mgt"
 {
-    Permissions = TableData "Sales Invoice Header" = rm,
-                  TableData "Sales Cr.Memo Header" = rm;
+    Permissions = tabledata "Sales Invoice Header" = rm,
+                  tabledata "Sales Cr.Memo Header" = rm;
 
     procedure SetPrintedOnSalesInvoiceHeader(var SalesInvoiceHeader: Record "Sales Invoice Header")
     begin
@@ -86,10 +86,10 @@ codeunit 5079279 "BET FN Document Sending Mgt"
     /// <returns>True if to print, false otherwise.</returns>
     procedure CheckToPrintDocument(CustomerNo: Code[20]; DocumentType: Enum "BET FN Document Delivery Types"): Boolean
     var
-        Customer: Record Customer;
         BETFNTypeofSendDocument: Record "BET FN Type Of Send Document";
-        Result: Boolean;
+        Customer: Record Customer;
         IsHandled: Boolean;
+        Result: Boolean;
     begin
         if not Customer.Get(CustomerNo) then
             exit(false);
@@ -133,10 +133,10 @@ codeunit 5079279 "BET FN Document Sending Mgt"
     /// <returns>True if document in package, false otherwise.</returns>
     procedure CheckDocumentInPackage(CustomerNo: Code[20]; DocumentType: Enum "BET FN Document Delivery Types"): Boolean
     var
-        Customer: Record Customer;
         BETFNTypeofSendDocument: Record "BET FN Type Of Send Document";
-        Result: Boolean;
+        Customer: Record Customer;
         IsHandled: Boolean;
+        Result: Boolean;
     begin
         if not Customer.Get(CustomerNo) then
             exit(false);
@@ -174,10 +174,10 @@ codeunit 5079279 "BET FN Document Sending Mgt"
 
     procedure CheckDocumentWithEDI(CustomerNo: Code[20]; DocumentType: Enum "BET FN Document Delivery Types"): Boolean
     var
-        Customer: Record Customer;
         BETFNTypeofSendDocument: Record "BET FN Type Of Send Document";
-        Result: Boolean;
+        Customer: Record Customer;
         IsHandled: Boolean;
+        Result: Boolean;
     begin
         if not Customer.Get(CustomerNo) then
             exit(false);

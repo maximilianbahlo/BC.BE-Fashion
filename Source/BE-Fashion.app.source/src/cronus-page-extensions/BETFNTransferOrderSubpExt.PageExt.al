@@ -11,7 +11,7 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
             field("BET FN Item No 2"; Rec."BET FN Item No 2")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Item No. 2.';
+                ToolTip = 'Specifies the Item No. 2.';
                 Visible = false;
             }
         }
@@ -21,28 +21,28 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
             field("BET FN Identification Nos Type"; Rec."BET FN Identification Nos Type")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Ident Numbers Type.';
+                ToolTip = 'Specifies the Ident Numbers Type.';
                 Visible = false;
             }
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Colour.';
+                ToolTip = 'Specifies the Colour.';
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size Run.';
+                ToolTip = 'Specifies the Size Run.';
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size.';
+                ToolTip = 'Specifies the Size.';
             }
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the EAN Code.';
+                ToolTip = 'Specifies the EAN Code.';
             }
         }
 
@@ -71,13 +71,13 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
             field("BET FN New Gross Sales Pr LCY"; Rec."BET FN New Gross Sales Pr LCY")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the New Gross Sales Price (LCY).';
+                ToolTip = 'Specifies the New Gross Sales Price (LCY).';
                 Editable = false;
             }
             field("BET FN Transit Gs Sales Pr LCY"; Rec."BET FN Transit Gs Sales Pr LCY")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Transfer Gross Sales Price (LCY).';
+                ToolTip = 'Specifies the Transfer Gross Sales Price (LCY).';
                 Editable = false;
             }
             field("BET FN Cancel Reason Code"; Rec."BET FN Cancel Reason Code")
@@ -92,7 +92,7 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
             field("BET FN Is Innercompany Posting"; Rec."BET FN Is Innercompany Posting")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies if the transfer order will be posted using the "innercompany"-process.';
+                ToolTip = 'Specifies if the transfer order will be posted using the "innercompany"-process.';
                 Editable = false;
                 Visible = false;
                 Caption = 'Is Innercompany Posting';
@@ -108,9 +108,9 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
             {
                 ApplicationArea = All;
                 Caption = 'Matrix Input';
-                Tooltip = 'Matrix Input';
+                ToolTip = 'Matrix Input';
                 Image = CalculateLines;
-                ShortCutKey = 'Alt+M';
+                ShortcutKey = 'Alt+M';
 
                 trigger OnAction()
                 var
@@ -129,11 +129,11 @@ pageextension 5079220 "BET FN Transfer Order Subp Ext" extends "Transfer Order S
         {
             action("BET FN Dimensions_FN")
             {
-                AccessByPermission = TableData Dimension = R;
+                AccessByPermission = tabledata Dimension = R;
                 ApplicationArea = Dimensions;
                 Caption = 'Dimensions';
                 Image = Dimensions;
-                ShortCutKey = 'Alt+D';
+                ShortcutKey = 'Alt+D';
                 ToolTip = 'View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.';
 
                 trigger OnAction()

@@ -7,21 +7,19 @@ table 5079408 "BET FN Location Group"
     // Fashion USC 08.01.2014 - Fkt. GetLocationFilter Rückgabewert von 250 auf 1024 erhöht
 
     Caption = 'Location Group';
-    DrillDownPageID = "BET FN Location Group";
-    LookupPageID = "BET FN Location Group";
+    DrillDownPageId = "BET FN Location Group";
+    LookupPageId = "BET FN Location Group";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
         }
         field(2; Description; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "No. of Locations assigned"; Integer)

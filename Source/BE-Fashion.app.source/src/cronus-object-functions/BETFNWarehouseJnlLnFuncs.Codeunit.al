@@ -4,20 +4,7 @@
 /// </summary>
 codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
 {
-    // beterna CLI 24.02.19 Objekt erstellt, Code-Isolierung: Code aus COD7324 in Fkt. InsertFashionAttributes_FN ausgelagert
-    // beterna CLI 20.03.19 Code-Isolierung: FN-Code aus COD7302 ausgelagert
-    // beterna CLI 26.04.19 Code-Isolierung: FN-Code aus COD7307 ausgelagert
-    // beterna CLI 15.05.19 keine Änderungen
-    // beterna CLI 31.07.19 Code-Isolierung: FN-Funktionen aus TAB7311 Warehouse Journal Line ausgelagert:
-    //                                             - VerifyFashionAttributes_FN
-    //                                             - GetItemVariant_FN
-    // beterna KWE 26.08.2019 - "OnBeforeGetLocation_FN" aus TAB7311 ausgelagert
-    // beterna KWE 27.08.2019 - "OnBeforeValidateWhseDocumentType_FN" aus TAB7311 ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure InsertFashionAttributes_FN(var WhseJnlLine_PT: Record "Warehouse Journal Line"; WarehouseActivityLine_PT: Record "Warehouse Activity Line")
     var

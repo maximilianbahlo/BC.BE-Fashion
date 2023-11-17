@@ -20,7 +20,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
     // CLI 04.07.2019 - Code-Isolierung: FN-Code auskommentiert.
     // SKe 25.08.2021 - Bug #15253 Do not post whse entries for transfer lines with qty. to ship = 0.
 
-    Permissions = TableData "Item Entry Relation" = i;
+    Permissions = tabledata "Item Entry Relation" = i;
     TableNo = "Transfer Header";
 
     trigger OnRun()
@@ -62,8 +62,8 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         TransShptHeader_GT: Record "Transfer Shipment Header";
         TempWhseRcptHeader_GTT: Record "Warehouse Receipt Header" temporary;
         WhseRqst_GT: Record "Warehouse Request";
-        WhseShptHeader_GT: Record "Warehouse Shipment Header";
         TempWhseShptHeader_GT: Record "Warehouse Shipment Header" temporary;
+        WhseShptHeader_GT: Record "Warehouse Shipment Header";
         WhseShptLine_GT: Record "Warehouse Shipment Line";
         InvtAdjmt_GC: Codeunit "Inventory Adjustment";
         ItemJnlPostLine_GC: Codeunit "Item Jnl.-Post Line";
@@ -82,9 +82,9 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         OriginalQuantityBase_G: Decimal;
         Window_G: Dialog;
         WhseReference_G: Integer;
-        PostingTransferLinesLbl: Label 'Posting transfer lines     #2######', Comment = '%2';
         NothingToPostErr: Label 'There is nothing to post.';
         OrderMustBeCompleteShipmentErr: Label 'This order must be a complete shipment.';
+        PostingTransferLinesLbl: Label 'Posting transfer lines     #2######', Comment = '%2';
         TransferOrderLbl: Label 'Transfer Order %1', Comment = '%1';
         WhseHandlingRequiredForTransferOrderErr: Label 'Warehouse handling is required for Transfer order = %1, %2 = %3.', Comment = '%1 %2 %3';
 
@@ -92,12 +92,12 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
     var
         Item_LT: Record Item;
         SourceCodeSetup_LT: Record "Source Code Setup";
+        WHSPostWhseJnlLineBatch_LC: Codeunit "BET FN Whse Posting Mgt";
         UpdateAnalysisView_LC: Codeunit "Update Analysis View";
         UpdateItemAnalysisView_LC: Codeunit "Update Item Analysis View";
-        WHSPostWhseJnlLineBatch_LC: Codeunit "BET FN Whse Posting Mgt";
+        IsHandled: Boolean;
         LineCount_L: Integer;
         NextLineNo_L: Integer;
-        IsHandled: Boolean;
     begin
         if Rec_PT.Status = Rec_PT.Status::Open then begin
             Codeunit.Run(Codeunit::"Release Transfer Document", Rec_PT);
@@ -451,8 +451,8 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
 
     local procedure CopyCommentLines(FromDocumentType_P: Enum "Inventory Comment Document Type"; ToDocumentType_P: Enum "Inventory Comment Document Type"; FromNumber_P: Code[20]; ToNumber_P: Code[20])
     var
-        InvtCommentLine_LT: Record "Inventory Comment Line";
         InvtCommentLine2_LT: Record "Inventory Comment Line";
+        InvtCommentLine_LT: Record "Inventory Comment Line";
     begin
         InvtCommentLine_LT.SetRange("Document Type", FromDocumentType_P);
         InvtCommentLine_LT.SetRange("No.", FromNumber_P);
@@ -481,8 +481,8 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
 
     local procedure InsertShptEntryRelation(var TransShptLine_PT: Record "Transfer Shipment Line"): Integer
     var
-        TempHandlingSpecification2_LT: Record "Tracking Specification" temporary;
         ItemEntryRelation_LT: Record "Item Entry Relation";
+        TempHandlingSpecification2_LT: Record "Tracking Specification" temporary;
         ItemTrackingMgt_LC: Codeunit "Item Tracking Management";
     begin
         // PostWhs...
@@ -596,8 +596,8 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
 
     local procedure RCopyCommentLines(FromDocumentType_P: Enum "Inventory Comment Document Type"; ToDocumentType_P: Enum "Inventory Comment Document Type"; FromNumber_P: Code[20]; ToNumber_P: Code[20])
     var
-        InvtCommentLine_LT: Record "Inventory Comment Line";
         InvtCommentLine2_LT: Record "Inventory Comment Line";
+        InvtCommentLine_LT: Record "Inventory Comment Line";
     begin
         InvtCommentLine_LT.SetRange("Document Type", FromDocumentType_P);
         InvtCommentLine_LT.SetRange("No.", FromNumber_P);
@@ -612,11 +612,11 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
 
     local procedure PostWhseJnlLineForShipment(ItemJnlLine_PT: Record "Item Journal Line"; OriginalQuantity_P: Decimal; OriginalQuantityBase_P: Decimal)
     var
-        WhseJnlLine_LT: Record "Warehouse Journal Line";
         TempWhseJnlLine2_LT: Record "Warehouse Journal Line" temporary;
+        WhseJnlLine_LT: Record "Warehouse Journal Line";
         ItemTrackingMgt_LC: Codeunit "Item Tracking Management";
-        WMSMgmt_LC: Codeunit "WMS Management";
         WhseJnlPostLine_LC: Codeunit "Whse. Jnl.-Register Line";
+        WMSMgmt_LC: Codeunit "WMS Management";
     begin
         ItemJnlLine_PT.Quantity := OriginalQuantity_P;
         ItemJnlLine_PT."Quantity (Base)" := OriginalQuantityBase_P;
@@ -638,11 +638,11 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
 
     local procedure PostWhseJnlLineForReceipt(ItemJnlLine: Record "Item Journal Line"; OriginalQuantity: Decimal; OriginalQuantityBase: Decimal; var TempHandlingSpecification: Record "Tracking Specification" temporary)
     var
-        WhseJnlLine: Record "Warehouse Journal Line";
         TempWhseJnlLine2: Record "Warehouse Journal Line" temporary;
+        WhseJnlLine: Record "Warehouse Journal Line";
         ItemTrackingMgt: Codeunit "Item Tracking Management";
-        WMSMgmt: Codeunit "WMS Management";
         WhseJnlRegisterLine_LC: Codeunit "Whse. Jnl.-Register Line";
+        WMSMgmt: Codeunit "WMS Management";
     begin
         // Post warehouse journal line for transfer receipt
         ItemJnlLine.Quantity := OriginalQuantity;
@@ -694,9 +694,9 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
 
     local procedure ProcessReceiptReservationEntry(TransferHeader_PT: Record "Transfer Header")
     var
+        ItemEntryRelation_LT: Record "Item Entry Relation";
         ShipItemLedgerEntry_LT: Record "Item Ledger Entry";
         TempReceiptItemLedgerEntry_LTT: Record "Item Ledger Entry" temporary;
-        ItemEntryRelation_LT: Record "Item Entry Relation";
         ReservationEntry_LT: Record "Reservation Entry";
         TransferReceiptLine_LT: Record "Transfer Receipt Line";
     begin

@@ -8,10 +8,11 @@ page 5594094 "BET FN Deficiency Tmplt Subp"
     Caption = 'Lines';
     PageType = ListPart;
     SourceTable = "BET FN Deficiency Tmplt Line";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control5079206)
             {
@@ -20,38 +21,32 @@ page 5594094 "BET FN Deficiency Tmplt Subp"
                 ShowCaption = false;
                 field(Type; Rec.Type)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Type.';
+                    ToolTip = 'Specifies the Type.';
                 }
                 field("Task No."; Rec."Task No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Task No.';
+                    ToolTip = 'Specifies the Task No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                     Style = Strong;
                     StyleExpr = DescriptionEmphasize;
                 }
                 field("Description 2"; Rec."Description 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description 2.';
+                    ToolTip = 'Specifies the Description 2.';
                     Style = Strong;
                     StyleExpr = DescriptionEnglEmphasize;
                 }
                 field("Base Quantity"; Rec."Base Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Base Quantity.';
+                    ToolTip = 'Specifies the Base Quantity.';
                     HideValue = BaseQuantityHideValue;
                 }
                 field("Unit Price (LCY)"; Rec."Unit Price (LCY)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Unit Price (LCY).';
+                    ToolTip = 'Specifies the Unit Price (LCY).';
                     HideValue = UnitPriceLCYHideValue;
                 }
             }
@@ -60,13 +55,12 @@ page 5594094 "BET FN Deficiency Tmplt Subp"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Indent left")
             {
-                ApplicationArea = All;
                 Caption = 'Indent left';
-                Tooltip = 'Indent left';
+                ToolTip = 'Indent left';
                 Image = Indent;
 
                 trigger OnAction()
@@ -76,9 +70,8 @@ page 5594094 "BET FN Deficiency Tmplt Subp"
             }
             action("Indent right")
             {
-                ApplicationArea = All;
                 Caption = 'Indent right';
-                Tooltip = 'Indent right';
+                ToolTip = 'Indent right';
                 Image = Indent;
 
                 trigger OnAction()
@@ -102,12 +95,12 @@ page 5594094 "BET FN Deficiency Tmplt Subp"
 
     var
         BETFNDeficiencyMgt: Codeunit "BET FN Deficiency Mgt";
-        DescriptionIndent: Integer;
-        DescriptionEnglIndent: Integer;
-        DescriptionEnglEmphasize: Boolean;
-        DescriptionEmphasize: Boolean;
         BaseQuantityHideValue: Boolean;
+        DescriptionEmphasize: Boolean;
+        DescriptionEnglEmphasize: Boolean;
         UnitPriceLCYHideValue: Boolean;
+        DescriptionEnglIndent: Integer;
+        DescriptionIndent: Integer;
 
     procedure UpdateIndentForForm(Direction: Option " ",Left,Right)
     begin

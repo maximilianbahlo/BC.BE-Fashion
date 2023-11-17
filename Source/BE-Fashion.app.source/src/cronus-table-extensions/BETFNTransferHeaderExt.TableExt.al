@@ -91,7 +91,7 @@ tableextension 5232703 "BET FN Transfer Header Ext" extends "Transfer Header"
         }
         field(5232660; "BET FN Outstanding Quantity"; Decimal)
         {
-            CalcFormula = sum("Transfer Line"."Outstanding Quantity" where("Document No." = FIELD("No."),
+            CalcFormula = sum("Transfer Line"."Outstanding Quantity" where("Document No." = field("No."),
                                                                             "Derived From Line No." = const(0)));
             Caption = 'Outstanding Quantity';
             DecimalPlaces = 0 : 5;
@@ -101,8 +101,8 @@ tableextension 5232703 "BET FN Transfer Header Ext" extends "Transfer Header"
         field(5232661; "BET FN Quantity Shipped"; Decimal)
         {
 
-            CalcFormula = Sum("Transfer Line"."Quantity Shipped" where("Document No." = field("No."),
-                                                                        "Derived From Line No." = CONST(0)));
+            CalcFormula = sum("Transfer Line"."Quantity Shipped" where("Document No." = field("No."),
+                                                                        "Derived From Line No." = const(0)));
             Caption = 'Quantity Shipped';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -111,7 +111,7 @@ tableextension 5232703 "BET FN Transfer Header Ext" extends "Transfer Header"
         field(5232662; "BET FN Quantity"; Decimal)
         {
 
-            CalcFormula = sum("Transfer Line".Quantity WHERE("Document No." = field("No."),
+            CalcFormula = sum("Transfer Line".Quantity where("Document No." = field("No."),
                                                               "Derived From Line No." = const(0)));
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;

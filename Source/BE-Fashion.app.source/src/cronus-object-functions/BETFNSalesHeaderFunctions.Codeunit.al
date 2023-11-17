@@ -4,27 +4,7 @@
 /// </summary>
 codeunit 5079400 "BET FN Sales Header Functions"
 {
-    // beterna USC 01.02.2018 - Objekt angelegt
-    // beterna USC 01.02.2018 - Auslagerung aus T36 in Fkt. InitSalesHeader_FN, ModifySalesHeader_FN, UpdateSalesLineByChangedFieldName_FN
-    // beterna USC 01.02.2018 - Auslagerung aus C80 in Fkt. BeforeInsertShptHeaderFromSalesHeader_FN
-    // beterna SFI 09.07.18 - Saisonfarben prüfen, new fkt CheckSeasonColour
-    // beterna SKe 16.04.2019 - BeforeInsertShptHeaderFromSalesHeader_FN() nach CU 5079437 verschoben.
-    // beterna KWE 26.07.2019 - Fkt. "CalculateReduce_FN", "SetNoStyle_FN", "SetShipDateStyle_FN",
-    //                          "GetLastScanInformation_FN", "InsertSalesLineFromItemNo2_FN",
-    //                          "PostMarkedDocuments_FN", "IsReorder_FN", "CheckSalesInvoiceOrCRMemoItemWithoutShipment_FN",
-    //                          "UpdatePmtDiscDate_FN", "ErrorIfSalesLinesExist_FN" aus TAB36 übernommen
-    // beterna KWE 20.08.2019 - "OnBeforeDelete_FN", "OnAfterValidatePromisedDeliveryDate_FN", "OnAfterValidateShiptoCountryRegionCode_FN",
-    //                          "OnAfterValidateDocumentDate_FN", "OnAfterValidateShipmentMethodCode_FN", "OnAfterValidateOrderDate_FN",
-    //                          "OnAfterValidateShiptoCode_FN", "OnAfterValidateDueDate_FN", "OnAfterValidateShipmentDate_FN",
-    //                          "OnValidatePaymentTermsCodeOnBeforeCalcDueDate_FN", "CalcDueDateStartingDate_FN",
-    //                          "OnValidatePaymentTermsCodeOnBeforeCalcPmtDiscDate_FN",
-    //                          "OnValidatePaymentTermsCodeOnBeforeValidateDueDate_FN" aus TAB36 ausgelagert
-    // beterna KWE 07.01.2020 - Events aus bc15cu2 übernommen
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure InitSalesHeader_FN(var SalesHeader_PT: Record "Sales Header")
     var
@@ -144,13 +124,13 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
     procedure GetLastScanInformation_FN(SalesHeader_PT: Record "Sales Header"; EAN_P: Code[20]; var LastScanItemNo_P: Code[20]; var LastScanItemDescription_P: Text[50]; var LastScanSize_P: Code[10]; var LastScanColour_P: Code[35]; var LastScanColourText_P: Text[50]; var LastEAN_P: Code[20]; var QtyScannedLastSKU_P: Decimal; var QtyTotalScanned_P: Decimal)
     var
+        ColoursAssigned_LT: Record "BET FN Colours Assigned";
         EAN_LT: Record "BET FN EAN";
         IdentCard_LT: Record "BET FN Identification Card";
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
         SalesLine_LT: Record "Sales Line";
         BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
-        ItemNo_L: Code[20];
         VariantCode_L: Code[10];
+        ItemNo_L: Code[20];
         SourceTable_L: Integer;
     begin
         // beterna KWE 26.07.2019
@@ -207,8 +187,8 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
     procedure InsertSalesLineFromItemNo2_FN(var ItemNo2_P: Code[20]; SalesHeader_PT: Record "Sales Header"; OpenMatrix_P: Boolean; ItemNo_P: Code[20])
     var
-        SalesLine_LT: Record "Sales Line";
         Item_LT: Record Item;
+        SalesLine_LT: Record "Sales Line";
         SlsLineMatrix_LP: Page "BET FN Sales Line Matrix 2";
         NextLineNo_L: Integer;
     begin
@@ -259,8 +239,8 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
     procedure PostMarkedDocuments_FN(var SalesHeader_PT: Record "Sales Header"; Print_P: Boolean; AskConfirm_P: Boolean)
     var
-        SalesPostPrint_LC: Codeunit "Sales-Post + Print";
         BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
+        SalesPostPrint_LC: Codeunit "Sales-Post + Print";
         PostAndPrintMarkedQst: Label 'Would you like to post and print the %1 marked %2?', Comment = '%1 %2';
         PostMarkedQst: Label 'Would you like to post the %1 marked %2?', Comment = '%1 %2';
         WrongDocumentTypeForPostingErr: Label 'No posting with document type %1', Comment = '%1';
@@ -318,11 +298,11 @@ codeunit 5079400 "BET FN Sales Header Functions"
 
     procedure CheckSalesInvoiceOrCRMemoItemWithoutShipment_FN(SalesHeader_PT: Record "Sales Header")
     var
-        SalesLine_LT: Record "Sales Line";
         Customer1_LT: Record Customer;
         Customer2_LT: Record Customer;
-        Location_LT: Record Location;
         Item_LT: Record Item;
+        Location_LT: Record Location;
+        SalesLine_LT: Record "Sales Line";
         ItemsWithoutShipmentNotAllowedErr: Label 'Document with items without a shipment is not allowed (Document %1, line %2) for location %3.', Comment = '%1 %2 %3';
     begin
         // beterna KWE 26.07.2019
@@ -397,9 +377,9 @@ codeunit 5079400 "BET FN Sales Header Functions"
     var
         Ishandled: Boolean;
     begin
-        IsHandled := false;
-        OnBeforeValidateShipmentDate(SalesHeader_PT, xSalesHeader_PT, CurrFieldNo_P, IsHandled);
-        if IsHandled then
+        Ishandled := false;
+        OnBeforeValidateShipmentDate(SalesHeader_PT, xSalesHeader_PT, CurrFieldNo_P, Ishandled);
+        if Ishandled then
             exit;
         // beterna KWE 20.08.2019
         // validate "Shipmend Date" with "Promised Delivery Date"
@@ -767,10 +747,10 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <param name="FieldNo">FieldNo.</param>
     procedure OnAfterInitDefaultDimensionSources_FN(var SalesHeader: Record "Sales Header"; var DefaultDimSource: List of [Dictionary of [Integer, Code[20]]]; FieldNo: Integer)
     var
-        i: Integer;
-        TableIDs: List of [Integer];
-        TableID: Integer;
         DimSource: Dictionary of [Integer, Code[20]];
+        i: Integer;
+        TableID: Integer;
+        TableIDs: List of [Integer];
     begin
         for i := 1 to DefaultDimSource.Count do begin
             DimSource := DefaultDimSource.Get(i);
@@ -795,8 +775,8 @@ codeunit 5079400 "BET FN Sales Header Functions"
     [Obsolete('#27354 Pending removal - Replaced by procedure OnAfterInitDefaultDimensionSources_FN() in codeunit Sales Header Functions', '22.5')]
     procedure OnAfterCreateDimTableIDs_FN(var SalesHeader: Record "Sales Header"; CallingFieldNo: Integer; var TableID: array[10] of Integer; var No: array[10] of Code[20])
     var
-        i: Integer;
         StopLoop: Boolean;
+        i: Integer;
     begin
         i := 6;
         repeat
@@ -820,8 +800,8 @@ codeunit 5079400 "BET FN Sales Header Functions"
     /// <returns>Returns false if any checks fail.</returns>
     procedure CheckLocationForSalesChannel(SalesHeader: Record "Sales Header"; WithError: Boolean): Boolean
     var
-        Location: Record Location;
         BETFNSalesChannel: Record "BET FN Sales Channel";
+        Location: Record Location;
         LocationInvalidErr: Label 'Location %1 cannot be used for Sales Channel %2 (check failed: "%3").', Comment = '%1: Location Code, %2: Sales Channel Code, %3: Location field caption';
     begin
         //Nothing to check

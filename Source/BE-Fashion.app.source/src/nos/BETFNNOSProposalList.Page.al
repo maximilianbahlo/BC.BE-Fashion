@@ -6,7 +6,7 @@ page 5079376 "BET FN NOS Proposal List"
 {
     ApplicationArea = All;
     Caption = 'NOS Proposals';
-    CardPageID = "BET FN NOS Proposal";
+    CardPageId = "BET FN NOS Proposal";
     Editable = false;
     PageType = List;
     SourceTable = "BET FN NOS Proposal Header";
@@ -14,43 +14,37 @@ page 5079376 "BET FN NOS Proposal List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                 }
                 field("Price Group"; Rec."Price Group")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer Price Group.';
+                    ToolTip = 'Specifies the Customer Price Group.';
                 }
                 field("Start Date"; Rec."Start Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Start Date.';
+                    ToolTip = 'Specifies the Start Date.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }

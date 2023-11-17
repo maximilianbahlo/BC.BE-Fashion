@@ -6,7 +6,7 @@ page 5079455 "BET FN OUT PRICAT List"
 {
     ApplicationArea = All;
     Caption = 'OUT PRICATs';
-    CardPageID = "BET FN OUT PRICAT";
+    CardPageId = "BET FN OUT PRICAT";
     DeleteAllowed = false;
     Editable = false;
     InsertAllowed = false;
@@ -17,88 +17,73 @@ page 5079455 "BET FN OUT PRICAT List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Creation Date.';
+                    ToolTip = 'Specifies the Creation Date.';
                 }
                 field("Creation Time"; Rec."Creation Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Creation Time.';
+                    ToolTip = 'Specifies the Creation Time.';
                 }
                 field("File created"; Rec."File created")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the File created.';
+                    ToolTip = 'Specifies the File created.';
                 }
                 field("File Creation Date"; Rec."File Creation Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the File Creation Date.';
+                    ToolTip = 'Specifies the File Creation Date.';
                 }
                 field("File Creation Time"; Rec."File Creation Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the File Creation Time.';
+                    ToolTip = 'Specifies the File Creation Time.';
                 }
                 field("File Name"; Rec."File Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the File Name.';
+                    ToolTip = 'Specifies the File Name.';
                 }
                 field("Event No."; Rec."Event No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Event No.';
+                    ToolTip = 'Specifies the Event No.';
                 }
                 field("Record Key"; Rec."Record Key")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Record Key.';
+                    ToolTip = 'Specifies the Record Key.';
                 }
                 field("Message Name"; Rec."Message Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Message Name.';
+                    ToolTip = 'Specifies the Message Name.';
                 }
                 field("ID Receiver"; Rec."ID Receiver")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Receiver ID.';
+                    ToolTip = 'Specifies the Receiver ID.';
                 }
                 field("ID Sender"; Rec."ID Sender")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sender ID.';
+                    ToolTip = 'Specifies the Sender ID.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -106,14 +91,13 @@ page 5079455 "BET FN OUT PRICAT List"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("Selected Lines &Export to file")
                 {
-                    ApplicationArea = All;
                     Caption = 'Selected Lines Export to file';
                     ToolTip = 'Selected Lines Export to file';
                     Image = Export;

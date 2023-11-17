@@ -13,7 +13,7 @@ enum 5079217 "BET FN Shpg Agt Lbl Notif"
     /// <summary>
     /// Do not send a notification.
     /// </summary>
-    value(0; "No")
+    value(0; No)
     {
         Caption = 'No';
     }
@@ -21,7 +21,7 @@ enum 5079217 "BET FN Shpg Agt Lbl Notif"
     /// <summary>
     /// Send a notification.
     /// </summary>
-    value(1; "Yes")
+    value(1; Yes)
     {
         Caption = 'Yes';
     }

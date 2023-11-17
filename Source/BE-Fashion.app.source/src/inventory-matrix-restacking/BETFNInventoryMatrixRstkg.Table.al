@@ -15,263 +15,212 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
     {
         field(1; "Item Category Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
         }
         field(2; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(4; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(5; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(6; "Line Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line Type';
             OptionCaption = 'Size,Inventory,Sale,Purch. Order,Transit,Purchase,Sales Order, ,Available,Free Available';
             OptionMembers = Size,Inventory,Sale,"Purch. Order",Transit,Purchase,"Sales Order"," ",Available,"Free Available";
         }
         field(7; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(8; "Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(10; Text; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Text';
         }
         field(11; Date; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Date';
         }
         field(12; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
         }
         field(13; "Size Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Line No.';
         }
         field(30; "Field 1"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 1';
         }
         field(31; "Field 2"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 2';
         }
         field(32; "Field 3"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 3';
         }
         field(33; "Field 4"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 4';
         }
         field(34; "Field 5"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 5';
         }
         field(35; "Field 6"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 6';
         }
         field(36; "Field 7"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 7';
         }
         field(37; "Field 8"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 8';
         }
         field(38; "Field 9"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 9';
         }
         field(39; "Field 10"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 10';
         }
         field(40; "Field 11"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 11';
         }
         field(41; "Field 12"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 12';
         }
         field(42; "Field 13"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 13';
         }
         field(43; "Field 14"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 14';
         }
         field(44; "Field 15"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 15';
         }
         field(45; "Field 16"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 16';
         }
         field(46; "Field 17"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 17';
         }
         field(47; "Field 18"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 18';
         }
         field(48; "Field 19"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 19';
         }
         field(49; "Field 20"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 20';
         }
         field(50; "Field 21"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 21';
         }
         field(51; "Field 22"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 22';
         }
         field(52; "Field 23"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 23';
         }
         field(53; "Field 24"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 24';
         }
         field(54; "Field 25"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 25';
         }
         field(55; "Field 26"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 26';
         }
         field(56; "Field 27"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 27';
         }
         field(57; "Field 28"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 28';
         }
         field(58; "Field 29"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 29';
         }
         field(59; "Field 30"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 30';
         }
         field(60; "Field 31"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 31';
         }
         field(61; "Field 32"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 32';
         }
         field(62; "Field 33"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 33';
         }
         field(63; "Field 34"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 34';
         }
         field(64; "Field 35"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 35';
         }
         field(65; "Field 36"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 36';
         }
         field(66; "Field 37"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 37';
         }
         field(67; "Field 38"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 38';
         }
         field(68; "Field 39"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 39';
         }
         field(69; "Field 40"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 40';
         }
         field(150; "Restack. Quantity Deliver F1"; Decimal)
@@ -310,7 +259,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
             BlankZero = true;
             CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
                                                                            "Variant Code" = field("Variant 2"),
-                                                                           "To Location" = FIELD("Location Code")));
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -319,8 +268,8 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
 
             BlankZero = true;
             CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 3"),
-                                                                           "From Location" = FIELD("Location Code")));
+                                                                           "Variant Code" = field("Variant 3"),
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -328,7 +277,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = field("Item No."),
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
                                                                            "Variant Code" = field("Variant 3"),
                                                                            "To Location" = field("Location Code")));
             Editable = false;
@@ -378,9 +327,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = FIELD("Item No."),
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
                                                                            "Variant Code" = field("Variant 6"),
-                                                                           "From Location" = FIELD("Location Code")));
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -388,7 +337,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = field("Item No."),
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
                                                                            "Variant Code" = field("Variant 6"),
                                                                            "To Location" = field("Location Code")));
             Editable = false;
@@ -398,7 +347,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = FIELD("Item No."),
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
                                                                            "Variant Code" = field("Variant 7"),
                                                                            "From Location" = field("Location Code")));
             Editable = false;
@@ -410,7 +359,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
             BlankZero = true;
             CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
                                                                            "Variant Code" = field("Variant 7"),
-                                                                           "To Location" = FIELD("Location Code")));
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -438,9 +387,9 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity WHERE("Item No." = field("Item No."),
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
                                                                            "Variant Code" = field("Variant 9"),
-                                                                           "From Location" = FIELD("Location Code")));
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -578,7 +527,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = FIELD("Item No."),
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
                                                                            "Variant Code" = field("Variant 16"),
                                                                            "From Location" = field("Location Code")));
             Editable = false;
@@ -619,7 +568,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
 
             BlankZero = true;
             CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 18"),
+                                                                           "Variant Code" = field("Variant 18"),
                                                                            "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
@@ -798,7 +747,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
                                                                            "Variant Code" = field("Variant 27"),
                                                                            "From Location" = field("Location Code")));
             Editable = false;
@@ -809,8 +758,8 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
 
             BlankZero = true;
             CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
-                                                                           "Variant Code" = FIELD("Variant 27"),
-                                                                           "To Location" = FIELD("Location Code")));
+                                                                           "Variant Code" = field("Variant 27"),
+                                                                           "To Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -818,7 +767,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
                                                                            "Variant Code" = field("Variant 28"),
                                                                            "From Location" = field("Location Code")));
             Editable = false;
@@ -848,7 +797,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = FIELD("Item No."),
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
                                                                            "Variant Code" = field("Variant 29"),
                                                                            "To Location" = field("Location Code")));
             Editable = false;
@@ -888,7 +837,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
                                                                            "Variant Code" = field("Variant 31"),
                                                                            "To Location" = field("Location Code")));
             Editable = false;
@@ -940,7 +889,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
             BlankZero = true;
             CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
                                                                            "Variant Code" = field("Variant 34"),
-                                                                           "From Location" = FIELD("Location Code")));
+                                                                           "From Location" = field("Location Code")));
             Editable = false;
             FieldClass = FlowField;
         }
@@ -988,7 +937,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         {
 
             BlankZero = true;
-            CalcFormula = Sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
+            CalcFormula = sum("BET FN Inventory Rstkg Lns".Quantity where("Item No." = field("Item No."),
                                                                            "Variant Code" = field("Variant 36"),
                                                                            "To Location" = field("Location Code")));
             Editable = false;
@@ -1076,225 +1025,181 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         }
         field(330; "Variant 1"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 1';
         }
         field(331; "Variant 2"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 2';
         }
         field(332; "Variant 3"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 3';
         }
         field(333; "Variant 4"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 4';
         }
         field(334; "Variant 5"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 5';
         }
         field(335; "Variant 6"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 6';
         }
         field(336; "Variant 7"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 7';
         }
         field(337; "Variant 8"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 8';
         }
         field(338; "Variant 9"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 9';
         }
         field(339; "Variant 10"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 10';
         }
         field(340; "Variant 11"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 11';
         }
         field(341; "Variant 12"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 12';
         }
         field(342; "Variant 13"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 13';
         }
         field(343; "Variant 14"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 14';
         }
         field(344; "Variant 15"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 15';
         }
         field(345; "Variant 16"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 16';
         }
         field(346; "Variant 17"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 17';
         }
         field(347; "Variant 18"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 18';
         }
         field(348; "Variant 19"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 19';
         }
         field(349; "Variant 20"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 20';
         }
         field(350; "Variant 21"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 21';
         }
         field(351; "Variant 22"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 22';
         }
         field(352; "Variant 23"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 23';
         }
         field(353; "Variant 24"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 24';
         }
         field(354; "Variant 25"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 25';
         }
         field(355; "Variant 26"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 26';
         }
         field(356; "Variant 27"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 27';
         }
         field(357; "Variant 28"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 28';
         }
         field(358; "Variant 29"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 29';
         }
         field(359; "Variant 30"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 30';
         }
         field(360; "Variant 31"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 31';
         }
         field(361; "Variant 32"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 32';
         }
         field(362; "Variant 33"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 33';
         }
         field(363; "Variant 34"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 34';
         }
         field(364; "Variant 35"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 35';
         }
         field(365; "Variant 36"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 36';
         }
         field(366; "Variant 37"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 37';
         }
         field(367; "Variant 38"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 38';
         }
         field(368; "Variant 39"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 39';
         }
         field(369; "Variant 40"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant 40';
         }
         field(3090; Total; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Total';
             Editable = false;
         }
         field(3091; "Total Quantity"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Total Quantity';
             Editable = false;
         }
         field(3092; Amount; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Amount';
             Editable = false;
         }
         field(3093; "Realized Gross Sales Price"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Realized Gross Sales Price';
         }

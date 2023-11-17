@@ -16,39 +16,34 @@ page 5079243 "BET FN Division"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Def. No. Series"; Rec."Def. No. Series")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the default number series.';
+                    ToolTip = 'Specifies the default number series.';
                     Visible = false;
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -56,7 +51,7 @@ page 5079243 "BET FN Division"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group(Hierarchie)
             {
@@ -68,9 +63,8 @@ page 5079243 "BET FN Division"
                 Enabled = false;
                 action("&Hierarchy")
                 {
-                    ApplicationArea = All;
                     Caption = 'Hierarchy';
-                    Tooltip = 'Hierarchy';
+                    ToolTip = 'Hierarchy';
                     Image = Hierarchy;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action &Hierarchy2';
@@ -89,7 +83,6 @@ page 5079243 "BET FN Division"
                 #region [inventory-valuation]
                 action(InventoryValuation)
                 {
-                    ApplicationArea = All;
                     Caption = 'Inventory Valuation';
                     Image = ValueLedger;
                     ToolTip = 'Inventory Valuation';
@@ -98,7 +91,7 @@ page 5079243 "BET FN Division"
                     ObsoleteTag = '21.4';
                     Visible = false;
                     Enabled = false;
-                    RunObject = Page "BET FN Inventory Val. Ind. Lev";
+                    RunObject = page "BET FN Inventory Val. Ind. Lev";
                     RunPageLink = "Reference Type" = const(Division),
                                 "Source No. 1" = field(Code),
                                 "Source No. 2" = const('');
@@ -110,9 +103,8 @@ page 5079243 "BET FN Division"
                 Caption = 'Hierarchy';
                 action("&Hierarchy2")
                 {
-                    ApplicationArea = All;
                     Caption = 'Hierarchy';
-                    Tooltip = 'Hierarchy.';
+                    ToolTip = 'Hierarchy.';
                     Image = Hierarchy;
 
                     trigger OnAction()
@@ -126,11 +118,10 @@ page 5079243 "BET FN Division"
                 #region [inventory-valuation]
                 action(InventoryValuation2)
                 {
-                    ApplicationArea = All;
                     Caption = 'Inventory Valuation';
                     ToolTip = 'Inventory Valuation.';
                     Image = ValueLedger;
-                    RunObject = Page "BET FN Inventory Val. Ind. Lev";
+                    RunObject = page "BET FN Inventory Val. Ind. Lev";
                     RunPageLink = "Reference Type" = const(Division),
                                 "Source No. 1" = field(Code),
                                 "Source No. 2" = const('');

@@ -15,7 +15,7 @@ page 5594135 "BET FN Ext. Doc. Statistic"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Control5079242)
             {
@@ -27,7 +27,6 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                     {
                         Caption = 'Doc. Type';
                         ToolTip = 'Specifies the Doc. Type.';
-                        ApplicationArea = All;
 
                         trigger OnValidate()
                         begin
@@ -39,7 +38,6 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                     {
                         Caption = 'Doc. No.';
                         ToolTip = 'Specifies the Doc. No..';
-                        ApplicationArea = All;
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -95,7 +93,6 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                         Importance = Promoted;
                         OptionCaption = ' ,Document,Location,Division,Main Waregroup,Item Category,Item,Colour,Date,Brand';
                         ToolTip = 'Specifies the Group 1.';
-                        ApplicationArea = All;
 
                         trigger OnValidate()
                         begin
@@ -109,7 +106,6 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                         Importance = Promoted;
                         OptionCaption = ' ,Document,Location,Division,Main Waregroup,Item Category,Item,Colour,Date,Brand';
                         ToolTip = 'Specifies the Group 2.';
-                        ApplicationArea = All;
 
                         trigger OnValidate()
                         begin
@@ -123,7 +119,6 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                         Importance = Promoted;
                         OptionCaption = ' ,Document,Location,Division,Main Waregroup,Item Category,Item,Colour,Date,Brand';
                         ToolTip = 'Specifies the Group 3.';
-                        ApplicationArea = All;
 
                         trigger OnValidate()
                         begin
@@ -137,7 +132,6 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                         Importance = Promoted;
                         OptionCaption = ' ,Document,Location,Division,Main Waregroup,Item Category,Item,Colour,Date,Brand';
                         ToolTip = 'Specifies the Group 4.';
-                        ApplicationArea = All;
 
                         trigger OnValidate()
                         begin
@@ -151,7 +145,6 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                         Importance = Promoted;
                         OptionCaption = ' ,Document,Location,Division,Main Waregroup,Item Category,Item,Colour,Date,Brand';
                         ToolTip = 'Specifies the Group 5.';
-                        ApplicationArea = All;
 
                         trigger OnValidate()
                         begin
@@ -164,7 +157,6 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                         Caption = 'Group 6';
                         OptionCaption = ' ,Document,Location,Division,Main Waregroup,Item Category,Item,Colour,Date,Brand';
                         ToolTip = 'Specifies the Group 6.';
-                        ApplicationArea = All;
 
                         trigger OnValidate()
                         begin
@@ -184,7 +176,6 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                 field(Leveltext; Rec.Leveltext)
                 {
                     ToolTip = 'Specifies the Level.';
-                    ApplicationArea = All;
                 }
                 field(CalculatePercentage2; CalculatePercentage())
                 {
@@ -194,24 +185,20 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                     MaxValue = 100;
                     MinValue = 0;
                     ToolTip = 'Specifies the Share.';
-                    ApplicationArea = All;
                 }
                 field(Quantity; Rec.Quantity)
                 {
                     DecimalPlaces = 0 : 2;
                     ToolTip = 'Specifies the Quantity.';
-                    ApplicationArea = All;
                 }
                 field(Amount; Rec.Amount)
                 {
                     ToolTip = 'Specifies the Amount.';
-                    ApplicationArea = All;
                 }
                 field(AmountInclVAT; Rec."Amount incl. VAT")
                 {
                     Editable = false;
                     ToolTip = 'Specifies the Amount incl. VAT.';
-                    ApplicationArea = All;
                 }
             }
             group(Totals)
@@ -229,14 +216,12 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                             Style = StandardAccent;
                             StyleExpr = true;
                             ToolTip = 'Specifies the Item.';
-                            ApplicationArea = All;
                         }
                         field(MiscLbl2; Other_Lbl)
                         {
                             Editable = false;
                             ShowCaption = false;
                             ToolTip = 'Specifies the Other.';
-                            ApplicationArea = All;
                         }
                         field(TotalLbl2; Total_Lbl)
                         {
@@ -245,7 +230,6 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                             Style = Strong;
                             StyleExpr = true;
                             ToolTip = 'Specifies the Total.';
-                            ApplicationArea = All;
                         }
                     }
                     group(Quantity_Grid)
@@ -260,7 +244,6 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                             Style = StandardAccent;
                             StyleExpr = true;
                             ToolTip = 'Specifies the Item.';
-                            ApplicationArea = All;
                         }
                         field(ExtDocStatisticBuffer_GTTotalQtyOther; ExtDocStatisticBuffer_GT."Total Qty. other")
                         {
@@ -270,7 +253,6 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                             ShowCaption = false;
                             StyleExpr = true;
                             ToolTip = 'Specifies the Other.';
-                            ApplicationArea = All;
                         }
                         field(ExtDocStatisticBuffer_GTTotalQtyDoc; ExtDocStatisticBuffer_GT."Total Qty. Doc.")
                         {
@@ -281,7 +263,6 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                             Style = Strong;
                             StyleExpr = true;
                             ToolTip = 'Specifies the Total Document.';
-                            ApplicationArea = All;
                         }
                     }
                     group(Amount_Grid)
@@ -294,7 +275,6 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                             Style = StandardAccent;
                             StyleExpr = true;
                             ToolTip = 'Specifies the Total Amount Item.';
-                            ApplicationArea = All;
                         }
                         field(ExtDocStatisticBuffer_GTTotalAmtOther; ExtDocStatisticBuffer_GT."Total Amt. other")
                         {
@@ -302,7 +282,6 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                             ShowCaption = false;
                             StyleExpr = true;
                             ToolTip = 'Specifies the Total Amount other.';
-                            ApplicationArea = All;
                         }
                         field(ExtDocStatisticBuffer_GTTotalAmtDoc; ExtDocStatisticBuffer_GT."Total Amt. Doc.")
                         {
@@ -311,7 +290,6 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                             Style = Strong;
                             StyleExpr = true;
                             ToolTip = 'Specifies the Total Amount Document.';
-                            ApplicationArea = All;
                         }
                     }
                     group(Amount_iV_Grid)
@@ -324,7 +302,6 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                             Style = StandardAccent;
                             StyleExpr = true;
                             ToolTip = 'Specifies the Total Amount incl. VAT Item.';
-                            ApplicationArea = All;
                         }
                         field(ExtDocStatisticBuffer_GTTotalAmtVATOther; ExtDocStatisticBuffer_GT."Total Amt. VAT other")
                         {
@@ -332,7 +309,6 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                             ShowCaption = false;
                             StyleExpr = true;
                             ToolTip = 'Specifies the Total Amount incl. VAT other.';
-                            ApplicationArea = All;
                         }
                         field(ExtDocStatisticBuffer_GTTotalAmtVATDoc; ExtDocStatisticBuffer_GT."Total Amt. VAT Doc.")
                         {
@@ -341,7 +317,6 @@ page 5594135 "BET FN Ext. Doc. Statistic"
                             Style = Strong;
                             StyleExpr = true;
                             ToolTip = 'Specifies the Total Amount incl. VAT Document.';
-                            ApplicationArea = All;
                         }
                     }
                 }
@@ -351,14 +326,13 @@ page 5594135 "BET FN Ext. Doc. Statistic"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(Calculate2)
             {
                 Caption = 'Calculate';
                 Image = CalculateRegenerativePlan;
                 ToolTip = 'Calculate.';
-                ApplicationArea = All;
 
                 trigger OnAction()
                 begin
@@ -387,10 +361,10 @@ page 5594135 "BET FN Ext. Doc. Statistic"
 
     var
         ExtDocStatisticBuffer_GT: Record "BET FN Ext. Doc. Stat. Buffer";
-        Groups_G: array[6] of Option " ",Document,Location,Division,"Main Waregroup","Item Category",Item,Colour,Date,Brand;
         Item_Lbl: Label 'Item';
         Other_Lbl: Label 'Other';
         Total_Lbl: Label 'Total Document';
+        Groups_G: array[6] of Option " ",Document,Location,Division,"Main Waregroup","Item Category",Item,Colour,Date,Brand;
 
     local procedure Calculate(var Groups_P: array[6] of Option " ",Document,Location,Division,"Main Waregroup","Item Category",Item,Colour,Date,Brand)
     begin
@@ -406,8 +380,8 @@ page 5594135 "BET FN Ext. Doc. Statistic"
 
     procedure SetSourceDoc(SourceDocument_PT: Variant)
     var
-        SalesHeader_LT: Record "Sales Header";
         PurchHeader_LT: Record "Purchase Header";
+        SalesHeader_LT: Record "Sales Header";
         RecordRef_L: RecordRef;
     begin
         Clear(ExtDocStatisticBuffer_GT);
@@ -473,10 +447,10 @@ page 5594135 "BET FN Ext. Doc. Statistic"
         TempExtDocStatisticBuffer_LTT: Record "BET FN Ext. Doc. Stat. Buffer" temporary;
         RecRef_LRR: RecordRef;
         FieldRef_LFR: FieldRef;
-        i: Integer;
-        GroupedByFieldNo_L: Integer;
         GroupedTotalQty_L: Decimal;
         Percentage_L: Decimal;
+        GroupedByFieldNo_L: Integer;
+        i: Integer;
     begin
         TempExtDocStatisticBuffer_LTT.Copy(Rec, true);
 

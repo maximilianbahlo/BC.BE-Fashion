@@ -6,10 +6,11 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
 {
     Caption = 'Set up a BE-terna Fashion company';
     PageType = NavigatePage;
+    ApplicationArea = "Basic, Suite";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Control11)
             {
@@ -22,14 +23,12 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
                 }
                 field(Content1Lbl; Content1Lbl)
                 {
-                    ApplicationArea = Basic, Suite;
                     Editable = false;
                     MultiLine = true;
                     ShowCaption = false;
                 }
                 field(Content2Lbl; Content2Lbl)
                 {
-                    ApplicationArea = Basic, Suite;
                     Editable = false;
                     MultiLine = true;
                     ShowCaption = false;
@@ -37,7 +36,6 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
                 }
                 field(Content3Lbl; Content3Lbl)
                 {
-                    ApplicationArea = Basic, Suite;
                     Editable = false;
                     MultiLine = true;
                     ShowCaption = false;
@@ -54,32 +52,28 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
                 }
                 field(Content4Lbl; Content4Lbl)
                 {
-                    ApplicationArea = Basic, Suite;
                     Editable = false;
                     MultiLine = true;
                     ShowCaption = false;
                 }
                 field(LinkControl; LinkLbl)
                 {
-                    ApplicationArea = Basic, Suite;
                     Editable = false;
                     MultiLine = false;
                     ShowCaption = false;
 
                     trigger OnDrillDown()
                     begin
-                        HyperLink(UrlTxt);
+                        Hyperlink(UrlTxt);
                     end;
                 }
                 field(TermsAndConditionsCheckBox; TermsAndConditionsAccepted)
                 {
-                    ApplicationArea = Basic, Suite;
                     Caption = 'I accept the Terms & Conditions';
                     ToolTip = 'Check this box to accept the Terms & Conditions.';
                 }
                 field(CreateDemoDataCheckBox; CreateDemoDataCheckBoxValue)
                 {
-                    ApplicationArea = Basic, Suite;
                     Caption = 'Create demo data';
                     ToolTip = 'Create demo data.';
                 }
@@ -89,11 +83,10 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(ActionBack)
             {
-                ApplicationArea = Basic, Suite;
                 Caption = 'Back';
                 Enabled = BackActionEnabled;
                 Image = PreviousRecord;
@@ -108,7 +101,6 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
             }
             action(ActionNext)
             {
-                ApplicationArea = Basic, Suite;
                 Caption = 'Next';
                 Enabled = NextActionEnabled;
                 Image = NextRecord;
@@ -121,7 +113,6 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
             }
             action(ActionStartTrial)
             {
-                ApplicationArea = Basic, Suite;
                 Caption = 'Get started';
                 Enabled = TermsAndConditionsAccepted;
                 Gesture = None;
@@ -154,22 +145,22 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
     end;
 
     var
-        Step: Option Start,Finish;
-        FirstStepVisible: Boolean;
-        FinalStepVisible: Boolean;
         BackActionEnabled: Boolean;
-        NextActionEnabled: Boolean;
-        TrialWizardCompleted: Boolean;
-        TermsAndConditionsAccepted: Boolean;
         CreateDemoDataCheckBoxValue: Boolean;
+        FinalStepVisible: Boolean;
+        FirstStepVisible: Boolean;
         IsPreview: Boolean;
-        LinkLbl: Label 'View terms & conditions';
-        UrlTxt: Label 'https://fashion.help.be-terna.com/', Locked = true;
+        NextActionEnabled: Boolean;
+        TermsAndConditionsAccepted: Boolean;
+        TrialWizardCompleted: Boolean;
+        AbortTrialQst: Label 'Are you sure that you want to cancel?';
         Content1Lbl: Label 'Use the setups that we provide, and import or create items, customers, and vendors to do things like post invoices or use graphs and reports to analyze your finances.';
         Content2Lbl: Label 'If you decide to subscribe to Business Central, you can continue using the data and setup you create during the trial.';
         Content3Lbl: Label 'Choose Next to learn more about how to get started.';
         Content4Lbl: Label 'Please review the terms and conditions for using Business Central with your own company data.';
-        AbortTrialQst: Label 'Are you sure that you want to cancel?';
+        LinkLbl: Label 'View terms & conditions';
+        UrlTxt: Label 'https://fashion.help.be-terna.com/', Locked = true;
+        Step: Option Start,Finish;
 
     local procedure EnableControls()
     begin

@@ -4,21 +4,12 @@
 /// </summary>
 codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
 {
-    // BEDAV SF 26.02.16 Angelegt
-    // BEDAV FD 31.01.17 Ticket #768 Weight --> Count_
-    // BEDAV SF 20.02.17 Anp. Fkt. GetDescriptions --> ADD CopyStr
-    // beterna CLI 22.10.2018 - #1177: hartes GET bei Prüfung Lieferbedingung in Funktion "CheckFreightCostExists" entfernt
-    // beterna SKe 11.04.2019 - GetPostedWhsShipHeaderInSalesInvoice(), ProcessFreightCosts() (#11601).
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure CreatePostedWhseAdditionalCosts(WhseShipmentNo_P: Code[20]; PostedWhseShipmentNo_P: Code[20])
     var
-        WhseAdditionalCosts_LT: Record "BET FN Warehouse Add Cst";
         PostedWhseAdditionalCosts_LT: Record "BET FN Posted Whse Add Cst";
+        WhseAdditionalCosts_LT: Record "BET FN Warehouse Add Cst";
     begin
         WhseAdditionalCosts_LT.Reset();
         WhseAdditionalCosts_LT.SetCurrentKey("Warehouse Shipment No.");
@@ -69,11 +60,11 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
 
     local procedure CreateFreightCostSalesOrderLines(SalesHeader_PT: Record "Sales Header"; PostWhsShipHeader_PT: Record "Posted Whse. Shipment Header")
     var
-        SalesLine_LT: Record "Sales Line";
         PostedWhseAdditionalCosts_LT: Record "BET FN Posted Whse Add Cst";
-        NextLineNo_L: Integer;
-        QtyOpenToInvoice_L: Decimal;
+        SalesLine_LT: Record "Sales Line";
         EmptyUnitPriceOrQty_L: Boolean;
+        QtyOpenToInvoice_L: Decimal;
+        NextLineNo_L: Integer;
         QuantityToInvoiceIsLessThanOneErr: Label 'Quantity to Invoice is <=0.', Comment = '%1';
     begin
         PostedWhseAdditionalCosts_LT.Reset();
@@ -173,10 +164,10 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
     procedure UpdateQtyInInvInPostedWhseAdditionalCostsChange(SalesLine_PT: Record "Sales Line"; XRecSalesLine_PT: Record "Sales Line")
     var
         PostedWhseAdditionalCosts_LT: Record "BET FN Posted Whse Add Cst";
+        IsHandled: Boolean;
         MustBeNegativeErr: Label 'must be negative';
         MustBePositiveErr: Label 'must be positive';
         YouCannotChargeMoreThanErr: Label 'You cannot charge more than %1 units.', Comment = '%1';
-        IsHandled: Boolean;
     begin
         //Aufruf T37
         //Prüfung Frachtkostenmenge (Menge in Rechnung ändern)
@@ -206,10 +197,10 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
 
     procedure CheckFreightCostExists(Type_P: Integer; WhseDocument_P: Code[20]): Boolean
     var
-        ShippingAgent_LT: Record "Shipping Agent";
         PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         ShipmentMethod_LT: Record "Shipment Method";
+        ShippingAgent_LT: Record "Shipping Agent";
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         FreightCostInSalesOrder_L: Boolean;
         FreightCostInWhseFreightCost_L: Boolean;
         TypeIsNotDefinedErr: Label 'Type %1 is not defined.', Comment = '%1';
@@ -383,11 +374,11 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
 
     local procedure ToCalculateFreightCosts(Type_P: Integer; WhseDocument_P: Code[20]): Boolean
     var
+        PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
         ShipmentMethod_LT: Record "Shipment Method";
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
-        PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
-        IsHandled: Boolean;
         CalculateFreightCosts: Boolean;
+        IsHandled: Boolean;
     begin
         OnBeforeToCalculateFreightCosts(Type_P, WhseDocument_P, CalculateFreightCosts, IsHandled);
         if IsHandled then
@@ -429,20 +420,20 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
 
     local procedure StartCalculateFreightCosts(Type_P: Integer; WhseDocument_P: Code[20])
     var
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
-        ShippingAgent_LT: Record "Shipping Agent";
-        Customer_LT: Record Customer;
         WhseAdditionalCosts_LT: Record "BET FN Warehouse Add Cst";
+        Customer_LT: Record Customer;
+        ShippingAgent_LT: Record "Shipping Agent";
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         GetShipmentperCalcTypes_LQ: Query "BET FN Get Shipment Calc Types";
         GetShipmentperShippingUnits_LQ: Query "BET FN Get Shipment Shpg Ut";
-        NextLineNo_L: Integer;
-        Description_L: Text[50];
-        NoOfPackages_L: Integer;
-        TotalWeight_L: Decimal;
-        TotalVolume_L: Decimal;
-        TotalFreightCost_L: Decimal;
         FindShippingCosts_L: Boolean;
         IsHandled: Boolean;
+        TotalFreightCost_L: Decimal;
+        TotalVolume_L: Decimal;
+        TotalWeight_L: Decimal;
+        NextLineNo_L: Integer;
+        NoOfPackages_L: Integer;
+        Description_L: Text[50];
     begin
         //Aktuell wird beim Warenausgang die Frachttabelle zusätzlich von den Paketen gefüllt. Im Projekt kann das auch geb. WA umgestellt werden
         case Type_P of
@@ -690,11 +681,11 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
     var
         Language_LC: Codeunit Language;
         CostForPackageWeightLbl: Label 'Kosten f. %1 Paket(e) m. Ges.gew. v. %2 kg.', Comment = '%1 %2';
-        CostsForPackageWeightEnUsLbl: Label 'Costs f. %1 pack. with total weight of %2 kg.', Comment = '%1 %2';
-        CostsForPackageVolumeLbl: Label 'Kosten f. %1 Paket(e) m. Ges.Vol. v. %2 m³.', Comment = '%1 %2';
-        CostsForPackageVolumeEnUsLbl: Label 'Costs f. %1 pack. with total volum of %2 m³.', Comment = '%1 %2';
-        CostsForPackageShippingUnitLbl: Label 'Kosten f. %1 Versandeinheit Ges.gew. v. %2 kg.', Comment = '%1 %2';
         CostsForPackageShippingUnitEnUsLbl: Label 'Costs f. %1 shipping unit with total weight of %2 m³.', Comment = '%1 %2';
+        CostsForPackageShippingUnitLbl: Label 'Kosten f. %1 Versandeinheit Ges.gew. v. %2 kg.', Comment = '%1 %2';
+        CostsForPackageVolumeEnUsLbl: Label 'Costs f. %1 pack. with total volum of %2 m³.', Comment = '%1 %2';
+        CostsForPackageVolumeLbl: Label 'Kosten f. %1 Paket(e) m. Ges.Vol. v. %2 m³.', Comment = '%1 %2';
+        CostsForPackageWeightEnUsLbl: Label 'Costs f. %1 pack. with total weight of %2 kg.', Comment = '%1 %2';
     begin
         case Language_LC.GetLanguageIdOrDefault(LanguageCode_P) of
             1031:
@@ -777,7 +768,7 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeUpdateQtyInInvInPostedWhseAdditionalCostsChange(var SalesLine: Record "Sales Line"; var IsHandled: boolean)
+    local procedure OnBeforeUpdateQtyInInvInPostedWhseAdditionalCostsChange(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     begin
     end;
 

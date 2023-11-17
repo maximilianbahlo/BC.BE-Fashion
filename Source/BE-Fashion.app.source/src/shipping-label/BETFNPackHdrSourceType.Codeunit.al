@@ -120,17 +120,17 @@ codeunit 5079308 "BET FN Pack Hdr Source Type" implements "BET SAL Source Type H
 
     local procedure GetAddressDateFromWhseShpmtHeader(WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var TempBETSALShLabelBufHeader: Record "BET SAL Sh. Label Buf. Header" temporary)
     var
-        WarehouseShipmentLine: Record "Warehouse Shipment Line";
-        SalesHeader: Record "Sales Header";
-        PurchaseHeader: Record "Purchase Header";
-        TransferHeader: Record "Transfer Header";
         Location: Record Location;
+        PurchaseHeader: Record "Purchase Header";
+        SalesHeader: Record "Sales Header";
+        TransferHeader: Record "Transfer Header";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
         BETSALShippingLabelMgt: Codeunit "BET SAL Shipping Label Mgt.";
-        InvalidDocumentTypeErr: Label 'The purchase header has document type ''%1'' but only ''%2'' and ''%3'' are allowed for shipping label creation.', Comment = '%1 current document type, %2 return order, %3 credit memo';
-        ReturnOrderTxt: Label 'Return Order';
-        CreditMemoTxt: Label 'Credit Memo';
-        InvalidSourceDocumentErr: Label 'The source document ''%1'' of warehouse shipment ''%2'' is invalid.', Comment = '%1 source type, %2 warehouse shipment no.';
         IsHandled: Boolean;
+        CreditMemoTxt: Label 'Credit Memo';
+        InvalidDocumentTypeErr: Label 'The purchase header has document type ''%1'' but only ''%2'' and ''%3'' are allowed for shipping label creation.', Comment = '%1 current document type, %2 return order, %3 credit memo';
+        InvalidSourceDocumentErr: Label 'The source document ''%1'' of warehouse shipment ''%2'' is invalid.', Comment = '%1 source type, %2 warehouse shipment no.';
+        ReturnOrderTxt: Label 'Return Order';
     begin
         OnBeforeGetAddressDateFromWhseShpmtHeader(WarehouseShipmentHeader, TempBETSALShLabelBufHeader, IsHandled);
         if IsHandled then
@@ -206,7 +206,7 @@ codeunit 5079308 "BET FN Pack Hdr Source Type" implements "BET SAL Source Type H
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetAddressDateFromWhseShpmtHeader(WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var TempBETSALShLabelBufHeader: Record "BET SAL Sh. Label Buf. Header" temporary; var IsHandled: boolean)
+    local procedure OnBeforeGetAddressDateFromWhseShpmtHeader(WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var TempBETSALShLabelBufHeader: Record "BET SAL Sh. Label Buf. Header" temporary; var IsHandled: Boolean)
     begin
     end;
 

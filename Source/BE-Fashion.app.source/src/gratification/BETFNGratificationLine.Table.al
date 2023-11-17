@@ -8,27 +8,24 @@ table 5079248 "BET FN Gratification Line"
 
     Caption = 'Gratification Line';
     DataCaptionFields = "Document No.";
-    DrillDownPageID = "BET FN Gratification Lns Subp";
-    LookupPageID = "BET FN Gratification Lns Subp";
+    DrillDownPageId = "BET FN Gratification Lns Subp";
+    LookupPageId = "BET FN Gratification Lns Subp";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
             TableRelation = "BET FN Gratification Header";
         }
         field(2; "Contact No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Contact No.';
             TableRelation = Contact;
         }
         field(3; "Gratification Amount (LCY)"; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatType = 1;
             Caption = 'Gratification Amount (LCY)';
 
@@ -50,7 +47,6 @@ table 5079248 "BET FN Gratification Line"
         }
         field(5; "Gratification %"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Gratification %';
 
             trigger OnValidate()
@@ -61,7 +57,6 @@ table 5079248 "BET FN Gratification Line"
         }
         field(6; "Creation Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Creation Date';
         }
         field(10; Name; Text[100])
@@ -91,7 +86,6 @@ table 5079248 "BET FN Gratification Line"
         }
         field(26; Status; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Status';
             OptionCaption = 'Open,Released,Posted';
             OptionMembers = Open,Released,Posted;
@@ -99,7 +93,7 @@ table 5079248 "BET FN Gratification Line"
         field(27; "Calculated Gratification %"; Decimal)
         {
 
-            CalcFormula = Average("BET FN Gratification Dtl Lns"."Gratification %" where("Document No." = field("Document No."),
+            CalcFormula = average("BET FN Gratification Dtl Lns"."Gratification %" where("Document No." = field("Document No."),
                                                                                         "Contact No." = field("Contact No.")));
             Caption = 'Calculated Gratification %';
             DecimalPlaces = 0 : 2;
@@ -109,7 +103,7 @@ table 5079248 "BET FN Gratification Line"
         field(28; "Calculated Grat. Amount (LCY)"; Decimal)
         {
 
-            CalcFormula = sum("BET FN Gratification Dtl Lns"."Gratification Amount (LCY)" WHERE("Document No." = field("Document No."),
+            CalcFormula = sum("BET FN Gratification Dtl Lns"."Gratification Amount (LCY)" where("Document No." = field("Document No."),
                                                                                                "Contact No." = field("Contact No.")));
             Caption = 'Calculated Grat. Amount (LCY)';
             Editable = false;
@@ -117,12 +111,10 @@ table 5079248 "BET FN Gratification Line"
         }
         field(29; "Given Gratification (Expected)"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Given Gratification (Expected)';
         }
         field(30; "Given Gratification (Actual)"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Given Gratification (Actual)';
         }
     }
@@ -136,11 +128,11 @@ table 5079248 "BET FN Gratification Line"
         }
         key(Key2; "Contact No.", "Creation Date")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
         key(Key3; "Document No.", "Gratification Amount (LCY)")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
     }
 

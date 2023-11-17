@@ -11,7 +11,7 @@ pageextension 5407687 "BET FN Bin Contents Ext" extends "Bin Contents"
             field("BET FN Zone Description"; Rec."BET FN Zone Description")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Zone Description.';
+                ToolTip = 'Specifies the Zone Description.';
             }
         }
         addafter("Bin Code")
@@ -19,7 +19,7 @@ pageextension 5407687 "BET FN Bin Contents Ext" extends "Bin Contents"
             field("BET FN Bin Description"; Rec."BET FN Bin Description")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Bin Description.';
+                ToolTip = 'Specifies the Bin Description.';
             }
         }
         addafter("Item No.")
@@ -27,7 +27,7 @@ pageextension 5407687 "BET FN Bin Contents Ext" extends "Bin Contents"
             field("BET FN Item No 2"; Rec."BET FN Item No 2")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Item No. 2.';
+                ToolTip = 'Specifies the Item No. 2.';
             }
         }
         addafter("Variant Code")
@@ -35,27 +35,27 @@ pageextension 5407687 "BET FN Bin Contents Ext" extends "Bin Contents"
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size Run.';
+                ToolTip = 'Specifies the Size Run.';
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size.';
+                ToolTip = 'Specifies the Size.';
             }
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Colour.';
+                ToolTip = 'Specifies the Colour.';
             }
             field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Colour Description.';
+                ToolTip = 'Specifies the Colour Description.';
             }
             field("BET FN Item Category Code"; Rec."BET FN Item Category Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Item Category Code.';
+                ToolTip = 'Specifies the Item Category Code.';
             }
         }
         addbefore("Fixed")
@@ -63,7 +63,7 @@ pageextension 5407687 "BET FN Bin Contents Ext" extends "Bin Contents"
             field("BET FN Negative Whse. Act. Line"; NegativeWhseActLine_G)
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Negative Whse. Act. Line.';
+                ToolTip = 'Specifies the Negative Whse. Act. Line.';
                 BlankZero = true;
                 Caption = 'Exp. Neg. (Whse. Act.)';
                 DecimalPlaces = 0 : 2;
@@ -71,7 +71,7 @@ pageextension 5407687 "BET FN Bin Contents Ext" extends "Bin Contents"
             field("BET FN Negative Transfer Line"; NegatveTransferiLine_G)
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Negative Transfer Line.';
+                ToolTip = 'Specifies the Negative Transfer Line.';
                 BlankZero = true;
                 Caption = 'Exp. Neg. (Transfer H.)';
                 DecimalPlaces = 0 : 2;
@@ -79,7 +79,7 @@ pageextension 5407687 "BET FN Bin Contents Ext" extends "Bin Contents"
             field("BET FN Positive Whse. Act. Line"; PositiveWhseActLine_G)
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Positive Whse. Act. Line.';
+                ToolTip = 'Specifies the Positive Whse. Act. Line.';
                 BlankZero = true;
                 Caption = 'Exp. Pos. (Whse. Act.)';
                 DecimalPlaces = 0 : 2;
@@ -87,7 +87,7 @@ pageextension 5407687 "BET FN Bin Contents Ext" extends "Bin Contents"
             field("BET FN Positive Transfer Line"; PositiveTransferiLine_G)
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Positive Transfer Line.';
+                ToolTip = 'Specifies the Positive Transfer Line.';
                 BlankZero = true;
                 Caption = 'Exp. Pos. (Transfer H.)';
                 DecimalPlaces = 0 : 2;
@@ -95,7 +95,7 @@ pageextension 5407687 "BET FN Bin Contents Ext" extends "Bin Contents"
             field("BET FN Physical Inventory"; PhysicalInventory_G)
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Physical Inventory.';
+                ToolTip = 'Specifies the Physical Inventory.';
                 BlankZero = true;
                 Caption = 'physically Inventory';
                 DecimalPlaces = 0 : 2;
@@ -108,22 +108,22 @@ pageextension 5407687 "BET FN Bin Contents Ext" extends "Bin Contents"
             field("BET FN Last Physical Invt Date"; Rec."BET FN Last Physical Invt Date")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Last Phys. Inv. Date.';
+                ToolTip = 'Specifies the Last Phys. Inv. Date.';
             }
             field("BET FN Last Physical Invt User"; Rec."BET FN Last Physical Invt User")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Last Phys. Inv. User.';
+                ToolTip = 'Specifies the Last Phys. Inv. User.';
             }
             field("BET FN Last Physical Invt Time"; Rec."BET FN Last Physical Invt Time")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Last Phys. Inv. Time.';
+                ToolTip = 'Specifies the Last Phys. Inv. Time.';
             }
             field("BET FN Registering Date"; Rec."BET FN Registering Date")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Registering Date.';
+                ToolTip = 'Specifies the Registering Date.';
             }
         }
     }
@@ -138,7 +138,7 @@ pageextension 5407687 "BET FN Bin Contents Ext" extends "Bin Contents"
     var
         NegativeWhseActLine_G: Decimal;
         NegatveTransferiLine_G: Decimal;
-        PositiveWhseActLine_G: Decimal;
-        PositiveTransferiLine_G: Decimal;
         PhysicalInventory_G: Decimal;
+        PositiveTransferiLine_G: Decimal;
+        PositiveWhseActLine_G: Decimal;
 }

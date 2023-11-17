@@ -15,96 +15,83 @@ page 5079201 "BET FN Fashion Documents Pics"
     SourceTable = "BET FN Fashion Document";
     ShowFilter = false;
     DelayedInsert = true;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1140000)
             {
                 field("Attachment Type"; Rec."Attachment Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Attachment Type.';
+                    ToolTip = 'Specifies the Attachment Type.';
                 }
                 field("Attachment Type Description"; Rec."Attachment Type Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Attachment Type Description.';
+                    ToolTip = 'Specifies the Attachment Type Description.';
                     Visible = false;
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Code.';
+                    ToolTip = 'Specifies the Colour Code.';
                     Visible = ColourVisible;
                 }
                 field("Storage Type Ex"; Rec."Storage Type Ex")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Storage Type field.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Storage Pointer"; Rec."Storage Pointer")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Storage Pointer.';
+                    ToolTip = 'Specifies the Storage Pointer.';
                     Editable = false;
                     Visible = true;
                 }
                 field("Original File Name"; Rec."Original File Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Original File Name.';
+                    ToolTip = 'Specifies the Original File Name.';
                     Editable = false;
                     Visible = false;
                 }
                 field(SystemModifiedAt; Rec.SystemModifiedAt)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Indicates the time at which the data record was modifed.';
+                    ToolTip = 'Indicates the time at which the data record was modifed.';
                 }
                 field(SystemModifiedBy; Rec.SystemModifiedBy)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the user who modified the data record.';
+                    ToolTip = 'Specifies the user who modified the data record.';
                     Visible = false;
                 }
                 field(SystemCreatedAt; Rec.SystemCreatedAt)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Indicates the time at which the data record was created.';
+                    ToolTip = 'Indicates the time at which the data record was created.';
                     Visible = false;
                 }
                 field(SystemCreatedBy; Rec.SystemCreatedBy)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the user who created the data record.';
+                    ToolTip = 'Specifies the user who created the data record.';
                     Visible = false;
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part("BET FN Fashion Doc Prevw Part"; "BET FN Fashion Doc Prevw Part")
             {
-                ApplicationArea = All;
                 SubPageLink = "Entry No." = field("Entry No.");
             }
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -112,19 +99,18 @@ page 5079201 "BET FN Fashion Documents Pics"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(EditFashionDocuments)
             {
-                ApplicationArea = All;
                 Image = Edit;
                 Caption = 'Edit External Documents';
                 ToolTip = 'Edit External Documents for this item, e.g. set a new default picture.';
 
                 trigger OnAction()
                 var
-                    Item: Record Item;
                     BETFNColoursAssigned: Record "BET FN Colours Assigned";
+                    Item: Record Item;
                     BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
                     RecRef: RecordRef;
                 begin
@@ -149,11 +135,10 @@ page 5079201 "BET FN Fashion Documents Pics"
             }
             action("Open Ex")
             {
-                ApplicationArea = All;
                 Caption = 'Open';
                 Ellipsis = true;
                 Image = Export;
-                ShortCutKey = 'Shift+Ctrl+L';
+                ShortcutKey = 'Shift+Ctrl+L';
                 ToolTip = 'Open file.';
 
                 trigger OnAction()
@@ -205,8 +190,8 @@ page 5079201 "BET FN Fashion Documents Pics"
 
     var
         SourceRecordRef: RecordRef;
-        SourceRefInitialized: Boolean;
         ColourVisible: Boolean;
+        SourceRefInitialized: Boolean;
 
     procedure SetShowColour(ShowColour: Boolean)
     begin

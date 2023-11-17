@@ -48,8 +48,8 @@ codeunit 5079301 "BET FN Item Request Loc Calc" implements "BET FN Item Request 
     var
         ItemVariant_LT: Record "Item Variant";
         BETFNAvailabilityCalcMgt: Codeunit "BET FN Availability Calc Mgt";
-        DecimalBuffer: Decimal;
         RequirementDate: Date;
+        DecimalBuffer: Decimal;
     begin
         ItemVariant_LT.Get(BETFNItemRequestLine."Item No.", BETFNItemRequestLine."Variant Code");
         RequirementDate := BETFNItemRequestLine."Order Date";
@@ -70,8 +70,8 @@ codeunit 5079301 "BET FN Item Request Loc Calc" implements "BET FN Item Request 
     local procedure ItemVariantNotRejectedFromLocation(BETFNItemRequestLine: Record "BET FN Item Request Line"; LocationCode: Code[10]; FormulaRejectedByShop: DateFormula): Boolean
     var
         BETFNTransOrderRejection: Record "BET FN Trans Order Rejection";
-        DateTimeField: DateTime;
         QtyHasBeenRejectedByLocation: Boolean;
+        DateTimeField: DateTime;
     begin
         QtyHasBeenRejectedByLocation := false;
 

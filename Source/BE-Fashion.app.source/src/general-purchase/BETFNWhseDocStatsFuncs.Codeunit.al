@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5138691 "BET FN Whse Doc Stats Funcs"
 {
-    // beterna KWE 24.07.2019 - angelegt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure ShowStatistics(PostedWhseReceiptHeader_PT: Record "Posted Whse. Receipt Header")
     var

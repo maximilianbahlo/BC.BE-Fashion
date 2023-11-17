@@ -41,7 +41,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                 field("BET FN FastEntry"; ItemNo2_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Enter an Item No. or an Item No. 2 to open the input matrix.';
+                    ToolTip = 'Enter an Item No. or an Item No. 2 to open the input matrix.';
                     Caption = 'Input Matrix (Item No./No. 2)';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -65,7 +65,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
             field("BET FN Shipment Date"; Rec."Shipment Date")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Last Shipment Date.';
+                ToolTip = 'Specifies the Last Shipment Date.';
                 Editable = true;
             }
 
@@ -89,7 +89,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
             group("BET FN Item")
             {
                 Caption = 'Item';
-                usercontrol(BETFNScanField; "BET ADD Scanfield")
+                usercontrol(BETFNScanField; "BET ADD ScanField")
                 {
                     ApplicationArea = All;
 
@@ -135,13 +135,13 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                 field("BET FN Cancel"; Cancel_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if the scanned item will be cancelled.';
+                    ToolTip = 'Specifies if the scanned item will be cancelled.';
                     Caption = 'Cancel';
                 }
                 field("BET FN ReturnReason"; ReturnReason_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Return Reason.';
+                    ToolTip = 'Specifies the Return Reason.';
                     Caption = 'Returnreason';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -171,7 +171,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                 field("BET FN ReturnReasonText"; ReturnReasonText_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Return Reason Description.';
+                    ToolTip = 'Specifies the Return Reason Description.';
                     Caption = 'Return Reason Description';
                     Editable = false;
                 }
@@ -182,42 +182,42 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                     field("BET FN LastScanItemNo"; LastScanItemNo_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Item No.';
+                        ToolTip = 'Specifies the Item No.';
                         Caption = 'Item No.';
                         Editable = false;
                     }
                     field("BET FN LastScanItemDescription"; LastScanItemDescription_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the item description of the scanned item.';
+                        ToolTip = 'Specifies the item description of the scanned item.';
                         Caption = 'Item Description';
                         Editable = false;
                     }
                     field("BET FN LastScanColour"; LastScanColour_G + '  ' + LastScanColourText_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the colour of the scanned item.';
+                        ToolTip = 'Specifies the colour of the scanned item.';
                         Caption = 'Colour';
                         Editable = false;
                     }
                     field("BET FN LastScanSize"; LastScanSize_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the size of the scanned item.';
+                        ToolTip = 'Specifies the size of the scanned item.';
                         Caption = 'Size';
                         Editable = false;
                     }
                     field("BET FN LastEAN"; LastEAN_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the EAN of the scanned item.';
+                        ToolTip = 'Specifies the EAN of the scanned item.';
                         Caption = 'EAN';
                         Editable = false;
                     }
                     field("BET FN QtyScannedLastSKU"; QtyScannedLastSKU_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the quantity of the scanned item.';
+                        ToolTip = 'Specifies the quantity of the scanned item.';
                         BlankZero = true;
                         Caption = 'Qty. last SKU scanned from User';
                         DecimalPlaces = 0 : 2;
@@ -226,7 +226,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                     field("BET FN QtyTotalScanned"; QtyTotalScanned_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the total scanned quantity.';
+                        ToolTip = 'Specifies the total scanned quantity.';
                         BlankZero = true;
                         Caption = 'Total Qty. scanned';
                         DecimalPlaces = 0 : 2;
@@ -327,7 +327,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
                 {
                     ApplicationArea = All;
                     Caption = 'Create Shipping Label';
-                    Tooltip = 'Create Shipping Label';
+                    ToolTip = 'Create Shipping Label';
                     Image = BarCode;
 
                     trigger OnAction()
@@ -352,7 +352,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
             {
                 ApplicationArea = All;
                 Caption = 'External Documents';
-                Tooltip = 'Open the list of attached external documents.';
+                ToolTip = 'Open the list of attached external documents.';
                 Image = NewSparkle;
                 Visible = ExtDocsNewVisible_G;
 
@@ -372,7 +372,7 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
             {
                 ApplicationArea = All;
                 Caption = 'External Documents';
-                Tooltip = 'Open the list of attached external documents.';
+                ToolTip = 'Open the list of attached external documents.';
                 Image = Approve;
                 Visible = ExtDocsVisible_G;
 
@@ -435,21 +435,21 @@ pageextension 5079207 "BET FN Sales Return Order Ext" extends "Sales Return Orde
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        ReturnReason_G: Code[10];
-        LastScanItemNo_G: Code[20];
-        LastScanItemDescription_G: Text[50];
-        LastScanSize_G: Code[10];
-        LastScanColour_G: Code[35];
-        LastScanColourText_G: Text[50];
-        LastEAN_G: Code[20];
-        QtyScannedLastSKU_G: Decimal;
-        QtyTotalScanned_G: Decimal;
         Cancel_G: Boolean;
         ExtDocsNewVisible_G: Boolean;
         ExtDocsVisible_G: Boolean;
-        ReturnReasonText_G: Text[100];
-        ItemNo2_G: Code[20];
         UseAssignedColours: Boolean;
+        LastScanSize_G: Code[10];
+        ReturnReason_G: Code[10];
+        ItemNo2_G: Code[20];
+        LastEAN_G: Code[20];
+        LastScanItemNo_G: Code[20];
+        LastScanColour_G: Code[35];
+        QtyScannedLastSKU_G: Decimal;
+        QtyTotalScanned_G: Decimal;
+        LastScanColourText_G: Text[50];
+        LastScanItemDescription_G: Text[50];
+        ReturnReasonText_G: Text[100];
 
     local procedure FastEntry(ItemNo2: Code[20]; ItemNo: Code[20])
     var

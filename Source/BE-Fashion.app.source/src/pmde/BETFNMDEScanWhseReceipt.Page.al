@@ -11,22 +11,20 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
     Caption = 'MDE Scan Whse. Receipt';
     PageType = Document;
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             usercontrol(BETADDFocusHandler; "BET ADD FocusHandler")
             {
-                ApplicationArea = All;
             }
             usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
             {
-                ApplicationArea = All;
             }
             usercontrol(BETADDButton; "BET ADD Button")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -40,7 +38,6 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
             }
             usercontrol(BETFNScanField; "BET ADD ScanField")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -54,7 +51,6 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
             }
             usercontrol(BETADDToggleSwitch; "BET ADD ToggleSwitch")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -68,14 +64,12 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
             }
             field(Location; FirstLine_G)
             {
-                ApplicationArea = All;
                 Caption = 'Location / Whse. Receipt';
                 Editable = false;
                 ToolTip = 'Specifies the current Location and Whse. Receipt No.';
             }
             field(Qty; TempMDEProcess_GTT.Quantity)
             {
-                ApplicationArea = All;
                 Caption = 'Quantity';
                 DecimalPlaces = 0 : 2;
                 Editable = false;
@@ -93,21 +87,18 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
             }
             field(LastScanEan; TempMDEProcess_GTT."Last Scan Text")
             {
-                ApplicationArea = All;
                 Caption = 'Last Scan (EAN | Quantity)';
                 Editable = false;
                 ToolTip = 'Specifies the last scan value.';
             }
             field(LastScanItem; TempMDEProcess_GTT."Last Scan Text 2")
             {
-                ApplicationArea = All;
                 Caption = 'Last Item';
                 Editable = false;
                 ToolTip = 'Specifies the last scan value.';
             }
             field(LastScanQty; TempMDEProcess_GTT."Last Scan Text 3")
             {
-                ApplicationArea = All;
                 Caption = 'Quantity Last Item';
                 Editable = false;
                 ToolTip = 'Specifies the last scan value.';
@@ -117,13 +108,12 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(Picture)
             {
-                ApplicationArea = All;
                 Caption = 'Picture';
-                Tooltip = 'Picture';
+                ToolTip = 'Picture';
                 Image = Picture;
 
                 trigger OnAction()
@@ -138,9 +128,8 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
             }
             action(Statistik)
             {
-                ApplicationArea = All;
                 Caption = 'Statistik';
-                Tooltip = 'Statistik';
+                ToolTip = 'Statistik';
                 Image = Line;
                 Visible = false;
                 Enabled = false;
@@ -157,9 +146,8 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
             }
             action(Statistics)
             {
-                ApplicationArea = All;
                 Caption = 'Statistics';
-                Tooltip = 'Statistics';
+                ToolTip = 'Statistics';
                 Image = Line;
 
                 trigger OnAction()
@@ -201,21 +189,21 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
 
     var
         TempMDEProcess_GTT: Record "BET FN MDE Process" temporary;
+        ScanCheckHeader_GT: Record "BET FN Scan Check Header";
         WarehouseEmployee_GT: Record "Warehouse Employee";
         WarehouseReceiptHeader_GT: Record "Warehouse Receipt Header";
-        ScanCheckHeader_GT: Record "BET FN Scan Check Header";
         MDEGeneralMgt_GC: Codeunit "BET FN MDE General Mgt";
-        MDEWhseReceiptProcessMgt_GC: Codeunit "BET FN MDE Whse Rcpt Procs Mgt";
         MDEPostDocuments_GC: Codeunit "BET FN MDE Post Documents";
-        ErrorOption_G: Option "Ungültiger Wert",Lagerort,"Fehler in CU",Wareneingang;
-        BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
+        MDEWhseReceiptProcessMgt_GC: Codeunit "BET FN MDE Whse Rcpt Procs Mgt";
         DeactivateScan_G: Boolean;
-        FirstLine_G: Text;
-        ValueIsNotValidErr: Label 'The value %1 is no valid %2.', Comment = '%1 %2';
-        ScanValueNotImplementedErr: Label 'Scan Value %1 not implemented.', Comment = '%1';
+        BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
+        ActivateCancelLbl: Label 'Cancel';
         RecordWhseReceiptLbl: Label 'Record Whs. Receipt';
         ScanLocationLbl: Label 'Scan/Record Location';
-        ActivateCancelLbl: Label 'Cancel';
+        ScanValueNotImplementedErr: Label 'Scan Value %1 not implemented.', Comment = '%1';
+        ValueIsNotValidErr: Label 'The value %1 is no valid %2.', Comment = '%1 %2';
+        ErrorOption_G: Option "Ungültiger Wert",Lagerort,"Fehler in CU",Wareneingang;
+        FirstLine_G: Text;
 
     local procedure SetScanFactor()
     var
@@ -268,8 +256,8 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
 
     local procedure ValidateScanField(Value: Text)
     var
-        FirstLineCapLbl: Label '%1 %2 (%3 | %4)', Comment = '%1 %2 %3 %4';
         HasError_L: Boolean;
+        FirstLineCapLbl: Label '%1 %2 (%3 | %4)', Comment = '%1 %2 %3 %4';
     begin
         // bei deaktiviertem Scanner kein Event
         if DeactivateScan_G then
@@ -347,9 +335,9 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
     local procedure PlaySound(BETFNAudioType: Enum "BET ADD AudioType"; Message_P: Text)
     var
         MDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
-        ScanValueIsNotValidErr: Label 'Invalid value scanned.';
         ChooseLocationErr: Label 'Select Location.';
         ChooseWhseReceiptErr: Label 'Wareneingang muss angegeben werden.';
+        ScanValueIsNotValidErr: Label 'Invalid value scanned.';
     begin
         if MDEGeneralMgt_LC.PlaySound() then begin
             CurrPage.BETADDSoundHandler.Play(BETFNAudioType);

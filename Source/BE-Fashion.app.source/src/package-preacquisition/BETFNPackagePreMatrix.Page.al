@@ -6,16 +6,16 @@ page 5581068 "BET FN Package Pre. Matrix"
     InsertAllowed = false;
     DeleteAllowed = false;
     SourceTableTemporary = true;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(General)
             {
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies which type of information the line shows.';
                     Editable = false;
                     Style = Strong;
@@ -23,19 +23,16 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the colour of the matrix line.';
                     Editable = false;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the size run of the matrix line.';
                     Editable = false;
                 }
                 field("No. of Packages"; Rec."No. of Packages")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies how many of these packages are assigned to this preacquisition.';
                     Editable = GeneralFielsEditable;
                     trigger OnValidate()
@@ -46,14 +43,12 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field("Total Quantity"; Rec."Total Quantity")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies which total quantity these packages have.';
                     Editable = false;
                     StyleExpr = MatrixFieldStyle;
                 }
                 field(Lenght; Rec.Lenght)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies which default length the packages should have in cm.';
                     Editable = GeneralFielsEditable;
                     trigger OnValidate()
@@ -63,7 +58,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field(Width; Rec.Width)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies which default width the packages should have in cm.';
                     Editable = GeneralFielsEditable;
                     trigger OnValidate()
@@ -73,7 +67,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field(Height; Rec.Height)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies which default height the packages should have in cm.';
                     Editable = GeneralFielsEditable;
                     trigger OnValidate()
@@ -83,7 +76,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field("Net Weight"; Rec."Net Weight")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies which net weight the packages should have in kg.';
                     Editable = GeneralFielsEditable;
                     trigger OnValidate()
@@ -93,7 +85,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field("Gross Weight"; Rec."Gross Weight")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies which gross weight the packages should have in kg.';
                     Editable = GeneralFielsEditable;
                     trigger OnValidate()
@@ -103,7 +94,6 @@ page 5581068 "BET FN Package Pre. Matrix"
                 }
                 field("Field 1"; Rec."Field 1")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Field 1 field.';
                     Visible = Field1Visible;
                     Editable = MatrixFieldsEditable;
@@ -112,13 +102,12 @@ page 5581068 "BET FN Package Pre. Matrix"
                     trigger OnValidate()
                     begin
                         BETFNPackagePreMatrixMgt.ValidateMatrixField(Rec, BETFNPackagePreacquHeader, TempBETFNPackagePreacquUnit, TempBETFNPackagePreVariant, TempBETFNPackagePreacquLine,
-                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 1", xRec."Field 1", Rec.Fieldno("Field 1"));
+                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 1", xRec."Field 1", Rec.FieldNo("Field 1"));
                         CurrPage.Update(false);
                     end;
                 }
                 field("Field 2"; Rec."Field 2")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Field 2 field.';
                     Visible = Field2Visible;
                     Editable = MatrixFieldsEditable;
@@ -127,13 +116,12 @@ page 5581068 "BET FN Package Pre. Matrix"
                     trigger OnValidate()
                     begin
                         BETFNPackagePreMatrixMgt.ValidateMatrixField(Rec, BETFNPackagePreacquHeader, TempBETFNPackagePreacquUnit, TempBETFNPackagePreVariant, TempBETFNPackagePreacquLine,
-                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 2", xRec."Field 2", Rec.Fieldno("Field 2"));
+                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 2", xRec."Field 2", Rec.FieldNo("Field 2"));
                         CurrPage.Update(false);
                     end;
                 }
                 field("Field 3"; Rec."Field 3")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Field 3 field.';
                     Visible = Field3Visible;
                     Editable = MatrixFieldsEditable;
@@ -142,13 +130,12 @@ page 5581068 "BET FN Package Pre. Matrix"
                     trigger OnValidate()
                     begin
                         BETFNPackagePreMatrixMgt.ValidateMatrixField(Rec, BETFNPackagePreacquHeader, TempBETFNPackagePreacquUnit, TempBETFNPackagePreVariant, TempBETFNPackagePreacquLine,
-                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 3", xRec."Field 3", Rec.Fieldno("Field 3"));
+                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 3", xRec."Field 3", Rec.FieldNo("Field 3"));
                         CurrPage.Update(false);
                     end;
                 }
                 field("Field 4"; Rec."Field 4")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Field 4 field.';
                     Visible = Field4Visible;
                     Editable = MatrixFieldsEditable;
@@ -157,13 +144,12 @@ page 5581068 "BET FN Package Pre. Matrix"
                     trigger OnValidate()
                     begin
                         BETFNPackagePreMatrixMgt.ValidateMatrixField(Rec, BETFNPackagePreacquHeader, TempBETFNPackagePreacquUnit, TempBETFNPackagePreVariant, TempBETFNPackagePreacquLine,
-                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 4", xRec."Field 4", Rec.Fieldno("Field 4"));
+                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 4", xRec."Field 4", Rec.FieldNo("Field 4"));
                         CurrPage.Update(false);
                     end;
                 }
                 field("Field 5"; Rec."Field 5")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Field 5 field.';
                     Visible = Field5Visible;
                     Editable = MatrixFieldsEditable;
@@ -172,13 +158,12 @@ page 5581068 "BET FN Package Pre. Matrix"
                     trigger OnValidate()
                     begin
                         BETFNPackagePreMatrixMgt.ValidateMatrixField(Rec, BETFNPackagePreacquHeader, TempBETFNPackagePreacquUnit, TempBETFNPackagePreVariant, TempBETFNPackagePreacquLine,
-                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 5", xRec."Field 5", Rec.Fieldno("Field 5"));
+                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 5", xRec."Field 5", Rec.FieldNo("Field 5"));
                         CurrPage.Update(false);
                     end;
                 }
                 field("Field 6"; Rec."Field 6")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Field 6 field.';
                     Visible = Field6Visible;
                     Editable = MatrixFieldsEditable;
@@ -187,13 +172,12 @@ page 5581068 "BET FN Package Pre. Matrix"
                     trigger OnValidate()
                     begin
                         BETFNPackagePreMatrixMgt.ValidateMatrixField(Rec, BETFNPackagePreacquHeader, TempBETFNPackagePreacquUnit, TempBETFNPackagePreVariant, TempBETFNPackagePreacquLine,
-                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 6", xRec."Field 6", Rec.Fieldno("Field 6"));
+                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 6", xRec."Field 6", Rec.FieldNo("Field 6"));
                         CurrPage.Update(false);
                     end;
                 }
                 field("Field 7"; Rec."Field 7")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Field 7 field.';
                     Visible = Field7Visible;
                     Editable = MatrixFieldsEditable;
@@ -202,13 +186,12 @@ page 5581068 "BET FN Package Pre. Matrix"
                     trigger OnValidate()
                     begin
                         BETFNPackagePreMatrixMgt.ValidateMatrixField(Rec, BETFNPackagePreacquHeader, TempBETFNPackagePreacquUnit, TempBETFNPackagePreVariant, TempBETFNPackagePreacquLine,
-                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 7", xRec."Field 7", Rec.Fieldno("Field 7"));
+                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 7", xRec."Field 7", Rec.FieldNo("Field 7"));
                         CurrPage.Update(false);
                     end;
                 }
                 field("Field 8"; Rec."Field 8")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Field 8 field.';
                     Visible = Field8Visible;
                     Editable = MatrixFieldsEditable;
@@ -217,13 +200,12 @@ page 5581068 "BET FN Package Pre. Matrix"
                     trigger OnValidate()
                     begin
                         BETFNPackagePreMatrixMgt.ValidateMatrixField(Rec, BETFNPackagePreacquHeader, TempBETFNPackagePreacquUnit, TempBETFNPackagePreVariant, TempBETFNPackagePreacquLine,
-                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 8", xRec."Field 8", Rec.Fieldno("Field 8"));
+                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 8", xRec."Field 8", Rec.FieldNo("Field 8"));
                         CurrPage.Update(false);
                     end;
                 }
                 field("Field 9"; Rec."Field 9")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Field 9 field.';
                     Visible = Field9Visible;
                     Editable = MatrixFieldsEditable;
@@ -232,13 +214,12 @@ page 5581068 "BET FN Package Pre. Matrix"
                     trigger OnValidate()
                     begin
                         BETFNPackagePreMatrixMgt.ValidateMatrixField(Rec, BETFNPackagePreacquHeader, TempBETFNPackagePreacquUnit, TempBETFNPackagePreVariant, TempBETFNPackagePreacquLine,
-                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 9", xRec."Field 9", Rec.Fieldno("Field 9"));
+                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 9", xRec."Field 9", Rec.FieldNo("Field 9"));
                         CurrPage.Update(false);
                     end;
                 }
                 field("Field 10"; Rec."Field 10")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Field 10 field.';
                     Visible = Field10Visible;
                     Editable = MatrixFieldsEditable;
@@ -247,13 +228,12 @@ page 5581068 "BET FN Package Pre. Matrix"
                     trigger OnValidate()
                     begin
                         BETFNPackagePreMatrixMgt.ValidateMatrixField(Rec, BETFNPackagePreacquHeader, TempBETFNPackagePreacquUnit, TempBETFNPackagePreVariant, TempBETFNPackagePreacquLine,
-                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 10", xRec."Field 10", Rec.Fieldno("Field 10"));
+                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 10", xRec."Field 10", Rec.FieldNo("Field 10"));
                         CurrPage.Update(false);
                     end;
                 }
                 field("Field 11"; Rec."Field 11")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Field 11 field.';
                     Visible = Field11Visible;
                     Editable = MatrixFieldsEditable;
@@ -262,13 +242,12 @@ page 5581068 "BET FN Package Pre. Matrix"
                     trigger OnValidate()
                     begin
                         BETFNPackagePreMatrixMgt.ValidateMatrixField(Rec, BETFNPackagePreacquHeader, TempBETFNPackagePreacquUnit, TempBETFNPackagePreVariant, TempBETFNPackagePreacquLine,
-                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 11", xRec."Field 11", Rec.Fieldno("Field 11"));
+                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 11", xRec."Field 11", Rec.FieldNo("Field 11"));
                         CurrPage.Update(false);
                     end;
                 }
                 field("Field 12"; Rec."Field 12")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Field 12 field.';
                     Visible = Field12Visible;
                     Editable = MatrixFieldsEditable;
@@ -277,13 +256,12 @@ page 5581068 "BET FN Package Pre. Matrix"
                     trigger OnValidate()
                     begin
                         BETFNPackagePreMatrixMgt.ValidateMatrixField(Rec, BETFNPackagePreacquHeader, TempBETFNPackagePreacquUnit, TempBETFNPackagePreVariant, TempBETFNPackagePreacquLine,
-                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 12", xRec."Field 12", Rec.Fieldno("Field 12"));
+                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 12", xRec."Field 12", Rec.FieldNo("Field 12"));
                         CurrPage.Update(false);
                     end;
                 }
                 field("Field 13"; Rec."Field 13")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Field 13 field.';
                     Visible = Field13Visible;
                     Editable = MatrixFieldsEditable;
@@ -292,13 +270,12 @@ page 5581068 "BET FN Package Pre. Matrix"
                     trigger OnValidate()
                     begin
                         BETFNPackagePreMatrixMgt.ValidateMatrixField(Rec, BETFNPackagePreacquHeader, TempBETFNPackagePreacquUnit, TempBETFNPackagePreVariant, TempBETFNPackagePreacquLine,
-                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 13", xRec."Field 13", Rec.Fieldno("Field 13"));
+                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 13", xRec."Field 13", Rec.FieldNo("Field 13"));
                         CurrPage.Update(false);
                     end;
                 }
                 field("Field 14"; Rec."Field 14")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Field 14 field.';
                     Visible = Field14Visible;
                     Editable = MatrixFieldsEditable;
@@ -307,13 +284,12 @@ page 5581068 "BET FN Package Pre. Matrix"
                     trigger OnValidate()
                     begin
                         BETFNPackagePreMatrixMgt.ValidateMatrixField(Rec, BETFNPackagePreacquHeader, TempBETFNPackagePreacquUnit, TempBETFNPackagePreVariant, TempBETFNPackagePreacquLine,
-                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 14", xRec."Field 14", Rec.Fieldno("Field 14"));
+                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 14", xRec."Field 14", Rec.FieldNo("Field 14"));
                         CurrPage.Update(false);
                     end;
                 }
                 field("Field 15"; Rec."Field 15")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Field 15 field.';
                     Visible = Field15Visible;
                     Editable = MatrixFieldsEditable;
@@ -322,13 +298,12 @@ page 5581068 "BET FN Package Pre. Matrix"
                     trigger OnValidate()
                     begin
                         BETFNPackagePreMatrixMgt.ValidateMatrixField(Rec, BETFNPackagePreacquHeader, TempBETFNPackagePreacquUnit, TempBETFNPackagePreVariant, TempBETFNPackagePreacquLine,
-                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 15", xRec."Field 15", Rec.Fieldno("Field 15"));
+                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 15", xRec."Field 15", Rec.FieldNo("Field 15"));
                         CurrPage.Update(false);
                     end;
                 }
                 field("Field 16"; Rec."Field 16")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Field 16 field.';
                     Visible = Field16Visible;
                     Editable = MatrixFieldsEditable;
@@ -337,13 +312,12 @@ page 5581068 "BET FN Package Pre. Matrix"
                     trigger OnValidate()
                     begin
                         BETFNPackagePreMatrixMgt.ValidateMatrixField(Rec, BETFNPackagePreacquHeader, TempBETFNPackagePreacquUnit, TempBETFNPackagePreVariant, TempBETFNPackagePreacquLine,
-                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 16", xRec."Field 16", Rec.Fieldno("Field 16"));
+                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 16", xRec."Field 16", Rec.FieldNo("Field 16"));
                         CurrPage.Update(false);
                     end;
                 }
                 field("Field 17"; Rec."Field 17")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Field 17 field.';
                     Visible = Field17Visible;
                     Editable = MatrixFieldsEditable;
@@ -352,13 +326,12 @@ page 5581068 "BET FN Package Pre. Matrix"
                     trigger OnValidate()
                     begin
                         BETFNPackagePreMatrixMgt.ValidateMatrixField(Rec, BETFNPackagePreacquHeader, TempBETFNPackagePreacquUnit, TempBETFNPackagePreVariant, TempBETFNPackagePreacquLine,
-                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 17", xRec."Field 17", Rec.Fieldno("Field 17"));
+                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 17", xRec."Field 17", Rec.FieldNo("Field 17"));
                         CurrPage.Update(false);
                     end;
                 }
                 field("Field 18"; Rec."Field 18")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Field 18 field.';
                     Visible = Field18Visible;
                     Editable = MatrixFieldsEditable;
@@ -367,13 +340,12 @@ page 5581068 "BET FN Package Pre. Matrix"
                     trigger OnValidate()
                     begin
                         BETFNPackagePreMatrixMgt.ValidateMatrixField(Rec, BETFNPackagePreacquHeader, TempBETFNPackagePreacquUnit, TempBETFNPackagePreVariant, TempBETFNPackagePreacquLine,
-                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 18", xRec."Field 18", Rec.Fieldno("Field 18"));
+                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 18", xRec."Field 18", Rec.FieldNo("Field 18"));
                         CurrPage.Update(false);
                     end;
                 }
                 field("Field 19"; Rec."Field 19")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Field 19 field.';
                     Visible = Field19Visible;
                     Editable = MatrixFieldsEditable;
@@ -382,13 +354,12 @@ page 5581068 "BET FN Package Pre. Matrix"
                     trigger OnValidate()
                     begin
                         BETFNPackagePreMatrixMgt.ValidateMatrixField(Rec, BETFNPackagePreacquHeader, TempBETFNPackagePreacquUnit, TempBETFNPackagePreVariant, TempBETFNPackagePreacquLine,
-                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 19", xRec."Field 19", Rec.Fieldno("Field 19"));
+                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 19", xRec."Field 19", Rec.FieldNo("Field 19"));
                         CurrPage.Update(false);
                     end;
                 }
                 field("Field 20"; Rec."Field 20")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Field 20 field.';
                     Visible = Field20Visible;
                     Editable = MatrixFieldsEditable;
@@ -397,7 +368,7 @@ page 5581068 "BET FN Package Pre. Matrix"
                     trigger OnValidate()
                     begin
                         BETFNPackagePreMatrixMgt.ValidateMatrixField(Rec, BETFNPackagePreacquHeader, TempBETFNPackagePreacquUnit, TempBETFNPackagePreVariant, TempBETFNPackagePreacquLine,
-                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 20", xRec."Field 20", Rec.Fieldno("Field 20"));
+                                                                     TempBETFNPackagePreIntP, TempBETFNSizeRunsTotal, Sizes, Rec."Field 20", xRec."Field 20", Rec.FieldNo("Field 20"));
                         CurrPage.Update(false);
                     end;
                 }
@@ -412,7 +383,6 @@ page 5581068 "BET FN Package Pre. Matrix"
             action(Initialize)
             {
                 Caption = 'Initialize';
-                ApplicationArea = All;
                 ToolTip = 'The matrix is initialized based on the information from the packaging units.';
                 Image = Action;
                 Promoted = true;
@@ -428,7 +398,6 @@ page 5581068 "BET FN Package Pre. Matrix"
             action(NewLine)
             {
                 Caption = 'New Line';
-                ApplicationArea = All;
                 ToolTip = 'Adds a new package line at the end of the list.';
                 Image = Add;
                 Promoted = true;
@@ -443,7 +412,6 @@ page 5581068 "BET FN Package Pre. Matrix"
             action(DeletePackage)
             {
                 Caption = 'Delete Line';
-                ApplicationArea = All;
                 ToolTip = 'Deletes the selected package line.';
                 Image = Delete;
                 Promoted = true;
@@ -458,7 +426,6 @@ page 5581068 "BET FN Package Pre. Matrix"
             action(Previous)
             {
                 Caption = 'Previous';
-                ApplicationArea = All;
                 ToolTip = 'Loads the previous set of sizes into the matrix.';
                 Image = PreviousSet;
                 Promoted = true;
@@ -475,7 +442,6 @@ page 5581068 "BET FN Package Pre. Matrix"
             action(Next)
             {
                 Caption = 'Next';
-                ApplicationArea = All;
                 ToolTip = 'Loads the next set of sizes into the matrix.';
                 Image = NextSet;
                 Promoted = true;
@@ -516,20 +482,14 @@ page 5581068 "BET FN Package Pre. Matrix"
     end;
 
     var
-        BETFNPackagePreacquHeader: Record "BET FN Package Preacqu. Header";
-        TempBETFNPackagePreacquUnit: Record "BET FN Package Preacqu. Unit" temporary;
-        TempBETFNPackagePreacquLot: Record "BET FN Package Preacqu. Lot" temporary;
-        TempBETFNPackagePreVariant: Record "BET FN Package Pre. Variant" temporary;
         TempBETFNPackagePreIntP: Record "BET FN Package Pre. Int. P." temporary;
+        TempBETFNPackagePreVariant: Record "BET FN Package Pre. Variant" temporary;
+        BETFNPackagePreacquHeader: Record "BET FN Package Preacqu. Header";
         TempBETFNPackagePreacquLine: Record "BET FN Package Preacqu. Line" temporary;
+        TempBETFNPackagePreacquLot: Record "BET FN Package Preacqu. Lot" temporary;
+        TempBETFNPackagePreacquUnit: Record "BET FN Package Preacqu. Unit" temporary;
         TempBETFNSizeRunsTotal: Record "BET FN Size Runs Total" temporary;
         BETFNPackagePreMatrixMgt: Codeunit "BET FN Package Pre. Matrix Mgt";
-        MatrixFieldStyle: Text;
-        Sizes: array[10, 20] of Code[10];
-        FromSizeNo: Integer;
-        ToSizeNo: Integer;
-        GeneralFielsEditable: Boolean;
-        MatrixFieldsEditable: Boolean;
         Field1Visible: Boolean;
         Field2Visible: Boolean;
         Field3Visible: Boolean;
@@ -550,6 +510,12 @@ page 5581068 "BET FN Package Pre. Matrix"
         Field18Visible: Boolean;
         Field19Visible: Boolean;
         Field20Visible: Boolean;
+        GeneralFielsEditable: Boolean;
+        MatrixFieldsEditable: Boolean;
+        Sizes: array[10, 20] of Code[10];
+        FromSizeNo: Integer;
+        ToSizeNo: Integer;
+        MatrixFieldStyle: Text;
 
     procedure SetPackageHeader(BETFNPackagePreacquHeader2: Record "BET FN Package Preacqu. Header")
     begin

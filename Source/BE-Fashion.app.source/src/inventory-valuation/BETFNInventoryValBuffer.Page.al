@@ -13,10 +13,11 @@ page 5594085 "BET FN Inventory Val. Buffer"
     PageType = Worksheet;
     SourceTable = "BET FN Inventory Val. Buffer";
     SourceTableTemporary = true;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Control5079240)
             {
@@ -26,7 +27,6 @@ page 5594085 "BET FN Inventory Val. Buffer"
                     field(InventoryValBuffer_GTTSourceDocType; TempInventoryValBuffer_GTT."Source Doc. Type")
                     {
                         Caption = 'Doc. Type';
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the Doc. Type.';
 
                         trigger OnValidate()
@@ -38,7 +38,6 @@ page 5594085 "BET FN Inventory Val. Buffer"
                     field(InventoryValBuffer_GTTSourceDocNo; TempInventoryValBuffer_GTT."Source Doc. No.")
                     {
                         Caption = 'Doc. No.';
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the Doc. No.';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -68,7 +67,6 @@ page 5594085 "BET FN Inventory Val. Buffer"
                         Caption = 'Group 1';
                         Importance = Promoted;
                         OptionCaption = ' ,Document,Season,Date,Location,Division,Main Waregroup,Item Category,Item,Colour,Brand,InventoryPostingGroup';
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the Group 1.';
 
                         trigger OnValidate()
@@ -82,7 +80,6 @@ page 5594085 "BET FN Inventory Val. Buffer"
                         Caption = 'Group 2';
                         Importance = Promoted;
                         OptionCaption = ' ,Document,Season,Date,Location,Division,Main Waregroup,Item Category,Item,Colour,Brand,InventoryPostingGroup';
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the Group 2.';
 
                         trigger OnValidate()
@@ -96,7 +93,6 @@ page 5594085 "BET FN Inventory Val. Buffer"
                         Caption = 'Group 3';
                         Importance = Promoted;
                         OptionCaption = ' ,Document,Season,Date,Location,Division,Main Waregroup,Item Category,Item,Colour,Brand,InventoryPostingGroup';
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the Group 3.';
 
                         trigger OnValidate()
@@ -110,7 +106,6 @@ page 5594085 "BET FN Inventory Val. Buffer"
                         Caption = 'Group 4';
                         Importance = Promoted;
                         OptionCaption = ' ,Document,Season,Date,Location,Division,Main Waregroup,Item Category,Item,Colour,Brand,InventoryPostingGroup';
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the Group 4.';
 
                         trigger OnValidate()
@@ -124,7 +119,6 @@ page 5594085 "BET FN Inventory Val. Buffer"
                         Caption = 'Group 5';
                         Importance = Promoted;
                         OptionCaption = ' ,Document,Season,Date,Location,Division,Main Waregroup,Item Category,Item,Colour,Brand,InventoryPostingGroup';
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the Group 5.';
 
                         trigger OnValidate()
@@ -137,7 +131,6 @@ page 5594085 "BET FN Inventory Val. Buffer"
                     {
                         Caption = 'Group 6';
                         OptionCaption = ' ,Document,Season,Date,Location,Division,Main Waregroup,Item Category,Item,Colour,Brand,InventoryPostingGroup';
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the Group 6.';
 
                         trigger OnValidate()
@@ -155,29 +148,24 @@ page 5594085 "BET FN Inventory Val. Buffer"
                 ShowAsTree = true;
                 field(Leveltext; Rec.Leveltext)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Level.';
                 }
                 field(Inventory; Rec.Inventory)
                 {
                     DecimalPlaces = 0 : 5;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Inventory.';
                 }
                 field(InventoryAmount; Rec."Inventory Amount")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Inventory Amount.';
                 }
                 field(DepreciationAmount; Rec."Depreciation Amount")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Depreciation Amount.';
                 }
                 field(Depreciation; Rec."Depreciation %")
                 {
                     ExtendedDatatype = Ratio;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Depreciation %.';
                 }
             }
@@ -196,7 +184,6 @@ page 5594085 "BET FN Inventory Val. Buffer"
                             ShowCaption = false;
                             Style = Strong;
                             StyleExpr = true;
-                            ApplicationArea = All;
                             ToolTip = 'Specifies the Total Document.';
                         }
                     }
@@ -210,7 +197,6 @@ page 5594085 "BET FN Inventory Val. Buffer"
                             ShowCaption = false;
                             Style = StandardAccent;
                             StyleExpr = true;
-                            ApplicationArea = All;
                             ToolTip = 'Specifies the Total Inventory.';
                         }
                     }
@@ -222,7 +208,6 @@ page 5594085 "BET FN Inventory Val. Buffer"
                             Editable = false;
                             ShowCaption = false;
                             StyleExpr = true;
-                            ApplicationArea = All;
                             ToolTip = 'Specifies the Total Inventory Amount.';
                         }
                     }
@@ -235,7 +220,6 @@ page 5594085 "BET FN Inventory Val. Buffer"
                             ShowCaption = false;
                             Style = Strong;
                             StyleExpr = true;
-                            ApplicationArea = All;
                             ToolTip = 'Specifies the Total Depreciation Amount.';
                         }
                     }
@@ -246,13 +230,12 @@ page 5594085 "BET FN Inventory Val. Buffer"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(Calculate2)
             {
                 Caption = 'Calculate';
                 Image = CalculateRegenerativePlan;
-                ApplicationArea = All;
                 ToolTip = 'Calculate';
 
                 trigger OnAction()
@@ -287,8 +270,8 @@ page 5594085 "BET FN Inventory Val. Buffer"
 
     var
         TempInventoryValBuffer_GTT: Record "BET FN Inventory Val. Buffer" temporary;
-        Groups_G: array[6] of Option " ",Document,Season,Date,Location,Division,"Main Waregroup","Item Category",Item,Colour,Brand,InventoryPostingGroup;
         TotalLbl: Label 'Total Document';
+        Groups_G: array[6] of Option " ",Document,Season,Date,Location,Division,"Main Waregroup","Item Category",Item,Colour,Brand,InventoryPostingGroup;
 
     local procedure Calculate(var Groups_P: array[6] of Option " ",Document,Season,Date,Location,Division,"Main Waregroup","Item Category",Item,Colour,Brand,InventoryPostingGroup)
     begin

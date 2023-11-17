@@ -11,21 +11,21 @@ pageextension 5079268 "BET FN Concurrent Ssn List Ext" extends "Concurrent Sessi
             field("BET FN Login Datetime"; Rec."Login Datetime")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Login Date.';
+                ToolTip = 'Specifies the Login Date.';
                 Caption = 'Login Date';
                 Editable = false;
             }
             field("BET FN Server Computer Name"; Rec."Server Computer Name")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Server Computer Name.';
+                ToolTip = 'Specifies the Server Computer Name.';
                 Caption = 'Server Computer Name';
                 Editable = false;
             }
             field("BET FN Server Instance Name"; Rec."Server Instance Name")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Server Instance Name.';
+                ToolTip = 'Specifies the Server Instance Name.';
                 Caption = 'Server Instance Name';
                 Editable = false;
             }
@@ -34,13 +34,13 @@ pageextension 5079268 "BET FN Concurrent Ssn List Ext" extends "Concurrent Sessi
 
     actions
     {
-        addlast(processing)
+        addlast(Processing)
         {
             action("BET FN Kill Session")
             {
                 ApplicationArea = All;
                 Caption = 'Kill Session';
-                Tooltip = 'Kill Session';
+                ToolTip = 'Kill Session';
                 Image = Close;
 
                 trigger OnAction()

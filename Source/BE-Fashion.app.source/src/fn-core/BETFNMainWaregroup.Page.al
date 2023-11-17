@@ -16,49 +16,42 @@ page 5079282 "BET FN Main Waregroup"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field(Division; Rec.Division)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Division.';
+                    ToolTip = 'Specifies the Division.';
                 }
                 field("Division Description"; Rec."Division Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Division Description.';
+                    ToolTip = 'Specifies the Division Description.';
                 }
                 field("Def. No. Series"; Rec."Def. No. Series")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Default No. Series.';
+                    ToolTip = 'Specifies the Default No. Series.';
                     Visible = false;
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -66,7 +59,7 @@ page 5079282 "BET FN Main Waregroup"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group(Hierarchie)
             {
@@ -78,7 +71,6 @@ page 5079282 "BET FN Main Waregroup"
                 Enabled = false;
                 action("&Hierarchy")
                 {
-                    ApplicationArea = All;
                     Caption = 'Hierarchy';
                     ToolTip = 'Hierarchy';
                     Image = Hierarchy;
@@ -99,7 +91,6 @@ page 5079282 "BET FN Main Waregroup"
                 #region [inventory-valuation]
                 action(InventoryValuation)
                 {
-                    ApplicationArea = All;
                     Caption = 'Inventory Valuation';
                     ToolTip = 'Inventory Valuation';
                     Image = ValueLedger;
@@ -108,7 +99,7 @@ page 5079282 "BET FN Main Waregroup"
                     ObsoleteTag = '21.4';
                     Visible = false;
                     Enabled = false;
-                    RunObject = Page "BET FN Inventory Val. Ind. Lev";
+                    RunObject = page "BET FN Inventory Val. Ind. Lev";
                     RunPageLink = "Reference Type" = const("Main Waregroup"),
                                 "Source No. 1" = field(Code),
                                 "Source No. 2" = const('');
@@ -120,9 +111,8 @@ page 5079282 "BET FN Main Waregroup"
                 Caption = 'Hierarchy';
                 action("&Hierarchy2")
                 {
-                    ApplicationArea = All;
                     Caption = 'Hierarchy';
-                    Tooltip = 'Hierarchy.';
+                    ToolTip = 'Hierarchy.';
                     Image = Hierarchy;
 
                     trigger OnAction()
@@ -136,11 +126,10 @@ page 5079282 "BET FN Main Waregroup"
                 #region [inventory-valuation]
                 action(InventoryValuation2)
                 {
-                    ApplicationArea = All;
                     Caption = 'Inventory Valuation';
                     ToolTip = 'Inventory Valuation.';
                     Image = ValueLedger;
-                    RunObject = Page "BET FN Inventory Val. Ind. Lev";
+                    RunObject = page "BET FN Inventory Val. Ind. Lev";
                     RunPageLink = "Reference Type" = const("Main Waregroup"),
                                 "Source No. 1" = field(Code),
                                 "Source No. 2" = const('');

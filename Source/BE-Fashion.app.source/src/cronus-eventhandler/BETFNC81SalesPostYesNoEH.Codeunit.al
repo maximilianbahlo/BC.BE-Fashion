@@ -4,11 +4,11 @@
 /// </summary>
 codeunit 5407838 "BET FN C81SalesPostYesNoEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post (Yes/No)", "OnBeforeConfirmSalesPost", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post (Yes/No)", OnBeforeConfirmSalesPost, '', false, false)]
     local procedure OnBeforeConfirmSalesPost_FN(var SalesHeader: Record "Sales Header"; var HideDialog: Boolean; var IsHandled: Boolean)
     var
-        SalesPostYesNoFunctions_LC: Codeunit "BET FN Sales Post Yes No Funcs";
         SalesPostICPostingFunct_LC: Codeunit "BET FN Sales Post IC Post Func";
+        SalesPostYesNoFunctions_LC: Codeunit "BET FN Sales Post Yes No Funcs";
     begin
         // [intercompany] Check if sales header can be posted via intercompany.
         SalesPostICPostingFunct_LC.CheckICDocument(SalesHeader);

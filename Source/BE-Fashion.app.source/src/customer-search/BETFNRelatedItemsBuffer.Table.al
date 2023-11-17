@@ -15,12 +15,10 @@ table 5407527 "BET FN Related Items Buffer"
     {
         field(1; "Customer No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Customer No.';
         }
         field(2; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -40,7 +38,6 @@ table 5407527 "BET FN Related Items Buffer"
         }
         field(3; "Item No. 2"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No. 2';
         }
         field(4; "Item Description"; Text[100])
@@ -53,25 +50,21 @@ table 5407527 "BET FN Related Items Buffer"
         }
         field(5; "Vendor Item No."; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor Item No.';
         }
         field(6; Brand; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Brand Code';
             TableRelation = "BET FN Brand";
         }
         field(7; "Item Category Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
         field(8; "Vendor No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             TableRelation = Vendor;
         }

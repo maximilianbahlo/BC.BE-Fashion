@@ -79,8 +79,8 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
 
             trigger OnValidate()
             var
-                ItemCat_LT: Record "Item Category";
                 Item_LT: Record Item;
+                ItemCat_LT: Record "Item Category";
             begin
                 if (Type = Type::Item) then
                     if ("No." <> '') then begin
@@ -109,8 +109,8 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
 
             trigger OnValidate()
             var
-                SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
                 BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
+                SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
             begin
                 // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
                 BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Sales Line", xRec, Rec, FieldNo("BET FN Size Run"));
@@ -127,8 +127,8 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
 
             trigger OnValidate()
             var
-                SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
                 BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
+                SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
             begin
                 // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
                 BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Sales Line", xRec, Rec, FieldNo("BET FN Size"));
@@ -155,8 +155,8 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
 
             trigger OnValidate()
             var
-                SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
                 BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
+                SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
             begin
                 // [fn core] Checks if the document line is allowed to modify the variant releated fields (variant, colour, size run, size).
                 BETFNDocumentLinesCheck.CheckModifyVariantReleatedFieldsAllowed(Database::"Sales Line", xRec, Rec, FieldNo("BET FN Colour"));
@@ -1041,11 +1041,11 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             SumIndexFields = "Outstanding Amount (LCY)";
         }
 
-        key("BET FN Key15"; "bet fn Size Run", "bet fn Size", "bet fn Colour", "BET FN Lot Code")
+        key("BET FN Key15"; "BET FN Size Run", "BET FN Size", "BET FN Colour", "BET FN Lot Code")
         {
         }
 
-        key("BET FN Key18"; "BET FN Order Type Variable", "BET FN Status", "bet fn Block Order", "Bet fn Priority", "bet fn Order Date")
+        key("BET FN Key18"; "BET FN Order Type Variable", "BET FN Status", "BET FN Block Order", "BET FN Priority", "BET FN Order Date")
         {
         }
 
@@ -1070,9 +1070,9 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
     }
 
     var
-        SalesHeader_GT: Record "Sales Header";
-        Currency_GT: Record "Currency";
+        Currency_GT: Record Currency;
         CurrExchRate_GT: Record "Currency Exchange Rate";
+        SalesHeader_GT: Record "Sales Header";
         UOMMgt_GC: Codeunit "Unit of Measure Management";
 
     [Obsolete('#25904 Pending removal - replaced by procedure BETFNGetSalesHeader', '22.1')]

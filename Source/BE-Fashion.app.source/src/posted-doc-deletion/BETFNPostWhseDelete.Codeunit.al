@@ -4,10 +4,7 @@
 /// </summary>
 codeunit 5079214 "BET FN Post Whse Delete"
 {
-    trigger OnRun()
-    begin
 
-    end;
 
     var
         DocumentDeletionErr: Label 'You cannot delete posted warehouse shipment documents that are posted after %1. \\The date is defined by the Allow Whse. Ship. Del. Before field in the Fashion Setup window.', Comment = '%1 - Posting Date';

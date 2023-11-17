@@ -4,9 +4,9 @@
 /// </summary>
 codeunit 5079250 "BET FN Item Update Analy View"
 {
-    Permissions = TableData "BET FN Fashion Analysis View" = rm,
-                  TableData "Analysis View Filter" = r,
-                  TableData "BET FN Fashion Analy View Ent" = rimd;
+    Permissions = tabledata "BET FN Fashion Analysis View" = rm,
+                  tabledata "Analysis View Filter" = r,
+                  tabledata "BET FN Fashion Analy View Ent" = rimd;
     TableNo = "BET FN Fashion Analysis View";
 
     trigger OnRun()
@@ -20,20 +20,19 @@ codeunit 5079250 "BET FN Item Update Analy View"
     end;
 
     var
-        AnalysisViewEntry_GT: Record "BET FN Fashion Analy View Ent";
-        ItemAnalysisViewText_GT: Record "BET FN Fashion Ansis View Txt";
-        TempAnalysisViewEntry_GT: Record "BET FN Fashion Analy View Ent" temporary;
         TempAnalysisViewFilter_GT: Record "Analysis View Filter" temporary;
+        AnalysisView_GT: Record "BET FN Fashion Analysis View";
+        AnalysisViewEntry_GT: Record "BET FN Fashion Analy View Ent";
+        TempAnalysisViewEntry_GT: Record "BET FN Fashion Analy View Ent" temporary;
+        ItemAnalysisViewText_GT: Record "BET FN Fashion Ansis View Txt";
         TempDimBuf_GT: Record "Dimension Buffer" temporary;
         ValueEntry_GT: Record "Value Entry";
-        AnalysisView_GT: Record "BET FN Fashion Analysis View";
-        Window_G: Dialog;
+        FilterIsInitialized_G: Boolean;
+        ShowProgressWindow_G: Boolean;
         PrevCalculatedPostingDate_G: Date;
         PrevPostingDate_G: Date;
         StartTime_G: DateTime;
-        WinTime0_G: Time;
-        WinTime1_G: Time;
-        WinTime2_G: Time;
+        Window_G: Dialog;
         LedgEntryDimEntryNo_G: Integer;
         MaxNumber_G: Integer;
         NoOfEntries_G: Integer;
@@ -41,18 +40,19 @@ codeunit 5079250 "BET FN Item Update Analy View"
         WinPrevEntryNo_G: Integer;
         WinTotalCounter_G: Integer;
         WinUpdateCounter_G: Integer;
-        FilterIsInitialized_G: Boolean;
-        ShowProgressWindow_G: Boolean;
-        ProgressTxt: Label '#6############### @3@@@@@@@@@@@@@@@@@@@@@@@@@@@@\\', Comment = '%6 %3';
-        SummarizingLbl: Label 'Summarizing';
-        UpdatingDatabaseLbl: Label 'Updating Database';
+        AnalysisViewLbl: Label 'Analysis View     #1############################\\', Comment = '%1';
+        AverageSpeedLbl: Label 'Average Speed     #5########\', Comment = '%5';
         EntriesLbl: Label 'Entries                     #7########\', Comment = '%7';
+        ProgressTxt: Label '#6############### @3@@@@@@@@@@@@@@@@@@@@@@@@@@@@\\', Comment = '%6 %3';
+        SpeedLbl: Label 'Speed: (Entries/s)#4########\', Comment = '%4';
+        SummarizingLbl: Label 'Summarizing';
         TimeLbl: Label 'Time                      #8########\', Comment = '%8';
         UpdateQst: Label 'Do you want to update %1 %2?', Comment = '%1 %2';
-        AnalysisViewLbl: Label 'Analysis View     #1############################\\', Comment = '%1';
+        UpdatingDatabaseLbl: Label 'Updating Database';
         UpdatingTableLbl: Label 'Updating table    #2############################\', Comment = '%2';
-        SpeedLbl: Label 'Speed: (Entries/s)#4########\', Comment = '%4';
-        AverageSpeedLbl: Label 'Average Speed     #5########\', Comment = '%5';
+        WinTime0_G: Time;
+        WinTime1_G: Time;
+        WinTime2_G: Time;
 
     local procedure CalculatePeriodStart(PostingDate_P: Date; DateCompression_P: Integer): Date
     var
@@ -346,7 +346,7 @@ codeunit 5079250 "BET FN Item Update Analy View"
 
     local procedure UpdateWindowHeader(TableID_P: Integer; EntryNo_P: Integer)
     var
-        Object_LT: Record "AllObjWithCaption";
+        Object_LT: Record AllObjWithCaption;
     begin
         WinLastEntryNo_G := EntryNo_P;
         WinPrevEntryNo_G := 0;

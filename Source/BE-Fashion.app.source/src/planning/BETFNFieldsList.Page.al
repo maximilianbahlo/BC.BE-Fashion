@@ -16,78 +16,65 @@ page 5138667 "BET FN Fields List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field(TableNo; Rec.TableNo)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the TableNo.';
+                    ToolTip = 'Specifies the TableNo.';
                     Visible = false;
                 }
                 field(TableName; Rec.TableName)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the TableName.';
+                    ToolTip = 'Specifies the TableName.';
                     Visible = false;
                 }
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                 }
                 field("Field Caption"; Rec."Field Caption")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field Caption.';
+                    ToolTip = 'Specifies the Field Caption.';
                 }
                 field(FieldName; Rec.FieldName)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the FieldName.';
+                    ToolTip = 'Specifies the FieldName.';
                     Visible = false;
                 }
                 field(Type; Rec.Type)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Type.';
+                    ToolTip = 'Specifies the Type.';
                 }
                 field(Len; Rec.Len)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Len.';
+                    ToolTip = 'Specifies the Len.';
                 }
                 field(Class; Rec.Class)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Class.';
+                    ToolTip = 'Specifies the Class.';
                 }
                 field(Enabled; Rec.Enabled)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Enabled.';
+                    ToolTip = 'Specifies the Enabled.';
                 }
                 field("Type Name"; Rec."Type Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Type Name.';
+                    ToolTip = 'Specifies the Type Name.';
                 }
                 field(RelationTableNo; Rec.RelationTableNo)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the RelationTableNo.';
+                    ToolTip = 'Specifies the RelationTableNo.';
                 }
                 field(RelationFieldNo; Rec.RelationFieldNo)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the RelationFieldNo.';
+                    ToolTip = 'Specifies the RelationFieldNo.';
                 }
                 field(SQLDataType; Rec.SQLDataType)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the SQLDataType.';
+                    ToolTip = 'Specifies the SQLDataType.';
                 }
             }
         }
@@ -99,7 +86,7 @@ page 5138667 "BET FN Fields List"
 
     trigger OnOpenPage()
     var
-        Object_LT: Record "AllObjWithCaption";
+        Object_LT: Record AllObjWithCaption;
     begin
         Object_LT.Reset();
         Object_LT.SetRange("Object Type", Object_LT."Object Type"::Table);

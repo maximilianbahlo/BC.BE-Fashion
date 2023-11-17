@@ -11,25 +11,22 @@ table 5079375 "BET FN NOS Proposal Line"
     // beterna CLI 06.09.19 #1346 Zuordnung in Fkt. GetLot angepasst
 
     Caption = 'NOS Proposal Line';
-    DrillDownPageID = "BET FN NOS Proposal Line List";
-    LookupPageID = "BET FN NOS Proposal Line List";
+    DrillDownPageId = "BET FN NOS Proposal Line List";
+    LookupPageId = "BET FN NOS Proposal Line List";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
         }
         field(2; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(3; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -51,12 +48,10 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(4; Description; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(5; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 29.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
@@ -73,7 +68,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(7; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
 
@@ -113,19 +107,16 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(8; "Pos."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Pos.';
         }
         field(9; "Line Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line type';
             OptionCaption = 'Size,Lot,Quantity,Empty';
             OptionMembers = Size,Lot,Quantity,Empty;
         }
         field(10; "Lot Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Lot Code';
 
             trigger OnLookup()
@@ -149,26 +140,22 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(12; "Price Group"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Price Group';
             Editable = false;
             TableRelation = "Customer Price Group";
         }
         field(13; "Description 2"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description 2';
         }
         field(17; "Item Category Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
         field(21; "Field 1"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 1';
 
             trigger OnValidate()
@@ -184,7 +171,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(22; "Field 2"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 2';
 
             trigger OnValidate()
@@ -200,7 +186,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(23; "Field 3"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 3';
 
             trigger OnValidate()
@@ -216,7 +201,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(24; "Field 4"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 4';
 
             trigger OnValidate()
@@ -232,7 +216,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(25; "Field 5"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 5';
 
             trigger OnValidate()
@@ -248,7 +231,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(26; "Field 6"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 6';
 
             trigger OnValidate()
@@ -264,7 +246,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(27; "Field 7"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 7';
 
             trigger OnValidate()
@@ -280,7 +261,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(28; "Field 8"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 8';
 
             trigger OnValidate()
@@ -296,7 +276,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(29; "Field 9"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 9';
 
             trigger OnValidate()
@@ -312,7 +291,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(30; "Field 10"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 10';
 
             trigger OnValidate()
@@ -328,7 +306,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(31; "Field 11"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 11';
 
             trigger OnValidate()
@@ -344,7 +321,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(32; "Field 12"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 12';
 
             trigger OnValidate()
@@ -360,7 +336,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(33; "Field 13"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 13';
 
             trigger OnValidate()
@@ -376,7 +351,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(34; "Field 14"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 14';
 
             trigger OnValidate()
@@ -392,7 +366,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(35; "Field 15"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 15';
 
             trigger OnValidate()
@@ -408,7 +381,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(36; "Field 16"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 16';
 
             trigger OnValidate()
@@ -424,7 +396,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(37; "Field 17"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 17';
 
             trigger OnValidate()
@@ -440,7 +411,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(38; "Field 18"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 18';
 
             trigger OnValidate()
@@ -456,7 +426,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(39; "Field 19"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 19';
 
             trigger OnValidate()
@@ -472,7 +441,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(40; "Field 20"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 20';
 
             trigger OnValidate()
@@ -488,7 +456,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(51; "Total Quantity"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Total Quantity';
             DecimalPlaces = 0 : 3;
@@ -503,14 +470,12 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(52; "Unit Cost"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Unit Cost';
             Editable = false;
         }
         field(53; "Unit Price"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Unit Price';
             DecimalPlaces = 2 : 5;
@@ -520,20 +485,17 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(55; "Gross Sales Price"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Gross Sales Price';
         }
         field(56; "Unit Cost Amount"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Unit Cost Amount';
             Editable = false;
         }
         field(57; "Whole Sales Amount"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Whole Sales Amount';
             DecimalPlaces = 2 : 5;
@@ -543,31 +505,26 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(58; "Gross Sales Amount"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Gross Sales Amount';
             Editable = false;
         }
         field(60; Season; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Season Code';
             TableRelation = "BET FN Season";
         }
         field(81; "Start Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Start Date';
         }
         field(83; "Lead Time"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Lead Time';
             DateFormula = true;
         }
         field(84; "Vendor No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             NotBlank = true;
             TableRelation = Vendor;
@@ -582,7 +539,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(121; "Field 21"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 21';
 
             trigger OnValidate()
@@ -598,7 +554,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(122; "Field 22"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 22';
 
             trigger OnValidate()
@@ -614,7 +569,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(123; "Field 23"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 23';
 
             trigger OnValidate()
@@ -630,7 +584,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(124; "Field 24"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 24';
 
             trigger OnValidate()
@@ -646,7 +599,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(125; "Field 25"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 25';
 
             trigger OnValidate()
@@ -662,7 +614,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(126; "Field 26"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 26';
 
             trigger OnValidate()
@@ -678,7 +629,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(127; "Field 27"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 27';
 
             trigger OnValidate()
@@ -694,7 +644,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(128; "Field 28"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 28';
 
             trigger OnValidate()
@@ -710,7 +659,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(129; "Field 29"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 29';
 
             trigger OnValidate()
@@ -726,7 +674,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(130; "Field 30"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 30';
 
             trigger OnValidate()
@@ -742,7 +689,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(131; "Field 31"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 31';
 
             trigger OnValidate()
@@ -758,7 +704,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(132; "Field 32"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 32';
 
             trigger OnValidate()
@@ -774,7 +719,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(133; "Field 33"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 33';
 
             trigger OnValidate()
@@ -790,7 +734,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(134; "Field 34"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 34';
 
             trigger OnValidate()
@@ -806,7 +749,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(135; "Field 35"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 35';
 
             trigger OnValidate()
@@ -822,7 +764,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(136; "Field 36"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 36';
 
             trigger OnValidate()
@@ -838,7 +779,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(137; "Field 37"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 37';
 
             trigger OnValidate()
@@ -854,7 +794,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(138; "Field 38"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 38';
 
             trigger OnValidate()
@@ -870,7 +809,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(139; "Field 39"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 39';
 
             trigger OnValidate()
@@ -886,7 +824,6 @@ table 5079375 "BET FN NOS Proposal Line"
         }
         field(140; "Field 40"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size 40';
 
             trigger OnValidate()
@@ -954,21 +891,21 @@ table 5079375 "BET FN NOS Proposal Line"
     end;
 
     var
+        LotLine1_GT: Record "BET FN Lot Line";
+        LotLine2_GT: Record "BET FN Lot Line";
+        LotLine_GT: Record "BET FN Lot Line";
+        NOSProposalHeader_GT: Record "BET FN NOS Proposal Header";
+        NOSPropLine_GT: Record "BET FN NOS Proposal Line";
         SizesAssi_GT: Record "BET FN Sizes Assigned";
         FashItem_GT: Record Item;
-        LotLine_GT: Record "BET FN Lot Line";
-        LotLine1_GT: Record "BET FN Lot Line";
-        NOSPropLine_GT: Record "BET FN NOS Proposal Line";
-        LotLine2_GT: Record "BET FN Lot Line";
-        NOSProposalHeader_GT: Record "BET FN NOS Proposal Header";
-        Size_G: array[40] of Code[10];
         LotSize_G: array[40] of Code[10];
-        LotQty_G: array[40] of Integer;
-        Counter_G: Integer;
+        Size_G: array[40] of Code[10];
         Counter1_G: Integer;
-        Quantity_G: array[40] of Integer;
-        NewQty_G: Integer;
+        Counter_G: Integer;
         LineNo_G: Integer;
+        LotQty_G: array[40] of Integer;
+        NewQty_G: Integer;
+        Quantity_G: array[40] of Integer;
 
     procedure FillSizes()
     begin

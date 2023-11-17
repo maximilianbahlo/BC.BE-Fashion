@@ -8,7 +8,7 @@ page 5138701 "BET FN Admeasurement Tmplt Lt"
 
     ApplicationArea = All;
     Caption = 'Admeasurement Template View';
-    CardPageID = "BET FN Admeasurement Template";
+    CardPageId = "BET FN Admeasurement Template";
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Admeasurement Template";
@@ -16,50 +16,43 @@ page 5138701 "BET FN Admeasurement Tmplt Lt"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field("Template Name"; Rec."Template Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Template Name.';
+                    ToolTip = 'Specifies the Template Name.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Gradin Size Run"; Rec."Gradin Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Gradin Size Run.';
+                    ToolTip = 'Specifies the Gradin Size Run.';
                 }
                 field("Gradin Reference Size"; Rec."Gradin Reference Size")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Gradin Reference Size.';
+                    ToolTip = 'Specifies the Gradin Reference Size.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control5079200; "BET FN Fashion Doc Prevw Part")
             {
-                ApplicationArea = All;
                 SubPageLink = "Source Table" = const(5138697),
                               "Source SystemId" = field(SystemId),
                               "Default Picture" = const(true);
             }
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
             }
         }
     }

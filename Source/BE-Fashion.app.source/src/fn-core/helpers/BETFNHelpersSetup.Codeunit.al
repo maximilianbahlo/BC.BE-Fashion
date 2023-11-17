@@ -5,9 +5,6 @@
 codeunit 5079260 "BET FN Helpers - Setup"
 {
 
-    trigger OnRun()
-    begin
-    end;
 
     procedure EnableLocationMandatory()
     var

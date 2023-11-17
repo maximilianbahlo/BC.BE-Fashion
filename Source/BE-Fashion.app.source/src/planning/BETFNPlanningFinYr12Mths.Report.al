@@ -117,7 +117,7 @@ report 5138634 "BET FN Planning Fin Yr 12 Mths"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 field(CompanyDocNo; CompanyDocNo_G)
                 {
@@ -156,15 +156,15 @@ report 5138634 "BET FN Planning Fin Yr 12 Mths"
     }
 
     var
+        FinancialYear_G: Code[10];
         CompanyDocNo_G: Code[20];
         SalesAmountArray_G: array[20] of Decimal;
-        FinancialYear_G: Code[10];
         ReportCaption_G: Text;
 
     procedure CalcAmounts()
     var
-        PlanCube_LT: Record "BET FN Planning Value Cube";
         DateRef_LT: Record "BET FN Planning Document D Ref";
+        PlanCube_LT: Record "BET FN Planning Value Cube";
         i_L: Integer;
     begin
         //### GL-Planung aus ausgewähltem Beleg holen:

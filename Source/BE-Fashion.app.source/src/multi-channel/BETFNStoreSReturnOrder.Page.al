@@ -14,7 +14,7 @@ page 5407596 "BET FN Store S. Return Order"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -39,12 +39,10 @@ page 5407596 "BET FN Store S. Return Order"
                 }
                 field("BET FN Return Type"; Rec."BET FN Return Type")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the type of the return order.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
                     ShowMandatory = true;
                     Caption = 'Location Code';
                     ToolTip = 'Specifies the location the items will be returned to.';
@@ -78,21 +76,18 @@ page 5407596 "BET FN Store S. Return Order"
                     Caption = 'Search Options';
                     field(PostedWhseShipmentNo; PostedWhseShipmentNo)
                     {
-                        ApplicationArea = All;
                         Caption = 'Posted Whse. Shipment No.';
                         ToolTip = 'Specifies the Posted Whse. Shipment No. to use when searching for posted lines to reverse. (optional)';
                     }
                     field(EANCode; EANCode)
                     {
-                        ApplicationArea = All;
                         Caption = 'EAN Code';
                         ToolTip = 'Specifies the EAN to use when searching for posted lines to reverse. (optional)';
                     }
                     field(ReturnReason; ReturnReason)
                     {
-                        ApplicationArea = All;
                         Caption = 'Return Reason';
-                        Tooltip = 'Specifies the Return Reason to use for the return. (optional)';
+                        ToolTip = 'Specifies the Return Reason to use for the return. (optional)';
 
                         trigger OnLookup(var Text: Text): Boolean
                         var
@@ -120,14 +115,12 @@ page 5407596 "BET FN Store S. Return Order"
                     }
                     field("BET FN ReturnReasonText"; ReturnReasonText)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Return Reason Description.';
+                        ToolTip = 'Specifies the Return Reason Description.';
                         Caption = 'Return Reason Description';
                         Editable = false;
                     }
                     field(ShowRevLine; ShowRevLinesOnly)
                     {
-                        ApplicationArea = All;
                         Caption = 'Show Reversible Lines Only';
                         ToolTip = 'Specifies if only lines with quantities that are available to be reversed are searched. For example, for an original quantity of 20, and a returned quantity of 15, the quantity that is available to be reversed is 5.';
                     }
@@ -135,7 +128,6 @@ page 5407596 "BET FN Store S. Return Order"
             }
             part(ReturnLines; "BET FN Store S. Ret. Order Sub")
             {
-                ApplicationArea = All;
                 Caption = 'Lines';
                 SubPageLink = "Document No." = field("No.");
                 UpdatePropagation = Both;
@@ -144,13 +136,12 @@ page 5407596 "BET FN Store S. Return Order"
     }
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group(Preparation)
             {
                 action(GetPostedDocumentLinesToReverse)
                 {
-                    ApplicationArea = All;
                     Caption = 'Get Posted Document Lines to Reverse';
                     Enabled = (Rec."Sell-to Customer No." <> '');
                     Ellipsis = true;
@@ -176,7 +167,6 @@ page 5407596 "BET FN Store S. Return Order"
 
                 action(Release)
                 {
-                    ApplicationArea = All;
                     Caption = 'Re&lease';
                     Image = ReleaseDoc;
                     ToolTip = 'Release the document to the next stage of processing. You must reopen the document before you can make changes to it.';
@@ -193,7 +183,6 @@ page 5407596 "BET FN Store S. Return Order"
                 }
                 action(Reopen)
                 {
-                    ApplicationArea = All;
                     Caption = 'Re&open';
                     Enabled = Rec.Status <> Rec.Status::Open;
                     Image = ReOpen;
@@ -211,12 +200,11 @@ page 5407596 "BET FN Store S. Return Order"
             {
                 action(Finish)
                 {
-                    ApplicationArea = All;
                     Caption = 'Finish Return';
                     Enabled = (Rec."Sell-to Customer No." <> '');
                     Ellipsis = true;
                     Image = PostPrint;
-                    ShortCutKey = 'F9';
+                    ShortcutKey = 'F9';
                     ToolTip = 'Finish the return process and optionally print the posted sales credit memo.';
 
                     trigger OnAction()
@@ -281,12 +269,12 @@ page 5407596 "BET FN Store S. Return Order"
     end;
 
     var
-        PostedWhseShipmentNo: Code[20];
-        EANCode: Code[20];
-        LocationCode: Code[10];
-        ReturnReason: Code[10];
-        ReturnReasonText: Text[100];
-        StatusStyleTxt: Text;
         IsPaymentMethodCodeVisible: Boolean;
         ShowRevLinesOnly: Boolean;
+        LocationCode: Code[10];
+        ReturnReason: Code[10];
+        EANCode: Code[20];
+        PostedWhseShipmentNo: Code[20];
+        StatusStyleTxt: Text;
+        ReturnReasonText: Text[100];
 }

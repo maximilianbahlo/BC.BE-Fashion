@@ -12,19 +12,16 @@ table 5232722 "BET FN Fashion Document"
         field(1; "Entry No."; Integer)
         {
             AutoIncrement = true;
-            DataClassification = CustomerContent;
             Caption = 'No.';
             NotBlank = true;
         }
         field(3; Description; Text[150])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
 #pragma warning disable AL0432
         field(4; "Storage Type"; Enum "BET FN FN Doc Stg Provider")
         {
-            DataClassification = CustomerContent;
             Caption = 'Storage Type';
             ObsoleteState = Removed;
             ObsoleteReason = 'Removed';
@@ -33,13 +30,11 @@ table 5232722 "BET FN Fashion Document"
 #pragma warning restore AL0432
         field(29; "Storage Type Ex"; Enum "BET FN FN Doc Stg Provider Ex")
         {
-            DataClassification = CustomerContent;
             Caption = 'Storage Type';
         }
 
         field(5; "Storage Pointer"; Text[2048])
         {
-            DataClassification = CustomerContent;
             Caption = 'Storage Pointer';
 
             trigger OnValidate()
@@ -55,35 +50,30 @@ table 5232722 "BET FN Fashion Document"
         }
         field(6; "File Name"; Text[150])
         {
-            DataClassification = CustomerContent;
             Caption = 'File Name';
         }
         field(8; "Original File Name"; Text[150])
         {
-            DataClassification = CustomerContent;
             Caption = 'Original File Name';
         }
         field(9; "Read Only"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Read Only';
         }
         field(10; "Source Table"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Table';
             Editable = false;
             TableRelation = AllObj."Object ID" where("Object Type" = const(Table));
         }
         field(15; "Colour Code"; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
 
             trigger OnLookup()
             var
-                BETFNColoursAssigned: Record "BET FN Colours Assigned";
                 BETFNColour: Record "BET FN Colour";
+                BETFNColoursAssigned: Record "BET FN Colours Assigned";
                 Item: Record Item;
             begin
                 if "Source Table" = Database::Item then begin
@@ -101,11 +91,11 @@ table 5232722 "BET FN Fashion Document"
 
             trigger OnValidate()
             var
-                BETFNColoursAssigned: Record "BET FN Colours Assigned";
                 BETFNColour: Record "BET FN Colour";
+                BETFNColoursAssigned: Record "BET FN Colours Assigned";
                 Item: Record Item;
-                FieldMustNotBeSetErr: Label '%1 must not be set if you want to remove the colour code.', Comment = '%1';
                 ColourNotFoundErr: Label 'Colour %1 is not assigned to item %2.', Comment = '%1 %2';
+                FieldMustNotBeSetErr: Label '%1 must not be set if you want to remove the colour code.', Comment = '%1';
             begin
                 if "Colour Code" <> '' then
                     if "Source Table" = Database::Item then begin
@@ -124,27 +114,24 @@ table 5232722 "BET FN Fashion Document"
         }
         field(16; "Output Sequence"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Output Sequence';
         }
         field(17; "Delete Not Allowed"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Delete Not Allowed';
         }
         field(18; "Default Picture"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Default Picture';
 
             trigger OnValidate()
             var
-                BETFNFashionDocument: Record "BET FN Fashion Document";
                 BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
+                BETFNFashionDocument: Record "BET FN Fashion Document";
                 BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
                 BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
-                OptionNotAllowedErr: Label 'The option ''%1'' is only allowed for pictures', Comment = '%1';
                 MissingThumbnailErr: Label 'This external document has no thumbnail. Please activate the option to fetch a thumbnail in the external document setup.';
+                OptionNotAllowedErr: Label 'The option ''%1'' is only allowed for pictures', Comment = '%1';
             begin
                 if "Default Picture" then begin
                     // fetch thumbnail
@@ -185,7 +172,6 @@ table 5232722 "BET FN Fashion Document"
         }
         field(19; "Attachment Type"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Attachment Type';
             TableRelation = "BET FN Fashion Doc Typ Assgd"."Attachment Type" where("Source Table" = field("Source Table"));
 
@@ -194,8 +180,8 @@ table 5232722 "BET FN Fashion Document"
                 BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
                 BETFNFashionDocTypAssgd2: Record "BET FN Fashion Doc Typ Assgd";
                 BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
-                FileuploadSupportBlobOnlyErr: Label 'The storage type of this attachment type is defined as embedded. It cannot be used because a storage pointer exists.';
                 EmbeddedFileExistsErr: Label 'The storage type of this attachment type is defined as external. It cannot be used because an embedded file exists.';
+                FileuploadSupportBlobOnlyErr: Label 'The storage type of this attachment type is defined as embedded. It cannot be used because a storage pointer exists.';
             begin
                 if (xRec."Attachment Type" <> Rec."Attachment Type") and ("Attachment Type" <> '') then begin
                     BETFNFashionDocTypAssgd2.Get(Rec."Source Table", Rec."Attachment Type");
@@ -226,17 +212,16 @@ table 5232722 "BET FN Fashion Document"
         }
         field(25; "Show in Colours Assigned"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Show in Colours Assigned';
 
             trigger OnValidate()
             var
-                BETFNFashionDocument: Record "BET FN Fashion Document";
                 BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
+                BETFNFashionDocument: Record "BET FN Fashion Document";
                 BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
                 BETFNTenantMediaMgt: Codeunit "BET FN Tenant Media Mgt";
-                OptionNotAllowedErr: Label 'The option ''%1'' is only allowed for pictures', Comment = '%1: Show in Colours Assigned';
                 ChooseColourCodeErr: Label 'Please choose a Colour Code first.';
+                OptionNotAllowedErr: Label 'The option ''%1'' is only allowed for pictures', Comment = '%1: Show in Colours Assigned';
             begin
                 // Colours assigned must be used with media fields
                 BETFNFashionDocSrcTabs.Get("Source Table");
@@ -269,7 +254,6 @@ table 5232722 "BET FN Fashion Document"
         }
         field(26; "Use for Factbox Scrolling"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Use for Scrolling';
             InitValue = false;
 
@@ -285,18 +269,15 @@ table 5232722 "BET FN Fashion Document"
         }
         field(27; Media; MediaSet)
         {
-            DataClassification = CustomerContent;
             Caption = 'Media';
         }
         field(28; "Source SystemId"; Guid)
         {
             Caption = 'Source SystemId';
-            DataClassification = CustomerContent;
         }
         #region [shipping-label]
         field(5079200; "Tracking-ID"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Tracking-ID';
         }
         #endregion [shipping-label]

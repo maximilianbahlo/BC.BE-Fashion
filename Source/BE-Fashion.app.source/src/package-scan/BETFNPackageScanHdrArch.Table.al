@@ -12,56 +12,46 @@ table 5079297 "BET FN Package Scan Hdr Arch"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-            DataClassification = CustomerContent;
         }
         field(2; "Document Type"; Enum "BET FN Package Scan Type")
         {
             Caption = 'Document Type';
-            DataClassification = CustomerContent;
         }
         field(3; "Created Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Created Date';
             Editable = false;
         }
         field(4; "Created Time"; Time)
         {
-            DataClassification = CustomerContent;
             Caption = 'Created Time';
             Editable = false;
         }
         field(5; "Created by user"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Created by user';
             Editable = false;
         }
         field(6; "Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(15; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            DataClassification = CustomerContent;
             TableRelation = "No. Series";
         }
         field(100; "Archived at Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Archived at Date';
         }
         field(101; "Archived at Time"; Time)
         {
-            DataClassification = CustomerContent;
             Caption = 'Archived at Time';
         }
         field(102; "Archived by user"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Archived by user';
         }
     }

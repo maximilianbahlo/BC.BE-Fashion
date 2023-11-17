@@ -26,10 +26,10 @@ report 5079211 "BET FN In-house Collection"
 
             trigger OnAfterGetRecord()
             var
-                BETFNFormatAddressFuncs: Codeunit "BET FN Format Address Funcs";
                 BETFNFashionSetup: Record "BET FN Fashion Setup";
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
+                BETFNFormatAddressFuncs: Codeunit "BET FN Format Address Funcs";
             begin
                 BETFNFormatAddressFuncs.PostedWhseShipmentAddr_FN(StoreAddr, PostedWhseShipmentHeader);
 
@@ -46,6 +46,6 @@ report 5079211 "BET FN In-house Collection"
     }
 
     var
-        StoreAddr: array[8] of Text[50];
         OrderNoBase64: Text;
+        StoreAddr: array[8] of Text[50];
 }

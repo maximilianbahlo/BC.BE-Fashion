@@ -16,22 +16,20 @@ page 5079206 "BET FN Assigned Size Runs"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
 
                     trigger OnValidate()
                     begin
@@ -40,33 +38,28 @@ page 5079206 "BET FN Assigned Size Runs"
                 }
                 field(AllSizes_G; AllSizesText_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sizes.';
+                    ToolTip = 'Specifies the Sizes.';
                     Caption = 'Sizes';
                     Editable = false;
                 }
                 field("Size Run Group"; Rec."Size Run Group")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run Group.';
+                    ToolTip = 'Specifies the Size Run Group.';
                 }
                 field("Size Run Group Sequence"; Rec."Size Run Group Sequence")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run Group Sequence.';
+                    ToolTip = 'Specifies the Size Run Group Sequence.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1117300000; Notes)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }

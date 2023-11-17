@@ -7,15 +7,14 @@ table 5138642 "BET FN Planning Document"
     // beterna USC 13.03.2018 #1075 Erweiterung diverser Codefelder im Rahmen des Upgrades auf NAV2018
 
     Caption = 'Planning Document';
-    DrillDownPageID = "BET FN Planning Documents";
-    LookupPageID = "BET FN Planning Documents";
+    DrillDownPageId = "BET FN Planning Documents";
+    LookupPageId = "BET FN Planning Documents";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -32,12 +31,10 @@ table 5138642 "BET FN Planning Document"
         }
         field(2; Description; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "Purchaser Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Purchaser Code';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser".Code where("BET FN Purchaser Yes No" = const(true));
@@ -52,13 +49,11 @@ table 5138642 "BET FN Planning Document"
         }
         field(6; "Planning Version"; Option)
         {
-            DataClassification = CustomerContent;
             OptionMembers = Origin,Forecast;
             OptionCaption = 'Origin,Forecast';
         }
         field(10; "Financial Year"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Planning Period';
             Description = '';
             TableRelation = "BET FN Financial Year";
@@ -80,18 +75,17 @@ table 5138642 "BET FN Planning Document"
         }
         field(11; "Planning Type"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Planning Type';
             Description = '';
             TableRelation = "BET FN Planning Type";
 
             trigger OnValidate()
             var
+                PlanBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
                 PlanDocLevel_LT: Record "BET FN Planning Document Level";
                 PlanType_LT: Record "BET FN Planning Type";
-                PlanBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
-                PLFunctions_LC: Codeunit "BET FN Planning Functions";
                 BETFNPlanningDocumentMgt: Codeunit "BET FN Planning Document Mgt";
+                PLFunctions_LC: Codeunit "BET FN Planning Functions";
             // InsertPlanningPeriodFirstErr: Label 'Please insert planning period first.';
             begin
                 if "Planning Document Created" <> 0DT then
@@ -157,7 +151,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12; "Financial Year Ref. Period"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Financial Year';
             Description = '';
             TableRelation = "BET FN Financial Year";
@@ -176,12 +169,10 @@ table 5138642 "BET FN Planning Document"
         }
         field(21; "User ID"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Changed From User';
         }
         field(22; "Owner ID"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Created From User';
 
             trigger OnValidate()
@@ -191,12 +182,10 @@ table 5138642 "BET FN Planning Document"
         }
         field(23; "Last Alteration"; DateTime)
         {
-            DataClassification = CustomerContent;
             Caption = 'Last Alteration';
         }
         field(24; "Starting Level"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Starting Level';
             Description = 'Ebene beim Öffnen des Belegs (nicht bei autom. Filterung bei Ebenenwechsel!)';
             TableRelation = "BET FN Planning Document Level"."Index Code" where("Planning Document No." = field("No."));
@@ -210,7 +199,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(100; "Date Unit"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Date Unit';
             Editable = false;
             InitValue = Month;
@@ -231,7 +219,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(101; "Start Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Startdatum';
 
             trigger OnValidate()
@@ -251,7 +238,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(102; "End Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'End Date';
 
             trigger OnValidate()
@@ -271,29 +257,24 @@ table 5138642 "BET FN Planning Document"
         }
         field(103; "No. of Date-Records"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'No. of Date-Records';
         }
         field(104; "Planning Document Created"; DateTime)
         {
-            DataClassification = CustomerContent;
             Caption = 'Planning Document Created';
         }
         field(105; Status; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Status';
             OptionCaption = 'Open,Released,Finished';
             OptionMembers = Open,Released,Finished;
         }
         field(106; "Planning Values Exported"; DateTime)
         {
-            DataClassification = CustomerContent;
             Caption = 'Planning Values Exported';
         }
         field(107; "Start Date Ref. Period"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Start Date Reference Period';
 
             trigger OnValidate()
@@ -310,7 +291,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(108; "End Date Ref. Period"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'End Date Reference Period';
 
             trigger OnValidate()
@@ -327,7 +307,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(110; "Last Update Control Doc."; DateTime)
         {
-            DataClassification = CustomerContent;
             Caption = 'Last Update Control Doc.';
             Description = 'Zeitstempel Aktualisierung Kontrollbeleg';
 
@@ -337,7 +316,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(120; "Auto Filter On Level Changing"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Auto Filter On Level Changing';
             Description = 'automatisches Filtern beim Wechsel in untere Ebene/Datumsebene';
 
@@ -349,7 +327,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(121; "Calculation Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Calculation Type';
             Description = 'BEDAV LINK 120326: Umschaltung zwischen Aufschlags- und Abschlagskalkulation';
             OptionCaption = 'Calculation,Margin';
@@ -361,30 +338,25 @@ table 5138642 "BET FN Planning Document"
         }
         field(122; "Show Date Description"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Show Date Description';
             Description = 'BEDAV ASH 130807: Auswahl, ob normales Datum oder ''Monatsname - Jahr'' angezeigt wird';
         }
         field(200; "Related Planning Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Related Planning Document No.';
             Description = 'zugehörige Planungsbelegnummer (für Verknüpfung von Belegen)';
         }
         field(205; "Copy From Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Copy From Document No.';
             Description = 'Originalnummer des akt. (kopierten) Beleges';
         }
         field(206; "Is Copy"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Is Copy';
         }
         field(210; "Fixed Value"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Fixed Value';
             Description = '';
             OptionCaption = 'Sales,Purchase,Inventory';
@@ -396,17 +368,14 @@ table 5138642 "BET FN Planning Document"
         }
         field(321; "Timestamp Planning Values"; DateTime)
         {
-            DataClassification = CustomerContent;
             Caption = 'Timestamp Planning Values';
         }
         field(322; "Timestamp Reference Values"; DateTime)
         {
-            DataClassification = CustomerContent;
             Caption = 'Timestamp Reference Values';
         }
         field(500; "Planning Season"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Planungssaison';
 
             trigger OnLookup()
@@ -424,8 +393,8 @@ table 5138642 "BET FN Planning Document"
 
             trigger OnValidate()
             var
-                Season_LT: Record "BET FN Season";
                 Season2_LT: Record "BET FN Season";
+                Season_LT: Record "BET FN Season";
                 SeasonDoesNotExistErr: Label 'Season %1 does not exist.', Comment = '%1';
             begin
                 if ("Planning Document Created" = 0DT) and
@@ -444,7 +413,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(501; "Document Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Document Type';
             Description = 'Planungsbeleg,Kontrollbeleg';
             OptionCaption = 'Planning Document,Control Document';
@@ -474,14 +442,12 @@ table 5138642 "BET FN Planning Document"
         }
         field(503; "Distribution Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Distribution Type';
             OptionCaption = 'Reference Values,Planning Values,Distribution Template';
             OptionMembers = Vergleichswerte,Planwerte,DistributionTemplate;
         }
         field(504; "Comparing Season"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Reference Season';
 
             trigger OnLookup()
@@ -515,17 +481,14 @@ table 5138642 "BET FN Planning Document"
         }
         field(505; "Use Global Layout"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Use Global Layout';
         }
         field(506; "No. of Ref.-Records"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'No. of Ref.-Records';
         }
         field(508; "Default Dependency Template"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Default Dependency Template';
             Description = '';
             TableRelation = "BET FN Dependency Matrix Tmplt";
@@ -555,17 +518,16 @@ table 5138642 "BET FN Planning Document"
         }
         field(509; "Layout Template"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Layout Template';
             TableRelation = "BET FN Planning Layout Tmplt";
 
             trigger OnValidate()
             var
                 LayoutTemplate_LT: Record "BET FN Planning Layout Tmplt";
-                RRTemplate_L: RecordRef;
                 RRDoc_L: RecordRef;
-                FRTemplate_L: FieldRef;
+                RRTemplate_L: RecordRef;
                 FRDoc_L: FieldRef;
+                FRTemplate_L: FieldRef;
                 i_L: Integer;
             begin
                 if LayoutTemplate_LT.Get("Layout Template") then begin
@@ -583,7 +545,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(660; "Correct Inventory"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Correct Inventory';
             Description = 'OBSOLET in PL6 (belegabh. Neuberechnung d. Limits bei neg. Beständen)';
 
@@ -593,7 +554,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(1000; "Sales Value"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Sales Value';
             Description = 'OBSOLET in PL6';
             OptionCaption = 'Quantity,Sales Price';
@@ -605,7 +565,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(1001; "Cost Value"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Cost Value';
             Description = 'OBSOLET in PL6';
             OptionCaption = 'Quantity,Unit Price';
@@ -617,7 +576,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(1002; Quantity; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Quantity';
             Description = 'OBSOLET in PL6';
             OptionCaption = 'Prices,Values';
@@ -629,7 +587,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(1003; "Sales Price"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Sales Price';
             Description = 'OBSOLET in PL6';
             OptionCaption = 'Sales Value,Quantity';
@@ -641,7 +598,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(1004; "Unit Price"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Unit Price';
             Description = 'OBSOLET in PL6';
             OptionCaption = 'Cost Value,Quantity';
@@ -653,7 +609,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(1005; Margin; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Margin';
             Description = 'OBSOLET in PL6';
             OptionCaption = 'Sales Value,Cost Value';
@@ -665,7 +620,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(1006; "CiP Sales Value"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Sales Value';
             Description = 'OBSOLET in PL6';
             OptionCaption = 'Change in Prices,Sales Value incl. CiP';
@@ -677,7 +631,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(1007; "CiP Change in Prices"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'CiP Change in Prices Value';
             Description = 'OBSOLET in PL6';
             OptionCaption = 'Sales Value,Sales Value incl. CiP';
@@ -689,7 +642,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(1008; "CiP Sales Value incl. CiP"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Sales Value incl. CiP';
             Description = 'OBSOLET in PL6';
             OptionCaption = 'Sales Value,Change in Prices';
@@ -701,7 +653,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(1009; "Sales Value (Margin)"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Sales Value (Margin)';
             Description = 'OBSOLET in PL6';
             OptionCaption = 'Cost Value,Margin';
@@ -713,7 +664,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(1010; "Cost Value (Margin)"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Cost Value (Margin)';
             Description = 'OBSOLET in PL6';
             OptionCaption = 'Sales Value,Margin';
@@ -725,7 +675,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12010; "Plan Sales Amount"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Sales Amount';
             Description = 'Planwerte Layout';
 
@@ -735,7 +684,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12011; "Plan Sal. Am. Difference %"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Sal. Am. Difference %';
             Description = 'Planwerte Layout';
 
@@ -745,7 +693,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12012; "Plan Sal. Am. incl. Discount"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Sal. Am. incl. Discount';
             Description = 'Planwerte Layout';
 
@@ -755,7 +702,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12013; "Plan Sales Percentage"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Sales Percentage';
             Description = 'Planwerte, BEDAV ASH 160107';
 
@@ -765,7 +711,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12020; "Plan Sales Discount"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Sales Discount';
             Description = 'Planwerte Layout';
 
@@ -775,7 +720,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12021; "Plan Sales Discount %"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Sales Discount %';
             Description = 'Planwerte Layout';
 
@@ -785,7 +729,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12030; "Plan Sales Init. Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Sales Init. Inv.';
             Description = 'Planwerte Layout';
 
@@ -795,7 +738,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12031; "Plan Sales Closing Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Sales Closing Inv.';
             Description = 'Planwerte Layout';
 
@@ -805,7 +747,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12032; "Plan Sales Inv. Change"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Sales Inv. Change';
             Description = 'Planwerte Layout';
 
@@ -815,7 +756,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12040; "Plan Gross Sales Pr. Reduction"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Gross Sales Pr. Reduction';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -824,7 +764,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12041; "Plan Gross Sales Pr. Red. %"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Gross Sales Pr. Red. %';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -833,7 +772,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12050; "Plan Sales Am. Purchase"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Sales Am. Purchase';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -842,7 +780,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12060; "Plan Sales Avg. Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Sales Avg. Inv.';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -851,7 +788,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12110; "Plan Qty. Sale"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Qty. Sale';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -860,7 +796,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12111; "Plan Qty. Sale Diff. %"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Qty. Sale Diff. %';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -869,7 +804,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12130; "Plan Qty. Init. Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Qty. Init. Inv.';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -878,7 +812,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12131; "Plan Qty. Closing Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Qty. Closing Inv.';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -887,7 +820,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12132; "Plan Qty. Inv. Change"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Qty. Inv. Change';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -896,7 +828,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12133; "Plan Qty. Closing Inv. %"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Qty. Closing Inv. %';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -905,7 +836,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12150; "Plan Qty. Purchase"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Qty. Purchase';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -914,7 +844,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12160; "Plan Qty. Avg. Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Qty. Avg. Inv.';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -923,7 +852,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12210; "Plan Cost of Sales"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Cost of Sales';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -932,7 +860,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12211; "Plan Cost of Sales %"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Cost of Sales %';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -941,7 +868,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12230; "Plan Cost Init. Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Cost Init. Inv.';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -950,7 +876,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12231; "Plan Cost Closing Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Cost Closing Inv.';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -959,7 +884,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12232; "Plan Cost Inv. Change"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Cost Inv. Change';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -968,7 +892,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12250; "Plan Cost Am. Purchase"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Cost Val. Purchase';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -977,7 +900,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12251; "Plan Cost Am. Purch. 1-5"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Cost Am. Purch. 1-5';
             Description = 'Planwerte Layout - 5 separate Spalten für Limitaufteilung';
             ObsoleteState = Pending;
@@ -986,7 +908,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12260; "Plan Cost Avg. Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Cost Avg. Inv.';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -995,7 +916,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12310; "Plan S.Price Sales"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan S.Price Sales';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -1004,7 +924,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12320; "Plan S.Price incl. Discount"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan S.Price incl. Discount';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -1013,7 +932,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12330; "Plan S.Price Purchase"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan S.Price Purchase';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -1022,7 +940,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12340; "Plan S.Price Init. Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan S.Price Init. Inv.';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -1031,7 +948,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12350; "Plan S.Price Closing Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan S.Price Closing Inv.';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -1040,7 +956,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12410; "Plan P.Price Sales"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan P.Price Sales';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -1049,7 +964,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12430; "Plan P.Price Purchase"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan P.Price Purchase';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -1058,7 +972,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12440; "Plan P.Price Init. Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan P.Price Init. Inv.';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -1067,7 +980,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12450; "Plan P.Price Closing Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan P.Price Closing Inv.';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -1076,7 +988,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12510; "Plan Inv. Turnover"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Inv. Turnover';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -1085,7 +996,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12520; "Plan Calc. Sales %"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Calc. Sales %';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -1094,7 +1004,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12530; "Plan Calc. Sales incl. Disc. %"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Calc. Sales incl. Disc. %';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -1103,7 +1012,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12540; "Plan Calc. Purchase %"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Calc. Purchase %';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -1112,7 +1020,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12550; "Plan Calc. Init. Inv. %"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Calc. Init. Inv. %';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -1121,7 +1028,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(12560; "Plan Calc. Closing Inv. %"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Calc. Closing Inv. %';
             Description = 'Planwerte Layout';
             ObsoleteState = Pending;
@@ -1130,7 +1036,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13010; "Ref. Sales Amount"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Sales Amount';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1139,7 +1044,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13012; "Ref. Sal. Am. incl. Discount"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Sal. Am. incl. Discount';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1148,7 +1052,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13013; "Ref. Sales Percentage"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Sales Percentage';
             Description = 'Vergleichswerte, BEDAV ASH 160107';
             ObsoleteState = Pending;
@@ -1157,7 +1060,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13020; "Ref. Sal. Am. Discount"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Sal. Am. Discount';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1166,7 +1068,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13021; "Ref. Sal. Am. Discount %"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Sal. Am. Discount %';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1175,7 +1076,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13030; "Ref. Sales Init. Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Sales Init. Inv.';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1184,7 +1084,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13031; "Ref. Sales Closing Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Sales Closing Inv.';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1193,7 +1092,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13032; "Ref. Sales Inv. Change"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Sales Inv. Change';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1202,7 +1100,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13040; "Ref. Gross Sales Pr. Reduction"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Gross Sales Pr. Reduction';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1211,7 +1108,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13041; "Ref. Gross Sales Pr. Red. %"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Gross Sales Pr. Red. %';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1220,7 +1116,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13050; "Ref. Sales Am. Purchase"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Sales Am. Purchase';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1229,7 +1124,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13060; "Ref. Sales Avg. Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Sales Avg. Inv.';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1238,7 +1132,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13110; "Ref. Qty. Sale"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Qty. Sale';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1247,7 +1140,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13130; "Ref. Qty. Init. Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Qty. Init. Inv.';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1256,7 +1148,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13131; "Ref. Qty. Closing Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Qty. Closing Inv.';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1265,7 +1156,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13132; "Ref. Qty. Inv. Change"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Qty. Inv. Change';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1274,7 +1164,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13133; "Ref. Qty. Closing Inv. %"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Qty. Closing Inv. %';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1283,7 +1172,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13150; "Ref. Qty. Purchase"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Qty. Purchase';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1292,7 +1180,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13160; "Ref. Qty. Avg. Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Qty. Avg. Inv.';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1301,7 +1188,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13210; "Ref. Cost of Sales"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Cost of Sales';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1310,7 +1196,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13230; "Ref. Cost Init. Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Cost Init. Inv.';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1319,7 +1204,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13231; "Ref. Cost Closing Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Cost Closing Inv.';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1328,7 +1212,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13232; "Ref. Cost Inv. Change"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Cost Inv. Change';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1337,7 +1220,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13250; "Ref. Cost Am. Purchase"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Cost Val. Purchase';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1346,7 +1228,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13260; "Ref. Cost Avg. Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Cost Avg. Inv.';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1355,7 +1236,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13310; "Ref. S.Price Sales"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. S.Price Sales';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1364,7 +1244,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13320; "Ref. S.Price incl. Discount"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. S.Price incl. Discount';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1373,7 +1252,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13330; "Ref. S.Price Purchase"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. S.Price Purchase';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1382,7 +1260,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13340; "Ref. S.Price Init. Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. S.Price Init. Inv.';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1391,7 +1268,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13350; "Ref. S.Price Closing Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. S.Price Closing Inv.';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1400,7 +1276,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13410; "Ref. P.Price Sales"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. P.Price Sales';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1409,7 +1284,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13430; "Ref. P.Price Purchase"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. P.Price Purchase';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1418,7 +1292,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13440; "Ref. P.Price Init. Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. P.Price Init. Inv.';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1427,7 +1300,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13450; "Ref. P.Price Closing Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. P.Price Closing Inv.';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1436,7 +1308,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13510; "Ref. Inv. Turnover"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Inv. Turnover';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1445,7 +1316,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13520; "Ref. Calc. Sales %"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Calc. Sales %';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1454,7 +1324,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13530; "Ref. Calc. Sales incl. Disc. %"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Calc. Sales incl. Disc. %';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1463,7 +1332,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13540; "Ref. Calc. Purchase %"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Calc. Purchase %';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1472,7 +1340,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13550; "Ref. Calc. Init. Inv. %"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Calc. Init. Inv. %';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1481,7 +1348,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13560; "Ref. Calc. Closing Inv. %"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ref. Calc. Closing Inv. %';
             Description = 'Vergleichswerte Layout';
             ObsoleteState = Pending;
@@ -1490,7 +1356,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13900; "Actual Sales Amount"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Actual Sales Amount';
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
@@ -1498,7 +1363,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13901; "Actual Sal. Am. Discount"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Actual Sal. Am. Discount';
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
@@ -1506,7 +1370,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13902; "Actual Sales Init. Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Actual Sales Init. Inv.';
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
@@ -1514,7 +1377,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13903; "Actual Sales Closing Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Actual Sales Closing Inv.';
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
@@ -1522,7 +1384,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13904; "Actual Gross Sales Pr. Red."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Actual Gross Sales Pr. Red.';
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
@@ -1530,7 +1391,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13905; "Actual Sales Am. Purchase"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Actual Sales Am. Purchase';
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
@@ -1538,7 +1398,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13906; "Actual Qty. Sale"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Actual Qty. Sale';
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
@@ -1546,7 +1405,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13907; "Actual Qty. Init. Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Actual Qty. Init. Inv.';
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
@@ -1554,7 +1412,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13908; "Actual Qty. Closing Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Actual Qty. Closing Inv.';
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
@@ -1562,7 +1419,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13909; "Actual Qty. Purchase"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Actual Qty. Purchase';
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
@@ -1570,7 +1426,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13910; "Actual Cost of Sales"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Actual Cost of Sales';
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
@@ -1578,7 +1433,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13911; "Actual Cost Init. Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Actual Cost Init. Inv.';
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
@@ -1586,7 +1440,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13912; "Actual Cost Closing Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Actual Cost Closing Inv.';
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
@@ -1594,7 +1447,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13913; "Actual Cost Am. Purchase"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Actual Cost Am. Purchase';
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
@@ -1602,7 +1454,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(13914; "Actual Sales Amount Net."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Actual Sales Amount';
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
@@ -1610,7 +1461,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(14000; "Free Purchase Limit"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Free Purchase Limit';
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
@@ -1618,7 +1468,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(14001; "Purch. Order Outst. Qty."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Purch. Order Outst. Qty.';
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
@@ -1626,7 +1475,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(14002; "Purch. Order Outst. Amt."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Purch. Order Outst. Amt.';
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
@@ -1634,7 +1482,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(14003; "Purch. Order Outst. Amt. Net."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Purch. Order Outst. Amt. Net.';
             ObsoleteState = Pending;
             ObsoleteTag = '22.3';
@@ -1642,7 +1489,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(14200; "Plan Target Sales Amount"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Target Sales Amount';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
             ObsoleteState = Pending;
@@ -1651,7 +1497,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(14201; "Plan Target Discount"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Target Discount';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
             ObsoleteState = Pending;
@@ -1660,7 +1505,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(14202; "Plan Target Sales Init. Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Target Sales Init. Inv.';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
             ObsoleteState = Pending;
@@ -1669,7 +1513,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(14203; "Plan Target Sales Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Target Sales Inv.';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
             ObsoleteState = Pending;
@@ -1678,7 +1521,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(14204; "Plan Target G.S.P. Reduction"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Target G.S.P. Reduction';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
             ObsoleteState = Pending;
@@ -1687,7 +1529,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(14205; "Plan Target Sal. Am. Purch."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Target Sal. Am. Purch.';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
             ObsoleteState = Pending;
@@ -1696,7 +1537,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(14210; "Plan Target Qty. Sale"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Target Qty. Turnover';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
             ObsoleteState = Pending;
@@ -1705,7 +1545,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(14211; "Plan Target Qty. Init. Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Target Qty. Init. Inv.';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
             ObsoleteState = Pending;
@@ -1714,7 +1553,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(14212; "Plan Target Qty. Closing Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Target Qty. Closing Inv.';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
             ObsoleteState = Pending;
@@ -1723,7 +1561,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(14213; "Plan Target Qty. Purchase"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Target Qty. Purchase';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
             ObsoleteState = Pending;
@@ -1732,7 +1569,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(14220; "Plan Target Cost of Sales"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Target Cost of Sales';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
             ObsoleteState = Pending;
@@ -1741,7 +1577,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(14221; "Plan Target Cost Init. Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Target Cost Init. Inv.';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
             ObsoleteState = Pending;
@@ -1750,7 +1585,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(14222; "Plan Target Cost Inv."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Target Cost Inv.';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
             ObsoleteState = Pending;
@@ -1759,7 +1593,6 @@ table 5138642 "BET FN Planning Document"
         }
         field(14223; "Plan Target Cost Am. Purch."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Plan Target Cost Val. Purch.';
             Description = 'Ursprungswert aus Planungsbeleg (Kontrollbeleg)';
             ObsoleteState = Pending;
@@ -1782,16 +1615,16 @@ table 5138642 "BET FN Planning Document"
 
     trigger OnDelete()
     var
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
-        PlanView_LT: Record "BET FN Planning View";
-        PlanCube_LT: Record "BET FN Planning Value Cube";
-        RefCube_LT: Record "BET FN Reference Value Cube";
         LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
         PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
+        PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanningEntry_LT: Record "BET FN Planning Entry (DWH)";
-        total_L: Integer;
-        i_L: Integer;
+        PlanCube_LT: Record "BET FN Planning Value Cube";
+        PlanView_LT: Record "BET FN Planning View";
+        RefCube_LT: Record "BET FN Reference Value Cube";
         Window_L: Dialog;
+        i_L: Integer;
+        total_L: Integer;
         DeletePlanningDocumentLbl: Label 'Delete Planning Document %2\@1@@@@@@@@@@@@@@@@@@@@@', Comment = '%2';
     begin
         total_L := 7;
@@ -1846,9 +1679,9 @@ table 5138642 "BET FN Planning Document"
 
     trigger OnInsert()
     var
+        PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanSetup_LT: Record "BET FN Planning Setup";
         PlanStat_LT: Record "BET FN Planning Statistic";
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
     begin
         //### Nummer aus Nummernserie vergeben

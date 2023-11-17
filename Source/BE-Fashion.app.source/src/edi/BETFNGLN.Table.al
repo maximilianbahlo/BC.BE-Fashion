@@ -5,15 +5,14 @@
 table 5407701 "BET FN GLN"
 {
     Caption = 'GLN';
-    DrillDownPageID = "BET FN GLN List";
-    LookupPageID = "BET FN GLN List";
+    DrillDownPageId = "BET FN GLN List";
+    LookupPageId = "BET FN GLN List";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; GLN; Text[13])
         {
-            DataClassification = CustomerContent;
             Caption = 'GLN';
             NotBlank = true;
         }
@@ -28,7 +27,6 @@ table 5407701 "BET FN GLN"
         }
         field(325; "Alt. Export Az Strg. Container"; Text[250])
         {
-            DataClassification = CustomerContent;
             Caption = 'Alternative Export Az Storage Container';
         }
     }

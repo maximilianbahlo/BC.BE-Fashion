@@ -25,7 +25,7 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
 
             trigger OnValidate()
             var
-                Item_LT: Record "Item";
+                Item_LT: Record Item;
             begin
                 if ("No." <> '') then begin
                     BETFNGetItem(Item_LT, "No.");
@@ -100,7 +100,7 @@ tableextension 5232692 "BET FN Requisition Line Ext" extends "Requisition Line"
         {
             DataClassification = CustomerContent;
             Caption = 'EAN Code';
-            TableRelation = "Item Identifier".Code WHERE("Item No." = field("No."));
+            TableRelation = "Item Identifier".Code where("Item No." = field("No."));
             ValidateTableRelation = false;
 
             trigger OnValidate()

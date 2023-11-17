@@ -59,8 +59,8 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
 
             trigger OnValidate()
             var
-                TransferLineFunctions_LC: Codeunit "BET FN Transfer Line Functions";
                 BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
+                TransferLineFunctions_LC: Codeunit "BET FN Transfer Line Functions";
                 IdentNoTypeDefaultNotAllowedErr: Label 'Ident No Type Default is not allowed.';
             begin
                 if "BET FN Size Run" <> '' then
@@ -82,8 +82,8 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
 
             trigger OnValidate()
             var
-                TransferLineFunctions_LC: Codeunit "BET FN Transfer Line Functions";
                 BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
+                TransferLineFunctions_LC: Codeunit "BET FN Transfer Line Functions";
                 IdentNoTypeDefaultNotAllowedErr: Label 'Ident No Type Default is not allowed.';
             begin
                 if "BET FN Size" <> '' then
@@ -105,8 +105,8 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
 
             trigger OnValidate()
             var
-                TransferLineFunctions_LC: Codeunit "BET FN Transfer Line Functions";
                 BETFNDocumentLinesCheck: Codeunit "BET FN Document Lines Check";
+                TransferLineFunctions_LC: Codeunit "BET FN Transfer Line Functions";
                 IdentNoTypeDefaultNotAllowedErr: Label 'Ident No Type Default is not allowed.';
             begin
                 if "BET FN Colour" <> '' then
@@ -201,7 +201,7 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             DataClassification = CustomerContent;
             CaptionClass = '5079200,2,1,Transit';
             Caption = 'Transit Shortcut Dimension 1 Code';
-            TableRelation = "Dimension Value".Code where("Global Dimension No." = CONST(1));
+            TableRelation = "Dimension Value".Code where("Global Dimension No." = const(1));
 
             trigger OnValidate()
             begin
@@ -213,7 +213,7 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
             DataClassification = CustomerContent;
             CaptionClass = '5079200,2,2,Transit';
             Caption = 'Transit Shortcut Dimension 2 Code';
-            TableRelation = "Dimension Value".Code WHERE("Global Dimension No." = CONST(2));
+            TableRelation = "Dimension Value".Code where("Global Dimension No." = const(2));
 
             trigger OnValidate()
             begin
@@ -291,7 +291,7 @@ tableextension 5079431 "BET FN Transfer Line Ext" extends "Transfer Line"
         field(5232651; "BET FN Colour Description"; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = field("Item No."),
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
                                                                                 "Colour Code" = field("BET FN Colour")));
             Caption = 'Colour Description';
             Editable = false;

@@ -5,13 +5,7 @@
 /// </summary>
 codeunit 5079455 "BET FN Asm Info Pane Mgt Funcs"
 {
-    // beterna CLI 17.05.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD915 ausgelagert
-    // beterna KWE 22.07.2019 - "LookupItem_FN" OpenItemDetailsPage() auf COD ItemFunctions umgestellt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     /// <summary>
     /// Analog COD915.

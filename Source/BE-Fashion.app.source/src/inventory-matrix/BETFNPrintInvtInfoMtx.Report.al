@@ -498,8 +498,8 @@ report 5079316 "BET FN Print Invt Info Mtx"
 
             trigger OnAfterGetRecord()
             var
-                ColAss_LT: Record "BET FN Colours Assigned";
                 Colours_LT: Record "BET FN Colour";
+                ColAss_LT: Record "BET FN Colours Assigned";
                 Vendor_LT: Record Vendor;
             begin
                 if First_G then begin
@@ -572,43 +572,43 @@ report 5079316 "BET FN Print Invt Info Mtx"
     }
 
     var
-        Item_GT: Record Item;
-        ItemCat_GT: Record "Item Category";
         TempInventoryMatrix_GT: Record "BET FN Inventory Matrix" temporary;
         TempInventoryMatrixTest_GT: Record "BET FN Inventory Matrix" temporary;
-        VendorItemNo_G: Code[50];
-        Description_G: Text[50];
-        ColourText_G: Text[50];
+        Item_GT: Record Item;
+        ItemCat_GT: Record "Item Category";
+        First_G: Boolean;
+        FirstSizeRun_G: Boolean;
         NewSizeRun_G: Boolean;
         VendorNo_G: Code[20];
-        VendorName_G: Text[50];
-        FirstSizeRun_G: Boolean;
-        First_G: Boolean;
+        VendorItemNo_G: Code[50];
         LineFilter_G: Code[250];
-        SumText_G: Text[30];
-        ColourFilterText_G: Text[30];
-        SizeRunFilterText_G: Text[30];
-        SumLbl: Label 'Sum';
         BEDAV_Microsoft_Dynamics_NAV_FashionCaptionLbl: Label 'BEDAV Microsoft Dynamics NAV Fashion';
-        Sample_ReportingCaptionLbl: Label 'Sample Reporting';
-        Item_InfomatrixCaptionLbl: Label 'Item Infomatrix';
-        Shows_Inventory__Purchase__Sale__Sales_Order_and_Purchase_Order_for_all_sizes_of_an_item_CaptionLbl: Label 'Shows Inventory, Purchase, Sale, Sales Order and Purchase Order for all sizes of an item.';
-        Grouped_by_Item_Variant_and_LocationCaptionLbl: Label 'Grouped by Item Variant and Location';
-        Item_InfomatrixCaption_Control1117300055Lbl: Label 'Item Infomatrix';
+        BrandCaptionLbl: Label 'Brand';
+        ColourCaptionLbl: Label 'Colour';
         Company_CaptionLbl: Label 'Company:';
         DateCaptionLbl: Label 'Date';
-        UserCaptionLbl: Label 'User';
-        PageCaptionLbl: Label 'Page';
-        ItemCaptionLbl: Label 'Item';
-        BrandCaptionLbl: Label 'Brand';
-        Unit_PriceCaptionLbl: Label 'Unit Price';
+        Grouped_by_Item_Variant_and_LocationCaptionLbl: Label 'Grouped by Item Variant and Location';
         Item_CategoryCaptionLbl: Label 'Item Category';
-        Total_QuantityCaptionLbl: Label 'Total Quantity';
-        Line_TypeCaptionLbl: Label 'Line Type';
-        Vend_____House_ColourCaptionLbl: Label 'Vend.- / House-Colour';
-        LocationCaptionLbl: Label 'Location';
+        Item_InfomatrixCaption_Control1117300055Lbl: Label 'Item Infomatrix';
+        Item_InfomatrixCaptionLbl: Label 'Item Infomatrix';
+        ItemCaptionLbl: Label 'Item';
         ItemNoCaptionLbl: Label 'Item No.';
-        ColourCaptionLbl: Label 'Colour';
+        Line_TypeCaptionLbl: Label 'Line Type';
+        LocationCaptionLbl: Label 'Location';
+        PageCaptionLbl: Label 'Page';
+        Sample_ReportingCaptionLbl: Label 'Sample Reporting';
+        Shows_Inventory__Purchase__Sale__Sales_Order_and_Purchase_Order_for_all_sizes_of_an_item_CaptionLbl: Label 'Shows Inventory, Purchase, Sale, Sales Order and Purchase Order for all sizes of an item.';
+        SumLbl: Label 'Sum';
+        Total_QuantityCaptionLbl: Label 'Total Quantity';
+        Unit_PriceCaptionLbl: Label 'Unit Price';
+        UserCaptionLbl: Label 'User';
+        Vend_____House_ColourCaptionLbl: Label 'Vend.- / House-Colour';
+        ColourFilterText_G: Text[30];
+        SizeRunFilterText_G: Text[30];
+        SumText_G: Text[30];
+        ColourText_G: Text[50];
+        Description_G: Text[50];
+        VendorName_G: Text[50];
 
     procedure TypeToShow(LineFilter_P: Code[250]; ColourFilterText_P: Text[30]; SizeRunFilterText_P: Text[30])
     begin

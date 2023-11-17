@@ -214,12 +214,12 @@ report 5079326 "BET FN Create Commission Calcu"
     var
         SumComLine_GT: Record "BET FN Commission Calcu Ln";
         DialogManagement_GC: Codeunit "BET FN Dialog Mgt";
+        NewDoc_G: Boolean;
         DocNo_G: Code[20];
-        DocType_G: Option "Sales Invoice","Sales Credit Memo","Purchas Invoice","Purchase Credit Memo";
         Amt_G: Decimal;
-        AmtLCY_G: Decimal;
         AmtinclVAT_G: Decimal;
         AmtinclVAT_LCY_G: Decimal;
-        NewDoc_G: Boolean;
+        AmtLCY_G: Decimal;
+        DocType_G: Option "Sales Invoice","Sales Credit Memo","Purchas Invoice","Purchase Credit Memo";
 }
 

@@ -12,29 +12,25 @@ page 5407827 "BET FN Document Foo Setup Crd"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Allgemein)
             {
                 field("Report ID"; Rec."Report ID")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Report ID.';
+                    ToolTip = 'Specifies the Report ID.';
                 }
                 field("Language Code"; Rec."Language Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Language Code.';
+                    ToolTip = 'Specifies the Language Code.';
                 }
                 field("Country/Region Code"; Rec."Country/Region Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Country/Region Code.';
+                    ToolTip = 'Specifies the Country/Region Code.';
                 }
                 field(Type; Rec.Type)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Type.';
+                    ToolTip = 'Specifies the Type.';
                 }
             }
             group(Texte)
@@ -45,26 +41,22 @@ page 5407827 "BET FN Document Foo Setup Crd"
                     Caption = 'Spalte 1';
                     field("Footer Column 1 Row 1"; Rec."Footer Column 1 Row 1")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Footer Column 1 Row 1.';
+                        ToolTip = 'Specifies the Footer Column 1 Row 1.';
                         Caption = 'Row 1';
                     }
                     field("Footer Column 1 Row 2"; Rec."Footer Column 1 Row 2")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Footer Column 1 Row 2.';
+                        ToolTip = 'Specifies the Footer Column 1 Row 2.';
                         Caption = 'Row 2';
                     }
                     field("Footer Column 1 Row 3"; Rec."Footer Column 1 Row 3")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Footer Column 1 Row 3.';
+                        ToolTip = 'Specifies the Footer Column 1 Row 3.';
                         Caption = 'Row 3';
                     }
                     field("Footer Column 1 Row 4"; Rec."Footer Column 1 Row 4")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Footer Column 1 Row 4.';
+                        ToolTip = 'Specifies the Footer Column 1 Row 4.';
                         Caption = 'Row 4';
                     }
                 }
@@ -73,26 +65,22 @@ page 5407827 "BET FN Document Foo Setup Crd"
                     Caption = 'Spalte 2';
                     field("Footer Column 2 Row 1"; Rec."Footer Column 2 Row 1")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Footer Column 2 Row 1.';
+                        ToolTip = 'Specifies the Footer Column 2 Row 1.';
                         Caption = 'Row 1';
                     }
                     field("Footer Column 2 Row 2"; Rec."Footer Column 2 Row 2")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Footer Column 2 Row 2.';
+                        ToolTip = 'Specifies the Footer Column 2 Row 2.';
                         Caption = 'Row 2';
                     }
                     field("Footer Column 2 Row 3"; Rec."Footer Column 2 Row 3")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Footer Column 2 Row 3.';
+                        ToolTip = 'Specifies the Footer Column 2 Row 3.';
                         Caption = 'Row 3';
                     }
                     field("Footer Column 2 Row 4"; Rec."Footer Column 2 Row 4")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Footer Column 2 Row 4.';
+                        ToolTip = 'Specifies the Footer Column 2 Row 4.';
                         Caption = 'Row 4';
                     }
                 }
@@ -101,26 +89,22 @@ page 5407827 "BET FN Document Foo Setup Crd"
                     Caption = 'Spalte 3';
                     field("Footer Column 3 Row 1"; Rec."Footer Column 3 Row 1")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Footer Column 3 Row 1.';
+                        ToolTip = 'Specifies the Footer Column 3 Row 1.';
                         Caption = 'Row 1';
                     }
                     field("Footer Column 3 Row 2"; Rec."Footer Column 3 Row 2")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Footer Column 3 Row 2.';
+                        ToolTip = 'Specifies the Footer Column 3 Row 2.';
                         Caption = 'Row 2';
                     }
                     field("Footer Column 3 Row 3"; Rec."Footer Column 3 Row 3")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Footer Column 3 Row 3.';
+                        ToolTip = 'Specifies the Footer Column 3 Row 3.';
                         Caption = 'Row 3';
                     }
                     field("Footer Column 3 Row 4"; Rec."Footer Column 3 Row 4")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Footer Column 3 Row 4.';
+                        ToolTip = 'Specifies the Footer Column 3 Row 4.';
                         Caption = 'Row 4';
                     }
                 }
@@ -129,40 +113,34 @@ page 5407827 "BET FN Document Foo Setup Crd"
                     Caption = 'Spalte 4';
                     field("Footer Column 4 Row 1"; Rec."Footer Column 4 Row 1")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Footer Column 4 Row 1.';
+                        ToolTip = 'Specifies the Footer Column 4 Row 1.';
                         Caption = 'Row 1';
                     }
                     field("Footer Column 4 Row 2"; Rec."Footer Column 4 Row 2")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Footer Column 4 Row 2.';
+                        ToolTip = 'Specifies the Footer Column 4 Row 2.';
                         Caption = 'Row 2';
                     }
                     field("Footer Column 4 Row 3"; Rec."Footer Column 4 Row 3")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Footer Column 4 Row 3.';
+                        ToolTip = 'Specifies the Footer Column 4 Row 3.';
                         Caption = 'Row 3';
                     }
                     field("Footer Column 4 Row 4"; Rec."Footer Column 4 Row 4")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Footer Column 4 Row 4.';
+                        ToolTip = 'Specifies the Footer Column 4 Row 4.';
                         Caption = 'Row 4';
                     }
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079223; Links)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079224; Notes)
             {
-                ApplicationArea = All;
             }
         }
     }

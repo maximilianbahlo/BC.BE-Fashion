@@ -60,7 +60,7 @@ page 5079398 "BET FN Location Attribute"
     }
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(LocationAttributeValues)
             {
@@ -68,7 +68,7 @@ page 5079398 "BET FN Location Attribute"
                 Caption = 'Location Attribute Values';
                 Enabled = ValuesDrillDownVisible;
                 Image = CalculateInventory;
-                RunObject = Page "BET FN Loc Attr Values";
+                RunObject = page "BET FN Loc Attr Values";
                 RunPageLink = "Attribute ID" = field(ID);
                 ToolTip = 'Opens a window in which you can define the values for the selected location attribute.';
             }
@@ -77,7 +77,7 @@ page 5079398 "BET FN Location Attribute"
                 ApplicationArea = Basic, Suite;
                 Caption = 'Translations';
                 Image = Translations;
-                RunObject = Page "BET FN Loc Attr Translations";
+                RunObject = page "BET FN Loc Attr Translations";
                 RunPageLink = "Attribute ID" = field(ID);
                 ToolTip = 'Opens a window in which you can define the translations for the selected location attribute.';
             }

@@ -4,15 +4,7 @@
 /// </summary>
 codeunit 5138719 "BET FN PstdPhysInvtRecHdr Func"
 {
-    // beterna CLI 31.07.19 Objekt angelegt, Code-Isolierung: - FN-Funktionen aus TAB5881 "Pstd. Phys. Invt. Record Hdr" ausgelagert:
-    //                                                             - FindFirstAllowedRec_FN
-    //                                                             - FindNextAllowedRec_FN
-    //                                                             - ErrorIfUserIsNotWhseEmployee_FN
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure FindFirstAllowedRec_FN(var PstdPhysInvtRecordHdr_PT: Record "Pstd. Phys. Invt. Record Hdr"; Which_P: Text[1024]): Boolean
     var
@@ -47,8 +39,8 @@ codeunit 5138719 "BET FN PstdPhysInvtRecHdr Func"
     var
         PostedPhysInvtRecHeader_LT: Record "Pstd. Phys. Invt. Record Hdr";
         WMSManagement_LC: Codeunit "WMS Management";
-        RealSteps_L: Integer;
         NextSteps_L: Integer;
+        RealSteps_L: Integer;
     begin
         // beterna CLI 31.07.19 aus TAB5881 "Pstd. Phys. Invt. Record Hdr"
         // copy from Whse. Shipment HEader

@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5232554 "BET FN Customer Functions"
 {
-    // beterna KWE 16.08.2019 - angelegt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     /// <summary>
     /// Check if deletion is allowed (Customer hierarchy).

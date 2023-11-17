@@ -11,7 +11,6 @@ table 5407685 "BET FN MDE Cue"
         field(1; "Primary Key"; Integer)
         {
             Caption = 'Primary Key';
-            DataClassification = CustomerContent;
         }
         field(2; "Location Filter"; Code[10])
         {
@@ -36,8 +35,8 @@ table 5407685 "BET FN MDE Cue"
         }
         field(5; "Whse. Single Picks (unsigned)"; Integer)
         {
-            CalcFormula = count("Warehouse Activity Header" WHERE(Type = const(Pick),
-                                                                   "Location Code" = FIELD("Location Filter"),
+            CalcFormula = count("Warehouse Activity Header" where(Type = const(Pick),
+                                                                   "Location Code" = field("Location Filter"),
                                                                    "Assigned User ID" = const(''),
                                                                    "BET FN Picking Type" = const("Single Order")));
             Caption = 'Whse. Single Picks (unsigned)';
@@ -56,7 +55,7 @@ table 5407685 "BET FN MDE Cue"
         }
         field(7; "Whse. Multi Picks (unsigned)"; Integer)
         {
-            CalcFormula = count("Warehouse Activity Header" WHERE(Type = const(Pick),
+            CalcFormula = count("Warehouse Activity Header" where(Type = const(Pick),
                                                                    "Location Code" = field("Location Filter"),
                                                                    "Assigned User ID" = const(''),
                                                                    "BET FN Picking Type" = const("Multi Order")));

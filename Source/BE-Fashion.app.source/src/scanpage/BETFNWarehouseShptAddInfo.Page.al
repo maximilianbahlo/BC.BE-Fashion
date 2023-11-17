@@ -10,17 +10,17 @@ page 5407519 "BET FN Warehouse Shpt Add Info"
     PageType = Card;
     SourceTable = "Warehouse Shipment Header";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Allgemein)
             {
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                     Editable = false;
                 }
             }

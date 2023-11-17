@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5138706 "BET FN Purchase Cmt Ln Funcs"
 {
-    // beterna KWE 05.08.2019 - angelegt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure ShowPurchComment_FN(DocType_P: Integer; No_P: Code[20]; LineNo_P: Integer)
     var

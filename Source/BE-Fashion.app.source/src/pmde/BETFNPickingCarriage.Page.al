@@ -11,7 +11,7 @@ page 5407697 "BET FN Picking Carriage"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Allgemein)
             {
@@ -76,7 +76,7 @@ page 5407697 "BET FN Picking Carriage"
                 SubPageLink = "Document No." = field("No.");
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079201; Notes)
             {
@@ -91,14 +91,14 @@ page 5407697 "BET FN Picking Carriage"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             action(Picks)
             {
                 ApplicationArea = Warehouse;
                 Caption = 'Picks';
                 Image = PickLines;
-                RunObject = Page "Warehouse Activity List";
+                RunObject = page "Warehouse Activity List";
                 RunPageLink = "BET FN Picking Carriage No" = field("No.");
                 ToolTip = 'View the related picks.';
             }

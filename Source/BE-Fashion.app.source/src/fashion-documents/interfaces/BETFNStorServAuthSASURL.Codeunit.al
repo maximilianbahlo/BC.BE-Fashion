@@ -12,7 +12,7 @@ codeunit 5079293 "BET FN Stor Serv Auth SAS URL" implements "Storage Service Aut
     var
         Uri: Codeunit Uri;
         UriBuilder: Codeunit "Uri Builder";
-        UriText, QueryText : Text;
+        QueryText, UriText : Text;
     begin
         UriText := HttpRequest.GetRequestUri();
         UriBuilder.Init(UriText);

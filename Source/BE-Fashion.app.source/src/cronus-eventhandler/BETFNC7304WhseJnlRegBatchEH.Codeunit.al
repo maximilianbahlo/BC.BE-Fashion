@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407624 "BET FN C7304WhseJnlRegBatchEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse. Jnl.-Register Batch", "OnBeforeRegisterLines", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse. Jnl.-Register Batch", OnBeforeRegisterLines, '', false, false)]
     local procedure OnBeforeRegisterLines_FN(var WarehouseJournalLine: Record "Warehouse Journal Line"; var TempTrackingSpecification: Record "Tracking Specification" temporary)
     var
         WHSGoodDataMgt_LC: Codeunit "BET FN Whse Good Data Mgt";
@@ -13,7 +13,7 @@ codeunit 5407624 "BET FN C7304WhseJnlRegBatchEH"
         WHSGoodDataMgt_LC.CheckBinForWhseJnlLine(WarehouseJournalLine, true);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, 7304, "OnBeforeCode", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse. Jnl.-Register Batch", OnBeforeCode, '', false, false)]
     local procedure OnBeforeCode_FN(var WarehouseJournalLine: Record "Warehouse Journal Line"; var HideDialog: Boolean; var SuppressCommit: Boolean; var IsHandled: Boolean)
     var
         MDEPhysInventoryMgt_LC: Codeunit "BET FN MDE Phys Inventory Mgt";

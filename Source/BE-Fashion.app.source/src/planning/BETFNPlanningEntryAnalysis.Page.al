@@ -16,17 +16,16 @@ page 5138666 "BET FN Planning Entry Analysis"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Levels)
             {
                 Caption = 'Levels';
                 field(SetupLevel1; PlanSetup_GT."OTB Level 1")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the SetupLevel1.';
+                    ToolTip = 'Specifies the SetupLevel1.';
                     Caption = 'Level1';
-                    TableRelation = "BET FN Planning Level"."Index Code" WHERE(Activated = const(true));
+                    TableRelation = "BET FN Planning Level"."Index Code" where(Activated = const(true));
 
                     trigger OnValidate()
                     begin
@@ -35,10 +34,9 @@ page 5138666 "BET FN Planning Entry Analysis"
                 }
                 field(SetupLevel2; PlanSetup_GT."OTB Level 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the SetupLevel2.';
+                    ToolTip = 'Specifies the SetupLevel2.';
                     Caption = 'Level2';
-                    TableRelation = "BET FN Planning Level"."Index Code" WHERE(Activated = const(true));
+                    TableRelation = "BET FN Planning Level"."Index Code" where(Activated = const(true));
 
                     trigger OnValidate()
                     begin
@@ -47,8 +45,7 @@ page 5138666 "BET FN Planning Entry Analysis"
                 }
                 field(SetupLevel3; PlanSetup_GT."OTB Level 3")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the SetupLevel3.';
+                    ToolTip = 'Specifies the SetupLevel3.';
                     Caption = 'Level3';
                     TableRelation = "BET FN Planning Level"."Index Code" where(Activated = const(true));
 
@@ -59,8 +56,7 @@ page 5138666 "BET FN Planning Entry Analysis"
                 }
                 field(SetupLevel4; PlanSetup_GT."OTB Level 4")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the SetupLevel4.';
+                    ToolTip = 'Specifies the SetupLevel4.';
                     Caption = 'Level4';
                     TableRelation = "BET FN Planning Level"."Index Code" where(Activated = const(true));
 
@@ -75,170 +71,148 @@ page 5138666 "BET FN Planning Entry Analysis"
                 Caption = 'Filter';
                 field(DateFilter; FilterArray_G[1])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the DateFilter.';
+                    ToolTip = 'Specifies the DateFilter.';
                     Caption = 'Date Filter';
                 }
                 field(LocFilter; FilterArray_G[2])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the LocFilter.';
+                    ToolTip = 'Specifies the LocFilter.';
                     Caption = 'Location Filter';
                     TableRelation = Location;
                 }
                 field(ItemCatFilter; FilterArray_G[3])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the ItemCatFilter.';
+                    ToolTip = 'Specifies the ItemCatFilter.';
                     Caption = 'Item Category Filter';
                     TableRelation = "Item Category";
                 }
                 field(MainWGFilter; FilterArray_G[4])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the MainWGFilter.';
+                    ToolTip = 'Specifies the MainWGFilter.';
                     Caption = 'Main Waregroup Filter';
                     TableRelation = "BET FN Main Waregroup";
                     Visible = false;
                 }
                 field(DivisionFilter; FilterArray_G[5])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the DivisionFilter.';
+                    ToolTip = 'Specifies the DivisionFilter.';
                     Caption = 'Division Filter';
                     TableRelation = "BET FN Division";
                     Visible = false;
                 }
                 field(BrandFilter; FilterArray_G[6])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the BrandFilter.';
+                    ToolTip = 'Specifies the BrandFilter.';
                     Caption = 'Brand Filter';
                     TableRelation = "BET FN Brand";
                     Visible = false;
                 }
                 field(VendorFilter; FilterArray_G[7])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Filter.';
+                    ToolTip = 'Specifies the Vendor Filter.';
                     Caption = 'Vendor Filter';
                     TableRelation = Vendor;
                     Visible = false;
                 }
                 field(AgentFilter; FilterArray_G[8])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the AgentFilter.';
+                    ToolTip = 'Specifies the AgentFilter.';
                     Caption = 'Agent Filter';
                     TableRelation = "BET FN Agent";
                     Visible = false;
                 }
                 field(CustomerFilter; FilterArray_G[9])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the CustomerFilter.';
+                    ToolTip = 'Specifies the CustomerFilter.';
                     Caption = 'Customer Filter';
                     TableRelation = Customer;
                     Visible = false;
                 }
                 field(SeasonFilter; FilterArray_G[10])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the SeasonFilter.';
+                    ToolTip = 'Specifies the SeasonFilter.';
                     Caption = 'Season Filter';
                     TableRelation = "BET FN Season";
                     Visible = false;
                 }
                 field(FDim1Filter; FilterArray_G[11])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the FDim1Filter.';
+                    ToolTip = 'Specifies the FDim1Filter.';
                     Caption = 'FDim1 Filter';
                     TableRelation = "BET FN Fashion Dimension 1";
                     Visible = false;
                 }
                 field(FDim2Filter; FilterArray_G[12])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the FDim2Filter.';
+                    ToolTip = 'Specifies the FDim2Filter.';
                     Caption = 'FDim2 Filter';
                     TableRelation = "BET FN Fashion Dimension 2";
                     Visible = false;
                 }
                 field(FDim3Filter; FilterArray_G[13])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the FDim3Filter.';
+                    ToolTip = 'Specifies the FDim3Filter.';
                     Caption = 'FDim3 Filter';
                     TableRelation = "BET FN Fashion Dimension 3";
                     Visible = false;
                 }
                 field(FDim4Filter; FilterArray_G[14])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the FDim4Filter.';
+                    ToolTip = 'Specifies the FDim4Filter.';
                     Caption = 'FDim4 Filter';
                     TableRelation = "BET FN Fashion Dimension 4";
                     Visible = false;
                 }
                 field(FDim5Filter; FilterArray_G[15])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the FDim5Filter.';
+                    ToolTip = 'Specifies the FDim5Filter.';
                     Caption = 'FDim5 Filter';
                     TableRelation = "BET FN Fashion Dimension 5";
                     Visible = false;
                 }
                 field(FDim6Filter; FilterArray_G[16])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the FDim6Filter.';
+                    ToolTip = 'Specifies the FDim6Filter.';
                     Caption = 'FDim6 Filter';
                     TableRelation = "BET FN Fashion Dimension 6";
                     Visible = false;
                 }
                 field(FDim7Filter; FilterArray_G[17])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Fashion Dimension 7Filter.';
+                    ToolTip = 'Specifies the Fashion Dimension 7Filter.';
                     Caption = 'FDim7 Filter';
                     TableRelation = "BET FN Fashion Dimension 7";
                     Visible = false;
                 }
                 field(FDim8Filter; FilterArray_G[18])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Fashion Dimension 8Filter.';
+                    ToolTip = 'Specifies the Fashion Dimension 8Filter.';
                     Caption = 'FDim8 Filter';
                     TableRelation = "BET FN Fashion Dimension 8";
                     Visible = false;
                 }
                 field(FDim9Filter; FilterArray_G[19])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Fashion Dimension 9Filter.';
+                    ToolTip = 'Specifies the Fashion Dimension 9Filter.';
                     Caption = 'FDim9 Filter';
                     TableRelation = "BET FN Fashion Dimension 9";
                     Visible = false;
                 }
                 field(FDim10Filter; FilterArray_G[20])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Fashion Dimension 10Filter.';
+                    ToolTip = 'Specifies the Fashion Dimension 10Filter.';
                     Caption = 'FDim10 Filter';
                     TableRelation = "BET FN Fashion Dimension 10";
                     Visible = false;
                 }
                 field(HideEmptyLines; HideEmptyLines_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the HideEmptyLines.';
+                    ToolTip = 'Specifies the HideEmptyLines.';
                     Caption = 'Hide empty lines';
                 }
                 field(CreateByQuery; CreateByQuery_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the CreateByQuery.';
+                    ToolTip = 'Specifies the CreateByQuery.';
                     Caption = 'Create by Query';
                 }
             }
@@ -250,8 +224,7 @@ page 5138666 "BET FN Planning Entry Analysis"
                 ShowAsTree = true;
                 field(Indentation; Rec.Indentation)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Indentation.';
+                    ToolTip = 'Specifies the Indentation.';
                     Caption = 'Level';
                     Editable = false;
                     Enabled = false;
@@ -259,107 +232,92 @@ page 5138666 "BET FN Planning Entry Analysis"
                 }
                 field("Entry No."; Rec."Entry No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Entry No.';
+                    ToolTip = 'Specifies the Entry No.';
                     Visible = false;
                 }
                 field("Line Type"; Rec."Line Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Line Type.';
+                    ToolTip = 'Specifies the Line Type.';
                     Visible = false;
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                     StyleExpr = Style_G;
                 }
                 field("Level 1 Description"; Rec."Level 1 Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Level 1 Description.';
+                    ToolTip = 'Specifies the Level 1 Description.';
                     Caption = 'Level 1';
                     StyleExpr = Style_G;
                     Visible = false;
                 }
                 field("Level 2 Description"; Rec."Level 2 Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Level 2 Description.';
+                    ToolTip = 'Specifies the Level 2 Description.';
                     Caption = 'Level 2';
                     StyleExpr = Style_G;
                     Visible = false;
                 }
                 field("Level 3 Description"; Rec."Level 3 Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Level 3 Description.';
+                    ToolTip = 'Specifies the Level 3 Description.';
                     Caption = 'Level 3';
                     StyleExpr = Style_G;
                     Visible = false;
                 }
                 field("Level 4 Description"; Rec."Level 4 Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Level 4 Description.';
+                    ToolTip = 'Specifies the Level 4 Description.';
                     Caption = 'Level 4';
                     StyleExpr = Style_G;
                     Visible = false;
                 }
                 field(Level1; Rec.Level1)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Level1.';
+                    ToolTip = 'Specifies the Level1.';
                     StyleExpr = Style_G;
                     Visible = false;
                 }
                 field(Level2; Rec.Level2)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Level2.';
+                    ToolTip = 'Specifies the Level2.';
                     StyleExpr = Style_G;
                     Visible = false;
                 }
                 field(Level3; Rec.Level3)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Level3.';
+                    ToolTip = 'Specifies the Level3.';
                     StyleExpr = Style_G;
                     Visible = false;
                 }
                 field(Level4; Rec.Level4)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Level4.';
+                    ToolTip = 'Specifies the Level4.';
                     StyleExpr = Style_G;
                     Visible = false;
                 }
                 field("Plan Sales Amount"; Rec."Plan Sales Amount")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Plan Sales Amount.';
+                    ToolTip = 'Specifies the Plan Sales Amount.';
                     DecimalPlaces = 0 : 0;
                     StyleExpr = Style_G;
                 }
                 field("Purchase Value Sales"; Rec."Purchase Value Sales")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchase Value Sales.';
+                    ToolTip = 'Specifies the Purchase Value Sales.';
                     DecimalPlaces = 0 : 0;
                     StyleExpr = Style_G;
                 }
                 field("Purchase Value"; Rec."Purchase Value")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchase Value.';
+                    ToolTip = 'Specifies the Purchase Value.';
                     DecimalPlaces = 0 : 0;
                     StyleExpr = Style_G;
                 }
                 field("Purchase Quantity"; Rec."Purchase Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchase Quantity.';
+                    ToolTip = 'Specifies the Purchase Quantity.';
                     DecimalPlaces = 0 : 0;
                     StyleExpr = Style_G;
                 }
@@ -369,13 +327,12 @@ page 5138666 "BET FN Planning Entry Analysis"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(Calculate)
             {
-                ApplicationArea = All;
                 Caption = 'Calculate';
-                Tooltip = 'Calculate';
+                ToolTip = 'Calculate';
                 Image = Calculate;
 
                 trigger OnAction()
@@ -435,10 +392,10 @@ page 5138666 "BET FN Planning Entry Analysis"
 
     var
         PlanSetup_GT: Record "BET FN Planning Setup";
-        FilterArray_G: array[20] of Text;
-        HideEmptyLines_G: Boolean;
-        Style_G: Text;
         CreateByQuery_G: Boolean;
+        HideEmptyLines_G: Boolean;
+        FilterArray_G: array[20] of Text;
+        Style_G: Text;
 
     procedure CalculateValues()
     var

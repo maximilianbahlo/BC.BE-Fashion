@@ -9,7 +9,7 @@ page 5407611 "BET FN Standard Unit Costs"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(General)
             {

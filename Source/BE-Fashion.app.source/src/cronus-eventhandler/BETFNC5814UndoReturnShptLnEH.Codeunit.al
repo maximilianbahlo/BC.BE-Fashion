@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407748 "BET FN C5814UndoReturnShptLnEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Return Shipment Line", "OnAfterCopyItemJnlLineFromReturnShpt", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Return Shipment Line", OnAfterCopyItemJnlLineFromReturnShpt, '', false, false)]
     local procedure OnAfterCopyItemJnlLineFromReturnShpt_FN(var ItemJournalLine: Record "Item Journal Line"; ReturnShipmentHeader: Record "Return Shipment Header"; ReturnShipmentLine: Record "Return Shipment Line")
     var
         UndoRetShipLineFunctions_LC: Codeunit "BET FN Undo Ret Shpt Ln Funcs";
@@ -13,7 +13,7 @@ codeunit 5407748 "BET FN C5814UndoReturnShptLnEH"
         UndoRetShipLineFunctions_LC.FillFNFieldsInPostItemJnlLine(ReturnShipmentLine, ItemJournalLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Return Shipment Line", "OnBeforeCheckReturnShptLine", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Undo Return Shipment Line", OnBeforeCheckReturnShptLine, '', false, false)]
     local procedure OnBeforeCheckReturnShptLine_FN(var ReturnShptLine: Record "Return Shipment Line"; var IsHandled: Boolean)
     var
         BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";

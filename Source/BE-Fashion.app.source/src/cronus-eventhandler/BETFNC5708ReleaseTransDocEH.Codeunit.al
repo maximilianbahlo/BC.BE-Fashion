@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407874 "BET FN C5708ReleaseTransDocEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Transfer Document", "OnBeforeReleaseTransferDoc", '', true, true)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Transfer Document", OnBeforeReleaseTransferDoc, '', true, true)]
     local procedure OnBeforeReleaseTransferDoc_FN(var TransferHeader: Record "Transfer Header")
     var
         WHSGoodDataMgt_LC: Codeunit "BET FN Whse Good Data Mgt";
@@ -13,7 +13,7 @@ codeunit 5407874 "BET FN C5708ReleaseTransDocEH"
         WHSGoodDataMgt_LC.TransferHeaderFindZonesForHeader(TransferHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Transfer Document", "OnBeforeReopenTransferDoc", '', true, true)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Transfer Document", OnBeforeReopenTransferDoc, '', true, true)]
     local procedure OnBeforeReopenTransferDoc_FN(var TransferHeader: Record "Transfer Header")
     var
         WHSGoodDataMgt_LC: Codeunit "BET FN Whse Good Data Mgt";

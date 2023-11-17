@@ -12,60 +12,50 @@ table 5079323 "BET FN Label Prt Job Item Fltr"
         field(1; "Item No."; Code[20])
         {
             Caption = 'Item No.';
-            DataClassification = CustomerContent;
             TableRelation = Item;
         }
         field(2; "Variant Code"; Code[10])
         {
             Caption = 'Variant Code';
-            DataClassification = CustomerContent;
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(3; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(4; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(5; Size; Code[10])
         {
             Caption = 'Size Code';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(6; "Location Code"; Code[10])
         {
             Caption = 'Location Code';
-            DataClassification = CustomerContent;
             TableRelation = Location;
         }
         field(7; "Zone Code"; Code[10])
         {
             Caption = 'Zone Code';
-            DataClassification = CustomerContent;
             TableRelation = Zone.Code where("Location Code" = field("Location Code"));
         }
         field(8; "Bin Code"; Code[20])
         {
             Caption = 'Bin Code';
-            DataClassification = CustomerContent;
             TableRelation = Bin.Code where("Location Code" = field("Location Code"));
         }
         field(9; "Serial No."; Code[50])
         {
             Caption = 'Serial No.';
-            DataClassification = CustomerContent;
         }
         field(10; "Lot No."; Code[50])
         {
             Caption = 'Lot No.';
-            DataClassification = CustomerContent;
         }
     }
 

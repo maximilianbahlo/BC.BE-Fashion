@@ -10,10 +10,11 @@ page 5594081 "BET FN Inventory Val."
     PageType = Document;
     RefreshOnActivate = true;
     SourceTable = "BET FN Inventory Val. Header";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -21,7 +22,6 @@ page 5594081 "BET FN Inventory Val."
                 field(No; Rec."No.")
                 {
                     Importance = Promoted;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
@@ -33,19 +33,16 @@ page 5594081 "BET FN Inventory Val."
                 field(Description; Rec.Description)
                 {
                     Importance = Promoted;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Description.';
                 }
                 field(Status; Rec.Status)
                 {
                     Editable = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Status.';
                 }
                 field(AgingType; Rec."Aging Type")
                 {
                     Importance = Promoted;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Aging Type.';
 
                     trigger OnValidate()
@@ -55,29 +52,24 @@ page 5594081 "BET FN Inventory Val."
                 }
                 field(ReferenceDate; Rec."Reference Date")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Reference Date.';
                 }
                 field(ReferenceSeason; Rec."Reference Season")
                 {
                     Editable = Rec."Aging Type" = Rec."Aging Type"::Season;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Reference Season.';
                 }
                 field(InitialDepreciation; Rec."Initial Depreciation")
                 {
                     Importance = Additional;
                     ToolTip = 'Initializing the inventory valuation for old items, outside of the inventory valuation levels.';
-                    ApplicationArea = All;
                 }
                 field(CreationDate; Rec."Creation Date")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Creation Date.';
                 }
                 field(CreatedBy; Rec."Created by")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Created by.';
                 }
             }
@@ -86,22 +78,18 @@ page 5594081 "BET FN Inventory Val."
                 Caption = 'Filter';
                 field(LocationGroupCode; Rec."Location Group Code")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Location Group Code.';
                 }
                 field(LocationFilter; Rec."Location Filter")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Location Filter.';
                 }
                 field(ItemNoFilter; Rec."Item No. Filter")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Item No. Filter.';
                 }
                 field(InventoryPostingGroupFilter; Rec."Inventory Posting Group Filter")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Inventory Posting Group Filter.';
                 }
             }
@@ -109,7 +97,6 @@ page 5594081 "BET FN Inventory Val."
             {
                 SubPageLink = "Document No." = field("No.");
                 UpdatePropagation = Both;
-                ApplicationArea = All;
             }
             group(Revaluation)
             {
@@ -118,42 +105,35 @@ page 5594081 "BET FN Inventory Val."
                 {
                     field(PostingDateRevaluation; Rec."Posting Date Revaluation")
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the Posting Date Revaluation.';
                     }
                     field(PostedByDate; Rec."Posted by Date")
                     {
                         Editable = false;
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the Posted by Date.';
                     }
                     field(GenBusPostingGroup; Rec."Gen. Bus. Posting Group")
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the Gen. Bus. Posting Group.';
                     }
                     field(JournalTemplateName; Rec."Journal Template Name")
                     {
                         Editable = false;
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the Journal Template Name.';
                     }
                     field(JournalBatchName; Rec."Journal Batch Name")
                     {
                         Editable = false;
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the Journal Batch Name.';
                     }
                     field(JournalCreated; Rec."Journal Created")
                     {
                         Editable = false;
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the Journal Created.';
                     }
                     field(RevaluationPosted; Rec."Revaluation Posted")
                     {
                         Editable = false;
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the Revaluation Posted.';
                     }
                 }
@@ -162,12 +142,10 @@ page 5594081 "BET FN Inventory Val."
                     Caption = 'Journal';
                     field(InventoryValueCalculated; Rec."Inventory Value (Calculated)")
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the Inventory Value (Calculated).';
                     }
                     field(InventoryValueRevalued; Rec."Inventory Value (Revalued)")
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the Inventory Value (Revalued).';
                     }
                 }
@@ -176,43 +154,37 @@ page 5594081 "BET FN Inventory Val."
                     Caption = 'Entries';
                     field(TotalRevaluationQuantity; Rec."Total Revaluation Quantity")
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the Total Revaluation Quantity.';
                     }
                     field(TotalRevaluationAmount; Rec."Total Revaluation Amount")
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the Total Revaluation Amount.';
                     }
                     field(TotalNewCostAmount; Rec."Total New Cost Amount")
                     {
-                        ApplicationArea = All;
                         ToolTip = 'Specifies the Total New Cost Amount.';
                     }
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control5079227; "BET FN Inventory Val. Stat.")
             {
                 SubPageLink = "No." = field("No.");
-                ApplicationArea = All;
             }
             systempart(Control5079225; Notes)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079226; Links)
             {
-                ApplicationArea = All;
             }
         }
     }
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("Inventory Valuation")
             {
@@ -221,7 +193,6 @@ page 5594081 "BET FN Inventory Val."
                 {
                     Caption = 'Statistics';
                     Image = Statistics;
-                    ApplicationArea = All;
                     ToolTip = 'Statistics';
 
                     trigger OnAction()
@@ -237,7 +208,6 @@ page 5594081 "BET FN Inventory Val."
                 {
                     Caption = 'Calculate Inventory Value';
                     Image = CalculateInventory;
-                    ApplicationArea = All;
                     ToolTip = 'Calculate Inventory Value';
 
                     trigger OnAction()
@@ -255,7 +225,6 @@ page 5594081 "BET FN Inventory Val."
                 {
                     Caption = 'Calculate Depreciation %';
                     Image = Discount;
-                    ApplicationArea = All;
                     ToolTip = 'Calculate Depreciation %';
 
                     trigger OnAction()
@@ -277,7 +246,6 @@ page 5594081 "BET FN Inventory Val."
                 {
                     Caption = 'Reopen';
                     Image = ReOpen;
-                    ApplicationArea = All;
                     ToolTip = 'Reopen';
 
                     trigger OnAction()
@@ -289,7 +257,6 @@ page 5594081 "BET FN Inventory Val."
                 {
                     Caption = 'Release';
                     Image = ReleaseDoc;
-                    ApplicationArea = All;
                     ToolTip = 'Release';
 
                     trigger OnAction()
@@ -305,7 +272,6 @@ page 5594081 "BET FN Inventory Val."
                 {
                     Caption = 'Create Journal';
                     Image = Journal;
-                    ApplicationArea = All;
                     ToolTip = 'Create Journal';
 
                     trigger OnAction()
@@ -322,7 +288,6 @@ page 5594081 "BET FN Inventory Val."
                 {
                     Caption = 'Open Journal';
                     Image = OpenJournal;
-                    ApplicationArea = All;
                     ToolTip = 'Open Journal';
 
                     trigger OnAction()
@@ -346,8 +311,7 @@ page 5594081 "BET FN Inventory Val."
                 {
                     Caption = 'Post';
                     Image = PostDocument;
-                    ShortCutKey = 'F11';
-                    ApplicationArea = All;
+                    ShortcutKey = 'F11';
                     ToolTip = 'Post';
 
                     trigger OnAction()
@@ -362,7 +326,6 @@ page 5594081 "BET FN Inventory Val."
                 {
                     Caption = 'Navigate';
                     Image = Navigate;
-                    ApplicationArea = All;
                     ToolTip = 'Navigate';
 
                     trigger OnAction()
@@ -372,13 +335,12 @@ page 5594081 "BET FN Inventory Val."
                 }
             }
         }
-        area(reporting)
+        area(Reporting)
         {
             action(Print)
             {
                 Caption = 'Print';
                 Image = "Report";
-                ApplicationArea = All;
                 ToolTip = 'Print';
 
                 trigger OnAction()
@@ -462,9 +424,9 @@ page 5594081 "BET FN Inventory Val."
 
     var
         BETFNInventoryValMgt_GC: Codeunit "BET FN Inventory Val. Mgt.";
+        CalcDepreciation_Qst: Label 'Do you really want to calculate the depreciation?';
+        CalcLinesToRevaluate_Qst: Label 'Do you really want to calculate the lines to valuate?';
         CreateRevaluationJnl_Qst: Label 'Do you really want to create the revalation journal for %1?', Comment = '%1 = "BET FN Inventory Val. Header"."No."';
         PostRevaluation_Qst: Label 'Do you really want to post the revaluation?';
-        CalcLinesToRevaluate_Qst: Label 'Do you really want to calculate the lines to valuate?';
-        CalcDepreciation_Qst: Label 'Do you really want to calculate the depreciation?';
 }
 

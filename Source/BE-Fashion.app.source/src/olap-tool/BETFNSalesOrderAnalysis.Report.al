@@ -186,7 +186,7 @@ report 5407615 "BET FN Sales Order Analysis"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group("Evaluation Period")
                 {
@@ -591,34 +591,34 @@ report 5407615 "BET FN Sales Order Analysis"
     end;
 
     var
-        BETFNParamSalesOrdAnaly: Record "BET FN Param Sales Ord Analy";
         // ResultsSalesOrderAnalysis: Record "Results Sales Order Analysis";
         OLAPSetup: Record "BET FN OLAP Setup";
+        BETFNParamSalesOrdAnaly: Record "BET FN Param Sales Ord Analy";
         BETFNOLAPMgt: Codeunit "BET FN OLAP Mgt";
         Apostrophe: Char;
+        BrandDescription: Code[30];
+        EndDate: Date;
+        StartDate: Date;
+        SortKey: Enum "BET FN Param Sales Ord An SK";
+        SortOrder: Enum "BET FN Sort Order";
         ListID: Integer;
         RequestID: Integer;
+        CompanyName: Text;
+        CustomerName: Text;
+        ItemDescription: Text;
+        ObjectID: Text;
+        ReportName: Text;
+        ServerName: Text;
         AgentFilterText: Text[250];
         BrandFilterText: Text[250];
         CustomerFilterText: Text[250];
         DivisionFilterText: Text[250];
-        ItemFilterText: Text[250];
         ItemCategoryFilterText: Text[250];
+        ItemFilterText: Text[250];
         LocationFilterText: Text[250];
         MainWaregroupFilterText: Text[250];
         OrderTypeFilterText: Text[250];
         SeasonFilterText: Text[250];
         VendorFilterText: Text[250];
-        ReportName: Text;
-        ServerName: Text;
-        CompanyName: Text;
-        ObjectID: Text;
-        SortOrder: Enum "BET FN Sort Order";
-        SortKey: Enum "BET FN Param Sales Ord An SK";
-        EndDate: Date;
-        StartDate: Date;
-        BrandDescription: Code[30];
-        CustomerName: Text;
-        ItemDescription: Text;
 }
 

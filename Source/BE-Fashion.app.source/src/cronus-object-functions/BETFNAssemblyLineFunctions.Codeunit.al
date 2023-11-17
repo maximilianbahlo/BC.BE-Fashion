@@ -5,20 +5,7 @@
 /// </summary>
 codeunit 5079418 "BET FN Assembly Line Functions"
 {
-    // beterna CLI 26.02.19 Objekt erstellt, Code-Isolierung: FN-Fkt. aus COD903 ausgelagert
-    // beterna CLI 09.05.19 Code-Isolierung: Fkt. aus COD905 ausgelagert
-    // beterna KWE 19.07.2019 - Fkt. "FillFNFieldsInPostItemConsumption","FillFNFieldsInPostItemOutput" angelegt
-    // beterna CLI 05.08.19 Code-Isolierung: - FN-Funktionen aus TAB901 "Assembly Line" ausgelagert:
-    //                                                 - VerifyFashionAttributes_FN
-    //                                                 - GetItemVariant_FN
-    //                                                 - GetUnitPrice_FN
-    //                                                 - GetEAN
-    // beterna KWE 22.08.2019 - "OnAfterCopyFromItem_FN", "OnAfterValidateLocationCode_FN", "OnAfterValidateVariantCode_FN" aus TAB901 ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     /// <summary>
     /// Check the unit cost for an assembly header.

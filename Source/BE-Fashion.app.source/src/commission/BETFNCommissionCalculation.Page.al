@@ -9,17 +9,17 @@ page 5079328 "BET FN Commission Calculation"
     PageType = Document;
     SourceTable = "BET FN Commission Calcu Hdr";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Allgemein)
             {
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
@@ -28,8 +28,7 @@ page 5079328 "BET FN Commission Calculation"
                 }
                 field("Agent No."; Rec."Agent No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Agent No.';
+                    ToolTip = 'Specifies the Agent No.';
                     Editable = Editable_G;
 
                     trigger OnValidate()
@@ -39,25 +38,21 @@ page 5079328 "BET FN Commission Calculation"
                 }
                 field("Agent Name"; Rec."Agent Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Agent Name.';
+                    ToolTip = 'Specifies the Agent Name.';
                 }
                 field("Personal Accounting"; Rec."Personal Accounting")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if Personal Accounting.';
+                    ToolTip = 'Specifies if Personal Accounting.';
                     Editable = false;
                 }
                 field("Currency Code (Agent)"; Rec."Currency Code (Agent)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Currency Code of the Agent.';
+                    ToolTip = 'Specifies the Currency Code of the Agent.';
                     Editable = Editable_G;
                 }
                 field(Control5079206; Rec.Status)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Status.';
+                    ToolTip = 'Specifies the Status.';
                     Editable = false;
 
                     trigger OnValidate()
@@ -67,77 +62,66 @@ page 5079328 "BET FN Commission Calculation"
                 }
                 field("Only Paid Documents"; Rec."Only Paid Documents")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if Only Paid Documents are used.';
+                    ToolTip = 'Specifies if Only Paid Documents are used.';
                 }
                 field("Payment Status"; Rec."Payment Status")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Payment Status.';
+                    ToolTip = 'Specifies the Payment Status.';
                     Editable = false;
                 }
                 field("Applies to Document Type"; Rec."Applies to Document Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Applies to Document Type.';
+                    ToolTip = 'Specifies the Applies to Document Type.';
                     Editable = false;
                 }
                 field("Applies to Document No."; Rec."Applies to Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Applies to Document No.';
+                    ToolTip = 'Specifies the Applies to Document No.';
                     Editable = false;
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Creation Date.';
+                    ToolTip = 'Specifies the Creation Date.';
                     Editable = false;
                 }
                 field("Created by User"; Rec."Created by User")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the creating user.';
+                    ToolTip = 'Specifies the creating user.';
                     Editable = false;
                 }
                 field("Calculation Period"; Rec."Calculation Period")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Calculation Period.';
+                    ToolTip = 'Specifies the Calculation Period.';
                     Editable = false;
                 }
                 field("Calculated Automatically"; Rec."Calculated Automatically")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the document was calculated automatically.';
+                    ToolTip = 'Specifies if the document was calculated automatically.';
                     Editable = false;
                 }
             }
             part(Control5079211; "BET FN Commission Calcu Subp")
             {
-                ApplicationArea = All;
                 ShowFilter = false;
                 SubPageLink = "Document No." = field("No.");
                 SubPageView = sorting("Source Document Type", "Source Document No.", "Source Document Line No.");
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079222; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079221; Notes)
             {
-                ApplicationArea = All;
             }
         }
     }
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
@@ -145,9 +129,8 @@ page 5079328 "BET FN Commission Calculation"
                 Image = "Action";
                 action("Commission Calculation")
                 {
-                    ApplicationArea = All;
                     Caption = 'Commission Calculation';
-                    Tooltip = 'Commission Calculation';
+                    ToolTip = 'Commission Calculation';
                     Image = CalculateInvoiceDiscount;
 
                     trigger OnAction()
@@ -167,10 +150,9 @@ page 5079328 "BET FN Commission Calculation"
                 }
                 action(Release)
                 {
-                    ApplicationArea = All;
                     Caption = 'Release';
                     Image = ReleaseDoc;
-                    ShortCutKey = 'Ctrl+F9';
+                    ShortcutKey = 'Ctrl+F9';
                     ToolTip = 'Release the document to the next stage of processing. You must reopen the document before you can make changes to it.';
 
                     trigger OnAction()
@@ -180,7 +162,6 @@ page 5079328 "BET FN Commission Calculation"
                 }
                 action("Re&open")
                 {
-                    ApplicationArea = All;
                     Caption = 'Reopen';
                     Image = ReOpen;
                     ToolTip = 'Reopen the document to change it.';
@@ -192,9 +173,8 @@ page 5079328 "BET FN Commission Calculation"
                 }
                 action("Recalculate Commission %")
                 {
-                    ApplicationArea = All;
                     Caption = 'Recalculate Commission %';
-                    Tooltip = 'Recalculate Commission %';
+                    ToolTip = 'Recalculate Commission %';
                     Image = RefreshDiscount;
 
                     trigger OnAction()
@@ -213,9 +193,8 @@ page 5079328 "BET FN Commission Calculation"
                 }
                 action("Commission Comparsion with G/L")
                 {
-                    ApplicationArea = All;
                     Caption = 'Commission Comparsion with G/L';
-                    Tooltip = 'Commission Comparsion with G/L';
+                    ToolTip = 'Commission Comparsion with G/L';
                     Image = CompareCost;
 
                     trigger OnAction()
@@ -229,9 +208,8 @@ page 5079328 "BET FN Commission Calculation"
                 }
                 action("Create Account Document")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Account Document';
-                    Tooltip = 'Create Account Document';
+                    ToolTip = 'Create Account Document';
                     Image = CreateCreditMemo;
 
                     trigger OnAction()
@@ -253,9 +231,8 @@ page 5079328 "BET FN Commission Calculation"
                 }
                 action("Delete unpaid lines")
                 {
-                    ApplicationArea = All;
                     Caption = 'Delete unpaid lines';
-                    Tooltip = 'Delete unpaid lines';
+                    ToolTip = 'Delete unpaid lines';
                     Image = CancelAllLines;
 
                     trigger OnAction()
@@ -277,9 +254,8 @@ page 5079328 "BET FN Commission Calculation"
                 Caption = 'Print';
                 action("Commission List")
                 {
-                    ApplicationArea = All;
                     Caption = 'Commission List';
-                    Tooltip = 'Commission List';
+                    ToolTip = 'Commission List';
                     Ellipsis = true;
                     Image = PrintDocument;
 

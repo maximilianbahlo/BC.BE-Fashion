@@ -8,88 +8,88 @@ codeunit 5079291 "BET FN Checklist Mgt"
 
     var
         ManualSetupCategory: Enum "Manual Setup Category";
-        WarehouseSetupShortTitleTxt: Label 'Warehouse';
-        WarehouseSetupTitleTxt: Label 'Warehouse Setup';
-        WarehouseSetupDescriptionTxt: Label 'Make general warehouse settings.';
-        WarehouseSetupKeywordsTxt: Label 'Warehouse';
-
-        CommissionSetupShortTitleTxt: Label 'Commission';
-        CommissionSetupTitleTxt: Label 'Commission Setup';
         CommissionSetupDescriptionTxt: Label 'Make general commission settings.';
         CommissionSetupKeywordsTxt: Label 'Commission';
 
-        ProvidingSetupShortTitleTxt: Label 'Providing';
-        ProvidingSetupTitleTxt: Label 'Providing Setup';
-        ProvidingSetupDescriptionTxt: Label 'Make general providing settings.';
-        ProvidingSetupKeywordsTxt: Label 'Providing';
-
-        ControlLineCoShortTitleTxt: Label 'Control Lines';
-        ControlLineCoTitleTxt: Label 'Control Line Setup';
+        CommissionSetupShortTitleTxt: Label 'Commission';
+        CommissionSetupTitleTxt: Label 'Commission Setup';
         ControlLineCoDescriptionTxt: Label 'Make general control lines settings.';
         ControlLineCoKeywordsTxt: Label 'Control Lines';
 
-        EDIErrorCodesSetupShortTitleTxt: Label 'EDI Error Codes';
-        EDIErrorCodesSetupTitleTxt: Label 'EDI Error Codes Setup';
-        EDIErrorCodesSetupDescriptionTxt: Label 'Setup EDI error codes.';
-        EDIErrorCodesSetupKeywordsTxt: Label 'EDI Error Codes';
-
-        EDISetupShortTitleTxt: Label 'EDI';
-        EDISetupTitleTxt: Label 'EDI Setup';
-        EDISetupDescriptionTxt: Label 'Make general EDI settings.';
-        EDISetupKeywordsTxt: Label 'EDI';
-
-        DocumentFooterSetupShortTitleTxt: Label 'Document Footer';
-        DocumentFooterSetupTitleTxt: Label 'Document Footer Setup';
+        ControlLineCoShortTitleTxt: Label 'Control Lines';
+        ControlLineCoTitleTxt: Label 'Control Line Setup';
         DocumentFooterSetupDescriptionTxt: Label 'Define report footers.';
         DocumentFooterSetupKeywordsTxt: Label 'Document Footer';
 
-        FashionSetupShortTitleTxt: Label 'BE-terna Fashion Settings';
-        FashionSetupTitleTxt: Label 'BE-terna Fashion Manual Setup';
+        DocumentFooterSetupShortTitleTxt: Label 'Document Footer';
+        DocumentFooterSetupTitleTxt: Label 'Document Footer Setup';
+        EDIErrorCodesSetupDescriptionTxt: Label 'Setup EDI error codes.';
+        EDIErrorCodesSetupKeywordsTxt: Label 'EDI Error Codes';
+
+        EDIErrorCodesSetupShortTitleTxt: Label 'EDI Error Codes';
+        EDIErrorCodesSetupTitleTxt: Label 'EDI Error Codes Setup';
+        EDISetupDescriptionTxt: Label 'Make general EDI settings.';
+        EDISetupKeywordsTxt: Label 'EDI';
+
+        EDISetupShortTitleTxt: Label 'EDI';
+        EDISetupTitleTxt: Label 'EDI Setup';
         FashionSetupDescriptionTxt: Label 'Make general BE-terna Fashion settings.';
         FashionSetupKeywordsTxt: Label 'BE-terna Fashion';
 
-        PrintContainerSetupShortTitleTxt: Label 'Print Container';
-        PrintContainerSetupTitleTxt: Label 'Print Container Setup';
-        PrintContainerSetupDescriptionTxt: Label 'Make general print container settings.';
-        PrintContainerSetupKeywordsTxt: Label 'Print Container';
+        FashionSetupShortTitleTxt: Label 'BE-terna Fashion Settings';
+        FashionSetupTitleTxt: Label 'BE-terna Fashion Manual Setup';
+        IntercompanySetupDescriptionTxt: Label 'Make general intercompany settings.';
+        IntercompanySetupKeywordsTxt: Label 'Intercompany';
 
         IntercompanySetupShortTitleTxt: Label 'Intercompany';
         IntercompanySetupTitleTxt: Label 'Intercompany Setup';
-        IntercompanySetupDescriptionTxt: Label 'Make general intercompany settings.';
-        IntercompanySetupKeywordsTxt: Label 'Intercompany';
-        NotificationUseSetupTitleTxt: Label 'Notification Usage Setup';
-        NotificationUseSetupDescriptionTxt: Label 'Make general notification settings.';
-        NotificationUseSetupKeywordsTxt: Label 'Notification Usage';
-
-        PDMSetupShortTitleTxt: Label 'PDM';
-        PDMSetupTitleTxt: Label 'PDM Setup';
-        PDMSetupDescriptionTxt: Label 'Make general PDM settings.';
-        PDMSetupKeywordsTxt: Label 'PDM';
-
-        PickingPrpslBatSetupShortTitleTxt: Label 'Picking Proposal Batch';
-        PickingPrpslBatSetupTitleTxt: Label 'Picking Proposal Batch Setup';
-        PickingPrpslBatSetupDescriptionTxt: Label 'Make picking proposal batch processing settings.';
-        PickingPrpslBatSetupKeywordsTxt: Label 'Picking Proposal Batch';
-
-        PlanningSetupShortTitleTxt: Label 'Planning';
-        PlanningSetupTitleTxt: Label 'Planning Setup';
-        PlanningSetupDescriptionTxt: Label 'Make general planning settings.';
-        PlanningSetupKeywordsTxt: Label 'Planning';
-
-        QualityCheckSetupShortTitleTxt: Label 'Quality Check';
-        QualityCheckSetupTitleTxt: Label 'Quality Check Setup';
-        QualityCheckSetupDescriptionTxt: Label 'Make general quality check settings.';
-        QualityCheckSetupKeywordsTxt: Label 'Quality Check';
-
-        ItemRequestSetupShortTitleTxt: Label 'Item Request';
-        ItemRequestSetupTitleTxt: Label 'Item Request Setup';
         ItemRequestSetupDescriptionTxt: Label 'Make general item request settings.';
         ItemRequestSetupKeywordsTxt: Label 'Item Request';
 
+        ItemRequestSetupShortTitleTxt: Label 'Item Request';
+        ItemRequestSetupTitleTxt: Label 'Item Request Setup';
+        NotificationUseSetupDescriptionTxt: Label 'Make general notification settings.';
+        NotificationUseSetupKeywordsTxt: Label 'Notification Usage';
+        NotificationUseSetupTitleTxt: Label 'Notification Usage Setup';
+        PDMSetupDescriptionTxt: Label 'Make general PDM settings.';
+        PDMSetupKeywordsTxt: Label 'PDM';
+
+        PDMSetupShortTitleTxt: Label 'PDM';
+        PDMSetupTitleTxt: Label 'PDM Setup';
+        PickingPrpslBatSetupDescriptionTxt: Label 'Make picking proposal batch processing settings.';
+        PickingPrpslBatSetupKeywordsTxt: Label 'Picking Proposal Batch';
+
+        PickingPrpslBatSetupShortTitleTxt: Label 'Picking Proposal Batch';
+        PickingPrpslBatSetupTitleTxt: Label 'Picking Proposal Batch Setup';
+        PlanningSetupDescriptionTxt: Label 'Make general planning settings.';
+        PlanningSetupKeywordsTxt: Label 'Planning';
+
+        PlanningSetupShortTitleTxt: Label 'Planning';
+        PlanningSetupTitleTxt: Label 'Planning Setup';
+        PrintContainerSetupDescriptionTxt: Label 'Make general print container settings.';
+        PrintContainerSetupKeywordsTxt: Label 'Print Container';
+
+        PrintContainerSetupShortTitleTxt: Label 'Print Container';
+        PrintContainerSetupTitleTxt: Label 'Print Container Setup';
+        ProvidingSetupDescriptionTxt: Label 'Make general providing settings.';
+        ProvidingSetupKeywordsTxt: Label 'Providing';
+
+        ProvidingSetupShortTitleTxt: Label 'Providing';
+        ProvidingSetupTitleTxt: Label 'Providing Setup';
+        QualityCheckSetupDescriptionTxt: Label 'Make general quality check settings.';
+        QualityCheckSetupKeywordsTxt: Label 'Quality Check';
+
+        QualityCheckSetupShortTitleTxt: Label 'Quality Check';
+        QualityCheckSetupTitleTxt: Label 'Quality Check Setup';
+        WarehouseSetupDescriptionTxt: Label 'Make general warehouse settings.';
+        WarehouseSetupKeywordsTxt: Label 'Warehouse';
+        WarehouseSetupShortTitleTxt: Label 'Warehouse';
+        WarehouseSetupTitleTxt: Label 'Warehouse Setup';
+
         #region [store-manager]
-        StoremanagerSetupShortTitleTxt: Label 'Mobile Storemanager';
         StoremanagerSetupDescriptionTxt: Label 'Make general mobile storemanager settings.';
         StoremanagerSetupKeywordsTxt: Label 'Mobile Storemanager';
+        StoremanagerSetupShortTitleTxt: Label 'Mobile Storemanager';
     #endregion [store-manager]
 
 

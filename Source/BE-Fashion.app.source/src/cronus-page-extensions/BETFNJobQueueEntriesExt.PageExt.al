@@ -12,7 +12,7 @@ pageextension 5079246 "BET FN Job Queue Entries Ext" extends "Job Queue Entries"
             {
                 ApplicationArea = All;
                 Caption = 'Job Queue Entries Cockpit';
-                Tooltip = 'Job Queue Entries Cockpit';
+                ToolTip = 'Job Queue Entries Cockpit';
                 Image = CollapseDepositLines;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#27632 - Job Queue Entries Cockpit will be removed.';

@@ -4,19 +4,12 @@
 /// </summary>
 codeunit 5138710 "BET FN BOM Component Functions"
 {
-    // beterna KWE 26.07.2019 - angelegt
-    // beterna KWE 08.08.2019 - SetBOMComponent_FN() angelegt
-    // beterna KWE 30.08.2019 - "OnAfterValidateVariantCode_FN" aus TAB90 ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure VerifyFashionAttributes_FN(var BOMComponent_PT: Record "BOM Component"; CalledByFieldNo_P: Integer)
     var
-        ItemVariant_LT: Record "Item Variant";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        ItemVariant_LT: Record "Item Variant";
     begin
         // beterna KWE 26.07.2019
         // Übernommen aus TAB90

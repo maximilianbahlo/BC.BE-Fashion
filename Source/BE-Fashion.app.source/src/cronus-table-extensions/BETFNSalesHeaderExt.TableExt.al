@@ -532,8 +532,8 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             trigger OnValidate()
             var
                 BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
-                RecreateProvLinesMsg: Label 'If you change %1, the existing commission lines will be deleted and new commission lines based on the new information on the header will be created.\\Do you want to continue?', Comment = '%1: FieldCaption';
                 UpdateSalesLines: Boolean;
+                RecreateProvLinesMsg: Label 'If you change %1, the existing commission lines will be deleted and new commission lines based on the new information on the header will be created.\\Do you want to continue?', Comment = '%1: FieldCaption';
             begin
                 Rec.TestField(Status, Rec.Status::Open);
 
@@ -732,7 +732,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
         {
             DataClassification = CustomerContent;
             Caption = 'From Return Order';
-            TableRelation = "Sales Header"."No." where("Document Type" = CONST("Return Order"),
+            TableRelation = "Sales Header"."No." where("Document Type" = const("Return Order"),
                                                         "No." = field("BET FN From Return Order No"));
         }
         field(5079449; "BET FN Last Modn User ID"; Code[50])
@@ -1012,12 +1012,12 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
 
     [Obsolete('#25904 Pending removal - replaced by procedure BETFNOnValidateOrderSeason', '22.1')]
     [IntegrationEvent(false, false)]
-    local procedure OnValidateOrderSeason(var SalesHeader: Record "Sales Header"; xSalesHeader: record "Sales Header")
+    local procedure OnValidateOrderSeason(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header")
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure BETFNOnValidateOrderSeason(var SalesHeader: Record "Sales Header"; xSalesHeader: record "Sales Header")
+    local procedure BETFNOnValidateOrderSeason(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header")
     begin
     end;
 }

@@ -4,9 +4,7 @@
 /// </summary>
 codeunit 5138636 "BET FN Calculate Planning Vals"
 {
-    trigger OnRun()
-    begin
-    end;
+
 
     var
 
@@ -116,13 +114,13 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         end;
 
         // Abweichung VJ/Plan in %:
-        if round(BETFNPlanningView."Ref. Sales Amount", 0.01) <> 0 then
+        if Round(BETFNPlanningView."Ref. Sales Amount", 0.01) <> 0 then
             BETFNPlanningView."Plan Sal. Am. Difference %" := (BETFNPlanningView."Plan Sales Amount" - BETFNPlanningView."Ref. Sales Amount") / BETFNPlanningView."Ref. Sales Amount" * 100
         else
             BETFNPlanningView."Plan Sal. Am. Difference %" := 0;
 
         // Abschrift %:
-        if round((BETFNPlanningView."Plan Gross Sales Pr. Reduction" + BETFNPlanningView."Plan Sales Amount"), 1) <> 0 then
+        if Round((BETFNPlanningView."Plan Gross Sales Pr. Reduction" + BETFNPlanningView."Plan Sales Amount"), 1) <> 0 then
             BETFNPlanningView."Plan Gross Sales Pr. Red. %" := 100 - (BETFNPlanningView."Plan Sales Amount" / (BETFNPlanningView."Plan Gross Sales Pr. Reduction" + BETFNPlanningView."Plan Sales Amount") * 100)
         else
             BETFNPlanningView."Plan Gross Sales Pr. Red. %" := 0;
@@ -134,13 +132,13 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
         BETFNPlanningView."Plan Cost Am. Purchase" := (100 - BETFNPlanningView."Plan Calc. Purchase %") / 100 * BETFNPlanningView."Plan Sales Am. Purchase";
 
         // WE-Spanne:
-        if round(BETFNPlanningView."Plan Sales Am. Purchase", 1) <> 0 then
+        if Round(BETFNPlanningView."Plan Sales Am. Purchase", 1) <> 0 then
             BETFNPlanningView."Plan Calc. Purchase %" := 100 - (BETFNPlanningView."Plan Cost Am. Purchase" / BETFNPlanningView."Plan Sales Am. Purchase" * 100)
         else
             BETFNPlanningView."Plan Calc. Purchase %" := 0;
 
         // erz. Spanne:
-        if round(BETFNPlanningView."Plan Sales Amount", 1) <> 0 then
+        if Round(BETFNPlanningView."Plan Sales Amount", 1) <> 0 then
             BETFNPlanningView."Plan Calc. Sales %" := 100 - (BETFNPlanningView."Plan Cost Am. Purchase" / BETFNPlanningView."Plan Sales Amount" * 100)
         else
             BETFNPlanningView."Plan Calc. Sales %" := 0;
@@ -238,8 +236,8 @@ codeunit 5138636 "BET FN Calculate Planning Vals"
 
     procedure CalcLinePercentage(var BETFNPlanningView: Record "BET FN Planning View"; BETFNPlanningDocument: Record "BET FN Planning Document"; UpdatePercentage_P: Boolean)
     var
-        BETFNPlanningValueCube: Record "BET FN Planning Value Cube";
         BETFNPlanningType: Record "BET FN Planning Type";
+        BETFNPlanningValueCube: Record "BET FN Planning Value Cube";
         Level: Integer;
     begin
         BETFNPlanningValueCube.Reset();

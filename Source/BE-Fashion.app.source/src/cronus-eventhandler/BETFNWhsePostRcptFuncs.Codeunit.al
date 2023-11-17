@@ -4,9 +4,7 @@
 /// </summary>
 codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
 {
-    trigger OnRun()
-    begin
-    end;
+
 
     /// <summary>
     /// // Fill FN fields on warehouse journal line
@@ -49,8 +47,8 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
     /// <param name="WhseReceiptHeader_PT"></param>
     procedure BETFNDeleteWhseRcptLines(var WhseReceiptHeader_PT: Record "Warehouse Receipt Header")
     var
-        WhseRcptLineDelete_LT: Record "Warehouse Receipt Line";
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        WhseRcptLineDelete_LT: Record "Warehouse Receipt Line";
     begin
         FashionSetup_LT.Get();
         WhseRcptLineDelete_LT.Reset();
@@ -123,7 +121,7 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
 
     procedure ShowNoSuppressCommitError(SuppressCommit: Boolean)
     var
-        BETFNFashionSetup: record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         NoSuppressCommitErr: Label 'The warehouse receipt posting codeunit must be called with SuppressCommit set to true.';
     begin
         // [fn-core] Show error if cronus posting codeunit is used without suppress commit.

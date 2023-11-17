@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5079451 "BET FN Purch Post Yes No Funcs"
 {
-    // beterna CLI 13.05.19 Objekt angelegt, Code-Isolierung: FN-Code aus COD91 ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure PurchPostYesNo_FN(var PurchaseHeader_PT: Record "Purchase Header"; var HideDialog_P: Boolean; var IsHandled_P: Boolean)
     var
@@ -62,8 +57,8 @@ codeunit 5079451 "BET FN Purch Post Yes No Funcs"
     local procedure ConfirmPost_FN(var PurchaseHeader: Record "Purchase Header"): Boolean
     var
         Selection: Integer;
-        ReceiveInvoiceQst: Label '&Receive,&Invoice,Receive &and Invoice';
         PostConfirmQst: Label 'Do you want to post the %1?', Comment = '%1 = Document Type';
+        ReceiveInvoiceQst: Label '&Receive,&Invoice,Receive &and Invoice';
         ShipInvoiceQst: Label '&Ship,&Invoice,Ship &and Invoice';
     begin
         // beterna CLI 13.05.19

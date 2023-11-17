@@ -4,29 +4,7 @@
 /// </summary>
 codeunit 5079413 "BET FN Whse Activity Ln Funcs"
 {
-    // beterna CLI 24.02.19 Objekt erstellt, Code-Isolierung: Code aus COD7313 in Fkt. InsertFashionAttributes_FN ausgelagert
-    // beterna CLI 25.04.19 Code-Isolierung: Code aus COD7312 in Fkt. OnCreateTempActivityLine_FN ausgelagert
-    // beterna CLI 26.04.19 VAR-Parameter TempWarehouseActivityLine in Fkt. OnCreateTempActivityLine_FN auf temporär gesetzt
-    // beterna CLI 01.08.19 Code-Isolierung: - FN-Funktionen aus TAB 5767 "Warehouse Activity Line" ausgelagert:
-    //                                               - VerifyFashionAttributes_FN
-    //                                               - GetItemVariant_FN
-    //                                               - GetSingleFashionAttributes_FN
-    //                                               - LookUpModelCard_FN
-    //                                               - GetEAN_FN
-    //                                       - Kommentare aus TAB5767 "Warehouse Activity Line" übernommen:
-    //                                               - BEDAV USC 15.10.15+27.10.15 Anpassungen an neues Farbdatenmodell
-    //                                               - BEDAV SF 22.02.16 Zentrale EAN FKT.
-    // beterna KWE 22.08.2019 - "OnBeforeInsert_FN", "OnBeforeDelete_FN" aus TAB5767 ausgelagert
-    // beterna KWE 27.08.2019 - "OnValidateItemNoOnAfterValidateUoMCode_FN", "OnValidateBinCodeOnAfterGetBin_FN",
-    //                          "OnValidateVariantCodeOnAfterGetItemVariant_FN" aus TAB5767 ausgelagert
-    // beterna KWE 28.08.2019 - "OnDeleteRelatedWhseActivLinesOnBeforeConfirm_FN", "OnDeleteRelatedWhseActivLinesOnBeforeConfirmDeleteLine_FN",
-    //                          "OnDeleteRelatedWhseActivLinesOnBeforeMessage_FN" aus TAB5767 ausgelagert
-    // beterna KWE 07.01.2020 - Events aus bc15cu2 übernommen
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure FillFNFieldsInWhseActivLine(WhseActivLine_PT: Record "Warehouse Activity Line"; PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line")
     begin
@@ -46,8 +24,8 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
 
     procedure FillFNFieldsInTempActivityLine(var TempWarehouseActivityLine_PT: Record "Warehouse Activity Line" temporary)
     var
-        Zone_LT: Record Zone;
         Bin_LT: Record Bin;
+        Zone_LT: Record Zone;
     begin
         // beterna CLI 25.04.19
         // beterna USC 07.09.2017 (#978)
@@ -73,8 +51,8 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
 
     procedure VerifyFashionAttributes_FN(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; CalledByFieldNo_P: Integer)
     var
-        ItemVariant_LT: Record "Item Variant";
         EAN_LT: Record "BET FN EAN";
+        ItemVariant_LT: Record "Item Variant";
     begin
         // beterna CLI 01.08.19 aus TAB 5767 Warehouse Activity Line
         // Fashion WHS...
@@ -155,8 +133,8 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
-        ItemVariant_LT: Record "Item Variant";
         SizesAss_LT: Record "BET FN Sizes Assigned";
+        ItemVariant_LT: Record "Item Variant";
     begin
         // beterna CLI 01.08.19 aus TAB 5767 Warehouse Activity Line
         // Fashion WHS...
@@ -295,8 +273,8 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
     local procedure SetValuesFromLineOnHeader(var WarehouseActivityHeader_PT: Record "Warehouse Activity Header")
     var
         WarehouseActivityLine_LT: Record "Warehouse Activity Line";
-        HeaderIsChanged_L: Boolean;
         FirstLine_P: Boolean;
+        HeaderIsChanged_L: Boolean;
     begin
         //beterna SFI 14.04.20
         FirstLine_P := true;

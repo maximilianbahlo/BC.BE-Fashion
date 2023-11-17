@@ -218,7 +218,7 @@ report 5079231 "BET FN Sales Return Receipt FN"
                 {
                     DataItemLink = "No." = field("No.");
                     DataItemLinkReference = "Return Receipt Header";
-                    DataItemTableView = sorting("Document Type", "No.", "Document Line No.", "Line No.") where("Document Type" = const("Posted Return Receipt"), "Document Line No." = CONST(0));
+                    DataItemTableView = sorting("Document Type", "No.", "Document Line No.", "Line No.") where("Document Type" = const("Posted Return Receipt"), "Document Line No." = const(0));
                     column(LineNo_SalesCommentLine; "Line No.")
                     {
                     }
@@ -349,8 +349,8 @@ report 5079231 "BET FN Sales Return Receipt FN"
                         SizesAssigned_LT: Record "BET FN Sizes Assigned";
                         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                         RecRef_LTR: RecordRef;
-                        OutStream_L: OutStream;
                         InStream_L: InStream;
+                        OutStream_L: OutStream;
                     begin
                         if (not ShowCorrectionLines) and Correction then
                             CurrReport.Skip();
@@ -986,7 +986,7 @@ report 5079231 "BET FN Sales Return Receipt FN"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -1140,80 +1140,80 @@ report 5079231 "BET FN Sales Return Receipt FN"
     end;
 
     var
-        SalesPurchPerson: Record "Salesperson/Purchaser";
+        TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
+        TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
         CompanyInfo: Record "Company Information";
         CompanyInfo1: Record "Company Information";
         CompanyInfo2: Record "Company Information";
         CompanyInfo3: Record "Company Information";
+        Customer_GT: Record Customer;
         DimSetEntry1: Record "Dimension Set Entry";
         DimSetEntry2: Record "Dimension Set Entry";
-        RespCenter: Record "Responsibility Center";
-        SalesSetup: Record "Sales & Receivables Setup";
-        TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
-        TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
         Item_GT: Record Item;
+        RespCenter: Record "Responsibility Center";
         ReturnReceiptLine_GT: Record "Return Receipt Line";
-        Customer_GT: Record Customer;
+        SalesSetup: Record "Sales & Receivables Setup";
+        SalesPurchPerson: Record "Salesperson/Purchaser";
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
-        TempBlob_GC: Codeunit "Temp Blob";
-        RcptCountPrinted: Codeunit "Return Receipt - Printed";
         FormatAddr: Codeunit "Format Address";
+        RcptCountPrinted: Codeunit "Return Receipt - Printed";
         SegManagement: Codeunit SegManagement;
-        CustAddr: array[8] of Text[50];
-        ShipToAddr: array[8] of Text[50];
-        CompanyAddr: array[8] of Text[50];
-        SalesPersonText: Text[20];
-        ReferenceText: Text[80];
-        CopyText: Text[30];
-        DimText: Text[120];
-        OldDimText: Text[75];
-        MoreLines: Boolean;
-        ShowCustAddr: Boolean;
-        ShowInternalInfo: Boolean;
+        TempBlob_GC: Codeunit "Temp Blob";
+        CompressSizes_G: Boolean;
         Continue: Boolean;
-        NoOfCopies: Integer;
-        NoOfLoops: Integer;
-        i: Integer;
-        ShowCorrectionLines: Boolean;
+        FirstComment_G: Boolean;
         LogInteraction: Boolean;
-        TypeInt: Integer;
         LogInteractionEnable: Boolean;
-        PrintMatrix_G: Boolean;
-        PrintItemPicture_G: Boolean;
+        MoreLines: Boolean;
+        PrintAllSizes_G: Boolean;
         PrintCompanyLogo_G: Boolean;
-        ShowPrintCompanyLogo_G: Boolean;
+        PrintFourthMatrixLine_G: Boolean;
+        PrintItemPicture_G: Boolean;
+        PrintMatrix_G: Boolean;
+        PrintNonItemLineCaptions_G: Boolean;
         PrintSecondMatrixLine_G: Boolean;
         PrintThirdMatrixLine_G: Boolean;
-        PrintFourthMatrixLine_G: Boolean;
-        PrintNonItemLineCaptions_G: Boolean;
-        PrintAllSizes_G: Boolean;
-        CompressSizes_G: Boolean;
-        FirstComment_G: Boolean;
-        SizeFromComment_G: Text[50];
+        ShowCorrectionLines: Boolean;
+        ShowCustAddr: Boolean;
+        ShowInternalInfo: Boolean;
+        ShowPrintCompanyLogo_G: Boolean;
         ReportNo_G: Code[20];
-        SalespersonLbl: Label 'Salesperson';
-        CopyLbl: Label 'COPY';
-        SalesReturnReceiptLbl: Label 'Sales - Return Receipt %1', Comment = '%1';
-        PageLbl: Label 'Page %1', Comment = '%1';
+        i: Integer;
+        NoOfCopies: Integer;
+        NoOfLoops: Integer;
+        TypeInt: Integer;
+        BilltoAddressCaptionLbl: Label 'Bill-to Address';
+        ColourLbl: Label 'Colour';
+        CompanyInfoBankAccNoCptnLbl: Label 'Account No.';
+        CompanyInfoBankNameCptnLbl: Label 'Bank';
+        CompanyInfoGiroNoCaptionLbl: Label 'Giro No.';
         CompanyInfoPhoneNoCaptionLbl: Label 'Phone No.';
         CompanyInfoVATRegNoCptnLbl: Label 'VAT Reg. No.';
-        CompanyInfoGiroNoCaptionLbl: Label 'Giro No.';
-        CompanyInfoBankNameCptnLbl: Label 'Bank';
-        CompanyInfoBankAccNoCptnLbl: Label 'Account No.';
-        ReturnReceiptHeaderNoCptnLbl: Label 'Receipt No.';
-        ReturnRcptHdrShptDtCptnLbl: Label 'Shipment Date';
+        CopyLbl: Label 'COPY';
         DocumentDateCaptionLbl: Label 'Document Date';
-        HomePageCaptionLbl: Label 'Home Page';
         EmailCaptionLbl: Label 'E-Mail';
         HeaderDimensionsCaptionLbl: Label 'Header Dimensions';
+        HomePageCaptionLbl: Label 'Home Page';
         LineDimensionsCaptionLbl: Label 'Line Dimensions';
-        BilltoAddressCaptionLbl: Label 'Bill-to Address';
-        SrLbl: Label 'SR';
-        UomLbl: Label 'UOM';
-        TotalLbl: Label 'Total';
+        PageLbl: Label 'Page %1', Comment = '%1';
         QtyLbl: Label 'Qty';
+        ReturnRcptHdrShptDtCptnLbl: Label 'Shipment Date';
+        ReturnReceiptHeaderNoCptnLbl: Label 'Receipt No.';
+        SalespersonLbl: Label 'Salesperson';
+        SalesReturnReceiptLbl: Label 'Sales - Return Receipt %1', Comment = '%1';
         SizeLbl: Label 'Size';
-        ColourLbl: Label 'Colour';
+        SrLbl: Label 'SR';
+        TotalLbl: Label 'Total';
+        UomLbl: Label 'UOM';
+        SalesPersonText: Text[20];
+        CopyText: Text[30];
+        CompanyAddr: array[8] of Text[50];
+        CustAddr: array[8] of Text[50];
+        ShipToAddr: array[8] of Text[50];
+        SizeFromComment_G: Text[50];
+        OldDimText: Text[75];
+        ReferenceText: Text[80];
+        DimText: Text[120];
 
     procedure InitLogInteraction()
     begin

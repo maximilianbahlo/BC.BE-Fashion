@@ -13,43 +13,37 @@ page 5138714 "BET FN Property Definition"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field(Property; Rec.Property)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Property.';
+                    ToolTip = 'Specifies the Property.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field(Type; Rec.Type)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Type.';
+                    ToolTip = 'Specifies the Type.';
                 }
                 field("Property Class"; Rec."Property Class")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Property Class.';
+                    ToolTip = 'Specifies the Property Class.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }

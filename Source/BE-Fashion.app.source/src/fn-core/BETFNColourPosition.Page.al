@@ -16,43 +16,37 @@ page 5138679 "BET FN Colour Position"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field("Colour Position"; Rec."Colour Position")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Position.';
+                    ToolTip = 'Specifies the Colour Position.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field(Material; Rec.Material)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Material.';
+                    ToolTip = 'Specifies the Material.';
                 }
                 field("No. of Textlines"; Rec."No. of Textlines")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Textlines.';
+                    ToolTip = 'Specifies the number of Textlines.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -60,43 +54,41 @@ page 5138679 "BET FN Colour Position"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Position")
             {
                 Caption = 'Position';
                 action("&Text")
                 {
-                    ApplicationArea = All;
                     Caption = 'Text';
                     ToolTip = 'Text';
                     Image = Text;
-                    RunObject = Page "BET FN Colour Position Text";
+                    RunObject = page "BET FN Colour Position Text";
                     RunPageLink = "Item No." = field("Item No."),
                                   "Colour Position" = field("Colour Position");
                     RunPageView = sorting("Item No.", "Colour Position", "Line No.");
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("Copy colour positions from model")
                 {
-                    ApplicationArea = All;
                     Caption = 'Copy colour positions from model';
-                    Tooltip = 'Copy colour positions from model';
+                    ToolTip = 'Copy colour positions from model';
                     Image = CopyFromTask;
-                    ShortCutKey = 'Ctrl+K';
+                    ShortcutKey = 'Ctrl+K';
 
                     trigger OnAction()
                     var
-                        ColourPos_LT: Record "BET FN Colour Position";
                         ColourPos2_LT: Record "BET FN Colour Position";
-                        ColourPosText_LT: Record "BET FN Colour Position Text";
+                        ColourPos_LT: Record "BET FN Colour Position";
                         ColourPosText2_LT: Record "BET FN Colour Position Text";
+                        ColourPosText_LT: Record "BET FN Colour Position Text";
                         Item_LT: Record Item;
                         CanceldByUserErr: Label 'Canceled by user.';
                         CopyNotAllowedErr: Label 'You can not copy colour positions from item to itsself.';

@@ -8,9 +8,6 @@ codeunit 5407710 "BET FN Job Queue Ent Ckpt Mgt"
     ObsoleteReason = '#27632 - Job Queue Entries Cockpit will be removed.';
     ObsoleteTag = '22.5';
 
-    trigger OnRun()
-    begin
-    end;
 
     //  MDM module does not exist for BE-terna Fashion 15.00
     procedure CalculateCockpitList(var JobQueueEntryCockpit_PT: Record "BET FN Job Queue Entry Cockpit"; GUIDFilter_P: Text)

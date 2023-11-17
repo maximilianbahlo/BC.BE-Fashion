@@ -13,15 +13,14 @@ table 5079251 "BET FN Price Mgt Header"
     // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 4 No. Series
 
     Caption = 'Price Management';
-    DrillDownPageID = "BET FN Price Mgt List";
-    LookupPageID = "BET FN Price Mgt List";
+    DrillDownPageId = "BET FN Price Mgt List";
+    LookupPageId = "BET FN Price Mgt List";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -37,13 +36,12 @@ table 5079251 "BET FN Price Mgt Header"
         }
         field(2; "Reduction Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Reduction Date';
 
             trigger OnValidate()
             var
-                PriceManagementLine_LT: Record "BET FN Price Mgt Line";
                 PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
+                PriceManagementLine_LT: Record "BET FN Price Mgt Line";
                 AllAttributesProtectedErr: Label 'The status of this price management is %1. Changes are not allowed.', Comment = '%1';
             begin
                 if "Reduction Date" <> xRec."Reduction Date" then begin
@@ -69,14 +67,12 @@ table 5079251 "BET FN Price Mgt Header"
         }
         field(4; "No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Editable = false;
             TableRelation = "No. Series";
         }
         field(5; Description; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(10; "Expected Reduction Amount"; Decimal)
@@ -90,7 +86,7 @@ table 5079251 "BET FN Price Mgt Header"
         field(11; "Reduction Amount"; Decimal)
         {
 
-            CalcFormula = sum("BET FN Price Mgt Detail Line"."Reduction Amount" where("Document No." = FIELD("No.")));
+            CalcFormula = sum("BET FN Price Mgt Detail Line"."Reduction Amount" where("Document No." = field("No.")));
             Caption = 'Reduction Amount';
             Editable = false;
             FieldClass = FlowField;
@@ -113,24 +109,20 @@ table 5079251 "BET FN Price Mgt Header"
         }
         field(14; Status; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Status';
             OptionCaption = 'Open,Processed,Released';
             OptionMembers = Open,Processed,Released;
         }
         field(15; "Created by User"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Created by User';
         }
         field(16; "Creation Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Creation Date';
         }
         field(17; "Default Reduction %"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Default Reduction %';
             MaxValue = 100;
             MinValue = 0;
@@ -143,13 +135,12 @@ table 5079251 "BET FN Price Mgt Header"
         }
         field(18; "Use Rounded Prices"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Use Rounded Prices';
 
             trigger OnValidate()
             var
-                PriceManagementLine_LT: Record "BET FN Price Mgt Line";
                 FashionSetup_LT: Record "BET FN Fashion Setup";
+                PriceManagementLine_LT: Record "BET FN Price Mgt Line";
             begin
                 TestModStatus();
 
@@ -175,7 +166,6 @@ table 5079251 "BET FN Price Mgt Header"
         }
         field(19; "Customer Price Group"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Customer Price Group';
             Description = 'beterna TK 14.09.2017 Default Customer Price Group -> Customer Price Group';
             TableRelation = "Customer Price Group";
@@ -210,7 +200,6 @@ table 5079251 "BET FN Price Mgt Header"
         field(21; "From In-Season Controlling"; Boolean)
         {
             Caption = 'From In-Season Controlling';
-            DataClassification = CustomerContent;
         }
         field(30; "Expected Quantity"; Decimal)
         {
@@ -222,33 +211,27 @@ table 5079251 "BET FN Price Mgt Header"
         }
         field(5407700; "Source Type"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Type';
         }
         field(5407701; "Source Subtype"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Subtype';
         }
         field(5407702; "Source No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source No.';
         }
         field(5407703; "Source Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Line No.';
         }
         field(5407704; "Source Entry No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Entry No.';
         }
         field(5407705; "Rounded Price Code"; Code[10])
         {
             Caption = 'Rounded Price Code';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Rounded Prices Header".Code;
 
             trigger OnValidate()
@@ -274,7 +257,7 @@ table 5079251 "BET FN Price Mgt Header"
         }
         key(Key2; Status)
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
     }
 
@@ -358,8 +341,8 @@ table 5079251 "BET FN Price Mgt Header"
 
     local procedure RecalculateLines(PriceManagement_P: Record "BET FN Price Mgt Header"; xRoundedPriceCode_P: Code[10]; RoundedPriceCode_P: Code[10])
     var
-        Item_LT: Record Item;
         PriceManagementLine_LT: Record "BET FN Price Mgt Line";
+        Item_LT: Record Item;
         PriceManagementMgt_LC: Codeunit "BET FN Price Mgt";
     begin
         // beterna TK 24.05.2020 #1326 B1060 Eckpreiscode wird nicht unterstützt

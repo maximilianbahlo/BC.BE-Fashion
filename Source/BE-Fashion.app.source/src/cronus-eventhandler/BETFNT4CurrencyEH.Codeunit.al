@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407632 "BET FN T4CurrencyEH"
 {
-    [EventSubscriber(ObjectType::Table, Database::Currency, "OnBeforeInsertEvent", '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Currency, OnBeforeInsertEvent, '', false, false)]
     local procedure OnBeforeInsert_FN(var Rec: Record Currency; RunTrigger: Boolean)
     var
         CurrencyFunctions_LC: Codeunit "BET FN Currency Functions";
@@ -14,7 +14,7 @@ codeunit 5407632 "BET FN T4CurrencyEH"
             CurrencyFunctions_LC.CheckCurrency_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Currency, "OnBeforeModifyEvent", '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Currency, OnBeforeModifyEvent, '', false, false)]
     local procedure OnBeforeModify_FN(var Rec: Record Currency; var xRec: Record Currency; RunTrigger: Boolean)
     var
         CurrencyFunctions_LC: Codeunit "BET FN Currency Functions";
@@ -24,7 +24,7 @@ codeunit 5407632 "BET FN T4CurrencyEH"
             CurrencyFunctions_LC.CheckCurrency_FN(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::Currency, "OnAfterValidateEvent", 'ISO Code', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::Currency, OnAfterValidateEvent, 'ISO Code', false, false)]
     local procedure OnAfterValidate_ISOCode(var Rec: Record Currency; var xRec: Record Currency; CurrFieldNo: Integer)
     var
         CurrencyFunctions_LC: Codeunit "BET FN Currency Functions";

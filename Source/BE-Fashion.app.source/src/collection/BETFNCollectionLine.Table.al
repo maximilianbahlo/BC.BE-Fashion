@@ -8,28 +8,25 @@ table 5138709 "BET FN Collection Line"
     // BEDAV FD 31.01.17 #656 CaptionClass bei FDim1 .. FDim10
 
     Caption = 'Collection Line';
-    DrillDownPageID = "BET FN Collection Line";
-    LookupPageID = "BET FN Collection Line";
+    DrillDownPageId = "BET FN Collection Line";
+    LookupPageId = "BET FN Collection Line";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Collection No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Collection';
             TableRelation = "BET FN Collection Header";
         }
         field(2; "Source Typ"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Typ';
             OptionCaption = 'Division,Main Waregroup,Item Category';
             OptionMembers = Abteilung,Haupwarengruppe,Warengruppe;
         }
         field(3; "Source Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Code';
             TableRelation = if ("Source Typ" = const(Abteilung)) "BET FN Division"
             else
@@ -39,9 +36,9 @@ table 5138709 "BET FN Collection Line"
 
             trigger OnValidate()
             var
-                ItemCat_LT: Record "Item Category";
-                MainWareGr_LT: Record "BET FN Main Waregroup";
                 Divis_LT: Record "BET FN Division";
+                MainWareGr_LT: Record "BET FN Main Waregroup";
+                ItemCat_LT: Record "Item Category";
             begin
                 if "Source Code" = '' then
                     "Source Description" := ''
@@ -67,12 +64,10 @@ table 5138709 "BET FN Collection Line"
         }
         field(4; "Source Description"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Description';
         }
         field(6; "Unit Cost"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Unit Cost';
 
             trigger OnValidate()
@@ -85,7 +80,6 @@ table 5138709 "BET FN Collection Line"
         }
         field(7; "Unit Price"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Unit Price';
 
             trigger OnValidate()
@@ -100,12 +94,10 @@ table 5138709 "BET FN Collection Line"
         }
         field(8; "Gross Sales Price"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Retail Price';
         }
         field(9; "Profit %"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Profit %';
 
             trigger OnValidate()
@@ -118,7 +110,6 @@ table 5138709 "BET FN Collection Line"
         }
         field(11; "Planed Quantity of Sales"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Planed Quantity of Sales';
             DecimalPlaces = 0 : 0;
 
@@ -129,13 +120,11 @@ table 5138709 "BET FN Collection Line"
         }
         field(13; "Planed Turnover"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Planed Turnover';
             Editable = false;
         }
         field(15; "Buy-from Vendor No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Buy-from Vendor No.';
             TableRelation = Vendor;
         }
@@ -149,19 +138,16 @@ table 5138709 "BET FN Collection Line"
         }
         field(20; "Target Group"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Target Group';
             TableRelation = "BET FN Target Group";
         }
         field(21; "Price Level"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Price Level';
             TableRelation = "BET FN Price Level";
         }
         field(98; "Nos. Items planned"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Nos. Items planned';
 
             trigger OnValidate()
@@ -171,7 +157,6 @@ table 5138709 "BET FN Collection Line"
         }
         field(99; "Nos. Colours per Item planned"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Nos. Colours per Item planned';
             InitValue = 1;
             MaxValue = 30;
@@ -184,25 +169,21 @@ table 5138709 "BET FN Collection Line"
         }
         field(100; "RGB Value"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'RGB Value';
         }
         field(101; "Nos. of Items"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'No. of Item';
             Description = 'FlowField CalcFormula';
             Editable = false;
         }
         field(102; "Nos. Styles"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Nos. Styles';
             Editable = false;
         }
         field(5079351; FDim1; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = '12,1,1';
             Caption = 'Fashiondimension 1';
             TableRelation = "BET FN Fashion Dimension 1";
@@ -236,7 +217,6 @@ table 5138709 "BET FN Collection Line"
         }
         field(5079352; FDim2; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = '12,2,1';
             Caption = 'Fashiondimension 2';
             TableRelation = "BET FN Fashion Dimension 2";
@@ -270,7 +250,6 @@ table 5138709 "BET FN Collection Line"
         }
         field(5079353; FDim3; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = '12,3,1';
             Caption = 'Fashiondimension 3';
             TableRelation = "BET FN Fashion Dimension 3";
@@ -304,7 +283,6 @@ table 5138709 "BET FN Collection Line"
         }
         field(5079354; FDim4; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = '12,4,1';
             Caption = 'Fashiondimension 4';
             TableRelation = "BET FN Fashion Dimension 4";
@@ -338,7 +316,6 @@ table 5138709 "BET FN Collection Line"
         }
         field(5079355; FDim5; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = '12,5,1';
             Caption = 'Fashiondimension 5';
             TableRelation = "BET FN Fashion Dimension 5";
@@ -372,7 +349,6 @@ table 5138709 "BET FN Collection Line"
         }
         field(5079356; FDim6; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = '12,6,1';
             Caption = 'Fashiondimension 6';
             TableRelation = "BET FN Fashion Dimension 6";
@@ -406,7 +382,6 @@ table 5138709 "BET FN Collection Line"
         }
         field(5079357; FDim7; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = '12,7,1';
             Caption = 'Fashiondimension 7';
             TableRelation = "BET FN Fashion Dimension 7";
@@ -440,7 +415,6 @@ table 5138709 "BET FN Collection Line"
         }
         field(5079358; FDim8; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = '12,8,1';
             Caption = 'Fashiondimension 8';
             TableRelation = "BET FN Fashion Dimension 8";
@@ -474,7 +448,6 @@ table 5138709 "BET FN Collection Line"
         }
         field(5079359; FDim9; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = '12,9,1';
             Caption = 'Fashiondimension 9';
             TableRelation = "BET FN Fashion Dimension 9";
@@ -508,7 +481,6 @@ table 5138709 "BET FN Collection Line"
         }
         field(5079360; FDim10; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = '12,10,1';
             Caption = 'Fashiondimension 10';
             TableRelation = "BET FN Fashion Dimension 10";
@@ -560,9 +532,9 @@ table 5138709 "BET FN Collection Line"
     procedure CreateItemDummies(CollLine_PT: Record "BET FN Collection Line")
     var
         CollHead_LT: Record "BET FN Collection Header";
-        Item_LT: Record Item;
         Div_LT: Record "BET FN Division";
         MWG_LT: Record "BET FN Main Waregroup";
+        Item_LT: Record Item;
         ItemCat_LT: Record "Item Category";
         NoSeriesMgmt_LC: Codeunit NoSeriesManagement;
         NoSeries_L: Code[10];

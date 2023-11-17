@@ -5,32 +5,22 @@
 #pragma warning disable AL0432
 codeunit 5138647 "BET FN Planning Functions"
 {
-    // 080821 : beim aktivieren/deaktivieren der Bufferelemente evtl. zugehörige Bufferzeilen darunterliegender Ebenen akt./deakt.
-    //          Bsp.: wird Abteilung 1 deaktiviert, müssen alle WG, die zur Abt. 1 gehören, ebenfalls deakt. werden
-    // 090528 : feste Definition der Anzahl maximaler Ebenen auf 6 (bedingt durch Schlüssel)
-    // 
-    // BEDAV LINK 110923 : neue Funktionen für optionale Beschreibung (Code/Beschr./Beides)
-    // BEDAV LINK 120502 : Fixierung von View --> Fixierung Cube + Views darunter liegender Ebenen
 
-
-    trigger OnRun()
-    begin
-    end;
 
     var
-        PlanningDocumentNotFoundErr: Label 'Planning document not found.';
-        PlanningDocumentLevelNotFoundErr: Label 'Planning document level not found.';
-        FixateQst: Label 'fixate %1?', Comment = '%1';
         CancelFixationQst: Label 'Cancel fixation for %1?', Comment = '%1';
-        FixationOnDateNotPossibleErr: Label 'Fixation not possible on date level. ';
+        FixateQst: Label 'fixate %1?', Comment = '%1';
         FixatingLinesLbl: Label 'Fixating lines...';
+        FixationOnDateNotPossibleErr: Label 'Fixation not possible on date level. ';
+        PlanningDocumentLevelNotFoundErr: Label 'Planning document level not found.';
+        PlanningDocumentNotFoundErr: Label 'Planning document not found.';
 
     procedure CountBufferRecords_obsolete(DocNo_P: Code[20])
     var
+        LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
         PlanDoc_LT: Record "BET FN Planning Document";
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PrevLevel_LT: Record "BET FN Planning Document Level";
-        LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
     begin
         //### berechnet für alle Ebenen die Anzahl der aktive Elemente und zusätzlich die Anzahl der zu erwartenden
         //### Zeilen beim Aufbau des Beleges (Warengruppenhierarchie wird dabei nicht berücksichtigt!)
@@ -86,18 +76,18 @@ codeunit 5138647 "BET FN Planning Functions"
 
     procedure SetRelatedBufferLines(PlanDocLevelBuffer_PT: Record "BET FN Planning Doc Lvl Buf"; Active_P: Boolean)
     var
-        PlanDocLevelCurrent_LT: Record "BET FN Planning Document Level";
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
-        PlanLevelCurrent_LT: Record "BET FN Planning Level";
-        PlanLevel_LT: Record "BET FN Planning Level";
-        SearchLevel_LT: Record "BET FN Planning Level";
         LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
+        PlanDocLevel_LT: Record "BET FN Planning Document Level";
+        PlanDocLevelCurrent_LT: Record "BET FN Planning Document Level";
+        PlanLevel_LT: Record "BET FN Planning Level";
+        PlanLevelCurrent_LT: Record "BET FN Planning Level";
+        SearchLevel_LT: Record "BET FN Planning Level";
         PlanDocMgmt_LC: Codeunit "BET FN Planning Document Mgt";
         RR_L: RecordRef;
         FR_L: FieldRef;
-        RelatedCode_L: Code[20];
-        PathEndCode_L: Code[20];
         ChangeBufferElement_L: Boolean;
+        PathEndCode_L: Code[20];
+        RelatedCode_L: Code[20];
     begin
         //### 080821
 
@@ -187,13 +177,13 @@ codeunit 5138647 "BET FN Planning Functions"
     procedure FillTablesWithPercentage(DocNo_P: Code[20])
     var
         LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanDoc_LT: Record "BET FN Planning Document";
         PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
+        PlanDocLevel_LT: Record "BET FN Planning Document Level";
         Window_L: Dialog;
         i_L: Integer;
-        ValueRedistributionQst: Label 'Existing values will be deleted. New values will be distributed equally. \Continue?';
         ProgressLbl: Label 'Progress: #1## of #2##', Comment = '%1 %2';
+        ValueRedistributionQst: Label 'Existing values will be deleted. New values will be distributed equally. \Continue?';
     begin
         //### löscht alle Prozentwerte für die Verteilung in der Puffertabelle
         //### und in der Datumstabelle (Date Ref.) und Verteilt für alle Ebenen
@@ -248,15 +238,15 @@ codeunit 5138647 "BET FN Planning Functions"
 
     procedure CalcInvStockRotation(var PlanView_RT: Record "BET FN Planning View")
     var
-        PlanSetup_LT: Record "BET FN Planning Setup";
         PlanDoc_LT: Record "BET FN Planning Document";
-        PlanStat_LT: Record "BET FN Planning Statistic";
         PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
+        PlanSetup_LT: Record "BET FN Planning Setup";
+        PlanStat_LT: Record "BET FN Planning Statistic";
+        FirstMonth_L: Boolean;
+        ClosingInv_L: Decimal;
+        StartInv_L: Decimal;
         TotalClosingInv_L: Decimal;
         TotalSales_L: Decimal;
-        ClosingInv_L: Decimal;
-        FirstMonth_L: Boolean;
-        StartInv_L: Decimal;
     begin
         PlanSetup_LT.Get();
 
@@ -372,15 +362,15 @@ codeunit 5138647 "BET FN Planning Functions"
 
     procedure CalcInvStockRotationVJ(var PlanView_RT: Record "BET FN Planning View")
     var
-        PlanSetup_LT: Record "BET FN Planning Setup";
         PlanDoc_LT: Record "BET FN Planning Document";
-        PlanStat_LT: Record "BET FN Planning Statistic";
         PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
+        PlanSetup_LT: Record "BET FN Planning Setup";
+        PlanStat_LT: Record "BET FN Planning Statistic";
+        FirstMonth_L: Boolean;
+        ClosingInv_L: Decimal;
+        StartInv_L: Decimal;
         TotalClosingInv_L: Decimal;
         TotalSales_L: Decimal;
-        ClosingInv_L: Decimal;
-        FirstMonth_L: Boolean;
-        StartInv_L: Decimal;
     begin
         PlanSetup_LT.Get();
 
@@ -623,12 +613,12 @@ codeunit 5138647 "BET FN Planning Functions"
     procedure SetLinesFixed(PlanView_PT: Record "BET FN Planning View")
     var
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
-        PlanView_LT: Record "BET FN Planning View";
         PlanCube_LT: Record "BET FN Planning Value Cube";
-        MsgText_L: Text[250];
-        i_L: Integer;
+        PlanView_LT: Record "BET FN Planning View";
         Window_L: Dialog;
+        i_L: Integer;
         TotalLineLbl: Label 'Total line';
+        MsgText_L: Text[250];
     begin
         //### BEDAV LINK 120502...
 
@@ -767,9 +757,9 @@ codeunit 5138647 "BET FN Planning Functions"
     [Obsolete('Pending removal', '22.4')]
     procedure CreateStructureTemplate(var PlanDoc_RT: Record "BET FN Planning Document"; PlanType_P: Code[20]; ShowDialog_P: Boolean)
     var
-        PlanType_LT: Record "BET FN Planning Type";
-        PlanLevelInsert_LT: Record "BET FN Planning Level";
         TotalDocLevel_LT: Record "BET FN Planning Document Level";
+        PlanLevelInsert_LT: Record "BET FN Planning Level";
+        PlanType_LT: Record "BET FN Planning Type";
         Window: Dialog;
         CouldNotCreateReceiptLevelErr: Label 'Document levels could not be created.';
         CreateLevelTxt: Label 'Create level #1#######', Comment = '%1';
@@ -881,8 +871,8 @@ codeunit 5138647 "BET FN Planning Functions"
     [Obsolete('Pending removal', '22.4')]
     procedure CreateLevelFromTemplate(DateTime_P: DateTime; IndexCode_P: Code[20]; IndexTableNo_P: Integer; IndexDescription_P: Text[100]; DocNo_P: Code[20]; LevelVert_P: Integer; UseDateLevel_P: Boolean)
     var
-        PlanDocLevel_LT: Record "BET FN Planning Document Level";
         ParentPlanDocLevel_LT: Record "BET FN Planning Document Level";
+        PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanDocMgmt_LC: Codeunit "BET FN Planning Document Mgt";
         RR1_LRR: RecordRef;
         RR2_LRR: RecordRef;
@@ -1697,8 +1687,8 @@ codeunit 5138647 "BET FN Planning Functions"
 
     procedure CreateTempBufferSelection(var PlanView_PT: Record "BET FN Planning View"; var PlanBuffer_RTT: Record "BET FN Planning Doc Lvl Buf" temporary)
     var
-        PlanView_LT: Record "BET FN Planning View";
         Buffer_LT: Record "BET FN Planning Doc Lvl Buf";
+        PlanView_LT: Record "BET FN Planning View";
         IndexCode_L: Code[20];
     begin
         //### gibt für eine Viewzeile eine temp. Buffertabelle zurück, in der alle gefilterten Ebenenelemente
@@ -1750,19 +1740,19 @@ codeunit 5138647 "BET FN Planning Functions"
 
     procedure CopyPlanningValuesWithinDocument(DocNo_P: Code[20]; Level_P: Integer; SrcIndex_P: Code[20]; DestIndex_P: Code[20]; SrcView_PT: Record "BET FN Planning View")
     var
-        SrcCube_LT: Record "BET FN Planning Value Cube";
-        DestCube_LT: Record "BET FN Planning Value Cube";
         PlanDoc_LT: Record "BET FN Planning Document";
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
+        DestCube_LT: Record "BET FN Planning Value Cube";
+        SrcCube_LT: Record "BET FN Planning Value Cube";
         DestView_LT: Record "BET FN Planning View";
         PlanDocMgmt_LC: Codeunit "BET FN Planning Document Mgt";
-        Source_LRR: RecordRef;
         Dest_LRR: RecordRef;
-        Source_LFR: FieldRef;
+        Source_LRR: RecordRef;
         Dest_LFR: FieldRef;
-        CopyOption_L: Integer;
+        Source_LFR: FieldRef;
         Terminate_L: Boolean;
         datetime_L: DateTime;
+        CopyOption_L: Integer;
         i_L: Integer;
     begin
         //### Kopieren von Planwerten innerhalb eines Belegs (z.B. von Filiale A nach Filiale B)

@@ -10,9 +10,6 @@ codeunit 5232637 "BET FN Purchase Line Flags"
 
     SingleInstance = true;
 
-    trigger OnRun()
-    begin
-    end;
 
     procedure SetWhseAllowOvership(WhseAllowOvership_P: Boolean)
     begin
@@ -58,8 +55,8 @@ codeunit 5232637 "BET FN Purchase Line Flags"
     end;
 
     var
-        WhseAllowOvership_G: Boolean;
-        FashNoPriceActualizing_G: Boolean;
-        FashionWHAllowChangeQty_G: Boolean;
         FashionSuprQuantityValidationCheck_G: Boolean;
+        FashionWHAllowChangeQty_G: Boolean;
+        FashNoPriceActualizing_G: Boolean;
+        WhseAllowOvership_G: Boolean;
 }

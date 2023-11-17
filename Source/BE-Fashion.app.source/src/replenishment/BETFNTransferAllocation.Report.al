@@ -112,9 +112,9 @@ report 5407804 "BET FN Transfer Allocation"
     }
 
     var
+        Item_GT: Record Item;
         FromLocation_GT: Record Location;
         ToLocation_GT: Record Location;
-        Item_GT: Record Item;
         TransferAllocLbl: Label 'Transfer Allocation';
 }
 

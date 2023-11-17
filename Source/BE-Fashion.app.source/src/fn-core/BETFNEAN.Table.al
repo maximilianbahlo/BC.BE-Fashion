@@ -19,15 +19,14 @@ table 5079220 "BET FN EAN"
 
     Caption = 'EAN Code';
     DataCaptionFields = "Code", "Item No.";
-    DrillDownPageID = "BET FN EAN List";
-    LookupPageID = "BET FN EAN List";
+    DrillDownPageId = "BET FN EAN List";
+    LookupPageId = "BET FN EAN List";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
 
@@ -49,7 +48,6 @@ table 5079220 "BET FN EAN"
         }
         field(2; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -82,14 +80,13 @@ table 5079220 "BET FN EAN"
         }
         field(3; "Variant Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
-                ItemVariant: Record "Item Variant";
                 ColoursAssigned_LT: Record "BET FN Colours Assigned";
+                ItemVariant: Record "Item Variant";
             begin
                 if "Variant Code" <> '' then
                     ItemVariant.Get("Item No.", "Variant Code");
@@ -110,9 +107,8 @@ table 5079220 "BET FN EAN"
         }
         field(4; "Unit of Measure Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Unit of Measure Code';
-            TableRelation = "Item Unit of Measure".Code where("Item No." = FIELD("Item No."));
+            TableRelation = "Item Unit of Measure".Code where("Item No." = field("Item No."));
 
             trigger OnValidate()
             begin
@@ -122,7 +118,6 @@ table 5079220 "BET FN EAN"
         }
         field(5; "No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
@@ -130,7 +125,6 @@ table 5079220 "BET FN EAN"
         }
         field(6; "EAN Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'EAN Type';
             Editable = false;
             OptionCaption = 'Item Variant,Lot';
@@ -138,20 +132,17 @@ table 5079220 "BET FN EAN"
         }
         field(7; "Lot Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Lot Code';
             TableRelation = "BET FN Lot Header"."Lot Code" where("Item No." = field("Item No."));
         }
         field(10; "Item Category Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
         }
         field(12; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = if ("Item No." = filter(<> '')) "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."))
             else
@@ -159,7 +150,6 @@ table 5079220 "BET FN EAN"
         }
         field(13; Size; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = if ("Size Run" = filter(<> '')) "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"))
             else
@@ -167,45 +157,38 @@ table 5079220 "BET FN EAN"
         }
         field(15; Season; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Season Code';
             TableRelation = "BET FN Season";
         }
         field(16; Description; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
             Description = 'USC 11.06.14 Text30 => Text50';
         }
         field(17; "Colour Code"; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'USC 14.10.15';
             TableRelation = "BET FN Colour";
         }
         field(18; "Statistic Colour Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Statistic Colour Code';
             Description = 'USC 14.10.15';
             TableRelation = "BET FN Statistic Colour";
         }
         field(20; "Vendor Item No."; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor Item No.';
             Description = 'Fashion Code20 -> Code35';
         }
         field(21; "Vendor No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             TableRelation = Vendor;
         }
         field(22; "Vendor Colour"; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor Colour';
             Description = 'Fashion Code 10 -> Code 35';
             TableRelation = "BET FN Vendor Colour"."Vendor Colour Code" where("Vendor No." = field("Vendor No."));
@@ -233,172 +216,143 @@ table 5079220 "BET FN EAN"
         }
         field(24; "Vendor Size Run"; Text[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor Size Run';
         }
         field(25; "Vendor Size"; Text[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor Size';
         }
         field(26; "Vendor Colour Desription"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor Colour Desription';
             Description = 'USC 14.10.15 Text30 => Text50';
         }
         field(30; "Unit Cost (LCY)"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Unit Cost (LCY)';
         }
         field(31; "Gross Sales Price (LCY)"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Gross Sales Amount (LCY)';
         }
         field(32; "Label Price (LCY)"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Label Price (LCY)';
         }
         field(40; "First Possible Order Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'First Possible Order Date';
         }
         field(41; "Last Possible Order Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Last Possible Order Date';
         }
         field(42; "Earliest Shipment Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Earliest Shipment Date';
         }
         field(43; "Latest Shipment Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Latest Shipment Date';
         }
         field(44; "Lead Time Calculation"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Lead Time Calculation';
         }
         field(50; "Document No."; Text[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
         }
         field(51; "Posting Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Posting Date';
         }
         field(52; "Transfer To Cash Reg."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Transfer To Cash Reg.';
             Editable = false;
         }
         field(53; "Currency Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Currency Code';
             TableRelation = Currency;
         }
         field(54; "Starting Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Starting Date';
         }
         field(55; "Manual EAN-Code"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Manual EAN-Code';
             InitValue = true;
         }
         field(56; "Label Type"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Label Type';
             TableRelation = "BET FN Label Type";
         }
         field(60; Brand; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Brand Code';
             Description = 'USC 30.11.11 Text => Code';
             TableRelation = "BET FN Brand";
         }
         field(61; FDim1; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = '12,1,1';
             Caption = 'Fashion Dimension 1 Code';
             TableRelation = "BET FN Fashion Dimension 1".Code;
         }
         field(62; FDim2; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = '12,2,1';
             Caption = 'Fashion Dimension 2 Code';
             TableRelation = "BET FN Fashion Dimension 2".Code;
         }
         field(63; FDim3; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = '12,3,1';
             Caption = 'Fashion Dimension 3 Code';
             TableRelation = "BET FN Fashion Dimension 3".Code;
         }
         field(64; FDim4; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = '12,4,1';
             Caption = 'Fashion Dimension 4 Code';
             TableRelation = "BET FN Fashion Dimension 4".Code;
         }
         field(65; FDim5; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = '12,5,1';
             Caption = 'Fashion Dimension 5 Code';
             TableRelation = "BET FN Fashion Dimension 5".Code;
         }
         field(66; FDim6; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = '12,6,1';
             Caption = 'Fashion Dimension 6 Code';
             TableRelation = "BET FN Fashion Dimension 6".Code;
         }
         field(67; FDim7; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = '12,7,1';
             Caption = 'Fashion Dimension 7 Code';
             TableRelation = "BET FN Fashion Dimension 7".Code;
         }
         field(68; FDim8; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = '12,8,1';
             Caption = 'Fashion Dimension 8 Code';
             TableRelation = "BET FN Fashion Dimension 8".Code;
         }
         field(69; FDim9; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = '12,9,1';
             Caption = 'Fashion Dimension 9 Code';
             TableRelation = "BET FN Fashion Dimension 9".Code;
         }
         field(70; FDim10; Code[20])
         {
-            DataClassification = CustomerContent;
             CaptionClass = '12,10,1';
             Caption = 'Fashion Dimension 10 Code';
             TableRelation = "BET FN Fashion Dimension 10".Code;
@@ -421,7 +375,7 @@ table 5079220 "BET FN EAN"
 
             BlankZero = true;
             CalcFormula = sum("Value Entry"."Item Ledger Entry Quantity" where("Item No." = field("Item No."),
-                                                                                "Location Code" = FIELD("Location Filter"),
+                                                                                "Location Code" = field("Location Filter"),
                                                                                 "Posting Date" = field(upperlimit("Date Filter")),
                                                                                 "Variant Code" = field("Variant Code")));
             Caption = 'Inventory';
@@ -460,25 +414,22 @@ table 5079220 "BET FN EAN"
         field(100; "Depository Item"; Boolean)
         {
 
-            CalcFormula = lookup(Item."BET FN Depository Item" where("No." = FIELD("Item No.")));
+            CalcFormula = lookup(Item."BET FN Depository Item" where("No." = field("Item No.")));
             Caption = 'Depository Item';
             Editable = false;
             FieldClass = FlowField;
         }
         field(8; "From EDI Import"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'From EDI Import';
             Editable = false;
         }
         field(5079207; Tmp2; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Tmp2';
         }
         field(5079225; Tmp; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Tmp';
         }
     }
@@ -534,14 +485,14 @@ table 5079220 "BET FN EAN"
     end;
 
     var
-        Item_GT: Record Item;
-        ItemUnitOfMeasure_GT: Record "Item Unit of Measure";
+        ColoursAssigned_GT: Record "BET FN Colours Assigned";
         EAN2_GT: Record "BET FN EAN";
         FashSetup_GT: Record "BET FN Fashion Setup";
-        ColoursAssigned_GT: Record "BET FN Colours Assigned";
         SizeRunsAssigned_GT: Record "BET FN Size Runs Assigned";
-        NoSeriesMgmt_GC: Codeunit NoSeriesManagement;
+        Item_GT: Record Item;
+        ItemUnitOfMeasure_GT: Record "Item Unit of Measure";
         CreateEAN_GC: Codeunit "BET FN Create Vrnts And More";
+        NoSeriesMgmt_GC: Codeunit NoSeriesManagement;
 
     local procedure GetItem()
     begin

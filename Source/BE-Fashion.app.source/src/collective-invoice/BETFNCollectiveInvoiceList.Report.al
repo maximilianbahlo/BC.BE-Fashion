@@ -224,14 +224,14 @@ report 5407830 "BET FN Collective Invoice List"
     end;
 
     var
+        EDISetup: Record "BET FN EDI Setup";
+        CompanyInformation_GT: Record "Company Information";
         CompInfo_GT: Record "Company Information";
         GeneralLedgerSetup_GT: Record "General Ledger Setup";
-        CompanyInformation_GT: Record "Company Information";
-        EDISetup: Record "BET FN EDI Setup";
         FormatAddr: Codeunit "Format Address";
         CurrencyCode_G: Code[10];
+        CustOPPAssSortCode_G: Code[10];
         SourceDocTypeChar_G: Text[1];
         CustAddr: array[10] of Text[50];
-        CustOPPAssSortCode_G: Code[10];
 }
 

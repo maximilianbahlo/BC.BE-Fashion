@@ -11,20 +11,18 @@ table 5232610 "BET FN Notification Tmplt Hdr"
     // beterna CLI 17.05.19 keine Änderung
 
     Caption = 'Notification Template Header';
-    DrillDownPageID = "BET FN Notification Tmplt View";
-    LookupPageID = "BET FN Notification Tmplt View";
+    DrillDownPageId = "BET FN Notification Tmplt View";
+    LookupPageId = "BET FN Notification Tmplt View";
     DataClassification = CustomerContent;
 
     fields
     {
         field(10; "Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(20; Description; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(100; "No. of Receipents"; Integer)
@@ -51,8 +49,8 @@ table 5232610 "BET FN Notification Tmplt Hdr"
 
     trigger OnDelete()
     var
-        CommentLine_LT: Record "Comment Line";
         NotTempReceipassigned_LT: Record "BET FN Notif Temp Rcpt Assgd";
+        CommentLine_LT: Record "Comment Line";
     begin
         CommentLine_LT.Reset();
         // CommentLine_LT.SetRange("Table Name", CommentLine_LT."Table Name"::"19");
@@ -77,8 +75,8 @@ table 5232610 "BET FN Notification Tmplt Hdr"
 
     procedure SendNOT(NotificationCode_P: Code[20]; RecRef_P: RecordRef; var AdditionalText_PTT: Record "Comment Line" temporary)
     var
-        NotificationUseSetup_LT: Record "BET FN Notification Use Setup";
         NotificationTemplateHeader_LT: Record "BET FN Notification Tmplt Hdr";
+        NotificationUseSetup_LT: Record "BET FN Notification Use Setup";
         NOTTempReceipassigned_LT: Record "BET FN Notif Temp Rcpt Assgd";
     begin
         // beterna CLI 22.10.2018...
@@ -110,15 +108,15 @@ table 5232610 "BET FN Notification Tmplt Hdr"
 
     procedure CreateNotification(NotificationUseSetup_PT: Record "BET FN Notification Use Setup"; RecRef_P: RecordRef; var AdditionalText_PTT: Record "Comment Line" temporary)
     var
-        RecordLink_LT: Record "Record Link";
         NOTTempReceipassigned_LT: Record "BET FN Notif Temp Rcpt Assgd";
         CommentLine_LT: Record "Comment Line";
+        RecordLink_LT: Record "Record Link";
         UserSetup_LT: Record "User Setup";
-        SenderUserID_L: Code[50];
-        NotificationText_L: Text;
         Skip_L: Boolean;
-        PleaseProcessTxt: Label 'Please process: ';
+        SenderUserID_L: Code[50];
         ForInformationTxt: Label 'Zur Information: ';
+        PleaseProcessTxt: Label 'Please process: ';
+        NotificationText_L: Text;
     begin
         //Versender füllen------
         if NotificationUseSetup_PT."Sender User ID" <> '' then
@@ -195,22 +193,22 @@ table 5232610 "BET FN Notification Tmplt Hdr"
 
     procedure CreateSMTPMail(NotificationUseSetup_PT: Record "BET FN Notification Use Setup"; RecRef_P: RecordRef; var AdditionalText_PTT: Record "Comment Line" temporary)
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNNotificationTmpltHdr: Record "BET FN Notification Tmplt Hdr";
+        BETFNNotifTempRcptAssgd: Record "BET FN Notif Temp Rcpt Assgd";
         CommentLine_LT: Record "Comment Line";
         EmailAccount: Record "Email Account";
         SenderUserSetup_LT: Record "User Setup";
         UserSetup_LT: Record "User Setup";
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-        BETFNNotificationTmpltHdr: Record "BET FN Notification Tmplt Hdr";
-        BETFNNotifTempRcptAssgd: Record "BET FN Notif Temp Rcpt Assgd";
         Email: Codeunit Email;
         EmailMessage: Codeunit "Email Message";
         EmailScenario: Codeunit "Email Scenario";
         MailBodyCreated: Boolean;
         SenderUserID_L: Code[50];
         NAVNotificationTxt: Label 'BC Notification: Process %1:, %2, %3', Comment = '%1, %2, %3';
-        Recipients: List of [Text];
-        CCRecipients: List of [Text];
         BCCRecipients: List of [Text];
+        CCRecipients: List of [Text];
+        Recipients: List of [Text];
         EmailBody: Text;
         Link_L: Text;
         SendResult_L: Text;
@@ -303,9 +301,9 @@ table 5232610 "BET FN Notification Tmplt Hdr"
     local procedure SetText(var RecordLink: Record "Record Link"; NotificationText_P: Text)
     var
         RecordLinkManagement: Codeunit "Record Link Management";
-        s: Text;
-        lf: Text;
         c1: Byte;
+        lf: Text;
+        s: Text;
     begin
         // analog codeunit 454 "Job Queue - Send Notification"
         c1 := 13;

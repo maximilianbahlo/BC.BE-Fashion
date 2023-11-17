@@ -14,62 +14,53 @@ page 5079342 "BET FN Material Card"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                     Importance = Promoted;
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                     Importance = Promoted;
                 }
                 field("Class of Material"; Rec."Class of Material")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Class of Material.';
+                    ToolTip = 'Specifies the Class of Material.';
                 }
                 field("Function"; Rec."Function")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Function.';
+                    ToolTip = 'Specifies the Function.';
                 }
                 field("Ingredient Content"; Rec."Ingredient Content")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ingredient Content.';
+                    ToolTip = 'Specifies the Ingredient Content.';
                 }
             }
             part(Control5079209; "BET FN Material Description")
             {
-                ApplicationArea = All;
                 SubPageLink = "Source Code" = field(Code);
                 SubPageView = sorting(Type, "Source Code", "Line No.")
                               where(Type = const(Material));
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control5079207; "BET FN Material Picture Part")
             {
-                ApplicationArea = All;
                 SubPageLink = Code = field(Code);
             }
             systempart(Control5079206; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -77,14 +68,13 @@ page 5079342 "BET FN Material Card"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Material")
             {
                 Caption = 'Material';
                 action("&External Procedures")
                 {
-                    ApplicationArea = All;
                     Caption = 'External Procedures';
                     ToolTip = 'External Procedures';
                     Image = ExternalDocument;
@@ -102,21 +92,19 @@ page 5079342 "BET FN Material Card"
                 }
                 action("&Season colours")
                 {
-                    ApplicationArea = All;
                     Caption = 'Season colours';
                     ToolTip = 'Season colours';
                     Image = Category;
-                    RunObject = Page "BET FN Material Season Colours";
+                    RunObject = page "BET FN Material Season Colours";
                     RunPageLink = "Material Code" = field(Code);
                     RunPageView = sorting("Material Code", Season, "Colour Description");
                 }
                 action("&Producer")
                 {
-                    ApplicationArea = All;
                     Caption = 'Producer';
                     ToolTip = 'Producer';
                     Image = Vendor;
-                    RunObject = Page "BET FN Material Producer";
+                    RunObject = page "BET FN Material Producer";
                     RunPageLink = Type = const(Material),
                                   Code = field(Code);
                     RunPageView = sorting(Type, Code, "Start Date");

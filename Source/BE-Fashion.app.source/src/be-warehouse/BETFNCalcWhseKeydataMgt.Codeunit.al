@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
 {
-    // beterna KWE 25.07.2019 - Fkt. "CalcValues" aus PAG7374 ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure CalcValues(BinContent_PT: Record "Bin Content"; var NegativeWhseActLine_P: Decimal; var NegatveTransferiLine_P: Decimal; var PositiveWhseActLine_P: Decimal; var PositiveTransferiLine_P: Decimal; var PhysicalInventory_P: Decimal)
     begin
@@ -305,8 +300,8 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
 
     procedure CalcQtyPickedForWhseShptLine(WhseShipmentDocumentNo_P: Code[20]; ItemNo_P: Code[20]; VariantCode_P: Code[10]): Decimal
     var
-        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
         PackageLine_LT: Record "BET FN Package Line";
+        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
     begin
         WarehouseShipmentLine_LT.Reset();
         WarehouseShipmentLine_LT.SetCurrentKey("No.", "Item No.", "Variant Code");
@@ -361,8 +356,8 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
 
     procedure NoOfWhsePickingNotStarted(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; var BEWarehouseSetup_GT: Record "BET FN BE Warehouse Setup")
     var
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         PackageHeader_LT: Record "BET FN Package Header";
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
     begin
         WarehouseShipmentHeader_LT.Reset();
@@ -386,8 +381,8 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
 
     procedure NoOfWhsePickingStarted(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; var BEWarehouseSetup_GT: Record "BET FN BE Warehouse Setup")
     var
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         PackageHeader_LT: Record "BET FN Package Header";
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
     begin
         WarehouseShipmentHeader_LT.Reset();
@@ -411,8 +406,8 @@ codeunit 5232652 "BET FN Calc Whse Keydata Mgt"
 
     procedure NoOfWhseSetReadyNotReady(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; var BEWarehouseSetup_GT: Record "BET FN BE Warehouse Setup")
     var
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         PackageLine_LT: Record "BET FN Package Line";
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
     begin
         WarehouseShipmentHeader_LT.Reset();

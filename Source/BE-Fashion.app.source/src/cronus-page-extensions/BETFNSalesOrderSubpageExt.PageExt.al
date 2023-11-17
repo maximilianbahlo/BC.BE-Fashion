@@ -16,7 +16,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             field("BET FN No 2"; Rec."BET FN No 2")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the No. 2.';
+                ToolTip = 'Specifies the No. 2.';
                 Visible = false;
             }
         }
@@ -35,27 +35,27 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Colour.';
+                ToolTip = 'Specifies the Colour.';
             }
             field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Colour Description.';
+                ToolTip = 'Specifies the Colour Description.';
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size Run.';
+                ToolTip = 'Specifies the Size Run.';
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size.';
+                ToolTip = 'Specifies the Size.';
             }
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the EAN Code.';
+                ToolTip = 'Specifies the EAN Code.';
             }
         }
 
@@ -64,7 +64,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             field("BET FN Lot Code"; Rec."BET FN Lot Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Lot Code.';
+                ToolTip = 'Specifies the Lot Code.';
                 Visible = false;
 
                 trigger OnValidate()
@@ -75,7 +75,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             field("BET FN Lot Quantity"; Rec."BET FN Lot Quantity")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Lot Quantity.';
+                ToolTip = 'Specifies the Lot Quantity.';
                 Visible = false;
 
                 trigger OnValidate()
@@ -89,7 +89,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             field("BET FN Lot Quantity Base"; Rec."BET FN Lot Quantity Base")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Lot Quantity (Base).';
+                ToolTip = 'Specifies the Lot Quantity (Base).';
                 Visible = false;
             }
         }
@@ -99,7 +99,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             field("BET FN Suggested Retail Price"; Rec."BET FN Suggested Retail Price")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Suggested Retail Price.';
+                ToolTip = 'Specifies the Suggested Retail Price.';
             }
         }
 
@@ -113,17 +113,17 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             field("BET FN Canceled"; Rec."BET FN Canceled")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies if the record is canceled.';
+                ToolTip = 'Specifies if the record is canceled.';
             }
             field("BET FN Cancel Date"; Rec."BET FN Cancel Date")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Cancel Date.';
+                ToolTip = 'Specifies the Cancel Date.';
             }
             field("BET FN Canceled Quantity"; Rec."BET FN Canceled Quantity")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the canceled quantity.';
+                ToolTip = 'Specifies the canceled quantity.';
                 BlankZero = true;
             }
         }
@@ -133,17 +133,17 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             field("BET FN Agent No"; Rec."BET FN Agent No")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Agent No.';
+                ToolTip = 'Specifies the Agent No.';
             }
             field("BET FN Commission Code"; Rec."BET FN Commission Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Commission Code.';
+                ToolTip = 'Specifies the Commission Code.';
             }
             field("BET FN No Of Commission Lines"; Rec."BET FN No Of Commission Lines")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the number of Commission Lines.';
+                ToolTip = 'Specifies the number of Commission Lines.';
             }
         }
     }
@@ -156,7 +156,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             {
                 ApplicationArea = All;
                 Caption = 'Insert Advanced Texts (Fashion)';
-                Tooltip = 'Insert Advanced Texts';
+                ToolTip = 'Insert Advanced Texts';
                 Image = Text;
 
                 trigger OnAction()
@@ -177,7 +177,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             {
                 ApplicationArea = All;
                 Caption = 'Edit Advanced Texts';
-                Tooltip = 'Edit Advanced Texts';
+                ToolTip = 'Edit Advanced Texts';
                 Image = TransferToLines;
 
                 trigger OnAction()
@@ -204,9 +204,9 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                 {
                     ApplicationArea = All;
                     Caption = 'Matrix Input';
-                    Tooltip = 'Open the sales line matrix.';
+                    ToolTip = 'Open the sales line matrix.';
                     Image = CalculateLines;
-                    ShortCutKey = 'Alt+M';
+                    ShortcutKey = 'Alt+M';
 
                     trigger OnAction()
                     begin
@@ -220,9 +220,9 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                 {
                     ApplicationArea = All;
                     Caption = 'Matrix Delivery';
-                    Tooltip = 'Matrix Delivery';
+                    ToolTip = 'Matrix Delivery';
                     Image = ShowMatrix;
-                    ShortCutKey = 'Alt+F8';
+                    ShortcutKey = 'Alt+F8';
 
                     trigger OnAction()
                     begin
@@ -236,7 +236,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                 {
                     ApplicationArea = All;
                     Caption = 'Activate cancel';
-                    Tooltip = 'Activate cancel';
+                    ToolTip = 'Activate cancel';
                     Image = CancelLine;
 
                     trigger OnAction()
@@ -251,7 +251,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                 {
                     ApplicationArea = All;
                     Caption = 'Deactivate cancel';
-                    Tooltip = 'Deactivate cancel';
+                    ToolTip = 'Deactivate cancel';
                     Image = Stop;
 
                     trigger OnAction()
@@ -266,7 +266,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                 {
                     ApplicationArea = All;
                     Caption = 'Change Commission %';
-                    Tooltip = 'Change Commission %';
+                    ToolTip = 'Change Commission %';
                     Image = Percentage;
 
                     trigger OnAction()
@@ -281,7 +281,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                 {
                     ApplicationArea = All;
                     Caption = 'Change Warehouse Shipment Dates';
-                    Tooltip = 'Change Warehouse Shipment Dates';
+                    ToolTip = 'Change Warehouse Shipment Dates';
                     Image = ChangeDates;
 
                     trigger OnAction()
@@ -296,7 +296,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                 {
                     ApplicationArea = All;
                     Caption = 'Distribution Shipment Dates';
-                    Tooltip = 'Distribution Shipment Dates';
+                    ToolTip = 'Distribution Shipment Dates';
                     Image = Track;
 
                     trigger OnAction()
@@ -315,9 +315,9 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             {
                 ApplicationArea = All;
                 Caption = 'Commission Lines';
-                Tooltip = 'Commission Lines';
+                ToolTip = 'Commission Lines';
                 Image = WageLines;
-                RunObject = Page "BET FN Document Commission Lns";
+                RunObject = page "BET FN Document Commission Lns";
                 RunPageLink = Type = const(Sale),
                                     "Document Type" = field("Document Type"),
                                     "Document No." = field("Document No."),
@@ -328,7 +328,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             {
                 ApplicationArea = All;
                 Caption = 'Select Item Substitution';
-                Tooltip = 'Select Item Substitution';
+                ToolTip = 'Select Item Substitution';
                 Image = SelectItemSubstitution;
 
                 trigger OnAction()
@@ -340,9 +340,9 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
             {
                 ApplicationArea = All;
                 Caption = 'Value Added Services';
-                Tooltip = 'Value Added Services';
+                ToolTip = 'Value Added Services';
                 Image = ServiceAccessories;
-                RunObject = Page "BET FN Value Added Serv Ass Lt";
+                RunObject = page "BET FN Value Added Serv Ass Lt";
                 RunPageLink = "Source Table" = const(37),
                               "Source SystemId" = field(SystemId);
             }
@@ -366,9 +366,9 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
     var
         SalesLine: Record "Sales Line";
         BETFNSalesLineFunctions: Codeunit "BET FN Sales Line Functions";
+        CommissionValue: Decimal;
         changed: Integer;
         Skipped: Integer;
-        CommissionValue: Decimal;
         EnterNewCommissionValueTxt: Label 'Please, give an new Commission Value (No of. Lines %1):', Comment = '%1';
         FinishMsg: Label 'The new commission rate %1% has been applied to the marked sale lines.\\Modified: %2\Skipped: %3', Comment = '%1,%2,%3';
     begin
@@ -386,11 +386,11 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         if SalesLine.FindSet() then
             repeat
                 if BETFNSalesLineFunctions.ProvManualChange_FN(SalesLine, CommissionValue) then
-                    Changed += 1
+                    changed += 1
                 else
                     Skipped += 1;
             until SalesLine.Next() = 0;
-        Message(FinishMsg, CommissionValue, Changed, Skipped);
+        Message(FinishMsg, CommissionValue, changed, Skipped);
         //... BEDAV SF 04.05.15
     end;
 
@@ -400,10 +400,10 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         SalesLine_LT: Record "Sales Line";
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
+        WhsShipmentDate_L: Date;
         EnterNewWHSShipmentDataTxt: Label 'Please, give an new Warehouse Shipment Daten (No of. Lines %1):', Comment = '%1';
         OrderTypeRequiresInventoryCheckErr: Label 'The Input was prevented because the order type %1 requires an inventory check.\\Input in an order type without inventory check are allowed.', Comment = '%1';
         WHSShipmentDateChangedMsg: Label 'Whse. Shipment Date was changed.';
-        WhsShipmentDate_L: Date;
     begin
         //BEDAV SF 04.05.15...
         CurrPage.SetSelectionFilter(SalesLine_LT);
@@ -479,14 +479,14 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
     procedure BETFNCancelSelectedLines(IsCancel_P: Boolean)
     var
-        SalesLine_LT: Record "Sales Line";
-        SalesLine2_LT: Record "Sales Line";
-        SalesHeader_LT: Record "Sales Header";
         CancelReason_LT: Record "BET FN Cancel Reason";
+        SalesHeader_LT: Record "Sales Header";
+        SalesLine2_LT: Record "Sales Line";
+        SalesLine_LT: Record "Sales Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         ActivatingCancelQst: Label 'Activating Cancel for %1 line(s). Continue?', Comment = '%1';
-        DeactivatingCancelQst: Label 'Deactivating Cancel for %1 line(s). Continue?', Comment = '%1';
         CancelledTxt: Label 'Canceled...';
+        DeactivatingCancelQst: Label 'Deactivating Cancel for %1 line(s). Continue?', Comment = '%1';
     begin
         SalesLine_LT.Reset();
         CurrPage.SetSelectionFilter(SalesLine_LT);
@@ -542,8 +542,8 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
     procedure BETFNCallDistribShipDate()
     var
-        SalesLine_LT: Record "Sales Line";
         DistribHeader_LT: Record "BET FN Distribution Hdr Sale";
+        SalesLine_LT: Record "Sales Line";
         DistribShipDate_LF: Page "BET FN Distribution Shipment D";
     begin
         Rec.TestField("BET FN Block Order");
@@ -592,12 +592,12 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
 
     [Obsolete('#25904 Pending removal - replaced by procedure BETFNOnCancelSelectedLinesBeforeSlsHdrTestStatusOpen', '22.1')]
     [IntegrationEvent(false, false)]
-    local procedure OnBETFNCancelSelectedLinesBeforeSlsHdrTestStatusOpen(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header"; IsCancel: boolean)
+    local procedure OnBETFNCancelSelectedLinesBeforeSlsHdrTestStatusOpen(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header"; IsCancel: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure BETFNOnCancelSelectedLinesBeforeSlsHdrTestStatusOpen(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header"; IsCancel: boolean)
+    local procedure BETFNOnCancelSelectedLinesBeforeSlsHdrTestStatusOpen(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header"; IsCancel: Boolean)
     begin
     end;
 }

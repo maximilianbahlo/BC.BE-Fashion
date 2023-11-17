@@ -15,7 +15,6 @@ table 5138652 "BET FN Planning Statistic"
     {
         field(1; Index; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Primary Key';
         }
         field(2; DateFilter; Date)
@@ -133,10 +132,10 @@ table 5138652 "BET FN Planning Statistic"
 
             trigger OnLookup()
             var
-                Customer_LT: Record Customer;
-                Vendor_LT: Record Vendor;
-                Item_LT: Record Item;
                 Contact_LT: Record Contact;
+                Customer_LT: Record Customer;
+                Item_LT: Record Item;
+                Vendor_LT: Record Vendor;
             begin
                 case GetFilter(SrcTypeFilter) of
                     'Debitor':
@@ -211,8 +210,8 @@ table 5138652 "BET FN Planning Statistic"
 
             trigger OnLookup()
             var
-                DimensionValue_LT: Record "Dimension Value";
                 FashionSetup_LT: Record "BET FN Fashion Setup";
+                DimensionValue_LT: Record "Dimension Value";
             begin
                 FashionSetup_LT.Get();
                 DimensionValue_LT.Reset();
@@ -232,8 +231,8 @@ table 5138652 "BET FN Planning Statistic"
 
             trigger OnLookup()
             var
-                DimensionValue_LT: Record "Dimension Value";
                 FashionSetup_LT: Record "BET FN Fashion Setup";
+                DimensionValue_LT: Record "Dimension Value";
             begin
                 FashionSetup_LT.Get();
                 DimensionValue_LT.Reset();
@@ -253,8 +252,8 @@ table 5138652 "BET FN Planning Statistic"
 
             trigger OnLookup()
             var
-                DimensionValue_LT: Record "Dimension Value";
                 FashionSetup_LT: Record "BET FN Fashion Setup";
+                DimensionValue_LT: Record "Dimension Value";
             begin
                 FashionSetup_LT.Get();
                 DimensionValue_LT.Reset();
@@ -274,8 +273,8 @@ table 5138652 "BET FN Planning Statistic"
 
             trigger OnLookup()
             var
-                DimensionValue_LT: Record "Dimension Value";
                 FashionSetup_LT: Record "BET FN Fashion Setup";
+                DimensionValue_LT: Record "Dimension Value";
             begin
                 FashionSetup_LT.Get();
                 DimensionValue_LT.Reset();
@@ -295,8 +294,8 @@ table 5138652 "BET FN Planning Statistic"
 
             trigger OnLookup()
             var
-                DimensionValue_LT: Record "Dimension Value";
                 FashionSetup_LT: Record "BET FN Fashion Setup";
+                DimensionValue_LT: Record "Dimension Value";
             begin
                 FashionSetup_LT.Get();
                 DimensionValue_LT.Reset();
@@ -316,8 +315,8 @@ table 5138652 "BET FN Planning Statistic"
 
             trigger OnLookup()
             var
-                DimensionValue_LT: Record "Dimension Value";
                 FashionSetup_LT: Record "BET FN Fashion Setup";
+                DimensionValue_LT: Record "Dimension Value";
             begin
                 FashionSetup_LT.Get();
                 DimensionValue_LT.Reset();
@@ -337,8 +336,8 @@ table 5138652 "BET FN Planning Statistic"
 
             trigger OnLookup()
             var
-                DimensionValue_LT: Record "Dimension Value";
                 FashionSetup_LT: Record "BET FN Fashion Setup";
+                DimensionValue_LT: Record "Dimension Value";
             begin
                 FashionSetup_LT.Get();
                 DimensionValue_LT.Reset();
@@ -358,8 +357,8 @@ table 5138652 "BET FN Planning Statistic"
 
             trigger OnLookup()
             var
-                DimensionValue_LT: Record "Dimension Value";
                 FashionSetup_LT: Record "BET FN Fashion Setup";
+                DimensionValue_LT: Record "Dimension Value";
             begin
                 FashionSetup_LT.Get();
                 DimensionValue_LT.Reset();
@@ -379,8 +378,8 @@ table 5138652 "BET FN Planning Statistic"
 
             trigger OnLookup()
             var
-                DimensionValue_LT: Record "Dimension Value";
                 FashionSetup_LT: Record "BET FN Fashion Setup";
+                DimensionValue_LT: Record "Dimension Value";
             begin
                 FashionSetup_LT.Get();
                 DimensionValue_LT.Reset();
@@ -400,8 +399,8 @@ table 5138652 "BET FN Planning Statistic"
 
             trigger OnLookup()
             var
-                DimensionValue_LT: Record "Dimension Value";
                 FashionSetup_LT: Record "BET FN Fashion Setup";
+                DimensionValue_LT: Record "Dimension Value";
             begin
                 FashionSetup_LT.Get();
                 DimensionValue_LT.Reset();
@@ -521,9 +520,9 @@ table 5138652 "BET FN Planning Statistic"
                                                                              "Main Waregroup" = field(MainWGFilter),
                                                                              "Customer No." = field(SrcNoFilter),
                                                                              "Vendor No." = field(VendorFilter),
-                                                                             Brand = FIELD(BrandFilter),
+                                                                             Brand = field(BrandFilter),
                                                                              Season = field(SeasonFilter),
-                                                                             Agent = FIELD(AgentFilter),
+                                                                             Agent = field(AgentFilter),
                                                                              "Item Category" = field(ItemCatFilter),
                                                                              "Country Code" = field(CountryFilter),
                                                                              "Planning Document No." = field("Planning Document No."),
@@ -580,17 +579,17 @@ table 5138652 "BET FN Planning Statistic"
             CalcFormula = sum("BET FN Planning Entry (DWH)"."Plan Sales Amount" where("Posting Date" = field(DateFilter),
                                                                                 Division = field(DivisFilter),
                                                                                 "Item No." = field(ItemFilter),
-                                                                                "Location Code" = FIELD(LocFilter),
-                                                                                "Main Waregroup" = FIELD(MainWGFilter),
+                                                                                "Location Code" = field(LocFilter),
+                                                                                "Main Waregroup" = field(MainWGFilter),
                                                                                 "Customer No." = field(SrcNoFilter),
-                                                                                "Vendor No." = FIELD(VendorFilter),
-                                                                                Brand = FIELD(BrandFilter),
+                                                                                "Vendor No." = field(VendorFilter),
+                                                                                Brand = field(BrandFilter),
                                                                                 Season = field(SeasonFilter),
-                                                                                Agent = FIELD(AgentFilter),
-                                                                                "Item Category" = FIELD(ItemCatFilter),
+                                                                                Agent = field(AgentFilter),
+                                                                                "Item Category" = field(ItemCatFilter),
                                                                                 "Country Code" = field(CountryFilter),
                                                                                 "Planning Document No." = field("Planning Document No."),
-                                                                                FDim1 = FIELD(FDim1),
+                                                                                FDim1 = field(FDim1),
                                                                                 FDim2 = field(FDim2),
                                                                                 FDim3 = field(FDim3),
                                                                                 FDim4 = field(FDim4),
@@ -612,9 +611,9 @@ table 5138652 "BET FN Planning Statistic"
                                                                                  Division = field(DivisFilter),
                                                                                  "Item No." = field(ItemFilter),
                                                                                  "Location Code" = field(LocFilter),
-                                                                                 "Main Waregroup" = FIELD(MainWGFilter),
-                                                                                 "Customer No." = FIELD(SrcNoFilter),
-                                                                                 "Vendor No." = FIELD(VendorFilter),
+                                                                                 "Main Waregroup" = field(MainWGFilter),
+                                                                                 "Customer No." = field(SrcNoFilter),
+                                                                                 "Vendor No." = field(VendorFilter),
                                                                                  Brand = field(BrandFilter),
                                                                                  Season = field(SeasonFilter),
                                                                                  Agent = field(AgentFilter),
@@ -785,7 +784,7 @@ table 5138652 "BET FN Planning Statistic"
                                                                                       FDim5 = field(FDim5),
                                                                                       FDim6 = field(FDim6),
                                                                                       FDim7 = field(FDim7),
-                                                                                      FDim8 = FIELD(FDim8),
+                                                                                      FDim8 = field(FDim8),
                                                                                       FDim9 = field(FDim9),
                                                                                       FDim10 = field(FDim10)));
             Caption = 'OTB Sales Closing Inv.';
@@ -815,7 +814,7 @@ table 5138652 "BET FN Planning Statistic"
                                                                                              FDim4 = field(FDim4),
                                                                                              FDim5 = field(FDim5),
                                                                                              FDim6 = field(FDim6),
-                                                                                             FDim7 = FIELD(FDim7),
+                                                                                             FDim7 = field(FDim7),
                                                                                              FDim8 = field(FDim8),
                                                                                              FDim9 = field(FDim9),
                                                                                              FDim10 = field(FDim10)));
@@ -871,7 +870,7 @@ table 5138652 "BET FN Planning Statistic"
                                                                                    FDim1 = field(FDim1),
                                                                                    FDim2 = field(FDim2),
                                                                                    FDim3 = field(FDim3),
-                                                                                   FDim4 = FIELD(FDim4),
+                                                                                   FDim4 = field(FDim4),
                                                                                    FDim5 = field(FDim5),
                                                                                    FDim6 = field(FDim6),
                                                                                    FDim7 = field(FDim7),
@@ -950,7 +949,7 @@ table 5138652 "BET FN Planning Statistic"
                                                                                      "Item No." = field(ItemFilter),
                                                                                      "Location Code" = field(LocFilter),
                                                                                      "Main Waregroup" = field(MainWGFilter),
-                                                                                     "Customer No." = FIELD(SrcNoFilter),
+                                                                                     "Customer No." = field(SrcNoFilter),
                                                                                      "Vendor No." = field(VendorFilter),
                                                                                      Brand = field(BrandFilter),
                                                                                      Season = field(SeasonFilter),
@@ -1014,7 +1013,7 @@ table 5138652 "BET FN Planning Statistic"
 
             CalcFormula = - sum("BET FN Fashion Statistic Entry"."S Cost Amount" where("Location Code" = field(LocFilter),
                                                                                 "Posting Date" = field(DateFilter),
-                                                                                "Size Run" = FIELD(SizeRunFilter),
+                                                                                "Size Run" = field(SizeRunFilter),
                                                                                 Size = field(SizeFilter),
                                                                                 Season = field(SeasonFilter),
                                                                                 "Vendor No." = field(VendorFilter),
@@ -1026,7 +1025,7 @@ table 5138652 "BET FN Planning Statistic"
                                                                                 Customer = field(CustomerFilter),
                                                                                 FDim1 = field(FDim1),
                                                                                 FDim2 = field(FDim2),
-                                                                                FDim3 = FIELD(FDim3),
+                                                                                FDim3 = field(FDim3),
                                                                                 FDim4 = field(FDim4),
                                                                                 FDim5 = field(FDim5),
                                                                                 FDim6 = field(FDim6),
@@ -1087,7 +1086,7 @@ table 5138652 "BET FN Planning Statistic"
             CalcFormula = sum("BET FN Fashion Statistic Entry"."P Quantity" where("Location Code" = field(LocFilter),
                                                                             "Posting Date" = field(DateFilter),
                                                                             "Size Run" = field(SizeRunFilter),
-                                                                            Size = FIELD(SizeFilter),
+                                                                            Size = field(SizeFilter),
                                                                             Season = field(SeasonFilter),
                                                                             "Vendor No." = field(VendorFilter),
                                                                             "Item Category Code" = field(ItemCatFilter),
@@ -1178,9 +1177,9 @@ table 5138652 "BET FN Planning Statistic"
                                                                                          FDim7 = field(FDim7),
                                                                                          FDim8 = field(FDim8),
                                                                                          FDim9 = field(FDim9),
-                                                                                         FDim10 = FIELD(FDim10),
+                                                                                         FDim10 = field(FDim10),
                                                                                          "Item No." = field(ItemFilter),
-                                                                                         "Location Group" = FIELD(LocationGroupFilter),
+                                                                                         "Location Group" = field(LocationGroupFilter),
                                                                                          "Price Range" = field(PriceRangeFilter),
                                                                                          "Country Code" = field(CountryFilter),
                                                                                          "Season Type" = field(SeasonTypeFilter)));
@@ -1245,9 +1244,9 @@ table 5138652 "BET FN Planning Statistic"
                                                                                FDim2 = field(FDim2),
                                                                                FDim3 = field(FDim3),
                                                                                FDim4 = field(FDim4),
-                                                                               FDim5 = FIELD(FDim5),
+                                                                               FDim5 = field(FDim5),
                                                                                FDim6 = field(FDim6),
-                                                                               FDim7 = FIELD(FDim7),
+                                                                               FDim7 = field(FDim7),
                                                                                FDim8 = field(FDim8),
                                                                                FDim9 = field(FDim9),
                                                                                FDim10 = field(FDim10),
@@ -1426,7 +1425,7 @@ table 5138652 "BET FN Planning Statistic"
                                                                                            FDim7 = field(FDim7),
                                                                                            FDim8 = field(FDim8),
                                                                                            FDim9 = field(FDim9),
-                                                                                           FDim10 = FIELD(FDim10),
+                                                                                           FDim10 = field(FDim10),
                                                                                            "Item No." = field(ItemFilter),
                                                                                            "Location Group" = field(LocationGroupFilter),
                                                                                            "Price Range" = field(PriceRangeFilter),
@@ -1457,8 +1456,8 @@ table 5138652 "BET FN Planning Statistic"
                                                                                     FDim2 = field(FDim2),
                                                                                     FDim3 = field(FDim3),
                                                                                     FDim4 = field(FDim4),
-                                                                                    FDim5 = FIELD(FDim5),
-                                                                                    FDim6 = FIELD(FDim6),
+                                                                                    FDim5 = field(FDim5),
+                                                                                    FDim6 = field(FDim6),
                                                                                     FDim7 = field(FDim7),
                                                                                     FDim8 = field(FDim8),
                                                                                     FDim9 = field(FDim9),
@@ -1467,7 +1466,7 @@ table 5138652 "BET FN Planning Statistic"
                                                                                     "Location Group" = field(LocationGroupFilter),
                                                                                     "Price Range" = field(PriceRangeFilter),
                                                                                     "Country Code" = field(CountryFilter),
-                                                                                    "Season Type" = FIELD(SeasonTypeFilter)));
+                                                                                    "Season Type" = field(SeasonTypeFilter)));
             Caption = 'FSE Discount Net';
             Description = 'FSE';
             Editable = false;
@@ -1476,9 +1475,9 @@ table 5138652 "BET FN Planning Statistic"
         field(420; "FSE Adjmt. Quantity"; Decimal)
         {
 
-            CalcFormula = - sum("BET FN Fashion Statistic Entry"."A Quantity" where("Location Code" = FIELD(LocFilter),
-                                                                             "Posting Date" = FIELD(DateFilter),
-                                                                             Season = FIELD(SeasonFilter),
+            CalcFormula = - sum("BET FN Fashion Statistic Entry"."A Quantity" where("Location Code" = field(LocFilter),
+                                                                             "Posting Date" = field(DateFilter),
+                                                                             Season = field(SeasonFilter),
                                                                              "Vendor No." = field(VendorFilter),
                                                                              "Item Category Code" = field(ItemCatFilter),
                                                                              Division = field(DivisFilter),
@@ -1582,9 +1581,9 @@ table 5138652 "BET FN Planning Statistic"
                                                                                "BET FN Size Run" = field(SizeRunFilter),
                                                                                "BET FN Size" = field(SizeFilter),
                                                                                "BET FN Colour" = field(ColourFilter),
-                                                                               "BET FN Purchaser Code" = FIELD(PurchFilter),
+                                                                               "BET FN Purchaser Code" = field(PurchFilter),
                                                                                "BET FN Division" = field(DivisFilter),
-                                                                               "BET FN Main Waregroup" = FIELD(MainWGFilter),
+                                                                               "BET FN Main Waregroup" = field(MainWGFilter),
                                                                                "BET FN Brand" = field(BrandFilter),
                                                                                "Unit Price (LCY)" = field(PriceFilter)));
             Caption = 'Outst. Qty. in Purch. Order';
@@ -1596,7 +1595,7 @@ table 5138652 "BET FN Planning Statistic"
         {
 
             CalcFormula = sum("Purchase Line"."BET FN Outstd Gs Sales Amt LCY" where("Document Type" = const(Order),
-                                                                                     Type = CONST(Item),
+                                                                                     Type = const(Item),
                                                                                      "BET FN Status" = const(Released),
                                                                                      "No." = field(ItemFilter),
                                                                                      "Location Code" = field(LocFilter),
@@ -1635,7 +1634,7 @@ table 5138652 "BET FN Planning Statistic"
                                                                                     "BET FN Purchaser Code" = field(PurchFilter),
                                                                                     "BET FN Division" = field(DivisFilter),
                                                                                     "BET FN Main Waregroup" = field(MainWGFilter),
-                                                                                    "BET FN Brand" = FIELD(BrandFilter),
+                                                                                    "BET FN Brand" = field(BrandFilter),
                                                                                     "Unit Price (LCY)" = field(PriceFilter)));
             Caption = 'Outst. Amount Net Purch. Order';
             Description = 'Purchase Line';
@@ -1698,7 +1697,7 @@ table 5138652 "BET FN Planning Statistic"
                                                                                                 FDim10 = field(FDim10),
                                                                                                 "Location Group" = field(LocationGroupFilter),
                                                                                                 "Item No." = field(ItemFilter),
-                                                                                                "Season Type" = FIELD(SeasonTypeFilter)));
+                                                                                                "Season Type" = field(SeasonTypeFilter)));
             Caption = 'PSE Outst. Gross Sal. Amt.';
             Description = 'PSE';
             Editable = false;
@@ -1707,11 +1706,11 @@ table 5138652 "BET FN Planning Statistic"
         field(912; "PSE Outstanding Amount"; Decimal)
         {
 
-            CalcFormula = sum("BET FN Purchase Statistic Ent"."Net Outstanding Amount (LCY)" WHERE("Expected Receipt Date" = FIELD(DateFilter),
+            CalcFormula = sum("BET FN Purchase Statistic Ent"."Net Outstanding Amount (LCY)" where("Expected Receipt Date" = field(DateFilter),
                                                                                                "Location Code" = field(LocFilter),
                                                                                                Season = field(SeasonFilter),
                                                                                                "Item Category Code" = field(ItemCatFilter),
-                                                                                               "Vendor No." = FIELD(VendorFilter),
+                                                                                               "Vendor No." = field(VendorFilter),
                                                                                                Division = field(DivisFilter),
                                                                                                "Main Waregroup" = field(MainWGFilter),
                                                                                                Brand = field(BrandFilter),
@@ -1738,7 +1737,7 @@ table 5138652 "BET FN Planning Statistic"
         field(2010; "Plan VK Umsatz"; Decimal)
         {
 
-            CalcFormula = sum("BET FN Planning Value Cube"."Plan Sales Amount" WHERE("Planning Document No." = field("Planning Document No."),
+            CalcFormula = sum("BET FN Planning Value Cube"."Plan Sales Amount" where("Planning Document No." = field("Planning Document No."),
                                                                                "Index 1" = field("Index 1"),
                                                                                "Index 2" = field("Index 2"),
                                                                                "Index 3" = field("Index 3"),
@@ -1809,7 +1808,7 @@ table 5138652 "BET FN Planning Statistic"
         field(2035; "Plan VK Endbestand"; Decimal)
         {
 
-            CalcFormula = sum("BET FN Planning Value Cube"."Plan Sales Closing Inv." WHERE("Planning Document No." = field("Planning Document No."),
+            CalcFormula = sum("BET FN Planning Value Cube"."Plan Sales Closing Inv." where("Planning Document No." = field("Planning Document No."),
                                                                                      "Index 1" = field("Index 1"),
                                                                                      "Index 2" = field("Index 2"),
                                                                                      "Index 3" = field("Index 3"),
@@ -1817,7 +1816,7 @@ table 5138652 "BET FN Planning Statistic"
                                                                                      "Index 5" = field("Index 5"),
                                                                                      "Index 6" = field("Index 6"),
                                                                                      Date = field(DateFilter),
-                                                                                     Fixed = FIELD(Fixed)));
+                                                                                     Fixed = field(Fixed)));
             Caption = 'Plan Cost Closing Inv.';
             Description = 'Planning Value Cube';
             FieldClass = FlowField;
@@ -1830,7 +1829,7 @@ table 5138652 "BET FN Planning Statistic"
                                                                                             "Index 2" = field("Index 2"),
                                                                                             "Index 3" = field("Index 3"),
                                                                                             "Index 4" = field("Index 4"),
-                                                                                            "Index 5" = FIELD("Index 5"),
+                                                                                            "Index 5" = field("Index 5"),
                                                                                             "Index 6" = field("Index 6"),
                                                                                             Date = field(DateFilter),
                                                                                             Fixed = field(Fixed)));
@@ -1917,7 +1916,7 @@ table 5138652 "BET FN Planning Statistic"
                                                                                 "Index 5" = field("Index 5"),
                                                                                 "Index 6" = field("Index 6"),
                                                                                 Date = field(DateFilter),
-                                                                                Fixed = FIELD(Fixed)));
+                                                                                Fixed = field(Fixed)));
             Caption = 'Plan Qty. Purchase';
             Description = 'Planning Value Cube';
             Editable = false;
@@ -1930,7 +1929,7 @@ table 5138652 "BET FN Planning Statistic"
                                                                                 "Index 1" = field("Index 1"),
                                                                                 "Index 2" = field("Index 2"),
                                                                                 "Index 3" = field("Index 3"),
-                                                                                "Index 4" = FIELD("Index 4"),
+                                                                                "Index 4" = field("Index 4"),
                                                                                 "Index 5" = field("Index 5"),
                                                                                 "Index 6" = field("Index 6"),
                                                                                 Date = field(DateFilter),
@@ -2070,7 +2069,7 @@ table 5138652 "BET FN Planning Statistic"
         field(2295; "Plan EK Freies Limit"; Decimal)
         {
 
-            CalcFormula = sum("BET FN Planning Value Cube"."Free Purchase Limit" where("Planning Document No." = FIELD("Planning Document No."),
+            CalcFormula = sum("BET FN Planning Value Cube"."Free Purchase Limit" where("Planning Document No." = field("Planning Document No."),
                                                                                  "Index 1" = field("Index 1"),
                                                                                  "Index 2" = field("Index 2"),
                                                                                  "Index 3" = field("Index 3"),
@@ -2251,7 +2250,7 @@ table 5138652 "BET FN Planning Statistic"
         field(4008; "Plan Target Discount Net"; Decimal)
         {
 
-            CalcFormula = sum("BET FN Planning Value Cube"."Plan Target Discount Net" WHERE("Planning Document No." = field("Planning Document No."),
+            CalcFormula = sum("BET FN Planning Value Cube"."Plan Target Discount Net" where("Planning Document No." = field("Planning Document No."),
                                                                                       "Index 1" = field("Index 1"),
                                                                                       "Index 2" = field("Index 2"),
                                                                                       "Index 3" = field("Index 3"),
@@ -2327,7 +2326,7 @@ table 5138652 "BET FN Planning Statistic"
         {
 
             CalcFormula = sum("BET FN Planning Value Cube"."Plan Target Purch. Limit 1" where("Planning Document No." = field("Planning Document No."),
-                                                                                        "Index 1" = FIELD("Index 1"),
+                                                                                        "Index 1" = field("Index 1"),
                                                                                         "Index 2" = field("Index 2"),
                                                                                         "Index 3" = field("Index 3"),
                                                                                         "Index 4" = field("Index 4"),
@@ -2446,7 +2445,7 @@ table 5138652 "BET FN Planning Statistic"
         field(4023; "Plan Target Qty. Closing Inv."; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Planning Value Cube"."Plan Target Qty. Closing Inv." where("Planning Document No." = field("Planning Document No."),
+            CalcFormula = sum("BET FN Planning Value Cube"."Plan Target Qty. Closing Inv." where("Planning Document No." = field("Planning Document No."),
                                                                                            "Index 1" = field("Index 1"),
                                                                                            "Index 2" = field("Index 2"),
                                                                                            "Index 3" = field("Index 3"),
@@ -2482,8 +2481,8 @@ table 5138652 "BET FN Planning Statistic"
                                                                                     "Index 3" = field("Index 3"),
                                                                                     "Index 4" = field("Index 4"),
                                                                                     "Index 5" = field("Index 5"),
-                                                                                    "Index 6" = FIELD("Index 6"),
-                                                                                    Date = FIELD(DateFilter)));
+                                                                                    "Index 6" = field("Index 6"),
+                                                                                    Date = field(DateFilter)));
             Caption = 'Ref. Sales Amount Net';
             Description = 'Reference Value Cube - Vorjahr';
             FieldClass = FlowField;
@@ -2491,7 +2490,7 @@ table 5138652 "BET FN Planning Statistic"
         field(5020; "Vgl. VK Rabatt"; Decimal)
         {
 
-            CalcFormula = sum("BET FN Reference Value Cube"."Ref. Sal. Am. Discount" WHERE("Planning Document No." = field("Planning Document No."),
+            CalcFormula = sum("BET FN Reference Value Cube"."Ref. Sal. Am. Discount" where("Planning Document No." = field("Planning Document No."),
                                                                                      "Index 1" = field("Index 1"),
                                                                                      "Index 2" = field("Index 2"),
                                                                                      "Index 3" = field("Index 3"),
@@ -2602,7 +2601,7 @@ table 5138652 "BET FN Planning Statistic"
                                                                                    "Index 3" = field("Index 3"),
                                                                                    "Index 4" = field("Index 4"),
                                                                                    "Index 5" = field("Index 5"),
-                                                                                   "Index 6" = FIELD("Index 6"),
+                                                                                   "Index 6" = field("Index 6"),
                                                                                    Date = field(DateFilter)));
             Caption = 'Ref. Qty. Init. Inv.';
             Description = 'Reference Value Cube - Vorjahr';
@@ -2616,7 +2615,7 @@ table 5138652 "BET FN Planning Statistic"
                                                                                      "Index 2" = field("Index 2"),
                                                                                      "Index 3" = field("Index 3"),
                                                                                      "Index 4" = field("Index 4"),
-                                                                                     "Index 5" = FIELD("Index 5"),
+                                                                                     "Index 5" = field("Index 5"),
                                                                                      "Index 6" = field("Index 6"),
                                                                                      Date = field(DateFilter)));
             Caption = 'Ref. Qty. Closing Inv.';
@@ -2703,7 +2702,7 @@ table 5138652 "BET FN Planning Statistic"
 
             CalcFormula = sum("BET FN Reference Value Cube"."Purch. Order Outst. Qty." where("Planning Document No." = field("Planning Document No."),
                                                                                        "Index 1" = field("Index 1"),
-                                                                                       "Index 2" = FIELD("Index 2"),
+                                                                                       "Index 2" = field("Index 2"),
                                                                                        "Index 3" = field("Index 3"),
                                                                                        "Index 4" = field("Index 4"),
                                                                                        "Index 5" = field("Index 5"),
@@ -2731,14 +2730,14 @@ table 5138652 "BET FN Planning Statistic"
         field(5220; "Vgl. EK off. Best."; Decimal)
         {
 
-            CalcFormula = sum("BET FN Reference Value Cube"."Purch. Order Outst. Amt. Net." where("Planning Document No." = FIELD("Planning Document No."),
+            CalcFormula = sum("BET FN Reference Value Cube"."Purch. Order Outst. Amt. Net." where("Planning Document No." = field("Planning Document No."),
                                                                                             "Index 1" = field("Index 1"),
                                                                                             "Index 2" = field("Index 2"),
                                                                                             "Index 3" = field("Index 3"),
-                                                                                            "Index 4" = FIELD("Index 4"),
+                                                                                            "Index 4" = field("Index 4"),
                                                                                             "Index 5" = field("Index 5"),
                                                                                             "Index 6" = field("Index 6"),
-                                                                                            Date = FIELD(DateFilter)));
+                                                                                            Date = field(DateFilter)));
             Caption = 'Ref. Cost Orders';
             Description = 'Reference Value Cube - Vorjahr';
             FieldClass = FlowField;
@@ -2746,7 +2745,7 @@ table 5138652 "BET FN Planning Statistic"
         field(5501; "Actual Sales Amount"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Reference Value Cube"."Actual Sales Amount" where("Planning Document No." = field("Planning Document No."),
+            CalcFormula = sum("BET FN Reference Value Cube"."Actual Sales Amount" where("Planning Document No." = field("Planning Document No."),
                                                                                   "Index 1" = field("Index 1"),
                                                                                   "Index 2" = field("Index 2"),
                                                                                   "Index 3" = field("Index 3"),
@@ -2859,7 +2858,7 @@ table 5138652 "BET FN Planning Statistic"
                                                                                         "Index 3" = field("Index 3"),
                                                                                         "Index 4" = field("Index 4"),
                                                                                         "Index 5" = field("Index 5"),
-                                                                                        "Index 6" = FIELD("Index 6"),
+                                                                                        "Index 6" = field("Index 6"),
                                                                                         Date = field(DateFilter)));
             Caption = 'Ref. Sales Am. Purchase';
             Description = 'Reference Value Cube - Ist';
@@ -2868,7 +2867,7 @@ table 5138652 "BET FN Planning Statistic"
         field(5509; "Actual Qty. Sale"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Reference Value Cube"."Actual Qty. Sale" WHERE("Planning Document No." = field("Planning Document No."),
+            CalcFormula = sum("BET FN Reference Value Cube"."Actual Qty. Sale" where("Planning Document No." = field("Planning Document No."),
                                                                                "Index 1" = field("Index 1"),
                                                                                "Index 2" = field("Index 2"),
                                                                                "Index 3" = field("Index 3"),
@@ -3091,7 +3090,7 @@ table 5138652 "BET FN Planning Statistic"
         {
 
             CalcFormula = sum("BET FN Planning View"."Plan Cost of Sales" where("Planning Document No." = field("Planning Document No."),
-                                                                          "Planning Document Level" = FIELD("Planning Document Level"),
+                                                                          "Planning Document Level" = field("Planning Document Level"),
                                                                           Date = field(DateFilter),
                                                                           "Index 1" = field("Index 1"),
                                                                           "Index 2" = field("Index 2"),
@@ -3112,11 +3111,11 @@ table 5138652 "BET FN Planning Statistic"
                                                                               Date = field(DateFilter),
                                                                               "Index 1" = field("Index 1"),
                                                                               "Index 2" = field("Index 2"),
-                                                                              "Index 3" = FIELD("Index 3"),
-                                                                              "Index 4" = FIELD("Index 4"),
+                                                                              "Index 3" = field("Index 3"),
+                                                                              "Index 4" = field("Index 4"),
                                                                               "Index 5" = field("Index 5"),
-                                                                              "Index 6" = FIELD("Index 6"),
-                                                                              Fixed = FIELD(Fixed)));
+                                                                              "Index 6" = field("Index 6"),
+                                                                              Fixed = field(Fixed)));
             Caption = 'View Plan Cost Val. Purchase';
             Description = 'Planning View';
             FieldClass = FlowField;

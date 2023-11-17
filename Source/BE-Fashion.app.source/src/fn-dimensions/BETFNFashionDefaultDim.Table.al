@@ -13,14 +13,12 @@ table 5079368 "BET FN Fashion Default Dim"
     {
         field(1; "Table ID"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Table ID';
             NotBlank = true;
-            TableRelation = AllObj."Object ID" WHERE("Object Type" = const(Table));
+            TableRelation = AllObj."Object ID" where("Object Type" = const(Table));
         }
         field(2; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
             TableRelation = if ("Table ID" = const(13)) "Salesperson/Purchaser"
             else
@@ -58,7 +56,6 @@ table 5079368 "BET FN Fashion Default Dim"
         }
         field(3; "Dimension Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Dimension Code';
             NotBlank = true;
             TableRelation = "BET FN Fashion Dimensions";
@@ -71,12 +68,10 @@ table 5079368 "BET FN Fashion Default Dim"
         }
         field(4; "Dimension Value Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Dimension Value Code';
 
             trigger OnLookup()
             var
-                FashionSetup_LT: Record "BET FN Fashion Setup";
                 FashDim1_LT: Record "BET FN Fashion Dimension 1";
                 FashDim2_LT: Record "BET FN Fashion Dimension 2";
                 FashDim3_LT: Record "BET FN Fashion Dimension 3";
@@ -87,6 +82,7 @@ table 5079368 "BET FN Fashion Default Dim"
                 FashDim8_LT: Record "BET FN Fashion Dimension 8";
                 FashDim9_LT: Record "BET FN Fashion Dimension 9";
                 FashDim10_LT: Record "BET FN Fashion Dimension 10";
+                FashionSetup_LT: Record "BET FN Fashion Setup";
             begin
                 FashionSetup_LT.Get();
 
@@ -156,7 +152,6 @@ table 5079368 "BET FN Fashion Default Dim"
 
             trigger OnValidate()
             var
-                FashionSetup_LT: Record "BET FN Fashion Setup";
                 FashDim1_LT: Record "BET FN Fashion Dimension 1";
                 FashDim2_LT: Record "BET FN Fashion Dimension 2";
                 FashDim3_LT: Record "BET FN Fashion Dimension 3";
@@ -167,6 +162,7 @@ table 5079368 "BET FN Fashion Default Dim"
                 FashDim8_LT: Record "BET FN Fashion Dimension 8";
                 FashDim9_LT: Record "BET FN Fashion Dimension 9";
                 FashDim10_LT: Record "BET FN Fashion Dimension 10";
+                FashionSetup_LT: Record "BET FN Fashion Setup";
             begin
                 FashionSetup_LT.Get();
                 if "Dimension Value Code" = '' then
@@ -198,7 +194,6 @@ table 5079368 "BET FN Fashion Default Dim"
         }
         field(5; "Value Posting"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Value Posting';
             InitValue = "Code Mandatory";
             OptionCaption = ' ,Code Mandatory,Same Code,No Code';
@@ -249,9 +244,9 @@ table 5079368 "BET FN Fashion Default Dim"
     procedure GetCaption(): Text[250]
     var
         ObjTransl_LT: Record "Object Translation";
+        NewNo_L: Code[20];
         CurrTableID_L: Integer;
         NewTableID_L: Integer;
-        NewNo_L: Code[20];
         SourceTableName_L: Text[100];
     begin
         if not Evaluate(NewTableID_L, GetFilter("Table ID")) then

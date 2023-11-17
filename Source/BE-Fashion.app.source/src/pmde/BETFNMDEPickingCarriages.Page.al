@@ -12,66 +12,66 @@ page 5407719 "BET FN MDE Picking Carriages"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("No."; Rec."No.")
                 {
-                    Tooltip = 'Specifies the value of the No. field.';
+                    ToolTip = 'Specifies the value of the No. field.';
                     ApplicationArea = All;
                 }
                 field(Description; Rec.Description)
                 {
-                    Tooltip = 'Specifies the value of the Description field.';
+                    ToolTip = 'Specifies the value of the Description field.';
                     ApplicationArea = All;
                 }
                 field(Status; Rec.Status)
                 {
-                    Tooltip = 'Specifies the value of the Status field.';
+                    ToolTip = 'Specifies the value of the Status field.';
                     ApplicationArea = All;
                 }
                 field(Type; Rec.Type)
                 {
-                    Tooltip = 'Specifies the value of the Type field.';
+                    ToolTip = 'Specifies the value of the Type field.';
                     ApplicationArea = All;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    Tooltip = 'Specifies the value of the Location Code field.';
+                    ToolTip = 'Specifies the value of the Location Code field.';
                     ApplicationArea = All;
                 }
                 field("User-ID Picking"; Rec."User-ID Picking")
                 {
-                    Tooltip = 'Specifies the value of the User-ID Picking field.';
+                    ToolTip = 'Specifies the value of the User-ID Picking field.';
                     ApplicationArea = All;
                 }
                 field("No. Of Container"; Rec."No. Of Container")
                 {
-                    Tooltip = 'Specifies the value of the No. Of Container field.';
+                    ToolTip = 'Specifies the value of the No. Of Container field.';
                     ApplicationArea = All;
                 }
                 field("No. Of Container in Used"; Rec."No. Of Container in Used")
                 {
-                    Tooltip = 'Specifies the value of the No. Of Container in Used field.';
+                    ToolTip = 'Specifies the value of the No. Of Container in Used field.';
                     ApplicationArea = All;
                     Editable = false;
                 }
                 field("Warehouse Activity Header Type"; Rec."Warehouse Activity Header Type")
                 {
-                    Tooltip = 'Specifies the value of the Warehouse Activity Header Type field.';
+                    ToolTip = 'Specifies the value of the Warehouse Activity Header Type field.';
                     ApplicationArea = All;
                     Editable = false;
                 }
                 field("Warehouse Activity Header No."; Rec."Warehouse Activity Header No.")
                 {
-                    Tooltip = 'Specifies the value of the Warehouse Activity Header No. field.';
+                    ToolTip = 'Specifies the value of the Warehouse Activity Header No. field.';
                     ApplicationArea = All;
                     Editable = false;
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079201; Notes)
             {
@@ -86,14 +86,14 @@ page 5407719 "BET FN MDE Picking Carriages"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             action(Picks)
             {
                 ApplicationArea = Warehouse;
                 Caption = 'Picks';
                 Image = PickLines;
-                RunObject = Page "Warehouse Activity List";
+                RunObject = page "Warehouse Activity List";
                 RunPageLink = "BET FN Picking Carriage No" = field("No.");
                 ToolTip = 'View the related picks.';
             }

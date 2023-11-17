@@ -541,8 +541,8 @@ report 5079405 "BET FN Purchase Invoice FN"
                         var
                             PurchInvLine_LT: Record "Purch. Inv. Line";
                             VATIdentifier_L: Code[10];
-                            VatTxt: Label '%1% VAT', Comment = '%1';
                             VatAmountTxt: Label 'VAT Amount';
+                            VatTxt: Label '%1% VAT', Comment = '%1';
                         begin
                             TempVATAmountLine_GTT.DeleteAll();
                             MoreLines_G := Find('+');
@@ -812,9 +812,9 @@ report 5079405 "BET FN Purchase Invoice FN"
 
                         trigger OnPreDataItem()
                         var
-                            VatAmountSpecTxt: Label 'VAT Amount Specification in ';
-                            LocalCurrencyTxt: Label 'Local Currency';
                             ExchangeRateTxt: Label 'Exchange rate: %1/%2', Comment = '%1 %2';
+                            LocalCurrencyTxt: Label 'Local Currency';
+                            VatAmountSpecTxt: Label 'VAT Amount Specification in ';
                         begin
                             if (not GLSetup_GT."Print VAT specification in LCY") or
                                ("Purch. Inv. Header"."Currency Code" = '')
@@ -951,8 +951,8 @@ report 5079405 "BET FN Purchase Invoice FN"
             var
                 Language_LC: Codeunit Language;
                 PurchaserTxt: Label 'Purchaser';
-                TotalInclVatTxt: Label 'Total %1 Incl. VAT', Comment = '%1';
                 TotalExclVatTxt: Label 'Total %1 Excl. VAT', Comment = '%1';
+                TotalInclVatTxt: Label 'Total %1 Incl. VAT', Comment = '%1';
                 TotalTxt: Label 'Total %1', Comment = '%1';
             begin
                 CurrReport.Language := Language_LC.GetLanguageIdOrDefault("Language Code");
@@ -1034,7 +1034,7 @@ report 5079405 "BET FN Purchase Invoice FN"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -1095,88 +1095,88 @@ report 5079405 "BET FN Purchase Invoice FN"
     end;
 
     var
-        GLSetup_GT: Record "General Ledger Setup";
         CompanyInfo_GT: Record "Company Information";
-        ShipmentMethod_GT: Record "Shipment Method";
-        PaymentTerms_GT: Record "Payment Terms";
-        SalesPurchPerson_GT: Record "Salesperson/Purchaser";
-        TempVATAmountLine_GTT: Record "VAT Amount Line" temporary;
+        CurrExchRate_GT: Record "Currency Exchange Rate";
         DimSetEntry1_GT: Record "Dimension Set Entry";
         DimSetEntry2_GT: Record "Dimension Set Entry";
+        GLSetup_GT: Record "General Ledger Setup";
+        PaymentTerms_GT: Record "Payment Terms";
         RespCenter_GT: Record "Responsibility Center";
-        CurrExchRate_GT: Record "Currency Exchange Rate";
-        PurchInvCountPrinted_GC: Codeunit "Purch. Inv.-Printed";
+        SalesPurchPerson_GT: Record "Salesperson/Purchaser";
+        ShipmentMethod_GT: Record "Shipment Method";
+        TempVATAmountLine_GTT: Record "VAT Amount Line" temporary;
         FormatAddr_GC: Codeunit "Format Address";
+        PurchInvCountPrinted_GC: Codeunit "Purch. Inv.-Printed";
         SegManagement_GC: Codeunit SegManagement;
-        VendAddr_G: array[8] of Text[50];
-        ShipToAddr_G: array[8] of Text[50];
-        CompanyAddr_G: array[8] of Text[50];
-        PurchaserText_G: Text[30];
-        VATNoText_G: Text[80];
-        ReferenceText_G: Text[80];
-        OrderNoText_G: Text[80];
-        TotalText_G: Text[50];
-        TotalInclVATText_G: Text[50];
-        TotalExclVATText_G: Text[50];
-        MoreLines_G: Boolean;
-        NoOfCopies_G: Integer;
-        NoOfLoops_G: Integer;
-        CopyText_G: Text[10];
-        DimText_G: Text[120];
-        OldDimText_G: Text[75];
-        ShowInternalInfo_G: Boolean;
         Continue_G: Boolean;
         LogInteraction_G: Boolean;
-        VALVATBaseLCY_G: Decimal;
-        VALVATAmountLCY_G: Decimal;
-        VALSpecLCYHeader_G: Text[80];
-        VALExchRate_G: Text[50];
-        CalculatedExchRate_G: Decimal;
-        OutputNo_G: Integer;
-        PricesInclVATtxt_G: Text[30];
-        AllowVATDisctxt_G: Text[30];
-        VATAmountText_G: Text[30];
-        PurchInLineTypeNo_G: Integer;
-        RegNoText_G: Text[20];
         LogInteractionEnable_G: Boolean;
-        TotalSubTotal_G: Decimal;
+        MoreLines_G: Boolean;
+        PrintReferenceSize_G: Boolean;
+        ShowInternalInfo_G: Boolean;
+        ReportItemNo_G: Code[20];
+        CalculatedExchRate_G: Decimal;
         TotalAmount_G: Decimal;
         TotalAmountInclVAT_G: Decimal;
         TotalAmountVAT_G: Decimal;
         TotalInvoiceDiscountAmount_G: Decimal;
         TotalPaymentDiscountOnVAT_G: Decimal;
-        PhoneNoLbl: Label 'Phone No.';
-        FaxNoLbl: Label 'Fax No.';
-        VatRegNoLbl: Label 'VAT Reg. No.';
-        GiroNoLbl: Label 'Giro No.';
-        BankLbl: Label 'Bank';
+        TotalSubTotal_G: Decimal;
+        VALVATAmountLCY_G: Decimal;
+        VALVATBaseLCY_G: Decimal;
+        NoOfCopies_G: Integer;
+        NoOfLoops_G: Integer;
+        OutputNo_G: Integer;
+        PurchInLineTypeNo_G: Integer;
         AccountNoLbl: Label 'Account No.';
-        DueDateLbl: Label 'Due Date';
-        InvoiceNoLbl: Label 'Invoice No.';
-        PostingDateLbl: Label 'Posting Date';
-        PageLbl: Label 'Page';
-        HeaderDimLbl: Label 'Header Dimensions';
+        AmountLbl: Label 'Amount';
+        BankLbl: Label 'Bank';
+        ContinuedLbl: Label 'Continued';
         DirectUnitCostLbl: Label 'Direct Unit Cost';
         DiscLbl: Label 'Disc. %';
-        AmountLbl: Label 'Amount';
-        ContinuedLbl: Label 'Continued';
-        TotalLbl: Label 'Total';
+        DueDateLbl: Label 'Due Date';
+        FaxNoLbl: Label 'Fax No.';
+        GiroNoLbl: Label 'Giro No.';
+        HeaderDimLbl: Label 'Header Dimensions';
         InvDiscAmountLbl: Label 'Inv. Discount Amount';
-        SubtotalLbl: Label 'Subtotal';
-        PaymentDiscOnVatLbl: Label 'Payment Discount on VAT';
-        LineDimLbl: Label 'Line Dimensions';
-        VatLbl: Label 'VAT %';
-        VatBaseLbl: Label 'VAT Base';
-        VatAmountLbl: Label 'VAT Amount';
-        VatAmountSpecLbl: Label 'VAT Amount Specification';
-        VatIdentifierLbl: Label 'VAT Identifier';
         InvDiscBaseAmountLbl: Label 'Inv. Disc. Base Amount';
+        InvoiceNoLbl: Label 'Invoice No.';
         LineAmountLbl: Label 'Line Amount';
+        LineDimLbl: Label 'Line Dimensions';
+        PageLbl: Label 'Page';
+        PaymentDiscOnVatLbl: Label 'Payment Discount on VAT';
         PaymentTermsLbl: Label 'Payment Terms';
+        PhoneNoLbl: Label 'Phone No.';
+        PostingDateLbl: Label 'Posting Date';
         ShipmentMethodLbl: Label 'Shipment Method';
         ShipToAddressLbl: Label 'Ship-to Address';
-        ReportItemNo_G: Code[20];
-        PrintReferenceSize_G: Boolean;
+        SubtotalLbl: Label 'Subtotal';
+        TotalLbl: Label 'Total';
+        VatAmountLbl: Label 'VAT Amount';
+        VatAmountSpecLbl: Label 'VAT Amount Specification';
+        VatBaseLbl: Label 'VAT Base';
+        VatIdentifierLbl: Label 'VAT Identifier';
+        VatLbl: Label 'VAT %';
+        VatRegNoLbl: Label 'VAT Reg. No.';
+        CopyText_G: Text[10];
+        RegNoText_G: Text[20];
+        AllowVATDisctxt_G: Text[30];
+        PricesInclVATtxt_G: Text[30];
+        PurchaserText_G: Text[30];
+        VATAmountText_G: Text[30];
+        CompanyAddr_G: array[8] of Text[50];
+        ShipToAddr_G: array[8] of Text[50];
+        TotalExclVATText_G: Text[50];
+        TotalInclVATText_G: Text[50];
+        TotalText_G: Text[50];
+        VALExchRate_G: Text[50];
+        VendAddr_G: array[8] of Text[50];
+        OldDimText_G: Text[75];
+        OrderNoText_G: Text[80];
+        ReferenceText_G: Text[80];
+        VALSpecLCYHeader_G: Text[80];
+        VATNoText_G: Text[80];
+        DimText_G: Text[120];
 
     local procedure DocumentCaption(): Text[250]
     var

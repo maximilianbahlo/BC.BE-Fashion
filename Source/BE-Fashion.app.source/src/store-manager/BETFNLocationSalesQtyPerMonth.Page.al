@@ -9,18 +9,18 @@ page 5407565 "BET FN Loc. Sale Qty. per Mth."
     ShowFilter = false;
     SourceTable = Location;
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             usercontrol(Chart; "Microsoft.Dynamics.Nav.Client.BusinessChart")
             {
-                ApplicationArea = All;
 
-                trigger DataPointClicked(point: JSONObject)
+                trigger DataPointClicked(point: JsonObject)
                 var
-                    Measures, Measure, XValueString, YValues, YValue : JsonToken;
+                    Measure, Measures, XValueString, YValue, YValues : JsonToken;
                 begin
                     point.Get('Measures', Measures);
                     point.Get('XValueString', XValueString);
@@ -38,9 +38,6 @@ page 5407565 "BET FN Loc. Sale Qty. per Mth."
                     UpdateChart();
                 end;
 
-                trigger Refresh()
-                begin
-                end;
             }
         }
     }
@@ -88,8 +85,8 @@ page 5407565 "BET FN Loc. Sale Qty. per Mth."
 
     procedure UpdateData(var BusinessChartBuffer: Record "Business Chart Buffer")
     var
-        ToDate: array[12] of Date;
         FromDate: array[12] of Date;
+        ToDate: array[12] of Date;
         Value: Decimal;
         ColumnNo: Integer;
     begin
@@ -111,8 +108,8 @@ page 5407565 "BET FN Loc. Sale Qty. per Mth."
 
     local procedure CalcPeriods(var FromDate: array[12] of Date; var ToDate: array[12] of Date; var BusinessChartBuffer: Record "Business Chart Buffer"): Boolean
     var
-        MaxPeriodNo_L: Integer;
         i_L: Integer;
+        MaxPeriodNo_L: Integer;
     begin
         MaxPeriodNo_L := ArrayLen(ToDate);
         ToDate[MaxPeriodNo_L] := WorkDate();
@@ -143,8 +140,8 @@ page 5407565 "BET FN Loc. Sale Qty. per Mth."
     procedure DrillDown(var BusinessChartBuffer: Record "Business Chart Buffer")
     var
         ValueEntry: Record "Value Entry";
-        ToDate: Date;
         FromDate: Date;
+        ToDate: Date;
     begin
         ToDate := BusinessChartBuffer.GetXValueAsDate(BusinessChartBuffer."Drill-Down X Index");
         FromDate := BusinessChartBuffer.CalcFromDate(ToDate);

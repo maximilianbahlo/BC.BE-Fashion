@@ -72,8 +72,8 @@ tableextension 5232707 "BET FN Sales Cr Memo Hdr Ext" extends "Sales Cr.Memo Hea
         {
             DataClassification = CustomerContent;
             Caption = 'Supplier Condition';
-            TableRelation = "BET FN Supplier Condition".Code where(Type = CONST(Customer),
-                                                             "Source No." = FIELD("Sell-to Customer No."));
+            TableRelation = "BET FN Supplier Condition".Code where(Type = const(Customer),
+                                                             "Source No." = field("Sell-to Customer No."));
         }
         field(5079256; "BET FN Order Season"; Code[10])
         {
@@ -144,7 +144,7 @@ tableextension 5232707 "BET FN Sales Cr Memo Hdr Ext" extends "Sales Cr.Memo Hea
         {
             DataClassification = CustomerContent;
             Caption = 'Order Type (variable)';
-            TableRelation = "BET FN Order Type".Code WHERE(Type = const(Sale));
+            TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
         }
         field(5079360; "BET FN Created From Commission"; Boolean)
         {
@@ -207,8 +207,8 @@ tableextension 5232707 "BET FN Sales Cr Memo Hdr Ext" extends "Sales Cr.Memo Hea
         {
             DataClassification = CustomerContent;
             Caption = 'From Return Order';
-            TableRelation = "Sales Header"."No." where("Document Type" = CONST("Return Order"),
-                                                        "No." = FIELD("BET FN From Return Order No"));
+            TableRelation = "Sales Header"."No." where("Document Type" = const("Return Order"),
+                                                        "No." = field("BET FN From Return Order No"));
         }
         field(5079449; "BET FN Last Modn User ID"; Code[50])
         {

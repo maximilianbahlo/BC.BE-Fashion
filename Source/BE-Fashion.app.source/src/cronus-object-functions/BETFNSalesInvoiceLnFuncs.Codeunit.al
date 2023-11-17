@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5232542 "BET FN Sales Invoice Ln Funcs"
 {
-    // beterna KWE 05.08.2019 - angelegt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure DeletePstdDocCommissionLines_FN(SalesInvoiceLine_PT: Record "Sales Invoice Line")
     var

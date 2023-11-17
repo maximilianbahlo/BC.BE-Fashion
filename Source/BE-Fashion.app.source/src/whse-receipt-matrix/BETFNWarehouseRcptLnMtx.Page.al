@@ -11,10 +11,11 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
     PageType = Card;
     SourceTable = "Warehouse Receipt Line";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -24,26 +25,22 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the No.';
+                        ToolTip = 'Specifies the No.';
                         Editable = false;
                     }
                     field("Vendor No."; Rec."BET FN Vendor No")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Vendor No.';
+                        ToolTip = 'Specifies the Vendor No.';
                         Editable = false;
                     }
                     field("Vendor Shipment No."; WRH_R_G."Vendor Shipment No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Vendor Shipment No.';
+                        ToolTip = 'Specifies the Vendor Shipment No.';
                         Editable = false;
                     }
                     field("Vendor Item No."; Rec."BET FN Vendor Item No")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Vendor Item No.';
+                        ToolTip = 'Specifies the Vendor Item No.';
                         Editable = false;
                     }
                 }
@@ -52,36 +49,31 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                     ShowCaption = false;
                     field("Item No."; Rec."Item No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Item No.';
+                        ToolTip = 'Specifies the Item No.';
                         Editable = false;
                         Importance = Promoted;
                     }
                     field(Description; Rec.Description)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Description.';
+                        ToolTip = 'Specifies the Description.';
                         Editable = false;
                         Importance = Promoted;
                     }
                     field("Size Run"; Rec."BET FN Size Run")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Size Run.';
+                        ToolTip = 'Specifies the Size Run.';
                         Editable = false;
                         Importance = Promoted;
                     }
                     field(Colour; Rec."BET FN Colour")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Colour.';
+                        ToolTip = 'Specifies the Colour.';
                         Editable = false;
                         Importance = Promoted;
                     }
                     field("Colour Description"; Rec."BET FN Colour Description")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Colour Description.';
+                        ToolTip = 'Specifies the Colour Description.';
                         Editable = false;
                         Importance = Promoted;
                     }
@@ -89,7 +81,6 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
             }
             part(SubForm; "BET FN Warehouse Rcpt Mtx Subp")
             {
-                ApplicationArea = All;
                 SubPageLink = "Warehouse Receipt No." = field("No."),
                               "Item No." = field("Item No."),
                               "Size Run" = field("BET FN Size Run");
@@ -104,8 +95,7 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                     ShowCaption = false;
                     field("Document No. Filter"; DocumentNoFilter_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Document No. Filter.';
+                        ToolTip = 'Specifies the Document No. Filter.';
                         Caption = 'Document No. Filter';
                         Importance = Promoted;
 
@@ -129,9 +119,8 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                     }
                     field("Location Filter"; LocationFilter_G)
                     {
-                        ApplicationArea = All;
                         Caption = 'Location Filter';
-                        Tooltip = 'Specifies the Location Filter.';
+                        ToolTip = 'Specifies the Location Filter.';
                         Importance = Promoted;
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -153,9 +142,8 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                     }
                     field("Date Filter"; DateFilter_G)
                     {
-                        ApplicationArea = All;
                         Caption = 'Date Filter';
-                        Tooltip = 'Specifies the Date Filter.';
+                        ToolTip = 'Specifies the Date Filter.';
                         Importance = Promoted;
 
                         trigger OnValidate()
@@ -166,16 +154,14 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -183,18 +169,17 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("Transfer Order Quantity")
                 {
-                    ApplicationArea = All;
                     Caption = 'Transfer Order Quantity';
-                    Tooltip = 'Transfer Order Quantity';
+                    ToolTip = 'Transfer Order Quantity';
                     Image = Approve;
-                    ShortCutKey = 'Ctrl+B';
+                    ShortcutKey = 'Ctrl+B';
 
                     trigger OnAction()
                     begin
@@ -203,11 +188,10 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                 }
                 action("Set Shipping Qty. to &Zero")
                 {
-                    ApplicationArea = All;
                     Caption = 'Set Shipping Qty. to Zero';
                     ToolTip = 'Set Shipping Qty. to Zero';
                     Image = ReturnReceipt;
-                    ShortCutKey = 'Ctrl+N';
+                    ShortcutKey = 'Ctrl+N';
 
                     trigger OnAction()
                     begin
@@ -216,11 +200,10 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                 }
                 action("Ship First Date &Complete")
                 {
-                    ApplicationArea = All;
                     Caption = 'Ship First Date Complete';
                     ToolTip = 'Ship First Date Complete';
                     Image = ReleaseShipment;
-                    ShortCutKey = 'Ctrl+E';
+                    ShortcutKey = 'Ctrl+E';
 
                     trigger OnAction()
                     begin
@@ -229,9 +212,8 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                 }
                 action("Distribute all")
                 {
-                    ApplicationArea = All;
                     Caption = 'Distribute all';
-                    Tooltip = 'Distribute all';
+                    ToolTip = 'Distribute all';
                     Image = Track;
 
                     trigger OnAction()
@@ -241,11 +223,10 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                 }
                 action("&Transfer Lines")
                 {
-                    ApplicationArea = All;
                     Caption = 'Transfer Lines';
                     ToolTip = 'Transfer Lines';
                     Image = CalculateLines;
-                    ShortCutKey = 'Alt+M';
+                    ShortcutKey = 'Alt+M';
 
                     trigger OnAction()
                     begin
@@ -295,8 +276,8 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
     var
         WRH_R_G: Record "Warehouse Receipt Header";
         WhseReceiptLineMatrixMgmt_GC: Codeunit "BET FN Whse Rcpt Ln Mtx Mgt";
-        DocumentNoFilter_G: Code[20];
         LocationFilter_G: Code[10];
+        DocumentNoFilter_G: Code[20];
         DateFilter_G: Text[30];
 
     procedure SetRecord(DocNo_L: Code[20]; LineNo_L: Integer)

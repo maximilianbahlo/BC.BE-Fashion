@@ -8,33 +8,31 @@ page 5232581 "BET FN Assgd Wshg Lbls FactB"
     // BEDAV FD 17.03.16 Editable = No
 
     Caption = 'Assigned Washing Labels';
-    CardPageID = "BET FN Assgd Wshg Lbls FactB";
+    CardPageId = "BET FN Assgd Wshg Lbls FactB";
     Editable = false;
     PageType = ListPart;
     SourceTable = "BET FN Washing Labels Assigned";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field(Picture; Rec.Picture)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture.';
+                    ToolTip = 'Specifies the Picture.';
                 }
                 field("Washing Label Type"; Rec."Washing Label Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Washing Label Type.';
+                    ToolTip = 'Specifies the Washing Label Type.';
                 }
                 field("Washing Label Description"; Rec."Washing Label Description")
                 {
-                    ApplicationArea = All;
                     Caption = 'Description';
-                    Tooltip = 'Specifies the Washing Label Description.';
+                    ToolTip = 'Specifies the Washing Label Description.';
                 }
             }
         }
@@ -42,7 +40,7 @@ page 5232581 "BET FN Assgd Wshg Lbls FactB"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("<Action1117300002>")
             {
@@ -54,31 +52,29 @@ page 5232581 "BET FN Assgd Wshg Lbls FactB"
                 Enabled = false;
                 action("<Action1117300012>")
                 {
-                    ApplicationArea = All;
                     Caption = 'New';
-                    Tooltip = 'New';
+                    ToolTip = 'New';
                     Image = EditList;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action New';
                     ObsoleteTag = '21.4';
                     Visible = false;
                     Enabled = false;
-                    RunObject = Page "BET FN Assigned Washing Labels";
+                    RunObject = page "BET FN Assigned Washing Labels";
                     RunPageLink = "Item No." = field("Item No.");
                     RunPageMode = Create;
                 }
                 action(Edit)
                 {
-                    ApplicationArea = All;
                     Caption = 'Edit';
-                    Tooltip = 'Edit';
+                    ToolTip = 'Edit';
                     Image = EditList;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Edit2';
                     ObsoleteTag = '21.4';
                     Visible = false;
                     Enabled = false;
-                    RunObject = Page "BET FN Assigned Washing Labels";
+                    RunObject = page "BET FN Assigned Washing Labels";
                     RunPageLink = "Item No." = field("Item No.");
                 }
             }
@@ -87,22 +83,20 @@ page 5232581 "BET FN Assgd Wshg Lbls FactB"
                 Caption = 'Washing Labels';
                 action(New)
                 {
-                    ApplicationArea = All;
                     Caption = 'New';
-                    Tooltip = 'New.';
+                    ToolTip = 'New.';
                     Image = EditList;
-                    RunObject = Page "BET FN Assigned Washing Labels";
+                    RunObject = page "BET FN Assigned Washing Labels";
                     RunPageLink = "Item No." = field("Item No.");
                     RunPageMode = Create;
                     Visible = false;
                 }
                 action(Edit2)
                 {
-                    ApplicationArea = All;
                     Caption = 'Edit';
-                    Tooltip = 'Edit.';
+                    ToolTip = 'Edit.';
                     Image = EditList;
-                    RunObject = Page "BET FN Assigned Washing Labels";
+                    RunObject = page "BET FN Assigned Washing Labels";
                     RunPageLink = "Item No." = field("Item No.");
                 }
             }

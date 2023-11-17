@@ -13,27 +13,24 @@ page 5138715 "BET FN Property Template Line"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                     Visible = false;
                 }
                 field("Line No."; Rec."Line No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Line No.';
+                    ToolTip = 'Specifies the Line No.';
                     Visible = false;
                 }
                 field("Property Group"; Rec."Property Group")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Property Group.';
+                    ToolTip = 'Specifies the Property Group.';
                     Style = Strong;
                     StyleExpr = "Property GroupEmphasize";
 
@@ -44,50 +41,42 @@ page 5138715 "BET FN Property Template Line"
                 }
                 field("Property Group Description"; Rec."Property Group Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Property Group Description.';
+                    ToolTip = 'Specifies the Property Group Description.';
                     Style = Strong;
                     StyleExpr = PropertyGroupDescriptionEmphas;
                 }
                 field("Property Group Description 2"; Rec."Property Group Description 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Property Group Description 2.';
+                    ToolTip = 'Specifies the Property Group Description 2.';
                     Style = Strong;
                     StyleExpr = PropertyGroupDescription2Empha;
                 }
                 field(Property; Rec.Property)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Property.';
+                    ToolTip = 'Specifies the Property.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field(Type; Rec.Type)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Type.';
+                    ToolTip = 'Specifies the Type.';
                 }
                 field("Property Class"; Rec."Property Class")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Property Class.';
+                    ToolTip = 'Specifies the Property Class.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -95,18 +84,17 @@ page 5138715 "BET FN Property Template Line"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Property")
             {
                 Caption = 'Property';
                 action("&Descriptions")
                 {
-                    ApplicationArea = All;
                     Caption = 'Descriptions';
                     ToolTip = 'Descriptions';
                     Image = View;
-                    RunObject = Page "BET FN Property Text Header";
+                    RunObject = page "BET FN Property Text Header";
                     RunPageLink = Code = field(Code);
                 }
             }
@@ -132,9 +120,9 @@ page 5138715 "BET FN Property Template Line"
     end;
 
     var
-        "Property GroupEmphasize": Boolean;
-        PropertyGroupDescriptionEmphas: Boolean;
         PropertyGroupDescription2Empha: Boolean;
+        PropertyGroupDescriptionEmphas: Boolean;
+        "Property GroupEmphasize": Boolean;
 
     local procedure PropertyGroupOnAfterValidate()
     begin

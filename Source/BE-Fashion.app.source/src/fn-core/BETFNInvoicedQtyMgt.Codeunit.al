@@ -11,10 +11,10 @@ codeunit 5079234 "BET FN Invoiced Qty Mgt"
                   tabledata "Return Shipment Line" = m;
 
     var
-        MustBePositiveErr: Label 'must be positive.';
         MustBeNegativeErr: Label 'must be negative.';
-        YouCannotChargeMoreThanErr: Label 'You can''t charge more than %1 units.', Comment = '%1';
+        MustBePositiveErr: Label 'must be positive.';
         YouCannotChargeLessThanErr: Label 'You can''t charge less than %1 units.', Comment = '%1';
+        YouCannotChargeMoreThanErr: Label 'You can''t charge more than %1 units.', Comment = '%1';
 
     /// <summary>
     /// Übernommen aus TAB6661 "Return Receipt Line" InsertInvLineFromRetRcptLine().
@@ -230,8 +230,8 @@ codeunit 5079234 "BET FN Invoiced Qty Mgt"
     procedure UpdateQuantityInInvoice(PurchaseLine_PT: Record "Purchase Line"; xPurchaseLine_PT: Record "Purchase Line")
     var
         PurchaseReceiptLine_LT: Record "Purch. Rcpt. Line";
-        CannotChargeMoreErr: Label 'You can''t charge more than %1 units.', Comment = '%1';
         CannotChargeLessErr: Label 'You can''t charge less than %1 units.', Comment = '%1';
+        CannotChargeMoreErr: Label 'You can''t charge more than %1 units.', Comment = '%1';
     begin
         if (PurchaseLine_PT."Document Type" = PurchaseLine_PT."Document Type"::Invoice) and (PurchaseLine_PT."Receipt No." <> '') and (PurchaseLine_PT."Receipt Line No." <> 0) and
              PurchaseReceiptLine_LT.Get(PurchaseLine_PT."Receipt No.", PurchaseLine_PT."Receipt Line No.")
@@ -370,8 +370,8 @@ codeunit 5079234 "BET FN Invoiced Qty Mgt"
         case PurchaseLine."Document Type" of
             PurchaseLine."Document Type"::"Credit Memo":
                 begin
-                    PurchRcptLine."BET FN Quantity in Invoice" := PurchRcptLine."Quantity Invoiced";
-                    PurchRcptLine."BET FN Complete in Invoice" := PurchRcptLine."BET FN Quantity in Invoice" = PurchRcptLine.Quantity;
+                    PurchRcptLine."BET FN Quantity In Invoice" := PurchRcptLine."Quantity Invoiced";
+                    PurchRcptLine."BET FN Complete In Invoice" := PurchRcptLine."BET FN Quantity In Invoice" = PurchRcptLine.Quantity;
                 end;
         end;
     end;
@@ -382,8 +382,8 @@ codeunit 5079234 "BET FN Invoiced Qty Mgt"
     /// <param name="PurchRcptLine"></param>
     procedure SetQtyInInvoiceForReceiveAndInvoice(var PurchRcptLine: Record "Purch. Rcpt. Line")
     begin
-        PurchRcptLine."BET FN Quantity in Invoice" := PurchRcptLine."Quantity Invoiced";
-        PurchRcptLine."BET FN Complete in Invoice" := PurchRcptLine."BET FN Quantity in Invoice" = PurchRcptLine.Quantity;
+        PurchRcptLine."BET FN Quantity In Invoice" := PurchRcptLine."Quantity Invoiced";
+        PurchRcptLine."BET FN Complete In Invoice" := PurchRcptLine."BET FN Quantity In Invoice" = PurchRcptLine.Quantity;
     end;
 
     /// <summary>
@@ -396,8 +396,8 @@ codeunit 5079234 "BET FN Invoiced Qty Mgt"
         case PurchaseLine."Document Type" of
             PurchaseLine."Document Type"::"Credit Memo":
                 begin
-                    ReturnShipmentLine."BET FN Quantity in Cr Memo" := ReturnShipmentLine."Quantity Invoiced";
-                    ReturnShipmentLine."BET FN Complete in Cr Memo" := ReturnShipmentLine."BET FN Quantity in Cr Memo" = ReturnShipmentLine.Quantity;
+                    ReturnShipmentLine."BET FN Quantity In Cr Memo" := ReturnShipmentLine."Quantity Invoiced";
+                    ReturnShipmentLine."BET FN Complete In Cr Memo" := ReturnShipmentLine."BET FN Quantity In Cr Memo" = ReturnShipmentLine.Quantity;
                 end;
         end;
     end;
@@ -408,8 +408,8 @@ codeunit 5079234 "BET FN Invoiced Qty Mgt"
     /// <param name="ReturnShipmentLine"></param>
     procedure SetQtyInCrMemoFieldsForShipAndInvoice(var ReturnShipmentLine: Record "Return Shipment Line")
     begin
-        ReturnShipmentLine."BET FN Quantity in Cr Memo" := ReturnShipmentLine."Quantity Invoiced";
-        ReturnShipmentLine."BET FN Complete in Cr Memo" := ReturnShipmentLine."BET FN Quantity in Cr Memo" = ReturnShipmentLine.Quantity;
+        ReturnShipmentLine."BET FN Quantity In Cr Memo" := ReturnShipmentLine."Quantity Invoiced";
+        ReturnShipmentLine."BET FN Complete In Cr Memo" := ReturnShipmentLine."BET FN Quantity In Cr Memo" = ReturnShipmentLine.Quantity;
     end;
 
 }

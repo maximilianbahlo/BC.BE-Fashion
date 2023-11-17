@@ -11,7 +11,6 @@ table 5138640 "BET FN Planning Export Fld Ref"
     {
         field(2; "Export Field No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Export Field No.';
             NotBlank = true;
 
@@ -43,7 +42,6 @@ table 5138640 "BET FN Planning Export Fld Ref"
         }
         field(3; "Cube Field No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Cube Field No.';
             NotBlank = true;
 
@@ -73,19 +71,16 @@ table 5138640 "BET FN Planning Export Fld Ref"
         }
         field(4; "Cube Field Description"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Cube Field Description';
             Editable = false;
         }
         field(5; "Export Field Description"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Export Field Description';
             Editable = false;
         }
         field(6; "Reverse Sign"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Reverse Sign';
         }
     }

@@ -17,7 +17,6 @@ page 5079471 "BET FN EDI DragDrop Area"
         {
             usercontrol(BETADDDragDrop; "BET ADD Drag Drop")
             {
-                ApplicationArea = All;
 
                 trigger OnInitializeTransfer(FileName: Text)
                 begin

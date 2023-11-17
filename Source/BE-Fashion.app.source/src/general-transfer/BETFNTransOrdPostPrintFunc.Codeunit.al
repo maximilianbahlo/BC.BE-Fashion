@@ -4,27 +4,20 @@
 /// </summary>
 codeunit 5138679 "BET FN TransOrd PostPrint Func"
 {
-    // FN BEDAV USC 02.10.15 Anpassung an CU 11
-    // BEDAV TK 16.10.2016 Ticket 559
-    // beterna CLI 02.07.19 Objekt angelegt, ersetzt COD5707 TransferOrder-Post + Print
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure TransferOrderPostPrint_FN(var TransHeader_PT: Record "Transfer Header"; var IsHandled_P: Boolean)
     var
-        TransferLine_LT: Record "Transfer Line";
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        TransferLine_LT: Record "Transfer Line";
         BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
         TransfOrderWithoutTransfer_LC: Codeunit "BET FN TransfOrd Without Trans";
-        BETFNTransOrdPostShptFct: Codeunit "BET FN Trans Ord Post Shpt Fct";
         BETFNTransOrdPostRcptFct: Codeunit "BET FN Trans Ord Post Rcpt Fct";
+        BETFNTransOrdPostShptFct: Codeunit "BET FN Trans Ord Post Shpt Fct";
         DefaultNumber_L: Integer;
-        Selection_L: Option " ",Shipment,Receipt,WithoutTransit;
-        ShipReceiveWithoutTransitTxt: Label '&Ship,&Receive,&Without Transit';
         PostPrintWithoutTransitLocationQst: Label 'Post and print direct transfer without transit location?';
+        ShipReceiveWithoutTransitTxt: Label '&Ship,&Receive,&Without Transit';
+        Selection_L: Option " ",Shipment,Receipt,WithoutTransit;
     begin
         // beterna CLI 02.07.19
         // ersetzt COD5707 TransferOrder-Post + Print
@@ -128,8 +121,8 @@ codeunit 5138679 "BET FN TransOrd PostPrint Func"
 
     procedure CheckInventoryType_FN(var TransHeader_PT: Record "Transfer Header")
     var
-        TransitLoca_LT: Record Location;
         ToLoca_LT: Record Location;
+        TransitLoca_LT: Record Location;
     begin
         TransitLoca_LT.Get(TransHeader_PT."In-Transit Code");
         ToLoca_LT.Get(TransHeader_PT."Transfer-to Code");

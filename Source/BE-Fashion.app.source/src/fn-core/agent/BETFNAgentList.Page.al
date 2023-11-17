@@ -18,73 +18,61 @@ page 5079239 "BET FN Agent List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field("Commission %"; Rec."Commission %")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Commission % field';
                 }
                 field("Commission Code"; Rec."Commission Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Commission Code.';
+                    ToolTip = 'Specifies the Commission Code.';
                 }
                 field("No Commission"; Rec."No Commission")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if "no commission" is active.';
+                    ToolTip = 'Specifies if "no commission" is active.';
                 }
                 field("Only Paid Documents"; Rec."Only Paid Documents")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if "Only Paid Documents" is active.';
+                    ToolTip = 'Specifies if "Only Paid Documents" is active.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("No. of Sub Agents"; Rec."No. of Sub Agents")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No. of Sub Agents.';
+                    ToolTip = 'Specifies the No. of Sub Agents.';
                 }
                 field("Accounting Type"; Rec."Accounting Type")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Accounting Type field';
                 }
                 field("Assigned No."; Rec."Assigned No.")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Assigned No. field';
                 }
                 field("G/L Account Commission"; Rec."G/L Account Commission")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the G/L Account Commission field';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -92,68 +80,62 @@ page 5079239 "BET FN Agent List"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             action(SubAgent)
             {
-                ApplicationArea = All;
                 Caption = 'Sub Agents';
-                Tooltip = 'Sub Agents';
+                ToolTip = 'Sub Agents';
                 Image = ContactPerson;
-                RunObject = Page "BET FN Agents Assigned List";
+                RunObject = page "BET FN Agents Assigned List";
                 RunPageLink = "Main Agent No." = field(Code);
                 RunPageMode = View;
             }
             action("Order Commission Lines")
             {
-                ApplicationArea = All;
                 Caption = 'Order Commission Lines';
-                Tooltip = 'Order Commission Lines';
+                ToolTip = 'Order Commission Lines';
                 Image = Documents;
-                RunObject = Page "BET FN Document Commission Lns";
+                RunObject = page "BET FN Document Commission Lns";
                 RunPageLink = Type = const(Sale),
                               "Document Type" = const(Order),
-                              "Agent No." = FIELD(Code);
+                              "Agent No." = field(Code);
             }
             action("Posted Inv. Commission Lines")
             {
-                ApplicationArea = All;
                 Caption = 'Posted Inv. Commission Lines';
-                Tooltip = 'Posted Inv. Commission Lines';
+                ToolTip = 'Posted Inv. Commission Lines';
                 Image = Documents;
-                RunObject = Page "BET FN Posted Doc Comm Lns";
+                RunObject = page "BET FN Posted Doc Comm Lns";
                 RunPageLink = Type = const(Sale),
                               "Source Document Type" = const(Invoice),
                               "Agent No." = field(Code);
             }
             action("Posted Cr. Memos Commission Lines")
             {
-                ApplicationArea = All;
                 Caption = 'Posted Cr. Memos Commission Lines';
-                Tooltip = 'Posted Cr. Memos Commission Lines';
+                ToolTip = 'Posted Cr. Memos Commission Lines';
                 Image = Documents;
-                RunObject = Page "BET FN Posted Doc Comm Lns";
+                RunObject = page "BET FN Posted Doc Comm Lns";
                 RunPageLink = Type = const(Sale),
                               "Source Document Type" = const("Credit Memo"),
                               "Agent No." = field(Code);
             }
             action("Commission Documents")
             {
-                ApplicationArea = All;
                 Caption = 'Commission Documents';
-                Tooltip = 'Commission Documents';
+                ToolTip = 'Commission Documents';
                 Image = Compress;
-                RunObject = Page "BET FN Commission Calcu Lt";
+                RunObject = page "BET FN Commission Calcu Lt";
                 RunPageLink = "Agent No." = field(Code);
             }
         }
-        area(processing)
+        area(Processing)
         {
             action("Create Commission for marked Agents")
             {
-                ApplicationArea = All;
                 Caption = 'Create Commission for marked Agents';
-                Tooltip = 'Create Commission for marked Agents';
+                ToolTip = 'Create Commission for marked Agents';
                 Image = CreateDocument;
 
                 trigger OnAction()

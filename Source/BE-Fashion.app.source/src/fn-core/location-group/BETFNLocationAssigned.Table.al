@@ -11,13 +11,11 @@ table 5079409 "BET FN Location Assigned"
     {
         field(1; "Location Group Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Group Code';
             TableRelation = "BET FN Location Group";
         }
         field(2; "Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location where("Use As In-Transit" = const(false));
         }

@@ -4,14 +4,7 @@
 /// </summary>
 codeunit 5407507 "BET FN General Scan Mgt"
 {
-    // Fashion Scan
-    // 
-    // BEDAV USC 04.11.15 Anpassung an neues Farbdatenmodell
 
-
-    trigger OnRun()
-    begin
-    end;
 
     var
         IsManualPackage_G: Boolean;
@@ -84,13 +77,13 @@ codeunit 5407507 "BET FN General Scan Mgt"
         EAN_LT: Record "BET FN EAN";
         WhsShipHeader_LT: Record "Warehouse Shipment Header";
         WhsShipLine_LT: Record "Warehouse Shipment Line";
-        MaxQtyForWhsShipLine_L: Decimal;
         DecimalBuffer_L: Decimal;
+        MaxQtyForWhsShipLine_L: Decimal;
         EanDoesNotExistErr: Label 'EAN %1 does not exist.', Comment = '%1';
-        WhsShipmentDoesNotExistErr: Label 'Whs.Shipment %1 does not exist.', Comment = '%1';
         EanDoesNotExistInWhsShipmentErr: Label 'EAN %1 does not exist in whs. shipment %2.', Comment = '%1 %2';
         QuantityLessThanOneErr: Label 'Quantity is less than 1.', Comment = '%1';
         ScanValueTooHighErr: Label 'Scannmenge um %1 Einheiten zu hoch.', Comment = '%1';
+        WhsShipmentDoesNotExistErr: Label 'Whs.Shipment %1 does not exist.', Comment = '%1';
     begin
         PackageHeader_PT.TestField("No.");
         PackageHeader_PT.TestField("Shipment No.");
@@ -148,15 +141,15 @@ codeunit 5407507 "BET FN General Scan Mgt"
     procedure ScannEANRetourePackage(PackageHeader_PT: Record "BET FN Package Header"; EAN_P: Code[20]; Quantity_P: Decimal)
     var
         EAN_LT: Record "BET FN EAN";
-        WhsShipHeader_LT: Record "Warehouse Shipment Header";
         PackageLine_LT: Record "BET FN Package Line";
-        MaxQtyForWhsShipLine_L: Decimal;
+        WhsShipHeader_LT: Record "Warehouse Shipment Header";
         DecimalBuffer_L: Decimal;
+        MaxQtyForWhsShipLine_L: Decimal;
         EANDoesNotExistErr: Label 'EAN %1 does not exits.', Comment = '%1';
-        WHSShipmentDoesNotExistErr: Label 'Whs.Shipment %1 does not exits.', Comment = '%1';
         EANDoesNotExistInWHSShipmentErr: Label 'EAN %1 does not exits in whs. shipment %2.', Comment = '%1 %2';
         QuantityZeroErr: Label 'Quantity is less than 1.';
         ScanQtyTooHighErr: Label 'Scannmenge um %1 Einheiten zu hoch.', Comment = '%1';
+        WHSShipmentDoesNotExistErr: Label 'Whs.Shipment %1 does not exits.', Comment = '%1';
     begin
         PackageHeader_PT.TestField("No.");
         PackageHeader_PT.TestField("Shipment No.");
@@ -276,9 +269,9 @@ codeunit 5407507 "BET FN General Scan Mgt"
 
     procedure ReleasePackage(var PackageHeader_PT: Record "BET FN Package Header")
     var
+        PackageLine_LT: Record "BET FN Package Line";
         WhsShipHead_LT: Record "Warehouse Shipment Header";
         WhsShipLine_LT: Record "Warehouse Shipment Line";
-        PackageLine_LT: Record "BET FN Package Line";
     begin
         PackageLine_LT.Reset();
         PackageLine_LT.SetRange("Document No.", PackageHeader_PT."No.");
@@ -296,9 +289,9 @@ codeunit 5407507 "BET FN General Scan Mgt"
 
     procedure ArchivePackage(PackageHeader_PT: Record "BET FN Package Header")
     var
+        PackageHeaderArchiv_LT: Record "BET FN Package Header Archive";
         PackageLine_LT: Record "BET FN Package Line";
         PackageLineArchive_LT: Record "BET FN Package Line Archive";
-        PackageHeaderArchiv_LT: Record "BET FN Package Header Archive";
     begin
         PackageLine_LT.Reset();
         PackageLine_LT.SetRange("Document No.", PackageHeader_PT."No.");
@@ -360,13 +353,13 @@ codeunit 5407507 "BET FN General Scan Mgt"
 
     procedure CreateManualPackage(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; AskConfirm_P: Boolean; PrintPackageLabel_P: Boolean)
     var
-        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-        PackageHeader_LT: Record "BET FN Package Header";
         EAN_LT: Record "BET FN EAN";
+        PackageHeader_LT: Record "BET FN Package Header";
+        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
         PackageNo_L: Code[20];
-        PackageCreatedMsg: Label 'Package %1 created.', Comment = '%1';
-        NoQuantitiesExistErr: Label 'No quantitites for manuel packages exists.';
         CreateManualPackageQst: Label 'Wouly you like to create a manual package for whs. shipment %1?', Comment = '%1';
+        NoQuantitiesExistErr: Label 'No quantitites for manuel packages exists.';
+        PackageCreatedMsg: Label 'Package %1 created.', Comment = '%1';
     begin
         if AskConfirm_P then
             if not Confirm(StrSubstNo(CreateManualPackageQst, WarehouseShipmentHeader_PT."No.")) then

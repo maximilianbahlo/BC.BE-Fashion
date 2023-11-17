@@ -156,7 +156,7 @@ report 5079398 "BET FN Transfer Shipment FN"
                 }
                 dataitem("Transfer Shipment Line"; "Transfer Shipment Line")
                 {
-                    DataItemLink = "Document No." = FIELD("No.");
+                    DataItemLink = "Document No." = field("No.");
                     DataItemLinkReference = "Transfer Shipment Header";
                     DataItemTableView = sorting("Document No.", "Line No.");
                     column(LineNo_TransShptLine; "Line No.")
@@ -249,12 +249,12 @@ report 5079398 "BET FN Transfer Shipment FN"
                     var
                         BETFNFashionSetup: Record "BET FN Fashion Setup";
                         SizesAssigned_LT: Record "BET FN Sizes Assigned";
-                        FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                         BETCODFunctions: Codeunit "BET COD Functions";
                         BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
+                        FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                         RecRef_LTR: RecordRef;
-                        OutStream_L: OutStream;
                         InStream_L: InStream;
+                        OutStream_L: OutStream;
                     begin
                         DimSetEntry2.SetRange("Dimension Set ID", "Dimension Set ID");
 
@@ -664,8 +664,8 @@ report 5079398 "BET FN Transfer Shipment FN"
                     var
                         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                         RecRef_LTR: RecordRef;
-                        OutStream_L: OutStream;
                         InStream_L: InStream;
+                        OutStream_L: OutStream;
                     begin
                         if Number = 1 then
                             TempPrintMatrixContainer_GTT.FindSet()
@@ -760,7 +760,7 @@ report 5079398 "BET FN Transfer Shipment FN"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -850,41 +850,41 @@ report 5079398 "BET FN Transfer Shipment FN"
     }
 
     var
-        ShipmentMethod: Record "Shipment Method";
+        TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
+        TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
         DimSetEntry1: Record "Dimension Set Entry";
         DimSetEntry2: Record "Dimension Set Entry";
-        TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
-        TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
-        TransferShipmentLine_GT: Record "Transfer Shipment Line";
         Item_GT: Record Item;
+        ShipmentMethod: Record "Shipment Method";
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
-        TempBlob_GC: Codeunit "Temp Blob";
+        TransferShipmentLine_GT: Record "Transfer Shipment Line";
         FormatAddr: Codeunit "Format Address";
-        TransferFromAddr: array[8] of Text[50];
-        TransferToAddr: array[8] of Text[50];
-        MoreLines: Boolean;
-        NoOfCopies: Integer;
-        NoOfLoops: Integer;
-        CopyText: Text[30];
-        DimText: Text[120];
-        OldDimText: Text[75];
-        ShowInternalInfo: Boolean;
+        TempBlob_GC: Codeunit "Temp Blob";
+        CompressSizes_G: Boolean;
         Continue: Boolean;
+        MoreLines: Boolean;
+        PrintAllSizes_G: Boolean;
+        PrintFourthMatrixLine_G: Boolean;
+        PrintItemPicture_G: Boolean;
         PrintMatrix_G: Boolean;
         PrintSecondMatrixLine_G: Boolean;
         PrintThirdMatrixLine_G: Boolean;
-        PrintFourthMatrixLine_G: Boolean;
-        PrintAllSizes_G: Boolean;
-        CompressSizes_G: Boolean;
-        PrintItemPicture_G: Boolean;
+        ShowInternalInfo: Boolean;
         ReportItemNo_G: Code[20];
+        NoOfCopies: Integer;
+        NoOfLoops: Integer;
         CopyLbl: Label 'COPY';
+        HdrDimCaptionLbl: Label 'Header Dimensions';
+        LineDimCaptionLbl: Label 'Line Dimensions';
         TransferShipmentLbl: Label 'Transfer Shipment %1', Comment = '%1';
         TransShptHdrNoCaptionLbl: Label 'Shipment No.';
         TransShptShptDateCaptionLbl: Label 'Shipment Date';
-        HdrDimCaptionLbl: Label 'Header Dimensions';
-        LineDimCaptionLbl: Label 'Line Dimensions';
         EANBarcodeBase64: Text;
+        CopyText: Text[30];
+        TransferFromAddr: array[8] of Text[50];
+        TransferToAddr: array[8] of Text[50];
+        OldDimText: Text[75];
+        DimText: Text[120];
 
     procedure GetReportItemNo(ItemNo_P: Code[20]): Code[20]
     var

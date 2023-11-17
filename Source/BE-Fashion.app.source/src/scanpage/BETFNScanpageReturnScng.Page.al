@@ -17,15 +17,14 @@ page 5407510 "BET FN Scanpage Return Scng"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group("Scan Value")
             {
                 Caption = 'Scan Value';
                 field(Input; Input_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Input.';
+                    ToolTip = 'Specifies the Input.';
                     Caption = 'Input';
 
                     trigger OnValidate()
@@ -35,8 +34,7 @@ page 5407510 "BET FN Scanpage Return Scng"
                 }
                 field(Multiplier_N; Multiplier_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Multiplier_N.';
+                    ToolTip = 'Specifies the Multiplier_N.';
                     Caption = 'No.';
                     Visible = MultiplierEditable_G;
 
@@ -57,8 +55,7 @@ page 5407510 "BET FN Scanpage Return Scng"
                 }
                 field("Error Msg"; ErrorMsg_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Error Msg.';
+                    ToolTip = 'Specifies the Error Msg.';
                     Caption = 'Error Msg.';
                     Editable = false;
                     Style = Unfavorable;
@@ -66,8 +63,7 @@ page 5407510 "BET FN Scanpage Return Scng"
                 }
                 field(Hint; Hint_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Hint.';
+                    ToolTip = 'Specifies the Hint.';
                     Caption = 'Hint';
                     Editable = false;
                 }
@@ -80,36 +76,31 @@ page 5407510 "BET FN Scanpage Return Scng"
                     Caption = 'Shipment Information';
                     field("Whse. Shipment No."; WarehouseShipmentHeader_GT."No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Whse. Shipment No.';
+                        ToolTip = 'Specifies the Whse. Shipment No.';
                         Caption = 'Whs. Shipment No.';
                         Editable = false;
                     }
                     field("Shipping Agent Code"; WarehouseShipmentHeader_GT."Shipping Agent Code")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Shipping Agent Code.';
+                        ToolTip = 'Specifies the Shipping Agent Code.';
                         Caption = 'Shipping Agent';
                         Editable = false;
                     }
                     field("Customer No."; Customer_GT."No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Customer No.';
+                        ToolTip = 'Specifies the Customer No.';
                         Caption = 'Customer No.';
                         Editable = false;
                     }
                     field("Customer_GT.Name"; Customer_GT.Name)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Customer_GT.Name.';
+                        ToolTip = 'Specifies the Customer_GT.Name.';
                         Caption = 'Customer Name';
                         Editable = false;
                     }
                     field("Qty. Total To Pack"; QtyTotalToPack_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Quantity Total To Pack.';
+                        ToolTip = 'Specifies the Quantity Total To Pack.';
                         BlankZero = true;
                         Caption = 'Total Whs. Ship. to pick';
                         DecimalPlaces = 0 : 2;
@@ -119,15 +110,13 @@ page 5407510 "BET FN Scanpage Return Scng"
                     }
                     field("Total Qty."; GetTextQtyRemOfTotal())
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Total Qty.';
+                        ToolTip = 'Specifies the Total Qty.';
                         Caption = 'Qty. packed / Total Qty.';
                         Editable = false;
                     }
                     field("Package Count"; PackageCount_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the number of packages.';
+                        ToolTip = 'Specifies the number of packages.';
                         BlankZero = true;
                         Caption = 'Package Count';
                         Editable = false;
@@ -138,29 +127,25 @@ page 5407510 "BET FN Scanpage Return Scng"
                     Caption = 'Package Information';
                     field("ShippingUnit_GT.Code"; ShippingUnit_GT.Code)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Package Type.';
+                        ToolTip = 'Specifies the Package Type.';
                         Caption = 'Package Type';
                         Editable = false;
                     }
                     field("ShippingUnit_GT.Description"; ShippingUnit_GT.Description)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Package Type Description.';
+                        ToolTip = 'Specifies the Package Type Description.';
                         Caption = 'Package Type Descr.';
                         Editable = false;
                     }
                     field("Package No."; PackageHeader_GT."No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Package No.';
+                        ToolTip = 'Specifies the Package No.';
                         Caption = 'Package No.';
                         Editable = false;
                     }
                     field(Weight; PackageHeader_GT.Weight)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Weight.';
+                        ToolTip = 'Specifies the Weight.';
                         BlankZero = true;
                         Caption = 'Package Weight';
                         DecimalPlaces = 0 : 2;
@@ -168,8 +153,7 @@ page 5407510 "BET FN Scanpage Return Scng"
                     }
                     field("PackageHeader_GT.Quantity"; PackageHeader_GT.Quantity)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the number of items in the package.';
+                        ToolTip = 'Specifies the number of items in the package.';
                         BlankZero = true;
                         Caption = 'Items in Package';
                         DecimalPlaces = 0 : 2;
@@ -181,43 +165,37 @@ page 5407510 "BET FN Scanpage Return Scng"
                     Caption = 'Item Informations';
                     field("Item No. 2"; Item_GT."No. 2")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Item No. 2.';
+                        ToolTip = 'Specifies the Item No. 2.';
                         Caption = 'Item No. 2';
                         Editable = false;
                     }
                     field("Item_GT.Description"; Item_GT.Description)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Item Description.';
+                        ToolTip = 'Specifies the Item Description.';
                         Caption = 'Item Description';
                         Editable = false;
                     }
                     field("Colour_GT.Code"; Colour_GT.Code)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Colour Code.';
+                        ToolTip = 'Specifies the Colour Code.';
                         Caption = 'Colour Code';
                         Editable = false;
                     }
                     field("Colour_GT.Description"; Colour_GT.Description)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Colour Description.';
+                        ToolTip = 'Specifies the Colour Description.';
                         Caption = 'Colour Description';
                         Editable = false;
                     }
                     field("Size_GT.Code"; Size_GT.Code)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Size.';
+                        ToolTip = 'Specifies the Size.';
                         Caption = 'Size Code';
                         Editable = false;
                     }
                     field(Total; GetTextEanQtyRemOfTotal())
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Total.';
+                        ToolTip = 'Specifies the Total.';
                         Caption = 'Actual No. / Total';
                         Editable = false;
                         Style = Unfavorable;
@@ -230,7 +208,7 @@ page 5407510 "BET FN Scanpage Return Scng"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("&Shipment")
             {
@@ -238,9 +216,8 @@ page 5407510 "BET FN Scanpage Return Scng"
                 Image = Shipment;
                 action("Main Scanpage")
                 {
-                    ApplicationArea = All;
                     Caption = 'Main Scanpage';
-                    Tooltip = 'Main Scanpage';
+                    ToolTip = 'Main Scanpage';
                     Image = BarCode;
 
                     trigger OnAction()
@@ -253,9 +230,8 @@ page 5407510 "BET FN Scanpage Return Scng"
                 }
                 action("Choose Package manually")
                 {
-                    ApplicationArea = All;
                     Caption = 'Choose Package manually';
-                    Tooltip = 'Choose Package manually';
+                    ToolTip = 'Choose Package manually';
                     Image = CopyItem;
 
                     trigger OnAction()
@@ -265,7 +241,6 @@ page 5407510 "BET FN Scanpage Return Scng"
                 }
                 action("Paket &löschen")
                 {
-                    ApplicationArea = All;
                     Caption = 'Delete package';
                     ToolTip = 'Delete package';
                     Image = Delete;
@@ -282,7 +257,6 @@ page 5407510 "BET FN Scanpage Return Scng"
                 }
                 action("De&lete package")
                 {
-                    ApplicationArea = All;
                     Caption = 'Delete package';
                     ToolTip = 'Delete package';
                     Image = Delete;
@@ -294,9 +268,8 @@ page 5407510 "BET FN Scanpage Return Scng"
                 }
                 action("Open Whse. Shipment for posting")
                 {
-                    ApplicationArea = All;
                     Caption = 'Open Whse. Shipment for posting';
-                    Tooltip = 'Open Whse. Shipment for posting';
+                    ToolTip = 'Open Whse. Shipment for posting';
                     Enabled = false;
                     Image = PostedShipment;
 
@@ -307,12 +280,11 @@ page 5407510 "BET FN Scanpage Return Scng"
                 }
                 action("P&ost Shipment")
                 {
-                    ApplicationArea = All;
                     Caption = 'Post Shipment';
                     ToolTip = 'Post Shipment';
                     Ellipsis = true;
                     Image = PostPrint;
-                    ShortCutKey = 'F9';
+                    ShortcutKey = 'F9';
 
                     trigger OnAction()
                     begin
@@ -321,7 +293,7 @@ page 5407510 "BET FN Scanpage Return Scng"
                 }
             }
         }
-        area(reporting)
+        area(Reporting)
         {
             group(Statistics)
             {
@@ -329,7 +301,6 @@ page 5407510 "BET FN Scanpage Return Scng"
                 Image = Shipment;
                 action(PStatistic_N)
                 {
-                    ApplicationArea = All;
                     Caption = 'Pack. Statistic';
                     ToolTip = 'Pack. Statistic';
                     Image = Statistics;
@@ -347,11 +318,10 @@ page 5407510 "BET FN Scanpage Return Scng"
                 }
                 action("&Details")
                 {
-                    ApplicationArea = All;
                     Caption = 'Details';
                     ToolTip = 'Details';
                     Image = Statistics;
-                    ShortCutKey = 'F6';
+                    ShortcutKey = 'F6';
 
                     trigger OnAction()
                     var
@@ -364,7 +334,6 @@ page 5407510 "BET FN Scanpage Return Scng"
                 }
                 action(Statistic_N)
                 {
-                    ApplicationArea = All;
                     Caption = 'WS Statistic';
                     ToolTip = 'WS Statistic';
                     Image = Statistics;
@@ -382,11 +351,10 @@ page 5407510 "BET FN Scanpage Return Scng"
                 }
                 action("Shipemtn &Details")
                 {
-                    ApplicationArea = All;
                     Caption = 'Shipment Details';
                     ToolTip = 'Shipment Details';
                     Image = Statistics;
-                    ShortCutKey = 'F7';
+                    ShortcutKey = 'F7';
 
                     trigger OnAction()
                     var
@@ -477,39 +445,39 @@ page 5407510 "BET FN Scanpage Return Scng"
     end;
 
     var
-        UserSetup_GT: Record "User Setup";
-        WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
+        BEWarehouseSetup_GT: Record "BET FN BE Warehouse Setup";
+        Colour_GT: Record "BET FN Colour";
+        EAN_GT: Record "BET FN EAN";
         PackageHeader_GT: Record "BET FN Package Header";
         ShippingUnit_GT: Record "BET FN Shipping Unit";
-        EAN_GT: Record "BET FN EAN";
+        Size_GT: Record "BET FN Sizes Total";
         Customer_GT: Record Customer;
         Item_GT: Record Item;
-        Size_GT: Record "BET FN Sizes Total";
-        Colour_GT: Record "BET FN Colour";
-        BEWarehouseSetup_GT: Record "BET FN BE Warehouse Setup";
-        QtyTotalToPack_G: Decimal;
-        QtyTotal_G: Decimal;
-        QtyTotalPacked_G: Decimal;
+        UserSetup_GT: Record "User Setup";
+        WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
+        ModeWeight_G: Boolean;
+        MultiplierEditable_G: Boolean;
+        OpenPackage_G: Code[20];
+        OpenShipment_G: Code[20];
         QtyEanPacked_G: Decimal;
         QtyEanTotal_G: Decimal;
-        PackageCount_G: Integer;
+        QtyTotal_G: Decimal;
+        QtyTotalPacked_G: Decimal;
+        QtyTotalToPack_G: Decimal;
         Multiplier_G: Integer;
-        OpenShipment_G: Code[20];
-        OpenPackage_G: Code[20];
-        Input_G: Text;
-        ErrorMsg_G: Text;
-        Hint_G: Text;
-        MultiplierEditable_G: Boolean;
-        ModeWeight_G: Boolean;
-        ScanFirstWhseShipmOrPackHeaderErr: Label 'Scan a Whse. Shipment or Package Header first.';
-        NoPackageSelectedErr: Label 'No package selected';
-        WeightExpectedTxt: Label 'Weight expected';
+        PackageCount_G: Integer;
         ChosenPackageManuallyTxt: Label 'Chosen package %1 manually', Comment = '%1';
-        PackageHasNoPackageTypeTxt: Label 'Package %1 has no package type', Comment = '%1';
-        NoPackagesAvailForShipmTxt: Label 'No packages available for Shipment %1', Comment = '%1';
-        PackageTypeDoesNotExistTxt: Label 'Package type %1 does not exist', Comment = '%1';
         DeletePackageQst: Label 'Do you want to delete the package %1?', Comment = '%1';
         FieldNotEnteredTxt: Label 'Field %1 in %2 %3 is not entered.', Comment = '%1 %2 %3';
+        NoPackagesAvailForShipmTxt: Label 'No packages available for Shipment %1', Comment = '%1';
+        NoPackageSelectedErr: Label 'No package selected';
+        PackageHasNoPackageTypeTxt: Label 'Package %1 has no package type', Comment = '%1';
+        PackageTypeDoesNotExistTxt: Label 'Package type %1 does not exist', Comment = '%1';
+        ScanFirstWhseShipmOrPackHeaderErr: Label 'Scan a Whse. Shipment or Package Header first.';
+        WeightExpectedTxt: Label 'Weight expected';
+        ErrorMsg_G: Text;
+        Hint_G: Text;
+        Input_G: Text;
 
     procedure SetError(ErrorMsg_P: Text)
     begin
@@ -519,9 +487,9 @@ page 5407510 "BET FN Scanpage Return Scng"
 
     local procedure UpdateQuantities()
     var
+        PackageHeader_LT: Record "BET FN Package Header";
         PackageLine_LT: Record "BET FN Package Line";
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-        PackageHeader_LT: Record "BET FN Package Header";
     begin
         QtyEanPacked_G := 0;
         QtyEanTotal_G := 0;
@@ -758,8 +726,8 @@ page 5407510 "BET FN Scanpage Return Scng"
 
     procedure CheckWeight(Weight_P: Decimal): Boolean
     var
-        WeightMustNotBeNegativeTxt: Label 'The weight must not be negative';
         EnterWeightTxt: Label 'Enter the weight';
+        WeightMustNotBeNegativeTxt: Label 'The weight must not be negative';
     begin
         if Weight_P < 0 then begin
             SetError(WeightMustNotBeNegativeTxt);
@@ -774,14 +742,14 @@ page 5407510 "BET FN Scanpage Return Scng"
 
     local procedure CheckEanQty(EAN_PT: Record "BET FN EAN"; ReduceQty_P: Integer): Boolean
     var
-        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
         PackageLine_LT: Record "BET FN Package Line";
+        WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
         QtyPackage_L: Decimal;
         QtyWhSpt_L: Decimal;
-        PackageQtyNegativeTxt: Label 'Package Qty negative %1 (EAN %2)', Comment = '%1 %2';
-        NoShipLineTxt: Label 'No Ship. Line for %1', Comment = '%1';
-        EanQtyNegativeForShipTxt: Label 'EAN-Qty for Shipment negative %1 (EAN %2)', Comment = '%1 %2';
         EanNotInPackageTxt: Label 'EAN not in this package (EAN %1)', Comment = '%1';
+        EanQtyNegativeForShipTxt: Label 'EAN-Qty for Shipment negative %1 (EAN %2)', Comment = '%1 %2';
+        NoShipLineTxt: Label 'No Ship. Line for %1', Comment = '%1';
+        PackageQtyNegativeTxt: Label 'Package Qty negative %1 (EAN %2)', Comment = '%1 %2';
     begin
         WarehouseShipmentLine_LT.SetCurrentKey("No.", "Item No.", "Variant Code");
         WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_GT."No.");
@@ -829,9 +797,9 @@ page 5407510 "BET FN Scanpage Return Scng"
 
     procedure CheckStep(Step_P: Integer; Input_P: Text): Boolean
     var
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         PackageHeader_LT: Record "BET FN Package Header";
         ShippingUnit_LT: Record "BET FN Shipping Unit";
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
     begin
         case Step_P of
             //BEDAV bf LT 10.08.15...
@@ -919,16 +887,16 @@ page 5407510 "BET FN Scanpage Return Scng"
 
     procedure EvaluateInput()
     var
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
-        PackageHeader_LT: Record "BET FN Package Header";
         EAN_LT: Record "BET FN EAN";
+        PackageHeader_LT: Record "BET FN Package Header";
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
+        IsHandled: Boolean;
         Weight_L: Decimal;
-        WeigthSavedToPackageTxt: Label 'Weight %1 saved to package %2', Comment = '%1 %2';
         ItemQtyCanceledTxt: Label 'Qty. %1 of item %2 canceled', Comment = '%1 %2';
-        PackageScannedTxt: Label 'Package %1 scanned', Comment = '%1';
-        WhseShipmScannedTxt: Label 'Whse. Ship. %1 scanned', Comment = '%1';
         NoValidWeightTxt: Label 'No valid weight: %1', Comment = '%1';
-        IsHandled: boolean;
+        PackageScannedTxt: Label 'Package %1 scanned', Comment = '%1';
+        WeigthSavedToPackageTxt: Label 'Weight %1 saved to package %2', Comment = '%1 %2';
+        WhseShipmScannedTxt: Label 'Whse. Ship. %1 scanned', Comment = '%1';
     begin
         ErrorMsg_G := '';
         Hint_G := '';
@@ -1098,8 +1066,8 @@ page 5407510 "BET FN Scanpage Return Scng"
     procedure PackageLookUp(OpenThisPackage_P: Code[20])
     var
         PackageHeader_LT: Record "BET FN Package Header";
-        PackageDoesNotExistTxt: Label 'Package %1 does not exist', Comment = '%1';
         ManualPackageChoiceAbortedTxt: Label 'Manual Package Choice aborted';
+        PackageDoesNotExistTxt: Label 'Package %1 does not exist', Comment = '%1';
     begin
         ErrorMsg_G := '';
         Hint_G := '';
@@ -1217,8 +1185,8 @@ page 5407510 "BET FN Scanpage Return Scng"
     var
         PackageHeader_LT: Record "BET FN Package Header";
         PackWithNoWeight_L: Integer;
-        PacketsWithoutWeightTxt: Label 'There are %1 packets without weight.', Comment = '%1';
         NoPackageScannedForWhseShipTxt: Label 'There was still no package scanned for Whse. Shipment %1.\Do you want to continue?', Comment = '%1';
+        PacketsWithoutWeightTxt: Label 'There are %1 packets without weight.', Comment = '%1';
         WhseShipNotFullyScannedTxt: Label 'The Whse. Shipment %1 has not been fully scanned.\\Remaining Qty.: %2\\Do you want to under deliver?', Comment = '%1 %2';
     begin
         UpdateQuantities();

@@ -12,31 +12,27 @@ page 5407788 "BET FN EDI Charge Signs"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field("Charge Sign"; Rec."Charge Sign")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Charge Sign.';
+                    ToolTip = 'Specifies the Charge Sign.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079205; Notes)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079206; Links)
             {
-                ApplicationArea = All;
             }
         }
     }

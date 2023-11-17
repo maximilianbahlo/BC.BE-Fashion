@@ -7,7 +7,7 @@ table 5407840 "BET FN External Link"
     // beterna GVO 09.11.2018 - Anlage Objekt
 
     Caption = 'External Link';
-    LookupPageID = "BET FN External Links";
+    LookupPageId = "BET FN External Links";
     DataClassification = CustomerContent;
 
     fields
@@ -16,20 +16,17 @@ table 5407840 "BET FN External Link"
         {
 
             Caption = 'Table ID';
-            DataClassification = CustomerContent;
             TableRelation = "AllObj"."Object ID" where("Object Type" = filter(Table));
         }
         field(2; "Code"; Code[20])
         {
 
             Caption = 'Code';
-            DataClassification = CustomerContent;
         }
         field(3; Type; Option)
         {
 
             Caption = 'Type';
-            DataClassification = CustomerContent;
             InitValue = PATH;
             OptionCaption = 'URL,Path';
             OptionMembers = URL,PATH;
@@ -38,19 +35,16 @@ table 5407840 "BET FN External Link"
         {
 
             Caption = 'Path 1';
-            DataClassification = CustomerContent;
         }
         field(12; Path2; Text[250])
         {
 
             Caption = 'Path 2';
-            DataClassification = CustomerContent;
         }
         field(13; Path3; Text[250])
         {
 
             Caption = 'Path 3';
-            DataClassification = CustomerContent;
         }
     }
 

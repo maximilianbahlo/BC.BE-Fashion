@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5232577 "BET FN SK Unit Functions"
 {
-    // beterna KWE 19.08.2019 - angelegt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure SetVendorItemNoToUppercase(var StockkeepingUnit_PT: Record "Stockkeeping Unit"; var xStockkeepingUnit_PT: Record "Stockkeeping Unit"; CurrFieldNo_P: Integer)
     begin

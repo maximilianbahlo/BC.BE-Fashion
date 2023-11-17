@@ -11,7 +11,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
             field("BET FN Order Type Variable"; Rec."BET FN Order Type Variable")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Order Type (variable).';
+                ToolTip = 'Specifies the Order Type (variable).';
             }
         }
 
@@ -33,7 +33,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
             field("BET FN Order Season"; Rec."BET FN Order Season")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Order Season.';
+                ToolTip = 'Specifies the Order Season.';
             }
         }
 
@@ -45,7 +45,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
                 field("BET FN FastEntry"; ItemNo2_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Enter an Item No. or an Item No. 2 to open the input matrix.';
+                    ToolTip = 'Enter an Item No. or an Item No. 2 to open the input matrix.';
                     Caption = 'Input Matrix (Item No./No. 2)';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -70,7 +70,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
             field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Payment Terms Description.';
+                ToolTip = 'Specifies the Payment Terms Description.';
             }
         }
 
@@ -79,7 +79,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
             field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Payment Method Description.';
+                ToolTip = 'Specifies the Payment Method Description.';
             }
         }
 
@@ -88,7 +88,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
             field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Shipment Method Description.';
+                ToolTip = 'Specifies the Shipment Method Description.';
             }
         }
 
@@ -100,7 +100,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
                 field("BET FN PRICAT Catalog"; Rec."BET FN PRICAT Catalog")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if this sales quote is used as an PRICAT Catalog.';
+                    ToolTip = 'Specifies if this sales quote is used as an PRICAT Catalog.';
                 }
             }
         }
@@ -136,9 +136,9 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
                 {
                     ApplicationArea = All;
                     Caption = 'OUT PRICAT';
-                    Tooltip = 'OUT PRICAT';
+                    ToolTip = 'OUT PRICAT';
                     Image = ViewDocumentLine;
-                    RunObject = Page "BET FN EDI Export Handler List";
+                    RunObject = page "BET FN EDI Export Handler List";
                     RunPageLink = "Source Type" = const(36),
                                   "Source No." = field("No."),
                                   "Source Subtype" = field("Document Type");
@@ -158,7 +158,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
                 {
                     ApplicationArea = All;
                     Caption = 'Create PRICAT Catalog';
-                    Tooltip = 'Create PRICAT Catalog';
+                    ToolTip = 'Create PRICAT Catalog';
                     Image = CreateDocument;
 
                     trigger OnAction()
@@ -176,7 +176,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
                 {
                     ApplicationArea = All;
                     Caption = 'Create OUT PRICAT';
-                    Tooltip = 'Create OUT PRICAT';
+                    ToolTip = 'Create OUT PRICAT';
                     Image = NewDocument;
 
                     trigger OnAction()
@@ -192,7 +192,7 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
                 {
                     ApplicationArea = All;
                     Caption = 'Item Proposal for PRICAT';
-                    Tooltip = 'Item Proposal for PRICAT';
+                    ToolTip = 'Item Proposal for PRICAT';
                     Image = CreateForm;
 
                     trigger OnAction()
@@ -219,8 +219,8 @@ pageextension 5079204 "BET FN Sales Quote Ext" extends "Sales Quote"
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        ItemNo2_G: Code[20];
         UseAssignedColours: Boolean;
+        ItemNo2_G: Code[20];
 
     local procedure FastEntry(ItemNo2: Code[20]; ItemNo: Code[20])
     var

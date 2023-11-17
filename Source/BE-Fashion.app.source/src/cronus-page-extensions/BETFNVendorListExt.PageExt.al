@@ -16,7 +16,7 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
             field("BET FN Vendor Type"; Rec."BET FN Vendor Type")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Vendor Type.';
+                ToolTip = 'Specifies the Vendor Type.';
             }
         }
 
@@ -25,7 +25,7 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
             field("BET FN City"; Rec.City)
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the City.';
+                ToolTip = 'Specifies the City.';
             }
         }
 
@@ -34,7 +34,7 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
             field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Payment Terms Description.';
+                ToolTip = 'Specifies the Payment Terms Description.';
             }
         }
 
@@ -43,12 +43,12 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
             field("BET FN Payment Method Code"; Rec."Payment Method Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Payment Method Code.';
+                ToolTip = 'Specifies the Payment Method Code.';
             }
             field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Payment Method Description.';
+                ToolTip = 'Specifies the Payment Method Description.';
             }
         }
 
@@ -57,7 +57,7 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
             field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Shipment Method Description.';
+                ToolTip = 'Specifies the Shipment Method Description.';
             }
         }
 
@@ -66,12 +66,12 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
             field("BET FN Shipping Agent Code"; Rec."Shipping Agent Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Shipping Agent Code.';
+                ToolTip = 'Specifies the Shipping Agent Code.';
             }
             field("BET FN Shipping Agent Name"; Rec."BET FN Shipping Agent Name")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Shipping Agent Name.';
+                ToolTip = 'Specifies the Shipping Agent Name.';
             }
         }
     }
@@ -84,18 +84,18 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
             {
                 ApplicationArea = All;
                 Caption = 'Agencies';
-                Tooltip = 'Agencies';
+                ToolTip = 'Agencies';
                 Image = CalculateRemainingUsage;
-                RunObject = Page "BET FN Agencies Assigned";
+                RunObject = page "BET FN Agencies Assigned";
                 RunPageLink = "Vendor No." = field("No.");
             }
             action("BET FN Factories")
             {
                 ApplicationArea = All;
                 Caption = 'Factories';
-                Tooltip = 'Factories';
+                ToolTip = 'Factories';
                 Image = Production;
-                RunObject = Page "BET FN Factories Assigned";
+                RunObject = page "BET FN Factories Assigned";
                 RunPageLink = "Vendor No." = field("No.");
             }
         }
@@ -112,26 +112,26 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
                     ToolTip = 'Purchase Order Statistic';
                     Ellipsis = true;
                     Image = Statistics;
-                    RunObject = Page "BET FN Purchase Ord Stats Fltr";
+                    RunObject = page "BET FN Purchase Ord Stats Fltr";
                     RunPageLink = "Buy-from Vendor No. Filter" = field("No.");
                 }
                 action("BET FN Purchase Lines Selection")
                 {
                     ApplicationArea = All;
                     Caption = 'Purchase Lines Selection';
-                    Tooltip = 'Purchase Lines Selection';
+                    ToolTip = 'Purchase Lines Selection';
                     Ellipsis = true;
                     Image = GetLines;
-                    RunObject = Page "BET FN Purchase Lines Selctn";
+                    RunObject = page "BET FN Purchase Lines Selctn";
                     RunPageLink = "Buy-from Vendor No." = field("No.");
                 }
                 action("BET FN Inventory Information Matrix")
                 {
                     ApplicationArea = All;
                     Caption = 'Inventory Information Matrix';
-                    Tooltip = 'Inventory Information Matrix';
+                    ToolTip = 'Inventory Information Matrix';
                     Image = ItemTrackingLines;
-                    RunObject = Page "BET FN Inventory Matrix";
+                    RunObject = page "BET FN Inventory Matrix";
                     RunPageLink = "Vendor Filter" = field("No.");
                 }
             }
@@ -163,9 +163,9 @@ pageextension 5079223 "BET FN Vendor List Ext" extends "Vendor List"
             {
                 ApplicationArea = All;
                 Caption = 'Consignment Condition';
-                Tooltip = 'Consignment Condition';
+                ToolTip = 'Consignment Condition';
                 Image = VendorLedger;
-                RunObject = Page "BET FN Vendor Consgt Condition";
+                RunObject = page "BET FN Vendor Consgt Condition";
                 RunPageLink = "Vendor No." = field("No.");
                 Visible = ConsignmentVendor;
             }

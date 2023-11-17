@@ -11,7 +11,7 @@ pageextension 5407870 "BET FN Prod BOM Ver Lns Ext" extends "Production BOM Vers
             field("BET FN Will Be Provided"; Rec."BET FN Will Be Provided")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Will Be Provided.';
+                ToolTip = 'Specifies the Will Be Provided.';
             }
         }
     }

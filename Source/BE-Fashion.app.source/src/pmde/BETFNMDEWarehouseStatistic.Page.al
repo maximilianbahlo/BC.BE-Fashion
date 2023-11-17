@@ -10,38 +10,35 @@ page 5407692 "BET FN MDE Warehouse Statistic"
     Editable = false;
     PageType = Document;
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Control5079208)
             {
                 ShowCaption = false;
                 field(WarehouseShipmentNo; WarehouseShipmentHeader_GT."No.")
                 {
-                    ApplicationArea = All;
                     Caption = 'Whse. Ship. No.';
                     Editable = false;
                     ToolTip = 'Specifies the current Warehouse Shipment No.';
                 }
                 field(CustNo_N; Customer_GT."No.")
                 {
-                    ApplicationArea = All;
                     Caption = 'Customer No.';
                     Editable = false;
                     ToolTip = 'Specifies the current Customer No.';
                 }
                 field(CustName_N; Customer_GT.Name)
                 {
-                    ApplicationArea = All;
                     Caption = 'Customer Name';
                     Editable = false;
                     ToolTip = 'Specifies the current Customer Name.';
                 }
                 field(NumberPackge_N; NumberOfPackage_G)
                 {
-                    ApplicationArea = All;
                     BlankZero = true;
                     Caption = 'Number of Packages';
                     Editable = false;
@@ -49,7 +46,6 @@ page 5407692 "BET FN MDE Warehouse Statistic"
                 }
                 field(PackageWeight_N; TotalWeight_G)
                 {
-                    ApplicationArea = All;
                     BlankZero = true;
                     Caption = 'Total of Packageweight';
                     Editable = false;
@@ -57,7 +53,6 @@ page 5407692 "BET FN MDE Warehouse Statistic"
                 }
                 field(TotalQuantity_N; TotalWSQuantity_G)
                 {
-                    ApplicationArea = All;
                     BlankZero = true;
                     Caption = 'Total Quantity';
                     DecimalPlaces = 0 : 2;
@@ -66,7 +61,6 @@ page 5407692 "BET FN MDE Warehouse Statistic"
                 }
                 field(TotalPQuantity_N; TotalPQuantity_G)
                 {
-                    ApplicationArea = All;
                     BlankZero = true;
                     Caption = 'Quantity in Packages';
                     DecimalPlaces = 0 : 2;
@@ -75,7 +69,6 @@ page 5407692 "BET FN MDE Warehouse Statistic"
                 }
                 field(OPEN_N; TotalWSQuantity_G - TotalPQuantity_G)
                 {
-                    ApplicationArea = All;
                     BlankZero = true;
                     Caption = 'to pack';
                     DecimalPlaces = 0 : 2;
@@ -90,11 +83,10 @@ page 5407692 "BET FN MDE Warehouse Statistic"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("&Details")
             {
-                ApplicationArea = All;
                 Caption = 'Details';
                 ToolTip = 'Details';
                 Image = Statistics;
@@ -135,20 +127,20 @@ page 5407692 "BET FN MDE Warehouse Statistic"
     end;
 
     var
-        WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
-        WarehouseShipmentLine_GT: Record "Warehouse Shipment Line";
-        Customer_GT: Record Customer;
         PackageHeader_GT: Record "BET FN Package Header";
         PackageLine_GT: Record "BET FN Package Line";
+        Customer_GT: Record Customer;
+        WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
+        WarehouseShipmentLine_GT: Record "Warehouse Shipment Line";
         LogisticMgt_GC: Codeunit "BET FN General Scan Mgt";
+        ActionEnabled_G: Boolean;
         CustNo_G: Code[20];
-        CustFromCompany_G: Text[30];
-        NumberOfLines_G: Integer;
-        NumberOfPackage_G: Integer;
+        TotalPQuantity_G: Decimal;
         TotalWeight_G: Decimal;
         TotalWSQuantity_G: Decimal;
-        TotalPQuantity_G: Decimal;
-        ActionEnabled_G: Boolean;
+        NumberOfLines_G: Integer;
+        NumberOfPackage_G: Integer;
+        CustFromCompany_G: Text[30];
 
 
     procedure SetWhsShipNo(WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header")

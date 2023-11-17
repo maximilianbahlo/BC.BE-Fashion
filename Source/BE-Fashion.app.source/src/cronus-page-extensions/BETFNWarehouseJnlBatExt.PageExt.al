@@ -12,9 +12,9 @@ pageextension 5079238 "BET FN Warehouse Jnl Bat Ext" extends "Whse. Journal Batc
             {
                 ApplicationArea = All;
                 Caption = 'Edit Journal';
-                Tooltip = 'Edit Journal';
+                ToolTip = 'Edit Journal';
                 Image = OpenJournal;
-                ShortCutKey = 'Return';
+                ShortcutKey = 'Return';
 
                 trigger OnAction()
                 var

@@ -192,43 +192,43 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
     end;
 
     var
-        ItemCat_GT: Record "Item Category";
-        ItemVar_GT: Record "Item Variant";
-        Item_GT: Record Item;
-        ItemTrackCode_GT: Record "Item Tracking Code";
         FashSetup_GT: Record "BET FN Fashion Setup";
+        Item_GT: Record Item;
+        ItemCat_GT: Record "Item Category";
+        ItemTrackCode_GT: Record "Item Tracking Code";
+        ItemVar_GT: Record "Item Variant";
 
     procedure CheckDelete(RecRefToDelete_PTR: RecordRef)
     var
+        Brand_LT: Record "BET FN Brand";
+        BrandsAssigned_LT: Record "BET FN Brands Assigned";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        Division_LT: Record "BET FN Division";
+        EAN_LT: Record "BET FN EAN";
+        ItemOversize_LT: Record "BET FN Item Oversizes";
+        LotDetailLine_LT: Record "BET FN Lot Detail Line";
+        LotLine_LT: Record "BET FN Lot Line";
+        MainWaregroup_LT: Record "BET FN Main Waregroup";
+        Season_LT: Record "BET FN Season";
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
         SizesAssigned_LT: Record "BET FN Sizes Assigned";
-        ItemVariant_LT: Record "Item Variant";
-        EAN_LT: Record "BET FN EAN";
-        LotLine_LT: Record "BET FN Lot Line";
-        ItemReference_LT: Record "Item Reference";
-        ItemOversize_LT: Record "BET FN Item Oversizes";
-        ItemSubstitution_LT: Record "Item Substitution";
-        Division_LT: Record "BET FN Division";
-        MainWaregroup_LT: Record "BET FN Main Waregroup";
-        ItemCategory_LT: Record "Item Category";
-        Vendor_LT: Record Vendor;
-        Brand_LT: Record "BET FN Brand";
-        Season_LT: Record "BET FN Season";
-        BrandsAssigned_LT: Record "BET FN Brands Assigned";
-        Item_LT: Record Item;
-        PaymentTerms_LT: Record "Payment Terms";
+        SupplierCondition_LT: Record "BET FN Supplier Condition";
         CustomerPriceGroup_LT: Record "Customer Price Group";
-        ShipmentMethod_LT: Record "Shipment Method";
+        Item_LT: Record Item;
+        ItemCategory_LT: Record "Item Category";
+        ItemReference_LT: Record "Item Reference";
+        ItemSubstitution_LT: Record "Item Substitution";
+        ItemVariant_LT: Record "Item Variant";
         PaymentMethod_LT: Record "Payment Method";
+        PaymentTerms_LT: Record "Payment Terms";
+        PriceListLine_LT: Record "Price List Line";
+        ShiptoAddress_LT: Record "Ship-to Address";
+        ShipmentMethod_LT: Record "Shipment Method";
         ShippingAgent_LT: Record "Shipping Agent";
         ShippingAgentServices_LT: Record "Shipping Agent Services";
-        SupplierCondition_LT: Record "BET FN Supplier Condition";
-        ShiptoAddress_LT: Record "Ship-to Address";
-        LotDetailLine_LT: Record "BET FN Lot Detail Line";
-        PriceListLine_LT: Record "Price List Line";
-        ErrorMessageTableCaption_L: Text[250];
+        Vendor_LT: Record Vendor;
         DependentEntryFoundErr: Label 'You cannot delete %1 [%2]. \At least one dependent entry in table %3 has been found.', Comment = '%1 %2 %3';
+        ErrorMessageTableCaption_L: Text[250];
     begin
         case true of
             RecRefToDelete_PTR.Name() = ColoursAssigned_LT.TableName():
@@ -373,8 +373,8 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
     procedure FindEAN(RecRefToFindWith_PTR: RecordRef): Boolean
     var
-        ItemVariant_LT: Record "Item Variant";
         EAN_LT: Record "BET FN EAN";
+        ItemVariant_LT: Record "Item Variant";
     begin
         EAN_LT.Reset();
         case RecRefToFindWith_PTR.Name() of
@@ -419,8 +419,8 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
     procedure FindItemReference(RecRefToFindWith_PTR: RecordRef): Boolean
     var
-        ItemVariant_LT: Record "Item Variant";
         ItemReference_LT: Record "Item Reference";
+        ItemVariant_LT: Record "Item Variant";
     begin
         ItemReference_LT.Reset();
         case RecRefToFindWith_PTR.Name() of
@@ -435,10 +435,10 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
     procedure FindItemOversize(RecRefToFindWith_PTR: RecordRef): Boolean
     var
-        ItemVariant_LT: Record "Item Variant";
+        ItemOversize_LT: Record "BET FN Item Oversizes";
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
         SizesAssigned_LT: Record "BET FN Sizes Assigned";
-        ItemOversize_LT: Record "BET FN Item Oversizes";
+        ItemVariant_LT: Record "Item Variant";
     begin
         ItemOversize_LT.Reset();
         case RecRefToFindWith_PTR.Name() of
@@ -465,8 +465,8 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
     procedure FindItemSubstitution(RecRefToFindWith_PTR: RecordRef): Boolean
     var
-        ItemVariant_LT: Record "Item Variant";
         ItemSubstitution_LT: Record "Item Substitution";
+        ItemVariant_LT: Record "Item Variant";
     begin
         ItemSubstitution_LT.Reset();
         case RecRefToFindWith_PTR.Name() of
@@ -491,11 +491,11 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
     procedure FindDependenciesPerName(FieldRefToFindWith_P: FieldRef)
     var
-        TempObject_LT: Record "AllObjWithCaption" temporary;
-        FieldToFindWith_LT: Record "Field";
+        TempObject_LT: Record AllObjWithCaption temporary;
         FieldSearch_LT: Record "Field";
-        RecRefToFindWith_L: RecordRef;
+        FieldToFindWith_LT: Record "Field";
         RecRefSearch_L: RecordRef;
+        RecRefToFindWith_L: RecordRef;
         ViewText_L: Text[250];
     begin
         // not use
@@ -521,13 +521,13 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
     procedure FindTransactions(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LotCode_P: Code[10]; SerialNo_P: Code[20]; LotNo_P: Code[20]; EANCode_P: Code[20]; var TableCaption_P: Text[250]): Boolean
     var
-        ItemLedgerEntry_LT: Record "Item Ledger Entry";
-        SalesLine_LT: Record "Sales Line";
-        PurchLine_LT: Record "Purchase Line";
         ItemJnlLine_LT: Record "Item Journal Line";
-        TransferLine_LT: Record "Transfer Line";
+        ItemLedgerEntry_LT: Record "Item Ledger Entry";
         PhysInvRecLine_LT: Record "Phys. Invt. Record Line";
+        PurchLine_LT: Record "Purchase Line";
         ReservEntry_LT: Record "Reservation Entry";
+        SalesLine_LT: Record "Sales Line";
+        TransferLine_LT: Record "Transfer Line";
         CheckReservation_L: Boolean;
     begin
         ItemLedgerEntry_LT.Reset();
@@ -674,11 +674,11 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
     procedure CheckModify(RecRefToModify_PTR: RecordRef)
     var
-        ItemVariant_LT: Record "Item Variant";
         EAN_LT: Record "BET FN EAN";
         LotDetailLine_LT: Record "BET FN Lot Detail Line";
-        ErrorMessageTableCaption_L: Text[250];
+        ItemVariant_LT: Record "Item Variant";
         DependentEntryFoundErr: Label 'You cannot modify %1 [%2].\At least one dependent entry in table %3 has been found.', Comment = '%1 %2 %3';
+        ErrorMessageTableCaption_L: Text[250];
     begin
         case true of
             RecRefToModify_PTR.Name() = ItemVariant_LT.TableName():
@@ -717,8 +717,8 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
     procedure CheckEANCode(EANCode_P: Code[20]; ThrowError_P: Boolean): Boolean
     var
-        EANMustBeThirteenDigitsErr: Label 'The EAN must be 13-digit.';
         EANCheckDigitErr: Label 'EAN check digit error.';
+        EANMustBeThirteenDigitsErr: Label 'The EAN must be 13-digit.';
     begin
         case true of
             StrLen(EANCode_P) <> 13:
@@ -768,13 +768,13 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
     procedure FindItem(RecRefToFindWith_PTR: RecordRef): Boolean
     var
-        Item_LT: Record Item;
+        Brand_LT: Record "BET FN Brand";
         Division_LT: Record "BET FN Division";
         MainWaregroup_LT: Record "BET FN Main Waregroup";
+        Season_LT: Record "BET FN Season";
+        Item_LT: Record Item;
         ItemCategory_LT: Record "Item Category";
         Vendor_LT: Record Vendor;
-        Brand_LT: Record "BET FN Brand";
-        Season_LT: Record "BET FN Season";
     begin
         Item_LT.Reset();
         case RecRefToFindWith_PTR.Name() of
@@ -802,8 +802,8 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
     procedure FindMainWaregroup(RecRefToFindWith_PTR: RecordRef): Boolean
     var
-        MainWaregroup_LT: Record "BET FN Main Waregroup";
         Division_LT: Record "BET FN Division";
+        MainWaregroup_LT: Record "BET FN Main Waregroup";
     begin
         MainWaregroup_LT.Reset();
         case RecRefToFindWith_PTR.Name() of
@@ -815,9 +815,9 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
     procedure FindItemCategory(RecRefToFindWith_PTR: RecordRef): Boolean
     var
-        ItemCategory_LT: Record "Item Category";
-        MainWaregroup_LT: Record "BET FN Main Waregroup";
         Division_LT: Record "BET FN Division";
+        MainWaregroup_LT: Record "BET FN Main Waregroup";
+        ItemCategory_LT: Record "Item Category";
     begin
         ItemCategory_LT.Reset();
         case RecRefToFindWith_PTR.Name() of
@@ -831,8 +831,8 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
     procedure FindBrandsAssigned(RecRefToFindWith_PTR: RecordRef): Boolean
     var
-        BrandsAssigned_LT: Record "BET FN Brands Assigned";
         Brand_LT: Record "BET FN Brand";
+        BrandsAssigned_LT: Record "BET FN Brands Assigned";
     begin
         BrandsAssigned_LT.Reset();
         case RecRefToFindWith_PTR.Name() of
@@ -866,52 +866,52 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
     local procedure FindDocument(RecRefToFindWith_PTR: RecordRef; var TableCaption_P: Text): Boolean
     var
-        Customer_LT: Record Customer;
-        CustLedgerEntry_LT: Record "Cust. Ledger Entry";
-        Vendor_LT: Record Vendor;
-        VendorLedgerEntry_LT: Record "Vendor Ledger Entry";
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        PurchaseHeader_LT: Record "Purchase Header";
-        SalesShipmentHeader_LT: Record "Sales Shipment Header";
-        SalesShipmentLine_LT: Record "Sales Shipment Line";
-        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
-        SalesInvoiceLine_LT: Record "Sales Invoice Line";
-        SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
-        SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
-        PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
-        PurchInvHeader_LT: Record "Purch. Inv. Header";
-        PurchCrMemoHdr_LT: Record "Purch. Cr. Memo Hdr.";
-        ShiptoAddress_LT: Record "Ship-to Address";
-        PaymentMethod_LT: Record "Payment Method";
-        SalesHeaderArchive_LT: Record "Sales Header Archive";
-        SalesLineArchive_LT: Record "Sales Line Archive";
-        PurchaseHeaderArchive_LT: Record "Purchase Header Archive";
-        TransferHeader_LT: Record "Transfer Header";
-        TransferLine_LT: Record "Transfer Line";
-        TransferShipmentHeader_LT: Record "Transfer Shipment Header";
-        TransferShipmentLine_LT: Record "Transfer Shipment Line";
-        TransferReceiptHeader_LT: Record "Transfer Receipt Header";
-        TransferReceiptLine_LT: Record "Transfer Receipt Line";
-        ShippingAgentServices_LT: Record "Shipping Agent Services";
-        ReturnShipmentHeader_LT: Record "Return Shipment Header";
-        ReturnReceiptHeader_LT: Record "Return Receipt Header";
-        ReturnReceiptLine_LT: Record "Return Receipt Line";
-        WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
-        PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
         FashionSetup_LT: Record "BET FN Fashion Setup";
         SupplierCondition_LT: Record "BET FN Supplier Condition";
-        PaymentTerms_LT: Record "Payment Terms";
+        CustLedgerEntry_LT: Record "Cust. Ledger Entry";
+        Customer_LT: Record Customer;
         CustomerPriceGroup_LT: Record "Customer Price Group";
+        PaymentMethod_LT: Record "Payment Method";
+        PaymentTerms_LT: Record "Payment Terms";
+        PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
+        PriceListLine_LT: Record "Price List Line";
+        PurchCrMemoHdr_LT: Record "Purch. Cr. Memo Hdr.";
+        PurchInvHeader_LT: Record "Purch. Inv. Header";
+        PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
+        PurchaseHeader_LT: Record "Purchase Header";
+        PurchaseHeaderArchive_LT: Record "Purchase Header Archive";
+        ReturnReceiptHeader_LT: Record "Return Receipt Header";
+        ReturnReceiptLine_LT: Record "Return Receipt Line";
+        ReturnShipmentHeader_LT: Record "Return Shipment Header";
+        SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
+        SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
+        SalesHeader_LT: Record "Sales Header";
+        SalesHeaderArchive_LT: Record "Sales Header Archive";
+        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
+        SalesInvoiceLine_LT: Record "Sales Invoice Line";
+        SalesLine_LT: Record "Sales Line";
+        SalesLineArchive_LT: Record "Sales Line Archive";
+        SalesShipmentHeader_LT: Record "Sales Shipment Header";
+        SalesShipmentLine_LT: Record "Sales Shipment Line";
+        ShiptoAddress_LT: Record "Ship-to Address";
         ShipmentMethod_LT: Record "Shipment Method";
         ShippingAgent_LT: Record "Shipping Agent";
-        PriceListLine_LT: Record "Price List Line";
-        Code_L: Code[20];
+        ShippingAgentServices_LT: Record "Shipping Agent Services";
+        TransferHeader_LT: Record "Transfer Header";
+        TransferLine_LT: Record "Transfer Line";
+        TransferReceiptHeader_LT: Record "Transfer Receipt Header";
+        TransferReceiptLine_LT: Record "Transfer Receipt Line";
+        TransferShipmentHeader_LT: Record "Transfer Shipment Header";
+        TransferShipmentLine_LT: Record "Transfer Shipment Line";
+        Vendor_LT: Record Vendor;
+        VendorLedgerEntry_LT: Record "Vendor Ledger Entry";
+        WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         ShippingAgentCode_L: Code[10];
-        TypeString_L: Text;
+        Code_L: Code[20];
         CustomerNo_L: Code[20];
         SourceNo_L: Code[20];
+        TypeString_L: Text;
     begin
         // BEDAV THK 11.02.16
         Clear(TableCaption_P);

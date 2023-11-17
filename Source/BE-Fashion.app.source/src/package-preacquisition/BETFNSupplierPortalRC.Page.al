@@ -2,6 +2,7 @@ page 5581077 "BET FN Supplier Portal RC"
 {
     PageType = RoleCenter;
     Caption = 'Supplier Portal';
+    ApplicationArea = All;
 
     layout
     {
@@ -12,7 +13,6 @@ page 5581077 "BET FN Supplier Portal RC"
                 ShowCaption = false;
                 part(ReceiptPackages; "BET FN Supplier Activities")
                 {
-                    ApplicationArea = All;
                 }
             }
         }
@@ -29,9 +29,8 @@ page 5581077 "BET FN Supplier Portal RC"
                 {
                     Caption = 'Package Preacquisition Setup';
                     ToolTip = 'Opens the Package Preacquisition Setup.';
-                    ApplicationArea = All;
                     Image = InventorySetup;
-                    RunObject = Page "BET FN Package Pre. Setup";
+                    RunObject = page "BET FN Package Pre. Setup";
                 }
             }
         }
@@ -42,23 +41,20 @@ page 5581077 "BET FN Supplier Portal RC"
             {
                 Caption = 'Package Preacquisitions';
                 ToolTip = 'Opens the list of package preacquisitions.';
-                ApplicationArea = All;
-                RunObject = Page "BET FN Package Preacquisitions";
+                RunObject = page "BET FN Package Preacquisitions";
             }
 
             action("Whse. Receipt Packages")
             {
                 Caption = 'Warehouse Receipt Packages';
                 ToolTip = 'Opens a list of warehouse receipt packages.';
-                ApplicationArea = All;
-                RunObject = Page "BET FN Whse. Receipt Packages";
+                RunObject = page "BET FN Whse. Receipt Packages";
             }
 
             action("BET FN Whse. Rcpt. Fr. Lists")
             {
                 Caption = 'Warehouse Receipt Freight Lists';
                 ToolTip = 'Opens a list of Warehouse Receipt Freight Lists.';
-                ApplicationArea = All;
                 RunObject = page "BET FN Whse. Rcpt. Fr. Lists";
             }
         }

@@ -4,23 +4,18 @@
 /// </summary>
 codeunit 5079236 "BET FN Posting Whse Rcpt Qlty"
 {
-    // beterna CLI 02.07.2019 Code-Isolierung: setzen SuppressCommit vor Ausführung von COD5704 TransferOrder-Post Shipment
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure PostNegAdjustments(var QualityCheckHeader_PT: Record "BET FN Quality Check Header")
     var
-        QualityCheckLine_LT: Record "BET FN Quality Check Line";
         QualityCheckLine2_LT: Record "BET FN Quality Check Line";
+        QualityCheckLine_LT: Record "BET FN Quality Check Line";
         ItemJnlLine_LT: Record "Item Journal Line";
-        ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
         Total_L: Integer;
-        PostNegativeAdjustmentsLbl: Label 'Post negative adjustments.';
         NothingToPostErr: Label 'Nothing to post.';
+        PostNegativeAdjustmentsLbl: Label 'Post negative adjustments.';
     begin
         QualityCheckHeader_PT.TestField(Finished, false);
 
@@ -56,8 +51,8 @@ codeunit 5079236 "BET FN Posting Whse Rcpt Qlty"
 
     local procedure CreateItemJnlLineNegAdj(var ItemJnlLine_PT: Record "Item Journal Line"; QualityCheckLine_PT: Record "BET FN Quality Check Line")
     var
-        Item_LT: Record Item;
         QualityCheckSetup_LT: Record "BET FN Quality Check Setup";
+        Item_LT: Record Item;
     begin
         Clear(ItemJnlLine_PT);
         ItemJnlLine_PT.Reset();

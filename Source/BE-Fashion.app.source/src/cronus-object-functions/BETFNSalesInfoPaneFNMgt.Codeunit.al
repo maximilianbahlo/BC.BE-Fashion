@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5232562 "BET FN Sales Info Pane FN Mgt"
 {
-    // beterna SKe 19.09.2019 - created.
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure GetItem(var SalesLine_PT: Record "Sales Line"; var Item_PT: Record Item): Boolean
     begin

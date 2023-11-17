@@ -14,7 +14,7 @@ report 5079443 "BET FN Assembly Order Fashion"
     {
         dataitem("Assembly Header"; "Assembly Header")
         {
-            DataItemTableView = SORTING("Document Type", "No.");
+            DataItemTableView = sorting("Document Type", "No.");
             RequestFilterFields = "No.", "Item No.", "Due Date";
             column(No_AssemblyHeader; "No.")
             {
@@ -58,7 +58,7 @@ report 5079443 "BET FN Assembly Order Fashion"
             column(SalesDocNo; SalesDocNo)
             {
             }
-            column(COMPANYNAME; COMPANYPROPERTY.DisplayName())
+            column(COMPANYNAME; CompanyProperty.DisplayName())
             {
             }
             column(DocNoBarcode; DocNoBarcodeBase64)
@@ -139,8 +139,8 @@ report 5079443 "BET FN Assembly Order Fashion"
 
             trigger OnAfterGetRecord()
             var
-                BETFNFashionSetup: Record "BET FN Fashion Setup";
                 ATOLink: Record "Assemble-to-Order Link";
+                BETFNFashionSetup: Record "BET FN Fashion Setup";
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
             begin

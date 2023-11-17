@@ -11,7 +11,6 @@ table 5232607 "BET FN Intercompany Cue"
     {
         field(1; "Primary Key"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Primary Key';
         }
         field(20; "Date Filter"; Date)
@@ -66,7 +65,7 @@ table 5232607 "BET FN Intercompany Cue"
         field(105; "No. of hand. IC Outb. Transac."; Integer)
         {
 
-            CalcFormula = Count("Handled IC Outbox Trans." WHERE("Posting Date" = field("Date Filter")));
+            CalcFormula = count("Handled IC Outbox Trans." where("Posting Date" = field("Date Filter")));
             Caption = 'No. of hand. IC Outb. Transac.';
             Editable = false;
             FieldClass = FlowField;

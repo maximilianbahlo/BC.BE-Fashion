@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5232558 "BET FN Ship To Address Funcs"
 {
-    // beterna KWE 22.08.2019 - angelegt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure CheckIfDeletionIsAllowed(var ShiptoAddress_PT: Record "Ship-to Address"; RunTrigger_P: Boolean)
     var

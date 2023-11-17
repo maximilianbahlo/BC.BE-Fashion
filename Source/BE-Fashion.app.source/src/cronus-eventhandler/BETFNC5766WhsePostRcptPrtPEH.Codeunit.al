@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407867 "BET FN C5766WhsePostRcptPrtPEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt + Pr. Pos.", "OnBeforeCode", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt + Pr. Pos.", OnBeforeCode, '', false, false)]
     local procedure OnBeforeCode(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; var IsHandled: Boolean)
     var
         WhsePostRecPPFunctions_LC: Codeunit "BET FN WhsePostRcpt PP Funcs";

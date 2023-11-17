@@ -138,7 +138,7 @@ report 5079349 "BET FN Sales Bonus Entries"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -164,19 +164,19 @@ report 5079349 "BET FN Sales Bonus Entries"
 
     var
         Salespers_GT: Record "Salesperson/Purchaser";
-        LastFieldNo_G: Integer;
         SetStatus_G: Boolean;
-        TotalForLbl: Label 'Total for';
-        Evaluation_of_the_Salespersons_Item_Sales_BonusCaptionLbl: Label 'Evaluation of the Salespersons Item Sales Bonus';
-        Sales_Bonus_EntriesCaptionLbl: Label 'Sales Bonus Entries';
-        Example_EvaluationCaptionLbl: Label 'Example Evaluation';
+        LastFieldNo_G: Integer;
         BEDAV_Microsoft_Dynamics_NAV_FashionCaptionLbl: Label 'BEDAV Microsoft Dynamics NAV Fashion';
-        Sales_Bonus_EntryCaptionLbl: Label 'Sales Bonus Entry';
+        Bonus_CodeCaptionLbl: Label 'Bonus Code';
         CurrReport_PAGENOCaptionLbl: Label 'Page';
-        Sales_PersonCaptionLbl: Label 'Sales Person';
+        Evaluation_of_the_Salespersons_Item_Sales_BonusCaptionLbl: Label 'Evaluation of the Salespersons Item Sales Bonus';
+        Example_EvaluationCaptionLbl: Label 'Example Evaluation';
         LocationCaptionLbl: Label 'Location';
         Posting_DateCaptionLbl: Label 'Posting Date';
-        Bonus_CodeCaptionLbl: Label 'Bonus Code';
+        Sales_Bonus_EntriesCaptionLbl: Label 'Sales Bonus Entries';
+        Sales_Bonus_EntryCaptionLbl: Label 'Sales Bonus Entry';
         Sales_PersonCaption_Control1117300009Lbl: Label 'Sales Person';
+        Sales_PersonCaptionLbl: Label 'Sales Person';
+        TotalForLbl: Label 'Total for';
 }
 

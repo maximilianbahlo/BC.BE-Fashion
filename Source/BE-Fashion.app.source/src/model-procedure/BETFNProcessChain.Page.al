@@ -15,7 +15,7 @@ page 5232647 "BET FN Process Chain"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Allgemein)
             {
@@ -24,21 +24,18 @@ page 5232647 "BET FN Process Chain"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the No.';
+                        ToolTip = 'Specifies the No.';
                         Importance = Promoted;
                     }
                     field("Item No."; Rec."Item No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Item No.';
+                        ToolTip = 'Specifies the Item No.';
                         Editable = false;
                         Importance = Promoted;
                     }
                     field("Assigned Order No."; Rec."Assigned Order No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Assigned Order No.';
+                        ToolTip = 'Specifies the Assigned Order No.';
                         Editable = false;
                         Importance = Promoted;
                     }
@@ -48,21 +45,18 @@ page 5232647 "BET FN Process Chain"
                     ShowCaption = false;
                     field("Procedure Template PDM"; Rec."Procedure Template PDM")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Procedure Template PDM.';
+                        ToolTip = 'Specifies the Procedure Template PDM.';
                         Importance = Promoted;
                     }
                     field("Procedure Template Shipment"; Rec."Procedure Template Shipment")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Procedure Template Shipment.';
+                        ToolTip = 'Specifies the Procedure Template Shipment.';
                         Importance = Promoted;
                     }
                 }
             }
             part(Control1117300008; "BET FN Process Chain Subpage")
             {
-                ApplicationArea = All;
                 SubPageLink = "Process Chain No." = field("No.");
                 SubPageView = sorting("Process Chain No.", "Item No.", "Line No.");
             }

@@ -20,7 +20,7 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -30,8 +30,7 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the No.';
+                        ToolTip = 'Specifies the No.';
 
                         trigger OnAssistEdit()
                         begin
@@ -43,28 +42,24 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                     }
                     field("Item No."; Rec."Item No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Item No.';
+                        ToolTip = 'Specifies the Item No.';
                         Editable = false;
                         Importance = Promoted;
                     }
                     field("Size Run"; Rec."Size Run")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Size Run.';
+                        ToolTip = 'Specifies the Size Run.';
                         Editable = false;
                         Importance = Promoted;
                     }
                     field(Description; Rec.Description)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Description.';
+                        ToolTip = 'Specifies the Description.';
                         Importance = Promoted;
                     }
                     field("Admeasurement Scale No."; Rec."Admeasurement Scale No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Admeasurement Scale No.';
+                        ToolTip = 'Specifies the Admeasurement Scale No.';
 
                         trigger OnValidate()
                         begin
@@ -73,14 +68,12 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                     }
                     field("Gradin Size Run"; Rec."Gradin Size Run")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Gradin Size Run.';
+                        ToolTip = 'Specifies the Gradin Size Run.';
                         Lookup = false;
                     }
                     field("Gradin Reference Size"; Rec."Gradin Reference Size")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Gradin Reference Size.';
+                        ToolTip = 'Specifies the Gradin Reference Size.';
                     }
                 }
                 group(Control5079204)
@@ -88,117 +81,103 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                     ShowCaption = false;
                     field(Status; Rec.Status)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Status.';
+                        ToolTip = 'Specifies the Status.';
                         Editable = false;
                         Importance = Promoted;
                     }
                     field("No. of Recordings"; Rec."No. of Recordings")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the number of Recordings.';
+                        ToolTip = 'Specifies the number of Recordings.';
                     }
                     field("Creation Date/Time"; Rec."Creation Date/Time")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the creation date and the creation time.';
+                        ToolTip = 'Specifies the creation date and the creation time.';
                         Editable = false;
                     }
                     field("Created by User"; Rec."Created by User")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the creating user.';
+                        ToolTip = 'Specifies the creating user.';
                         Editable = false;
                     }
                     field("Last Date/Time Modified"; Rec."Last Date/Time Modified")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the timestamp of the last modification.';
+                        ToolTip = 'Specifies the timestamp of the last modification.';
                         Editable = false;
                     }
                     field("Last Modified by User"; Rec."Last Modified by User")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the modifying user.';
+                        ToolTip = 'Specifies the modifying user.';
                         Editable = false;
                     }
                 }
             }
             part(SubForm; "BET FN Admeas Prod Dvlpmt Ln")
             {
-                ApplicationArea = All;
                 Editable = false;
                 SubPageLink = "Document No." = field("No."),
                               "Line Type" = const(Admeasurement);
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control5079200; "BET FN Fashion Doc Prevw Part")
             {
-                ApplicationArea = All;
                 SubPageLink = "Source Table" = const(5138689),
                               "Source SystemId" = field(SystemId),
                               "Default Picture" = const(true);
             }
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
             }
         }
     }
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("Admeasurement Scale")
             {
                 Caption = 'Admeasurement Scale';
                 action("Admeasurement Scale (Model)")
                 {
-                    ApplicationArea = All;
                     Caption = 'Admeasurement Scale (Model)';
-                    Tooltip = 'Admeasurement Scale (Model)';
+                    ToolTip = 'Admeasurement Scale (Model)';
                     Image = ViewPage;
-                    RunObject = Page "BET FN Admeasurement Scale Lt";
+                    RunObject = page "BET FN Admeasurement Scale Lt";
                     RunPageLink = "Item No." = field("Item No."),
                                   "Size Run" = field("Size Run"),
                                   "Template Name" = field("Template Name");
                 }
                 action(Text)
                 {
-                    ApplicationArea = All;
                     Caption = 'Text';
-                    Tooltip = 'Text';
+                    ToolTip = 'Text';
                     Image = Text;
-                    RunObject = Page "BET FN Admeasurement Scale Txt";
+                    RunObject = page "BET FN Admeasurement Scale Txt";
                     RunPageLink = "Document No." = field("Admeasurement Scale No.");
                 }
                 action(Recordings)
                 {
-                    ApplicationArea = All;
                     Caption = 'Recordings';
-                    Tooltip = 'Recordings';
+                    ToolTip = 'Recordings';
                     Image = Documents;
-                    RunObject = Page "BET FN Admeas Prod Rcdg Lt";
+                    RunObject = page "BET FN Admeas Prod Rcdg Lt";
                     RunPageLink = "Admeas. Prod. Dev. Doc. No." = field("No.");
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("&Update Overwatch")
                 {
-                    ApplicationArea = All;
                     Caption = 'Update Overwatch';
                     ToolTip = 'Update Overwatch';
                     Image = RefreshRegister;
@@ -210,7 +189,6 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                 }
                 action("New &Recording")
                 {
-                    ApplicationArea = All;
                     Caption = 'New Recording';
                     ToolTip = 'New Recording';
                     Image = NewToDo;
@@ -222,9 +200,8 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                 }
                 action("Create New Document")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create New Document';
-                    Tooltip = 'Create New Document';
+                    ToolTip = 'Create New Document';
                     Image = NewDocument;
 
                     trigger OnAction()
@@ -241,11 +218,10 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                 }
                 action(Release)
                 {
-                    ApplicationArea = All;
                     Caption = 'Release';
-                    Tooltip = 'Release';
+                    ToolTip = 'Release';
                     Image = ReleaseDoc;
-                    ShortCutKey = 'Ctrl+F9';
+                    ShortcutKey = 'Ctrl+F9';
 
                     trigger OnAction()
                     begin
@@ -255,9 +231,8 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                 }
                 action("Reset Status")
                 {
-                    ApplicationArea = All;
                     Caption = 'Reset Status';
-                    Tooltip = 'Reset Status';
+                    ToolTip = 'Reset Status';
                     Image = ReOpen;
 
                     trigger OnAction()

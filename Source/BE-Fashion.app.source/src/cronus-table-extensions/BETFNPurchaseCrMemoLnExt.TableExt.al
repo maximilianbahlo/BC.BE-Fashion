@@ -63,7 +63,7 @@ tableextension 5232579 "BET FN Purchase Cr Memo Ln Ext" extends "Purch. Cr. Memo
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = if (Type = const(Item),
-                                "No." = FILTER(<> '')) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("No."))
+                                "No." = filter(<> '')) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("No."))
             else
             if (Type = const(Item),
                                          "No." = filter(= '')) "BET FN Colour";
@@ -529,7 +529,7 @@ tableextension 5232579 "BET FN Purchase Cr Memo Ln Ext" extends "Purch. Cr. Memo
         // }
         key(Key1; "BET FN Colour", "BET FN Size Run", "BET FN Size")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
     }
 }

@@ -17,7 +17,7 @@ report 5594101 "BET FN Pull Back Get Item"
             trigger OnPreDataItem()
             begin
                 RunOk_G := true;
-                CurrReport.break();
+                CurrReport.Break();
             end;
         }
     }
@@ -27,7 +27,7 @@ report 5594101 "BET FN Pull Back Get Item"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 field(AllowItemsWithNOS_G2; AllowItemsWithNOS_G)
                 {
@@ -54,9 +54,9 @@ report 5594101 "BET FN Pull Back Get Item"
     }
 
     var
-        RunOk_G: Boolean;
-        AllowItemsWithNOS_G: Boolean;
         AllowItemsWithKeepInStock_G: Boolean;
+        AllowItemsWithNOS_G: Boolean;
+        RunOk_G: Boolean;
 
     procedure GetItemFilter(var Item_PT: Record Item): Boolean
     begin

@@ -14,39 +14,33 @@ page 5232682 "BET FN Package Scans"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(General)
             {
                 field("No."; Rec."No.")
                 {
                     ToolTip = 'Specifies the value of the No. field.';
-                    ApplicationArea = All;
                 }
                 field("Document Type"; Rec."Document Type")
                 {
                     ToolTip = 'Specifies the value of the Document Type field.';
-                    ApplicationArea = All;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
                     ToolTip = 'Specifies the value of the Location Code field.';
-                    ApplicationArea = All;
                 }
                 field("Created Date"; Rec."Created Date")
                 {
                     ToolTip = 'Specifies the value of the Created Date field.';
-                    ApplicationArea = All;
                 }
                 field("Created Time"; Rec."Created Time")
                 {
                     ToolTip = 'Specifies the value of the Created Time field.';
-                    ApplicationArea = All;
                 }
                 field("Created by user"; Rec."Created by user")
                 {
                     ToolTip = 'Specifies the value of the Created by user field.';
-                    ApplicationArea = All;
                 }
             }
         }

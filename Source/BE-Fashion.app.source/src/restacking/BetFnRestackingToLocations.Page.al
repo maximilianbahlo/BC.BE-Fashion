@@ -6,72 +6,62 @@ page 5594119 "BET FN Restacking To-Locations"
     Caption = 'Restacking To-Locations';
     PageType = ListPart;
     SourceTable = "BET FN Restacking To-Loc.";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field(DocumentNo; Rec."Document No.")
                 {
                     Visible = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Document No..';
                 }
                 field(ToLocationCode; Rec."To-Location Code")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the To-Location Code.';
                 }
                 field(Name; Rec.Name)
                 {
                     Editable = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Name.';
                 }
                 field(Address; Rec.Address)
                 {
                     Editable = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Address.';
                 }
                 field(City; Rec.City)
                 {
                     Editable = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the City.';
                 }
                 field(AttachedToCompany; Rec."Attached to Company")
                 {
                     Editable = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Attached to Company.';
                 }
                 field(CustomerPriceGroup; Rec."Customer Price Group")
                 {
                     Editable = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Customer Price Group.';
                 }
                 field(MinInboundQty; Rec."Min. inbound Qty.")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Min. inbound Qty..';
                 }
                 field(MaxInboundQty; Rec."Max. inbound Qty.")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Max. inbound Qty..';
                 }
                 field(MaxQtyPerColour; Rec."Max. Qty. per Colour")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Max. Qty. per Colour.';
                 }
                 field(InboundQty; Rec."Inbound Qty.")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Inbound Qty..';
                 }
             }
@@ -80,7 +70,7 @@ page 5594119 "BET FN Restacking To-Locations"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             // action(ItemColours)
             // {
@@ -99,7 +89,6 @@ page 5594119 "BET FN Restacking To-Locations"
             {
                 Caption = 'Update sales rate & sequence';
                 Image = UpdateDescription;
-                ApplicationArea = All;
                 ToolTip = 'Update sales rate & sequence.';
 
                 trigger OnAction()

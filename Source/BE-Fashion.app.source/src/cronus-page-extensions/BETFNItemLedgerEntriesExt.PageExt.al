@@ -11,32 +11,32 @@ pageextension 5407712 "BET FN Item Ledger Entries Ext" extends "Item Ledger Entr
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Colour.';
+                ToolTip = 'Specifies the Colour.';
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size Run.';
+                ToolTip = 'Specifies the Size Run.';
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size.';
+                ToolTip = 'Specifies the Size.';
             }
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the EAN Code.';
+                ToolTip = 'Specifies the EAN Code.';
             }
             field("BET FN Order Season"; Rec."BET FN Order Season")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Order Season.';
+                ToolTip = 'Specifies the Order Season.';
             }
             field("BET FN Item Category Code"; Rec."Item Category Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Item Category Code.';
+                ToolTip = 'Specifies the Item Category Code.';
             }
         }
         addafter("Cost Amount (Non-Invtbl.)(ACY)")
@@ -44,7 +44,7 @@ pageextension 5407712 "BET FN Item Ledger Entries Ext" extends "Item Ledger Entr
             field("BET FN Sales Stock Value"; Rec."BET FN Sales Stock Value")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Sales Stock Value.';
+                ToolTip = 'Specifies the Sales Stock Value.';
             }
         }
         addafter("Drop Shipment")
@@ -74,10 +74,10 @@ pageextension 5407712 "BET FN Item Ledger Entries Ext" extends "Item Ledger Entr
                 Caption = 'Sales Value Entries';
                 ToolTip = 'Sales Value Entries';
                 Image = ValueLedger;
-                RunObject = Page "BET FN Stock Value Entries";
+                RunObject = page "BET FN Stock Value Entries";
                 RunPageLink = "Item Ledger Entry No." = field("Entry No.");
                 RunPageView = sorting("Item Ledger Entry No.", Adjustment, "Posting Date");
-                ShortCutKey = 'Ctrl+F6';
+                ShortcutKey = 'Ctrl+F6';
             }
         }
         addlast("&Application")

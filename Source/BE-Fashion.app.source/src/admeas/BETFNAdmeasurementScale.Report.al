@@ -267,8 +267,8 @@ report 5138645 "BET FN Admeasurement Scale"
             var
                 FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                 RecRef_LT: RecordRef;
-                OutStream_L: OutStream;
                 InStream_L: InStream;
+                OutStream_L: OutStream;
             begin
                 Clear(TempBlob_GC);
                 TempTenantMedia_GTT.Reset();
@@ -305,6 +305,7 @@ report 5138645 "BET FN Admeasurement Scale"
         Item_GT: Record Item;
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
         TempBlob_GC: Codeunit "Temp Blob";
+        HidePicture_G: Boolean;
         a: Code[20];
         b: Code[20];
         c: Code[20];
@@ -325,15 +326,14 @@ report 5138645 "BET FN Admeasurement Scale"
         t: Code[20];
         u: Code[20];
         v: Code[20];
-        PageCaptionLbl: Label 'Page';
+        LineTypeOption_G: Integer;
         Admeasurement_Scale___ItemCaptionLbl: Label 'Admeasurement Scale / Item';
         AdmeasurementScaleCaptionLbl: Label 'Admeasurement Scale';
-        ItemCaptionLbl: Label 'Item';
         DateCaptionLbl: Label 'Date';
-        ToleranceCaptionLbl: Label 'Tolerance';
         EmptyStringCaptionLbl: Label '------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------';
+        ItemCaptionLbl: Label 'Item';
+        PageCaptionLbl: Label 'Page';
+        ToleranceCaptionLbl: Label 'Tolerance';
         ZusatztextCaptionLbl: Label 'Additional Text';
-        LineTypeOption_G: Integer;
-        HidePicture_G: Boolean;
 }
 

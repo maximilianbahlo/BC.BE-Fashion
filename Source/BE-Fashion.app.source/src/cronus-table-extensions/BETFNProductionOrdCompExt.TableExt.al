@@ -23,7 +23,7 @@ tableextension 5079432 "BET FN Production Ord Comp Ext" extends "Prod. Order Com
 
             trigger OnValidate()
             var
-                Item_LT: Record "Item";
+                Item_LT: Record Item;
                 ProdOrderComponentFunction_LC: Codeunit "BET FN Prod Ord Comp Func";
             begin
                 if ("Item No." <> '') then begin

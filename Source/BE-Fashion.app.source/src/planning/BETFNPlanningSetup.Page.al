@@ -15,26 +15,23 @@ page 5138638 "BET FN Planning Setup"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("No. Series"; Rec."No. Series")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No. Series.';
+                    ToolTip = 'Specifies the No. Series.';
                     TableRelation = "No. Series";
                 }
                 field("No. of Records for Warning"; Rec."No. of Records for Warning")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Records for Warning.';
+                    ToolTip = 'Specifies the number of Records for Warning.';
                 }
                 field("Assume Reference Values"; Rec."Assume Reference Values")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Assume Reference Values.';
+                    ToolTip = 'Specifies the Assume Reference Values.';
                     Visible = false;
 
                     ObsoleteState = Pending;
@@ -43,18 +40,15 @@ page 5138638 "BET FN Planning Setup"
                 }
                 field("Default Layout Template"; Rec."Default Layout Template")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Default Layout Template.';
+                    ToolTip = 'Specifies the Default Layout Template.';
                 }
                 field("Auto Filter On Level Changing"; Rec."Auto Filter On Level Changing")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Auto Filter On Level Changing.';
+                    ToolTip = 'Specifies the Auto Filter On Level Changing.';
                 }
                 field("Default Calculation Type"; Rec."Default Calculation Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Default Calculation Type.';
+                    ToolTip = 'Specifies the Default Calculation Type.';
                     Visible = false;
 
                     ObsoleteState = Pending;
@@ -63,13 +57,11 @@ page 5138638 "BET FN Planning Setup"
                 }
                 field("Show Fixed Column"; Rec."Show Fixed Column")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Show Fixed Column.';
+                    ToolTip = 'Specifies the Show Fixed Column.';
                 }
                 field("Calculation RIT"; Rec."Calculation RIT")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Calculation RIT.';
+                    ToolTip = 'Specifies the Calculation RIT.';
                     Visible = false;
 
                     ObsoleteState = Pending;
@@ -78,8 +70,7 @@ page 5138638 "BET FN Planning Setup"
                 }
                 field("No Future Seasons"; Rec."No Future Seasons")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No Future Seasons.';
+                    ToolTip = 'Specifies the No Future Seasons.';
                     Visible = false;
 
                     ObsoleteState = Pending;
@@ -88,13 +79,11 @@ page 5138638 "BET FN Planning Setup"
                 }
                 field("Dateformula Outst. Orders"; Rec."Dateformula Outst. Orders")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Dateformula Outst. Orders.';
+                    ToolTip = 'Specifies the Dateformula Outst. Orders.';
                 }
                 field("Show Line Information"; Rec."Show Line Information")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Show Line Information.';
+                    ToolTip = 'Specifies the Show Line Information.';
                 }
             }
             group(Export)
@@ -102,38 +91,31 @@ page 5138638 "BET FN Planning Setup"
                 Caption = 'Export';
                 field("Check For Unsaved Lines"; Rec."Check For Unsaved Lines")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Check for unsaved lines at document release';
+                    ToolTip = 'Check for unsaved lines at document release';
                 }
                 field("Export Table No."; Rec."Export Table No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Export Table No.';
+                    ToolTip = 'Specifies the Export Table No.';
                 }
                 field("Date Field in Export Table"; Rec."Date Field in Export Table")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Date Field in Export Table.';
+                    ToolTip = 'Specifies the Date Field in Export Table.';
                 }
                 field("PK Field in Export Table"; Rec."PK Field in Export Table")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the PK Field in Export Table.';
+                    ToolTip = 'Specifies the PK Field in Export Table.';
                 }
                 field("Doc. No. Field in Export Table"; Rec."Doc. No. Field in Export Table")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Doc. No. Field in Export Table.';
+                    ToolTip = 'Specifies the Doc. No. Field in Export Table.';
                 }
                 field("Export Season"; Rec."Export Season")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Export Season.';
+                    ToolTip = 'Specifies the Export Season.';
                 }
                 field("Season Field in Export Table"; Rec."Season Field in Export Table")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Season Field in Export Table.';
+                    ToolTip = 'Specifies the Season Field in Export Table.';
                 }
             }
             group("Dimension Assignments")
@@ -141,23 +123,19 @@ page 5138638 "BET FN Planning Setup"
                 Caption = 'Dimension Assignments';
                 field("Dimension Assignment 1"; Rec."Dimension Assignment 1")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Dimension Assignment 1.';
+                    ToolTip = 'Specifies the Dimension Assignment 1.';
                 }
                 field("Dimension Assignment 2"; Rec."Dimension Assignment 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Dimension Assignment 2.';
+                    ToolTip = 'Specifies the Dimension Assignment 2.';
                 }
                 field("Dimension Assignment 3"; Rec."Dimension Assignment 3")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Dimension Assignment 3.';
+                    ToolTip = 'Specifies the Dimension Assignment 3.';
                 }
                 field("Dimension Assignment 4"; Rec."Dimension Assignment 4")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Dimension Assignment 4.';
+                    ToolTip = 'Specifies the Dimension Assignment 4.';
                 }
             }
             group("OTB Levels:")
@@ -165,23 +143,19 @@ page 5138638 "BET FN Planning Setup"
                 Caption = 'OTB Levels';
                 field("OTB Level 1"; Rec."OTB Level 1")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the OTB Level 1.';
+                    ToolTip = 'Specifies the OTB Level 1.';
                 }
                 field("OTB Level 2"; Rec."OTB Level 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the OTB Level 2.';
+                    ToolTip = 'Specifies the OTB Level 2.';
                 }
                 field("OTB Level 3"; Rec."OTB Level 3")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the OTB Level 3.';
+                    ToolTip = 'Specifies the OTB Level 3.';
                 }
                 field("OTB Level 4"; Rec."OTB Level 4")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the OTB Level 4.';
+                    ToolTip = 'Specifies the OTB Level 4.';
                 }
             }
             group(Update)
@@ -190,8 +164,7 @@ page 5138638 "BET FN Planning Setup"
                 Visible = false;
                 field("Next Update Fash. Stat. Entr."; Rec."Next Update Fash. Stat. Entr.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Next Update Fash. Stat. Entr.';
+                    ToolTip = 'Specifies the Next Update Fash. Stat. Entr.';
                     Caption = 'Statistic Entry';
                     Visible = false;
 
@@ -205,13 +178,12 @@ page 5138638 "BET FN Planning Setup"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(UpdateStatistic)
             {
-                ApplicationArea = All;
                 Caption = 'Update Statistic Table';
-                Tooltip = 'Update Statistic Table';
+                ToolTip = 'Update Statistic Table';
                 Image = CalculateLines;
 
                 trigger OnAction()
@@ -223,9 +195,8 @@ page 5138638 "BET FN Planning Setup"
             }
             action(InitPlanningSetup)
             {
-                ApplicationArea = All;
                 Caption = 'Init Planning Setup';
-                Tooltip = 'Init Planning Setup';
+                ToolTip = 'Init Planning Setup';
                 Image = Setup;
 
                 trigger OnAction()

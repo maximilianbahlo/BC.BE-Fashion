@@ -4,11 +4,7 @@
 /// </summary>
 codeunit 5232543 "BET FN Payment Terms Functions"
 {
-    // beterna KWE 06.08.2019 - angelegt
 
-    trigger OnRun()
-    begin
-    end;
 
     procedure CheckDelete(PaymentTerms_PT: Record "Payment Terms")
     var

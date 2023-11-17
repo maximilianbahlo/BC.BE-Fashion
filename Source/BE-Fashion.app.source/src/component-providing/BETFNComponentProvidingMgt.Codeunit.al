@@ -4,24 +4,19 @@
 /// </summary>
 codeunit 5407731 "BET FN Component Providing Mgt"
 {
-    // beterna MTH 25.07.18 Objekt erstellt für Komponentenbeistellung (KBS)
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure CreateComponentProvidingLinesFromPurchaseOrder(ComponentProvidingHeader_PT: Record "BET FN Component Providing Hdr")
     var
+        CompProvidingDetailLine_LT: Record "BET FN Component Prov Dtl Ln";
+        ComponentProvidingLine_LT: Record "BET FN Component Providing Ln";
+        MODPurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
         PurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
         TEMPPurchaseComponentLine_LTT: Record "BET FN Purchase Component Line" temporary;
-        MODPurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
-        ComponentProvidingLine_LT: Record "BET FN Component Providing Ln";
-        CompProvidingDetailLine_LT: Record "BET FN Component Prov Dtl Ln";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         GetPurchaseComponentLines_LP: Page "BET FN Get Purchase Comp Lns";
-        LineNo_L: Integer;
         DetailLineNo_L: Integer;
+        LineNo_L: Integer;
         CreateMaterialResourcingTxt: Label 'Create Material Resourcing';
     begin
 
@@ -132,9 +127,9 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         Item_LT: Record Item;
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         UpdateQuantity_L: Boolean;
+        CalculateProposalForQtyToTransferQst: Label 'Calculate proposal for quantity to transfer and quantity to provide? Existing quantities will be deleted.';
         UpdateInventoryQst: Label 'Update inventory?';
         UpdateInventoryTxt: Label 'Update inventory';
-        CalculateProposalForQtyToTransferQst: Label 'Calculate proposal for quantity to transfer and quantity to provide? Existing quantities will be deleted.';
     begin
         ComponentProvidingHeader_PT.TestField("Providing Registered", false);
 
@@ -336,8 +331,8 @@ codeunit 5407731 "BET FN Component Providing Mgt"
 
     procedure GetPurchaseOrders(ComponentProvidingHeader_PT: Record "BET FN Component Providing Hdr")
     var
-        PurchaseHeader_LT: Record "Purchase Header";
         CompProvidingDetailLine_LT: Record "BET FN Component Prov Dtl Ln";
+        PurchaseHeader_LT: Record "Purchase Header";
     begin
 
         Clear(PurchaseHeader_LT);
@@ -393,9 +388,9 @@ codeunit 5407731 "BET FN Component Providing Mgt"
 
     procedure CheckAvailableInventory(ComponentProvidingLine_PT: Record "BET FN Component Providing Ln"; ThrowError_P: Boolean): Boolean
     var
+        CompLocInventory_L: Decimal;
         Inventory_L: Decimal;
         QtyToTransfer_L: Decimal;
-        CompLocInventory_L: Decimal;
         InventoryNotAvailableErr: Label 'Inventory not available for component %1, colour %2, size run %3, size %4', Comment = '%1 %2 %3 %4';
     begin
         //### Bestand Rohwarenlager:

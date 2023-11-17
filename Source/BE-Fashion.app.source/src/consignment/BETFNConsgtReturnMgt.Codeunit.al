@@ -3,8 +3,8 @@ codeunit 5079335 "BET FN Consgt. Return Mgt"
     SingleInstance = true;
 
     var
-        TempItemLedgerEntry: Record "Item Ledger Entry" temporary;
         BETFNFashionSetup: Record "BET FN Fashion Setup";
+        TempItemLedgerEntry: Record "Item Ledger Entry" temporary;
         BETFNC22ItemJnlPostLineManEH: Codeunit "BET FN C22ItemJnlPostLineManEH";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         FromC22: Boolean;

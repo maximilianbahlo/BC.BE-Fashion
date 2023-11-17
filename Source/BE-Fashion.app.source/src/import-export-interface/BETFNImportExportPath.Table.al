@@ -7,26 +7,23 @@ table 5407539 "BET FN Import Export Path"
     // # 1077
 
     Caption = 'Import/Export Path';
-    DrillDownPageID = "BET FN Import Export Paths";
-    LookupPageID = "BET FN Import Export Paths";
+    DrillDownPageId = "BET FN Import Export Paths";
+    LookupPageId = "BET FN Import Export Paths";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
         }
         field(2; Description; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "Productive Path"; Text[250])
         {
-            DataClassification = CustomerContent;
             Caption = 'Productive Path';
 
             trigger OnValidate()
@@ -37,7 +34,6 @@ table 5407539 "BET FN Import Export Path"
         }
         field(4; "Test Path"; Text[250])
         {
-            DataClassification = CustomerContent;
             Caption = 'Test Path';
 
             trigger OnValidate()
@@ -48,7 +44,6 @@ table 5407539 "BET FN Import Export Path"
         }
         field(5; "File Name"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Dateiname';
         }
     }

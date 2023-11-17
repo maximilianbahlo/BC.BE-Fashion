@@ -12,47 +12,42 @@ page 5232680 "BET FN Quality Check Comments"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control5079204)
             {
                 ShowCaption = false;
                 field(Date; Rec.Date)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Date.';
+                    ToolTip = 'Specifies the Date.';
                 }
                 field(Comment; Rec.Comment)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Comment.';
+                    ToolTip = 'Specifies the Comment.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079202; Links)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079201; Notes)
             {
-                ApplicationArea = All;
             }
         }
     }
 
     actions
     {
-        area(creation)
+        area(Creation)
         {
             action(EditText)
             {
-                ApplicationArea = All;
                 Caption = 'Edit Text';
-                Tooltip = 'Edit Text';
+                ToolTip = 'Edit Text';
                 Image = EditLines;
-                ShortCutKey = 'Ctrl+E';
+                ShortcutKey = 'Ctrl+E';
 
                 trigger OnAction()
                 var

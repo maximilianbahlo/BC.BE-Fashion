@@ -4,18 +4,7 @@
 /// </summary>
 codeunit 5079261 "BET FN Order Correction Mgt"
 {
-    // BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen
-    // BEDAV USC 06.07.15 Setrange in GetAllVariantsinCorrectionLine korrigiert
-    // BEDAV SF 22.02.16 bei Austausch Preis/Rabatt erhalten lassen
-    // beterna USC 03.07.17 in Fkt. GetNewLineNo
-    //                       - FindFirst() anstatt FindSet() (#948)
-    //                       - case Purchase Line ergänzt (#948)...
-    // beterna MTH 06.08.18 Finden der zugehörigen Variante beim Ersatzartikel
 
-
-    trigger OnRun()
-    begin
-    end;
 
     var
         TempSalesHeader_GTT: Record "Sales Header" temporary;
@@ -59,9 +48,9 @@ codeunit 5079261 "BET FN Order Correction Mgt"
     procedure GetAllVariantsinCorrectionLine(var OrderCorrectionLine_PT: Record "BET FN Order Correction Line")
     var
         OrderCorrectionHeader_LT: Record "BET FN Order Correction Header";
-        ItemVariant_LT: Record "Item Variant";
         OrderCorrectionLine_LT: Record "BET FN Order Correction Line";
         TempOrderCorrectionLine_LTT: Record "BET FN Order Correction Line" temporary;
+        ItemVariant_LT: Record "Item Variant";
         Nextcounter_L: Integer;
     begin
         TempOrderCorrectionLine_LTT := OrderCorrectionLine_PT;
@@ -117,11 +106,11 @@ codeunit 5079261 "BET FN Order Correction Mgt"
     var
         OrderCorrectionLine_LT: Record "BET FN Order Correction Line";
         SalesLine_LT: Record "Sales Line";
+        QuantityToCancel_L: Decimal;
         Window_L: Dialog;
+        a_L: Integer;
         Count1_L: Integer;
         Count2_L: Integer;
-        a_L: Integer;
-        QuantityToCancel_L: Decimal;
         LineTxt: Label 'Line #1####### @2@@@@@@@@@@@@@@@@@@@@@@@', Comment = '%1 %2';
     begin
         CorrectionDocInfoBuffer_PT.DeleteAll();
@@ -284,8 +273,8 @@ codeunit 5079261 "BET FN Order Correction Mgt"
 
     procedure Decide2CorrectSourceLine(CorrectionType_P: Option Substitute,Cancel,"New Shipment Date"; SourceType_P: Integer; DocumentType_P: Enum "Sales Document Type"; DocumentNo_P: Code[20]; DocumentLineNo_P: Integer; OutStandingQty_P: Decimal; OldShipmentDate_P: Date; NewShipmentDate_P: Date; var QtyToCorrect_P: Decimal) CorrectSourceLine_RP: Boolean
     var
-        WhseShpmtLine_LT: Record "Warehouse Shipment Line";
         SalesLine_LT: Record "Sales Line";
+        WhseShpmtLine_LT: Record "Warehouse Shipment Line";
     begin
         CorrectSourceLine_RP := false;
         QtyToCorrect_P := 0;
@@ -329,8 +318,8 @@ codeunit 5079261 "BET FN Order Correction Mgt"
 
     procedure GetNewLineNo(DocumentTableNo_P: Integer; DocumentType_P: Enum "Sales Document Type"; DocumentNo_P: Code[20]; DocumentLineNo_P: Integer): Integer
     var
-        SalesLine_LT: Record "Sales Line";
         PurchaseLine_LT: Record "Purchase Line";
+        SalesLine_LT: Record "Sales Line";
         LineNoNotKnownErr: Label 'Line No. ist not known.';
     begin
         case DocumentTableNo_P of
@@ -393,20 +382,20 @@ codeunit 5079261 "BET FN Order Correction Mgt"
 
     procedure PostDocument(OrderCorrectionHeader_PT: Record "BET FN Order Correction Header"; AskQuestion_P: Boolean)
     var
-        OrderCorrectionLine_LT: Record "BET FN Order Correction Line";
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        OrderCorrectionLine_LT: Record "BET FN Order Correction Line";
+        CorrectionEntry_LT: Record "BET FN Posting Order Cor Ent";
         PostOrderCorrectionHeader_LT: Record "BET FN Posting Order Cor Hdr";
         PostOrderCorrectionLine_LT: Record "BET FN Posting Order Cor Ln";
-        CorrectionEntry_LT: Record "BET FN Posting Order Cor Ent";
         NoSeriesMgmt_LC: Codeunit NoSeriesManagement;
+        EntriesExisting_L: Boolean;
         Window_L: Dialog;
+        a: Integer;
         Count1: Integer;
         Count2: Integer;
-        a: Integer;
-        QuestionText_L: Text[250];
-        EntriesExisting_L: Boolean;
-        PostCorrectionDocumentQst: Label 'Post Correction Document %1?', Comment = '%1';
         DocumentLbl: Label 'Document #3########  #1######## @2@@@@@@@@@@@@@@@@@@', Comment = '%1 %2 %3';
+        PostCorrectionDocumentQst: Label 'Post Correction Document %1?', Comment = '%1';
+        QuestionText_L: Text[250];
     begin
         if AskQuestion_P then begin
             /*
@@ -501,19 +490,19 @@ codeunit 5079261 "BET FN Order Correction Mgt"
 
     procedure CorrectSalesLines(OrderCorrectionHeader_PT: Record "BET FN Order Correction Header"; OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; ShowWindow_P: Boolean; var EntriesExisting_P: Boolean)
     var
+        NewItem_LT: Record Item;
+        SourceItem_LT: Record Item;
         SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        SalesLine2_LT: Record "Sales Line";
         NewSalesLine_LT: Record "Sales Line";
         OldSalesLine_LT: Record "Sales Line";
-        SourceItem_LT: Record Item;
-        NewItem_LT: Record Item;
+        SalesLine2_LT: Record "Sales Line";
+        SalesLine_LT: Record "Sales Line";
         ReleaseSalesDocument_LC: Codeunit "Release Sales Document";
+        QuantityToCancel_L: Decimal;
         Window_L: Dialog;
+        a: Integer;
         Count1: Integer;
         Count2: Integer;
-        a: Integer;
-        QuantityToCancel_L: Decimal;
         CorrectionSalesLinesLbl: Label 'Correction Sales Lines #1######## @2@@@@@@@@@@@@@@@@@@', Comment = '%1';
     begin
         if not OrderCorrectionHeader_PT."Process Sales Orders" then
@@ -872,8 +861,8 @@ codeunit 5079261 "BET FN Order Correction Mgt"
 
     procedure CorrTextCopyToPst(OrderCorrectionHeader_PT: Record "BET FN Order Correction Header"; PostOrderCorrectionHeader_PT: Record "BET FN Posting Order Cor Hdr")
     var
-        SalesCommentLine_LT: Record "Sales Comment Line";
         PstSalesCommentLine_LT: Record "Sales Comment Line";
+        SalesCommentLine_LT: Record "Sales Comment Line";
     begin
         SalesCommentLine_LT.SetRange("BET FN Source No", '5079261', '5079262');
         SalesCommentLine_LT.SetRange("No.", OrderCorrectionHeader_PT."No.");
@@ -901,8 +890,8 @@ codeunit 5079261 "BET FN Order Correction Mgt"
 
     procedure CorrTextCopyToSalesItem(OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; SalesLine_PT: Record "Sales Line")
     var
-        SalesCommentLine_LT: Record "Sales Comment Line";
         NewSalesCommentLine_LT: Record "Sales Comment Line";
+        SalesCommentLine_LT: Record "Sales Comment Line";
         LineNo_L: Integer;
     begin
         SalesCommentLine_LT.SetRange("BET FN Source No", '5079261');
@@ -935,8 +924,8 @@ codeunit 5079261 "BET FN Order Correction Mgt"
 
     procedure CorrTextCopyToSalesSubs(OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; SalesLine_PT: Record "Sales Line")
     var
-        SalesCommentLine_LT: Record "Sales Comment Line";
         NewSalesCommentLine_LT: Record "Sales Comment Line";
+        SalesCommentLine_LT: Record "Sales Comment Line";
         LineNo_L: Integer;
     begin
         SalesCommentLine_LT.SetRange("BET FN Source No", '5079262');
@@ -969,9 +958,9 @@ codeunit 5079261 "BET FN Order Correction Mgt"
 
     procedure CorrTextSelect(var SalesCommentLine_PT: Record "Sales Comment Line")
     var
-        StandardText_LT: Record "Standard Text";
         ExtTextLine_LT: Record "Extended Text Line";
         SalesCommentLine_LT: Record "Sales Comment Line";
+        StandardText_LT: Record "Standard Text";
         LineNo_L: Integer;
     begin
         if Page.RunModal(0, StandardText_LT) = Action::LookupOK then begin

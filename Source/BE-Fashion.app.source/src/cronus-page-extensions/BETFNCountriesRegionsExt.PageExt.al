@@ -11,7 +11,7 @@ pageextension 5407695 "BET FN Countries Regions Ext" extends "Countries/Regions"
             field("BET FN Reference Size"; Rec."BET FN Reference Size")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Reference Size.';
+                ToolTip = 'Specifies the Reference Size.';
             }
         }
     }

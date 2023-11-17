@@ -26,12 +26,11 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
 
     layout
     {
-        area(content)
+        area(Content)
         {
             field("This Company"; ThisCompany_G)
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Company.';
+                ToolTip = 'Specifies the Company.';
                 AssistEdit = false;
                 Caption = 'Company';
                 DrillDown = false;
@@ -44,278 +43,243 @@ page 5407552 "BET FN Job Queue Entrs Chg Co "
             {
                 field(ID; Rec.ID)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the ID.';
+                    ToolTip = 'Specifies the ID.';
                     Visible = false;
                 }
                 field("User ID"; Rec."User ID")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the User ID.';
+                    ToolTip = 'Specifies the User ID.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field(XML; Rec.XML)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the XML.';
+                    ToolTip = 'Specifies the XML.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Last Ready State"; Rec."Last Ready State")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Last Ready State.';
+                    ToolTip = 'Specifies the Last Ready State.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Expiration Date/Time"; Rec."Expiration Date/Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Expiration Date/Time.';
+                    ToolTip = 'Specifies the Expiration Date/Time.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Earliest Start Date/Time"; Rec."Earliest Start Date/Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Earliest Start Date/Time.';
+                    ToolTip = 'Specifies the Earliest Start Date/Time.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Object Type to Run"; Rec."Object Type to Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Object Type to Run.';
+                    ToolTip = 'Specifies the Object Type to Run.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Object ID to Run"; Rec."Object ID to Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Object ID to Run.';
+                    ToolTip = 'Specifies the Object ID to Run.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Object Caption to Run"; Rec."Object Caption to Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Object Caption to Run.';
+                    ToolTip = 'Specifies the Object Caption to Run.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Maximum No. of Attempts to Run"; Rec."Maximum No. of Attempts to Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Maximum No. of Attempts to Run.';
+                    ToolTip = 'Specifies the Maximum No. of Attempts to Run.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field(Status; Rec.Status)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Status.';
+                    ToolTip = 'Specifies the Status.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Record ID to Process"; Rec."Record ID to Process")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Record ID to Process.';
+                    ToolTip = 'Specifies the Record ID to Process.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Parameter String"; Rec."Parameter String")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Parameter String.';
+                    ToolTip = 'Specifies the Parameter String.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Recurring Job"; Rec."Recurring Job")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the job queue is an recurring job.';
+                    ToolTip = 'Specifies the job queue is an recurring job.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("No. of Minutes between Runs"; Rec."No. of Minutes between Runs")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Minutes between Runs.';
+                    ToolTip = 'Specifies the number of Minutes between Runs.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Run on Mondays"; Rec."Run on Mondays")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue will run on Mondays.';
+                    ToolTip = 'Specifies if the job queue will run on Mondays.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Run on Tuesdays"; Rec."Run on Tuesdays")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue will run on Tuesdays.';
+                    ToolTip = 'Specifies if the job queue will run on Tuesdays.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Run on Wednesdays"; Rec."Run on Wednesdays")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue will run on Wednesdays.';
+                    ToolTip = 'Specifies if the job queue will run on Wednesdays.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Run on Thursdays"; Rec."Run on Thursdays")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue will run on Thursdays.';
+                    ToolTip = 'Specifies if the job queue will run on Thursdays.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Run on Fridays"; Rec."Run on Fridays")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue will run on Fridays.';
+                    ToolTip = 'Specifies if the job queue will run on Fridays.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Run on Saturdays"; Rec."Run on Saturdays")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue will run on Saturdays.';
+                    ToolTip = 'Specifies if the job queue will run on Saturdays.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Run on Sundays"; Rec."Run on Sundays")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue will run on Sundays.';
+                    ToolTip = 'Specifies if the job queue will run on Sundays.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Starting Time"; Rec."Starting Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Starting Time.';
+                    ToolTip = 'Specifies the Starting Time.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Ending Time"; Rec."Ending Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ending Time.';
+                    ToolTip = 'Specifies the Ending Time.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Run in User Session"; Rec."Run in User Session")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the job queue runs in a user session.';
+                    ToolTip = 'Specifies if the job queue runs in a user session.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("User Session ID"; Rec."User Session ID")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the User Session ID.';
+                    ToolTip = 'Specifies the User Session ID.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Job Queue Category Code"; Rec."Job Queue Category Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Job Queue Category Code.';
+                    ToolTip = 'Specifies the Job Queue Category Code.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Error Message"; Rec."Error Message")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Error Message.';
+                    ToolTip = 'Specifies the Error Message.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("User Service Instance ID"; Rec."User Service Instance ID")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the User Service Instance ID.';
+                    ToolTip = 'Specifies the User Service Instance ID.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("User Session Started"; Rec."User Session Started")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies when the user session was started.';
+                    ToolTip = 'Specifies when the user session was started.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Notify On Success"; Rec."Notify On Success")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if a notification will be created on success.';
+                    ToolTip = 'Specifies if a notification will be created on success.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Error Notification"; Rec."BET FN Error Notification")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Error Notification Code.';
+                    ToolTip = 'Specifies the Error Notification Code.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Success Notification"; Rec."BET FN Success Notification")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Success Notification Code.';
+                    ToolTip = 'Specifies the Success Notification Code.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
                 }
                 field("Next Start Calculation"; Rec."BET FN Next Start Calculation")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the date formula that defines the start of the next calculation.';
+                    ToolTip = 'Specifies the date formula that defines the start of the next calculation.';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;

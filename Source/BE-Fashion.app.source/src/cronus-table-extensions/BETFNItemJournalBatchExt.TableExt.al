@@ -20,8 +20,8 @@ tableextension 5407861 "BET FN Item Journal Batch Ext" extends "Item Journal Bat
 
             trigger OnValidate()
             var
-                ItemJournalTemplate_LT: Record "Item Journal Template";
                 ItemJournalBatch_LT: Record "Item Journal Batch";
+                ItemJournalTemplate_LT: Record "Item Journal Template";
                 RecordAlreadyExistingErr: Label '%1 %2 for %3 %4 is already existing.', Comment = '%1, %2, %3, %4';
             begin
                 // Fashion WHS...

@@ -11,38 +11,31 @@ table 5079342 "BET FN Fashion Analysis View"
     {
         field(1; "Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
         }
         field(2; Name; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Name';
         }
         field(4; "Last Entry No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Last Entry No.';
         }
         field(5; "Last Budget Entry No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Last Budget Entry No.';
         }
         field(6; "Last Date Updated"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Last Date Updated';
         }
         field(7; "Update on Posting"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Update on Posting';
         }
         field(8; Blocked; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Blocked';
 
             trigger OnValidate()
@@ -56,7 +49,6 @@ table 5079342 "BET FN Fashion Analysis View"
         }
         field(11; "Starting Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Starting Date';
 
             trigger OnValidate()
@@ -70,10 +62,9 @@ table 5079342 "BET FN Fashion Analysis View"
         }
         field(12; "Date Compression"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Date Compression';
             OptionCaption = 'None,Day,Week,Month,Quarter,Year,Period';
-            OptionMembers = "None",Day,Week,Month,Quarter,Year,Period;
+            OptionMembers = None,Day,Week,Month,Quarter,Year,Period;
 
             trigger OnValidate()
             begin
@@ -86,7 +77,6 @@ table 5079342 "BET FN Fashion Analysis View"
         }
         field(13; "Dimension 1 Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Dimension 1 Code';
             TableRelation = Dimension;
 
@@ -101,7 +91,6 @@ table 5079342 "BET FN Fashion Analysis View"
         }
         field(14; "Dimension 2 Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Dimension 2 Code';
             TableRelation = Dimension;
 
@@ -116,7 +105,6 @@ table 5079342 "BET FN Fashion Analysis View"
         }
         field(15; "Dimension 3 Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Dimension 3 Code';
             TableRelation = Dimension;
 
@@ -131,7 +119,6 @@ table 5079342 "BET FN Fashion Analysis View"
         }
         field(16; "Dimension 4 Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Dimension 4 Code';
             TableRelation = Dimension;
 
@@ -146,7 +133,6 @@ table 5079342 "BET FN Fashion Analysis View"
         }
         field(18; "Refresh When Unblocked"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Refresh When Unblocked';
         }
     }
@@ -174,8 +160,8 @@ table 5079342 "BET FN Fashion Analysis View"
 
     var
         AnalysisViewEntry_GT: Record "BET FN Fashion Analy View Ent";
-        Dim_GT: Record Dimension;
         NewAnalysisViewEntry_GT: Record "BET FN Fashion Analy View Ent";
+        Dim_GT: Record Dimension;
         DimensionCanOnlyBeUsedOnceErr: Label '%1\You cannot use the same dimension twice in the same analysis view.', Comment = '%1';
         DimensionInUseErr: Label 'The dimension %1 is used in the analysis view %2 %3.', Comment = '%1, %2, %3';
         UpdateHasBeenInterruptedErr: Label 'The update has been interrupted in response to the warning.';
@@ -285,9 +271,9 @@ table 5079342 "BET FN Fashion Analysis View"
 
     procedure ValidateDelete(FieldName_P: Text[100])
     var
-        Question_L: Text[250];
         ChangeContentQst: Label 'If you change the contents of the %1 field, the analysis view entries will be deleted.', Comment = '%1';
         EnterNewValueQst: Label '\You will have to update again.\\Do you want to enter a new value in the %1 field?', Comment = '%1';
+        Question_L: Text[250];
     begin
         Question_L := StrSubstNo(
           ChangeContentQst +
@@ -298,9 +284,9 @@ table 5079342 "BET FN Fashion Analysis View"
 
     procedure ValidateModify(FieldName_P: Text[100])
     var
-        Question_L: Text[250];
         ChangeContentsQst: Label 'If you change the contents of the %1 field, the analysis view entries will be changed as well.\\', Comment = '%1';
         EnterNewValueQst: Label 'Do you want to enter a new value in the %1 field?', Comment = '%1';
+        Question_L: Text[250];
     begin
         Question_L := StrSubstNo(
           ChangeContentsQst +

@@ -10,40 +10,36 @@ page 5407695 "BET FN MDE Package Stats Dtl"
     PageType = Document;
     SourceTable = "BET FN Package Line";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300001)
             {
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the item no..';
                 }
                 field("Item No. 2"; Rec."Item No. 2")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the item 2 no..';
                     Visible = false;
                 }
                 field(Colour; Rec.Colour + '  ' + Rec."Colour Description" + '  ' + Rec."Size Run" + ' ' + Rec.Size)
                 {
-                    ApplicationArea = All;
                     Caption = 'Colour';
                     ToolTip = 'Specifies the colour.';
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the item variant.';
                     Visible = false;
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ApplicationArea = All;
                     Caption = 'Quantity';
                     DecimalPlaces = 0 : 2;
                     ToolTip = 'Specifies the quantity in Package.';

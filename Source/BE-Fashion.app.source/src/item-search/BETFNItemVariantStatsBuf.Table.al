@@ -13,30 +13,25 @@ table 5407523 "BET FN Item Variant Stats Buf"
     {
         field(1; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(2; "Variant Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(3; "Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(4; "Temp. Quantity"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Temp. Quantity';
         }
         field(10; Indentation; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Indentation';
         }
     }
@@ -46,7 +41,7 @@ table 5407523 "BET FN Item Variant Stats Buf"
         key(Key1; "Item No.", "Variant Code", "Location Code")
         {
             Clustered = true;
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
             SumIndexFields = "Temp. Quantity";
         }
     }

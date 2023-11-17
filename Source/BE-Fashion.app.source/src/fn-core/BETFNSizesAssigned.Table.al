@@ -9,22 +9,20 @@ table 5079208 "BET FN Sizes Assigned"
 
     Caption = 'Sizes Assigned';
     DataCaptionFields = "Size Run", Size;
-    DrillDownPageID = "BET FN Sizes Assigned";
-    LookupPageID = "BET FN Sizes Assigned";
+    DrillDownPageId = "BET FN Sizes Assigned";
+    LookupPageId = "BET FN Sizes Assigned";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             NotBlank = true;
             TableRelation = "BET FN Size Runs Total";
         }
         field(2; Size; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Code';
             NotBlank = true;
             TableRelation = "BET FN Sizes Total";
@@ -46,35 +44,29 @@ table 5079208 "BET FN Sizes Assigned"
         }
         field(3; Sequence; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Sequence';
         }
         field(4; Description; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(12; "Statistic Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Statistic Size Run';
             TableRelation = "BET FN Size Runs Total";
         }
         field(13; "Statistic Size"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Statistic Size';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Statistic Size Run"));
         }
         field(20; "Print Size"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Print Size';
             Description = 'BEDAV USC 20.05.14';
         }
         field(5; "Capture Disabled"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Capture Disabled';
             Description = 'Fashion EKM';
 
@@ -85,14 +77,12 @@ table 5079208 "BET FN Sizes Assigned"
         }
         field(6; "Size Run Group"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Group';
             Description = 'Fashion EKM';
             TableRelation = "BET FN Size Run Group";
         }
         field(7; "Short Description"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Short Description';
             Description = 'Fashion EKM';
         }
@@ -144,9 +134,9 @@ table 5079208 "BET FN Sizes Assigned"
     procedure CheckForSizeRunGroup(SizesAssigned_PT: Record "BET FN Sizes Assigned"; AlterationType_P: Option Insert,Modify,Delete)
     var
         SizeRunGroup_LT: Record "BET FN Size Run Group";
-        TempSizesAssigned_LTT: Record "BET FN Sizes Assigned" temporary;
         SizesRunsTotal_LT: Record "BET FN Size Runs Total";
         SizesAssigned_LT: Record "BET FN Sizes Assigned";
+        TempSizesAssigned_LTT: Record "BET FN Sizes Assigned" temporary;
         Cnt_L: Integer;
         CannotAssignMoreErr: Label 'More than %1 %2 can not be assigned.', Comment = '%1, %2';
         SizesErr: Label 'Sizes';

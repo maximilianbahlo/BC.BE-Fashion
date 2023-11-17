@@ -20,7 +20,7 @@ pageextension 5407719 "BET FN Physical Invt Ord Ext" extends "Physical Inventory
                 Caption = 'Post and Print';
                 Ellipsis = true;
                 Image = PostPrint;
-                ShortCutKey = 'Shift+F9';
+                ShortcutKey = 'Shift+F9';
                 ToolTip = 'Update the involved item ledger entries with the counted inventory and print the Phys. Inventory Order Difference List report, which shows counted quantities compared to expected as negative or positive differences.';
 
                 trigger OnAction()
@@ -43,7 +43,7 @@ pageextension 5407719 "BET FN Physical Invt Ord Ext" extends "Physical Inventory
                 Caption = 'Post';
                 Ellipsis = true;
                 Image = Post;
-                ShortCutKey = 'F9';
+                ShortcutKey = 'F9';
                 ToolTip = 'Update the involved item ledger entries with the counted inventory quantities.';
 
                 trigger OnAction()
@@ -59,7 +59,7 @@ pageextension 5407719 "BET FN Physical Invt Ord Ext" extends "Physical Inventory
             {
                 ApplicationArea = All;
                 Caption = 'Calculate Inventory Deviances';
-                Tooltip = 'Calculate Inventory Deviances';
+                ToolTip = 'Calculate Inventory Deviances';
                 Image = Calculate;
 
                 trigger OnAction()
@@ -76,7 +76,7 @@ pageextension 5407719 "BET FN Physical Invt Ord Ext" extends "Physical Inventory
             {
                 ApplicationArea = All;
                 Caption = 'Import Phys. Invt. File';
-                Tooltip = 'Import Phys. Invt. File';
+                ToolTip = 'Import Phys. Invt. File';
                 Image = Import;
 
                 trigger OnAction()
@@ -107,8 +107,8 @@ pageextension 5407719 "BET FN Physical Invt Ord Ext" extends "Physical Inventory
 
                 trigger OnAction()
                 var
-                    PhysInvtRecordingHeader_LT: Record "Phys. Invt. Record Header";
                     PhysInvtOrderHeader_LT: Record "Phys. Invt. Order Header";
+                    PhysInvtRecordingHeader_LT: Record "Phys. Invt. Record Header";
                     PhysInventoryMgt_LC: Codeunit "BET FN Physical Inventory Mgt";
                     RecordingNo_L: Integer;
                 begin

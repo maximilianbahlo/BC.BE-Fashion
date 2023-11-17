@@ -18,10 +18,11 @@ page 5079314 "BET FN Availability Info"
     PageType = ListPart;
     SourceTable = "BET FN Availability Matrix Ln";
     SourceTableTemporary = true;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1000000000)
             {
@@ -29,360 +30,314 @@ page 5079314 "BET FN Availability Info"
                 ShowCaption = false;
                 field(Date; Rec.Date)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Date.';
+                    ToolTip = 'Specifies the Date.';
                     Editable = false;
                 }
                 field("Start Date"; Rec."Start Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Start Date.';
+                    ToolTip = 'Specifies the Start Date.';
                     Editable = false;
                     Visible = false;
                 }
                 field("End Date"; Rec."End Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the End Date.';
+                    ToolTip = 'Specifies the End Date.';
                     Editable = false;
                     Visible = false;
                 }
                 field(CW; CWText_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the CW.';
+                    ToolTip = 'Specifies the CW.';
                     Caption = 'Week';
                 }
                 field(Text; Rec.Text)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Text.';
+                    ToolTip = 'Specifies the Text.';
                     Editable = false;
                     Width = 25;
                 }
                 field("Field 1"; Rec."Field 1")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 1.';
+                    ToolTip = 'Specifies the Field 1.';
                     CaptionClass = GetCaptionClassValue(1);
                     Width = 5;
                 }
                 field("Field 2"; Rec."Field 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 2.';
+                    ToolTip = 'Specifies the Field 2.';
                     CaptionClass = GetCaptionClassValue(2);
                     Visible = FieldVisible2_G;
                     Width = 5;
                 }
                 field("Field 3"; Rec."Field 3")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 3.';
+                    ToolTip = 'Specifies the Field 3.';
                     CaptionClass = GetCaptionClassValue(3);
                     Visible = FieldVisible3_G;
                     Width = 5;
                 }
                 field("Field 4"; Rec."Field 4")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 4.';
+                    ToolTip = 'Specifies the Field 4.';
                     CaptionClass = GetCaptionClassValue(4);
                     Visible = FieldVisible4_G;
                     Width = 5;
                 }
                 field("Field 5"; Rec."Field 5")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 5.';
+                    ToolTip = 'Specifies the Field 5.';
                     CaptionClass = GetCaptionClassValue(5);
                     Visible = FieldVisible5_G;
                     Width = 5;
                 }
                 field("Field 6"; Rec."Field 6")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 6.';
+                    ToolTip = 'Specifies the Field 6.';
                     CaptionClass = GetCaptionClassValue(6);
                     Visible = FieldVisible6_G;
                     Width = 5;
                 }
                 field("Field 7"; Rec."Field 7")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 7.';
+                    ToolTip = 'Specifies the Field 7.';
                     CaptionClass = GetCaptionClassValue(7);
                     Visible = FieldVisible7_G;
                     Width = 5;
                 }
                 field("Field 8"; Rec."Field 8")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 8.';
+                    ToolTip = 'Specifies the Field 8.';
                     CaptionClass = GetCaptionClassValue(8);
                     Visible = FieldVisible8_G;
                     Width = 5;
                 }
                 field("Field 9"; Rec."Field 9")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 9.';
+                    ToolTip = 'Specifies the Field 9.';
                     CaptionClass = GetCaptionClassValue(9);
                     Visible = FieldVisible9_G;
                     Width = 5;
                 }
                 field("Field 10"; Rec."Field 10")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 10.';
+                    ToolTip = 'Specifies the Field 10.';
                     CaptionClass = GetCaptionClassValue(10);
                     Visible = FieldVisible10_G;
                     Width = 5;
                 }
                 field("Field 11"; Rec."Field 11")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 11.';
+                    ToolTip = 'Specifies the Field 11.';
                     CaptionClass = GetCaptionClassValue(11);
                     Visible = FieldVisible11_G;
                     Width = 5;
                 }
                 field("Field 12"; Rec."Field 12")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 12.';
+                    ToolTip = 'Specifies the Field 12.';
                     CaptionClass = GetCaptionClassValue(12);
                     Visible = FieldVisible12_G;
                     Width = 5;
                 }
                 field("Field 13"; Rec."Field 13")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 13.';
+                    ToolTip = 'Specifies the Field 13.';
                     CaptionClass = GetCaptionClassValue(13);
                     Visible = FieldVisible13_G;
                     Width = 5;
                 }
                 field("Field 14"; Rec."Field 14")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 14.';
+                    ToolTip = 'Specifies the Field 14.';
                     CaptionClass = GetCaptionClassValue(14);
                     Visible = FieldVisible14_G;
                     Width = 5;
                 }
                 field("Field 15"; Rec."Field 15")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 15.';
+                    ToolTip = 'Specifies the Field 15.';
                     CaptionClass = GetCaptionClassValue(15);
                     Visible = FieldVisible15_G;
                     Width = 5;
                 }
                 field("Field 16"; Rec."Field 16")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 16.';
+                    ToolTip = 'Specifies the Field 16.';
                     CaptionClass = GetCaptionClassValue(16);
                     Visible = FieldVisible16_G;
                     Width = 5;
                 }
                 field("Field 17"; Rec."Field 17")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 17.';
+                    ToolTip = 'Specifies the Field 17.';
                     CaptionClass = GetCaptionClassValue(17);
                     Visible = FieldVisible17_G;
                     Width = 5;
                 }
                 field("Field 18"; Rec."Field 18")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 18.';
+                    ToolTip = 'Specifies the Field 18.';
                     CaptionClass = GetCaptionClassValue(18);
                     Visible = FieldVisible18_G;
                     Width = 5;
                 }
                 field("Field 19"; Rec."Field 19")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 19.';
+                    ToolTip = 'Specifies the Field 19.';
                     CaptionClass = GetCaptionClassValue(19);
                     Visible = FieldVisible19_G;
                     Width = 5;
                 }
                 field("Field 20"; Rec."Field 20")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 20.';
+                    ToolTip = 'Specifies the Field 20.';
                     CaptionClass = GetCaptionClassValue(20);
                     Visible = FieldVisible20_G;
                     Width = 5;
                 }
                 field("Field 21"; Rec."Field 21")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 21.';
+                    ToolTip = 'Specifies the Field 21.';
                     CaptionClass = GetCaptionClassValue(21);
                     Visible = FieldVisible21_G;
                     Width = 5;
                 }
                 field("Field 22"; Rec."Field 22")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 22.';
+                    ToolTip = 'Specifies the Field 22.';
                     CaptionClass = GetCaptionClassValue(22);
                     Visible = FieldVisible22_G;
                     Width = 5;
                 }
                 field("Field 23"; Rec."Field 23")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 23.';
+                    ToolTip = 'Specifies the Field 23.';
                     CaptionClass = GetCaptionClassValue(23);
                     Visible = FieldVisible23_G;
                     Width = 5;
                 }
                 field("Field 24"; Rec."Field 24")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 24.';
+                    ToolTip = 'Specifies the Field 24.';
                     CaptionClass = GetCaptionClassValue(24);
                     Visible = FieldVisible24_G;
                     Width = 5;
                 }
                 field("Field 25"; Rec."Field 25")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 25.';
+                    ToolTip = 'Specifies the Field 25.';
                     CaptionClass = GetCaptionClassValue(25);
                     Visible = FieldVisible25_G;
                     Width = 5;
                 }
                 field("Field 26"; Rec."Field 26")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 26.';
+                    ToolTip = 'Specifies the Field 26.';
                     CaptionClass = GetCaptionClassValue(26);
                     Visible = FieldVisible26_G;
                     Width = 5;
                 }
                 field("Field 27"; Rec."Field 27")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 27.';
+                    ToolTip = 'Specifies the Field 27.';
                     CaptionClass = GetCaptionClassValue(27);
                     Visible = FieldVisible27_G;
                     Width = 5;
                 }
                 field("Field 28"; Rec."Field 28")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 28.';
+                    ToolTip = 'Specifies the Field 28.';
                     CaptionClass = GetCaptionClassValue(28);
                     Visible = FieldVisible28_G;
                     Width = 5;
                 }
                 field("Field 29"; Rec."Field 29")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 29.';
+                    ToolTip = 'Specifies the Field 29.';
                     CaptionClass = GetCaptionClassValue(29);
                     Visible = FieldVisible29_G;
                     Width = 5;
                 }
                 field("Field 30"; Rec."Field 30")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 30.';
+                    ToolTip = 'Specifies the Field 30.';
                     CaptionClass = GetCaptionClassValue(30);
                     Visible = FieldVisible30_G;
                     Width = 5;
                 }
                 field("Field 31"; Rec."Field 31")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 31.';
+                    ToolTip = 'Specifies the Field 31.';
                     CaptionClass = GetCaptionClassValue(31);
                     Visible = FieldVisible31_G;
                     Width = 5;
                 }
                 field("Field 32"; Rec."Field 32")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 32.';
+                    ToolTip = 'Specifies the Field 32.';
                     CaptionClass = GetCaptionClassValue(32);
                     Visible = FieldVisible32_G;
                     Width = 5;
                 }
                 field("Field 33"; Rec."Field 33")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 33.';
+                    ToolTip = 'Specifies the Field 33.';
                     CaptionClass = GetCaptionClassValue(33);
                     Visible = FieldVisible33_G;
                     Width = 5;
                 }
                 field("Field 34"; Rec."Field 34")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 34.';
+                    ToolTip = 'Specifies the Field 34.';
                     CaptionClass = GetCaptionClassValue(34);
                     Visible = FieldVisible34_G;
                     Width = 5;
                 }
                 field("Field 35"; Rec."Field 35")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 35.';
+                    ToolTip = 'Specifies the Field 35.';
                     CaptionClass = GetCaptionClassValue(35);
                     Visible = FieldVisible35_G;
                     Width = 5;
                 }
                 field("Field 36"; Rec."Field 36")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 36.';
+                    ToolTip = 'Specifies the Field 36.';
                     CaptionClass = GetCaptionClassValue(36);
                     Visible = FieldVisible36_G;
                     Width = 5;
                 }
                 field("Field 37"; Rec."Field 37")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 37.';
+                    ToolTip = 'Specifies the Field 37.';
                     CaptionClass = GetCaptionClassValue(37);
                     Visible = FieldVisible37_G;
                     Width = 5;
                 }
                 field("Field 38"; Rec."Field 38")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 38.';
+                    ToolTip = 'Specifies the Field 38.';
                     CaptionClass = GetCaptionClassValue(38);
                     Visible = FieldVisible38_G;
                     Width = 5;
                 }
                 field("Field 39"; Rec."Field 39")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 39.';
+                    ToolTip = 'Specifies the Field 39.';
                     CaptionClass = GetCaptionClassValue(39);
                     Visible = FieldVisible39_G;
                     Width = 5;
                 }
                 field("Field 40"; Rec."Field 40")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 40.';
+                    ToolTip = 'Specifies the Field 40.';
                     CaptionClass = GetCaptionClassValue(40);
                     Visible = FieldVisible40_G;
                     Width = 5;
                 }
                 field("Total Quantity"; Rec."Total Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Total Quantity.';
+                    ToolTip = 'Specifies the Total Quantity.';
                     BlankZero = true;
                     Visible = TotalQuantityVisible_G;
                     Width = 10;
@@ -507,12 +462,9 @@ page 5079314 "BET FN Availability Info"
     end;
 
     var
-        TempAvailMatrixLineShow_GTT: Record "BET FN Availability Matrix Ln" temporary;
         TempAvailabilityMatrixLine_GTT: Record "BET FN Availability Matrix Ln" temporary;
+        TempAvailMatrixLineShow_GTT: Record "BET FN Availability Matrix Ln" temporary;
         AvailabilityCalcMgt_GC: Codeunit "BET FN Availability Calc Mgt";
-        CWText_G: Text[30];
-        SizeCaptions_G: array[40] of Code[30];
-        TotalQuantityVisible_G: Boolean;
         FieldVisible2_G: Boolean;
         FieldVisible3_G: Boolean;
         FieldVisible4_G: Boolean;
@@ -552,18 +504,21 @@ page 5079314 "BET FN Availability Info"
         FieldVisible38_G: Boolean;
         FieldVisible39_G: Boolean;
         FieldVisible40_G: Boolean;
+        TotalQuantityVisible_G: Boolean;
+        SizeCaptions_G: array[40] of Code[30];
+        CWText_G: Text[30];
 
     procedure CreateAvailabilityInfo(SalesLine_PT: Record "Sales Line"; var AvailabilityMatrixLine_PT: Record "BET FN Availability Matrix Ln"; SizeCode_P: Code[10]; CalledFromExtern_P: Boolean; IsEditable_P: Boolean)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
-        RecRefShow_LTR: RecordRef;
         RecRef_LTR: RecordRef;
+        RecRefShow_LTR: RecordRef;
         FieldRef_LFR: FieldRef;
-        Index_L: Integer;
-        SizeIndex_L: Integer;
         DecimalBuffer_L: Decimal;
         DecimalBufferShow_L: Decimal;
+        Index_L: Integer;
+        SizeIndex_L: Integer;
     begin
         TempAvailabilityMatrixLine_GTT.Reset();
         TempAvailabilityMatrixLine_GTT.DeleteAll();
@@ -857,15 +812,15 @@ page 5079314 "BET FN Availability Info"
 
     procedure CreateAdditionalDateLines(var AvailMatrixLine_PT: Record "BET FN Availability Matrix Ln")
     var
-        Item_LT: Record Item;
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
         TempAvailMatrixLine_LTT: Record "BET FN Availability Matrix Ln" temporary;
-        ToDate_L: Date;
+        ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        Item_LT: Record Item;
+        MaxDate_L: Date;
         MinDate_L: Date;
         NextDate_L: Date;
+        ToDate_L: Date;
         NextLineNo_L: Integer;
         MayBeShippedTxt: Label 'May be shipped';
-        MaxDate_L: Date;
     begin
         AvailMatrixLine_PT.Reset();
         AvailMatrixLine_PT.SetRange("Line Type", AvailMatrixLine_PT."Line Type"::"To ship");

@@ -11,7 +11,7 @@ pageextension 5407745 "BET FN Pstd PurchRcpt Subp Ext" extends "Posted Purchase 
             field("BET FN No 2"; Rec."BET FN No 2")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the No. 2.';
+                ToolTip = 'Specifies the No. 2.';
                 Visible = false;
             }
         }
@@ -21,22 +21,22 @@ pageextension 5407745 "BET FN Pstd PurchRcpt Subp Ext" extends "Posted Purchase 
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Colour.';
+                ToolTip = 'Specifies the Colour.';
             }
             field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Colour Description.';
+                ToolTip = 'Specifies the Colour Description.';
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size Run.';
+                ToolTip = 'Specifies the Size Run.';
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size.';
+                ToolTip = 'Specifies the Size.';
             }
         }
 
@@ -45,12 +45,12 @@ pageextension 5407745 "BET FN Pstd PurchRcpt Subp Ext" extends "Posted Purchase 
             field("BET FN Amount LCY"; Rec."BET FN Amount LCY")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Amount (LCY).';
+                ToolTip = 'Specifies the Amount (LCY).';
             }
             field("BET FN Amount"; Rec."BET FN Amount")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Amount.';
+                ToolTip = 'Specifies the Amount.';
             }
         }
     }
@@ -69,7 +69,7 @@ pageextension 5407745 "BET FN Pstd PurchRcpt Subp Ext" extends "Posted Purchase 
                 ApplicationArea = All;
                 Image = PurchaseInvoice;
                 Caption = 'Unposted Invoice Lines';
-                Tooltip = 'Show Unposted Invoice Lines';
+                ToolTip = 'Show Unposted Invoice Lines';
 
                 trigger OnAction()
                 var

@@ -21,15 +21,14 @@ page 5232542 "BET FN Purchase Lines Selctn"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group("Purch. Order Lines")
             {
                 Caption = 'Purch. Order Lines';
                 field(VendorFilter; VendorNoFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Filter.';
+                    ToolTip = 'Specifies the Vendor Filter.';
                     Caption = 'Vendor Filter';
                     Editable = VendorFilterEditable;
                     TableRelation = Vendor;
@@ -41,8 +40,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
                 }
                 field(CurrencyFilter; CurrencyFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Currency Filter.';
+                    ToolTip = 'Specifies the Currency Filter.';
                     Caption = 'Currency Filter';
                     Editable = CurrencyFilterEditable;
 
@@ -63,8 +61,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
                 }
                 field("Document No. Filter"; DocumentNoFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No. Filter.';
+                    ToolTip = 'Specifies the Document No. Filter.';
                     Caption = 'Doc. No. Filter';
                     TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
 
@@ -75,8 +72,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
                 }
                 field("Vendor Order No. Filter"; VendorOrderNoFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Order No. Filter.';
+                    ToolTip = 'Specifies the Vendor Order No. Filter.';
                     Caption = 'Vendor Order No. Filter';
                     TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
 
@@ -87,8 +83,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
                 }
                 field("Order Date Filter"; OrderDateFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchase Order Date Filter.';
+                    ToolTip = 'Specifies the Purchase Order Date Filter.';
                     Caption = 'Purchase Order Date Filter';
 
                     trigger OnValidate()
@@ -98,8 +93,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
                 }
                 field("Excepted Receipt Date 1 Filter"; ExceptedReceiptDate1Filter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Excepted Receipt Date Filter.';
+                    ToolTip = 'Specifies the Excepted Receipt Date Filter.';
                     Caption = 'Receipt Date Filter';
 
                     trigger OnValidate()
@@ -109,8 +103,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
                 }
                 field(LocationFilter; LocationFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Filter.';
+                    ToolTip = 'Specifies the Location Filter.';
                     Caption = 'Location Filter';
                     Editable = LocationFilterEditable;
                     TableRelation = Location where("Use As In-Transit" = const(false),
@@ -123,8 +116,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
                 }
                 field("Item Category Filter"; ItemCategoryFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Category Filter.';
+                    ToolTip = 'Specifies the Item Category Filter.';
                     Caption = 'Item Category Filter';
                     TableRelation = "Item Category";
 
@@ -135,8 +127,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
                 }
                 field("Vendor Item No. Filter"; VendorItemNoFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Item No. Filter.';
+                    ToolTip = 'Specifies the Vendor Item No. Filter.';
                     Caption = 'Vendor Item Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -157,8 +148,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
                 }
                 field("Colour Filter"; ColourFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Filter.';
+                    ToolTip = 'Specifies the Colour Filter.';
                     Caption = 'Colour Filter';
                     TableRelation = "BET FN Vendor Colour"."Vendor Colour Code";
 
@@ -169,8 +159,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
                 }
                 field("Size Filter"; SizeFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Filter.';
+                    ToolTip = 'Specifies the Size Filter.';
                     Caption = 'Size Filter';
                     TableRelation = "BET FN Sizes Total";
 
@@ -181,8 +170,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
                 }
                 field(PosOut; PositiveOutstQuantities_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if only positive outstanding quantities are shown.';
+                    ToolTip = 'Specifies if only positive outstanding quantities are shown.';
                     Caption = 'Show positive oust. qties. only';
                     Editable = PosOutEditable;
 
@@ -194,7 +182,6 @@ page 5232542 "BET FN Purchase Lines Selctn"
             }
             label(FilterAnzeige)
             {
-                ApplicationArea = All;
                 CaptionClass = Format(FilterText_G);
                 Editable = false;
                 MultiLine = true;
@@ -207,163 +194,137 @@ page 5232542 "BET FN Purchase Lines Selctn"
                 ShowCaption = false;
                 field("Document Type"; Rec."Document Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Type.';
+                    ToolTip = 'Specifies the Document Type.';
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No.';
+                    ToolTip = 'Specifies the Document No.';
                     Style = Attention;
                     StyleExpr = "Document No.Attention";
                 }
                 field(Status; Rec."BET FN Status")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Status.';
+                    ToolTip = 'Specifies the Status.';
                 }
                 field("Currency Code"; Rec."Currency Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Currency Code.';
+                    ToolTip = 'Specifies the Currency Code.';
                     Visible = false;
                 }
                 field("Vendor Order No."; Rec."BET FN Vendor Order No")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Order No.';
+                    ToolTip = 'Specifies the Vendor Order No.';
                     Visible = false;
                 }
                 field("Whse. Outstanding Qty. (Base)"; Rec."Whse. Outstanding Qty. (Base)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Whse. Outstanding Qty. (Base).';
+                    ToolTip = 'Specifies the Whse. Outstanding Qty. (Base).';
                     Caption = 'Whse. Outstanding Qty. (Base)';
                     Style = Unfavorable;
                     StyleExpr = true;
                 }
                 field("Buy-from Vendor No."; Rec."Buy-from Vendor No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Buy-from Vendor No.';
+                    ToolTip = 'Specifies the Buy-from Vendor No.';
                     Caption = 'Buy-from Vendor No.';
                 }
                 field(Brand; Rec."BET FN Brand")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Brand.';
+                    ToolTip = 'Specifies the Brand.';
                     Style = Attention;
                     StyleExpr = BrandAttention;
                 }
                 field("Line No."; Rec."Line No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Line No.';
+                    ToolTip = 'Specifies the Line No.';
                     Visible = false;
                 }
                 field(Type; Rec.Type)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Type.';
+                    ToolTip = 'Specifies the Type.';
                     Visible = false;
                 }
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                     Caption = 'No.';
                     Visible = false;
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Variant Code.';
+                    ToolTip = 'Specifies the Item Variant Code.';
                     Visible = false;
                 }
                 field("Vendor Item No."; Rec."Vendor Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Item No.';
+                    ToolTip = 'Specifies the Vendor Item No.';
                     Caption = 'Vendor Item No.';
                     Style = Strong;
                     StyleExpr = "Vendor Item No.Emphasize";
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Category Code.';
+                    ToolTip = 'Specifies the Item Category Code.';
                     Caption = 'Item Category Code';
                     Style = Strong;
                     StyleExpr = "Item Category CodeEmphasize";
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                     Style = Strong;
                     StyleExpr = DescriptionEmphasize;
                 }
                 field("Statistic Colour Code"; Rec."BET FN Statistic Colour Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Statistic Colour Code.';
+                    ToolTip = 'Specifies the Statistic Colour Code.';
                 }
                 field(Colour; Rec."BET FN Colour")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour.';
+                    ToolTip = 'Specifies the Colour.';
                 }
                 field("Colour Description"; Rec."BET FN Colour Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Description.';
+                    ToolTip = 'Specifies the Colour Description.';
                 }
                 field("Size Run"; Rec."BET FN Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Size; Rec."BET FN Size")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size.';
+                    ToolTip = 'Specifies the Size.';
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity.';
+                    ToolTip = 'Specifies the Quantity.';
                     BlankZero = true;
                 }
                 field("Outstanding Quantity"; Rec."Outstanding Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Outstanding Quantity.';
+                    ToolTip = 'Specifies the Outstanding Quantity.';
                     BlankZero = true;
                     Style = Strong;
                     StyleExpr = true;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Code.';
+                    ToolTip = 'Specifies the Location Code.';
                     Caption = 'Location Code';
                     Visible = true;
                 }
                 field("Location Name"; LocationName_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Name.';
+                    ToolTip = 'Specifies the Location Name.';
                     Caption = 'Location Name';
                 }
                 field("Direct Unit Cost"; Rec."Direct Unit Cost")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Direct Unit Cost.';
+                    ToolTip = 'Specifies the Direct Unit Cost.';
                 }
                 field("Expected Receipt Date"; Rec."Expected Receipt Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Expected Receipt Date.';
+                    ToolTip = 'Specifies the Expected Receipt Date.';
                     Style = Attention;
                     StyleExpr = "Expected Receipt DateAttention";
                 }
@@ -373,18 +334,17 @@ page 5232542 "BET FN Purchase Lines Selctn"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Line")
             {
                 Caption = 'Line';
                 action("Show Document")
                 {
-                    ApplicationArea = All;
                     Caption = 'Show Document';
-                    Tooltip = 'Show Document';
+                    ToolTip = 'Show Document';
                     Image = View;
-                    ShortCutKey = 'Shift+F7';
+                    ShortcutKey = 'Shift+F7';
 
                     trigger OnAction()
                     var
@@ -409,18 +369,17 @@ page 5232542 "BET FN Purchase Lines Selctn"
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action(Statistic)
                 {
-                    ApplicationArea = All;
                     Caption = 'Statistic';
-                    Tooltip = 'Statistic';
+                    ToolTip = 'Statistic';
                     Image = Statistics;
-                    ShortCutKey = 'F7';
+                    ShortcutKey = 'F7';
 
                     trigger OnAction()
                     var
@@ -435,9 +394,8 @@ page 5232542 "BET FN Purchase Lines Selctn"
             }
             action("&Reset Filter")
             {
-                ApplicationArea = All;
                 Caption = 'Reset Filter';
-                Tooltip = 'Reset Filter';
+                ToolTip = 'Reset Filter';
                 Image = ClearFilter;
 
                 trigger OnAction()
@@ -447,9 +405,8 @@ page 5232542 "BET FN Purchase Lines Selctn"
             }
             action("&Activate Filter")
             {
-                ApplicationArea = All;
                 Caption = 'Activate Filter';
-                Tooltip = 'Activate Filter';
+                ToolTip = 'Activate Filter';
                 Image = FilterLines;
 
                 trigger OnAction()
@@ -525,44 +482,44 @@ page 5232542 "BET FN Purchase Lines Selctn"
     end;
 
     var
+        Item_GT: Record Item;
+        PurchaseHeader_GT: Record "Purchase Header";
         ReceiptHd_GT: Record "Warehouse Receipt Header";
         WhsRecLine_GT: Record "Warehouse Receipt Line";
-        PurchaseHeader_GT: Record "Purchase Header";
-        Item_GT: Record Item;
         PurchasesWarehouseMgt: Codeunit "Purchases Warehouse Mgt.";
-        ShortcutDimCode: array[8] of Code[20];
-        DocumentNoFilter_G: Text[250];
-        VendorOrderNoFilter_G: Text[250];
-        VendorNoFilter_G: Text[250];
-        OrderDateFilter_G: Text[250];
-        ExceptedReceiptDate1Filter_G: Text[250];
-        VendorItemNoFilter_G: Text[250];
-        VendorItemFormFilter_G: Text[250];
-        ColourFilter_G: Text[250];
-        SizeFilter_G: Text[250];
-        LocationFilter_G: Text[250];
-        ItemCategoryFilter_G: Text[250];
-        FilterText_G: Text[1024];
-        LocationName_G: Text[50];
-        PositiveOutstQuantities_G: Boolean;
-        ValuesSet_G: Boolean;
-        IsCalledFromWhseReceipt_G: Boolean;
-        IsCalledFromPurchaseOrder_G: Boolean;
-        IsBold_G: Boolean;
-        CurrencyFilter_G: Text[30];
-        NoFilterActiveTxt: Label 'No Filter activ.';
-        VendorFilterEditable: Boolean;
-        LocationFilterEditable: Boolean;
-        PosOutEditable: Boolean;
-        CurrencyFilterEditable: Boolean;
-        "Document No.Attention": Boolean;
         BrandAttention: Boolean;
-        "Vendor Item No.Emphasize": Boolean;
-        "Item Category CodeEmphasize": Boolean;
+        CurrencyFilterEditable: Boolean;
         DescriptionEmphasize: Boolean;
+        "Document No.Attention": Boolean;
         "Expected Receipt DateAttention": Boolean;
         FilterAnzeigeAttention: Boolean;
         FilterAnzeigeEmphasize: Boolean;
+        IsBold_G: Boolean;
+        IsCalledFromPurchaseOrder_G: Boolean;
+        IsCalledFromWhseReceipt_G: Boolean;
+        "Item Category CodeEmphasize": Boolean;
+        LocationFilterEditable: Boolean;
+        PositiveOutstQuantities_G: Boolean;
+        PosOutEditable: Boolean;
+        ValuesSet_G: Boolean;
+        VendorFilterEditable: Boolean;
+        "Vendor Item No.Emphasize": Boolean;
+        ShortcutDimCode: array[8] of Code[20];
+        NoFilterActiveTxt: Label 'No Filter activ.';
+        CurrencyFilter_G: Text[30];
+        LocationName_G: Text[50];
+        ColourFilter_G: Text[250];
+        DocumentNoFilter_G: Text[250];
+        ExceptedReceiptDate1Filter_G: Text[250];
+        ItemCategoryFilter_G: Text[250];
+        LocationFilter_G: Text[250];
+        OrderDateFilter_G: Text[250];
+        SizeFilter_G: Text[250];
+        VendorItemFormFilter_G: Text[250];
+        VendorItemNoFilter_G: Text[250];
+        VendorNoFilter_G: Text[250];
+        VendorOrderNoFilter_G: Text[250];
+        FilterText_G: Text[1024];
 
     procedure IsForeColourRed(Date_P: Date): Boolean
     begin

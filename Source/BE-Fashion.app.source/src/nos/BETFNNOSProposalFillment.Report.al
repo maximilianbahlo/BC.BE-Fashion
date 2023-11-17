@@ -20,9 +20,9 @@ report 5079284 "BET FN NOS Proposal Fillment"
 
                 trigger OnAfterGetRecord()
                 var
+                    ColoAssi_LT: Record "BET FN Colours Assigned";
                     NOPropLine_LT: Record "BET FN NOS Proposal Line";
                     SizeRunsAssi_LT: Record "BET FN Size Runs Assigned";
-                    ColoAssi_LT: Record "BET FN Colours Assigned";
                 begin
                     NOPropLine_LT.Reset();
                     NOPropLine_LT.SetRange("Document No.", "NOS Proposal Header"."No.");

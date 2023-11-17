@@ -5,36 +5,33 @@
 codeunit 5079245 "BET FN Label Print Job Mgt"
 {
 
-    trigger OnRun()
-    begin
-    end;
 
     // Calls
 
     procedure CreateLabelPrintJobFromPurchaseOrder(var PurchaseHeader_PT: Record "Purchase Header"; HideDialog_P: Boolean; Release_P: Boolean; Print_P: Boolean; OpenCard_P: Boolean)
     var
-        PurchaseLine_LT: Record "Purchase Line";
         LabelPrintJobHeader_LT: Record "BET FN Label Print Job Header";
         TempLabelPrintJobHeader_LTT: Record "BET FN Label Print Job Header" temporary;
         LabelPrintJobLine_LT: Record "BET FN Label Print Job Line";
+        PurchaseLine_LT: Record "Purchase Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        PrinterName_L: Text;
+        HideDialog_L: Boolean;
+        IsHandled_L: Boolean;
+        OpenCard_L: Boolean;
+        Print_L: Boolean;
+        Release_L: Boolean;
+        CurrencyCode_L: Code[10];
         LabelTypeCode_L: Code[10];
         LocationCode_L: Code[10];
-        CurrencyCode_L: Code[10];
         xLabelPrintJobNo_L: Code[20];
+        LabelPrice_L: Decimal;
         Quantity_L: Decimal;
         UnitPrice_L: Decimal;
-        LabelPrice_L: Decimal;
         NextLineNo_L: Integer;
-        HideDialog_L: Boolean;
-        Release_L: Boolean;
-        Print_L: Boolean;
-        OpenCard_L: Boolean;
-        IsHandled_L: Boolean;
-        PurchOrdLbl: Label 'Purchase Order';
         CreatePrintJobLbl: Label 'Create label print jobs:';
         NothingToCreateMsg: Label 'There is nothing to create.';
+        PurchOrdLbl: Label 'Purchase Order';
+        PrinterName_L: Text;
     begin
         SetParameters(HideDialog_L, HideDialog_P, Release_L, Release_P, Print_L, Print_P, OpenCard_L, OpenCard_P, IsHandled_L);
         OnBeforeCreateLabelPrintJobFromPurchaseOrder(PurchaseHeader_PT, HideDialog_L, Release_L, Print_L, OpenCard_L, IsHandled_L);
@@ -107,30 +104,30 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
     procedure CreateLabelPrintJobFromWarehouseReceipt(var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; HideDialog_P: Boolean; Release_P: Boolean; Print_P: Boolean; OpenCard_P: Boolean)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        LabelPrintJobHeader_LT: Record "BET FN Label Print Job Header";
+        TempLabelPrintJobHeader_LTT: Record "BET FN Label Print Job Header" temporary;
+        LabelPrintJobLine_LT: Record "BET FN Label Print Job Line";
         Item_LT: Record Item;
         PurchaseLine_LT: Record "Purchase Line";
         WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
-        TempLabelPrintJobHeader_LTT: Record "BET FN Label Print Job Header" temporary;
-        LabelPrintJobHeader_LT: Record "BET FN Label Print Job Header";
-        LabelPrintJobLine_LT: Record "BET FN Label Print Job Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        PrinterName_L: Text;
+        HideDialog_L: Boolean;
+        IsHandled_L: Boolean;
+        OpenCard_L: Boolean;
+        Print_L: Boolean;
+        Release_L: Boolean;
         CurrencyCode_L: Code[10];
         LabelTypeCode_L: Code[10];
-        xLabelPrintJobNo_L: Code[20];
         LocationCode_L: Code[10];
+        xLabelPrintJobNo_L: Code[20];
+        LabelPrice_L: Decimal;
         Quantity_L: Decimal;
         UnitPrice_L: Decimal;
-        LabelPrice_L: Decimal;
         NextLineNo_L: Integer;
-        HideDialog_L: Boolean;
-        Release_L: Boolean;
-        Print_L: Boolean;
-        OpenCard_L: Boolean;
-        IsHandled_L: Boolean;
-        WhseRecLbl: Label 'Warehouse Receipt';
         CreatePrintjobLbl: Label 'Create label print jobs:';
         NothingToCreateLbl: Label 'There is nothing to create.';
+        WhseRecLbl: Label 'Warehouse Receipt';
+        PrinterName_L: Text;
     begin
         SetParameters(HideDialog_L, HideDialog_P, Release_L, Release_P, Print_L, Print_P, OpenCard_L, OpenCard_P, IsHandled_L);
         OnBeforeCreateLabelPrintJobFromWarehouseReceipt(WarehouseReceiptHeader_PT, HideDialog_L, Release_L, Print_L, OpenCard_L, IsHandled_L);
@@ -206,30 +203,30 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
     procedure CreateLabelPrintJobFromPostedWarehouseReceipt(var PostedWhseReceiptHeader_PT: Record "Posted Whse. Receipt Header"; HideDialog_P: Boolean; Release_P: Boolean; Print_P: Boolean; OpenCard_P: Boolean)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        Item_LT: Record Item;
-        PurchaseLine_LT: Record "Purchase Line";
-        PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
-        TempLabelPrintJobHeader_LTT: Record "BET FN Label Print Job Header" temporary;
         LabelPrintJobHeader_LT: Record "BET FN Label Print Job Header";
+        TempLabelPrintJobHeader_LTT: Record "BET FN Label Print Job Header" temporary;
         LabelPrintJobLine_LT: Record "BET FN Label Print Job Line";
+        Item_LT: Record Item;
+        PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
+        PurchaseLine_LT: Record "Purchase Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        PrinterName_L: Text;
+        HideDialog_L: Boolean;
+        IsHandled_L: Boolean;
+        OpenCard_L: Boolean;
+        Print_L: Boolean;
+        Release_L: Boolean;
         CurrencyCode_L: Code[10];
         LabelTypeCode_L: Code[10];
-        xLabelPrintJobNo_L: Code[20];
         LocationCode_L: Code[10];
+        xLabelPrintJobNo_L: Code[20];
+        LabelPrice_L: Decimal;
         Quantity_L: Decimal;
         UnitPrice_L: Decimal;
-        LabelPrice_L: Decimal;
         NextLineNo_L: Integer;
-        HideDialog_L: Boolean;
-        Release_L: Boolean;
-        Print_L: Boolean;
-        OpenCard_L: Boolean;
-        IsHandled_L: Boolean;
-        PstWhseRecLbl: Label 'Posted Warehouse Receipt';
         CreatePrintjobLbl: Label 'Create label print jobs:';
         NothingToCreateLbl: Label 'There is nothing to create.';
+        PstWhseRecLbl: Label 'Posted Warehouse Receipt';
+        PrinterName_L: Text;
     begin
         SetParameters(HideDialog_L, HideDialog_P, Release_L, Release_P, Print_L, Print_P, OpenCard_L, OpenCard_P, IsHandled_L);
         OnBeforeCreateLabelPrintJobFromPostedWarehouseReceipt(PostedWhseReceiptHeader_PT, HideDialog_L, Release_L, Print_L, OpenCard_L, IsHandled_L);
@@ -312,30 +309,30 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
 
     procedure CreateLabelPrintJobFromSalesOrder(var SalesHeader_PT: Record "Sales Header"; HideDialog_P: Boolean; Release_P: Boolean; Print_P: Boolean; OpenCard_P: Boolean)
     var
-        Item_LT: Record Item;
-        SalesLine_LT: Record "Sales Line";
         LabelPrintJobHeader_LT: Record "BET FN Label Print Job Header";
         TempLabelPrintJobHeader_LTT: Record "BET FN Label Print Job Header" temporary;
         LabelPrintJobLine_LT: Record "BET FN Label Print Job Line";
+        Item_LT: Record Item;
+        SalesLine_LT: Record "Sales Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        PrinterName_L: Text;
+        HideDialog_L: Boolean;
+        IsHandled_L: Boolean;
+        OpenCard_L: Boolean;
+        Print_L: Boolean;
+        Release_L: Boolean;
+        CurrencyCode_L: Code[10];
         LabelTypeCode_L: Code[10];
         LocationCode_L: Code[10];
-        CurrencyCode_L: Code[10];
         xLabelPrintJobNo_L: Code[20];
+        LabelPrice_L: Decimal;
         Quantity_L: Decimal;
         UnitPrice_L: Decimal;
-        LabelPrice_L: Decimal;
         NextLineNo_L: Integer;
-        HideDialog_L: Boolean;
-        Release_L: Boolean;
-        Print_L: Boolean;
-        OpenCard_L: Boolean;
-        IsHandled_L: Boolean;
-        SalesOrderLbl: Label 'Sales Order';
-        ReturnOrderLbl: Label 'Return Order';
         CreatePrintjobLbl: Label 'Create label print jobs:';
         NothingToCreateLbl: Label 'There is nothing to create.';
+        ReturnOrderLbl: Label 'Return Order';
+        SalesOrderLbl: Label 'Sales Order';
+        PrinterName_L: Text;
     begin
         SetParameters(HideDialog_L, HideDialog_P, Release_L, Release_P, Print_L, Print_P, OpenCard_L, OpenCard_P, IsHandled_L);
         OnBeforeCreateLabelPrintJobFromSalesOrder(SalesHeader_PT, HideDialog_L, Release_L, Print_L, OpenCard_L, IsHandled_L);
@@ -412,30 +409,30 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
     procedure CreateLabelPrintJobFromWarehouseShipment(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; HideDialog_P: Boolean; Release_P: Boolean; Print_P: Boolean; OpenCard_P: Boolean)
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        LabelPrintJobHeader_LT: Record "BET FN Label Print Job Header";
+        TempLabelPrintJobHeader_LTT: Record "BET FN Label Print Job Header" temporary;
+        LabelPrintJobLine_LT: Record "BET FN Label Print Job Line";
         Item_LT: Record Item;
         SalesLine_LT: Record "Sales Line";
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-        TempLabelPrintJobHeader_LTT: Record "BET FN Label Print Job Header" temporary;
-        LabelPrintJobHeader_LT: Record "BET FN Label Print Job Header";
-        LabelPrintJobLine_LT: Record "BET FN Label Print Job Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        PrinterName_L: Text;
+        HideDialog_L: Boolean;
+        IsHandled_L: Boolean;
+        OpenCard_L: Boolean;
+        Print_L: Boolean;
+        Release_L: Boolean;
         CurrencyCode_L: Code[10];
         LabelTypeCode_L: Code[10];
-        xLabelPrintJobNo_L: Code[20];
         LocationCode_L: Code[10];
+        xLabelPrintJobNo_L: Code[20];
+        LabelPrice_L: Decimal;
         Quantity_L: Decimal;
         UnitPrice_L: Decimal;
-        LabelPrice_L: Decimal;
         NextLineNo_L: Integer;
-        HideDialog_L: Boolean;
-        Release_L: Boolean;
-        Print_L: Boolean;
-        OpenCard_L: Boolean;
-        IsHandled_L: Boolean;
-        WhseShipLabelLbl: Label 'Warehouse Shipment:';
         CreatePrintjobLbl: Label 'Create label print jobs:';
         NothingToCreateLbl: Label 'There is nothing to create.';
+        WhseShipLabelLbl: Label 'Warehouse Shipment:';
+        PrinterName_L: Text;
     begin
         SetParameters(HideDialog_L, HideDialog_P, Release_L, Release_P, Print_L, Print_P, OpenCard_L, OpenCard_P, IsHandled_L);
         OnBeforeCreateLabelPrintJobFromWarehouseShipment(WarehouseShipmentHeader_PT, HideDialog_L, Release_L, Print_L, OpenCard_L, IsHandled_L);
@@ -510,32 +507,32 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
 
     procedure CreateLabelPrintJobFromPriceManagement(var PriceManagement_PT: Record "BET FN Price Mgt Header"; HideDialog_P: Boolean; Release_P: Boolean; Print_P: Boolean; OpenCard_P: Boolean)
     var
-        Item_LT: Record Item;
-        PriceManagementDetailLine_LT: Record "BET FN Price Mgt Detail Line";
         LabelPrintJobHeader_LT: Record "BET FN Label Print Job Header";
+        TempLabelPrintJobHeader_LTT: Record "BET FN Label Print Job Header" temporary;
         LabelPrintJobLine_LT: Record "BET FN Label Print Job Line";
         LabelPrintJobTrackingLine_LT: Record "BET FN Label Print Job Trkg Ln";
-        TempLabelPrintJobHeader_LTT: Record "BET FN Label Print Job Header" temporary;
+        PriceManagementDetailLine_LT: Record "BET FN Price Mgt Detail Line";
+        Item_LT: Record Item;
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         LabelPrintJobInventory_LQ: Query "BET FN Label Print Job Invt";
         LabelPrintJobBinContent_LQ: Query "BET FN Label Prt Job Bin Ctnt";
-        PrinterName_L: Text;
+        HideDialog_L: Boolean;
+        IsHandled_L: Boolean;
+        OpenCard_L: Boolean;
+        Print_L: Boolean;
+        Release_L: Boolean;
         CurrencyCode_L: Code[10];
         LabelTypeCode_L: Code[10];
-        xLabelPrintJobNo_L: Code[20];
         LocationCode_L: Code[10];
+        xLabelPrintJobNo_L: Code[20];
+        LabelPrice_L: Decimal;
         Quantity_L: Decimal;
         UnitPrice_L: Decimal;
-        LabelPrice_L: Decimal;
         NextLineNo_L: Integer;
-        HideDialog_L: Boolean;
-        Release_L: Boolean;
-        Print_L: Boolean;
-        OpenCard_L: Boolean;
-        IsHandled_L: Boolean;
-        PriceMgtLbl: Label 'Price Management';
         CreatePrintjobLbl: Label 'Create label print jobs:';
         NothingToCreateLbl: Label 'There is nothing to create.';
+        PriceMgtLbl: Label 'Price Management';
+        PrinterName_L: Text;
     begin
         SetParameters(HideDialog_L, HideDialog_P, Release_L, Release_P, Print_L, Print_P, OpenCard_L, OpenCard_P, IsHandled_L);
         OnBeforeCreateLabelPrintJobFromPriceManagement(PriceManagement_PT, HideDialog_L, Release_L, Print_L, OpenCard_L, IsHandled_L);
@@ -673,8 +670,8 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         LabelPrintJobTrackingLine_LT: Record "BET FN Label Print Job Trkg Ln";
         IsHandled_L: Boolean;
         AlreadyReleasedMsg: Label 'The document has already the status %1.', Comment = '%1';
-        QtyNotEquallErr: Label 'The item tracking quantity for document line %1 must be equal to the document line quantity.', Comment = '%1';
         NothingToReleaseMsg: Label 'There is nothing to release.';
+        QtyNotEquallErr: Label 'The item tracking quantity for document line %1 must be equal to the document line quantity.', Comment = '%1';
     begin
         IsHandled_L := false;
         OnBeforeReleaseLabelPrintJob(LabelPrintJobHeader_PT, IsHandled_L, HideDialog_P);
@@ -784,10 +781,10 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         LabelType_LT: Record "BET FN Label Type";
         IsHandled_L: Boolean;
         DocNotReleasedMsg: Label 'The document must be released.';
-        PrintLabelsQst: Label 'Do you really want to print the labels for label print job %1?', Comment = '%1';
-        ReprintLabelsQst: Label 'The label print job %1 is already printed. Do you really want to print the labels again?', Comment = '%1';
-        ProcessUnknownErr: Label 'Process unknown.';
         InterfaceMsg: Label 'Here you can realize an interface e. g. to a label printer.';
+        PrintLabelsQst: Label 'Do you really want to print the labels for label print job %1?', Comment = '%1';
+        ProcessUnknownErr: Label 'Process unknown.';
+        ReprintLabelsQst: Label 'The label print job %1 is already printed. Do you really want to print the labels again?', Comment = '%1';
     begin
         IsHandled_L := false;
         OnBeforePrintLabelPrintJob(LabelPrintJobHeader_PT, IsHandled_L, HideDialog_P);
@@ -856,8 +853,8 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         ItemLabel_LR: Report "BET FN Item Label";
         IsHandled_L: Boolean;
         DocMustBeReleasedMsg: Label 'The document must be released.';
-        ProcessUnkownErr: Label 'Process unknown.';
         PreviewNotPossibleMsg: Label 'Preview not possible for text export.';
+        ProcessUnkownErr: Label 'Process unknown.';
     begin
         IsHandled_L := false;
         OnBeforePreviewLabelPrintJob(LabelPrintJobHeader_PT, IsHandled_L);
@@ -902,11 +899,11 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         LabelPrintJobBinContent_LQ: Query "BET FN Label Prt Job Bin Ctnt";
         FilterPageBuilder_L: FilterPageBuilder;
         IsHandled_L: Boolean;
-        NextLineNo_L: Integer;
-        UnitPrice_L: Decimal;
         LabelPrice_L: Decimal;
-        FilterLbl: Label 'Filter';
+        UnitPrice_L: Decimal;
+        NextLineNo_L: Integer;
         CalvInvLbl: Label 'Calculate inventory:';
+        FilterLbl: Label 'Filter';
     begin
         IsHandled_L := false;
         OnBeforeCreateLabelPrintJobLinesFromInventory(LabelPrintJobHeader_PT, IsHandled_L);
@@ -919,11 +916,11 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
 
         Clear(FilterPageBuilder_L);
         FilterPageBuilder_L.AddRecord(FilterLbl, LabelPrintJobItemFilter_LT);
-        FilterPageBuilder_L.ADdField(FilterLbl, LabelPrintJobItemFilter_LT."Item No.");
-        FilterPageBuilder_L.ADdField(FilterLbl, LabelPrintJobItemFilter_LT."Location Code", LabelPrintJobHeader_PT."Location Code");
-        FilterPageBuilder_L.ADdField(FilterLbl, LabelPrintJobItemFilter_LT."Bin Code");
-        FilterPageBuilder_L.ADdField(FilterLbl, LabelPrintJobItemFilter_LT."Serial No.");
-        FilterPageBuilder_L.ADdField(FilterLbl, LabelPrintJobItemFilter_LT."Lot No.");
+        FilterPageBuilder_L.AddField(FilterLbl, LabelPrintJobItemFilter_LT."Item No.");
+        FilterPageBuilder_L.AddField(FilterLbl, LabelPrintJobItemFilter_LT."Location Code", LabelPrintJobHeader_PT."Location Code");
+        FilterPageBuilder_L.AddField(FilterLbl, LabelPrintJobItemFilter_LT."Bin Code");
+        FilterPageBuilder_L.AddField(FilterLbl, LabelPrintJobItemFilter_LT."Serial No.");
+        FilterPageBuilder_L.AddField(FilterLbl, LabelPrintJobItemFilter_LT."Lot No.");
         if FilterPageBuilder_L.RunModal() then begin
             LabelPrintJobItemFilter_LT.Reset();
             LabelPrintJobItemFilter_LT.SetView(FilterPageBuilder_L.GetView(FilterLbl));
@@ -1016,12 +1013,12 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
 
     procedure ScanBarcode(LabelPrintJobHeader_PT: Record "BET FN Label Print Job Header"; var Barcode_P: Text)
     var
-        LabelPrintJobLine_LT: Record "BET FN Label Print Job Line";
         EAN_LT: Record "BET FN EAN";
-        UnitPrice_L: Decimal;
-        LabelPrice_L: Decimal;
-        NextLineNo_L: Integer;
+        LabelPrintJobLine_LT: Record "BET FN Label Print Job Line";
         IsHandled_L: Boolean;
+        LabelPrice_L: Decimal;
+        UnitPrice_L: Decimal;
+        NextLineNo_L: Integer;
         BarcodeUnknownMsg: Label 'Barcode unknown.';
     begin
         IsHandled_L := false;
@@ -1165,8 +1162,8 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
 
     procedure GetSalesPriceForLabelPrintJobLine(var LabelPrintJobLine_PT: Record "BET FN Label Print Job Line")
     var
-        Item_LT: Record Item;
         LabelPrintJobHeader_LT: Record "BET FN Label Print Job Header";
+        Item_LT: Record Item;
     begin
         if LabelPrintJobLine_PT."Item No." = '' then
             exit;
@@ -1181,8 +1178,8 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
     var
         Location_LT: Record Location;
         LabelPrintJobMgt_LC: Codeunit "BET FN Label Print Job Mgt";
-        DocNotFoundQst: Label 'No label print job found for warehouse shipment %1. Should the warehouse shipment be posted?', Comment = '%1';
         DocNotFoundErr: Label 'No label print job found for warehouse shipment %1.', Comment = '%1';
+        DocNotFoundQst: Label 'No label print job found for warehouse shipment %1. Should the warehouse shipment be posted?', Comment = '%1';
     begin
         Location_LT.Reset();
         Location_LT.Get(WarehouseShipmentHeader_PT."Location Code");
@@ -1198,8 +1195,8 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
     var
         Location_LT: Record Location;
         LabelPrintJobMgt_LC: Codeunit "BET FN Label Print Job Mgt";
-        PostWhseReceiptQst: Label 'No label print job found for warehouse receipt %1. Should the warehouse receipt be posted?', Comment = '%1';
         NoPrintJobFoundErr: Label 'No label print job found for warehouse receipt %1.', Comment = '%1';
+        PostWhseReceiptQst: Label 'No label print job found for warehouse receipt %1. Should the warehouse receipt be posted?', Comment = '%1';
     begin
         Location_LT.Reset();
         Location_LT.Get(WarehouseReceiptHeader_PT."Location Code");
@@ -1389,9 +1386,9 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
 
     local procedure SetTrackingFromItemEntryRelation(LabelPrintJobHeader_PT: Record "BET FN Label Print Job Header"; LabelPrintJobLine_PT: Record "BET FN Label Print Job Line"; SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; SourceLineNo_P: Integer)
     var
-        ItemLedgerEntry_LT: Record "Item Ledger Entry";
-        ItemEntryRelation_LT: Record "Item Entry Relation";
         LabelPrintJobTrackingLine_LT: Record "BET FN Label Print Job Trkg Ln";
+        ItemEntryRelation_LT: Record "Item Entry Relation";
+        ItemLedgerEntry_LT: Record "Item Ledger Entry";
         IsHandled_L: Boolean;
     begin
         ItemEntryRelation_LT.Reset();
@@ -1417,8 +1414,8 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header";
         BETFNLabelPrintJobLine: Record "BET FN Label Print Job Line";
         BETFNPostedPriceMgtHeader: Record "BET FN Posted Price Mgt Header";
-        BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
         BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
+        BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
         CustomerPriceGroup: Record "Customer Price Group";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
@@ -1481,9 +1478,9 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
     var
         BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header";
         BETFNLabelPrintJobLine: Record "BET FN Label Print Job Line";
-        BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
         BETFNPostedPriceMgtHeader: Record "BET FN Posted Price Mgt Header";
         BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
+        BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
         CustomerPriceGroup: Record "Customer Price Group";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
@@ -1494,7 +1491,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         FilterText: Text;
     begin
         BETFNPriceNotifBuffer.Reset();
-        if BETFNPriceNotifBuffer.findset() then
+        if BETFNPriceNotifBuffer.FindSet() then
             repeat
                 LineNo := 10000;
 
@@ -1542,7 +1539,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                     FilterText := BETFNLabelPrintJobHeader."No."
                 else
                     FilterText += '|' + BETFNLabelPrintJobHeader."No.";
-            until BETFNPriceNotifBuffer.next() = 0;
+            until BETFNPriceNotifBuffer.Next() = 0;
 
         BETFNLabelPrintJobHeader.Reset();
         BETFNLabelPrintJobHeader.SetFilter("No.", FilterText);
@@ -1552,17 +1549,17 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
 
     procedure CreatePrintJobFromItemVariant(ItemVariant: Record "Item Variant")
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header";
         BETFNLabelPrintJobLine: Record "BET FN Label Print Job Line";
         CustomerPriceGroup: Record "Customer Price Group";
         Item: Record Item;
-        UserSetup: Record "User Setup";
         TempSalesLine: Record "Sales Line" temporary;
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-        SalesPriceCalcFunctions: Codeunit "BET FN Sales Price Calc Funcs";
+        UserSetup: Record "User Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        LineNo: Integer;
+        SalesPriceCalcFunctions: Codeunit "BET FN Sales Price Calc Funcs";
         SalesCode: Code[10];
+        LineNo: Integer;
     begin
         Item.Get(ItemVariant."Item No.");
         Item.TestField("BET FN Label Type");
@@ -1615,13 +1612,13 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
     /// <param name="BETFNLabelPrintJobHeader"></param>
     local procedure CompletePriceNotifications(BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header")
     var
+        BETFNLabelPrintJobLine: Record "BET FN Label Print Job Line";
         BETFNMobStoremanagerSetup: Record "BET FN Mob Storemanager Setup";
         BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
-        BETFNLabelPrintJobLine: Record "BET FN Label Print Job Line";
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         SourceNoAsInteger: Integer;
-        LocationFilter: Text;
         EvaluateErr: Label 'Could not evaluate the Source No. of the Label Print Job Line "%1".', Comment = '%1';
+        LocationFilter: Text;
     begin
         if not BETFNMobStoremanagerSetup.Get() then
             exit;

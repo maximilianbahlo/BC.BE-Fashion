@@ -8,7 +8,6 @@ codeunit 5407704 "BET FN EDI Import Message"
     trigger OnRun()
     var
         EDISetup_LT: Record "BET FN EDI Setup";
-        INORDERSMgt_LC: Codeunit "BET FN IN ORDERS Mgt";
         //INSLSRPTMgt_LC: Codeunit "BET FN IN SLSRPT Mgt";
         //ININVRPTMgt_LC: Codeunit "BET FN IN INVRPT Mgt";
         //INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
@@ -16,6 +15,7 @@ codeunit 5407704 "BET FN EDI Import Message"
         //INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
         //ININVOICMgt_LC: Codeunit "BET FN IN INVOIC Mgt";
         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+        INORDERSMgt_LC: Codeunit "BET FN IN ORDERS Mgt";
     begin
         if FileName_G = '' then
             exit;
@@ -64,9 +64,9 @@ codeunit 5407704 "BET FN EDI Import Message"
     end;
 
     var
+        HideDialog_G: Boolean;
         FileName_G: Text;
         SourceType_G: Text;
-        HideDialog_G: Boolean;
 
     procedure SetInEdiSourceType(SourceType_P: Text)
     begin

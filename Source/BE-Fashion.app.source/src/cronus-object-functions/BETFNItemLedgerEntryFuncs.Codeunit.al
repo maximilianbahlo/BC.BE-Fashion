@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5232557 "BET FN Item Ledger Entry Funcs"
 {
-    // beterna KWE 20.08.2019 - angelegt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure CheckIfItemVariantHasInventory(var ItemLedgerEntry_PT: Record "Item Ledger Entry"; IsHandled_P: Boolean)
     var

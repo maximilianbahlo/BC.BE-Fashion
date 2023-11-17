@@ -129,8 +129,8 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
 
             trigger OnLookup()
             var
-                WhsReceiptHeader_LT: Record "Warehouse Receipt Header";
                 Item_LT: Record Item;
+                WhsReceiptHeader_LT: Record "Warehouse Receipt Header";
             begin
                 if "BET FN Vendor Item No" <> '' then begin
                     WhsReceiptHeader_LT.Get("No.");
@@ -156,10 +156,10 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
 
             trigger OnValidate()
             var
-                WhsReceiptHeader_LT: Record "Warehouse Receipt Header";
                 Item_LT: Record Item;
-                VendorItemNoInvalidErr: Label 'Vendor Item No. of Item No. %1 is %2,  not %3.', Comment = '%1, %2, %3';
+                WhsReceiptHeader_LT: Record "Warehouse Receipt Header";
                 VendorItemNoAlreadyInUseErr: Label 'Vendor Item No. is used by %1another Vendor.', Comment = '%1';
+                VendorItemNoInvalidErr: Label 'Vendor Item No. of Item No. %1 is %2,  not %3.', Comment = '%1, %2, %3';
             begin
                 WhsReceiptHeader_LT.Get("No.");
 
@@ -200,8 +200,8 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
             var
                 PurchaseLine_LT: Record "Purchase Line";
                 PurchaseLineBuffer_LT: Record "Purchase Line";
-                WhseRcptLineFunctions_LC: Codeunit "BET FN Warehouse Rcpt Ln Funcs";
                 PurchaseLineFlags_LC: Codeunit "BET FN Purchase Line Flags";
+                WhseRcptLineFunctions_LC: Codeunit "BET FN Warehouse Rcpt Ln Funcs";
                 SetOutstandingQtyToZeroQst: Label 'Do Your really want to set the outstanding quantity to "0"?';
             begin
                 TestField("Source Document", "Source Document"::"Purchase Order");

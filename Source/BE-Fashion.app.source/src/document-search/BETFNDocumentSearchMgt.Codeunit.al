@@ -6,9 +6,6 @@
 codeunit 5407520 "BET FN Document Search Mgt."
 {
 
-    trigger OnRun()
-    begin
-    end;
 
     var
         InclArchiv_G: Boolean;
@@ -109,8 +106,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
     var
         AdviceLine_LT: Record "BET FN Advice Line";
         TempPurchHeader_LTT: Record "Purchase Header" temporary;
-        RootDocNo_L: Code[20];
         Copy_L: Boolean;
+        RootDocNo_L: Code[20];
         AdviceLbl: Label 'Advice %1', Comment = '%1';
     begin
         Copy_L := true;
@@ -302,8 +299,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
     var
         PostedAdviceLine_LT: Record "BET FN Posted Advice Line";
         TempPurchHeader_LTT: Record "Purchase Header" temporary;
-        RootDocNo_L: Code[20];
         Copy_L: Boolean;
+        RootDocNo_L: Code[20];
         PostedAdviceLbl: Label 'Posted Advice %1', Comment = '%1';
     begin
         Copy_L := true;
@@ -374,8 +371,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
     var
         PurchLine_LT: Record "Purch. Inv. Line";
         TempPurchHeader_LTT: Record "Purchase Header" temporary;
-        RootDocNo_L: Code[20];
         Copy_L: Boolean;
+        RootDocNo_L: Code[20];
         PostedPurchaseInvoiceLbl: Label 'Posted Purchase Invoice %1', Comment = '%1';
     begin
         Copy_L := true;
@@ -687,10 +684,10 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
     local procedure DetailSearchPostedSInvoices(var DocumentSearch_PT: Record "BET FN Document Search"; SalesInvoiceHeader_PT: Record "Sales Invoice Header"): Boolean
     var
-        SalesInvoiceLine_LT: Record "Sales Invoice Line";
         TempSalesHeader_LTT: Record "Sales Header" temporary;
-        RootDocNo_L: Code[20];
+        SalesInvoiceLine_LT: Record "Sales Invoice Line";
         Copy_L: Boolean;
+        RootDocNo_L: Code[20];
         PostedInvoiceLbl: Label 'Posted Sales Invoice %1', Comment = '%1';
     begin
         Copy_L := true;
@@ -763,8 +760,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
         TempPurchHeader_LTT: Record "Purchase Header" temporary;
         Vendor_LT: Record Vendor;
-        RootDocNo_L: Code[20];
         Copy_L: Boolean;
+        RootDocNo_L: Code[20];
         PostedWhseReceiptLbl: Label 'Posted Whse. Receipt %1 (%2)', Comment = '%1 %2';
     begin
         Copy_L := true;
@@ -834,13 +831,13 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
     local procedure DetailSearchPostedWShpts(var DocumentSearch_PT: Record "BET FN Document Search"; PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header"): Boolean
     var
+        Customer_LT: Record Customer;
         WhseShptLine_LT: Record "Posted Whse. Shipment Line";
         TempSalesHeader_LTT: Record "Sales Header" temporary;
-        Customer_LT: Record Customer;
-        RootDocNo_L: Code[20];
         Copy_L: Boolean;
-        Name_L: Text;
+        RootDocNo_L: Code[20];
         PostedWhseShipmentLbl: Label 'Posted Whse. Shipment %1', Comment = '%1';
+        Name_L: Text;
     begin
         Copy_L := true;
 
@@ -961,10 +958,10 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
     local procedure DetailSearchPurchInvoices(var DocumentSearch_PT: Record "BET FN Document Search"; PurchHeader_PT: Record "Purchase Header"): Boolean
     var
-        PurchLine_LT: Record "Purchase Line";
         TempPurchHeader_LTT: Record "Purchase Header" temporary;
-        RootDocNo_L: Code[20];
+        PurchLine_LT: Record "Purchase Line";
         Copy_L: Boolean;
+        RootDocNo_L: Code[20];
         PurchaseInvoiceLbl: Label 'Purchase Invoice %1', Comment = '%1';
     begin
         Copy_L := true;
@@ -1092,8 +1089,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
     var
         PurchRcptLine_LT: Record "Purch. Rcpt. Line";
         TempPurchHeader_LTT: Record "Purchase Header" temporary;
-        RootDocNo_L: Code[20];
         Copy_L: Boolean;
+        RootDocNo_L: Code[20];
         PurchaseReceiptLbl: Label 'Purchase Receipt %1', Comment = '%1';
     begin
         Copy_L := true;
@@ -1212,8 +1209,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
     local procedure DetailSearchSalesCrMemos(var DocumentSearch_PT: Record "BET FN Document Search"; SalesHeader_PT: Record "Sales Header"): Boolean
     var
-        SalesLine_LT: Record "Sales Line";
         TempSalesHeader_LTT: Record "Sales Header" temporary;
+        SalesLine_LT: Record "Sales Line";
         Copy_L: Boolean;
         RootDocNo_L: Code[20];
         CreditMemoLbl: Label 'Sales Credit Memo %1', Comment = '%1';
@@ -1287,10 +1284,10 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
     local procedure DetailSearchSalesInvoices(var DocumentSearch_PT: Record "BET FN Document Search"; SalesHeader_PT: Record "Sales Header"): Boolean
     var
-        SalesLine_LT: Record "Sales Line";
         TempSalesHeader_LTT: Record "Sales Header" temporary;
-        RootDocNo_L: Code[20];
+        SalesLine_LT: Record "Sales Line";
         Copy_L: Boolean;
+        RootDocNo_L: Code[20];
         InvoiceLbl: Label 'Sales Invoice %1', Comment = '%1';
     begin
         Copy_L := true;
@@ -1418,8 +1415,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
     local procedure DetailSearchSalesReturnOrder(var DocumentSearch_PT: Record "BET FN Document Search"; SalesHeader_PT: Record "Sales Header"): Boolean
     var
-        SalesLine_LT: Record "Sales Line";
         TempSalesHeader_LTT: Record "Sales Header" temporary;
+        SalesLine_LT: Record "Sales Line";
         Copy_L: Boolean;
         RootDocNo_L: Code[20];
         SalesReturnOrderLbl: Label 'Sales Return Order %1', Comment = '%1';
@@ -1493,10 +1490,10 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
     local procedure DetailSearchSalesShpts(var DocumentSearch_PT: Record "BET FN Document Search"; SalesShipmentHeader_PT: Record "Sales Shipment Header"): Boolean
     var
-        SalesShipmentLine_LT: Record "Sales Shipment Line";
         TempSalesHeader_LTT: Record "Sales Header" temporary;
-        RootDocNo_L: Code[20];
+        SalesShipmentLine_LT: Record "Sales Shipment Line";
         Copy_L: Boolean;
+        RootDocNo_L: Code[20];
         ShipmentLbl: Label 'Sales Shipment %1', Comment = '%1';
     begin
         Copy_L := true;
@@ -1567,11 +1564,11 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
     local procedure DetailSearchWhseRcpts(var DocumentSearch_PT: Record "BET FN Document Search"; WhseRcptHeader_PT: Record "Warehouse Receipt Header"): Boolean
     var
-        WhseRcptLine_LT: Record "Warehouse Receipt Line";
         TempPurchHeader_LTT: Record "Purchase Header" temporary;
         Vendor_LT: Record Vendor;
-        RootDocNo_L: Code[20];
+        WhseRcptLine_LT: Record "Warehouse Receipt Line";
         Copy_L: Boolean;
+        RootDocNo_L: Code[20];
         WhseReceiptLbl: Label 'Warehouse Receipt %1', Comment = '%1';
     begin
         Copy_L := true;
@@ -1642,13 +1639,13 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
     local procedure DetailSearchWShpts(var DocumentSearch_PT: Record "BET FN Document Search"; WhseShptHeader_PT: Record "Warehouse Shipment Header"): Boolean
     var
-        WhseShptLine_LT: Record "Warehouse Shipment Line";
-        TempSalesHeader_LTT: Record "Sales Header" temporary;
         Customer_LT: Record Customer;
-        RootDocNo_L: Code[20];
+        TempSalesHeader_LTT: Record "Sales Header" temporary;
+        WhseShptLine_LT: Record "Warehouse Shipment Line";
         Copy_L: Boolean;
-        Name_L: Text;
+        RootDocNo_L: Code[20];
         WhseShipmentLbl: Label 'Warehouse Shipment %1', Comment = '%1';
+        Name_L: Text;
     begin
         Copy_L := true;
 
@@ -1721,37 +1718,37 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
     local procedure GetAssignedPurchDocuments(var PurchHeader_PT: Record "Purchase Header" temporary; LastEntry_P: Integer; var DocumentSearch_PT: Record "BET FN Document Search"; RootDocNo_P: Code[20]; Indentation_P: Integer)
     var
-        TempWhseRcptHeader_LTT: Record "Warehouse Receipt Header" temporary;
-        WhseRcptHeader_LT: Record "Warehouse Receipt Header";
-        WhseRcptLine_LT: Record "Warehouse Receipt Line";
-        PostedWhseRcptLine_LT: Record "Posted Whse. Receipt Line";
-        PostedWhseRcptLine2_LT: Record "Posted Whse. Receipt Line";
-        TempPurchInvoiceHeader_LTT: Record "Purch. Inv. Header" temporary;
-        TempPurchRcptHeader_LTT: Record "Purch. Rcpt. Header" temporary;
         TempAdviceHeader_LTT: Record "BET FN Advice Header" temporary;
         AdviceLine_LT: Record "BET FN Advice Line";
-        PostedAdviceLine_LT: Record "BET FN Posted Advice Line";
         PostedAdviceHeader_LT: Record "BET FN Posted Advice Header";
-        PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
+        PostedAdviceLine_LT: Record "BET FN Posted Advice Line";
+        PostedWhseRcptLine2_LT: Record "Posted Whse. Receipt Line";
+        PostedWhseRcptLine_LT: Record "Posted Whse. Receipt Line";
+        TempPurchInvoiceHeader_LTT: Record "Purch. Inv. Header" temporary;
         PurchInvoiceLine_LT: Record "Purch. Inv. Line";
+        PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
+        TempPurchRcptHeader_LTT: Record "Purch. Rcpt. Header" temporary;
         PurchaseLine_LT: Record "Purchase Line";
         TempSalesHeader_LTT: Record "Sales Header" temporary;
         SalesLine_LT: Record "Sales Line";
-        NextEntryNo_L: Integer;
-        LastAttachedToEntryNo_L: Integer;
-        Found_L: Boolean;
+        TempWhseRcptHeader_LTT: Record "Warehouse Receipt Header" temporary;
+        WhseRcptHeader_LT: Record "Warehouse Receipt Header";
+        WhseRcptLine_LT: Record "Warehouse Receipt Line";
         BelongsToRoot_L: Boolean;
+        Found_L: Boolean;
         OriginalSearched_L: Boolean;
-        j: Integer;
         i: Integer;
-        WhseReceiptLbl: Label 'Warehouse Receipt %1', Comment = '%1';
-        PostedWhseReceiptLbl: Label 'Posted Warehouse Receipt %1 (%2)', Comment = '%1 %2';
-        PurchaseInvoiceLbl: Label 'Purchase Invoice %1', Comment = '%1';
-        PostedPurchaseInvoiceLbl: Label 'Posted Purchase Invoice %1', Comment = '%1';
-        PurchaseShipmentLbl: Label 'Purchase Receipt %1', Comment = '%1';
+        j: Integer;
+        LastAttachedToEntryNo_L: Integer;
+        NextEntryNo_L: Integer;
         AdviceLbl: Label 'Advice %1', Comment = '%1';
         PostedAdviceLbl: Label 'Posted Advice %1', Comment = '%1';
+        PostedPurchaseInvoiceLbl: Label 'Posted Purchase Invoice %1', Comment = '%1';
+        PostedWhseReceiptLbl: Label 'Posted Warehouse Receipt %1 (%2)', Comment = '%1 %2';
+        PurchaseInvoiceLbl: Label 'Purchase Invoice %1', Comment = '%1';
+        PurchaseShipmentLbl: Label 'Purchase Receipt %1', Comment = '%1';
         SalesOrderLbl: Label 'Sales Order (special) %1', Comment = '%1';
+        WhseReceiptLbl: Label 'Warehouse Receipt %1', Comment = '%1';
     begin
         NextEntryNo_L := LastEntry_P;
 
@@ -2290,36 +2287,36 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
     local procedure GetAssignedSalesDocuments(var SalesHeader_PT: Record "Sales Header" temporary; LastEntry_P: Integer; var DocumentSearch_PT: Record "BET FN Document Search"; RootDocNo_P: Code[20]; Indentation_P: Integer)
     var
+        PackageHeaderArchive_LT: Record "BET FN Package Header Archive";
+        PostedWhseShptLine_LT: Record "Posted Whse. Shipment Line";
+        TempPurchaseHeader_LTT: Record "Purchase Header" temporary;
+        PurchaseLine_LT: Record "Purchase Line";
+        TempReturnReceiptHeader_LTT: Record "Return Receipt Header" temporary;
+        TempSalesCrMemoHeader_LTT: Record "Sales Cr.Memo Header" temporary;
+        TempSalesHeader_LTT: Record "Sales Header" temporary;
+        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
+        TempSalesInvoiceHeader_LTT: Record "Sales Invoice Header" temporary;
+        SalesInvoiceLine_LT: Record "Sales Invoice Line";
+        SalesLine_LT: Record "Sales Line";
+        SalesShptHeader_LT: Record "Sales Shipment Header";
+        TempSalesShptHeader_LTT: Record "Sales Shipment Header" temporary;
         TempWhseShptHeader_LTT: Record "Warehouse Shipment Header" temporary;
         WhseShptHeader_LT: Record "Warehouse Shipment Header";
         WhseShptLine_LT: Record "Warehouse Shipment Line";
-        PostedWhseShptLine_LT: Record "Posted Whse. Shipment Line";
-        TempSalesInvoiceHeader_LTT: Record "Sales Invoice Header" temporary;
-        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
-        SalesInvoiceLine_LT: Record "Sales Invoice Line";
-        TempSalesShptHeader_LTT: Record "Sales Shipment Header" temporary;
-        SalesShptHeader_LT: Record "Sales Shipment Header";
-        TempSalesHeader_LTT: Record "Sales Header" temporary;
-        SalesLine_LT: Record "Sales Line";
-        PackageHeaderArchive_LT: Record "BET FN Package Header Archive";
-        TempSalesCrMemoHeader_LTT: Record "Sales Cr.Memo Header" temporary;
-        TempReturnReceiptHeader_LTT: Record "Return Receipt Header" temporary;
-        PurchaseLine_LT: Record "Purchase Line";
-        TempPurchaseHeader_LTT: Record "Purchase Header" temporary;
-        TempSalesShptHeaderByWhseShip: List of [Code[20]];
-        NextEntryNo_L: Integer;
-        LastAttachedToEntryNo_L: Integer;
-        xLastAttachedToEntryNo_L: Integer;
+        BelongsToRoot_L: Boolean;
         Found_L: Boolean;
         OriginalSearched_L: Boolean;
-        BelongsToRoot_L: Boolean;
-        SalesShipmentLbl: Label 'Warehouse Shipment %1', Comment = '%1';
-        PostedSalesShipmentLbl: Label 'Posted Warehouse Shipment %1 (%2)', Comment = '%1 %2';
+        LastAttachedToEntryNo_L: Integer;
+        NextEntryNo_L: Integer;
+        xLastAttachedToEntryNo_L: Integer;
         InvoiceLbl: Label 'Sales Invoice %1', Comment = '%1';
-        PostedInvoiceLbl: Label 'Posted Sales Invoice %1', Comment = '%1';
-        ShipmentLbl: Label 'Sales Shipment %1', Comment = '%1';
         PackageArchiveLbl: Label 'Package Archive %1', Comment = '%1';
+        PostedInvoiceLbl: Label 'Posted Sales Invoice %1', Comment = '%1';
+        PostedSalesShipmentLbl: Label 'Posted Warehouse Shipment %1 (%2)', Comment = '%1 %2';
         PurchaseSpecialLbl: Label 'Purchase Order (special) %1', Comment = '%1';
+        SalesShipmentLbl: Label 'Warehouse Shipment %1', Comment = '%1';
+        ShipmentLbl: Label 'Sales Shipment %1', Comment = '%1';
+        TempSalesShptHeaderByWhseShip: List of [Code[20]];
     begin
         NextEntryNo_L := LastEntry_P;
 
@@ -2966,14 +2963,14 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
     local procedure GetPurchHeader(var DocumentSearch_PT: Record "BET FN Document Search"; var PurchHeaderTemp_PT: Record "Purchase Header" temporary; RootDocNo_P: Code[20]): Boolean
     var
-        PurchHeader_LT: Record "Purchase Header";
-        PurchLine_LT: Record "Purchase Line";
-        PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
-        PurchInvoiceLine_LT: Record "Purch. Inv. Line";
-        WhseRcptLine_LT: Record "Warehouse Receipt Line";
-        PostedWhseRcptLine_LT: Record "Posted Whse. Receipt Line";
         AdviceLine_LT: Record "BET FN Advice Line";
         PostedAdviceLine_LT: Record "BET FN Posted Advice Line";
+        PostedWhseRcptLine_LT: Record "Posted Whse. Receipt Line";
+        PurchInvoiceLine_LT: Record "Purch. Inv. Line";
+        PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
+        PurchHeader_LT: Record "Purchase Header";
+        PurchLine_LT: Record "Purchase Line";
+        WhseRcptLine_LT: Record "Warehouse Receipt Line";
     begin
         PurchHeaderTemp_PT.Reset();
         PurchHeaderTemp_PT.DeleteAll();
@@ -3122,12 +3119,12 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
     local procedure GetPurchHeaderArchive(var DocumentSearch_PT: Record "BET FN Document Search"; var PurchHeaderTemp_PT: Record "Purchase Header" temporary; RootDocNo_P: Code[20]): Boolean
     var
+        PostedWhseRcptLine_LT: Record "Posted Whse. Receipt Line";
+        PurchInvoiceLine_LT: Record "Purch. Inv. Line";
+        PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
         PurchHeaderArchive_LT: Record "Purchase Header Archive";
         PurchLine_LT: Record "Purchase Line";
-        PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
-        PurchInvoiceLine_LT: Record "Purch. Inv. Line";
         WhseRcptLine_LT: Record "Warehouse Receipt Line";
-        PostedWhseRcptLine_LT: Record "Posted Whse. Receipt Line";
     begin
         PurchHeaderTemp_PT.Reset();
         PurchHeaderTemp_PT.DeleteAll();
@@ -3269,13 +3266,13 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
     local procedure GetSalesHeader(var DocumentSearch_PT: Record "BET FN Document Search"; var SalesHeaderTemp_PT: Record "Sales Header" temporary; RootDocNo_P: Code[20]): Boolean
     var
-        SalesHeader_LT: Record "Sales Header";
+        PostedWhseShptLine_LT: Record "Posted Whse. Shipment Line";
         SalesHeader2_LT: Record "Sales Header";
+        SalesHeader_LT: Record "Sales Header";
+        SalesInvoiceLine_LT: Record "Sales Invoice Line";
         SalesLine_LT: Record "Sales Line";
         SalesShptHeader_LT: Record "Sales Shipment Header";
-        SalesInvoiceLine_LT: Record "Sales Invoice Line";
         WhseShptLine_LT: Record "Warehouse Shipment Line";
-        PostedWhseShptLine_LT: Record "Posted Whse. Shipment Line";
     begin
         SalesHeaderTemp_PT.Reset();
         SalesHeaderTemp_PT.DeleteAll();
@@ -3442,12 +3439,12 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
     local procedure GetSalesHeaderArchive(var DocumentSearch_PT: Record "BET FN Document Search"; var SalesHeaderTemp_PT: Record "Sales Header" temporary; RootDocNo_P: Code[20]): Boolean
     var
+        PostedWhseShptLine_LT: Record "Posted Whse. Shipment Line";
         SalesHeaderArchive_LT: Record "Sales Header Archive";
+        SalesInvoiceLine_LT: Record "Sales Invoice Line";
         SalesLine_LT: Record "Sales Line";
         SalesShptHeader_LT: Record "Sales Shipment Header";
-        SalesInvoiceLine_LT: Record "Sales Invoice Line";
         WhseShptLine_LT: Record "Warehouse Shipment Line";
-        PostedWhseShptLine_LT: Record "Posted Whse. Shipment Line";
     begin
         SalesHeaderTemp_PT.Reset();
         SalesHeaderTemp_PT.DeleteAll();
@@ -3678,8 +3675,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
     local procedure InsertPurchHeader(var DocumentSearch_PT: Record "BET FN Document Search"; var PurchHeaderTemp_PT: Record "Purchase Header" temporary; RootDocNo_P: Code[20]; IsArchive_P: Boolean)
     var
-        PurchaseOrderLbl: Label 'Purchase Order %1', Comment = '%1';
         ArchivedPurchaseOrderLbl: Label 'Purchase Order Archive %1', Comment = '%1';
+        PurchaseOrderLbl: Label 'Purchase Order %1', Comment = '%1';
     begin
         DocumentSearch_PT.Init();
         DocumentSearch_PT."Document No." := RootDocNo_P;
@@ -3703,8 +3700,8 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
     local procedure InsertSalesHeader(var DocumentSearch_PT: Record "BET FN Document Search"; var SalesHeaderTemp_PT: Record "Sales Header" temporary; RootDocNo_P: Code[20]; IsArchive_P: Boolean)
     var
-        OrderLbl: Label 'Sales Order %1', Comment = '%1';
         ArchivedOrderLbl: Label 'Sales Order Archive %1', Comment = '%1';
+        OrderLbl: Label 'Sales Order %1', Comment = '%1';
     begin
         if not IsArchive_P then
             InsertDocumentSearch(RootDocNo_P,
@@ -3746,16 +3743,16 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
     local procedure PreSearchPurchDocuments(var DocumentSearch_PT: Record "BET FN Document Search")
     var
-        PurchHeader_LT: Record "Purchase Header";
-        PurchaseHeaderArchive_LT: Record "Purchase Header Archive";
-        PurchInvHeader_LT: Record "Purch. Inv. Header";
-        PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
-        WhseRcptHeader_LT: Record "Warehouse Receipt Header";
-        PostedWhseRcptHeader_LT: Record "Posted Whse. Receipt Header";
         AdviceHeader_LT: Record "BET FN Advice Header";
         PostedAdviceHeader_LT: Record "BET FN Posted Advice Header";
+        PostedWhseRcptHeader_LT: Record "Posted Whse. Receipt Header";
         PurchCrMemoHeader_LT: Record "Purch. Cr. Memo Hdr.";
+        PurchInvHeader_LT: Record "Purch. Inv. Header";
+        PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
+        PurchHeader_LT: Record "Purchase Header";
+        PurchaseHeaderArchive_LT: Record "Purchase Header Archive";
         ReturnShipmentHeader_LT: Record "Return Shipment Header";
+        WhseRcptHeader_LT: Record "Warehouse Receipt Header";
         Found_L: Boolean;
         MaxCount_L: Integer;
     begin
@@ -4325,16 +4322,16 @@ codeunit 5407520 "BET FN Document Search Mgt."
 
     local procedure PreSearchSalesDocuments(var DocumentSearch_PT: Record "BET FN Document Search")
     var
+        PostedWhseShptHeader_LT: Record "Posted Whse. Shipment Header";
+        ReturnReceiptHeader_LT: Record "Return Receipt Header";
+        SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
         SalesHeader_LT: Record "Sales Header";
         SalesHeaderArchive_LT: Record "Sales Header Archive";
-        WhseShptHeader_LT: Record "Warehouse Shipment Header";
-        PostedWhseShptHeader_LT: Record "Posted Whse. Shipment Header";
-        SalesShptHeader_LT: Record "Sales Shipment Header";
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";
-        SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
-        ReturnReceiptHeader_LT: Record "Return Receipt Header";
-        MaxCount_L: Integer;
+        SalesShptHeader_LT: Record "Sales Shipment Header";
+        WhseShptHeader_LT: Record "Warehouse Shipment Header";
         Found_L: Boolean;
+        MaxCount_L: Integer;
     begin
         Indentation_G := 0;
 

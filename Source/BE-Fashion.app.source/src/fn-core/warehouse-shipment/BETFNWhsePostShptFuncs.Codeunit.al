@@ -4,14 +4,12 @@
 /// </summary>
 codeunit 5079445 "BET FN Whse Post Shpt Funcs"
 {
-    trigger OnRun()
-    begin
-    end;
+
 
     procedure CheckBeforePosting(var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line")
     var
-        WhseShptHeader_LT: Record "Warehouse Shipment Header";
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        WhseShptHeader_LT: Record "Warehouse Shipment Header";
         CustomerBlockReasonMgt_LC: Codeunit "BET FN Customer Block Rsn Mgt";
         BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
         WhseShipmentMustBeReleasedBeforePrintingErr: Label 'Warehouse Shipment ''%1'' must be released before posting.', Comment = '%1';
@@ -43,8 +41,8 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
     procedure CheckQty_FN(WhsShipHeader_PT: Record "Warehouse Shipment Header")
     var
         PackageLine_LT: Record "BET FN Package Line";
-        QuantityWhseShipmentQst: Label 'Attention: Quantity in Warehouse Shipment %1, Quantity in Package %2. Post anyway?', Comment = '%1 %2';
         CancelledByUserErr: Label 'Cancelled by User.';
+        QuantityWhseShipmentQst: Label 'Attention: Quantity in Warehouse Shipment %1, Quantity in Package %2. Post anyway?', Comment = '%1 %2';
     begin
         WhsShipHeader_PT.CalcFields("BET FN Total Quantity Outstd");
         PackageLine_LT.Reset();
@@ -317,8 +315,8 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
     /// <param name="WhseShptHeaderParam_PT"></param>
     procedure DeleteWhseShptLines(var WhseShptHeaderParam_PT: Record "Warehouse Shipment Header")
     var
-        WhsShpLineDelete_LT: Record "Warehouse Shipment Line";
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        WhsShpLineDelete_LT: Record "Warehouse Shipment Line";
     begin
         FashionSetup_LT.Get();
         WhsShpLineDelete_LT.Reset();
@@ -400,8 +398,8 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
     /// <param name="IsHandled"></param>
     procedure CheckIfPostWhseJnlLine(var PostedWhseShipmentLine: Record "Posted Whse. Shipment Line"; var TempTrackingSpecification: Record "Tracking Specification" temporary; var IsHandled: Boolean)
     var
-        BETFNWarehouseJnlLnBuf: Codeunit "BET FN Warehouse Jnl Ln Buf";
         BETFNTransferCustomerMgt: Codeunit "BET FN Transfer Customer Mgt";
+        BETFNWarehouseJnlLnBuf: Codeunit "BET FN Warehouse Jnl Ln Buf";
     begin
         if (not BETFNTransferCustomerMgt.CheckPostWhseJnlForTransferCustomer(PostedWhseShipmentLine)) then
             // [transfer-customer] [innercompany-posting] Keine Buchung von Lagerplatzposten für Umlagerungsdebitoren + Innercompany (Uml. per Rechnung). Buchung der Posten erfolgt aus VK-Rechnung.

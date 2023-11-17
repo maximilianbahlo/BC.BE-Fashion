@@ -17,7 +17,7 @@ page 5079344 "BET FN Washing Labels"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
@@ -25,57 +25,47 @@ page 5079344 "BET FN Washing Labels"
 
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Picture; Rec.Picture)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture.';
+                    ToolTip = 'Specifies the Picture.';
                 }
                 field("Washing Type"; Rec."Washing Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Washing Type.';
+                    ToolTip = 'Specifies the Washing Type.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Long Text"; Rec."Long Text")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Long Text.';
+                    ToolTip = 'Specifies the Long Text.';
                 }
                 field("Picture Text"; Rec."Picture Text")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture Text.';
+                    ToolTip = 'Specifies the Picture Text.';
                     Visible = false;
                 }
                 field(Fontsize; Rec.Fontsize)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Fontsize.';
+                    ToolTip = 'Specifies the Fontsize.';
                     Visible = false;
                 }
                 field(Width; Rec.Width)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Width.';
+                    ToolTip = 'Specifies the Width.';
                     Visible = false;
                 }
                 field(Height; Rec.Height)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Height.';
+                    ToolTip = 'Specifies the Height.';
                     Visible = false;
                 }
                 field(Sequence; Rec.Sequence)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sequence.';
+                    ToolTip = 'Specifies the Sequence.';
                 }
             }
             group(Control1117300002)
@@ -84,8 +74,7 @@ page 5079344 "BET FN Washing Labels"
 
                 field(Picture_big; Rec.Picture)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture.';
+                    ToolTip = 'Specifies the Picture.';
                 }
             }
         }

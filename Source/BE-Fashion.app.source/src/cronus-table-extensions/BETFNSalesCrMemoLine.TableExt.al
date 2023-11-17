@@ -31,7 +31,7 @@ tableextension 5232708 "BET FN Sales Cr Memo Line" extends "Sales Cr.Memo Line"
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = if (Type = const(Item),
-                                "No." = filter(<> '')) "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = field("No."))
+                                "No." = filter(<> '')) "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("No."))
             else
             if (Type = const(Item),
                                          "No." = filter(= '')) "BET FN Size Runs Total";
@@ -454,7 +454,7 @@ tableextension 5232708 "BET FN Sales Cr Memo Line" extends "Sales Cr.Memo Line"
         {
             DataClassification = CustomerContent;
             Caption = 'Ship-to Code';
-            TableRelation = "Ship-to Address".Code where("Customer No." = FIELD("Sell-to Customer No."));
+            TableRelation = "Ship-to Address".Code where("Customer No." = field("Sell-to Customer No."));
         }
         field(5079410; "BET FN Ship To Cntry Rgn Code"; Code[10])
         {

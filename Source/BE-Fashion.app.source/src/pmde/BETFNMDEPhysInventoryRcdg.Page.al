@@ -13,18 +13,17 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
     SourceTable = "BET FN MDE Process";
     SourceTableTemporary = true;
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
             {
-                ApplicationArea = All;
             }
             usercontrol(BETADDButton; "BET ADD Button")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -38,7 +37,6 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
             }
             usercontrol(BETFNScanField; "BET ADD ScanField")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -52,7 +50,6 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
             }
             usercontrol(BETADDToggleSwitch; "BET ADD ToggleSwitch")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -66,51 +63,43 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
             }
             field("Location Code"; Rec."Location Code")
             {
-                ApplicationArea = All;
                 ToolTip = 'Specifies the current Location.';
                 Editable = false;
             }
             field("Phys. Inventory Order No."; Rec."Phys. Inventory Order No.")
             {
-                ApplicationArea = All;
                 Caption = 'Order No.';
                 ToolTip = 'Specifies the current inventory order number.';
                 Editable = false;
             }
             field("Phys. Inventory Recording No."; Rec."Phys. Inventory Recording No.")
             {
-                ApplicationArea = All;
                 Caption = 'Recording No.';
                 ToolTip = 'Specifies the current recording no.';
                 Editable = false;
             }
             field("Item No."; Rec."Item No.")
             {
-                ApplicationArea = All;
                 ToolTip = 'Specifies the current item number.';
                 Editable = false;
             }
             field(Colour; Rec.Colour)
             {
-                ApplicationArea = All;
                 ToolTip = 'Specifies the current colour of the current Item.';
                 Editable = false;
             }
             field("Size Run"; Rec."Size Run")
             {
-                ApplicationArea = All;
                 ToolTip = 'Specifies the current size run.';
                 Editable = false;
             }
             field(Size; Rec.Size)
             {
-                ApplicationArea = All;
                 ToolTip = 'Specifies the current size.';
                 Editable = false;
             }
             field(Quantity; Rec.Quantity)
             {
-                ApplicationArea = All;
                 ToolTip = 'Specifies the current quantity.';
 
                 trigger OnValidate()
@@ -130,11 +119,10 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Select Location")
             {
-                ApplicationArea = All;
                 Caption = 'Select Location';
                 Image = Warehouse;
                 ToolTip = 'Select manual Location';
@@ -148,7 +136,6 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
             }
             action("Select Phys. Inventory Order")
             {
-                ApplicationArea = All;
                 Caption = 'Select Phys. Inventory Order';
                 Image = PhysicalInventory;
                 ToolTip = 'Select manual Phys. Inventory Order';
@@ -162,7 +149,6 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
             }
             action("Select Phys. Inventory Recording")
             {
-                ApplicationArea = All;
                 Caption = 'Select Phys. Inventory Recording';
                 Image = PhysicalInventoryLedger;
                 ToolTip = 'Select manual Phys. Inventory Recording';
@@ -171,12 +157,11 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
                 begin
                     SelectPhysInvtRec(Rec);
                     if (Rec."Phys. Inventory Recording No." <> 0) and (Rec."Phys. Inventory Recording No." <> xRec."Phys. Inventory Recording No.") then
-                        RecordingScan(Rec, format(Rec."Phys. Inventory Recording No."));
+                        RecordingScan(Rec, Format(Rec."Phys. Inventory Recording No."));
                 end;
             }
             action("Insert Quantity")
             {
-                ApplicationArea = All;
                 Caption = 'Insert Quantity';
                 Image = Calculate;
                 ToolTip = 'Select manual Insert Quantity';
@@ -187,11 +172,10 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
                 end;
             }
         }
-        area(navigation)
+        area(Navigation)
         {
             action("Scan Result")
             {
-                ApplicationArea = All;
                 Caption = 'Scan Result';
                 Image = BarCode;
                 ToolTip = 'Show the current Scan Result';
@@ -246,14 +230,14 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
 
     var
         TempMDEProcess_GTT: Record "BET FN MDE Process" temporary;
-        ScanState_G: Option Bin,Item,Location,"Phys.Inventory",Recording;
         Cancel_G: Boolean;
         DeactivateScan_G: Boolean;
-        RecordingLbl: Label 'Recording';
-        InventoryOrderLbl: Label 'Phys. Inventory Order';
-        newRecordingLbl: Label 'New Recording';
-        ItemLbl: Label 'Item';
         ChooseLocationLbl: Label 'Choose Location';
+        InventoryOrderLbl: Label 'Phys. Inventory Order';
+        ItemLbl: Label 'Item';
+        newRecordingLbl: Label 'New Recording';
+        RecordingLbl: Label 'Recording';
+        ScanState_G: Option Bin,Item,Location,"Phys.Inventory",Recording;
 
     local procedure InitializeButton()
     begin
@@ -397,8 +381,8 @@ page 5407712 "BET FN MDE Phys Inventory Rcdg"
     local procedure RecordingScan(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text)
     var
         MDEPhysInventoryMgt_LC: Codeunit "BET FN MDE Phys Inventory Mgt";
-        ErrorMessage_L: Text;
         Value2: Integer;
+        ErrorMessage_L: Text;
     begin
         if not Evaluate(Value2, Value_P) then
             Value2 := 0;

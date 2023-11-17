@@ -6,12 +6,11 @@ page 5407579 "BET FN Standard Dialog"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             field(ValueText; ValueText)
             {
                 Visible = VisibleText;
-                ApplicationArea = all;
                 ToolTip = 'Specify an value as text.';
                 CaptionClass = CaptionValueText;
             }
@@ -32,7 +31,7 @@ page 5407579 "BET FN Standard Dialog"
     end;
 
     var
-        ValueText: Text;
-        CaptionValueText: Text;
         VisibleText: Boolean;
+        CaptionValueText: Text;
+        ValueText: Text;
 }

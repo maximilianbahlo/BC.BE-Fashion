@@ -6,15 +6,14 @@
 table 5079422 "BET FN Email Document Entry"
 {
     Caption = 'Email Document Entry';
-    DrillDownPageID = "BET FN Email Document Entries";
-    LookupPageID = "BET FN Email Document Entries";
+    DrillDownPageId = "BET FN Email Document Entries";
+    LookupPageId = "BET FN Email Document Entries";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Entry No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Entry No.';
             AutoIncrement = true;
         }
@@ -28,30 +27,25 @@ table 5079422 "BET FN Email Document Entry"
         }
         field(10; "Source Type"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Type';
             Editable = false;
         }
         field(11; "Entry Type"; Enum "BET FN Email Doc. Entry Type")
         {
-            DataClassification = CustomerContent;
             Caption = 'Entry Type';
             Editable = false;
         }
         field(13; "Source SystemId"; Guid)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source SystemId';
             Editable = false;
         }
         field(20; "Error Email Sent"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Error Email Sent';
         }
         field(21; "Email Sent"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'E-Mail sent';
 
             trigger OnValidate()
@@ -67,17 +61,14 @@ table 5079422 "BET FN Email Document Entry"
         }
         field(22; "Email Sent at"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Email send date';
         }
         field(23; "Email Sent time"; Time)
         {
-            DataClassification = CustomerContent;
             Caption = 'Email send date';
         }
         field(24; "Reset Email Send"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Reset E-Mail sent';
 
             trigger OnValidate()
@@ -93,17 +84,14 @@ table 5079422 "BET FN Email Document Entry"
         }
         field(25; "Reset Email Send at"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'E-mail sent reset date';
         }
         field(26; "Reset Email Send time"; Time)
         {
-            DataClassification = CustomerContent;
             Caption = 'E-mail sent reset time';
         }
         field(30; "Created Entry Manual"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Manually created Entry';
         }
     }

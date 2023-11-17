@@ -5,9 +5,6 @@
 codeunit 5138652 "BET FN IN REMADV Mgt"
 {
 
-    trigger OnRun()
-    begin
-    end;
 
     [Obsolete('#27999 Pending removal - Replaced by procedure ImportFromFile2', '23.0')]
     procedure ImportFromFile(FileName_P: Text[250])
@@ -17,30 +14,30 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
 
     procedure ImportFromFile2(FileName_P: Text[2048])
     var
-        INREMADVHeader_LT: Record "BET FN IN REMADV Header";
-        INREMADVHeaderBuffer_LT: Record "BET FN IN REMADV Header";
-        INREMADVLine_LT: Record "BET FN IN REMADV Line";
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";
         EDISetup_LT: Record "BET FN EDI Setup";
+        INREMADVHeader_LT: Record "BET FN IN REMADV Header";
+        INREMADVHeaderBuffer_LT: Record "BET FN IN REMADV Header";
         TempINREMADVHeader_LTT: Record "BET FN IN REMADV Header" temporary;
+        INREMADVLine_LT: Record "BET FN IN REMADV Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        Window_L: Dialog;
+        LineIndex_L: Integer;
+        NextLineNo_L: Integer;
         BETFNEDIStorage: Interface "BET FN EDI Storage";
+        CouldNotBeOpenedErr: Label 'Could not be opened.';
+        ImportFromFileTxt: Label 'Import from file';
+        UnexpectedRecordKeyErr: Label 'Unexpected Record Key on line %1', Comment = '%1';
+        UnknownRecordKeyErr: Label 'Unknown Record Key on line %1', Comment = '%1';
         ImportFileList: List of [Text];
         ConstSeparator_L: Text[1];
-        ConstKeyInformation_L: Text[6];
         ConstKeyHeader_L: Text[6];
+        ConstKeyInformation_L: Text[6];
         ConstKeyLine_L: Text[6];
         ConstKeySum_L: Text[6];
-        Window_L: Dialog;
-        Line_L: Text[1024];
-        LineIndex_L: Integer;
-        RecordKey_L: Text[6];
-        NextLineNo_L: Integer;
         PreviousRecordKey_L: Text[6];
-        CouldNotBeOpenedErr: Label 'Could not be opened.';
-        UnexpectedRecordKeyErr: Label 'Unexpected Record Key on line %1', Comment = '%1';
-        ImportFromFileTxt: Label 'Import from file';
-        UnknownRecordKeyErr: Label 'Unknown Record Key on line %1', Comment = '%1';
+        RecordKey_L: Text[6];
+        Line_L: Text[1024];
     begin
         EDISetup_LT.Get();
         EDISetup_LT.TestField(Separator);
@@ -175,20 +172,20 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
     var
         EDIParticipant_LT: Record "BET FN GLN Participants";
         INREMADVLine_LT: Record "BET FN IN REMADV Line";
+        GLSetup_LT: Record "General Ledger Setup";
+        SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
         SalesHeader_LT: Record "Sales Header";
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";
-        SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
-        GLSetup_LT: Record "General Ledger Setup";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        DateBuffer_L: Date;
-        CodeBuffer_L: Code[10];
         HasAtLeastOneError_L: Boolean;
+        CodeBuffer_L: Code[10];
+        DateBuffer_L: Date;
         DecimalBuffer_L: Decimal;
+        ErrorInLineErr: Label 'Error in line %1', Comment = '%1';
         ExistingTxt: Label ' existing';
+        NoLinesFoundErr: Label 'No lines found';
         NotExistingTxt: Label ' not existing';
         ThereAreSeveralDocumentsWithNoErr: Label 'There are several documents with No. ';
-        NoLinesFoundErr: Label 'No lines found';
-        ErrorInLineErr: Label 'Error in line %1', Comment = '%1';
     begin
         // Prüfung Kopfdaten
         DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INREMADVHeader_PT."Payment Advice Date");

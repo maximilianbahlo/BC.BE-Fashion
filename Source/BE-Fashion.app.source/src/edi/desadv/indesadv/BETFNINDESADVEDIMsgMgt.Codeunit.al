@@ -1,8 +1,6 @@
 codeunit 5079349 "BET FN IN DESADV EDI Msg. Mgt." implements "BET FN IN EDI Message"
 {
-    trigger OnRun()
-    begin
-    end;
+
 
     procedure Import(FileName: Text; HideDialog: Boolean)
     var

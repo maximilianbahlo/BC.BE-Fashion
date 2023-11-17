@@ -6,18 +6,18 @@ page 5407508 "BET FN Scanpage Create Package"
 {
     Caption = 'Scanpage Create Package';
     PageType = CardPart;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(ScanFrame_N)
             {
                 Caption = 'Ceate Package';
                 field(InputWS_N; WhsShipNo_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the InputWS_N.';
+                    ToolTip = 'Specifies the InputWS_N.';
                     Caption = 'Input WS-No.';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -54,8 +54,8 @@ page 5407508 "BET FN Scanpage Create Package"
     }
 
     var
-        WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
         PackageHeader_GT: Record "BET FN Package Header";
+        WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
         LogisticMgt_GC: Codeunit "BET FN General Scan Mgt";
         WhsShipNo_G: Code[20];
 

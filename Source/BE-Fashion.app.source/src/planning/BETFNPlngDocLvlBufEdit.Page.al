@@ -17,35 +17,31 @@ page 5138647 "BET FN Plng Doc Lvl Buf Edit"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field("Planning Document No."; Rec."Planning Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Planning Document No.';
+                    ToolTip = 'Specifies the Planning Document No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Planning Document Level"; Rec."Planning Document Level")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Planning Document Level.';
+                    ToolTip = 'Specifies the Planning Document Level.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Index Code"; Rec."Index Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Index Code.';
+                    ToolTip = 'Specifies the Index Code.';
                     Editable = false;
                 }
                 field(Active; Rec.Active)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Active.';
+                    ToolTip = 'Specifies the Active.';
 
                     trigger OnValidate()
                     begin
@@ -54,8 +50,7 @@ page 5138647 "BET FN Plng Doc Lvl Buf Edit"
                 }
                 field("Index Description"; Rec."Index Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Index Description.';
+                    ToolTip = 'Specifies the Index Description.';
                 }
             }
         }
@@ -63,13 +58,12 @@ page 5138647 "BET FN Plng Doc Lvl Buf Edit"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Activate all")
             {
-                ApplicationArea = All;
                 Caption = 'Activate all';
-                Tooltip = 'Activate all';
+                ToolTip = 'Activate all';
                 Image = Start;
 
                 trigger OnAction()
@@ -113,9 +107,9 @@ page 5138647 "BET FN Plng Doc Lvl Buf Edit"
     var
         PlanDoc_LT: Record "BET FN Planning Document";
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
-        DocNo_L: Text[30];
         vert_L: Integer;
         PlanDocNotFoundErr: Label 'Planning Document not found.';
+        DocNo_L: Text[30];
     begin
         Rec.FilterGroup(2);
         if not Evaluate(DocNo_L, Rec.GetFilter("Planning Document No.")) then

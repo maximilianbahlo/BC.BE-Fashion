@@ -4,18 +4,13 @@
 /// </summary>
 codeunit 5138676 "BET FN Complete IC Inbx Funcs"
 {
-    // beterna SKe 05.07.2019 - erstellt.
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure ProcessICInboxTransaction(var ICInboxTransaction_PT: Record "IC Inbox Transaction")
     var
         ICSetup_LT: Record "BET FN Intercompany Setup";
-        ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
         BETFNICDSFNICMgt: Codeunit "BET FN ICDS FN IC Mgt.";
+        ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
     begin
         // beterna SKe 05.07.2019
         // FN IC IC Inbox Verarbeitung

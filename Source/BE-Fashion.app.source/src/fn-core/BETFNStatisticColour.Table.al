@@ -8,25 +8,22 @@ table 5079218 "BET FN Statistic Colour"
     // beterna KWE 25.04.19 - Code-Isolierung: .NET Codeunit entfernt und durch ColorFunctions_GC ersetzt
 
     Caption = 'Statistic Colour';
-    DrillDownPageID = "BET FN Statistic Colours";
-    LookupPageID = "BET FN Statistic Colours";
+    DrillDownPageId = "BET FN Statistic Colours";
+    LookupPageId = "BET FN Statistic Colours";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(2; Description; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(5138670; "RGB Value"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'RGB Value';
             Description = 'PDM';
 
@@ -39,7 +36,6 @@ table 5079218 "BET FN Statistic Colour"
         }
         field(5138671; "RGB Value (Red)"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'RGB Value (Red)';
             Description = 'PDM';
 
@@ -51,7 +47,6 @@ table 5079218 "BET FN Statistic Colour"
         }
         field(5138672; "RGB Value (Green)"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'RGB Value (Green)';
             Description = 'PDM';
 
@@ -63,7 +58,6 @@ table 5079218 "BET FN Statistic Colour"
         }
         field(5138673; "RGB Value (Blue)"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'RGB Value (Blue)';
             Description = 'PDM';
 
@@ -73,11 +67,10 @@ table 5079218 "BET FN Statistic Colour"
                 ValidateColour("RGB Value");
             end;
         }
-        field(5138674; Picture; BLOB)
+        field(5138674; Picture; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
     }
 

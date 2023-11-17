@@ -13,38 +13,33 @@ page 5079323 "BET FN Label Prt Job Trkg Lns"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Item)
             {
                 Caption = 'Item';
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
                     Editable = false;
                     ToolTip = 'Specifies the number of the item of the assigned label print job line.';
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ApplicationArea = All;
                     Editable = false;
                     ToolTip = 'Specifies the variant of the item of the assigned label print job line.';
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ApplicationArea = All;
                     Editable = false;
                     ToolTip = 'Specifies the colour of the item of the assigned label print job line.';
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ApplicationArea = All;
                     Editable = false;
                     ToolTip = 'Specifies the size run of the item of the assigned label print job line.';
                 }
                 field(Size; Rec.Size)
                 {
-                    ApplicationArea = All;
                     Editable = false;
                     ToolTip = 'Specifies the size of the item of the assigned label print job line.';
                 }
@@ -54,7 +49,6 @@ page 5079323 "BET FN Label Prt Job Trkg Lns"
                 Caption = 'Quantity';
                 field(LabelPrintJobQty_G; LabelPrintJobQty_G)
                 {
-                    ApplicationArea = All;
                     Caption = 'Quantity';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -62,7 +56,6 @@ page 5079323 "BET FN Label Prt Job Trkg Lns"
                 }
                 field(LabelPrintJobTrackingQty_G; LabelPrintJobTrackingQty_G)
                 {
-                    ApplicationArea = All;
                     Caption = 'Tracking Quantity';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -70,7 +63,6 @@ page 5079323 "BET FN Label Prt Job Trkg Lns"
                 }
                 field(OutstandingQty_G; OutstandingQty_G)
                 {
-                    ApplicationArea = All;
                     Caption = 'Outstanding Quantity';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -81,17 +73,14 @@ page 5079323 "BET FN Label Prt Job Trkg Lns"
             {
                 field("Serial No."; Rec."Serial No.")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the serial number associated with the line.';
                 }
                 field("Lot No."; Rec."Lot No.")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the lot number of the item being handled for the associated document line.';
                 }
                 field(Control5079209; Rec.Quantity)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the number of labels that should be printed for this tracking line.';
 
                     trigger OnValidate()
@@ -101,7 +90,6 @@ page 5079323 "BET FN Label Prt Job Trkg Lns"
                 }
                 field("Line No."; Rec."Line No.")
                 {
-                    ApplicationArea = All;
                     Editable = false;
                     ToolTip = 'Specifies the line number of the tracking line.';
                 }

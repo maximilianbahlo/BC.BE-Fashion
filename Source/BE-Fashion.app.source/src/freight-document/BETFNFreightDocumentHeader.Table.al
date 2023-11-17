@@ -7,15 +7,14 @@ table 5079332 "BET FN Freight Document Header"
     // BLOCK Start Field 1000 for Archive
 
     Caption = 'Freight Document Header';
-    DrillDownPageID = "BET FN Freight Documents";
-    LookupPageID = "BET FN Freight Documents";
+    DrillDownPageId = "BET FN Freight Documents";
+    LookupPageId = "BET FN Freight Documents";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -34,14 +33,12 @@ table 5079332 "BET FN Freight Document Header"
         {
 
             Caption = 'Description';
-            DataClassification = CustomerContent;
         }
         field(5; "Shipping Agent Code"; Code[10])
         {
 
-            AccessByPermission = TableData "Shipping Agent Services" = R;
+            AccessByPermission = tabledata "Shipping Agent Services" = R;
             Caption = 'Shipping Agent Code';
-            DataClassification = CustomerContent;
             TableRelation = "Shipping Agent";
 
             trigger OnValidate()
@@ -57,7 +54,6 @@ table 5079332 "BET FN Freight Document Header"
         {
 
             Caption = 'Shipping Agent Service Code';
-            DataClassification = CustomerContent;
             TableRelation = "Shipping Agent Services".Code where("Shipping Agent Code" = field("Shipping Agent Code"));
 
             trigger OnValidate()
@@ -68,7 +64,7 @@ table 5079332 "BET FN Freight Document Header"
         field(7; "Shipping Agent Name"; Text[50])
         {
 
-            CalcFormula = lookup("Shipping Agent".Name WHERE(Code = field("Shipping Agent Code")));
+            CalcFormula = lookup("Shipping Agent".Name where(Code = field("Shipping Agent Code")));
             Caption = 'Shipping Agent Name';
             Editable = false;
             FieldClass = FlowField;
@@ -95,7 +91,6 @@ table 5079332 "BET FN Freight Document Header"
         {
 
             Caption = 'Shipment Date Filter';
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             var
@@ -114,7 +109,6 @@ table 5079332 "BET FN Freight Document Header"
         {
 
             Caption = 'Customer No.';
-            DataClassification = CustomerContent;
             TableRelation = Customer;
 
             trigger OnValidate()
@@ -136,74 +130,62 @@ table 5079332 "BET FN Freight Document Header"
         {
 
             Caption = 'No. Series';
-            DataClassification = CustomerContent;
             TableRelation = "No. Series";
         }
         field(20; "License plate truck"; Text[20])
         {
 
             Caption = 'License plate truck';
-            DataClassification = CustomerContent;
         }
         field(21; "Seal Number"; Text[30])
         {
 
             Caption = 'Seal Number';
-            DataClassification = CustomerContent;
         }
         field(30; "Logistic Document are to post"; Boolean)
         {
 
             Caption = 'Logistic Document are to post';
-            DataClassification = CustomerContent;
         }
         field(100; "Ship-to Name"; Text[100])
         {
 
             Caption = 'Ship-to Name';
-            DataClassification = CustomerContent;
         }
         field(101; "Ship-to Name 2"; Text[50])
         {
 
             Caption = 'Ship-to Name 2';
-            DataClassification = CustomerContent;
         }
         field(102; "Ship-to Name 3"; Text[50])
         {
 
             Caption = 'Ship-to Name 3';
-            DataClassification = CustomerContent;
         }
         field(103; "Ship-to Address"; Text[100])
         {
 
             Caption = 'Ship-to Address';
-            DataClassification = CustomerContent;
         }
         field(104; "Ship-to Address 2"; Text[50])
         {
 
             Caption = 'Ship-to Address 2';
-            DataClassification = CustomerContent;
         }
         field(105; "Ship-to City"; Text[100])
         {
 
             Caption = 'Ship-to City';
-            DataClassification = CustomerContent;
         }
         field(106; "Ship-to Contact"; Text[50])
         {
 
             Caption = 'Ship-to Contact';
-            DataClassification = CustomerContent;
         }
         field(107; "Ship-to Post Code"; Code[20])
         {
 
             Caption = 'Ship-to Post Code';
-            DataClassification = CustomerContent;
             TableRelation = "Post Code";
             //This property is currently not supported
             //TestTableRelation = false;
@@ -213,20 +195,17 @@ table 5079332 "BET FN Freight Document Header"
         {
 
             Caption = 'Ship-to County';
-            DataClassification = CustomerContent;
         }
         field(109; "Ship-to Country/Region Code"; Code[10])
         {
 
             Caption = 'Ship-to Country/Region Code';
-            DataClassification = CustomerContent;
             TableRelation = "Country/Region";
         }
         field(120; Status; Option)
         {
 
             Caption = 'Status';
-            DataClassification = CustomerContent;
             Editable = false;
             OptionCaption = 'Open,Released';
             OptionMembers = Open,Released;
@@ -235,21 +214,18 @@ table 5079332 "BET FN Freight Document Header"
         {
 
             Caption = 'Created Date';
-            DataClassification = CustomerContent;
             Editable = false;
         }
         field(501; "Created Time"; Time)
         {
 
             Caption = 'Created Time';
-            DataClassification = CustomerContent;
             Editable = false;
         }
         field(502; "Created by user"; Text[50])
         {
 
             Caption = 'Created by user';
-            DataClassification = CustomerContent;
             Editable = false;
 
             trigger OnValidate()
@@ -267,21 +243,18 @@ table 5079332 "BET FN Freight Document Header"
         {
 
             Caption = 'Printed Date';
-            DataClassification = CustomerContent;
             Editable = false;
         }
         field(601; "Printed Time"; Time)
         {
 
             Caption = 'Printed Time';
-            DataClassification = CustomerContent;
             Editable = false;
         }
         field(602; "Printed by user"; Text[50])
         {
 
             Caption = 'Printed by user';
-            DataClassification = CustomerContent;
             Editable = false;
 
             trigger OnValidate()
@@ -299,31 +272,26 @@ table 5079332 "BET FN Freight Document Header"
         {
 
             Caption = 'Name';
-            DataClassification = CustomerContent;
         }
         field(701; "Sender Name 2"; Text[50])
         {
 
             Caption = 'Name 2';
-            DataClassification = CustomerContent;
         }
         field(702; "Sender Address"; Text[100])
         {
 
             Caption = 'Address';
-            DataClassification = CustomerContent;
         }
         field(703; "Sender Address 2"; Text[50])
         {
 
             Caption = 'Address 2';
-            DataClassification = CustomerContent;
         }
         field(704; "Sender City"; Text[30])
         {
 
             Caption = 'City';
-            DataClassification = CustomerContent;
             TableRelation = if ("Sender Country/Region Code" = const('')) "Post Code".City
             else
             if ("Sender Country/Region Code" = filter(<> '')) "Post Code".City where("Country/Region Code" = field("Sender Country/Region Code"));
@@ -342,33 +310,28 @@ table 5079332 "BET FN Freight Document Header"
         {
 
             Caption = 'Phone No.';
-            DataClassification = CustomerContent;
             ExtendedDatatype = PhoneNo;
         }
         field(706; "Sender Phone No. 2"; Text[30])
         {
 
             Caption = 'Phone No. 2';
-            DataClassification = CustomerContent;
             ExtendedDatatype = PhoneNo;
         }
         field(707; "Sender Telex No."; Text[30])
         {
 
             Caption = 'Telex No.';
-            DataClassification = CustomerContent;
         }
         field(708; "Sender Fax No."; Text[30])
         {
 
             Caption = 'Fax No.';
-            DataClassification = CustomerContent;
         }
         field(709; "Sender Post Code"; Code[20])
         {
 
             Caption = 'Post Code';
-            DataClassification = CustomerContent;
             TableRelation = if ("Sender Country/Region Code" = const('')) "Post Code".Code
             else
             if ("Sender Country/Region Code" = filter(<> '')) "Post Code".Code where("Country/Region Code" = field("Sender Country/Region Code"));
@@ -387,27 +350,23 @@ table 5079332 "BET FN Freight Document Header"
         {
 
             Caption = 'County';
-            DataClassification = CustomerContent;
         }
         field(711; "Sender Country/Region Code"; Code[10])
         {
 
             Caption = 'Country/Region Code';
-            DataClassification = CustomerContent;
             TableRelation = "Country/Region";
         }
         field(800; "Posted No. Series"; Code[20])
         {
 
             Caption = 'Posted No. Series';
-            DataClassification = CustomerContent;
             TableRelation = "No. Series";
         }
         field(801; "Posted No."; Code[20])
         {
 
             Caption = 'Posted No.';
-            DataClassification = CustomerContent;
         }
     }
 
@@ -470,8 +429,8 @@ table 5079332 "BET FN Freight Document Header"
 
     procedure AssistEdit(OldFreightDocHeader_PT: Record "BET FN Freight Document Header"): Boolean
     var
-        FreightDocumentHeader_LT: Record "BET FN Freight Document Header";
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        FreightDocumentHeader_LT: Record "BET FN Freight Document Header";
         NoSeriesManagement_LC: Codeunit NoSeriesManagement;
     begin
         FreightDocumentHeader_LT := Rec;

@@ -10,33 +10,28 @@ page 5581083 "BET FN Whse. Receipt Packages"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(General)
             {
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the number of the document.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the no. of the vendor that created the packages.';
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the name of the vendor that created the packages.';
                 }
                 field("Total Quantity"; Rec."Total Quantity")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the total quantity of items in the package.';
                 }
                 field("Package Preacquisition No."; Rec."Package Preacquisition No.")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the number of the package preacquisition document from which the package was created.';
                 }
             }
@@ -51,7 +46,6 @@ page 5581083 "BET FN Whse. Receipt Packages"
             {
                 Caption = 'Transfer';
                 ToolTip = 'The selected packages will be transfered into the whse. receipt freight list.';
-                ApplicationArea = All;
                 Image = SelectLineToApply;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -67,8 +61,8 @@ page 5581083 "BET FN Whse. Receipt Packages"
 
     var
         BETFNWhseReceiptPHeader: Record "BET FN Whse. Receipt P. Header";
-        SelectionMode: Boolean;
         Selected: Boolean;
+        SelectionMode: Boolean;
 
     trigger OnOpenPage()
     var

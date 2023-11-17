@@ -8,20 +8,18 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
     // beterna KWE 11.07.19 - Texteditor ersetzt (verringerter Funktionsumfang bis AL-Konvertierung)
 
     Caption = 'Text Management Header';
-    DrillDownPageID = "BET FN Advanced Text Mgt Lt";
-    LookupPageID = "BET FN Advanced Text Mgt Lt";
+    DrillDownPageId = "BET FN Advanced Text Mgt Lt";
+    LookupPageId = "BET FN Advanced Text Mgt Lt";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Entry No."; BigInteger)
         {
-            DataClassification = CustomerContent;
             Caption = 'Entry No.';
         }
         field(3; "Source Table"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Table';
             TableRelation = AllObj."Object ID" where("Object Type" = const(Table));
 
@@ -41,27 +39,22 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         }
         field(4; "Source Field 1"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source No.';
         }
         field(5; "Source Field 2"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source No. 2';
         }
         field(6; "Source Field 3"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source No. 3';
         }
         field(7; "Source Field 4"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source No. 4';
         }
         field(8; "Language Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Language Code';
             TableRelation = Language;
 
@@ -72,17 +65,14 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         }
         field(9; "Starting Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Starting Date';
         }
         field(10; "Ending Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ending Date';
         }
         field(11; "All Language Codes"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'All Language Codes';
 
             trigger OnValidate()
@@ -101,59 +91,48 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         }
         field(12; "Source Field 1 Caption"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source No. Description';
         }
         field(13; "Source Field 2 Caption"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source No. 2 Description';
         }
         field(14; "Source Field 3 Caption"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source No. 3 Description';
         }
         field(15; "Source Field 4 Caption"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source No. 4 Description';
         }
         field(16; "Source Field 1 Name"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Field 1 Name';
         }
         field(17; "Source Field 2 Name"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Field 2 Name';
         }
         field(18; "Source Field 3 Name"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Field 3 Name';
         }
         field(19; "Source Field 4 Name"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Field 4 Name';
         }
         field(20; "Manually Text"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Manually Text';
         }
         field(21; "Section Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Section Type';
             OptionCaption = 'Header,Line,Footer';
             OptionMembers = Header,Line,Footer;
         }
         field(22; "Text Category Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Category Code';
             TableRelation = "BET FN Adv Txt Mgt Tab Cat"."Category Code" where("Source Table" = field("Source Table"));
 
@@ -189,58 +168,47 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         }
         field(24; "Opt. Description"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'optional Description';
         }
         field(25; "Originally Table No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Originally Table No.';
             TableRelation = AllObj."Object ID" where("Object Type" = const(Table));
         }
         field(101; "Sales Quote"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Sales Quote';
         }
         field(102; "Sales Invoice"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Sales Invoice';
         }
         field(103; "Sales Order"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Sales Order';
         }
         field(104; "Sales Credit Memo"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Sales Credit Memo';
         }
         field(105; "Sales Blanket Order"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Sales Blanket Order';
         }
         field(106; "Sales Return Order"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Sales Return Order';
         }
         field(107; "Prepmt. Sales Invoice"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Prepmt. Sales Invoice';
         }
         field(108; "Prepmt. Sales Credit Memo"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Prepmt. Sales Credit Memo';
         }
         field(201; "Purchase Quote"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Purchase Quote';
 
             trigger OnValidate()
@@ -251,7 +219,6 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         }
         field(202; "Purchase Invoice"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Purchase Invoice';
 
             trigger OnValidate()
@@ -262,7 +229,6 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         }
         field(203; "Purchase Order"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Purchase Order';
 
             trigger OnValidate()
@@ -273,7 +239,6 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         }
         field(204; "Purchase Credit Memo"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Purchase Credit Memo';
 
             trigger OnValidate()
@@ -284,7 +249,6 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         }
         field(205; "Purchase Blanket Order"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Purchase Blanket Order';
 
             trigger OnValidate()
@@ -295,7 +259,6 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         }
         field(206; "Purchase Return Order"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Purchase Return Order';
 
             trigger OnValidate()
@@ -306,7 +269,6 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         }
         field(207; "Prepmt. Purchase Invoice"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Prepmt. Purchase Invoice';
 
             trigger OnValidate()
@@ -317,7 +279,6 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         }
         field(208; "Prepmt. Purchase Credit Memo"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Prepmt. Purchase Credit Memo';
 
             trigger OnValidate()
@@ -328,37 +289,30 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
         }
         field(301; Reminder; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Reminder';
         }
         field(302; "Delivery Reminder"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Delivery Reminder';
         }
         field(303; "Finance Charge Memo"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Finance Charge Memo';
         }
         field(304; "Service Order"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Service Order';
         }
         field(305; "Service Quote"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Service Quote';
         }
         field(306; "Service Invoice"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Service Invoice';
         }
         field(307; "Service Credit Memo"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Service Credit Memo';
         }
     }

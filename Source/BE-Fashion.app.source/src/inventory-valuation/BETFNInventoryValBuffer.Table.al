@@ -14,59 +14,48 @@ table 5594083 "BET FN Inventory Val. Buffer"
         field(10; "Group 1"; Code[20])
         {
             Caption = 'Group 1';
-            DataClassification = CustomerContent;
         }
         field(11; "Group 2"; Code[20])
         {
             Caption = 'Group 2';
-            DataClassification = CustomerContent;
         }
         field(12; "Group 3"; Code[20])
         {
             Caption = 'Group 3';
-            DataClassification = CustomerContent;
         }
         field(13; "Group 4"; Code[20])
         {
             Caption = 'Group 4';
-            DataClassification = CustomerContent;
         }
         field(14; "Group 5"; Code[20])
         {
             Caption = 'Group 5';
-            DataClassification = CustomerContent;
         }
         field(15; "Group 6"; Code[20])
         {
             Caption = 'Group 6';
-            DataClassification = CustomerContent;
         }
         field(20; Inventory; Decimal)
         {
             Caption = 'Inventory';
-            DataClassification = CustomerContent;
         }
         field(21; "Inventory Amount"; Decimal)
         {
             Caption = 'Inventory Amount';
-            DataClassification = CustomerContent;
         }
         field(22; "Depreciation Amount"; Decimal)
         {
             Caption = 'Depreciation Amount';
-            DataClassification = CustomerContent;
         }
         field(23; "Revaluation Amount"; Decimal)
         {
             Caption = 'Revaluation Amount';
-            DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
         }
         // field(100; "Source Doc. Type"; Option)
         field(100; "Source Doc. Type"; Enum "BET FN Invt Val Buf SrcDoc Typ")
         {
             Caption = 'Source Doc. Type';
-            DataClassification = CustomerContent;
             // OptionCaption = 'Inventory Valuation';
             // OptionMembers = "Inventory Valuation";
 
@@ -79,7 +68,6 @@ table 5594083 "BET FN Inventory Val. Buffer"
         field(101; "Source Doc. No."; Code[20])
         {
             Caption = 'Source Doc. No.';
-            DataClassification = CustomerContent;
             NotBlank = true;
             TableRelation = if ("Source Doc. Type" = const("Inventory Valuation")) "BET FN Inventory Val. Header";
             ValidateTableRelation = true;
@@ -87,39 +75,32 @@ table 5594083 "BET FN Inventory Val. Buffer"
         field(200; "Total Inventory"; Decimal)
         {
             Caption = 'Total Inventory';
-            DataClassification = CustomerContent;
         }
         field(201; "Total Inventory Amount"; Decimal)
         {
             Caption = 'Total Inventory Amount';
-            DataClassification = CustomerContent;
         }
         field(202; "Total Depreciation Amount"; Decimal)
         {
             Caption = 'Total Depreciation Amount';
-            DataClassification = CustomerContent;
         }
         field(203; "Total Revaluation Amount"; Decimal)
         {
             Caption = 'Total Revaluation Amount';
-            DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
         }
         field(1002; Indentation; Integer)
         {
             Caption = 'Indentation';
-            DataClassification = CustomerContent;
         }
         field(1003; Leveltext; Text[100])
         {
             Caption = 'Level';
-            DataClassification = CustomerContent;
         }
         field(1004; "Depreciation %"; Decimal)
         {
             BlankZero = true;
             Caption = 'Depreciation %';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 2;
         }
     }
@@ -264,24 +245,24 @@ table 5594083 "BET FN Inventory Val. Buffer"
 
     local procedure WriteEntry_InvValuation(InventoryValBuffer_PQ: Query "BET FN Inventory Val. Buffer"; var Buffer_PTT: Record "BET FN Inventory Val. Buffer" temporary; Grouping_P: array[6] of Option " ",Document,Season,Date,Location,Division,"Main Waregroup","Item Category",Item,Colour,Brand,InventoryPostingGroup; var SumBuffer_PTT: Record "BET FN Inventory Val. Buffer" temporary)
     var
-        Item_LT: Record Item;
+        Brand_LT: Record "BET FN Brand";
         Colour_LT: Record "BET FN Colour";
-        Season_LT: Record "BET FN Season";
-        Location_LT: Record Location;
         Division_LT: Record "BET FN Division";
         MainWaregroup_LT: Record "BET FN Main Waregroup";
-        ItemCategory_LT: Record "Item Category";
-        Brand_LT: Record "BET FN Brand";
+        Season_LT: Record "BET FN Season";
         InventoryPostingGroup_LT: Record "Inventory Posting Group";
-        Descr_L: array[6] of Text;
-        Document_Lbl: Label 'Document %1', Comment = '%1 = No. of Loops';
-        Caption_L: Text;
-        Description_L: Text;
+        Item_LT: Record Item;
+        ItemCategory_LT: Record "Item Category";
+        Location_LT: Record Location;
         Groups_L: array[6] of Code[20];
         ItemNo_L: Code[20];
         Loop_L: Integer;
+        Document_Lbl: Label 'Document %1', Comment = '%1 = No. of Loops';
         ReceiptDate_Lbl: Label 'Receipt Date';
         String_Txt: Label '%1 %2 %3', Comment = '%1 = Caption_L, %2 = Groups_L, %3 = Description_L';
+        Caption_L: Text;
+        Descr_L: array[6] of Text;
+        Description_L: Text;
     begin
         ItemNo_L := InventoryValBuffer_PQ.Item_No_2;
         if ItemNo_L = '' then

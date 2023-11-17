@@ -13,8 +13,8 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
     trigger OnRun()
     var
-        INDESADVHeader_LT: Record "BET FN IN DESADV Header";
         BETFNEDISetup: Record "BET FN EDI Setup";
+        INDESADVHeader_LT: Record "BET FN IN DESADV Header";
         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
         RecordVariant: Variant;
     begin
@@ -36,34 +36,34 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
     procedure ImportFromFile2(FileName_P: Text[2048])
     var
-        INDESADVHeader_LT: Record "BET FN IN DESADV Header";
-        INDESADVLine_LT: Record "BET FN IN DESADV Line";
-        INDESADVHeaderBuffer_LT: Record "BET FN IN DESADV Header";
-        TempINDESADVHeader_LTT: Record "BET FN IN DESADV Header" temporary;
-        INDESADVLineSearch_LT: Record "BET FN IN DESADV Line";
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";
         EDISetup_LT: Record "BET FN EDI Setup";
+        INDESADVHeader_LT: Record "BET FN IN DESADV Header";
+        INDESADVHeaderBuffer_LT: Record "BET FN IN DESADV Header";
+        TempINDESADVHeader_LTT: Record "BET FN IN DESADV Header" temporary;
+        INDESADVLine_LT: Record "BET FN IN DESADV Line";
+        INDESADVLineSearch_LT: Record "BET FN IN DESADV Line";
         TempVERPACLine_LTT: Record "BET FN VERPAC Line" temporary;
         VERPACLine_LT: Record "BET FN VERPAC Line";
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         DialogMgt_L: Codeunit "BET FN Dialog Mgt";
-        BETFNEDIStorage: Interface "BET FN EDI Storage";
-        ImportFileList: List of [Text];
-        Line_L: Text[1024];
-        RecordKey_L: Text[6];
-        PreviousRecordKey_L: Text[6];
-        ConstSeparator_L: Text[1];
-        ConstKeyInformation_L: Text[6];
-        ConstKeyLine_L: Text[6];
-        ConstKeyVerpac_L: Text[6];
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        CreateVerpacLine_L: Boolean;
         LineIndex_L: Integer;
         NextLineNo_L: Integer;
         VerpacLineNo_L: Integer;
-        CreateVerpacLine_L: Boolean;
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
         CouldNotBeOpenedErr: Label 'Could not be opened.';
         ImportFromFileLbl: Label 'Import from file';
         UnexpectedRecordKeyErr: Label 'Unexpected Record Key on line %1', Comment = '%1';
         UnknownRecordKeyErr: Label 'Unknown Record Key on line %1', Comment = '%1';
+        ImportFileList: List of [Text];
+        ConstSeparator_L: Text[1];
+        ConstKeyInformation_L: Text[6];
+        ConstKeyLine_L: Text[6];
+        ConstKeyVerpac_L: Text[6];
+        PreviousRecordKey_L: Text[6];
+        RecordKey_L: Text[6];
+        Line_L: Text[1024];
     begin
         EDISetup_LT.Get();
         EDISetup_LT.TestField(Separator);
@@ -283,23 +283,23 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
     procedure CheckINDESADV(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"): Boolean
     var
-        INDESADVLine_LT: Record "BET FN IN DESADV Line";
-        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
-        PostedWhseReceiptHeader_LT: Record "Posted Whse. Receipt Header";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        INDESADVLine_LT: Record "BET FN IN DESADV Line";
+        PostedWhseReceiptHeader_LT: Record "Posted Whse. Receipt Header";
+        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        DateBuffer_L: Date;
-        InternalParticipantNo_L: Code[20];
-        Parameter_L: Code[10];
-        ErrorText_L: Text;
         HasAtLeastOneError_L: Boolean;
-        NoLinesFoundErr: Label 'No lines found';
-        ErrorInLineErr: Label 'Error in line %1', Comment = '%1: line number';
-        XForDeliveryReceiptNoAlreadyExistingErr: Label '%1 for Delivery Rcpt. No. %2 already exists. Document No.: %3.', Comment = '%1 %2 %3';
+        Parameter_L: Code[10];
+        InternalParticipantNo_L: Code[20];
+        DateBuffer_L: Date;
         CheckLinesLbl: Label 'Check Lines: ';
+        ErrorInLineErr: Label 'Error in line %1', Comment = '%1: line number';
         FieldIsEmptyErr: Label 'Field %1 is empty.', Comment = '%1: field name';
+        NoLinesFoundErr: Label 'No lines found';
+        XForDeliveryReceiptNoAlreadyExistingErr: Label '%1 for Delivery Rcpt. No. %2 already exists. Document No.: %3.', Comment = '%1 %2 %3';
+        ErrorText_L: Text;
     begin
         //Neue Funktion zur Überprüfung der DESADV
         INDESADVHeader_PT."Has Error" := false;
@@ -424,14 +424,14 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         EAN_LT: Record "BET FN EAN";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
-        FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        DecimalBuffer_L: Decimal;
-        InternalParticipantNo_L: Code[20];
+        FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
         Parameter_L: Code[10];
-        ErrorText_L: Text;
-        InvalidValueInFieldErr: Label 'The value of field %1 is not valid.', Comment = '%1';
+        InternalParticipantNo_L: Code[20];
+        DecimalBuffer_L: Decimal;
         ExistingINORDRSPTxt: Label 'Existing IN ORDRSP Documents. Vendor No. %1, Vendor Order No. %2.', Comment = '%1 %2';
+        InvalidValueInFieldErr: Label 'The value of field %1 is not valid.', Comment = '%1';
+        ErrorText_L: Text;
     begin
         // beterna BL 30.07.2018 ...
         if INDESADVLine_PT."Ignore Line" then
@@ -709,13 +709,13 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
     procedure StartManualProcessInDESADVforPurchaseOrder(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"): Boolean
     var
+        BETFNEDISetup: Record "BET FN EDI Setup";
         BETFNINDESADVHeader: Record "BET FN IN DESADV Header";
         TempINDESADVLine_LTT: Record "BET FN IN DESADV Line" temporary;
-        BETFNEDISetup: Record "BET FN EDI Setup";
         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-        RecordVariant: Variant;
-        Result: Boolean;
         IsHandled: Boolean;
+        Result: Boolean;
+        RecordVariant: Variant;
     begin
         //Manuelle Verarbeitung einer IN DESADV zum finden der EK-Bestellzeilen
         BETFNEDISetup.Get();
@@ -766,8 +766,8 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
     procedure ProcessInDESADVforPurchaseOrder(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"; var INDESADVLine_PT: Record "BET FN IN DESADV Line"; FromProcessInDESADV_P: Boolean): Boolean
     var
-        EDIPartner_LT: Record "BET FN EDI Partner";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
+        EDIPartner_LT: Record "BET FN EDI Partner";
         PurchaseHeader_LT: Record "Purchase Header";
         TempPurchaseHeaderForRelease_LTT: Record "Purchase Header" temporary;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
@@ -1056,8 +1056,8 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
     procedure CreatePurchLine(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"; var INDESADVLine_PT: Record "BET FN IN DESADV Line")
     var
-        PurchaseLine_LT: Record "Purchase Line";
         PurchaseLine2_LT: Record "Purchase Line";
+        PurchaseLine_LT: Record "Purchase Line";
         LineNo_L: Integer;
     begin
         //Erstellung EK-Zeile aus IN DESADV
@@ -1105,8 +1105,8 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
     procedure CreateWhseReceipts(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"; var INDESADVLine_PT: Record "BET FN IN DESADV Line")
     var
         TempINDESADVLine_LTT: Record "BET FN IN DESADV Line" temporary;
-        WarehouseRequest: Record "Warehouse Request";
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
+        WarehouseRequest: Record "Warehouse Request";
         GetSourceDocuments_LR: Report "Get Source Documents";
         BETFNSkipWhseRcptLineCr: Codeunit "BET FN Skip Whse Rcpt Line Cr";
     begin
@@ -1185,9 +1185,9 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
 
     procedure CreateWhseReceiptLines(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"; var INDESADVLine_PT: Record "BET FN IN DESADV Line"; var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header")
     var
+        EDIPartner_LT: Record "BET FN EDI Partner";
         PurchaseLine_LT: Record "Purchase Line";
         WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
-        EDIPartner_LT: Record "BET FN EDI Partner";
         PurchasesWarehouseMgt: Codeunit "Purchases Warehouse Mgt.";
     begin
         //Erstellung der WE-Zeilen für IN DESADV Zeilen

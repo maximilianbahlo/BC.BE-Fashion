@@ -10,18 +10,18 @@ page 5407685 "BET FN Scan Check Brick"
     PageType = List;
     SourceTable = "BET FN Scan Check Line";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Item)
             {
                 Caption = 'Item';
                 field(NewItemInput_G; NewItemInput_G)
                 {
-                    Tooltip = 'Specifies the add item field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the add item field.';
                     Caption = 'Add Item';
                     Visible = NewItemVisible_G;
 
@@ -35,7 +35,6 @@ page 5407685 "BET FN Scan Check Brick"
                 }
                 usercontrol(BETFNScanField; "BET ADD ScanField")
                 {
-                    ApplicationArea = All;
 
                     trigger OnReady()
                     begin
@@ -50,9 +49,9 @@ page 5407685 "BET FN Scan Check Brick"
                         TempBETFNScanCheckLine: Record "BET FN Scan Check Line" temporary;
                         ScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
                         BETFNWhseRcptFrMgt: Codeunit "BET FN Whse. Rcpt. Fr. Mgt.";
+                        IsHandled: Boolean;
                         Barcode: Code[20];
                         LineNo: Integer;
-                        IsHandled: Boolean;
                     begin
                         OnBeforeScan(Rec, Value, Cancel_G, LineView_G, IsHandled);
                         if IsHandled then
@@ -77,14 +76,12 @@ page 5407685 "BET FN Scan Check Brick"
                 }
                 field(Cancel_G; Cancel_G)
                 {
-                    Tooltip = 'Specifies the value of the cancel field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the cancel field.';
                     Caption = 'Cancel';
                 }
                 field(AddNewLinesAllowed; ScanCheckHeader_GT."Add new Lines allowed")
                 {
-                    Tooltip = 'Specifies if adding of new lines is allowed.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies if adding of new lines is allowed.';
                     QuickEntry = false;
                     Visible = AddNewLineVis_G;
 
@@ -100,9 +97,8 @@ page 5407685 "BET FN Scan Check Brick"
                 Visible = NeedFurtherInput;
                 field("Vendor Shipment No."; ScanCheckHeader_GT."Vendor Shipment No.")
                 {
-                    Tooltip = 'Specifies the Vendor Shipment No.';
+                    ToolTip = 'Specifies the Vendor Shipment No.';
                     Caption = 'Vendor Shipment No.';
-                    ApplicationArea = All;
                     Visible = VendorShipmentNoVis_G;
 
                     trigger OnValidate()
@@ -112,9 +108,8 @@ page 5407685 "BET FN Scan Check Brick"
                 }
                 field("Vendor Cr. Memo No."; ScanCheckHeader_GT."Vendor Cr. Memo No.")
                 {
-                    Tooltip = 'Specifies the Vendor Cr. Memo No.';
+                    ToolTip = 'Specifies the Vendor Cr. Memo No.';
                     Caption = 'Vendor Cr. Memo No.';
-                    ApplicationArea = All;
                     Visible = VendorCrMemoNoVisible;
 
                     trigger OnValidate()
@@ -135,57 +130,49 @@ page 5407685 "BET FN Scan Check Brick"
                         ShowCaption = false;
                         field(ScanCheckHeaderDocumentNo; ScanCheckHeader_GT."Document No.")
                         {
-                            Tooltip = 'Specifies the the scan check header document no.';
-                            ApplicationArea = All;
+                            ToolTip = 'Specifies the the scan check header document no.';
                             Caption = 'Scan Document No.';
                             Visible = false;
                         }
                         field(SourceTable_G; SourceTable_G)
                         {
-                            Tooltip = 'Specifies the value of the source table field.';
-                            ApplicationArea = All;
+                            ToolTip = 'Specifies the value of the source table field.';
                             Caption = 'Source Document';
                         }
                         field(ScanCheckHeaderSourceNo; ScanCheckHeader_GT."Source No.")
                         {
-                            Tooltip = 'Specifies the the scan check header source no.';
-                            ApplicationArea = All;
+                            ToolTip = 'Specifies the the scan check header source no.';
                             Caption = 'Source No.';
                         }
                         field(ScanCheckProcessType; ScanCheckHeader_GT."Scan Check Process Type")
                         {
-                            Tooltip = 'Specifies in what scan check process type the current scan check is.';
-                            ApplicationArea = All;
+                            ToolTip = 'Specifies in what scan check process type the current scan check is.';
                             Caption = 'Scan Check Process Type';
                         }
                         field(InfoField1; InfoField_G[1])
                         {
-                            Tooltip = 'Specifies the value of the information field.';
-                            ApplicationArea = All;
+                            ToolTip = 'Specifies the value of the information field.';
                             CaptionClass = InfoCaption_G[1];
                             Importance = Promoted;
                             Visible = InfoField1Vis_G;
                         }
                         field(InfoField2; InfoField_G[2])
                         {
-                            Tooltip = 'Specifies the value of the information field.';
-                            ApplicationArea = All;
+                            ToolTip = 'Specifies the value of the information field.';
                             CaptionClass = InfoCaption_G[2];
                             Importance = Promoted;
                             Visible = InfoField2Vis_G;
                         }
                         field(InfoField3; InfoField_G[3])
                         {
-                            Tooltip = 'Specifies the value of the information field.';
-                            ApplicationArea = All;
+                            ToolTip = 'Specifies the value of the information field.';
                             CaptionClass = InfoCaption_G[3];
                             Importance = Promoted;
                             Visible = InfoField3Vis_G;
                         }
                         field(InfoField4; InfoField_G[4])
                         {
-                            Tooltip = 'Specifies the value of the information field.';
-                            ApplicationArea = All;
+                            ToolTip = 'Specifies the value of the information field.';
                             CaptionClass = InfoCaption_G[4];
                             Importance = Promoted;
                             Visible = InfoField4Vis_G;
@@ -200,29 +187,25 @@ page 5407685 "BET FN Scan Check Brick"
                         ObsoleteTag = '23.0';
                         field(ScanFinished; ScanCheckHeader_GT."Scan Finished")
                         {
-                            Tooltip = 'Specifies the value of the Scan Finished field.';
-                            ApplicationArea = All;
+                            ToolTip = 'Specifies the value of the Scan Finished field.';
                             Caption = 'Scan Finished';
                             Editable = false;
                         }
                         field(ApprovalNeeded; ScanCheckHeader_GT."Approval needed")
                         {
-                            Tooltip = 'Specifies the value of the Approval needed field.';
-                            ApplicationArea = All;
+                            ToolTip = 'Specifies the value of the Approval needed field.';
                             Caption = 'Approval needed';
                             Editable = false;
                         }
                         field(DocumentApproved; ScanCheckHeader_GT."Document is approved")
                         {
-                            Tooltip = 'Specifies the value of the Document is approved field.';
-                            ApplicationArea = All;
+                            ToolTip = 'Specifies the value of the Document is approved field.';
                             Caption = 'Document is approved';
                             Editable = false;
                         }
                         field(DocumentPosted; ScanCheckHeader_GT."Document Posted")
                         {
-                            Tooltip = 'Specifies the value of the Document Posted field.';
-                            ApplicationArea = All;
+                            ToolTip = 'Specifies the value of the Document Posted field.';
                             Caption = 'Document Posted';
                             Editable = false;
                         }
@@ -234,37 +217,32 @@ page 5407685 "BET FN Scan Check Brick"
                     ShowCaption = false;
                     field(CreationDate; ScanCheckHeader_GT."Creation Date")
                     {
-                        Tooltip = 'Specifies the value of the Creation Date field.';
-                        ApplicationArea = All;
+                        ToolTip = 'Specifies the value of the Creation Date field.';
                         Caption = 'Creation Date';
                     }
                     field(NoOfDifferenceLines; ScanCheckHeader_GT."No. of Difference Lines")
                     {
-                        Tooltip = 'Specifies the value of the No. of Difference Lines field.';
-                        ApplicationArea = All;
+                        ToolTip = 'Specifies the value of the No. of Difference Lines field.';
                         BlankZero = true;
                         Caption = 'No. of lines with differences';
                     }
                     field(QuantityRecorded; ScanCheckHeader_GT."Qty. Recorded")
                     {
-                        Tooltip = 'Specifies the value of the Qty. Recorded field.';
-                        ApplicationArea = All;
+                        ToolTip = 'Specifies the value of the Qty. Recorded field.';
                         BlankZero = true;
                         Caption = 'Qty. Recorded';
                         Importance = Promoted;
                     }
                     field(QuantityExpected; ScanCheckHeader_GT."Qty. Expected")
                     {
-                        Tooltip = 'Specifies the value of the Qty. Expected field.';
-                        ApplicationArea = All;
+                        ToolTip = 'Specifies the value of the Qty. Expected field.';
                         BlankZero = true;
                         Caption = 'Qty. Expected';
                         Importance = Promoted;
                     }
                     field(QuantityDifference; ScanCheckHeader_GT."Qty. Difference")
                     {
-                        Tooltip = 'Specifies the value of the Qty. Difference field.';
-                        ApplicationArea = All;
+                        ToolTip = 'Specifies the value of the Qty. Difference field.';
                         BlankZero = true;
                         Caption = 'Qty. Difference';
                     }
@@ -275,38 +253,33 @@ page 5407685 "BET FN Scan Check Brick"
                 Caption = 'Status';
                 field("Scan Finished"; ScanCheckHeader_GT."Scan Finished")
                 {
-                    Tooltip = 'Specifies the value of the Scan Finished field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Scan Finished field.';
                     Caption = 'Scan Finished';
                     Editable = false;
                     Importance = Promoted;
                 }
                 field("Document Posted"; ScanCheckHeader_GT."Document Posted")
                 {
-                    Tooltip = 'Specifies the value of the Document Posted field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Document Posted field.';
                     Caption = 'Document Posted';
                     Editable = false;
                     Importance = Promoted;
                 }
                 field("Approval Needed"; ScanCheckHeader_GT."Approval needed")
                 {
-                    Tooltip = 'Specifies the value of the Approval needed field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Approval needed field.';
                     Caption = 'Approval needed';
                     Editable = false;
                 }
                 field("Approval Reason"; ScanCheckHeader_GT."Approval Reason")
                 {
-                    Tooltip = 'Specifies the value of the Approval Reason field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Approval Reason field.';
                     Editable = false;
                     Importance = Promoted;
                 }
                 field("Document Approved"; ScanCheckHeader_GT."Document is approved")
                 {
-                    Tooltip = 'Specifies the value of the Document is approved field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Document is approved field.';
                     Caption = 'Document is approved';
                     Editable = false;
                 }
@@ -315,57 +288,49 @@ page 5407685 "BET FN Scan Check Brick"
             {
                 field("Item No."; Rec."Item No.")
                 {
-                    Tooltip = 'Specifies the value of the Item No. field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Item No. field.';
                     Editable = false;
                     StyleExpr = StyleNormalField_G;
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    Tooltip = 'Specifies the value of the Item Description field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Item Description field.';
                     StyleExpr = StyleItemDescField_G;
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    Tooltip = 'Specifies the value of the Variant Code field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Variant Code field.';
                     Editable = false;
                     StyleExpr = StyleNormalField_G;
                     Visible = false;
                 }
                 field(Colour; Rec.Colour)
                 {
-                    Tooltip = 'Specifies the value of the Colour field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Colour field.';
                     Editable = false;
                     StyleExpr = StyleNormalField_G;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    Tooltip = 'Specifies the value of the Size Run field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Size Run field.';
                     Editable = false;
                     StyleExpr = StyleNormalField_G;
                 }
                 field(Size; Rec.Size)
                 {
-                    Tooltip = 'Specifies the value of the Size field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Size field.';
                     Editable = false;
                     StyleExpr = StyleNormalField_G;
                 }
                 field("Qty. Recorded"; Rec."Qty. Recorded")
                 {
-                    Tooltip = 'Specifies the value of the Qty. Recorded field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Qty. Recorded field.';
                     Editable = QtyRecEditable_G;
                     StyleExpr = StyleQtyField_G;
                 }
                 field("Qty. Expected"; Rec."Qty. Expected")
                 {
-                    Tooltip = 'Specifies the value of the Qty. Expected field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Qty. Expected field.';
                     BlankZero = true;
                     Editable = false;
                     StyleExpr = StyleQtyField_G;
@@ -373,83 +338,72 @@ page 5407685 "BET FN Scan Check Brick"
                 }
                 field("Qty. Difference"; Rec."Qty. Difference")
                 {
-                    Tooltip = 'Specifies the value of the Qty. Difference field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Qty. Difference field.';
                     Editable = false;
                     StyleExpr = StyleQtyField_G;
                     Visible = ShowExp_G;
                 }
                 field("Has Difference"; Rec."Has Difference")
                 {
-                    Tooltip = 'Specifies the value of the Has Difference field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Has Difference field.';
                     Editable = false;
                     StyleExpr = StyleQtyField_G;
                     Visible = ShowExp_G;
                 }
                 field("Serial No."; Rec."Serial No.")
                 {
-                    Tooltip = 'Specifies the value of the Serial No. field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Serial No. field.';
                     Editable = false;
                     StyleExpr = StyleNormalField_G;
                     Visible = false;
                 }
                 field("Lot No."; Rec."Lot No.")
                 {
-                    Tooltip = 'Specifies the value of the Lot No. field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Lot No. field.';
                     Editable = false;
                     StyleExpr = StyleNormalField_G;
                     Visible = false;
                 }
                 field("EAN-Code"; Rec."EAN-Code")
                 {
-                    Tooltip = 'Specifies the value of the EAN-Code field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the EAN-Code field.';
                     Editable = false;
                     StyleExpr = StyleNormalField_G;
                 }
                 field(Comment; Rec.Comment)
                 {
-                    Tooltip = 'Specifies the value of the Comment field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Comment field.';
                     StyleExpr = StyleNormalField_G;
                     Visible = false;
                 }
                 field("Line Type"; Rec."Line Type")
                 {
-                    Tooltip = 'Specifies the value of the Line Type field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Line Type field.';
                     Editable = false;
                     StyleExpr = StyleNormalField_G;
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    Tooltip = 'Specifies the value of the Location Code field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Location Code field.';
                     Editable = false;
                     StyleExpr = StyleNormalField_G;
                     Visible = false;
                 }
                 field("New Location Code"; Rec."New Location Code")
                 {
-                    Tooltip = 'Specifies the value of the New Location Code field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the New Location Code field.';
                     Editable = false;
                     StyleExpr = StyleNormalField_G;
                     Visible = false;
                 }
                 field(Picture; Rec.Picture)
                 {
-                    Tooltip = 'Specifies the value of the Picture field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Picture field.';
                     Editable = false;
                 }
                 field("Variant Text"; Rec."Variant Text")
                 {
-                    Tooltip = 'Specifies the value of the Variant Text field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Variant Text field.';
                     Editable = false;
                 }
             }
@@ -458,13 +412,12 @@ page 5407685 "BET FN Scan Check Brick"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(FilterItem)
             {
-                ApplicationArea = All;
                 Caption = 'Item sums';
-                Tooltip = 'Item sums';
+                ToolTip = 'Item sums';
                 Image = FilterLines;
                 Visible = SumItem_G;
 
@@ -475,9 +428,8 @@ page 5407685 "BET FN Scan Check Brick"
             }
             action(FilterColour)
             {
-                ApplicationArea = All;
                 Caption = 'Colour sums';
-                Tooltip = 'Colour sums';
+                ToolTip = 'Colour sums';
                 Image = FilterLines;
                 Visible = SumColour_G;
 
@@ -488,9 +440,8 @@ page 5407685 "BET FN Scan Check Brick"
             }
             action(FilterVariant)
             {
-                ApplicationArea = All;
                 Caption = 'Item Variant sum';
-                Tooltip = 'Item Variant sum';
+                ToolTip = 'Item Variant sum';
                 Image = FilterLines;
                 Visible = SumVariant_G;
 
@@ -501,9 +452,8 @@ page 5407685 "BET FN Scan Check Brick"
             }
             action(FilterIdent)
             {
-                ApplicationArea = All;
                 Caption = 'SKU';
-                Tooltip = 'SKU';
+                ToolTip = 'SKU';
                 Image = FilterLines;
                 Visible = ShowTree_G;
 
@@ -514,9 +464,8 @@ page 5407685 "BET FN Scan Check Brick"
             }
             action(FilterTree)
             {
-                ApplicationArea = All;
                 Caption = 'Tree view';
-                Tooltip = 'Tree view';
+                ToolTip = 'Tree view';
                 Image = FilterLines;
                 Visible = ShowTree_G;
 
@@ -527,9 +476,8 @@ page 5407685 "BET FN Scan Check Brick"
             }
             action(ShowOnlyDifference)
             {
-                ApplicationArea = All;
                 Caption = 'Show only differences';
-                Tooltip = 'Show only differences';
+                ToolTip = 'Show only differences';
                 Image = FilterLines;
                 Visible = ShowDifferenceFct_G;
 
@@ -540,9 +488,8 @@ page 5407685 "BET FN Scan Check Brick"
             }
             action(ShowAll)
             {
-                ApplicationArea = All;
                 Caption = 'Show all';
-                Tooltip = 'Show all';
+                ToolTip = 'Show all';
                 Image = FilterLines;
                 Visible = ShowAllFct_G;
 
@@ -553,7 +500,6 @@ page 5407685 "BET FN Scan Check Brick"
             }
             action(ShowCard)
             {
-                ApplicationArea = All;
                 Caption = 'Card';
                 Image = View;
                 Scope = Repeater;
@@ -567,9 +513,8 @@ page 5407685 "BET FN Scan Check Brick"
             }
             action(ChooseColour)
             {
-                ApplicationArea = All;
                 Caption = 'Choose Colour';
-                Tooltip = 'Choose Colour';
+                ToolTip = 'Choose Colour';
                 Image = SelectField;
                 Scope = Repeater;
                 Visible = false;
@@ -587,9 +532,8 @@ page 5407685 "BET FN Scan Check Brick"
             }
             action(ChooseSize)
             {
-                ApplicationArea = All;
                 Caption = 'Choose Size';
-                Tooltip = 'Choose Size';
+                ToolTip = 'Choose Size';
                 Image = SelectField;
                 Scope = Repeater;
                 Visible = false;
@@ -609,9 +553,8 @@ page 5407685 "BET FN Scan Check Brick"
             }
             action(ChooseQty)
             {
-                ApplicationArea = All;
                 Caption = 'Choose Quantity';
-                Tooltip = 'Choose Quantity';
+                ToolTip = 'Choose Quantity';
                 Image = SelectField;
                 Scope = Repeater;
                 Visible = false;
@@ -626,9 +569,8 @@ page 5407685 "BET FN Scan Check Brick"
             }
             action(CompleteConfirm)
             {
-                ApplicationArea = All;
                 Caption = 'Complete Confirmation';
-                Tooltip = 'Complete Confirmation';
+                ToolTip = 'Complete Confirmation';
                 Image = Confirm;
                 InFooterBar = true;
                 Visible = ShowCompleteConfirmation_G;
@@ -643,9 +585,8 @@ page 5407685 "BET FN Scan Check Brick"
             }
             action(FinishScan)
             {
-                ApplicationArea = All;
                 Caption = 'Finish Scan & Post Document';
-                Tooltip = 'Finish Scan & Post Document';
+                ToolTip = 'Finish Scan & Post Document';
                 Image = ReleaseDoc;
                 InFooterBar = true;
                 Visible = ShowFinishAndPost;
@@ -661,9 +602,8 @@ page 5407685 "BET FN Scan Check Brick"
             }
             action("Reopen Scan")
             {
-                ApplicationArea = All;
                 Caption = 'Reopen Scan';
-                Tooltip = 'Will reopen the Scanpage to continue the process or cancel some scans.';
+                ToolTip = 'Will reopen the Scanpage to continue the process or cancel some scans.';
                 Visible = ShowReopen;
                 Image = ReOpen;
 
@@ -678,9 +618,8 @@ page 5407685 "BET FN Scan Check Brick"
             }
             action(ApproveDoc)
             {
-                ApplicationArea = All;
                 Caption = 'Approve';
-                Tooltip = 'Approve';
+                ToolTip = 'Approve';
                 Image = Approve;
                 Visible = ShowApprove_G;
 
@@ -694,9 +633,8 @@ page 5407685 "BET FN Scan Check Brick"
             }
             action(PostDoc)
             {
-                ApplicationArea = All;
                 Caption = 'Post Document';
-                Tooltip = 'Post Document';
+                ToolTip = 'Post Document';
                 Image = Post;
                 Visible = ShowPost_G;
 
@@ -799,45 +737,45 @@ page 5407685 "BET FN Scan Check Brick"
 
     var
         ScanCheckHeader_GT: Record "BET FN Scan Check Header";
-        SumItem_G: Boolean;
-        SumColour_G: Boolean;
-        SumVariant_G: Boolean;
-        ShowTree_G: Boolean;
-        StyleQtyField_G: Text;
-        StyleNormalField_G: Text;
-        StyleItemDescField_G: Text;
-        LineView_G: Option Tree,Item,Colour,Variant,SKU;
-        ShowDifferenceFct_G: Boolean;
-        ShowAllFct_G: Boolean;
-        VendorShipmentNo_G: Code[35];
-        VendorCrMemoNo: Code[35];
-        Cancel_G: Boolean;
-        Qty_G: Decimal;
-        ShowCompleteConfirmation_G: Boolean;
-        SourceTable_G: Text;
         AddNewLineVis_G: Boolean;
-        InfoField_G: array[4] of Text;
-        InfoCaption_G: array[4] of Text;
+        Cancel_G: Boolean;
         InfoField1Vis_G: Boolean;
         InfoField2Vis_G: Boolean;
         InfoField3Vis_G: Boolean;
         InfoField4Vis_G: Boolean;
-        ShowApprove_G: Boolean;
-        ShowFinishAndPost: Boolean;
-        ShowReopen: Boolean;
-        ShowPost_G: Boolean;
+        NeedFurtherInput: Boolean;
+        NewItemVisible_G: Boolean;
         OnlyRecQty_G: Boolean;
-        SelectVariantAllowed_G: Boolean;
         QtyRecEditable_G: Boolean;
         QtyRecVisible_G: Boolean;
-        NewItemInput_G: Text;
-        NewItemVisible_G: Boolean;
+        SelectVariantAllowed_G: Boolean;
+        ShowAllFct_G: Boolean;
+        ShowApprove_G: Boolean;
+        ShowCompleteConfirmation_G: Boolean;
+        ShowDifferenceFct_G: Boolean;
         ShowExp_G: Boolean;
-        NeedFurtherInput: Boolean;
-        VendorShipmentNoVis_G: Boolean;
+        ShowFinishAndPost: Boolean;
+        ShowPost_G: Boolean;
+        ShowReopen: Boolean;
+        ShowTree_G: Boolean;
+        SumColour_G: Boolean;
+        SumItem_G: Boolean;
+        SumVariant_G: Boolean;
         VendorCrMemoNoVisible: Boolean;
+        VendorShipmentNoVis_G: Boolean;
+        VendorCrMemoNo: Code[35];
+        VendorShipmentNo_G: Code[35];
+        Qty_G: Decimal;
         // IsTabletClient: Boolean; // [store-manager]
         BarcodeScanCapLbl: Label 'Scan Barcode';
+        LineView_G: Option Tree,Item,Colour,Variant,SKU;
+        InfoCaption_G: array[4] of Text;
+        InfoField_G: array[4] of Text;
+        NewItemInput_G: Text;
+        SourceTable_G: Text;
+        StyleItemDescField_G: Text;
+        StyleNormalField_G: Text;
+        StyleQtyField_G: Text;
 
     local procedure FilterLines(LineType_P: Option Tree,Item,Colour,Variant,SKU; Update_P: Boolean)
     begin
@@ -953,13 +891,13 @@ page 5407685 "BET FN Scan Check Brick"
     procedure SetGlobals(ScanCheckHeader_PT: Record "BET FN Scan Check Header")
     var
         ScanCheckSourceTable_LT: Record "BET FN Scan Check Source Table";
-        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         PurchaseHeader: Record "Purchase Header";
+        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
         RecordRef_LRR: RecordRef;
         FieldRef_LFR: FieldRef;
-        KeyRef_LKR: KeyRef;
         RecFound_L: Boolean;
+        KeyRef_LKR: KeyRef;
     begin
         // Set Default appearance
         ShowCompleteConfirmation_G := true;

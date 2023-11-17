@@ -4,23 +4,7 @@
 /// </summary>
 codeunit 5232589 "BET FN Stock Value Entries Mgt"
 {
-    // BEDAV USC + TK
-    // BEDAV TK 25.01.2013 Ausgleichslagerort für BI
-    // BEDAV USC 03.06.13 ItemApplicationEntry_LT.SetRange("Cost Application",true); auskommentiert, da sonst Artikel mit Lagerabgangsmethode Durchschnitt nicht funktionieren
-    //              Document No. mit eingebaut
-    // BEDAV USC 19.06.13 Ber³cksichtigung, ob bewertete Menge > Ausgleichsmenge ist bei Berechnung der geplanten und realisierten Abschrift
-    // BEDAV TK 21.06.13 "Reduction Quantity"
-    // 
-    // BEDAV FL 26.09.14 Prüfung, dass bei Zugängen jeglicher Art ein Lagerwert VK-Eingetragen ist, AUßER Kennzeichen im FN Setup ist aktiviert, dass diese Prüfung nicht durchgeführt werden soll
-    // BEDAV USC 09.10.2014 Umlagerung von Durchschnittstpreis bewerteteten Artikeln
-    // BEDAV LT 06.01.15 Fkt. InsertEntriesFromReduction Parameter DocumentNo_P von Code 10 auf Code 20
-    // BEDAV SF 22.04.15 Div. FN Felder hinzugefügt
-    // beterna MTH 15.02.17 div. Anpassungen Identnummern
 
-
-    trigger OnRun()
-    begin
-    end;
 
     var
         FashionSetup_GT: Record "BET FN Fashion Setup";
@@ -77,10 +61,10 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
 
     procedure InsertGrossSalesValueEntry(ItemLedgerEntry_PT: Record "Item Ledger Entry")
     var
-        ValuationPrice_L: Decimal;
-        ReductionExp_L: Decimal;
         ReductionAct_L: Decimal;
+        ReductionExp_L: Decimal;
         TotalApplQty_L: Decimal;
+        ValuationPrice_L: Decimal;
         NonGrossSalesValueFoundForPostingErr: Label 'Non Gross Sales Value found for posting %1 (Item %2, Variant %3, Quantity %4).', Comment = '%1 %2 %3 %4';
     begin
         ValuationPrice_L := 0;
@@ -177,17 +161,17 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
     local procedure FindAppliedEntries(ItemLedgerEntry_PT: Record "Item Ledger Entry"; var StockValue_P: Decimal; var ReductionExp_P: Decimal; var ReductionAct_P: Decimal; var TotalApplQty_P: Decimal)
     var
         ItemApplicationEntry_LT: Record "Item Application Entry";
+        FromItemLedgerEntry_LT: Record "Item Ledger Entry";
         FromLocation_LT: Record Location;
         ToLocation_LT: Record Location;
-        FromItemLedgerEntry_LT: Record "Item Ledger Entry";
-        TotalQuantity_L: Decimal;
-        TotalStockValue_L: Decimal;
-        TotalReductionExp_L: Decimal;
-        TotalReductionAct_L: Decimal;
         OldTotalQuantity_L: Decimal;
-        OldTotalStockValue_L: Decimal;
-        OldTotalReductionExp_L: Decimal;
         OldTotalReductionAct_L: Decimal;
+        OldTotalReductionExp_L: Decimal;
+        OldTotalStockValue_L: Decimal;
+        TotalQuantity_L: Decimal;
+        TotalReductionAct_L: Decimal;
+        TotalReductionExp_L: Decimal;
+        TotalStockValue_L: Decimal;
     begin
         // Holt Bewertungspreis und wieder freizugebende Erwartete Abschrift über die zugehörigen Artikelausgleichsposten
         TotalQuantity_L := 0;
@@ -353,11 +337,11 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
     var
         ItemApplicationEntry_LT: Record "Item Application Entry";
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
-        TotalStockValue_L: Decimal;
-        TotalReductionExp_L: Decimal;
-        TotalReductionAct_L: Decimal;
         InsertGrossValueEntry_L: Boolean;
         ReductionPrice_L: Decimal;
+        TotalReductionAct_L: Decimal;
+        TotalReductionExp_L: Decimal;
+        TotalStockValue_L: Decimal;
     begin
         // Holt Bewertungspreis und wieder freizugebende Erwartete Abschrift über die zugehörigen Artikelausgleichsposten
 
@@ -420,8 +404,8 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
     procedure InsertStockValueEntryForPriceMgtDetailLine(ItemLedgerEntry_PT: Record "Item Ledger Entry"; var PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line"; PstdPriceManagement_PT: Record "BET FN Posted Price Mgt Header"; var NextStockValueEntryNo_P: Integer)
     var
         StockValueEntry_LT: Record "BET FN Stock Value Entry";
-        OldValuationPrice_L: Decimal;
         NewValuationPrice_L: Decimal;
+        OldValuationPrice_L: Decimal;
     begin
         // Insert stock value entries for posted price mgt detail line.
         StockValueEntry_LT.Reset();

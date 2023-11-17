@@ -25,19 +25,19 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
                            var BETFNPackagePreIntP: Record "BET FN Package Pre. Int. P."; var BETFNPackagePreacquLine: Record "BET FN Package Preacqu. Line"; var FromSizeNo: Integer;
                            var ToSizeNo: Integer)
     var
-        BETFNPackagePreacquLine2: Record "BET FN Package Preacqu. Line";
-        BETFNPackagePreVariant2: Record "BET FN Package Pre. Variant";
-        BETFNPackagePreVariant3: Record "BET FN Package Pre. Variant";
         BETFNPackagePreIntP2: Record "BET FN Package Pre. Int. P.";
         TempBETFNPackagePreIntP: Record "BET FN Package Pre. Int. P." temporary;
-        LineType: Enum "BET FN Package P. M. Line Type";
-        xColour: Code[35];
+        BETFNPackagePreVariant2: Record "BET FN Package Pre. Variant";
+        BETFNPackagePreVariant3: Record "BET FN Package Pre. Variant";
+        BETFNPackagePreacquLine2: Record "BET FN Package Preacqu. Line";
         xSizeRun: Code[10];
-        NextLineNo: Integer;
-        LineNoPOrderQty: Integer;
-        LineNoQtyToPack: Integer;
+        xColour: Code[35];
+        LineType: Enum "BET FN Package P. M. Line Type";
         LineNoOutstQtyToPack: Integer;
+        LineNoPOrderQty: Integer;
         LineNoQtyPacked: Integer;
+        LineNoQtyToPack: Integer;
+        NextLineNo: Integer;
         TotalNoOfPackages: Integer;
     begin
         BETFNPackagePreacquMatrix.Reset();
@@ -213,9 +213,9 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
     var
         BETFNPackagePreVariant: Record "BET FN Package Pre. Variant";
         TempBETFNSizesAssigned: Record "BET FN Sizes Assigned" temporary;
+        CurrSizeNo: Integer;
         Index: Integer;
         Index2: Integer;
-        CurrSizeNo: Integer;
     begin
         Clear(Sizes);
         Clear(Index);
@@ -269,11 +269,11 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
                            var BETFNPackagePreacquLot: Record "BET FN Package Preacqu. Lot"; var BETFNPackagePreVariant: Record "BET FN Package Pre. Variant";
                            var BETFNPackagePreIntP: Record "BET FN Package Pre. Int. P."; var BETFNPackagePreacquLine: Record "BET FN Package Preacqu. Line")
     var
-        BETFNPackagePreacquUnit2: Record "BET FN Package Preacqu. Unit";
-        BETFNPackagePreacquLot2: Record "BET FN Package Preacqu. Lot";
-        BETFNPackagePreVariant2: Record "BET FN Package Pre. Variant";
         BETFNPackagePreIntP2: Record "BET FN Package Pre. Int. P.";
+        BETFNPackagePreVariant2: Record "BET FN Package Pre. Variant";
         BETFNPackagePreacquLine2: Record "BET FN Package Preacqu. Line";
+        BETFNPackagePreacquLot2: Record "BET FN Package Preacqu. Lot";
+        BETFNPackagePreacquUnit2: Record "BET FN Package Preacqu. Unit";
     begin
         if not BETFNPackagePreacquUnit.IsTemporary then
             Error('');
@@ -356,8 +356,8 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
         BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
         RecRef: RecordRef;
         FRef: FieldRef;
-        Index: Integer;
         FieldIndex: Integer;
+        Index: Integer;
     begin
         BETFNPackagePreacquMatrix.Reset();
         if BETFNPackagePreacquMatrix.FindSet(true) then
@@ -448,8 +448,8 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
         RecRef: RecordRef;
         FRef: FieldRef;
         DecBuffer: Decimal;
-        OutstQty: Decimal;
         DiffQty: Decimal;
+        OutstQty: Decimal;
     begin
         if FieldValue <> xFieldValue then begin
             CheckBeforeValidateMatrixField(BETFNPackagePreacquMatrix, BETFNPackagePreacquHeader, BETFNSizeRunsTotal, Sizes, FieldValue, xFieldValue, FieldNo);
@@ -563,8 +563,8 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
         BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
         RecRef: RecordRef;
         DecBuffer: Decimal;
-        OutstQty: Decimal;
         DiffQty: Decimal;
+        OutstQty: Decimal;
         OrderQtyErr: Label 'The quantity to be packed must not be larger than the order quantity.';
         OutstQtyErr: Label 'The remaining quantity must not be less than 0.';
     begin
@@ -617,14 +617,14 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
         TempBETFNPackagePreacquMatrix3: Record "BET FN Package Preacqu. Matrix" temporary;
         RecRef: RecordRef;
         FRef: FieldRef;
-        TotalDiffQty: Decimal;
+        TotalQtyChanged: Boolean;
         DecBuffer: Decimal;
-        xTotalQty: Decimal;
         DiffQtyArray: array[20] of Decimal;
+        TotalDiffQty: Decimal;
+        xTotalQty: Decimal;
         DiffNoOf: Integer;
         FieldIndex: Integer;
         Index: Integer;
-        TotalQtyChanged: Boolean;
     begin
         if (BETFNPackagePreacquMatrix."No. of Packages" <> xBETFNPackagePreacquMatrix."No. of Packages") and
            (BETFNPackagePreacquMatrix."Line Type" = BETFNPackagePreacquMatrix."Line Type"::Package)
@@ -787,12 +787,12 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
                             var BETFNPackagePreacquLot: Record "BET FN Package Preacqu. Lot"; var BETFNPackagePreVariant: Record "BET FN Package Pre. Variant";
                             var BETFNPackagePreIntP: Record "BET FN Package Pre. Int. P."; var BETFNPackagePreacquLine: Record "BET FN Package Preacqu. Line")
     var
-        BETFNPackagePreacquHeader2: Record "BET FN Package Preacqu. Header";
-        BETFNPackagePreacquUnit2: Record "BET FN Package Preacqu. Unit";
-        BETFNPackagePreacquLot2: Record "BET FN Package Preacqu. Lot";
-        BETFNPackagePreVariant2: Record "BET FN Package Pre. Variant";
         BETFNPackagePreIntP2: Record "BET FN Package Pre. Int. P.";
+        BETFNPackagePreVariant2: Record "BET FN Package Pre. Variant";
+        BETFNPackagePreacquHeader2: Record "BET FN Package Preacqu. Header";
         BETFNPackagePreacquLine2: Record "BET FN Package Preacqu. Line";
+        BETFNPackagePreacquLot2: Record "BET FN Package Preacqu. Lot";
+        BETFNPackagePreacquUnit2: Record "BET FN Package Preacqu. Unit";
     begin
         // Varianten
         BETFNPackagePreVariant.Reset();
@@ -907,8 +907,8 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
     var
         TempBETFNPackagePreacquMatrix2: Record "BET FN Package Preacqu. Matrix" temporary;
         BETFNPackagePMLineType: Enum "BET FN Package P. M. Line Type";
-        NextLineNo: Integer;
         NextIntPackageNo: Integer;
+        NextLineNo: Integer;
     begin
         if not TempBETFNPackagePreacquMatrix2.IsTemporary then
             Error('');
@@ -981,8 +981,8 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
                                  var BETFNSizeRunsTotal: Record "BET FN Size Runs Total"; var Sizes: array[10, 20] of Code[10]; var FromSizeNo: Integer; var ToSizeNo: Integer;
                                  Forward: Boolean)
     var
-        BETFNPackagePreacquUnit2: Record "BET FN Package Preacqu. Unit";
         BETFNPackagePreacquMatrix2: Record "BET FN Package Preacqu. Matrix";
+        BETFNPackagePreacquUnit2: Record "BET FN Package Preacqu. Unit";
         xSizeRunCode: Code[10];
         MaxNoOfSizes: Integer;
         NoOfSize: Integer;
@@ -1035,9 +1035,9 @@ codeunit 5581062 "BET FN Package Pre. Matrix Mgt"
                                var Sizes: array[10, 20] of Code[10])
     var
         BETFNPackagePreacquUnit2: Record "BET FN Package Preacqu. Unit";
-        NotToInitErr: Label 'The matrix can no longer be initialized because package lines already exist.';
-        NoOfPackageUnits: Integer;
         InitQtyToPack: Boolean;
+        NoOfPackageUnits: Integer;
+        NotToInitErr: Label 'The matrix can no longer be initialized because package lines already exist.';
     begin
         BETFNPackagePreIntP.Reset();
         BETFNPackagePreIntP.SetRange("Document No.", BETFNPackagePreacquHeader."No.");

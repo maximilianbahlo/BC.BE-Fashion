@@ -42,30 +42,30 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
     procedure ImportFromFile2(FileName_P: Text[2048])
     var
-        INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
-        INORDERSHeaderBuffer_LT: Record "BET FN IN ORDERS Header";
-        INORDERSLine_LT: Record "BET FN IN Orders Line";
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";
         EDISetup_LT: Record "BET FN EDI Setup";
+        INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
+        INORDERSHeaderBuffer_LT: Record "BET FN IN ORDERS Header";
         TempINORDERSHeader_LTT: Record "BET FN IN ORDERS Header" temporary;
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        INORDERSLine_LT: Record "BET FN IN Orders Line";
         DialogMgt_L: Codeunit "BET FN Dialog Mgt";
-        BETFNEDIStorage: Interface "BET FN EDI Storage";
-        ImportFileList: List of [Text];
-        RecordKey_L: Text[6];
-        PreviousRecordKey_L: Text[6];
-        ConstSeparator_L: Text[1];
-        ConstKeyInformation_L: Text[6];
-        ConstKeyHeader_L: Text[6];
-        ConstKeyLine_L: Text[6];
-        ConstKeySum_L: Text[6];
-        Line_L: Text[1024];
-        NextLineNo_L: Integer;
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         LineIndex_L: Integer;
+        NextLineNo_L: Integer;
+        BETFNEDIStorage: Interface "BET FN EDI Storage";
         CouldNotBeOpenedErr: Label 'Could not be opened.';
         ImportFromFileLbl: Label 'Import from file';
         UnexpectedRecordKeyErr: Label 'Unexpected Record Key on line %1', Comment = '%1 = line number';
         UnknownRecordKeyErr: Label 'Unknown Record Key on line %1', Comment = '%1 = line number';
+        ImportFileList: List of [Text];
+        ConstSeparator_L: Text[1];
+        ConstKeyHeader_L: Text[6];
+        ConstKeyInformation_L: Text[6];
+        ConstKeyLine_L: Text[6];
+        ConstKeySum_L: Text[6];
+        PreviousRecordKey_L: Text[6];
+        RecordKey_L: Text[6];
+        Line_L: Text[1024];
     begin
         EDISetup_LT.Get();
         EDISetup_LT.TestField(Separator);
@@ -268,15 +268,15 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
     procedure CheckINORDERS(var INORDERSHeader_PT: Record "BET FN IN ORDERS Header"): Boolean
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
-        INORDERSLine_LT: Record "BET FN IN Orders Line";
         EDISetup_LT: Record "BET FN EDI Setup";
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        INORDERSLine_LT: Record "BET FN IN Orders Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        ErrorText_L: Text;
-        CheckLinesTxt: Label 'Check Lines: ';
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         CheckingAvailabilityFailedErr: Label 'Checking Availabilities failed';
-        NoLinesFoundErr: Label 'No lines found';
+        CheckLinesTxt: Label 'Check Lines: ';
         ErrorInLineErr: Label 'Error in line %1', Comment = '%1';
+        NoLinesFoundErr: Label 'No lines found';
+        ErrorText_L: Text;
     begin
         EDISetup_LT.Get();
         INORDERSHeader_PT."Has Error" := false;
@@ -334,24 +334,24 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
     local procedure CheckINORDERSHeader(var INORDERSHeader_PT: Record "BET FN IN ORDERS Header"): Boolean
     var
-        EDISetup_LT: Record "BET FN EDI Setup";
-        EDIPartner_LT: Record "BET FN EDI Partner";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
-        GLSetup_LT: Record "General Ledger Setup";
+        EDIPartner_LT: Record "BET FN EDI Partner";
+        EDISetup_LT: Record "BET FN EDI Setup";
         Customer_LT: Record Customer;
-        EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
+        GLSetup_LT: Record "General Ledger Setup";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        ErrorText_L: Text;
-        Parameter_L: Code[10];
+        EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         CodeBuffer_L: Code[10];
         EDIPartnerCode_L: Code[10];
         EDIPartnerOrderType_L: Code[10];
+        Parameter_L: Code[10];
         DateBuffer_L: Date;
-        NoEdiPartnerFoundErr: Label 'No EDI Partner for %1 %2 found.', Comment = '%1, %2';
-        NoOrderTypeConversionFoundErr: Label 'No Order Type Conversion for %1 %2 (%3 %4) found.', Comment = '%1, %2, %3, %4';
         EDIPartnerBlockedErr: Label 'EDI Partner %1 is blocked for processing IN ORDERS.', Comment = '%1';
         EmptyOrNotFoundErr: Label '%1 in %2 %3 is empty or cannot be found.', Comment = '%1, %2, %3';
+        NoEdiPartnerFoundErr: Label 'No EDI Partner for %1 %2 found.', Comment = '%1, %2';
+        NoOrderTypeConversionFoundErr: Label 'No Order Type Conversion for %1 %2 (%3 %4) found.', Comment = '%1, %2, %3, %4';
         NotValidErr: Label '%1 %2 is not valid', Comment = '%1 %2';
+        ErrorText_L: Text;
     begin
         EDISetup_LT.Get();
 
@@ -462,9 +462,9 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         EDIPartner_LT: Record "BET FN EDI Partner";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        ErrorText_L: Text;
         DecimalBuffer_L: Decimal;
         NotValidErr: Label '%1 %2 not valid.', Comment = '%1 %2';
+        ErrorText_L: Text;
     begin
         if INORDERSLine_PT."Ignore Line" then
             exit(true);
@@ -514,16 +514,16 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
     local procedure CheckAvailability(INORDERSHeader_PT: Record "BET FN IN ORDERS Header"): Boolean
     var
-        INORDERSLine_LT: Record "BET FN IN Orders Line";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         EDIPartner_LT: Record "BET FN EDI Partner";
+        INORDERSLine_LT: Record "BET FN IN Orders Line";
         DialogMgt_LT: Codeunit "BET FN Dialog Mgt";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         HasAtLeastOneError_L: Boolean;
-        ErrorText_L: Text;
-        AvailabilityCannotBeCheckedIsEmptyErr: Label 'Availability cannot be checked. %1 is empty or could not be found.', Comment = '%1';
         AvailabilityCannotBeCheckedErr: Label 'Availability couldn''t be checked in at least one line.';
+        AvailabilityCannotBeCheckedIsEmptyErr: Label 'Availability cannot be checked. %1 is empty or could not be found.', Comment = '%1';
         CheckingAvailabilityTxt: Label 'Checking Availability';
+        ErrorText_L: Text;
     begin
         EDIErrorCodesSetup_LT.Get();
         ErrorText_L := '';
@@ -565,17 +565,17 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
     local procedure CheckAvailabilityPerLine(INORDERSHeader_PT: Record "BET FN IN ORDERS Header"; var INORDERSLine_PT: Record "BET FN IN Orders Line"): Boolean
     var
-        OrderType_LT: Record "BET FN Order Type";
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        ItemVariant_LT: Record "Item Variant";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        FashionSetup_LT: Record "BET FN Fashion Setup";
+        OrderType_LT: Record "BET FN Order Type";
+        ItemVariant_LT: Record "Item Variant";
         AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         CheckAvailability_L: Boolean;
         HasAtLeastOneError_L: Boolean;
         AvailableQty_L: Decimal;
-        ErrorText_L: Text;
         AvailabilityCannotBeCheckedIsEmptyErr: Label 'Availability cannot be checked. %1 is empty or could not be found.', Comment = '%1';
+        ErrorText_L: Text;
     begin
         // BEDAV BL 06.05.2016 ...
         if INORDERSLine_PT."Ignore Line" then
@@ -682,8 +682,8 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
     var
         EDIPartner_LT: Record "BET FN EDI Partner";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        NoProcessOnFileImportErr: Label 'No Process on File Import %1.', Comment = '%1';
         INORDERSAlreadyProcessedErr: Label 'IN ORDERS %1 has already been processed.', Comment = '%1';
+        NoProcessOnFileImportErr: Label 'No Process on File Import %1.', Comment = '%1';
     begin
         //Verarbeitung einer IN ORDERS
         if not CheckINORDERS(INORDERSHeader_PT) then begin
@@ -719,8 +719,8 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
     local procedure CreateSalesOrderFromINORDERS(var INORDERSHeader_PT: Record "BET FN IN ORDERS Header"): Boolean
     var
-        SalesHeader_LT: Record "Sales Header";
         INORDERSLine_LT: Record "BET FN IN Orders Line";
+        SalesHeader_LT: Record "Sales Header";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         ReleaseSalesDocumentFN_LC: Codeunit "BET FN Release Sales Doc FN";
         CreatingDocumentTxt: Label 'Creating Document';
@@ -817,9 +817,9 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
     local procedure CreateSalesLineFromINORDERS(SalesHeader_PT: Record "Sales Header"; INORDERSLine_PT: Record "BET FN IN Orders Line"; INORDERSHeader_PT: Record "BET FN IN ORDERS Header")
     var
-        SalesLine_LT: Record "Sales Line";
         EDIPartner_LT: Record "BET FN EDI Partner";
         EDISetup_LT: Record "BET FN EDI Setup";
+        SalesLine_LT: Record "Sales Line";
         NextLineNo_L: Integer;
     begin
         if INORDERSLine_PT."Ignore Line" then
@@ -900,8 +900,8 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
     local procedure GetEDIParticipantInvoiceGLN(var INORDERSHeader_PT: Record "BET FN IN ORDERS Header"; var EDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup"; var Customer: Record Customer; var Parameter: Code[10])
     var
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        ErrorText_L: Text;
         IsHandled: Boolean;
+        ErrorText_L: Text;
     begin
         OnBeforeGetEDIParticipantInvoiceGLN(INORDERSHeader_PT, Customer, Parameter, IsHandled);
         if IsHandled then
@@ -927,9 +927,9 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
     local procedure GetPArticipantConsigneeGLN(var INORDERSHeader: Record "BET FN IN ORDERS Header"; var EDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup"; var Parameter: Code[10]; var CodeBuffer_L: Code[10])
     var
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        IsHandled: Boolean;
         CannotBeEmptyErr: Label '%1 cannot be empty, if %2 is empty.', Comment = '%1 %2';
         ErrorText_L: Text;
-        IsHandled: Boolean;
     begin
         OnBeforeGetPArticipantConsigneeGLN(INORDERSHeader, Parameter, IsHandled);
         if IsHandled then

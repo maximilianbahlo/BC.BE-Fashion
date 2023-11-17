@@ -4,13 +4,7 @@
 /// </summary>
 codeunit 5232572 "BET FN Pstd WhseRcpt Hdr Funcs"
 {
-    // beterna KWE 27.08.2019 - angelegt
-    // beterna KWE 06.01.2020 - Event aus bc15cu2 übernommen
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure TestPostedWhseReceiptNos(WarehouseSetup_PT: Record "Warehouse Setup"; IsHandled_P: Boolean)
     begin

@@ -4,25 +4,20 @@
 /// </summary>
 codeunit 5079208 "BET FN Advanced Invt Info Mgt"
 {
-    // beterna ROP 13.06.18 - #1141 Anp. Fkt. InsertVariants, InsertEmptyLine, InsertQuantityInformation, InsertTheoreticalInventoryLine, InsertTotalLine
 
-
-    trigger OnRun()
-    begin
-    end;
 
     var
         TempAdvancedInventoryInformation_GTT: Record "BET FN Advanced Inventory Info" temporary;
-        ItemNoFilter_G: Text[1024];
         ColourFilter_G: Text[1024];
+        ItemNo2Filter_G: Text[1024];
+        ItemNoFilter_G: Text[1024];
         LocationFilter_G: Text[1024];
         SizeFilter_G: Text[1024];
-        ItemNo2Filter_G: Text[1024];
 
     procedure SetTextIndentation(Indentation_P: Integer): Text
     var
-        Spaces_L: Text;
         i: Integer;
+        Spaces_L: Text;
     begin
         if Indentation_P = 0 then
             exit('');
@@ -333,15 +328,15 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
 
     procedure CreateAdvancedInventoryMatrix(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; GroupLocations_P: Boolean)
     var
-        Item_LT: Record Item;
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
+        Item_LT: Record Item;
         TempItemVariant_LTT: Record "Item Variant" temporary;
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        TextArray_L: array[5] of Text[100];
         CountArray_L: array[5] of Integer;
         NextEntryNo_L: Integer;
         CreateMatrixTxt: Label 'Create Matrix';
+        TextArray_L: array[5] of Text[100];
     begin
         AdvancedInventoryInformation_RTT.Reset();
         if not AdvancedInventoryInformation_RTT.IsEmpty() then
@@ -1743,16 +1738,16 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
 
     local procedure InsertTotalLine(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; LocationCode_P: Code[10]; var AdvancedInventoryInformationDetail_PTT: Record "BET FN Advanced Inventory Info" temporary)
     var
-        Text_L: Text;
-        TransferShipmentCWTxt: Label 'Transfer Shipment CW %1 %2', Comment = '%1, %2';
-        TransferReceiptCWTxt: Label 'Transfer Receipt CW %1 %2', Comment = '%1, %2';
-        AssemblyOutputCWTxt: Label 'Assembly Output CW %1 %2', Comment = '%1, %2';
         AssemblyConsumptionCWTxt: Label 'Assembly comsumption CW %1 %2', Comment = '%1, %2';
+        AssemblyOutputCWTxt: Label 'Assembly Output CW %1 %2', Comment = '%1, %2';
+        AvisKWTxt: Label 'Avis KW %1 %2', Comment = '%1, %2';
+        ProdConsumptionKWTxt: Label 'Prod. Verbrauch KW %1 %2', Comment = '%1, %2';
+        ProdGainKWTxt: Label 'Prod. Zugang KW %1 %2', Comment = '%1, %2';
         PurchaseOrdersCWTxt: Label 'Purchase Orders CW %1 %2', Comment = '%1, %2';
         SalesOrdersCWTxt: Label 'Sales Orders CW %1 %2', Comment = '%1, %2';
-        AvisKWTxt: Label 'Avis KW %1 %2', Comment = '%1, %2';
-        ProdGainKWTxt: Label 'Prod. Zugang KW %1 %2', Comment = '%1, %2';
-        ProdConsumptionKWTxt: Label 'Prod. Verbrauch KW %1 %2', Comment = '%1, %2';
+        TransferReceiptCWTxt: Label 'Transfer Receipt CW %1 %2', Comment = '%1, %2';
+        TransferShipmentCWTxt: Label 'Transfer Shipment CW %1 %2', Comment = '%1, %2';
+        Text_L: Text;
     begin
         //### Funktion erstellt nur Kopfzeile (mit KW und Zeilenart) zu bereits vorhandenen Detailzeilen
 
@@ -2007,11 +2002,11 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
     procedure OpenDocument(var AdvancedInventoryInformation_PTT: Record "BET FN Advanced Inventory Info" temporary)
     var
         AssemblyHeader_LT: Record "Assembly Header";
-        SalesHeader_LT: Record "Sales Header";
-        PurchaseHeader_LT: Record "Purchase Header";
-        TransferHeader_LT: Record "Transfer Header";
-        ProductionOrder_LT: Record "Production Order";
         AdviceHeader_LT: Record "BET FN Advice Header";
+        ProductionOrder_LT: Record "Production Order";
+        PurchaseHeader_LT: Record "Purchase Header";
+        SalesHeader_LT: Record "Sales Header";
+        TransferHeader_LT: Record "Transfer Header";
     begin
         if AdvancedInventoryInformation_PTT."Document No." = '' then
             exit;
@@ -2102,10 +2097,10 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
 
     local procedure ResortTempTable(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; GroupLocations_P: Boolean)
     var
-        Location_LT: Record Location;
         TempAdvancedInvInfo_LTT: Record "BET FN Advanced Inventory Info" temporary;
         TempLastLine_LTT: Record "BET FN Advanced Inventory Info" temporary;
         TempTheoreticalInventory_LTT: Record "BET FN Advanced Inventory Info" temporary;
+        Location_LT: Record Location;
         NewEntryNo_L: Integer;
     begin
         TempAdvancedInvInfo_LTT.Reset();
@@ -2298,14 +2293,14 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
 
     local procedure UpdateTheorecitalInventory(var TheoreticalInventoryLine_RTT: Record "BET FN Advanced Inventory Info" temporary; var AdvancedInventoryInformation_PTT: Record "BET FN Advanced Inventory Info" temporary)
     var
-        SrcRecRef_LRR: RecordRef;
         DestRecRef_LRR: RecordRef;
-        SrcFieldRef_LFR: FieldRef;
+        SrcRecRef_LRR: RecordRef;
         DestFieldRef_LFR: FieldRef;
-        FieldCounter_L: Integer;
-        TotalQuantity_L: Decimal;
-        SrcQty_L: Decimal;
+        SrcFieldRef_LFR: FieldRef;
         DestQty_L: Decimal;
+        SrcQty_L: Decimal;
+        TotalQuantity_L: Decimal;
+        FieldCounter_L: Integer;
     begin
         //### Berechnung des theoretischen Bestandes:
         SrcRecRef_LRR.GetTable(AdvancedInventoryInformation_PTT);

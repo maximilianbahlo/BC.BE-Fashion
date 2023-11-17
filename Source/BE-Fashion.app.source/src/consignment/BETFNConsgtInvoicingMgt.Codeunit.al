@@ -2,10 +2,10 @@ codeunit 5079337 "BET FN Consgt. Invoicing Mgt" implements "BET FN Consignment I
 {
     procedure FindPurchRcptLinesFromEDIExportEntry(PurchaseHeader: Record "Purchase Header"; EDIExportEntry: Record "BET FN EDI Export Entry"; var TempPurchRcptLine: Record "Purch. Rcpt. Line" temporary; var TempReturnShptLine: Record "Return Shipment Line" temporary)
     var
+        BETFNItemLedgerEntryTemp: Record "BET FN Item Ledger Entry Temp";
         ItemLedgerEntry: Record "Item Ledger Entry";
         PurchRcptLine: Record "Purch. Rcpt. Line";
         ReturnShipmentLine: Record "Return Shipment Line";
-        BETFNItemLedgerEntryTemp: Record "BET FN Item Ledger Entry Temp";
         UnknownDocumentTypeErr: Label 'Document type is unknown.';
     begin
         EDIExportEntry.TestField("EDI Export Entry Type", EDIExportEntry."EDI Export Entry Type"::"OUT SLSRPT");
@@ -87,11 +87,11 @@ codeunit 5079337 "BET FN Consgt. Invoicing Mgt" implements "BET FN Consignment I
 
     local procedure FindAllAppliedEntries(ItemLedgerEntry: Record "Item Ledger Entry"; var BETFNItemLedgerEntryTemp: Record "BET FN Item Ledger Entry Temp"; ItemLedgerDocumentTypeReturn: Enum "Item Ledger Document Type")
     var
+        BETFNEDIExportEntry: Record "BET FN EDI Export Entry";
         ItemApplicationEntry: Record "Item Application Entry";
         ItemApplicationEntry2: Record "Item Application Entry";
         InboundItemLedgerEntry: Record "Item Ledger Entry";
         OutboundItemLedgerEntry: Record "Item Ledger Entry";
-        BETFNEDIExportEntry: Record "BET FN EDI Export Entry";
         AppliedQuantity: Decimal;
     begin
         if ItemLedgerEntry.Positive then begin

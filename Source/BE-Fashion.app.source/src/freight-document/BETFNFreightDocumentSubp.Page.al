@@ -9,10 +9,11 @@ page 5079333 "BET FN Freight Document Subp"
     ModifyAllowed = false;
     PageType = ListPart;
     SourceTable = "BET FN Freight Document Line";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
@@ -20,74 +21,61 @@ page 5079333 "BET FN Freight Document Subp"
                 ShowCaption = false;
                 field("Document No."; Rec."Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No.';
+                    ToolTip = 'Specifies the Document No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Line No."; Rec."Line No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Line No.';
+                    ToolTip = 'Specifies the Line No.';
                     Editable = false;
                     Visible = false;
                 }
                 field(Type; Rec.Type)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Type.';
+                    ToolTip = 'Specifies the Type.';
                 }
                 field("Source Type Name"; Rec."Source Type Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Type Name.';
+                    ToolTip = 'Specifies the Source Type Name.';
                 }
                 field("Source Type"; Rec."Source Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Type.';
+                    ToolTip = 'Specifies the Source Type.';
                     Visible = false;
                 }
                 field("Source Subtype"; Rec."Source Subtype")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Subtype.';
+                    ToolTip = 'Specifies the Source Subtype.';
                     Visible = false;
                 }
                 field("Source No."; Rec."Source No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source No.';
+                    ToolTip = 'Specifies the Source No.';
                 }
                 field("Destination No."; Rec."Destination No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Destination No.';
+                    ToolTip = 'Specifies the Destination No.';
                 }
                 field("Destination Name"; Rec."Destination Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Destination Name.';
+                    ToolTip = 'Specifies the Destination Name.';
                 }
                 field(Weight; Rec.Weight)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Weight.';
+                    ToolTip = 'Specifies the Weight.';
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity.';
+                    ToolTip = 'Specifies the Quantity.';
                 }
                 field("Shipment Date"; Rec."Shipment Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipment Date.';
+                    ToolTip = 'Specifies the Shipment Date.';
                 }
                 field("Logistic Document"; Rec."Logistic Document")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Logistic Document.';
+                    ToolTip = 'Specifies the Logistic Document.';
                     Editable = false;
                 }
             }
@@ -96,13 +84,12 @@ page 5079333 "BET FN Freight Document Subp"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Open Source Document")
             {
-                ApplicationArea = All;
                 Caption = 'Open Source Document';
-                Tooltip = 'Open Source Document';
+                ToolTip = 'Open Source Document';
                 Image = OpenWorksheet;
 
                 trigger OnAction()
@@ -114,9 +101,8 @@ page 5079333 "BET FN Freight Document Subp"
             }
             action("Open Logistic Document")
             {
-                ApplicationArea = All;
                 Caption = 'Open Logistic Document';
-                Tooltip = 'Open Logistic Document';
+                ToolTip = 'Open Logistic Document';
                 Image = OpenJournal;
 
                 trigger OnAction()

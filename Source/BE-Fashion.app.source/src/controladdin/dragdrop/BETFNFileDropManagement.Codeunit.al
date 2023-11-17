@@ -38,8 +38,8 @@ codeunit 5079255 "BET FN FileDropManagement"
     var
         Base64Convert: Codeunit "Base64 Convert";
         TempBlob: Codeunit "Temp Blob";
-        OutStream: OutStream;
         InStream: InStream;
+        OutStream: OutStream;
         ToFile: Text;
     begin
         TempBlob.CreateOutStream(OutStream);

@@ -22,7 +22,7 @@ codeunit 5079324 "BET FN Tr. Order Scan Mgt."
     end;
 
     var
-        Barcode: Code[20];
         TransferHeader: Record "Transfer Header";
         Cancel: Boolean;
+        Barcode: Code[20];
 }

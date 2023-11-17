@@ -4,16 +4,7 @@
 /// </summary>
 codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
 {
-    // TODO:
-    // CreateRestackingLinesForLocations weitere Zeilenarten ergänzen
-    // CreateEmptyLine Prüfen ob notwendig
-    // 
-    // beterna MTH 15.02.17 Anp. wenn mehr als 20 Größen pro GG
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure SetDefaultFilterOnMatrix(var Item_PT: Record Item; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; CalcSales_P: Boolean; CalcPurch_P: Boolean)
     begin
@@ -35,11 +26,11 @@ codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
 
     procedure StartTempCreation(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; var InventoryMatrixRestacking_PT: Record "BET FN Inventory Matrix Rstkg") NoOfSizes: Integer
     var
-        TempInventoryMatrix_LTT: Record "BET FN Inventory Matrix" temporary;
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        TempInventoryMatrix_LTT: Record "BET FN Inventory Matrix" temporary;
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
-        Location_LT: Record Location;
         SizesAssigned_LT: Record "BET FN Sizes Assigned";
+        Location_LT: Record Location;
         CreateInventoryMatrix_LC: Codeunit "BET FN Create Inventory Matrix";
         IntegerBuffer_L: Integer;
         MaxSizes_L: Integer;
@@ -140,8 +131,8 @@ codeunit 5407726 "BET FN Create Invt Mtx Rstkg"
     procedure CreateRestackingLine(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; var InventoryMatrixRestacking_PT: Record "BET FN Inventory Matrix Rstkg")
     var
         MatrixFilter_LRR: RecordRef;
-        MatrixValue_LRR: RecordRef;
         MatrixRestack_LRR: RecordRef;
+        MatrixValue_LRR: RecordRef;
         MatrixRestack_LFR: FieldRef;
         i_L: Integer;
     begin

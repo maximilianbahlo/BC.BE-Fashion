@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5138684 "BET FN Purch Get Ret Shpt Func"
 {
-    // beterna SKe 18.07.2019 - erstellt.
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure SetFNFilters(var ReturnShptLine_PT: Record "Return Shipment Line"; PurchaseHeader_PT: Record "Purchase Header")
     begin

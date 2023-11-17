@@ -5,9 +5,6 @@
 codeunit 5232621 "BET FN Transfer Customer Mgt"
 {
 
-    trigger OnRun()
-    begin
-    end;
 
     /// <summary>
     /// Clears the Buffer in the single instance codeunit that ist used to store global values from cod80.
@@ -60,16 +57,16 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
     var
         FashionItem_LT: Record Item;
         Item_LT: Record Item;
-        NewLocation_LT: Record Location;
-        Location_LT: Record Location;
         ItemJnlLine_LT: Record "Item Journal Line";
+        Location_LT: Record Location;
+        NewLocation_LT: Record Location;
         SourceCodeSetup_LT: Record "Source Code Setup";
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
         ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
         PostTransfer_L: Boolean;
+        SrcCode_L: Code[10];
         DecimalBuffer_L: Decimal;
         Inventory_L: Decimal;
-        SrcCode_L: Code[10];
         QtyNotValidErr: Label 'Quantity invalid.';
     begin
         DecimalBuffer_L := 0;
@@ -293,14 +290,14 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
 
     local procedure PostTransferAsInvoice(SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; var QtyToBeShipped: Decimal; var QtyToBeShippedBase: Decimal; var QtyToBeInvoiced: Decimal; var QtyToBeInvoicedBase: Decimal)
     var
-        PostAsInvoiceSalesHeader_LT: Record "Sales Header";
-        PostAsInvoiceSalesLine_LT: Record "Sales Line";
         PostAsInvoicePurchHeader_LT: Record "Purchase Header";
         PostAsInvoicePurchLine_LT: Record "Purchase Line";
+        PostAsInvoiceSalesHeader_LT: Record "Sales Header";
+        PostAsInvoiceSalesLine_LT: Record "Sales Line";
         InnercompanyPostingMgt_LC: Codeunit "BET FN Innercompany Post Mgt";
         TransferCustomerBuffer_LC: Codeunit "BET FN Transfer Customer Buf";
-        InvoiceLineNo_L: Integer;
         HeaderCreated_L: Boolean;
+        InvoiceLineNo_L: Integer;
     begin
         // Get values from single instance buffer
         TransferCustomerBuffer_LC.GetHeaderCreated(HeaderCreated_L);
@@ -330,11 +327,11 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
 
     procedure PostInnerCompanyDocuments(SalesHeader: Record "Sales Header")
     var
-        PostAsInvoiceSalesHeader_LT: Record "Sales Header";
-        PostAsInvoicePurchHeader_LT: Record "Purchase Header";
         Location_LT: Record Location;
-        BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
+        PostAsInvoicePurchHeader_LT: Record "Purchase Header";
+        PostAsInvoiceSalesHeader_LT: Record "Sales Header";
         BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
+        BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
         TransferCustomerBuffer_LC: Codeunit "BET FN Transfer Customer Buf";
         DocsNotFountErr: Label '''%1'' could not be posted because the documents could not have been created.', Comment = '%1';
     begin
@@ -398,8 +395,8 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
 
     procedure CheckSalesLine(SalesHeader: Record "Sales Header"; SalesLine_PT: Record "Sales Line")
     var
-        LineTypeErr: Label 'Linetype %1 %2 %3 is not possible with transfer customers.', Comment = '%1 %2 %3';
         DropShipErr: Label 'A direct shipment is not possible for transfer customers.  ''%1'' is ''%2'' in sales line %3 %4.', Comment = '%1 %2 %3 %4';
+        LineTypeErr: Label 'Linetype %1 %2 %3 is not possible with transfer customers.', Comment = '%1 %2 %3';
     begin
         if not IsTransferCustomerWorkingDoc(SalesHeader) then
             exit;
@@ -504,8 +501,8 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
     procedure PostNegPosAdjustment_FN(var TransLine3: Record "Sales Line"; QtyToBeShipped: Decimal; QtyToBeShippedBase: Decimal; QtyToBeInvoiced: Decimal; QtyToBeInvoicedBase: Decimal; TrackingSpecification: Record "Tracking Specification"; EntryType_P: Option PosAdj,NegAdj; SalesHeader: Record "Sales Header"): Integer
     var
         FashionItem_LT: Record Item;
-        Location_LT: Record Location;
         ItemJnlLine_LT: Record "Item Journal Line";
+        Location_LT: Record Location;
         SourceCodeSetup_LT: Record "Source Code Setup";
         ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
         SrcCode_L: Code[10];
@@ -694,8 +691,8 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
     /// <returns></returns>
     procedure CheckPostWhseJnlForTransferCustomer(var PostedWhseShipmentLine: Record "Posted Whse. Shipment Line"): Boolean
     var
-        SalesHeader: Record "Sales Header";
         Location: Record Location;
+        SalesHeader: Record "Sales Header";
     begin
         if PostedWhseShipmentLine."Source Type" <> Database::"Sales Line" then
             exit(true);

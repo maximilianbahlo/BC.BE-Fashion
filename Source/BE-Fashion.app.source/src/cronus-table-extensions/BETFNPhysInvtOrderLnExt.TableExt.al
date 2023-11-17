@@ -42,8 +42,8 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
 
             trigger OnValidate()
             var
-                ItemCat_LT: Record "Item Category";
                 Item: Record Item;
+                ItemCat_LT: Record "Item Category";
             begin
                 if ("Item No." <> '') then begin
                     if Item."No." <> "Item No." then
@@ -61,7 +61,7 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
         {
             DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var

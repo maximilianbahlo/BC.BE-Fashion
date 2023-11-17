@@ -4,18 +4,13 @@
 /// </summary>
 codeunit 5079419 "BET FN Format Address Funcs"
 {
-    // beterna CLI 27.02.19 Objekt erstellt, Code-Isolierung: FN-Fkt. aus COD365 ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure WhsShipmentAddr_FN(var AddrArray_P: array[8] of Text[50]; WhsShipHeader_PT: Record "Warehouse Shipment Header"; var CustAddrArray_P: array[8] of Text[50])
     var
-        WhsShipLine_LT: Record "Warehouse Shipment Line";
         SalesHeader_LT: Record "Sales Header";
         TransferHeader_LT: Record "Transfer Header";
+        WhsShipLine_LT: Record "Warehouse Shipment Line";
         FormatAddress_LC: Codeunit "Format Address";
     begin
         Clear(AddrArray_P);

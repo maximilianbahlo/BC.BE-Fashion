@@ -10,25 +10,22 @@ table 5079471 "BET FN IN ORDRSP Hdr Archive"
     // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 3 No. Series
 
     Caption = 'IN ORDRSP Header Archive';
-    LookupPageID = "BET FN IN ORDRSP Archive List";
+    LookupPageId = "BET FN IN ORDRSP Archive List";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
             Editable = false;
         }
         field(2; Description; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
@@ -36,7 +33,6 @@ table 5079471 "BET FN IN ORDRSP Hdr Archive"
         }
         field(4; "Has Error"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Has Error';
         }
         field(5; "Error Text"; Text[250])
@@ -53,147 +49,120 @@ table 5079471 "BET FN IN ORDRSP Hdr Archive"
         }
         field(6; "Document created"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Document created';
         }
         field(7; "Document Type"; Enum "Purchase Document Type")
         {
-            DataClassification = CustomerContent;
             Caption = 'Document Type';
         }
         field(8; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
             TableRelation = "Purchase Header"."No." where("Document Type" = field("Document Type"));
         }
         field(9; "Document Creation Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Document Creation Date';
         }
         field(10; "Import Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Import Date';
         }
         field(13; "File Name"; Text[250])
         {
-            DataClassification = CustomerContent;
             Caption = 'File Name';
         }
         field(14; "Document Creation Time"; Time)
         {
-            DataClassification = CustomerContent;
             Caption = 'Document Creation Time';
         }
         field(15; "Import Time"; Time)
         {
-            DataClassification = CustomerContent;
             Caption = 'Import Time';
         }
         field(16; "Event No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Event No.';
             TableRelation = "BET FN EDI Event Journal"."Event No.";
         }
         field(101; "GLN Vendor (internal)"; Code[13])
         {
-            DataClassification = CustomerContent;
             Caption = 'GLN Vendor (internal)';
         }
         field(102; "Order Response No. (internal)"; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Order Response No. (internal)';
         }
         field(103; "Order Response Date (internal)"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Order Response Date (internal)';
         }
         field(104; "Buy-from Vendor No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Buy-from Vendor No.';
             TableRelation = Vendor;
         }
         field(105; "Pay-to Vendor No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Pay-to Vendor No.';
             NotBlank = true;
             TableRelation = Vendor;
         }
         field(106; "Currency Code (internal)"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Currency Code (internal)';
             TableRelation = Currency;
         }
         field(107; "Vendor Order No. (internal)"; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Order No. Vendor (internal)';
         }
         field(108; "Customer Order No. (internal)"; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Customer Order No. (internal)';
         }
         field(1001; "Record Key"; Text[6])
         {
-            DataClassification = CustomerContent;
             Caption = 'Record Key';
             Description = '#BTERSP';
         }
         field(1002; "Message Name"; Text[6])
         {
-            DataClassification = CustomerContent;
             Caption = 'Message Name';
             Description = 'ORDRSP';
         }
         field(1003; "ID Receiver"; Text[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'ID Receiver';
         }
         field(1004; "ID Sender"; Text[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'ID Sender';
         }
         field(10001; "Time Archived"; Time)
         {
-            DataClassification = CustomerContent;
             Caption = 'Time Archived';
         }
         field(10002; "Date Archived"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Date Archived';
         }
         field(10003; "Archived By"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Archived By';
             Description = 'BEDAV USC 05.04.13 Code 20 => Code50';
         }
         field(10004; "Version No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Version No.';
         }
         field(5407700; "Manual Archived"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Manual Archived';
             Description = 'BEDAV CZ 12.02.16';
         }
         field(5407701; "EDI Partner Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'EDI Partner Code';
             Description = 'BEDAV CZ 12.02.16';
             TableRelation = "BET FN EDI Partner";
@@ -218,13 +187,11 @@ table 5079471 "BET FN IN ORDRSP Hdr Archive"
         }
         field(5407704; "Currency Factor (internal)"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Currency Factor (internal)';
             Description = 'BEDAV CZ 12.02.16';
         }
         field(5407705; "Create Purch. Order"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Create Purch. Order';
             Description = 'BEDAV CZ 12.02.16';
         }

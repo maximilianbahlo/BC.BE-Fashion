@@ -8,21 +8,19 @@ table 5232714 "BET FN Picking Proposal Header"
     // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 2 No. Series
 
     Caption = 'Picking Proposal Header';
-    DrillDownPageID = "BET FN Picking Proposal List";
-    LookupPageID = "BET FN Picking Proposal List";
+    DrillDownPageId = "BET FN Picking Proposal List";
+    LookupPageId = "BET FN Picking Proposal List";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
             Editable = false;
         }
         field(2; "No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
@@ -30,19 +28,16 @@ table 5232714 "BET FN Picking Proposal Header"
         }
         field(3; "Creation Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Creation Date';
             Editable = false;
         }
         field(4; "Created by User"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Created by User';
             Editable = false;
         }
         field(6; Status; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Status';
             Editable = false;
             OptionCaption = 'Open,Preselection created,Allocated,Finished';
@@ -106,13 +101,11 @@ table 5232714 "BET FN Picking Proposal Header"
         }
         field(12; "Show all"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Show all';
             InitValue = true;
         }
         field(15; "Pick. Prop. Template Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Pick. Prop. Template Code';
             Description = 'beterna MTH 26.09.18';
             TableRelation = "BET FN Picking Prpsl Bat Setup";
@@ -121,13 +114,11 @@ table 5232714 "BET FN Picking Proposal Header"
         {
 
             Caption = 'Created From Batch';
-            DataClassification = CustomerContent;
             Description = 'beterna MTH 26.09.18';
             Editable = false;
         }
         field(21; "Item Filter"; Text[250])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item Filter';
             TableRelation = Item;
             //This property is currently not supported
@@ -136,17 +127,14 @@ table 5232714 "BET FN Picking Proposal Header"
         }
         field(23; Description; Text[80])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(40; "Selected Filter"; Text[250])
         {
-            DataClassification = CustomerContent;
             Caption = 'Selected Filter';
         }
         field(50; "Allocation sequence"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Allocation sequence';
             OptionCaption = 'Customer and Order sorted by Max Shipment Amount,Order sorted by Priority and Order Date';
             OptionMembers = "Customer and Order sorted by Max Shipment Amount","Order sorted by Priority and Order Date";
@@ -155,9 +143,9 @@ table 5232714 "BET FN Picking Proposal Header"
             var
                 PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
                 PickingProposalMgt_LC: Codeunit "BET FN Picking Proposal Mgt";
-                WrongStatusErr: Label 'Wrong Status.';
                 AllocationStartedErr: Label 'Modification not allowed, allocation started.';
                 WHSShipmentsCreatedErr: Label 'Modification not allowed, whs. shipments created.';
+                WrongStatusErr: Label 'Wrong Status.';
             begin
                 if not (Status in [Status::Open, Status::"Preselection created"]) then
                     Error(WrongStatusErr);
@@ -203,7 +191,6 @@ table 5232714 "BET FN Picking Proposal Header"
         }
         field(70; "Whs. Shipments for User"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Whs. Shipments for User';
             TableRelation = User."User Name";
             ValidateTableRelation = false;
@@ -249,7 +236,6 @@ table 5232714 "BET FN Picking Proposal Header"
         }
         field(120; "Max. Outst. Amount Filter"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Max. Ship. Amount Filter';
         }
         field(130; "Whs.Ship.Created Amount (LCY)"; Decimal)
@@ -272,48 +258,40 @@ table 5232714 "BET FN Picking Proposal Header"
         }
         field(150; "Shipment Method Filter"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Shipment Method Filter';
             TableRelation = "Shipment Method";
         }
         field(160; "Item Category Filter"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item Category Filter';
             TableRelation = "Item Category";
         }
         field(170; "Only Pick Selected Items"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Only Pick Selected Items';
         }
         field(180; "Customer No. Filter"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Customer No. Filter';
             TableRelation = Customer;
         }
         field(190; "Ship-to Code Filter"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Ship-to Code';
             TableRelation = "Ship-to Address".Code where("Customer No." = field("Customer No. Filter"));
         }
         field(200; "Country Filter"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Country Filter';
             TableRelation = "Country/Region";
         }
         field(210; "Currency Filter"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Currency Filter';
             TableRelation = Currency;
         }
         field(220; "Sales Order No. Filter"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Sales Order No. Filter';
             TableRelation = "Sales Header";
         }

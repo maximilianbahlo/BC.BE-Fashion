@@ -4,19 +4,14 @@
 /// </summary>
 codeunit 5138651 "BET FN Calculation Mgt"
 {
-    // BEDAV SF 18.07.16 - #682 Fehler zuweisen von Template. new fkt. CreateSalesPrice, CreatePurchasePrice.
-    // SKe 23.08.2021 - #15228 V16 Price Calculation.
 
-    trigger OnRun()
-    begin
-    end;
 
     var
         CallLevel: Integer;
-        NoLinesFoundErr: Label 'Found no lines for calculation.';
         CalculationTemplateStructureChangedErr: Label 'Structure of Calculation Template %1 has changed.', Comment = '%1';
         FinishedUpdatingMsg: Label 'Finished updating.';
         NoLinesForCalculationTemplateFoundErr: Label 'No lines found for calculation template %1.', Comment = '%1';
+        NoLinesFoundErr: Label 'Found no lines for calculation.';
         TargetValueInFollowingRowsNotReceivedErr: Label 'Target value in following rows not received:';
 
     procedure CalculateTemplImpToCalculation(var CalcHead_PT: Record "BET FN Calculation Header"; CalcTempl_PT: Record "BET FN Calculation Tmplt Hdr")
@@ -90,14 +85,14 @@ codeunit 5138651 "BET FN Calculation Mgt"
 
     procedure ActualizeTemplateAtItem(var CalcHeader_PT: Record "BET FN Calculation Header")
     var
-        CalcTempl_LT: Record "BET FN Calculation Tmplt Hdr";
-        CalcTemplLine_LT: Record "BET FN Calculation Template Ln";
         CalcLine_LT: Record "BET FN Calculation Line";
-        TempSourceCalcLine_LTT: Record "BET FN Calculation Line" temporary;
         CalcLineNew_LT: Record "BET FN Calculation Line";
+        TempSourceCalcLine_LTT: Record "BET FN Calculation Line" temporary;
+        CalcTemplLine_LT: Record "BET FN Calculation Template Ln";
+        CalcTempl_LT: Record "BET FN Calculation Tmplt Hdr";
         F_L: Dialog;
-        I_L: Integer;
         Ges_L: Integer;
+        I_L: Integer;
         CalculationLbl: Label 'Calculation #1####################\', Comment = '%1';
     begin
         if CalcHeader_PT.Find('-') then begin
@@ -172,15 +167,15 @@ codeunit 5138651 "BET FN Calculation Mgt"
 
     procedure CalculateTopDown(CalcHeader_PT: Record "BET FN Calculation Header")
     var
-        CalcLine_LT: Record "BET FN Calculation Line";
         CalcLine2_LT: Record "BET FN Calculation Line";
+        CalcLine_LT: Record "BET FN Calculation Line";
         CurrExchangeReate_LT: Record "Currency Exchange Rate";
         RecRef_L: RecordRef;
         FieldRef_L: FieldRef;
-        ValueBase_L: Decimal;
         LineAmount_L: Decimal;
-        i: Integer;
+        ValueBase_L: Decimal;
         CalcColumn_L: Integer;
+        i: Integer;
     begin
         CalcLine2_LT.Reset();
         CalcLine2_LT.SetRange("No.", CalcHeader_PT."No.");
@@ -236,18 +231,18 @@ codeunit 5138651 "BET FN Calculation Mgt"
     local procedure EvaluateExpression(Expression: Text[80]; CalcLine_PT: Record "BET FN Calculation Line"; CalculationRow: Integer): Decimal
     var
         CalcLine_LT: Record "BET FN Calculation Line";
-        Result: Decimal;
-        Parantheses: Integer;
-        Operator: Char;
-        LeftOperand: Text[80];
-        RightOperand: Text[80];
-        LeftResult: Decimal;
-        RightResult: Decimal;
-        i: Integer;
         IsExpression: Boolean;
         IsFilter: Boolean;
-        Operators: Text[8];
+        Operator: Char;
+        LeftResult: Decimal;
+        Result: Decimal;
+        RightResult: Decimal;
+        i: Integer;
         OperatorNo: Integer;
+        Parantheses: Integer;
+        Operators: Text[8];
+        LeftOperand: Text[80];
+        RightOperand: Text[80];
     begin
         Result := 0;
 
@@ -386,11 +381,11 @@ codeunit 5138651 "BET FN Calculation Mgt"
 
     procedure CreateCalculationInBatch(ItemNo: Code[20]; CalcTemplHeader: Code[20]; SeasonNewCalc: Code[10]; CopyCalcBOM: Boolean; SeasonFromCalcBOM: Code[10])
     var
-        CalcTemplateHeader_LT: Record "BET FN Calculation Tmplt Hdr";
-        CalcHeader_LT: Record "BET FN Calculation Header";
-        CalcHeaderCopyFromBOM_LT: Record "BET FN Calculation Header";
         CalcBOM_LT: Record "BET FN Calcu BOM";
         CalcBOMNew_LT: Record "BET FN Calcu BOM";
+        CalcHeader_LT: Record "BET FN Calculation Header";
+        CalcHeaderCopyFromBOM_LT: Record "BET FN Calculation Header";
+        CalcTemplateHeader_LT: Record "BET FN Calculation Tmplt Hdr";
         PDM_Production_Setup_LT: Record "BET FN PDM Setup";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
     begin
@@ -545,12 +540,12 @@ codeunit 5138651 "BET FN Calculation Mgt"
         ProductionBOMHeader_LT: Record "Production BOM Header";
         ProductionBOMLine_LT: Record "Production BOM Line";
         BOMSelector_LR: Report "BET FN BOM Selctor";
+        Canceled_L: Boolean;
         Window_L: Dialog;
+        a: Integer;
         Count1: Integer;
         Count2: Integer;
-        a: Integer;
         NextCounter_L: Integer;
-        Canceled_L: Boolean;
         DeleteExistingLinesQst: Label 'Lines existing. Delete these lines?';
         LineLbl: Label 'Line #1########## @2@@@@@@@@@@@@@@@@@@@@', Comment = '%1 %2';
     begin
@@ -642,14 +637,14 @@ codeunit 5138651 "BET FN Calculation Mgt"
 
     procedure CreateSalesPrice(CalculationHeader_PT: Record "BET FN Calculation Header"; AskConfirm_P: Boolean)
     var
-        Item_LT: Record Item;
         CalculationLine_LT: Record "BET FN Calculation Line";
         CustomerPriceGroup_LT: Record "Customer Price Group";
+        Item_LT: Record Item;
         CreateSalesPriceQst: Label 'Would you like to create the sales prices? Existing sales prices for the item will be set to inactive.';
-        SalesPriceForTypeCreatedMsg: Label 'Sales Prices for type %1 have been created.', Comment = '%1';
         NoCalculationLinesFoundErr: Label 'No calculation lines with a customer price group were found.';
-        PriceFromCalcTypeNotActivatedErr: Label 'The transfer of sales prices for costing types has not been activated.';
         NoSalesPriceFoundErr: Label 'No sales prices found for type %1.', Comment = '%1';
+        PriceFromCalcTypeNotActivatedErr: Label 'The transfer of sales prices for costing types has not been activated.';
+        SalesPriceForTypeCreatedMsg: Label 'Sales Prices for type %1 have been created.', Comment = '%1';
     begin
         //BEDAV SF 18.07.16
         if AskConfirm_P then
@@ -851,8 +846,8 @@ codeunit 5138651 "BET FN Calculation Mgt"
                                                                                                                                                                                                    BETFNSourceLineNo: Integer;
                                                                                                                                                                                                    BETFNSourceId: Guid)
     var
-        CustomerPriceGroup: Record "Customer Price Group";
         Customer: Record Customer;
+        CustomerPriceGroup: Record "Customer Price Group";
         PriceListLine: Record "Price List Line";
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
         IsHandled: Boolean;

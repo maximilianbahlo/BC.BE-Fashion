@@ -21,7 +21,7 @@ page 5079457 "BET FN Availability Editing"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -32,26 +32,22 @@ page 5079457 "BET FN Availability Editing"
                     ShowCaption = false;
                     field("Order No."; SalesHeader_GT."No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Sales Order No.';
+                        ToolTip = 'Specifies the Sales Order No.';
                         Caption = 'Sales Order No.';
                     }
                     field("Order Type Text"; OrderTypeText_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Order Type Text.';
+                        ToolTip = 'Specifies the Order Type Text.';
                         Caption = 'Order Type (variable)';
                     }
                     field("Sell-to Customer No."; SalesHeader_GT."Sell-to Customer No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Sell-to Customer No.';
+                        ToolTip = 'Specifies the Sell-to Customer No.';
                         Caption = 'Sell-to Customer';
                     }
                     field("Sell-to Customer Name"; SalesHeader_GT."Sell-to Customer Name")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Sell-to Customer Name.';
+                        ToolTip = 'Specifies the Sell-to Customer Name.';
                         Caption = 'Sell-to Name';
                     }
                 }
@@ -60,57 +56,49 @@ page 5079457 "BET FN Availability Editing"
                     ShowCaption = false;
                     field("Item No."; Rec."Item No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Item No.';
+                        ToolTip = 'Specifies the Item No.';
                         Caption = 'Item No.';
                         Editable = false;
                     }
                     field(Description; Rec.Description)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Description.';
+                        ToolTip = 'Specifies the Description.';
                         Caption = 'Description';
                         Editable = false;
                     }
                     field("Size Run"; Rec."Size Run")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Size Run.';
+                        ToolTip = 'Specifies the Size Run.';
                         Caption = 'Size Run Code';
                         Editable = false;
                     }
                     field(Colour; Rec.Colour)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Colour.';
+                        ToolTip = 'Specifies the Colour.';
                         Caption = 'Colour Code';
                         Editable = false;
                     }
                     field("Description 2"; Rec."Description 2")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Description 2.';
+                        ToolTip = 'Specifies the Description 2.';
                         Caption = 'Description 2';
                         Editable = false;
                     }
                     field("Description 3"; Rec."Description 3")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Description 3.';
+                        ToolTip = 'Specifies the Description 3.';
                         Caption = 'Description 3';
                         Editable = false;
                     }
                     field(Price; Price_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Price.';
+                        ToolTip = 'Specifies the Price.';
                         Caption = 'Price';
                         Editable = false;
                     }
                     field("Price 2"; Price2_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Price 2.';
+                        ToolTip = 'Specifies the Price 2.';
                         Caption = 'Price 2';
                         Editable = false;
                     }
@@ -120,30 +108,26 @@ page 5079457 "BET FN Availability Editing"
             {
                 field(Date; Rec.Date)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Date.';
+                    ToolTip = 'Specifies the Date.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = DateEmphasize;
                 }
                 field("Start Date"; Rec."Start Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Start Date.';
+                    ToolTip = 'Specifies the Start Date.';
                     Editable = false;
                     Visible = false;
                 }
                 field("End Date"; Rec."End Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the End Date.';
+                    ToolTip = 'Specifies the End Date.';
                     Editable = false;
                     Visible = false;
                 }
                 field(CWText; CWText_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the CWText.';
+                    ToolTip = 'Specifies the CWText.';
                     Caption = 'Week';
                     Editable = false;
                     Style = Strong;
@@ -151,14 +135,12 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field(Text; Rec.Text)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Text.';
+                    ToolTip = 'Specifies the Text.';
                     Editable = false;
                 }
                 field("Field 1"; Rec."Field 1")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 1.';
+                    ToolTip = 'Specifies the Field 1.';
                     CaptionClass = SizeCaptions_G[1];
                     Editable = "Field 1Editable";
                     Style = Strong;
@@ -179,8 +161,7 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 2"; Rec."Field 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 2.';
+                    ToolTip = 'Specifies the Field 2.';
                     CaptionClass = SizeCaptions_G[2];
                     Editable = "Field 2Editable";
                     Style = Strong;
@@ -202,8 +183,7 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 3"; Rec."Field 3")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 3.';
+                    ToolTip = 'Specifies the Field 3.';
                     CaptionClass = SizeCaptions_G[3];
                     Editable = "Field 3Editable";
                     Style = Strong;
@@ -225,8 +205,7 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 4"; Rec."Field 4")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 4.';
+                    ToolTip = 'Specifies the Field 4.';
                     CaptionClass = SizeCaptions_G[4];
                     Editable = "Field 4Editable";
                     Style = Strong;
@@ -248,8 +227,7 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 5"; Rec."Field 5")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 5.';
+                    ToolTip = 'Specifies the Field 5.';
                     CaptionClass = SizeCaptions_G[5];
                     Editable = "Field 5Editable";
                     Style = Strong;
@@ -271,8 +249,7 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 6"; Rec."Field 6")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 6.';
+                    ToolTip = 'Specifies the Field 6.';
                     CaptionClass = SizeCaptions_G[6];
                     Editable = "Field 6Editable";
                     Style = Strong;
@@ -294,8 +271,7 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 7"; Rec."Field 7")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 7.';
+                    ToolTip = 'Specifies the Field 7.';
                     CaptionClass = SizeCaptions_G[7];
                     Editable = "Field 7Editable";
                     Style = Strong;
@@ -317,8 +293,7 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 8"; Rec."Field 8")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 8.';
+                    ToolTip = 'Specifies the Field 8.';
                     CaptionClass = SizeCaptions_G[8];
                     Editable = "Field 8Editable";
                     Style = Strong;
@@ -340,8 +315,7 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 9"; Rec."Field 9")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 9.';
+                    ToolTip = 'Specifies the Field 9.';
                     CaptionClass = SizeCaptions_G[9];
                     Editable = "Field 9Editable";
                     Style = Strong;
@@ -363,8 +337,7 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 10"; Rec."Field 10")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 10.';
+                    ToolTip = 'Specifies the Field 10.';
                     CaptionClass = SizeCaptions_G[10];
                     Editable = "Field 10Editable";
                     Style = Strong;
@@ -386,8 +359,7 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 11"; Rec."Field 11")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 11.';
+                    ToolTip = 'Specifies the Field 11.';
                     CaptionClass = SizeCaptions_G[11];
                     Editable = "Field 11Editable";
                     Style = Strong;
@@ -409,8 +381,7 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 12"; Rec."Field 12")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 12.';
+                    ToolTip = 'Specifies the Field 12.';
                     CaptionClass = SizeCaptions_G[12];
                     Editable = "Field 12Editable";
                     Style = Strong;
@@ -432,8 +403,7 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 13"; Rec."Field 13")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 13.';
+                    ToolTip = 'Specifies the Field 13.';
                     CaptionClass = SizeCaptions_G[13];
                     Editable = "Field 13Editable";
                     Style = Strong;
@@ -455,8 +425,7 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 14"; Rec."Field 14")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 14.';
+                    ToolTip = 'Specifies the Field 14.';
                     CaptionClass = SizeCaptions_G[14];
                     Editable = "Field 14Editable";
                     Style = Strong;
@@ -478,8 +447,7 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 15"; Rec."Field 15")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 15.';
+                    ToolTip = 'Specifies the Field 15.';
                     CaptionClass = SizeCaptions_G[15];
                     Editable = "Field 15Editable";
                     Style = Strong;
@@ -501,8 +469,7 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 16"; Rec."Field 16")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 16.';
+                    ToolTip = 'Specifies the Field 16.';
                     CaptionClass = SizeCaptions_G[16];
                     Editable = "Field 16Editable";
                     Style = Strong;
@@ -524,8 +491,7 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 17"; Rec."Field 17")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 17.';
+                    ToolTip = 'Specifies the Field 17.';
                     CaptionClass = SizeCaptions_G[17];
                     Editable = "Field 17Editable";
                     Style = Strong;
@@ -547,8 +513,7 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 18"; Rec."Field 18")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 18.';
+                    ToolTip = 'Specifies the Field 18.';
                     CaptionClass = SizeCaptions_G[18];
                     Editable = "Field 18Editable";
                     Style = Strong;
@@ -570,8 +535,7 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 19"; Rec."Field 19")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 19.';
+                    ToolTip = 'Specifies the Field 19.';
                     CaptionClass = SizeCaptions_G[19];
                     Editable = "Field 19Editable";
                     Style = Strong;
@@ -593,8 +557,7 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Field 20"; Rec."Field 20")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field 20.';
+                    ToolTip = 'Specifies the Field 20.';
                     CaptionClass = SizeCaptions_G[20];
                     Editable = "Field 20Editable";
                     Style = Strong;
@@ -616,8 +579,7 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Total Quantity Text"; TotalQuantityText)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Total Quantity Text.';
+                    ToolTip = 'Specifies the Total Quantity Text.';
                     //The property BlankZero is only supported on fields of type BigInteger, Boolean, Integer, Decimal, Duration, Enum, and Option.
                     //BlankZero = true;
                     CaptionClass = Rec.FieldCaption("Total Quantity");
@@ -628,8 +590,7 @@ page 5079457 "BET FN Availability Editing"
                 }
                 field("Amount Total"; Rec."Amount Total")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Amount Total.';
+                    ToolTip = 'Specifies the Amount Total.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = "Amount TotalEmphasize";
@@ -637,8 +598,7 @@ page 5079457 "BET FN Availability Editing"
             }
             field(IgnoreAvail; SuspendAvailCheck_G)
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the IgnoreAvail.';
+                ToolTip = 'Specifies the IgnoreAvail.';
                 Caption = 'Ignore availability';
                 Visible = IgnoreAvailVisible;
             }
@@ -647,7 +607,7 @@ page 5079457 "BET FN Availability Editing"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group(FnBtn)
             {
@@ -655,9 +615,8 @@ page 5079457 "BET FN Availability Editing"
                 Visible = FnBtnVisible;
                 action("Set complete shipment date")
                 {
-                    ApplicationArea = All;
                     Caption = 'Set complete shipment date';
-                    Tooltip = 'Set complete shipment date';
+                    ToolTip = 'Set complete shipment date';
                     Image = "Event";
 
                     trigger OnAction()
@@ -667,11 +626,10 @@ page 5079457 "BET FN Availability Editing"
                 }
                 action(Save)
                 {
-                    ApplicationArea = All;
                     Caption = 'Transfer';
-                    Tooltip = 'Transfer';
+                    ToolTip = 'Transfer';
                     Image = ChangeToLines;
-                    ShortCutKey = 'Alt+M';
+                    ShortcutKey = 'Alt+M';
 
                     trigger OnAction()
                     begin
@@ -803,71 +761,71 @@ page 5079457 "BET FN Availability Editing"
     var
         TempAvailabilityMatrixLine_GTT: Record "BET FN Availability Matrix Ln" temporary;
         TempAvailMatrixLineShow_GTT: Record "BET FN Availability Matrix Ln" temporary;
-        SalesLine_GT: Record "Sales Line";
-        TempMatrixBuffer_GTT: Record "BET FN Matrix Buffer" temporary;
         FashionSetup_GT: Record "BET FN Fashion Setup";
+        TempMatrixBuffer_GTT: Record "BET FN Matrix Buffer" temporary;
         SalesHeader_GT: Record "Sales Header";
-        MatrixMgt_GC: Codeunit "BET FN Matrix Mgt";
+        SalesLine_GT: Record "Sales Line";
         AvailabilityCalcMgt_GC: Codeunit "BET FN Availability Calc Mgt";
-        CWText_G: Text[30];
-        SizeCaptions_G: array[40] of Code[30];
-        HasChanged_G: Boolean;
-        OrderTypeText_G: Text[30];
-        ShowAdditionalDateLines_G: Boolean;
-        SuspendAvailCheck_G: Boolean;
-        Price_G: Decimal;
-        Price2_G: Decimal;
-        Discount_G: Decimal;
-        FnBtnVisible: Boolean;
-        IgnoreAvailVisible: Boolean;
-        DateEmphasize: Boolean;
-        CWTextEmphasize: Boolean;
-        "Total QuantityAttention": Boolean;
-        "Total QuantityEmphasize": Boolean;
-        TotalQuantityText: Text[1024];
+        MatrixMgt_GC: Codeunit "BET FN Matrix Mgt";
         "Amount TotalAttention": Boolean;
         "Amount TotalEmphasize": Boolean;
+        CWTextEmphasize: Boolean;
+        DateEmphasize: Boolean;
         "Field 1Editable": Boolean;
         "Field 2Editable": Boolean;
-        "Field 3Editable": Boolean;
-        "Field 4Editable": Boolean;
-        "Field 5Editable": Boolean;
-        "Field 6Editable": Boolean;
-        "Field 7Editable": Boolean;
-        "Field 8Editable": Boolean;
-        "Field 9Editable": Boolean;
-        "Field 10Editable": Boolean;
-        "Field 11Editable": Boolean;
-        "Field 12Editable": Boolean;
-        "Field 13Editable": Boolean;
-        "Field 14Editable": Boolean;
-        "Field 15Editable": Boolean;
-        "Field 16Editable": Boolean;
-        "Field 17Editable": Boolean;
-        "Field 18Editable": Boolean;
-        "Field 19Editable": Boolean;
-        "Field 20Editable": Boolean;
-        "Total QuantityVisible": Boolean;
         "Field 2Visible": Boolean;
+        "Field 3Editable": Boolean;
         "Field 3Visible": Boolean;
+        "Field 4Editable": Boolean;
         "Field 4Visible": Boolean;
+        "Field 5Editable": Boolean;
         "Field 5Visible": Boolean;
+        "Field 6Editable": Boolean;
         "Field 6Visible": Boolean;
+        "Field 7Editable": Boolean;
         "Field 7Visible": Boolean;
+        "Field 8Editable": Boolean;
         "Field 8Visible": Boolean;
+        "Field 9Editable": Boolean;
         "Field 9Visible": Boolean;
+        "Field 10Editable": Boolean;
         "Field 10Visible": Boolean;
+        "Field 11Editable": Boolean;
         "Field 11Visible": Boolean;
+        "Field 12Editable": Boolean;
         "Field 12Visible": Boolean;
+        "Field 13Editable": Boolean;
         "Field 13Visible": Boolean;
+        "Field 14Editable": Boolean;
         "Field 14Visible": Boolean;
+        "Field 15Editable": Boolean;
         "Field 15Visible": Boolean;
+        "Field 16Editable": Boolean;
         "Field 16Visible": Boolean;
+        "Field 17Editable": Boolean;
         "Field 17Visible": Boolean;
+        "Field 18Editable": Boolean;
         "Field 18Visible": Boolean;
+        "Field 19Editable": Boolean;
         "Field 19Visible": Boolean;
+        "Field 20Editable": Boolean;
         "Field 20Visible": Boolean;
+        FnBtnVisible: Boolean;
+        HasChanged_G: Boolean;
+        IgnoreAvailVisible: Boolean;
+        ShowAdditionalDateLines_G: Boolean;
+        SuspendAvailCheck_G: Boolean;
+        "Total QuantityAttention": Boolean;
+        "Total QuantityEmphasize": Boolean;
+        "Total QuantityVisible": Boolean;
+        SizeCaptions_G: array[40] of Code[30];
+        Discount_G: Decimal;
+        Price2_G: Decimal;
+        Price_G: Decimal;
         SizeFieldFormat_G: Text;
+        CWText_G: Text[30];
+        OrderTypeText_G: Text[30];
+        TotalQuantityText: Text[1024];
 
     procedure SetCWText()
     var
@@ -943,14 +901,14 @@ page 5079457 "BET FN Availability Editing"
     procedure DistributeOrderQuantity(CurrentAvailMatrixLine_PT: Record "BET FN Availability Matrix Ln"; var AvailabilityMatrixLine_PT: Record "BET FN Availability Matrix Ln"; var AvailMatrixLineShow_PT: Record "BET FN Availability Matrix Ln"; FieldNo_P: Integer; OrderQuantityCode_P: Code[10])
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        RecRefCurrent_LTR: RecordRef;
         RecRefAvail_LTR: RecordRef;
-        RecRefToShip_LTR: RecordRef;
+        RecRefCurrent_LTR: RecordRef;
         RecRefRemaining_LTR: RecordRef;
-        FieldRefToShip_LFR: FieldRef;
+        RecRefToShip_LTR: RecordRef;
         FieldRefRemaining_LFR: FieldRef;
-        OrderQuantity_L: Decimal;
+        FieldRefToShip_LFR: FieldRef;
         AvailQuantity_L: Decimal;
+        OrderQuantity_L: Decimal;
         ToShipQuantity_L: Decimal;
     begin
         FashionSetup_LT.Get();
@@ -1055,10 +1013,10 @@ page 5079457 "BET FN Availability Editing"
     var
         RecRef_LTR: RecordRef;
         FieldRef_LFR: FieldRef;
-        InputDec_L: Decimal;
-        CurrInputDec_L: Decimal;
-        MaxInput_L: Decimal;
         BlockedAvail_L: Decimal;
+        CurrInputDec_L: Decimal;
+        InputDec_L: Decimal;
+        MaxInput_L: Decimal;
         TempDec_L: Decimal;
     begin
         RecRef_LTR.GetTable(CurrentAvailMatrixLine_PT);
@@ -1186,9 +1144,9 @@ page 5079457 "BET FN Availability Editing"
     var
         RecRef_LTR: RecordRef;
         DecimalBuffer_L: Decimal;
-        Index_L: Integer;
         DecimalBufferColsTotal_L: Decimal;
         LineDiscountAmount_L: Decimal;
+        Index_L: Integer;
     begin
         AvailabilityMatrixLine_PT.Get(CurrentAvailMatrixLine_PT."Source Type", CurrentAvailMatrixLine_PT."Source Document Type",
           CurrentAvailMatrixLine_PT."Source Document No.", CurrentAvailMatrixLine_PT."Item No.", CurrentAvailMatrixLine_PT."Size Run",
@@ -1220,20 +1178,20 @@ page 5079457 "BET FN Availability Editing"
     procedure SetOrderQuantities(SalesLine_PT: Record "Sales Line"; var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; var AvailabilityMatrixLine_PT: Record "BET FN Availability Matrix Ln"; var AvailabilityMatrixLine2_PT: Record "BET FN Availability Matrix Ln")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        RecRefSales_LTR: RecordRef;
         RecRefAvail_LTR: RecordRef;
+        RecRefSales_LTR: RecordRef;
         RecRefSum_LTR: RecordRef;
         RecRefToShip_LTR: RecordRef;
-        FieldRefSales_LFR: FieldRef;
-        FieldRefToShip_LFR: FieldRef;
         FieldRefAvail_LFR: FieldRef;
+        FieldRefSales_LFR: FieldRef;
         FieldRefSum_LFR: FieldRef;
-        Index_L: Integer;
-        NextLineNo_L: Integer;
-        SalesDec_L: Decimal;
-        SumDec_L: Decimal;
+        FieldRefToShip_LFR: FieldRef;
         LineFound_L: Boolean;
         ModifyMatrixBuffer_L: Boolean;
+        SalesDec_L: Decimal;
+        SumDec_L: Decimal;
+        Index_L: Integer;
+        NextLineNo_L: Integer;
         ShippedTxt: Label 'May be shipped.';
     begin
         FashionSetup_LT.Get();
@@ -1359,17 +1317,17 @@ page 5079457 "BET FN Availability Editing"
 
     procedure DisbandIntoMatrixBuffer(SalesLine_PT: Record "Sales Line"; var AvailabilityMatrixLine_PT: Record "BET FN Availability Matrix Ln"; var MatrixBuffer_PT: Record "BET FN Matrix Buffer")
     var
-        SalesHeader_LT: Record "Sales Header";
         FashionSetup_LT: Record "BET FN Fashion Setup";
         TempMatrixBuffer_LTT: Record "BET FN Matrix Buffer" temporary;
+        SalesHeader_LT: Record "Sales Header";
         RecRefAvail_LTR: RecordRef;
         RecRefSales_LTR: RecordRef;
         FieldRefAvail_LFR: FieldRef;
         FieldRefSales_LFR: FieldRef;
-        Index_L: Integer;
-        DecimalBuffer_L: Decimal;
         LineInserted_L: Boolean;
         LineModified_L: Boolean;
+        DecimalBuffer_L: Decimal;
+        Index_L: Integer;
     begin
         FashionSetup_LT.Get();
 
@@ -1509,22 +1467,22 @@ page 5079457 "BET FN Availability Editing"
 
     procedure UpdateRemQuantity(OldAvailMatrixLine_PT: Record "BET FN Availability Matrix Ln"; CurrentAvailMatrixLine_PT: Record "BET FN Availability Matrix Ln"; var AvailMatrixLine_PT: Record "BET FN Availability Matrix Ln"; FieldNo_P: Integer)
     var
-        RecRefOld_LTR: RecordRef;
         RecRefCurrent_LTR: RecordRef;
+        RecRefOld_LTR: RecordRef;
         RecRefOrder_LTR: RecordRef;
         RecRefRemaining_LTR: RecordRef;
         RecRefToShip_LTR: RecordRef;
         FieldRefOrder_LFR: FieldRef;
         FieldRefRemaining_LFR: FieldRef;
         FieldRefToShip_LFR: FieldRef;
-        DecimalBufferOld_L: Decimal;
         DecimalBufferCurrent_L: Decimal;
-        DecimalBufferTotal_L: Decimal;
-        LineDiscountAmount_L: Decimal;
-        TotalQuantity_L: Decimal;
-        TotalAmount_L: Decimal;
+        DecimalBufferOld_L: Decimal;
         DecimalBufferToShip_L: Decimal;
         DecimalBufferToShipTotal_L: Decimal;
+        DecimalBufferTotal_L: Decimal;
+        LineDiscountAmount_L: Decimal;
+        TotalAmount_L: Decimal;
+        TotalQuantity_L: Decimal;
     begin
         RecRefOld_LTR.GetTable(OldAvailMatrixLine_PT);
         RecRefCurrent_LTR.GetTable(CurrentAvailMatrixLine_PT);
@@ -1655,16 +1613,16 @@ page 5079457 "BET FN Availability Editing"
     procedure SetCompleteShipmentDate(var AvailabilityMatrixLine_PT: Record "BET FN Availability Matrix Ln"; var AvailMatrixLineShow_PT: Record "BET FN Availability Matrix Ln")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        RecRefOrder_LTR: RecordRef;
         RecRefAvail_LTR: RecordRef;
-        RecRefToShip_LTR: RecordRef;
+        RecRefOrder_LTR: RecordRef;
         RecRefRemaining_LTR: RecordRef;
+        RecRefToShip_LTR: RecordRef;
         FieldRef_LFR: FieldRef;
-        Index_L: Integer;
         CompletShipmentDateFound_L: Boolean;
-        DecimalBufferOrder_L: Decimal;
-        DecimalBufferAvail_L: Decimal;
         DateBuffer_L: Date;
+        DecimalBufferAvail_L: Decimal;
+        DecimalBufferOrder_L: Decimal;
+        Index_L: Integer;
         CompleteShipmentNotFoundErr: Label 'Complete shipment date not found.';
     begin
         FashionSetup_LT.Get();

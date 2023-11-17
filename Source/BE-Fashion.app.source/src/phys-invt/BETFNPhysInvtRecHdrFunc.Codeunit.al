@@ -4,21 +4,7 @@
 /// </summary>
 codeunit 5138722 "BET FN Phys Invt Rec Hdr Func"
 {
-    // beterna CLI 01.08.19 Objekt angelegt, Code-Isolierung: - FN-Funktionen aus TAB5877 "Phys. Invt. Record Header" ausgelagert, Funktionsaufrufe angepasst:
-    //                                                               - FindFirstAllowedRec_FN
-    //                                                               - FindNextAllowedRec_FN
-    //                                                               - ErrorIfUserIsNotWhseEmployee_FN
-    //                                                               - GetLastScannInformation_FN
-    //                                                        - Kommentare aus TAB 5877 "Phys. Invt. Record Header" übernommen:
-    //                                                               - BEDAV RB 26.10.15 Neue Felder eingefügt für BE.Mobile Standard Inventur
-    //                                                               - BEDAV USC 27.10.15 Anpassung an neues Farbdatenmodell
-    //                                                               - beterna DAN 28.09.17 Anpassung für Identnummern
-    // beterna CLI 21.08.19 Code-Isolierung: - FN-Code aus TAB5877 "Phys. Invt. Record Header" ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure FindFirstAllowedRec_FN(var PhysInvtRecordHeader_PT: Record "Phys. Invt. Record Header"; Which_P: Text[1024]): Boolean
     var
@@ -53,8 +39,8 @@ codeunit 5138722 "BET FN Phys Invt Rec Hdr Func"
     var
         PhysInvtRecordingHeader_LT: Record "Phys. Invt. Record Header";
         WMSManagement_LC: Codeunit "WMS Management";
-        RealSteps_L: Integer;
         NextSteps_L: Integer;
+        RealSteps_L: Integer;
     begin
         // beterna CLI 01.08.19 aus TAB5877 Phys. Invt. Record Header
         /// copy from Whse. Shipment Header
@@ -94,13 +80,13 @@ codeunit 5138722 "BET FN Phys Invt Rec Hdr Func"
 
     procedure GetLastScannInformation_FN(PhysInvtRecordingHeader_PT: Record "Phys. Invt. Record Header"; EAN_P: Code[20]; var LastScanItemNo_P: Code[20]; var LastScanItemDescription_P: Text[50]; var LastScanSize_P: Code[10]; var LastScanColour_P: Code[35]; var LastScanColourText_P: Text[50]; var LastEAN_P: Code[20]; var QtyScannedLastSKU_P: Decimal; var QtyTotalScanned_P: Decimal)
     var
-        EAN_LT: Record "BET FN EAN";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        PhysInvtRecordingLine_LT: Record "Phys. Invt. Record Line";
+        EAN_LT: Record "BET FN EAN";
         IdentCard_LT: Record "BET FN Identification Card";
+        PhysInvtRecordingLine_LT: Record "Phys. Invt. Record Line";
         BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
-        ItemNo_L: Code[20];
         VariantCode_L: Code[10];
+        ItemNo_L: Code[20];
         SourceTable_L: Integer;
     begin
         // beterna CLI 01.08.19 aus TAB5877 Phys. Invt. Record Header

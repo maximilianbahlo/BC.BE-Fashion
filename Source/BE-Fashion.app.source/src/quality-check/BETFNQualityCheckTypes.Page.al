@@ -12,50 +12,44 @@ page 5232674 "BET FN Quality Check Types"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control5079201)
             {
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("No. of Criterias"; Rec."No. of Criterias")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Criterias.';
+                    ToolTip = 'Specifies the number of Criterias.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079205; Links)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079204; Notes)
             {
-                ApplicationArea = All;
             }
         }
     }
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             action("Quality Check Criterias")
             {
-                ApplicationArea = All;
                 Caption = 'Quality Check Criterias';
-                Tooltip = 'Quality Check Criterias';
+                ToolTip = 'Quality Check Criterias';
                 Image = Approvals;
 
                 trigger OnAction()

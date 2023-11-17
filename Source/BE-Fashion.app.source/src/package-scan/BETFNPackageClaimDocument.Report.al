@@ -119,7 +119,7 @@ report 5079205 "BET FN Package Claim Document"
     var
         CompanyInformation: Record "Company Information";
         Item: Record Item;
-        ConsigneeAddr: array[8] of Text[50];
         CompanyAddr_G: array[8] of Text[50];
+        ConsigneeAddr: array[8] of Text[50];
 }
 

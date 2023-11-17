@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407626 "BET FN C99000792CrtProdOrdFSEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Create Prod. Order from Sale", "OnCreateProdOrderOnAfterProdOrderInsert", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Create Prod. Order from Sale", OnCreateProdOrderOnAfterProdOrderInsert, '', false, false)]
     local procedure OnAfterInitProdOrder_FN(var ProductionOrder: Record "Production Order")
     var
         CreateProdOrderfromFunc_LC: Codeunit "BET FN Crt Prod Ord Frm Func";

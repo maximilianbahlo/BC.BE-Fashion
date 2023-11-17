@@ -12,10 +12,11 @@ page 5079310 "BET FN Item Distribution"
     PageType = Document;
     SourceTable = "BET FN Distribution Hdr Purch";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Kopf)
             {
@@ -25,13 +26,11 @@ page 5079310 "BET FN Item Distribution"
                     ShowCaption = false;
                     field("Allocation Type"; Rec."Allocation Type")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Allocation Type.';
+                        ToolTip = 'Specifies the Allocation Type.';
                     }
                     field("No."; Rec."No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the No.';
+                        ToolTip = 'Specifies the No.';
 
                         trigger OnAssistEdit()
                         begin
@@ -41,8 +40,7 @@ page 5079310 "BET FN Item Distribution"
                     }
                     field("Item No."; Rec."Item No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Item No.';
+                        ToolTip = 'Specifies the Item No.';
                         Editable = Editable_G;
 
                         trigger OnValidate()
@@ -52,13 +50,11 @@ page 5079310 "BET FN Item Distribution"
                     }
                     field("Item Description"; Rec."Item Description")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Item Description.';
+                        ToolTip = 'Specifies the Item Description.';
                     }
                     field(Colour; Rec.Colour)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Colour.';
+                        ToolTip = 'Specifies the Colour.';
                         Editable = Editable_G;
 
                         trigger OnValidate()
@@ -68,25 +64,21 @@ page 5079310 "BET FN Item Distribution"
                     }
                     field("Colour Description"; Rec."Colour Description")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Colour Description.';
+                        ToolTip = 'Specifies the Colour Description.';
                     }
                     field("Size Run"; Rec."Size Run")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Size Run.';
+                        ToolTip = 'Specifies the Size Run.';
                         Editable = Editable_G;
                     }
                     field("Distribute from Location Code"; Rec."Distribute from Location Code")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the location code from which will be distributed.';
+                        ToolTip = 'Specifies the location code from which will be distributed.';
                         Editable = Editable_G;
                     }
                     field(Stored; Rec.Stored)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if Stored.';
+                        ToolTip = 'Specifies if Stored.';
                         Editable = Rec.Stored;
                     }
                 }
@@ -95,8 +87,7 @@ page 5079310 "BET FN Item Distribution"
                     ShowCaption = false;
                     field("Distribute %"; Rec."Distribute %")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Distribute %.';
+                        ToolTip = 'Specifies the Distribute %.';
 
                         trigger OnValidate()
                         begin
@@ -105,8 +96,7 @@ page 5079310 "BET FN Item Distribution"
                     }
                     field("Distribution Option"; Rec."Distribution Option")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Distribution Option.';
+                        ToolTip = 'Specifies the Distribution Option.';
 
                         trigger OnValidate()
                         begin
@@ -115,28 +105,23 @@ page 5079310 "BET FN Item Distribution"
                     }
                     field("Purchaser Code"; Rec."Purchaser Code")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Purchaser Code.';
+                        ToolTip = 'Specifies the Purchaser Code.';
                     }
                     field("Purchasers Distribution Ranki."; Rec."Purchasers Distribution Ranki.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Purchasers Distribution Ranking.';
+                        ToolTip = 'Specifies the Purchasers Distribution Ranking.';
                     }
                     field("Distribution Key"; Rec."Distribution Key")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Distribution Key.';
+                        ToolTip = 'Specifies the Distribution Key.';
                     }
                     field("Qty. of Proposal Lines"; Rec."Qty. of Proposal Lines")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Quantity of Proposal Lines.';
+                        ToolTip = 'Specifies the Quantity of Proposal Lines.';
                     }
                     field("Distribute Rests"; Rec."Distribute Rests")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies if the Distribute Rests.';
+                        ToolTip = 'Specifies if the Distribute Rests.';
 
                         trigger OnValidate()
                         begin
@@ -147,41 +132,35 @@ page 5079310 "BET FN Item Distribution"
             }
             part(DistribSubform; "BET FN Item Distribution Lines")
             {
-                ApplicationArea = All;
                 SubPageLink = "Allocation Type" = field("Allocation Type"),
                               "Distribution No." = field("No.");
                 SubPageView = sorting("Attached to");
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control5079203; "BET FN Item Picture Part")
             {
-                ApplicationArea = All;
                 SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
-                ApplicationArea = All;
                 Visible = UseAssignedColours;
                 SubPageLink = "Item No." = field("Item No."),
                               "Colour Code" = field(Colour);
             }
             part(Control5079202; "Item Replenishment FactBox")
             {
-                ApplicationArea = All;
                 SubPageLink = "No." = field("Item No.");
                 Visible = true;
             }
             systempart(Control5079201; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -189,16 +168,15 @@ page 5079310 "BET FN Item Distribution"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("&Create New Distribution")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create New Distribution';
-                    Tooltip = 'Create New Distribution';
+                    ToolTip = 'Create New Distribution';
                     Image = NewWarehouseShipment;
 
                     trigger OnAction()
@@ -212,9 +190,8 @@ page 5079310 "BET FN Item Distribution"
                 }
                 action(Distribute)
                 {
-                    ApplicationArea = All;
                     Caption = 'Distribute';
-                    Tooltip = 'Distribute';
+                    ToolTip = 'Distribute';
                     Enabled = DistrEnabled_G;
                     Image = Track;
 
@@ -235,9 +212,8 @@ page 5079310 "BET FN Item Distribution"
                 }
                 action("Distribute &rests")
                 {
-                    ApplicationArea = All;
                     Caption = 'Distribute rests';
-                    Tooltip = 'Distribute rests';
+                    ToolTip = 'Distribute rests';
                     Enabled = RestEnabled_G;
                     Image = Reconcile;
 
@@ -251,7 +227,6 @@ page 5079310 "BET FN Item Distribution"
                 }
                 action("C&opy Disribution")
                 {
-                    ApplicationArea = All;
                     Caption = 'Copy Disribution';
                     ToolTip = 'Copy Disribution';
                     Image = CopyDocument;
@@ -266,7 +241,6 @@ page 5079310 "BET FN Item Distribution"
                 }
                 action("Direct &Shipment Y/N")
                 {
-                    ApplicationArea = All;
                     Caption = 'Direct Shipment Y/N';
                     ToolTip = 'Direct Shipment Y/N';
                     Image = CreateInteraction;
@@ -281,7 +255,6 @@ page 5079310 "BET FN Item Distribution"
                 }
                 action("Change Order &Quantities")
                 {
-                    ApplicationArea = All;
                     Caption = 'Change Order Quantities';
                     ToolTip = 'Change Order Quantities';
                     Image = SuggestLines;
@@ -299,9 +272,8 @@ page 5079310 "BET FN Item Distribution"
                 }
                 action("Sa&ve (Create Direct Orders)")
                 {
-                    ApplicationArea = All;
                     Caption = 'Save (Create Direct Orders)';
-                    Tooltip = 'Save (Create Direct Orders)';
+                    ToolTip = 'Save (Create Direct Orders)';
                     Enabled = not CreateTransfOrderVisible_G;
                     Image = NewDocument;
                     Visible = not CreateTransfOrderVisible_G;
@@ -314,9 +286,8 @@ page 5079310 "BET FN Item Distribution"
                 }
                 action("Sa&ve (Create Transfer Order)")
                 {
-                    ApplicationArea = All;
                     Caption = 'Save (Create Transfer Order)';
-                    Tooltip = 'Save (Create Transfer Order)';
+                    ToolTip = 'Save (Create Transfer Order)';
                     Enabled = CreateTransfOrderVisible_G;
                     Image = NewDocument;
                     Visible = CreateTransfOrderVisible_G;
@@ -329,9 +300,8 @@ page 5079310 "BET FN Item Distribution"
                 }
                 action("Create IC Orders")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create IC Orders';
-                    Tooltip = 'Create IC Orders';
+                    ToolTip = 'Create IC Orders';
                     Enabled = false;
                     Image = IntercompanyOrder;
                     Visible = false;
@@ -344,9 +314,8 @@ page 5079310 "BET FN Item Distribution"
                 }
                 action("Create &Keep in Stock Qties.")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Keep in Stock Qties.';
-                    Tooltip = 'Create Keep in Stock Qties.';
+                    ToolTip = 'Create Keep in Stock Qties.';
                     Image = CreateForm;
 
                     trigger OnAction()
@@ -362,9 +331,8 @@ page 5079310 "BET FN Item Distribution"
                 Caption = 'Print';
                 action("Distribution List")
                 {
-                    ApplicationArea = All;
                     Caption = 'Distribution List';
-                    Tooltip = 'Distribution List';
+                    ToolTip = 'Distribution List';
                     Ellipsis = true;
                     Image = PrintDocument;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
@@ -382,31 +350,29 @@ page 5079310 "BET FN Item Distribution"
                 }
             }
         }
-        area(navigation)
+        area(Navigation)
         {
             action(Verteilerposten)
             {
-                ApplicationArea = All;
                 Caption = 'Verteilerposten';
-                Tooltip = 'Verteilerposten';
+                ToolTip = 'Verteilerposten';
                 Image = Entries;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Distribution Entries';
                 ObsoleteTag = '21.4';
                 Visible = false;
                 Enabled = false;
-                RunObject = Page "BET FN Distribution Entry List";
+                RunObject = page "BET FN Distribution Entry List";
                 RunPageLink = "Distribution No." = field("No."),
                               "Allocation Type" = field("Allocation Type");
                 RunPageView = sorting("Distribution No.", "Item No.", "Variant Code", "Allocation Type");
             }
             action("Distribution Entries")
             {
-                ApplicationArea = All;
                 Caption = 'Distribution Entries';
-                Tooltip = 'Distribution Entries.';
+                ToolTip = 'Distribution Entries.';
                 Image = Entries;
-                RunObject = Page "BET FN Distribution Entry List";
+                RunObject = page "BET FN Distribution Entry List";
                 RunPageLink = "Distribution No." = field("No."),
                               "Allocation Type" = field("Allocation Type");
                 RunPageView = sorting("Distribution No.", "Item No.", "Variant Code", "Allocation Type");
@@ -473,10 +439,10 @@ page 5079310 "BET FN Item Distribution"
     var
         FashionSetup_GT: Record "BET FN Fashion Setup";
         ItemDistributionMgt_GC: Codeunit "BET FN Item Distribution Mgt";
-        Editable_G: Boolean;
-        DistrEnabled_G: Boolean;
-        RestEnabled_G: Boolean;
         CreateTransfOrderVisible_G: Boolean;
+        DistrEnabled_G: Boolean;
+        Editable_G: Boolean;
+        RestEnabled_G: Boolean;
         UseAssignedColours: Boolean;
 
     local procedure DeleteLines()

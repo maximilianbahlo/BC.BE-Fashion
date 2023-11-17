@@ -103,7 +103,7 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -221,26 +221,26 @@ report 5407677 "BET FN Whse Shipments Crt Pick"
     end;
 
     var
+        Cust: Record Customer;
         Location: Record Location;
         WhseWkshLine: Record "Whse. Worksheet Line";
-        Cust: Record Customer;
         CreatePick: Codeunit "Create Pick";
+        BreakbulkFilterGlobal: Boolean;
+        DoNotFillQtytoHandleGlobal: Boolean;
+        EverythingHandled: Boolean;
+        HideNothingToHandleErr: Boolean;
+        HideValidationDialog: Boolean;
+        PrintDocGlobal: Boolean;
+        WhseWkshLineFound: Boolean;
         FirstActivityNo: Code[20];
         LastActivityNo: Code[20];
         AssignedIDGlobal: Code[50];
         SortActivity: Enum "Whse. Activity Sorting Method";
-        PrintDocGlobal: Boolean;
-        EverythingHandled: Boolean;
-        WhseWkshLineFound: Boolean;
-        HideValidationDialog: Boolean;
-        HideNothingToHandleErr: Boolean;
-        DoNotFillQtytoHandleGlobal: Boolean;
-        BreakbulkFilterGlobal: Boolean;
-        SingleActivCreatedMsg: Label '%1 activity no. %2 has been created.%3', Comment = '%1=WhseActivHeader.Type;%2=Whse. Activity No.;%3=Concatenates ExpiredItemMessageText';
-        SingleActivAndWhseShptCreatedMsg: Label '%1 activity no. %2 has been created.\For Warehouse Shipment lines that have existing Pick Worksheet lines, no %3 lines have been created.%4', Comment = '%1=WhseActivHeader.Type;%2=Whse. Activity No.;%3=WhseActivHeader.Type;%4=Concatenates ExpiredItemMessageText';
-        MultipleActivCreatedMsg: Label '%1 activities no. %2 to %3 have been created.%4', Comment = '%1=WhseActivHeader.Type;%2=First Whse. Activity No.;%3=Last Whse. Activity No.;%4=Concatenates ExpiredItemMessageText';
         MultipleActivAndWhseShptCreatedMsg: Label '%1 activities no. %2 to %3 have been created.\For Warehouse Shipment lines that have existing Pick Worksheet lines, no %4 lines have been created.%5', Comment = '%1=WhseActivHeader.Type;%2=First Whse. Activity No.;%3=Last Whse. Activity No.;%4=WhseActivHeader.Type;%5=Concatenates ExpiredItemMessageText';
+        MultipleActivCreatedMsg: Label '%1 activities no. %2 to %3 have been created.%4', Comment = '%1=WhseActivHeader.Type;%2=First Whse. Activity No.;%3=Last Whse. Activity No.;%4=Concatenates ExpiredItemMessageText';
         NothingToHandleErr: Label 'There is nothing to handle.';
+        SingleActivAndWhseShptCreatedMsg: Label '%1 activity no. %2 has been created.\For Warehouse Shipment lines that have existing Pick Worksheet lines, no %3 lines have been created.%4', Comment = '%1=WhseActivHeader.Type;%2=Whse. Activity No.;%3=WhseActivHeader.Type;%4=Concatenates ExpiredItemMessageText';
+        SingleActivCreatedMsg: Label '%1 activity no. %2 has been created.%3', Comment = '%1=WhseActivHeader.Type;%2=Whse. Activity No.;%3=Concatenates ExpiredItemMessageText';
 
     procedure GetResultMessage(): Boolean
     var

@@ -11,19 +11,17 @@ table 5594101 "BET FN Pull Back Item Colour"
         field(1; "Document No."; Code[20])
         {
             Caption = 'Document No.';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Pull Back Header";
         }
         field(2; "Item No."; Code[20])
         {
             Caption = 'Item No.';
-            DataClassification = CustomerContent;
             TableRelation = Item;
 
             trigger OnValidate()
             var
-                Item_LT: Record Item;
                 PullBackHeader: Record "BET FN Pull Back Header";
+                Item_LT: Record Item;
             begin
                 if "Item No." <> '' then begin
                     Item_LT.Get("Item No.");
@@ -45,14 +43,12 @@ table 5594101 "BET FN Pull Back Item Colour"
         field(3; "Colour Code"; Code[35])
         {
             Caption = 'Colour Code';
-            DataClassification = CustomerContent;
             NotBlank = true;
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(10; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
-            DataClassification = CustomerContent;
 
             trigger OnLookup()
             var
@@ -99,7 +95,6 @@ table 5594101 "BET FN Pull Back Item Colour"
         field(110; "Vendor No."; Code[20])
         {
             Caption = 'Vendor No.';
-            DataClassification = CustomerContent;
             TableRelation = Vendor;
             ValidateTableRelation = true;
         }
@@ -113,7 +108,6 @@ table 5594101 "BET FN Pull Back Item Colour"
         field(120; "Vendor Item No."; Text[50])
         {
             Caption = 'Vendor Item No.';
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             var
@@ -133,8 +127,8 @@ table 5594101 "BET FN Pull Back Item Colour"
 
             trigger OnLookup()
             var
-                Item: Record Item;
                 PullBackHeader: Record "BET FN Pull Back Header";
+                Item: Record Item;
             begin
                 if "Item No." <> '' then
                     Item.Get("Item No.")
@@ -190,9 +184,9 @@ table 5594101 "BET FN Pull Back Item Colour"
     procedure CheckHeaderStatus(PullBackHeader_PT: Record "BET FN Pull Back Header")
     var
         Vendor: Record Vendor;
-        VendorBlocked_Err: Label 'Vendor %1 is blocked for all actions.', Comment = '%1 = Vendor No.';
-        StatusNotOpenOrPrepared_Err: Label 'Status not open or prepared!';
         InsertFields_Err: Label 'Please insert one of the fields: %1, %2!', Comment = '%1 = PullBackHeader_PT.FieldCaption("Pull Back to Location"); %2 =PullBackHeader_PT.FieldCaption("Pull Back to all. Block. Loc.")';
+        StatusNotOpenOrPrepared_Err: Label 'Status not open or prepared!';
+        VendorBlocked_Err: Label 'Vendor %1 is blocked for all actions.', Comment = '%1 = Vendor No.';
     begin
         if not (PullBackHeader_PT.Status in [PullBackHeader_PT.Status::Open, PullBackHeader_PT.Status::Prepared, PullBackHeader_PT.Status::"SKU per Location calculated"]) then
             Error(StatusNotOpenOrPrepared_Err);

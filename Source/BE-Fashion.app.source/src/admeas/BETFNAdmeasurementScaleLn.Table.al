@@ -17,7 +17,6 @@ table 5138690 "BET FN Admeasurement Scale Ln"
     {
         field(1; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -29,24 +28,20 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         }
         field(2; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(3; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(4; Description; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
             Description = 'beterna FD 21.06.17 Length 30->80';
         }
         field(5; "Line Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line';
             InitValue = Admeasurement;
             OptionCaption = 'Size,Admeasurement';
@@ -54,19 +49,16 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         }
         field(6; "Admeasurement Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Admeasurement Code';
         }
         field(7; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
             Description = 'beterna FD 21.06.17';
             TableRelation = "BET FN Admeasurement Scale"."No.";
         }
         field(101; "1"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = '1';
 
             trigger OnValidate()
@@ -77,7 +69,6 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         }
         field(102; "2"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = '2';
 
             trigger OnValidate()
@@ -88,7 +79,6 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         }
         field(103; "3"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = '3';
 
             trigger OnValidate()
@@ -99,7 +89,6 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         }
         field(104; "4"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = '4';
 
             trigger OnValidate()
@@ -110,7 +99,6 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         }
         field(105; "5"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = '5';
 
             trigger OnValidate()
@@ -121,7 +109,6 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         }
         field(106; "6"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = '6';
 
             trigger OnValidate()
@@ -132,7 +119,6 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         }
         field(107; "7"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = '7';
 
             trigger OnValidate()
@@ -143,7 +129,6 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         }
         field(108; "8"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = '8';
 
             trigger OnValidate()
@@ -154,7 +139,6 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         }
         field(109; "9"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = '9';
 
             trigger OnValidate()
@@ -165,7 +149,6 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         }
         field(110; "10"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = '10';
 
             trigger OnValidate()
@@ -176,7 +159,6 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         }
         field(111; "11"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = '11';
 
             trigger OnValidate()
@@ -187,7 +169,6 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         }
         field(112; "12"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = '12';
 
             trigger OnValidate()
@@ -198,7 +179,6 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         }
         field(113; "13"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = '13';
 
             trigger OnValidate()
@@ -209,7 +189,6 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         }
         field(114; "14"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = '14';
             Editable = true;
 
@@ -221,7 +200,6 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         }
         field(115; "15"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = '15';
 
             trigger OnValidate()
@@ -232,7 +210,6 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         }
         field(116; "16"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = '16';
 
             trigger OnValidate()
@@ -243,7 +220,6 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         }
         field(117; "17"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = '17';
 
             trigger OnValidate()
@@ -254,7 +230,6 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         }
         field(118; "18"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = '18';
 
             trigger OnValidate()
@@ -265,7 +240,6 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         }
         field(119; "19"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = '19';
 
             trigger OnValidate()
@@ -276,7 +250,6 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         }
         field(120; "20"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = '20';
             Editable = true;
 
@@ -288,18 +261,15 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         }
         field(121; Tolerance; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Tolerance';
         }
         field(8; "Template Name"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Template Name';
             TableRelation = "BET FN Admeasurement Template";
         }
         field(9; "Template Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Template Line No.';
         }
     }
@@ -312,7 +282,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         }
         key(Key2; "Item No.", "Size Run", "Line Type", "Line No.")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
     }
 
@@ -381,17 +351,17 @@ table 5138690 "BET FN Admeasurement Scale Ln"
     procedure TrasferGradierValueLine(var LP_AdmeasureLine: Record "BET FN Admeasurement Scale Ln"; LP_CurrFieldNo: Integer; LP_Value: Code[20]; xValue_P: Code[20])
     var
         LT_AdmeasureHeader: Record "BET FN Admeasurement Scale";
-        LT_AdmeasureLineSize: Record "BET FN Admeasurement Scale Ln";
         LT_AdmeasureLine: Record "BET FN Admeasurement Scale Ln";
+        LT_AdmeasureLineSize: Record "BET FN Admeasurement Scale Ln";
         L_RecRef: RecordRef;
         L_RecRef2: RecordRef;
         L_FieldRef: FieldRef;
         L_Value: Code[10];
-        i: Integer;
-        SizeValue_L: Decimal;
-        xSizeValue_L: Decimal;
         RefValue_L: Decimal;
+        SizeValue_L: Decimal;
         xRefValue_L: Decimal;
+        xSizeValue_L: Decimal;
+        i: Integer;
     begin
         LT_AdmeasureHeader.Get(LP_AdmeasureLine."Document No.");  // beterna FD 21.06.17
         LT_AdmeasureHeader.CalcFields("Gradin Reference Size");
@@ -404,7 +374,7 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         Clear(L_RecRef);
         L_RecRef.GetTable(LT_AdmeasureLineSize);
         L_FieldRef := L_RecRef.Field(LP_CurrFieldNo);
-        L_Value := L_Fieldref.Value();
+        L_Value := L_FieldRef.Value();
 
         if UpperCase(L_Value) <> UpperCase(LT_AdmeasureHeader."Gradin Reference Size") then
             exit;

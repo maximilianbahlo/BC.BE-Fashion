@@ -8,10 +8,11 @@ page 5079276 "BET FN Fashion Setup Wizard"
     PageType = NavigatePage;
     SourceTable = "BET FN Fashion Setup";
     SourceTableTemporary = true;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(StandardBanner)
             {
@@ -20,7 +21,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                 Visible = TopBannerVisible and not FinishActionEnabled;
                 field(MediaResourcesStandard; MediaResourcesStandard."Media Reference")
                 {
-                    ApplicationArea = All;
                     Editable = false;
                     ShowCaption = false;
                 }
@@ -32,7 +32,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                 Visible = TopBannerVisible and FinishActionEnabled;
                 field(MediaResourcesDone; MediaResourcesDone."Media Reference")
                 {
-                    ApplicationArea = All;
                     Editable = false;
                     ShowCaption = false;
                 }
@@ -65,7 +64,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         field("Master Data Default Settings"; CreateMasterdataDefaultSettings)
                         {
                             Caption = 'Use Default Settings';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies if the default settings will be used.';
 
                             trigger OnValidate()
@@ -82,7 +80,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         field("Create Item Hierarchy"; UseItemHierarchy)
                         {
                             Caption = 'Create Item Hierarchy';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies if the fashion item hierarchy will be used. This includes using divisions, main waregroups and item categories.';
 
                             trigger OnValidate()
@@ -96,7 +93,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         field("Use FN Item Variants"; UseFNItemVariant)
                         {
                             Caption = 'Use Fashion Item Variants';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies if the Fashion Item Variant is used. Each item variant represents a unique combination of a size run, size and colour.';
 
                             trigger OnValidate()
@@ -110,7 +106,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         field("Brands used"; UseBrands)
                         {
                             Caption = 'Use Brands';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies if brands are used in the master data.';
 
                             trigger OnValidate()
@@ -124,7 +119,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         field("Use Colour Seasons"; UseColourSeasons)
                         {
                             Caption = 'Use Colour Seasons';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies if Colour Seasons are used in the master data.';
 
                             trigger OnValidate()
@@ -145,14 +139,13 @@ page 5079276 "BET FN Fashion Setup Wizard"
                 group("Introduction Purchase")
                 {
                     Caption = 'Step 2: Purchase';
-                    group("Purchase")
+                    group(Purchase)
                     {
                         Caption = 'Would you like to use the default settings for the BE-terna Fashion purchase module?';
                         InstructionalText = 'The default settings are recommended and help make setup a little easier.';
                         field("Purchase Default Settings"; CreatePurchaseDefaultSettings)
                         {
                             Caption = 'Use Default Settings';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies if the default settings will be used.';
 
                             trigger OnValidate()
@@ -168,7 +161,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         field("Purchase Create Order Type"; CreateOrderTypePurchaseBooleanSettings)
                         {
                             Caption = 'Create Order Types';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies if the default settings will be used.';
                             Visible = false;
                             ObsoleteState = Pending;
@@ -185,7 +177,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         field("Use Order Type (Variable) Pur."; UseOrderTypePurchase)
                         {
                             Caption = 'Use Order Type (Variable)';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies if Order Type (Variable) is used.';
 
                             trigger OnValidate()
@@ -200,7 +191,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         field("Check PO Exp. Rec. Date"; CheckPOExpRecDate)
                         {
                             Caption = 'Check Exp. Receipt Date in Purchase Order';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies if Expected Receipt Date is mandatory in Purchase Orders.';
 
                             trigger OnValidate()
@@ -214,7 +204,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         field("Check PO Order Date"; CheckPOOrderDate)
                         {
                             Caption = 'Check Order Date in Purchase Order';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies if Order Date is mandatory in Purchase Orders.';
 
                             trigger OnValidate()
@@ -228,7 +217,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         field("Check Purch Doc. Ret. Reason"; CheckPurchDocRetReason)
                         {
                             Caption = 'Check Return Reason in Purchase Documents';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies if Return Reason Code is mandatory in Purchase Documents.';
 
                             trigger OnValidate()
@@ -250,14 +238,13 @@ page 5079276 "BET FN Fashion Setup Wizard"
                 group("Introduction Sales")
                 {
                     Caption = 'Step 3: Sales';
-                    group("Sales")
+                    group(Sales)
                     {
                         Caption = 'Would you like to use the default settings for the BE-terna Fashion sales module?';
                         InstructionalText = 'The default settings are recommended and help make setup a little easier.';
                         field("Sales Default Settings"; CreateSalesDefaultSettings)
                         {
                             Caption = 'Use Default Settings';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies if the default settings will be used.';
                             trigger OnValidate()
                             begin
@@ -273,7 +260,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         field("Sales Create Order Type"; CreateOrderTypeSaleBooleanSettings)
                         {
                             Caption = 'Create Order Types';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies if the default settings will be used.';
                             Visible = false;
                             ObsoleteState = Pending;
@@ -289,7 +275,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         field("Use Order Type (Variable) Sal."; UseOrderTypeSales)
                         {
                             Caption = 'Use Order Type (Variable)';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies if Order Type (Variable) is mandatory.';
                             trigger OnValidate()
                             begin
@@ -302,7 +287,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         field("Check Sales Doc. Ret. Reason"; CheckSalesDocRetReason)
                         {
                             Caption = 'Check Return Reason in Sales Documents';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies if the Return Reason Codes in Sales Documents will be checked.';
                             trigger OnValidate()
                             begin
@@ -315,7 +299,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         field("Check Sales Doc. Unit Price"; CheckSalesDocUnitPrice)
                         {
                             Caption = 'Check Sales Price in Sales Documents';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies if Unit Prices in Sales Documents will be checked.';
                             trigger OnValidate()
                             begin
@@ -328,7 +311,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         field("Check Whse. Ship. Status"; CheckWhseShipStatus)
                         {
                             Caption = 'Whse. Shipment check Status';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies if Warehouse Shipments will be automatically released before posting.';
                             trigger OnValidate()
                             begin
@@ -341,7 +323,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         field("Check Whse. Ship Ship. Agent"; CheckWhseShipAgent)
                         {
                             Caption = 'Whse. Shipment check Shipping Agent';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies if a shipping agent code will be mandatory in a warehouse shipment.';
                             trigger OnValidate()
                             begin
@@ -357,7 +338,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
             group(Step4)
             {
                 Visible = Step4Visible;
-                group("Logistics")
+                group(Logistics)
                 {
                     Caption = 'Step 4: Logistics';
                     group(Log)
@@ -365,10 +346,9 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         Caption = 'Would you like to use the default settings for the BE-terna Fashion logistics module?';
                         InstructionalText = 'The default settings are recommended and help make setup a little easier.';
 
-                        field("Logistic"; CreateLogisticsDefaultSettings)
+                        field(Logistic; CreateLogisticsDefaultSettings)
                         {
                             Caption = 'Use Default Settings';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies if the default settings will be used.';
                             trigger OnValidate()
                             begin
@@ -385,7 +365,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         field("Complete Whse Documents"; CompleteWhseDocuments)
                         {
                             Caption = 'Complete Warehouse Documents';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies if partly delivered Warehouse Receipt and Shipments are deleted and if complete Transfer Orders are used.';
 
                             trigger OnValidate()
@@ -399,7 +378,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         field("Init. Whse. Qty. to Ship"; SetInitWhseQtyToShip)
                         {
                             Caption = 'Init. Qty. to Ship with 0 in Whse. Shipment';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies if "Qty. to Ship." is initialized in warehouse shipments.';
 
                             trigger OnValidate()
@@ -413,7 +391,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         field("Negativ Inventory Allowed"; SetNegativInventoryAllowed)
                         {
                             Caption = 'Negativ Inventory Allowed';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies whether negative inventory is allowed for an item with item tracking (e.g. serial no. / lot no.).';
 
                             trigger OnValidate()
@@ -427,7 +404,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         field("Post direct Transfer with FN"; SetPostDirectTransferWithFN)
                         {
                             Caption = 'Post direct Transfer with FN';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies if direct transfers are posted using BE-terna Fashion posting methods.';
 
                             trigger OnValidate()
@@ -441,7 +417,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         field("Reduction realized by transfer"; SetReductionRealizedByTransfer)
                         {
                             Caption = 'Reduction realized by transfer';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies if reductions are realized by posted transfer orders.';
 
                             trigger OnValidate()
@@ -455,7 +430,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         field("Set Posting Policies"; SetPostingPolicies)
                         {
                             Caption = 'Set Posting Policies';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies what should happen if errors occur when warehouse receipts and shipments are posted.';
 
                             trigger OnValidate()
@@ -478,7 +452,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
                 group("Demo Data")
                 {
                     Caption = 'Step 5: BE-terna Fashion Demo Data';
-                    group("DemoData")
+                    group(DemoData)
                     {
                         Caption = 'Would you like to create BE-terna Fashion demo data?';
                         InstructionalText = 'Specific demo data required for the use of BE-terna Fashion is generated.';
@@ -486,7 +460,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         field(CreateDemoData; CreateDemoData)
                         {
                             Caption = 'Create BE-terna Fashion Demo Data';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies if BE-terna Fashion Demo Data will be created.';
                         }
                     }
@@ -498,7 +471,7 @@ page 5079276 "BET FN Fashion Setup Wizard"
                 group("No. Series")
                 {
                     Caption = 'Step 5: No. Series';
-                    group("NoSeries")
+                    group(NoSeries)
                     {
                         Caption = 'Would you like to create default number series?';
                         InstructionalText = 'The default settings are recommended and help make setup a little easier.';
@@ -506,7 +479,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
                         field(CreateDefaultSNoSeries; CreateDefaultSNoSeries)
                         {
                             Caption = 'Create No. Series';
-                            ApplicationArea = All;
                             ToolTip = 'Specifies if the default settings will be used.';
                             trigger OnValidate()
                             begin
@@ -529,11 +501,10 @@ page 5079276 "BET FN Fashion Setup Wizard"
     }
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(ActionBack)
             {
-                ApplicationArea = All;
                 Caption = 'Back';
                 Enabled = BackActionEnabled;
                 Image = PreviousRecord;
@@ -545,7 +516,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
             }
             action(ActionNext)
             {
-                ApplicationArea = All;
                 Caption = 'Next';
                 Enabled = NextActionEnabled;
                 Image = NextRecord;
@@ -557,7 +527,6 @@ page 5079276 "BET FN Fashion Setup Wizard"
             }
             action(ActionFinish)
             {
-                ApplicationArea = All;
                 Caption = 'Finish';
                 Enabled = FinishActionEnabled;
                 Image = Approve;
@@ -581,16 +550,29 @@ page 5079276 "BET FN Fashion Setup Wizard"
         MediaResourcesStandard: Record "Media Resources";
         BETFNFashionSetupWizardCodeunit: Codeunit "BET FN Fashion Setup Wizard";
         BackActionEnabled: Boolean;
-        CreateOrderTypePurchaseBooleanSettings: Boolean;
-        CreateOrderTypeSaleBooleanSettings: Boolean;
-        FinishActionEnabled: Boolean;
-        CreateLogisticsDefaultSettings: Boolean;
-        CreateMasterdataDefaultSettings: Boolean;
-        NextActionEnabled: Boolean;
-        CreatePurchaseDefaultSettings: Boolean;
-        CreateSalesDefaultSettings: Boolean;
+        CheckPOExpRecDate: Boolean;
+        CheckPOOrderDate: Boolean;
+        CheckPurchDocRetReason: Boolean;
+        CheckSalesDocRetReason: Boolean;
+        CheckSalesDocUnitPrice: Boolean;
+        CheckWhseShipAgent: Boolean;
+        CheckWhseShipStatus: Boolean;
+        CompleteWhseDocuments: Boolean;
         CreateDefaultSNoSeries: Boolean;
         CreateDemoData: Boolean;
+        CreateLogisticsDefaultSettings: Boolean;
+        CreateMasterdataDefaultSettings: Boolean;
+        CreateOrderTypePurchaseBooleanSettings: Boolean;
+        CreateOrderTypeSaleBooleanSettings: Boolean;
+        CreatePurchaseDefaultSettings: Boolean;
+        CreateSalesDefaultSettings: Boolean;
+        FinishActionEnabled: Boolean;
+        NextActionEnabled: Boolean;
+        SetInitWhseQtyToShip: Boolean;
+        SetNegativInventoryAllowed: Boolean;
+        SetPostDirectTransferWithFN: Boolean;
+        SetPostingPolicies: Boolean;
+        SetReductionRealizedByTransfer: Boolean;
         StartVisible: Boolean;
         Step1Visible: Boolean;
         Step2Visible: Boolean;
@@ -599,27 +581,14 @@ page 5079276 "BET FN Fashion Setup Wizard"
         Step5NoSeriesVisible: Boolean;
         StepFinalVisible: Boolean;
         TopBannerVisible: Boolean;
+        UseBrands: Boolean;
+        UseColourSeasons: Boolean;
+        UseFNItemVariant: Boolean;
+        UseItemHierarchy: Boolean;
+        UseOrderTypePurchase: Boolean;
+        UseOrderTypeSales: Boolean;
         QuitQst: Label 'Do you want to exit and lose all progress?';
         Step: Option Start,Step1,Step2,Step3,Step4,Step5NoSeries,Final;
-        UseItemHierarchy: Boolean;
-        UseFNItemVariant: Boolean;
-        UseColourSeasons: Boolean;
-        UseBrands: Boolean;
-        CheckPurchDocRetReason: Boolean;
-        CheckPOOrderDate: Boolean;
-        UseOrderTypePurchase: Boolean;
-        CheckPOExpRecDate: Boolean;
-        CheckWhseShipAgent: Boolean;
-        CheckWhseShipStatus: Boolean;
-        CheckSalesDocUnitPrice: Boolean;
-        CheckSalesDocRetReason: Boolean;
-        UseOrderTypeSales: Boolean;
-        CompleteWhseDocuments: Boolean;
-        SetPostingPolicies: Boolean;
-        SetReductionRealizedByTransfer: Boolean;
-        SetPostDirectTransferWithFN: Boolean;
-        SetNegativInventoryAllowed: Boolean;
-        SetInitWhseQtyToShip: Boolean;
 
     trigger OnInit();
     begin

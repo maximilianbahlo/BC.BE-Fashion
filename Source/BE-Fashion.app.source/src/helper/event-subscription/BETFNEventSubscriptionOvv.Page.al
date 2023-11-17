@@ -16,7 +16,7 @@ page 5079203 "BET FN Event Subscription Ovv"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -24,91 +24,75 @@ page 5079203 "BET FN Event Subscription Ovv"
                 ShowAsTree = true;
                 field("Entry No."; Rec."Entry No.")
                 {
-                    ApplicationArea = All;
                     Visible = false;
                     ToolTip = 'Specifies the Entry No.';
                 }
                 field("Indentation Level"; Rec."Indentation Level")
                 {
-                    ApplicationArea = All;
                     Visible = false;
                     ToolTip = 'Specifies the Indentation Level.';
                 }
                 field("Line Type"; Rec."Line Type")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Line Type.';
                 }
                 field("Publisher Object Type"; Rec."Publisher Object Type")
                 {
-                    ApplicationArea = All;
                     StyleExpr = StyleExpression_G;
                     ToolTip = 'Specifies the Publisher Object Type.';
                 }
                 field("Publisher Object ID"; Rec."Publisher Object ID")
                 {
-                    ApplicationArea = All;
                     StyleExpr = StyleExpression_G;
                     ToolTip = 'Specifies the Publisher Object ID.';
                 }
                 field("No. of Publishers"; Rec."No. of Publishers")
                 {
-                    ApplicationArea = All;
                     BlankZero = true;
                     StyleExpr = StyleExpression_G;
                     ToolTip = 'Specifies the number of publishers.';
                 }
                 field("Publisher Object Name"; Rec."Publisher Object Name")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Publisher Object Name.';
                 }
                 field("Published Function"; Rec."Published Function")
                 {
-                    ApplicationArea = All;
                     StyleExpr = StyleExpression_G;
                     ToolTip = 'Specifies the Published Function.';
                 }
                 field("No. of Subscribers"; Rec."No. of Subscribers")
                 {
-                    ApplicationArea = All;
                     BlankZero = true;
                     StyleExpr = StyleExpression_G;
                     ToolTip = 'Specifies the number of subscribers.';
                 }
                 field("Subscriber Codeunit ID"; Rec."Subscriber Codeunit ID")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Subscriber Codeunit ID.';
                 }
                 field("Subscriber Object Name"; Rec."Subscriber Object Name")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Subscriber Object Name.';
                 }
                 field("Subscriber Function"; Rec."Subscriber Function")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Subscriber Function.';
                 }
                 field("Event Type"; Rec."Event Type")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Event Type.';
                 }
                 field(Active; Rec.Active)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies Active.';
                 }
                 field("Number of Calls"; Rec."Number of Calls")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the number of calls.';
                 }
                 field("Error Information"; Rec."Error Information")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the error information.';
                 }
             }
@@ -117,11 +101,10 @@ page 5079203 "BET FN Event Subscription Ovv"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(Calculate)
             {
-                ApplicationArea = All;
                 Caption = 'Calculate';
                 ToolTip = 'Calculate.';
                 Image = CalculateHierarchy;

@@ -7,14 +7,13 @@ table 5407732 "BET FN Campaign Location Sched"
     // beterna FD 05.09.18 Objekt erstellt - Übernahme aus JF
 
     Caption = 'Campaign Location Schedule';
-    LookupPageID = "BET FN Campaign Location Sched";
+    LookupPageId = "BET FN Campaign Location Sched";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Campaign No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Campaign No.';
             Editable = false;
             NotBlank = true;
@@ -22,23 +21,21 @@ table 5407732 "BET FN Campaign Location Sched"
         }
         field(2; "Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Code';
             NotBlank = true;
             TableRelation = Location where("Use As In-Transit" = const(false),
-                                            "BET FN Shop" = CONST(true));
+                                            "BET FN Shop" = const(true));
         }
         field(3; "Starting Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Starting Date';
             NotBlank = true;
 
             trigger OnValidate()
             var
                 Campaign_LT: Record Campaign;
-                MustBeBeforeErr: Label '%1 must be before %2.', Comment = '%1, %2';
                 EnteredDateIsBeforeStartingDateOfCampaignErr: Label 'Caution:The entered %1 is before %2 of the campaign.', Comment = '%1, %2';
+                MustBeBeforeErr: Label '%1 must be before %2.', Comment = '%1, %2';
             begin
                 TestStatusOpen();
                 if ("Starting Date" > "Ending Date") and ("Ending Date" > 0D) then
@@ -55,7 +52,6 @@ table 5407732 "BET FN Campaign Location Sched"
         }
         field(4; "Ending Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ending Date';
             NotBlank = true;
 
@@ -80,13 +76,12 @@ table 5407732 "BET FN Campaign Location Sched"
         }
         field(5; Description; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(10; "Location Name"; Text[100])
         {
 
-            CalcFormula = Lookup(Location.Name where(Code = field("Location Code")));
+            CalcFormula = lookup(Location.Name where(Code = field("Location Code")));
             Caption = 'Location Name';
             Editable = false;
             FieldClass = FlowField;
@@ -101,7 +96,6 @@ table 5407732 "BET FN Campaign Location Sched"
         }
         field(102; Status; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Status';
             Editable = false;
             OptionCaption = 'Open,Released,Finished';
@@ -109,7 +103,6 @@ table 5407732 "BET FN Campaign Location Sched"
         }
         field(103; Canceled; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Canceled';
 
             trigger OnValidate()

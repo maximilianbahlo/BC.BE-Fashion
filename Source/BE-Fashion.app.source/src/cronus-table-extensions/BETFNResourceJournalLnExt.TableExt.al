@@ -22,8 +22,8 @@ tableextension 5232693 "BET FN Resource Journal Ln Ext" extends "Res. Journal Li
 
             trigger OnValidate()
             var
-                VATPostingSetup_LT: Record "VAT Posting Setup";
                 Res_LT: Record Resource;
+                VATPostingSetup_LT: Record "VAT Posting Setup";
             begin
                 TestField(Quantity);
                 GetGLSetup_BETFN();
@@ -84,8 +84,8 @@ tableextension 5232693 "BET FN Resource Journal Ln Ext" extends "Res. Journal Li
 
             trigger OnValidate()
             var
-                VATPostingSetup_LT: Record "VAT Posting Setup";
                 Res_LT: Record Resource;
+                VATPostingSetup_LT: Record "VAT Posting Setup";
             begin
                 GetGLSetup_BETFN();
                 Res_LT.Get("Resource No.");

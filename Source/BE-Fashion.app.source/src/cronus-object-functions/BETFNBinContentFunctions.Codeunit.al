@@ -4,26 +4,12 @@
 /// </summary>
 codeunit 5138717 "BET FN Bin Content Functions"
 {
-    // beterna CLI 31.07.19 - Objekt angelegt
-    //                      - Code-Isolierung: FN-Funktionen aus TAB7302 "Bin Content" ausgelagert:
-    //                             - ShowBinContentsForZone_FN
-    //                             - SetInventoryDataOnBinContent_FN
-    //                      - Kommentare aus TAB7302 "Bin Content" übernommen:
-    //                             - WHS BEDAV FL 14.03.16 ShowBinContentsForZone
-    //                             - BEDAV FL 05.04.16 Fkt. SetInventoryDataOnBinContent
-    // beterna KWE 26.08.2019 - "OnBeforeInsert_FN", "OnBeforeDelete_FN", "OnBeforeRename_FN", "OnAfterValidateVariantCode_FN",
-    //                          "OnAfterValidateZoneCode_FN", "OnBeforeCheckManualChange_FN", "OnValidateItemNoOnAfterValidateUoMCode_FN",
-    //                          "OnValidateItemNoOnBeforeValidateVariantCode_FN" aus TAB7302 ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure ShowBinContentsForZone_FN(LocationCode: Code[10]; ItemNo: Code[20]; VariantCode: Code[10])
     var
-        Zone_LT: Record Zone;
         BinContent: Record "Bin Content";
+        Zone_LT: Record Zone;
         BinContentLookup: Page "Bin Contents List";
         ZoneFilter_L: Text;
     begin

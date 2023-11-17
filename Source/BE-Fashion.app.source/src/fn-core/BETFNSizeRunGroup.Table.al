@@ -5,21 +5,19 @@
 table 5079213 "BET FN Size Run Group"
 {
     Caption = 'Size Run Group';
-    DrillDownPageID = "BET FN Size Run Groups";
-    LookupPageID = "BET FN Size Run Groups";
+    DrillDownPageId = "BET FN Size Run Groups";
+    LookupPageId = "BET FN Size Run Groups";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
         }
         field(2; Description; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
     }

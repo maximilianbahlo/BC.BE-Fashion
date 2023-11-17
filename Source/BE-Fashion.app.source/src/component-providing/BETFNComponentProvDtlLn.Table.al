@@ -13,50 +13,42 @@ table 5407834 "BET FN Component Prov Dtl Ln"
     {
         field(1; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
             TableRelation = "BET FN Component Providing Hdr"."No.";
         }
         field(2; "Document Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Document Line No.';
         }
         field(3; "Line No."; Integer)
         {
 
             Caption = 'Line No.';
-            DataClassification = CustomerContent;
         }
         field(10; "Purch. Comp. Document Type"; Enum "Purchase Document Type")
         {
 
             Caption = 'Purch. Comp. Document Type';
-            DataClassification = CustomerContent;
         }
         field(11; "Purch. Comp. Document No."; Code[20])
         {
 
             Caption = 'Purch. Comp. Document No.';
-            DataClassification = CustomerContent;
         }
         field(12; "Purch. Comp. Document Line No."; Integer)
         {
 
             Caption = 'Purch. Comp. Document Line No.';
-            DataClassification = CustomerContent;
         }
         field(13; "Purch. Comp. Line No."; Integer)
         {
 
             Caption = 'Purch. Comp. Line No.';
-            DataClassification = CustomerContent;
         }
         field(20; "Quantity Provided"; Decimal)
         {
 
             Caption = 'Quantity Provided';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
     }

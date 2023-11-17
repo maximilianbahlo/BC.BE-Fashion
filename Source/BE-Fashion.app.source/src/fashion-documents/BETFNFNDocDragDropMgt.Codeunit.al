@@ -5,10 +5,7 @@
 /// </summary>
 codeunit 5079267 "BET FN FNDoc DragDrop Mgt" implements "BET ADD DragDrop"
 {
-    trigger OnRun()
-    begin
 
-    end;
 
     procedure FinalizeTransfer(RecordRef: RecordRef; Data: Text; FileName: Text);
     var

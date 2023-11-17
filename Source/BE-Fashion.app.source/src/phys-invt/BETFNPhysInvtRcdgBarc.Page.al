@@ -10,79 +10,71 @@ page 5079309 "BET FN Phys Invt Rcdg Barc"
     Caption = 'Phys. Inv. Recording Barcode';
     PageType = Card;
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Control1117300029)
             {
                 ShowCaption = false;
                 field(JournalTemplateName; JournalTemplateName_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the JournalTemplateName.';
+                    ToolTip = 'Specifies the JournalTemplateName.';
                     Caption = 'Journal Template Name';
                     Editable = false;
                     Visible = JournalTemplateNameVisible;
                 }
                 field(OrderNo; OrderNo_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the OrderNo.';
+                    ToolTip = 'Specifies the OrderNo.';
                     Caption = 'Order No.';
                     Editable = false;
                     Visible = OrderNoVisible;
                 }
                 field(JournalBatchName; JournalBatchName_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the JournalBatchName.';
+                    ToolTip = 'Specifies the JournalBatchName.';
                     Caption = 'Journal Batch Name';
                     Editable = false;
                     Visible = JournalBatchNameVisible;
                 }
                 field(RecordingNo; RecordingNo_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the RecordingNo.';
+                    ToolTip = 'Specifies the RecordingNo.';
                     Caption = 'Recording No.';
                     Editable = false;
                     Visible = RecordingNoVisible;
                 }
                 field(LocationCode; LocationCode_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the LocationCode.';
+                    ToolTip = 'Specifies the LocationCode.';
                     Caption = 'Location Code';
                     Editable = false;
                     TableRelation = Location;
                 }
                 field(Protocol; ProtocolNo_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Protocol.';
+                    ToolTip = 'Specifies the Protocol.';
                     Caption = 'Protocol No.';
                     Editable = false;
                 }
                 field("Area"; Shelf_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Area.';
+                    ToolTip = 'Specifies the Area.';
                     Caption = 'Area';
                     Editable = false;
                 }
                 field("Input Type"; InputType_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Input Type.';
+                    ToolTip = 'Specifies the Input Type.';
                     Caption = 'Document No.';
                     OptionCaption = 'Location,Shelf,Multiplicator,Barcode';
                 }
                 field(Input; Input_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Input.';
+                    ToolTip = 'Specifies the Input.';
                     ShowCaption = false;
 
                     trigger OnValidate()
@@ -92,58 +84,50 @@ page 5079309 "BET FN Phys Invt Rcdg Barc"
                 }
                 field("Current Multiplicator"; CurrentMultiplicator_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Current Multiplicator.';
+                    ToolTip = 'Specifies the Current Multiplicator.';
                     Caption = 'Multiplicator';
                     DecimalPlaces = 0 : 5;
                     Editable = false;
                 }
                 field(Barcode; Barcode_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Barcode.';
+                    ToolTip = 'Specifies the Barcode.';
                     Caption = 'Barcode';
                     Editable = false;
                 }
                 field("Item No."; ItemNo_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                     Caption = 'Item No.';
                     Editable = false;
                 }
                 field(Description; Description_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                     Caption = 'Description';
                     Editable = false;
                 }
                 field("Colour Code"; ColourCode_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Code.';
+                    ToolTip = 'Specifies the Colour Code.';
                     Caption = 'Colour';
                     Editable = false;
                 }
                 field("Size Run Code"; SizeRunCode_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run Code.';
+                    ToolTip = 'Specifies the Size Run Code.';
                     Caption = 'Size Run Code';
                     Editable = false;
                 }
                 field("Size Code"; SizeCode_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Code.';
+                    ToolTip = 'Specifies the Size Code.';
                     Caption = 'Size Code';
                     Editable = false;
                 }
                 field("Current Quantity"; CurrentQuantity_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Current Quantity.';
+                    ToolTip = 'Specifies the Current Quantity.';
                     BlankZero = true;
                     Caption = 'Current quantity';
                     DecimalPlaces = 0 : 5;
@@ -151,8 +135,7 @@ page 5079309 "BET FN Phys Invt Rcdg Barc"
                 }
                 field("Sum Quantity"; SumQuantity_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sum Quantity.';
+                    ToolTip = 'Specifies the Sum Quantity.';
                     BlankZero = true;
                     Caption = 'Sum quantity';
                     DecimalPlaces = 0 : 5;
@@ -160,46 +143,40 @@ page 5079309 "BET FN Phys Invt Rcdg Barc"
                 }
                 field(Counter; Counter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Counter.';
+                    ToolTip = 'Specifies the Counter.';
                     BlankZero = true;
                     Caption = 'Scans';
                     Editable = false;
                 }
                 field("Error Counter"; ErrorCounter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Error Counter.';
+                    ToolTip = 'Specifies the Error Counter.';
                     BlankZero = true;
                     Caption = 'Errors';
                     Editable = false;
                 }
                 field("Confirmed Error Counter"; ConfirmedErrorCounter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Confirmed Error Counter.';
+                    ToolTip = 'Specifies the Confirmed Error Counter.';
                     BlankZero = true;
                     Caption = 'Confirmed errors';
                     Editable = false;
                 }
                 field("Block Until Confirmation"; BlockUntilConfirmation_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Block Until Confirmation.';
+                    ToolTip = 'Specifies the Block Until Confirmation.';
                     Caption = 'Block until confirmation';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -207,16 +184,15 @@ page 5079309 "BET FN Phys Invt Rcdg Barc"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("New count")
                 {
-                    ApplicationArea = All;
                     Caption = 'New count';
-                    Tooltip = 'New count';
+                    ToolTip = 'New count';
                     Image = NumberGroup;
 
                     trigger OnAction()
@@ -230,9 +206,8 @@ page 5079309 "BET FN Phys Invt Rcdg Barc"
                 }
                 action("Barcode confirmation")
                 {
-                    ApplicationArea = All;
                     Caption = 'Barcode confirmation';
-                    Tooltip = 'Barcode confirmation';
+                    ToolTip = 'Barcode confirmation';
                     Image = BarCode;
 
                     trigger OnAction()
@@ -277,52 +252,52 @@ page 5079309 "BET FN Phys Invt Rcdg Barc"
     end;
 
     var
-        JournalTemplateName_G: Code[10];
-        JournalBatchName_G: Code[10];
-        OrderNo_G: Code[20];
-        RecordingNo_G: Integer;
-        ProtocolNo_G: Code[20];
-        IsRecording_G: Boolean;
+        BarcodeFound_G: Boolean;
+        BlockUntilConfirmation_G: Boolean;
+        Confirmed_G: Boolean;
         IsJournal_G: Boolean;
         IsProtocol_G: Boolean;
-        LocationCode_G: Code[10];
-        Input_G: Code[18];
-        ItemNo_G: Code[20];
-        ColourCode_G: Code[35];
-        SizeRunCode_G: Code[10];
-        SizeCode_G: Code[10];
-        Description_G: Text[30];
-        CurrentQuantity_G: Decimal;
-        SumQuantity_G: Decimal;
-        Counter_G: Integer;
-        InputType_G: Option Location,Shelf,Multiplicator,Barcode;
-        CurrentMultiplicator_G: Decimal;
-        Barcode_G: Code[18];
-        BarcodeFound_G: Boolean;
-        ToConfirm_G: Boolean;
-        Confirmed_G: Boolean;
-        ConstConfirmCode_G: Code[10];
-        ConstNotConfirmCode_G: Code[10];
-        ErrorCounter_G: Integer;
-        ConfirmedErrorCounter_G: Integer;
-        BlockUntilConfirmation_G: Boolean;
-        Shelf_G: Code[10];
-        JournalTemplateNameVisible: Boolean;
+        IsRecording_G: Boolean;
         JournalBatchNameVisible: Boolean;
+        JournalTemplateNameVisible: Boolean;
         OrderNoVisible: Boolean;
         RecordingNoVisible: Boolean;
+        ToConfirm_G: Boolean;
+        ConstConfirmCode_G: Code[10];
+        ConstNotConfirmCode_G: Code[10];
+        JournalBatchName_G: Code[10];
+        JournalTemplateName_G: Code[10];
+        LocationCode_G: Code[10];
+        Shelf_G: Code[10];
+        SizeCode_G: Code[10];
+        SizeRunCode_G: Code[10];
+        Barcode_G: Code[18];
+        Input_G: Code[18];
+        ItemNo_G: Code[20];
+        OrderNo_G: Code[20];
+        ProtocolNo_G: Code[20];
+        ColourCode_G: Code[35];
+        CurrentMultiplicator_G: Decimal;
+        CurrentQuantity_G: Decimal;
+        SumQuantity_G: Decimal;
+        ConfirmedErrorCounter_G: Integer;
+        Counter_G: Integer;
+        ErrorCounter_G: Integer;
+        RecordingNo_G: Integer;
+        InputType_G: Option Location,Shelf,Multiplicator,Barcode;
+        Description_G: Text[30];
 
     procedure CallProcessing()
     var
-        ItemJournalLine_LT: Record "Item Journal Line";
-        PhysInvRecordingLine_LT: Record "Phys. Invt. Record Line";
         StocktShelfProtEntry_LT: Record "BET FN Stock Shlf Prot Ent";
+        ItemJournalLine_LT: Record "Item Journal Line";
         Location_LT: Record Location;
+        PhysInvRecordingLine_LT: Record "Phys. Invt. Record Line";
         PhysInvRecordingMgt_LC: Codeunit "BET FN Physical Invt Rcdg Mgt";
-        BarcodeType_L: Option Default,"Single Ident","Group Ident",EAN;
         DecimalBuffer_L: Decimal;
         BarcodeConfirmedTxt: Label 'Barcode confirmed';
         CancelTxt: Label 'Cancel';
+        BarcodeType_L: Option Default,"Single Ident","Group Ident",EAN;
     begin
         case InputType_G of
             InputType_G::Location:

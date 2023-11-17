@@ -273,7 +273,7 @@ report 5407612 "BET FN Brief InFormation Dyn"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group("Evaluation Period")
                 {
@@ -564,32 +564,32 @@ report 5407612 "BET FN Brief InFormation Dyn"
         BETFNParameterBrfInfoDyn: Record "BET FN Parameter Brf Info Dyn";
         BETFNResultsBriefInfoDyn: Record "BET FN Results Brief Info Dyn";
         BETFNOLAPMgt: Codeunit "BET FN OLAP Mgt";
-        Apostrophe: Char;
-        EndDate: Date;
-        StartDate: Date;
-        ListID: Integer;
-        ReportName: Text;
-        ServerName: Text;
-        CompanyName: Text;
-        Detail: Enum "BET FN Brief Inf Dyn Param";
-        DetailFilter: Text[250];
-        Filter1: Enum "BET FN Brief Inf Dyn Param";
-        FilterSelection1: Text[250];
-        Filter2: Enum "BET FN Brief Inf Dyn Param";
-        FilterSelection2: Text[250];
-        ShortAnalysisLbl: Label 'Short Analysis';
-        GroupingOptions: Enum "BET FN Brief Inf Dyn Param";
-        GroupingFilter: Text[250];
         ShowPrevYear: Boolean;
         ShowQuota: Boolean;
         ShowQuotaPrevYear: Boolean;
-        RequestID: Integer;
-        ObjectID: Text;
-        ByLbl: Label 'by';
-        GroupText: Text;
-        DetailText: Text;
+        Apostrophe: Char;
+        EndDate: Date;
+        StartDate: Date;
+        Detail: Enum "BET FN Brief Inf Dyn Param";
+        Filter1: Enum "BET FN Brief Inf Dyn Param";
+        Filter2: Enum "BET FN Brief Inf Dyn Param";
+        GroupingOptions: Enum "BET FN Brief Inf Dyn Param";
         DetailID: Integer;
         GroupingID: Integer;
+        ListID: Integer;
+        RequestID: Integer;
+        ByLbl: Label 'by';
+        ShortAnalysisLbl: Label 'Short Analysis';
+        CompanyName: Text;
+        DetailText: Text;
+        GroupText: Text;
+        ObjectID: Text;
+        ReportName: Text;
+        ServerName: Text;
+        DetailFilter: Text[250];
+        FilterSelection1: Text[250];
+        FilterSelection2: Text[250];
+        GroupingFilter: Text[250];
 
     local procedure CheckFilter(FilterTypeP: Enum "BET FN Brief Inf Dyn Filt Typ")
     begin
@@ -662,11 +662,11 @@ report 5407612 "BET FN Brief InFormation Dyn"
     local procedure GetLookupText(LookupFromP: Enum "BET FN Brief Inf Dyn Filt Typ") LookupTextR: Text
     var
         BrandsListLP: Page "BET FN Brands List";
-        ItemCategoriesLP: Page "Item Categories";
         MainWaregroupLP: Page "BET FN Main Waregroup";
-        VendorListLP: Page "Vendor List";
-        LocationListLP: Page "Location List";
         SeasonLP: Page "BET FN Season";
+        ItemCategoriesLP: Page "Item Categories";
+        LocationListLP: Page "Location List";
+        VendorListLP: Page "Vendor List";
         LookupTypeL: Enum "BET FN Brief Inf Dyn Param";
     begin
         case LookupFromP of
@@ -691,14 +691,14 @@ report 5407612 "BET FN Brief InFormation Dyn"
                         LookupTextR := VendorListLP.GetSelectionFilter();
                 end;
 
-            LookupTypeL::"Location":
+            LookupTypeL::Location:
                 begin
                     LocationListLP.LookupMode(true);
                     if LocationListLP.RunModal() = Action::LookupOK then
                         LookupTextR := LocationListLP.GetSelectionFilter();
                 end;
 
-            LookupTypeL::"Waregroup":
+            LookupTypeL::Waregroup:
                 begin
                     ItemCategoriesLP.LookupMode(true);
                     if ItemCategoriesLP.RunModal() = Action::LookupOK then
@@ -730,12 +730,12 @@ report 5407612 "BET FN Brief InFormation Dyn"
 
     local procedure GetDetailText()
     var
-        VendorLT: Record Vendor;
-        LocationLT: Record Location;
-        ItemCategoryLT: Record "Item Category";
-        MainWaregroupLT: Record "BET FN Main Waregroup";
         BrandLT: Record "BET FN Brand";
+        MainWaregroupLT: Record "BET FN Main Waregroup";
         SeasonLT: Record "BET FN Season";
+        ItemCategoryLT: Record "Item Category";
+        LocationLT: Record Location;
+        VendorLT: Record Vendor;
     begin
         DetailText := '';
         case Detail of
@@ -782,12 +782,12 @@ report 5407612 "BET FN Brief InFormation Dyn"
 
     local procedure GetGroupingText()
     var
-        VendorLT: Record Vendor;
-        LocationLT: Record Location;
-        ItemCategoryLT: Record "Item Category";
-        MainWaregroupLT: Record "BET FN Main Waregroup";
         BrandLT: Record "BET FN Brand";
+        MainWaregroupLT: Record "BET FN Main Waregroup";
         SeasonLT: Record "BET FN Season";
+        ItemCategoryLT: Record "Item Category";
+        LocationLT: Record Location;
+        VendorLT: Record Vendor;
     begin
         GroupText := '';
         case GroupingOptions of

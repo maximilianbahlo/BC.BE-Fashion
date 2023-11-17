@@ -17,17 +17,17 @@ page 5232545 "BET FN Item Availability Mtx"
     SourceTable = "BET FN Whole Sale Availability";
     SourceTableView = sorting("Line No.");
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("Item No. Filter"; ItemNoFilter_G)
                 {
-                    ApplicationArea = All;
                     Caption = 'Item No. Filter';
                     ToolTip = 'Specifies the Item No. Filter.';
 
@@ -50,7 +50,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Item No.2 Filter"; ItemNo2Filter_G)
                 {
-                    ApplicationArea = All;
                     Caption = 'Item No. 2 Filter';
                     ToolTip = 'Specifies the Item No. 2 Filter.';
 
@@ -73,7 +72,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Colour Filter"; ColourFilter_G)
                 {
-                    ApplicationArea = All;
                     Caption = 'Colour Filter';
                     ToolTip = 'Specifies the Colour Filter.';
 
@@ -105,7 +103,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Size Run Filter"; SizeRunFilter_G)
                 {
-                    ApplicationArea = All;
                     Caption = 'Size Run Filter';
                     ToolTip = 'Specifies the Size Run Filter.';
 
@@ -139,7 +136,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Location Code"; LocationCode_G)
                 {
-                    ApplicationArea = All;
                     Caption = 'Location Code';
                     TableRelation = Location;
                     ToolTip = 'Specifies the Location Code.';
@@ -163,7 +159,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field(AllColours; ShowAllColours_G)
                 {
-                    ApplicationArea = All;
                     Caption = 'All colours (else act. colour season)';
                     ToolTip = 'Specifies all colours (else act. colour season).';
 
@@ -179,64 +174,54 @@ page 5232545 "BET FN Item Availability Mtx"
                 ShowCaption = false;
                 field("Loc. Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
                     Caption = 'Location Code';
                     ToolTip = 'Specifies the Location Code.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
                     Caption = 'Item No.';
                     ToolTip = 'Specifies the Item No.';
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    ApplicationArea = All;
                     Caption = 'Item Description';
                     ToolTip = 'Specifies the Item Description.';
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ApplicationArea = All;
                     Caption = 'Colour Code';
                     ToolTip = 'Specifies the Colour.';
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ApplicationArea = All;
                     Caption = 'Colour Description';
                     ToolTip = 'Specifies the Colour Description.';
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ApplicationArea = All;
                     Caption = 'Size Run Code';
                     ToolTip = 'Specifies the Size Run.';
                 }
                 field(DateCol; Rec.Date)
                 {
-                    ApplicationArea = All;
                     Editable = false;
                     ToolTip = 'Specifies the Date.';
 
                 }
                 field(WeekCol; Week_G)
                 {
-                    ApplicationArea = All;
                     Caption = 'Week';
                     ToolTip = 'Specifies the Week.';
 
                 }
                 field(Text; Rec.Text)
                 {
-                    ApplicationArea = All;
                     Caption = 'Text';
                     Editable = false;
                     ToolTip = 'Specifies the Text.';
                 }
                 field("Total Quantity"; Rec."Total Quantity")
                 {
-                    ApplicationArea = All;
                     BlankZero = true;
                     Caption = 'Total Quantity';
                     Style = Attention;
@@ -245,7 +230,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 1"; Rec."Field 1")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[1];
                     Style = Attention;
                     StyleExpr = FieldAttention1_G;
@@ -253,7 +237,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 2"; Rec."Field 2")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[2];
                     Style = Attention;
                     StyleExpr = FieldAttention2_G;
@@ -261,7 +244,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 3"; Rec."Field 3")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[3];
                     Style = Attention;
                     StyleExpr = FieldAttention3_G;
@@ -269,7 +251,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 4"; Rec."Field 4")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[4];
                     Style = Attention;
                     StyleExpr = FieldAttention4_G;
@@ -277,7 +258,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 5"; Rec."Field 5")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[5];
                     Style = Attention;
                     StyleExpr = FieldAttention5_G;
@@ -285,7 +265,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 6"; Rec."Field 6")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[6];
                     Style = Attention;
                     StyleExpr = FieldAttention6_G;
@@ -293,7 +272,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 7"; Rec."Field 7")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[7];
                     Style = Attention;
                     StyleExpr = FieldAttention7_G;
@@ -301,7 +279,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 8"; Rec."Field 8")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[8];
                     Style = Attention;
                     StyleExpr = FieldAttention8_G;
@@ -309,7 +286,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 9"; Rec."Field 9")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[9];
                     Style = Attention;
                     StyleExpr = FieldAttention9_G;
@@ -317,7 +293,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 10"; Rec."Field 10")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[10];
                     Style = Attention;
                     StyleExpr = FieldAttention10_G;
@@ -325,7 +300,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 11"; Rec."Field 11")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[11];
                     Style = Attention;
                     StyleExpr = FieldAttention11_G;
@@ -333,7 +307,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 12"; Rec."Field 12")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[12];
                     Style = Attention;
                     StyleExpr = FieldAttention12_G;
@@ -341,7 +314,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 13"; Rec."Field 13")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[13];
                     Style = Attention;
                     StyleExpr = FieldAttention13_G;
@@ -349,7 +321,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 14"; Rec."Field 14")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[14];
                     Style = Attention;
                     StyleExpr = FieldAttention14_G;
@@ -357,7 +328,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 15"; Rec."Field 15")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[15];
                     Style = Attention;
                     StyleExpr = FieldAttention15_G;
@@ -365,7 +335,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 16"; Rec."Field 16")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[16];
                     Style = Attention;
                     StyleExpr = FieldAttention16_G;
@@ -373,7 +342,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 17"; Rec."Field 17")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[17];
                     Style = Attention;
                     StyleExpr = FieldAttention17_G;
@@ -381,7 +349,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 18"; Rec."Field 18")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[18];
                     Style = Attention;
                     StyleExpr = FieldAttention18_G;
@@ -389,7 +356,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 19"; Rec."Field 19")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[19];
                     Style = Attention;
                     StyleExpr = FieldAttention19_G;
@@ -397,7 +363,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 20"; Rec."Field 20")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[20];
                     Style = Attention;
                     StyleExpr = FieldAttention20_G;
@@ -405,7 +370,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 21"; Rec."Field 21")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[21];
                     Style = Attention;
                     StyleExpr = FieldAttention21_G;
@@ -413,7 +377,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 22"; Rec."Field 22")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[22];
                     Style = Attention;
                     StyleExpr = FieldAttention22_G;
@@ -421,7 +384,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 23"; Rec."Field 23")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[23];
                     Style = Attention;
                     StyleExpr = FieldAttention23_G;
@@ -429,7 +391,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 24"; Rec."Field 24")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[24];
                     Style = Attention;
                     StyleExpr = FieldAttention24_G;
@@ -437,7 +398,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 25"; Rec."Field 25")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[25];
                     Style = Attention;
                     StyleExpr = FieldAttention25_G;
@@ -445,7 +405,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 26"; Rec."Field 26")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[26];
                     Style = Attention;
                     StyleExpr = FieldAttention26_G;
@@ -453,7 +412,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 27"; Rec."Field 27")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[27];
                     Style = Attention;
                     StyleExpr = FieldAttention27_G;
@@ -461,7 +419,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 28"; Rec."Field 28")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[28];
                     Style = Attention;
                     StyleExpr = FieldAttention28_G;
@@ -469,7 +426,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 29"; Rec."Field 29")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[29];
                     Style = Attention;
                     StyleExpr = FieldAttention29_G;
@@ -477,7 +433,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 30"; Rec."Field 30")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[30];
                     Style = Attention;
                     StyleExpr = FieldAttention30_G;
@@ -485,7 +440,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 31"; Rec."Field 31")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[31];
                     Style = Attention;
                     StyleExpr = FieldAttention31_G;
@@ -493,7 +447,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 32"; Rec."Field 32")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[32];
                     Style = Attention;
                     StyleExpr = FieldAttention32_G;
@@ -501,7 +454,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 33"; Rec."Field 33")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[33];
                     Style = Attention;
                     StyleExpr = FieldAttention33_G;
@@ -509,7 +461,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 34"; Rec."Field 34")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[34];
                     Style = Attention;
                     StyleExpr = FieldAttention34_G;
@@ -517,7 +468,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 35"; Rec."Field 35")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[35];
                     Style = Attention;
                     StyleExpr = FieldAttention35_G;
@@ -525,7 +475,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 36"; Rec."Field 36")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[36];
                     Style = Attention;
                     StyleExpr = FieldAttention36_G;
@@ -533,7 +482,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 37"; Rec."Field 37")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[37];
                     Style = Attention;
                     StyleExpr = FieldAttention37_G;
@@ -541,7 +489,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 38"; Rec."Field 38")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[38];
                     Style = Attention;
                     StyleExpr = FieldAttention38_G;
@@ -549,7 +496,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 39"; Rec."Field 39")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[39];
                     Style = Attention;
                     StyleExpr = FieldAttention39_G;
@@ -557,7 +503,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 field("Field 40"; Rec."Field 40")
                 {
-                    ApplicationArea = All;
                     CaptionClass = SizeCaption_G[40];
                     Style = Attention;
                     StyleExpr = FieldAttention40_G;
@@ -565,35 +510,30 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control5079203; "BET FN Item Picture Part")
             {
-                ApplicationArea = All;
                 SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
-                ApplicationArea = All;
                 Visible = UseAssignedColours;
                 SubPageLink = "Item No." = field("Item No."),
                               "Colour Code" = field(Colour);
             }
             part(Control5079202; "Item Replenishment FactBox")
             {
-                ApplicationArea = All;
                 SubPageLink = "No." = field("Item No.");
                 Visible = true;
             }
             systempart(Control5079201; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -601,17 +541,16 @@ page 5232545 "BET FN Item Availability Mtx"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group(FnBtn)
             {
                 Caption = 'Functions';
                 action(Calculate)
                 {
-                    ApplicationArea = All;
                     Caption = 'Calculate';
                     Image = Refresh;
-                    ShortCutKey = 'F7';
+                    ShortcutKey = 'F7';
                     ToolTip = 'Calculate';
 
                     trigger OnAction()
@@ -621,7 +560,6 @@ page 5232545 "BET FN Item Availability Mtx"
                 }
                 action("Inventory Matrix")
                 {
-                    ApplicationArea = All;
                     Caption = 'Inventory Matrix';
                     Image = ShowMatrix;
                     ToolTip = 'Inventory Matrix';
@@ -782,17 +720,6 @@ page 5232545 "BET FN Item Availability Mtx"
         FashionSetup_GT: Record "BET FN Fashion Setup";
         TempWholeSaleAvailability_GTT: Record "BET FN Whole Sale Availability" temporary;
         AvailabilityCalcMgt_GC: Codeunit "BET FN Availability Calc Mgt";
-        SizeCaption_G: array[40] of Code[30];
-        LocationCode_G: Code[10];
-        ItemNoFilter_G: Code[50];
-        ColourFilter_G: Code[50];
-        LocationFilter_G: Code[50];
-        SizeRunFilter_G: Code[50];
-        ItemNo2Filter_G: Code[50];
-        Week_G: Text[30];
-        ShowAllColours_G: Boolean;
-        SetFilter_G: Boolean;
-        TotalQuantityAttention_G: Boolean;
         FieldAttention1_G: Boolean;
         FieldAttention2_G: Boolean;
         FieldAttention3_G: Boolean;
@@ -833,7 +760,18 @@ page 5232545 "BET FN Item Availability Mtx"
         FieldAttention38_G: Boolean;
         FieldAttention39_G: Boolean;
         FieldAttention40_G: Boolean;
+        SetFilter_G: Boolean;
+        ShowAllColours_G: Boolean;
+        TotalQuantityAttention_G: Boolean;
         UseAssignedColours: Boolean;
+        LocationCode_G: Code[10];
+        SizeCaption_G: array[40] of Code[30];
+        ColourFilter_G: Code[50];
+        ItemNo2Filter_G: Code[50];
+        ItemNoFilter_G: Code[50];
+        LocationFilter_G: Code[50];
+        SizeRunFilter_G: Code[50];
+        Week_G: Text[30];
 
     procedure ShowSize(WholeSaleAvail_PT: Record "BET FN Whole Sale Availability")
     begin

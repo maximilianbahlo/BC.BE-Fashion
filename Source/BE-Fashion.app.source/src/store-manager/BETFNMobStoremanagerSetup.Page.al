@@ -196,49 +196,49 @@ page 5407542 "BET FN Mob Storemanager Setup"
                 Caption = 'Open Fashion Setup';
                 ToolTip = 'Open the Fashion Setup page for further setups.';
                 Image = Setup;
-                RunObject = Page "BET FN Fashion Setup";
+                RunObject = page "BET FN Fashion Setup";
             }
             action("Open Warehouse Employee")
             {
                 Caption = 'Open Warehouse Employee';
                 ToolTip = 'Open the Warehouse Employee page for further setups.';
                 Image = Employee;
-                RunObject = Page "Warehouse Employees";
+                RunObject = page "Warehouse Employees";
             }
             action("Open Item Request Setup")
             {
                 Caption = 'Open Item Request Setup';
-                Tooltip = 'Open the Item Request Setup for further setups.';
+                ToolTip = 'Open the Item Request Setup for further setups.';
                 Image = Setup;
-                RunObject = Page "BET FN Item Request Setup";
+                RunObject = page "BET FN Item Request Setup";
             }
             action("Open User Setup")
             {
                 Caption = 'Open User Setup';
-                Tooltip = 'Open the User Setup for further setups.';
+                ToolTip = 'Open the User Setup for further setups.';
                 Image = Setup;
-                RunObject = Page "User Setup";
+                RunObject = page "User Setup";
             }
             action("Open Transfer Routes")
             {
                 Caption = 'Open Transfer Routes';
-                Tooltip = 'Open the Transfer Routes for further setups.';
+                ToolTip = 'Open the Transfer Routes for further setups.';
                 Image = Setup;
-                RunObject = Page "Transfer Routes";
+                RunObject = page "Transfer Routes";
             }
             action("Open Locations")
             {
                 Caption = 'Open Locations';
-                Tooltip = 'Open the Locations for further setups.';
+                ToolTip = 'Open the Locations for further setups.';
                 Image = Warehouse;
-                RunObject = Page "Location List";
+                RunObject = page "Location List";
             }
             action("Open Scan Check Setup")
             {
                 Caption = 'Open Scan Check Setup';
-                Tooltip = 'Open the Scan Check Setup for further setups.';
+                ToolTip = 'Open the Scan Check Setup for further setups.';
                 Image = Setup;
-                RunObject = Page "BET FN Scan Check Source Tabs";
+                RunObject = page "BET FN Scan Check Source Tabs";
             }
         }
         area(Promoted)

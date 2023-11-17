@@ -161,7 +161,7 @@ report 5079327 "BET FN Commission Calcu Agt"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -212,13 +212,13 @@ report 5079327 "BET FN Commission Calcu Agt"
     end;
 
     var
+        Agent_GT: Record "BET FN Agent";
         GeneralLedgerSetup_GT: Record "General Ledger Setup";
         Item_GT: Record Item;
-        Agent_GT: Record "BET FN Agent";
-        CommissionPercent_G: Text[50];
-        CurrencyCodeAgent_G: Code[10];
-        PrintItemInfo_G: Boolean;
-        PrintDocInfo_G: Boolean;
         PrintDetail_G: Boolean;
+        PrintDocInfo_G: Boolean;
+        PrintItemInfo_G: Boolean;
+        CurrencyCodeAgent_G: Code[10];
+        CommissionPercent_G: Text[50];
 }
 

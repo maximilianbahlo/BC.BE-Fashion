@@ -13,28 +13,26 @@ table 5079214 "BET FN Vendor Colour"
     // beterna USC 14.06.18 TabelRelation auf Feld "Entry No." entfernt, unklar wann und wo diese reinkam (in NAV 2016 nicht vorhanden)
 
     Caption = 'Vendor Colours';
-    DrillDownPageID = "BET FN Vendor Colours";
-    LookupPageID = "BET FN Vendor Colours";
+    DrillDownPageId = "BET FN Vendor Colours";
+    LookupPageId = "BET FN Vendor Colours";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Vendor No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             TableRelation = Vendor;
         }
         field(2; "Vendor Colour Code"; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor Colour Code';
             Description = 'BEDAV CZ 10 -> 35';
 
             trigger OnValidate()
             var
-                FashionSetup_LT: Record "BET FN Fashion Setup";
                 Colour_LT: Record "BET FN Colour";
+                FashionSetup_LT: Record "BET FN Fashion Setup";
             begin
                 // beterna DAN 09.11.17..
                 FashionSetup_LT.Get();
@@ -52,7 +50,6 @@ table 5079214 "BET FN Vendor Colour"
         }
         field(3; "Vendor Colour Description"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor Colour Description';
             ObsoleteState = Pending;
             ObsoleteReason = '#26370 Pending removal - field will be replaced by new field Vendor Colour Description 2';
@@ -60,12 +57,10 @@ table 5079214 "BET FN Vendor Colour"
         }
         field(4; "Vendor Colour Description 2"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor Colour Description';
         }
         field(5; "Colour Code"; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = "BET FN Colour";
 
@@ -93,7 +88,6 @@ table 5079214 "BET FN Vendor Colour"
         }
         field(8; "Edit Statistic Colour Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Statistic Colour Code';
             TableRelation = "BET FN Statistic Colour";
         }
@@ -107,13 +101,11 @@ table 5079214 "BET FN Vendor Colour"
         }
         field(5407700; "Entry No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Entry No.';
             Description = 'BEDAV CZ 11.02.16';
         }
         field(5407701; "PRICAT Colour and Description"; Text[70])
         {
-            DataClassification = CustomerContent;
             Caption = 'PRICAT Colour and Description';
             Description = 'BEDAV CZ 11.02.16';
         }
@@ -142,10 +134,10 @@ table 5079214 "BET FN Vendor Colour"
 
     trigger OnDelete()
     var
+        Colour_LT: Record "BET FN Colour";
+        ColoursAssigned_LT: Record "BET FN Colours Assigned";
         FashionSetup_LT: Record "BET FN Fashion Setup";
         VendorColour_LT: Record "BET FN Vendor Colour";
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        Colour_LT: Record "BET FN Colour";
     begin
         // beterna DAN 09.11.17..
         FashionSetup_LT.Get();

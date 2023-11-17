@@ -2,9 +2,6 @@ codeunit 5079359 "BET FN Cons. Phys. Inv. Mgt."
 {
     SingleInstance = true;
 
-    trigger OnRun()
-    begin
-    end;
 
     procedure ClearBuffer()
     begin

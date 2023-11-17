@@ -11,15 +11,12 @@ codeunit 5407683 "BET FN Test Functions"
     ObsoleteReason = 'replaced with demo data module.';
     ObsoleteTag = '22.0';
 
-    trigger OnRun()
-    begin
-    end;
 
     var
-        StyleText: Text;
-        MyStyleVar: Integer;
-        "Länge": Integer;
         Datenart: Integer;
+        "Länge": Integer;
+        MyStyleVar: Integer;
+        StyleText: Text;
 
     local procedure CheckTestDatabase()
     var
@@ -32,8 +29,8 @@ codeunit 5407683 "BET FN Test Functions"
     var
         BinContent_LT: Record "Bin Content";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        MinQuantity_L: Decimal;
         MaxQuantity_L: Decimal;
+        MinQuantity_L: Decimal;
         SetMinMaxValuesForBinContentsQst: Label 'Set min/max values for the selected Bin Contents. Continue?';
     begin
         // BEDAV FL 18.03.16...
@@ -80,37 +77,37 @@ codeunit 5407683 "BET FN Test Functions"
     [Obsolete('replaced with demo data module', '22.0')]
     procedure Post_Random_WithRequestPage(AskQuestion_P: Boolean)
     var
-        ItemJournalLine_LT: Record "Item Journal Line";
-        Item_LT: Record Item;
-        Location_LT: Record Location;
         MaxNoOfItemVariants_LT: Record "Integer";
         MaxNoOfPostingEntriesPerItemVariant_LT: Record "Integer";
         MaxQtyPerPosting_LT: Record "Integer";
+        Item_LT: Record Item;
+        ItemJournalLine_LT: Record "Item Journal Line";
+        Location_LT: Record Location;
         FilterPageBuilder_L: FilterPageBuilder;
         EntryTypeLbl: Label 'Recording - Entry Type';
         ItemFilterLbl: Label 'Recording - Item filter';
-        MaxNumberOfItemVariantsLbl: Label 'Recording - Max. number of Item Variants';
-        MaxNumberOfEntriesPerItemVariantLbl: Label 'Recording - Max. number of Entries per Item Variant';
         LocationFilterLbl: Label 'Recording - Location filter';
-        MaxQuantityPerPostLbl: Label 'Recording - Max. quantity per posting';
         LocationMustExistErr: Label 'You must select a location.';
-        MaxNumberOfItemVariantsErr: Label 'You must enter the max. number of Item Variants.';
         MaxNumberOfEntriesPerItemVariantErr: Label 'You must enter the max. number of Entries per Item Variant.';
+        MaxNumberOfEntriesPerItemVariantLbl: Label 'Recording - Max. number of Entries per Item Variant';
         MaxNumberOfItemsErr: Label 'You must enter the max. quantity per Item posting.';
+        MaxNumberOfItemVariantsErr: Label 'You must enter the max. number of Item Variants.';
+        MaxNumberOfItemVariantsLbl: Label 'Recording - Max. number of Item Variants';
+        MaxQuantityPerPostLbl: Label 'Recording - Max. quantity per posting';
     begin
         FilterPageBuilder_L.AddTable(EntryTypeLbl, Database::"Item Journal Line");
-        FilterPageBuilder_L.ADdField(EntryTypeLbl, ItemJournalLine_LT."Entry Type");
+        FilterPageBuilder_L.AddField(EntryTypeLbl, ItemJournalLine_LT."Entry Type");
 
         FilterPageBuilder_L.AddTable(ItemFilterLbl, Database::Item);
-        FilterPageBuilder_L.ADdField(ItemFilterLbl, Item_LT."No.");
+        FilterPageBuilder_L.AddField(ItemFilterLbl, Item_LT."No.");
         FilterPageBuilder_L.AddTable(LocationFilterLbl, Database::Location);
-        FilterPageBuilder_L.ADdField(LocationFilterLbl, Location_LT.Code);
+        FilterPageBuilder_L.AddField(LocationFilterLbl, Location_LT.Code);
         FilterPageBuilder_L.AddTable(MaxNumberOfItemVariantsLbl, Database::Integer);
-        FilterPageBuilder_L.ADdField(MaxNumberOfItemVariantsLbl, MaxNoOfItemVariants_LT.Number);
+        FilterPageBuilder_L.AddField(MaxNumberOfItemVariantsLbl, MaxNoOfItemVariants_LT.Number);
         FilterPageBuilder_L.AddTable(MaxNumberOfEntriesPerItemVariantLbl, Database::Integer);
-        FilterPageBuilder_L.ADdField(MaxNumberOfEntriesPerItemVariantLbl, MaxNoOfPostingEntriesPerItemVariant_LT.Number);
+        FilterPageBuilder_L.AddField(MaxNumberOfEntriesPerItemVariantLbl, MaxNoOfPostingEntriesPerItemVariant_LT.Number);
         FilterPageBuilder_L.AddTable(MaxQuantityPerPostLbl, Database::Integer);
-        FilterPageBuilder_L.ADdField(MaxQuantityPerPostLbl, MaxQtyPerPosting_LT.Number);
+        FilterPageBuilder_L.AddField(MaxQuantityPerPostLbl, MaxQtyPerPosting_LT.Number);
 
         if not FilterPageBuilder_L.RunModal() then
             Error('Abbruch');
@@ -150,16 +147,16 @@ codeunit 5407683 "BET FN Test Functions"
     [Obsolete('replaced with demo data module', '22.0')]
     procedure Post_Random(EntryType_P: Enum "Item Ledger Entry Type"; var Item_PT: Record Item; LocationCode_P: Code[10]; MaxNoOfItemVariants_P: Integer; MaxNoOfPostsPerItemVariant_P: Integer; MaxInventorQuantityPerPosting_P: Integer; ShowDialog_P: Boolean)
     var
-        ItemVariant_LT: Record "Item Variant";
         ItemJournalLine_LT: Record "Item Journal Line";
-        ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
+        ItemVariant_LT: Record "Item Variant";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        i: Integer;
+        ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
         a: Integer;
-        "Const": Text;
         CountItem_L: Integer;
-        ProcessFinishedMsg: Label 'Processing completed.';
+        i: Integer;
         FormatTxt: Label '''<-%1T>''', Comment = '%1';
+        ProcessFinishedMsg: Label 'Processing completed.';
+        "Const": Text;
     begin
         CheckTestDatabase();
 
@@ -221,19 +218,19 @@ codeunit 5407683 "BET FN Test Functions"
     [Obsolete('replaced with demo data module', '22.0')]
     procedure PurchOrder_Random(Versuch_P: Text; NoOfDocuments_P: Integer; NoOfLines_P: Integer; MaxRandomQtyPerLine_P: Decimal; LocationCode_P: Code[10]; OrderTypeVariable_P: Code[10]; ItemNo_P: Code[20]; PostPurch_P: Boolean)
     var
-        PurchaseHeader_LT: Record "Purchase Header";
-        PurchaseLine_LT: Record "Purchase Line";
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
-        ReleasePurchaseDocument_LC: Codeunit "Release Purchase Document";
+        PurchaseHeader_LT: Record "Purchase Header";
+        PurchaseLine_LT: Record "Purchase Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
+        ReleasePurchaseDocument_LC: Codeunit "Release Purchase Document";
+        GetItemVariant_L: Integer;
         I_L: Integer;
         l_L: Integer;
-        "Const": Text;
-        GetItemVariant_L: Integer;
         NextLineNo_L: Integer;
         FormatTxt: Label '''<+%1T>''', Comment = '%1';
+        "Const": Text;
     begin
         CheckTestDatabase();
 
@@ -332,23 +329,23 @@ codeunit 5407683 "BET FN Test Functions"
     [Obsolete('replaced with demo data module', '22.0')]
     procedure SalesOrder_Random(Versuch_P: Text; NoOfDocuments_P: Integer; NoOfLines_P: Integer; MaxRandomQtyPerLine_P: Decimal; CustomerNo_P: Code[20]; LocationCode_P: Code[10]; OrderTypeVariable_P: Code[10]; ItemNo_P: Code[20]; CreateWhseShpt_P: Boolean; PostSale_P: Boolean)
     var
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
+        Customer_LT: Record Customer;
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
-        Customer_LT: Record Customer;
-        ReleaseSalesDocument_LC: Codeunit "Release Sales Document";
+        SalesHeader_LT: Record "Sales Header";
+        SalesLine_LT: Record "Sales Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        GetSourceDocOutbound_LC: Codeunit "Get Source Doc. Outbound";
         BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
-        "Const": Text;
-        GetItemVariant_L: Integer;
-        NextLineNo_L: Integer;
+        GetSourceDocOutbound_LC: Codeunit "Get Source Doc. Outbound";
+        ReleaseSalesDocument_LC: Codeunit "Release Sales Document";
         FinCustomer_L: Integer;
+        FindCustomer_L: Integer;
+        GetItemVariant_L: Integer;
         I_L: Integer;
         l_L: Integer;
-        FindCustomer_L: Integer;
+        NextLineNo_L: Integer;
         FormatTxt: Label '''<+%1T>''', Comment = '%1';
+        "Const": Text;
     begin
         CheckTestDatabase();
 
@@ -470,12 +467,12 @@ codeunit 5407683 "BET FN Test Functions"
     [Obsolete('replaced with demo data module', '22.0')]
     procedure PostedSales_Random(ItemNo_P: Code[20])
     var
-        ItemVariant_LT: Record "Item Variant";
         ItemJournalLine_LT: Record "Item Journal Line";
+        ItemVariant_LT: Record "Item Variant";
         ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
-        "Const": Text;
         i_L: Integer;
         FormatTxt: Label '''<-%1T>''', Comment = '%1';
+        "Const": Text;
     begin
 
         for i_L := 0 to 30 do begin
@@ -527,10 +524,10 @@ codeunit 5407683 "BET FN Test Functions"
 
     local procedure ConvertGuidToChar() Return_L: Text
     var
-        GuidText_L: Text;
+        ThisChar_L: Char;
         i_L: Integer;
         Int_L: Integer;
-        ThisChar_L: Char;
+        GuidText_L: Text;
     begin
         GuidText_L := DelChr(CreateGuid(), '=', '{} -');
         for i_L := 1 to StrLen(GuidText_L) do

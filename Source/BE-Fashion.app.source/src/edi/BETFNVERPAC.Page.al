@@ -13,79 +13,65 @@ page 5407787 "BET FN VERPAC"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Record Key"; Rec."Record Key")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Record Key.';
+                    ToolTip = 'Specifies the Record Key.';
                 }
                 field("Hierarchical ID No."; Rec."Hierarchical ID No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Hierarchical ID No.';
+                    ToolTip = 'Specifies the Hierarchical ID No.';
                 }
                 field("No. of packages per hierarchy"; Rec."No. of packages per hierarchy")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of packages per hierarchy.';
+                    ToolTip = 'Specifies the number of packages per hierarchy.';
                 }
                 field("Packing Type"; Rec."Packing Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Packing Type.';
+                    ToolTip = 'Specifies the Packing Type.';
                 }
                 field("Total Net Weight"; Rec."Total Net Weight")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Total Net Weight.';
+                    ToolTip = 'Specifies the Total Net Weight.';
                 }
                 field("Total Gross Weight"; Rec."Total Gross Weight")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Total Gross Weight.';
+                    ToolTip = 'Specifies the Total Gross Weight.';
                 }
                 field("Measuring Unit Weight"; Rec."Measuring Unit Weight")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Measuring Unit Weight.';
+                    ToolTip = 'Specifies the Measuring Unit Weight.';
                 }
                 field(Length; Rec.Length)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Length.';
+                    ToolTip = 'Specifies the Length.';
                 }
                 field(Width; Rec.Width)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Width.';
+                    ToolTip = 'Specifies the Width.';
                 }
                 field(Height; Rec.Height)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Height.';
+                    ToolTip = 'Specifies the Height.';
                 }
                 field("Measuring Unit of Dimensions"; Rec."Measuring Unit of Dimensions")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Measuring Unit of Dimensions.';
+                    ToolTip = 'Specifies the Measuring Unit of Dimensions.';
                 }
                 field("Label Indicator Code"; Rec."Label Indicator Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Label Indicator Code.';
+                    ToolTip = 'Specifies the Label Indicator Code.';
                 }
                 field("First ID NVE"; Rec."First ID NVE")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the First ID NVE.';
+                    ToolTip = 'Specifies the First ID NVE.';
                 }
                 field("Last ID NVE"; Rec."Last ID NVE")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Last ID NVE.';
+                    ToolTip = 'Specifies the Last ID NVE.';
                 }
             }
         }
@@ -93,15 +79,14 @@ page 5407787 "BET FN VERPAC"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             action("OUT DESADV")
             {
-                ApplicationArea = All;
                 Caption = 'OUT DESADV';
-                Tooltip = 'OUT DESADV';
+                ToolTip = 'OUT DESADV';
                 Image = Document;
-                RunObject = Page "BET FN OUT DESADV";
+                RunObject = page "BET FN OUT DESADV";
             }
         }
         area(Promoted)

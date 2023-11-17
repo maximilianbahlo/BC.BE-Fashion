@@ -169,20 +169,20 @@ report 5079390 "BET FN Receipt Book"
 
     var
         Vendor_GT: Record Vendor;
-        AnzTag_G: Decimal;
-        AnzMonat_G: Decimal;
         AnzJahr_G: Decimal;
-        DatumText_G: Text[30];
+        AnzMonat_G: Decimal;
+        AnzTag_G: Decimal;
+        LastFieldNo_G: Integer;
+        CityCaptionLbl: Label 'City';
+        CurrReport_PAGENOCaptionLbl: Label 'Page';
+        Packungs__einheitCaptionLbl: Label 'Packaging Unit';
+        Packungs__mengeCaptionLbl: Label 'Pack Quantity';
+        Receipt_BookCaptionLbl: Label 'Receipt Book';
+        Signature_CaptionLbl: Label '(Signature)';
+        TotalCaptionLbl: Label 'Total';
         DatumText1_G: Text[30];
         DatumText2_G: Text[30];
+        DatumText_G: Text[30];
         VendorCity_G: Text[30];
-        LastFieldNo_G: Integer;
-        Receipt_BookCaptionLbl: Label 'Receipt Book';
-        CurrReport_PAGENOCaptionLbl: Label 'Page';
-        Packungs__mengeCaptionLbl: Label 'Pack Quantity';
-        Packungs__einheitCaptionLbl: Label 'Packaging Unit';
-        CityCaptionLbl: Label 'City';
-        TotalCaptionLbl: Label 'Total';
-        Signature_CaptionLbl: Label '(Signature)';
 }
 

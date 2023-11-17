@@ -4,11 +4,7 @@
 /// </summary>
 codeunit 5594080 "BET FN Inventory Val. Mgt."
 {
-    // version FN,LB
 
-    trigger OnRun()
-    begin
-    end;
 
     var
         HideValidationDialog_G: Boolean;
@@ -22,11 +18,11 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
         xColour_L: Code[35];
         Age1_L: Integer;
         Age2_L: Integer;
-        CalculateDepreciation_Lbl: Label 'Calculate Depreciation %';
         Month1_L: Integer;
         Month2_L: Integer;
         Year1_L: Integer;
         Year2_L: Integer;
+        CalculateDepreciation_Lbl: Label 'Calculate Depreciation %';
     begin
         InvValuation_PT.TestField("Journal Created", false);
         InvValuation_PT.TestField(Status, InvValuation_PT.Status::Open);
@@ -120,10 +116,10 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
 
     local procedure GetReductionLevel(InvValuation_PT: Record "BET FN Inventory Val. Header"; var InvValuationLine_PT: Record "BET FN Inventory Val. Line")
     var
-        InvValuationLevel_LT: Record "BET FN Inventory Val. Level";
         InvValualtionIndividualLevel_LT: Record "BET FN Inventory Val. Ind. Lev";
-        IndividualLevelFound_L: Boolean;
+        InvValuationLevel_LT: Record "BET FN Inventory Val. Level";
         IndividualLevelExceeded_L: Boolean;
+        IndividualLevelFound_L: Boolean;
         IsHandled: Boolean;
     begin
         InvValualtionIndividualLevel_LT.Reset();
@@ -230,22 +226,22 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
 
     procedure CreateLinesFromQuery(InvValuation_PT: Record "BET FN Inventory Val. Header")
     var
-        InventorySetup_LT: Record "Inventory Setup";
         InvValLine_LT: Record "BET FN Inventory Val. Line";
-        Item_LT: Record Item;
-        SeasonColour_LT: Record "BET FN Season Colour";
         LocationGroup_LT: Record "BET FN Location Group";
+        SeasonColour_LT: Record "BET FN Season Colour";
+        InventorySetup_LT: Record "Inventory Setup";
+        Item_LT: Record Item;
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         ItemRevaluationInventory_LQ: Query "BET FN Inventory Val.";
-        NextLineNo_L: Integer;
-        CalculateLocationValues_Lbl: Label 'Calculate Location Values';
         SourceSeason_L: Code[10];
-        LastReceiptDate_L: Date;
-        FirstReceiptDate_L: Date;
         xItemNo_L: Code[20];
         xColour_L: Code[35];
-        LocationFilter_L: Text;
+        FirstReceiptDate_L: Date;
+        LastReceiptDate_L: Date;
+        NextLineNo_L: Integer;
+        CalculateLocationValues_Lbl: Label 'Calculate Location Values';
         FilterString_Txt: Label '..%1', Comment = '%1 = InvValuation_PT."Reference Date"';
+        LocationFilter_L: Text;
     begin
         InventorySetup_LT.Get();
         InvValuation_PT.TestField("Reference Date");
@@ -362,8 +358,8 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
     local procedure GetFirstLastWhseReceiptDate(InvValuation_PT: Record "BET FN Inventory Val. Header"; InvValuationLine_PT: Record "BET FN Inventory Val. Line"; var FirstReceiptDate_P: Date; var LastReceiptDate_P: Date)
     var
         ValueEntry_LT: Record "Value Entry";
-        ReceiptLocation_L: Code[10];
         IsHandled_L: Boolean;
+        ReceiptLocation_L: Code[10];
     begin
         OnBeforeGetFirstLastReceiptDate(InvValuation_PT, InvValuationLine_PT, FirstReceiptDate_P, LastReceiptDate_P, IsHandled_L);
         if IsHandled_L then
@@ -473,8 +469,8 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
     local procedure CheckLines(InventoryValHeader_PT: Record "BET FN Inventory Val. Header"; var InventoryValuationLine_PT: Record "BET FN Inventory Val. Line")
     var
         Item_LT: Record Item;
-        ReductionAmountMustBeLowerThanCostAmount_Err: Label 'Reduction amount must be lower than the cost amount.';
         NotAbleToRevaluateLine_Err: Label 'Not able to revaluate line %1 %2 %3.', Comment = '%1 = InventoryValuationLine_PT."Document No.", %2 = InventoryValuationLine_PT."Line No.", %3 = InventoryValuationLine_PT."Item No."';
+        ReductionAmountMustBeLowerThanCostAmount_Err: Label 'Reduction amount must be lower than the cost amount.';
     begin
         if InventoryValuationLine_PT.FindSet() then
             repeat
@@ -529,22 +525,22 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
 
     procedure CreateJournal(InventoryValuation_PT: Record "BET FN Inventory Val. Header")
     var
-        InventorySetup_LT: Record "Inventory Setup";
         InventoryValuation_LT: Record "BET FN Inventory Val. Header";
         InventoryValuationLine_LT: Record "BET FN Inventory Val. Line";
-        ItemJournalBatch_LT: Record "Item Journal Batch";
-        ItemJournalTemplate_LT: Record "Item Journal Template";
-        TempItemJnlLine_LTT: Record "Item Journal Line" temporary;
-        ItemJnlLine_LT: Record "Item Journal Line";
+        InventorySetup_LT: Record "Inventory Setup";
         Item_LT: Record Item;
+        ItemJournalBatch_LT: Record "Item Journal Batch";
+        ItemJnlLine_LT: Record "Item Journal Line";
+        TempItemJnlLine_LTT: Record "Item Journal Line" temporary;
+        ItemJournalTemplate_LT: Record "Item Journal Template";
         CalcInventory_LR: Report "Calculate Inventory Value";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        RevaluationBySKU_L: Boolean;
         BatchName_L: Code[10];
-        NothingToCreate_Msg: Label 'There is nothing to create.';
-        RevaluationBy_Lbl: Label 'Revaluation %1 by %2', Comment = '%1 = InventoryValuation_LT."No.", %2 = InventoryValuation_LT."Posting Date Revaluation"';
         CreatingJournal_Lbl: Label 'Creating Journal';
         JournalNotEmpty_Lbl: Label 'Journal %1 is not empty.', Comment = '%1 = BatchName_L';
-        RevaluationBySKU_L: Boolean;
+        NothingToCreate_Msg: Label 'There is nothing to create.';
+        RevaluationBy_Lbl: Label 'Revaluation %1 by %2', Comment = '%1 = InventoryValuation_LT."No.", %2 = InventoryValuation_LT."Posting Date Revaluation"';
     begin
         InventorySetup_LT.Get();
         InventoryValuation_LT.Get(InventoryValuation_PT."No.");
@@ -624,7 +620,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
                                                                                       false);                                   //Mit Dialog
 
                 CalcInventory_LR.SetTableView(Item_LT);
-                CalcInventory_LR.UserequestPage(false);
+                CalcInventory_LR.UseRequestPage(false);
                 CalcInventory_LR.RunModal();
 
                 if InventoryValuationLine_LT."Depreciation Pctg" > 0 then begin

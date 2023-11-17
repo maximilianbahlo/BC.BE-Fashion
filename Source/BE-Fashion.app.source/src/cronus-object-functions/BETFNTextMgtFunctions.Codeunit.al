@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5079428 "BET FN Text Mgt Functions"
 {
-    // beterna CLI 11.03.19 Objekt erstellt, FN-Fkt. aus COD41 ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure CreateDateFilter_FN(var DateFilterText_P: Text[250])
     var

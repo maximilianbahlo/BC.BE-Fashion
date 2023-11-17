@@ -12,33 +12,29 @@ page 5232536 "BET FN Shipment Dates"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1119402000)
             {
                 ShowCaption = false;
                 field("Shipment Date"; Rec."Shipment Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipment Date.';
+                    ToolTip = 'Specifies the Shipment Date.';
                 }
                 field("Latest Shipment Date"; Rec."Latest Shipment Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Latest Shipment Date.';
+                    ToolTip = 'Specifies the Latest Shipment Date.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }

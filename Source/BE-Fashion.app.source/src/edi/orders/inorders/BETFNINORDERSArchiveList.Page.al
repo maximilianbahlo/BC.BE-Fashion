@@ -10,7 +10,7 @@ page 5407786 "BET FN IN ORDERS Archive List"
 
     ApplicationArea = All;
     Caption = 'IN ORDERs';
-    CardPageID = "BET FN IN ORDERS Archive";
+    CardPageId = "BET FN IN ORDERS Archive";
     DeleteAllowed = false;
     Editable = false;
     InsertAllowed = false;
@@ -21,348 +21,285 @@ page 5407786 "BET FN IN ORDERS Archive List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                 }
                 field("Has Error"; Rec."Has Error")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the document has an error.';
+                    ToolTip = 'Specifies if the document has an error.';
                 }
                 field("Error Text"; Rec."Error Text")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Error Text.';
+                    ToolTip = 'Specifies the Error Text.';
                 }
                 field("Document created"; Rec."Document created")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the Document has been created.';
+                    ToolTip = 'Specifies if the Document has been created.';
                 }
                 field("Document Type"; Rec."Document Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Type.';
+                    ToolTip = 'Specifies the Document Type.';
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No.';
+                    ToolTip = 'Specifies the Document No.';
                 }
                 field("Document Creation Date"; Rec."Document Creation Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Creation Date.';
+                    ToolTip = 'Specifies the Document Creation Date.';
                 }
                 field("Document Creation Time"; Rec."Document Creation Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Creation Time.';
+                    ToolTip = 'Specifies the Document Creation Time.';
                 }
                 field("Manual Archived"; Rec."Manual Archived")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the document was manually archived.';
+                    ToolTip = 'Specifies if the document was manually archived.';
                 }
                 field("Time Archived"; Rec."Time Archived")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Archive Time.';
+                    ToolTip = 'Specifies the Archive Time.';
                 }
                 field("Date Archived"; Rec."Date Archived")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Archive Date.';
+                    ToolTip = 'Specifies the Archive Date.';
                 }
                 field("Archived By"; Rec."Archived By")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the user that has archived the document.';
+                    ToolTip = 'Specifies the user that has archived the document.';
                 }
                 field("Version No."; Rec."Version No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Version No.';
+                    ToolTip = 'Specifies the Version No.';
                 }
                 field("Import Date"; Rec."Import Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Import Date.';
+                    ToolTip = 'Specifies the Import Date.';
                 }
                 field("Import Time"; Rec."Import Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Import Time.';
+                    ToolTip = 'Specifies the Import Time.';
                 }
                 field("File Name"; Rec."File Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the File Name.';
+                    ToolTip = 'Specifies the File Name.';
                 }
                 field("Event No."; Rec."Event No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Event No.';
+                    ToolTip = 'Specifies the Event No.';
                 }
                 field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the EDI Partner Code.';
+                    ToolTip = 'Specifies the EDI Partner Code.';
                 }
                 field("EDI Partner Description"; Rec."EDI Partner Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the EDI Partner Description.';
+                    ToolTip = 'Specifies the EDI Partner Description.';
                 }
                 field("Order Date (internal)"; Rec."Order Date (internal)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Date (internal).';
+                    ToolTip = 'Specifies the Order Date (internal).';
                 }
                 field("First Delivery Date (internal)"; Rec."First Delivery Date (internal)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the First Delivery Date (internal).';
+                    ToolTip = 'Specifies the First Delivery Date (internal).';
                 }
                 field("Last Delivery Date (internal)"; Rec."Last Delivery Date (internal)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Last Delivery Date (internal).';
+                    ToolTip = 'Specifies the Last Delivery Date (internal).';
                 }
                 field("Sell-to Customer No."; Rec."Sell-to Customer No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sell-to Customer No.';
+                    ToolTip = 'Specifies the Sell-to Customer No.';
                 }
                 field("Bill-to Customer No."; Rec."Bill-to Customer No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Bill-to Customer No.';
+                    ToolTip = 'Specifies the Bill-to Customer No.';
                 }
                 field("Ship-to Code"; Rec."Ship-to Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ship-to Code.';
+                    ToolTip = 'Specifies the Ship-to Code.';
                 }
                 field("Currency Code (internal)"; Rec."Currency Code (internal)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Currency Code (internal).';
+                    ToolTip = 'Specifies the Currency Code (internal).';
                 }
                 field("Record Key"; Rec."Record Key")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Record Key.';
+                    ToolTip = 'Specifies the Record Key.';
                 }
                 field("Message Name"; Rec."Message Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Message Name.';
+                    ToolTip = 'Specifies the Message Name.';
                 }
                 field("Message Version"; Rec."Message Version")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Message Version.';
+                    ToolTip = 'Specifies the Message Version.';
                     Visible = false;
                 }
                 field("Message Release"; Rec."Message Release")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Message Release.';
+                    ToolTip = 'Specifies the Message Release.';
                     Visible = false;
                 }
                 field("ID Receiver"; Rec."ID Receiver")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Receiver ID.';
+                    ToolTip = 'Specifies the Receiver ID.';
                 }
                 field("ID Sender"; Rec."ID Sender")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sender ID.';
+                    ToolTip = 'Specifies the Sender ID.';
                 }
                 field("Record Key 2"; Rec."Record Key 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Record Key 2.';
+                    ToolTip = 'Specifies the Record Key 2.';
                 }
                 field("GLN Invoicing Party"; Rec."GLN Invoicing Party")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the GLN of the invoicing party.';
+                    ToolTip = 'Specifies the GLN of the invoicing party.';
                     Visible = false;
                 }
                 field("Vendor Account No."; Rec."Vendor Account No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Account No.';
+                    ToolTip = 'Specifies the Vendor Account No.';
                     Visible = false;
                 }
                 field("Blanket Order No."; Rec."Blanket Order No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Blanket Order No.';
+                    ToolTip = 'Specifies the Blanket Order No.';
                     Visible = false;
                 }
                 field("Message Function Code"; Rec."Message Function Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Message Function Code.';
+                    ToolTip = 'Specifies the Message Function Code.';
                     Visible = false;
                 }
                 field("Order Date"; Rec."Order Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Date.';
+                    ToolTip = 'Specifies the Order Date.';
                 }
                 field("First Delivery Date"; Rec."First Delivery Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the First Delivery Date.';
+                    ToolTip = 'Specifies the First Delivery Date.';
                 }
                 field("Last Delivery Date"; Rec."Last Delivery Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Last Delivery Date.';
+                    ToolTip = 'Specifies the Last Delivery Date.';
                     Visible = false;
                 }
                 field("GLN Vendor"; Rec."GLN Vendor")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the GLN of the vendor.';
+                    ToolTip = 'Specifies the GLN of the vendor.';
                     Visible = false;
                 }
                 field("GLN Customer"; Rec."GLN Customer")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the GLN of the customer.';
+                    ToolTip = 'Specifies the GLN of the customer.';
                 }
                 field("GLN Invoice Recipient"; Rec."GLN Invoice Recipient")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the GLN of the invoice recipient.';
+                    ToolTip = 'Specifies the GLN of the invoice recipient.';
                 }
                 field("GLN Consignee"; Rec."GLN Consignee")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the GLN of the consignee.';
+                    ToolTip = 'Specifies the GLN of the consignee.';
                 }
                 field("Sales Campaign Code"; Rec."Sales Campaign Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Campaign Code.';
+                    ToolTip = 'Specifies the Sales Campaign Code.';
                     Visible = false;
                 }
                 field("Price Catalog Code"; Rec."Price Catalog Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Price Catalog Code.';
+                    ToolTip = 'Specifies the Price Catalog Code.';
                     Visible = false;
                 }
                 field("Currency Code"; Rec."Currency Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Currency Code.';
+                    ToolTip = 'Specifies the Currency Code.';
                 }
                 field("GLN Distributive Channel"; Rec."GLN Distributive Channel")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the GLN Distributive Channel.';
+                    ToolTip = 'Specifies the GLN Distributive Channel.';
                     Visible = false;
                 }
                 field("Purchasing Dept. Code"; Rec."Purchasing Dept. Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchasing Dept. Code.';
+                    ToolTip = 'Specifies the Purchasing Dept. Code.';
                     Visible = false;
                 }
                 field("Contact Customer"; Rec."Contact Customer")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Contact Customer.';
+                    ToolTip = 'Specifies the Contact Customer.';
                     Visible = false;
                 }
                 field("Valuta Date"; Rec."Valuta Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Valuta Date.';
+                    ToolTip = 'Specifies the Valuta Date.';
                     Visible = false;
                 }
                 field("Type Of Shipping"; Rec."Type Of Shipping")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Type Of Shipping.';
+                    ToolTip = 'Specifies the Type Of Shipping.';
                     Visible = false;
                 }
                 field("Carrier Name"; Rec."Carrier Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Carrier Name.';
+                    ToolTip = 'Specifies the Carrier Name.';
                     Visible = false;
                 }
                 field("Consignee Name"; Rec."Consignee Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Consignee Name.';
+                    ToolTip = 'Specifies the Consignee Name.';
                 }
                 field("Consignee Address"; Rec."Consignee Address")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Consignee Address.';
+                    ToolTip = 'Specifies the Consignee Address.';
                 }
                 field("Consignee City"; Rec."Consignee City")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Consignee City.';
+                    ToolTip = 'Specifies the Consignee City.';
                 }
                 field("Consignee Post Code"; Rec."Consignee Post Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Consignee Post Code.';
+                    ToolTip = 'Specifies the Consignee Post Code.';
                 }
                 field("Remain Correction Indicator"; Rec."Remain Correction Indicator")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Remain Correction Indicator.';
+                    ToolTip = 'Specifies the Remain Correction Indicator.';
                     Visible = false;
                 }
                 field("Record Key 3"; Rec."Record Key 3")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Record Key 3.';
+                    ToolTip = 'Specifies the Record Key 3.';
                     Visible = false;
                 }
                 field("Number of Lines"; Rec."Number of Lines")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Number of Lines.';
+                    ToolTip = 'Specifies the Number of Lines.';
                     Visible = false;
                 }
                 field("Total Order Quantity"; Rec."Total Order Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Total Order Quantity.';
+                    ToolTip = 'Specifies the Total Order Quantity.';
                     Visible = false;
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -370,7 +307,7 @@ page 5407786 "BET FN IN ORDERS Archive List"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {

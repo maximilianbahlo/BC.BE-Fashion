@@ -16,7 +16,7 @@ page 5079441 "BET FN EDI File Browser"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
@@ -24,57 +24,47 @@ page 5079441 "BET FN EDI File Browser"
                 ShowCaption = false;
                 field("File Name"; Rec."File Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the File Name.';
+                    ToolTip = 'Specifies the File Name.';
                 }
                 field("Full File Name"; Rec."Full File Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Full File Name.';
+                    ToolTip = 'Specifies the Full File Name.';
                 }
                 field("Record Key"; Rec."Record Key")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Record Key.';
+                    ToolTip = 'Specifies the Record Key.';
                 }
                 field("Message Name"; Rec."Message Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Message Name.';
+                    ToolTip = 'Specifies the Message Name.';
                 }
                 field("ID Receiver"; Rec."ID Receiver")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Receiver ID.';
+                    ToolTip = 'Specifies the Receiver ID.';
                 }
                 field("ID Sender"; Rec."ID Sender")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sender ID.';
+                    ToolTip = 'Specifies the Sender ID.';
                 }
                 field("For Current Company"; Rec."For Current Company")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies whether the file is intended for the current company.';
+                    ToolTip = 'Specifies whether the file is intended for the current company.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(DragDrop; "BET FN EDI DragDrop Area")
             {
-                ApplicationArea = All;
                 Visible = true;
                 UpdatePropagation = Both;
             }
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -82,16 +72,15 @@ page 5079441 "BET FN EDI File Browser"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("Read from &EDI Import Path")
                 {
-                    ApplicationArea = All;
                     Caption = 'Read EDI Import Path';
-                    Tooltip = 'Read EDI Import Path';
+                    ToolTip = 'Read EDI Import Path';
                     Image = ImportExport;
 
                     trigger OnAction()
@@ -105,9 +94,8 @@ page 5079441 "BET FN EDI File Browser"
                 }
                 action("Import files")
                 {
-                    ApplicationArea = All;
                     Caption = 'Import files';
-                    Tooltip = 'Import files';
+                    ToolTip = 'Import files';
                     Image = Import;
 
                     trigger OnAction()
@@ -122,9 +110,8 @@ page 5079441 "BET FN EDI File Browser"
                 }
                 action("Archive file")
                 {
-                    ApplicationArea = All;
                     Caption = 'Archive file';
-                    Tooltip = 'Archive file';
+                    ToolTip = 'Archive file';
                     Image = Archive;
 
                     trigger OnAction()

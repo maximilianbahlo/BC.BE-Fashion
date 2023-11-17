@@ -6,6 +6,7 @@ page 5407672 "BET FN MDE Role Center"
 {
     Caption = 'MDE Role Center';
     PageType = RoleCenter;
+    ApplicationArea = All;
 
     layout
     {
@@ -16,7 +17,6 @@ page 5407672 "BET FN MDE Role Center"
                 ShowCaption = false;
                 part(Control5079202; "BET FN MDE Activities")
                 {
-                    ApplicationArea = All;
                 }
             }
         }

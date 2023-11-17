@@ -4,24 +4,12 @@
 /// </summary>
 codeunit 5079330 "BET FN Create Inventory Matrix"
 {
-    // Fashion NOS Sollmengen auf geänderten Primärschlüssel geändert, keine Kommentare eingefügt, da sonst nicht lesbar -->entsprechende Fkt. vergleichen
-    // 
-    // BEDAV   FN  BSF 09.07.2015 - mandantenübergreifende Berechnung der Bestände
-    // BEDAV   USC 03.11.15 Anpassung an neues Farbdatenmodell
-    // BEDAV   SF  22.02.16 StartCreateMatrix erw. um Parmater Warenausgang  (ShowWhsShipment_P), new fkt. CreateWhsShipLine
-    // beterna USC 14.02.18 bei Zuweisungen zu Inventorymatrix.Text COPYSTR eingefügt, um Länge von 50 nicht zu überschreiten
-    // beterna ROP 12.06.18 #1141 Anp. CreateInventoryLine, StartCreateMatrix, CreateSizeLine, FieldKeepInStockQtyIsEditable, WriteKeepInStockQty,GetSizes,CreateSalesLine,CreatePurchaseLine,CreateSalesOrderLine,CreatePurchaseOrderLine,CreateWhsShipLine,
-    // beterna ROP 12.06.18 Anp.WriteKeepInStockQty
 
-
-    trigger OnRun()
-    begin
-    end;
 
     var
         ItemsWithInventoryOnly_G: Boolean;
-        CurrSizeLineNo_G: Integer;
         BETFNTypeofSortingGlobal: Enum "BET FN Type of Sorting";
+        CurrSizeLineNo_G: Integer;
 
     /// <summary>
     /// #region [store-manager]
@@ -34,17 +22,17 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
     procedure StartCreateMatrix(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; ShowInventory_P: Boolean; ShowSale_P: Boolean; ShowPurchase_P: Boolean; ShowSalesOrder_P: Boolean; ShowPurchaseOrder_P: Boolean; ShowKeepInStockQty_P: Boolean; ShowWhsShipment_P: Boolean)
     var
-        Item_LT: Record Item;
         ColourAssigned_LT: Record "BET FN Colours Assigned";
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
+        Item_LT: Record Item;
         Location_LT: Record Location;
-        NextLineNo_P: Integer;
-        Sizes_L: array[40] of Code[10];
-        Window_L: Dialog;
-        Index_L: Integer;
-        Count_L: Integer;
         FirstItem_L: Boolean;
+        Sizes_L: array[40] of Code[10];
         DateBuffer_L: Date;
+        Window_L: Dialog;
+        Count_L: Integer;
+        Index_L: Integer;
+        NextLineNo_P: Integer;
         ChooseValuesLbl: Label 'Choose values to show.';
         CreateInventoryMatrixLbl: Label 'Create Inventory Matrix               \';
         ItemsLbl: Label 'Items:';
@@ -305,18 +293,18 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
     procedure CreateInventoryLine(ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; LocationCode_P: Code[10]; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; Datefilter_P: Date; var NextLineNo_P: Integer; Sizes_P: array[40] of Code[10]; Company_P: Text[30]; var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix")
     var
-        Item_LT: Record Item;
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        Company_LT: Record Company;
+        Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
         Location_LT: Record Location;
-        Company_LT: Record Company;
         ValueEntry_LT: Record "Value Entry";
         RecRef_L: RecordRef;
         FieldRef_L: FieldRef;
-        i_L: Integer;
-        QtyBuffer_L: Decimal;
         CheckCompanyInLocationFilter_L: Boolean;
         OldFieldValue_L: Decimal;
+        QtyBuffer_L: Decimal;
+        i_L: Integer;
     begin
         // BEDAV USC 03.11.15 Colour_P Code 10=>Code35
         // FN ROP 12.06.18 Sizes_P[20] --> Sizes_P[40]
@@ -441,15 +429,15 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
     procedure CreateSalesLine(ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; Location_P: Code[10]; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; Datefilter_P: Text[30]; var NextLineNo_P: Integer; Sizes_P: array[40] of Code[10])
     var
+        ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        Item_LT: Record Item;
+        ItemVariant_LT: Record "Item Variant";
         Location_LT: Record Location;
         ValueEntry_LT: Record "Value Entry";
-        Item_LT: Record Item;
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        ItemVariant_LT: Record "Item Variant";
         RecRef_L: RecordRef;
         FieldRef_L: FieldRef;
-        i_L: Integer;
         QtyBuffer_L: Decimal;
+        i_L: Integer;
     begin
         // BEDAV USC 03.11.15 Colour_P Code 10=>Code35
         // FN ROP 12.06.18...Sizes_P[20]--> Sizes_P[40]
@@ -531,11 +519,11 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
     procedure CreatePurchaseLine(ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; Location_P: Code[10]; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; Datefilter_P: Text[30]; var NextLineNo_P: Integer; Sizes_P: array[40] of Code[10])
     var
+        ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        Item_LT: Record Item;
+        ItemVariant_LT: Record "Item Variant";
         Location_LT: Record Location;
         ValueEntry_LT: Record "Value Entry";
-        Item_LT: Record Item;
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        ItemVariant_LT: Record "Item Variant";
         RecRef_L: RecordRef;
         FieldRef_L: FieldRef;
         QtyBuffer_L: Decimal;
@@ -620,11 +608,11 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
     procedure CreateSalesOrderLine(ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; Location_P: Code[10]; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; Datefilter_P: Text[30]; var NextLineNo_P: Integer; Sizes_P: array[40] of Code[10])
     var
+        ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        Item_LT: Record Item;
+        ItemVariant_LT: Record "Item Variant";
         Location_LT: Record Location;
         SalesLine_LT: Record "Sales Line";
-        ItemVariant_LT: Record "Item Variant";
-        Item_LT: Record Item;
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
         RecRef_L: RecordRef;
         FieldRef_L: FieldRef;
         QtyBuffer_L: Decimal;
@@ -717,11 +705,11 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
     procedure CreatePurchaseOrderLine(ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; Location_P: Code[10]; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; Datefilter_P: Text[30]; var NextLineNo_P: Integer; Sizes_P: array[40] of Code[10])
     var
+        ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        Item_LT: Record Item;
+        ItemVariant_LT: Record "Item Variant";
         Location_LT: Record Location;
         PurchaseLine_LT: Record "Purchase Line";
-        Item_LT: Record Item;
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        ItemVariant_LT: Record "Item Variant";
         RecRef_L: RecordRef;
         FieldRef_L: FieldRef;
         QtyBuffer_L: Decimal;
@@ -808,15 +796,15 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
     procedure CreateWhsShipLine(ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; Location_P: Code[10]; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; Datefilter_P: Text[30]; var NextLineNo_P: Integer; Sizes_P: array[40] of Code[10])
     var
+        ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        Item_LT: Record Item;
+        ItemVariant_LT: Record "Item Variant";
         Location_LT: Record Location;
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-        Item_LT: Record Item;
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        ItemVariant_LT: Record "Item Variant";
         RecRef_L: RecordRef;
         FieldRef_L: FieldRef;
-        i_L: Integer;
         QtyBuffer_L: Decimal;
+        i_L: Integer;
     begin
         //BEDAV SF 22.02.16
         //FN ROP 12.06.18...Sizes_P[20]-->Sizes_P[40]
@@ -916,11 +904,11 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
     [Obsolete('Pending removal, replaced by CreateKeepInStockQtyLine() with additional parameter', '21.5')]
     procedure CreateKeepInStockQtyLine(ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; Location_P: Code[10]; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; var NextLineNo_P: Integer; Sizes_P: array[40] of Code[10])
     var
-        Location_LT: Record Location;
-        KeepInStockQty_LT: Record "BET FN Keep In Stock Qties";
-        ItemVariant_LT: Record "Item Variant";
-        Item_LT: Record Item;
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        KeepInStockQty_LT: Record "BET FN Keep In Stock Qties";
+        Item_LT: Record Item;
+        ItemVariant_LT: Record "Item Variant";
+        Location_LT: Record Location;
         RecRef_L: RecordRef;
         FieldRef_L: FieldRef;
         QtyBuffer_L: Decimal;
@@ -1007,12 +995,12 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
     procedure CreateKeepInStockQtyLine(ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; Location_P: Code[10]; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; var NextLineNo_P: Integer; Sizes_P: array[40] of Code[10])
     var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-        Location_LT: Record Location;
-        KeepInStockQty_LT: Record "BET FN Keep In Stock Qties";
-        ItemVariant_LT: Record "Item Variant";
-        Item_LT: Record Item;
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        KeepInStockQty_LT: Record "BET FN Keep In Stock Qties";
+        Item_LT: Record Item;
+        ItemVariant_LT: Record "Item Variant";
+        Location_LT: Record Location;
         RecRef_L: RecordRef;
         FieldRef_L: FieldRef;
         QtyBuffer_L: Decimal;
@@ -1115,21 +1103,21 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
     [Obsolete('Pending removal, replaced by WriteKeepInStockQty() with additional parameter', '21.5')]
     procedure WriteKeepInStockQty(var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; SetConfirm_P: Boolean)
     var
-        KeepinStockQuantities_LT: Record "BET FN Keep In Stock Qties";
-        ItemVariant_LT: Record "Item Variant";
-        Item_LT: Record Item;
         TempInventoryMatrix_LTT: Record "BET FN Inventory Matrix" temporary;
+        KeepinStockQuantities_LT: Record "BET FN Keep In Stock Qties";
+        Item_LT: Record Item;
+        ItemVariant_LT: Record "Item Variant";
         RecRef_L: RecordRef;
         FieldRef_L: FieldRef;
         Sizes_L: array[40] of Code[10];
-        i_L: Integer;
-        Count_L: Integer;
         DecimalBuffer_L: Decimal;
         Window_L: Dialog;
-        Index_L: Integer;
+        Count_L: Integer;
         CountDialog_L: Integer;
-        SaveKeepInStockQuantitiesTxt: Label 'Save keep in stock quantities @1@@@@@@@@@@@@@@@@@@@@';
+        i_L: Integer;
+        Index_L: Integer;
         SaveKeepInStockQtyQst: Label 'Would you like to save the keep in stock quantities?';
+        SaveKeepInStockQuantitiesTxt: Label 'Save keep in stock quantities @1@@@@@@@@@@@@@@@@@@@@';
     begin
         //FN ROP 12.09.18 Size_L 20--> 40
         if SetConfirm_P then
@@ -1244,22 +1232,22 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
     procedure WriteKeepInStockQty(var InventoryMatrix: Record "BET FN Inventory Matrix"; var InventoryMatrixFilter: Record "BET FN Inventory Matrix"; SetConfirm: Boolean)
     var
-        BETFNKeepInStockQties: Record "BET FN Keep In Stock Qties";
-        ItemVariant: Record "Item Variant";
-        Item: Record Item;
         TempBETFNInventoryMatrix: Record "BET FN Inventory Matrix" temporary;
+        BETFNKeepInStockQties: Record "BET FN Keep In Stock Qties";
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
         RecordRef: RecordRef;
         FieldRef: FieldRef;
+        IsHandled: Boolean;
         Sizes: array[40] of Code[10];
-        i: Integer;
-        Count: Integer;
         DecimalBuffer: Decimal;
         Dialog: Dialog;
-        Index: Integer;
+        Count: Integer;
         CountDialog_L: Integer;
-        IsHandled: Boolean;
-        SaveKeepInStockQuantitiesLbl: Label 'Save the keep in stock quantities @1@@@@@@@@@@@@@@@@@@@@';
+        i: Integer;
+        Index: Integer;
         SaveKeepInStockQst: Label 'Save the keep in stock quantities?';
+        SaveKeepInStockQuantitiesLbl: Label 'Save the keep in stock quantities @1@@@@@@@@@@@@@@@@@@@@';
     begin
         OnBeforeWriteKeepInStockQty(InventoryMatrix, InventoryMatrixFilter, SetConfirm, IsHandled);
         if IsHandled then
@@ -1403,8 +1391,8 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
     var
         RecRef_L: RecordRef;
         FieldRef_L: FieldRef;
-        i_L: Integer;
         Count_L: Integer;
+        i_L: Integer;
         LineNoBuffer_L: Integer;
     begin
         //FN ROP 12.06.18...Sizes_P[20]-->Sizes_P[40]
@@ -1432,11 +1420,11 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
     procedure FieldKeepInStockQtyIsEditable(var InventoryMatrixRec_PT: Record "BET FN Inventory Matrix"; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; FieldNo_P: Integer): Boolean
     var
-        ItemVariant_LT: Record "Item Variant";
         Item_LT: Record Item;
-        Sizes_L: array[40] of Code[10];
-        IsHandled: Boolean;
+        ItemVariant_LT: Record "Item Variant";
         IsEditable: Boolean;
+        IsHandled: Boolean;
+        Sizes_L: array[40] of Code[10];
     begin
         IsHandled := false;
         OnBeforeFieldKeepInStockQtyIsEditable(InventoryMatrixRec_PT, InventoryMatrix_PT, FieldNo_P, IsEditable, IsHandled);
@@ -1480,25 +1468,25 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
     [Obsolete('Pending removal, replaced by CopyKeepInStockQty() in "BET FN Copy Keep In Stck Qty"', '21.5')]
     procedure CopyKeepInStockQty(var InventoryMatrixRec_PT: Record "BET FN Inventory Matrix"; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; var Item_PT: Record Item; IgnoreColours_P: Boolean; DeleteExistingQuantities_P: Boolean; LocationFilter_P: Code[50])
     var
-        KeepInStockQty_LT: Record "BET FN Keep In Stock Qties";
         TempInventoryMatrix_LTT: Record "BET FN Inventory Matrix" temporary;
+        KeepInStockQty_LT: Record "BET FN Keep In Stock Qties";
+        Item2_LT: Record Item;
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
-        Item2_LT: Record Item;
         UseLine_L: Boolean;
-        CountItemVariants_L: Integer;
         Dialog_L: Dialog;
-        CountTotal_L: Integer;
-        IndexTotal_L: Integer;
         CountItem_L: Integer;
+        CountItemVariants_L: Integer;
+        CountTotal_L: Integer;
         IndexItem_L: Integer;
-        CopyKeepInStockQuantitiesQst: Label 'Would you like to copy the keep in stock quantities from item %1 to itemselection %2?', Comment = '%1 %2';
+        IndexTotal_L: Integer;
         CopyFromItemLbl: Label 'Copy from item #1######## Colour #2###### Size #3###### Location #4######\', Comment = '%1 %2 %3 %4';
+        CopyKeepInStockQuantitiesQst: Label 'Would you like to copy the keep in stock quantities from item %1 to itemselection %2?', Comment = '%1 %2';
         CopyToItemLbl: Label 'Copy to Item @5@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\';
-        TotalLbl: Label 'Total               @6@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
-        NotAllowedForDefaultItemsErr: Label 'Not allowed for Default Items.';
         FilterItemOfNoNecessaryErr: Label 'Filter item of no. or item category is necessary.';
         KeepInStockQuantitiesCopiedMsg: Label 'Keep in Stock Quantities copied to %1 item variants.', Comment = '%1';
+        NotAllowedForDefaultItemsErr: Label 'Not allowed for Default Items.';
+        TotalLbl: Label 'Total               @6@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
     begin
 #pragma warning disable AL0432
         if not Confirm(StrSubstNo(CopyKeepInStockQuantitiesQst, InventoryMatrixRec_PT."Item No.", Item_PT.GetFilters())) then
@@ -1620,8 +1608,8 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
     var
         KeepInStockQuantities_LT: Record "BET FN Keep In Stock Qties";
         Dialog_L: Dialog;
-        Index_L: Integer;
         Count_L: Integer;
+        Index_L: Integer;
         DeleteKeepInStockQuantitiesLbl: Label 'Delete keep in stock quantities for items @1@@@@@@@@@@@';
     begin
         if Item_PT.Find('-') then begin
@@ -1647,8 +1635,8 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
     procedure CheckIfItemHasInventory(var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; LocationCode_P: Code[10]): Boolean
     var
-        Location_LT: Record Location;
         Company_LT: Record Company;
+        Location_LT: Record Location;
         CheckCompanyInLocationFilter_L: Boolean;
     begin
         // BEDAV USC 03.11.15 Colour_P Code 10=>Code35
@@ -1723,8 +1711,8 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
     procedure CreateMatrixForStandardItem(var Item_PT: Record Item; var NextLineNo_P: Integer; var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; var InventoryMatrix_PT: Record "BET FN Inventory Matrix"; ShowInventory_P: Boolean; ShowSale_P: Boolean; ShowPurchase_P: Boolean; ShowSalesOrder_P: Boolean; ShowPurchaseOrder_P: Boolean; ShowKeepInStockQty_P: Boolean)
     var
-        Location_LT: Record Location;
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
+        Location_LT: Record Location;
         Sizes_L: array[20] of Code[10];
         DateBuffer_L: Date;
     begin
@@ -1843,8 +1831,8 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
 
     local procedure CalculateThisCompany(ThisCompanyName_P: Text; var InventoryMatrixFilter_PT: Record "BET FN Inventory Matrix"; CheckCompanyInLocationFilter_P: Boolean) CalculateThisCompany_L: Boolean
     var
-        Location_LT: Record Location;
         CheckCompanyFilter_LT: Record Company;
+        Location_LT: Record Location;
     begin
         // BEDAV FN BSF 09.07.2015 ...
         if CheckCompanyInLocationFilter_P then begin

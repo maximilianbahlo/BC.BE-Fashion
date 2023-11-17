@@ -10,10 +10,11 @@ page 5407840 "BET FN Collective Inv Lt Crd"
     RefreshOnActivate = true;
     SourceTable = "BET FN Collective Inv Lt Hdr";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -21,8 +22,7 @@ page 5407840 "BET FN Collective Inv Lt Crd"
                 Editable = Rec.Status = Rec.Status::Open;
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
@@ -32,29 +32,24 @@ page 5407840 "BET FN Collective Inv Lt Crd"
                 }
                 field("Document Date"; Rec."Document Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Date.';
+                    ToolTip = 'Specifies the Document Date.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Status.';
+                    ToolTip = 'Specifies the Status.';
                     Editable = false;
                 }
                 field("Association No."; Rec."Association No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Association No.';
+                    ToolTip = 'Specifies the Association No.';
                 }
                 field("Bill-to Customer No."; Rec."Bill-to Customer No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Bill-to Customer No.';
+                    ToolTip = 'Specifies the Bill-to Customer No.';
                     Importance = Promoted;
                 }
                 group("Filter")
@@ -62,14 +57,12 @@ page 5407840 "BET FN Collective Inv Lt Crd"
                     Caption = 'Filter';
                     field("Date Filter"; Rec."Date Filter")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the date filter. All posted sales invoices and posted credit memos with a posting date within the filter will be added to the document.';
+                        ToolTip = 'Specifies the date filter. All posted sales invoices and posted credit memos with a posting date within the filter will be added to the document.';
                     }
                 }
             }
             part(Lines; "BET FN Collective Inv Lt Subp")
             {
-                ApplicationArea = All;
                 Editable = Rec.Status = Rec.Status::Open;
                 SubPageLink = "Document No." = field("No.");
             }
@@ -79,31 +72,26 @@ page 5407840 "BET FN Collective Inv Lt Crd"
                 Editable = false;
                 field(Canceled; Rec.Canceled)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if document is canceled.';
+                    ToolTip = 'Specifies if document is canceled.';
                 }
                 field("Cancel DateTime"; Rec."Cancel DateTime")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the date and time of the cancellation.';
+                    ToolTip = 'Specifies the date and time of the cancellation.';
                 }
                 field("Cancel User ID"; Rec."Cancel User ID")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the user that has cancelled the document.';
+                    ToolTip = 'Specifies the user that has cancelled the document.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079206; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079202; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -111,15 +99,14 @@ page 5407840 "BET FN Collective Inv Lt Crd"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(Calculate)
             {
-                ApplicationArea = All;
                 Caption = 'Calculate';
-                Tooltip = 'Add all posted sales invoices and posted credit memos that match the filter criteria.';
+                ToolTip = 'Add all posted sales invoices and posted credit memos that match the filter criteria.';
                 Image = Calculate;
-                ShortCutKey = 'F7';
+                ShortcutKey = 'F7';
 
                 trigger OnAction()
                 begin
@@ -130,9 +117,8 @@ page 5407840 "BET FN Collective Inv Lt Crd"
             }
             action("Cancel Collective Invoice List")
             {
-                ApplicationArea = All;
                 Caption = 'Cancel';
-                Tooltip = 'Cancel the collective invoice list.';
+                ToolTip = 'Cancel the collective invoice list.';
                 Image = Cancel;
 
                 trigger OnAction()
@@ -143,9 +129,8 @@ page 5407840 "BET FN Collective Inv Lt Crd"
             }
             action("Reset Cancellation")
             {
-                ApplicationArea = All;
                 Caption = 'Reset Cancellation';
-                Tooltip = 'Reset the cancellation of the collective invoice list.';
+                ToolTip = 'Reset the cancellation of the collective invoice list.';
                 Image = ReopenCancelled;
 
                 trigger OnAction()
@@ -156,9 +141,8 @@ page 5407840 "BET FN Collective Inv Lt Crd"
             }
             action("Create EDI Data")
             {
-                ApplicationArea = All;
                 Caption = 'Create OUT INVOIC';
-                Tooltip = 'Create OUT INVOIC';
+                ToolTip = 'Create OUT INVOIC';
                 Image = CreateDocument;
 
                 trigger OnAction()
@@ -168,11 +152,10 @@ page 5407840 "BET FN Collective Inv Lt Crd"
             }
             action(Release)
             {
-                ApplicationArea = All;
                 Caption = 'Release';
                 ToolTip = 'Release';
                 Image = ReleaseDoc;
-                ShortCutKey = 'Ctrl+F9';
+                ShortcutKey = 'Ctrl+F9';
 
                 trigger OnAction()
                 begin
@@ -182,7 +165,6 @@ page 5407840 "BET FN Collective Inv Lt Crd"
             }
             action("Re&open")
             {
-                ApplicationArea = All;
                 Caption = 'Reopen';
                 ToolTip = 'Reopen';
                 Image = ReOpen;
@@ -194,13 +176,12 @@ page 5407840 "BET FN Collective Inv Lt Crd"
                 end;
             }
         }
-        area(reporting)
+        area(Reporting)
         {
             action(PrintInvoiceList)
             {
-                ApplicationArea = All;
                 Caption = 'Print';
-                Tooltip = 'Print the Collective Invoice List';
+                ToolTip = 'Print the Collective Invoice List';
                 Image = Print;
 
                 trigger OnAction()
@@ -211,9 +192,8 @@ page 5407840 "BET FN Collective Inv Lt Crd"
             }
             action(SendEmailPDF)
             {
-                ApplicationArea = All;
                 Caption = 'Send as E-Mail';
-                Tooltip = 'Send the collective invoice list as an e-mail attachment to the customer.';
+                ToolTip = 'Send the collective invoice list as an e-mail attachment to the customer.';
                 Image = SendEmailPDF;
 
                 trigger OnAction()
@@ -224,9 +204,8 @@ page 5407840 "BET FN Collective Inv Lt Crd"
             }
             action(PrintAllDocumentsInList)
             {
-                ApplicationArea = All;
                 Caption = 'Print Documents';
-                Tooltip = 'Print all posted sales invoices and posted credit memos that are contained in the collective invoice list.';
+                ToolTip = 'Print all posted sales invoices and posted credit memos that are contained in the collective invoice list.';
                 Image = Print;
 
                 trigger OnAction()
@@ -237,9 +216,8 @@ page 5407840 "BET FN Collective Inv Lt Crd"
             }
             action(PrintAllDocumentsInListAsPDF)
             {
-                ApplicationArea = All;
                 Caption = 'Download Documents';
-                Tooltip = 'Download all posted sales invoices and posted credit memos that are contained in the collective invoice list as PDF.';
+                ToolTip = 'Download all posted sales invoices and posted credit memos that are contained in the collective invoice list as PDF.';
                 Image = Export;
 
                 trigger OnAction()

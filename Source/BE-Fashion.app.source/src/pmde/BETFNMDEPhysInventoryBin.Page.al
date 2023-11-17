@@ -13,18 +13,17 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
     SourceTable = "BET FN MDE Process";
     SourceTableTemporary = true;
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
             {
-                ApplicationArea = All;
             }
             usercontrol(BETADDButton; "BET ADD Button")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -38,7 +37,6 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
             }
             usercontrol(BETFNScanField; "BET ADD ScanField")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -52,7 +50,6 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
             }
             usercontrol(BETADDToggleSwitch; "BET ADD ToggleSwitch")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -66,49 +63,41 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
             }
             field("Location Code"; Rec."Location Code")
             {
-                ApplicationArea = All;
                 ToolTip = 'Specifies the Location in the Process.';
                 Editable = false;
             }
             field("Zone Code"; Rec."Zone Code")
             {
-                ApplicationArea = All;
                 ToolTip = 'Specifies the Zone in the Location.';
                 Editable = false;
             }
             field("Bin Code"; Rec."Bin Code")
             {
-                ApplicationArea = All;
                 ToolTip = 'Specifies the Bin in the Location.';
                 Editable = false;
             }
             field("Item No."; Rec."Item No.")
             {
-                ApplicationArea = All;
                 ToolTip = 'Specifies the Item Number.';
                 Editable = false;
             }
             field(Colour; Rec.Colour)
             {
-                ApplicationArea = All;
                 ToolTip = 'Specifies the Colour of the Item.';
                 Editable = false;
             }
             field("Size Run"; Rec."Size Run")
             {
-                ApplicationArea = All;
                 ToolTip = 'Specifies the Size Run of the Item.';
                 Editable = false;
             }
             field(Size; Rec.Size)
             {
-                ApplicationArea = All;
                 ToolTip = 'Specifies the Size from the Item.';
                 Editable = false;
             }
             field(Quantity; Rec.Quantity)
             {
-                ApplicationArea = All;
                 Caption = 'Quantity';
                 DecimalPlaces = 0 : 2;
                 Editable = true;
@@ -128,13 +117,11 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
             }
             field("Total Quantity Expected"; Rec."Total Quantity Expected")
             {
-                ApplicationArea = All;
                 ToolTip = 'Specifies the expected Quantity of the SKU.';
                 Editable = false;
             }
             field("Total Quantity"; Rec."Total Quantity")
             {
-                ApplicationArea = All;
                 ToolTip = 'Specifies the total scanned quantity.';
                 Visible = false;
                 ObsoleteState = Pending;
@@ -146,11 +133,10 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Select Location")
             {
-                ApplicationArea = All;
                 Caption = 'Select Location';
                 Image = Warehouse;
                 ToolTip = 'Show all assigned Location of warehouse employee.';
@@ -167,7 +153,6 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
             }
             action("Insert Quantity")
             {
-                ApplicationArea = All;
                 Caption = 'Insert Quantity';
                 Image = Calculate;
                 ToolTip = 'Change Quantity manually';
@@ -178,11 +163,10 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
                 end;
             }
         }
-        area(navigation)
+        area(Navigation)
         {
             action("Scan Result")
             {
-                ApplicationArea = All;
                 Caption = 'Scan Result';
                 Image = BarCode;
                 ToolTip = 'Show the current scan results.';
@@ -194,10 +178,9 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
             }
             action("Bin Content")
             {
-                ApplicationArea = All;
                 Caption = 'Bin Content';
                 Image = BinContent;
-                RunObject = Page "BET FN MDE Bin Content PI";
+                RunObject = page "BET FN MDE Bin Content PI";
                 RunPageLink = "Location Code" = field("Location Code"),
                               "Bin Code" = field("Bin Code");
                 ToolTip = 'Show the current Bin Content.';
@@ -253,16 +236,16 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
 
     var
         TempMDEProcess_GTT: Record "BET FN MDE Process" temporary;
-        ScanState_G: Option Bin,Item,Location;
-        BinLbl: Label 'Bin';
         Cancel_G: Boolean;
-        ConfirmBeforeCloseQst: Label 'The Invetory was not registered. Do you really want to close, because the Scan results will be lost.';
+        BinLbl: Label 'Bin';
         CanceldbyUserErr: Label 'Canceld by User.';
+        ConfirmBeforeCloseQst: Label 'The Invetory was not registered. Do you really want to close, because the Scan results will be lost.';
+        ScanState_G: Option Bin,Item,Location;
 
     local procedure InitializeButton()
     var
-        RegisterLbl: Label 'Register';
         ChooseLocationLbl: Label 'Choose Location';
+        RegisterLbl: Label 'Register';
     begin
         //Anzeige je Nach Status
         if Rec."Location Code" <> '' then begin
@@ -355,8 +338,8 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
     local procedure BinScan(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text)
     var
         MDEPhysInventoryMgt_LC: Codeunit "BET FN MDE Phys Inventory Mgt";
-        ErrorMessage_L: Text;
         ItemLbl: Label 'Item';
+        ErrorMessage_L: Text;
     begin
         if MDEPhysInventoryMgt_LC.BinCodeIsValid(MDEProcess_PT, Value_P, ErrorMessage_L) then begin
             PlaySound(Enum::"BET ADD AudioType"::Success);
@@ -387,8 +370,8 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
     local procedure LocationScan(var MDEProcess_PT: Record "BET FN MDE Process"; Value_P: Text)
     var
         MDEPhysInventoryMgt_LC: Codeunit "BET FN MDE Phys Inventory Mgt";
-        ErrorMessage_L: Text;
         RegisterLbl: Label 'Register';
+        ErrorMessage_L: Text;
     begin
         if MDEPhysInventoryMgt_LC.LocationCodeIsValid(MDEProcess_PT, Value_P, ErrorMessage_L) then begin
             PlaySound(Enum::"BET ADD AudioType"::Success);

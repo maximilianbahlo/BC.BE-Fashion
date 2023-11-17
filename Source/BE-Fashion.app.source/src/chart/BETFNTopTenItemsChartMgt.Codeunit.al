@@ -4,23 +4,18 @@
 /// </summary>
 codeunit 5407511 "BET FN Top Ten Items Chart Mgt"
 {
-    // BEDAV FD 16.03.16 New object to display top 10 items by sale bar chart
 
-
-    trigger OnRun()
-    begin
-    end;
 
     var
+        AllOtherItemsTxt: Label 'All Other Customers';
         ItemXCaptionTxt: Label 'Customer Name';
         SalesLCYYCaptionTxt: Label 'Sales (LCY)';
-        AllOtherItemsTxt: Label 'All Other Customers';
 
     procedure UpdateChart(var BusChartBuf_PT: Record "Business Chart Buffer")
     var
+        SalesLCY_L: array[11] of Decimal;
         ColumnIndex_L: Integer;
         ItemDescription_L: array[11] of Text[50];
-        SalesLCY_L: array[11] of Decimal;
     begin
         BusChartBuf_PT.Initialize();
         BusChartBuf_PT.AddMeasure(SalesLCYYCaptionTxt, 1, BusChartBuf_PT."Data Type"::Decimal, BusChartBuf_PT."Chart Type"::StackedColumn.AsInteger());

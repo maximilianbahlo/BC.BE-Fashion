@@ -15,73 +15,63 @@ table 5079328 "BET FN Commission Calcu Ln"
     // beterna MTH 24.10.18 Berechnung Basisbetrag, wenn keine Abweichende Belegwährung
 
     Caption = 'Commission Cslculation Line';
-    DrillDownPageID = "BET FN Commission Calcu Lns";
-    LookupPageID = "BET FN Commission Calcu Lns";
+    DrillDownPageId = "BET FN Commission Calcu Lns";
+    LookupPageId = "BET FN Commission Calcu Lns";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
             TableRelation = "BET FN Commission Calcu Hdr"."No.";
         }
         field(2; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(3; "Currency Code (Document)"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Currency Code (Document)';
             TableRelation = Currency;
         }
         field(4; Amount; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatExpression = "Currency Code (Document)";
             AutoFormatType = 1;
             Caption = 'Amount';
         }
         field(5; "Amount (LCY)"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Amount (LCY)';
         }
         field(6; "Amount Including VAT"; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatType = 1;
             Caption = 'Amount Including VAT';
         }
         field(7; "Amount Including VAT (LCY)"; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatType = 1;
             Caption = 'Amount Including VAT (LCY)';
         }
         field(8; "Discount Amount"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Discount Amount';
         }
         field(9; "Discount Amount (LCY)"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Discount Amount (LCY)';
         }
         field(10; "Commission %"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Commission %';
 
             trigger OnValidate()
             var
+                CommissionHeader_LT: Record "BET FN Commission Calcu Hdr";
                 Currency_LT: Record Currency;
                 CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
-                CommissionHeader_LT: Record "BET FN Commission Calcu Hdr";
             begin
                 TestCommissionHeader("Document No.");
                 TestField("Cash Discount Regarded", false);
@@ -118,75 +108,63 @@ table 5079328 "BET FN Commission Calcu Ln"
         }
         field(11; "Commission Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Commission Code';
             TableRelation = "BET FN Commission";
         }
         field(12; "Manual Commission"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Manual Commission';
         }
         field(13; "Commission (Document)"; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatExpression = "Currency Code (Document)";
             AutoFormatType = 1;
             Caption = 'Commission (Document)';
         }
         field(14; "Commission (LCY)"; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatType = 1;
             Caption = 'Commission (LCY)';
         }
         field(15; "Commission (Agent)"; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatExpression = GetAgentCurrency();
             AutoFormatType = 1;
             Caption = 'Commission (Agent)';
         }
         field(16; "Original Commission %"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Original Commission %';
             Editable = false;
         }
         field(17; "Original Commission Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Original Commission Code';
             Editable = false;
             TableRelation = "BET FN Commission";
         }
         field(19; Description; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(20; "Sell-to Customer No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Sell-to Customer No.';
         }
         field(21; "Bill-to Customer No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Bill-to Customer No.';
             TableRelation = Customer;
         }
         field(22; "Source Document Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Document Type';
             OptionCaption = ',Sales Invoice,Sales Credit Memo,Purchase Invoice,Purchase Credit Memo';
             OptionMembers = ,"Sales Invoice","Sales Credit Memo","Purchase Invoice","Purchase Credit Memo";
         }
         field(23; "Source Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Document No.';
             TableRelation = if ("Source Document Type" = const("Sales Invoice")) "Sales Invoice Header"
             else
@@ -194,105 +172,89 @@ table 5079328 "BET FN Commission Calcu Ln"
         }
         field(24; "Source Document Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Source Document Line No.';
         }
         field(25; "Sell-to Customer Name"; Text[100])
         {
 
-            CalcFormula = lookup(Customer.Name WHERE("No." = field("Sell-to Customer No.")));
+            CalcFormula = lookup(Customer.Name where("No." = field("Sell-to Customer No.")));
             Caption = 'Sell-to Customer Name';
             Editable = false;
             FieldClass = FlowField;
         }
         field(27; "Currency Factor (Agent)"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Currency Factor (Agent)';
             DecimalPlaces = 0 : 15;
             MinValue = 0;
         }
         field(28; "Currency Factor (Document)"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Currency Factor (Document)';
             DecimalPlaces = 0 : 15;
             MinValue = 0;
         }
         field(29; "Source Doc. Posting Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Doc. Posting Date';
         }
         field(32; "Sales Person"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Sales Person';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser".Code;
         }
         field(33; "Order No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Order No.';
         }
         field(34; "Order Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Order Date';
         }
         field(35; "Shipment Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Shipment Date';
         }
         field(37; Quantity; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
         }
         field(38; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(39; "Variant Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(40; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(41; Size; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(42; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(43; "Order Season"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Order Season';
             TableRelation = "BET FN Season";
         }
         field(44; "Base Amount"; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatExpression = "Currency Code (Document)";
             AutoFormatType = 1;
             Caption = 'Base Amount';
@@ -337,7 +299,6 @@ table 5079328 "BET FN Commission Calcu Ln"
         }
         field(45; "Base Amount (LCY)"; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatType = 1;
             Caption = 'Base Amount (LCY)';
 
@@ -370,38 +331,32 @@ table 5079328 "BET FN Commission Calcu Ln"
         }
         field(50; "Discount %"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Discount %';
             Description = 'NL TBL 28.10.13';
         }
         field(51; "Discount Amount incl. VAT"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Discount Amount incl. VAT';
             Description = 'NL TBL 28.10.13';
         }
         field(52; "Disc. Amount incl. VAT (LCY)"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Disc. Amount incl. VAT (LCY)';
             Description = 'NL TBL 28.10.13';
         }
         field(100; "Commission Entry No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Commission Entry No.';
             Editable = false;
             TableRelation = "BET FN Commission Entry";
         }
         field(101; "Paid on"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Paid on';
         }
         field(102; Paid; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Paid';
 
             trigger OnValidate()
@@ -423,18 +378,15 @@ table 5079328 "BET FN Commission Calcu Ln"
         }
         field(103; "Agent No."; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Agent No.';
             TableRelation = "BET FN Agent".Code;
         }
         field(104; "No Commission % found"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'No Commission % found';
         }
         field(105; "Commission Allowed"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Commission Allowed';
 
             trigger OnValidate()
@@ -480,7 +432,6 @@ table 5079328 "BET FN Commission Calcu Ln"
         }
         field(106; "Applies to Document Type"; Option)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Applies to Document Type';
             OptionCaption = ' ,Purchase Invoice,Sales Credit Memo';
@@ -488,21 +439,20 @@ table 5079328 "BET FN Commission Calcu Ln"
         }
         field(107; "Applies to Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Attached to Document No.';
             Description = 'beterna BL 29.08.2017 Code10->Code20';
 
             trigger OnLookup()
             var
                 CommissionHeader_LT: Record "BET FN Commission Calcu Hdr";
-                SalesHeader_LT: Record "Sales Header";
+                PurchInvHeader_LT: Record "Purch. Inv. Header";
                 PurchaseHeader_LT: Record "Purchase Header";
                 SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
-                PurchInvHeader_LT: Record "Purch. Inv. Header";
-                FashionPurchaseInvoice_LP: Page "Purchase Invoice";
-                SalesCreditMemo_LP: Page "Sales Credit Memo";
+                SalesHeader_LT: Record "Sales Header";
                 PostedPurchaseInvoice_LP: Page "Posted Purchase Invoice";
                 PostedSalesCreditMemo_LP: Page "Posted Sales Credit Memo";
+                FashionPurchaseInvoice_LP: Page "Purchase Invoice";
+                SalesCreditMemo_LP: Page "Sales Credit Memo";
             begin
                 CommissionHeader_LT.Get("Document No.");
                 if "Applies to Document No." <> '' then begin
@@ -545,13 +495,11 @@ table 5079328 "BET FN Commission Calcu Ln"
         }
         field(108; "Applies to Document Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Attached to Document Line No.';
         }
         field(109; "Original Base Amount"; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatExpression = "Currency Code (Document)";
             AutoFormatType = 1;
             Caption = 'Original Base Amount';
@@ -559,14 +507,12 @@ table 5079328 "BET FN Commission Calcu Ln"
         }
         field(110; "Original Base Amount (LCY)"; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatType = 1;
             Caption = 'Original Base Amount (LCY)';
             Editable = false;
         }
         field(111; "Cash Discount Regarded"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Cash Discount Regarded';
 
             trigger OnValidate()
@@ -586,13 +532,11 @@ table 5079328 "BET FN Commission Calcu Ln"
         }
         field(200; Indentation; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Indentation';
             Editable = false;
         }
         field(201; "Attached to Sum Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Attached to Sum Line No.';
         }
     }

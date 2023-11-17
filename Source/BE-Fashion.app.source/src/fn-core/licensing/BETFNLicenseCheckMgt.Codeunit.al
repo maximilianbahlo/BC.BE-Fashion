@@ -96,7 +96,7 @@ codeunit 5079286 "BET FN License Check Mgt"
 
     #region notification
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Role Center Notification Mgt.", "OnBeforeShowNotifications", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Role Center Notification Mgt.", OnBeforeShowNotifications, '', false, false)]
     local procedure OnBeforeShowNotificationsBETFN()
     begin
         ShowEvaluationNotification();
@@ -290,8 +290,8 @@ codeunit 5079286 "BET FN License Check Mgt"
     /// <param name="SessionSettings"></param>
     local procedure SetProfileForNewSession(var SessionSettings: SessionSettings)
     var
-        UserPersonalization: Record "User Personalization";
         AllProfile: Record "All Profile";
+        UserPersonalization: Record "User Personalization";
     begin
         if not UserPersonalization.Get(UserSecurityId()) then
             exit;
@@ -338,10 +338,10 @@ codeunit 5079286 "BET FN License Check Mgt"
 
 
     var
+        DontShowThisAgainMsg: Label 'Don''t show this again.';
+        EvaluationNotificationIdTxt: Label '307bc1ca-1cac-45d0-9db7-30ae73d3f8a1', Locked = true;
+        EvaluationNotificationLinkTxt: Label 'Set up a BE-terna Fashion company';
         // NoPermissionToEnterTrialErr: Label 'In order to open %1, your company must start a BE-terna Fashion trial. You must be an administrator to enter the trial period.', Comment = '%1 = Company Name';
         EvaluationNotificationMsg: Label 'Ready to try BE-terna Fashion for Business Central with your own company data? We’ll walk you through the setup.';
-        EvaluationNotificationLinkTxt: Label 'Set up a BE-terna Fashion company';
-        EvaluationNotificationIdTxt: Label '307bc1ca-1cac-45d0-9db7-30ae73d3f8a1', Locked = true;
         PartnerAgreementNotAcceptedErr: Label 'Partner Agreement has not been accepted.';
-        DontShowThisAgainMsg: Label 'Don''t show this again.';
 }

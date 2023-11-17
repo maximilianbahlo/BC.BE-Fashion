@@ -14,20 +14,19 @@ page 5079260 "BET FN Colours Assgd Pic Part"
     ModifyAllowed = false;
     PageType = CardPart;
     SourceTable = "BET FN Colours Assigned";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             field(Picture; Rec."Picture (Media)")
             {
-                ApplicationArea = All;
                 ShowCaption = false;
                 ToolTip = 'Specifies the picture of the item.';
             }
             field(NoOfPicturesText; NoOfPicturesText)
             {
-                ApplicationArea = All;
                 ShowCaption = false;
                 ToolTip = 'Specifies the number of pictures assigned to the item colour.';
 
@@ -45,7 +44,6 @@ page 5079260 "BET FN Colours Assgd Pic Part"
         {
             action(OpenFashionDocumentsForItemAction)
             {
-                ApplicationArea = All;
                 Caption = 'Show Item Pictures';
                 Image = Documents;
                 ToolTip = 'Show all pictures for this item.';
@@ -57,7 +55,6 @@ page 5079260 "BET FN Colours Assgd Pic Part"
             }
             action(OpenFashionDocumentsForColoursAssignedAction)
             {
-                ApplicationArea = All;
                 Caption = 'Show Assigned Colours Pictures';
                 Image = Documents;
                 ToolTip = 'Show all pictures for this colour.';
@@ -69,7 +66,6 @@ page 5079260 "BET FN Colours Assgd Pic Part"
             }
             action(EditFashionDocuments)
             {
-                ApplicationArea = All;
                 Image = Edit;
                 Caption = 'Edit External Documents';
                 ToolTip = 'Edit External Documents for this assigned colour, e.g. set a new default picture.';

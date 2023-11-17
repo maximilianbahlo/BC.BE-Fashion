@@ -9,15 +9,14 @@ table 5079247 "BET FN Gratification Header"
 
     Caption = 'Gratification Header';
     DataCaptionFields = "No.", Description;
-    DrillDownPageID = "BET FN Gratification List";
-    LookupPageID = "BET FN Gratification List";
+    DrillDownPageId = "BET FN Gratification List";
+    LookupPageId = "BET FN Gratification List";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -31,18 +30,15 @@ table 5079247 "BET FN Gratification Header"
         }
         field(2; "Creation Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Creation Date';
         }
         field(4; "Evaluation Period"; Text[250])
         {
-            DataClassification = CustomerContent;
             Caption = 'Evaluation Period';
             Editable = false;
         }
         field(5; Description; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(7; "No. Lines"; Integer)
@@ -63,7 +59,6 @@ table 5079247 "BET FN Gratification Header"
         }
         field(15; Status; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Status';
             Editable = false;
             OptionCaption = 'Open,Released,Posted';
@@ -89,36 +84,30 @@ table 5079247 "BET FN Gratification Header"
         }
         field(18; "No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
         }
         field(19; "Create Voucher"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Create Voucher';
         }
         field(20; "Gratification Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Gratification Type';
             OptionCaption = 'Sales,Date';
             OptionMembers = Umsatz,Datum;
         }
         field(23; "Starting Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Starting Date';
         }
         field(24; "Ending Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ending Date';
         }
         field(25; "Created by"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Created by';
         }
     }
@@ -165,9 +154,9 @@ table 5079247 "BET FN Gratification Header"
     end;
 
     var
+        FashionSetup_GT: Record "BET FN Fashion Setup";
         GratificationHeader_GT: Record "BET FN Gratification Header";
         GratificationLine_GT: Record "BET FN Gratification Line";
-        FashionSetup_GT: Record "BET FN Fashion Setup";
         NoSeriesMgt_GC: Codeunit NoSeriesManagement;
 
     procedure AssistEdit(OldBonus_PT: Record "BET FN Gratification Header"): Boolean

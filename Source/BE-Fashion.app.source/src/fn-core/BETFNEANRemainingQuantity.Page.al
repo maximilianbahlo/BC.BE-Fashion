@@ -14,59 +14,50 @@ page 5079224 "BET FN EAN Remaining Quantity"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("Location Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Code.';
+                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Loc Name"; LocName_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Description';
+                    ToolTip = 'Specifies the Location Description';
                     Caption = 'Location Description';
                 }
                 field("Size Run"; Rec."BET FN Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Size; Rec."BET FN Size")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size.';
+                    ToolTip = 'Specifies the Size.';
                 }
                 field(Colour; Rec."BET FN Colour")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour.';
+                    ToolTip = 'Specifies the Colour.';
                 }
                 field("Remaining Quantity"; Rec."Remaining Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Remaining Quantity.';
+                    ToolTip = 'Specifies the Remaining Quantity.';
                 }
                 field("Gross Sales Price (LCY)"; Rec."BET FN Gross Sales Price LCY")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Gross Sales Price (LCY).';
+                    ToolTip = 'Specifies the Gross Sales Price (LCY).';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }

@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5232550 "BET FN Vendor Functions"
 {
-    // beterna KWE 15.08.2019 - angelegt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     /// <summary>
     /// Check if deletion of the vendor is allowe.

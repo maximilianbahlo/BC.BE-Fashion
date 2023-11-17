@@ -8,53 +8,43 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         field(10; "Group 1"; Code[20])
         {
             Caption = 'Group 1';
-            DataClassification = CustomerContent;
         }
         field(11; "Group 2"; Code[20])
         {
             Caption = 'Group 2';
-            DataClassification = CustomerContent;
         }
         field(12; "Group 3"; Code[20])
         {
             Caption = 'Group 3';
-            DataClassification = CustomerContent;
         }
         field(13; "Group 4"; Code[20])
         {
             Caption = 'Group 4';
-            DataClassification = CustomerContent;
         }
         field(14; "Group 5"; Code[20])
         {
             Caption = 'Group 5';
-            DataClassification = CustomerContent;
         }
         field(15; "Group 6"; Code[20])
         {
             Caption = 'Group 6';
-            DataClassification = CustomerContent;
         }
         field(20; Quantity; Decimal)
         {
             Caption = 'Quantity';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(21; Amount; Decimal)
         {
             Caption = 'Amount';
-            DataClassification = CustomerContent;
         }
         field(22; "Amount incl. VAT"; Decimal)
         {
             Caption = 'Amount incl. VAT';
-            DataClassification = CustomerContent;
         }
         field(100; "Source Doc. Type"; Option)
         {
             Caption = 'Source Doc. Type';
-            DataClassification = CustomerContent;
             OptionCaption = 'Purch. Invoice,Purch. Cr. Memo,Sales Invoice,Sales Cr. Memo,Purch. Order,Sales Order';
             OptionMembers = "Purch. Invoice","Purch. Cr. Memo","Sales Invoice","Sales Cr. Memo","Purch. Order","Sales Order";
 
@@ -67,7 +57,6 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         field(101; "Source Doc. No."; Code[20])
         {
             Caption = 'Source Doc. No.';
-            DataClassification = CustomerContent;
             NotBlank = true;
             TableRelation = if ("Source Doc. Type" = const("Purch. Invoice")) "Purchase Header"."No." where("Document Type" = const(Invoice))
             else
@@ -85,99 +74,82 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         field(102; "Location Code"; Code[10])
         {
             Caption = 'Location Code';
-            DataClassification = CustomerContent;
             TableRelation = Location;
         }
         field(103; "Global Dimension 1 Code"; Code[20])
         {
             CaptionClass = '1,1,1';
             Caption = 'Global Dimension 1 Code';
-            DataClassification = CustomerContent;
             TableRelation = "Dimension Value".Code where("Global Dimension No." = const(1));
         }
         field(104; "Global Dimension 2 Code"; Code[20])
         {
             CaptionClass = '1,1,2';
             Caption = 'Global Dimension 2 Code';
-            DataClassification = CustomerContent;
             TableRelation = "Dimension Value".Code where("Global Dimension No." = const(2));
         }
         field(105; "Location Price Group"; Code[10])
         {
             Caption = 'Location Price Group';
-            DataClassification = CustomerContent;
             TableRelation = "Customer Price Group";
             ValidateTableRelation = false;
         }
         field(106; "Vendor No."; Code[20])
         {
             Caption = 'Vendor No.';
-            DataClassification = CustomerContent;
             TableRelation = Vendor;
             ValidateTableRelation = true;
         }
         field(107; "Vendor Name"; Text[100])
         {
             Caption = 'Vendor Name';
-            DataClassification = CustomerContent;
         }
         field(200; "Total Qty. Item"; Decimal)
         {
             Caption = 'Total Quantity Item';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(201; "Total Amt. Item"; Decimal)
         {
             Caption = 'Total Amount Item';
-            DataClassification = CustomerContent;
         }
         field(202; "Total Amt. VAT Item"; Decimal)
         {
             Caption = 'Total Amount incl. VAT Item';
-            DataClassification = CustomerContent;
         }
         field(210; "Total Qty. other"; Decimal)
         {
             Caption = 'Total Quantity other';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(211; "Total Amt. other"; Decimal)
         {
             Caption = 'Total Amount other';
-            DataClassification = CustomerContent;
         }
         field(212; "Total Amt. VAT other"; Decimal)
         {
             Caption = 'Total Amount incl. VAT other';
-            DataClassification = CustomerContent;
         }
         field(220; "Total Qty. Doc."; Decimal)
         {
             Caption = 'Total Quantity Document';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(221; "Total Amt. Doc."; Decimal)
         {
             Caption = 'Total Amount Document';
-            DataClassification = CustomerContent;
         }
         field(222; "Total Amt. VAT Doc."; Decimal)
         {
             Caption = 'Total Amount incl. VAT Document';
-            DataClassification = CustomerContent;
         }
         field(1002; Indentation; Integer)
         {
             Caption = 'Indentation';
-            DataClassification = CustomerContent;
         }
         field(1003; Leveltext; Text[100])
         {
             Caption = 'Level';
-            DataClassification = CustomerContent;
         }
     }
 
@@ -271,11 +243,11 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         Groups_L: array[6] of Code[20];
         ItemNo_L: Code[20];
         Loop_L: Integer;
-        Descr_L: array[6] of Text;
-        Description_Lbl: Label '%1 %2 %3', Comment = '%1 %2 %3';
         Colour_Lbl: Label 'Colour';
+        Description_Lbl: Label '%1 %2 %3', Comment = '%1 %2 %3';
         PstdShptNo_Lbl: Label 'Pstd. Shpt. No. %1', Comment = '%1 = Posted Shipment No.';
         ShptDate_Lbl: Label 'Shipment Date';
+        Descr_L: array[6] of Text;
     begin
         ItemNo_L := EDS_SalesOrder_PQ.ItemNo_2;
         if ItemNo_L = '' then
@@ -419,11 +391,11 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         Groups_L: array[6] of Code[20];
         ItemNo_L: Code[20];
         Loop_L: Integer;
-        Descr_L: array[6] of Text;
+        Colour_Lbl: Label 'Colour';
         Description_Lbl: Label '%1 %2 %3', Comment = '%1 %2 %3';
         DueDate_Lbl: Label 'Due Date';
-        Colour_Lbl: Label 'Colour';
         PstdShptNo_Lbl: Label 'Pstd. Shpt. No. %1', Comment = '%1 = Posted Shipment No.';
+        Descr_L: array[6] of Text;
     begin
         ItemNo_L := EDS_SalesCrM_PQ.ItemNo_2;
         if ItemNo_L = '' then
@@ -567,11 +539,11 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         Groups_L: array[6] of Code[20];
         ItemNo_L: Code[20];
         Loop_L: Integer;
-        Descr_L: array[6] of Text;
+        Colour_Lbl: Label 'Colour';
         Description_Lbl: Label '%1 %2 %3', Comment = '%1 %2 %3';
         DueDate_Lbl: Label 'Due Date';
-        Colour_Lbl: Label 'Colour';
         PstdShptNo_Lbl: Label 'Pstd. Shpt. No. %1', Comment = '%1 = Posted Shipment No.';
+        Descr_L: array[6] of Text;
     begin
         ItemNo_L := EDS_SalesInv_PQ.ItemNo_2;
         if ItemNo_L = '' then
@@ -715,11 +687,11 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         Groups_L: array[6] of Code[20];
         ItemNo_L: Code[20];
         Loop_L: Integer;
-        Descr_L: array[6] of Text;
-        Description_Lbl: Label '%1 %2 %3', Comment = '%1 %2 %3';
         Colour_Lbl: Label 'Colour';
-        VendorShptNo_Lbl: Label 'Vend. Shpt. No. %1', Comment = '%1 = Vendor Shipment No.';
+        Description_Lbl: Label '%1 %2 %3', Comment = '%1 %2 %3';
         ReceiptDate_Lbl: Label 'Receipt Date';
+        VendorShptNo_Lbl: Label 'Vend. Shpt. No. %1', Comment = '%1 = Vendor Shipment No.';
+        Descr_L: array[6] of Text;
     begin
         ItemNo_L := EDS_PurchOrder_PQ.ItemNo_2;
         if ItemNo_L = '' then
@@ -863,11 +835,11 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         Groups_L: array[6] of Code[20];
         ItemNo_L: Code[20];
         Loop_L: Integer;
-        Descr_L: array[6] of Text;
+        Colour_Lbl: Label 'Colour';
         Description_Lbl: Label '%1 %2 %3', Comment = '%1 %2 %3';
         DueDate_Lbl: Label 'Due Date';
-        Colour_Lbl: Label 'Colour';
         VendorShptNo_Lbl: Label 'Vend. Shpt. No. %1', Comment = '%1 = Vendor Shipment No.';
+        Descr_L: array[6] of Text;
     begin
         ItemNo_L := EDS_PurchCrM_PQ.ItemNo_2;
         if ItemNo_L = '' then
@@ -1011,11 +983,11 @@ table 5594135 "BET FN Ext. Doc. Stat. Buffer"
         Groups_L: array[6] of Code[20];
         ItemNo_L: Code[20];
         Loop_L: Integer;
-        Descr_L: array[6] of Text;
+        Colour_Lbl: Label 'Colour';
         Description_Lbl: Label '%1 %2 %3', Comment = '%1 %2 %3';
         DueDate_Lbl: Label 'Due Date';
-        Colour_Lbl: Label 'Colour';
         VendorShptNo_Lbl: Label 'Vend. Shpt. No. %1', Comment = '%1 = Vendor Shipment No.';
+        Descr_L: array[6] of Text;
     begin
         ItemNo_L := EDS_PurchInv_PQ.ItemNo_2;
         if ItemNo_L = '' then

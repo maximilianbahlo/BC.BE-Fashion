@@ -8,14 +8,13 @@ table 5079285 "BET FN Stock Shlf Prot Hdr"
     // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 7 No. Series
 
     Caption = 'Stockt. Shelf Protocol Header';
-    LookupPageID = "BET FN Stock Shlf Prot Hdr Lt";
+    LookupPageId = "BET FN Stock Shlf Prot Hdr Lt";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -29,17 +28,14 @@ table 5079285 "BET FN Stock Shlf Prot Hdr"
         }
         field(2; Description; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "Creation Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Creation Date';
         }
         field(4; "Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location.Code;
 
@@ -55,18 +51,15 @@ table 5079285 "BET FN Stock Shlf Prot Hdr"
         }
         field(5; "Journal Batch Name"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Journal Batch Name';
             TableRelation = "Item Journal Batch".Name where("Journal Template Name" = field("Journal Template Name"));
         }
         field(6; "Stocktaking with Corrections"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Stocktaking with Corrections';
         }
         field(7; "No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
@@ -83,13 +76,11 @@ table 5079285 "BET FN Stock Shlf Prot Hdr"
         }
         field(12; "Journal Template Name"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Journal Batch Name';
             TableRelation = "Item Journal Template".Name where(Type = const("Phys. Inventory"));
         }
         field(13; Transferred; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Transferred';
         }
     }
@@ -126,9 +117,9 @@ table 5079285 "BET FN Stock Shlf Prot Hdr"
     end;
 
     var
-        StocktakingAreaLines_GT: Record "BET FN Stock Shlf Prot Ln";
-        StocktakingAreaHeader_GT: Record "BET FN Stock Shlf Prot Hdr";
         FashionSetup_GT: Record "BET FN Fashion Setup";
+        StocktakingAreaHeader_GT: Record "BET FN Stock Shlf Prot Hdr";
+        StocktakingAreaLines_GT: Record "BET FN Stock Shlf Prot Ln";
         NoSeriesMgmt_GC: Codeunit NoSeriesManagement;
 
     procedure AssistEdit(OldDoc_PT: Record "BET FN Stock Shlf Prot Hdr"): Boolean

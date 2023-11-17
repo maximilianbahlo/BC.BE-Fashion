@@ -5,26 +5,23 @@
 table 5407594 "BET FN Quality Check Type Crit"
 {
     Caption = 'Quality Check Type Criteria';
-    DrillDownPageID = "BET FN Quality Check Typ Crits";
-    LookupPageID = "BET FN Quality Check Typ Crits";
+    DrillDownPageId = "BET FN Quality Check Typ Crits";
+    LookupPageId = "BET FN Quality Check Typ Crits";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Quality Check Type"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Quality Check Type';
             TableRelation = "BET FN Quality Check Type";
         }
         field(2; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(4; "Quality Check Criteria"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Quality Check Criteria';
             TableRelation = "BET FN Quality Check Criteria";
         }
@@ -38,7 +35,6 @@ table 5407594 "BET FN Quality Check Type Crit"
         }
         field(10; Sequence; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Sequence';
         }
     }

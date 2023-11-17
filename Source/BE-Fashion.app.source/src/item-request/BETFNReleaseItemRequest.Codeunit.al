@@ -131,9 +131,9 @@ codeunit 5079296 "BET FN Release Item Request"
     local procedure CalcTransferFromLocations(var BETFNItemRequestHeader: Record "BET FN Item Request Header"; WithError: Boolean): Boolean
     var
         BETFNItemRequestLine: Record "BET FN Item Request Line";
+        HasError: Boolean;
         LocationCode: Code[10];
         NoAvailabilityErr: Label 'No new transfer-from location code found for item %1 with colour %2, size run %3 and size %4. The item is not available.', Comment = '%1: item, %2: colour, %3: size run, %4: size';
-        HasError: Boolean;
     begin
         BETFNItemRequestLine.Reset();
         BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
@@ -187,16 +187,16 @@ codeunit 5079296 "BET FN Release Item Request"
 
         BETFNItemRequestSetup.Get();
         if BETFNItemRequestSetup."Address mandatory" then
-            BETFNItemRequestHeader.TestField("Address");
+            BETFNItemRequestHeader.TestField(Address);
         if BETFNItemRequestSetup."Post-Code mandatory" then
             BETFNItemRequestHeader.TestField("Post Code");
         if BETFNItemRequestSetup."City mandatory" then
-            BETFNItemRequestHeader.TestField("City");
+            BETFNItemRequestHeader.TestField(City);
         if BETFNItemRequestSetup."Country/Region mandatory" then
             BETFNItemRequestHeader.TestField("Country/Region Code");
-        if BETFNItemRequestSetup."E-mail mandatory" then
+        if BETFNItemRequestSetup."E-Mail mandatory" then
             BETFNItemRequestHeader.TestField("E-Mail");
-        if BETFNItemRequestSetup."Phone no. mandatory" then
+        if BETFNItemRequestSetup."Phone No. mandatory" then
             BETFNItemRequestHeader.TestField("Phone No.");
     end;
 
@@ -224,20 +224,20 @@ codeunit 5079296 "BET FN Release Item Request"
         Contact2.Insert(true);
         Contact2.Validate(Type, Contact.Type::Person);
 
-        Contact2.Name := BETFNItemRequestHeader."Name";
+        Contact2.Name := BETFNItemRequestHeader.Name;
         Contact2."Name 2" := BETFNItemRequestHeader."Name 2";
-        Contact2.Address := BETFNItemRequestHeader."Address";
+        Contact2.Address := BETFNItemRequestHeader.Address;
         Contact2."Address 2" := BETFNItemRequestHeader."Address 2";
         Contact2."Post Code" := BETFNItemRequestHeader."Post Code";
-        Contact2.City := BETFNItemRequestHeader."City";
-        Contact2.County := BETFNItemRequestHeader."County";
+        Contact2.City := BETFNItemRequestHeader.City;
+        Contact2.County := BETFNItemRequestHeader.County;
         Contact2."Country/Region Code" := BETFNItemRequestHeader."Country/Region Code";
         Contact2."Phone No." := BETFNItemRequestHeader."Phone No.";
         Contact2."E-Mail" := BETFNItemRequestHeader."E-Mail";
         Contact2."First Name" := BETFNItemRequestHeader."First Name";
         Contact2."Middle Name" := BETFNItemRequestHeader."Middle Name";
         Contact2.Surname := BETFNItemRequestHeader.Surname;
-        Contact2."Salesperson Code" := BetFNItemRequestHeader."Salesperson Code";
+        Contact2."Salesperson Code" := BETFNItemRequestHeader."Salesperson Code";
         Contact2.Modify(true);
         Contact := Contact2;
     end;

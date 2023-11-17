@@ -8,7 +8,7 @@ page 5581078 "BET FN Whse. Rcpt. Fr. List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -16,7 +16,6 @@ page 5581078 "BET FN Whse. Rcpt. Fr. List"
 
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the number of the document.';
                     trigger OnAssistEdit()
                     begin
@@ -27,28 +26,24 @@ page 5581078 "BET FN Whse. Rcpt. Fr. List"
 
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the no. of the vendor that sent the packages.';
                     Editable = false;
                 }
 
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the name of the vendor that sent the packages.';
                     Editable = false;
                 }
 
                 field(Status; Rec.Status)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the status of the document.';
                     Editable = false;
                 }
 
                 field(ScanField; ScanField)
                 {
-                    ApplicationArea = All;
                     Caption = 'Scan Field';
                     ToolTip = 'Allows you to enter a warehouse receipt package number to create a new line in the warehouse receipt freight list.';
                     trigger OnValidate()
@@ -65,44 +60,37 @@ page 5581078 "BET FN Whse. Rcpt. Fr. List"
 
                 field("Created From"; Rec."Created From")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies which user created the document.';
                 }
 
                 field("Created Date"; Rec."Created Date")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the date the document was created.';
                 }
 
                 field("Created Time"; Rec."Created Time")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the time the document was created.';
                 }
 
                 field("Finished From"; Rec."Finished From")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies which user finished the document.';
                 }
 
                 field("Finished Date"; Rec."Finished Date")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the date the document was finished.';
                 }
 
                 field("Finished Time"; Rec."Finished Time")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the time the document was finished.';
                 }
             }
 
             part(Subpage; "BET FN Whse. Rcpt. Fr. Sub")
             {
-                ApplicationArea = All;
                 SubPageLink = "Document No." = field("No.");
             }
         }
@@ -116,7 +104,6 @@ page 5581078 "BET FN Whse. Rcpt. Fr. List"
             {
                 Caption = 'Get Whse. Receipt Packages';
                 ToolTip = 'Opens an overview of all open receipt packages of the vendor to include them in the warehouse receipt freight list.';
-                ApplicationArea = All;
                 Image = GetSourceDoc;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -131,7 +118,6 @@ page 5581078 "BET FN Whse. Rcpt. Fr. List"
             {
                 Caption = 'Release';
                 ToolTip = 'Marks the document and the packages it contains as shipped.';
-                ApplicationArea = All;
                 Image = ReleaseShipment;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -146,7 +132,6 @@ page 5581078 "BET FN Whse. Rcpt. Fr. List"
             {
                 Caption = 'Create Whse. Receipts';
                 ToolTip = 'Creates warehouse receipts based on the receipt packages of this freight list.';
-                ApplicationArea = All;
                 Image = NewReceipt;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -161,7 +146,6 @@ page 5581078 "BET FN Whse. Rcpt. Fr. List"
             {
                 Caption = 'Reopen';
                 ToolTip = 'Returns the document and the packages it contains to the Open state.';
-                ApplicationArea = All;
                 Image = ReOpen;
                 trigger OnAction()
                 begin
@@ -176,10 +160,9 @@ page 5581078 "BET FN Whse. Rcpt. Fr. List"
             {
                 Caption = 'Warehouse Receipts';
                 ToolTip = 'Opens a list of all warehouse receipts created from the warehouse receipt freight list.';
-                ApplicationArea = All;
                 Visible = false;
                 Image = Receipt;
-                RunObject = Page "Warehouse Receipts";
+                RunObject = page "Warehouse Receipts";
                 RunPageLink = "BET FN Whse. Rcpt. Freight No." = field("No.");
             }
         }
@@ -190,7 +173,6 @@ page 5581078 "BET FN Whse. Rcpt. Fr. List"
             {
                 Caption = 'Whse. Receipt Freight List';
                 ToolTip = 'Prints the warehouse receipt freight list with all included items.';
-                ApplicationArea = All;
                 Image = Print;
                 Promoted = true;
                 PromotedCategory = Report;

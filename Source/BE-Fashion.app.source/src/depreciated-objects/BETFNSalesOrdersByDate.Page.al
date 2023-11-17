@@ -14,25 +14,22 @@ page 5079319 "BET FN Sales Orders By Date"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 label(Control2)
                 {
-                    ApplicationArea = All;
                     Caption = 'New Orders Booked';
                 }
                 field("Date Option"; DateOption_G)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Date Option.';
                     OptionCaption = 'Outst. Orders Amount (by Shipment Date),New Orders booked (by Order Date)';
                 }
                 field("Only Moved"; OnlyMoved_G)
                 {
-                    ApplicationArea = All;
                     OptionCaption = 'All,Only with Values';
                     ToolTip = 'Specifies the Only Moved.';
 
@@ -50,7 +47,6 @@ page 5079319 "BET FN Sales Orders By Date"
                 Caption = 'Matrix Options';
                 field("MATRIX Caption Range"; MATRIX_CaptionRange)
                 {
-                    ApplicationArea = All;
                     Caption = 'Column Set';
                     ToolTip = 'Specifies the Column Set.';
                     Editable = false;
@@ -61,11 +57,10 @@ page 5079319 "BET FN Sales Orders By Date"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Previous Set")
             {
-                ApplicationArea = All;
                 Caption = 'Previous Set';
                 Image = PreviousSet;
                 ToolTip = 'Previous Set';
@@ -77,7 +72,6 @@ page 5079319 "BET FN Sales Orders By Date"
             }
             action("Next Set")
             {
-                ApplicationArea = All;
                 Caption = 'Next Set';
                 Image = NextSet;
                 ToolTip = 'Next Set';
@@ -113,13 +107,13 @@ page 5079319 "BET FN Sales Orders By Date"
         MatrixRecord: Record Date;
         MatrixRecords: Record Date;
         MatrixRecordRef: RecordRef;
-        DateOption_G: Option "Shipping Date","Order Date";
+        MATRIX_CurrSetLength: Integer;
         OnlyMoved_G: Option All,Moved;
-        MATRIX_CaptionSet: array[32] of Text[1024];
+        MATRIX_SetWanted: Option Initial,Previous,Same,Next;
+        DateOption_G: Option "Shipping Date","Order Date";
         MATRIX_CaptionRange: Text[100];
         MATRIX_PKFirstRecInCurrSet: Text[100];
-        MATRIX_CurrSetLength: Integer;
-        MATRIX_SetWanted: Option Initial,Previous,Same,Next;
+        MATRIX_CaptionSet: array[32] of Text[1024];
 
     procedure SetColumns(SetWanted: Option Initial,Previous,Same,Next)
     var

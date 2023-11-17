@@ -4,11 +4,11 @@
 /// </summary>
 codeunit 5407877 "BET FN C5706TransOrdPostYesNEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post (Yes/No)", "OnBeforePost", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post (Yes/No)", OnBeforePost, '', false, false)]
     local procedure OnBeforePost_FN(var TransHeader: Record "Transfer Header"; var IsHandled: Boolean)
     var
-        TransfOrderPostYesNoFun_LC: Codeunit "BET FN TransOrd PostYesNo Func";
         BETFNRejTransferOrderMgt: Codeunit "BET FN Rej. Transfer Order Mgt";
+        TransfOrderPostYesNoFun_LC: Codeunit "BET FN TransOrd PostYesNo Func";
     begin
         // [item-request] Check if Transfer total Quantity is == to the Lines on Item Request
         BETFNRejTransferOrderMgt.CheckRejectOnBeforeTransferOrderPost(TransHeader);

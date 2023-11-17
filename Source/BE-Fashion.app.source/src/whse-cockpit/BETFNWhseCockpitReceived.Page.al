@@ -4,14 +4,14 @@ page 5594076 "BET FN Whse. Cockpit Received"
     Editable = false;
     PageType = ListPart;
     SourceTable = "BET FN Receipt Book";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             field(Control5079213; Rec.GetFilters)
             {
-                ApplicationArea = All;
                 ToolTip = 'Specifies the Filters.';
                 CaptionClass = Format(Rec.GetFilters);
                 Editable = false;
@@ -23,44 +23,36 @@ page 5594076 "BET FN Whse. Cockpit Received"
             {
                 field(No; Rec."No.")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the No.';
                     Visible = false;
                 }
                 field(ReceiptDate; Rec."Receipt Date")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Receipt Date.';
                     StyleExpr = LineStyle_G;
                 }
                 field(SourceDocument2; Rec."Source Document")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Source Document.';
                 }
                 field(SourceDocumentNo; Rec."Source Document No.")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Source Document No.';
                 }
                 field(VendorCustomerNo; Rec."Vendor/Customer No.")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Vendor/Customer No.';
                 }
                 field(Name; Rec.Name)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Name.';
                 }
                 field(LocationCode; Rec."Location Code")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Location Code.';
                 }
                 field(Comment; Rec.Comment)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Comment.';
                 }
             }
@@ -69,24 +61,22 @@ page 5594076 "BET FN Whse. Cockpit Received"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(NewReceiptBook)
             {
-                ApplicationArea = All;
                 Caption = 'New Receipt Book';
                 ToolTip = 'New Receipt Book.';
                 Image = NewDocument;
-                RunObject = Page "BET FN Receipt Book Card";
+                RunObject = page "BET FN Receipt Book Card";
                 RunPageMode = Create;
             }
             action(OpenReceiptBook)
             {
-                ApplicationArea = All;
                 Caption = 'Open Receipt Book';
                 ToolTip = 'Open Receipt Book.';
                 Image = Receipt;
-                ShortCutKey = 'Ctrl+E';
+                ShortcutKey = 'Ctrl+E';
 
                 trigger OnAction()
                 begin
@@ -95,7 +85,6 @@ page 5594076 "BET FN Whse. Cockpit Received"
             }
             action(SourceDocument)
             {
-                ApplicationArea = All;
                 Caption = 'Source Document';
                 ToolTip = 'Source Document.';
                 Image = "Order";
@@ -139,9 +128,9 @@ page 5594076 "BET FN Whse. Cockpit Received"
 
     procedure ShowOrder()
     var
+        AdviceHeader_LT: Record "BET FN Advice Header";
         PurchHeader_LT: Record "Purchase Header";
         SalesHeader_LT: Record "Sales Header";
-        AdviceHeader_LT: Record "BET FN Advice Header";
     begin
         case Rec."Source Document" of
             Rec."Source Document"::"Purchase Order":

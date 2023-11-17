@@ -12,55 +12,49 @@ page 5079325 "BET FN Commission List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Type; Rec.Type)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Type.';
+                    ToolTip = 'Specifies the Type.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079208; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079205; Notes)
             {
-                ApplicationArea = All;
             }
         }
     }
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group(Commission)
             {
                 Caption = 'Commission';
                 action(Lines)
                 {
-                    ApplicationArea = All;
                     Caption = 'Lines';
-                    Tooltip = 'Lines';
+                    ToolTip = 'Lines';
                     Image = ViewDocumentLine;
-                    RunObject = Page "BET FN Commission Lines";
+                    RunObject = page "BET FN Commission Lines";
                     RunPageLink = "Commission Code" = field(Code);
                     RunPageMode = View;
                 }

@@ -11,18 +11,18 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
     PageType = Document;
     SourceTable = "BET FN Stock Shlf Prot Hdr";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
@@ -32,60 +32,50 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Creation Date.';
+                    ToolTip = 'Specifies the Creation Date.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Code.';
+                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Calculated Quantity"; Rec."Calculated Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Calculated Quantity.';
+                    ToolTip = 'Specifies the Calculated Quantity.';
                 }
                 field(Transferred; Rec.Transferred)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Transferred.';
+                    ToolTip = 'Specifies the Transferred.';
                     Editable = false;
                 }
                 field("Journal Template Name"; Rec."Journal Template Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Journal Template Name.';
+                    ToolTip = 'Specifies the Journal Template Name.';
                     Editable = false;
                 }
                 field("Journal Batch Name"; Rec."Journal Batch Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Journal Batch Name.';
+                    ToolTip = 'Specifies the Journal Batch Name.';
                     Editable = false;
                 }
             }
             part(Subform; "BET FN Stock Shlf Prot Ln")
             {
-                ApplicationArea = All;
                 SubPageLink = "Document No." = field("No.");
                 SubPageView = sorting("Document No.", "Shelf/Bin No.");
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -93,14 +83,13 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("Create &Areas")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Areas';
                     ToolTip = 'Create Areas';
                     Image = NewBranch;
@@ -119,9 +108,8 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
                 }
                 action("Record Phys. Inventory")
                 {
-                    ApplicationArea = All;
                     Caption = 'Record Phys. Inventory';
-                    Tooltip = 'Record Phys. Inventory';
+                    ToolTip = 'Record Phys. Inventory';
                     Image = PhysicalInventory;
 
                     trigger OnAction()
@@ -137,7 +125,6 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
                 }
                 action("&Transfer Phys. Inventory")
                 {
-                    ApplicationArea = All;
                     Caption = 'Transfer Phys. Inventory';
                     ToolTip = 'Transfer Phys. Inventory';
                     Image = PhysicalInventory;
@@ -156,7 +143,6 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
                 Caption = 'Print';
                 action("&Area Label")
                 {
-                    ApplicationArea = All;
                     Caption = 'Area Label';
                     ToolTip = 'Area Label';
                     Image = Print;
@@ -173,7 +159,6 @@ page 5079285 "BET FN Stocktaking Shelf Prot"
                 }
                 action("Area &Difference List")
                 {
-                    ApplicationArea = All;
                     Caption = 'Area Difference List';
                     ToolTip = 'Area Difference List';
                     Image = PrintChecklistReport;

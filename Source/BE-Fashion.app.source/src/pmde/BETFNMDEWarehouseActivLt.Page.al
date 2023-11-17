@@ -12,7 +12,7 @@ page 5407718 "BET FN MDE Warehouse Activ Lt"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
@@ -43,7 +43,7 @@ page 5407718 "BET FN MDE Warehouse Activ Lt"
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
@@ -60,7 +60,7 @@ page 5407718 "BET FN MDE Warehouse Activ Lt"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Line")
             {
@@ -71,7 +71,7 @@ page 5407718 "BET FN MDE Warehouse Activ Lt"
                     ApplicationArea = Warehouse;
                     Caption = 'Card';
                     Image = EditLines;
-                    ShortCutKey = 'Shift+F7';
+                    ShortcutKey = 'Shift+F7';
                     ToolTip = 'View or change detailed information about the record on the document or journal line.';
 
                     trigger OnAction()
@@ -94,7 +94,7 @@ page 5407718 "BET FN MDE Warehouse Activ Lt"
                 }
             }
         }
-        area(reporting)
+        area(Reporting)
         {
             action("Put-away List")
             {
@@ -104,7 +104,7 @@ page 5407718 "BET FN MDE Warehouse Activ Lt"
                 Promoted = false;
                 //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                 //PromotedCategory = "Report";
-                RunObject = Report "Put-away List";
+                RunObject = report "Put-away List";
                 ToolTip = 'View or print a detailed list of items that must be put away.';
             }
             action("Picking List")
@@ -115,7 +115,7 @@ page 5407718 "BET FN MDE Warehouse Activ Lt"
                 Promoted = false;
                 //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                 //PromotedCategory = "Report";
-                RunObject = Report "Picking List";
+                RunObject = report "Picking List";
                 ToolTip = 'View or print a detailed list of items that must be picked.';
             }
             action("Warehouse Movement List")
@@ -126,7 +126,7 @@ page 5407718 "BET FN MDE Warehouse Activ Lt"
                 Promoted = false;
                 //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                 //PromotedCategory = "Report";
-                RunObject = Report "Movement List";
+                RunObject = report "Movement List";
                 ToolTip = 'View or print a detailed list of items that must be moved within the warehouse.';
             }
         }
@@ -162,13 +162,13 @@ page 5407718 "BET FN MDE Warehouse Activ Lt"
 
     local procedure FormCaption(): Text[250]
     var
-        WhsePutawayListLbl: Label 'Warehouse Put-away List';
-        WhsePickListLbl: Label 'Warehouse Pick List';
-        WhseMovementListLbl: Label 'Warehouse Movement List';
-        WhseActivityListLbl: Label 'Warehouse Activity List';
-        InventoryPutawayListLbl: Label 'Inventory Put-away List';
-        InventoryPickListLbl: Label 'Inventory Pick List';
         InventoryMovementListLbl: Label 'Inventory Movement List';
+        InventoryPickListLbl: Label 'Inventory Pick List';
+        InventoryPutawayListLbl: Label 'Inventory Put-away List';
+        WhseActivityListLbl: Label 'Warehouse Activity List';
+        WhseMovementListLbl: Label 'Warehouse Movement List';
+        WhsePickListLbl: Label 'Warehouse Pick List';
+        WhsePutawayListLbl: Label 'Warehouse Put-away List';
     begin
         case Rec.Type of
             Rec.Type::"Put-away":

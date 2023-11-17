@@ -17,22 +17,22 @@ pageextension 5407878 "BET FN Purchase Order List Ext" extends "Purchase Order L
             field("BET FN Buy-from Vendor Name 2"; Rec."Buy-from Vendor Name 2")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Buy-from Vendor Name 2.';
+                ToolTip = 'Specifies the Buy-from Vendor Name 2.';
             }
             field("BET FN Buy-from Address"; Rec."Buy-from Address")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Buy-from Address.';
+                ToolTip = 'Specifies the Buy-from Address.';
             }
             field("BET FN Buy-from Address 2"; Rec."Buy-from Address 2")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Buy-from Address 2.';
+                ToolTip = 'Specifies the Buy-from Address 2.';
             }
             field("BET FN Buy-from City"; Rec."Buy-from City")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Buy-from City.';
+                ToolTip = 'Specifies the Buy-from City.';
             }
         }
 
@@ -41,7 +41,7 @@ pageextension 5407878 "BET FN Purchase Order List Ext" extends "Purchase Order L
             field("BET FN Buy-from County"; Rec."Buy-from County")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Buy-from County.';
+                ToolTip = 'Specifies the Buy-from County.';
             }
         }
 
@@ -50,22 +50,22 @@ pageextension 5407878 "BET FN Purchase Order List Ext" extends "Purchase Order L
             field("BET FN Order Date"; Rec."Order Date")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Order Date.';
+                ToolTip = 'Specifies the Order Date.';
             }
             field("BET FN Order Season"; Rec."BET FN Order Season")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Order Season.';
+                ToolTip = 'Specifies the Order Season.';
             }
             field("BET FN Order Type Variable"; Rec."BET FN Order Type Variable")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Order Type (variable).';
+                ToolTip = 'Specifies the Order Type (variable).';
             }
             field("BET FN Expected Receipt Date"; Rec."Expected Receipt Date")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Expected Receipt Date.';
+                ToolTip = 'Specifies the Expected Receipt Date.';
                 StyleExpr = ExpRecptDateStyle_G;
             }
         }
@@ -75,22 +75,22 @@ pageextension 5407878 "BET FN Purchase Order List Ext" extends "Purchase Order L
             field("BET FN Agency No"; Rec."BET FN Agency No")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Agency No.';
+                ToolTip = 'Specifies the Agency No.';
             }
             field("BET FN Agency Name"; Rec."BET FN Agency Name")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Agency Name.';
+                ToolTip = 'Specifies the Agency Name.';
             }
             field("BET FN Factory No"; Rec."BET FN Factory No")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Factory No.';
+                ToolTip = 'Specifies the Factory No.';
             }
             field("BET FN Factory Name"; Rec."BET FN Factory Name")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Factory Name.';
+                ToolTip = 'Specifies the Factory Name.';
             }
         }
 
@@ -99,12 +99,12 @@ pageextension 5407878 "BET FN Purchase Order List Ext" extends "Purchase Order L
             field("BET FN Total Quantity Items"; Rec."BET FN Total Quantity Items")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the total quantity of items in the purchase order.';
+                ToolTip = 'Specifies the total quantity of items in the purchase order.';
             }
             field("BET FN Total Outstd Qty Items"; Rec."BET FN Total Outstd Qty Items")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Total Outstanding Quantity of Items.';
+                ToolTip = 'Specifies the Total Outstanding Quantity of Items.';
             }
         }
 
@@ -113,12 +113,12 @@ pageextension 5407878 "BET FN Purchase Order List Ext" extends "Purchase Order L
             field("BET FN Replenishment No"; Rec."BET FN Replenishment No")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Replenishment No.';
+                ToolTip = 'Specifies the Replenishment No.';
             }
             field("BET FN NOS Order"; Rec."BET FN NOS Order")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies if the order is a NOS-Order.';
+                ToolTip = 'Specifies if the order is a NOS-Order.';
             }
         }
     }
@@ -155,7 +155,7 @@ pageextension 5407878 "BET FN Purchase Order List Ext" extends "Purchase Order L
             {
                 ApplicationArea = All;
                 Caption = 'OTB Statistic';
-                Tooltip = 'OTB Statistic';
+                ToolTip = 'OTB Statistic';
                 Image = CalculatePlan;
                 Visible = false;
 

@@ -10,15 +10,14 @@ table 5079350 "BET FN Stocktaking Depr"
 
     Caption = 'Stocktaking Depreciation';
     DataCaptionFields = "No.", Description;
-    DrillDownPageID = "BET FN Stocktaking Depr Lt";
-    LookupPageID = "BET FN Stocktaking Depr Lt";
+    DrillDownPageId = "BET FN Stocktaking Depr Lt";
+    LookupPageId = "BET FN Stocktaking Depr Lt";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -32,7 +31,6 @@ table 5079350 "BET FN Stocktaking Depr"
         }
         field(2; "Stocktaking Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Stocktaking Date';
 
             trigger OnValidate()
@@ -43,7 +41,6 @@ table 5079350 "BET FN Stocktaking Depr"
         }
         field(3; Description; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(4; "Division Filter"; Code[10])
@@ -97,7 +94,6 @@ table 5079350 "BET FN Stocktaking Depr"
         }
         field(11; Status; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'State';
             Editable = false;
             OptionCaption = 'Open,Prepared,Calculated,Closed';
@@ -120,7 +116,6 @@ table 5079350 "BET FN Stocktaking Depr"
         }
         field(13; "Comparison Stocktaking"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Comparison Stocktaking';
             TableRelation = "Item Category";
 
@@ -140,7 +135,6 @@ table 5079350 "BET FN Stocktaking Depr"
         }
         field(16; "No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
@@ -148,14 +142,12 @@ table 5079350 "BET FN Stocktaking Depr"
         }
         field(17; "Calculation Base"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Calculation Base';
             OptionCaption = 'Current Inventory,Inventory at Stocktaking Date,Phys. Inventory Ledger Entry';
             OptionMembers = "Current Inventory","Inventory at Stocktaking Date","Phys. Inventory Ledger Entry";
         }
         field(18; "Depreciation Type"; Enum "BET FN Depreciation Type")
         {
-            DataClassification = CustomerContent;
             Caption = 'Depreciation Type';
         }
         field(19; "Age Group Filter"; Code[10])
@@ -207,12 +199,12 @@ table 5079350 "BET FN Stocktaking Depr"
 
     var
         FashionSetup_GT: Record "BET FN Fashion Setup";
+        StocktakingInvPostingGroup_GT: Record "BET FN Stock Depr Div";
         "Stocktaking%InvPost/Season_GT": Record "BET FN Stock Depr Div Prd";
+        StocktakingItemCategory_GT: Record "BET FN Stock Depr Item Cat";
         "Stocktaking%ItemCat/Season_GT": Record "BET FN Stock Depr Item Cat Prd";
         StocktakingAmortise_GT: Record "BET FN Stocktaking Depr";
         StocktakingInventory_GT: Record "BET FN Stocktaking Depr Invt";
-        StocktakingInvPostingGroup_GT: Record "BET FN Stock Depr Div";
-        StocktakingItemCategory_GT: Record "BET FN Stock Depr Item Cat";
         NoSeriesMgmt_GC: Codeunit NoSeriesManagement;
 
     procedure AssistEdit(OldStockTaking_PT: Record "BET FN Stocktaking Depr"): Boolean

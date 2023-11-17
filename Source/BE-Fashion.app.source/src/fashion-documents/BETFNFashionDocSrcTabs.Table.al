@@ -11,7 +11,6 @@ table 5232724 "BET FN Fashion Doc Src Tabs"
     {
         field(1; "Source Table No."; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Source Table No.';
             NotBlank = true;
@@ -33,17 +32,14 @@ table 5232724 "BET FN Fashion Doc Src Tabs"
         }
         field(6; "Show Colour Code"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Show Colour Code';
         }
         field(7; "Show Output Sequence"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Show Output Sequence';
         }
         field(10; "Use Media on Source Table"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Use Media on Source Table';
         }
     }
@@ -69,8 +65,8 @@ table 5232724 "BET FN Fashion Doc Src Tabs"
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
-        UpdateAllMediaFieldsQst: Label 'Do you want to update all pictures on the source table?';
         ClearAllMediaFieldsQst: Label 'Do you want to clear all pictures on the source table?';
+        UpdateAllMediaFieldsQst: Label 'Do you want to update all pictures on the source table?';
     begin
         if Rec."Use Media on Source Table" <> xRec."Use Media on Source Table" then
             if Rec."Use Media on Source Table" then begin

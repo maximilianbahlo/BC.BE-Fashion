@@ -5,14 +5,11 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     ObsoleteTag = '22.4';
 
     var
-        LibraryUtility: Codeunit "BET FN Lib. Utility";
-        LibraryRandom: Codeunit "BET FN Lib. Random";
         LibraryInventory: Codeunit "BET FN Lib. Inventory";
         LibraryPriceCalculation: Codeunit "BET FN Lib. Price Calc.";
+        LibraryRandom: Codeunit "BET FN Lib. Random";
+        LibraryUtility: Codeunit "BET FN Lib. Utility";
 
-    trigger OnRun()
-    begin
-    end;
 
     /// <summary>
     /// Create Fashion item.
@@ -111,7 +108,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
             BETFNColour.Get(ColourCodeArray[Counter]);
             CreateAssignedColourFNDemo(BETFNColoursAssigned, Item, BETFNColour, IsNOSItem, NOSStartingDate, NOSEndingDate);
 
-            BETFNSizesAssigned.reset();
+            BETFNSizesAssigned.Reset();
             BETFNSizesAssigned.SetRange("Size Run", SizeRunCode);
             if BETFNSizesAssigned.FindSet() then
                 repeat
@@ -152,7 +149,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
             BETFNColour.Get(ColourCodeArray[Counter]);
             CreateAssignedColourFNDemo(BETFNColoursAssigned, Item, BETFNColour, IsNOSItem, NOSStartingDate, NOSEndingDate);
 
-            BETFNSizesAssigned.reset();
+            BETFNSizesAssigned.Reset();
             BETFNSizesAssigned.SetRange("Size Run", SizeRunCode);
             if BETFNSizesAssigned.FindSet() then
                 repeat
@@ -168,9 +165,9 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// </summary>
     procedure CreateColourCodeArrayFNDemo(var ColourCodeArray: array[10] of Code[35]; var CountMax: Integer; var ColourFilter: Text)
     var
-        BETFNColour: record "BET FN Colour";
-        Counter: Integer;
+        BETFNColour: Record "BET FN Colour";
         ColourCount: Integer;
+        Counter: Integer;
         RandomInt: Integer;
     begin
         if CountMax > 10 then
@@ -236,15 +233,15 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     var
         Base64Convert: Codeunit "Base64 Convert";
         TempBlob: Codeunit "Temp Blob";
-        PictureOutStream: OutStream;
         PictureInStream: InStream;
         Index: Integer;
+        PictureOutStream: OutStream;
         PictureName: Text;
     begin
         Index := Item.Picture.Count() + 1;
         TempBlob.CreateOutStream(PictureOutStream);
-        Base64Convert.fromBase64(PicText, PictureOutStream);
-        TempBLOB.CreateInStream(PictureInStream);
+        Base64Convert.FromBase64(PicText, PictureOutStream);
+        TempBlob.CreateInStream(PictureInStream);
         PictureName := StrSubstNo('%1_%2_%3.txt', Item."No.", Item.Description, Index);
         Item.Picture.ImportStream(PictureInStream, PictureName);
         Item.Modify();
@@ -418,15 +415,15 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     var
         Base64Convert: Codeunit "Base64 Convert";
         TempBlob: Codeunit "Temp Blob";
-        PictureOutStream: OutStream;
         PictureInStream: InStream;
         Index: Integer;
+        PictureOutStream: OutStream;
         PictureName: Text;
     begin
         Index := BETFNBrand.Picture2.Count() + 1;
         TempBlob.CreateOutStream(PictureOutStream);
-        Base64Convert.fromBase64(PicText, PictureOutStream);
-        TempBLOB.CreateInStream(PictureInStream);
+        Base64Convert.FromBase64(PicText, PictureOutStream);
+        TempBlob.CreateInStream(PictureInStream);
         PictureName := StrSubstNo('%1_%2_%3.txt', BETFNBrand.Code, BETFNBrand.Description, Index);
         BETFNBrand.Picture2.ImportStream(PictureInStream, PictureName);
         BETFNBrand.Modify();
@@ -948,11 +945,11 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// </summary>
     procedure CreateEAN(ItemVariant: Record "Item Variant"; BETFNEAN: Record "BET FN EAN")
     var
-        // EAN: Record "BET FN EAN";
-        StrNumber: Text;
         // Weight: Text[12];
         // CheckSum: Text;
         i: Integer;
+        // EAN: Record "BET FN EAN";
+        StrNumber: Text;
     // IntBuffer: Integer;
     begin
         //init random function with guid
@@ -1307,7 +1304,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// <param name="PriceStatus"></param>
     /// <param name="UnitPrice"></param>
     /// <param name="SuggestedUnitPrice"></param>
-    procedure CreatePriceList(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; PriceType: Enum "Price Type"; SourceType: Enum "Price Source Type"; SourceNo: code[20]; PriceAssetType: Enum "Price Asset Type"; AssetNo: Code[20]; PriceStatus: Enum "Price Status"; UnitPrice: Decimal; SuggestedUnitPrice: Decimal)
+    procedure CreatePriceList(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; PriceType: Enum "Price Type"; SourceType: Enum "Price Source Type"; SourceNo: Code[20]; PriceAssetType: Enum "Price Asset Type"; AssetNo: Code[20]; PriceStatus: Enum "Price Status"; UnitPrice: Decimal; SuggestedUnitPrice: Decimal)
     var
         PriceListDesc_Txt: Label '%1 %2 %3', Comment = '%1 = "Item No.", %2 = "Source Type", %3 = "Source No."';
     begin
@@ -1324,7 +1321,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// <summary>
     /// Create price list header with a single line for the given params
     /// </summary>
-    procedure CreatePriceList(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; PriceType: Enum "Price Type"; SourceType: Enum "Price Source Type"; SourceNo: code[20]; PriceAssetType: Enum "Price Asset Type"; AssetNo: Code[20]; PriceStatus: Enum "Price Status"; UnitPrice: Decimal; SuggestedUnitPrice: Decimal; StartingDate: Date; EndingDate: Date)
+    procedure CreatePriceList(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; PriceType: Enum "Price Type"; SourceType: Enum "Price Source Type"; SourceNo: Code[20]; PriceAssetType: Enum "Price Asset Type"; AssetNo: Code[20]; PriceStatus: Enum "Price Status"; UnitPrice: Decimal; SuggestedUnitPrice: Decimal; StartingDate: Date; EndingDate: Date)
     var
         PriceListDescription_Txt: Label '%1 %2 %3', Comment = '%1 = "Item No.", %2 = "Source Type", %3 = "Source No."';
     begin
@@ -1355,7 +1352,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// <param name="SourceNo"></param>
     /// <param name="ItemNo"></param>
     /// <param name="UnitPrice"></param>
-    procedure CreateSalesPriceListForItem(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; SourceType: Enum "Price Source Type"; SourceNo: code[20]; ItemNo: Code[20]; UnitPrice: Decimal; SuggestedUnitPrice: Decimal)
+    procedure CreateSalesPriceListForItem(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; SourceType: Enum "Price Source Type"; SourceNo: Code[20]; ItemNo: Code[20]; UnitPrice: Decimal; SuggestedUnitPrice: Decimal)
     begin
         CreatePriceList(PriceListHeader, PriceListLine, PriceListLine."Price Type"::Sale, SourceType, SourceNo, PriceListLine."Asset Type"::Item, ItemNo, PriceListLine.Status::Active, UnitPrice, SuggestedUnitPrice);
     end;
@@ -1363,7 +1360,7 @@ codeunit 5079288 "BET FN Demo Library Inventory"
     /// <summary>
     /// Create an active sales price list for an item.
     /// </summary>
-    procedure CreateSalesPriceListForItem(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; SourceType: Enum "Price Source Type"; SourceNo: code[20]; ItemNo: Code[20]; UnitPrice: Decimal; SuggestedUnitPrice: Decimal; StartingDate: Date; EndingDate: Date)
+    procedure CreateSalesPriceListForItem(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; SourceType: Enum "Price Source Type"; SourceNo: Code[20]; ItemNo: Code[20]; UnitPrice: Decimal; SuggestedUnitPrice: Decimal; StartingDate: Date; EndingDate: Date)
     begin
         CreatePriceList(PriceListHeader, PriceListLine, PriceListLine."Price Type"::Sale, SourceType, SourceNo, PriceListLine."Asset Type"::Item, ItemNo, PriceListLine.Status::Active, UnitPrice, SuggestedUnitPrice, StartingDate, EndingDate);
     end;

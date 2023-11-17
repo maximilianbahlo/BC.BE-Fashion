@@ -4,22 +4,17 @@
 /// </summary>
 codeunit 5079393 "BET FN Substitute Order Mgt"
 {
-    //  BEDAV LT 23.06.16 Fashion Sales Order statt Sales Order aufrufen
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure CreateSubstOrderFromReturnOrd(SalesHeader_PT: Record "Sales Header"; var SalesLine_PT: Record "Sales Line"; HideDialog_P: Boolean)
     var
-        TempSalesHeaderCreated_LTT: Record "Sales Header" temporary;
         NewSalesHeader_LT: Record "Sales Header";
+        TempSalesHeaderCreated_LTT: Record "Sales Header" temporary;
         NewSalesLine_LT: Record "Sales Line";
         ReleaseSalesDoc_LC: Codeunit "Release Sales Document";
         Window_L: Dialog;
-        Index_L: Integer;
         Count_L: Integer;
+        Index_L: Integer;
         NoOfSalesOrderCreated_L: Integer;
         CreateSubstituteOrdersLbl: Label 'Create Substitute Orders @1@@@@@@@@@@@@@@@';
         CreateSubstituteOrdersQst: Label 'Would you like to create for the selected lines (no of lines: %1) substitute orders?', Comment = '%1';

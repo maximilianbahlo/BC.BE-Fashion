@@ -127,11 +127,11 @@ report 5079378 "BET FN Test ID No Invt"
     var
         SerialNoInformation_GT: Record "Serial No. Information";
         Print_G: Boolean;
-        Variant_CodeCaptionLbl: Label 'Variant Code';
+        CurrReport_PAGENOCaptionLbl: Label 'Page';
+        DateCaptionLbl: Label 'Date';
         DescriptionCaptionLbl: Label 'Description';
         InventoryCaptionLbl: Label 'Inventory';
-        CurrReport_PAGENOCaptionLbl: Label 'Page';
         Single_Ident_No____Inventory_bigger_1_or_smaller_0CaptionLbl: Label 'Single Ident No. - Inventory bigger 1 or smaller 0';
-        DateCaptionLbl: Label 'Date';
+        Variant_CodeCaptionLbl: Label 'Variant Code';
 }
 

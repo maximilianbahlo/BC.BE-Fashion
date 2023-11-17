@@ -17,7 +17,7 @@ page 5232582 "BET FN Purchase Order Lines"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1119402000)
             {
@@ -27,93 +27,78 @@ page 5232582 "BET FN Purchase Order Lines"
                 ShowCaption = false;
                 field(Colour; Rec."BET FN Colour")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour.';
+                    ToolTip = 'Specifies the Colour.';
                     Style = Strong;
                     StyleExpr = ShowAsBold_G;
                 }
                 field("Statistic Colour Code"; Rec."BET FN Statistic Colour Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Statistic Colour Code.';
+                    ToolTip = 'Specifies the Statistic Colour Code.';
                     Visible = false;
                 }
                 field("Colour Description"; Rec."BET FN Colour Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Description.';
+                    ToolTip = 'Specifies the Colour Description.';
                     Style = Strong;
                     StyleExpr = ShowAsBold_G;
                 }
                 field(Type; Rec.Type)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Type.';
+                    ToolTip = 'Specifies the Type.';
                     Visible = false;
                 }
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                     Style = Strong;
                     StyleExpr = ShowAsBold_G;
                 }
                 field("Vendor Item No."; Rec."Vendor Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Item No.';
+                    ToolTip = 'Specifies the Vendor Item No.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Code.';
+                    ToolTip = 'Specifies the Location Code.';
                     Visible = false;
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Category Code.';
+                    ToolTip = 'Specifies the Item Category Code.';
                 }
                 field(Brand; Rec."BET FN Brand")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Brand.';
+                    ToolTip = 'Specifies the Brand.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                     Style = Strong;
                     StyleExpr = ShowAsBold_G;
                 }
                 field("Description 2"; Rec."Description 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description 2.';
+                    ToolTip = 'Specifies the Description 2.';
                     Visible = false;
                 }
                 field("Size Run"; Rec."BET FN Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Size; Rec."BET FN Size")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size.';
+                    ToolTip = 'Specifies the Size.';
                     Style = Strong;
                     StyleExpr = ShowAsBold_G = false;
                 }
                 field("Unit of Measure"; Rec."Unit of Measure")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Unit of Measure.';
+                    ToolTip = 'Specifies the Unit of Measure.';
                     Visible = false;
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity.';
+                    ToolTip = 'Specifies the Quantity.';
                     Style = Strong;
                     StyleExpr = ShowAsBold_G;
                 }
@@ -190,10 +175,10 @@ page 5232582 "BET FN Purchase Order Lines"
     var
         PurchaseLine_GT: Record "Purchase Line";
         TempPurchaseColHdLine_GTT: Record "Purchase Line" temporary;
-        DocType_G: Integer;
+        ShowAsBold_G: Boolean;
         DocNo_G: Code[20];
         PrevColour_G: Code[35];
-        ShowAsBold_G: Boolean;
+        DocType_G: Integer;
 
     procedure SetDocNo(DocType_P: Integer; DocNo_P: Code[20])
     begin

@@ -2,6 +2,7 @@ page 5079418 "BET FN DragDrop Area"
 {
     PageType = Card;
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
@@ -11,7 +12,6 @@ page 5079418 "BET FN DragDrop Area"
             {
                 usercontrol(BETADDDragDrop; "BET ADD Drag Drop")
                 {
-                    ApplicationArea = All;
 
                     trigger OnInitializeTransfer(Filename: Text)
                     begin

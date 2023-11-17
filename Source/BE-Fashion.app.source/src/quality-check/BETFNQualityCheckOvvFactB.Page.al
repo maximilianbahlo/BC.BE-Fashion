@@ -8,32 +8,29 @@ page 5232678 "BET FN Quality Check Ovv FactB"
     Editable = false;
     PageType = ListPart;
     SourceTable = "BET FN Quality Check Header";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Creation Date.';
+                    ToolTip = 'Specifies the Creation Date.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Tech. Status Comment"; Rec."Tech. Status Comment")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Tech. Status Comment.';
+                    ToolTip = 'Specifies the Tech. Status Comment.';
                 }
             }
         }
@@ -41,15 +38,14 @@ page 5232678 "BET FN Quality Check Ovv FactB"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Open Document")
             {
-                ApplicationArea = All;
                 Caption = 'Open Document';
-                Tooltip = 'Open Document';
+                ToolTip = 'Open Document';
                 Image = CheckList;
-                RunObject = Page "BET FN Quality Check";
+                RunObject = page "BET FN Quality Check";
                 RunPageLink = "No." = field("No.");
             }
         }

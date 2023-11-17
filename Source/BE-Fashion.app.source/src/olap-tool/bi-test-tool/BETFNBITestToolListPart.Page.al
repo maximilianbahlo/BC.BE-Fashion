@@ -8,10 +8,11 @@ page 5407619 "BET FN BI Test Tool ListPart"
     Editable = false;
     PageType = ListPart;
     SourceTable = "BET FN BI Test Tool Results";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -19,81 +20,69 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 Caption = 'Group';
                 field("Start Date"; Rec."Start Date")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Start Date field.';
                     Caption = 'Start Date';
                 }
                 field("End Date"; Rec."End Date")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the End Date field.';
                     Caption = 'End Date';
                 }
                 field("Error Exists"; Rec."Error Exists")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Error Exists field.';
                     Caption = 'Error Exists';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
                     TableRelation = Item;
                     ToolTip = 'Specifies the value of the Item No. field.';
                     Caption = 'Item No.';
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ApplicationArea = All;
                     TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
                     ToolTip = 'Specifies the value of the Variant Code field.';
                     Caption = 'Variant Code';
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
                     TableRelation = Location;
                     ToolTip = 'Specifies the value of the Location Code field.';
                     Caption = 'Location Code';
                 }
                 field(Brand; Rec.Brand)
                 {
-                    ApplicationArea = All;
                     TableRelation = "BET FN Brand";
                     ToolTip = 'Specifies the value of the Brand field.';
                     Caption = 'Brand';
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
-                    ApplicationArea = All;
                     TableRelation = "Item Category";
                     ToolTip = 'Specifies the value of the Item Category Code field.';
                     Caption = 'Item Category Code';
                 }
                 field("Main Waregroup"; Rec."Main Waregroup")
                 {
-                    ApplicationArea = All;
                     TableRelation = "BET FN Main Waregroup";
                     ToolTip = 'Specifies the value of the Main Waregroup field.';
                     Caption = 'Main Waregroup';
                 }
                 field(Season; Rec.Season)
                 {
-                    ApplicationArea = All;
                     TableRelation = "BET FN Season";
                     ToolTip = 'Specifies the value of the Season field.';
                     Caption = 'Season';
                 }
                 field(Division; Rec.Division)
                 {
-                    ApplicationArea = All;
                     TableRelation = "BET FN Division";
                     ToolTip = 'Specifies the value of the Division field.';
                     Caption = 'Division';
                 }
                 field("NAV Sale Quantity"; Rec."NAV Sale Quantity")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorSaleQuantity;
                     ToolTip = 'Specifies the value of the NAV Sale Quantity field.';
@@ -101,7 +90,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("BI Sale Quantity"; Rec."BI Sale Quantity")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorSaleQuantity;
                     ToolTip = 'Specifies the value of the BI Sale Quantity field.';
@@ -109,7 +97,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("NAV Sale Cost Amount"; Rec."NAV Sale Cost Amount")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorSaleCostAmount;
                     ToolTip = 'Specifies the value of the NAV Sale Cost Amount field.';
@@ -117,7 +104,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("BI Sale Cost Amount"; Rec."BI Sale Cost Amount")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorSaleCostAmount;
                     ToolTip = 'Specifies the value of the BI Sale Cost Amount field.';
@@ -125,7 +111,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("NAV Sale Gross Amount"; Rec."NAV Sale Gross Amount")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorSaleCostAmount;
                     ToolTip = 'Specifies the value of the NAV Sale Gross Amount field.';
@@ -133,7 +118,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("BI Sale Gross Amount"; Rec."BI Sale Gross Amount")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorSaleCostAmount;
                     ToolTip = 'Specifies the value of the BI Sale Gross Amount field.';
@@ -141,7 +125,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("NAV Sale Margin"; Rec."NAV Sale Margin")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorSaleMargin;
                     ToolTip = 'Specifies the value of the NAV Sale Margin field.';
@@ -149,7 +132,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("BI Sale Margin"; Rec."BI Sale Margin")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorSaleMargin;
                     ToolTip = 'Specifies the value of the BI Sale Margin field.';
@@ -157,7 +139,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("NAV Sale Average Gross Price"; Rec."NAV Sale Average Gross Price")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorSaleAvgGrossPrice;
                     ToolTip = 'Specifies the value of the NAV Sale Average Gross Price field.';
@@ -165,7 +146,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("BI Sale Average Gross Price"; Rec."BI Sale Average Gross Price")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorSaleAvgGrossPrice;
                     ToolTip = 'Specifies the value of the BI Sale Average Gross Price field.';
@@ -173,7 +153,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("NAV Sale Disc Amount Gross"; Rec."NAV Sale Disc Amount Gross")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorSaleDiscAmountGross;
                     ToolTip = 'Specifies the value of the NAV Sale Disc Amount Gross field.';
@@ -181,7 +160,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("BI Sale Disc Amount Gross"; Rec."BI Sale Disc Amount Gross")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorSaleDiscAmountGross;
                     ToolTip = 'Specifies the value of the BI Sale Disc Amount Gross field.';
@@ -189,7 +167,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("NAV Purch Quantity Incl CrMemo"; Rec."NAV Purch Quantity Incl CrMemo")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorPurchQuantityInclCrMemo;
                     ToolTip = 'Specifies the value of the NAV Purch Quantity Incl CrMemo field.';
@@ -197,7 +174,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("BI Purch Quantity Incl CrMemo"; Rec."BI Purch Quantity Incl CrMemo")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorPurchQuantityInclCrMemo;
                     ToolTip = 'Specifies the value of the BI Purch Quantity Incl CrMemo field.';
@@ -205,7 +181,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("NAV Purch Quantity Incl Trans"; Rec."NAV Purch Quantity Incl Trans")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorPurchQuantityInclTrans;
                     ToolTip = 'Specifies the value of the NAV Purch Quantity Incl Trans field.';
@@ -213,7 +188,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("BI Purch Quantity Incl Trans"; Rec."BI Purch Quantity Incl Trans")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorPurchQuantityInclTrans;
                     ToolTip = 'Specifies the value of the BI Purch Quantity Incl Trans field.';
@@ -221,7 +195,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("NAV Purch Cost Amt Incl CrMemo"; Rec."NAV Purch Cost Amt Incl CrMemo")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorPurchCostAmtInclCrMemo;
                     ToolTip = 'Specifies the value of the NAV Purch Cost Amt Incl CrMemo field.';
@@ -229,7 +202,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("BI Purch Cost Amt Incl CrMemo"; Rec."BI Purch Cost Amt Incl CrMemo")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorPurchCostAmtInclCrMemo;
                     ToolTip = 'Specifies the value of the BI Purch Cost Amt Incl CrMemo field.';
@@ -237,7 +209,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("NAV Purch Cost Amt Incl Trans"; Rec."NAV Purch Cost Amt Incl Trans")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorPurchCostAmtInclTrans;
                     ToolTip = 'Specifies the value of the NAV Purch Cost Amt Incl Trans field.';
@@ -245,7 +216,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("BI Purch Cost Amt Incl Trans"; Rec."BI Purch Cost Amt Incl Trans")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorPurchCostAmtInclTrans;
                     ToolTip = 'Specifies the value of the BI Purch Cost Amt Incl Trans field.';
@@ -253,7 +223,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("NAV Purch Gross Value Incl CrM"; Rec."NAV Purch Gross Value Incl CrM")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorPurchGrossValueInclCrMemo;
                     ToolTip = 'Specifies the value of the NAV Purch Gross Value Incl CrM field.';
@@ -261,7 +230,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("BI Purch Gross Value Incl CrM"; Rec."BI Purch Gross Value Incl CrM")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorPurchGrossValueInclCrMemo;
                     ToolTip = 'Specifies the value of the BI Purch Gross Value Incl CrM field.';
@@ -269,7 +237,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("NAV Purch Gross Value Incl Tra"; Rec."NAV Purch Gross Value Incl Tra")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorPurchGrossValueInclTrans;
                     ToolTip = 'Specifies the value of the NAV Purch Gross Value Incl Tra field.';
@@ -277,7 +244,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("BI Purch Gross Value Incl Tra"; Rec."BI Purch Gross Value Incl Tra")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorPurchGrossValueInclTrans;
                     ToolTip = 'Specifies the value of the BI Purch Gross Value Incl Tra field.';
@@ -285,7 +251,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("NAV Purch Margin Sale Incl CrM"; Rec."NAV Purch Margin Sale Incl CrM")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorPurchMarginInclCrMemo;
                     ToolTip = 'Specifies the value of the NAV Purch Margin Sale Incl CrM field.';
@@ -293,7 +258,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("BI Purch Margin Sale Incl CrM"; Rec."BI Purch Margin Sale Incl CrM")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorPurchMarginInclCrMemo;
                     ToolTip = 'Specifies the value of the BI Purch Margin Sale Incl CrM field.';
@@ -301,7 +265,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("NAV Purch Margin Sale Incl Tra"; Rec."NAV Purch Margin Sale Incl Tra")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorPurchMarginInclTrans;
                     ToolTip = 'Specifies the value of the NAV Purch Margin Sale Incl Tra field.';
@@ -309,7 +272,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("BI Purch Margin Sale Incl Tra"; Rec."BI Purch Margin Sale Incl Tra")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorPurchMarginInclTrans;
                     ToolTip = 'Specifies the value of the BI Purch Margin Sale Incl Tra field.';
@@ -317,7 +279,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("NAV Inventory Quantity"; Rec."NAV Inventory Quantity")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorInvtQuantity;
                     ToolTip = 'Specifies the value of the NAV Inventory Quantity field.';
@@ -325,7 +286,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("BI Inventory Quantity"; Rec."BI Inventory Quantity")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorInvtQuantity;
                     ToolTip = 'Specifies the value of the BI Inventory Quantity field.';
@@ -333,7 +293,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("NAV Inventory Cost Amount"; Rec."NAV Inventory Cost Amount")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorInvtCostAmount;
                     ToolTip = 'Specifies the value of the NAV Inventory Cost Amount field.';
@@ -341,7 +300,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("BI Inventory Cost Amount"; Rec."BI Inventory Cost Amount")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorInvtCostAmount;
                     ToolTip = 'Specifies the value of the BI Inventory Cost Amount field.';
@@ -349,7 +307,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("NAV Inventory Gross Amount"; Rec."NAV Inventory Gross Amount")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorInvtGrossValue;
                     ToolTip = 'Specifies the value of the NAV Inventory Gross Amount field.';
@@ -357,7 +314,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("BI Inventory Gross Amount"; Rec."BI Inventory Gross Amount")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorInvtGrossValue;
                     ToolTip = 'Specifies the value of the BI Inventory Gross Amount field.';
@@ -365,7 +321,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("NAV Inventory Margin Sale"; Rec."NAV Inventory Margin Sale")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorInvtMargin;
                     ToolTip = 'Specifies the value of the NAV Inventory Margin Sale field.';
@@ -373,7 +328,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("BI Inventory Margin Sale"; Rec."BI Inventory Margin Sale")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorInvtMargin;
                     ToolTip = 'Specifies the value of the BI Inventory Margin Sale field.';
@@ -381,7 +335,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("NAV Order Quantity"; Rec."NAV Order Quantity")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorOrderQuantity;
                     ToolTip = 'Specifies the value of the NAV Order Quantity field.';
@@ -389,7 +342,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("BI Order Quantity"; Rec."BI Order Quantity")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorOrderQuantity;
                     ToolTip = 'Specifies the value of the BI Order Quantity field.';
@@ -397,7 +349,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("NAV Order Cost Amount"; Rec."NAV Order Cost Amount")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorOrderCostAmount;
                     ToolTip = 'Specifies the value of the NAV Order Cost Amount field.';
@@ -405,7 +356,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("BI Order Cost Amount"; Rec."BI Order Cost Amount")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorOrderCostAmount;
                     ToolTip = 'Specifies the value of the BI Order Cost Amount field.';
@@ -413,7 +363,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("NAV Order Gross Amount"; Rec."NAV Order Gross Amount")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorOrderGrossValue;
                     ToolTip = 'Specifies the value of the NAV Order Gross Amount field.';
@@ -421,7 +370,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("BI Order Gross Amount"; Rec."BI Order Gross Amount")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorOrderGrossValue;
                     ToolTip = 'Specifies the value of the BI Order Gross Amount field.';
@@ -429,7 +377,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("NAV Order Margin Sale"; Rec."NAV Order Margin Sale")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorOrderMargin;
                     ToolTip = 'Specifies the value of the NAV Order Margin Sale field.';
@@ -437,7 +384,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("BI Order Margin Sale"; Rec."BI Order Margin Sale")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorOrderMargin;
                     ToolTip = 'Specifies the value of the BI Order Margin Sale field.';
@@ -445,7 +391,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("NAV Disc Amt Gross Incl Deduce"; Rec."NAV Disc Amt Gross Incl Deduce")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorDiscAmtGrossInclDeduce;
                     ToolTip = 'Specifies the value of the NAV Disc Amt Gross Incl Deduce field.';
@@ -453,7 +398,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("BI Disc Amt Gross Incl Deduce"; Rec."BI Disc Amt Gross Incl Deduce")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorDiscAmtGrossInclDeduce;
                     ToolTip = 'Specifies the value of the BI Disc Amt Gross Incl Deduce field.';
@@ -461,7 +405,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("NAV Deducer Amt Expected Rate"; Rec."NAV Deducer Amt Expected Rate")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorDeducerAmtExpectedRate;
                     ToolTip = 'Specifies the value of the NAV Deducer Amt Expected Rate field.';
@@ -469,7 +412,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("BI Deducer Amt Expected Rate"; Rec."BI Deducer Amt Expected Rate")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorDeducerAmtExpectedRate;
                     ToolTip = 'Specifies the value of the BI Deducer Amt Expected Rate field.';
@@ -477,7 +419,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("NAV Disc Amt Gross Rate"; Rec."NAV Disc Amt Gross Rate")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorDiscAmtGrossRate;
                     ToolTip = 'Specifies the value of the NAV Disc Amt Gross Rate field.';
@@ -485,7 +426,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("BI Disc Amt Gross Rate"; Rec."BI Disc Amt Gross Rate")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorDiscAmtGrossRate;
                     ToolTip = 'Specifies the value of the BI Disc Amt Gross Rate field.';
@@ -493,7 +433,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("NAV Sale Gross Profit"; Rec."NAV Sale Gross Profit")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorGrossProfit;
                     ToolTip = 'Specifies the value of the NAV Sale Gross Profit field.';
@@ -501,7 +440,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("BI Sale Gross Profit"; Rec."BI Sale Gross Profit")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorGrossProfit;
                     ToolTip = 'Specifies the value of the BI Sale Gross Profit field.';
@@ -509,7 +447,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("NAV Sale Rate Cost Amount"; Rec."NAV Sale Rate Cost Amount")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorGrossProfitRate;
                     ToolTip = 'Specifies the value of the NAV Sale Rate Cost Amount field.';
@@ -517,7 +454,6 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("BI Sale Rate Cost Amount"; Rec."BI Sale Rate Cost Amount")
                 {
-                    ApplicationArea = All;
                     Style = Unfavorable;
                     StyleExpr = ErrorGrossProfitRate;
                     ToolTip = 'Specifies the value of the BI Sale Rate Cost Amount field.';
@@ -525,13 +461,11 @@ page 5407619 "BET FN BI Test Tool ListPart"
                 }
                 field("NAV LUG"; Rec."NAV LUG")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the NAV LUG field.';
                     Caption = 'NAV LUG';
                 }
                 field("BI LUG"; Rec."BI LUG")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the BI LUG field.';
                     Caption = 'BI LUG';
                 }
@@ -554,35 +488,35 @@ page 5407619 "BET FN BI Test Tool ListPart"
     end;
 
     var
-        SalesQtyLbl: Label 'Sales Quantity';
-        TextField001: Text;
-        ErrorSaleQuantity: Boolean;
-        ErrorSaleCostAmount: Boolean;
-        ErrorSaleGrossValue: Boolean;
-        ErrorSaleMargin: Boolean;
-        ErrorSaleAvgGrossPrice: Boolean;
-        ErrorSaleDiscAmountGross: Boolean;
-        ErrorPurchQuantityInclCrMemo: Boolean;
-        ErrorPurchQuantityInclTrans: Boolean;
+        ErrorDeducerAmtExpectedRate: Boolean;
+        ErrorDiscAmtGrossInclDeduce: Boolean;
+        ErrorDiscAmtGrossRate: Boolean;
+        ErrorGrossProfit: Boolean;
+        ErrorGrossProfitRate: Boolean;
+        ErrorInvtCostAmount: Boolean;
+        ErrorInvtGrossValue: Boolean;
+        ErrorInvtMargin: Boolean;
+        ErrorInvtQuantity: Boolean;
+        ErrorOrderCostAmount: Boolean;
+        ErrorOrderGrossValue: Boolean;
+        ErrorOrderMargin: Boolean;
+        ErrorOrderQuantity: Boolean;
         ErrorPurchCostAmtInclCrMemo: Boolean;
         ErrorPurchCostAmtInclTrans: Boolean;
         ErrorPurchGrossValueInclCrMemo: Boolean;
         ErrorPurchGrossValueInclTrans: Boolean;
         ErrorPurchMarginInclCrMemo: Boolean;
         ErrorPurchMarginInclTrans: Boolean;
-        ErrorInvtQuantity: Boolean;
-        ErrorInvtCostAmount: Boolean;
-        ErrorInvtGrossValue: Boolean;
-        ErrorInvtMargin: Boolean;
-        ErrorOrderQuantity: Boolean;
-        ErrorOrderCostAmount: Boolean;
-        ErrorOrderGrossValue: Boolean;
-        ErrorOrderMargin: Boolean;
-        ErrorDiscAmtGrossInclDeduce: Boolean;
-        ErrorDeducerAmtExpectedRate: Boolean;
-        ErrorDiscAmtGrossRate: Boolean;
-        ErrorGrossProfit: Boolean;
-        ErrorGrossProfitRate: Boolean;
+        ErrorPurchQuantityInclCrMemo: Boolean;
+        ErrorPurchQuantityInclTrans: Boolean;
+        ErrorSaleAvgGrossPrice: Boolean;
+        ErrorSaleCostAmount: Boolean;
+        ErrorSaleDiscAmountGross: Boolean;
+        ErrorSaleGrossValue: Boolean;
+        ErrorSaleMargin: Boolean;
+        ErrorSaleQuantity: Boolean;
+        SalesQtyLbl: Label 'Sales Quantity';
+        TextField001: Text;
 
     local procedure SetStyle()
     begin

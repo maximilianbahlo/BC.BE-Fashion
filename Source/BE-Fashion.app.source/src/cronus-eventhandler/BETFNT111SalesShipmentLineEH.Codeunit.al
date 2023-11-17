@@ -4,11 +4,11 @@
 /// </summary>
 codeunit 5407831 "BET FN T111SalesShipmentLineEH"
 {
-    [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", "OnBeforeInsertInvLineFromShptLine", '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", OnBeforeInsertInvLineFromShptLine, '', false, false)]
     local procedure OnBeforeInsertInvLineFromShptLine_FN(var SalesShptLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; SalesOrderLine: Record "Sales Line"; var IsHandled: Boolean)
     var
-        SalesShipmentLineFunctions_LC: Codeunit "BET FN Sales Shipment Ln Funcs";
         BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
+        SalesShipmentLineFunctions_LC: Codeunit "BET FN Sales Shipment Ln Funcs";
     begin
         // [cronus-object-functions] Fill FN fields.
         if not SalesShptLine.IsTemporary() then
@@ -18,7 +18,7 @@ codeunit 5407831 "BET FN T111SalesShipmentLineEH"
         BETFNInvoicedQtyMgt.CheckIfInsertSalesLine(SalesShptLine, SalesLine, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", "OnAfterInitFromSalesLine", '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", OnAfterInitFromSalesLine, '', false, false)]
     local procedure OnAfterInitFromSalesLine(SalesShptHeader: Record "Sales Shipment Header"; SalesLine: Record "Sales Line"; var SalesShptLine: Record "Sales Shipment Line")
     var
         BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
@@ -27,7 +27,7 @@ codeunit 5407831 "BET FN T111SalesShipmentLineEH"
         BETFNInvoicedQtyMgt.SetQtyInInvoiceFields(SalesShptLine, SalesLine);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", "OnAfterInsertInvLineFromShptLine", '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", OnAfterInsertInvLineFromShptLine, '', false, false)]
     local procedure OnAfterInsertInvLineFromShptLine(var SalesLine: Record "Sales Line"; SalesOrderLine: Record "Sales Line"; NextLineNo: Integer; SalesShipmentLine: Record "Sales Shipment Line")
     var
         SalesCommentLine_LT: Record "Sales Comment Line";
@@ -42,8 +42,8 @@ codeunit 5407831 "BET FN T111SalesShipmentLineEH"
                                         SalesLine."Document No.", SalesShipmentLine."Order Line No.", SalesLine."Line No.");
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", "OnInsertInvLineFromShptLineOnBeforeInsertDescriptionLine", '', false, false)]
-    local procedure OnBeforeInitSalesLine_FN(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; TempSalesLine: Record "Sales Line"; var SalesInvHeader: Record "Sales Header"; var NextLineNo: integer)
+    [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", OnInsertInvLineFromShptLineOnBeforeInsertDescriptionLine, '', false, false)]
+    local procedure OnBeforeInitSalesLine_FN(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; TempSalesLine: Record "Sales Line"; var SalesInvHeader: Record "Sales Header"; var NextLineNo: Integer)
     var
         SalesCommentLine_LT: Record "Sales Comment Line";
         SalesCommentLineFunctions_LC: Codeunit "BET FN Sales Comment Ln Funcs";
@@ -63,7 +63,7 @@ codeunit 5407831 "BET FN T111SalesShipmentLineEH"
         SalesShipmentLineFunctions_LC.InsertDescriptionLineWithShipToAddr(SalesShipmentLine, SalesLine, TempSalesLine, SalesInvHeader, NextLineNo);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", "OnInsertInvLineFromShptLineOnBeforeValidateQuantity", '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", OnInsertInvLineFromShptLineOnBeforeValidateQuantity, '', false, false)]
     local procedure OnInsertInvLineFromShptLineOnBeforeValidateQuantity_FN(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     var
         BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";

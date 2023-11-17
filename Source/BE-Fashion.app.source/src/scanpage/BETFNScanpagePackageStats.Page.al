@@ -18,15 +18,14 @@ page 5407514 "BET FN Scanpage Package Stats"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(ScanFrame_N)
             {
                 Caption = 'Statistic';
                 field(InputPack_N; PackageHeader_GT."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Input Package No.';
+                    ToolTip = 'Specifies the Input Package No.';
                     Caption = 'Input Packagenno.';
                     TableRelation = "BET FN Package Header";
 
@@ -48,22 +47,19 @@ page 5407514 "BET FN Scanpage Package Stats"
                     ShowCaption = false;
                     field(CustNo_N; Customer_GT."No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Customer No.';
+                        ToolTip = 'Specifies the Customer No.';
                         Caption = 'Customer No.';
                         Editable = false;
                     }
                     field(CustName_N; Customer_GT.Name)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Customer Name.';
+                        ToolTip = 'Specifies the Customer Name.';
                         Caption = 'Customer Name';
                         Editable = false;
                     }
                     field(PackageWeight_N; PWeight_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Package weight.';
+                        ToolTip = 'Specifies the Package weight.';
                         BlankZero = true;
                         Caption = 'Packageweight';
                         DecimalPlaces = 0 : 2;
@@ -71,8 +67,7 @@ page 5407514 "BET FN Scanpage Package Stats"
                     }
                     field(TotalQuantity_N; PQuantity_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Total Quantity.';
+                        ToolTip = 'Specifies the Total Quantity.';
                         BlankZero = true;
                         Caption = 'Total Quantity';
                         DecimalPlaces = 0 : 2;
@@ -80,8 +75,7 @@ page 5407514 "BET FN Scanpage Package Stats"
                     }
                     field(NumberPackge_N; NumberOfPackage_G)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Number of Packages.';
+                        ToolTip = 'Specifies the Number of Packages.';
                         BlankZero = true;
                         Caption = 'Total Number of Packages WS';
                         //The DecimalPlaces property is only supported on fields of type Decimal.
@@ -90,8 +84,7 @@ page 5407514 "BET FN Scanpage Package Stats"
                     }
                     field("Tracking ID"; PackageHeader_GT."Tracking ID")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Tracking ID.';
+                        ToolTip = 'Specifies the Tracking ID.';
                         Caption = 'Tracking ID';
                         Editable = false;
                     }
@@ -102,11 +95,10 @@ page 5407514 "BET FN Scanpage Package Stats"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("&Details")
             {
-                ApplicationArea = All;
                 Caption = 'Details';
                 ToolTip = 'Details';
                 Image = Statistics;
@@ -140,21 +132,21 @@ page 5407514 "BET FN Scanpage Package Stats"
     end;
 
     var
-        WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
-        Customer_GT: Record Customer;
-        PackageHeader_GT: Record "BET FN Package Header";
         PackageHeader2_GT: Record "BET FN Package Header";
+        PackageHeader_GT: Record "BET FN Package Header";
         PackageLine_GT: Record "BET FN Package Line";
+        Customer_GT: Record Customer;
+        WarehouseShipmentHeader_GT: Record "Warehouse Shipment Header";
         LogisticMgt_GC: Codeunit "BET FN General Scan Mgt";
+        ActionEnabled_G: Boolean;
         CustNo_G: Code[20];
-        CustFromCompany_G: Text[30];
-        NumberOfLines_G: Integer;
-        NumberOfPackage_G: Integer;
-        TotalWeight_G: Decimal;
-        TotalPQuantity_G: Decimal;
         PQuantity_G: Decimal;
         PWeight_G: Decimal;
-        ActionEnabled_G: Boolean;
+        TotalPQuantity_G: Decimal;
+        TotalWeight_G: Decimal;
+        NumberOfLines_G: Integer;
+        NumberOfPackage_G: Integer;
+        CustFromCompany_G: Text[30];
 
     procedure SetPackage(PackageNo_P: Code[20])
     begin

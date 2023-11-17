@@ -7,27 +7,24 @@ table 5407702 "BET FN GLN Participants"
     // BEDAV BL 27.05.2016 : keine EDI Adresse mehr in Source Type
 
     Caption = 'GLN Participants';
-    DrillDownPageID = "BET FN GLN Participants";
-    LookupPageID = "BET FN GLN Participants";
+    DrillDownPageId = "BET FN GLN Participants";
+    LookupPageId = "BET FN GLN Participants";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; GLN; Text[13])
         {
-            DataClassification = CustomerContent;
             Caption = 'GLN';
             NotBlank = true;
             TableRelation = "BET FN GLN".GLN;
         }
         field(2; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(5; "Source Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Type';
             Description = 'BEDAV BL 27.05.2016 keine EDI Adresse mehr';
             OptionCaption = 'Vendor,Customer,Location,Ship-to Address,,Own ILN';
@@ -35,7 +32,6 @@ table 5407702 "BET FN GLN Participants"
         }
         field(6; "Source No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source No.';
             TableRelation = if ("Source Type" = const(Vendor)) Vendor
             else
@@ -47,9 +43,9 @@ table 5407702 "BET FN GLN Participants"
 
             trigger OnValidate()
             var
-                Vendor_LT: Record Vendor;
                 Customer_LT: Record Customer;
                 Location_LT: Record Location;
+                Vendor_LT: Record Vendor;
             begin
                 if "Source Type" = "Source Type"::"Own ILN" then
                     TestField("Source No.", '');
@@ -84,7 +80,6 @@ table 5407702 "BET FN GLN Participants"
         }
         field(7; "Source No. 2"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source No. 2';
             TableRelation = if ("Source Type" = const("Ship-to Address")) "Ship-to Address".Code where("Customer No." = field("Source No."));
 
@@ -103,36 +98,30 @@ table 5407702 "BET FN GLN Participants"
         }
         field(20; "Source Name"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Participant Name';
             Editable = false;
         }
         field(21; "Source Name 2"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Participant Name 2';
             Editable = false;
         }
         field(100; "Blocked For Export"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Blocked for Export';
         }
         field(101; "Attached to Company"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Attached to Company';
             TableRelation = Company.Name;
         }
         field(102; "Parameter 1"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Brand Code';
             TableRelation = "BET FN Brand";
         }
         field(103; "Parameter 2"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Brand Description';
         }
     }

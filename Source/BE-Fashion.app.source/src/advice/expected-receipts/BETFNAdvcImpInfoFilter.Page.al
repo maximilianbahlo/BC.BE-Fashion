@@ -10,30 +10,28 @@ page 5079411 "BET FN Advc Imp Info Filter"
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = Card;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Allgemein)
             {
                 field(LocationFilter_G; LocationFilter_G)
                 {
-                    ApplicationArea = All;
                     Caption = 'Location Code Filter';
                     TableRelation = Location;
                     ToolTip = 'Specifies the Location Code Filter.';
                 }
                 field(BuyFromVendorNoFilter_G; BuyFromVendorNoFilter_G)
                 {
-                    ApplicationArea = All;
                     Caption = 'Buy-from Vendor No. Filter';
                     TableRelation = Vendor;
                     ToolTip = 'Specifies the Buy-from Vendor No. Filter.';
                 }
                 field(ExpectedReceiptDateFilter_G; ExpectedReceiptDateFilter_G)
                 {
-                    ApplicationArea = All;
                     Caption = 'Expected Receipt Date Filter';
                     ToolTip = 'Specifies the Expected Receipt Date Filter.';
 
@@ -44,15 +42,13 @@ page 5079411 "BET FN Advc Imp Info Filter"
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079204; Notes)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079205; Links)
             {
-                ApplicationArea = All;
             }
         }
     }
@@ -63,9 +59,9 @@ page 5079411 "BET FN Advc Imp Info Filter"
 
     var
         FilterTokens_GC: Codeunit "Filter Tokens";
-        LocationFilter_G: Text;
-        ExpectedReceiptDateFilter_G: Text;
         BuyFromVendorNoFilter_G: Text;
+        ExpectedReceiptDateFilter_G: Text;
+        LocationFilter_G: Text;
 
     procedure SetFiltersInPage(LocationFilter_P: Text; ExpectedReceiptDateFilter_P: Text; BuyFromVendorNoFilter_P: Text)
     begin

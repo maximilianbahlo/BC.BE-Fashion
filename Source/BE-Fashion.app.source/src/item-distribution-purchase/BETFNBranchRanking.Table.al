@@ -8,25 +8,22 @@ table 5079277 "BET FN Branch Ranking"
 
     Caption = 'Branch Ranking';
     DataCaptionFields = "Code";
-    DrillDownPageID = "BET FN Branch Ranking";
-    LookupPageID = "BET FN Branch Ranking";
+    DrillDownPageId = "BET FN Branch Ranking";
+    LookupPageId = "BET FN Branch Ranking";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(2; Description; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "Purchaser Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Purchaser Code';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";

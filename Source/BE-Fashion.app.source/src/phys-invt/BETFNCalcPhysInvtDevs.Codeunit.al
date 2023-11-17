@@ -4,15 +4,7 @@
 /// </summary>
 codeunit 5079231 "BET FN Calc Phys Invt Devs"
 {
-    // CZ  28.08.2013 - aus ML übernommen.
-    // BSF 18.11.2014 - Berechnung der Differenzen (teilweise) auf Query umgebaut.
-    // USC 03.11.2015 - Anpassung an neues Farbdatenmodell.
-    // CLI 24.05.2019 - Upgrade BC140RTM: - Variablen auf neue Objekt-IDs gesetzt.
-    // FD  16.07.2021 - #14998 Nutzung von Item No. statt No. 2 in CreateLineFast().
 
-    trigger OnRun()
-    begin
-    end;
 
     local procedure CalcFromTempInventoryDeviancePage(var TempPhysInventoryDeviances_PTT: Record "BET FN Temporary Phys Invt Dev" temporary; LocationFilter_P: Text; DateFilter_P: Text; SourceType_P: Option " ","Phys. Invt. Order","Post. Phys. Invt. Order"; StartingLevel_P: Integer; DocumentFilter_P: Text; var FilterTempPhysInventoryDeviances_PTT: Record "BET FN Temporary Phys Invt Dev" temporary; Hierarchy_P: Boolean)
     var
@@ -63,22 +55,22 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
         PhysInventoryOrderLine_LT: Record "Phys. Invt. Order Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         xDivision_L: Code[10];
-        xMainWaregroup_L: Code[10];
         xItemCategory_L: Code[10];
+        xMainWaregroup_L: Code[10];
         xItemNo_L: Code[20];
         xItemColour_L: Code[35];
-        LastVendorHeaderNo_L: Integer;
-        LastBrandHeaderNo_L: Integer;
-        LastShopHeaderNo_L: Integer;
-        LastHeaderLineNo_L: Integer;
-        LastLocationHeader_L: Integer;
         LastAssortmentHeader_L: Integer;
-        LastMainDivisionHeader_L: Integer;
+        LastBrandHeaderNo_L: Integer;
         LastDivisionHeader_L: Integer;
-        LastMainWaregroupHeader_L: Integer;
+        LastHeaderLineNo_L: Integer;
         LastItemCatHeader_L: Integer;
-        LastItemNoHeader_L: Integer;
         LastItemColourHeader_L: Integer;
+        LastItemNoHeader_L: Integer;
+        LastLocationHeader_L: Integer;
+        LastMainDivisionHeader_L: Integer;
+        LastMainWaregroupHeader_L: Integer;
+        LastShopHeaderNo_L: Integer;
+        LastVendorHeaderNo_L: Integer;
         CalculateTxt: Label 'Calculate:';
     begin
         // BEDAV USC 03.11.15 xItemColour_L Code 10=>Code35
@@ -179,10 +171,10 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
     local procedure CreateLine(PhysInventoryOrderLine_PT: Record "Phys. Invt. Order Line"; var TempPhysInventoryDeviances_PTT: Record "BET FN Temporary Phys Invt Dev" temporary; var EntryNo_P: Integer; ApplyToEntryNo_P: Integer; StartingLevel_P: Option " ",Division,"Main Waregroup","Item Category",Item,"Item Colour")
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        Division_LT: Record "BET FN Division";
+        MainWaregroup_LT: Record "BET FN Main Waregroup";
         Item_LT: Record Item;
         ItemCategory_LT: Record "Item Category";
-        MainWaregroup_LT: Record "BET FN Main Waregroup";
-        Division_LT: Record "BET FN Division";
         Location_LT: Record Location;
     begin
         TempPhysInventoryDeviances_PTT.InitNextRecord(TempPhysInventoryDeviances_PTT, EntryNo_P, ApplyToEntryNo_P);
@@ -277,27 +269,27 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
     var
         PhysInventoryLedgerEntry_LT: Record "Phys. Inventory Ledger Entry";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        xVendor_L: Code[20];
-        xBrand_L: Code[10];
-        xShop_L: Code[10];
         xAssortment_L: Code[10];
-        xMainDivision_L: Code[10];
+        xBrand_L: Code[10];
         xDivision_L: Code[10];
-        xMainWaregroup_L: Code[10];
         xItemCategory_L: Code[10];
+        xMainDivision_L: Code[10];
+        xMainWaregroup_L: Code[10];
+        xShop_L: Code[10];
         xItemNo_L: Code[20];
+        xVendor_L: Code[20];
         xItemColour_L: Code[35];
-        LastVendorHeaderNo_L: Integer;
-        LastBrandHeaderNo_L: Integer;
-        LastShopHeaderNo_L: Integer;
-        LastLocationHeader_L: Integer;
         LastAssortmentHeader_L: Integer;
-        LastMainDivisionHeader_L: Integer;
+        LastBrandHeaderNo_L: Integer;
         LastDivisionHeader_L: Integer;
-        LastMainWaregroupHeader_L: Integer;
         LastItemCatHeader_L: Integer;
-        LastItemNoHeader_L: Integer;
         LastItemColourHeader_L: Integer;
+        LastItemNoHeader_L: Integer;
+        LastLocationHeader_L: Integer;
+        LastMainDivisionHeader_L: Integer;
+        LastMainWaregroupHeader_L: Integer;
+        LastShopHeaderNo_L: Integer;
+        LastVendorHeaderNo_L: Integer;
         CalculateLbl: Label 'Calculate:';
     begin
         // BEDAV USC 03.11.15 xItemColour_L Code 10=>Code35
@@ -388,10 +380,10 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
     local procedure CreatePostLine(PhysInventoryLedgerEntry_PT: Record "Phys. Inventory Ledger Entry"; var TempPhysInventoryDeviances_PTT: Record "BET FN Temporary Phys Invt Dev" temporary; var EntryNo_P: Integer; ApplyToEntryNo_P: Integer; StartingLevel_P: Option " ",Division,"Main Waregroup","Item Category",Item,"Item Colour")
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        Division_LT: Record "BET FN Division";
+        MainWaregroup_LT: Record "BET FN Main Waregroup";
         Item_LT: Record Item;
         ItemCategory_LT: Record "Item Category";
-        MainWaregroup_LT: Record "BET FN Main Waregroup";
-        Division_LT: Record "BET FN Division";
         Location_LT: Record Location;
     begin
         TempPhysInventoryDeviances_PTT.InitNextRecord(TempPhysInventoryDeviances_PTT, EntryNo_P, ApplyToEntryNo_P);
@@ -493,8 +485,8 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
     local procedure CalcDeviance(var TempPhysInventoryDeviances_PTT: Record "BET FN Temporary Phys Invt Dev" temporary)
     var
         TempTempPhysInventoryDeviance_LTT: Record "BET FN Temporary Phys Invt Dev" temporary;
-        PhysInventoryOrderLine_LT: Record "Phys. Invt. Order Line";
         PhysInventoryLedgerEntry_LT: Record "Phys. Inventory Ledger Entry";
+        PhysInventoryOrderLine_LT: Record "Phys. Invt. Order Line";
         Difference_L: Decimal;
     begin
         if TempPhysInventoryDeviances_PTT."Source Type" = TempPhysInventoryDeviances_PTT."Source Type"::"Phys. Invt. Order" then begin
@@ -569,16 +561,16 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
     local procedure CalcDevianceAmounts(var TempPhysInventoryDeviances_PTT: Record "BET FN Temporary Phys Invt Dev" temporary)
     var
         TempTempPhysInventoryDeviance_LTT: Record "BET FN Temporary Phys Invt Dev" temporary;
-        PhysInventoryOrderLine_LT: Record "Phys. Invt. Order Line";
-        PhysInventoryLedgerEntry_LT: Record "Phys. Inventory Ledger Entry";
-        TempSalesLine_LTT: Record "Sales Line" temporary;
         ItemVariant_LT: Record "Item Variant";
         Location_LT: Record Location;
+        PhysInventoryLedgerEntry_LT: Record "Phys. Inventory Ledger Entry";
+        PhysInventoryOrderLine_LT: Record "Phys. Invt. Order Line";
+        TempSalesLine_LTT: Record "Sales Line" temporary;
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
         ItemCostManagement_LC: Codeunit ItemCostManagement;
         xItemNo_L: Code[20];
-        UnitCost_L: Decimal;
         Quantity_L: Decimal;
+        UnitCost_L: Decimal;
     begin
         Clear(xItemNo_L);
         Clear(ItemCostManagement_LC);
@@ -722,9 +714,9 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
 
     procedure GetLastPhysInventoryDate(var TempPhysInventoryDeviances_PTT: Record "BET FN Temporary Phys Invt Dev" temporary; var StartingDate_P: Date; var EndingDate_P: Date)
     var
-        PostPhysInvtOrderHeader_LT: Record "Pstd. Phys. Invt. Order Hdr";
-        PostPhysInvtOrderHeader1_LT: Record "Pstd. Phys. Invt. Order Hdr";
         PhysInventoryOrderHeader_LT: Record "Phys. Invt. Order Header";
+        PostPhysInvtOrderHeader1_LT: Record "Pstd. Phys. Invt. Order Hdr";
+        PostPhysInvtOrderHeader_LT: Record "Pstd. Phys. Invt. Order Hdr";
     begin
         Clear(StartingDate_P);
         Clear(EndingDate_P);
@@ -800,20 +792,20 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
     var
         SavePhysInvDeviance_LT: Record "BET FN Temporary Phys Invt Dev";
         PhysInvDevianceLoop_LQ: Query "BET FN Phys Invt Deviance Loop";
+        Once_L: Boolean;
         xDivision_L: Code[10];
-        xMainWaregroup_L: Code[10];
         xItemCategory_L: Code[10];
+        xMainWaregroup_L: Code[10];
         xItemNo_L: Code[20];
         xItemColour_L: Code[35];
-        Once_L: Boolean;
-        SumEntryNo_L: array[6] of Integer;
-        i: Integer;
         LastDiaUpdateTime_L: DateTime;
         Dia_L: Dialog;
-        Donut_L: Option "-","\","|","/";
+        i: Integer;
+        SumEntryNo_L: array[6] of Integer;
         CalculateDeviancesLbl: Label 'Calculate Deviances #1#', Comment = '%1';
-        QueryDataLbl: Label 'Query Data';
         FormatTxt: Label '_/_';
+        QueryDataLbl: Label 'Query Data';
+        Donut_L: Option "-","\","|","/";
     begin
         // BEDAV USC 03.11.15 xItemColour_L Code 10=>Code35
 
@@ -942,19 +934,19 @@ codeunit 5079231 "BET FN Calc Phys Invt Devs"
     var
         SavePhysInvDeviance_LT: Record "BET FN Temporary Phys Invt Dev";
         PhysInvDevianceLoop_LQ: Query "BET FN Phys Post Invt Dev Loop";
+        Once_L: Boolean;
         xDivision_L: Code[10];
-        xMainWaregroup_L: Code[10];
         xItemCategory_L: Code[10];
+        xMainWaregroup_L: Code[10];
         xItemNo_L: Code[20];
         xItemColour_L: Code[35];
-        Once_L: Boolean;
-        SumEntryNo_L: array[6] of Integer;
-        i: Integer;
         LastDiaUpdateTime_L: DateTime;
         Dia_L: Dialog;
-        Donut_L: Option "-","\","|","/";
+        i: Integer;
+        SumEntryNo_L: array[6] of Integer;
         CalculateDeviancesLbl: Label 'Calculate Deviances #1#', Comment = '%1';
         QueryDataLbl: Label 'Query Data';
+        Donut_L: Option "-","\","|","/";
     begin
         // BEDAV USC 03.11.15 xItemColour_L Code 10=>Code35
 

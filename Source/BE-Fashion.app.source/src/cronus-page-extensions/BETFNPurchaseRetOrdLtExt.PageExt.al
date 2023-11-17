@@ -12,7 +12,7 @@ pageextension 5079266 "BET FN Purchase Ret Ord Lt Ext" extends "Purchase Return 
             {
                 ApplicationArea = All;
                 Caption = 'External Documents';
-                Tooltip = 'Open the list of attached external documents.';
+                ToolTip = 'Open the list of attached external documents.';
                 Image = NewSparkle;
                 Visible = ExtDocsNewVisible_G;
 
@@ -29,7 +29,7 @@ pageextension 5079266 "BET FN Purchase Ret Ord Lt Ext" extends "Purchase Return 
             {
                 ApplicationArea = All;
                 Caption = 'External Documents';
-                Tooltip = 'Open the list of attached external documents.';
+                ToolTip = 'Open the list of attached external documents.';
                 Image = Approve;
                 Visible = ExtDocsVisible_G;
 
@@ -60,8 +60,8 @@ pageextension 5079266 "BET FN Purchase Ret Ord Lt Ext" extends "Purchase Return 
     end;
 
     var
-        ExtDocsVisible_G: Boolean;
         ExtDocsNewVisible_G: Boolean;
+        ExtDocsVisible_G: Boolean;
 
     local procedure SetActionsVisible()
     var

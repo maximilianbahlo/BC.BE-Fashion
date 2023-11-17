@@ -5,22 +5,20 @@
 table 5138657 "BET FN Scenario Dimension"
 {
     Caption = 'Scenario Dimension';
-    DrillDownPageID = "BET FN Scenario Dimension";
-    LookupPageID = "BET FN Scenario Dimension";
+    DrillDownPageId = "BET FN Scenario Dimension";
+    LookupPageId = "BET FN Scenario Dimension";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Scenario Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Scenario Code';
             NotBlank = true;
             TableRelation = "BET FN Scenario".Code;
         }
         field(2; "Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
             Description = 'siehe Planning Level';
             NotBlank = true;
@@ -39,12 +37,10 @@ table 5138657 "BET FN Scenario Dimension"
         }
         field(3; Description; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(4; "Table No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Table No.';
         }
         field(5; Lines; Integer)
@@ -71,7 +67,6 @@ table 5138657 "BET FN Scenario Dimension"
         }
         field(6; Dateline; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Dateline';
         }
     }
@@ -103,11 +98,11 @@ table 5138657 "BET FN Scenario Dimension"
 
     procedure CreateDimensionLines(ScenarioDim_PT: Record "BET FN Scenario Dimension")
     var
-        WGDim_LT: Record "BET FN Scenario Dimension";
-        MainWGDim_LT: Record "BET FN Scenario Dimension";
-        DivDim_LT: Record "BET FN Scenario Dimension";
-        ScenarioDimLine_LT: Record "BET FN Scenario Dimension Line";
         PlanLevel_LT: Record "BET FN Planning Level";
+        DivDim_LT: Record "BET FN Scenario Dimension";
+        MainWGDim_LT: Record "BET FN Scenario Dimension";
+        WGDim_LT: Record "BET FN Scenario Dimension";
+        ScenarioDimLine_LT: Record "BET FN Scenario Dimension Line";
         Location_LT: Record Location;
         RR_L: RecordRef;
         FR_L: FieldRef;

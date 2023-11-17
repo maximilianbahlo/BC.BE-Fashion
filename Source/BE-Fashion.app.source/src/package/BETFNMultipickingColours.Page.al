@@ -15,64 +15,54 @@ page 5407731 "BET FN Multipicking Colours"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field(Sequence; Rec.Sequence)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sequence.';
+                    ToolTip = 'Specifies the Sequence.';
                     Visible = false;
                 }
                 field(Picture; Rec.Picture)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture.';
+                    ToolTip = 'Specifies the Picture.';
                 }
                 field("RGB Value"; Rec."RGB Value")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the RGB-Value.';
+                    ToolTip = 'Specifies the RGB-Value.';
                 }
                 field("RGB Value (Red)"; Rec."RGB Value (Red)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the RGB-Value (Red).';
+                    ToolTip = 'Specifies the RGB-Value (Red).';
                 }
                 field("RGB Value (Green)"; Rec."RGB Value (Green)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the RGB-Value (Green).';
+                    ToolTip = 'Specifies the RGB-Value (Green).';
                 }
                 field("RGB Value (Blue)"; Rec."RGB Value (Blue)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the RGB-Value (Blue).';
+                    ToolTip = 'Specifies the RGB-Value (Blue).';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }

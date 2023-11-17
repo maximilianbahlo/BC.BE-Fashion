@@ -12,49 +12,43 @@ page 5407754 "BET FN EDI Error Codes"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Error Code"; Rec."Error Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Error Code.';
+                    ToolTip = 'Specifies the Error Code.';
                 }
                 field("Message Type"; Rec."Message Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Message Type.';
+                    ToolTip = 'Specifies the Message Type.';
                 }
                 field("Error Description"; Rec."Error Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Error Description.';
+                    ToolTip = 'Specifies the Error Description.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control71506; Notes)
             {
-                ApplicationArea = All;
             }
             systempart(Control71507; Links)
             {
-                ApplicationArea = All;
             }
         }
     }
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             action("EDI Fehlercodes Einrichtung")
             {
-                ApplicationArea = All;
                 Image = Setup;
-                RunObject = Page "BET FN EDI Error Codes Setup";
+                RunObject = page "BET FN EDI Error Codes Setup";
                 ToolTip = 'EDI Fehlercodes Einrichtung';
                 Visible = false;
                 Enabled = false;
@@ -64,18 +58,16 @@ page 5407754 "BET FN EDI Error Codes"
             }
             action("EDI Error Codes Setup")
             {
-                ApplicationArea = All;
                 Caption = 'EDI Error Codes Setup';
                 ToolTip = 'EDI ErrorCodes Setup';
                 Image = Setup;
-                RunObject = Page "BET FN EDI Error Codes Setup";
+                RunObject = page "BET FN EDI Error Codes Setup";
             }
         }
-        area(creation)
+        area(Creation)
         {
             action("EDI Fehlercodes initialisieren")
             {
-                ApplicationArea = All;
                 Image = Default;
                 ToolTip = 'EDI Fehlercodes initialisieren';
                 Visible = false;
@@ -91,7 +83,6 @@ page 5407754 "BET FN EDI Error Codes"
             }
             action("Init EDI Error Codes")
             {
-                ApplicationArea = All;
                 Image = Default;
                 Caption = 'Init EDI Error Codes';
                 ToolTip = 'Init EDI Error Codes';

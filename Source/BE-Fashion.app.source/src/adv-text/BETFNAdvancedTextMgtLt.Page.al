@@ -8,7 +8,7 @@ page 5232637 "BET FN Advanced Text Mgt Lt"
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Text Management List';
-    CardPageID = "BET FN Advanced Text Mgt";
+    CardPageId = "BET FN Advanced Text Mgt";
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Advanced Text Mgt Hdr";
@@ -16,158 +16,130 @@ page 5232637 "BET FN Advanced Text Mgt Lt"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field(SourceTableCaption; SourceTableCaption_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Table Name.';
+                    ToolTip = 'Specifies the Source Table Name.';
                     Caption = 'Source Table Name';
                 }
                 field("Source Field 1"; Rec."Source Field 1")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Field 1.';
+                    ToolTip = 'Specifies the Source Field 1.';
                     CaptionClass = GetCaptionClassValue(1);
                 }
                 field("Source Field 2"; Rec."Source Field 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Field 2.';
+                    ToolTip = 'Specifies the Source Field 2.';
                     CaptionClass = GetCaptionClassValue(2);
                 }
                 field("Source Field 3"; Rec."Source Field 3")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Field 3.';
+                    ToolTip = 'Specifies the Source Field 3.';
                     CaptionClass = GetCaptionClassValue(3);
                 }
                 field("Source Field 4"; Rec."Source Field 4")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Field 4.';
+                    ToolTip = 'Specifies the Source Field 4.';
                     CaptionClass = GetCaptionClassValue(4);
                 }
                 field("Language Code"; Rec."Language Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Language Code.';
+                    ToolTip = 'Specifies the Language Code.';
                 }
                 field("Starting Date"; Rec."Starting Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Starting Date.';
+                    ToolTip = 'Specifies the Starting Date.';
                 }
                 field("Ending Date"; Rec."Ending Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ending Date.';
+                    ToolTip = 'Specifies the Ending Date.';
                 }
                 field("All Language Codes"; Rec."All Language Codes")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the All Language Codes.';
+                    ToolTip = 'Specifies the All Language Codes.';
                 }
                 field("Manually Text"; Rec."Manually Text")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Manually Text.';
+                    ToolTip = 'Specifies the Manually Text.';
                 }
                 field("Sales Quote"; Rec."Sales Quote")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Quote.';
+                    ToolTip = 'Specifies the Sales Quote.';
                 }
                 field("Sales Invoice"; Rec."Sales Invoice")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Invoice.';
+                    ToolTip = 'Specifies the Sales Invoice.';
                 }
                 field("Sales Order"; Rec."Sales Order")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Order.';
+                    ToolTip = 'Specifies the Sales Order.';
                 }
                 field("Sales Credit Memo"; Rec."Sales Credit Memo")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Credit Memo.';
+                    ToolTip = 'Specifies the Sales Credit Memo.';
                 }
                 field("Sales Blanket Order"; Rec."Sales Blanket Order")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Blanket Order.';
+                    ToolTip = 'Specifies the Sales Blanket Order.';
                 }
                 field("Sales Return Order"; Rec."Sales Return Order")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Return Order.';
+                    ToolTip = 'Specifies the Sales Return Order.';
                 }
                 field("Prepmt. Sales Invoice"; Rec."Prepmt. Sales Invoice")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Prepmt. Sales Invoice.';
+                    ToolTip = 'Specifies the Prepmt. Sales Invoice.';
                 }
                 field("Prepmt. Sales Credit Memo"; Rec."Prepmt. Sales Credit Memo")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Prepmt. Sales Credit Memo.';
+                    ToolTip = 'Specifies the Prepmt. Sales Credit Memo.';
                 }
                 field("Purchase Quote"; Rec."Purchase Quote")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchase Quote.';
+                    ToolTip = 'Specifies the Purchase Quote.';
                 }
                 field("Purchase Invoice"; Rec."Purchase Invoice")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchase Invoice.';
+                    ToolTip = 'Specifies the Purchase Invoice.';
                 }
                 field("Purchase Order"; Rec."Purchase Order")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchase Order.';
+                    ToolTip = 'Specifies the Purchase Order.';
                 }
                 field("Purchase Credit Memo"; Rec."Purchase Credit Memo")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchase Credit Memo.';
+                    ToolTip = 'Specifies the Purchase Credit Memo.';
                 }
                 field("Purchase Blanket Order"; Rec."Purchase Blanket Order")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchase Blanket Order.';
+                    ToolTip = 'Specifies the Purchase Blanket Order.';
                 }
                 field("Purchase Return Order"; Rec."Purchase Return Order")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchase Return Order.';
+                    ToolTip = 'Specifies the Purchase Return Order.';
                 }
                 field("Prepmt. Purchase Invoice"; Rec."Prepmt. Purchase Invoice")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Prepmt. Purchase Invoice.';
+                    ToolTip = 'Specifies the Prepmt. Purchase Invoice.';
                 }
                 field("Prepmt. Purchase Credit Memo"; Rec."Prepmt. Purchase Credit Memo")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Prepmt. Purchase Credit Memo.';
+                    ToolTip = 'Specifies the Prepmt. Purchase Credit Memo.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -184,7 +156,7 @@ page 5232637 "BET FN Advanced Text Mgt Lt"
 
     trigger OnAfterGetRecord()
     var
-        Object_LT: Record "AllObjWithCaption";
+        Object_LT: Record AllObjWithCaption;
     begin
         if Rec."Source Table" <> 0 then begin
             Object_LT.Reset();
@@ -196,8 +168,8 @@ page 5232637 "BET FN Advanced Text Mgt Lt"
     end;
 
     var
-        SourceTableCaption_G: Text[250];
         Caption_G: array[4] of Text[250];
+        SourceTableCaption_G: Text[250];
 
     procedure ShowCaption()
     var

@@ -25,31 +25,31 @@ codeunit 5079200 "BET FN Fashion Initialize"
 
     var
         FashionSetup_GT: Record "BET FN Fashion Setup";
-        GIDNOTxt: Label 'G-IDNO';
-        SIDNOTxt: Label 'S-IDNO';
-        EANTxt: Label 'EAN';
-        GroupIdentNosTxt: Label 'Group Ident Nos.';
-        SingleIdentNosTxt: Label 'Single Ident Nos.';
-        EANCodesTxt: Label 'EAN Codes';
-        NoSeriesTxt: Label 'No. Series';
-        DistribuTxt: Label 'Distribu';
-        GratifiTxt: Label 'Gratifi';
-        PriceReduTxt: Label 'PriceRedu';
-        StBinCheckTxt: Label 'StBinCheck';
         AllocationTxt: Label 'Allocation';
-        SalOrdCorrTxt: Label 'SalOrdCorr';
-        SalDistribTxt: Label 'SalDistrib';
-        ProdPlanTxt: Label 'ProdPlan';
-        RedistribuTxt: Label 'Redistribu';
-        StocktakTxt: Label 'Stocktak';
-        ConsgmInvTxt: Label 'ConsgmInv';
-        RecBookTxt: Label 'Rec_Book';
-        PricelistTxt: Label 'PRICELIST';
-        OrdPropTxt: Label 'ORD_PROP';
         BundleTxt: Label 'BUNDLE';
-        PackageTxt: Label 'PACKAGE';
+        ConsgmInvTxt: Label 'ConsgmInv';
+        DistribuTxt: Label 'Distribu';
+        EANCodesTxt: Label 'EAN Codes';
+        EANTxt: Label 'EAN';
+        GIDNOTxt: Label 'G-IDNO';
+        GratifiTxt: Label 'Gratifi';
+        GroupIdentNosTxt: Label 'Group Ident Nos.';
+        NoSeriesTxt: Label 'No. Series';
         NosPropTxt: Label 'NOSPROP';
+        OrdPropTxt: Label 'ORD_PROP';
+        PackageTxt: Label 'PACKAGE';
+        PricelistTxt: Label 'PRICELIST';
         PriceReduPlusTxt: Label 'PriceRedu+';
+        PriceReduTxt: Label 'PriceRedu';
+        ProdPlanTxt: Label 'ProdPlan';
+        RecBookTxt: Label 'Rec_Book';
+        RedistribuTxt: Label 'Redistribu';
+        SalDistribTxt: Label 'SalDistrib';
+        SalOrdCorrTxt: Label 'SalOrdCorr';
+        SIDNOTxt: Label 'S-IDNO';
+        SingleIdentNosTxt: Label 'Single Ident Nos.';
+        StBinCheckTxt: Label 'StBinCheck';
+        StocktakTxt: Label 'Stocktak';
 
     procedure CreateItemTracking()
     var

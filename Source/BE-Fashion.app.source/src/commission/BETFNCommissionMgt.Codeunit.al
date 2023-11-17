@@ -18,21 +18,18 @@ codeunit 5079326 "BET FN Commission Mgt"
     // beterna MTH 24.10.18 Berechnung Basisbetrag, wenn keine Abweichende Belegwährung
     // beterna KWE 20.08.2019 - "ResetCommissionHeaderClosed" angepasst
 
-    Permissions = TableData "Sales Invoice Header" = rm;
+    Permissions = tabledata "Sales Invoice Header" = rm;
 
-    trigger OnRun()
-    begin
-    end;
 
     local procedure CalcCommissionFromDocComLine(var DocCommissionLine_PT: Record "BET FN Document Commission Ln"; DocAmt_P: Decimal; DocAmtVAT_P: Decimal; DocDiscPercent_P: Decimal): Decimal
     var
-        CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
         CommissionCode_LT: Record "BET FN Commission";
         CommissionCodeLine_LT: Record "BET FN Commission Line";
+        CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
         AmtLCY_L: Decimal;
         AmtVATLCY_L: Decimal;
-        MinAmtFilterUpperValue_L: Decimal;
         Commission_L: Decimal;
+        MinAmtFilterUpperValue_L: Decimal;
     begin
         AmtLCY_L := DocAmt_P / CurrencyExchangeRate_LT.ExchangeRate(DocCommissionLine_PT."Posting Date", DocCommissionLine_PT."Currency Code");
         AmtVATLCY_L := DocAmtVAT_P / CurrencyExchangeRate_LT.ExchangeRate(DocCommissionLine_PT."Posting Date", DocCommissionLine_PT."Currency Code");
@@ -81,12 +78,12 @@ codeunit 5079326 "BET FN Commission Mgt"
 
     local procedure CalcCommissionFromCommEntry(CommEntry_PT: Record "BET FN Commission Entry"; var CommCalcLine_PT: Record "BET FN Commission Calcu Ln"; DocAmtinclVAT_LCY_P: Decimal; DocAmtLCY_P: Decimal)
     var
-        Currency_LT: Record Currency;
         CommissionCode_LT: Record "BET FN Commission";
         CommissionCodeLine_LT: Record "BET FN Commission Line";
+        Currency_LT: Record Currency;
         Found_L: Boolean;
-        MinAmtFilterUpperValue_L: Decimal;
         IsHandled: Boolean;
+        MinAmtFilterUpperValue_L: Decimal;
     begin
         IsHandled := false;
         OnBeforeFindCommission_CalcCommissionFromCommEntry(CommEntry_PT, CommCalcLine_PT, DocAmtinclVAT_LCY_P, DocAmtLCY_P, IsHandled);
@@ -169,8 +166,8 @@ codeunit 5079326 "BET FN Commission Mgt"
 
     procedure RecalculationCommCalcLines(CommCalculationHeader_PT: Record "BET FN Commission Calcu Hdr")
     var
-        SumCommLine_LT: Record "BET FN Commission Calcu Ln";
         CommCalcLine_LT: Record "BET FN Commission Calcu Ln";
+        SumCommLine_LT: Record "BET FN Commission Calcu Ln";
         CommissionEntry_LT: Record "BET FN Commission Entry";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         DocAmtinclVAT_LCY_L: Decimal;
@@ -302,8 +299,8 @@ codeunit 5079326 "BET FN Commission Mgt"
     var
         CommissionEntry_LT: Record "BET FN Commission Entry";
         BlockInvoiceForCommissionQst: Label 'Do You really want to block invoice "%1" for commission?', Comment = '%1';
-        ReleaseInvoiceForCommissionQst: Label 'Do You really want to release invoice "%1" for commission?', Comment = '%1';
         InvoiceAlreadyCapturedErr: Label 'The invoice "%1" is already captured in calculation document "%2".', Comment = '%1 %2';
+        ReleaseInvoiceForCommissionQst: Label 'Do You really want to release invoice "%1" for commission?', Comment = '%1';
     begin
         // beterna MTH 08.03.18
         if NoCommission_P then begin
@@ -365,15 +362,15 @@ codeunit 5079326 "BET FN Commission Mgt"
     var
         Agent_LT: Record "BET FN Agent";
         CommissionCalculationHeader_LT: Record "BET FN Commission Calcu Hdr";
-        ReplenishmentLocations_LT: Record "BET FN Replenishment Locations";
         CommissionCalculationLine_LT: Record "BET FN Commission Calcu Ln";
+        ReplenishmentLocations_LT: Record "BET FN Replenishment Locations";
         CommissionCalculation_LR: Report "BET FN Create Commission Calcu";
         FilterPage_LP: FilterPageBuilder;
-        OnlyPaidDocumentsTxt: Label 'Only payed Documents';
         CalculationPeriodTxt: Label 'Calculation Period';
-        SelectPeriodErr: Label 'Please select a period';
-        GenerateCommissionDocumentForAgentsQst: Label 'Do you want to generate Commission Document for %1 Agents?\Continue.', Comment = '%1';
         CancelledByUserErr: Label 'Canceled by User.';
+        GenerateCommissionDocumentForAgentsQst: Label 'Do you want to generate Commission Document for %1 Agents?\Continue.', Comment = '%1';
+        OnlyPaidDocumentsTxt: Label 'Only payed Documents';
+        SelectPeriodErr: Label 'Please select a period';
     begin
         // beterna MTH 08.03.18
         Agent_PT.SetRange("No Commission", false);
@@ -382,11 +379,11 @@ codeunit 5079326 "BET FN Commission Mgt"
             Error(CancelledByUserErr);
 
         FilterPage_LP.AddRecord(OnlyPaidDocumentsTxt, Agent_LT);
-        FilterPage_LP.ADdField(OnlyPaidDocumentsTxt, Agent_LT."Only Paid Documents", 'FALSE');
+        FilterPage_LP.AddField(OnlyPaidDocumentsTxt, Agent_LT."Only Paid Documents", 'FALSE');
 
         FilterPage_LP.AddRecord(CalculationPeriodTxt, ReplenishmentLocations_LT);
-        FilterPage_LP.ADdField(CalculationPeriodTxt, ReplenishmentLocations_LT."Starting Date");
-        FilterPage_LP.ADdField(CalculationPeriodTxt, ReplenishmentLocations_LT."Ending Date", Format(CalcDate('<+CM>', CalcDate('<-1M>', WorkDate()))));   //letzte Tag des letzten Monats
+        FilterPage_LP.AddField(CalculationPeriodTxt, ReplenishmentLocations_LT."Starting Date");
+        FilterPage_LP.AddField(CalculationPeriodTxt, ReplenishmentLocations_LT."Ending Date", Format(CalcDate('<+CM>', CalcDate('<-1M>', WorkDate()))));   //letzte Tag des letzten Monats
 
         if not FilterPage_LP.RunModal() then
             exit;
@@ -435,9 +432,9 @@ codeunit 5079326 "BET FN Commission Mgt"
         Agent_LT: Record "BET FN Agent";
         NewDocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
         AgentList_LP: Page "BET FN Agent List";
-        CreateManualCommissionLineQst: Label 'Do you want for the Agent (%1,%2) to create a manual commission line?\Continue.', Comment = '%1 %2';
         CancelledByUserErr: Label 'Canceled by User.';
         CommissionLineCreatedMsg: Label 'Commission Line was created.';
+        CreateManualCommissionLineQst: Label 'Do you want for the Agent (%1,%2) to create a manual commission line?\Continue.', Comment = '%1 %2';
     begin
         //BEDAV SF 04.05.15
         Agent_LT.Reset();
@@ -741,8 +738,8 @@ codeunit 5079326 "BET FN Commission Mgt"
 
     procedure ResetSalesCommissionLines(var SalesHeader_PT: Record "Sales Header")
     var
-        SalesLine_LT: Record "Sales Line";
         DocCommissionLine_LT: Record "BET FN Document Commission Ln";
+        SalesLine_LT: Record "Sales Line";
     begin
         DocCommissionLine_LT.Reset();
         DocCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");    // beterna MTH 08.03.18
@@ -800,8 +797,8 @@ codeunit 5079326 "BET FN Commission Mgt"
 
     procedure CopySalesPstdDocCommToDocComm(FromDocNo_P: Code[20]; FromLineNo_P: Integer; ToSalesLine_PT: Record "Sales Line")
     var
-        PostedDocCommissionLine_LT: Record "BET FN Posted Document Comm Ln";
         NEWDocCommissionLine_LT: Record "BET FN Document Commission Ln";
+        PostedDocCommissionLine_LT: Record "BET FN Posted Document Comm Ln";
     begin
         DeleteSalesDocCommissionLines(ToSalesLine_PT);    // beterna MTH 08.03.18
 
@@ -1019,8 +1016,8 @@ codeunit 5079326 "BET FN Commission Mgt"
 
     procedure ResetPurchCommissionLines(var PurchaseHeader: Record "Purchase Header")
     var
-        PurchaseLine_LT: Record "Purchase Line";
         DocCommissionLine_LT: Record "BET FN Document Commission Ln";
+        PurchaseLine_LT: Record "Purchase Line";
     begin
         DocCommissionLine_LT.Reset();
         DocCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");    // beterna MTH 08.03.18
@@ -1078,8 +1075,8 @@ codeunit 5079326 "BET FN Commission Mgt"
 
     procedure CopyPurchPstdDocCommToDocComm(FromDocNo_P: Code[20]; FromLineNo_P: Integer; ToPurchaseLine_PT: Record "Purchase Line")
     var
-        PostedDocCommissionLine_LT: Record "BET FN Posted Document Comm Ln";
         NEWDocCommissionLine_LT: Record "BET FN Document Commission Ln";
+        PostedDocCommissionLine_LT: Record "BET FN Posted Document Comm Ln";
     begin
         DeletePurchaseDocCommissionLines(ToPurchaseLine_PT);   // beterna MTH 08.03.18
 
@@ -1101,9 +1098,9 @@ codeunit 5079326 "BET FN Commission Mgt"
 
     procedure CreateCommissionEntrySalesInv(SalesInvLine_PT: Record "Sales Invoice Line"; SalesInvHeader_PT: Record "Sales Invoice Header"; SalesLine_PT: Record "Sales Line")
     var
-        CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
         CommissionEntry_LT: Record "BET FN Commission Entry";
         DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
+        CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
     begin
         DocumentCommissionLine_LT.Reset();
         DocumentCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");   // beterna MTH 08.03.18
@@ -1178,9 +1175,9 @@ codeunit 5079326 "BET FN Commission Mgt"
 
     procedure CreateCommissionEntrySalesCrMemo(SalesCrMemoLine_PT: Record "Sales Cr.Memo Line"; SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header"; SalesLine_PT: Record "Sales Line")
     var
-        CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
         CommissionEntry_LT: Record "BET FN Commission Entry";
         DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
+        CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
     begin
         DocumentCommissionLine_LT.Reset();
         DocumentCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");   // beterna MTH 08.03.18
@@ -1257,9 +1254,9 @@ codeunit 5079326 "BET FN Commission Mgt"
 
     procedure CreateCommissionEntryPurchaseInv(PurchInvLine_PT: Record "Purch. Inv. Line"; PurchInvHeader_PT: Record "Purch. Inv. Header"; PurchLine_PT: Record "Purchase Line")
     var
-        CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
         CommissionEntry_LT: Record "BET FN Commission Entry";
         DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
+        CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
     begin
         DocumentCommissionLine_LT.Reset();
         DocumentCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");   // beterna MTH 08.03.18
@@ -1334,9 +1331,9 @@ codeunit 5079326 "BET FN Commission Mgt"
 
     procedure CreateCommissionEntryPurchaseCrMemo(PurchCrMemoLine_PT: Record "Purch. Cr. Memo Line"; PurchCrMemoHdr_PT: Record "Purch. Cr. Memo Hdr."; PurchLine_PT: Record "Purchase Line")
     var
-        CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
         CommissionEntry_LT: Record "BET FN Commission Entry";
         DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
+        CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
     begin
         DocumentCommissionLine_LT.Reset();
         DocumentCommissionLine_LT.SetCurrentKey("Document No.", "Document Line No.", "Agent No.", Type, "Document Type");   // beterna MTH 08.03.18
@@ -1412,14 +1409,14 @@ codeunit 5079326 "BET FN Commission Mgt"
 
     procedure CreateSalesCrMemoFromComDoc(var CommCalculationHeader_PT: Record "BET FN Commission Calcu Hdr")
     var
+        Agent_LT: Record "BET FN Agent";
         CommissionLine_LT: Record "BET FN Commission Calcu Ln";
+        CommissionSetup_LT: Record "BET FN Commission Setup";
         SalesHeader_LT: Record "Sales Header";
         SalesLine_LT: Record "Sales Line";
-        Agent_LT: Record "BET FN Agent";
-        CommissionSetup_LT: Record "BET FN Commission Setup";
+        DialogManagement_LC: Codeunit "BET FN Dialog Mgt";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
         ReleaseSalesDoc_LC: Codeunit "Release Sales Document";
-        DialogManagement_LC: Codeunit "BET FN Dialog Mgt";
         SalesCreditMemo_LP: Page "Sales Credit Memo";
         NextNo_L: Integer;
         CommissionFromTxt: Label 'Commission from ';
@@ -1595,11 +1592,11 @@ codeunit 5079326 "BET FN Commission Mgt"
 
     procedure CheckCommissionHeader(CommissionHeader_PT: Record "BET FN Commission Calcu Hdr")
     var
-        CommissionLine_LT: Record "BET FN Commission Calcu Ln";
         Agent_LT: Record "BET FN Agent";
-        CreateSalesCreditMemoQst: Label 'Would you like to create a sale credit memo from commission document?';
-        CreatePurchaseInvoiceQst: Label 'Would you like to create a purchase invoice from commission document?';
+        CommissionLine_LT: Record "BET FN Commission Calcu Ln";
         AccountDocumentCreatedErr: Label 'Account Document (%1 %2) created, yet.', Comment = '%1 %2';
+        CreatePurchaseInvoiceQst: Label 'Would you like to create a purchase invoice from commission document?';
+        CreateSalesCreditMemoQst: Label 'Would you like to create a sale credit memo from commission document?';
         InvoiceAmountZeroErr: Label 'Amount for invoice has to be more than zero.';
         NoCommissionLinesCapturedErr: Label 'There are no commission lines captured.';
     begin
@@ -1649,10 +1646,10 @@ codeunit 5079326 "BET FN Commission Mgt"
 
     procedure TestPayments(var CommissionHeader_PT: Record "BET FN Commission Calcu Hdr")
     var
-        CommissionLine_LT: Record "BET FN Commission Calcu Ln";
-        CommissionLine2_LT: Record "BET FN Commission Calcu Ln";
-        CustLedgerEntry_LT: Record "Cust. Ledger Entry";
         Agent_LT: Record "BET FN Agent";
+        CommissionLine2_LT: Record "BET FN Commission Calcu Ln";
+        CommissionLine_LT: Record "BET FN Commission Calcu Ln";
+        CustLedgerEntry_LT: Record "Cust. Ledger Entry";
     begin
         CommissionLine_LT.Reset();
         CommissionLine_LT.SetCurrentKey("Document No.", Indentation);    // beterna MTH 08.03.18
@@ -1743,8 +1740,8 @@ codeunit 5079326 "BET FN Commission Mgt"
 
     procedure RewriteSalesLineCommissionLinesFromBuffer(OldSalesLine_PT: Record "Sales Line"; NewSalesLine_PT: Record "Sales Line")
     var
-        TempDocumentCommissionLine_LTT: Record "BET FN Document Commission Ln" temporary;
         DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
+        TempDocumentCommissionLine_LTT: Record "BET FN Document Commission Ln" temporary;
         DocCommissionLineBuffer_LC: Codeunit "BET FN Document Comm Ln Buf";
     begin
         // beterna SKe 05.09.2019
@@ -1779,8 +1776,8 @@ codeunit 5079326 "BET FN Commission Mgt"
 
     procedure RewritePurchLineCommissionLinesFromBuffer(OldPurchaseLine_PT: Record "Purchase Line"; NewPurchaseLine_PT: Record "Purchase Line")
     var
-        TempDocumentCommissionLine_LTT: Record "BET FN Document Commission Ln" temporary;
         DocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
+        TempDocumentCommissionLine_LTT: Record "BET FN Document Commission Ln" temporary;
         DocCommissionLineBuffer_LC: Codeunit "BET FN Document Comm Ln Buf";
     begin
         // beterna SKe 06.02.2020

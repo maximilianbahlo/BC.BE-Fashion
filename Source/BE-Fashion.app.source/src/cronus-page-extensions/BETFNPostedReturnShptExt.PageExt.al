@@ -17,9 +17,9 @@ pageextension 5407810 "BET FN Posted Return Shpt Ext" extends "Posted Return Shi
             {
                 ApplicationArea = All;
                 Caption = 'OUT DESADV';
-                Tooltip = 'OUT DESADV';
+                ToolTip = 'OUT DESADV';
                 Image = View;
-                RunObject = Page "BET FN EDI Export Handler List";
+                RunObject = page "BET FN EDI Export Handler List";
                 RunPageLink = "Source Type" = const(6650),
                                   "Source No." = field("No.");
             }
@@ -31,7 +31,7 @@ pageextension 5407810 "BET FN Posted Return Shpt Ext" extends "Posted Return Shi
             {
                 ApplicationArea = All;
                 Caption = 'Create OUT DESADV';
-                Tooltip = 'Create OUT DESADV';
+                ToolTip = 'Create OUT DESADV';
                 Image = CreateDocument;
 
                 trigger OnAction()

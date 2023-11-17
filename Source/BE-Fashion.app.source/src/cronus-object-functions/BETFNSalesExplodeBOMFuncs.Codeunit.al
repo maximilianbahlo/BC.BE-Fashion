@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5232576 "BET FN Sales Explode BOM Funcs"
 {
-    // beterna SKe 08.08.2019 - erstellt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     /// <summary>
     /// Prüfen: BOM kann nur aufgelöst werden, wenn Variantencode angegeben ist.

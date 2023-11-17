@@ -16,13 +16,11 @@ table 5594073 "BET FN Value Added Serv.GrLine"
         field(1; "VAS Group Code"; Code[20])
         {
             Caption = 'VAS Group Code';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Value Added Serv. Group";
         }
         field(2; "Value Added Service Code"; Code[20])
         {
             Caption = 'Value Added Service Code';
-            DataClassification = CustomerContent;
             NotBlank = true;
             TableRelation = "BET FN Value Added Service";
 
@@ -53,7 +51,6 @@ table 5594073 "BET FN Value Added Serv.GrLine"
         field(5; Sequence; Integer)
         {
             Caption = 'Sequence';
-            DataClassification = CustomerContent;
         }
     }
 
@@ -65,7 +62,7 @@ table 5594073 "BET FN Value Added Serv.GrLine"
         }
         key(Key2; Sequence)
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
     }
 

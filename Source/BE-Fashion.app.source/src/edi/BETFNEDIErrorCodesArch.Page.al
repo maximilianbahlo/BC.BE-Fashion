@@ -15,34 +15,29 @@ page 5407757 "BET FN EDI Error Codes  Arch"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Source No."; Rec."Source No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source No.';
+                    ToolTip = 'Specifies the Source No.';
                 }
                 field("Source Line No."; Rec."Source Line No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Line No.';
+                    ToolTip = 'Specifies the Source Line No.';
                 }
                 field("Error Code"; Rec."Error Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Error Code.';
+                    ToolTip = 'Specifies the Error Code.';
                 }
                 field("Error Description"; Rec."Error Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Error Description.';
+                    ToolTip = 'Specifies the Error Description.';
                 }
                 field("Version No."; Rec."Version No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Version No.';
+                    ToolTip = 'Specifies the Version No.';
                 }
             }
         }

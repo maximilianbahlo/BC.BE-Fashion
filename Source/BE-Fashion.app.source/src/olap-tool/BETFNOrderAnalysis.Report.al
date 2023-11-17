@@ -210,7 +210,7 @@ report 5407617 "BET FN Order Analysis"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group("Evaluation Period")
                 {
@@ -574,33 +574,33 @@ report 5407617 "BET FN Order Analysis"
     end;
 
     var
-        BETFNParameterOrderAnaly: Record "BET FN Parameter Order Analy";
         // ResultsOrderAnalysis: Record "Results Order Analysis";
         BETFNOLAPSetup: Record "BET FN OLAP Setup";
+        BETFNParameterOrderAnaly: Record "BET FN Parameter Order Analy";
         BETFNOLAPMgt: Codeunit "BET FN OLAP Mgt";
         Apostrophe: Char;
+        BrandVar: Code[10];
+        ItemCategoryCode: Code[20];
+        DeliveryDateFrom: Date;
+        DeliveryDateTo: Date;
+        OrderDateFrom: Date;
+        OrderDateTo: Date;
         ListID: Integer;
         RequestID: Integer;
+        CompanyName: Text;
+        DeliveryDateFilterText: Text;
+        ItemDescription: Text;
+        OrderDateFilterText: Text;
+        ReportName: Text;
+        ServerName: Text;
+        VendorName: Text;
         BrandFilterText: Text[250];
         DivisionFilterText: Text[250];
-        ItemFilterText: Text[250];
         ItemCategoryFilterText: Text[250];
+        ItemFilterText: Text[250];
         LocationFilterText: Text[250];
         MainWaregroupFilterText: Text[250];
         OrderTypeFilterText: Text[250];
         SeasonFilterText: Text[250];
         VendorFilterText: Text[250];
-        ReportName: Text;
-        ServerName: Text;
-        CompanyName: Text;
-        ItemDescription: Text;
-        VendorName: Text;
-        DeliveryDateFrom: Date;
-        DeliveryDateTo: Date;
-        OrderDateFrom: Date;
-        OrderDateTo: Date;
-        DeliveryDateFilterText: Text;
-        OrderDateFilterText: Text;
-        ItemCategoryCode: Code[20];
-        BrandVar: Code[10];
 }

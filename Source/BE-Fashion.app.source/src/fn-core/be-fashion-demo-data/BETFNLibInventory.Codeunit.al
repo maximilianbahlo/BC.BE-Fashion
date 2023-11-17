@@ -7,10 +7,10 @@ codeunit 5079289 "BET FN Lib. Inventory"
 
     procedure CreateItemWithoutVAT(var Item: Record Item)
     var
-        InventorySetup: Record "Inventory Setup";
-        ItemUnitOfMeasure: Record "Item Unit of Measure";
         GeneralPostingSetup: Record "General Posting Setup";
         InventoryPostingGroup: Record "Inventory Posting Group";
+        InventorySetup: Record "Inventory Setup";
+        ItemUnitOfMeasure: Record "Item Unit of Measure";
         TaxGroup: Record "Tax Group";
     begin
         ItemNoSeriesSetup(InventorySetup);

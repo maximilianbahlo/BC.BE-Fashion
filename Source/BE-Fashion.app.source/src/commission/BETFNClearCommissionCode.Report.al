@@ -43,7 +43,7 @@ report 5079200 "BET FN Clear Commission Code"
         }
         dataitem("Sales Cr.Memo Header"; "Sales Cr.Memo Header")
         {
-            DataItemTableView = SORTING("No.");
+            DataItemTableView = sorting("No.");
 
             trigger OnPreDataItem()
             begin
@@ -54,7 +54,7 @@ report 5079200 "BET FN Clear Commission Code"
         }
         dataitem("Sales Cr.Memo Line"; "Sales Cr.Memo Line")
         {
-            DataItemTableView = SORTING("Document No.", "Line No.");
+            DataItemTableView = sorting("Document No.", "Line No.");
 
             trigger OnPreDataItem()
             begin

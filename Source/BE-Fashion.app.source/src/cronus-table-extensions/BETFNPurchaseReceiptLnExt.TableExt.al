@@ -80,7 +80,7 @@ tableextension 5232567 "BET FN Purchase Receipt Ln Ext" extends "Purch. Rcpt. Li
         {
             DataClassification = CustomerContent;
             Caption = 'Lot Code';
-            TableRelation = "BET FN Lot Header"."Lot Code" WHERE("Item No." = field("No."));
+            TableRelation = "BET FN Lot Header"."Lot Code" where("Item No." = field("No."));
         }
         field(5079218; "BET FN Lot Quantity"; Decimal)
         {
@@ -103,7 +103,7 @@ tableextension 5232567 "BET FN Purchase Receipt Ln Ext" extends "Purch. Rcpt. Li
             TableRelation = if (Type = const(Item),
                                 "No." = filter(<> '')) "BET FN EAN".Code where("Item No." = field("No."))
             else
-            if (Type = CONST(Item),
+            if (Type = const(Item),
                                          "No." = filter(= '')) "BET FN EAN".Code;
             ValidateTableRelation = false;
         }

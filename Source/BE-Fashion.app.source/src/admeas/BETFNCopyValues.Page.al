@@ -7,18 +7,18 @@ page 5138704 "BET FN Copy Values"
     Caption = 'Coyp Values';
     PageType = Card;
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("From Column"; FromColumn)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the From Column.';
+                    ToolTip = 'Specifies the From Column.';
                     Caption = 'From Column';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -37,8 +37,7 @@ page 5138704 "BET FN Copy Values"
                 }
                 field("To Column"; ToColumn)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the To Column.';
+                    ToolTip = 'Specifies the To Column.';
                     Caption = 'To Column';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -65,8 +64,8 @@ page 5138704 "BET FN Copy Values"
 
     var
         FromColumn: Code[20];
-        ToColumn: Code[20];
         TemplateColumnHeader_G: Code[20];
+        ToColumn: Code[20];
 
     procedure TransferTemplateColumnHeader(TemplateColumnHeader_P: Code[20])
     begin

@@ -425,7 +425,7 @@ report 5138644 "BET FN Cost Of BOM"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -490,42 +490,42 @@ report 5138644 "BET FN Cost Of BOM"
     }
 
     var
-        ProdBOM: Record "Production BOM Header";
-        BomComponent: array[99] of Record "Production BOM Line";
-        UpperLevelItem: Record Item;
-        CompItem: Record Item;
-        ModelVariant_GT: Record "Item Variant";
-        Item_GT: Record Item;
-        IngredientVariant_GT: Record "Item Variant";
         TempCostOfBOM_GTT: Record "BET FN Cost Of BOM" temporary;
         TempCostOfBOMAtachLine_GTT: Record "BET FN Cost Of BOM" temporary;
+        CompItem: Record Item;
+        Item_GT: Record Item;
+        UpperLevelItem: Record Item;
+        IngredientVariant_GT: Record "Item Variant";
+        ModelVariant_GT: Record "Item Variant";
+        ProdBOM: Record "Production BOM Header";
+        BomComponent: array[99] of Record "Production BOM Line";
         UOMMgt: Codeunit "Unit of Measure Management";
         VersionMgt: Codeunit VersionManagement;
-        AsOfLbl: Label 'As of ';
-        ItemFilter: Text[250];
-        "Calc.Date": Date;
-        NoListType: array[99] of Option Item,"Production BOM";
-        NoList: array[99] of Code[20];
-        VersionCode: array[99] of Code[10];
-        Quantity: array[99] of Decimal;
-        QtyPerUnitOfMeasure: Decimal;
-        Level: Integer;
-        NextLevel: Integer;
-        BOMQty: Decimal;
-        ModelVariant_G: Code[10];
-        ItemNo_G: Code[20];
-        LineNo_G: Integer;
         FirstLineZeile_G: Boolean;
+        ModelVariant_G: Code[10];
+        VersionCode: array[99] of Code[10];
+        ItemNo_G: Code[20];
+        NoList: array[99] of Code[20];
         NoToPrint_G: Code[20];
-        Quantity_Explosion_of_BOMCaptionLbl: Label 'Quantity Explosion of BOM';
-        CurrReport_PAGENOCaptionLbl: Label 'Page';
-        BOMQtyCaptionLbl: Label 'Total Qty.';
-        BomComponent_Level__DescriptionCaptionLbl: Label 'Description';
-        BomComponent_Level___No__CaptionLbl: Label 'No.';
-        PADSTR____Level________FORMAT_Level_CaptionLbl: Label 'Level';
-        "StückpreisCaptionLbl": Label 'Unit Price';
-        ColourCaptionLbl: Label 'Colour';
-        SizeCaptionLbl: Label 'Size';
+        "Calc.Date": Date;
+        BOMQty: Decimal;
+        QtyPerUnitOfMeasure: Decimal;
+        Quantity: array[99] of Decimal;
+        Level: Integer;
+        LineNo_G: Integer;
+        NextLevel: Integer;
         AmountCaptionLbl: Label 'Amount';
+        AsOfLbl: Label 'As of ';
+        BomComponent_Level___No__CaptionLbl: Label 'No.';
+        BomComponent_Level__DescriptionCaptionLbl: Label 'Description';
+        BOMQtyCaptionLbl: Label 'Total Qty.';
+        ColourCaptionLbl: Label 'Colour';
+        CurrReport_PAGENOCaptionLbl: Label 'Page';
+        PADSTR____Level________FORMAT_Level_CaptionLbl: Label 'Level';
+        Quantity_Explosion_of_BOMCaptionLbl: Label 'Quantity Explosion of BOM';
+        SizeCaptionLbl: Label 'Size';
+        "StückpreisCaptionLbl": Label 'Unit Price';
+        NoListType: array[99] of Option Item,"Production BOM";
+        ItemFilter: Text[250];
 }
 

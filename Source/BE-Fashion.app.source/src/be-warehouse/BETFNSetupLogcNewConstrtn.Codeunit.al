@@ -536,14 +536,14 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
         Location_LT: Record Location;
+        Value2_l: Code[10];
+        Value_l: Decimal;
+        Ebene_L: Integer;
         Gasse_L: Integer;
         Zeile_L: Integer;
-        Ebene_L: Integer;
+        Ebene2_L: Text[30];
         Gasse2_L: Text[30];
         Zeile2_L: Text[30];
-        Ebene2_L: Text[30];
-        Value_l: Decimal;
-        Value2_l: Code[10];
     begin
         BEWarehouseSetup_LT.Get();
 
@@ -832,11 +832,11 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
 
     procedure "90-ZonenGruppenVerfügBestand"()
     var
-        ZoneGroup_LT: Record "BET FN Zone Group";
         ZoneAssigned_LT: Record "BET FN Zone Assigned";
-        Zone_LT: Record Zone;
-        Location_LT: Record Location;
+        ZoneGroup_LT: Record "BET FN Zone Group";
         Bin_LT: Record Bin;
+        Location_LT: Record Location;
+        Zone_LT: Record Zone;
     begin
         //für Berechnung der Verfügbarkeit Zonengruppen anlegen
 
@@ -900,8 +900,8 @@ codeunit 5079213 "BET FN Setup Logc New Constrtn"
 
     procedure "100-ZonenGruppeZuteilung"()
     var
-        ZoneGroup_LT: Record "BET FN Zone Group";
         ZoneAssigned_LT: Record "BET FN Zone Assigned";
+        ZoneGroup_LT: Record "BET FN Zone Group";
         Location_LT: Record Location;
     begin
         //Zuteilung Zonengruppen Bestand

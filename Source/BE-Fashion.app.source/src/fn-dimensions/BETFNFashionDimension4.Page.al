@@ -12,33 +12,29 @@ page 5079380 "BET FN Fashion Dimension 4"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -61,7 +57,7 @@ page 5079380 "BET FN Fashion Dimension 4"
     end;
 
     var
-        FashionSetup_GT: Record "BET FN Fashion Setup";
         FashionDim_GT: Record "BET FN Fashion Dimensions";
+        FashionSetup_GT: Record "BET FN Fashion Setup";
 }
 

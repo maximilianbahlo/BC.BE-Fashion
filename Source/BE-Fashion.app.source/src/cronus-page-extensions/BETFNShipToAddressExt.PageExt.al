@@ -11,7 +11,7 @@ pageextension 5079215 "BET FN Ship To Address Ext" extends "Ship-to Address"
             field("BET FN Name 2"; Rec."Name 2")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Name 2.';
+                ToolTip = 'Specifies the Name 2.';
             }
         }
 
@@ -20,18 +20,18 @@ pageextension 5079215 "BET FN Ship To Address Ext" extends "Ship-to Address"
             field("BET FN Distribution Center"; Rec."BET FN Distribution Center")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Distribution Center.';
+                ToolTip = 'Specifies the Distribution Center.';
             }
             field("BET FN Src Shp To Addr Cust No"; Rec."BET FN Src Shp To Addr Cust No")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Source Ship-to-Address Customer No.';
+                ToolTip = 'Specifies the Source Ship-to-Address Customer No.';
                 Editable = false;
             }
             field("BET FN Source Ship To Code"; Rec."BET FN Source Ship To Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Source Ship-to Code.';
+                ToolTip = 'Specifies the Source Ship-to Code.';
                 Editable = false;
             }
         }
@@ -44,7 +44,7 @@ pageextension 5079215 "BET FN Ship To Address Ext" extends "Ship-to Address"
                 field("BET FN No Of GLN"; Rec."BET FN No Of GLN")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the number of GLN.';
+                    ToolTip = 'Specifies the number of GLN.';
                 }
             }
         }

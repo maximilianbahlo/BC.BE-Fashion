@@ -16,49 +16,43 @@ page 5232706 "BET FN Control Lines WWS"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field(Company; Rec.Company)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Company.';
+                    ToolTip = 'Specifies the Company.';
                 }
                 field("S. Shpt. Shipped Not Invoiced"; Rec."S. Shpt. Shipped Not Invoiced")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Shipments that are shipped and not invoiced.';
+                    ToolTip = 'Specifies the Sales Shipments that are shipped and not invoiced.';
                 }
                 field("P. Rcpt. Received Not Invoiced"; Rec."P. Rcpt. Received Not Invoiced")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchase Receipts that are received and not invoiced.';
+                    ToolTip = 'Specifies the Purchase Receipts that are received and not invoiced.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079200; Notes)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079201; Links)
             {
-                ApplicationArea = All;
             }
         }
     }
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Update View")
             {
-                ApplicationArea = All;
                 Caption = 'Update View';
-                Tooltip = 'Update View';
+                ToolTip = 'Update View';
                 Image = Recalculate;
 
                 trigger OnAction()
@@ -68,17 +62,16 @@ page 5232706 "BET FN Control Lines WWS"
                 end;
             }
         }
-        area(navigation)
+        area(Navigation)
         {
             action("Controll Line Company Setup")
             {
-                ApplicationArea = All;
                 Caption = 'Controll Line Company Setup';
-                Tooltip = 'Controll Line Company Setup';
+                ToolTip = 'Controll Line Company Setup';
                 Image = SetupLines;
                 //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
                 //PromotedIsBig = true;
-                RunObject = Page "BET FN Control Line Co Setup";
+                RunObject = page "BET FN Control Line Co Setup";
             }
         }
         area(Promoted)

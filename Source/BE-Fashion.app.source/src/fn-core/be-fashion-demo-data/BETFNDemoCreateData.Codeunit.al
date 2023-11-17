@@ -7,19 +7,16 @@ codeunit 5079287 "BET FN Demo Create Data"
     var
         BETFNDemoLibraryInventory: Codeunit "BET FN Demo Library Inventory";
 
-    trigger OnRun()
-    begin
-    end;
 
     procedure CreateFNDemoData(CheckStatus: Boolean)
     var
         Dialog: Dialog;
-        CreateFNDemoData_Lbl: label 'Create BE-terna Fashion Demo Data';
+        CreateFNDemoData_Lbl: Label 'Create BE-terna Fashion Demo Data';
     begin
         if not CheckStatus then
             exit;
 
-        Dialog.open(CreateFNDemoData_Lbl);
+        Dialog.Open(CreateFNDemoData_Lbl);
         // insert empty setup tables
         CheckNewSalePriceFeatureEnabled();
 
@@ -176,21 +173,21 @@ codeunit 5079287 "BET FN Demo Create Data"
 
     local procedure InsertSetupTables()
     var
-        SalesReceivablesSetup: Record "Sales & Receivables Setup";
-        WarehouseSetup: Record "Warehouse Setup";
-        PurchasesPayablesSetup: Record "Purchases & Payables Setup";
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
+        BETFNCommissionSetup: Record "BET FN Commission Setup";
+        BETFNEDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup";
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
+        BETFNItemRequestSetup: Record "BET FN Item Request Setup";
+        BETFNPDMSetup: Record "BET FN PDM Setup";
+        BETFNQualityCheckSetup: Record "BET FN Quality Check Setup";
+        CompanyInformation: Record "Company Information";
         GeneralLedgerSetup: Record "General Ledger Setup";
         InventorySetup: Record "Inventory Setup";
-        CompanyInformation: Record "Company Information";
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
-        BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
-        BETFNEDISetup: Record "BET FN EDI Setup";
-        BETFNEDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup";
-        BETFNQualityCheckSetup: Record "BET FN Quality Check Setup";
-        BETFNPDMSetup: Record "BET FN PDM Setup";
-        BETFNCommissionSetup: Record "BET FN Commission Setup";
-        BETFNItemRequestSetup: Record "BET FN Item Request Setup";
+        PurchasesPayablesSetup: Record "Purchases & Payables Setup";
+        SalesReceivablesSetup: Record "Sales & Receivables Setup";
+        WarehouseSetup: Record "Warehouse Setup";
     begin
         // beterna SKe 18.12.2019
         // Creates initial empty setup records
@@ -282,9 +279,9 @@ codeunit 5079287 "BET FN Demo Create Data"
 
     procedure CreatePostingGroupSetup()
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         GenBusinessPostingGroup: Record "Gen. Business Posting Group";
         InventoryPostingGroup: Record "Inventory Posting Group";
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // Creates FN Posting Group Setup
 
@@ -310,8 +307,8 @@ codeunit 5079287 "BET FN Demo Create Data"
 
     local procedure CreateCustomerPriceGroups()
     var
-        CustomerPriceGroup: Record "Customer Price Group";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
+        CustomerPriceGroup: Record "Customer Price Group";
     begin
         // Create FN Customer Price Groups
         BETFNDemoLibraryInventory.CreateCustomerPriceGroup(CustomerPriceGroup, 'OS_AT', 'Online Shop Österreich', '', '', true, true, true);
@@ -337,16 +334,16 @@ codeunit 5079287 "BET FN Demo Create Data"
 
     local procedure CreateNoSeries()
     var
+        BETFNCommissionSetup: Record "BET FN Commission Setup";
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNItemRequestSetup: Record "BET FN Item Request Setup";
+        BETFNPDMSetup: Record "BET FN PDM Setup";
         InventorySetup: Record "Inventory Setup";
         NoSeries: Record "No. Series";
         PurchasesPayablesSetup: Record "Purchases & Payables Setup";
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
         WarehouseSetup: Record "Warehouse Setup";
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-        BETFNEDISetup: Record "BET FN EDI Setup";
-        BETFNCommissionSetup: Record "BET FN Commission Setup";
-        BETFNPDMSetup: Record "BET FN PDM Setup";
-        BETFNItemRequestSetup: Record "BET FN Item Request Setup";
     begin
         // Sales & Receivables Setup
         SalesReceivablesSetup.Get();
@@ -987,8 +984,8 @@ codeunit 5079287 "BET FN Demo Create Data"
 
     procedure CreateTransitLocations(var Location: Record Location)
     var
-        TransLocation: Record Location;
         NoTransitLocation: Record Location;
+        TransLocation: Record Location;
         Route: Record "Transfer Route";
         TransLocationString: Code[10];
     begin
@@ -1220,9 +1217,9 @@ codeunit 5079287 "BET FN Demo Create Data"
         SetupSingleReport(Enum::"Report Selection Usage"::"S.Ret.Rcpt.", 5079231);
         SetupSingleReport(Enum::"Report Selection Usage"::"P.Order", 5079320);
         SetupSingleReport(Enum::"Report Selection Usage"::"P.Return", 5079321);
-        SetupSingleReport(Enum::"Report Selection Usage"::"Inv1", 5079397);
-        SetupSingleReport(Enum::"Report Selection Usage"::"Inv2", 5079398);
-        SetupSingleReport(Enum::"Report Selection Usage"::"Inv3", 5079399);
+        SetupSingleReport(Enum::"Report Selection Usage"::Inv1, 5079397);
+        SetupSingleReport(Enum::"Report Selection Usage"::Inv2, 5079398);
+        SetupSingleReport(Enum::"Report Selection Usage"::Inv3, 5079399);
         SetupSingleReport(Enum::"Report Selection Usage"::"S.Order", 5079400);
         SetupSingleReport(Enum::"Report Selection Usage"::"S.Invoice", 5079401);
         SetupSingleReport(Enum::"Report Selection Usage"::"S.Shipment", 5079402);
@@ -1613,8 +1610,8 @@ codeunit 5079287 "BET FN Demo Create Data"
     /// </summary>
     procedure CreateSizesAssigned()
     var
-        BETFNSizesAssigned: Record "BET FN Sizes Assigned";
         BETFNSizeRunsTotal: Record "BET FN Size Runs Total";
+        BETFNSizesAssigned: Record "BET FN Sizes Assigned";
     begin
         // Assign sizes
         if BETFNSizeRunsTotal.FindSet() then
@@ -2611,8 +2608,8 @@ codeunit 5079287 "BET FN Demo Create Data"
     /// <param name="BETFNBrand"></param>
     procedure CreateSeasons()
     var
-        BETFNSeason: Record "BET FN Season";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNSeason: Record "BET FN Season";
     begin
         Clear(BETFNSeason);
         BETFNDemoLibraryInventory.CreateSeasonsFNDemo(BETFNSeason, '19/0', 'Gesamtjahr 2019', 20190101D, 20191231D, 0, '');
@@ -2643,8 +2640,8 @@ codeunit 5079287 "BET FN Demo Create Data"
     /// </summary>
     procedure CreateDivisions()
     var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNDivision: Record "BET FN Division";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Division used" := true;
@@ -3156,8 +3153,8 @@ codeunit 5079287 "BET FN Demo Create Data"
     /// </summary>
     procedure CreateFashionDimensions()
     var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNFashionDimensions: Record "BET FN Fashion Dimensions";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         if BETFNFashionSetup.Get() then begin
             BETFNFashionSetup.FDim1 := 'KF';
@@ -3450,9 +3447,9 @@ codeunit 5079287 "BET FN Demo Create Data"
     /// </summary>
     procedure CreateDemoItems()
     var
+        BETFNFashionDocument: Record "BET FN Fashion Document";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
-        BETFNFashionDocument: Record "BET FN Fashion Document";
         ColourCodeArray: array[10] of Code[35];
         CountMax: Integer;
         ColourFilter: Text;

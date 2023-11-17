@@ -23,9 +23,9 @@ report 5079206 "BET FN Package Scan Received"
             trigger OnAfterGetRecord()
             var
                 BETFNFashionSetup: Record "BET FN Fashion Setup";
-                BETFNFormatAddressFuncs: Codeunit "BET FN Format Address Funcs";
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
+                BETFNFormatAddressFuncs: Codeunit "BET FN Format Address Funcs";
             begin
                 BETFNFormatAddressFuncs.PackageArchiveReceivingAddr_FN(StoreAddr, BETFNPackageHeaderArchive);
 
@@ -42,6 +42,6 @@ report 5079206 "BET FN Package Scan Received"
     }
 
     var
-        StoreAddr: array[8] of Text[50];
         PackageNoBase64: Text;
+        StoreAddr: array[8] of Text[50];
 }

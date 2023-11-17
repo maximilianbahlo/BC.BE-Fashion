@@ -9,18 +9,17 @@ page 5407721 "BET FN MDE Bin Information"
     SourceTable = Bin;
     SourceTableTemporary = true;
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
             {
-                ApplicationArea = All;
             }
             usercontrol(BETADDButton; "BET ADD Button")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -34,7 +33,6 @@ page 5407721 "BET FN MDE Bin Information"
             }
             usercontrol(BETFNScanField; "BET ADD ScanField")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -48,7 +46,6 @@ page 5407721 "BET FN MDE Bin Information"
             }
             field("Bin_GT.Code"; Bin_GT.Code)
             {
-                ApplicationArea = All;
                 Caption = 'Bin';
                 Style = Strong;
                 StyleExpr = true;
@@ -56,31 +53,26 @@ page 5407721 "BET FN MDE Bin Information"
             }
             field(LocationCode; Bin_GT."Location Code")
             {
-                ApplicationArea = All;
                 Caption = 'Location Code';
                 ToolTip = 'Specifies the Location from the bin.';
             }
             field(ZoneCode; Bin_GT."Zone Code")
             {
-                ApplicationArea = All;
                 Caption = 'Zone Code';
                 ToolTip = 'Specifies the Zone from the Bin.';
             }
             field("Bin_GT.Empty"; Bin_GT.Empty)
             {
-                ApplicationArea = All;
                 Caption = 'Is Empty';
                 ToolTip = 'Specifies whether the bin is empty.';
             }
             field(NoOfSKUs; Bin_GT."BET FN No Of Bin Contents")
             {
-                ApplicationArea = All;
                 Caption = 'No. of SKUs';
                 ToolTip = 'Specifies no. of variants on this bin.';
             }
             field(LastPhysInvDate; Bin_GT."BET FN Last Physical Invt Date")
             {
-                ApplicationArea = All;
                 Caption = 'Last Phys. Inv. Date';
                 ToolTip = 'Specifies the last inventory date on this bin.';
             }
@@ -89,11 +81,10 @@ page 5407721 "BET FN MDE Bin Information"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             action(Statistics)
             {
-                ApplicationArea = All;
                 Caption = 'Bins';
                 Image = Bins;
                 ToolTip = 'Specifies the Bins.';
@@ -125,8 +116,8 @@ page 5407721 "BET FN MDE Bin Information"
         MDEInformationMgt_GC: Codeunit "BET FN MDE Information Mgt";
         DeactivateScan_G: Boolean;
         LocationCode_G: Code[10];
-        ValueIsNotValidErr: Label '%1 %2 is not valid.', Comment = '%1, %2';
         BinContentLbl: Label 'Bin';
+        ValueIsNotValidErr: Label '%1 %2 is not valid.', Comment = '%1, %2';
 
     /// <summary>
     /// Initializes the Button controladdin.

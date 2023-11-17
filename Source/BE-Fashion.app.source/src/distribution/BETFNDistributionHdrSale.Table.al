@@ -13,15 +13,14 @@ table 5079291 "BET FN Distribution Hdr Sale"
 
     Caption = 'Distribution Header Sale';
     DataCaptionFields = "Allocation Type", "No.", "Item No.", "Item Description";
-    DrillDownPageID = "BET FN Distribution Order List";
-    LookupPageID = "BET FN Distribution Order List";
+    DrillDownPageId = "BET FN Distribution Order List";
+    LookupPageId = "BET FN Distribution Order List";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Allocation Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Allocation Type';
             Editable = false;
             OptionCaption = 'Inventory,Receivable';
@@ -29,7 +28,6 @@ table 5079291 "BET FN Distribution Hdr Sale"
         }
         field(2; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
             Editable = false;
 
@@ -44,20 +42,18 @@ table 5079291 "BET FN Distribution Hdr Sale"
         }
         field(3; Description; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(4; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             Editable = false;
             TableRelation = Item;
 
             trigger OnValidate()
             var
-                SizeRunAssi_LT: Record "BET FN Size Runs Assigned";
                 ColourAssi_LT: Record "BET FN Colours Assigned";
+                SizeRunAssi_LT: Record "BET FN Size Runs Assigned";
             begin
                 if ("Item No." <> '') and
                   ("Allocation Type" in ["Allocation Type"::Inventory, "Allocation Type"::Receivable])
@@ -76,7 +72,6 @@ table 5079291 "BET FN Distribution Hdr Sale"
         }
         field(5; "Distribute %"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Distribute %';
             InitValue = 100;
 
@@ -91,14 +86,12 @@ table 5079291 "BET FN Distribution Hdr Sale"
         }
         field(6; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             Editable = false;
             TableRelation = "BET FN Size Runs Assigned" where("Item No." = field("Item No."));
         }
         field(7; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             Editable = false;
@@ -106,19 +99,16 @@ table 5079291 "BET FN Distribution Hdr Sale"
         }
         field(8; "Distribute from Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Distribute from Location Code';
             Editable = false;
             TableRelation = Location;
         }
         field(9; "Inventory Filter"; Text[250])
         {
-            DataClassification = CustomerContent;
             Caption = 'Inventory Filter';
         }
         field(10; "Shipment Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Shipment Date';
 
             trigger OnValidate()
@@ -130,13 +120,11 @@ table 5079291 "BET FN Distribution Hdr Sale"
         }
         field(21; "Qty. of Proposal Lines"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Qty. Of Proposal Lines';
             InitValue = 2;
         }
         field(23; "Distribution Option"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Distribution Option';
             InitValue = Ranking;
             OptionCaption = 'Proposal,Packing Unit,Ranking';
@@ -171,7 +159,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
         field(26; "Colour Description"; Text[50])
         {
 
-            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" WHERE("Item No." = field("Item No."),
+            CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
                                                                                 "Colour Code" = field(Colour)));
             Caption = 'Colour Description';
             Description = 'BEDAV USC 15.10.15 Text30 => Text50';
@@ -180,7 +168,6 @@ table 5079291 "BET FN Distribution Hdr Sale"
         }
         field(66; "No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             Editable = false;
@@ -188,13 +175,11 @@ table 5079291 "BET FN Distribution Hdr Sale"
         }
         field(100; "Document Type"; Enum "Sales Document Type")
         {
-            DataClassification = CustomerContent;
             Caption = 'Document Type';
             Editable = false;
         }
         field(101; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
             Editable = false;
             TableRelation = "Sales Header"."No." where("Document Type" = field("Document Type"));
@@ -210,7 +195,6 @@ table 5079291 "BET FN Distribution Hdr Sale"
         }
         field(102; "Sell-to Customer No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Sell-to Customer No.';
             Editable = false;
             TableRelation = Customer;
@@ -227,7 +211,6 @@ table 5079291 "BET FN Distribution Hdr Sale"
         }
         field(103; "Item Allocation Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Item Allocation Type';
             OptionCaption = 'Size,Lot';
             OptionMembers = Size,Lot,Branch;
@@ -252,7 +235,6 @@ table 5079291 "BET FN Distribution Hdr Sale"
         }
         field(104; "Contract Quantity"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Contract Quantity';
             InitValue = true;
         }
@@ -355,21 +337,21 @@ table 5079291 "BET FN Distribution Hdr Sale"
     end;
 
     var
+        TempColour_GT: Record "BET FN Colours Assigned" temporary;
+        DistribHeader_GT: Record "BET FN Distribution Hdr Sale";
         DistributionHeader_GT: Record "BET FN Distribution Hdr Sale";
         DistributionLine_GT: Record "BET FN Distribution Line Sale";
         FashionSetup_GT: Record "BET FN Fashion Setup";
-        Item_GT: Record Item;
-        DistribHeader_GT: Record "BET FN Distribution Hdr Sale";
-        TempItem_GT: Record Item temporary;
         TempSizeRun_GT: Record "BET FN Size Runs Assigned" temporary;
-        TempColour_GT: Record "BET FN Colours Assigned" temporary;
         TempSize_GT: Record "BET FN Sizes Assigned" temporary;
+        Item_GT: Record Item;
+        TempItem_GT: Record Item temporary;
         NoSeriesMgmt_GC: Codeunit NoSeriesManagement;
-        SizeCode_G: array[30] of Code[10];
         LotCode_G: array[30] of Code[10];
-        NextLineNo_G: Integer;
-        AssignedTo_G: Integer;
+        SizeCode_G: array[30] of Code[10];
         InventoryQty_G: array[3, 30] of Decimal;
+        AssignedTo_G: Integer;
+        NextLineNo_G: Integer;
 
     procedure AssistEdit(OldDistributionHeader_PT: Record "BET FN Distribution Hdr Sale"): Boolean
     begin
@@ -401,10 +383,10 @@ table 5079291 "BET FN Distribution Hdr Sale"
     procedure UpdateDistributionLines(ChangedFieldName_P: Text[100]; AskQuestion_P: Boolean)
     var
         DistributionLine_LT: Record "BET FN Distribution Line Sale";
-        Question_L: Text[250];
         UpdateLines_L: Boolean;
-        YouHaveModifiedMsg: Label 'You have modified %1.\\', Comment = '%1';
         UpdateLinesQst: Label 'Do you want to update the lines?';
+        YouHaveModifiedMsg: Label 'You have modified %1.\\', Comment = '%1';
+        Question_L: Text[250];
     begin
         if DistributionLinesExist() and AskQuestion_P then begin
             Question_L := StrSubstNo(
@@ -473,11 +455,11 @@ table 5079291 "BET FN Distribution Hdr Sale"
 
     procedure GetItem(DistribHead_PT: Record "BET FN Distribution Hdr Sale")
     var
+        Colours_LT: Record "BET FN Colours Assigned";
+        SizeRun_LT: Record "BET FN Size Runs Assigned";
+        Item_LT: Record Item;
         SalesHeader_LT: Record "Sales Header";
         SalesLine_LT: Record "Sales Line";
-        Item_LT: Record Item;
-        SizeRun_LT: Record "BET FN Size Runs Assigned";
-        Colours_LT: Record "BET FN Colours Assigned";
     begin
         Clear(TempItem_GT);
         TempItem_GT.DeleteAll();
@@ -579,9 +561,9 @@ table 5079291 "BET FN Distribution Hdr Sale"
     var
         DistributionLine_LT: Record "BET FN Distribution Line Sale";
         BlockOrderQtyTxt: Label 'Block Order Qty.';
+        CalledLotQtyTxt: Label 'Called Lot Qty.';
         CalledQtyTxt: Label 'Called Qty.';
         OrderQtyLotsTxt: Label 'Order Qty. /Lots';
-        CalledLotQtyTxt: Label 'Called Lot Qty.';
     begin
         // für die Zeilenart: Bestand, Verteilen, Zurückhalten, Restmenge
 
@@ -614,8 +596,8 @@ table 5079291 "BET FN Distribution Hdr Sale"
 
     procedure FillInventoryLine(var DistribLine_PT: Record "BET FN Distribution Line Sale")
     var
-        SalesLine_LT: Record "Sales Line";
         Item_LT: Record Item;
+        SalesLine_LT: Record "Sales Line";
         RecRef_LTR: RecordRef;
         FieldRef_L: FieldRef;
         i_L: Integer;
@@ -810,9 +792,9 @@ table 5079291 "BET FN Distribution Hdr Sale"
 
     procedure FillBranchLine(DistribHead_PT: Record "BET FN Distribution Hdr Sale")
     var
-        CustHeadquarter_LT: Record Customer;
-        CustBranch_LT: Record Customer;
         DistributionLine_LT: Record "BET FN Distribution Line Sale";
+        CustBranch_LT: Record Customer;
+        CustHeadquarter_LT: Record Customer;
         BranchNoTxt: Label 'Branch No.:';
     begin
         // BEDAV DAN #790 ..
@@ -925,28 +907,28 @@ table 5079291 "BET FN Distribution Hdr Sale"
 
     procedure CreateOrders(DistribHead_PT: Record "BET FN Distribution Hdr Sale")
     var
-        DistribLineSizRun_LT: Record "BET FN Distribution Line Sale";
         DistribLineBranch_LT: Record "BET FN Distribution Line Sale";
         DistribLineBranchTmp_LT: Record "BET FN Distribution Line Sale";
+        DistribLineSizRun_LT: Record "BET FN Distribution Line Sale";
         DistributionLineRest_LT: Record "BET FN Distribution Line Sale";
         SalesHeader_LT: Record "Sales Header";
-        SizeRunLine_LRR: RecordRef;
         BranchLine_LRR: RecordRef;
         RestLine_LRR: RecordRef;
-        SizeRunLine_LFR: FieldRef;
+        SizeRunLine_LRR: RecordRef;
         BranchLine_LFR: FieldRef;
+        SizeRunLine_LFR: FieldRef;
+        CreateHeaderYN_L: Boolean;
+        NegativeRestExists_L: Boolean;
         TmpCode_L: Code[20];
+        DecimalBuffer_L: Decimal;
         TmpDec_L: Decimal;
-        TmpInt_L: Integer;
+        Window_L: Dialog;
         i_L: Integer;
         k_L: Integer;
-        DecimalBuffer_L: Decimal;
-        NegativeRestExists_L: Boolean;
-        CreateHeaderYN_L: Boolean;
-        Window_L: Dialog;
-        QuantityLowerThanZeroErr: Label 'Rest quantity < 0.';
-        IncreaseBlockOrderQtyQst: Label 'Negative Qty. exists. Increase Block Order Qty.?';
+        TmpInt_L: Integer;
         CreateOrdersTxt: Label 'Create Orders \ Branch #1#### Line #2######', Comment = '%1 %2';
+        IncreaseBlockOrderQtyQst: Label 'Negative Qty. exists. Increase Block Order Qty.?';
+        QuantityLowerThanZeroErr: Label 'Rest quantity < 0.';
     begin
         NegativeRestExists_L := false;
         // Prüfung negative Reste
@@ -1104,10 +1086,10 @@ table 5079291 "BET FN Distribution Hdr Sale"
 
     procedure CreateSalesHeader(var SalesHeader_PT: Record "Sales Header"; DistribLineBranch_PT: Record "BET FN Distribution Line Sale"; DistributionHeader_PT: Record "BET FN Distribution Hdr Sale")
     var
-        SalesLine_LT: Record "Sales Line";
-        SourceSalesHeader_LT: Record "Sales Header";
-        SalesCommentLineSource_LT: Record "Sales Comment Line";
         SalesCommentLine_LT: Record "Sales Comment Line";
+        SalesCommentLineSource_LT: Record "Sales Comment Line";
+        SourceSalesHeader_LT: Record "Sales Header";
+        SalesLine_LT: Record "Sales Line";
         IsHandled: Boolean;
     begin
         SourceSalesHeader_LT.Get(DistributionHeader_PT."Document Type", DistributionHeader_PT."Document No.");
@@ -1174,14 +1156,14 @@ table 5079291 "BET FN Distribution Hdr Sale"
 
     procedure CreateSalesLine(DistributionHeader_PT: Record "BET FN Distribution Hdr Sale"; DistribLineBranch_PT: Record "BET FN Distribution Line Sale"; SalesHeader_PT: Record "Sales Header"; Quant_P: Decimal; SizeCode_P: Code[10])
     var
-        SalesLine_LT: Record "Sales Line";
-        BlockOrderLine_LT: Record "Sales Line";
-        SourceBlockOrderLine_LT: Record "Sales Line";
-        SalesCommentLineSource_LT: Record "Sales Comment Line";
         SalesCommentLine_LT: Record "Sales Comment Line";
+        SalesCommentLineSource_LT: Record "Sales Comment Line";
+        BlockOrderLine_LT: Record "Sales Line";
+        SalesLine_LT: Record "Sales Line";
+        SourceBlockOrderLine_LT: Record "Sales Line";
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
-        TmpQty_L: Decimal;
         IsHandled: Boolean;
+        TmpQty_L: Decimal;
     begin
         if DistribLineBranch_PT."Order Created" = false then begin
 
@@ -1371,21 +1353,21 @@ table 5079291 "BET FN Distribution Hdr Sale"
     procedure ChangeNegRestQty(DistributionHeaderSale_PT: Record "BET FN Distribution Hdr Sale")
     var
         DistribLineBlock_LT: Record "BET FN Distribution Line Sale";
-        DistribLineRest_LT: Record "BET FN Distribution Line Sale";
         DistribLineCalled_LT: Record "BET FN Distribution Line Sale";
+        DistribLineRest_LT: Record "BET FN Distribution Line Sale";
         DistribLineSizRun_LT: Record "BET FN Distribution Line Sale";
         SalesLine_LT: Record "Sales Line";
-        SizeLine_LRR: RecordRef;
         BlockLine_LRR: RecordRef;
         CalledLine_LRR: RecordRef;
         RestLine_LRR: RecordRef;
-        RestLine_LFR: FieldRef;
-        CalledLine_LFR: FieldRef;
+        SizeLine_LRR: RecordRef;
         BlockLine_LFR: FieldRef;
+        CalledLine_LFR: FieldRef;
+        RestLine_LFR: FieldRef;
         SizeCode_L: Code[10];
-        j_L: Integer;
         DecimalBuffer_L: Decimal;
         TempDec_L: Decimal;
+        j_L: Integer;
     begin
         // Die negativen Mengen werden in der Verteilzeile geändert
 
@@ -1478,8 +1460,8 @@ table 5079291 "BET FN Distribution Hdr Sale"
 
     procedure IncreaseBlockQtyTypeSize(DistributionHeaderSale_PT: Record "BET FN Distribution Hdr Sale"; SizeCode_P: Code[10]; UsedQty_P: Decimal)
     var
-        SalesLine_LT: Record "Sales Line";
         SalesLine2_LT: Record "Sales Line";
+        SalesLine_LT: Record "Sales Line";
         LineNo_L: Integer;
     begin
         // Größenverteilung: Bei negativen Restmengen wird Blockmenge erhöht
@@ -1521,8 +1503,8 @@ table 5079291 "BET FN Distribution Hdr Sale"
     procedure IncreaseBlockQtyTypeLot(DistributionHeaderSale_PT: Record "BET FN Distribution Hdr Sale"; Lotcode_P: Code[10]; LotQty_P: Decimal)
     var
         LotHead_LT: Record "BET FN Lot Header";
-        SalesLine_LT: Record "Sales Line";
         SalesLine2_LT: Record "Sales Line";
+        SalesLine_LT: Record "Sales Line";
         SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
         LineNo_L: Integer;
     begin

@@ -292,9 +292,9 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
     /// <param name="BETFNFashionSetup">VAR Record "BET FN Fashion Setup".</param>
     procedure CreateDefaultNumberSeries(Checkstatus: Boolean; var BETFNFashionSetup: Record "BET FN Fashion Setup")
     var
-        NoSeries: Record "No. Series";
         BETFNCommissionSetup: Record "BET FN Commission Setup";
         BETFNPDMSetup: Record "BET FN PDM Setup";
+        NoSeries: Record "No. Series";
     begin
         if not Checkstatus then
             exit;
@@ -680,9 +680,9 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
         RecRef2: RecordRef;
         FieldRef: FieldRef;
         FieldRef2: FieldRef;
-        KeyRef: KeyRef;
-        FieldCount: Integer;
         LineNumberFound: Boolean;
+        FieldCount: Integer;
+        KeyRef: KeyRef;
         ProcessErr: Label 'Proccess couldn''t be finished, key error.';
     begin
         // Find the value of Line No. for a new line in the Record passed as Record Ref.

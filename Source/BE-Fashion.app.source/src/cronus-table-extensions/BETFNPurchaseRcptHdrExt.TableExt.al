@@ -35,7 +35,7 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
         {
             AutoFormatExpression = "Currency Code";
             AutoFormatType = 1;
-            CalcFormula = sum("Purch. Rcpt. Line"."BET FN Amount" WHERE("Document No." = field("No.")));
+            CalcFormula = sum("Purch. Rcpt. Line"."BET FN Amount" where("Document No." = field("No.")));
             Caption = 'Amount';
             Editable = false;
             FieldClass = FlowField;
@@ -329,7 +329,7 @@ tableextension 5232566 "BET FN Purchase Rcpt Hdr Ext" extends "Purch. Rcpt. Head
         {
             DataClassification = CustomerContent;
             Caption = 'Factory No.';
-            TableRelation = "BET FN Factories Assigned"."Factory No." where("Vendor No." = FIELD("Buy-from Vendor No."));
+            TableRelation = "BET FN Factories Assigned"."Factory No." where("Vendor No." = field("Buy-from Vendor No."));
         }
         #region FN KBS 
         field(5407832; "BET FN Component Prov Doc No"; Code[20])

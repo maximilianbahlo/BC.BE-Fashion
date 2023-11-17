@@ -8,10 +8,11 @@ page 5407707 "BET FN MDE Phys Invt Activ"
     DataCaptionExpression = PhysInvtLbl;
     Editable = false;
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             cuegroup(Control5079208)
             {
@@ -21,18 +22,16 @@ page 5407707 "BET FN MDE Phys Invt Activ"
                 {
                     action("Phys. Inventory Recording")
                     {
-                        ApplicationArea = All;
                         Caption = 'Phys. Inventory Recording';
-                        RunObject = Page "BET FN MDE Phys Inventory Rcdg";
+                        RunObject = page "BET FN MDE Phys Inventory Rcdg";
                         RunPageMode = Edit;
                         ToolTip = 'Start the Inventory Recording Proccess without Bin.';
                         Image = TileReport;
                     }
                     action("Warehouse Phys. Inventory")
                     {
-                        ApplicationArea = All;
                         Caption = 'Warehouse Phys. Inventory';
-                        RunObject = Page "BET FN MDE Phys Inventory Bin";
+                        RunObject = page "BET FN MDE Phys Inventory Bin";
                         RunPageMode = Edit;
                         ToolTip = 'Starts a Warehouse Bin Inventory.';
                         Image = TileReport;
@@ -44,15 +43,14 @@ page 5407707 "BET FN MDE Phys Invt Activ"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(Picking)
             {
-                ApplicationArea = All;
                 Caption = 'Picking';
                 ToolTip = 'Specifies the Picking.';
                 Image = FaultDefault;
-                RunObject = Page "BET FN MDE Pick Whse Activity";
+                RunObject = page "BET FN MDE Pick Whse Activity";
                 Visible = false;
                 Enabled = false;
                 Promoted = true;
@@ -64,9 +62,6 @@ page 5407707 "BET FN MDE Phys Invt Activ"
         }
     }
 
-    trigger OnOpenPage()
-    begin
-    end;
 
     var
         PhysInvtLbl: Label 'Phys. Inventory';

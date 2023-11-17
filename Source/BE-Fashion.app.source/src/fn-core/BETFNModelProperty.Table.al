@@ -9,26 +9,23 @@ table 5138680 "BET FN Model Property"
     //                    - Zulassen der Eingabe von mauellen Beschreibungszeilen und Zuordnen zu Kopfzeile
 
     Caption = 'Model Property';
-    DrillDownPageID = "BET FN Model Property";
-    LookupPageID = "BET FN Model Property";
+    DrillDownPageId = "BET FN Model Property";
+    LookupPageId = "BET FN Model Property";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(2; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(3; Type; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Type';
             OptionCaption = 'Text,Number,Material,Accessoire';
             OptionMembers = Text,Number,Material,Accessoire;
@@ -41,7 +38,6 @@ table 5138680 "BET FN Model Property"
         }
         field(4; Property; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Property';
             TableRelation = "BET FN Property Definition" where(Type = field(Type));
 
@@ -67,7 +63,6 @@ table 5138680 "BET FN Model Property"
         }
         field(5; Value; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Value';
             TableRelation = if (Type = const(Material),
                                 "Property Class" = filter(<> '')) "BET FN Material" where("Class of Material" = field("Property Class"))
@@ -94,7 +89,6 @@ table 5138680 "BET FN Model Property"
         }
         field(6; Description; Text[80])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
 
             trigger OnValidate()
@@ -117,12 +111,10 @@ table 5138680 "BET FN Model Property"
         }
         field(7; "Description 2"; Text[80])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description 2';
         }
         field(9; "Colour Position"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Position';
             TableRelation = if (Type = const(Material)) "BET FN Colour Position"."Colour Position" where("Item No." = field("Item No."));
         }
@@ -136,7 +128,6 @@ table 5138680 "BET FN Model Property"
         }
         field(11; "Property Group"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Property Group';
             TableRelation = "BET FN Property Groups";
 
@@ -156,7 +147,6 @@ table 5138680 "BET FN Model Property"
         }
         field(12; "Controlling finished"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Controlling finished';
 
             trigger OnValidate()
@@ -169,12 +159,10 @@ table 5138680 "BET FN Model Property"
         }
         field(13; "Finishing Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Finishing Date';
         }
         field(14; "Property Class"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Property Class';
             TableRelation = if (Type = const(Material)) "BET FN Material Classification"
             else
@@ -190,22 +178,18 @@ table 5138680 "BET FN Model Property"
         }
         field(15; Headline; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Headline';
         }
         field(16; "Headline Pos. No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Headline Pos. No.';
         }
         field(17; "Property Group Description"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Property Group Description';
         }
         field(18; "Property Group Description 2"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Property Group Description 2';
         }
     }
@@ -249,8 +233,8 @@ table 5138680 "BET FN Model Property"
 
     procedure GetTemplate(ModPropTempl_PT: Record "BET FN Property Template")
     var
-        ModPropTemplLine_LT: Record "BET FN Property Template Line";
         ModProp_LT: Record "BET FN Model Property";
+        ModPropTemplLine_LT: Record "BET FN Property Template Line";
         NextLine_L: Integer;
     begin
         ModPropTemplLine_LT.Reset();
@@ -283,15 +267,15 @@ table 5138680 "BET FN Model Property"
 
     procedure InsertDescripLines(var ModelProp_PT: Record "BET FN Model Property"; xModelProp_PT: Record "BET FN Model Property")
     var
-        ModelProp_LT: Record "BET FN Model Property";
-        MatDescr_LT: Record "BET FN Material Description";
-        Material_LT: Record "BET FN Material";
         Acc_LT: Record "BET FN Accessory";
+        Material_LT: Record "BET FN Material";
+        MatDescr_LT: Record "BET FN Material Description";
+        ModelProp_LT: Record "BET FN Model Property";
         PropTextHead_LT: Record "BET FN Property Text Header";
         PropTextLine_LT: Record "BET FN Property Text Line";
-        NextLineExists_L: Integer;
         StepWide_L: Decimal;
         LineNo_L: Integer;
+        NextLineExists_L: Integer;
         NosLines_L: Integer;
     begin
         ModelProp_PT.TestField(Headline);

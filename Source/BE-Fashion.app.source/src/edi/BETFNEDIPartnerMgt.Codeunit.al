@@ -4,16 +4,7 @@
 /// </summary>
 codeunit 5407709 "BET FN EDI Partner Mgt"
 {
-    // BEDAV BL 10.03.2016 : Get() Funktionen für Konvertierungstabellen im EDI Partner eingefügt
-    // BEDAV BL 06.04.2016 : GetEDIPartnerOrderTypeFromINOrderType, Anpassungen f. "IN ORDERS"
-    // BEDAV BL 08.04.2016 : CopyEDIPartner - Umschlüsselungen und Auftragsarten mit kopieren
-    // BEDAV BL 27.05.2016 : CopyEDIPartner angepasst an gelöschte Tabelle "EDI Partner OUT PRICAT Setup"
-    // beterna BL 30.07.2018 : #1019 CheckEDIPartnerAdHocImport / CheckEDIPartnerBlocked - Feldverwendung angepasst
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure GetEDIPartnerSeason(EDIPartnerCode_P: Code[10]; SeasonCodeInternal_P: Code[10]): Text[30]
     var
@@ -82,8 +73,8 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
 
     procedure GetEDIPartnerOrderTypeFromINOrderType(EDIPartnerCode_P: Code[10]; INORDERSOrderType_P: Code[10]; OrderDate_P: Date; ShipmentDate_P: Date; var TransferCustomer_P: Boolean; var NoSalesOrderRelease_P: Boolean): Code[10]
     var
-        EDIPartnerINORDERTypes_LT: Record "BET FN EDI Partner IN Ord Typ";
         EDIPartner_LT: Record "BET FN EDI Partner";
+        EDIPartnerINORDERTypes_LT: Record "BET FN EDI Partner IN Ord Typ";
     begin
         //BEDAV BL 06.04.2016 (aus Huber angepasst)
 
@@ -107,20 +98,20 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
     procedure CopyEDIPartner(var EDIPartner_PT: Record "BET FN EDI Partner")
     var
         EDIPartner_LT: Record "BET FN EDI Partner";
-        EDIPartnerOUTORDERTypes_LT: Record "BET FN EDI Partner Order Type";
-        EDIPartnerSeasonConversion_LT: Record "BET FN EDI Partner Season Conv";
-        EDIPartnerItemHirarchyConv_LT: Record "BET FN EDI Ptnr ItemHrchy Conv";
-        EDIPartnerProductGroupConv_LT: Record "BET FN EDI Ptnr Prod Gr Conv";
+        CopyEDIPartnerINORDERTypes_LT: Record "BET FN EDI Partner IN Ord Typ";
         EDIPartnerINORDERTypes_LT: Record "BET FN EDI Partner IN Ord Typ";
         CopyEDIPartnerOUTORDERTypes_LT: Record "BET FN EDI Partner Order Type";
+        EDIPartnerOUTORDERTypes_LT: Record "BET FN EDI Partner Order Type";
         CopyEDIPartnerSeasonConversion_LT: Record "BET FN EDI Partner Season Conv";
+        EDIPartnerSeasonConversion_LT: Record "BET FN EDI Partner Season Conv";
         CopyEDIPartnerItemHirarchyConv_LT: Record "BET FN EDI Ptnr ItemHrchy Conv";
+        EDIPartnerItemHirarchyConv_LT: Record "BET FN EDI Ptnr ItemHrchy Conv";
         CopyEDIPartnerProductGroupConv_LT: Record "BET FN EDI Ptnr Prod Gr Conv";
-        CopyEDIPartnerINORDERTypes_LT: Record "BET FN EDI Partner IN Ord Typ";
+        EDIPartnerProductGroupConv_LT: Record "BET FN EDI Ptnr Prod Gr Conv";
         EDIPartnerList_LP: Page "BET FN EDI Partner List";
+        CancelledByUserErr: Label 'No Copy created. Cancelled by User.';
         ChooseEdiPartnerMsg: Label 'Choose EDI Partner.';
         CopyFromEdiPartnerQst: Label 'Copy from EDI Partner %1 - %2?', Comment = '%1 %2';
-        CancelledByUserErr: Label 'No Copy created. Cancelled by User.';
         CopySuccessfullyFinishedMsg: Label 'Copy successfully finished.';
     begin
         // Kopiert von einen bestehenden EDI Partner den EDI Partner, der per Auswahlliste ausgewählt wird...
@@ -239,8 +230,8 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
     procedure GetEdiPartnerCode(SourceNo_P: Code[20]; SourceType_P: Integer) EdiParticipantCode_RP: Code[10]
     var
         Customer_LT: Record Customer;
-        Vendor_LT: Record Vendor;
         Location_LT: Record Location;
+        Vendor_LT: Record Vendor;
     begin
         // BEDAV CZ 10.02.16
         //Holen des EDI Partner Codes

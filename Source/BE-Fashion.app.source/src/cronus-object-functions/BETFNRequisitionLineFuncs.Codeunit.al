@@ -4,14 +4,7 @@
 /// </summary>
 codeunit 5138707 "BET FN Requisition Line Funcs"
 {
-    // beterna KWE 05.08.2019 - angelegt
-    // beterna KWE 08.08.2019 - "SetRequisitionLine_FN" angelegt
-    // beterna KWE 22.08.2019 - "OnAfterValidateVariantCode_FN" aus TAB246 ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure GetVariant_FN(var ReqLine_PT: Record "Requisition Line")
     var
@@ -89,8 +82,8 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
 
     procedure FillFNFieldsOnRequLineFromItem(var RequisitionLine_PT: Record "Requisition Line"; Item_PT: Record Item)
     var
-        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
     begin
         // beterna KWE 05.08.2019
         // Übernommen aus TAB246

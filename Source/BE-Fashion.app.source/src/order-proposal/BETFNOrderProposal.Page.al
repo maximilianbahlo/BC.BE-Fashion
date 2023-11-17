@@ -10,10 +10,11 @@ page 5232713 "BET FN Order Proposal"
     PageType = Document;
     SourceTable = "BET FN Order Proposal Header";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -23,8 +24,7 @@ page 5232713 "BET FN Order Proposal"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the No.';
+                        ToolTip = 'Specifies the No.';
 
                         trigger OnAssistEdit()
                         begin
@@ -34,38 +34,31 @@ page 5232713 "BET FN Order Proposal"
                     }
                     field(Description; Rec.Description)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Description.';
+                        ToolTip = 'Specifies the Description.';
                     }
                     field(Status; Rec.Status)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Status.';
+                        ToolTip = 'Specifies the Status.';
                     }
                     field("Type of Calculation"; Rec."Type of Calculation")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Type of Calculation.';
+                        ToolTip = 'Specifies the Type of Calculation.';
                     }
                     field("Sales Orders until Ship.-Date"; Rec."Sales Orders until Ship.-Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Sales Orders until Ship.-Date.';
+                        ToolTip = 'Specifies the Sales Orders until Ship.-Date.';
                     }
                     field("Purch.-Orders until Rcpt.-Date"; Rec."Purch.-Orders until Rcpt.-Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Purch.-Orders until Rcpt.-Date.';
+                        ToolTip = 'Specifies the Purch.-Orders until Rcpt.-Date.';
                     }
                     field("Purch.-Comp. until Provi.-Date"; Rec."Purch.-Comp. until Provi.-Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Purch.-Comp. until Provi.-Date.';
+                        ToolTip = 'Specifies the Purch.-Comp. until Provi.-Date.';
                     }
                     field("Build Sum Lines"; Rec."Build Sum Lines")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Build Sum Lines.';
+                        ToolTip = 'Specifies the Build Sum Lines.';
                     }
                 }
                 group(Control5079221)
@@ -73,44 +66,36 @@ page 5232713 "BET FN Order Proposal"
                     ShowCaption = false;
                     field("Order Season Filter"; Rec."Order Season Filter")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Order Season Filter.';
+                        ToolTip = 'Specifies the Order Season Filter.';
                     }
                     field("Item No. Filter"; Rec."Item No. Filter")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Item No. Filter.';
+                        ToolTip = 'Specifies the Item No. Filter.';
                     }
                     field("Item No. 2 Filter"; Rec."Item No. 2 Filter")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Item No. 2 Filter.';
+                        ToolTip = 'Specifies the Item No. 2 Filter.';
                     }
                     field("Item Category Filter"; Rec."Item Category Filter")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Item Category Filter.';
+                        ToolTip = 'Specifies the Item Category Filter.';
                     }
                     field("Location Group Filter"; Rec."Location Group Filter")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Location Group Filter.';
+                        ToolTip = 'Specifies the Location Group Filter.';
                     }
                     field("Location Filter"; Rec."Location Filter")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Location Filter.';
+                        ToolTip = 'Specifies the Location Filter.';
                     }
                     field("Vendor Filter"; Rec."Vendor Filter")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Vendor Filter.';
+                        ToolTip = 'Specifies the Vendor Filter.';
                     }
                 }
             }
             part(Sub; "BET FN Order Proposal Subpage")
             {
-                ApplicationArea = All;
                 Caption = 'Lines';
                 SubPageLink = "Order Proposal No." = field("No.");
                 SubPageView = sorting("Order Proposal No.", "Line No.");
@@ -120,25 +105,21 @@ page 5232713 "BET FN Order Proposal"
                 Caption = 'Information';
                 field("User ID"; Rec."User ID")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the User ID.';
+                    ToolTip = 'Specifies the User ID.';
                     Importance = Promoted;
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Creation Date.';
+                    ToolTip = 'Specifies the Creation Date.';
                     Importance = Promoted;
                 }
                 field("Creation Time"; Rec."Creation Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Creation Time.';
+                    ToolTip = 'Specifies the Creation Time.';
                 }
                 field("Replenishment Qty."; Rec."Replenishment Qty.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Replenishment Qty.';
+                    ToolTip = 'Specifies the Replenishment Qty.';
                     Importance = Promoted;
                 }
             }
@@ -147,24 +128,21 @@ page 5232713 "BET FN Order Proposal"
                 Caption = 'Purchase Order';
                 field("Replenishment Date"; Rec."Replenishment Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Replenishment Date.';
+                    ToolTip = 'Specifies the Replenishment Date.';
                     Importance = Promoted;
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control5079204; "BET FN Item Picture Part")
             {
-                ApplicationArea = All;
                 Provider = Sub;
                 SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
-                ApplicationArea = All;
                 Provider = Sub;
                 Visible = UseAssignedColours;
                 SubPageLink = "Item No." = field("Item No."),
@@ -172,26 +150,22 @@ page 5232713 "BET FN Order Proposal"
             }
             part(Control5079203; "BET FN Model Assgd Colrs FactB")
             {
-                ApplicationArea = All;
                 Provider = Sub;
                 SubPageLink = "Item No." = field("Item No.");
                 Visible = true;
             }
             part(Control5079202; "BET FN Model Variants FactB")
             {
-                ApplicationArea = All;
                 Provider = Sub;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = true;
             }
             systempart(Control5079201; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
             systempart(Control5079200; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -199,16 +173,15 @@ page 5232713 "BET FN Order Proposal"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("Order Proposal")
             {
                 Caption = 'Order Proposal';
                 action("Purchase Documents")
                 {
-                    ApplicationArea = All;
                     Caption = 'Purchase Documents';
-                    Tooltip = 'Purchase Documents';
+                    ToolTip = 'Purchase Documents';
                     Image = View;
 
                     trigger OnAction()
@@ -220,16 +193,15 @@ page 5232713 "BET FN Order Proposal"
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             group(Functions)
             {
                 Caption = 'Functions';
                 action("Create Proposal")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Proposal';
-                    Tooltip = 'Create Proposal';
+                    ToolTip = 'Create Proposal';
                     Image = CalculateLines;
 
                     trigger OnAction()
@@ -241,9 +213,8 @@ page 5232713 "BET FN Order Proposal"
                 }
                 action("Create Purchase Documents")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Purchase Documents';
-                    Tooltip = 'Create Purchase Documents';
+                    ToolTip = 'Create Purchase Documents';
                     Image = MakeOrder;
 
                     trigger OnAction()

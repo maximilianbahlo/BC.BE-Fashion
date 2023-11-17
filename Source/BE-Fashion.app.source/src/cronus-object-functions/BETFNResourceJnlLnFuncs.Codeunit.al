@@ -4,15 +4,7 @@
 /// </summary>
 codeunit 5079408 "BET FN Resource Jnl Ln Funcs"
 {
-    // beterna USC 02.02.2018 - Objekt angelegt
-    //                        - Quellcode aus C212 ausgelagert in Fkt. CopyFromResJnlLineToResLedgerEntry_PT_FN
-    // beterna CLI 18.03.2019 - Code-Isolierung: Code aus COD212 ausgelagert
-    // beterna KWE 19.07.2019 - Fkt. "SetCommit_FN" angelegt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure SetCommit_FN()
     begin

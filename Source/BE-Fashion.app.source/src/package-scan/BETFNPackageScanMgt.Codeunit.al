@@ -38,8 +38,8 @@ codeunit 5079316 "BET FN Package Scan Mgt."
     procedure GetDefaultLocation(UserId: Code[50]; ThrowErrors: Boolean): Code[10]
     var
         WarehouseEmployee: Record "Warehouse Employee";
-        NoDefaultLocationErr: Label 'No default location set up for the warehouse employee %1.', Comment = '%1';
         MultipleDefaultLocationErr: Label 'Multiple default locations set up for the warehouse employee %1.', Comment = '%1';
+        NoDefaultLocationErr: Label 'No default location set up for the warehouse employee %1.', Comment = '%1';
     begin
         WarehouseEmployee.Reset();
         WarehouseEmployee.SetRange("User ID", UserId);
@@ -90,9 +90,9 @@ codeunit 5079316 "BET FN Package Scan Mgt."
         BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
         BETFNPackageScanLine: Record "BET FN Package Scan Line";
         NextLineNo: Integer;
+        CancellationErr: Label 'Package %1 was not scanned yet and cannot be cancelled.', Comment = '%1: Package ID';
         PackageNotFoundErr: Label 'There is no posted package %1.', Comment = '%1: Package ID';
         PackageScannedErr: Label 'Package %1 was already scanned.', Comment = '%1: Package ID';
-        CancellationErr: Label 'Package %1 was not scanned yet and cannot be cancelled.', Comment = '%1: Package ID';
     begin
         if ScannedNo = '' then
             exit;
@@ -158,9 +158,9 @@ codeunit 5079316 "BET FN Package Scan Mgt."
     /// <returns>Returns true if all checks were passed, returns false if at least one check failed.</returns>
     local procedure CheckScannedPackage(BETFNPackageHeaderArchive: Record "BET FN Package Header Archive"; var BETFNPackageScanHeader: Record "BET FN Package Scan Header"; ThrowError: Boolean): Boolean;
     var
-        LocationMismatchErr: Label 'Receiving Location of the package (%1) does not match that of the current document (%2).', Comment = '%1: Receiving Location Code, %2: Current Location Code';
-        AlreadyReceivedErr: Label 'Package %1 is already marked as having been received.', Comment = '%1: Package ID';
         AlreadyClaimedErr: Label 'Package %1 is already marked as having been claimed', Comment = '%1: Package ID';
+        AlreadyReceivedErr: Label 'Package %1 is already marked as having been received.', Comment = '%1: Package ID';
+        LocationMismatchErr: Label 'Receiving Location of the package (%1) does not match that of the current document (%2).', Comment = '%1: Receiving Location Code, %2: Current Location Code';
     begin
         if BETFNPackageScanHeader."Location Code" = '' then
             BETFNPackageScanHeader."Location Code" := BETFNPackageHeaderArchive."BET FN Receiving Location Code"
@@ -195,13 +195,13 @@ codeunit 5079316 "BET FN Package Scan Mgt."
     /// <param name="Cancel">If true the warehouse shipment will be removed, if false the warehouse shipment will be added.</param>
     local procedure InsertWhseShipmentFromScanfield(ScannedNo: Code[20]; var BETFNPackageScanHeader: Record "BET FN Package Scan Header"; Cancel: Boolean)
     var
-        PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
         BETFNPackageScanLine: Record "BET FN Package Scan Line";
+        PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
         NextLineNo: Integer;
-        OrderNotFoundErr: Label 'There is no posted warehouse shipment with no. %1.', Comment = '%1: Posted Whse. Shipment Header No.';
-        NoInhouseCollectionErr: Label 'The scanned posted warehouse shipment is not marked for in-house collection.';
         AlreadyScannedErr: Label 'Code %1 was already scanned.', Comment = '%1: External Document No.';
         CancellationErr: Label 'Code %1 was not scanned yet and cannot be cancelled.', Comment = '%1: External Document No.';
+        NoInhouseCollectionErr: Label 'The scanned posted warehouse shipment is not marked for in-house collection.';
+        OrderNotFoundErr: Label 'There is no posted warehouse shipment with no. %1.', Comment = '%1: Posted Whse. Shipment Header No.';
     begin
         if ScannedNo = '' then
             exit;
@@ -268,8 +268,8 @@ codeunit 5079316 "BET FN Package Scan Mgt."
     /// <returns>Returns true if all checks were passed, returns false if at least one check failed.</returns>
     local procedure CheckPostedWhseShipment(PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header"; var BETFNPackageScanHeader: Record "BET FN Package Scan Header"; ThrowError: Boolean): Boolean;
     var
-        LocationMismatchErr: Label 'Location of the posted warehouse shipment (%1) does not match that of the current document (%2).', Comment = '%1: Location Code, %2: Current Location Code';
         AlreadyCollectedErr: Label 'Posted Warehouse Shipment %1 is already marked as having been collected.', Comment = '%1: External Document No.';
+        LocationMismatchErr: Label 'Location of the posted warehouse shipment (%1) does not match that of the current document (%2).', Comment = '%1: Location Code, %2: Current Location Code';
     begin
         if BETFNPackageScanHeader."Location Code" = '' then
             BETFNPackageScanHeader."Location Code" := PostedWhseShipmentHeader."Location Code"
@@ -298,8 +298,8 @@ codeunit 5079316 "BET FN Package Scan Mgt."
     /// <param name="WithConfirm">Boolean.</param>
     procedure FinishPackageScan(BETFNPackageScanHeader: Record "BET FN Package Scan Header"; WithConfirm: Boolean)
     var
-        BETFNPackageScanLine: Record "BET FN Package Scan Line";
         BETFNPackageScanHdrArch: Record "BET FN Package Scan Hdr Arch";
+        BETFNPackageScanLine: Record "BET FN Package Scan Line";
         BETFNMultiChannelMgt: Codeunit "BET FN Multi-Channel Mgt.";
         ConfirmFinishQst: Label 'Do you want to finish the scan and process %1 line(s)?', Comment = '%1: Line Count';
         NoPackagesMsg: Label 'There are no lines to process.';
@@ -396,8 +396,8 @@ codeunit 5079316 "BET FN Package Scan Mgt."
     /// <param name="BETFNPackageScanHdrArch">Package Scan Header Archive for which to send the e-mail(s).</param>
     procedure BatchSendMailsReceiveForPackageScanArchive(BETFNPackageScanHdrArch: Record "BET FN Package Scan Hdr Arch")
     var
-        BETFNPackageScanLineArch: Record "BET FN Package Scan Line Arch";
         BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
+        BETFNPackageScanLineArch: Record "BET FN Package Scan Line Arch";
     begin
         if BETFNPackageScanHdrArch."Document Type" <> BETFNPackageScanHdrArch."Document Type"::Receive then
             exit;
@@ -420,15 +420,15 @@ codeunit 5079316 "BET FN Package Scan Mgt."
     procedure SendMailReceiveForPackageArchive(BETFNPackageHeaderArchive: Record "BET FN Package Header Archive"; ManualCall: Boolean)
     var
         BETFNEmailDocumentEntry: Record "BET FN Email Document Entry";
+        BETFNSalesChannel: Record "BET FN Sales Channel";
         PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
         SalesHeader: Record "Sales Header";
-        BETFNSalesChannel: Record "BET FN Sales Channel";
         BETFNEmailDocumentMgt: Codeunit "BET FN Email Document Mgt";
-        PackageNotReceivedErr: Label 'Package %1 has not been received yet.', Comment = '%1: Package ID';
-        PackageClaimedErr: Label 'Package %1 was claimed already.', Comment = '%1: Package ID';
-        SendMailQst: Label 'Do you want to send an e-mail to the consignee of this package, to inform them that it may be claimed?';
-        MailWasSentMsg: Label 'E-mail was sent.';
         EmailDocEntryNo: Integer;
+        MailWasSentMsg: Label 'E-mail was sent.';
+        PackageClaimedErr: Label 'Package %1 was claimed already.', Comment = '%1: Package ID';
+        PackageNotReceivedErr: Label 'Package %1 has not been received yet.', Comment = '%1: Package ID';
+        SendMailQst: Label 'Do you want to send an e-mail to the consignee of this package, to inform them that it may be claimed?';
     begin
         if ManualCall then begin
             if not BETFNPackageHeaderArchive."Package Received" then
@@ -470,8 +470,8 @@ codeunit 5079316 "BET FN Package Scan Mgt."
     /// <param name="SendToAddress">The found e-mail address.</param>
     procedure GetCustomerAndSendToAddress(BETFNPackageHeaderArchive: Record "BET FN Package Header Archive"; var CustomerNo: Code[20]; var SendToAddress: Text)
     var
-        PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
         Customer: Record Customer;
+        PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
         ShiptoAddress: Record "Ship-to Address";
     begin
         Clear(CustomerNo);
@@ -540,8 +540,8 @@ codeunit 5079316 "BET FN Package Scan Mgt."
     procedure NavigatePostedInvoice(BETFNPackageScanLineArch: Record "BET FN Package Scan Line Arch")
     var
         PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
-        SalesInvoiceLine: Record "Sales Invoice Line";
         SalesInvoiceHeader: Record "Sales Invoice Header";
+        SalesInvoiceLine: Record "Sales Invoice Line";
     begin
         PostedWhseShipmentHeader.SetRange("Whse. Shipment No.", BETFNPackageScanLineArch."Shipment No.");
         PostedWhseShipmentHeader.SetRange("BET FN In-house Collection", true);

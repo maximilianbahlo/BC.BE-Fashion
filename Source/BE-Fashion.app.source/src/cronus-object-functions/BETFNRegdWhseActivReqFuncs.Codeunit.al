@@ -4,18 +4,12 @@
 /// </summary>
 codeunit 5079442 "BET FN Regd WhseActivReq Funcs"
 {
-    // beterna CLI 26.04.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD7307 ausgelagert
 
-    // [pmde]
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure InsertRegistWhseActivityRequest(var WhseActivityHeader_PT: Record "Warehouse Activity Header")
     var
-        WarehouseActivityRequest_LT: Record "BET FN Warehouse Activity Rqst";
         RegistWhseActivityRequest_LT: Record "BET FN Regd Whse Activ Rqst";
+        WarehouseActivityRequest_LT: Record "BET FN Warehouse Activity Rqst";
     begin
         // beterna CLI 26.04.19
         // Fashion BEDAV FL 14.04.16

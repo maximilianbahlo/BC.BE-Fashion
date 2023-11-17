@@ -4,24 +4,15 @@
 /// </summary>
 codeunit 5138731 "BET FN Item Variant Functions"
 {
-    // beterna CLI 05.08.19 Objekt angelegt, Code-Isolierung: - FN-Funktionen aus TAB5401 "Item Variant" ausgelagert:
-    //                                                                 - CheckAttribChangeOK_FN
-    //                                                                 - CheckAttributHasVariant_FN
-    // beterna KWE 16.08.2019 - Fkt. "OnBeforeInsert_FN", "OnBeforeModify_FN", "OnBeforeDelete_FN", "OnAfterDelete_FN"
-    //                          "OnBeforeRename_FN" aus TAB5401 ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure CheckAttribChangeOK_FN(var ItemVariant_PT: Record "Item Variant") Empty: Boolean
     var
-        ItemEntry_LT: Record "Item Ledger Entry";
+        BOMComponent_LT: Record "BOM Component";
         ItemJourn_LT: Record "Item Journal Line";
+        ItemEntry_LT: Record "Item Ledger Entry";
         OrderLine_LT: Record "Purchase Line";
         SalesLine_LT: Record "Sales Line";
-        BOMComponent_LT: Record "BOM Component";
     begin
         // beterna CLI 05.08.19 aus TAB5401 Item Variant
         Empty := true;

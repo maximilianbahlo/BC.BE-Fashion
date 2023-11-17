@@ -5,15 +5,14 @@
 table 5232602 "BET FN Advanced Text Mgt Tab"
 {
     Caption = 'Text Management Table';
-    DrillDownPageID = "BET FN Advanced Text Mgt Tabs";
-    LookupPageID = "BET FN Advanced Text Mgt Tabs";
+    DrillDownPageId = "BET FN Advanced Text Mgt Tabs";
+    LookupPageId = "BET FN Advanced Text Mgt Tabs";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Table No."; Integer)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Table';
             NotBlank = true;
@@ -21,7 +20,6 @@ table 5232602 "BET FN Advanced Text Mgt Tab"
         }
         field(2; Sale; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Sale';
 
             trigger OnValidate()
@@ -32,7 +30,6 @@ table 5232602 "BET FN Advanced Text Mgt Tab"
         }
         field(3; Purchase; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Purchase';
 
             trigger OnValidate()
@@ -43,7 +40,6 @@ table 5232602 "BET FN Advanced Text Mgt Tab"
         }
         field(4; Service; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Service';
 
             trigger OnValidate()

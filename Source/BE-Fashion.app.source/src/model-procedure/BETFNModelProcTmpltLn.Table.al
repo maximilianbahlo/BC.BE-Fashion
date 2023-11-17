@@ -15,18 +15,15 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
     {
         field(1; "Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
             TableRelation = "BET FN Model Procedure Tmplt";
         }
         field(2; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(3; "Task Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Task Code';
             TableRelation = "BET FN Model Procedure Tasks";
 
@@ -58,23 +55,19 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(4; "Task Description"; Text[80])
         {
-            DataClassification = CustomerContent;
             Caption = 'Task Description';
         }
         field(5; "Task Description 2"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description 2';
         }
         field(7; "Affects Ending Date"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Affects Ending Date';
             Description = 'Fashion PK';
         }
         field(8; "Table ID"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Table ID';
             Description = 'Fashion PK';
             TableRelation = AllObj."Object ID" where("Object Type" = const(Table));
@@ -91,14 +84,12 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(11; Responsibility; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Responsibility';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Salesperson/Purchaser";
         }
         field(12; "Field ID"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Field ID';
             Description = 'Fashion PK';
             TableRelation = Field."No." where(TableNo = field("Table ID"));
@@ -115,20 +106,17 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(14; "Linked To var. Order Status"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Linked To var. Order Status';
             Description = 'Fashion PK';
         }
         field(16; "Linked To Order Status Text"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Linked To Order Status Text';
             Description = 'Fashion PK';
             Editable = false;
         }
         field(23; "Calculation Condition"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Calculation Condition';
             Description = 'Fashion PK';
             OptionCaption = '<>,>,<';
@@ -136,252 +124,216 @@ table 5138676 "BET FN Model Proc Tmplt Ln"
         }
         field(42; Duration; DateFormula)
         {
-            DataClassification = CustomerContent;
             Caption = 'Duration';
         }
         field(43; Dependency; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Dependency';
             Description = 'Fashion PK';
             TableRelation = "BET FN Model Procedure Tasks";
         }
         field(47; "Sample Type"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Sample Type';
             TableRelation = "BET FN Sample Type";
         }
         field(49; "Kind of Receiver"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Kind of Receiver';
             OptionCaption = ' ,Vendor,Customer';
             OptionMembers = " ",Vendor,Customer;
         }
-        field(100; "Picture 1"; BLOB)
+        field(100; "Picture 1"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 1';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(101; "Picture 2"; BLOB)
+        field(101; "Picture 2"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 2';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(102; "Picture 3"; BLOB)
+        field(102; "Picture 3"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 3';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(103; "Picture 4"; BLOB)
+        field(103; "Picture 4"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 4';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(104; "Picture 5"; BLOB)
+        field(104; "Picture 5"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 5';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(105; "Picture 6"; BLOB)
+        field(105; "Picture 6"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 6';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(106; "Picture 7"; BLOB)
+        field(106; "Picture 7"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 7';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(107; "Picture 8"; BLOB)
+        field(107; "Picture 8"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 8';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(108; "Picture 9"; BLOB)
+        field(108; "Picture 9"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 9';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(109; "Picture 10"; BLOB)
+        field(109; "Picture 10"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 10';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(110; "Picture 11"; BLOB)
+        field(110; "Picture 11"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 11';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(111; "Picture 12"; BLOB)
+        field(111; "Picture 12"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 12';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(112; "Picture 13"; BLOB)
+        field(112; "Picture 13"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 13';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(113; "Picture 14"; BLOB)
+        field(113; "Picture 14"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 14';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(114; "Picture 15"; BLOB)
+        field(114; "Picture 15"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 15';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(115; "Picture 16"; BLOB)
+        field(115; "Picture 16"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 16';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(116; "Picture 17"; BLOB)
+        field(116; "Picture 17"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 17';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(117; "Picture 18"; BLOB)
+        field(117; "Picture 18"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 18';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(118; "Picture 19"; BLOB)
+        field(118; "Picture 19"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 19';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(119; "Picture 20"; BLOB)
+        field(119; "Picture 20"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 20';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(120; "Picture 21"; BLOB)
+        field(120; "Picture 21"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 21';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(121; "Picture 22"; BLOB)
+        field(121; "Picture 22"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 22';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(122; "Picture 23"; BLOB)
+        field(122; "Picture 23"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 23';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(123; "Picture 24"; BLOB)
+        field(123; "Picture 24"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 24';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(124; "Picture 25"; BLOB)
+        field(124; "Picture 25"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 25';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(125; "Picture 26"; BLOB)
+        field(125; "Picture 26"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 26';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(126; "Picture 27"; BLOB)
+        field(126; "Picture 27"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 27';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(127; "Picture 28"; BLOB)
+        field(127; "Picture 28"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 28';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(128; "Picture 29"; BLOB)
+        field(128; "Picture 29"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 29';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(129; "Picture 30"; BLOB)
+        field(129; "Picture 30"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 30';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(130; "Picture 31"; BLOB)
+        field(130; "Picture 31"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 31';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
-        field(131; "Picture 32"; BLOB)
+        field(131; "Picture 32"; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture 32';
             Description = 'BEDAV USC 07.10.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
     }
 

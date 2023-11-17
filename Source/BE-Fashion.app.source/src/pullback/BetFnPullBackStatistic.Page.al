@@ -7,42 +7,37 @@ page 5594106 "BET FN Pull Back Statistic"
     Editable = false;
     PageType = Card;
     SourceTable = "BET FN Pull Back Header";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Allgemein)
             {
                 field("No."; Rec."No.")
                 {
                     ToolTip = 'Specifies the No..';
-                    ApplicationArea = All;
                 }
                 field(Description; Rec.Description)
                 {
                     ToolTip = 'Specifies the Description.';
-                    ApplicationArea = All;
                 }
                 field(Status; Rec.Status)
                 {
                     ToolTip = 'Specifies the Status.';
-                    ApplicationArea = All;
                 }
                 field(NoOfLocScanNotStarted; Rec."No. of Loc. Scan not started")
                 {
                     ToolTip = 'Specifies the No. of Loc. Scan not started.';
-                    ApplicationArea = All;
                 }
                 field(NoOfLocScanStartNotFin; Rec."No. of Loc. Scan startNot fin")
                 {
                     ToolTip = 'Specifies the No. of Loc. Scan started and not finished.';
-                    ApplicationArea = All;
                 }
                 field(NoOfLocScanFinished; Rec."No. of Loc. Scan finished")
                 {
                     ToolTip = 'Specifies the No. of Loc. Scan finished.';
-                    ApplicationArea = All;
                 }
                 field("No. of Loc. Scan finished"; IndicatorScanFinished_G)
                 {
@@ -50,24 +45,20 @@ page 5594106 "BET FN Pull Back Statistic"
                     Enabled = false;
                     ExtendedDatatype = Ratio;
                     ToolTip = 'Specifies the No. of Loc. Scans finished.';
-                    ApplicationArea = All;
                 }
             }
             part(Details; "BET FN Pull Back Stat. Detail")
             {
                 Caption = 'Details';
-                ApplicationArea = All;
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079201; Notes)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079200; Links)
             {
-                ApplicationArea = All;
             }
         }
     }

@@ -15,18 +15,17 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     ModifyAllowed = false;
     PageType = Document;
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
             {
-                ApplicationArea = All;
             }
             usercontrol(BETADDButton; "BET ADD Button")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -40,7 +39,6 @@ page 5407679 "BET FN MDE Pick Whse Activity"
             }
             usercontrol(BETFNScanField; "BET ADD ScanField")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -54,7 +52,6 @@ page 5407679 "BET FN MDE Pick Whse Activity"
             }
             usercontrol(BETADDToggleSwitch; "BET ADD ToggleSwitch")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -68,7 +65,6 @@ page 5407679 "BET FN MDE Pick Whse Activity"
             }
             field("MDEProcess_GTT.Quantity"; TempBETFNMDEProcess.Quantity)
             {
-                ApplicationArea = All;
                 Caption = 'Quantity';
                 DecimalPlaces = 0 : 2;
                 Editable = false;
@@ -86,35 +82,30 @@ page 5407679 "BET FN MDE Pick Whse Activity"
             }
             field("Next Scan (Bin | Quantity | EAN)"; TempBETFNMDEProcess."Next Bin Description For Pick" + ' | ' + Format(TempBETFNMDEProcess."Next Quantity For Pick") + 'x | ' + TempBETFNMDEProcess."Next EAN For Pick")
             {
-                ApplicationArea = All;
                 Caption = 'Next Scan (Bin | Quantity | EAN)';
                 Editable = false;
                 ToolTip = 'Specifies the next value to scan.';
             }
             field(NextItemForPick; TempBETFNMDEProcess."Next Item Descr. For Pick")
             {
-                ApplicationArea = All;
                 Caption = 'Next Item';
                 Editable = false;
                 ToolTip = 'Specifies the next value to scan.';
             }
             field(LocationBin; WarehouseActivityHeader."Location Code" + ' | ' + TempBETFNMDEProcess."Bin Code")
             {
-                ApplicationArea = All;
                 Caption = 'Location | Bin';
                 Editable = false;
                 ToolTip = 'Specifies the current scan value.';
             }
             field(LastScanText; TempBETFNMDEProcess."Last Scan Text")
             {
-                ApplicationArea = All;
                 Caption = 'Last Scan (Bin | Quantity | EAN)';
                 Editable = false;
                 ToolTip = 'Specifies the last scan value.';
             }
             field(LastLine_G; LastLine_G)
             {
-                ApplicationArea = All;
                 Caption = 'No. | Package';
                 Editable = false;
                 ToolTip = 'Specifies the last scan value.';
@@ -124,7 +115,7 @@ page 5407679 "BET FN MDE Pick Whse Activity"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group(Information)
             {
@@ -132,9 +123,8 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                 Image = Shipment;
                 action(ShowBinContent)
                 {
-                    ApplicationArea = All;
                     Caption = 'Bins';
-                    Tooltip = 'Bins';
+                    ToolTip = 'Bins';
                     Image = Bins;
 
                     trigger OnAction()
@@ -145,9 +135,8 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                 }
                 action(Picture)
                 {
-                    ApplicationArea = All;
                     Caption = 'Picture';
-                    Tooltip = 'Picture';
+                    ToolTip = 'Picture';
                     Image = Picture;
 
                     trigger OnAction()
@@ -167,7 +156,6 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                 Image = Shipment;
                 action(PStatistic_N)
                 {
-                    ApplicationArea = All;
                     Caption = 'Pack. Statistic';
                     ToolTip = 'Pack. Statistic';
                     Image = Statistics;
@@ -179,11 +167,10 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                 }
                 action("Package Statistic &Details")
                 {
-                    ApplicationArea = All;
                     Caption = 'Package Statistic Details';
                     ToolTip = 'Package Statistic Details';
                     Image = Statistics;
-                    ShortCutKey = 'F6';
+                    ShortcutKey = 'F6';
 
                     trigger OnAction()
                     begin
@@ -192,7 +179,6 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                 }
                 action(Statistic_N)
                 {
-                    ApplicationArea = All;
                     Caption = 'WS Statistic';
                     ToolTip = 'WS Statistic';
                     Image = Statistics;
@@ -204,11 +190,10 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                 }
                 action("&WS Statistic Details")
                 {
-                    ApplicationArea = All;
                     Caption = 'WS Statistic Details';
                     ToolTip = 'WS Statistic Details';
                     Image = Statistics;
-                    ShortCutKey = 'F7';
+                    ShortcutKey = 'F7';
 
                     trigger OnAction()
                     begin
@@ -217,13 +202,12 @@ page 5407679 "BET FN MDE Pick Whse Activity"
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             action("Close Package")
             {
-                ApplicationArea = All;
                 Caption = 'Close package';
-                Tooltip = 'Close package';
+                ToolTip = 'Close package';
                 Image = Close;
 
                 trigger OnAction()
@@ -234,9 +218,8 @@ page 5407679 "BET FN MDE Pick Whse Activity"
             }
             action("Next SKU")
             {
-                ApplicationArea = All;
                 Caption = 'Next SKU';
-                Tooltip = 'Next SKU';
+                ToolTip = 'Next SKU';
                 Image = NextRecord;
 
                 trigger OnAction()
@@ -246,9 +229,8 @@ page 5407679 "BET FN MDE Pick Whse Activity"
             }
             action(Shortfall)
             {
-                ApplicationArea = All;
                 Caption = 'Shortfall';
-                Tooltip = 'Shortfall';
+                ToolTip = 'Shortfall';
                 Image = UntrackedQuantity;
 
                 trigger OnAction()
@@ -268,9 +250,8 @@ page 5407679 "BET FN MDE Pick Whse Activity"
             }
             action("Warehouse Picks per Bin")
             {
-                ApplicationArea = All;
                 Caption = 'Warehouse Picks per Bin';
-                Tooltip = 'Warehouse Picks per Bin';
+                ToolTip = 'Warehouse Picks per Bin';
                 Image = PickLines;
 
                 trigger OnAction()
@@ -335,17 +316,17 @@ page 5407679 "BET FN MDE Pick Whse Activity"
     end;
 
     protected var
+        TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
         WarehouseActivityHeader: Record "Warehouse Activity Header";
         WarehouseActivityLine: Record "Warehouse Activity Line";
-        TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
         BETFNMDEPickWhseMgt: Codeunit "BET FN MDE Pick Whse Mgt";
-        BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
         DeactivateScan_G: Boolean;
         FromExternal_G: Boolean;
-        LastLine_G: Text;
-        TotalQty_G: Decimal;
         ScanQty_G: Decimal;
+        TotalQty_G: Decimal;
+        BETFNMDEScannedValue: Enum "BET FN MDE Scanned Value";
+        LastLine_G: Text;
 
     local procedure InitializeButton()
     begin
@@ -494,9 +475,9 @@ page 5407679 "BET FN MDE Pick Whse Activity"
 
     local procedure CheckAndUpdateClosePage()
     var
+        Selection_L: Integer;
         CancelQst: Label 'Picking Closed,Break,Cancel';
         ErrorMsg: Label 'Cancel by User.';
-        Selection_L: Integer;
     begin
         // beterna SFI 11.05.20
         //Wenn Kommissionierung beendet wird (und es noch Zeilen gibt dann Hinweise geben)

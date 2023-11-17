@@ -180,12 +180,12 @@ report 5079207 "BET FN Package Archive List"
                 var
                     BETFNFashionSetup: Record "BET FN Fashion Setup";
                     BETFNSizesAssigned: Record "BET FN Sizes Assigned";
-                    FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                     BETCODFunctions: Codeunit "BET COD Functions";
                     BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
+                    FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                     RecRef_LTR: RecordRef;
-                    OutStream_L: OutStream;
                     InStream_L: InStream;
+                    OutStream_L: OutStream;
                 begin
                     if Number = 1 then
                         TempPackageLineArchive_GTT.FindSet()
@@ -545,8 +545,8 @@ report 5079207 "BET FN Package Archive List"
                 var
                     FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                     RecRef_LTR: RecordRef;
-                    OutStream_L: OutStream;
                     InStream_L: InStream;
+                    OutStream_L: OutStream;
                 begin
                     if Number = 1 then
                         TempPrintMatrixContainer_GTT.FindSet()
@@ -594,11 +594,11 @@ report 5079207 "BET FN Package Archive List"
             trigger OnAfterGetRecord()
             var
                 BETFNFashionSetup: Record "BET FN Fashion Setup";
-                FormatAddr_LC: Codeunit "Format Address";
-                FormatAddressFunctions_LC: Codeunit "BET FN Format Address Funcs";
-                Language_LC: Codeunit Language;
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
+                FormatAddressFunctions_LC: Codeunit "BET FN Format Address Funcs";
+                FormatAddr_LC: Codeunit "Format Address";
+                Language_LC: Codeunit Language;
                 IsHandled: Boolean;
             begin
                 PostedWhseShipmentHeader_GT.Reset();
@@ -658,7 +658,7 @@ report 5079207 "BET FN Package Archive List"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -687,14 +687,14 @@ report 5079207 "BET FN Package Archive List"
                     {
                         ApplicationArea = All;
                         Caption = 'Print Item Picture';
-                        Tooltip = 'Print Item Picture';
+                        ToolTip = 'Print Item Picture';
                     }
                     field(PrintAllSizes; PrintAllSizes_G)
                     {
                         ApplicationArea = All;
                         Caption = 'Print all Sizes';
                         Enabled = PrintMatrix_G;
-                        Tooltip = 'Print all Sizes';
+                        ToolTip = 'Print all Sizes';
 
                         trigger OnValidate()
                         begin
@@ -709,7 +709,7 @@ report 5079207 "BET FN Package Archive List"
                         ApplicationArea = All;
                         Caption = 'Compress Sizes';
                         Enabled = PrintMatrix_G;
-                        Tooltip = 'Compress Sizes.';
+                        ToolTip = 'Compress Sizes.';
 
                         trigger OnValidate()
                         begin
@@ -742,47 +742,47 @@ report 5079207 "BET FN Package Archive List"
     end;
 
     var
-        CompanyInf_GT: Record "Company Information";
-        SalesSetup_GT: Record "Sales & Receivables Setup";
-        Customer_GT: Record Customer;
-        Item_GT: Record Item;
         TempPackageLineArchive_GTT: Record "BET FN Package Line Archive" temporary;
-        PostedWhseShipmentHeader_GT: Record "Posted Whse. Shipment Header";
         TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
         TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
+        CompanyInf_GT: Record "Company Information";
+        Customer_GT: Record Customer;
+        Item_GT: Record Item;
+        PostedWhseShipmentHeader_GT: Record "Posted Whse. Shipment Header";
+        SalesSetup_GT: Record "Sales & Receivables Setup";
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
         TempBlob_GC: Codeunit "Temp Blob";
-        ShipToAddr: array[8] of Text[50];
-        CompanyAddr_G: array[8] of Text[50];
-        DocNoBarcode_G: Text[30];
-        EANBarcode_G: Text[30];
-        TotalQty_G: Decimal;
-        PageLbl: Label 'Page';
-        Recipient_CaptionLbl: Label 'Recipient:';
-        Sender_CaptionLbl: Label 'Sender:';
-        Package_ContentCaptionLbl: Label 'Package Content';
-        BarcodeCaptionLbl: Label 'Barcode';
-        Quant_CaptionLbl: Label 'Quant.';
-        SizeCaptionLbl: Label 'Size';
-        ColourCaptionLbl: Label 'Colour';
-        DescriptionCaptionLbl: Label 'Description';
-        article_numberCaptionLbl: Label 'Item No.';
-        BoxCaptionLbl: Label 'Box';
-        WeightCaptionLbl: Label 'Weight';
-        kgCaptionLbl: Label 'kg';
-        Total_CaptionLbl: Label 'Total:';
+        CompressSizes_G: Boolean;
+        PrintAllSizes_G: Boolean;
         PrintCompanyLogo_G: Boolean;
+        PrintFourthMatrixLine_G: Boolean;
+        PrintItemPicture_G: Boolean;
         PrintMatrix_G: Boolean;
         PrintSecondMatrixLine_G: Boolean;
-        PrintItemPicture_G: Boolean;
-        SrLbl: Label 'SR';
-        PrintAllSizes_G: Boolean;
-        ReportNo_G: Code[20];
-        CompressSizes_G: Boolean;
         PrintThirdMatrixLine_G: Boolean;
-        PrintFourthMatrixLine_G: Boolean;
+        ReportNo_G: Code[20];
+        TotalQty_G: Decimal;
+        article_numberCaptionLbl: Label 'Item No.';
+        BarcodeCaptionLbl: Label 'Barcode';
+        BoxCaptionLbl: Label 'Box';
+        ColourCaptionLbl: Label 'Colour';
+        DescriptionCaptionLbl: Label 'Description';
+        kgCaptionLbl: Label 'kg';
+        Package_ContentCaptionLbl: Label 'Package Content';
+        PageLbl: Label 'Page';
+        Quant_CaptionLbl: Label 'Quant.';
+        Recipient_CaptionLbl: Label 'Recipient:';
+        Sender_CaptionLbl: Label 'Sender:';
+        SizeCaptionLbl: Label 'Size';
+        SrLbl: Label 'SR';
+        Total_CaptionLbl: Label 'Total:';
+        WeightCaptionLbl: Label 'Weight';
         DocNoBarcodeBase64: Text;
         EANBarcodeBase64: Text;
+        DocNoBarcode_G: Text[30];
+        EANBarcode_G: Text[30];
+        CompanyAddr_G: array[8] of Text[50];
+        ShipToAddr: array[8] of Text[50];
 
     procedure FillTempPackageLines(var PackageLineArchive_PT: Record "BET FN Package Line Archive"; PackageHeaderNo_P: Code[20])
     var
@@ -831,9 +831,9 @@ report 5079207 "BET FN Package Archive List"
         //...BEDAV SF 28.03.15
     end;
 
-    local procedure GetDestinationNo(PostedWhseShipmentHeader: record "Posted Whse. Shipment Header") DestNo: code[20]
+    local procedure GetDestinationNo(PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header") DestNo: Code[20]
     var
-        PostedWhseShipmentLine: record "Posted Whse. Shipment Line";
+        PostedWhseShipmentLine: Record "Posted Whse. Shipment Line";
         IsHandled: Boolean;
     begin
         IsHandled := false;
@@ -850,12 +850,12 @@ report 5079207 "BET FN Package Archive List"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetDestinationNo(PostedWhseShipmentHeader: record "Posted Whse. Shipment Header"; var DestNo: code[20]; var IsHandled: Boolean)
+    local procedure OnBeforeGetDestinationNo(PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header"; var DestNo: Code[20]; var IsHandled: Boolean)
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeGetCompanyAddress(PostedWhseShipmentHeader: record "Posted Whse. Shipment Header"; BETFNPackageHeaderArchive: record "BET FN Package Header Archive"; var CompanyAddr: array[8] of Text[50]; CompanyInformation: record "Company Information"; var IsHandled: Boolean)
+    local procedure OnBeforeGetCompanyAddress(PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header"; BETFNPackageHeaderArchive: Record "BET FN Package Header Archive"; var CompanyAddr: array[8] of Text[50]; CompanyInformation: Record "Company Information"; var IsHandled: Boolean)
     begin
     end;
 

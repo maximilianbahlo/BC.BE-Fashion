@@ -5,9 +5,6 @@
 codeunit 5138715 "BET FN Sales Price Calc Funcs"
 {
 
-    trigger OnRun()
-    begin
-    end;
 
     procedure GetSalesPrice_FN(var SalesLine: Record "Sales Line"; CustomerCode: Code[20]; ItemNo: Code[20]; ItemVariant: Record "Item Variant"; UOM: Code[10]; CurrencyCode: Code[10]; SeasonCode: Code[10]; CustomerPriceGroup: Code[10]; PriceDate: Date)
     begin
@@ -88,9 +85,9 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     local procedure FillSalesLine(var SalesLine: Record "Sales Line"; CustomerCode: Code[20]; ItemNo: Code[20]; ItemVariantCode: Code[10]; UOM: Code[10]; SizeRunCode: Code[20]; SizeCode: Code[10]; ColourCode: Code[35]; CurrencyCode: Code[10]; SeasonCode: Code[10]; CustomerPriceGroupCode: Code[10]; PriceDate: Date)
     var
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
-        Item: Record Item;
         Customer: Record Customer;
         CustomerPriceGroup: Record "Customer Price Group";
+        Item: Record Item;
         VATPostingSetup: Record "VAT Posting Setup";
     begin
         SalesLine."Sell-to Customer No." := CustomerCode;
@@ -239,10 +236,10 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     /// <returns>true if discount from header is used.</returns>
     procedure SetWholeDiscountOnSalesLineV16(TempPriceListLine: Record "Price List Line" temporary; var CurrLineWithPrice: Interface "Line With Price"): Boolean
     var
-        SalesLine: Record "Sales Line";
         SalesHeader: Record "Sales Header";
-        Line: Variant;
+        SalesLine: Record "Sales Line";
         Header: Variant;
+        Line: Variant;
     begin
         // beterna SKe 19.07.2021
         if (CurrLineWithPrice.GetTableNo() = Database::"Sales Line") then begin

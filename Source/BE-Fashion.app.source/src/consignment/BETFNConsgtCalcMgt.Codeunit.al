@@ -4,10 +4,10 @@ codeunit 5079325 "BET FN Consgt Calc Mgt" implements "BET FN Consignment Calcula
     procedure CalcVendorConsignmentCondition("Vendor No.": Code[20]; "Item No.": Code[20]; Date: Date; var BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition");
     var
         Vendor: Record Vendor;
-        NoVendorErr: Label 'The Vendor does not exist.';
-        NotConsignmentVendorErr: Label 'Vendor must be a consignment Vendor.';
         EmptyDateErr: Label 'The date can''t be empty.';
         NoConsgtCondForDateErr: Label 'Vendor has no consignment condition for the given date.';
+        NotConsignmentVendorErr: Label 'Vendor must be a consignment Vendor.';
+        NoVendorErr: Label 'The Vendor does not exist.';
     begin
         if not Vendor.Get("Vendor No.") then
             Error(NoVendorErr)
@@ -65,8 +65,8 @@ codeunit 5079325 "BET FN Consgt Calc Mgt" implements "BET FN Consignment Calcula
 
     procedure ConvertAmountByTax("VAT Bus. Posting Gr. (Price)": Code[20]; "VAT Prod. Posting Group": Code[20]; var Amount: Decimal)
     var
-        VATPostingSetup: Record "VAT Posting Setup";
         GeneralLedgerSetup: Record "General Ledger Setup";
+        VATPostingSetup: Record "VAT Posting Setup";
         PricesInclVATErr: Label 'Prices including VAT cannot be calculated because the VAT Calculation Type field contains %1.',
             Comment = '%1 - VAT Calculation Type field value';
     begin

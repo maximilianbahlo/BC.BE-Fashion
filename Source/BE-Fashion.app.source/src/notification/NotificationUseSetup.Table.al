@@ -11,21 +11,19 @@ table 5232612 "BET FN Notification Use Setup"
     //                              TableRelation/LookUp von Feldern "Page No. to Show Rec in NAV", "Page Name to Show Rec in NAV" auf AllObjWithCaption geändert
 
     Caption = 'Notification Use Setup';
-    DrillDownPageID = "BET FN Notif Use Setup View";
-    LookupPageID = "BET FN Notif Use Setup View";
+    DrillDownPageId = "BET FN Notif Use Setup View";
+    LookupPageId = "BET FN Notif Use Setup View";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
         }
         field(10; "Type of Use"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Type of Use';
             OptionCaption = ' ,Job Queue,Webshop';
             OptionMembers = " ","Job Queue",Webshop;
@@ -38,31 +36,26 @@ table 5232612 "BET FN Notification Use Setup"
         }
         field(20; "Notification Template Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Notification Template Code';
             TableRelation = "BET FN Notification Tmplt Hdr";
         }
         field(30; Active; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Active';
         }
         field(40; "Typ of Sending"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Typ of Sending';
             OptionCaption = 'Internal NOT,E-Mail,Internal not  E-Mail';
             OptionMembers = "Internal NOT","E-Mail","Internal not & E-Mail";
         }
         field(50; "Page No. to Show Rec in NAV"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Page No. to Show Rec in NAV';
             TableRelation = AllObjWithCaption."Object ID" where("Object Type" = const(Page));
         }
         field(60; "Sender User ID"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Sender User ID';
             TableRelation = "User Setup"."User ID";
         }
@@ -77,7 +70,7 @@ table 5232612 "BET FN Notification Use Setup"
         field(110; "Notification Template Desc."; Text[50])
         {
 
-            CalcFormula = Lookup("BET FN Notification Tmplt Hdr".Description where(Code = field("Notification Template Code")));
+            CalcFormula = lookup("BET FN Notification Tmplt Hdr".Description where(Code = field("Notification Template Code")));
             Caption = 'Notification Template Desc.';
             Editable = false;
             FieldClass = FlowField;

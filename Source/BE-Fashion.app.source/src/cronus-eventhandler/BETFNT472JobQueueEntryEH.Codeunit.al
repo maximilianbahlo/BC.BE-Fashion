@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407643 "BET FN T472JobQueueEntryEH"
 {
-    [EventSubscriber(ObjectType::Table, Database::"Job Queue Entry", "OnBeforeInsertLogEntry", '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Job Queue Entry", OnBeforeInsertLogEntry, '', false, false)]
     local procedure OnBeforeInsertLogEntry(var JobQueueLogEntry: Record "Job Queue Log Entry"; var JobQueueEntry: Record "Job Queue Entry")
     var
         JobQueueEntryFunctions_LC: Codeunit "BET FN Job Queue Entry Funcs";

@@ -4,25 +4,18 @@
 /// </summary>
 codeunit 5232540 "BET FN Dialog Mgt"
 {
-    // BEDAV AxS 07.11.11 - Multiline Dialog
-    // ML AxS 19.11.12 - Fkt. UpdateDialogToIndexValue
-    // BEDAV SF 22.04.15 new fkt. OpenQueryDialog,UpdateQueryDialog,UpdateQueryDialogAsDonut
 
-
-    trigger OnRun()
-    begin
-    end;
 
     var
-        Window_G: Dialog;
-        Index_G: Integer;
-        Count_G: Integer;
-        PeriodCount_G: Integer;
-        IndexArray_G: array[5] of Integer;
-        CountArray_G: array[5] of Integer;
-        PeriodCountArray_G: array[5] of Integer;
         MultiLineDialog_G: Boolean;
         LastUpdate_G: DateTime;
+        Window_G: Dialog;
+        Count_G: Integer;
+        CountArray_G: array[5] of Integer;
+        Index_G: Integer;
+        IndexArray_G: array[5] of Integer;
+        PeriodCount_G: Integer;
+        PeriodCountArray_G: array[5] of Integer;
         Donut_G: Option "-","\","|","/";
 
     procedure OpenDialog(Count_P: Integer; Text_P: Text[100])
@@ -73,10 +66,10 @@ codeunit 5232540 "BET FN Dialog Mgt"
 
     procedure OpenDialogMultiLine(NoOfLines_P: Integer; TextArray_P: array[5] of Text[100]; CaptionText_P: Text[100])
     var
-        DialogText_L: Text[1024];
         Index_L: Integer;
         MaxTextLength_L: Integer;
         PlaceHolderText_L: Text[100];
+        DialogText_L: Text[1024];
     begin
         //BEDAV AxS 07.11.11
         if not GuiAllowed() then

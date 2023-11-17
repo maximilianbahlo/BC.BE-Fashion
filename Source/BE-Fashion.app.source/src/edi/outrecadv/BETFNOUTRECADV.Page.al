@@ -14,10 +14,11 @@ page 5232661 "BET FN OUT RECADV"
     PageType = Document;
     SourceTable = "BET FN OUT RECADV Header";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -27,48 +28,39 @@ page 5232661 "BET FN OUT RECADV"
                     ShowCaption = false;
                     field("No."; Rec."No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the No.';
+                        ToolTip = 'Specifies the No.';
                     }
                     field(Description; Rec.Description)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Description.';
+                        ToolTip = 'Specifies the Description.';
                     }
                     field("Creation Date"; Rec."Creation Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Creation Date.';
+                        ToolTip = 'Specifies the Creation Date.';
                     }
                     field("Creation Time"; Rec."Creation Time")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Creation Time.';
+                        ToolTip = 'Specifies the Creation Time.';
                     }
                     field("File created"; Rec."File created")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the File created.';
+                        ToolTip = 'Specifies the File created.';
                     }
                     field("File Creation Date"; Rec."File Creation Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the File Creation Date.';
+                        ToolTip = 'Specifies the File Creation Date.';
                     }
                     field("File Creation Time"; Rec."File Creation Time")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the File Creation Time.';
+                        ToolTip = 'Specifies the File Creation Time.';
                     }
                     field("File Name"; Rec."File Name")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the File Name.';
+                        ToolTip = 'Specifies the File Name.';
                     }
                     field("Event No."; Rec."Event No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Event No.';
+                        ToolTip = 'Specifies the Event No.';
                     }
                 }
                 group(Control5079236)
@@ -76,48 +68,39 @@ page 5232661 "BET FN OUT RECADV"
                     ShowCaption = false;
                     field("Source Type"; Rec."Source Type")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Source Type.';
+                        ToolTip = 'Specifies the Source Type.';
                     }
                     field("Source No."; Rec."Source No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Source No.';
+                        ToolTip = 'Specifies the Source No.';
                     }
                     field("Record Key"; Rec."Record Key")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Record Key.';
+                        ToolTip = 'Specifies the Record Key.';
                     }
                     field("Message Name"; Rec."Message Name")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Message Name.';
+                        ToolTip = 'Specifies the Message Name.';
                     }
                     field("Message Version"; Rec."Message Version")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Message Version.';
+                        ToolTip = 'Specifies the Message Version.';
                     }
                     field("Message Release"; Rec."Message Release")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Message Release.';
+                        ToolTip = 'Specifies the Message Release.';
                     }
                     field("ID Receiver"; Rec."ID Receiver")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Receiver ID.';
+                        ToolTip = 'Specifies the Receiver ID.';
                     }
                     field("ID Sender"; Rec."ID Sender")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Sender ID.';
+                        ToolTip = 'Specifies the Sender ID.';
                     }
                     field("Difference in Quantity"; Rec."Difference in Quantity")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Difference in Quantity.';
+                        ToolTip = 'Specifies the Difference in Quantity.';
                     }
                 }
                 group(Control5079235)
@@ -133,38 +116,31 @@ page 5232661 "BET FN OUT RECADV"
                     ShowCaption = false;
                     field("Receipt Date"; Rec."Receipt Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Receipt Date.';
+                        ToolTip = 'Specifies the Receipt Date.';
                     }
                     field("Shipment No."; Rec."Shipment No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Shipment No.';
+                        ToolTip = 'Specifies the Shipment No.';
                     }
                     field("Despatch Advice Date"; Rec."Despatch Advice Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Despatch Advice Date.';
+                        ToolTip = 'Specifies the Despatch Advice Date.';
                     }
                     field("Order No."; Rec."Order No.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Order No.';
+                        ToolTip = 'Specifies the Order No.';
                     }
                     field("Order Date"; Rec."Order Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Order Date.';
+                        ToolTip = 'Specifies the Order Date.';
                     }
                     field("Purchasing Dept. Code"; Rec."Purchasing Dept. Code")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Purchasing Dept. Code.';
+                        ToolTip = 'Specifies the Purchasing Dept. Code.';
                     }
                     field("Contact Customer"; Rec."Contact Customer")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Contact Customer.';
+                        ToolTip = 'Specifies the Contact Customer.';
                     }
                 }
                 group(Control5079239)
@@ -172,50 +148,43 @@ page 5232661 "BET FN OUT RECADV"
                     ShowCaption = false;
                     field("ILN Vendor"; Rec."ILN Vendor")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the ILN Vendor.';
+                        ToolTip = 'Specifies the ILN Vendor.';
                     }
                     field("ILN Customer"; Rec."ILN Customer")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the ILN Customer.';
+                        ToolTip = 'Specifies the ILN Customer.';
                     }
                     field("ILN Invoice Recipient"; Rec."ILN Invoice Recipient")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the ILN Invoice Recipient.';
+                        ToolTip = 'Specifies the ILN Invoice Recipient.';
                     }
                     field("ILN Consignee"; Rec."ILN Consignee")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the ILN Consignee.';
+                        ToolTip = 'Specifies the ILN Consignee.';
                     }
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079233; Notes)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079234; Links)
             {
-                ApplicationArea = All;
             }
         }
     }
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("&Export to file")
                 {
-                    ApplicationArea = All;
                     Caption = 'Export to file';
                     ToolTip = 'Export to file';
                     Image = Export;
@@ -234,7 +203,6 @@ page 5232661 "BET FN OUT RECADV"
             }
             action(DownloadFile)
             {
-                ApplicationArea = All;
                 Caption = 'Download file';
                 ToolTip = 'Downloads the file';
                 Image = Export;

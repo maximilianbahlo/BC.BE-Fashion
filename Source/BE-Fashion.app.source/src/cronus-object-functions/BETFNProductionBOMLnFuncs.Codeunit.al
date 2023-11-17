@@ -4,18 +4,14 @@
 /// </summary>
 codeunit 5232585 "BET FN Production BOM Ln Funcs"
 {
-    // beterna KWE 03.01.2020 - angelegt
 
-    trigger OnRun()
-    begin
-    end;
 
     procedure DeleteAssignedData(var Rec: Record "Production BOM Line"; RunTrigger: Boolean)
     var
-        ProdBOMSize_LT: Record "BET FN Prod BOM Size Mtx";
         ProdBOMColour_LT: Record "BET FN Prod BOM Colour Mtx";
-        ProdBOMLine_LT: Record "Production BOM Line";
         ProdBOMConsumption_LT: Record "BET FN Prod BOM Consump";
+        ProdBOMSize_LT: Record "BET FN Prod BOM Size Mtx";
+        ProdBOMLine_LT: Record "Production BOM Line";
     begin
         // beterna KWE 03.01.2020
         // Übernommen aus TAB99000772 "Production BOM Line" - OnDelete()).
@@ -80,8 +76,8 @@ codeunit 5232585 "BET FN Production BOM Ln Funcs"
     procedure OnBeforeValidateNo_FN(var Rec: Record "Production BOM Line")
     var
         ProductionBOMColourMatrix_LT: Record "BET FN Prod BOM Colour Mtx";
-        ProductionBOMSizeMatrix_LT: Record "BET FN Prod BOM Size Mtx";
         ProductionBOMConsumption_LT: Record "BET FN Prod BOM Consump";
+        ProductionBOMSizeMatrix_LT: Record "BET FN Prod BOM Size Mtx";
         UpdateNotAllowedErr: Label 'Update not allowed, colour-/size matrix already exists.';
     begin
         // beterna KWE 03.01.2020

@@ -6,7 +6,7 @@ page 5594092 "BET FN Deficiency List"
 {
     ApplicationArea = All;
     Caption = 'Deficiencies';
-    CardPageID = "BET FN Deficiency Card";
+    CardPageId = "BET FN Deficiency Card";
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Deficiency Header";
@@ -14,58 +14,49 @@ page 5594092 "BET FN Deficiency List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control5079209)
             {
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Order No."; Rec."Order No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order No.';
+                    ToolTip = 'Specifies the Order No.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor No.';
+                    ToolTip = 'Specifies the Vendor No.';
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Name.';
+                    ToolTip = 'Specifies the Vendor Name.';
                 }
                 field("Purchaser Code"; Rec."Purchaser Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchaser Code.';
+                    ToolTip = 'Specifies the Purchaser Code.';
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Creation Date.';
+                    ToolTip = 'Specifies the Creation Date.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079201; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -73,34 +64,31 @@ page 5594092 "BET FN Deficiency List"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             action("Credit Memos")
             {
-                ApplicationArea = All;
                 Caption = 'Credit Memos';
-                Tooltip = 'Credit Memos';
+                ToolTip = 'Credit Memos';
                 Image = CreditMemo;
-                RunObject = Page "Purchase Credit Memos";
+                RunObject = page "Purchase Credit Memos";
                 RunPageLink = "Document Type" = const("Credit Memo"),
                               "BET FN Source Type" = const(5594090),
                               "BET FN Source No" = field("No.");
             }
             action("Posted Purch. Credit Memos")
             {
-                ApplicationArea = All;
                 Caption = 'Posted Purch. Credit Memos';
-                Tooltip = 'Posted Purch. Credit Memos';
+                ToolTip = 'Posted Purch. Credit Memos';
                 Image = PostedMemo;
-                RunObject = Page "Posted Purchase Credit Memos";
+                RunObject = page "Posted Purchase Credit Memos";
                 RunPageLink = "BET FN Source Type" = const(5594090),
                               "BET FN Source No" = field("No.");
             }
             action(BETFNExtDocsNew)
             {
-                ApplicationArea = All;
                 Caption = 'External Documents';
-                Tooltip = 'Open the list of attached external documents.';
+                ToolTip = 'Open the list of attached external documents.';
                 Image = NewSparkle;
                 Visible = ExtDocsNewVisible;
 
@@ -115,9 +103,8 @@ page 5594092 "BET FN Deficiency List"
             }
             action(BETFNExtDocs)
             {
-                ApplicationArea = All;
                 Caption = 'External Documents';
-                Tooltip = 'Open the list of attached external documents.';
+                ToolTip = 'Open the list of attached external documents.';
                 Image = Approve;
                 Visible = ExtDocsVisible;
 
@@ -142,8 +129,8 @@ page 5594092 "BET FN Deficiency List"
     end;
 
     var
-        ExtDocsVisible: Boolean;
         ExtDocsNewVisible: Boolean;
+        ExtDocsVisible: Boolean;
 
     local procedure SetActionsVisible()
     var

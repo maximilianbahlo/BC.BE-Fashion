@@ -13,74 +13,62 @@ table 5079219 "BET FN Event Subscription Buf"
     {
         field(1; "Entry No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Entry No.';
         }
         field(2; "Indentation Level"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Indentation Level';
         }
         field(3; "Publisher Object Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Publisher Object Type';
             OptionCaption = 'TableData,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,System,FieldNumber';
             OptionMembers = TableData,"Table",,"Report",,"Codeunit","XMLport",MenuSuite,"Page","Query",System,FieldNumber;
         }
         field(4; "Publisher Object ID"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Publisher Object ID';
         }
         field(5; "Published Function"; Text[250])
         {
-            DataClassification = CustomerContent;
             Caption = 'Published Function';
         }
         field(6; Active; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Active';
         }
         field(7; "Error Information"; Text[250])
         {
-            DataClassification = CustomerContent;
             Caption = 'Error Information';
         }
         field(8; "Subscriber Codeunit ID"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Subscriber Codeunit ID';
         }
         field(9; "Subscriber Function"; Text[250])
         {
-            DataClassification = CustomerContent;
             Caption = 'Subscriber Function';
         }
         field(10; "Event Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Event Type';
             OptionCaption = ' ,Trigger,Business,Integration';
             OptionMembers = " ","Trigger",Business,Integration;
         }
         field(11; "Number of Calls"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Number of Calls';
         }
         field(12; "Line Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line Type';
-            OptionMembers = "Object",Publisher,Subscriber;
+            OptionMembers = Object,Publisher,Subscriber;
         }
         field(13; "Publisher Object Name"; Text[249])
         {
 
             CalcFormula = lookup(AllObjWithCaption."Object Caption" where("Object Type" = field("Publisher Object Type"),
-                                                                           "Object ID" = FIELD("Publisher Object ID")));
+                                                                           "Object ID" = field("Publisher Object ID")));
             Caption = 'Publisher Object Name';
             Editable = false;
             FieldClass = FlowField;
@@ -96,12 +84,10 @@ table 5079219 "BET FN Event Subscription Buf"
         }
         field(15; "No. of Publishers"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'No. of Publishers';
         }
         field(16; "No. of Subscribers"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'No. of Subscribers';
         }
     }

@@ -29,7 +29,7 @@ tableextension 5232689 "BET FN Regd Whse Actl Hdr Ext" extends "Registered Whse.
         field(5232655; "BET FN Transport Medium Desc"; Text[30])
         {
 
-            CalcFormula = Lookup("BET FN Transport Medium".Description where(Code = field("BET FN Transport Medium")));
+            CalcFormula = lookup("BET FN Transport Medium".Description where(Code = field("BET FN Transport Medium")));
             Caption = 'Transport Medium Description';
             Description = 'FN MDE';
             Editable = false;
@@ -95,8 +95,8 @@ tableextension 5232689 "BET FN Regd Whse Actl Hdr Ext" extends "Registered Whse.
         field(5407520; "BET FN Total Quantity"; Decimal)
         {
             BlankZero = true;
-            CalcFormula = Sum("Warehouse Activity Line".Quantity WHERE("Activity Type" = field(Type),
-                                                                        "No." = FIELD("No.")));
+            CalcFormula = sum("Warehouse Activity Line".Quantity where("Activity Type" = field(Type),
+                                                                        "No." = field("No.")));
             Caption = 'Total Quantity';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -105,7 +105,7 @@ tableextension 5232689 "BET FN Regd Whse Actl Hdr Ext" extends "Registered Whse.
         field(5407527; "BET FN Pick To Bin Code"; Code[20])
         {
             DataClassification = CustomerContent;
-            AccessByPermission = TableData "Warehouse Source Filter" = R;
+            AccessByPermission = tabledata "Warehouse Source Filter" = R;
             Caption = 'Pick to Bin Code';
             TableRelation = Bin.Code where("Location Code" = field("Location Code"));
         }

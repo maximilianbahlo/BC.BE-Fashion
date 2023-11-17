@@ -14,7 +14,7 @@ page 5232619 "BET FN PDM Activities"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             cuegroup("Master Data")
             {
@@ -22,29 +22,29 @@ page 5232619 "BET FN PDM Activities"
                 field("Models - All"; Rec."Models - All")
                 {
                     ApplicationArea = All;
-                    DrillDownPageID = "BET FN Model List";
-                    LookupPageID = "BET FN Model List";
+                    DrillDownPageId = "BET FN Model List";
+                    LookupPageId = "BET FN Model List";
                     ToolTip = 'Specifies the value of the Models -All field.';
                 }
                 field("Models - Preparation"; Rec."Models - Preparation")
                 {
                     ApplicationArea = All;
-                    DrillDownPageID = "BET FN Model List";
-                    LookupPageID = "BET FN Model List";
+                    DrillDownPageId = "BET FN Model List";
+                    LookupPageId = "BET FN Model List";
                     ToolTip = 'Specifies the value of the Models - Preparation field.';
                 }
                 field("Models - Production"; Rec."Models - Production")
                 {
                     ApplicationArea = All;
-                    DrillDownPageID = "BET FN Model List";
-                    LookupPageID = "BET FN Model List";
+                    DrillDownPageId = "BET FN Model List";
+                    LookupPageId = "BET FN Model List";
                     ToolTip = 'Specifies the value of the Models - Production field.';
                 }
                 field("Models - Sale"; Rec."Models - Sale")
                 {
                     ApplicationArea = All;
-                    DrillDownPageID = "BET FN Model List";
-                    LookupPageID = "BET FN Model List";
+                    DrillDownPageId = "BET FN Model List";
+                    LookupPageId = "BET FN Model List";
                     ToolTip = 'Specifies the value of the Models - Sale field.';
                 }
                 field("Ingredients - All"; Rec."Ingredients - All")
@@ -80,15 +80,15 @@ page 5232619 "BET FN PDM Activities"
                 field("Sample Orders"; Rec."Sample Orders")
                 {
                     ApplicationArea = All;
-                    DrillDownPageID = "Purchase Order List";
-                    LookupPageID = "Purchase Order List";
+                    DrillDownPageId = "Purchase Order List";
+                    LookupPageId = "Purchase Order List";
                     ToolTip = 'Specifies the value of the Sample Orders field.';
                 }
                 field("Warehouse Receipts"; Rec."Warehouse Receipts")
                 {
-                    Tooltip = 'Specifies the value of the Warehouse Receipts field.';
+                    ToolTip = 'Specifies the value of the Warehouse Receipts field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "Warehouse Receipts";
+                    DrillDownPageId = "Warehouse Receipts";
                 }
             }
             cuegroup("Quality Checks")
@@ -97,22 +97,22 @@ page 5232619 "BET FN PDM Activities"
                 field("QC Documents All"; Rec."QC Documents All")
                 {
                     ApplicationArea = All;
-                    DrillDownPageID = "BET FN Quality Checksum";
-                    LookupPageID = "BET FN Quality Checksum";
+                    DrillDownPageId = "BET FN Quality Checksum";
+                    LookupPageId = "BET FN Quality Checksum";
                     ToolTip = 'Specifies the value of the QC Documents - All field.';
                 }
                 field("Not Relased QC Documents"; Rec."Not Relased QC Documents")
                 {
                     ApplicationArea = All;
-                    DrillDownPageID = "BET FN Quality Checksum";
-                    LookupPageID = "BET FN Quality Checksum";
+                    DrillDownPageId = "BET FN Quality Checksum";
+                    LookupPageId = "BET FN Quality Checksum";
                     ToolTip = 'Specifies the value of the Not Relased QC Documents field.';
                 }
                 field("Not Finished QC Documents"; Rec."Not Finished QC Documents")
                 {
                     ApplicationArea = All;
-                    DrillDownPageID = "BET FN Quality Checksum";
-                    LookupPageID = "BET FN Quality Checksum";
+                    DrillDownPageId = "BET FN Quality Checksum";
+                    LookupPageId = "BET FN Quality Checksum";
                     ToolTip = 'Specifies the value of the Not Finished QC Documents field.';
                 }
             }
@@ -121,7 +121,7 @@ page 5232619 "BET FN PDM Activities"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Set Up Cues")
             {
@@ -144,7 +144,7 @@ page 5232619 "BET FN PDM Activities"
                 ApplicationArea = All;
                 Caption = 'New Modell';
                 Image = New;
-                RunObject = Page "BET FN Model Card";
+                RunObject = page "BET FN Model Card";
                 RunPageMode = Create;
                 ToolTip = 'New Modell';
             }
@@ -153,7 +153,7 @@ page 5232619 "BET FN PDM Activities"
                 ApplicationArea = All;
                 Caption = 'New Ingredient';
                 Image = New;
-                RunObject = Page "BET FN Ingredient Card";
+                RunObject = page "BET FN Ingredient Card";
                 RunPageMode = Create;
                 ToolTip = 'New Ingredient';
             }
@@ -162,7 +162,7 @@ page 5232619 "BET FN PDM Activities"
                 ApplicationArea = All;
                 Caption = 'New BOM';
                 Image = BOM;
-                RunObject = Page "Production BOM";
+                RunObject = page "Production BOM";
                 RunPageMode = Create;
                 ToolTip = 'New BOM';
             }
@@ -171,7 +171,7 @@ page 5232619 "BET FN PDM Activities"
                 ApplicationArea = All;
                 Caption = 'New Calculation';
                 Image = Calculate;
-                RunObject = Page "BET FN Calculation";
+                RunObject = page "BET FN Calculation";
                 RunPageMode = Create;
                 ToolTip = 'New Calculation';
             }
@@ -180,7 +180,7 @@ page 5232619 "BET FN PDM Activities"
                 ApplicationArea = All;
                 Caption = 'New Order';
                 Image = NewOrder;
-                RunObject = Page "Purchase Order";
+                RunObject = page "Purchase Order";
                 RunPageMode = Create;
                 ToolTip = 'New Order';
             }

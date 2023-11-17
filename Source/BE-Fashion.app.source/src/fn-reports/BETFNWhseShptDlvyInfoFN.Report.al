@@ -39,7 +39,7 @@ report 5079408 "BET FN Whse Shpt Dlvy Info FN"
                 DataItemTableView = sorting(Number);
                 dataitem(PageLoop; "Integer")
                 {
-                    DataItemTableView = sorting(Number) WHERE(Number = const(1));
+                    DataItemTableView = sorting(Number) where(Number = const(1));
                     column(UserName_G; UserName_G)
                     {
                     }
@@ -237,12 +237,12 @@ report 5079408 "BET FN Whse Shpt Dlvy Info FN"
 
                         trigger OnAfterGetRecord()
                         var
-                            Item_LT: Record Item;
                             ColAss_LT: Record "BET FN Colours Assigned";
-                            SalesHeader_LT: Record "Sales Header";
-                            SalesHeaderArchive_LT: Record "Sales Header Archive";
                             PrintMatrixContainer_LT: Record "BET FN Print Matrix Container";
                             SizeRun_LT: Record "BET FN Size Runs Total";
+                            Item_LT: Record Item;
+                            SalesHeader_LT: Record "Sales Header";
+                            SalesHeaderArchive_LT: Record "Sales Header Archive";
                             TotalDiscount_L: Decimal;
                         begin
                             if FirstLine_G then
@@ -337,9 +337,9 @@ report 5079408 "BET FN Whse Shpt Dlvy Info FN"
 
             trigger OnAfterGetRecord()
             var
-                WhsShipLine_LT: Record "Warehouse Shipment Line";
-                GLSetup_LT: Record "General Ledger Setup";
                 Agent_LT: Record "BET FN Agent";
+                GLSetup_LT: Record "General Ledger Setup";
+                WhsShipLine_LT: Record "Warehouse Shipment Line";
                 Language_LC: Codeunit Language;
             begin
                 WhsShipLine_LT.Reset();
@@ -450,7 +450,7 @@ report 5079408 "BET FN Whse Shpt Dlvy Info FN"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -502,87 +502,87 @@ report 5079408 "BET FN Whse Shpt Dlvy Info FN"
     end;
 
     var
-        GLSetup: Record "General Ledger Setup";
+        BankAccount_GT: Record "Bank Account";
+        Agent_GT: Record "BET FN Agent";
+        FashionSetup_GT: Record "BET FN Fashion Setup";
+        TempPrintMatrixContainerEntr_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
+        TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
         CompanyInfo: Record "Company Information";
         CompanyInfo1: Record "Company Information";
         CompanyInfo2: Record "Company Information";
-        Cust: Record Customer;
-        TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
-        TempPrintMatrixContainerEntr_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
-        UserSetup_GT: Record "User Setup";
         Country_GT: Record "Country/Region";
-        VatBusPostGrp_GT: Record "VAT Business Posting Group";
+        Cust: Record Customer;
         Cust_GT: Record Customer;
-        BankAccount_GT: Record "Bank Account";
+        GLSetup: Record "General Ledger Setup";
         SalesSetup: Record "Sales & Receivables Setup";
-        Agent_GT: Record "BET FN Agent";
-        FashionSetup_GT: Record "BET FN Fashion Setup";
         SalesHeader_GT: Record "Sales Header";
+        UserSetup_GT: Record "User Setup";
+        VatBusPostGrp_GT: Record "VAT Business Posting Group";
         FormatAddr: Codeunit "Format Address";
-        NoOfCopies: Integer;
-        NoOfLoops: Integer;
-        CopyText: Text[30];
-        i: Integer;
-        ShowShippingAddr: Boolean;
-        CustAddr: array[8] of Text[50];
-        ShipToAddr: array[8] of Text[50];
-        CompanyAddr: array[8] of Text[50];
         FirstLine_G: Boolean;
+        ShowShippingAddr: Boolean;
         CurrencyText_G: Code[10];
-        Tariffno_G: Text[80];
-        ItemDescription_G: Text[1024];
-        TotalQtyItemDocument_G: Decimal;
+        CustOrderNo_G: Code[20];
+        SizeRun_G: Code[20];
         DueDate_G: Date;
         PmtDiscountDate_G: Date;
-        PmtDicountAmount_G: Decimal;
         AmountInclVat_G: Decimal;
-        LineDiscount_G: Text[30];
-        CustOrderNo_G: Code[20];
-        BankText_G: Text[30];
-        KtoText_G: Text[30];
-        BLZText_G: Text[30];
-        AdrText_G: Text[30];
-        IbanText_G: Text[30];
-        FilialnrText: Text[30];
-        BLZText: Text[10];
-        BankText: Text[10];
-        KtoNrText: Text[20];
-        swifttext: Text[30];
-        AusliefAdr: Text[30];
-        No2_G: Text[100];
-        SizeRun_G: Code[20];
-        UserName_G: Text[30];
+        LineAmount_G: Decimal;
+        PmtDicountAmount_G: Decimal;
         TotalAmountDocument_G: Decimal;
         TotalAmountIncVatDocument_G: Decimal;
-        LineAmount_G: Decimal;
-        CopyLbl: Label 'COPY';
-        IntraLbl: Label 'Intra.';
-        BankLbl: Label 'Bank:';
+        TotalQtyItemDocument_G: Decimal;
+        i: Integer;
+        NoOfCopies: Integer;
+        NoOfLoops: Integer;
         AccNoLbl: Label 'Acc. No: ';
-        CodeLbl: Label 'Code:';
-        Code2Lbl: Label 'Code: "';
-        IbanLbl: Label 'IBAN:';
-        DistributionCenterLbl: Label 'Distribution Centre:';
-        SwiftLbl: Label 'Swift:';
-        Del__Address_CaptionLbl: Label 'Del. Address:';
-        PageCaptionLbl: Label 'Page';
-        Cust__No_tCaptionLbl: Label 'Cust. No.t';
-        VAT_No_CaptionLbl: Label 'VAT No.';
-        Ship_to_CodeCaptionLbl: Label 'Ship to Code';
         AgentCaptionLbl: Label 'Agent';
-        Whs__ShipmentCaptionLbl: Label 'Whs. Shipment';
-        Order_No_CaptionLbl: Label 'Order No.';
+        Amount_incl__VATCaptionLbl: Label 'Amount incl. VAT';
         Article_No_CaptionLbl: Label 'Article No.';
-        DescriptionCaptionLbl: Label 'Description';
-        QuantityCaptionLbl: Label 'Quantity';
-        PriceCaptionLbl: Label 'Price';
-        TotalCaptionLbl: Label 'Total';
+        BankLbl: Label 'Bank:';
+        Code2Lbl: Label 'Code: "';
+        CodeLbl: Label 'Code:';
         ColourCaptionLbl: Label 'Colour';
-        Size_RunCaptionLbl: Label 'Size Run';
+        CopyLbl: Label 'COPY';
+        Cust__No_tCaptionLbl: Label 'Cust. No.t';
+        Del__Address_CaptionLbl: Label 'Del. Address:';
         Delivery_InformationCaptionLbl: Label 'Delivery Information';
+        DescriptionCaptionLbl: Label 'Description';
+        DistributionCenterLbl: Label 'Distribution Centre:';
+        IbanLbl: Label 'IBAN:';
+        IntraLbl: Label 'Intra.';
+        Order_No_CaptionLbl: Label 'Order No.';
+        PageCaptionLbl: Label 'Page';
+        PriceCaptionLbl: Label 'Price';
+        QuantityCaptionLbl: Label 'Quantity';
+        Ship_to_CodeCaptionLbl: Label 'Ship to Code';
         Shipment_DateCaptionLbl: Label 'Shipment Date';
+        Size_RunCaptionLbl: Label 'Size Run';
+        SwiftLbl: Label 'Swift:';
         Total_QuantityCaptionLbl: Label 'Total Quantity';
         TotalCaption_Control1140069Lbl: Label 'Total';
-        Amount_incl__VATCaptionLbl: Label 'Amount incl. VAT';
+        TotalCaptionLbl: Label 'Total';
+        VAT_No_CaptionLbl: Label 'VAT No.';
+        Whs__ShipmentCaptionLbl: Label 'Whs. Shipment';
+        BankText: Text[10];
+        BLZText: Text[10];
+        KtoNrText: Text[20];
+        AdrText_G: Text[30];
+        AusliefAdr: Text[30];
+        BankText_G: Text[30];
+        BLZText_G: Text[30];
+        CopyText: Text[30];
+        FilialnrText: Text[30];
+        IbanText_G: Text[30];
+        KtoText_G: Text[30];
+        LineDiscount_G: Text[30];
+        swifttext: Text[30];
+        UserName_G: Text[30];
+        CompanyAddr: array[8] of Text[50];
+        CustAddr: array[8] of Text[50];
+        ShipToAddr: array[8] of Text[50];
+        Tariffno_G: Text[80];
+        No2_G: Text[100];
+        ItemDescription_G: Text[1024];
 }
 

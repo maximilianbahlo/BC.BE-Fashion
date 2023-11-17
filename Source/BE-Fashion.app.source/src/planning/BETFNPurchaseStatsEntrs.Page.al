@@ -13,142 +13,116 @@ page 5138636 "BET FN Purchase Stats Entrs"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field("Entry No."; Rec."Entry No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Entry No.';
+                    ToolTip = 'Specifies the Entry No.';
                 }
                 field("Expected Receipt Date"; Rec."Expected Receipt Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Expected Receipt Date.';
+                    ToolTip = 'Specifies the Expected Receipt Date.';
                 }
                 field(Division; Rec.Division)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Division.';
+                    ToolTip = 'Specifies the Division.';
                     Visible = DivisionVisible;
                 }
                 field("Main Waregroup"; Rec."Main Waregroup")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Main Waregroup.';
+                    ToolTip = 'Specifies the Main Waregroup.';
                     Visible = MainWaregroupVisible;
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Category Code.';
+                    ToolTip = 'Specifies the Item Category Code.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Location Group"; Rec."Location Group")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Group.';
+                    ToolTip = 'Specifies the Location Group.';
                 }
                 field("Location Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Code.';
+                    ToolTip = 'Specifies the Location Code.';
                 }
                 field(Season; Rec.Season)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Season.';
+                    ToolTip = 'Specifies the Season.';
                 }
                 field(Brand; Rec.Brand)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Brand.';
+                    ToolTip = 'Specifies the Brand.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor No.';
+                    ToolTip = 'Specifies the Vendor No.';
                 }
                 field(Agent; Rec.Agent)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Agent.';
+                    ToolTip = 'Specifies the Agent.';
                 }
                 field(Customer; Rec.Customer)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer.';
+                    ToolTip = 'Specifies the Customer.';
                 }
                 field(FDim1; Rec.FDim1)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Fashion Dimension 1.';
+                    ToolTip = 'Specifies the Fashion Dimension 1.';
                 }
                 field(FDim2; Rec.FDim2)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Fashion Dimension 2.';
+                    ToolTip = 'Specifies the Fashion Dimension 2.';
                 }
                 field(FDim3; Rec.FDim3)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Fashion Dimension 3.';
+                    ToolTip = 'Specifies the Fashion Dimension 3.';
                 }
                 field(FDim4; Rec.FDim4)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Fashion Dimension 4.';
+                    ToolTip = 'Specifies the Fashion Dimension 4.';
                 }
                 field(FDim5; Rec.FDim5)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Fashion Dimension 5.';
+                    ToolTip = 'Specifies the Fashion Dimension 5.';
                 }
                 field(FDim6; Rec.FDim6)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Fashion Dimension 6.';
+                    ToolTip = 'Specifies the Fashion Dimension 6.';
                 }
                 field(FDim7; Rec.FDim7)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Fashion Dimension 7.';
+                    ToolTip = 'Specifies the Fashion Dimension 7.';
                 }
                 field(FDim8; Rec.FDim8)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Fashion Dimension 8.';
+                    ToolTip = 'Specifies the Fashion Dimension 8.';
                 }
                 field(FDim9; Rec.FDim9)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Fashion Dimension 9.';
+                    ToolTip = 'Specifies the Fashion Dimension 9.';
                 }
                 field(FDim10; Rec.FDim10)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Fashion Dimension 10.';
+                    ToolTip = 'Specifies the Fashion Dimension 10.';
                 }
                 field("Outstanding Quantity"; Rec."Outstanding Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Outstanding Quantity.';
+                    ToolTip = 'Specifies the Outstanding Quantity.';
                 }
                 field("Outst. Gross Sales Amt. (LCY)"; Rec."Outst. Gross Sales Amt. (LCY)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Outstanding Gross Sales Amount (LCY).';
+                    ToolTip = 'Specifies the Outstanding Gross Sales Amount (LCY).';
                 }
                 field("Net Outstanding Amount (LCY)"; Rec."Net Outstanding Amount (LCY)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Net Outstanding Amount (LCY).';
+                    ToolTip = 'Specifies the Net Outstanding Amount (LCY).';
                 }
             }
         }
@@ -167,7 +141,7 @@ page 5138636 "BET FN Purchase Stats Entrs"
     end;
 
     var
-        MainWaregroupVisible: Boolean;
         DivisionVisible: Boolean;
+        MainWaregroupVisible: Boolean;
 }
 

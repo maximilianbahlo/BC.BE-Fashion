@@ -5,6 +5,7 @@ page 5407594 "BET FN Posted Documents Activs"
     RefreshOnActivate = true;
     SourceTable = "BET FN Store Mgt Cue";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
@@ -15,7 +16,6 @@ page 5407594 "BET FN Posted Documents Activs"
                 ShowCaption = false;
                 field("Posted Whse. Receipts"; Rec."Posted Whse. Receipts")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Posted Whse. Receipts field.';
                     Image = Document;
                     DrillDownPageId = "Posted Whse. Receipt List";
@@ -23,7 +23,6 @@ page 5407594 "BET FN Posted Documents Activs"
                 }
                 field("Posted Trnsfr Shipments"; Rec."Posted Trnsfr Shipments")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Posted Transfer Shipments field.';
                     Image = Document;
                     DrillDownPageId = "Posted Transfer Shipments";
@@ -31,7 +30,6 @@ page 5407594 "BET FN Posted Documents Activs"
                 }
                 field("Posted Trnsfr Receipts"; Rec."Posted Trnsfr Receipts")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Posted Transfer Receipts field.';
                     Image = Document;
                     DrillDownPageId = "Posted Transfer Receipts";
@@ -39,7 +37,6 @@ page 5407594 "BET FN Posted Documents Activs"
                 }
                 field("Price Management - Posted"; Rec."Price Management - Posted")
                 {
-                    ApplicationArea = All;
                     Caption = 'Posted Price Management';
                     ToolTip = 'Specifies the value of the Posted Price Management field.';
                     Image = Document;

@@ -11,7 +11,7 @@ page 5232585 "BET FN Ingredient List"
 
     ApplicationArea = All;
     Caption = 'Ingredient List';
-    CardPageID = "BET FN Ingredient Card";
+    CardPageId = "BET FN Ingredient Card";
     Editable = false;
     PageType = List;
     SourceTable = Item;
@@ -20,222 +20,184 @@ page 5232585 "BET FN Ingredient List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                 }
                 field("No. 2"; Rec."No. 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No. 2.';
+                    ToolTip = 'Specifies the No. 2.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Category Code.';
+                    ToolTip = 'Specifies the Item Category Code.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor No.';
+                    ToolTip = 'Specifies the Vendor No.';
                 }
                 field("Vendor Item No."; Rec."Vendor Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Item No.';
+                    ToolTip = 'Specifies the Vendor Item No.';
                 }
                 field(Season; Rec."BET FN Season")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Season.';
+                    ToolTip = 'Specifies the Season.';
                 }
                 field("Ident Numbers Type"; Rec."BET FN Identification Nos Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ident Numbers Type.';
+                    ToolTip = 'Specifies the Ident Numbers Type.';
                 }
                 field("Created From Nonstock Item"; Rec."Created From Nonstock Item")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the ingredient was created from a nonstock Item.';
+                    ToolTip = 'Specifies if the ingredient was created from a nonstock Item.';
                     Visible = false;
                 }
                 field("Substitutes Exist"; Rec."Substitutes Exist")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if a substitutes exists.';
+                    ToolTip = 'Specifies if a substitutes exists.';
                 }
                 field("Stockkeeping Unit Exists"; Rec."Stockkeeping Unit Exists")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if a Stockkeeping Unit exists.';
+                    ToolTip = 'Specifies if a Stockkeeping Unit exists.';
                     Visible = false;
                 }
                 field("Production BOM No."; Rec."Production BOM No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Production BOM No.';
+                    ToolTip = 'Specifies the Production BOM No.';
                 }
                 field("Routing No."; Rec."Routing No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Routing Number of the item.';
+                    ToolTip = 'Specifies the Routing Number of the item.';
                 }
                 field("Base Unit of Measure"; Rec."Base Unit of Measure")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Base Unit of Measure.';
+                    ToolTip = 'Specifies the Base Unit of Measure.';
                 }
                 field("Shelf No."; Rec."Shelf No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shelf No.';
+                    ToolTip = 'Specifies the Shelf No.';
                     Visible = false;
                 }
                 field("Costing Method"; Rec."Costing Method")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Costing Method.';
+                    ToolTip = 'Specifies the Costing Method.';
                     Visible = false;
                 }
                 field("Cost is Adjusted"; Rec."Cost is Adjusted")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the costs are adjusted.';
+                    ToolTip = 'Specifies if the costs are adjusted.';
                 }
                 field("Standard Cost"; Rec."Standard Cost")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Standard Cost.';
+                    ToolTip = 'Specifies the Standard Cost.';
                     Visible = false;
                 }
                 field("Unit Cost"; Rec."Unit Cost")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Unit Cost.';
+                    ToolTip = 'Specifies the Unit Cost.';
                 }
                 field("Last Direct Cost"; Rec."Last Direct Cost")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Last Direct Cost.';
+                    ToolTip = 'Specifies the Last Direct Cost.';
                     Visible = false;
                 }
                 field("Price/Profit Calculation"; Rec."Price/Profit Calculation")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Price/Profit Calculation.';
+                    ToolTip = 'Specifies the Price/Profit Calculation.';
                     Visible = false;
                 }
                 field("Profit %"; Rec."Profit %")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Profit %.';
+                    ToolTip = 'Specifies the Profit %.';
                     Visible = false;
                 }
                 field("Unit Price"; Rec."Unit Price")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Unit Price.';
+                    ToolTip = 'Specifies the Unit Price.';
                 }
                 field("Inventory Posting Group"; Rec."Inventory Posting Group")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Inventory Posting Group.';
+                    ToolTip = 'Specifies the Inventory Posting Group.';
                     Visible = false;
                 }
                 field("Gen. Prod. Posting Group"; Rec."Gen. Prod. Posting Group")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the General Product Posting Group.';
+                    ToolTip = 'Specifies the General Product Posting Group.';
                     Visible = false;
                 }
                 field("VAT Prod. Posting Group"; Rec."VAT Prod. Posting Group")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the VAT Product Posting Group.';
+                    ToolTip = 'Specifies the VAT Product Posting Group.';
                     Visible = false;
                 }
                 field("Item Disc. Group"; Rec."Item Disc. Group")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Discount Group.';
+                    ToolTip = 'Specifies the Item Discount Group.';
                     Visible = false;
                 }
                 field(VendorNo; Rec."Vendor No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor No.';
+                    ToolTip = 'Specifies the Vendor No.';
                 }
                 field(VendorItemNo; Rec."Vendor Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Item No.';
+                    ToolTip = 'Specifies the Vendor Item No.';
                     Visible = false;
                 }
                 field("Tariff No."; Rec."Tariff No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Tariff No.';
+                    ToolTip = 'Specifies the Tariff No.';
                     Visible = false;
                 }
                 field("Search Description"; Rec."Search Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Search Description.';
+                    ToolTip = 'Specifies the Search Description.';
                 }
                 field("Overhead Rate"; Rec."Overhead Rate")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Overhead Rate.';
+                    ToolTip = 'Specifies the Overhead Rate.';
                     Visible = false;
                 }
                 field("Indirect Cost %"; Rec."Indirect Cost %")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Indirect Cost %.';
+                    ToolTip = 'Specifies the Indirect Cost %.';
                     Visible = false;
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control50001; "BET FN Item Picture Part")
             {
-                ApplicationArea = All;
                 SubPageLink = "No." = field("No.");
                 SubPageView = sorting("No.");
             }
             part(Control5079262; "BET FN Model Assgd Colrs FactB")
             {
-                ApplicationArea = All;
                 SubPageLink = "Item No." = field("No.");
                 Visible = true;
             }
             part(Control5079260; "BET FN Model Variants FactB")
             {
-                ApplicationArea = All;
                 SubPageLink = "No." = field("No.");
                 Visible = true;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -243,39 +205,36 @@ page 5232585 "BET FN Ingredient List"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Item")
             {
                 Caption = 'Item';
                 action("Stockkeepin&g Units")
                 {
-                    ApplicationArea = All;
                     Caption = 'Stockkeeping Units';
                     ToolTip = 'Stockkeeping Units';
                     Image = SKU;
-                    RunObject = Page "Stockkeeping Unit List";
+                    RunObject = page "Stockkeeping Unit List";
                     RunPageLink = "Item No." = field("No.");
                     RunPageView = sorting("Item No.");
                 }
                 action("&Bin Contents")
                 {
-                    ApplicationArea = All;
                     Caption = 'Bin Contents';
                     ToolTip = 'Bin Contents';
                     Image = BinContent;
-                    RunObject = Page "Bin Content";
+                    RunObject = page "Bin Content";
                     RunPageLink = "Item No." = field("No."),
                                   "Unit of Measure Code" = field("Base Unit of Measure");
                     RunPageView = sorting("Item No.");
                 }
                 action("Co&mments")
                 {
-                    ApplicationArea = All;
                     Caption = 'Comments';
                     ToolTip = 'Comments';
                     Image = ViewComments;
-                    RunObject = Page "Comment Sheet";
+                    RunObject = page "Comment Sheet";
                     RunPageLink = "Table Name" = const(Item),
                                   "No." = field("No.");
                 }
@@ -285,51 +244,46 @@ page 5232585 "BET FN Ingredient List"
                     Image = Entries;
                     action("Ledger E&ntries")
                     {
-                        ApplicationArea = All;
                         Caption = 'Ledger Entries';
                         ToolTip = 'Ledger Entries';
                         Image = ItemLedger;
-                        RunObject = Page "Item Ledger Entries";
+                        RunObject = page "Item Ledger Entries";
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Item No.");
-                        ShortCutKey = 'Ctrl+F7';
+                        ShortcutKey = 'Ctrl+F7';
                     }
                     action("&Reservation Entries")
                     {
-                        ApplicationArea = All;
                         Caption = 'Reservation Entries';
                         ToolTip = 'Reservation Entries';
                         Image = ReservationLedger;
-                        RunObject = Page "Reservation Entries";
+                        RunObject = page "Reservation Entries";
                         RunPageLink = "Reservation Status" = const(Reservation),
                                       "Item No." = field("No.");
                         RunPageView = sorting("Reservation Status", "Item No.", "Variant Code", "Location Code");
                     }
                     action("&Phys. Inventory Ledger Entries")
                     {
-                        ApplicationArea = All;
                         Caption = 'Phys. Inventory Ledger Entries';
-                        Tooltip = 'Phys. Inventory Ledger Entries';
+                        ToolTip = 'Phys. Inventory Ledger Entries';
                         Image = PhysicalInventoryLedger;
-                        RunObject = Page "Phys. Inventory Ledger Entries";
+                        RunObject = page "Phys. Inventory Ledger Entries";
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Item No.");
                     }
                     action("&Value Entries")
                     {
-                        ApplicationArea = All;
                         Caption = 'Value Entries';
-                        Tooltip = 'Value Entries';
+                        ToolTip = 'Value Entries';
                         Image = ValueLedger;
-                        RunObject = Page "Value Entries";
+                        RunObject = page "Value Entries";
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Item No.");
                     }
                     action("Item &Tracking Entries")
                     {
-                        ApplicationArea = All;
                         Caption = 'Item Tracking Entries';
-                        Tooltip = 'Item Tracking Entries';
+                        ToolTip = 'Item Tracking Entries';
                         Image = ItemTrackingLedger;
 
                         trigger OnAction()
@@ -346,11 +300,10 @@ page 5232585 "BET FN Ingredient List"
                     Image = Statistics;
                     action(Action5079247)
                     {
-                        ApplicationArea = All;
                         Caption = 'Statistics';
-                        Tooltip = 'Statistics';
+                        ToolTip = 'Statistics';
                         Image = Statistics;
-                        ShortCutKey = 'F7';
+                        ShortcutKey = 'F7';
                         Visible = false;
                         Enabled = false;
                         ObsoleteState = Pending;
@@ -367,11 +320,10 @@ page 5232585 "BET FN Ingredient List"
                     }
                     action("Item Statistics")
                     {
-                        ApplicationArea = All;
                         Caption = 'Statistics';
-                        Tooltip = 'Statistics';
+                        ToolTip = 'Statistics';
                         Image = Statistics;
-                        ShortCutKey = 'F7';
+                        ShortcutKey = 'F7';
 
                         trigger OnAction()
                         var
@@ -383,11 +335,10 @@ page 5232585 "BET FN Ingredient List"
                     }
                     action("Entry Statistics")
                     {
-                        ApplicationArea = All;
                         Caption = 'Entry Statistics';
-                        Tooltip = 'Entry Statistics';
+                        ToolTip = 'Entry Statistics';
                         Image = EntryStatistics;
-                        RunObject = Page "Item Entry Statistics";
+                        RunObject = page "Item Entry Statistics";
                         RunPageLink = "No." = field("No."),
                                       "Date Filter" = field("Date Filter"),
                                       "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
@@ -398,11 +349,10 @@ page 5232585 "BET FN Ingredient List"
                     }
                     action("T&urnover")
                     {
-                        ApplicationArea = All;
                         Caption = 'Turnover';
-                        Tooltip = 'Turnover';
+                        ToolTip = 'Turnover';
                         Image = Turnover;
-                        RunObject = Page "Item Turnover";
+                        RunObject = page "Item Turnover";
                         RunPageLink = "No." = field("No."),
                                       "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
                                       "Global Dimension 2 Filter" = field("Global Dimension 2 Filter"),
@@ -417,9 +367,8 @@ page 5232585 "BET FN Ingredient List"
                     Image = Inventory;
                     action("Items b&y Location")
                     {
-                        ApplicationArea = All;
                         Caption = 'Items by Location';
-                        Tooltip = 'Items by Location';
+                        ToolTip = 'Items by Location';
                         Image = ItemAvailbyLoc;
 
                         trigger OnAction()
@@ -432,9 +381,8 @@ page 5232585 "BET FN Ingredient List"
                     }
                     action("Items b&y colours and sizes")
                     {
-                        ApplicationArea = All;
                         Caption = 'Items by colours and sizes';
-                        Tooltip = 'Items by colours and sizes';
+                        ToolTip = 'Items by colours and sizes';
                         Image = ItemTrackingLines;
 
                         trigger OnAction()
@@ -448,9 +396,8 @@ page 5232585 "BET FN Ingredient List"
                     }
                     action("Advanced Inventory Information")
                     {
-                        ApplicationArea = All;
                         Caption = 'Advanced Inventory Information';
-                        Tooltip = 'Advanced Inventory Information';
+                        ToolTip = 'Advanced Inventory Information';
                         Image = ItemTracing;
 
                         trigger OnAction()
@@ -469,13 +416,12 @@ page 5232585 "BET FN Ingredient List"
                     Image = AvailableToPromise;
                     action(Period)
                     {
-                        ApplicationArea = All;
                         Caption = 'Period';
-                        Tooltip = 'Period';
+                        ToolTip = 'Period';
                         Image = ItemAvailabilitybyPeriod;
-                        RunObject = Page "Item Availability by Periods";
+                        RunObject = page "Item Availability by Periods";
                         RunPageLink = "No." = field("No."),
-                                      "Global Dimension 1 Filter" = FIELD("Global Dimension 1 Filter"),
+                                      "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
                                       "Global Dimension 2 Filter" = field("Global Dimension 2 Filter"),
                                       "Location Filter" = field("Location Filter"),
                                       "Drop Shipment Filter" = field("Drop Shipment Filter"),
@@ -483,25 +429,23 @@ page 5232585 "BET FN Ingredient List"
                     }
                     action(Variant)
                     {
-                        ApplicationArea = All;
                         Caption = 'Variant';
-                        Tooltip = 'Variant';
+                        ToolTip = 'Variant';
                         Image = ItemAvailability;
-                        RunObject = Page "Item Availability by Variant";
+                        RunObject = page "Item Availability by Variant";
                         RunPageLink = "No." = field("No."),
                                       "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
                                       "Global Dimension 2 Filter" = field("Global Dimension 2 Filter"),
                                       "Location Filter" = field("Location Filter"),
                                       "Drop Shipment Filter" = field("Drop Shipment Filter"),
-                                      "Variant Filter" = FIELD("Variant Filter");
+                                      "Variant Filter" = field("Variant Filter");
                     }
                     action(Location)
                     {
-                        ApplicationArea = All;
                         Caption = 'Location';
-                        Tooltip = 'Location';
+                        ToolTip = 'Location';
                         Image = ItemAvailbyLoc;
-                        RunObject = Page "Item Availability by Location";
+                        RunObject = page "Item Availability by Location";
                         RunPageLink = "No." = field("No."),
                                       "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
                                       "Global Dimension 2 Filter" = field("Global Dimension 2 Filter"),
@@ -511,9 +455,8 @@ page 5232585 "BET FN Ingredient List"
                     }
                     action("Item Availibilitymatrix")
                     {
-                        ApplicationArea = All;
                         Caption = 'Item Availibility Matrix';
-                        Tooltip = 'View the availability for an item.';
+                        ToolTip = 'View the availability for an item.';
                         Image = CalculateLines;
 
                         trigger OnAction()
@@ -532,50 +475,45 @@ page 5232585 "BET FN Ingredient List"
                     Image = ViewDetails;
                     action(Colours)
                     {
-                        ApplicationArea = All;
                         Caption = 'Colours';
-                        Tooltip = 'Colours';
+                        ToolTip = 'Colours';
                         Image = Category;
-                        RunObject = Page "BET FN Assigned Colours";
+                        RunObject = page "BET FN Assigned Colours";
                         RunPageLink = "Item No." = field("No.");
                     }
                     action("Size Runs")
                     {
-                        ApplicationArea = All;
                         Caption = 'Size Runs';
-                        Tooltip = 'Size Runs';
+                        ToolTip = 'Size Runs';
                         Image = ShowMatrix;
-                        RunObject = Page "BET FN Assigned Size Runs";
+                        RunObject = page "BET FN Assigned Size Runs";
                         RunPageLink = "Item No." = field("No.");
                     }
                     action(EAN)
                     {
-                        ApplicationArea = All;
                         Caption = 'EAN';
-                        Tooltip = 'EAN';
+                        ToolTip = 'EAN';
                         Image = BarCode;
-                        RunObject = Page "BET FN EAN List";
+                        RunObject = page "BET FN EAN List";
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Item No.");
                     }
                     action(Dimensions)
                     {
-                        ApplicationArea = All;
                         Caption = 'Dimensions';
-                        Tooltip = 'Dimensions';
+                        ToolTip = 'Dimensions';
                         Image = Dimensions;
-                        RunObject = Page "Default Dimensions";
+                        RunObject = page "Default Dimensions";
                         RunPageLink = "Table ID" = const(27),
                                       "No." = field("No.");
-                        ShortCutKey = 'Shift+Ctrl+D';
+                        ShortcutKey = 'Shift+Ctrl+D';
                     }
                     action("&Picture")
                     {
-                        ApplicationArea = All;
                         Caption = 'Picture';
-                        Tooltip = 'Picture';
+                        ToolTip = 'Picture';
                         Image = Picture;
-                        RunObject = Page "BET FN Item Picture Part";
+                        RunObject = page "BET FN Item Picture Part";
                         RunPageLink = "No." = field("No."),
                                       "Date Filter" = field("Date Filter"),
                                       "Global Dimension 1 Filter" = field("Global Dimension 1 Filter"),
@@ -586,39 +524,35 @@ page 5232585 "BET FN Ingredient List"
                     }
                     action("Keep in Stock Quantities")
                     {
-                        ApplicationArea = All;
                         Caption = 'Keep in Stock Quantities';
-                        Tooltip = 'Keep in Stock Quantities';
+                        ToolTip = 'Keep in Stock Quantities';
                         Image = SKU;
-                        RunObject = Page "BET FN Keep In Stock Qty Lt";
+                        RunObject = page "BET FN Keep In Stock Qty Lt";
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Item No.", "Variant Code", "Location Code", "Starting Date");
                     }
                     action("&Units of Measure")
                     {
-                        ApplicationArea = All;
                         Caption = 'Units of Measure';
-                        Tooltip = 'Units of Measure';
+                        ToolTip = 'Units of Measure';
                         Image = UnitOfMeasure;
-                        RunObject = Page "Item Units of Measure";
+                        RunObject = page "Item Units of Measure";
                         RunPageLink = "Item No." = field("No.");
                     }
                     action("Va&riants")
                     {
-                        ApplicationArea = All;
                         Caption = 'Variants';
-                        Tooltip = 'Item Variants';
+                        ToolTip = 'Item Variants';
                         Image = ItemVariant;
-                        RunObject = Page "Item Variants";
+                        RunObject = page "Item Variants";
                         RunPageLink = "Item No." = field("No.");
                     }
                     action(Identifiers)
                     {
-                        ApplicationArea = All;
                         Caption = 'Identifiers';
-                        Tooltip = 'Identifiers';
+                        ToolTip = 'Identifiers';
                         Image = BarCode;
-                        RunObject = Page "Item Identifiers";
+                        RunObject = page "Item Identifiers";
                         RunPageLink = "Item No." = field("No.");
                         RunPageView = sorting("Item No.", "Variant Code", "Unit of Measure Code");
                     }
@@ -627,43 +561,39 @@ page 5232585 "BET FN Ingredient List"
                         ApplicationArea = Suite;
                         Caption = 'Item References';
                         Image = Change;
-                        RunObject = Page "Item Reference Entries";
-                        RunPageLink = "Item No." = FIELD("No.");
+                        RunObject = page "Item Reference Entries";
+                        RunPageLink = "Item No." = field("No.");
                         Scope = Repeater;
                         ToolTip = 'Set up a customer''s or vendor''s own identification of the selected item. Cross-references to the customer''s item number means that the item number is automatically shown on sales documents instead of the number that you use.';
                     }
                     action("Substituti&ons")
                     {
-                        ApplicationArea = All;
                         Caption = 'Substitutions';
-                        Tooltip = 'Substitutions';
+                        ToolTip = 'Substitutions';
                         Image = ItemSubstitution;
-                        RunObject = Page "Item Substitution Entry";
+                        RunObject = page "Item Substitution Entry";
                         RunPageLink = Type = const(Item),
                                       "No." = field("No.");
                     }
                     action("Nonstoc&k Items")
                     {
-                        ApplicationArea = All;
                         Caption = 'Nonstock Items';
-                        Tooltip = 'Nonstock Items';
+                        ToolTip = 'Nonstock Items';
                         Image = NonStockItem;
-                        RunObject = Page "Catalog Item List";
+                        RunObject = page "Catalog Item List";
                     }
                     action(Translations)
                     {
-                        ApplicationArea = All;
                         Caption = 'Translations';
-                        Tooltip = 'Translations';
+                        ToolTip = 'Translations';
                         Image = Translations;
-                        RunObject = Page "Item Translations";
+                        RunObject = page "Item Translations";
                         RunPageLink = "Item No." = field("No.");
                     }
                     action(AdvancedTexts)
                     {
-                        ApplicationArea = All;
                         Caption = 'Advanced Texts';
-                        Tooltip = 'Advanced Texts';
+                        ToolTip = 'Advanced Texts';
                         Image = Text;
 
                         trigger OnAction()
@@ -678,7 +608,6 @@ page 5232585 "BET FN Ingredient List"
                     }
                     action("&External Documents")
                     {
-                        ApplicationArea = All;
                         Caption = 'External Documents';
                         ToolTip = 'External Documents';
                         Image = ExternalDocument;
@@ -701,20 +630,18 @@ page 5232585 "BET FN Ingredient List"
                     Image = AssemblyBOM;
                     action("Bill of Materials")
                     {
-                        ApplicationArea = All;
                         Caption = 'Bill of Materials';
-                        Tooltip = 'Bill of Materials';
+                        ToolTip = 'Bill of Materials';
                         Image = BOM;
-                        RunObject = Page "Assembly BOM";
+                        RunObject = page "Assembly BOM";
                         RunPageLink = "Parent Item No." = field("No.");
                     }
                     action("Where-Used List")
                     {
-                        ApplicationArea = All;
                         Caption = 'Where-Used List';
-                        Tooltip = 'Where-Used List';
+                        ToolTip = 'Where-Used List';
                         Image = Track;
-                        RunObject = Page "Where-Used List";
+                        RunObject = page "Where-Used List";
                         RunPageLink = Type = const(Item),
                                       "No." = field("No.");
                         RunPageView = sorting(Type, "No.");
@@ -726,9 +653,8 @@ page 5232585 "BET FN Ingredient List"
                     Image = Production;
                     action("Where-Used")
                     {
-                        ApplicationArea = All;
                         Caption = 'Where-Used';
-                        Tooltip = 'Where-Used';
+                        ToolTip = 'Where-Used';
                         Image = "Where-Used";
 
                         trigger OnAction()
@@ -742,9 +668,8 @@ page 5232585 "BET FN Ingredient List"
                     }
                     action("Calc. Stan&dard Cost")
                     {
-                        ApplicationArea = All;
                         Caption = 'Calc. Standard Cost';
-                        Tooltip = 'Calc. Standard Cost';
+                        ToolTip = 'Calc. Standard Cost';
                         Image = CalculateCost;
 
                         trigger OnAction()
@@ -760,17 +685,16 @@ page 5232585 "BET FN Ingredient List"
                 Image = Purchasing;
                 action("Ven&dors")
                 {
-                    ApplicationArea = All;
                     Caption = 'Vendors';
-                    Tooltip = 'Vendors';
+                    ToolTip = 'Vendors';
                     Image = Vendor;
-                    RunObject = Page "Item Vendor Catalog";
+                    RunObject = page "Item Vendor Catalog";
                     RunPageLink = "Item No." = field("No.");
                     RunPageView = sorting("Item No.");
                 }
                 action(PurchPriceLists)
                 {
-                    AccessByPermission = TableData "Purchase Price Access" = R;
+                    AccessByPermission = tabledata "Purchase Price Access" = R;
                     ApplicationArea = Suite;
                     Caption = 'Purchase Prices';
                     Image = Price;
@@ -787,7 +711,7 @@ page 5232585 "BET FN Ingredient List"
                 }
                 action(PurchPriceListsDiscounts)
                 {
-                    AccessByPermission = TableData "Purchase Price Access" = R;
+                    AccessByPermission = tabledata "Purchase Price Access" = R;
                     ApplicationArea = Suite;
                     Caption = 'Purchase Discounts';
                     Image = LineDiscount;
@@ -804,42 +728,38 @@ page 5232585 "BET FN Ingredient List"
                 }
                 action(Orders)
                 {
-                    ApplicationArea = All;
                     Caption = 'Purchase Orders';
-                    Tooltip = 'Purchase Orders';
+                    ToolTip = 'Purchase Orders';
                     Image = Document;
-                    RunObject = Page "Purchase Orders";
+                    RunObject = page "Purchase Orders";
                     RunPageLink = Type = const(Item),
                                   "No." = field("No.");
                     RunPageView = sorting("Document Type", Type, "No.");
                 }
                 action(Shipments)
                 {
-                    ApplicationArea = All;
                     Caption = 'Shipments';
-                    Tooltip = 'Shipments';
+                    ToolTip = 'Shipments';
                     Image = ShipmentLines;
-                    RunObject = Page "Posted Purchase Receipt Lines";
+                    RunObject = page "Posted Purchase Receipt Lines";
                     RunPageLink = Type = const(Item),
                                   "No." = field("No.");
                 }
                 action(Invoices)
                 {
-                    ApplicationArea = All;
                     Caption = 'Invoices';
-                    Tooltip = 'Invoices';
+                    ToolTip = 'Invoices';
                     Image = PostedVendorBill;
-                    RunObject = Page "Posted Purchase Invoice Lines";
+                    RunObject = page "Posted Purchase Invoice Lines";
                     RunPageLink = Type = const(Item),
                                   "No." = field("No.");
                 }
                 action("Return Orders")
                 {
-                    ApplicationArea = All;
                     Caption = 'Return Orders';
                     ToolTip = 'Open the list of ongoing return orders.';
                     Image = ReturnOrder;
-                    RunObject = Page "Purchase Return Orders";
+                    RunObject = page "Purchase Return Orders";
                     RunPageLink = Type = const(Item),
                                   "No." = field("No.");
                     RunPageView = sorting("Document Type", Type, "No.");
@@ -847,17 +767,16 @@ page 5232585 "BET FN Ingredient List"
                 }
                 action("Credit Memos")
                 {
-                    ApplicationArea = All;
                     Caption = 'Credit Memos';
-                    Tooltip = 'Credit Memos';
+                    ToolTip = 'Credit Memos';
                     Image = PostedCreditMemo;
-                    RunObject = Page "Posted Purchase Cr. Memo Lines";
+                    RunObject = page "Posted Purchase Cr. Memo Lines";
                     RunPageLink = Type = const(Item),
-                                  "No." = FIELD("No.");
+                                  "No." = field("No.");
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
@@ -865,9 +784,8 @@ page 5232585 "BET FN Ingredient List"
                 Image = "Action";
                 action("&Create Stockkeeping Unit")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Stockkeeping Unit';
-                    Tooltip = 'Create Stockkeeping Unit';
+                    ToolTip = 'Create Stockkeeping Unit';
                     Image = CreateSKU;
 
                     trigger OnAction()
@@ -880,9 +798,8 @@ page 5232585 "BET FN Ingredient List"
                 }
                 action("C&alculate Counting Period")
                 {
-                    ApplicationArea = All;
                     Caption = 'Calculate Counting Period';
-                    Tooltip = 'Calculate Counting Period';
+                    ToolTip = 'Calculate Counting Period';
                     Image = CalculateCalendar;
 
                     trigger OnAction()
@@ -894,9 +811,8 @@ page 5232585 "BET FN Ingredient List"
                 }
                 action("Create &Variants")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Variants';
-                    Tooltip = 'Create Item Variants';
+                    ToolTip = 'Create Item Variants';
                     Image = ItemVariant;
 
                     trigger OnAction()
@@ -918,9 +834,8 @@ page 5232585 "BET FN Ingredient List"
                 }
                 action("Create &EAN Numbers")
                 {
-                    ApplicationArea = All;
                     Caption = 'Create EAN Codes';
-                    Tooltip = 'Create EAN Codes';
+                    ToolTip = 'Create EAN Codes';
                     Image = BarCode;
 
                     trigger OnAction()
@@ -935,7 +850,7 @@ page 5232585 "BET FN Ingredient List"
                 }
                 action(CopyItem)
                 {
-                    AccessByPermission = TableData Item = I;
+                    AccessByPermission = tabledata Item = I;
                     ApplicationArea = Basic, Suite;
                     Caption = 'Copy Item';
                     Image = Copy;
@@ -1035,11 +950,11 @@ page 5232585 "BET FN Ingredient List"
     procedure GetSelectionFilter(): Code[80]
     var
         Item: Record Item;
+        More: Boolean;
         FirstItem: Code[30];
         LastItem: Code[30];
         SelectionFilter: Code[250];
         ItemCount: Integer;
-        More: Boolean;
     begin
         CurrPage.SetSelectionFilter(Item);
         ItemCount := Item.Count();
@@ -1085,8 +1000,8 @@ page 5232585 "BET FN Ingredient List"
 
     procedure ShowDim_FN()
     var
-        FashionSetup: Record "BET FN Fashion Setup";
         Dim_LT: Record "BET FN Fashion Dimensions";
+        FashionSetup: Record "BET FN Fashion Setup";
     begin
         FashionSetup.Reset();
         FashionSetup.Get();

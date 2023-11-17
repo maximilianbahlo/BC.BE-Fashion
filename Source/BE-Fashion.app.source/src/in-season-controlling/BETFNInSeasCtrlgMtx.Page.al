@@ -43,15 +43,14 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field(CompressionType; InSeasonControllingMatrix_GT."Compression Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Compression Type.';
+                    ToolTip = 'Specifies the Compression Type.';
                     Caption = 'Compression Type';
                     Importance = Promoted;
 
@@ -63,8 +62,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 }
                 field(CompanyFilter; InSeasonControllingMatrix_GT."Company Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Company Filter.';
+                    ToolTip = 'Specifies the Company Filter.';
                     Caption = 'Company Filter';
                     Enabled = false;
                     Importance = Additional;
@@ -87,8 +85,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 }
                 field(ItemCategoryFilter; InSeasonControllingMatrix_GT."Item Category Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Category Filter.';
+                    ToolTip = 'Specifies the Item Category Filter.';
                     Caption = 'Item Category Filter';
                     Importance = Additional;
 
@@ -111,8 +108,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 }
                 field(ItemFilter; InSeasonControllingMatrix_GT."Item No. Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Filter.';
+                    ToolTip = 'Specifies the Item Filter.';
                     Caption = 'Item Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -143,8 +139,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 }
                 field(ColourFiler; InSeasonControllingMatrix_GT."Colour Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Filer.';
+                    ToolTip = 'Specifies the Colour Filer.';
                     Caption = 'Colour Filter';
                     Importance = Additional;
 
@@ -168,8 +163,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 }
                 field(SeasonFilter; InSeasonControllingMatrix_GT."Season Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Season Filter.';
+                    ToolTip = 'Specifies the Season Filter.';
                     Caption = 'Season Filter';
                     Importance = Promoted;
 
@@ -205,8 +199,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 }
                 field(VendorFilter; InSeasonControllingMatrix_GT."Vendor Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Filter.';
+                    ToolTip = 'Specifies the Vendor Filter.';
                     Caption = 'Vendor Filter';
                     Importance = Promoted;
 
@@ -229,8 +222,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 }
                 field(LocationFilter; InSeasonControllingMatrix_GT."Location Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Filter.';
+                    ToolTip = 'Specifies the Location Filter.';
                     Caption = 'Location / Branch Filter';
                     Importance = Additional;
 
@@ -253,8 +245,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 }
                 field(PriceGroupFilter; InSeasonControllingMatrix_GT."Price Group Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer Price Group Filter.';
+                    ToolTip = 'Specifies the Customer Price Group Filter.';
                     Caption = 'Price Group Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -273,8 +264,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 }
                 field(DateFilter; InSeasonControllingMatrix_GT."Date Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Date Filter.';
+                    ToolTip = 'Specifies the Date Filter.';
                     Caption = 'Start Date Filter';
 
                     trigger OnValidate()
@@ -284,8 +274,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 }
                 field(SeasonTypeFilter; InSeasonControllingMatrix_GT."Season Type Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Season Type Filter.';
+                    ToolTip = 'Specifies the Season Type Filter.';
                     Caption = 'Season Type';
 
                     trigger OnValidate()
@@ -295,8 +284,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 }
                 field(ReducedFilter; InSeasonControllingMatrix_GT."Reduced Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Reduced Filter.';
+                    ToolTip = 'Specifies the Reduced Filter.';
                     Caption = 'Reduced Filter';
                     OptionCaption = 'All Items,Reduced,Not Reduced';
 
@@ -309,8 +297,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 }
                 field(SalesRateTo; InSeasonControllingMatrix_GT."Sales Rate To Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies "Sales Rate to".';
+                    ToolTip = 'Specifies "Sales Rate to".';
                     BlankZero = true;
                     Caption = 'Sales Rate to';
 
@@ -321,8 +308,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 }
                 field(ReductionSum; ReductionSum_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies "Open Reduction Amount".';
+                    ToolTip = 'Specifies "Open Reduction Amount".';
                     BlankZero = true;
                     Caption = 'Open Reduction Amount';
                     Editable = false;
@@ -335,8 +321,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 Caption = 'Settings';
                 field("InSeasonControllingMatrix_GT.Summary"; InSeasonControllingMatrix_GT.Summary)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Summary.';
+                    ToolTip = 'Specifies the Summary.';
                     Caption = 'Summary';
 
                     trigger OnValidate()
@@ -346,47 +331,40 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 }
                 field(OnlyWithInventory; InSeasonControllingMatrix_GT."Only With Inventory")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if "Only Items with Inventory" is enabled.';
+                    ToolTip = 'Specifies if "Only Items with Inventory" is enabled.';
                     Caption = 'Only Items with Inventory';
                 }
                 field("Show Ignored Items"; InSeasonControllingMatrix_GT."Show Ignored Items")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if "Ignored Items (Yes/No)" is enabled.';
+                    ToolTip = 'Specifies if "Ignored Items (Yes/No)" is enabled.';
                     Caption = 'Ignored Items (Yes/No)';
                 }
                 field("Calc. No. Of Branches"; CalcNoOfBranches_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the number of branches with inventory will be calculated.';
+                    ToolTip = 'Specifies if the number of branches with inventory will be calculated.';
                     Caption = 'Calc. No. of Branches with Inventory';
                 }
                 field("Calc. With Swimming Loc."; CalcWithSwimmingLoc_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if "advice locations" are used for calculation.';
+                    ToolTip = 'Specifies if "advice locations" are used for calculation.';
                     Caption = 'Calc. with Advice Location';
                 }
             }
             part(Subpage; "BET FN In Seas Ctrlg Mtx Sub")
             {
                 Caption = 'Matrix Lines';
-                ApplicationArea = All;
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control1117300004; "BET FN Item Picture Part")
             {
-                ApplicationArea = All;
                 SubPageLink = "No." = field("Item No.");
                 Provider = Subpage;
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
-                ApplicationArea = All;
                 Provider = Subpage;
                 Visible = UseAssignedColours;
                 SubPageLink = "Item No." = field("Item No."),
@@ -394,7 +372,6 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
             }
             part(InSeasonSubpage; "BET FN In Season Subpage")
             {
-                ApplicationArea = All;
                 Provider = Subpage;
                 SubPageLink = "Entry No." = field("Entry No.");
             }
@@ -403,7 +380,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
@@ -412,11 +389,10 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
             }
             action(Calculate)
             {
-                ApplicationArea = All;
                 Caption = 'Calculate';
                 ToolTip = 'Calculate';
                 Image = CalculateLines;
-                ShortCutKey = 'F7';
+                ShortcutKey = 'F7';
 
                 trigger OnAction()
                 begin
@@ -426,7 +402,6 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
             }
             action("Propose Reduction")
             {
-                ApplicationArea = All;
                 Caption = 'Propose Reduction';
                 ToolTip = 'Propose Reduction';
                 Enabled = false;
@@ -441,7 +416,6 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
             }
             action("Create Reductions")
             {
-                ApplicationArea = All;
                 Caption = 'Create New Reductions';
                 Image = Discount;
                 ToolTip = 'Create price management documents for collected reductions.';
@@ -453,17 +427,17 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
 
                 trigger OnAction()
                 var
-                    TempControllingMatrix_LTT: Record "BET FN In Season Ctrlg Mtx" temporary;
                     TempControllingMatrix2_LTT: Record "BET FN In Season Ctrlg Mtx" temporary;
+                    TempControllingMatrix_LTT: Record "BET FN In Season Ctrlg Mtx" temporary;
                     GrossSalesPriceRedLine_LT: Record "BET FN Price Mgt Line";
                     DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
                     ControllingMatrixMgt_LC: Codeunit "BET FN In Season Ctrlg Mgt";
-                    CalculateLbl: Label 'Calculate';
-                    ContinueErr: Label 'There are %1 with value 0. Continue?', Comment = '%1';
-                    ProposeGrossSalesPriceValue_L: Decimal;
-                    UpdateReductionQst: Label 'There is already a reduction for item %1 in colour %2 with reduction value %3 Euro. Do you want to update them up to/down to %4 Euro?', Comment = '%1 %2 %3 %4';
                     CreateReduction_L: Boolean;
                     UpdateReduction_L: Boolean;
+                    ProposeGrossSalesPriceValue_L: Decimal;
+                    CalculateLbl: Label 'Calculate';
+                    ContinueErr: Label 'There are %1 with value 0. Continue?', Comment = '%1';
+                    UpdateReductionQst: Label 'There is already a reduction for item %1 in colour %2 with reduction value %3 Euro. Do you want to update them up to/down to %4 Euro?', Comment = '%1 %2 %3 %4';
                 begin
                     // beterna FD 04.09.18
                     Clear(DialogMgt_LC);
@@ -626,19 +600,19 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         InSeasonControllingMatrix_GT: Record "BET FN In Season Ctrlg Mtx";
-        Item_GT: Record Item;
         Season_GT: Record "BET FN Season";
         Company_GT: Record Company;
         CustomerPriceGroup_GT: Record "Customer Price Group";
+        Item_GT: Record Item;
         ControllingMatrixMgt_GC: Codeunit "BET FN In Season Ctrlg Mgt";
-        Created_G: Boolean;
-        VarType_G: Option ItemNo,Colour,CompressionType,Summary,Season,Vendor,ItemCategory,PurchaseArea,SeasonType,,,,,Location,,Company,StartDate,PriceGroup;
-        EntriesModified_G: Boolean;
-        ReductionSum_G: Decimal;
         CalcNoOfBranches_G: Boolean;
         CalcWithSwimmingLoc_G: Boolean;
+        Created_G: Boolean;
+        EntriesModified_G: Boolean;
         ExternalCall_G: Boolean;
         UseAssignedColours: Boolean;
+        ReductionSum_G: Decimal;
+        VarType_G: Option ItemNo,Colour,CompressionType,Summary,Season,Vendor,ItemCategory,PurchaseArea,SeasonType,,,,,Location,,Company,StartDate,PriceGroup;
 
     procedure CallMatrixCreation()
     begin
@@ -661,7 +635,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
                 CurrPage.Subpage.Page.SetTemporaryRecord(Rec);
                 CurrPage.Subpage.Page.UpdateColumnsVisible();
                 CurrPage.Subpage.Page.SetCalcNoOfBranches(CalcNoOfBranches_G);
-                Currpage.InSeasonSubpage.Page.SetTemporaryRecord(Rec);
+                CurrPage.InSeasonSubpage.Page.SetTemporaryRecord(Rec);
             until Rec.Next() = 0;
 
         EntriesModified_G := false;
@@ -853,8 +827,8 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
 
     procedure OpenInSeasonContLocationMatrix()
     var
-        TempInSeasonLocContMatrix_LTT: Record "BET FN In Season Loc Cont Mtx" temporary;
         InSeasonControllingMatrix_LT: Record "BET FN In Season Ctrlg Mtx";
+        TempInSeasonLocContMatrix_LTT: Record "BET FN In Season Loc Cont Mtx" temporary;
         InSeasonControllingMgt_LC: Codeunit "BET FN In Season Ctrlg Mgt";
     begin
         // beterna FD 04.09.18

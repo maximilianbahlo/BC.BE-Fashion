@@ -10,57 +10,57 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
         {
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
-                Tooltip = 'Specifies the Size Run.';
+                ToolTip = 'Specifies the Size Run.';
                 ApplicationArea = All;
                 Editable = false;
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
-                Tooltip = 'Specifies the Size.';
+                ToolTip = 'Specifies the Size.';
                 ApplicationArea = All;
                 Editable = false;
             }
             field("BET FN Sequence"; Rec."BET FN Sequence")
             {
-                Tooltip = 'Specifies the Sequence.';
+                ToolTip = 'Specifies the Sequence.';
                 ApplicationArea = All;
                 Editable = false;
             }
             field("BET FN Sequence Size"; Rec."BET FN Sequence Size")
             {
-                Tooltip = 'Specifies the Sequence Size.';
+                ToolTip = 'Specifies the Sequence Size.';
                 ApplicationArea = All;
                 Editable = false;
             }
             field("BET FN Colour"; Rec."BET FN Colour")
             {
-                Tooltip = 'Specifies the Colour.';
+                ToolTip = 'Specifies the Colour.';
                 ApplicationArea = All;
                 Editable = false;
             }
             field("BET FN Statistic Colour Code"; Rec."BET FN Statistic Colour Code")
             {
-                Tooltip = 'Specifies the Statistic Colour Code.';
+                ToolTip = 'Specifies the Statistic Colour Code.';
                 ApplicationArea = All;
             }
             field("BET FN Blocked For Purchase"; Rec."BET FN Blocked For Purchase")
             {
-                Tooltip = 'Specifies the Blocked for Purchase.';
+                ToolTip = 'Specifies the Blocked for Purchase.';
                 ApplicationArea = All;
             }
             field("BET FN Inventory"; Rec."BET FN Inventory")
             {
-                Tooltip = 'Specifies the Inventory.';
+                ToolTip = 'Specifies the Inventory.';
                 ApplicationArea = All;
             }
             field("BET FN Net Weight"; Rec."BET FN Net Weight")
             {
-                Tooltip = 'Specifies the Net Weight.';
+                ToolTip = 'Specifies the Net Weight.';
                 ApplicationArea = All;
             }
             field("BET FN Gross Weight"; Rec."BET FN Gross Weight")
             {
-                Tooltip = 'Specifies the Gross Weight.';
+                ToolTip = 'Specifies the Gross Weight.';
                 ApplicationArea = All;
             }
         }
@@ -68,7 +68,7 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
         {
             field("BET FN Manual Description"; Rec."BET FN Manual Description")
             {
-                Tooltip = 'Specifies whether the description was changed manually and was not synced from the item.';
+                ToolTip = 'Specifies whether the description was changed manually and was not synced from the item.';
                 ApplicationArea = All;
             }
         }
@@ -76,7 +76,7 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
         {
             field("BET FN Manual Description 2"; Rec."BET FN Manual Description 2")
             {
-                Tooltip = 'Specifies whether the description was changed manually and was not synced from the item.';
+                ToolTip = 'Specifies whether the description was changed manually and was not synced from the item.';
                 ApplicationArea = All;
                 Visible = false;
             }
@@ -90,7 +90,7 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
             {
                 ApplicationArea = All;
                 Caption = 'Add sequences';
-                Tooltip = 'Add sequences';
+                ToolTip = 'Add sequences';
                 Image = Add;
                 RunObject = report "BET FN Add Seq To Item Vrnt";
             }

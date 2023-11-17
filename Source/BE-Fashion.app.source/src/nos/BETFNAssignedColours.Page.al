@@ -17,85 +17,71 @@ page 5079216 "BET FN Assigned Colours"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control5079214)
             {
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                     Visible = false;
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Code.';
+                    ToolTip = 'Specifies the Colour Code.';
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Description.';
+                    ToolTip = 'Specifies the Colour Description.';
                 }
                 field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Statistic Colour Code.';
+                    ToolTip = 'Specifies the Statistic Colour Code.';
                 }
                 field("Nos. Seasons"; Rec."Nos. Seasons")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of seasons.';
+                    ToolTip = 'Specifies the number of seasons.';
                     Visible = false;
                 }
                 field("Last Season"; Rec."Last Season")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Last Season.';
+                    ToolTip = 'Specifies the Last Season.';
                     Visible = false;
                 }
                 field(NOS; Rec.NOS)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the Item is a "Never Out of Stock"-Item.';
+                    ToolTip = 'Specifies if the Item is a "Never Out of Stock"-Item.';
                 }
                 field("Restocking by"; Rec."Restocking by")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies how the item will be restocked.';
+                    ToolTip = 'Specifies how the item will be restocked.';
                 }
                 field("NOS Starting Date"; Rec."NOS Starting Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the NOS Starting Date.';
+                    ToolTip = 'Specifies the NOS Starting Date.';
                 }
                 field("NOS Ending Date"; Rec."NOS Ending Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the NOS Ending Date.';
+                    ToolTip = 'Specifies the NOS Ending Date.';
                 }
                 field("RGB Value"; Rec."RGB Value")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the RGB-Value.';
+                    ToolTip = 'Specifies the RGB-Value.';
                     Visible = false;
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079201; Links)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079200; Notes)
             {
-                ApplicationArea = All;
             }
             part("BET FN Fashion Doc Prevw Part"; "BET FN Fashion Doc Prevw Part")
             {
-                ApplicationArea = All;
                 SubPageLink = "Source Table" = const(5079216),
                               "Source SystemId" = field(SystemId),
                               "Default Picture" = const(true);
@@ -105,29 +91,27 @@ page 5079216 "BET FN Assigned Colours"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group(Colour)
             {
                 Caption = 'Colour';
                 action(Season)
                 {
-                    ApplicationArea = All;
                     Caption = 'Season';
-                    Tooltip = 'Season';
+                    ToolTip = 'Season';
                     Image = Category;
-                    RunObject = Page "BET FN Season Colours";
+                    RunObject = page "BET FN Season Colours";
                     RunPageLink = "Item No." = field("Item No."),
                                   "Colour Code" = field("Colour Code");
                     RunPageView = sorting("Item No.", "Colour Code", "Season Code");
                 }
                 action("Vendor Colours")
                 {
-                    ApplicationArea = All;
                     Caption = 'Vendor Colours';
-                    Tooltip = 'Vendor Colours';
+                    ToolTip = 'Vendor Colours';
                     Image = Category;
-                    RunObject = Page "BET FN Vendor Colours Assigned";
+                    RunObject = page "BET FN Vendor Colours Assigned";
                     RunPageLink = "Item No." = field("Item No."),
                                   "Colour Code" = field("Colour Code");
                     RunPageView = sorting("Item No.", "Colour Code", "Vendor No.", "Vendor Colour Code");
@@ -135,11 +119,10 @@ page 5079216 "BET FN Assigned Colours"
                 #region [inventory-valuation]
                 action(InventoryValuation)
                 {
-                    ApplicationArea = All;
                     Caption = 'Inventory Valuation';
                     ToolTip = 'Inventory Valuation';
                     Image = ValueLedger;
-                    RunObject = Page "BET FN Inventory Val. Ind. Lev";
+                    RunObject = page "BET FN Inventory Val. Ind. Lev";
                     RunPageLink = "Reference Type" = const("Item Colour"),
                                   "Source No. 1" = field("Item No."),
                                   "Source No. 2" = field("Colour Code");
@@ -148,7 +131,6 @@ page 5079216 "BET FN Assigned Colours"
             }
             action("&External Documents")
             {
-                ApplicationArea = All;
                 Caption = 'External Documents';
                 ToolTip = 'External Documents';
                 Image = ExternalDocument;

@@ -15,20 +15,20 @@ codeunit 5079390 "BET FN Crt Purch Ord Frm Sales"
 
     procedure InitProcessing(SalesHeader_PT: Record "Sales Header")
     var
-        SalesLine_LT: Record "Sales Line";
         Item_LT: Record Item;
-        Vendor_LT: Record Vendor;
         PurchaseHeader_LT: Record "Purchase Header";
+        SalesLine_LT: Record "Sales Line";
+        Vendor_LT: Record Vendor;
         Window_L: Dialog;
         Ges_L: Integer;
         i_L: Integer;
+        CreateOrdersLbl: Label 'Create Orders';
+        HandledLbl: Label 'Handled';
+        ItemLbl: Label 'Item';
         NoPurchaseOrderCreatedMsg: Label 'No purchase order created.';
         NoVendorForItemErr: Label 'There is no vendor for item %1. The item is not insert in a purchase order.', Comment = '%1';
         OrdersCreatedMsg: Label 'Orders created.';
-        CreateOrdersLbl: Label 'Create Orders';
-        ItemLbl: Label 'Item';
         WriteOnOrderLbl: Label 'Write on Order';
-        HandledLbl: Label 'Handled';
     begin
         SalesLine_LT.Reset();
         SalesLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);

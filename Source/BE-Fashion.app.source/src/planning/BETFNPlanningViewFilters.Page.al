@@ -13,10 +13,11 @@ page 5138650 "BET FN Planning View Filters"
     PageType = Card;
     SourceTable = "BET FN Planning View";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group("Filter")
             {
@@ -25,8 +26,7 @@ page 5138650 "BET FN Planning View Filters"
                     Caption = 'Filters';
                     field(IF1; IndexFilterArray_G[1])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the IF1.';
+                        ToolTip = 'Specifies the IF1.';
                         CaptionClass = IndexCaption_G[1];
                         Enabled = IF1Enable_G;
                         Visible = IF1Visible_G;
@@ -48,8 +48,7 @@ page 5138650 "BET FN Planning View Filters"
                     }
                     field(IF2; IndexFilterArray_G[2])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the IF2.';
+                        ToolTip = 'Specifies the IF2.';
                         CaptionClass = IndexCaption_G[2];
                         Enabled = IF2Enable_G;
                         Visible = IF2Visible_G;
@@ -71,8 +70,7 @@ page 5138650 "BET FN Planning View Filters"
                     }
                     field(IF3; IndexFilterArray_G[3])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the IF3.';
+                        ToolTip = 'Specifies the IF3.';
                         CaptionClass = IndexCaption_G[3];
                         Enabled = IF3Enable_G;
                         Visible = IF3Visible_G;
@@ -94,8 +92,7 @@ page 5138650 "BET FN Planning View Filters"
                     }
                     field(IF4; IndexFilterArray_G[4])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the IF4.';
+                        ToolTip = 'Specifies the IF4.';
                         CaptionClass = IndexCaption_G[4];
                         Enabled = IF4Enable_G;
                         Visible = IF4Visible_G;
@@ -117,8 +114,7 @@ page 5138650 "BET FN Planning View Filters"
                     }
                     field(IF5; IndexFilterArray_G[5])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the IF5.';
+                        ToolTip = 'Specifies the IF5.';
                         CaptionClass = IndexCaption_G[5];
                         Enabled = IF5Enable_G;
                         Visible = IF5Visible_G;
@@ -140,8 +136,7 @@ page 5138650 "BET FN Planning View Filters"
                     }
                     field(IF6; IndexFilterArray_G[6])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the IF6.';
+                        ToolTip = 'Specifies the IF6.';
                         CaptionClass = IndexCaption_G[6];
                         Enabled = IF6Enable_G;
                         Visible = IF6Visible_G;
@@ -167,8 +162,7 @@ page 5138650 "BET FN Planning View Filters"
                     Caption = 'Quick access';
                     field("QuickAccessArray_G[1]"; QuickAccessArray_G[1])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the QuickAccessArray_G[1].';
+                        ToolTip = 'Specifies the QuickAccessArray_G[1].';
                         CaptionClass = QACaption_G[1];
                         Visible = IF1Visible_G;
 
@@ -179,8 +173,7 @@ page 5138650 "BET FN Planning View Filters"
                     }
                     field("QuickAccessArray_G[2]"; QuickAccessArray_G[2])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the QuickAccessArray_G[2].';
+                        ToolTip = 'Specifies the QuickAccessArray_G[2].';
                         CaptionClass = QACaption_G[2];
                         Visible = IF2Visible_G;
 
@@ -191,8 +184,7 @@ page 5138650 "BET FN Planning View Filters"
                     }
                     field("QuickAccessArray_G[3]"; QuickAccessArray_G[3])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the QuickAccessArray_G[3].';
+                        ToolTip = 'Specifies the QuickAccessArray_G[3].';
                         CaptionClass = QACaption_G[3];
                         Visible = IF3Visible_G;
 
@@ -203,8 +195,7 @@ page 5138650 "BET FN Planning View Filters"
                     }
                     field("QuickAccessArray_G[4]"; QuickAccessArray_G[4])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the QuickAccessArray_G[4].';
+                        ToolTip = 'Specifies the QuickAccessArray_G[4].';
                         CaptionClass = QACaption_G[4];
                         Visible = IF4Visible_G;
 
@@ -215,8 +206,7 @@ page 5138650 "BET FN Planning View Filters"
                     }
                     field("QuickAccessArray_G[5]"; QuickAccessArray_G[5])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the QuickAccessArray_G[5].';
+                        ToolTip = 'Specifies the QuickAccessArray_G[5].';
                         CaptionClass = QACaption_G[5];
                         Visible = IF5Visible_G;
 
@@ -227,8 +217,7 @@ page 5138650 "BET FN Planning View Filters"
                     }
                     field("QuickAccessArray_G[6]"; QuickAccessArray_G[6])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the QuickAccessArray_G[6].';
+                        ToolTip = 'Specifies the QuickAccessArray_G[6].';
                         CaptionClass = QACaption_G[6];
                         Visible = IF6Visible_G;
 
@@ -244,8 +233,7 @@ page 5138650 "BET FN Planning View Filters"
                 ShowCaption = false;
                 field(Control_DateFilter; DateFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the date filter.';
+                    ToolTip = 'Specifies the date filter.';
                     Caption = 'Date Filter';
                     Enabled = Control_DateFilterEnable_G;
 
@@ -256,8 +244,7 @@ page 5138650 "BET FN Planning View Filters"
                 }
                 field("Date Filter Activated"; DateFilterActivated_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the date filter is activated.';
+                    ToolTip = 'Specifies if the date filter is activated.';
                     Caption = 'Show Date Level';
                     Editable = DateFilterEditable_G;
 
@@ -268,8 +255,7 @@ page 5138650 "BET FN Planning View Filters"
                 }
                 field("QuickAccessArray_G[7]"; QuickAccessArray_G[7])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the QuickAccessArray_G[7].';
+                    ToolTip = 'Specifies the QuickAccessArray_G[7].';
                     Caption = 'Quick access date';
                     Enabled = Control_DateFilterEnable_G;
 
@@ -280,8 +266,7 @@ page 5138650 "BET FN Planning View Filters"
                 }
                 field("QuickAccessArray_G[8]"; QuickAccessArray_G[8])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the QuickAccessArray_G[8].';
+                    ToolTip = 'Specifies the QuickAccessArray_G[8].';
                     Caption = 'No quick access';
 
                     trigger OnValidate()
@@ -295,13 +280,12 @@ page 5138650 "BET FN Planning View Filters"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(ResetFiltersAction)
             {
-                ApplicationArea = All;
                 Caption = 'Reset filters';
-                Tooltip = 'Reset filters';
+                ToolTip = 'Reset filters';
                 Image = RemoveFilterLines;
 
                 trigger OnAction()
@@ -351,8 +335,8 @@ page 5138650 "BET FN Planning View Filters"
     var
         DocNo_L: Code[10];
         Vert_L: Integer;
-        EvaluatePlanningDocumentNoErr: Label 'Error while evaluating "Planning Document No.".';
         EvaluatePlanningDocumentLevelErr: Label 'Error while evaluating "Planning Document Level vert.".';
+        EvaluatePlanningDocumentNoErr: Label 'Error while evaluating "Planning Document No.".';
     begin
         Rec.FilterGroup(2);
         if not Evaluate(DocNo_L, Rec.GetFilter("Planning Document No.")) then
@@ -399,20 +383,21 @@ page 5138650 "BET FN Planning View Filters"
         PlanDocLevelBuffer_GT: Record "BET FN Planning Doc Lvl Buf";
         PlanDocLevel_GT: Record "BET FN Planning Document Level";
         PlanDocFilterMgmt_GC: Codeunit "BET FN Planning Doc Fltr Mgt";
-        IndexCaption_G: array[6] of Text[50];
-        QuickAccess_G: Option " ",Date,Index1,Index2,Index3,Index4,Index5,Index6;
-        QACaption_G: array[6] of Text[50];
-        IndexFilterArray_G: array[10] of Text;
-        DateFilter_G: Text[1024];
-        DateFilterActivated_G: Boolean;
-        QADateEnable_G: Boolean;
         Control_DateFilterEnable_G: Boolean;
+        DateFilterActivated_G: Boolean;
+        DateFilterEditable_G: Boolean;
         IF1Enable_G: Boolean;
+        IF1Visible_G: Boolean;
         IF2Enable_G: Boolean;
+        IF2Visible_G: Boolean;
         IF3Enable_G: Boolean;
+        IF3Visible_G: Boolean;
         IF4Enable_G: Boolean;
+        IF4Visible_G: Boolean;
         IF5Enable_G: Boolean;
+        IF5Visible_G: Boolean;
         IF6Enable_G: Boolean;
+        IF6Visible_G: Boolean;
         IFC1Enable_G: Boolean;
         IFC2Enable_G: Boolean;
         IFC3Enable_G: Boolean;
@@ -425,15 +410,14 @@ page 5138650 "BET FN Planning View Filters"
         QA4Enable_G: Boolean;
         QA5Enable_G: Boolean;
         QA6Enable_G: Boolean;
-        NotAValidSectionErr: Label '%1 is not a valid selection.', Comment = '%1';
-        DateFilterEditable_G: Boolean;
-        IF1Visible_G: Boolean;
-        IF2Visible_G: Boolean;
-        IF3Visible_G: Boolean;
-        IF4Visible_G: Boolean;
-        IF5Visible_G: Boolean;
-        IF6Visible_G: Boolean;
+        QADateEnable_G: Boolean;
         QuickAccessArray_G: array[8] of Boolean;
+        NotAValidSectionErr: Label '%1 is not a valid selection.', Comment = '%1';
+        QuickAccess_G: Option " ",Date,Index1,Index2,Index3,Index4,Index5,Index6;
+        IndexFilterArray_G: array[10] of Text;
+        IndexCaption_G: array[6] of Text[50];
+        QACaption_G: array[6] of Text[50];
+        DateFilter_G: Text[1024];
 
     procedure GetIndex()
     var

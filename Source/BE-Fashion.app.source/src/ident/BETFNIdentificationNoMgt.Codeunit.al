@@ -4,25 +4,17 @@
 /// </summary>
 codeunit 5079473 "BET FN Identification No Mgt"
 {
-    // beterna DAN 27.08.17 #1011 Neu erstellt für Identnummernfunktionen
-    // beterna MTH 28.11.17 Bei mehrfacher Identummernerstellung am WE die bereits erstellte weiterverwenden
-    // beterna SM MTH 17.01.18 Mehrfaches Erzeugen Identnummern in Bestellung
-    // beterna CLI 09.12.2018 Code im Zuge Upgrade BC 130 CU1 auskommentiert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure InsertReservationEntry(Variant_PV: Variant; IdentCard_PT: Record "BET FN Identification Card"; Quantity_P: Decimal)
     var
+        ItemJournalLine_LT: Record "Item Journal Line";
         PurchaseLine_LT: Record "Purchase Line";
         SalesLine_LT: Record "Sales Line";
         TransferLine_LT: Record "Transfer Line";
-        ItemJournalLine_LT: Record "Item Journal Line";
         RecordRef_LRR: RecordRef;
-        YouCanOnlyUseTablesForInputErr: Label 'You can only use tables for input.';
         TableHasToBeImplementedErr: Label 'Table %1 has to be implemented.', Comment = '%1';
+        YouCanOnlyUseTablesForInputErr: Label 'You can only use tables for input.';
     begin
         if Quantity_P = 0 then
             exit;
@@ -71,8 +63,8 @@ codeunit 5079473 "BET FN Identification No Mgt"
     local procedure CreateEntryFromPurchase(PurchaseLine_PT: Record "Purchase Line"; IdentCard_PT: Record "BET FN Identification Card"; Quantity_P: Decimal)
     var
         ReservationEntry_LT: Record "Reservation Entry";
-        LastEntry_L: Integer;
         ReservQuantity_L: Decimal;
+        LastEntry_L: Integer;
         Multiply_L: Integer;
         SerialNoAlreadyScannedErr: Label 'Serial No. %1 already scanned.', Comment = '%1';
     begin
@@ -188,8 +180,8 @@ codeunit 5079473 "BET FN Identification No Mgt"
     local procedure CreateEntryFromSale(SalesLine_PT: Record "Sales Line"; IdentCard_PT: Record "BET FN Identification Card"; Quantity_P: Decimal)
     var
         ReservationEntry_LT: Record "Reservation Entry";
-        LastEntry_L: Integer;
         ReservQuantity_L: Decimal;
+        LastEntry_L: Integer;
         Multiply_L: Integer;
         SerialNoAlreadyScannedErr: Label 'Serial No. %1 already scanned.', Comment = '%1';
     begin
@@ -305,9 +297,9 @@ codeunit 5079473 "BET FN Identification No Mgt"
     local procedure CreateEntryFromTransfer(TransferLine_PT: Record "Transfer Line"; IdentCard_PT: Record "BET FN Identification Card"; Quantity_P: Decimal; InOutbound_P: Option Inbound,Outbound)
     var
         ReservationEntry_LT: Record "Reservation Entry";
+        ReservQuantity_L: Decimal;
         LastEntry_L: Integer;
         Multiply_L: Integer;
-        ReservQuantity_L: Decimal;
         SerialNoAlreadyScannedErr: Label 'Serial No. %1 already scanned.', Comment = '%1';
     begin
         if InOutbound_P = InOutbound_P::Outbound then
@@ -426,9 +418,9 @@ codeunit 5079473 "BET FN Identification No Mgt"
     local procedure CreateEntryFromItemJrl_OLD(ItemJournalLine_PT: Record "Item Journal Line"; IdentCard_PT: Record "BET FN Identification Card"; Quantity_P: Decimal)
     var
         ReservationEntry_LT: Record "Reservation Entry";
+        ReservQuantity_L: Decimal;
         LastEntry_L: Integer;
         Multiply_L: Integer;
-        ReservQuantity_L: Decimal;
         SerialNoAlreadyScannedErr: Label 'Serial No. %1 already scanned.', Comment = '%1';
     begin
         case ItemJournalLine_PT."Entry Type" of
@@ -536,9 +528,9 @@ codeunit 5079473 "BET FN Identification No Mgt"
         ReservationEntry_LT: Record "Reservation Entry";
         CreateReservEntry_LC: Codeunit "Create Reserv. Entry";
         ItemTrackingMgt_LC: Codeunit "Item Tracking Management";
+        ReservQuantity_L: Decimal;
         LastEntry_L: Integer;
         Multiply_L: Integer;
-        ReservQuantity_L: Decimal;
     begin
         if ItemJournalLine_PT."Item No." = '' then
             exit;
@@ -635,7 +627,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
         else
             ReservationEntry_LT."Expected Receipt Date" := ItemJournalLine_PT."Posting Date";
 
-        if ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::"Transfer" then begin // Transfer/Reclass
+        if ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::Transfer then begin // Transfer/Reclass
             ReservationEntry_LT."New Serial No." := ReservationEntry_LT."Serial No.";
             ReservationEntry_LT."New Lot No." := ReservationEntry_LT."Lot No.";
         end;
@@ -645,13 +637,13 @@ codeunit 5079473 "BET FN Identification No Mgt"
 
     procedure ReduceReservationEntry(Variant_PV: Variant; IdentCard_PT: Record "BET FN Identification Card")
     var
+        ItemJournalLine_LT: Record "Item Journal Line";
         PurchaseLine_LT: Record "Purchase Line";
         SalesLine_LT: Record "Sales Line";
         TransferLine_LT: Record "Transfer Line";
-        ItemJournalLine_LT: Record "Item Journal Line";
         RecordRef_LRR: RecordRef;
-        YouCanOnlyUseTablesErr: Label 'You can only use tables for input.';
         TableHasToBeImplementedErr: Label 'Table %1 has to be implemented.', Comment = '%1';
+        YouCanOnlyUseTablesErr: Label 'You can only use tables for input.';
     begin
         if IdentCard_PT."No." = '' then
             exit;
@@ -923,9 +915,9 @@ codeunit 5079473 "BET FN Identification No Mgt"
     procedure CreateIdentCardFromResEntry(ReservationEntry_PT: Record "Reservation Entry")
     var
         IdentCard_LT: Record "BET FN Identification Card";
-        PurchaseLine_LT: Record "Purchase Line";
-        ItemJournalLine_LT: Record "Item Journal Line";
         Item_LT: Record Item;
+        ItemJournalLine_LT: Record "Item Journal Line";
+        PurchaseLine_LT: Record "Purchase Line";
         IdentNo_L: Code[20];
         MainIdentNo_L: Code[20];
     begin
@@ -1101,11 +1093,11 @@ codeunit 5079473 "BET FN Identification No Mgt"
 
     procedure CreateIdentNoFromWHReceipt(WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header")
     var
-        WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
-        Item_LT: Record Item;
         IdentCard_LT: Record "BET FN Identification Card";
-        ReservationEntry_LT: Record "Reservation Entry";
+        Item_LT: Record Item;
         PurchaseLine_LT: Record "Purchase Line";
+        ReservationEntry_LT: Record "Reservation Entry";
+        WarehouseReceiptLine_LT: Record "Warehouse Receipt Line";
         QtyAssigned_L: Decimal;
         QtyToAssign_L: Decimal;
     begin
@@ -1152,10 +1144,10 @@ codeunit 5079473 "BET FN Identification No Mgt"
 
     procedure CreateIdentNoFromPurchOrder(PurchaseHeader_PT: Record "Purchase Header")
     var
-        Item_LT: Record Item;
         IdentCard_LT: Record "BET FN Identification Card";
-        ReservationEntry_LT: Record "Reservation Entry";
+        Item_LT: Record Item;
         PurchaseLine_LT: Record "Purchase Line";
+        ReservationEntry_LT: Record "Reservation Entry";
         QtyAssigned_L: Decimal;
         QtyToAssign_L: Decimal;
     begin
@@ -1203,9 +1195,9 @@ codeunit 5079473 "BET FN Identification No Mgt"
 
     local procedure CreateIdentNoForPurchLine(PurchaseLine_PT: Record "Purchase Line"; QtyToCreate_P: Decimal)
     var
+        IdentCard_LT: Record "BET FN Identification Card";
         Item_LT: Record Item;
         ItemTrackingCode_LT: Record "Item Tracking Code";
-        IdentCard_LT: Record "BET FN Identification Card";
         NoSeriesManagement_LC: Codeunit NoSeriesManagement;
         CreateLotNo_L: Boolean;
         LotNo_L: Code[20];

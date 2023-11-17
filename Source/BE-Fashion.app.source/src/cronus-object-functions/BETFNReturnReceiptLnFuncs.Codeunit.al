@@ -4,13 +4,7 @@
 /// </summary>
 codeunit 5232587 "BET FN Return Receipt Ln Funcs"
 {
-    // beterna KWE 02.09.2019 - angelegt
-    // beterna KWE 06.01.2020 - Events aus bc15cu2 übernommen
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure CopyFNFieldsOnInvLineFromRetRcptLine(var ReturnReceiptLine_PT: Record "Return Receipt Line"; var SalesLine_PT: Record "Sales Line")
     var

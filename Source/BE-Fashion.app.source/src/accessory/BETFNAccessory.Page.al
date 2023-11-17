@@ -6,7 +6,7 @@ page 5138719 "BET FN Accessory"
 {
     ApplicationArea = All;
     Caption = 'Accessories';
-    CardPageID = "BET FN Accessory Card";
+    CardPageId = "BET FN Accessory Card";
     Editable = false;
     PageType = List;
     SourceTable = "BET FN Accessory";
@@ -14,68 +14,57 @@ page 5138719 "BET FN Accessory"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Description 2"; Rec."Description 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description 2.';
+                    ToolTip = 'Specifies the Description 2.';
                 }
                 field("Nos. Description Lines"; Rec."Nos. Description Lines")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Nos. Description Lines.';
+                    ToolTip = 'Specifies the Nos. Description Lines.';
                 }
                 field(Class; Rec.Class)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Class.';
+                    ToolTip = 'Specifies the Class.';
                 }
                 field(Season; Rec.Season)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Season.';
+                    ToolTip = 'Specifies the Season.';
                 }
                 field(Producer; Rec.Producer)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Producer.';
+                    ToolTip = 'Specifies the Producer.';
                 }
                 field("Producer Name"; Rec."Producer Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Producer Name.';
+                    ToolTip = 'Specifies the Producer Name.';
                 }
                 field("Producer Comment"; Rec."Producer Comment")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Producer Comment.';
+                    ToolTip = 'Specifies the Producer Comment.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }

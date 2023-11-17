@@ -15,89 +15,74 @@ page 5079264 "BET FN Order Correction Entrs"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control5079216)
             {
                 ShowCaption = false;
                 field("Source Document No."; Rec."Source Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Document No.';
+                    ToolTip = 'Specifies the Source Document No.';
                 }
                 field("Source Document Line No."; Rec."Source Document Line No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Document Line No.';
+                    ToolTip = 'Specifies the Source Document Line No.';
                 }
                 field("Posting Date"; Rec."Posting Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Posting Date.';
+                    ToolTip = 'Specifies the Posting Date.';
                 }
                 field(Type; Rec.Type)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Type.';
+                    ToolTip = 'Specifies the Type.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour.';
+                    ToolTip = 'Specifies the Colour.';
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Size; Rec.Size)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size.';
+                    ToolTip = 'Specifies the Size.';
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity.';
+                    ToolTip = 'Specifies the Quantity.';
                     DecimalPlaces = 0 : 3;
                 }
                 field("Substitute Item No."; Rec."Substitute Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Substitute Item No.';
+                    ToolTip = 'Specifies the Substitute Item No.';
                 }
                 field("Substitute Colour"; Rec."Substitute Colour")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Substitute Colour.';
+                    ToolTip = 'Specifies the Substitute Colour.';
                 }
                 field("Substitute Size Run"; Rec."Substitute Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Substitute Size Run.';
+                    ToolTip = 'Specifies the Substitute Size Run.';
                 }
                 field("Substitute Size"; Rec."Substitute Size")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Substitute Size.';
+                    ToolTip = 'Specifies the Substitute Size.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079201; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }
@@ -105,13 +90,12 @@ page 5079264 "BET FN Order Correction Entrs"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Show Document")
             {
-                ApplicationArea = All;
                 Caption = 'Show Document';
-                Tooltip = 'Show Document';
+                ToolTip = 'Show Document';
                 Image = Document;
 
                 trigger OnAction()

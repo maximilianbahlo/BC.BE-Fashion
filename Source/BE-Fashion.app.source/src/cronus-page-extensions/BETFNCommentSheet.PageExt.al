@@ -11,7 +11,7 @@ pageextension 5407693 "BET FN Comment Sheet" extends "Comment Sheet"
             field("BET FN Picking Document"; Rec."BET FN Picking Document")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Picking Document.';
+                ToolTip = 'Specifies the Picking Document.';
             }
         }
     }

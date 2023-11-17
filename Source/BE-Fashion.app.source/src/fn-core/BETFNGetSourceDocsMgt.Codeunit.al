@@ -4,13 +4,7 @@
 /// </summary>
 codeunit 5232563 "BET FN Get Source Docs Mgt"
 {
-    // beterna CLI 05.08.19 - Objekt angelegt.
 
-    // Codeunit enthält FN-Funktionen aus REP5753 "Get Source Documents": Funktionen, die beim Erstellen eines WE oder WA aufgerufen werden.
-
-    trigger OnRun()
-    begin
-    end;
 
     /// <summary>
     /// Fill FN fields from warehouse request.
@@ -68,7 +62,7 @@ codeunit 5232563 "BET FN Get Source Docs Mgt"
     /// <param name="PurchaseLine"></param>
     procedure FillFNFieldsForPurchaseLineOnRcptHeader_FN(WarehouseRequest_PT: Record "Warehouse Request"; var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; OnHeaderCreated: Boolean; LineCreated: Boolean; PurchaseLine: Record "Purchase Line")
     begin
-        If OnHeaderCreated and LineCreated and (WarehouseReceiptHeader_PT."BET FN Source Type" = 0) then begin
+        if OnHeaderCreated and LineCreated and (WarehouseReceiptHeader_PT."BET FN Source Type" = 0) then begin
             WarehouseReceiptHeader_PT."BET FN Source Type" := Database::"Purchase Line";
             WarehouseReceiptHeader_PT."BET FN Source Subtype" := PurchaseLine."Document Type".AsInteger();
             WarehouseReceiptHeader_PT."BET FN Source No" := PurchaseLine."Document No.";

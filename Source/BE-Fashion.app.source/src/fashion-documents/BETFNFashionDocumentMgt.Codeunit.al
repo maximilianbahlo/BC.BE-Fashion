@@ -6,9 +6,7 @@
 
 codeunit 5232724 "BET FN Fashion Document Mgt"
 {
-    trigger OnRun()
-    begin
-    end;
+
 
     var
         CalledFromItemDelete_G: Boolean;
@@ -53,9 +51,9 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         Camera: Codeunit Camera;
         PictureInStream: InStream;
-        PictureName: Text;
-        CouldNotTakePictureErr: Label 'Could not take a picture. Please check your device settings and make sure you are logged-in via a secure connection (HTTPS).';
         CameraNotAvailableErr: Label 'Camera is not available. Please check your device settings and make sure you are logged-in via a secure connection (HTTPS).';
+        CouldNotTakePictureErr: Label 'Could not take a picture. Please check your device settings and make sure you are logged-in via a secure connection (HTTPS).';
+        PictureName: Text;
     begin
         if not Camera.IsAvailable() then
             Error(CameraNotAvailableErr);
@@ -157,8 +155,8 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
 
     procedure RemoveDocumentEx(var BETFNFashionDocument: Record "BET FN Fashion Document"; Prompt: Boolean): Boolean
     var
-        RemoveQst: Label 'Do you want to remove %1?', Comment = '%1: External Document';
         Remove: Boolean;
+        RemoveQst: Label 'Do you want to remove %1?', Comment = '%1: External Document';
     begin
         BETFNFashionDocument.TestField("Delete Not Allowed", false);
         Remove := true;
@@ -188,8 +186,8 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";
         DeleteRecordAndAttachmentsQst: Label 'External Document found. Delete Record and Attachments?';
-        ExistingDocumentsErr: Label 'Cancelled due to existing documents.';
         DocumentDeletionErr: Label 'Error while deleting the external document.';
+        ExistingDocumentsErr: Label 'Cancelled due to existing documents.';
     begin
         BETFNFashionDocument.SetRange("Source Table", RecordRef.Number());
         BETFNFashionDocument.SetRange("Source SystemId", RecordRef.Field(RecordRef.SystemIdNo()).Value());
@@ -220,9 +218,9 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     /// <returns>True if a picture was found.</returns>
     procedure GetColourPicture(ItemNo: Code[20]; ColourCode: Code[35]; var BETFNFashionDocument: Record "BET FN Fashion Document"): Boolean
     var
-        Item: Record Item;
-        BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
+        Item: Record Item;
         RecordRef: RecordRef;
     begin
         if (ItemNo = '') and (ColourCode = '') then
@@ -333,9 +331,9 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     /// <returns>True if TembBlob contains picture.</returns>
     procedure GetPictureFromItem(RecordRef: RecordRef; var TempBlob: Codeunit "Temp Blob"): Boolean
     var
-        TenantMediaSet: Record "Tenant Media Set";
-        TenantMedia: Record "Tenant Media";
         Item: Record Item;
+        TenantMedia: Record "Tenant Media";
+        TenantMediaSet: Record "Tenant Media Set";
         InStream: InStream;
         OutStream: OutStream;
     begin
@@ -496,9 +494,9 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     /// <param name="BETFNFashionDocument">The media of this fashion document will be transfered to the colours assigned media field.</param>
     procedure UpdateMediaOnColoursAssignedFromItem(BETFNFashionDocument: Record "BET FN Fashion Document")
     var
-        Item: Record Item;
         BETFNColoursAssigned: Record "BET FN Colours Assigned";
         BETFNFashionDocSrcTabs: Record "BET FN Fashion Doc Src Tabs";
+        Item: Record Item;
     begin
         if not (BETFNFashionDocument."Source Table" = Database::Item) or (BETFNFashionDocument."Colour Code" = '') then
             exit;
@@ -605,7 +603,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     begin
         BETFNFashionDocument.Reset();
         BETFNFashionDocument.SetRange("Source Table", BETFNFashionDocSrcTabs."Source Table No.");
-        BETFNFashionDocument.Setrange("Default Picture", true);
+        BETFNFashionDocument.SetRange("Default Picture", true);
         if BETFNFashionDocument.FindSet(true) then begin
             BETFNDialogMgt.OpenDialog(BETFNFashionDocument.Count(), CopyStr(BETFNFashionDocument.TableCaption(), 1, 100));
             repeat
@@ -623,7 +621,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     begin
         BETFNFashionDocument.Reset();
         BETFNFashionDocument.SetRange("Source Table", BETFNFashionDocSrcTabs."Source Table No.");
-        BETFNFashionDocument.Setrange("Default Picture", true);
+        BETFNFashionDocument.SetRange("Default Picture", true);
         if BETFNFashionDocument.FindSet(true) then begin
             BETFNDialogMgt.OpenDialog(BETFNFashionDocument.Count(), CopyStr(BETFNFashionDocument.TableCaption(), 1, 100));
             repeat

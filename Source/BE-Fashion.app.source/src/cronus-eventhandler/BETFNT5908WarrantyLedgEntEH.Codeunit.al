@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232607 "BET FN T5908WarrantyLedgEntEH"
 {
-    [EventSubscriber(ObjectType::Table, Database::"Warranty Ledger Entry", "OnBeforeValidateEvent", 'Vendor Item No.', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Warranty Ledger Entry", OnBeforeValidateEvent, 'Vendor Item No.', false, false)]
     local procedure OnBeforeValidateVendorItemNo_FN(var Rec: Record "Warranty Ledger Entry"; var xRec: Record "Warranty Ledger Entry"; CurrFieldNo: Integer)
     var
         WarrantyLedgerEntryFunction_LC: Codeunit "BET FN Warranty Ledg Ent Func";

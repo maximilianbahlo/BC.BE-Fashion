@@ -5,21 +5,19 @@
 table 5079238 "BET FN Ring"
 {
     Caption = 'Ring';
-    DrillDownPageID = "BET FN Ring List";
-    LookupPageID = "BET FN Ring List";
+    DrillDownPageId = "BET FN Ring List";
+    LookupPageId = "BET FN Ring List";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
             NotBlank = true;
         }
         field(2; Description; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
     }

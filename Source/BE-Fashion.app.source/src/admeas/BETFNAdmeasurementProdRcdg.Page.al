@@ -11,10 +11,11 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
     RefreshOnActivate = true;
     SourceTable = "BET FN Admeas Prod Rcdg Hdr";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Allgemein)
             {
@@ -23,50 +24,43 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
                     ShowCaption = false;
                     field("Admeas. Prod. Dev. Doc. No."; Rec."Admeas. Prod. Dev. Doc. No.")
                     {
-                        ApplicationArea = All;
                         Caption = 'Admeasurement Production Development Document No.';
-                        Tooltip = 'Specifies the Admeas. Prod. Dev. Doc. No.';
+                        ToolTip = 'Specifies the Admeas. Prod. Dev. Doc. No.';
                         Editable = false;
                     }
                     field("Recording No."; Rec."Recording No.")
                     {
-                        ApplicationArea = All;
                         Caption = 'Recoding No.';
-                        Tooltip = 'Specifies the Recording No.';
+                        ToolTip = 'Specifies the Recording No.';
                         Editable = false;
                     }
                     field("Sample Type"; Rec."Sample Type")
                     {
-                        ApplicationArea = All;
                         Caption = 'Sample Type';
-                        Tooltip = 'Specifies the Sample Type.';
+                        ToolTip = 'Specifies the Sample Type.';
                         ShowMandatory = true;
                     }
                     field(Description; Rec.Description)
                     {
-                        ApplicationArea = All;
                         Caption = 'Description';
-                        Tooltip = 'Specifies the Description.';
+                        ToolTip = 'Specifies the Description.';
                     }
                     field("Item No."; Rec."Item No.")
                     {
-                        ApplicationArea = All;
                         Caption = 'Item No.';
-                        Tooltip = 'Specifies the Item No.';
+                        ToolTip = 'Specifies the Item No.';
                         Editable = false;
                     }
                     field("Size Run"; Rec."Size Run")
                     {
-                        ApplicationArea = All;
                         Caption = 'Size Run Code';
-                        Tooltip = 'Specifies the Size Run.';
+                        ToolTip = 'Specifies the Size Run.';
                         Editable = false;
                     }
                     field("Admeasurement Scale No."; Rec."Admeasurement Scale No.")
                     {
-                        ApplicationArea = All;
                         Caption = 'Admeasurement Scale No.';
-                        Tooltip = 'Specifies the Admeasurement Scale No.';
+                        ToolTip = 'Specifies the Admeasurement Scale No.';
                     }
                 }
                 group(Control5079218)
@@ -74,104 +68,92 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
                     ShowCaption = false;
                     field(Status; Rec.Status)
                     {
-                        ApplicationArea = All;
                         Caption = 'Status';
-                        Tooltip = 'Specifies the Status.';
+                        ToolTip = 'Specifies the Status.';
                     }
                     field("Last Date/Time Modified"; Rec."Last Date/Time Modified")
                     {
-                        ApplicationArea = All;
                         Caption = 'Last Date/Time Modified';
-                        Tooltip = 'Specifies the timestamp of the last modification.';
+                        ToolTip = 'Specifies the timestamp of the last modification.';
                         Editable = false;
                     }
                     field("Last Modified by User"; Rec."Last Modified by User")
                     {
-                        ApplicationArea = All;
                         Caption = 'Last Modified by User';
-                        Tooltip = 'Specifies the modifying user.';
+                        ToolTip = 'Specifies the modifying user.';
                         Editable = false;
                     }
                     field("Creation Date/Time"; Rec."Creation Date/Time")
                     {
-                        ApplicationArea = All;
                         Caption = 'Creation Date/Time';
-                        Tooltip = 'Specifies the creation date and the creation time.';
+                        ToolTip = 'Specifies the creation date and the creation time.';
                         Editable = false;
                     }
                     field("Created by User"; Rec."Created by User")
                     {
-                        ApplicationArea = All;
                         Caption = 'Created by User';
-                        Tooltip = 'Specifies the creating user.';
+                        ToolTip = 'Specifies the creating user.';
                         Editable = false;
                     }
                 }
             }
             part(Lines_Ctrl; "BET FN Admeas Prod Rcdg Ln")
             {
-                ApplicationArea = All;
                 SubPageLink = "Admeas. Prod. Dev. Doc. No." = field("Admeas. Prod. Dev. Doc. No."),
                               "Recording No." = field("Recording No."),
                               "Line Type" = const(Admeasurement);
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control5079230; "BET FN Fashion Doc Prevw Part")
             {
-                ApplicationArea = All;
                 SubPageLink = "Source Table" = const(5138689),
                               "Source SystemId" = field(SystemId),
                               "Default Picture" = const(true);
             }
             systempart(Control5079215; Links)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079216; Notes)
             {
-                ApplicationArea = All;
             }
         }
     }
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("Admeasurement Scale")
             {
                 Caption = 'Admeasurement Scale';
                 action("Admeasurement Scale (Model)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Admeasurement Scale (Model)';
+                    ToolTip = 'Admeasurement Scale (Model)';
                     Image = ViewPage;
-                    RunObject = Page "BET FN Admeasurement Scale";
+                    RunObject = page "BET FN Admeasurement Scale";
                     RunPageLink = "No." = field("Admeasurement Scale No.");
                 }
                 action(Text)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Text';
+                    ToolTip = 'Text';
                     Image = Text;
-                    RunObject = Page "BET FN Admeas Prod Rec Txt";
+                    RunObject = page "BET FN Admeas Prod Rec Txt";
                     RunPageLink = "Admeas. Prod. Dev. Doc. No." = field("Admeas. Prod. Dev. Doc. No."),
                                   "Recording No." = field("Recording No.");
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("Show References")
                 {
-                    ApplicationArea = All;
                     Caption = 'Show References';
-                    Tooltip = 'Show References';
+                    ToolTip = 'Show References';
                     Image = ShowMatrix;
 
                     trigger OnAction()
@@ -181,7 +163,6 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
                 }
                 action("New &Recording")
                 {
-                    ApplicationArea = All;
                     Caption = 'New Recording';
                     ToolTip = 'New Recording';
                     Image = NewToDo;
@@ -203,11 +184,10 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
                 }
                 action(Release)
                 {
-                    ApplicationArea = All;
                     Caption = 'Release';
-                    Tooltip = 'Release';
+                    ToolTip = 'Release';
                     Image = ReleaseDoc;
-                    ShortCutKey = 'Ctrl+F9';
+                    ShortcutKey = 'Ctrl+F9';
 
                     trigger OnAction()
                     begin
@@ -217,9 +197,8 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
                 }
                 action("Reset Status")
                 {
-                    ApplicationArea = All;
                     Caption = 'Reset Status';
-                    Tooltip = 'Reset Status';
+                    ToolTip = 'Reset Status';
                     Image = ReOpen;
 
                     trigger OnAction()

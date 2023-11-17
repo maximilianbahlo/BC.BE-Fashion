@@ -5,27 +5,25 @@
 table 5232654 "BET FN Zone Group"
 {
     Caption = 'Zone Group';
-    DrillDownPageID = "BET FN Zone Group";
-    LookupPageID = "BET FN Zone Group";
+    DrillDownPageId = "BET FN Zone Group";
+    LookupPageId = "BET FN Zone Group";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(2; Description; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "No. of Zones assigned"; Integer)
         {
 
             BlankZero = true;
-            CalcFormula = Count("BET FN Zone Assigned" WHERE("Zone Group" = field(Code)));
+            CalcFormula = count("BET FN Zone Assigned" where("Zone Group" = field(Code)));
             Caption = 'No. of Zones assigned';
             Editable = false;
             FieldClass = FlowField;

@@ -62,7 +62,7 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
             }
             dataitem("Posted Whse. Receipt Line"; "Posted Whse. Receipt Line")
             {
-                DataItemLink = "No." = FIELD("No.");
+                DataItemLink = "No." = field("No.");
                 DataItemLinkReference = "Posted Whse. Receipt Header";
                 DataItemTableView = sorting("No.", "Line No.");
                 column(LineNo_PostedWhseReceiptLine; "Line No.")
@@ -453,8 +453,8 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
                 var
                     FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                     RecRef_LTR: RecordRef;
-                    OutStream_L: OutStream;
                     InStream_L: InStream;
+                    OutStream_L: OutStream;
                 begin
                     if Number = 1 then
                         TempPrintMatrixContainer_GTT.FindSet()
@@ -532,7 +532,7 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -619,24 +619,24 @@ report 5079233 "BET FN Warehouse Pstd Rcpt FN"
     end;
 
     var
-        Location: Record Location;
-        TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
         PrintMatrixContainerEntry_GT: Record "BET FN Print Matrix Cntr Ent";
+        TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
         Item_GT: Record Item;
+        Location: Record Location;
         PostedWhseReceiptLine_GT: Record "Posted Whse. Receipt Line";
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
         TempBlob_GC: Codeunit "Temp Blob";
-        DocNoAsBarcode_G: Text[25];
-        PrintMatrix_G: Boolean;
-        PrintAllSizes_G: Boolean;
         CompressSizes_G: Boolean;
-        PrintSecondMatrixLine_G: Boolean;
-        PrintThirdMatrixLine_G: Boolean;
+        PrintAllSizes_G: Boolean;
         PrintFourthMatrixLine_G: Boolean;
         PrintItemPicture_G: Boolean;
+        PrintMatrix_G: Boolean;
+        PrintSecondMatrixLine_G: Boolean;
+        PrintThirdMatrixLine_G: Boolean;
+        ReportItemNo_G: Code[20];
         DocNoBarcodeBase64: Text;
         EANBarcodeBase64: Text;
-        ReportItemNo_G: Code[20];
+        DocNoAsBarcode_G: Text[25];
 
     local procedure GetLocation(LocationCode: Code[10])
     begin

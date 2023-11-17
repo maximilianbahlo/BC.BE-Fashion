@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5232645 "BET FN T5790ShippingAgtServsEH"
 {
-    [EventSubscriber(ObjectType::Table, Database::"Shipping Agent Services", "OnBeforeDeleteEvent", '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Shipping Agent Services", OnBeforeDeleteEvent, '', false, false)]
     local procedure OnBeforeDelete(var Rec: Record "Shipping Agent Services"; RunTrigger: Boolean)
     var
         ShippingAgentServicesFcts_LC: Codeunit "BET FN Shpg Agt Servs Funcs";

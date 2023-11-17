@@ -196,10 +196,10 @@ report 5079415 "BET FN Package Content Label"
             var
                 BETFNFashionSetup: Record "BET FN Fashion Setup";
                 Location_LT: Record Location;
-                FormatAddr_LC: Codeunit "BET FN Format Address Funcs";
-                Language_LC: Codeunit Language;
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
+                FormatAddr_LC: Codeunit "BET FN Format Address Funcs";
+                Language_LC: Codeunit Language;
             begin
                 WhsShipHeader_GT.Get("Shipment No.");
 
@@ -272,17 +272,17 @@ report 5079415 "BET FN Package Content Label"
     end;
 
     var
+        TempPackageLine_GTT: Record "BET FN Package Line" temporary;
         CompanyInf_GT: Record "Company Information";
         Customer_GT: Record Customer;
         Item_GT: Record Item;
-        TempPackageLine_GTT: Record "BET FN Package Line" temporary;
         SalesSetup_GT: Record "Sales & Receivables Setup";
         WhsShipHeader_GT: Record "Warehouse Shipment Header";
         TotalQty_G: Decimal;
+        article_numberCaptionLbl: Label 'Item No.';
         BoxCaptionLbl: Label 'Box';
         ColourCaptionLbl: Label 'Colour';
         DescriptionCaptionLbl: Label 'Description';
-        article_numberCaptionLbl: Label 'Item No.';
         kgCaptionLbl: Label 'kg';
         Package_ContentCaptionLbl: Label 'Package Content';
         PageTxt: Label 'Page';
@@ -293,9 +293,9 @@ report 5079415 "BET FN Package Content Label"
         SRLbl: Label 'SR';
         Total_CaptionLbl: Label 'Total:';
         WeightCaptionLbl: Label 'Weight';
+        DocNoBarcodeBase64: Text;
         CompanyAddr_G: array[8] of Text[50];
         ShipToAddr: array[8] of Text[50];
-        DocNoBarcodeBase64: Text;
 
     procedure FillTempPackageLines(var PackageLine_PT: Record "BET FN Package Line"; PackageHeaderNo_P: Code[10])
     var

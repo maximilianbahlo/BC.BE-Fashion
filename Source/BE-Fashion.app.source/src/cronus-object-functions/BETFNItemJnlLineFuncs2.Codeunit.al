@@ -4,13 +4,7 @@
 /// </summary>
 codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
 {
-    // beterna CLI 09.05.19 Objekt erstellt, Code-Isolierung: FN-Code aus COD311 ausgelagert
-    // beterna CLI 28.06.19 Code-Isolierung: FN-Code ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure OnItemJnlLineBeforeItemNetChange_FN(var ItemJnlLine_PT: Record "Item Journal Line"; var IsHandled_P: Boolean)
     var
@@ -23,9 +17,9 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
 
     procedure CheckAvailabilityAfterItemNetChange(var ItemJnlLine_PT: Record "Item Journal Line"; var ItemNetChange_P: Decimal; var IsHandled_P: Boolean)
     var
-        SalesLine_LT: Record "Sales Line";
         FashionSetup_LT: Record "BET FN Fashion Setup";
         ItemJnlBatch_LT: Record "Item Journal Batch";
+        SalesLine_LT: Record "Sales Line";
     begin
         if ItemJnlBatch_LT.Get(ItemJnlLine_PT."Journal Template Name", ItemJnlLine_PT."Journal Batch Name") and
            not ItemJnlBatch_LT."BET FN Stockout Warning" then begin
@@ -60,16 +54,16 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
 
     procedure CheckSalesLineAvailability_FN(SalesLine_PT: Record "Sales Line"; OldSalesLine_PT: Record "Sales Line"; SetSalesHeader_P: Boolean)
     var
-        SalesHeader_LT: Record "Sales Header";
         TempMatrixBuffer_LTT: Record "BET FN Matrix Buffer" temporary;
         OrderType_LT: Record "BET FN Order Type";
+        SalesHeader_LT: Record "Sales Header";
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
         SlsLineMatrix_LP: Page "BET FN Sales Line Matrix 2";
         RecRef_LTR: RecordRef;
         FieldRef_LFR: FieldRef;
-        Index_L: Integer;
-        FieldNo_L: Integer;
         IsHandled_L: Boolean;
+        FieldNo_L: Integer;
+        Index_L: Integer;
     begin
         OnBeforeCheckSalesLineAvailability_FN(SalesLine_PT, OldSalesLine_PT, SetSalesHeader_P, IsHandled_L);
         if IsHandled_L then

@@ -13,15 +13,14 @@ page 5407515 "BET FN Scanpage Pkg Stats Dtl"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Control1117300001)
             {
                 ShowCaption = false;
                 field(InputWS_N; PackageHeader_GT."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the InputWS_N.';
+                    ToolTip = 'Specifies the InputWS_N.';
                     Caption = 'Package No.';
                     Editable = false;
                     TableRelation = "BET FN Package Header";
@@ -32,41 +31,34 @@ page 5407515 "BET FN Scanpage Pkg Stats Dtl"
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Item No. 2"; Rec."Item No. 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No. 2.';
+                    ToolTip = 'Specifies the Item No. 2.';
                 }
                 field(Colour; Rec.Colour + '  ' + Rec."Colour Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour.';
+                    ToolTip = 'Specifies the Colour.';
                     Caption = 'Colour';
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
                     Visible = false;
                 }
                 field(Size; Rec.Size)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size.';
+                    ToolTip = 'Specifies the Size.';
                 }
                 field("Variant Code"; Rec."Variant Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Variant Code.';
+                    ToolTip = 'Specifies the Variant Code.';
                     Visible = false;
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity.';
+                    ToolTip = 'Specifies the Quantity.';
                     Caption = 'Quantity';
                     DecimalPlaces = 0 : 2;
                 }

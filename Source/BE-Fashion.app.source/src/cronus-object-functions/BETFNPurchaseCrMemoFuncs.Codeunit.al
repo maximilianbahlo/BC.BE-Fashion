@@ -4,13 +4,7 @@
 /// </summary>
 codeunit 5138689 "BET FN Purchase Cr Memo Funcs"
 {
-    // beterna KWE 25.07.2019 - angelegt
-    // beterna KWE 16.08.2019 -  Fkt. "OnAfterValidateVendorItemNo_FN" angelegt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure GetReturnShipmentHeaders(PurchCrMemoHeader_PT: Record "Purchase Header")
     var

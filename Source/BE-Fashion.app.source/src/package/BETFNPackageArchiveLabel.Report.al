@@ -112,11 +112,11 @@ report 5079462 "BET FN Package Archive Label"
                 Customer_LT: Record Customer;
                 Location_LT: Record Location;
                 ShippingAgent_LT: Record "Shipping Agent";
-                FormatAddress_LC: Codeunit "BET FN Format Address Funcs";
                 BETCODFunctions: Codeunit "BET COD Functions";
                 BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
-                VatIdNoLbl: Label 'VAT-ID No.: ';
+                FormatAddress_LC: Codeunit "BET FN Format Address Funcs";
                 PackageFromLbl: Label 'Package %1 of %2', Comment = '%1 %2';
+                VatIdNoLbl: Label 'VAT-ID No.: ';
             begin
                 PostedWhseShipmentHeader_GT.Reset();
                 PostedWhseShipmentHeader_GT.SetFilter("Whse. Shipment No.", "Shipment No.");
@@ -202,12 +202,14 @@ report 5079462 "BET FN Package Archive Label"
         CustomerNo_G: Code[20];
         CurrentPackageNo_G: Integer;
         PackageCount_G: Integer;
+        Absender_CaptionLbl: Label 'Sender:';
         Kunde_CaptionLbl: Label 'Customer:';
         Lieferdatum_CaptionLbl: Label 'Deliv. Date.:';
         Lieferung_an_CaptionLbl: Label 'Delivery adress:';
         Paketnr__CaptionLbl: Label 'Package No.:';
-        Absender_CaptionLbl: Label 'Sender:';
         WA_Nr_CaptionLbl: Label 'Whs.No.';
+        PackageNoBarcodeBase64: Text;
+        WhseShptNoBarcodeBase64: Text;
         PackageNoText_G: Text[30];
         CompanyAddr_G: array[8] of Text[50];
         CompTextArr_G: array[2] of Text[50];
@@ -215,8 +217,6 @@ report 5079462 "BET FN Package Archive Label"
         Name_G: Text[50];
         ShipToAddr: array[8] of Text[50];
         ShippingAgentText_G: Text[250];
-        WhseShptNoBarcodeBase64: Text;
-        PackageNoBarcodeBase64: Text;
 
     procedure SetPackageCount(CountPackages_P: Boolean; CurrentPackageNo_P: Integer; PackageCount_P: Integer)
     begin

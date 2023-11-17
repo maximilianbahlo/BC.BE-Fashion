@@ -9,8 +9,8 @@ codeunit 5079362 "BET FN Helpers General"
     procedure GetDefaultLocation(UserId: Code[50]; ThrowErrors: Boolean): Code[10]
     var
         WarehouseEmployee: Record "Warehouse Employee";
-        NoDefaultLocationErr: Label 'No default location set up for the warehouse employee %1.', Comment = '%1';
         MultipleDefaultLocationErr: Label 'Multiple default locations set up for the warehouse employee %1.', Comment = '%1';
+        NoDefaultLocationErr: Label 'No default location set up for the warehouse employee %1.', Comment = '%1';
     begin
         WarehouseEmployee.Reset();
         WarehouseEmployee.SetRange("User ID", UserId);

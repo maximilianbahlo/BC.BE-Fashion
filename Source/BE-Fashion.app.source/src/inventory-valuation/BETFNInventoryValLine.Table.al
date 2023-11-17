@@ -14,17 +14,14 @@ table 5594081 "BET FN Inventory Val. Line"
         field(1; "Document No."; Code[20])
         {
             Caption = 'Document No.';
-            DataClassification = CustomerContent;
         }
         field(2; "Line No."; Integer)
         {
             Caption = 'Line No.';
-            DataClassification = CustomerContent;
         }
         field(3; "Item No."; Code[20])
         {
             Caption = 'Item No.';
-            DataClassification = CustomerContent;
             TableRelation = Item;
 
             trigger OnValidate()
@@ -49,12 +46,10 @@ table 5594081 "BET FN Inventory Val. Line"
         field(4; Description; Text[100])
         {
             Caption = 'Description';
-            DataClassification = CustomerContent;
         }
         field(5; "Variant Code"; Code[10])
         {
             Caption = 'Variant Code';
-            DataClassification = CustomerContent;
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
 
             trigger OnValidate()
@@ -71,7 +66,6 @@ table 5594081 "BET FN Inventory Val. Line"
         field(6; "Size Run"; Code[10])
         {
             Caption = 'Size Run';
-            DataClassification = CustomerContent;
             TableRelation = if ("Item No." = filter(<> '')) "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."))
             else
             if ("Item No." = filter(= '')) "BET FN Size Runs Total";
@@ -79,7 +73,6 @@ table 5594081 "BET FN Inventory Val. Line"
         field(7; Size; Code[10])
         {
             Caption = 'Size';
-            DataClassification = CustomerContent;
             TableRelation = if ("Size Run" = filter(<> '')) "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"))
             else
             if ("Size Run" = filter(= '')) "BET FN Sizes Total".Code;
@@ -87,7 +80,6 @@ table 5594081 "BET FN Inventory Val. Line"
         field(8; Colour; Code[35])
         {
             Caption = 'Colour';
-            DataClassification = CustomerContent;
             TableRelation = if ("Item No." = filter(<> '')) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."))
             else
             if ("Item No." = filter(= '')) "BET FN Colour";
@@ -95,46 +87,39 @@ table 5594081 "BET FN Inventory Val. Line"
         field(9; Brand; Code[10])
         {
             Caption = 'Brand';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Brand";
         }
         field(10; "Item Category Code"; Code[20])
         {
             Caption = 'Item Category Code';
-            DataClassification = CustomerContent;
             TableRelation = "Item Category";
         }
         field(11; Division; Code[10])
         {
             Caption = 'Division';
-            DataClassification = CustomerContent;
             Editable = false;
             TableRelation = "BET FN Division";
         }
         field(12; "Main Waregroup"; Code[10])
         {
             Caption = 'Main Waregroup';
-            DataClassification = CustomerContent;
             Editable = false;
             TableRelation = "BET FN Main Waregroup";
         }
         field(13; "Reference Season"; Code[10])
         {
             Caption = 'Reference Season';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Season";
         }
         field(15; "Last Receipt Date"; Date)
         {
             Caption = 'Last Receipt Date';
-            DataClassification = CustomerContent;
         }
         field(16; "Unit Price"; Decimal)
         {
             AutoFormatType = 2;
             BlankZero = true;
             Caption = 'Unit Price';
-            DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
             MinValue = 0;
         }
@@ -142,28 +127,23 @@ table 5594081 "BET FN Inventory Val. Line"
         {
             BlankZero = true;
             Caption = 'Suggested Retail Price';
-            DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
         }
         field(18; "Item No. 2"; Code[20])
         {
             Caption = 'Item No. 2';
-            DataClassification = CustomerContent;
         }
         field(19; "Sequence Size"; Integer)
         {
             Caption = 'Sequence Size';
-            DataClassification = CustomerContent;
         }
         field(20; "First Receipt Date"; Date)
         {
             Caption = 'First Receipt Date';
-            DataClassification = CustomerContent;
         }
         field(40; Inventory; Decimal)
         {
             Caption = 'Inventory';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 1;
             Editable = false;
         }
@@ -171,39 +151,33 @@ table 5594081 "BET FN Inventory Val. Line"
         {
             BlankZero = true;
             Caption = 'Inventory Value per Unit';
-            DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
         }
         field(42; "Cost Amount Tot. (Act)"; Decimal)
         {
             BlankZero = true;
             Caption = 'Cost Amount tot. Actual';
-            DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
         }
         field(43; "Cost Amount Tot. (Exp)"; Decimal)
         {
             BlankZero = true;
             Caption = 'Cost Amount Tot. Expected';
-            DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
         }
         field(46; Location; Code[10])
         {
             Caption = 'Location';
-            DataClassification = CustomerContent;
             TableRelation = Location;
         }
         field(47; "Inventory Posting Group"; Code[20])
         {
             Caption = 'Inventory Posting Group';
-            DataClassification = CustomerContent;
             TableRelation = "Inventory Posting Group";
         }
         field(48; "Source Season"; Code[10])
         {
             Caption = 'Source Season';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Season";
         }
         field(49; "Inventory Posting Gr. Descr."; Text[100])
@@ -216,49 +190,41 @@ table 5594081 "BET FN Inventory Val. Line"
         field(51; "Gen. Prod. Posting Group"; Code[20])
         {
             Caption = 'Gen. Prod. Posting Group';
-            DataClassification = CustomerContent;
             TableRelation = "Gen. Product Posting Group";
         }
         field(60; "Calculated Age"; Integer)
         {
             Caption = 'Calculated Age';
-            DataClassification = CustomerContent;
             Editable = false;
         }
         field(61; "To Reduce"; Boolean)
         {
             Caption = 'To Reduce';
-            DataClassification = CustomerContent;
         }
         field(70; "Has Error"; Boolean)
         {
             Caption = 'Has Error';
-            DataClassification = CustomerContent;
             Editable = false;
         }
         field(71; "Open Negative Entries"; Boolean)
         {
             Caption = 'Open Negative Entries';
-            DataClassification = CustomerContent;
             Editable = false;
         }
         field(72; "No or negative Inventory"; Boolean)
         {
             Caption = 'No or negative Inventory';
-            DataClassification = CustomerContent;
             Editable = false;
         }
         field(73; "No Actual Cost Amount"; Boolean)
         {
             Caption = 'No Actual Cost Amount';
-            DataClassification = CustomerContent;
             Editable = false;
         }
         field(100; "Depreciation Pctg"; Decimal)
         {
             BlankZero = true;
             Caption = 'Depreciation %';
-            DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
 
             trigger OnValidate()
@@ -289,7 +255,6 @@ table 5594081 "BET FN Inventory Val. Line"
         {
             BlankZero = true;
             Caption = 'Revaluation Amount';
-            DataClassification = CustomerContent;
             DecimalPlaces = 2 : 2;
             Description = 'berechnet durch Buchung';
             Editable = false;
@@ -298,7 +263,6 @@ table 5594081 "BET FN Inventory Val. Line"
         {
             BlankZero = true;
             Caption = 'Revaluation Quantity';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
             Description = 'berechnet durch Buchung';
             Editable = false;
@@ -306,36 +270,30 @@ table 5594081 "BET FN Inventory Val. Line"
         field(103; Company; Text[50])
         {
             Caption = 'Company';
-            DataClassification = CustomerContent;
         }
         field(104; "Depreciation Amount"; Decimal)
         {
             Caption = 'Depreciation Amount';
-            DataClassification = CustomerContent;
             Editable = false;
         }
         field(105; "New Total Cost Amount"; Decimal)
         {
             Caption = 'New Total Cost Amount';
-            DataClassification = CustomerContent;
             Editable = false;
         }
         field(106; "Retail Amount"; Decimal)
         {
             Caption = 'Retail Amount';
-            DataClassification = CustomerContent;
             Editable = false;
         }
         field(107; "Manual Reduction"; Boolean)
         {
             Caption = 'Manual Reduction';
-            DataClassification = CustomerContent;
             Editable = false;
         }
         field(108; "New Unit Cost"; Decimal)
         {
             Caption = 'New Unit Cost';
-            DataClassification = CustomerContent;
             BlankZero = true;
             Description = 'beterna FD 07.04.2022';
         }
@@ -378,11 +336,11 @@ table 5594081 "BET FN Inventory Val. Line"
         }
         key(Key2; "Item No.", Colour, "Sequence Size")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
         key(Key3; "To Reduce")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
     }
 

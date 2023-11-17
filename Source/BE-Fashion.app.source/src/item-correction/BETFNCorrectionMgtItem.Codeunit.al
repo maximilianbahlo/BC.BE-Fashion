@@ -9,22 +9,22 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     // FN FL 18.04.16 Artikelkorrektur auf Query umgestellt, so dass diese Fkt. auch in MDM Systemen verwendet werden kann
     // beterna MTH 15.02.17 Ident Card berücksichtigen
 
-    Permissions = TableData "Item Ledger Entry" = rm,
-                  TableData "Sales Shipment Line" = rm,
-                  TableData "Sales Invoice Line" = rm,
-                  TableData "Sales Cr.Memo Line" = rm,
-                  TableData "Purch. Rcpt. Line" = rm,
-                  TableData "Purch. Inv. Line" = rm,
-                  TableData "Purch. Cr. Memo Line" = rm,
-                  TableData "Phys. Inventory Ledger Entry" = rm,
-                  TableData "Sales Line Archive" = rm,
-                  TableData "Purchase Line Archive" = rm,
-                  TableData "Transfer Shipment Line" = rm,
-                  TableData "Transfer Receipt Line" = rm,
-                  TableData "Value Entry" = rm,
-                  TableData "Return Shipment Line" = rm,
-                  TableData "Return Receipt Line" = rm,
-                  TableData "Posted Whse. Shipment Line" = rm;
+    Permissions = tabledata "Item Ledger Entry" = rm,
+                  tabledata "Sales Shipment Line" = rm,
+                  tabledata "Sales Invoice Line" = rm,
+                  tabledata "Sales Cr.Memo Line" = rm,
+                  tabledata "Purch. Rcpt. Line" = rm,
+                  tabledata "Purch. Inv. Line" = rm,
+                  tabledata "Purch. Cr. Memo Line" = rm,
+                  tabledata "Phys. Inventory Ledger Entry" = rm,
+                  tabledata "Sales Line Archive" = rm,
+                  tabledata "Purchase Line Archive" = rm,
+                  tabledata "Transfer Shipment Line" = rm,
+                  tabledata "Transfer Receipt Line" = rm,
+                  tabledata "Value Entry" = rm,
+                  tabledata "Return Shipment Line" = rm,
+                  tabledata "Return Receipt Line" = rm,
+                  tabledata "Posted Whse. Shipment Line" = rm;
 
     var
         UpdateTxt: Label 'Update %1', Comment = '%1';
@@ -38,13 +38,13 @@ codeunit 5079311 "BET FN Correction Mgt Item"
 
     procedure StartItemCorrection(ItemNoFilter_P: Text; AskQuestion_P: Boolean)
     var
-        CorrectionEntryItem_LT: Record "BET FN Correction Entry Item";
         CorrectionEntryItem2_LT: Record "BET FN Correction Entry Item";
+        CorrectionEntryItem_LT: Record "BET FN Correction Entry Item";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         ItemCorrection_LQ: Query "BET FN Item Correction";
         ContinueQst: Label 'Start Item Correction. Continue?';
-        ItemCorrectionTxt: Label 'Item Correction';
         ItemCorrectionSuccessfulMsg: Label 'Item Correction sucessfull.';
+        ItemCorrectionTxt: Label 'Item Correction';
     begin
         // FN FL 18.04.16...
         // Info:
@@ -121,8 +121,8 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     procedure CreateEntryLine(var ItemVariant: Record "Item Variant"; FieldNo: Integer; OldValue: Code[100]; NewValue: Code[100])
     var
         BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item";
-        Item: Record Item;
         FieldTable: Record "Field";
+        Item: Record Item;
         EntryNo: Integer;
     begin
         BETFNCorrectionEntryItem.Reset();
@@ -153,40 +153,40 @@ codeunit 5079311 "BET FN Correction Mgt Item"
 
     procedure StartCorrection(CorrectionEntry_PT: Record "BET FN Correction Entry Item"): Boolean
     var
-        Item_LT: Record Item;
-        ItemVariant: Record "Item Variant";
-        IdentCard_LT: Record "BET FN Identification Card";
         BrandsAssigned_LT: Record "BET FN Brands Assigned";
-        ItemCatVendor_LT: Record "BET FN Item Category Vendor";
-        ItemLedgerEntry_LT: Record "Item Ledger Entry";
-        SalesLine_LT: Record "Sales Line";
-        PurchLine_LT: Record "Purchase Line";
-        ItemJnlLine_LT: Record "Item Journal Line";
-        SalesShipLine_LT: Record "Sales Shipment Line";
-        SalesInvLine_LT: Record "Sales Invoice Line";
-        SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
-        PurchRecLine_LT: Record "Purch. Rcpt. Line";
-        PurchInvLine_LT: Record "Purch. Inv. Line";
-        PurchCrMemoLine_LT: Record "Purch. Cr. Memo Line";
-        PhysInvLedger_LT: Record "Phys. Inventory Ledger Entry";
-        SalesLineArchive_LT: Record "Sales Line Archive";
-        PurchLineArchive_LT: Record "Purchase Line Archive";
-        ValueEntry_LT: Record "Value Entry";
-        ReturnShipmLine_LT: Record "Return Shipment Line";
-        ReturnRecLine_LT: Record "Return Receipt Line";
         EAN_LT: Record "BET FN EAN";
-        RequisitionLine_LT: Record "Requisition Line";
+        IdentCard_LT: Record "BET FN Identification Card";
+        ItemCatVendor_LT: Record "BET FN Item Category Vendor";
+        StocktakingDeprInv_LT: Record "BET FN Stocktaking Depr Invt";
+        WhsRecLineMatrix_LT: Record "BET FN Warehouse Rcpt Ln Mtx";
+        Item_LT: Record Item;
+        ItemJnlLine_LT: Record "Item Journal Line";
+        ItemLedgerEntry_LT: Record "Item Ledger Entry";
+        ItemVariant: Record "Item Variant";
         NonstockItem_LT: Record "Nonstock Item";
+        PhysInvLedger_LT: Record "Phys. Inventory Ledger Entry";
+        PostedWhsRecLine_LT: Record "Posted Whse. Receipt Line";
+        PostedWhsShipmLine_LT: Record "Posted Whse. Shipment Line";
+        PurchCrMemoLine_LT: Record "Purch. Cr. Memo Line";
+        PurchInvLine_LT: Record "Purch. Inv. Line";
+        PurchRecLine_LT: Record "Purch. Rcpt. Line";
+        PurchLine_LT: Record "Purchase Line";
+        PurchLineArchive_LT: Record "Purchase Line Archive";
+        RequisitionLine_LT: Record "Requisition Line";
+        ReturnRecLine_LT: Record "Return Receipt Line";
+        ReturnShipmLine_LT: Record "Return Shipment Line";
+        SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
+        SalesInvLine_LT: Record "Sales Invoice Line";
+        SalesLine_LT: Record "Sales Line";
+        SalesLineArchive_LT: Record "Sales Line Archive";
+        SalesShipLine_LT: Record "Sales Shipment Line";
+        StockkeepingUnit_LT: Record "Stockkeeping Unit";
         TransferLine_LT: Record "Transfer Line";
-        TransferShipmentLine_LT: Record "Transfer Shipment Line";
         TransferRecLine_LT: Record "Transfer Receipt Line";
+        TransferShipmentLine_LT: Record "Transfer Shipment Line";
+        ValueEntry_LT: Record "Value Entry";
         WhsRecLine_LT: Record "Warehouse Receipt Line";
         WhsShipmLine_LT: Record "Warehouse Shipment Line";
-        PostedWhsShipmLine_LT: Record "Posted Whse. Shipment Line";
-        WhsRecLineMatrix_LT: Record "BET FN Warehouse Rcpt Ln Mtx";
-        StocktakingDeprInv_LT: Record "BET FN Stocktaking Depr Invt";
-        PostedWhsRecLine_LT: Record "Posted Whse. Receipt Line";
-        StockkeepingUnit_LT: Record "Stockkeeping Unit";
     begin
         // FN FL 18.04.16...
         Item_LT.Reset();

@@ -5,20 +5,18 @@
 table 5407593 "BET FN Quality Check Type"
 {
     Caption = 'Quality Check Type';
-    DrillDownPageID = "BET FN Quality Check Types";
-    LookupPageID = "BET FN Quality Check Types";
+    DrillDownPageId = "BET FN Quality Check Types";
+    LookupPageId = "BET FN Quality Check Types";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Code';
         }
         field(2; Description; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "No. of Criterias"; Integer)

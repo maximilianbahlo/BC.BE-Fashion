@@ -11,7 +11,7 @@ pageextension 5407874 "BET FN Purchase Lines Ext" extends "Purchase Lines"
             field("BET FN Amount Including VAT"; Rec."Amount Including VAT")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Amount Including VAT.';
+                ToolTip = 'Specifies the Amount Including VAT.';
             }
         }
     }

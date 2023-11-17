@@ -15,35 +15,30 @@ page 5079370 "BET FN Order Types"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field(Type; Rec.Type)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Type.';
+                    ToolTip = 'Specifies the Type.';
                 }
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Check Availability"; Rec."Check Availability")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the item availability will be for sales orders with this order type.';
+                    ToolTip = 'Specifies if the item availability will be for sales orders with this order type.';
                 }
                 field("Check Season Colours"; Rec."Check Season Colours")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if Season Colours are checked.';
+                    ToolTip = 'Specifies if Season Colours are checked.';
                 }
             }
         }

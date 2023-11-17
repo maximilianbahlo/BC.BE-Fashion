@@ -22,33 +22,27 @@ table 5079252 "BET FN Price Mgt Line"
         field(1; "Document No.";
         Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
             TableRelation = "BET FN Price Mgt Header";
         }
         field(2; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(3; Prepared; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Prepared';
         }
         field(4; "Preparing Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Preparing Date';
         }
         field(7; Modified; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Modified';
         }
         field(11; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -101,12 +95,10 @@ table 5079252 "BET FN Price Mgt Line"
         }
         field(12; Description; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(14; "Item Category Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category";
@@ -122,7 +114,6 @@ table 5079252 "BET FN Price Mgt Line"
         }
         field(30; "Reduction Method"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Reduction Method';
             Description = 'BEDAV CZ 31.05.13 Optionswert Reduction Amount entfernt';
             OptionCaption = 'New Gross Sales Price,Reduction %';
@@ -151,7 +142,6 @@ table 5079252 "BET FN Price Mgt Line"
         }
         field(31; Value; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Value';
 
             trigger OnValidate()
@@ -178,19 +168,16 @@ table 5079252 "BET FN Price Mgt Line"
         }
         field(32; "Change Gross Sales Prices"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Change Gross Sales Prices';
             InitValue = true;
         }
         field(33; "Change Sales Price Table"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Change Sales Price Table';
             InitValue = true;
         }
         field(34; "Change Item Cards"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Change Item Cards';
             InitValue = true;
 
@@ -203,13 +190,11 @@ table 5079252 "BET FN Price Mgt Line"
         }
         field(35; "Change Label Prices"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Change Label Prices';
             InitValue = true;
         }
         field(36; "New Label Price (LCY)"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'New Label Price (LCY)';
 
             trigger OnValidate()
@@ -221,7 +206,6 @@ table 5079252 "BET FN Price Mgt Line"
         }
         field(37; "Use Rounded Prices Table"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Use Rounded Prices Table';
 
             trigger OnValidate()
@@ -237,7 +221,6 @@ table 5079252 "BET FN Price Mgt Line"
         }
         field(42; "Colour Code"; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour (Filter)';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
@@ -323,7 +306,7 @@ table 5079252 "BET FN Price Mgt Line"
         field(62; "New Inventory Sales Value"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Price Mgt Detail Line"."New Inventory Sales Value" where("Document No." = field("Document No."),
+            CalcFormula = sum("BET FN Price Mgt Detail Line"."New Inventory Sales Value" where("Document No." = field("Document No."),
                                                                                                 "Line No." = field("Line No.")));
             Caption = 'New Inventory Sales Value';
             Editable = false;
@@ -340,19 +323,17 @@ table 5079252 "BET FN Price Mgt Line"
         }
         field(64; Brand; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Brand Code';
             TableRelation = "BET FN Brand";
         }
         field(65; "Perform Reduction"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Perform Reduction';
 
             trigger OnValidate()
             var
-                Item_LT: Record Item;
                 PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
+                Item_LT: Record Item;
                 PriceManagementMgt_LC: Codeunit "BET FN Price Mgt";
                 Notification_L: Notification;
                 ItemAlreadyRecordedMsg: Label 'Item %1 is already recorded in Price Management %2.', Comment = '%1 %2';
@@ -394,13 +375,11 @@ table 5079252 "BET FN Price Mgt Line"
         }
         field(66; "Last Reduction Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Last Reduction Date';
             Editable = false;
         }
         field(67; "Reduction Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Reduction Date';
             Editable = false;
 
@@ -431,30 +410,25 @@ table 5079252 "BET FN Price Mgt Line"
         }
         field(70; "Customer Price Group"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Customer Price Group';
             Description = 'beterna TK 14.09.2017 Default Customer Price Group -> Customer Price Group';
             TableRelation = "Customer Price Group";
         }
         field(71; "Variant Prices Exist"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant Prices Exist';
         }
         field(72; "All Variants Included"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'All Variants Included';
         }
         field(73; "Curr. Gross Sales Price (LCY)"; Decimal)
         {
-            DataClassification = CustomerContent;
             AutoFormatType = 2;
             Caption = 'Curr. Gross Sales Price (LCY)';
         }
         field(80; "Item No. 2"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No. 2';
             Description = 'BEDAV FD 31.01.17';
 
@@ -497,7 +471,6 @@ table 5079252 "BET FN Price Mgt Line"
         field(5407705; "Rounded Price Code"; Code[10])
         {
             Caption = 'Rounded Price Code';
-            DataClassification = CustomerContent;
             Editable = false;
             TableRelation = "BET FN Rounded Prices Header".Code;
         }
@@ -511,15 +484,15 @@ table 5079252 "BET FN Price Mgt Line"
         }
         key(Key2; "Item Category Code", Brand, "Item No.", "Colour Code")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
         key(Key3; "Item No.", "Colour Code")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
         key(Key4; "Item Category Code")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
     }
 

@@ -29,8 +29,8 @@ report 5079201 "BET FN Get Source Advices"
                     trigger OnAfterGetRecord()
                     var
                         GetSourceDocuments_LR: Report "Get Source Documents";
-                        WhseCreateSourceDocAdvice_LC: Codeunit "BET FN Whse Crt Src Doc Advc";
                         GetSourceDocumentsMgt_LC: Codeunit "BET FN Get Source Docs Mgt";
+                        WhseCreateSourceDocAdvice_LC: Codeunit "BET FN Whse Crt Src Doc Advc";
                     begin
                         if WhseCreateSourceDocAdvice_LC.CheckIfAdviceLine2RecptLine_FN("Advice Line") then begin
                             if not OneHeaderCreated and not WhseHeaderCreated then begin
@@ -76,8 +76,8 @@ report 5079201 "BET FN Get Source Advices"
             trigger OnAfterGetRecord()
             var
                 WhseSetup: Record "Warehouse Setup";
-                SkipRecord: Boolean;
                 BreakReport: Boolean;
+                SkipRecord: Boolean;
             begin
                 WhseHeaderCreated := false;
                 if BreakReport then
@@ -123,7 +123,7 @@ report 5079201 "BET FN Get Source Advices"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -164,19 +164,19 @@ report 5079201 "BET FN Get Source Advices"
     end;
 
     var
+        Location: Record Location;
         WhseReceiptHeader: Record "Warehouse Receipt Header";
         WhseReceiptLine: Record "Warehouse Receipt Line";
-        Location: Record Location;
-        RequestType: Option Receive,Ship;
-        ActivitiesCreated: Integer;
-        OneHeaderCreated: Boolean;
         Completed: Boolean;
-        LineCreated: Boolean;
-        WhseHeaderCreated: Boolean;
         DoNotFillQtytoHandle: Boolean;
-        HideDialog: Boolean;
         ErrorOccured: Boolean;
+        HideDialog: Boolean;
+        LineCreated: Boolean;
+        OneHeaderCreated: Boolean;
         SuppressCommit: Boolean;
+        WhseHeaderCreated: Boolean;
+        ActivitiesCreated: Integer;
+        RequestType: Option Receive,Ship;
 
     procedure SetHideDialog(NewHideDialog: Boolean)
     begin
@@ -204,11 +204,11 @@ report 5079201 "BET FN Get Source Advices"
 
     procedure ShowReceiptDialog()
     var
-        SpecialHandlingMessage: Text[1024];
-        WhseRecCreatedMsg: Label '%1 Warehouse Receipts have been created.', Comment = '%1';
-        SpecialWhseHandlingRequiredMsg: Label 'One or more of the lines on this %1 require special warehouse handling. The %2 for such lines has been set to blank.', Comment = '%1 %2';
-        NoLineCreatedErr: Label 'There are no Warehouse Receipt Lines created.';
         ActivitiesCreatedMsg: Label '%1 %2 has been created.', Comment = '%1 %2';
+        NoLineCreatedErr: Label 'There are no Warehouse Receipt Lines created.';
+        SpecialWhseHandlingRequiredMsg: Label 'One or more of the lines on this %1 require special warehouse handling. The %2 for such lines has been set to blank.', Comment = '%1 %2';
+        WhseRecCreatedMsg: Label '%1 Warehouse Receipts have been created.', Comment = '%1';
+        SpecialHandlingMessage: Text[1024];
     begin
         if not LineCreated then
             Error(NoLineCreatedErr);

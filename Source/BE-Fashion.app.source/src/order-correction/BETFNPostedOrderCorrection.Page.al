@@ -12,106 +12,89 @@ page 5232570 "BET FN Posted Order Correction"
     PageType = Document;
     SourceTable = "BET FN Posting Order Cor Hdr";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                 }
                 field(Type; Rec.Type)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Type.';
+                    ToolTip = 'Specifies the Type.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Cancel Reason Code"; Rec."Cancel Reason Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Cancel Reason Code.';
+                    ToolTip = 'Specifies the Cancel Reason Code.';
                 }
                 field("New Shipment Date"; Rec."New Shipment Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the New Shipment Date.';
+                    ToolTip = 'Specifies the New Shipment Date.';
                 }
                 field("Posting Date"; Rec."Posting Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Posting Date.';
+                    ToolTip = 'Specifies the Posting Date.';
                 }
                 field("Customer Filter"; Rec."Customer Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer Filter.';
+                    ToolTip = 'Specifies the Customer Filter.';
                 }
                 field("Shipment Date Filter"; Rec."Shipment Date Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipment Date Filter.';
+                    ToolTip = 'Specifies the Shipment Date Filter.';
                 }
                 field("Order Season"; Rec."Order Season")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Season.';
+                    ToolTip = 'Specifies the Order Season.';
                 }
                 field("Order Type (variable)"; Rec."Order Type (variable)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Type (variable).';
+                    ToolTip = 'Specifies the Order Type (variable).';
                 }
                 field("From Order No."; Rec."From Order No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the From Order No.';
+                    ToolTip = 'Specifies the From Order No.';
                 }
                 field("To Order No."; Rec."To Order No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the To Order No.';
+                    ToolTip = 'Specifies the To Order No.';
                 }
                 field("Location Filter"; Rec."Location Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Filter.';
+                    ToolTip = 'Specifies the Location Filter.';
                 }
                 field("Agent Filter"; Rec."Agent Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Agent Filter.';
+                    ToolTip = 'Specifies the Agent Filter.';
                 }
                 field("By Substitute Save Price/Disc"; Rec."By Substitute Save Price/Disc")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the By Substitute Save Price/Disc.';
+                    ToolTip = 'Specifies the By Substitute Save Price/Disc.';
                 }
             }
             part(DocLines; "BET FN Posted Order Cor Subp")
             {
-                ApplicationArea = All;
                 SubPageLink = "Document No." = field("No.");
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079201; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -119,20 +102,19 @@ page 5232570 "BET FN Posted Order Correction"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             action("E&ntries")
             {
-                ApplicationArea = All;
                 Caption = 'Entries';
                 ToolTip = 'Entries';
                 Image = Entries;
-                RunObject = Page "BET FN Order Correction Entrs";
+                RunObject = page "BET FN Order Correction Entrs";
                 RunPageLink = "Posted Corr. Document No." = field("No.");
                 RunPageView = sorting("Posted Corr. Document No.", "Posted Corr. Document Line No.");
             }
         }
-        area(processing)
+        area(Processing)
         {
             // action("&Print")
             // {

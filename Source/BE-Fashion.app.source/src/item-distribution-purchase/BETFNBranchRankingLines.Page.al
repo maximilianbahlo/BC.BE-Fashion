@@ -13,20 +13,18 @@ page 5079278 "BET FN Branch Ranking Lines"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("Location Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Code.';
+                    ToolTip = 'Specifies the Location Code.';
                 }
                 field(Ranking; Rec.Ranking)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ranking.';
+                    ToolTip = 'Specifies the Ranking.';
 
                     trigger OnValidate()
                     begin
@@ -35,57 +33,47 @@ page 5079278 "BET FN Branch Ranking Lines"
                 }
                 field("Share %"; Rec."Share %")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Share %.';
+                    ToolTip = 'Specifies the Share %.';
                     DecimalPlaces = 3 : 3;
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Creation Date.';
+                    ToolTip = 'Specifies the Creation Date.';
                 }
                 field(Category; Rec.Category)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Category.';
+                    ToolTip = 'Specifies the Category.';
                 }
                 field("Direct Shipment"; Rec."Direct Shipment")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if Direct Shipment is used.';
+                    ToolTip = 'Specifies if Direct Shipment is used.';
                 }
                 field("Last Document No."; Rec."Last Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Last Document No.';
+                    ToolTip = 'Specifies the Last Document No.';
                 }
                 field(Name; Rec.Name)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Name.';
+                    ToolTip = 'Specifies the Name.';
                 }
                 field(Sequence; Rec.Sequence)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sequence.';
+                    ToolTip = 'Specifies the Sequence.';
                 }
                 field("Location Active"; Rec."Location Active")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the location is active.';
+                    ToolTip = 'Specifies if the location is active.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -93,16 +81,15 @@ page 5079278 "BET FN Branch Ranking Lines"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Sequence")
             {
                 Caption = 'Sequence';
                 action("Set Sequence in Order to &Ranking")
                 {
-                    ApplicationArea = All;
                     Caption = 'Set Sequence in Order to Ranking';
-                    Tooltip = 'Set Sequence in Order to Ranking';
+                    ToolTip = 'Set Sequence in Order to Ranking';
                     Image = Setup;
 
                     trigger OnAction()
@@ -126,9 +113,8 @@ page 5079278 "BET FN Branch Ranking Lines"
                 }
                 action("Set Sequence in Order to &Standard")
                 {
-                    ApplicationArea = All;
                     Caption = 'Set Sequence in Order to Standard';
-                    Tooltip = 'Set Sequence in Order to Standard';
+                    ToolTip = 'Set Sequence in Order to Standard';
                     Image = Restore;
 
                     trigger OnAction()

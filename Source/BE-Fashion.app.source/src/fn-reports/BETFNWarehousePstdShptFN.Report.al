@@ -35,7 +35,7 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
             }
             dataitem(SendHeaderFields; "Integer")
             {
-                DataItemTableView = sorting(Number) where(Number = CONST(1));
+                DataItemTableView = sorting(Number) where(Number = const(1));
                 column(ShipToAddr1; ShipToAddr_G[1])
                 {
                 }
@@ -294,8 +294,8 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
                     SizesAssigned_LT: Record "BET FN Sizes Assigned";
                     FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
                     RecRef_LTR: RecordRef;
-                    OutStream_L: OutStream;
                     InStream_L: InStream;
+                    OutStream_L: OutStream;
                 begin
                     // FN TB 12.08.14 ...
                     Clear(Item_GT);
@@ -834,8 +834,8 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
 
             trigger OnAfterGetRecord()
             var
-                Language_LC: Codeunit Language;
                 BETFNICDSShipmentMgt: Codeunit "BET FN ICDS Shipment Mgt.";
+                Language_LC: Codeunit Language;
             begin
                 case "BET FN Destination Type" of
                     "BET FN Destination Type"::" ":
@@ -919,7 +919,7 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -1038,75 +1038,75 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
     end;
 
     var
-        Location: Record Location;
-        TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
         TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
-        Item_GT: Record Item;
+        TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
         CompanyInformation_GT: Record "Company Information";
-        SalesSetup_GT: Record "Sales & Receivables Setup";
         Customer_GT: Record Customer;
-        Vendor_GT: Record Vendor;
+        Item_GT: Record Item;
+        Location: Record Location;
+        SalesSetup_GT: Record "Sales & Receivables Setup";
         ShipmentMethod_GT: Record "Shipment Method";
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
-        TempBlob_GC: Codeunit "Temp Blob";
+        Vendor_GT: Record Vendor;
+        FashionLayoutMgt_GC: Codeunit "BET FN Fashion Layout Mgt";
+        FormatAddressFunctions_GC: Codeunit "BET FN Format Address Funcs";
         MatrixMgt_GC: Codeunit "BET FN Matrix Mgt";
         FormatAddress_GC: Codeunit "Format Address";
-        FormatAddressFunctions_GC: Codeunit "BET FN Format Address Funcs";
         FormatDocument_GC: Codeunit "Format Document";
-        FashionLayoutMgt_GC: Codeunit "BET FN Fashion Layout Mgt";
-        FooterArray_G: array[4, 4] of Text[50];
-        ShipToAddr_G: array[8] of Text[50];
-        CompAddr_G: array[8] of Text[50];
-        DestinationNoCaption_G: Text[50];
-        DestinationNo: Code[20];
-        ShipmentMethodCaption_G: Text[50];
-        UnitPriceCaption_G: Text[50];
-        SuggestedUnitPriceCaption_G: Text[50];
-        TotalAmountCaption_G: Text[50];
-        LanguageCode_G: Code[10];
-        TotalAmount_G: Decimal;
-        PrintMatrix_G: Boolean;
-        PrintSecondMatrixLine_G: Boolean;
-        PrintLogo_G: Boolean;
-        PrintItemPicture_G: Boolean;
-        PrintAllSizes_G: Boolean;
-        UseEpostLayout_G: Boolean;
-        ReportNo_G: Code[20];
-        TotalQty_G: Decimal;
-        ShowPrintLogo_G: Boolean;
-        PrintPrices_G: Boolean;
+        TempBlob_GC: Codeunit "Temp Blob";
         CompressSizes_G: Boolean;
-        PrintThirdMatrixLine_G: Boolean;
+        PrintAllSizes_G: Boolean;
         PrintFourthMatrixLine_G: Boolean;
+        PrintItemPicture_G: Boolean;
+        PrintLogo_G: Boolean;
+        PrintMatrix_G: Boolean;
+        PrintPrices_G: Boolean;
         PrintReferenceSize_G: Boolean;
+        PrintSecondMatrixLine_G: Boolean;
+        PrintThirdMatrixLine_G: Boolean;
+        ShowPrintLogo_G: Boolean;
+        UseEpostLayout_G: Boolean;
         CountryCode_G: Code[10];
+        LanguageCode_G: Code[10];
+        DestinationNo: Code[20];
+        ReportNo_G: Code[20];
+        TotalAmount_G: Decimal;
+        TotalQty_G: Decimal;
+        ColourLbl: Label 'Colour';
         CurrReportPAGENOCaptionLbl: Label 'Page';
-        WarehousePostedShipmentCaptionLbl: Label 'Warehouse Posted Shipment';
-        WarehouseShipmentNoLbl: Label 'Warehouse Shipment No.';
         CustomerNoLbl: Label 'Customer No.';
-        VendorNoLbl: Label 'Vendor No.';
+        DescriptionLbl: Label 'Description';
         DestLocationLbl: Label 'Dest. Location';
-        ShipmentMethodLbl: Label 'Shipment Method';
-        PhoneNoLbl: Label 'Phone No.';
+        EmailLbl: Label 'E-Mail';
+        ExternalDocumentNoLbl: Label 'External Document No.';
         FaxNoLbl: Label 'Fax No.';
         HomepageLbl: Label 'Homepage';
-        EmailLbl: Label 'E-Mail';
+        ItemNoLbl: Label 'Item No.';
+        PhoneNoLbl: Label 'Phone No.';
+        PostingDateLbl: Label 'Posting Date';
+        PriceLbl: Label 'Price';
+        QuantityLbl: Label 'Quantity';
+        ShipmentDateLbl: Label 'Shipment Date';
+        ShipmentMethodLbl: Label 'Shipment Method';
+        SizeLbl: Label 'Size';
+        SourceDocumentLbl: Label 'Source Document';
         SrLbl: Label 'SR';
         SuggRetPriceLbl: Label 'sugg. Ret. Price';
-        TotalValueLbl: Label 'Total Value';
-        SourceDocumentLbl: Label 'Source Document';
-        QuantityLbl: Label 'Quantity';
-        SizeLbl: Label 'Size';
         TotalLbl: Label 'Total';
-        UomLbl: Label 'UOM';
-        PriceLbl: Label 'Price';
-        ColourLbl: Label 'Colour';
         TotalQuantityLbl: Label 'Total Quantity';
-        PostingDateLbl: Label 'Posting Date';
-        ShipmentDateLbl: Label 'Shipment Date';
-        ExternalDocumentNoLbl: Label 'External Document No.';
-        ItemNoLbl: Label 'Item No.';
-        DescriptionLbl: Label 'Description';
+        TotalValueLbl: Label 'Total Value';
+        UomLbl: Label 'UOM';
+        VendorNoLbl: Label 'Vendor No.';
+        WarehousePostedShipmentCaptionLbl: Label 'Warehouse Posted Shipment';
+        WarehouseShipmentNoLbl: Label 'Warehouse Shipment No.';
+        CompAddr_G: array[8] of Text[50];
+        DestinationNoCaption_G: Text[50];
+        FooterArray_G: array[4, 4] of Text[50];
+        ShipmentMethodCaption_G: Text[50];
+        ShipToAddr_G: array[8] of Text[50];
+        SuggestedUnitPriceCaption_G: Text[50];
+        TotalAmountCaption_G: Text[50];
+        UnitPriceCaption_G: Text[50];
 
     local procedure GetLocation(LocationCode: Code[10])
     begin

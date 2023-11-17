@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079284 "BET FN C1990GuidedExperienceEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Guided Experience", "OnRegisterAssistedSetup", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Guided Experience", OnRegisterAssistedSetup, '', false, false)]
     local procedure OnRegisterAssistedSetup()
     var
         BETFNFashionSetupWizard: Codeunit "BET FN Fashion Setup Wizard";
@@ -13,7 +13,7 @@ codeunit 5079284 "BET FN C1990GuidedExperienceEH"
         BETFNFashionSetupWizard.RegistrySetupWizard();
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Guided Experience", "OnRegisterManualSetup", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Guided Experience", OnRegisterManualSetup, '', false, false)]
     local procedure OnRegisterManualSetup()
     var
         BETFNChecklistMgt: Codeunit "BET FN Checklist Mgt";

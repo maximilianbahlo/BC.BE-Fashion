@@ -16,130 +16,113 @@ page 5232648 "BET FN Process Chain Subpage"
     PageType = ListPart;
     SourceTable = "BET FN Model Procedure Line";
     SourceTableView = sorting("Process Chain No.", "Item No.", "Line No.");
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                     Editable = false;
                     StyleExpr = StyleActionDesc_G;
                 }
                 field("Task Code"; Rec."Task Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Task Code.';
+                    ToolTip = 'Specifies the Task Code.';
                     Editable = false;
                     StyleExpr = StyleActionDesc_G;
                     Visible = false;
                 }
                 field("Affects Ending Date"; Rec."Affects Ending Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the affected ending date.';
+                    ToolTip = 'Specifies the affected ending date.';
                     Editable = false;
                 }
                 field("Calculation Condition"; Rec."Calculation Condition")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Calculation Condition.';
+                    ToolTip = 'Specifies the Calculation Condition.';
                     Editable = false;
                 }
                 field("Description 2"; Rec."Description 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description 2.';
+                    ToolTip = 'Specifies the Description 2.';
                     Editable = false;
                     Visible = false;
                 }
                 field(Dependency; Rec.Dependency)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Dependency.';
+                    ToolTip = 'Specifies the Dependency.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Start Date"; Rec."Start Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Start Date.';
+                    ToolTip = 'Specifies the Start Date.';
                     StyleExpr = StyleStartDate_G;
                 }
                 field(Duration; Rec.Duration)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Duration.';
+                    ToolTip = 'Specifies the Duration.';
                     Editable = false;
                 }
                 field("Confirmed Date"; Rec."Confirmed Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Confirmed Date.';
+                    ToolTip = 'Specifies the Confirmed Date.';
                     StyleExpr = StyleConfirmedDate_G;
                 }
                 field("Due Date"; Rec."Due Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Due Date.';
+                    ToolTip = 'Specifies the Due Date.';
                     Editable = false;
                     StyleExpr = StyleDueDate_G;
                 }
                 field(Responsibility; Rec.Responsibility)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Responsibility.';
+                    ToolTip = 'Specifies the Responsibility.';
                     Editable = false;
                 }
                 field(Status; Rec.Status)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Status.';
+                    ToolTip = 'Specifies the Status.';
                     Editable = true;
                 }
                 field("Sample Type"; Rec."Sample Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sample Type.';
+                    ToolTip = 'Specifies the Sample Type.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Document Type"; Rec."Document Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Type.';
+                    ToolTip = 'Specifies the Document Type.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No.';
+                    ToolTip = 'Specifies the Document No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Kind of receiver"; Rec."Kind of receiver")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Kind of receiver.';
+                    ToolTip = 'Specifies the Kind of receiver.';
                     Editable = false;
                     Visible = false;
                 }
                 field(Receiver; Rec.Receiver)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Receiver.';
+                    ToolTip = 'Specifies the Receiver.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Receiver Name"; Rec."Receiver Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Receiver Name.';
+                    ToolTip = 'Specifies the Receiver Name.';
                     Editable = false;
                     Visible = false;
                 }
@@ -149,24 +132,22 @@ page 5232648 "BET FN Process Chain Subpage"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Employee Card")
             {
-                ApplicationArea = All;
                 Caption = 'Employee Card';
-                Tooltip = 'Employee Card';
+                ToolTip = 'Employee Card';
                 Image = Employee;
-                RunObject = Page "Salesperson/Purchaser Card";
+                RunObject = page "Salesperson/Purchaser Card";
                 RunPageLink = Code = field(Responsibility);
             }
             action("Create Order")
             {
-                ApplicationArea = All;
                 Caption = 'Create Order';
-                Tooltip = 'Create Order';
+                ToolTip = 'Create Order';
                 Image = MakeOrder;
-                RunObject = Page "BET FN Model Procedure Card";
+                RunObject = page "BET FN Model Procedure Card";
                 RunPageLink = "Item No." = field("Item No."),
                               "Line No." = field("Line No.");
                 RunPageView = sorting("Item No.", "Line No.");
@@ -186,11 +167,11 @@ page 5232648 "BET FN Process Chain Subpage"
     end;
 
     var
-        StyleActionDesc_G: Text[30];
-        StyleStartDate_G: Text[30];
-        StyleDueDate_G: Text[30];
-        StyleConfirmedDate_G: Text;
         ProcessChainLbl: Label 'Process Chain';
+        StyleConfirmedDate_G: Text;
+        StyleActionDesc_G: Text[30];
+        StyleDueDate_G: Text[30];
+        StyleStartDate_G: Text[30];
 
     procedure SetStyleDueDate(): Text
     begin

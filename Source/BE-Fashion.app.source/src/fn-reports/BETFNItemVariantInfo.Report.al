@@ -57,7 +57,7 @@ report 5079362 "BET FN Item Variant Info"
             dataitem("Item Variant"; "Item Variant")
             {
                 DataItemLink = "Item No." = field("No.");
-                DataItemTableView = SORTING("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
+                DataItemTableView = sorting("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
                 RequestFilterFields = "BET FN Size Run", "BET FN Colour";
                 column(Item_Variant_Code; Code)
                 {
@@ -113,9 +113,9 @@ report 5079362 "BET FN Item Variant Info"
 
     var
         Company: Record "Company Information";
-        DescriptionText: Text[50];
-        Item_Variant_InformationsCaptionLbl: Label 'Item Variant Informations';
         CurrReport_PAGENOCaptionLbl: Label 'Page';
         DescriptionCaptionLbl: Label 'Description';
+        Item_Variant_InformationsCaptionLbl: Label 'Item Variant Informations';
+        DescriptionText: Text[50];
 }
 

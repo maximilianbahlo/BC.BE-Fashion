@@ -13,7 +13,7 @@ page 5407709 "BET FN Picking Carriage Lines"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -69,7 +69,7 @@ page 5407709 "BET FN Picking Carriage Lines"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Line")
             {
@@ -80,7 +80,7 @@ page 5407709 "BET FN Picking Carriage Lines"
                     ApplicationArea = Basic, Suite;
                     Caption = 'Show Document';
                     Image = View;
-                    ShortCutKey = 'Shift+F7';
+                    ShortcutKey = 'Shift+F7';
                     ToolTip = 'Open the document that the selected line exists on.';
 
                     trigger OnAction()

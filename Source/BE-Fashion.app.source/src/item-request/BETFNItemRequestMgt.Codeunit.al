@@ -34,8 +34,8 @@ codeunit 5079295 "BET FN Item Request Mgt"
     /// <param name="ItemNo">The number of the item</param>
     procedure OpenMatrixFromItemRequestLine(var BETFNItemRequestLine: Record "BET FN Item Request Line"; ItemNo: Code[20])
     var
-        BETFNItemRequestSetup: Record "BET FN Item Request Setup";
         TempBETFNGenericMatrixSaveSelection: Record "BET FN Generic Matrix";
+        BETFNItemRequestSetup: Record "BET FN Item Request Setup";
         BETFNGenericMatrixPage: Page "BET FN Generic Matrix";
     begin
         BETFNItemRequestSetup.Get();
@@ -104,13 +104,13 @@ codeunit 5079295 "BET FN Item Request Mgt"
 
     local procedure InsertEANFromBarcodeToItemRequest(var Barcode: Code[20]; BETFNItemRequestHeader: Record "BET FN Item Request Header"; IsCancel: Boolean)
     var
-        BETFNItemRequestLine: Record "BET FN Item Request Line";
         BETFNIdentCard: Record "BET FN Identification Card";
+        BETFNItemRequestLine: Record "BET FN Item Request Line";
         BETFNIdentNoMgt: Codeunit "BET FN Identification No Mgt";
-        SourceTable: Integer;
-        ItemNo: Code[20];
         VariantCode: Code[10];
+        ItemNo: Code[20];
         NextLineNo: Integer;
+        SourceTable: Integer;
         CancellationNotPossibleErr: Label 'Cancelation not possible.';
         NoMasterDataFoundErr: Label 'No master data found for barcode %1.', Comment = '%1';
     begin
@@ -225,13 +225,13 @@ codeunit 5079295 "BET FN Item Request Mgt"
                                     var LastScanSize: Code[10]; var LastScanSizeRun: Code[10]; var LastScanColour: Code[35]; var LastScanColourText: Text[50]; var LastEAN: Code[20];
                                     var QtyScannedLastSKU: Decimal; var QtyTotalScanned: Decimal)
     var
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
         EAN: Record "BET FN EAN";
         BETFNIdentCard: Record "BET FN Identification Card";
-        BETFNColoursAssigned: Record "BET FN Colours Assigned";
         BETFNItemRequestLine: Record "BET FN Item Request Line";
         BETFNBarcodeScanMgt: Codeunit "BET FN Barcode Scan Mgt";
-        ItemNo: Code[20];
         VariantCode: Code[10];
+        ItemNo: Code[20];
         SourceTable: Integer;
     begin
         SourceTable := BETFNBarcodeScanMgt.CheckBarcode(EANCode, ItemNo, VariantCode);
@@ -300,8 +300,8 @@ codeunit 5079295 "BET FN Item Request Mgt"
     /// <param name="BETFNItemRequestHeader">The document to be archived</param>
     procedure ArchiveItemRequestDocument(var BETFNItemRequestHeader: Record "BET FN Item Request Header")
     var
-        BETFNItemRequestLine: Record "BET FN Item Request Line";
         BETFNItemRequestHeaderArchive: Record "BET FN Item Request Head Arch";
+        BETFNItemRequestLine: Record "BET FN Item Request Line";
         BETFNItemRequestLineArchive: Record "BET FN Item Request Line Arch";
         RecordLinkManagement: Codeunit "Record Link Management";
     begin
@@ -399,8 +399,8 @@ codeunit 5079295 "BET FN Item Request Mgt"
         ItemRequestHeader: Record "BET FN Item Request Header";
         ItemRequestLine: Record "BET FN Item Request Line";
         ItemRequestPage: Page "BET FN Item Request";
-        FindItemsFirstErr: Label 'Please search and find items you want to include in the Item Request first';
         NextLineNo: Integer;
+        FindItemsFirstErr: Label 'Please search and find items you want to include in the Item Request first';
     begin
         if (BETFNItemSearch.IsEmpty()) then
             Error(FindItemsFirstErr);
@@ -522,8 +522,8 @@ codeunit 5079295 "BET FN Item Request Mgt"
 
     procedure CreateItemRequestFromSelectedRejectedItems(var BETFNItemRequestLine: Record "BET FN Item Request Line"; LocationCode: Code[10]) BETFNItemRequestHeader: Record "BET FN Item Request Header";
     var
-        BETFNItemRequestLineNew: Record "BET FN Item Request Line";
         BETFNItemRequestHeaderOld: Record "BET FN Item Request Header";
+        BETFNItemRequestLineNew: Record "BET FN Item Request Line";
         TransferLine: Record "Transfer Line";
         NextLineNo: Integer;
     begin

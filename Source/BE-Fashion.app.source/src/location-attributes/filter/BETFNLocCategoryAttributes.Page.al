@@ -8,10 +8,11 @@ page 5079407 "BET FN Loc Category Attributes"
     SourceTableTemporary = true;
     SourceTableView = sorting("Inheritance Level", "Attribute Name")
                       order(ascending);
+    ApplicationArea = "Basic, Suite";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
@@ -19,7 +20,6 @@ page 5079407 "BET FN Loc Category Attributes"
                 ShowCaption = false;
                 field("Attribute Name"; Rec."Attribute Name")
                 {
-                    ApplicationArea = Basic, Suite;
                     AssistEdit = false;
                     Caption = 'Attribute';
                     StyleExpr = StyleTxt;
@@ -33,7 +33,6 @@ page 5079407 "BET FN Loc Category Attributes"
                 }
                 field(Value; Rec.Value)
                 {
-                    ApplicationArea = Basic, Suite;
                     Caption = 'Default Value';
                     StyleExpr = StyleTxt;
                     TableRelation = if ("Attribute Type" = const(Option)) "BET FN Loc Attr Value".Value where("Attribute ID" = field("Attribute ID"),
@@ -48,7 +47,6 @@ page 5079407 "BET FN Loc Category Attributes"
                 }
                 field("Inherited-From Key Value"; Rec."Inherited-From Key Value")
                 {
-                    ApplicationArea = Basic, Suite;
                     Caption = 'Inherited From';
                     Editable = false;
                     StyleExpr = StyleTxt;
@@ -79,8 +77,8 @@ page 5079407 "BET FN Loc Category Attributes"
 
     trigger OnDeleteRecord(): Boolean
     var
-        TempLocationAttributeValueToDelete: Record "BET FN Loc Attr Value" temporary;
         LocationAttributeValue: Record "BET FN Loc Attr Value";
+        TempLocationAttributeValueToDelete: Record "BET FN Loc Attr Value" temporary;
         LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
         LocationAttributeManagement: Codeunit "BET FN Loc Attr Mgt";
     begin
@@ -124,22 +122,22 @@ page 5079407 "BET FN Loc Category Attributes"
     end;
 
     var
-        LocationCategoryCode: Code[20];
-        DeleteInheritedAttribErr: Label 'You cannot delete attributes that are inherited from a parent location category.';
         RowEditable: Boolean;
-        StyleTxt: Text;
+        LocationCategoryCode: Code[20];
         ChangingDefaultValueMsg: Label 'The new default value will not apply to locations that use the current location category, ''''%1''''. It will only apply to new locations.', Comment = '%1 - location category code';
+        DeleteInheritedAttribErr: Label 'You cannot delete attributes that are inherited from a parent location category.';
         DeleteLocationInheritedParentCategoryAttributesQst: Label 'One or more locations belong to location category ''''%1''''.\\Do you want to delete the inherited location attributes for the locations in question?', Comment = '%1 - location category code,%2 - location category code';
+        StyleTxt: Text;
 
     protected var
         TempRecentlyLocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping" temporary;
 
     procedure LoadAttributes(CategoryCode: Code[20])
     var
-        TempLocationAttributeValue: Record "BET FN Loc Attr Value" temporary;
-        LocationAttributeValue: Record "BET FN Loc Attr Value";
-        LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
         LocationCategory: Record "BET FN Location Attr Category";
+        LocationAttributeValue: Record "BET FN Loc Attr Value";
+        TempLocationAttributeValue: Record "BET FN Loc Attr Value" temporary;
+        LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
         CurrentCategoryCode: Code[20];
     begin
         Rec.Reset();
@@ -183,11 +181,11 @@ page 5079407 "BET FN Loc Category Attributes"
 
     procedure SaveAttributes(CategoryCode: Code[20])
     var
-        TempNewLocationAttributeValue: Record "BET FN Loc Attr Value" temporary;
-        LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
         LocationAttribute: Record "BET FN Location Attribute";
         TempNewCategLocationAttributeValue: Record "BET FN Loc Attr Value" temporary;
+        TempNewLocationAttributeValue: Record "BET FN Loc Attr Value" temporary;
         TempOldCategLocationAttributeValue: Record "BET FN Loc Attr Value" temporary;
+        LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
         LocationAttributeManagement: Codeunit "BET FN Loc Attr Mgt";
     begin
         if CategoryCode = '' then
@@ -255,8 +253,8 @@ page 5079407 "BET FN Loc Category Attributes"
 
     local procedure ChangeDefaultValue()
     var
-        LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
         TempLocationAttributeValueToInsert: Record "BET FN Loc Attr Value" temporary;
+        LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
         LocationAttributeManagement: Codeunit "BET FN Loc Attr Mgt";
     begin
         LocationAttributeValueMapping.SetRange("Table ID", Database::"BET FN Location Attr Category");

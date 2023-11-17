@@ -11,7 +11,6 @@ table 5594113 "BET FN Restacking From-Loc."
         field(1; "Document No."; Code[20])
         {
             Caption = 'Document No.';
-            DataClassification = CustomerContent;
             NotBlank = true;
             TableRelation = "BET FN Restacking Header";
             ValidateTableRelation = false;
@@ -19,14 +18,13 @@ table 5594113 "BET FN Restacking From-Loc."
         field(2; "From-Location Code"; Code[10])
         {
             Caption = 'From-Location Code';
-            DataClassification = CustomerContent;
             NotBlank = true;
             TableRelation = Location;
 
             trigger OnValidate()
             var
-                Location_LT: Record Location;
                 RestackingToLocation_LT: Record "BET FN Restacking To-Loc.";
+                Location_LT: Record Location;
                 RestackingMgt_LC: Codeunit "BET FN Restacking Mgt.";
             begin
                 if "From-Location Code" <> '' then begin
@@ -34,7 +32,7 @@ table 5594113 "BET FN Restacking From-Loc."
                         Error(InboundLocation_Err);
 
                     Location_LT.Get("From-Location Code");
-                    Location_LT.TestField("BET FN Attached to Company");
+                    Location_LT.TestField("BET FN Attached To Company");
                     case Location_LT."BET FN Type" of
                         Location_LT."BET FN Type"::Retail:
                             begin
@@ -64,27 +62,23 @@ table 5594113 "BET FN Restacking From-Loc."
         field(10; Name; Text[100])
         {
             Caption = 'Name';
-            DataClassification = CustomerContent;
         }
         field(11; Address; Text[100])
         {
             Caption = 'Address';
-            DataClassification = CustomerContent;
         }
         field(12; City; Text[30])
         {
             Caption = 'City';
-            DataClassification = CustomerContent;
         }
         field(209; "Customer Price Group"; Code[10])
         {
             Caption = 'Customer Price Group';
-            DataClassification = CustomerContent;
             TableRelation = "Customer Price Group".Code;
         }
         field(300; "Attached to Company"; Text[30])
         {
-            CalcFormula = lookup(Location."BET FN Attached to Company" where(Code = field("From-Location Code")));
+            CalcFormula = lookup(Location."BET FN Attached To Company" where(Code = field("From-Location Code")));
             Caption = 'Attached to Company';
             Editable = false;
             FieldClass = FlowField;
@@ -94,7 +88,6 @@ table 5594113 "BET FN Restacking From-Loc."
         {
             BlankZero = true;
             Caption = 'Max. outbound Qty.';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 2;
             MinValue = 0;
         }
@@ -102,7 +95,6 @@ table 5594113 "BET FN Restacking From-Loc."
         {
             BlankZero = true;
             Caption = 'Sales Qty. last 10 Days';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 2;
             MinValue = 0;
         }
@@ -110,7 +102,6 @@ table 5594113 "BET FN Restacking From-Loc."
         {
             BlankZero = true;
             Caption = 'Sales Qty. last 20 Days';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 2;
             MinValue = 0;
         }
@@ -118,7 +109,6 @@ table 5594113 "BET FN Restacking From-Loc."
         {
             BlankZero = true;
             Caption = 'Sales Qty. last 30 Days';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 2;
             MinValue = 0;
         }
@@ -126,7 +116,6 @@ table 5594113 "BET FN Restacking From-Loc."
         {
             BlankZero = true;
             Caption = 'Sales Margin last 30 Days';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 2;
         }
         field(306; "Outbound Qty."; Decimal)
@@ -152,7 +141,6 @@ table 5594113 "BET FN Restacking From-Loc."
         field(308; "Calculation Date"; Date)
         {
             Caption = 'Calculation Date';
-            DataClassification = CustomerContent;
         }
     }
 

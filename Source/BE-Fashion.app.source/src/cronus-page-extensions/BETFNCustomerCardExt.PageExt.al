@@ -28,39 +28,39 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 field("BET FN Is Head Establishment"; Rec."BET FN Is Head Establishment")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if the Customer is a Head Establishment.';
+                    ToolTip = 'Specifies if the Customer is a Head Establishment.';
                 }
                 field("BET FN Is Organization Unit"; Rec."BET FN Is Organization Unit")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer is a Organization Unit.';
+                    ToolTip = 'Specifies the Customer is a Organization Unit.';
                 }
                 field("BET FN Is Customer"; Rec."BET FN Is Customer")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if the record is a Customer.';
+                    ToolTip = 'Specifies if the record is a Customer.';
                 }
                 field("BET FN Head Establishment No"; Rec."BET FN Head Establishment No")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Head Establishment No.';
+                    ToolTip = 'Specifies the Head Establishment No.';
                     Importance = Promoted;
                 }
                 field("BET FN Organization Unit No"; Rec."BET FN Organization Unit No")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Organization Unit No.';
+                    ToolTip = 'Specifies the Organization Unit No.';
                 }
                 field("BET FN Branch No"; Rec."BET FN Branch No")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Branch No.';
+                    ToolTip = 'Specifies the Branch No.';
                     Importance = Promoted;
                 }
                 field("BET FN Division No"; Rec."BET FN Division No")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Division No.';
+                    ToolTip = 'Specifies the Division No.';
                 }
             }
         }
@@ -69,12 +69,12 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
             field("BET FN Type Of Send Invoice"; Rec."BET FN Type Of Send Invoice")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies how the invoice is issued.';
+                ToolTip = 'Specifies how the invoice is issued.';
             }
             field("BET FN Type Of Send Cr Memo"; Rec."BET FN Type Of Send Cr Memo")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies how the Cr. Memo is issued.';
+                ToolTip = 'Specifies how the Cr. Memo is issued.';
             }
         }
         addafter("Payment Terms Code")
@@ -82,7 +82,7 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
             field("BET FN Payment Terms Desc"; Rec."BET FN Payment Terms Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Payment Terms Description.';
+                ToolTip = 'Specifies the Payment Terms Description.';
             }
         }
         addafter("Payment Method Code")
@@ -90,7 +90,7 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
             field("BET FN Payment Method Desc"; Rec."BET FN Payment Method Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Payment Method Description.';
+                ToolTip = 'Specifies the Payment Method Description.';
             }
         }
         addafter("Shipment Method Code")
@@ -98,7 +98,7 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
             field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Shipment Method Description.';
+                ToolTip = 'Specifies the Shipment Method Description.';
             }
         }
         addafter("Shipping Agent Code")
@@ -106,7 +106,7 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
             field("BET FN Shipping Agent Name"; Rec."BET FN Shipping Agent Name")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Shipping Agent Name.';
+                ToolTip = 'Specifies the Shipping Agent Name.';
             }
         }
         addlast(Shipping)
@@ -114,7 +114,7 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
             field("BET FN Package List"; Rec."BET FN Package List")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Package List.';
+                ToolTip = 'Specifies the Package List.';
             }
         }
         addafter("Combine Shipments")
@@ -133,72 +133,72 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 field("BET FN Agent No"; Rec."BET FN Agent No")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Agent No.';
+                    ToolTip = 'Specifies the Agent No.';
                 }
                 field("BET FN Customer Type"; Rec."BET FN Customer Type")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer Type.';
+                    ToolTip = 'Specifies the Customer Type.';
                 }
                 field("BET FN Business Type"; Rec."BET FN Business Type")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Business Type.';
+                    ToolTip = 'Specifies the Business Type.';
                 }
                 field("BET FN Customer Group"; Rec."BET FN Customer Group")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer Group.';
+                    ToolTip = 'Specifies the Customer Group.';
                 }
                 field("BET FN Customer Group Desc"; Rec."BET FN Customer Group Desc")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer Group Description.';
+                    ToolTip = 'Specifies the Customer Group Description.';
                 }
                 field("BET FN Get Invoice From"; Rec."BET FN Get Invoice From")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the number of customers where this customer is defined as Bill-to Customer.';
+                    ToolTip = 'Specifies the number of customers where this customer is defined as Bill-to Customer.';
                 }
                 field("BET FN No Of Ship To Addresses"; Rec."BET FN No Of Ship To Addresses")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the number of of Ship-To-Addresses.';
+                    ToolTip = 'Specifies the number of of Ship-To-Addresses.';
                 }
                 field("BET FN Def Ship To Address"; Rec."BET FN Def Ship To Address")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the default Ship-To-Address.';
+                    ToolTip = 'Specifies the default Ship-To-Address.';
                 }
                 field("BET FN Def Condition"; Rec."BET FN Def Condition")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the default Condition.';
+                    ToolTip = 'Specifies the default Condition.';
                 }
                 field("BET FN Block Order"; Rec."BET FN Block Order")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if Sales Orders are blocked.';
+                    ToolTip = 'Specifies if Sales Orders are blocked.';
                 }
                 field("BET FN No Of Branches"; Rec."BET FN No Of Branches")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Branches.';
+                    ToolTip = 'Specifies the number of Branches.';
                 }
                 field("BET FN Ring"; Rec."BET FN Ring")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Ring.';
+                    ToolTip = 'Specifies the Ring.';
                 }
                 field("BET FN Per Order One Whse Shpt"; Rec."BET FN Per Order One Whse Shpt")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if a single Warehouse Shipment is used per Sales Order.';
+                    ToolTip = 'Specifies if a single Warehouse Shipment is used per Sales Order.';
                 }
                 field(BETFNValueAddedServGrCod; Rec."BET FN Value Added ServGr. Cod")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Value Added Service Group Code.';
+                    ToolTip = 'Specifies the Value Added Service Group Code.';
                 }
             }
             group("BET FN EDI")
@@ -207,12 +207,12 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 field("BET FN EDI Partner Code"; Rec."BET FN EDI Partner Code")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the EDI Partner Code.';
+                    ToolTip = 'Specifies the EDI Partner Code.';
                 }
                 field("BET FN No Of Customer GLN"; Rec."BET FN No Of Customer GLN")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the number of GLN Participants for this customer.';
+                    ToolTip = 'Specifies the number of GLN Participants for this customer.';
                 }
             }
             group("BET FN Transfer")
@@ -221,18 +221,18 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 field("BET FN Transfer Customer"; Rec."BET FN Transfer Customer")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if the customer is used as a Transfer Customer.';
+                    ToolTip = 'Specifies if the customer is used as a Transfer Customer.';
                 }
                 field("BET FN Transfer Cust Loc Code"; Rec."BET FN Transfer Cust Loc Code")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Code of the Transfer Customer.';
+                    ToolTip = 'Specifies the Location Code of the Transfer Customer.';
                     Importance = Promoted;
                 }
                 field("BET FN Transfer Cust Loc Desc"; Rec."BET FN Transfer Cust Loc Desc")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Description of the Transfer Customer.';
+                    ToolTip = 'Specifies the Location Description of the Transfer Customer.';
                 }
             }
         }
@@ -246,9 +246,9 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
             {
                 ApplicationArea = All;
                 Caption = 'Condition';
-                Tooltip = 'Condition';
+                ToolTip = 'Condition';
                 Image = ApplicationWorksheet;
-                RunObject = Page "BET FN Supplier Conditions";
+                RunObject = page "BET FN Supplier Conditions";
                 RunPageLink = "Source No." = field("No.");
                 RunPageView = sorting(Type, "Source No.", Code)
                                   where(Type = const(Customer));
@@ -294,9 +294,9 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
             {
                 ApplicationArea = All;
                 Caption = 'Customer Structure List';
-                Tooltip = 'Customer Structure List';
+                ToolTip = 'Customer Structure List';
                 Image = Hierarchy;
-                RunObject = Page "BET FN Customer Structure List";
+                RunObject = page "BET FN Customer Structure List";
             }
             action("BET FN Combine Documents Planning")
             {
@@ -304,7 +304,7 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 Caption = 'Combine Documents Planning';
                 ToolTip = 'View or set up Combine Documents intervals for the Customer.';
                 Image = BlanketOrder;
-                RunObject = Page "BET FN Combine Doc. Plan. List";
+                RunObject = page "BET FN Combine Doc. Plan. List";
                 RunPageLink = "Customer No." = field("No.");
                 RunPageMode = View;
             }
@@ -315,9 +315,9 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
             {
                 ApplicationArea = All;
                 Caption = 'Customer Block Changelog Entries';
-                Tooltip = 'Customer Block Changelog Entries';
+                ToolTip = 'Customer Block Changelog Entries';
                 Image = ChangeLog;
-                RunObject = Page "BET FN Cust Blk Chglog Entrs";
+                RunObject = page "BET FN Cust Blk Chglog Entrs";
                 RunPageLink = "Customer No." = field("No.");
             }
         }
@@ -329,7 +329,7 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 Caption = 'Warehouse Shipments';
                 ToolTip = 'View the list of ongoing warehouse shipments.';
                 Image = Shipment;
-                RunObject = Page "Warehouse Shipment List";
+                RunObject = page "Warehouse Shipment List";
                 RunPageLink = "BET FN Destination Type" = const(Customer),
                                   "BET FN Destination No" = field("No.");
             }
@@ -344,9 +344,9 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Invoices';
-                    Tooltip = 'Posted Invoices';
+                    ToolTip = 'Posted Invoices';
                     Image = PostedTaxInvoice;
-                    RunObject = Page "Posted Sales Invoices";
+                    RunObject = page "Posted Sales Invoices";
                     RunPageLink = "Sell-to Customer No." = field("No.");
                     RunPageView = sorting("Sell-to Customer No.", "No.");
                 }
@@ -354,9 +354,9 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Whs. Shipments';
-                    Tooltip = 'Posted Whs. Shipments';
+                    ToolTip = 'Posted Whs. Shipments';
                     Image = PostedShipment;
-                    RunObject = Page "Posted Whse. Shipment List";
+                    RunObject = page "Posted Whse. Shipment List";
                     RunPageLink = "BET FN Destination Type" = const(Customer),
                                       "BET FN Destination No" = field("No.");
                 }
@@ -364,9 +364,9 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Sales Shipment';
-                    Tooltip = 'Posted Sales Shipment';
+                    ToolTip = 'Posted Sales Shipment';
                     Image = SalesShipment;
-                    RunObject = Page "Posted Sales Shipments";
+                    RunObject = page "Posted Sales Shipments";
                     RunPageLink = "Sell-to Customer No." = field("No.");
                     RunPageView = sorting("Sell-to Customer No.", "No.");
                 }
@@ -374,9 +374,9 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Credit Memos';
-                    Tooltip = 'Posted Credit Memos';
+                    ToolTip = 'Posted Credit Memos';
                     Image = PostedCreditMemo;
-                    RunObject = Page "Posted Sales Credit Memos";
+                    RunObject = page "Posted Sales Credit Memos";
                     RunPageLink = "Sell-to Customer No." = field("No.");
                     RunPageView = sorting("Sell-to Customer No.", "No.");
                 }
@@ -384,9 +384,9 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 {
                     ApplicationArea = All;
                     Caption = 'Posted Return Receipt';
-                    Tooltip = 'Posted Return Receipt';
+                    ToolTip = 'Posted Return Receipt';
                     Image = PostedReturnReceipt;
-                    RunObject = Page "Posted Return Receipts";
+                    RunObject = page "Posted Return Receipts";
                     RunPageLink = "Sell-to Customer No." = field("No.");
                     RunPageView = sorting("Sell-to Customer No.", "External Document No.");
                 }
@@ -395,9 +395,9 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
             {
                 ApplicationArea = All;
                 Caption = 'Sales Order Archive';
-                Tooltip = 'Sales Order Archive';
+                ToolTip = 'Sales Order Archive';
                 Image = Archive;
-                RunObject = Page "Sales Order Archives";
+                RunObject = page "Sales Order Archives";
                 RunPageLink = "Sell-to Customer No." = field("No.");
                 RunPageView = sorting("Sell-to Customer No.", "No.");
             }

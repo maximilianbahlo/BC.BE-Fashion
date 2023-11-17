@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5407527 "BET FN Prepayment Fashion Mgt"
 {
-    //  BEDAV DP 07.06.16  Approvals Management (CU 439 ex. nicht mehr) durch Approvals Mgmt. ersetzt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure CheckPrepaymentNecessary(var WhseShptHeader_PT: Record "Warehouse Shipment Header")
     var
@@ -27,26 +22,26 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
 
     procedure CalculateandPostPrepaymentsSO(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; AskQuestion_P: Boolean)
     var
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
         SalesLine2_LT: Record "Sales Line";
         SalesLine3_LT: Record "Sales Line";
+        SalesLine_LT: Record "Sales Line";
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-        ReleaseSalesDocument_LC: Codeunit "Release Sales Document";
-        SalesPostPrepaymentFunctions_LC: Codeunit "BET FN Sales Post Prepmt Funcs";
         ApprovalsMgmt_LC: Codeunit "Approvals Mgmt.";
         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
         CopyDocumentMgtFunctions_LC: Codeunit "BET FN Copy Document Mgt Funcs";
-        ReleaseDocument_L: Boolean;
-        nextCounter_L: Integer;
-        Window_L: Dialog;
-        Selection_L: Integer;
+        SalesPostPrepaymentFunctions_LC: Codeunit "BET FN Sales Post Prepmt Funcs";
+        ReleaseSalesDocument_LC: Codeunit "Release Sales Document";
         Print_L: Boolean;
+        ReleaseDocument_L: Boolean;
+        Window_L: Dialog;
+        nextCounter_L: Integer;
+        Selection_L: Integer;
         CreatingDocumentLbl: Label 'Creation document...';
-        WhseDocumentContainsMoreThanOneDocumentErr: Label 'Whse. Document contains more than one document. Prepayment only for one document possible.';
-        PrepaymentNotAllowedErr: Label 'Prepayment not allowed.';
         PostPostAndPrintTxt: Label '&Post,Post and &Print';
+        PrepaymentNotAllowedErr: Label 'Prepayment not allowed.';
+        WhseDocumentContainsMoreThanOneDocumentErr: Label 'Whse. Document contains more than one document. Prepayment only for one document possible.';
     begin
         WarehouseShipmentHeader_PT.TestField("BET FN Prepayment Necessary", true);
         WarehouseShipmentHeader_PT.TestField("BET FN Prepayment Invoice Pstd", false);
@@ -184,17 +179,17 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
 
     procedure CalculatePostPrepaymentsCRMemo(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; AskQuestion_P: Boolean)
     var
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         SalesHeader_LT: Record "Sales Header";
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
-        SalesPostPrepaymentFunctions_LC: Codeunit "BET FN Sales Post Prepmt Funcs";
         ApprovalsMgmt_LC: Codeunit "Approvals Mgmt.";
+        SalesPostPrepaymentFunctions_LC: Codeunit "BET FN Sales Post Prepmt Funcs";
+        Print_L: Boolean;
         Window_L: Dialog;
         Selection_L: Integer;
-        Print_L: Boolean;
-        WhseDocumentContainsMoreThanOneDocumentErr: Label 'Whse. Document contains more then one document. Prepayment only for one document possible.';
         CreatingDocumentTxt: Label 'Creation document...';
         PostPostAndPrintLbl: Label '&Post,Post and &Print';
+        WhseDocumentContainsMoreThanOneDocumentErr: Label 'Whse. Document contains more then one document. Prepayment only for one document possible.';
     begin
         WarehouseShipmentHeader_PT.TestField("BET FN Prepayment Necessary", true);
         WarehouseShipmentHeader_PT.TestField("BET FN Prepayment Invoice Pstd", true);
@@ -315,10 +310,10 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
 
     procedure FindAndSetWhsShipFromCustLedgerEntry(CustLedgerEntryNo_P: Integer)
     var
-        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
-        DetailedCustLedgEntry_LT: Record "Detailed Cust. Ledg. Entry";
-        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         CustLedgerEntry_LT: Record "Cust. Ledger Entry";
+        DetailedCustLedgEntry_LT: Record "Detailed Cust. Ledg. Entry";
+        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
+        WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
     begin
         //Vom Deb.Posten schauen, ob es sich um eine geb. Vorauszahlungsrechnung handelt und dabei schauen, um welchen WA es geht.
         //Ist der Restbetrag der Rechnung = 0, kann der WA freigegeben werden (Achtung, Freigabe erfolgt nur, wenn der Ausgleich mit einem Zahlungseingang erfolgt ist!
@@ -356,8 +351,8 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
 
     procedure GetReport(var SalesHeader_PT: Record "Sales Header"; DocumentType_P: Option Invoice,"Credit Memo")
     var
-        SalesInvHeader_LT: Record "Sales Invoice Header";
         SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
+        SalesInvHeader_LT: Record "Sales Invoice Header";
     begin
         // beterna SKe 18.07.2019
         // Analog COD 443 Sales-Post Prepayment (Yes/No)
@@ -382,7 +377,7 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
         SalesLine: Record "Sales Line";
         WhseSalesRelease: Codeunit "Whse.-Sales Release";
     begin
-        if SalesHeader.Status <> Salesheader.Status::"Pending Prepayment" then
+        if SalesHeader.Status <> SalesHeader.Status::"Pending Prepayment" then
             exit;
 
         SalesLine.Reset();

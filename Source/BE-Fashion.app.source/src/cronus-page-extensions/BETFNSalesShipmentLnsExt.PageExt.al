@@ -11,7 +11,7 @@ pageextension 5079211 "BET FN Sales Shipment Lns Ext" extends "Sales Shipment Li
             field("BET FN Posting Date"; Rec."Posting Date")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Posting Date.';
+                ToolTip = 'Specifies the Posting Date.';
             }
         }
     }

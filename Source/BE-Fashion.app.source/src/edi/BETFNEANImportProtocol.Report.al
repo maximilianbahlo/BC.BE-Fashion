@@ -109,8 +109,8 @@ report 5079463 "BET FN EAN Import Protocol"
 
     var
         Vendor_GT: Record Vendor;
-        VendorCaptionLbl: Label 'Vendor';
         CurrReport_PAGENOCaptionLbl: Label 'Page';
         EAN_Import_ProtocolCaptionLbl: Label 'EAN Import Protocol';
         IN_PRICAT_Line_Archive__Vendor_Item_No__CaptionLbl: Label 'Vendor Item No.';
+        VendorCaptionLbl: Label 'Vendor';
 }

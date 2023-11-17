@@ -11,17 +11,17 @@ pageextension 5407881 "BET FN Purchase Quote Subp Ext" extends "Purchase Quote S
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Colour.';
+                ToolTip = 'Specifies the Colour.';
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size Run.';
+                ToolTip = 'Specifies the Size Run.';
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size.';
+                ToolTip = 'Specifies the Size.';
             }
         }
     }
@@ -34,9 +34,9 @@ pageextension 5407881 "BET FN Purchase Quote Subp Ext" extends "Purchase Quote S
             {
                 ApplicationArea = All;
                 Caption = 'Matrix Input';
-                Tooltip = 'Open the purchase line matrix.';
+                ToolTip = 'Open the purchase line matrix.';
                 Image = CalculateLines;
-                ShortCutKey = 'Alt+M';
+                ShortcutKey = 'Alt+M';
 
                 trigger OnAction()
                 var

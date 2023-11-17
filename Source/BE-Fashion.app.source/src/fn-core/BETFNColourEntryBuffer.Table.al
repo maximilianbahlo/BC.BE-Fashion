@@ -15,21 +15,19 @@ table 5079329 "BET FN Colour Entry Buffer"
 
     Caption = 'Colours Assigned';
     DataCaptionFields = "Item No.", "Colour Code";
-    DrillDownPageID = "BET FN Assigned Colours";
-    LookupPageID = "BET FN Statistic Colours";
+    DrillDownPageId = "BET FN Assigned Colours";
+    LookupPageId = "BET FN Statistic Colours";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(2; "Colour Code"; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'ValidateTableRelation=No; BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
@@ -39,14 +37,14 @@ table 5079329 "BET FN Colour Entry Buffer"
 
             trigger OnValidate()
             var
-                Vendor_LT: Record Vendor;
+                Colour_LT: Record "BET FN Colour";
+                ColoursAssigned_LT: Record "BET FN Colours Assigned";
+                FashionSetup_LT: Record "BET FN Fashion Setup";
+                StatisticColour_LT: Record "BET FN Statistic Colour";
                 VendorColours_LT: Record "BET FN Vendor Colour";
                 VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
-                ColoursAssigned_LT: Record "BET FN Colours Assigned";
                 Item_LT: Record Item;
-                FashionSetup_LT: Record "BET FN Fashion Setup";
-                Colour_LT: Record "BET FN Colour";
-                StatisticColour_LT: Record "BET FN Statistic Colour";
+                Vendor_LT: Record Vendor;
             begin
                 // BEDAV USC 15.10.15
                 Item_LT.Get("Item No.");
@@ -106,7 +104,6 @@ table 5079329 "BET FN Colour Entry Buffer"
         }
         field(4; "Colour Description"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Description = 'BEDAV USC 15.10.15 Text30 => Text50';
             Editable = true;
@@ -121,14 +118,12 @@ table 5079329 "BET FN Colour Entry Buffer"
         }
         field(22; "Statistic Colour Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Statistic Colour Code';
             Description = 'BEDAV USC 15.10.15';
             TableRelation = "BET FN Statistic Colour";
         }
         field(23; "Vendor Colour Code"; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor Colour Code';
             Description = 'BEDAV THK 30.12.15';
             TableRelation = "BET FN Vendor Colour"."Vendor Colour Code" where("Vendor No." = field("Vendor No."));
@@ -138,13 +133,11 @@ table 5079329 "BET FN Colour Entry Buffer"
         }
         field(24; "Vendor Colour Description"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor Colour Description';
             Description = 'BEDAV THK 30.12.15';
         }
         field(25; "Vendor No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             Description = 'BEDAV THK 30.12.15';
             TableRelation = Vendor;
@@ -169,23 +162,19 @@ table 5079329 "BET FN Colour Entry Buffer"
         }
         field(33; "Restocking by"; Enum "BET FN Replenishment By")
         {
-            DataClassification = CustomerContent;
             Caption = 'Restocking by';
         }
         field(34; NOS; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'NOS';
         }
         field(50; Picture; Media)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture';
             Description = 'PDM';
         }
         field(51; "RGB Value (Red)"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'RGB Value (Red)';
             Description = 'PDM';
 
@@ -196,7 +185,6 @@ table 5079329 "BET FN Colour Entry Buffer"
         }
         field(52; "RGB Value (Green)"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'RGB Value (Green)';
             Description = 'PDM';
 
@@ -207,7 +195,6 @@ table 5079329 "BET FN Colour Entry Buffer"
         }
         field(53; "RGB Value (Blue)"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'RGB Value (Blue)';
             Description = 'PDM';
 
@@ -218,19 +205,16 @@ table 5079329 "BET FN Colour Entry Buffer"
         }
         field(100; "Item No. (old)"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No. (old)';
         }
         field(101; Discountable; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Discountable';
             Description = 'Fashion EKM';
             InitValue = true;
         }
         field(103; "Block Quantity"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Block Quantity';
             DecimalPlaces = 0 : 5;
             Description = 'Fashion EKM';
@@ -238,7 +222,6 @@ table 5079329 "BET FN Colour Entry Buffer"
         }
         field(5138670; "RGB Value"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'RGB Value';
             Description = 'PDM';
 
@@ -258,7 +241,7 @@ table 5079329 "BET FN Colour Entry Buffer"
         }
         key(Key2; "Item No. (old)")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
     }
 

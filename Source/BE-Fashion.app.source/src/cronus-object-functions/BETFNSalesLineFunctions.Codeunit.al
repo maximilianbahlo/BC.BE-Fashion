@@ -25,12 +25,9 @@ codeunit 5079401 "BET FN Sales Line Functions"
     // SKe 30.08.2021 - #14759 Disable cronus availability notification.
 
 
-    Permissions = TableData "Sales Shipment Line" = rm,
-                  TableData "Return Receipt Line" = rm;
+    Permissions = tabledata "Sales Shipment Line" = rm,
+                  tabledata "Return Receipt Line" = rm;
 
-    trigger OnRun()
-    begin
-    end;
 
     procedure AssignHeaderValues_FN(var SalesLine_PT: Record "Sales Line"; SalesHeader_PT: Record "Sales Header")
     begin
@@ -71,10 +68,10 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     procedure ExplodeLot_FN(var SalesLine_PT: Record "Sales Line")
     var
+        LotDetailLine_LT: Record "BET FN Lot Detail Line";
         LotHead_LT: Record "BET FN Lot Header";
         NewSalesLine_LT: Record "Sales Line";
         SalesLine_LT: Record "Sales Line";
-        LotDetailLine_LT: Record "BET FN Lot Detail Line";
         TempSalesLine_LTT: Record "Sales Line" temporary;
         FirstLineUpdate_L: Boolean;
         LineNo_L: Integer;
@@ -271,9 +268,9 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     procedure FindLastInvoicePrice_FN(var SalesLine_PT: Record "Sales Line"): Boolean
     var
-        SalesInvoiceLine_LT: Record "Sales Invoice Line";
         SalesHeader_LT: Record "Sales Header";
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";
+        SalesInvoiceLine_LT: Record "Sales Invoice Line";
     begin
         // beterna KWE 06.08.2019
         // Übernommen aus TAB37
@@ -324,8 +321,8 @@ codeunit 5079401 "BET FN Sales Line Functions"
     procedure GetSingleFashionAttributes_FN(var SalesLine_PT: Record "Sales Line")
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        SizesAssigned_LT: Record "BET FN Sizes Assigned";
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
+        SizesAssigned_LT: Record "BET FN Sizes Assigned";
         ItemVariant_LT: Record "Item Variant";
     begin
         // beterna KWE 06.08.2019
@@ -375,11 +372,11 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     procedure CalcUnitCostConsignment(var SalesLine: Record "Sales Line")
     var
-        Item: Record Item;
-        SalesHeader: Record "Sales Header";
         Currency: Record Currency;
         CurrExchRate: Record "Currency Exchange Rate";
         GeneralLedgerSetup: Record "General Ledger Setup";
+        Item: Record Item;
+        SalesHeader: Record "Sales Header";
         BETFNConsgtCalcMgtDef: Codeunit "BET FN Consgt Calc Mgt Def";
         UnitCost, UnitPrice : Decimal;
     begin
@@ -533,8 +530,8 @@ codeunit 5079401 "BET FN Sales Line Functions"
     var
         ReturnReason_LT: Record "Return Reason";
         ReturnReasons_LP: Page "Return Reasons";
-        ChangeReturnReasonQst: Label 'Would you like to Change the return reason on the sales lines %1?\Continue.', Comment = '%1';
         CancelledByUserErr: Label 'Canceled by User.';
+        ChangeReturnReasonQst: Label 'Would you like to Change the return reason on the sales lines %1?\Continue.', Comment = '%1';
         ChooseReturnReasonMsg: Label 'Choose Return Reason';
     begin
         // beterna KWE 06.08.2019
@@ -660,11 +657,11 @@ codeunit 5079401 "BET FN Sales Line Functions"
     procedure UpdCanceledAmountLCY_FN(var SalesLine_PT: Record "Sales Line"): Decimal
     var
         Currency_LT: Record Currency;
-        SalesHeader_LT: Record "Sales Header";
         CurrExchRate_LT: Record "Currency Exchange Rate";
+        SalesHeader_LT: Record "Sales Header";
+        Date_L: Date;
         DiscountAmount_L: Decimal;
         LineAmount_L: Decimal;
-        Date_L: Date;
     begin
         // beterna SKe 11.09.2019
         // Update "Canceled Amount (LCY)"
@@ -698,8 +695,8 @@ codeunit 5079401 "BET FN Sales Line Functions"
     procedure CalcCanceledAmountLCY_FN(SalesLineSave_PT: Record "Sales Line"): Decimal
     var
         Currency_LT: Record Currency;
-        SalesHeader_LT: Record "Sales Header";
         CurrExchRate_LT: Record "Currency Exchange Rate";
+        SalesHeader_LT: Record "Sales Header";
         Date_L: Date;
     begin
         // beterna SKe 11.09.2019
@@ -729,10 +726,10 @@ codeunit 5079401 "BET FN Sales Line Functions"
     procedure CalcRealizedGrossSalesPrice_FN(var SalesLine_PT: Record "Sales Line")
     var
         Currency_LT: Record Currency;
-        SalesHeader_LT: Record "Sales Header";
         CurrExchRate_LT: Record "Currency Exchange Rate";
-        RealizedSalesLineAmount_L: Decimal;
+        SalesHeader_LT: Record "Sales Header";
         Date_L: Date;
+        RealizedSalesLineAmount_L: Decimal;
     begin
         // beterna SKe 12.09.2019
         // Calculate "Discount Amount Gross (LCY)"
@@ -795,9 +792,9 @@ codeunit 5079401 "BET FN Sales Line Functions"
 
     procedure VerifyFashionAttributes_FN(var SalesLine_PT: Record "Sales Line"; CalledByFieldNo_P: Integer)
     var
-        ItemVariant_LT: Record "Item Variant";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         Item_LT: Record Item;
+        ItemVariant_LT: Record "Item Variant";
     begin
         // Get() Size Run, Size, Colour, Item Variant for given attributes
         if not (SalesLine_PT.Type = SalesLine_PT.Type::Item) then

@@ -11,7 +11,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
             field("BET FN Return Reason Code"; Rec."BET FN Return Reason Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Return Reason Code.';
+                ToolTip = 'Specifies the Return Reason Code.';
             }
         }
 
@@ -20,7 +20,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
             field("BET FN Source Type"; Rec."BET FN Source Type")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Source Type.';
+                ToolTip = 'Specifies the Source Type.';
                 Editable = false;
                 Visible = false;
             }
@@ -33,7 +33,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
             field("BET FN Source No"; Rec."BET FN Source No")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Source No.';
+                ToolTip = 'Specifies the Source No.';
                 Editable = false;
 
                 trigger OnDrillDown()
@@ -49,7 +49,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                 field("BET FN FastEntry"; ItemNo2_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Enter an Item No. or an Item No. 2 to open the input matrix.';
+                    ToolTip = 'Enter an Item No. or an Item No. 2 to open the input matrix.';
                     Caption = 'Input Matrix (Item No./No. 2)';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -132,7 +132,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                 field("BET FN Cancel"; Cancel_G)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if the scanned item will be cancelled.';
+                    ToolTip = 'Specifies if the scanned item will be cancelled.';
                     Caption = 'Cancel';
                 }
                 group("BET FN Information")
@@ -142,42 +142,42 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                     field("BET FN LastScanItemNo"; LastScanItemNo_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Item No.';
+                        ToolTip = 'Specifies the Item No.';
                         Caption = 'Item No.';
                         Editable = false;
                     }
                     field("BET FN LastScanItemDescription"; LastScanItemDescription_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the item description of the scanned item.';
+                        ToolTip = 'Specifies the item description of the scanned item.';
                         Caption = 'Item Description';
                         Editable = false;
                     }
                     field("BET FN LastScanColour"; LastScanColour_G + '  ' + LastScanColourText_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the colour of the scanned item.';
+                        ToolTip = 'Specifies the colour of the scanned item.';
                         Caption = 'Colour';
                         Editable = false;
                     }
                     field("BET FN LastScanSize"; LastScanSize_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the size of the scanned item.';
+                        ToolTip = 'Specifies the size of the scanned item.';
                         Caption = 'Size';
                         Editable = false;
                     }
                     field("BET FN LastEAN"; LastEAN_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the EAN of the scanned item.';
+                        ToolTip = 'Specifies the EAN of the scanned item.';
                         Caption = 'Barcode';
                         Editable = false;
                     }
                     field("BET FN QtyScannedLastSKU"; QtyScannedLastSKU_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the quantity of the scanned item.';
+                        ToolTip = 'Specifies the quantity of the scanned item.';
                         BlankZero = true;
                         Caption = 'Qty. last SKU scanned from User';
                         DecimalPlaces = 0 : 2;
@@ -186,7 +186,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                     field("BET FN QtyTotalScanned"; QtyTotalScanned_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the total scanned quantity.';
+                        ToolTip = 'Specifies the total scanned quantity.';
                         BlankZero = true;
                         Caption = 'Total Qty. scanned';
                         DecimalPlaces = 0 : 2;
@@ -217,7 +217,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
             {
                 ApplicationArea = All;
                 Provider = TransferLines;
-                SubPageLink = "No." = FIELD("Item No.");
+                SubPageLink = "No." = field("Item No.");
                 Visible = true;
             }
         }
@@ -231,7 +231,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
             {
                 ApplicationArea = All;
                 Caption = 'Copy Document';
-                Tooltip = 'Copy Document';
+                ToolTip = 'Copy Document';
                 Image = Copy;
 
                 trigger OnAction()
@@ -289,7 +289,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                 Caption = 'Scan Documents';
                 ToolTip = 'Show all scan documents for the current transfer order.';
                 Image = ShowList;
-                RunObject = Page "BET FN Scan Check List";
+                RunObject = page "BET FN Scan Check List";
                 RunPageLink = "Source No." = field("No.");
                 RunPageView = sorting("Source No.", "Source Type", "Source Subtype", "Source Batch Name");
             }
@@ -300,7 +300,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
             {
                 ApplicationArea = All;
                 Caption = 'Get completly Inventory';
-                Tooltip = 'Get completly Inventory';
+                ToolTip = 'Get completly Inventory';
                 Image = Info;
 
                 trigger OnAction()
@@ -317,7 +317,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
             {
                 ApplicationArea = All;
                 Caption = 'Get completly Availaible Quantities';
-                Tooltip = 'Get completly Availaible Quantities';
+                ToolTip = 'Get completly Availaible Quantities';
                 Image = Info;
 
                 trigger OnAction()
@@ -331,7 +331,7 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
                 end;
             }
         }
-        addlast("processing")
+        addlast(processing)
         {
             group("BET FN Item Request")
             {
@@ -422,17 +422,17 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         Cancel_G: Boolean;
-        LastScanItemNo_G: Code[20];
-        LastScanItemDescription_G: Text[50];
-        LastScanSize_G: Code[10];
-        LastScanColour_G: Code[35];
-        LastScanColourText_G: Text[50];
-        LastEAN_G: Code[20];
-        QtyScannedLastSKU_G: Decimal;
-        QtyTotalScanned_G: Decimal;
-        ItemNo2_G: Code[20];
         RejectItemRequestTransferOrderVisible: Boolean;
         UseAssignedColours: Boolean;
+        LastScanSize_G: Code[10];
+        ItemNo2_G: Code[20];
+        LastEAN_G: Code[20];
+        LastScanItemNo_G: Code[20];
+        LastScanColour_G: Code[35];
+        QtyScannedLastSKU_G: Decimal;
+        QtyTotalScanned_G: Decimal;
+        LastScanColourText_G: Text[50];
+        LastScanItemDescription_G: Text[50];
 
     /// <summary>
     /// Check if BE-terna Fashion is licensed.

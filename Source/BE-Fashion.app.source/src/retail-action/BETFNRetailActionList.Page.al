@@ -6,7 +6,7 @@ page 5079289 "BET FN Retail Action List"
 {
     ApplicationArea = All;
     Caption = 'Retail Actions';
-    CardPageID = "BET FN Retail Action";
+    CardPageId = "BET FN Retail Action";
     Editable = false;
     PageType = List;
     SourceTable = Campaign;
@@ -14,64 +14,54 @@ page 5079289 "BET FN Retail Action List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Salesperson Code"; Rec."Salesperson Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Salesperson Code.';
+                    ToolTip = 'Specifies the Salesperson Code.';
                     Caption = 'Purchaser Code';
                 }
                 field("Status Code"; Rec."Status Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Status Code.';
+                    ToolTip = 'Specifies the Status Code.';
                 }
                 field("Starting Date"; Rec."Starting Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Starting Date.';
+                    ToolTip = 'Specifies the Starting Date.';
                 }
                 field("Ending Date"; Rec."Ending Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ending Date.';
+                    ToolTip = 'Specifies the Ending Date.';
                 }
                 field("Action Type"; Rec."BET FN Action Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Action Type.';
+                    ToolTip = 'Specifies the Action Type.';
                 }
                 field("Price relevant"; Rec."BET FN Price Relevant")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Price relevant.';
+                    ToolTip = 'Specifies the Price relevant.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -79,7 +69,7 @@ page 5079289 "BET FN Retail Action List"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("C&ampaign")
             {
@@ -87,44 +77,40 @@ page 5079289 "BET FN Retail Action List"
                 Image = Campaign;
                 action(Card)
                 {
-                    ApplicationArea = All;
                     Caption = 'Campaign Card';
-                    Tooltip = 'Campaign Card';
+                    ToolTip = 'Campaign Card';
                     Image = Card;
-                    RunObject = Page "Campaign Card";
+                    RunObject = page "Campaign Card";
                     RunPageLink = "No." = field("No.");
                 }
                 action("E&ntries")
                 {
-                    ApplicationArea = All;
                     Caption = 'Entries';
                     ToolTip = 'Entries';
                     Image = Entries;
-                    RunObject = Page "Campaign Entries";
+                    RunObject = page "Campaign Entries";
                     RunPageLink = "Campaign No." = field("No.");
                     RunPageView = sorting("Campaign No.");
-                    ShortCutKey = 'Ctrl+F7';
+                    ShortcutKey = 'Ctrl+F7';
                 }
                 action("Co&mments")
                 {
-                    ApplicationArea = All;
                     Caption = 'Comments';
                     ToolTip = 'Comments';
                     Image = ViewComments;
-                    RunObject = Page "Rlshp. Mgt. Comment Sheet";
+                    RunObject = page "Rlshp. Mgt. Comment Sheet";
                     RunPageLink = "Table Name" = const(Campaign),
                                   "No." = field("No."),
                                   "Sub No." = const(0);
                 }
                 action(Statistics)
                 {
-                    ApplicationArea = All;
                     Caption = 'Statistics';
-                    Tooltip = 'Statistics';
+                    ToolTip = 'Statistics';
                     Image = Statistics;
-                    RunObject = Page "Campaign Statistics";
+                    RunObject = page "Campaign Statistics";
                     RunPageLink = "No." = field("No.");
-                    ShortCutKey = 'F7';
+                    ShortcutKey = 'F7';
                 }
                 group(Dimensions)
                 {
@@ -132,18 +118,16 @@ page 5079289 "BET FN Retail Action List"
                     Image = Dimensions;
                     action("Dimensions-Single")
                     {
-                        ApplicationArea = All;
                         Caption = 'Dimensions-Single';
-                        Tooltip = 'Dimensions-Single';
+                        ToolTip = 'Dimensions-Single';
                         Image = Dimensions;
-                        RunObject = Page "Default Dimensions";
+                        RunObject = page "Default Dimensions";
                         RunPageLink = "Table ID" = const(5071),
                                       "No." = field("No.");
-                        ShortCutKey = 'Shift+Ctrl+D';
+                        ShortcutKey = 'Shift+Ctrl+D';
                     }
                     action("Dimensions-&Multiple")
                     {
-                        ApplicationArea = All;
                         Caption = 'Dimensions-Multiple';
                         ToolTip = 'Dimensions-Multiple';
                         Image = DimensionSets;
@@ -161,22 +145,20 @@ page 5079289 "BET FN Retail Action List"
                 }
                 action("T&o-dos")
                 {
-                    ApplicationArea = All;
                     Caption = 'To-dos';
                     ToolTip = 'To-dos';
                     Image = TaskList;
-                    RunObject = Page "Task List";
-                    RunPageLink = "Campaign No." = FIELD("No."),
+                    RunObject = page "Task List";
+                    RunPageLink = "Campaign No." = field("No."),
                                   "System To-do Type" = filter(Organizer);
                     RunPageView = sorting("Campaign No.");
                 }
                 action("S&egments")
                 {
-                    ApplicationArea = All;
                     Caption = 'Segments';
                     ToolTip = 'Segments';
                     Image = Segment;
-                    RunObject = Page "Segment List";
+                    RunObject = page "Segment List";
                     RunPageLink = "Campaign No." = field("No.");
                     RunPageView = sorting("Campaign No.");
                 }
@@ -186,11 +168,10 @@ page 5079289 "BET FN Retail Action List"
                     Image = OpportunityList;
                     action(List)
                     {
-                        ApplicationArea = All;
                         Caption = 'List';
-                        Tooltip = 'List';
+                        ToolTip = 'List';
                         Image = OpportunitiesList;
-                        RunObject = Page "Opportunity List";
+                        RunObject = page "Opportunity List";
                         RunPageLink = "Campaign No." = field("No.");
                         RunPageView = sorting("Campaign No.");
                     }
@@ -211,7 +192,7 @@ page 5079289 "BET FN Retail Action List"
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
@@ -219,7 +200,6 @@ page 5079289 "BET FN Retail Action List"
                 Image = "Action";
                 action("&Activate Sales Prices/Line Discounts")
                 {
-                    ApplicationArea = All;
                     Caption = 'Activate Sales Prices/Line Discounts';
                     ToolTip = 'Activate Sales Prices/Line Discounts';
                     Image = ActivateDiscounts;
@@ -231,7 +211,6 @@ page 5079289 "BET FN Retail Action List"
                 }
                 action("&Deactivate Sales Prices/Line Discounts")
                 {
-                    ApplicationArea = All;
                     Caption = 'Deactivate Sales Prices/Line Discounts';
                     ToolTip = 'Deactivate Sales Prices/Line Discounts';
                     Image = DeactivateDiscounts;
@@ -243,17 +222,16 @@ page 5079289 "BET FN Retail Action List"
                 }
             }
         }
-        area(reporting)
+        area(Reporting)
         {
             action("Campaign Details")
             {
-                ApplicationArea = All;
                 Caption = 'Campaign Details';
-                Tooltip = 'Campaign Details';
+                ToolTip = 'Campaign Details';
                 Image = "Report";
                 //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                 //PromotedCategory = "Report";
-                RunObject = Report "Campaign - Details";
+                RunObject = report "Campaign - Details";
             }
         }
         area(Promoted)

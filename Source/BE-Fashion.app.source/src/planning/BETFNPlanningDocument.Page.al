@@ -13,18 +13,18 @@ page 5138640 "BET FN Planning Document"
     DataCaptionFields = Description;
     PageType = Card;
     SourceTable = "BET FN Planning Document";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     var
@@ -37,22 +37,19 @@ page 5138640 "BET FN Planning Document"
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
 #pragma warning disable AL0432
                 field("Document Type"; Rec."Document Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Type.';
+                    ToolTip = 'Specifies the Document Type.';
                     Visible = false;
                     Editable = false;
                 }
 #pragma warning restore AL0432
                 field("Planning Type"; Rec."Planning Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Planning Type.';
+                    ToolTip = 'Specifies the Planning Type.';
                     Editable = DocNotCreated_G;
 
                     trigger OnValidate()
@@ -69,8 +66,7 @@ page 5138640 "BET FN Planning Document"
                     Caption = 'Planning Period';
                     field("Financial Year"; Rec."Financial Year")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Financial Year.';
+                        ToolTip = 'Specifies the Financial Year.';
                         Editable = DocNotCreated_G;
 
                         trigger OnValidate()
@@ -80,8 +76,7 @@ page 5138640 "BET FN Planning Document"
                     }
                     field("Start Date"; Rec."Start Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Start Date.';
+                        ToolTip = 'Specifies the Start Date.';
                         Caption = 'Start Date';
                         Editable = DocNotCreated_G;
 
@@ -92,8 +87,7 @@ page 5138640 "BET FN Planning Document"
                     }
                     field("End Date"; Rec."End Date")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the End Date.';
+                        ToolTip = 'Specifies the End Date.';
                         Editable = DocNotCreated_G;
 
                         trigger OnValidate()
@@ -103,8 +97,7 @@ page 5138640 "BET FN Planning Document"
                     }
                     field("No. of Date-Records"; Rec."No. of Date-Records")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the number of Date-Records.';
+                        ToolTip = 'Specifies the number of Date-Records.';
                         Caption = 'No. of Months';
                         Editable = false;
                         Enabled = false;
@@ -112,8 +105,7 @@ page 5138640 "BET FN Planning Document"
                     }
                     field("Planning Season"; Rec."Planning Season")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Planning Season.';
+                        ToolTip = 'Specifies the Planning Season.';
                         Caption = 'Season Code';
                         Editable = DocNotCreated_G;
                     }
@@ -123,8 +115,7 @@ page 5138640 "BET FN Planning Document"
                     Caption = 'Reference Period';
                     field("Financial Year Ref. Period"; Rec."Financial Year Ref. Period")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Financial Year Ref. Period.';
+                        ToolTip = 'Specifies the Financial Year Ref. Period.';
                         Editable = DocNotCreated_G;
 
                         trigger OnValidate()
@@ -134,8 +125,7 @@ page 5138640 "BET FN Planning Document"
                     }
                     field("Start Date Ref. Period"; Rec."Start Date Ref. Period")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Start Date Ref. Period.';
+                        ToolTip = 'Specifies the Start Date Ref. Period.';
                         Editable = DocNotCreated_G;
 
                         trigger OnValidate()
@@ -145,8 +135,7 @@ page 5138640 "BET FN Planning Document"
                     }
                     field("End Date Ref. Period"; Rec."End Date Ref. Period")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the End Date Ref. Period.';
+                        ToolTip = 'Specifies the End Date Ref. Period.';
                         Editable = DocNotCreated_G;
 
                         trigger OnValidate()
@@ -156,16 +145,14 @@ page 5138640 "BET FN Planning Document"
                     }
                     field("No. of Ref.-Records"; Rec."No. of Ref.-Records")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the number of Ref.-Records.';
+                        ToolTip = 'Specifies the number of Ref.-Records.';
                         Editable = false;
                         Enabled = false;
                         StyleExpr = NoOfMonthStyle_G;
                     }
                     field("Comparing Season"; Rec."Comparing Season")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Comparing Season.';
+                        ToolTip = 'Specifies the Comparing Season.';
                         Editable = DocNotCreated_G;
                         Lookup = true;
                     }
@@ -176,26 +163,22 @@ page 5138640 "BET FN Planning Document"
                 Caption = 'Status';
                 field(Status; Rec.Status)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Status.';
+                    ToolTip = 'Specifies the Status.';
                     Editable = false;
                 }
                 field("Is Copy"; Rec."Is Copy")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Is Copy.';
+                    ToolTip = 'Specifies the Is Copy.';
                     Editable = false;
                 }
                 field("Copy From Document No."; Rec."Copy From Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Copy From Document No.';
+                    ToolTip = 'Specifies the Copy From Document No.';
                     Editable = false;
                 }
                 field("Related Planning Document No."; Rec."Related Planning Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Related Planning Document No.';
+                    ToolTip = 'Specifies the Related Planning Document No.';
                     Editable = false;
                 }
                 group(TimeStamps)
@@ -203,34 +186,29 @@ page 5138640 "BET FN Planning Document"
                     Caption = 'Time Stamps';
                     field("Planning Document Created"; Rec."Planning Document Created")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Planning Document Created.';
+                        ToolTip = 'Specifies the Planning Document Created.';
                         Editable = false;
                     }
                     field("Timestamp Reference Values"; Rec."Timestamp Reference Values")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Timestamp Reference Values.';
+                        ToolTip = 'Specifies the Timestamp Reference Values.';
                         Caption = 'Reference Values Created';
                         Editable = false;
                     }
                     field("Timestamp Planning Values"; Rec."Timestamp Planning Values")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Timestamp Planning Values.';
+                        ToolTip = 'Specifies the Timestamp Planning Values.';
                         Editable = false;
                     }
                     field("Planning Values Exported"; Rec."Planning Values Exported")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Planning Values Exported.';
+                        ToolTip = 'Specifies the Planning Values Exported.';
                         Editable = false;
                     }
 #pragma warning disable AL0432
                     field("Last Update Control Doc."; Rec."Last Update Control Doc.")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Last Update Control Doc.';
+                        ToolTip = 'Specifies the Last Update Control Doc.';
                         Editable = false;
                         Visible = false;
                     }
@@ -242,16 +220,15 @@ page 5138640 "BET FN Planning Document"
                 Caption = 'Extra';
                 field("Layout Template"; Rec."Layout Template")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Layout Template.';
+                    ToolTip = 'Specifies the Layout Template.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
                         LayoutTemplate_LT: Record "BET FN Planning Layout Tmplt";
-                        RecRefTemplate_L: RecordRef;
                         RecRefDoc_L: RecordRef;
-                        FieldRefTemplate_L: FieldRef;
+                        RecRefTemplate_L: RecordRef;
                         FieldRefDoc_L: FieldRef;
+                        FieldRefTemplate_L: FieldRef;
                         i_L: Integer;
                     begin
                         LayoutTemplate_LT.Reset();
@@ -274,60 +251,50 @@ page 5138640 "BET FN Planning Document"
                 }
                 field("Use Global Layout"; Rec."Use Global Layout")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Use Global Layout.';
+                    ToolTip = 'Specifies the Use Global Layout.';
                 }
 #pragma warning disable AL0432
                 field("Calculation Type"; Rec."Calculation Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Calculation Type.';
+                    ToolTip = 'Specifies the Calculation Type.';
                     Visible = false;
                     Editable = false;
                 }
 #pragma warning restore AL0432
                 field("Distribution Type"; Rec."Distribution Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Distribution Type.';
+                    ToolTip = 'Specifies the Distribution Type.';
                 }
                 field("Auto Filter On Level Changing"; Rec."Auto Filter On Level Changing")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Auto Filter On Level Changing.';
+                    ToolTip = 'Specifies the Auto Filter On Level Changing.';
                 }
                 field("Starting Level"; Rec."Starting Level")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Starting Level.';
+                    ToolTip = 'Specifies the Starting Level.';
                 }
                 field("Show Date Description"; Rec."Show Date Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Show Date Description.';
+                    ToolTip = 'Specifies the Show Date Description.';
                 }
                 field("Purchaser Code"; Rec."Purchaser Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchaser Code.';
+                    ToolTip = 'Specifies the Purchaser Code.';
                 }
                 field("Purchaser Name"; Rec."Purchaser Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchaser Name.';
+                    ToolTip = 'Specifies the Purchaser Name.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -335,16 +302,15 @@ page 5138640 "BET FN Planning Document"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group(Prepare)
             {
                 Caption = 'Prepare Planning';
                 action(DefineLevels)
                 {
-                    ApplicationArea = All;
                     Caption = 'Define Planning Levels';
-                    Tooltip = 'Define Planning Levels';
+                    ToolTip = 'Define Planning Levels';
                     Image = CheckList;
 
                     trigger OnAction()
@@ -354,7 +320,6 @@ page 5138640 "BET FN Planning Document"
                 }
                 action(CreateDocument)
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Planning Document';
                     ToolTip = 'Create Planning Document';
                     Image = CreateDocument;
@@ -366,7 +331,6 @@ page 5138640 "BET FN Planning Document"
                 }
                 action(CalcRefValues)
                 {
-                    ApplicationArea = All;
                     Caption = 'Get Reference Values';
                     ToolTip = 'Get Reference Values';
                     Image = Statistics;
@@ -378,7 +342,6 @@ page 5138640 "BET FN Planning Document"
                 }
                 action(ResetDoc)
                 {
-                    ApplicationArea = All;
                     Caption = 'Reset Planning Document';
                     ToolTip = 'Reset Planning Document';
                     Image = Delete;
@@ -394,9 +357,8 @@ page 5138640 "BET FN Planning Document"
                 Caption = 'Document';
                 action(OpenPlanDoc)
                 {
-                    ApplicationArea = All;
                     Caption = 'Open Planning View';
-                    Tooltip = 'Open Planning View';
+                    ToolTip = 'Open Planning View';
                     Image = PlanningWorksheet;
 
                     trigger OnAction()
@@ -406,11 +368,10 @@ page 5138640 "BET FN Planning Document"
                 }
                 action(CopyPlanDoc)
                 {
-                    ApplicationArea = All;
                     Caption = 'Copy Document';
-                    Tooltip = 'Copy Document';
+                    ToolTip = 'Copy Document';
                     Image = CopyDocument;
-                    ShortCutKey = 'Ctrl+D';
+                    ShortcutKey = 'Ctrl+D';
 
                     trigger OnAction()
                     begin
@@ -419,11 +380,10 @@ page 5138640 "BET FN Planning Document"
                 }
                 action(CreateControlDoc)
                 {
-                    ApplicationArea = All;
                     Caption = 'Create Control Document';
-                    Tooltip = 'Create Control Document';
+                    ToolTip = 'Create Control Document';
                     Image = CalculatePlanChange;
-                    ShortCutKey = 'Ctrl+K';
+                    ShortcutKey = 'Ctrl+K';
 
                     Visible = false;
                     ObsoleteState = Pending;
@@ -439,9 +399,8 @@ page 5138640 "BET FN Planning Document"
                 }
                 action(UpdateDescriptionsAction)
                 {
-                    ApplicationArea = All;
                     Caption = 'Update Descriptions';
-                    Tooltip = 'Update Descriptions';
+                    ToolTip = 'Update Descriptions';
                     Image = RefreshText;
 
                     trigger OnAction()
@@ -451,9 +410,8 @@ page 5138640 "BET FN Planning Document"
                 }
                 action(PrintDocument)
                 {
-                    ApplicationArea = All;
                     Caption = 'Beleg Drucken';
-                    Tooltip = 'Beleg Drucken';
+                    ToolTip = 'Beleg Drucken';
                     Image = PrintDocument;
                     Visible = false;
 
@@ -468,9 +426,8 @@ page 5138640 "BET FN Planning Document"
                 Caption = 'Status';
                 action(ReleaseDoc)
                 {
-                    ApplicationArea = All;
                     Caption = 'Release planning document';
-                    Tooltip = 'Release planning document';
+                    ToolTip = 'Release planning document';
                     Image = ReleaseDoc;
 
                     trigger OnAction()
@@ -480,9 +437,8 @@ page 5138640 "BET FN Planning Document"
                 }
                 action(ResetStatus)
                 {
-                    ApplicationArea = All;
                     Caption = 'Reset status';
-                    Tooltip = 'Reset status';
+                    ToolTip = 'Reset status';
                     Image = ResetStatus;
 
                     trigger OnAction()
@@ -492,9 +448,8 @@ page 5138640 "BET FN Planning Document"
                 }
                 action(ImportPlanningValues)
                 {
-                    ApplicationArea = All;
                     Caption = 'Import Planning Data...';
-                    Tooltip = 'Import Planning Data...';
+                    ToolTip = 'Import Planning Data...';
                     Image = ImportLog;
                     Visible = false;
 
@@ -505,7 +460,7 @@ page 5138640 "BET FN Planning Document"
                 }
             }
         }
-        area(navigation)
+        area(Navigation)
         {
             group(TEST)
             {
@@ -513,9 +468,8 @@ page 5138640 "BET FN Planning Document"
                 Visible = false;
                 action(DeleteInvalidLines)
                 {
-                    ApplicationArea = All;
                     Caption = 'Delete invalid Records';
-                    Tooltip = 'Delete invalid Records';
+                    ToolTip = 'Delete invalid Records';
                     Image = DeleteRow;
 
                     trigger OnAction()
@@ -527,9 +481,8 @@ page 5138640 "BET FN Planning Document"
                 }
                 action(FindUnsavedLines)
                 {
-                    ApplicationArea = All;
                     Caption = 'Find not saved views';
-                    Tooltip = 'Find not saved views';
+                    ToolTip = 'Find not saved views';
                     Image = Find;
                     Visible = false;
 
@@ -602,16 +555,12 @@ page 5138640 "BET FN Planning Document"
         DocNotCreated_G := (Rec."Planning Document Created" = 0DT);   //### Editierbarkeit der Felder bei offenem/erstelltem Beleg
     end;
 
-    trigger OnOpenPage()
-    begin
-
-    end;
 
     var
         DocNotCreated_G: Boolean;
-        NoOfMonthStyle_G: Text;
         DocumentNotCreatedErr: Label 'Document not yet created.';
         PlanningDocumentMsg: Label 'Planning Document';
+        NoOfMonthStyle_G: Text;
 
     procedure ShowPlanningLevels()
     var

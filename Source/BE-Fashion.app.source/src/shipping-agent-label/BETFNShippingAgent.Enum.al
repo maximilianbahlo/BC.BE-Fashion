@@ -85,7 +85,7 @@ enum 5079207 "BET FN Shipping Agent"
     /// <summary>
     /// FedEx
     /// </summary>
-    value(9; "FedEx")
+    value(9; FedEx)
     {
         Caption = 'FedEx';
     }

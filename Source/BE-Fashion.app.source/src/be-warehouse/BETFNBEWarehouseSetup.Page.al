@@ -19,20 +19,18 @@ page 5232650 "BET FN BE Warehouse Setup"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("Fashion Whse. Entry Posting"; Rec."Fashion Whse. Entry Posting")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if "Fashion Warehouse Entry Posting" is used.';
+                    ToolTip = 'Specifies if "Fashion Warehouse Entry Posting" is used.';
                 }
                 field("Unique Bin Code"; Rec."Unique Bin Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the Bin Code must be unique.';
+                    ToolTip = 'Specifies if the Bin Code must be unique.';
                 }
                 #region [pmde]
                 group("Warehouse Correction")
@@ -40,25 +38,21 @@ page 5232650 "BET FN BE Warehouse Setup"
                     Caption = 'Warehouse Correction';
                     field("Item Jnl. Template Name"; Rec."Item Jnl. Template Name")
                     {
-                        ApplicationArea = All;
                         Caption = 'Item Journal Template Name';
                         ToolTip = 'Specifies the Item Journal Template Name.';
                     }
                     field("Item Jnl. Batch Name"; Rec."Item Jnl. Batch Name")
                     {
-                        ApplicationArea = All;
                         Caption = 'Item Journal Batch Name';
                         ToolTip = 'Specifies the Item Journal Batch Name.';
                     }
                     field("Whse. Cor. J. Template"; Rec."Whse. Cor. J. Template")
                     {
-                        ApplicationArea = All;
                         Caption = 'Warehouse Correction Journal Template';
                         ToolTip = 'Specifies the Warehouse Correction Journal Template.';
                     }
                     field("Whse. Cor. J. Batch Name"; Rec."Whse. Cor. J. Batch Name")
                     {
-                        ApplicationArea = All;
                         Caption = 'Warehouse Correction Journal Batch Name';
                         ToolTip = 'Specifies the Warehouse Correction Journal Batch Name.';
                     }
@@ -66,33 +60,27 @@ page 5232650 "BET FN BE Warehouse Setup"
                 #endregion [pmde]
                 field("Field Length Bin Level 1"; Rec."Field Length Bin Level 1")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field Length Bin Level 1.';
+                    ToolTip = 'Specifies the Field Length Bin Level 1.';
                 }
                 field("Field Length Bin Level 2"; Rec."Field Length Bin Level 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field Length Bin Level 2.';
+                    ToolTip = 'Specifies the Field Length Bin Level 2.';
                 }
                 field("Field Length Bin Level 3"; Rec."Field Length Bin Level 3")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field Length Bin Level 3.';
+                    ToolTip = 'Specifies the Field Length Bin Level 3.';
                 }
                 field("Field Length Bin Level 4"; Rec."Field Length Bin Level 4")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field Length Bin Level 4.';
+                    ToolTip = 'Specifies the Field Length Bin Level 4.';
                 }
                 field("Field Length Bin Level 5"; Rec."Field Length Bin Level 5")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field Length Bin Level 5.';
+                    ToolTip = 'Specifies the Field Length Bin Level 5.';
                 }
                 field("Field Length Bin Level 6"; Rec."Field Length Bin Level 6")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Field Length Bin Level 6.';
+                    ToolTip = 'Specifies the Field Length Bin Level 6.';
                 }
             }
             group("No. Series")
@@ -113,19 +101,16 @@ page 5232650 "BET FN BE Warehouse Setup"
                 }
                 field("Max.Permitted Weight Deviation"; Rec."Max.Permitted Weight Deviation")
                 {
-                    ApplicationArea = All;
                     Caption = 'Max. Permitted Weight Deviation';
                     ToolTip = 'Specifies the Maximum Permitted Weight Deviation.';
                 }
                 field("Weight Shipment No Weight Che."; Rec."Weight Shipment No Weight Che.")
                 {
-                    ApplicationArea = All;
                     Caption = 'Weight Shipment No. Weight Che.';
                     ToolTip = 'Weight Shipment No. Weight Che.';
                 }
                 field("Scan Code Weight"; Rec."Scan Code Weight")
                 {
-                    ApplicationArea = All;
                     Caption = 'Scan Code Weight';
                     ToolTip = 'Specifies the Scan Code Weight.';
                 }
@@ -136,25 +121,21 @@ page 5232650 "BET FN BE Warehouse Setup"
                 field("MDE Error as Confirm"; Rec."MDE Error as Confirm")
                 {
                     ToolTip = 'Show Errors during MDE Process as confirm message';
-                    ApplicationArea = All;
                 }
                 field("MDE Disable Sound Feedback"; Rec."MDE Disable Sound Feedback")
                 {
                     ToolTip = 'Specifies that a sound feedback should appear after scanning.';
-                    ApplicationArea = All;
                 }
                 group(Single)
                 {
                     Caption = 'Single';
                     field("MDE Default Shipping Unit"; Rec."MDE Default Shipping Unit")
                     {
-                        ApplicationArea = All;
                         Caption = 'MDE Default Shipping Unit';
                         ToolTip = 'Specifies the MDE Default Shipping Unit.';
                     }
                     field("No.of.Whse. Activity(Single)"; Rec."No.of.Whse. Activity(Single)")
                     {
-                        ApplicationArea = All;
                         Caption = 'No. of Warehouse Activity (Single)';
                         ToolTip = 'Specifies the number of warehouse activity (single).';
                     }
@@ -164,19 +145,16 @@ page 5232650 "BET FN BE Warehouse Setup"
                     Caption = 'Multi';
                     field("Mulit Order Max.No.Of.Pos.Whse"; Rec."Mulit Order Max.No.Of.Pos.Whse")
                     {
-                        ApplicationArea = All;
                         Caption = 'Multi Order Maximum No. of Pos. Warehouse';
                         ToolTip = 'Specifies the Multi Order Maximum Number of Pos Warehouse.';
                     }
                     field("Mulit Order Max.No.Of.Qty.Whse"; Rec."Mulit Order Max.No.Of.Qty.Whse")
                     {
-                        ApplicationArea = All;
                         Caption = 'Multi Order Maximum No. of Quantity Warehouse';
                         ToolTip = 'Specifies the Multi Order Maximum Number of Quantity Warehouse.';
                     }
                     field("No.of.Whse. Activity(Multi)"; Rec."No.of.Whse. Activity(Multi)")
                     {
-                        ApplicationArea = All;
                         Caption = 'No. of Warehouse Activity';
                         ToolTip = 'Specifies the number of warehouse activity (multi).';
                     }
@@ -186,19 +164,16 @@ page 5232650 "BET FN BE Warehouse Setup"
                     Caption = 'One Item Order';
                     field("Activate One Item Orders"; Rec."Activate One Item Orders")
                     {
-                        ApplicationArea = All;
                         Caption = 'Activate One Item Orders';
                         ToolTip = 'Specifies whether to activate one item orders.';
                     }
                     field("No. of. Order per Pick"; Rec."No. of. Order per Pick")
                     {
-                        ApplicationArea = All;
                         Caption = 'No. of Order per Pick';
                         ToolTip = 'Specifies the number of order per pick.';
                     }
                     field("No.of.Whse. Activity(One Item)"; Rec."No.of.Whse. Activity(One Item)")
                     {
-                        ApplicationArea = All;
                         Caption = 'No. of Warehouse Activities (One Item)';
                         ToolTip = 'Specifies the number of warehouse activity (one item).';
                     }
@@ -208,25 +183,21 @@ page 5232650 "BET FN BE Warehouse Setup"
                     Caption = 'Inventory';
                     field("MDE Whse. J. Template"; Rec."MDE Whse. J. Template")
                     {
-                        ApplicationArea = All;
                         Caption = 'MDE Warehouse Journal Template';
                         ToolTip = 'Specifies the MDE Warehouse Journal Template.';
                     }
                     field("MDE Whse. J. Batch Name"; Rec."MDE Whse. J. Batch Name")
                     {
-                        ApplicationArea = All;
                         Caption = 'MDE Warehouse Journal Batch Name';
                         ToolTip = 'Specifies the MDE Warehouse Journal Batch Name.';
                     }
                     field("Phys. Invt. W. T. Name"; Rec."Phys. Invt. W. T. Name")
                     {
-                        ApplicationArea = All;
                         Caption = 'Physical Inventory Warehouse Template Name';
                         ToolTip = 'Specifies the Physical Inventory Warehouse Template Name.';
                     }
                     field("Phys. Invt. W. B. Name"; Rec."Phys. Invt. W. B. Name")
                     {
-                        ApplicationArea = All;
                         Caption = 'Physical Inventory Warehouse Batch Name';
                         ToolTip = 'Specifies the Physical Inventory Warehouse Batch Name.';
                     }

@@ -23,7 +23,7 @@ enum 5079260 "BET FN Sales Any Dyn Grouping"
     /// <summary>
     /// Value Waregroup.
     /// </summary>
-    value(2; "Waregroup")
+    value(2; Waregroup)
     {
         Caption = 'Waregroup';
     }

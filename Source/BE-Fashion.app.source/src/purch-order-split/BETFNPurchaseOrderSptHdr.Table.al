@@ -13,7 +13,6 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
     {
         field(1; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -28,25 +27,21 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         }
         field(2; Description; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(3; "No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
         }
         field(4; "Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
         }
         field(5; "Expected Receipt Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Expected Receipt Date';
 
             trigger OnValidate()
@@ -56,12 +51,10 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         }
         field(6; "Source Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Document No.';
         }
         field(7; Finished; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Finished';
 
             trigger OnValidate()
@@ -71,7 +64,6 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         }
         field(8; "Destination Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Destination Document No.';
 
             trigger OnValidate()
@@ -81,7 +73,6 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         }
         field(9; "Shipping Agent Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Shipping Agent Code';
             TableRelation = "Shipping Agent";
 
@@ -94,7 +85,6 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         }
         field(10; "Shipping Agent Service Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Shipping Agent Service Code';
             TableRelation = "Shipping Agent Services".Code where("Shipping Agent Code" = field("Shipping Agent Code"));
 
@@ -121,19 +111,16 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         }
         field(11; "Shipping Country/Region Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Shipping Country/Region Code';
             TableRelation = "Country/Region";
         }
         field(13; "Exit Point"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Exit Point';
             TableRelation = "Entry/Exit Point";
         }
         field(16; "Lead Time Calculation"; DateFormula)
         {
-            DataClassification = CustomerContent;
             Caption = 'Lead Time Calculation';
 
             trigger OnValidate()
@@ -149,7 +136,6 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         }
         field(17; "Shipment Date Ex Work"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Shipment Date Ex Work';
 
             trigger OnValidate()
@@ -163,7 +149,6 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         }
         field(18; "Shipment Method Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Shipment Method Code';
             TableRelation = "Shipment Method";
 
@@ -193,10 +178,6 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         }
         field(21; Comment; Boolean)
         {
-
-            // CalcFormula = Exist ("Comment Line" WHERE("Table Name" = CONST(17),
-            //                                           "No." = FIELD("No.")));
-            DataClassification = CustomerContent;
             Caption = 'Comment';
             Editable = false;
             // FieldClass = FlowField;
@@ -208,15 +189,15 @@ table 5407650 "BET FN Purchase Order Spt Hdr"
         key(Key1; "No.")
         {
             Clustered = true;
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
         key(Key2; "Source Document No.", Finished)
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
         key(Key3; "Destination Document No.")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
     }
 

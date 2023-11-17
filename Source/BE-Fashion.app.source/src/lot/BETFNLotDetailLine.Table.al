@@ -14,21 +14,18 @@ table 5079210 "BET FN Lot Detail Line"
     {
         field(1; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             NotBlank = true;
             TableRelation = Item;
         }
         field(2; "Lot Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Lot Code';
             NotBlank = true;
-            TableRelation = "BET FN Lot Header"."Lot Code" where("Item No." = FIELD("Item No."));
+            TableRelation = "BET FN Lot Header"."Lot Code" where("Item No." = field("Item No."));
         }
         field(3; "Variant Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             NotBlank = true;
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
@@ -52,7 +49,6 @@ table 5079210 "BET FN Lot Detail Line"
         }
         field(4; Quantity; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Quantity';
 
             trigger OnValidate()
@@ -63,35 +59,29 @@ table 5079210 "BET FN Lot Detail Line"
         }
         field(5; "Prev. Quantity"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Prev. Quantity';
         }
         field(6; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(7; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(8; Size; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(9; "Size Sequence"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Sequence';
         }
         field(10; "QM Lot Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Lot Type';
             Editable = false;
             OptionCaption = 'Normal Lot,Residual Lot';
@@ -99,13 +89,11 @@ table 5079210 "BET FN Lot Detail Line"
         }
         field(11; "Lot Variant Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Lot Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(12; "Colour Counter"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Counter';
         }
     }
@@ -119,11 +107,11 @@ table 5079210 "BET FN Lot Detail Line"
         }
         key(Key2; "Item No.", Colour, "Size Run", "Size Sequence", Size)
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
         key(Key3; "Item No.", "Lot Variant Code")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
     }
 

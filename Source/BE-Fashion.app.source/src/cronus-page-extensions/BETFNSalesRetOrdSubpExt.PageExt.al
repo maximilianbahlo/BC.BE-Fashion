@@ -11,7 +11,7 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
             field("BET FN EAN Code"; Rec."BET FN EAN Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the EAN Code.';
+                ToolTip = 'Specifies the EAN Code.';
 
                 trigger OnValidate()
                 var
@@ -47,40 +47,40 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
             field("BET FN Lot Code"; Rec."BET FN Lot Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Lot Code.';
+                ToolTip = 'Specifies the Lot Code.';
                 Visible = false;
             }
             field("BET FN Lot Quantity"; Rec."BET FN Lot Quantity")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Lot Quantity.';
+                ToolTip = 'Specifies the Lot Quantity.';
                 Visible = false;
             }
             field("BET FN Lot Quantity Base"; Rec."BET FN Lot Quantity Base")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Lot Quantity (Base).';
+                ToolTip = 'Specifies the Lot Quantity (Base).';
                 Visible = false;
             }
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Colour.';
+                ToolTip = 'Specifies the Colour.';
             }
             field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Colour Description.';
+                ToolTip = 'Specifies the Colour Description.';
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size Run.';
+                ToolTip = 'Specifies the Size Run.';
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size.';
+                ToolTip = 'Specifies the Size.';
             }
         }
 
@@ -89,7 +89,7 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
             field("BET FN Return Reason Desc"; Rec."BET FN Return Reason Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Return Reason Description.';
+                ToolTip = 'Specifies the Return Reason Description.';
             }
         }
 
@@ -106,7 +106,7 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
             field("BET FN Gross Sales Price LCY"; Rec."BET FN Gross Sales Price LCY")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Gross Sales Price (LCY).';
+                ToolTip = 'Specifies the Gross Sales Price (LCY).';
                 Editable = false;
             }
         }
@@ -120,7 +120,7 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
             {
                 ApplicationArea = All;
                 Caption = 'Create Substitute Order (Selection)';
-                Tooltip = 'Create Substitute Order (Selection)';
+                ToolTip = 'Create Substitute Order (Selection)';
                 Image = ItemSubstitution;
 
                 trigger OnAction()
@@ -144,9 +144,9 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
             {
                 ApplicationArea = All;
                 Caption = 'Matrix Input';
-                Tooltip = 'Matrix Input';
+                ToolTip = 'Matrix Input';
                 Image = CalculateLines;
-                ShortCutKey = 'Alt+M';
+                ShortcutKey = 'Alt+M';
 
                 trigger OnAction()
                 var
@@ -162,7 +162,7 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
             {
                 ApplicationArea = All;
                 Caption = 'Change Return Reason';
-                Tooltip = 'Change Return Reason';
+                ToolTip = 'Change Return Reason';
                 Image = ReturnShipment;
 
                 trigger OnAction()
@@ -185,7 +185,7 @@ pageextension 5079210 "BET FN Sales Ret Ord Subp Ext" extends "Sales Return Orde
             {
                 ApplicationArea = All;
                 Caption = 'Take Picture';
-                Tooltip = 'Takes a photo via the device''s camera and assigns it to this data record.';
+                ToolTip = 'Takes a photo via the device''s camera and assigns it to this data record.';
                 Image = Camera;
 
                 trigger OnAction()

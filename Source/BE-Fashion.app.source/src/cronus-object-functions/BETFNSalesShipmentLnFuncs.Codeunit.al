@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
 {
-    // beterna KWE 20.08.2019 - angelegt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure PostedWhseShpmtShown_FN(PostedWhseShpmtLine_PT: Record "Posted Whse. Shipment Line"; SalesLine_PT: Record "Sales Line"): Boolean
     var
@@ -64,14 +59,14 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
         SalesLine_PT."BET FN Status" := SalesInvHeader.Status;
     end;
 
-    procedure InsertDescriptionLineWithShipmentNo(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; TempSalesLine: Record "Sales Line"; var SalesInvHeader: Record "Sales Header"; var NextLineNo: integer)
+    procedure InsertDescriptionLineWithShipmentNo(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; TempSalesLine: Record "Sales Line"; var SalesInvHeader: Record "Sales Header"; var NextLineNo: Integer)
     var
         PostedWhseShpmtLine_LT: Record "Posted Whse. Shipment Line";
         SalesShipmentLineFunctions_LC: Codeunit "BET FN Sales Shipment Ln Funcs";
         TranslationHelper: Codeunit "Translation Helper";
+        IsHandled: Boolean;
         PostedWhseShipmentNoTxt: Label 'Whse. Shipment No. %1 (%2):', Comment = '%1, %2';
         ShipmentNoTxt: Label 'Shipment No. %1 (%2):', Comment = '%1, %2';
-        IsHandled: Boolean;
     begin
         // beterna SKe 03.01.2020
         // Insert Description Line With Shipment No./ Whse. Shipment No. to invoice.
@@ -116,7 +111,7 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
         end;
     end;
 
-    procedure InsertDescriptionLineWithExternalDocNo(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; TempSalesLine: Record "Sales Line"; var SalesInvHeader: Record "Sales Header"; var NextLineNo: integer)
+    procedure InsertDescriptionLineWithExternalDocNo(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; TempSalesLine: Record "Sales Line"; var SalesInvHeader: Record "Sales Header"; var NextLineNo: Integer)
     var
         SalesHeaderOrder_LT: Record "Sales Header";
         TranslationHelper: Codeunit "Translation Helper";
@@ -142,7 +137,7 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
         // ...BEDAV SF 20.04.15
     end;
 
-    procedure InsertDescriptionLineWithShipToAddr(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; TempSalesLine: Record "Sales Line"; var SalesInvHeader: Record "Sales Header"; var NextLineNo: integer)
+    procedure InsertDescriptionLineWithShipToAddr(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; TempSalesLine: Record "Sales Line"; var SalesInvHeader: Record "Sales Header"; var NextLineNo: Integer)
     var
         SalesShpmtHeader_LT: Record "Sales Shipment Header";
         TranslationHelper: Codeunit "Translation Helper";

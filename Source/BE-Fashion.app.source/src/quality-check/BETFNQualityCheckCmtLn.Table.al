@@ -7,40 +7,34 @@ table 5407598 "BET FN Quality Check Cmt Ln"
     // beterna KWE 11.07.19 - Texteditor ersetzt (verringerter Funktionsumfang bis AL-Konvertierung)
 
     Caption = 'Quality Check Comment Line';
-    DrillDownPageID = "BET FN Quality Check Comments";
-    LookupPageID = "BET FN Quality Check Comments";
+    DrillDownPageId = "BET FN Quality Check Comments";
+    LookupPageId = "BET FN Quality Check Comments";
     DataClassification = CustomerContent;
 
     fields
     {
         field(2; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
         }
         field(3; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
         }
         field(4; Date; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Date';
         }
         field(6; Comment; Text[80])
         {
-            DataClassification = CustomerContent;
             Caption = 'Comment';
         }
         field(7; "Document Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Document Line No.';
         }
         field(8; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
@@ -80,8 +74,8 @@ table 5407598 "BET FN Quality Check Cmt Ln"
 
     procedure SalesCommentLineEditor(var QualityCheckCommentLine_PT: Record "BET FN Quality Check Cmt Ln")
     var
-        TempCommentLine_LTT: Record "Comment Line" temporary;
         QualityCheckCommentLine_LT: Record "BET FN Quality Check Cmt Ln";
+        TempCommentLine_LTT: Record "Comment Line" temporary;
         BigtextDialog_LP: Page "BET FN BigText Dialog";
         NextLineNo_L: Integer;
     begin

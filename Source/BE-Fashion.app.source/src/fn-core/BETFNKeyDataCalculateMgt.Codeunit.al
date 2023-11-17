@@ -4,16 +4,7 @@
 /// </summary>
 codeunit 5232655 "BET FN Key Data Calculate Mgt"
 {
-    // Fashion beterna SFI 08.06.18 erstellt Ticket 1118
-    // Einstandspreisberechnung
-    //   - bei Zugängen im Buchblatt (wenn validiert wird) (Inventur, Lagerkorrekturbeleg,manuelle Buchblatt Buchung, AVIS NEIN-->läuft über letzte Bestellung / Lieferung)
-    //   - bei VK Retouren
-    //   - Am Lagerort kann eine LAgerortgruppe hinterlegt werden, so das der EP über diese Läger gerechnet/geholt wird (Bei Retoure sinnvoll da ein separates Lager)
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure GetAverageUnitCostReturnOrders(var SalesLine_PT: Record "Sales Line"; CalledByFieldNo_P: Integer; var UnitCost_P: Decimal): Boolean
     var
@@ -104,12 +95,12 @@ codeunit 5232655 "BET FN Key Data Calculate Mgt"
 
     local procedure CalculateAvarageUnitCost(ItemNo_P: Code[20]; VariantCode_P: Code[10]; Location_P: Code[10]; DateFilter_P: Text[50]; LastUnitCost_P: Boolean): Decimal
     var
-        Item_LT: Record Item;
-        Location_LT: Record Location;
-        ItemVariant_LT: Record "Item Variant";
         LocationGroup_LT: Record "BET FN Location Group";
-        LocationFilter_L: Text;
+        Item_LT: Record Item;
+        ItemVariant_LT: Record "Item Variant";
+        Location_LT: Record Location;
         UnitCost_L: Decimal;
+        LocationFilter_L: Text;
     begin
         if ItemNo_P = '' then
             exit(0);
@@ -185,8 +176,8 @@ codeunit 5232655 "BET FN Key Data Calculate Mgt"
     local procedure GetAverageUnitCost(var Item_PT: Record Item; LastUnitCost_P: Boolean): Decimal
     var
         ItemCostMgt_LC: Codeunit ItemCostManagement;
-        AverageCostLCY_L: Decimal;
         AverageCostACY_L: Decimal;
+        AverageCostLCY_L: Decimal;
     begin
         Clear(ItemCostMgt_LC);
         if LastUnitCost_P then
@@ -205,8 +196,8 @@ codeunit 5232655 "BET FN Key Data Calculate Mgt"
 
     local procedure GetLastPostivUnitCost(var Item_PT: Record Item; var AverageCostLCY_P: Decimal)
     var
-        ValueEntry_LT: Record "Value Entry";
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
+        ValueEntry_LT: Record "Value Entry";
     begin
         AverageCostLCY_P := 0;
         ItemLedgerEntry_LT.Reset();

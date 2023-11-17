@@ -16,7 +16,6 @@ table 5594080 "BET FN Inventory Val. Header"
         field(1; "No."; Code[20])
         {
             Caption = 'No.';
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -30,19 +29,16 @@ table 5594080 "BET FN Inventory Val. Header"
         field(2; "No. Series"; Code[20])
         {
             Caption = 'No. Series';
-            DataClassification = CustomerContent;
             TableRelation = "No. Series";
         }
         field(3; Description; Text[50])
         {
             Caption = 'Description';
-            DataClassification = CustomerContent;
         }
         // field(4; Status; Option)
         field(4; Status; Enum "BET FN Inventory Val Hd Status")
         {
             Caption = 'Status';
-            DataClassification = CustomerContent;
             // OptionCaption = 'Open,Released';
             // OptionMembers = Open,Released;
         }
@@ -51,7 +47,6 @@ table 5594080 "BET FN Inventory Val. Header"
         field(6; "Aging Type"; Enum "BET FN Invt Val Hd Aging Type")
         {
             Caption = 'Aging Type';
-            DataClassification = CustomerContent;
             InitValue = Season;
             // OptionCaption = 'Season,Last Receipt Date,First Receipt Date';
             // OptionMembers = Season,"Last Receipt Date","First Receipt Date";
@@ -67,25 +62,21 @@ table 5594080 "BET FN Inventory Val. Header"
         field(7; "Gen. Bus. Posting Group"; Code[20])
         {
             Caption = 'Gen. Bus. Posting Group';
-            DataClassification = CustomerContent;
             TableRelation = "Gen. Business Posting Group";
         }
         field(8; "Creation Date"; Date)
         {
             Caption = 'Creation Date';
-            DataClassification = CustomerContent;
             Editable = false;
         }
         field(9; "Created by"; Code[50])
         {
             Caption = 'Created by';
-            DataClassification = CustomerContent;
             Editable = false;
         }
         field(10; "Reference Season"; Code[10])
         {
             Caption = 'Reference Season';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Season";
 
             trigger OnValidate()
@@ -96,30 +87,26 @@ table 5594080 "BET FN Inventory Val. Header"
         field(11; "Initial Depreciation"; Boolean)
         {
             Caption = 'Initial Depreciation';
-            DataClassification = CustomerContent;
         }
         field(100; "Reference Date"; Date)
         {
             Caption = 'Reference Date';
-            DataClassification = CustomerContent;
         }
         field(106; "Location Group Code"; Code[10])
         {
             Caption = 'Location Group Code';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Location Group";
         }
         field(120; "Location Filter"; Text[200])
         {
             Caption = 'Location Filter';
-            DataClassification = CustomerContent;
             TableRelation = Location;
             ValidateTableRelation = false;
 
             trigger OnValidate()
             var
-                PipePosition_L: Integer;
                 LocationCode_L: Code[10];
+                PipePosition_L: Integer;
             begin
                 TestField("Location Group Code", '');
                 if xRec."Location Filter" = '' then begin
@@ -134,38 +121,32 @@ table 5594080 "BET FN Inventory Val. Header"
         field(121; "Item No. Filter"; Text[200])
         {
             Caption = 'Item No. Filter';
-            DataClassification = CustomerContent;
             TableRelation = Item;
             ValidateTableRelation = false;
         }
         field(122; "Inventory Posting Group Filter"; Text[100])
         {
             Caption = 'Inventory Posting Group Filter';
-            DataClassification = CustomerContent;
             TableRelation = "Inventory Posting Group";
             ValidateTableRelation = false;
         }
         field(200; "Posted by Date"; Date)
         {
             Caption = 'Posted by Date';
-            DataClassification = CustomerContent;
         }
         field(201; "Journal Template Name"; Code[10])
         {
             Caption = 'Journal Template Name';
-            DataClassification = CustomerContent;
             TableRelation = "Item Journal Template";
         }
         field(202; "Journal Batch Name"; Code[10])
         {
             Caption = 'Journal Batch Name';
-            DataClassification = CustomerContent;
             TableRelation = "Item Journal Batch".Name where("Journal Template Name" = field("Journal Template Name"));
         }
         field(204; "Posting Date Revaluation"; Date)
         {
             Caption = 'Posting Date Revaluation';
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -175,12 +156,10 @@ table 5594080 "BET FN Inventory Val. Header"
         field(205; "Journal Created"; Boolean)
         {
             Caption = 'Journal Created';
-            DataClassification = CustomerContent;
         }
         field(207; "Revaluation Posted"; Boolean)
         {
             Caption = 'Revaluation Posted';
-            DataClassification = CustomerContent;
         }
         field(1000; Inventory; Decimal)
         {

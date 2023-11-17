@@ -17,10 +17,10 @@ codeunit 5079376 "BET FN Document Lines Check"
         PurchaseLine: Record "Purchase Line";
         SalesLine: Record "Sales Line";
         TransferLine: Record "Transfer Line";
-        xRecordRef: RecordRef;
-        xFieldRef: FieldRef;
         RecordRef: RecordRef;
+        xRecordRef: RecordRef;
         FieldRef: FieldRef;
+        xFieldRef: FieldRef;
         RecordVariantIsNotAValidRecordErr: Label 'The parameter RecordVariant or xRecordVariant does not contain a vaild Record.';
         NotAllowedToModifyErr: Label 'You are not allowed to modify the field %1 in %2 "%3" because the field %4 has the value %5. The value has to be %6.\If you have already released or posted the document, you are not allowed to modify the item variant related fields anymore.', Comment = '%1 Fieldcaption, %2 Tablecaption, %3 LineNo, %4 Fieldcaption, %5 is-Fieldvalue, %6 should-fieldvalue';
     begin

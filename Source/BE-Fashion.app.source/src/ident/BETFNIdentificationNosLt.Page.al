@@ -8,7 +8,7 @@ page 5079202 "BET FN Identification Nos Lt"
 
     ApplicationArea = All;
     Caption = 'Ident Numbers List';
-    CardPageID = "BET FN Identification Card";
+    CardPageId = "BET FN Identification Card";
     DataCaptionFields = "No.";
     Editable = false;
     PageType = List;
@@ -17,84 +17,70 @@ page 5079202 "BET FN Identification Nos Lt"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                 }
                 field("Main Ident No."; Rec."Main Ident No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Main Ident No.';
+                    ToolTip = 'Specifies the Main Ident No.';
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No.';
+                    ToolTip = 'Specifies the Document No.';
                     Visible = false;
                 }
                 field("Posting Date"; Rec."Posting Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Posting Date.';
+                    ToolTip = 'Specifies the Posting Date.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Ident Numbers Type"; Rec."Ident Numbers Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Ident Numbers Type.';
+                    ToolTip = 'Specifies the Ident Numbers Type.';
                 }
                 field("Vendor No."; Rec."Vendor No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor No.';
+                    ToolTip = 'Specifies the Vendor No.';
                 }
                 field("Vendor Item No."; Rec."Vendor Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Item No.';
+                    ToolTip = 'Specifies the Vendor Item No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour.';
+                    ToolTip = 'Specifies the Colour.';
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
                 }
                 field(Size; Rec.Size)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size.';
+                    ToolTip = 'Specifies the Size.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -102,21 +88,20 @@ page 5079202 "BET FN Identification Nos Lt"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Ident Number")
             {
                 Caption = 'Ident Number';
                 action("&Statistics")
                 {
-                    ApplicationArea = All;
                     Caption = 'Statistics';
                     ToolTip = 'Statistics';
                     Image = Statistics;
-                    RunObject = Page "BET FN ID Crd Stats";
+                    RunObject = page "BET FN ID Crd Stats";
                     RunPageLink = "No." = field("No.");
                     RunPageView = sorting("No.");
-                    ShortCutKey = 'F7';
+                    ShortcutKey = 'F7';
                 }
                 group(Posten)
                 {
@@ -129,7 +114,6 @@ page 5079202 "BET FN Identification Nos Lt"
                     Enabled = false;
                     action("&Remaining Quantity")
                     {
-                        ApplicationArea = All;
                         Caption = 'Remaining Quantity';
                         ToolTip = 'Remaining Quantity';
                         Image = ItemLedger;
@@ -146,7 +130,6 @@ page 5079202 "BET FN Identification Nos Lt"
                     }
                     action("&All Entries")
                     {
-                        ApplicationArea = All;
                         Caption = 'All Entries';
                         ToolTip = 'All Entries';
                         Image = ItemLedger;
@@ -168,9 +151,8 @@ page 5079202 "BET FN Identification Nos Lt"
                     Image = Entries;
                     action("&Remaining Quantity2")
                     {
-                        ApplicationArea = All;
                         Caption = 'Remaining Quantity';
-                        Tooltip = 'Remaining Quantity.';
+                        ToolTip = 'Remaining Quantity.';
                         Image = ItemLedger;
 
                         trigger OnAction()
@@ -180,9 +162,8 @@ page 5079202 "BET FN Identification Nos Lt"
                     }
                     action("&All Entries2")
                     {
-                        ApplicationArea = All;
                         Caption = 'All Entries';
-                        Tooltip = 'All Entries.';
+                        ToolTip = 'All Entries.';
                         Image = ItemLedger;
 
                         trigger OnAction()

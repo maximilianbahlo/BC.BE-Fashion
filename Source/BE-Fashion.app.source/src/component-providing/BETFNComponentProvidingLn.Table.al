@@ -7,28 +7,25 @@ table 5407833 "BET FN Component Providing Ln"
     // beterna MTH 25.07.18 erstellt für Komponentenbeistellung (KBS)
 
     Caption = 'Component Providing Line';
-    DrillDownPageID = "BET FN Component Providing Lns";
-    LookupPageID = "BET FN Component Providing Lns";
+    DrillDownPageId = "BET FN Component Providing Lns";
+    LookupPageId = "BET FN Component Providing Lns";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
             Description = 'PK';
             TableRelation = "BET FN Component Providing Hdr"."No.";
         }
         field(2; "Line No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Line No.';
             Description = 'PK';
         }
         field(10; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -62,7 +59,6 @@ table 5407833 "BET FN Component Providing Ln"
         }
         field(11; "Item No. 2"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No. 2';
             TableRelation = Item."No. 2";
 
@@ -82,39 +78,34 @@ table 5407833 "BET FN Component Providing Ln"
         }
         field(12; Description; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(13; "Description 2"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description 2';
         }
         field(14; "Component Base Unit of Measure"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Component Base Unit of Measure';
             TableRelation = "Unit of Measure";
             ValidateTableRelation = false;
         }
         field(15; "Ident Numbers Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ident Numbers Type';
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
             OptionMembers = Default,"Single Ident","Group Ident",EAN;
         }
         field(20; "Variant Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
 
             trigger OnValidate()
             var
-                ItemVariant_LT: Record "Item Variant";
                 ColoursAssigned_LT: Record "BET FN Colours Assigned";
                 MaterialProvidingHeader_LT: Record "BET FN Component Providing Hdr";
+                ItemVariant_LT: Record "Item Variant";
                 ComponentProvidingMgt_LC: Codeunit "BET FN Component Providing Mgt";
             begin
                 TestField("Providing Registered", false);
@@ -144,9 +135,8 @@ table 5407833 "BET FN Component Providing Ln"
         }
         field(21; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
-            TableRelation = "BET FN Size Runs Assigned"."Size Run" WHERE("Item No." = field("Item No."));
+            TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
 
             trigger OnValidate()
             begin
@@ -156,7 +146,6 @@ table 5407833 "BET FN Component Providing Ln"
         }
         field(22; Size; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = if ("Size Run" = filter(<> '')) "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"))
             else
@@ -170,7 +159,6 @@ table 5407833 "BET FN Component Providing Ln"
         }
         field(23; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
 
@@ -187,18 +175,15 @@ table 5407833 "BET FN Component Providing Ln"
         }
         field(24; "Colour Description"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Description';
         }
         field(30; "Providing Unit of Measure"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Providing Unit of Measure';
             TableRelation = "Item Unit of Measure".Code where("Item No." = field("Item No."));
         }
         field(31; "Qty. per Unit of Measure"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Qty. per Unit of Measure';
             DecimalPlaces = 0 : 5;
             Editable = false;
@@ -208,33 +193,28 @@ table 5407833 "BET FN Component Providing Ln"
         {
 
             Caption = 'Component Location Code';
-            DataClassification = CustomerContent;
             TableRelation = Location;
         }
         field(100; "Quantity Reqiured (Base)"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity Reqiured (Base)';
             DecimalPlaces = 0 : 5;
         }
         field(101; "Inv.Qty. Vend. Location (Base)"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Inv. Qty. Vendor Location (Base)';
             DecimalPlaces = 0 : 5;
         }
         field(102; "Inv. Qty. Comp. Loc. (Base)"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Inv. Qty. Component Location (Base)';
             DecimalPlaces = 0 : 5;
         }
         field(103; "Quantity to Provide (Base)"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity to Provide (Base)';
             DecimalPlaces = 0 : 5;
@@ -246,7 +226,6 @@ table 5407833 "BET FN Component Providing Ln"
         }
         field(104; "Quantity to Transfer (Base)"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity to Transfer (Base)';
             DecimalPlaces = 0 : 5;
@@ -258,7 +237,6 @@ table 5407833 "BET FN Component Providing Ln"
         }
         field(105; "Qty. in Transf (Vendor) (Base)"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity in Transfer (Vendor) (Base)';
             DecimalPlaces = 0 : 5;
@@ -268,7 +246,6 @@ table 5407833 "BET FN Component Providing Ln"
 
             BlankZero = true;
             Caption = 'Quantity Provided (Base)';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
 
             trigger OnValidate()
@@ -278,28 +255,24 @@ table 5407833 "BET FN Component Providing Ln"
         }
         field(107; "Avail. Qty. (Vendor) (Base)"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Available Quantity (Vendor) (Base)';
             DecimalPlaces = 0 : 5;
         }
         field(108; "Balance to Provide"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Balance to Provide';
             DecimalPlaces = 0 : 5;
         }
         field(109; "Balance to Transfer"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Balance to Transfer';
             DecimalPlaces = 0 : 5;
         }
         field(110; "Quantity to Provide"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity to Provide';
             DecimalPlaces = 0 : 5;
@@ -312,7 +285,6 @@ table 5407833 "BET FN Component Providing Ln"
         }
         field(111; "Quantity to Transfer"; Decimal)
         {
-            DataClassification = CustomerContent;
             BlankZero = true;
             Caption = 'Quantity to Transfer';
             DecimalPlaces = 0 : 5;
@@ -328,7 +300,6 @@ table 5407833 "BET FN Component Providing Ln"
 
             BlankZero = true;
             Caption = 'Balance to Provide (Base)';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(113; "Balance to Transfer (Base)"; Decimal)
@@ -336,7 +307,6 @@ table 5407833 "BET FN Component Providing Ln"
 
             BlankZero = true;
             Caption = 'Balance to Transfer (Base)';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
         }
         field(114; "Quantity Provided"; Decimal)
@@ -344,7 +314,6 @@ table 5407833 "BET FN Component Providing Ln"
 
             BlankZero = true;
             Caption = 'Quantity Provided';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
 
             trigger OnValidate()
@@ -356,7 +325,6 @@ table 5407833 "BET FN Component Providing Ln"
         {
 
             Caption = 'Providing Registered';
-            DataClassification = CustomerContent;
         }
     }
 
@@ -440,11 +408,11 @@ table 5407833 "BET FN Component Providing Ln"
     local procedure CheckValues()
     var
         CorrectionQty_L: Decimal;
-        QuantityLessThanZeroErr: Label 'Quantity less than 0 is not allowed.';
-        QuantityProvideMustNotBeGreaterThanRequiredQuantityErr: Label 'Quantity to provide must not be greater than required quantity.';
-        QuantityProvideMustNotBeGreaterThanAvailableQuantityErr: Label 'Quantity to provide must not be greater than available quantity.';
-        QuantityToTransferMustNotBeGreaterThanInventoryQuantityErr: Label 'Quantity to transfer must not be greater than inventory quantity (material location).';
         InvalidQuantityErr: Label '%1 is invalid. Change Quantities?', Comment = '%1';
+        QuantityLessThanZeroErr: Label 'Quantity less than 0 is not allowed.';
+        QuantityProvideMustNotBeGreaterThanAvailableQuantityErr: Label 'Quantity to provide must not be greater than available quantity.';
+        QuantityProvideMustNotBeGreaterThanRequiredQuantityErr: Label 'Quantity to provide must not be greater than required quantity.';
+        QuantityToTransferMustNotBeGreaterThanInventoryQuantityErr: Label 'Quantity to transfer must not be greater than inventory quantity (material location).';
     begin
         TestField("Providing Registered", false);
 

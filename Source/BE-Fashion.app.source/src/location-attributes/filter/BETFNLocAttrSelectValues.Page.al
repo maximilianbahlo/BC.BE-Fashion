@@ -4,17 +4,17 @@ page 5138665 "BET FN Loc Attr Select Values"
     DataCaptionExpression = '';
     PageType = StandardDialog;
     SourceTable = "BET FN Loc Attr Value";
+    ApplicationArea = "Basic, Suite";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control2)
             {
                 ShowCaption = false;
                 field(Value; Rec.Value)
                 {
-                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies the value of the option.';
                 }
             }

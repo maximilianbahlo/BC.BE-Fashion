@@ -5,26 +5,23 @@
 table 5138671 "BET FN Colour Position"
 {
     Caption = 'Colour Position';
-    DrillDownPageID = "BET FN Colour Position";
-    LookupPageID = "BET FN Colour Position";
+    DrillDownPageId = "BET FN Colour Position";
+    LookupPageId = "BET FN Colour Position";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(2; "Colour Position"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Position';
         }
         field(3; Description; Text[25])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(4; Material; Code[10])
@@ -81,11 +78,11 @@ table 5138671 "BET FN Colour Position"
 
     procedure CopyPositionsFormItem(var ItemNo_P: Code[20])
     var
-        Item_LT: Record Item;
-        ColourPosition_LT: Record "BET FN Colour Position";
         ColourPosition2_LT: Record "BET FN Colour Position";
-        ColourPositionText_LT: Record "BET FN Colour Position Text";
+        ColourPosition_LT: Record "BET FN Colour Position";
         ColourPositionText2_LT: Record "BET FN Colour Position Text";
+        ColourPositionText_LT: Record "BET FN Colour Position Text";
+        Item_LT: Record Item;
         ColourPositionsWillBeDeletedQst: Label 'There are colour positions for this item, which will be deleted. Continue?';
     begin
         Item_LT.Reset();

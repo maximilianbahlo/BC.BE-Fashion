@@ -15,56 +15,47 @@ page 5407783 "BET FN EDI Partner IN Ords Typ"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the EDI Partner Code.';
+                    ToolTip = 'Specifies the EDI Partner Code.';
                 }
                 field("Order Type IN ORDERS"; Rec."Order Type IN ORDERS")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Type for IN ORDER-documents.';
+                    ToolTip = 'Specifies the Order Type for IN ORDER-documents.';
                 }
                 field("Order Type (variable)"; Rec."Order Type (variable)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Type (variable).';
+                    ToolTip = 'Specifies the Order Type (variable).';
                 }
                 field("Transfer Customer"; Rec."Transfer Customer")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if Customer is a Transfer Customer.';
+                    ToolTip = 'Specifies if Customer is a Transfer Customer.';
                 }
                 field("Preorder Order Type (variable)"; Rec."Preorder Order Type (variable)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Preorder Order Type (variable).';
+                    ToolTip = 'Specifies the Preorder Order Type (variable).';
                 }
                 field("Preorder Date Calculation"; Rec."Preorder Date Calculation")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Preorder Date Calculation Formula.';
+                    ToolTip = 'Specifies the Preorder Date Calculation Formula.';
                 }
                 field("No Sales Order Relase"; Rec."No Sales Order Relase")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if Sales Orders will be released.';
+                    ToolTip = 'Specifies if Sales Orders will be released.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079210; Notes)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079211; Links)
             {
-                ApplicationArea = All;
             }
         }
     }

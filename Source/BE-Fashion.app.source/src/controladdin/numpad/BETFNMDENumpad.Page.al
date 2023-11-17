@@ -11,14 +11,14 @@ page 5407675 "BET FN MDE Numpad"
     UsageCategory = None;
     Editable = false;
     DataCaptionExpression = '';
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             usercontrol(BETADDNumpad; "BET ADD Numpad")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin

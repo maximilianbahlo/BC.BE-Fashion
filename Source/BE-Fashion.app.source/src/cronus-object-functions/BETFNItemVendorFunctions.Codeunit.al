@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5232548 "BET FN Item Vendor Functions"
 {
-    // beterna KWE 09.08.2019 - angelegt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure SetItemVendorToUpperCase(var ItemVendor_PT: Record "Item Vendor")
     begin

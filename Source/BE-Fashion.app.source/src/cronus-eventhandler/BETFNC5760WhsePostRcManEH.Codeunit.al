@@ -7,25 +7,25 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
         CreateInvoice := NewCreateInvoice;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", "OnBeforeRun", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", OnBeforeRun, '', false, false)]
     local procedure OnBeforeRun(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; var SuppressCommit: Boolean)
     begin
         ClearWhseJnlBuffer();
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", "OnCodeOnAfterGetWhseRcptHeader", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", OnCodeOnAfterGetWhseRcptHeader, '', false, false)]
     local procedure OnCodeOnAfterGetWarehouseReceiptHeader(var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     begin
         FashionChecks(WarehouseReceiptHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", "OnAfterCode", '', true, true)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", OnAfterCode, '', true, true)]
     local procedure OnAfterCode(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; WarehouseReceiptLine: Record "Warehouse Receipt Line")
     begin
         ProcessAfterPosting(WarehouseReceiptHeader);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", "OnBeforePostWhseJnlLine", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Receipt", OnBeforePostWhseJnlLine, '', false, false)]
     local procedure OnBeforePostWhseJnlLine_FN(var PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header"; var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; var WhseReceiptLine: Record "Warehouse Receipt Line"; var TempTrackingSpecification: Record "Tracking Specification" temporary; var IsHandled: Boolean)
     begin
         // [general-whs] Nachgelagerte Lagerplatzpostenbuchung.
@@ -150,10 +150,10 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
     var
         PostedWhseReceiptLine: Record "Posted Whse. Receipt Line";
         TempPurchRcptHeader: Record "Purch. Rcpt. Header" temporary;
+        PurchRcptLine: Record "Purch. Rcpt. Line";
+        PurchaseHeader: Record "Purchase Header";
         SourcePurchaseHeader: Record "Purchase Header";
         TempPurchaseHeaderCreated: Record "Purchase Header" temporary;
-        PurchaseHeader: Record "Purchase Header";
-        PurchRcptLine: Record "Purch. Rcpt. Line";
         PurchGetReceipt: Codeunit "Purch.-Get Receipt";
         PurchaseInvoices: Page "Purchase Invoices";
     begin
@@ -289,17 +289,17 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
     /// <param name="PostedWhsRecNo_P"></param>
     procedure Transfer2Quality(PostedWhsRecNo: Code[20])
     var
+        TempAdviceHeader: Record "BET FN Advice Header" temporary;
+        AdviceLine: Record "BET FN Advice Line";
+        TempAdviceLine: Record "BET FN Advice Line" temporary;
+        ItemJnlLine: Record "Item Journal Line";
         PostedWhsRecHeader: Record "Posted Whse. Receipt Header";
         PostedWhsRecLine: Record "Posted Whse. Receipt Line";
-        ItemJnlLine: Record "Item Journal Line";
-        TempAdviceHeader: Record "BET FN Advice Header" temporary;
-        TempAdviceLine: Record "BET FN Advice Line" temporary;
-        AdviceLine: Record "BET FN Advice Line";
         AdviceMgt: Codeunit "BET FN Advice Mgt";
         ItemJnlPostLine: Codeunit "Item Jnl.-Post Line";
         Dialog: Dialog;
-        Index: Integer;
         Count: Integer;
+        Index: Integer;
         PostTransferQmLbl: Label 'Post transfer QM/2.Quality @1@@@@@@@@@@@@@';
     begin
         PostedWhsRecHeader.Get(PostedWhsRecNo);
@@ -369,10 +369,10 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
 
     procedure FashionWhsePostingForWhseReceive(var PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header"; var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; var WhseReceiptLine: Record "Warehouse Receipt Line"; var TempTrackingSpecification: Record "Tracking Specification" temporary; var IsHandled: Boolean)
     var
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         Location: Record Location;
         WarehouseJournalLine: Record "Warehouse Journal Line" temporary;
         WarehouseJournalLine2: Record "Warehouse Journal Line" temporary;
-        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         ItemTrackingManagement: Codeunit "Item Tracking Management";
         NextLineNo: Integer;
     begin
@@ -451,11 +451,11 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
     local procedure InsertTempWhseJnlLine(PostedWhseRcptLine: Record "Posted Whse. Receipt Line"; var WarehouseJournalLine: Record "Warehouse Journal Line" temporary)
     var
         WhseItemTrackingSetup: Record "Item Tracking Setup";
+        ItemUnitofMeasure: Record "Item Unit of Measure";
         Location: Record Location;
         SourceCodeSetup: Record "Source Code Setup";
-        ItemUnitofMeasure: Record "Item Unit of Measure";
-        ItemTrackingManagement: Codeunit "Item Tracking Management";
         BETFNWhsePostRcptFuncs: Codeunit "BET FN Whse Post Rcpt Funcs";
+        ItemTrackingManagement: Codeunit "Item Tracking Management";
         WMSManagement: Codeunit "WMS Management";
     begin
         // beterna SKe 14.06.2019

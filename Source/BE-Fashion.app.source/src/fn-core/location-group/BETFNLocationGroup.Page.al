@@ -12,38 +12,33 @@ page 5232546 "BET FN Location Group"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control5079206)
             {
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the location group code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the description of the location group.';
                 }
                 field("No. of Locations assigned"; Rec."No. of Locations assigned")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the number of assigned locations.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079201; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control5079200; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -51,18 +46,17 @@ page 5232546 "BET FN Location Group"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Locationgroup")
             {
                 Caption = 'Locationgroup';
                 action(Locations)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Locations';
+                    ToolTip = 'Locations';
                     Caption = 'Locations';
                     Image = View;
-                    RunObject = Page "BET FN Location Assigned";
+                    RunObject = page "BET FN Location Assigned";
                     RunPageLink = "Location Group Code" = field(Code);
                 }
             }

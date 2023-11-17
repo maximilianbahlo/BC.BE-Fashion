@@ -23,15 +23,14 @@ page 5407526 "BET FN Customer Search"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("Customer No. Filter"; CustomerSearch_GT."Customer No. Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer No. Filter.';
+                    ToolTip = 'Specifies the Customer No. Filter.';
                     Caption = 'Customer No. Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -47,20 +46,17 @@ page 5407526 "BET FN Customer Search"
                 }
                 field("Name Filter"; CustomerSearch_GT."Name Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer Name Filter.';
+                    ToolTip = 'Specifies the Customer Name Filter.';
                     Caption = 'Customer Name Filter';
                 }
                 field("Address Filter"; CustomerSearch_GT."Address Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer Address Filter.';
+                    ToolTip = 'Specifies the Customer Address Filter.';
                     Caption = 'Customer Address Filter';
                 }
                 field("Post Code Filter"; CustomerSearch_GT."Post Code Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Post Code Filter.';
+                    ToolTip = 'Specifies the Post Code Filter.';
                     Caption = 'Post Code Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -78,8 +74,7 @@ page 5407526 "BET FN Customer Search"
                 }
                 field("City Filter"; CustomerSearch_GT."City Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the City Filter.';
+                    ToolTip = 'Specifies the City Filter.';
                     Caption = 'City Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -97,8 +92,7 @@ page 5407526 "BET FN Customer Search"
                 }
                 field("Country/Region Filter"; CustomerSearch_GT."Country/Region Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Country/Region Filter.';
+                    ToolTip = 'Specifies the Country/Region Filter.';
                     Caption = 'Country Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -114,8 +108,7 @@ page 5407526 "BET FN Customer Search"
                 }
                 field("Season Filter"; CustomerSearch_GT."Season Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Season Filter.';
+                    ToolTip = 'Specifies the Season Filter.';
                     Caption = 'Season Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -133,8 +126,7 @@ page 5407526 "BET FN Customer Search"
                 }
                 field("Item No. Filter"; CustomerSearch_GT."Item No. Filter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No. Filter.';
+                    ToolTip = 'Specifies the Item No. Filter.';
                     Caption = 'Item No. Filter';
 
                     trigger OnAssistEdit()
@@ -160,14 +152,12 @@ page 5407526 "BET FN Customer Search"
                 }
                 field("Calc. Order"; CalcOrder_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if Sales Orders are calculated.';
+                    ToolTip = 'Specifies if Sales Orders are calculated.';
                     Caption = 'Calculate Sales Orders';
                 }
                 field("Calc. Item"; CalcItem_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if Items are calculated.';
+                    ToolTip = 'Specifies if Items are calculated.';
                     Caption = 'Calculate Items';
                 }
             }
@@ -176,44 +166,36 @@ page 5407526 "BET FN Customer Search"
                 ShowCaption = false;
                 field("Customer No."; Rec."Customer No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer No.';
+                    ToolTip = 'Specifies the Customer No.';
                 }
                 field(Name; Rec.Name)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Name.';
+                    ToolTip = 'Specifies the Name.';
                 }
                 field("Name 2"; Rec."Name 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Name 2.';
+                    ToolTip = 'Specifies the Name 2.';
                 }
                 field(Address; Rec.Address)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Address.';
+                    ToolTip = 'Specifies the Address.';
                 }
                 field("Address 2"; Rec."Address 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Address 2.';
+                    ToolTip = 'Specifies the Address 2.';
                     Visible = false;
                 }
                 field("Post Code"; Rec."Post Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Post Code.';
+                    ToolTip = 'Specifies the Post Code.';
                 }
                 field(City; Rec.City)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the City.';
+                    ToolTip = 'Specifies the City.';
                 }
                 field("Country/Region Code"; Rec."Country/Region Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Country/Region Code.';
+                    ToolTip = 'Specifies the Country/Region Code.';
                 }
             }
             group("Search Criteria")
@@ -221,15 +203,13 @@ page 5407526 "BET FN Customer Search"
                 Caption = 'Search Criteria';
                 field("Search Option"; SearchOption_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Search Criteria.';
+                    ToolTip = 'Specifies the Search Criteria.';
                     Caption = 'Match';
                     OptionCaption = 'Whole Field,Beginning of Field,Any Part of Field';
                 }
                 field("Respect Tall Small"; RespectTallSmall_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if a case-sensitive search should be performed.';
+                    ToolTip = 'Specifies if a case-sensitive search should be performed.';
                     Caption = 'Match Case';
 
                     trigger OnValidate()
@@ -242,30 +222,26 @@ page 5407526 "BET FN Customer Search"
                 }
                 field("Max No. Of Entries"; MaxNoOfEntries_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Max No. Of Entries.';
+                    ToolTip = 'Specifies the Max No. Of Entries.';
                     Caption = 'Max. No. of Entries';
                 }
                 field("No. Of Cust."; NoOfCust_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Customers.';
+                    ToolTip = 'Specifies the number of Customers.';
                     Caption = 'No. of Customers';
                     Importance = Promoted;
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(RelatedSalesOrder_Ctrl; "BET FN Reld Sales Ords FactB")
             {
-                ApplicationArea = All;
                 Caption = 'Assigned Sales Orders';
                 SubPageLink = "Sell-to Customer No." = field("Customer No.");
             }
             part(RelatedItems_Ctrl; "BET FN Related Items FactBox")
             {
-                ApplicationArea = All;
                 Caption = 'Assigned Items';
                 SubPageLink = "Customer No." = field("Customer No.");
             }
@@ -274,27 +250,25 @@ page 5407526 "BET FN Customer Search"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             action(Card)
             {
-                ApplicationArea = All;
                 Caption = 'Customer Card';
-                Tooltip = 'Customer Card';
+                ToolTip = 'Customer Card';
                 Image = View;
-                RunObject = Page "Customer Card";
+                RunObject = page "Customer Card";
                 RunPageLink = "No." = field("Customer No.");
             }
         }
-        area(processing)
+        area(Processing)
         {
             action(Search)
             {
-                ApplicationArea = All;
                 Caption = 'Search';
-                Tooltip = 'Search';
+                ToolTip = 'Search';
                 Image = Find;
-                ShortCutKey = 'F7';
+                ShortcutKey = 'F7';
 
                 trigger OnAction()
                 begin
@@ -304,9 +278,8 @@ page 5407526 "BET FN Customer Search"
             }
             action("Clear Filters")
             {
-                ApplicationArea = All;
                 Caption = 'Clear Filters';
-                Tooltip = 'Clear Filters';
+                ToolTip = 'Clear Filters';
                 Image = ClearFilter;
 
                 trigger OnAction()
@@ -316,66 +289,66 @@ page 5407526 "BET FN Customer Search"
             }
             action(NewSalesQuote)
             {
-                AccessByPermission = TableData "Sales Header" = RIM;
+                AccessByPermission = tabledata "Sales Header" = RIM;
                 ApplicationArea = Basic, Suite;
                 Caption = 'Sales Quote';
                 Image = NewSalesQuote;
-                RunObject = Page "Sales Quote";
-                RunPageLink = "Sell-to Customer No." = FIELD("Customer No.");
+                RunObject = page "Sales Quote";
+                RunPageLink = "Sell-to Customer No." = field("Customer No.");
                 RunPageMode = Create;
                 ToolTip = 'Offer items or services to a customer.';
             }
             action(NewSalesInvoice)
             {
-                AccessByPermission = TableData "Sales Header" = RIM;
+                AccessByPermission = tabledata "Sales Header" = RIM;
                 ApplicationArea = Basic, Suite;
                 Caption = 'Sales Invoice';
                 Image = NewSalesInvoice;
-                RunObject = Page "Sales Invoice";
+                RunObject = page "Sales Invoice";
                 RunPageLink = "Sell-to Customer No." = field("Customer No.");
                 RunPageMode = Create;
                 ToolTip = 'Create a sales invoice for the customer.';
             }
             action(NewSalesOrder)
             {
-                AccessByPermission = TableData "Sales Header" = RIM;
+                AccessByPermission = tabledata "Sales Header" = RIM;
                 ApplicationArea = Basic, Suite;
                 Caption = 'Sales Order';
                 Image = Document;
-                RunObject = Page "Sales Order";
+                RunObject = page "Sales Order";
                 RunPageLink = "Sell-to Customer No." = field("Customer No.");
                 RunPageMode = Create;
                 ToolTip = 'Create a sales order for the customer.';
             }
             action(NewSalesCreditMemo)
             {
-                AccessByPermission = TableData "Sales Header" = RIM;
+                AccessByPermission = tabledata "Sales Header" = RIM;
                 ApplicationArea = Basic, Suite;
                 Caption = 'Sales Credit Memo';
                 Image = CreditMemo;
-                RunObject = Page "Sales Credit Memo";
+                RunObject = page "Sales Credit Memo";
                 RunPageLink = "Sell-to Customer No." = field("Customer No.");
                 RunPageMode = Create;
                 ToolTip = 'Create a new sales credit memo to revert a posted sales invoice.';
             }
             action(NewSalesReturnOrder)
             {
-                AccessByPermission = TableData "Sales Header" = RIM;
+                AccessByPermission = tabledata "Sales Header" = RIM;
                 ApplicationArea = SalesReturnOrder;
                 Caption = 'Sales Return Order';
                 Image = ReturnOrder;
-                RunObject = Page "Sales Return Order";
+                RunObject = page "Sales Return Order";
                 RunPageLink = "Sell-to Customer No." = field("Customer No.");
                 RunPageMode = Create;
                 ToolTip = 'Create a new sales return order for items or services.';
             }
             action(NewReminder)
             {
-                AccessByPermission = TableData "Reminder Header" = RIM;
+                AccessByPermission = tabledata "Reminder Header" = RIM;
                 ApplicationArea = Suite;
                 Caption = 'Reminder';
                 Image = Reminder;
-                RunObject = Page Reminder;
+                RunObject = page Reminder;
                 RunPageLink = "Customer No." = field("Customer No.");
                 RunPageMode = Create;
                 ToolTip = 'Create a new reminder for the customer.';

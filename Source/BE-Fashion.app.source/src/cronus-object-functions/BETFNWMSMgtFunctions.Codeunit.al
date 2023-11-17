@@ -4,15 +4,7 @@
 /// </summary>
 codeunit 5079433 "BET FN WMS Mgt Functions"
 {
-    // beterna CLI 21.03.19 Objekt angelegt, Code-Isolierung: FN-Code aus COD7302 ausgelagert
-    // beterna CLI 15.05.19 Subscriber auf Standard-Event aus zukünftigem Release umgestellt
-    // beterna KWE 20.08.2019 "DeleteWhseActivRequest_FN", "OnBeforeInsert_FN", "OnBeforeDeleteRelatedWhseActivLines_FN" aus TAB5766 ausgelagert
 
-    // [pmde]
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure SetIsHandled_FN(var IsHandled_P: Boolean)
     begin

@@ -9,22 +9,20 @@ table 5138714 "BET FN Washing Labels Assigned"
     // beterna FD 09.03.17  - #864 Reihenfolgefeld für korrekte Sortierung lt. Textilkennzeichnungsgesetz
 
     Caption = 'Assigned Washing Labels';
-    DrillDownPageID = "BET FN Assigned Washing Labels";
-    LookupPageID = "BET FN Assigned Washing Labels";
+    DrillDownPageId = "BET FN Assigned Washing Labels";
+    LookupPageId = "BET FN Assigned Washing Labels";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             NotBlank = true;
             TableRelation = Item;
         }
         field(2; "Washing Label Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Washing Label Code';
             NotBlank = true;
             TableRelation = "BET FN Washing Labels";
@@ -53,15 +51,13 @@ table 5138714 "BET FN Washing Labels Assigned"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(10; Picture; BLOB)
+        field(10; Picture; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
         field(11; Sequence; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Sequence';
             Description = 'beterna FD 09.03.17';
         }
@@ -72,11 +68,11 @@ table 5138714 "BET FN Washing Labels Assigned"
         key(Key1; "Item No.", "Washing Label Code")
         {
             Clustered = true;
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
         key(Key2; Sequence)
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
     }
 

@@ -18,7 +18,7 @@ page 5138673 "BET FN Calculation"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -26,7 +26,7 @@ page 5138673 "BET FN Calculation"
                 field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No.';
+                    ToolTip = 'Specifies the Document No.';
 
                     trigger OnAssistEdit()
                     begin
@@ -37,12 +37,12 @@ page 5138673 "BET FN Calculation"
                 field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field(Season; Rec.Season)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Season.';
+                    ToolTip = 'Specifies the Season.';
 
                     trigger OnValidate()
                     begin
@@ -52,12 +52,12 @@ page 5138673 "BET FN Calculation"
                 field("Season Description"; Rec."Season Description")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Season Description.';
+                    ToolTip = 'Specifies the Season Description.';
                 }
                 field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
 
                     trigger OnValidate()
                     begin
@@ -67,19 +67,19 @@ page 5138673 "BET FN Calculation"
                 field("Item Description"; Rec."Item Description")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Description.';
+                    ToolTip = 'Specifies the Item Description.';
                 }
                 field("Start Date for Sales Price"; Rec."Start Date for Sales Price")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Start Date for Sales Price.';
+                    ToolTip = 'Specifies the Start Date for Sales Price.';
                 }
                 field(LastModifiedAt; Rec.SystemModifiedAt)
                 {
                     ApplicationArea = All;
                     Importance = Additional;
                     Caption = 'Last modified at';
-                    Tooltip = 'Specifies the last date and time that the document was updated.';
+                    ToolTip = 'Specifies the last date and time that the document was updated.';
                 }
                 field(LastModifiedBy; SystemModifiedByDisplayName)
                 {
@@ -87,14 +87,14 @@ page 5138673 "BET FN Calculation"
                     Importance = Additional;
                     Editable = false;
                     Caption = 'Last modified by';
-                    Tooltip = 'Specifies the last user who changed the document.';
+                    ToolTip = 'Specifies the last user who changed the document.';
                 }
                 field(CreatedAt; Rec.SystemCreatedAt)
                 {
                     ApplicationArea = All;
                     Importance = Additional;
                     Caption = 'Created at';
-                    Tooltip = 'Specifies the date and time that the document was created.';
+                    ToolTip = 'Specifies the date and time that the document was created.';
                 }
                 field(CreatedBy; SystemCreatedByDisplayName)
                 {
@@ -102,28 +102,28 @@ page 5138673 "BET FN Calculation"
                     Editable = false;
                     Importance = Additional;
                     Caption = 'Created by';
-                    Tooltip = 'Specifies the user who created the document.';
+                    ToolTip = 'Specifies the user who created the document.';
                 }
                 field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Status.';
+                    ToolTip = 'Specifies the Status.';
                     Caption = 'Status';
                 }
                 field("No. of Calc. per Item Season"; Rec."No. of Calc. per Item Season")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Nr. of calc. item season.';
+                    ToolTip = 'Specifies the Nr. of calc. item season.';
                 }
                 field("Calculation from Template"; Rec."Calculation from Template")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the calculation template.';
+                    ToolTip = 'Specifies the calculation template.';
                 }
                 field("Calculation Templ. Descr."; Rec."Calculation Templ. Descr.")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the description of the calculation template';
+                    ToolTip = 'Specifies the description of the calculation template';
                     AssistEdit = false;
                     DrillDown = false;
                     Lookup = false;
@@ -131,7 +131,7 @@ page 5138673 "BET FN Calculation"
                 field("Item Size Run"; Rec."Item Size Run")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the size run of the item.';
+                    ToolTip = 'Specifies the size run of the item.';
                     Visible = false;
                 }
             }
@@ -160,49 +160,49 @@ page 5138673 "BET FN Calculation"
                         field("Compare Code 1"; Rec."Compare Code 1")
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies the Compare Code 1.';
+                            ToolTip = 'Specifies the Compare Code 1.';
                             Editable = "Compare Code 1Editable";
                             ShowCaption = false;
                         }
                         field("Compare Code 2"; Rec."Compare Code 2")
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies the Compare Code 2.';
+                            ToolTip = 'Specifies the Compare Code 2.';
                             Editable = "Compare Code 2Editable";
                             ShowCaption = false;
                         }
                         field("Compare Code 3"; Rec."Compare Code 3")
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies the Compare Code 3.';
+                            ToolTip = 'Specifies the Compare Code 3.';
                             Editable = "Compare Code 3Editable";
                             ShowCaption = false;
                         }
                         field("Compare Code 4"; Rec."Compare Code 4")
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies the Compare Code 4.';
+                            ToolTip = 'Specifies the Compare Code 4.';
                             Editable = "Compare Code 4Editable";
                             ShowCaption = false;
                         }
                         field("Compare Code 5"; Rec."Compare Code 5")
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies the Compare Code 5.';
+                            ToolTip = 'Specifies the Compare Code 5.';
                             Editable = "Compare Code 5Editable";
                             ShowCaption = false;
                         }
                         field(Text000; PlaceholderLbl)
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Placeholder.';
+                            ToolTip = 'Placeholder.';
                             ShowCaption = false;
                             Visible = false;
                         }
                         field("Compare Type"; Rec."Compare Type")
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies the Compare Type.';
+                            ToolTip = 'Specifies the Compare Type.';
 
                             trigger OnValidate()
                             begin
@@ -212,7 +212,7 @@ page 5138673 "BET FN Calculation"
                         field("Base Amount Source"; Rec."Base Amount Source")
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies the Base Amount Source.';
+                            ToolTip = 'Specifies the Base Amount Source.';
                             Editable = "Base Amount SourceEditable";
                         }
                     }
@@ -222,56 +222,56 @@ page 5138673 "BET FN Calculation"
                         field("Description Calculation 1"; Rec."Description Calculation 1")
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies the Description Calculation 1.';
+                            ToolTip = 'Specifies the Description Calculation 1.';
                             Editable = DescriptionCalculation1Editabl;
                             ShowCaption = false;
                         }
                         field("Description Calculation 2"; Rec."Description Calculation 2")
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies the Description Calculation 2.';
+                            ToolTip = 'Specifies the Description Calculation 2.';
                             Editable = DescriptionCalculation2Editabl;
                             ShowCaption = false;
                         }
                         field("Description Calculation 3"; Rec."Description Calculation 3")
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies the Description Calculation 3.';
+                            ToolTip = 'Specifies the Description Calculation 3.';
                             Editable = DescriptionCalculation3Editabl;
                             ShowCaption = false;
                         }
                         field("Description Calculation 4"; Rec."Description Calculation 4")
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies the Description Calculation 4.';
+                            ToolTip = 'Specifies the Description Calculation 4.';
                             Editable = DescriptionCalculation4Editabl;
                             ShowCaption = false;
                         }
                         field("Description Calculation 5"; Rec."Description Calculation 5")
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies the Description Calculation 5.';
+                            ToolTip = 'Specifies the Description Calculation 5.';
                             Editable = DescriptionCalculation5Editabl;
                             ShowCaption = false;
                         }
                         field(Control5079215; PlaceholderLbl)
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies the Placeholder.';
+                            ToolTip = 'Specifies the Placeholder.';
                             ShowCaption = false;
                             Visible = false;
                         }
                         field(Control5079211; PlaceholderLbl)
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies the Placeholder.';
+                            ToolTip = 'Specifies the Placeholder.';
                             ShowCaption = false;
                             Visible = false;
                         }
                         field(Control1117300026; PlaceholderLbl)
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies the Placeholder.';
+                            ToolTip = 'Specifies the Placeholder.';
                             ShowCaption = false;
                             Visible = false;
                         }
@@ -283,51 +283,51 @@ page 5138673 "BET FN Calculation"
                         field("Total BOM Amount (LCY) 1"; Rec."Total BOM Amount (LCY) 1")
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies the Total BOM Amount (LCY) 1.';
+                            ToolTip = 'Specifies the Total BOM Amount (LCY) 1.';
                             ShowCaption = false;
                         }
                         field("Total BOM Amount (LCY) 2"; Rec."Total BOM Amount (LCY) 2")
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies the Total BOM Amount (LCY) 2.';
+                            ToolTip = 'Specifies the Total BOM Amount (LCY) 2.';
                             ShowCaption = false;
                         }
                         field("Total BOM Amount (LCY) 3"; Rec."Total BOM Amount (LCY) 3")
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies the Total BOM Amount (LCY) 3.';
+                            ToolTip = 'Specifies the Total BOM Amount (LCY) 3.';
                             ShowCaption = false;
                         }
                         field("Total BOM Amount (LCY) 4"; Rec."Total BOM Amount (LCY) 4")
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies the Total BOM Amount (LCY) 4.';
+                            ToolTip = 'Specifies the Total BOM Amount (LCY) 4.';
                             ShowCaption = false;
                         }
                         field("Total BOM Amount (LCY) 5"; Rec."Total BOM Amount (LCY) 5")
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies the Total BOM Amount (LCY) 5.';
+                            ToolTip = 'Specifies the Total BOM Amount (LCY) 5.';
                             ShowCaption = false;
                         }
                         field(Control5079216; PlaceholderLbl)
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies the Placeholder.';
+                            ToolTip = 'Specifies the Placeholder.';
                             ShowCaption = false;
                             Visible = false;
                         }
                         field(Control5079212; PlaceholderLbl)
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies the Placeholder.';
+                            ToolTip = 'Specifies the Placeholder.';
                             ShowCaption = false;
                             Visible = false;
                         }
                         field(Control1117300024; PlaceholderLbl)
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies the Placeholder.';
+                            ToolTip = 'Specifies the Placeholder.';
                             Visible = false;
                         }
                     }
@@ -338,58 +338,58 @@ page 5138673 "BET FN Calculation"
                         field("Create Sales Price Calc 1"; Rec."Create Sales Price Calc 1")
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies if the sales price should be created.';
+                            ToolTip = 'Specifies if the sales price should be created.';
                             Editable = true;
                             ShowCaption = false;
                         }
                         field("Create Sales Price Calc 2"; Rec."Create Sales Price Calc 2")
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies if the sales price should be created.';
+                            ToolTip = 'Specifies if the sales price should be created.';
                             ShowCaption = false;
                         }
                         field("Create Sales Price Calc 3"; Rec."Create Sales Price Calc 3")
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies if the sales price should be created.';
+                            ToolTip = 'Specifies if the sales price should be created.';
                             ShowCaption = false;
                         }
                         field("Create Sales Price Calc 4"; Rec."Create Sales Price Calc 4")
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies if the sales price should be created.';
+                            ToolTip = 'Specifies if the sales price should be created.';
                             ShowCaption = false;
                         }
                         field("Create Sales Price Calc 5"; Rec."Create Sales Price Calc 5")
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies if the sales price should be created.';
+                            ToolTip = 'Specifies if the sales price should be created.';
                             ShowCaption = false;
                         }
                         field(Control5079217; PlaceholderLbl)
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies the Placeholder.';
+                            ToolTip = 'Specifies the Placeholder.';
                             Visible = false;
                         }
                         field(Control5079213; PlaceholderLbl)
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies the Placeholder.';
+                            ToolTip = 'Specifies the Placeholder.';
                             ShowCaption = false;
                             Visible = false;
                         }
                         field(Control5079209; PlaceholderLbl)
                         {
                             ApplicationArea = All;
-                            Tooltip = 'Specifies the Placeholder.';
+                            ToolTip = 'Specifies the Placeholder.';
                             Visible = false;
                         }
                     }
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
@@ -406,7 +406,7 @@ page 5138673 "BET FN Calculation"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group(Print)
             {
@@ -416,7 +416,7 @@ page 5138673 "BET FN Calculation"
                 {
                     ApplicationArea = All;
                     Caption = 'Calculationsheet';
-                    Tooltip = 'Calculationsheet';
+                    ToolTip = 'Calculationsheet';
                     Image = Calculate;
 
                     trigger OnAction()
@@ -436,7 +436,7 @@ page 5138673 "BET FN Calculation"
                 {
                     ApplicationArea = All;
                     Caption = 'Fill Calculation BOM from BOM';
-                    Tooltip = 'Fill Calculation BOM from BOM';
+                    ToolTip = 'Fill Calculation BOM from BOM';
                     Image = BOM;
 
                     trigger OnAction()
@@ -450,7 +450,7 @@ page 5138673 "BET FN Calculation"
                 {
                     ApplicationArea = All;
                     Caption = 'Import Template';
-                    Tooltip = 'Import Template';
+                    ToolTip = 'Import Template';
                     Image = Import;
 
                     trigger OnAction()
@@ -476,9 +476,9 @@ page 5138673 "BET FN Calculation"
                 {
                     ApplicationArea = All;
                     Caption = 'Update Calculation';
-                    Tooltip = 'Update Calculation';
+                    ToolTip = 'Update Calculation';
                     Image = Refresh;
-                    ShortCutKey = 'F9';
+                    ShortcutKey = 'F9';
 
                     trigger OnAction()
                     var
@@ -497,7 +497,7 @@ page 5138673 "BET FN Calculation"
                 {
                     ApplicationArea = All;
                     Caption = 'Create Sales Prices';
-                    Tooltip = 'Create Sales Prices';
+                    ToolTip = 'Create Sales Prices';
                     Image = SalesPrices;
 
                     trigger OnAction()
@@ -512,7 +512,7 @@ page 5138673 "BET FN Calculation"
                 }
                 action(SalesPriceLists)
                 {
-                    AccessByPermission = TableData "Sales Price Access" = R;
+                    AccessByPermission = tabledata "Sales Price Access" = R;
                     ApplicationArea = Basic, Suite;
                     Caption = 'Show Sales Prices';
                     Image = Price;
@@ -585,8 +585,7 @@ page 5138673 "BET FN Calculation"
     end;
 
     var
-        VendorName_G: Text;
-        PlaceholderLbl: Label 'Placeholder';
+        "Base Amount SourceEditable": Boolean;
         "Compare Code 1Editable": Boolean;
         "Compare Code 2Editable": Boolean;
         "Compare Code 3Editable": Boolean;
@@ -597,9 +596,10 @@ page 5138673 "BET FN Calculation"
         DescriptionCalculation3Editabl: Boolean;
         DescriptionCalculation4Editabl: Boolean;
         DescriptionCalculation5Editabl: Boolean;
-        "Base Amount SourceEditable": Boolean;
-        SystemModifiedByDisplayName: Text;
+        PlaceholderLbl: Label 'Placeholder';
         SystemCreatedByDisplayName: Text;
+        SystemModifiedByDisplayName: Text;
+        VendorName_G: Text;
 
     procedure SetTextValues()
     var
@@ -668,7 +668,7 @@ page 5138673 "BET FN Calculation"
 
     local procedure UpdateUserDisplayName()
     var
-        User: Record "User";
+        User: Record User;
     begin
         // SKe 24.08.2021
         Clear(SystemCreatedByDisplayName);

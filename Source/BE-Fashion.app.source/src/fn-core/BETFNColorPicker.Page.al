@@ -6,6 +6,7 @@ page 5079337 "BET FN Color Picker"
     PageType = CardPart;
     UsageCategory = None;
     SourceTable = "BET FN Colour";
+    ApplicationArea = All;
 
     layout
     {
@@ -13,7 +14,6 @@ page 5079337 "BET FN Color Picker"
         {
             usercontrol(BETFNColorPicker; "BET ADD ColorPicker")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin

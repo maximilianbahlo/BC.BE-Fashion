@@ -15,56 +15,47 @@ page 5079219 "BET FN Statistic Colours"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field(Picture; Rec.Picture)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture.';
+                    ToolTip = 'Specifies the Picture.';
                 }
                 field("RGB Value"; Rec."RGB Value")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the RGB-Value.';
+                    ToolTip = 'Specifies the RGB-Value.';
                 }
                 field("RGB Value (Red)"; Rec."RGB Value (Red)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the RGB-Value (Red).';
+                    ToolTip = 'Specifies the RGB-Value (Red).';
                 }
                 field("RGB Value (Green)"; Rec."RGB Value (Green)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the RGB-Value (Green).';
+                    ToolTip = 'Specifies the RGB-Value (Green).';
                 }
                 field("RGB Value (Blue)"; Rec."RGB Value (Blue)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the RGB-Value (Blue).';
+                    ToolTip = 'Specifies the RGB-Value (Blue).';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079205; Notes)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079206; Links)
             {
-                ApplicationArea = All;
             }
         }
     }

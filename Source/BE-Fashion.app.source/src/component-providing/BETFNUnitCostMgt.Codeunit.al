@@ -2,8 +2,8 @@ codeunit 5079351 "BET FN Unit Cost Mgt."
 {
     procedure GetFNUnitCost(ItemNo: Code[20]; ColorCode: Code[20]; VariantCode: Code[20]; Startdate: Date; Season: Code[20]; var BETFNStandardUnitCost: Record "BET FN Standard Unit Cost"): Boolean
     var
-        Item: Record Item;
         BETFNProvidingSetup: Record "BET FN Providing Setup";
+        Item: Record Item;
     begin
         if not Item.Get(ItemNo) then
             exit(false);

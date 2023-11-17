@@ -4,22 +4,7 @@
 /// </summary>
 codeunit 5138721 "BET FN Phys Invt Rec Ln Func"
 {
-    // CLI 31.07.2019 - Objekt angelegt, Code-Isolierung: - FN-Funktionen aus TAB5878 "Phys. Invt. Record Line" ausgelagert, Funktionsaufrufe angepasst:
-    //                                                    - GetVariant_FN
-    //                                                    - CheckChangeOK_FN
-    //                                                    - GetEANValues_FN
-    //                                                    - GetEAN_FN
-    //                                                     - Kommentare aus TAB5878 "Phys. Invt. Record Line" übernommen:
-    // USC 15.10.2015 - Anpassungen an neues Farbdatenmodell
-    // SF  22.02.2016 - Zentrale EAN FKT.
-    // CLI 23.08.2019 - Code-Isolierung: - FN-Code aus TAB5878 "Phys. Invt. Record Line" ausgelagert.
-    // KWE 06.01.2020 - Event aus bc15cu2 übernommen.
-    // FD  16.07.2021 - Anp. GetVariant_FN() begin/end fix FN Ticket 1583 #14998..
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure GetVariant_FN(var PhysInvRecLine_PT: Record "Phys. Invt. Record Line")
     var

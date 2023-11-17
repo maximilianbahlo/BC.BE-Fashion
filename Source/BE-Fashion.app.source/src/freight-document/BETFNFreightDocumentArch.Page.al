@@ -16,14 +16,14 @@ page 5407856 "BET FN Freight Document Arch"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Allgemein)
             {
                 field("No."; Rec."No.")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
                     begin
@@ -34,33 +34,33 @@ page 5407856 "BET FN Freight Document Arch"
                 field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Shipping Agent Code"; Rec."Shipping Agent Code")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipping Agent Code.';
+                    ToolTip = 'Specifies the Shipping Agent Code.';
                     ShowMandatory = true;
                 }
                 field("Shipping Agent Name"; Rec."Shipping Agent Name")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipping Agent Name.';
+                    ToolTip = 'Specifies the Shipping Agent Name.';
                 }
                 field("Shipping Agent Service Code"; Rec."Shipping Agent Service Code")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipping Agent Service Code.';
+                    ToolTip = 'Specifies the Shipping Agent Service Code.';
                 }
                 field("Customer No."; Rec."Customer No.")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Customer No.';
+                    ToolTip = 'Specifies the Customer No.';
                 }
                 field("Shipment Date Filter"; Rec."Shipment Date Filter")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipment Date Filter.';
+                    ToolTip = 'Specifies the Shipment Date Filter.';
                     ShowMandatory = true;
                 }
                 group(Beleginformation)
@@ -68,28 +68,28 @@ page 5407856 "BET FN Freight Document Arch"
                     field("License plate truck"; Rec."License plate truck")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the License plate truck.';
+                        ToolTip = 'Specifies the License plate truck.';
                     }
                     field("Seal Number"; Rec."Seal Number")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Seal Number.';
+                        ToolTip = 'Specifies the Seal Number.';
                     }
                     field("Total Quantity"; Rec."Total Quantity")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Total Quantity.';
+                        ToolTip = 'Specifies the Total Quantity.';
                     }
                     field("Total Weight"; Rec."Total Weight")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Total Weight.';
+                        ToolTip = 'Specifies the Total Weight.';
                     }
                 }
                 field(Status; Rec.Status)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Status.';
+                    ToolTip = 'Specifies the Status.';
                 }
             }
             part(Control5079249; "BET FN Freight Doc Subp Arch")
@@ -102,18 +102,18 @@ page 5407856 "BET FN Freight Document Arch"
                 field("Logistic Document are to post"; Rec."Logistic Document are to post")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if the logistic document should be posted.';
+                    ToolTip = 'Specifies if the logistic document should be posted.';
                     Editable = false;
                 }
                 field("All Lines are posted"; Rec."All Lines are posted")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies that all lines are posted.';
+                    ToolTip = 'Specifies that all lines are posted.';
                 }
                 field("Error in Lines"; Rec."Error in Lines")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies that an error exists in the lines.';
+                    ToolTip = 'Specifies that an error exists in the lines.';
                 }
                 group(Control5079246)
                 {
@@ -121,17 +121,17 @@ page 5407856 "BET FN Freight Document Arch"
                     field("Registering Date"; Rec."Registering Date")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Registering Date.';
+                        ToolTip = 'Specifies the Registering Date.';
                     }
                     field("Registering Time"; Rec."Registering Time")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Registering Time.';
+                        ToolTip = 'Specifies the Registering Time.';
                     }
                     field("Registering by User"; Rec."Registering by User")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the user that has registered the document.';
+                        ToolTip = 'Specifies the user that has registered the document.';
                     }
                 }
                 group(Control5079227)
@@ -140,17 +140,17 @@ page 5407856 "BET FN Freight Document Arch"
                     field("Created Date"; Rec."Created Date")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the creation date.';
+                        ToolTip = 'Specifies the creation date.';
                     }
                     field("Created Time"; Rec."Created Time")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the Creation Time.';
+                        ToolTip = 'Specifies the Creation Time.';
                     }
                     field("Created by user"; Rec."Created by user")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the creating user.';
+                        ToolTip = 'Specifies the creating user.';
                     }
                 }
                 group(Control5079223)
@@ -159,17 +159,17 @@ page 5407856 "BET FN Freight Document Arch"
                     field("Printed Date"; Rec."Printed Date")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the printing date.';
+                        ToolTip = 'Specifies the printing date.';
                     }
                     field("Printed Time"; Rec."Printed Time")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the printing time.';
+                        ToolTip = 'Specifies the printing time.';
                     }
                     field("Printed by user"; Rec."Printed by user")
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Specifies the printing user.';
+                        ToolTip = 'Specifies the printing user.';
                     }
                 }
             }
@@ -179,52 +179,52 @@ page 5407856 "BET FN Freight Document Arch"
                 field("Ship-to Name"; Rec."Ship-to Name")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Ship-to Name.';
+                    ToolTip = 'Specifies the Ship-to Name.';
                 }
                 field("Ship-to Name 2"; Rec."Ship-to Name 2")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Ship-to Name 2.';
+                    ToolTip = 'Specifies the Ship-to Name 2.';
                 }
                 field("Ship-to Name 3"; Rec."Ship-to Name 3")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Ship-to Name 3.';
+                    ToolTip = 'Specifies the Ship-to Name 3.';
                 }
                 field(Control5079215; Rec."Ship-to Address")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Ship-to Address.';
+                    ToolTip = 'Specifies the Ship-to Address.';
                 }
                 field("Ship-to Address 2"; Rec."Ship-to Address 2")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Ship-to Address 2.';
+                    ToolTip = 'Specifies the Ship-to Address 2.';
                 }
                 field("Ship-to City"; Rec."Ship-to City")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Ship-to City.';
+                    ToolTip = 'Specifies the Ship-to City.';
                 }
                 field("Ship-to Contact"; Rec."Ship-to Contact")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Ship-to Contact.';
+                    ToolTip = 'Specifies the Ship-to Contact.';
                 }
                 field("Ship-to Post Code"; Rec."Ship-to Post Code")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Ship-to Post Code.';
+                    ToolTip = 'Specifies the Ship-to Post Code.';
                 }
                 field("Ship-to County"; Rec."Ship-to County")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Ship-to County.';
+                    ToolTip = 'Specifies the Ship-to County.';
                 }
                 field("Ship-to Country/Region Code"; Rec."Ship-to Country/Region Code")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Ship-to Country/Region Code.';
+                    ToolTip = 'Specifies the Ship-to Country/Region Code.';
                 }
             }
             group(Control5079208)
@@ -233,46 +233,46 @@ page 5407856 "BET FN Freight Document Arch"
                 field("Sender Name"; Rec."Sender Name")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Sender Name.';
+                    ToolTip = 'Specifies the Sender Name.';
                 }
                 field("Sender Name 2"; Rec."Sender Name 2")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Sender Name 2.';
+                    ToolTip = 'Specifies the Sender Name 2.';
                 }
                 field("Sender Address"; Rec."Sender Address")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Sender Address.';
+                    ToolTip = 'Specifies the Sender Address.';
                 }
                 field("Sender Address 2"; Rec."Sender Address 2")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Sender Address 2.';
+                    ToolTip = 'Specifies the Sender Address 2.';
                 }
                 field("Sender City"; Rec."Sender City")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Sender City.';
+                    ToolTip = 'Specifies the Sender City.';
                 }
                 field("Sender Post Code"; Rec."Sender Post Code")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Sender Post Code.';
+                    ToolTip = 'Specifies the Sender Post Code.';
                 }
                 field("Sender County"; Rec."Sender County")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Sender County.';
+                    ToolTip = 'Specifies the Sender County.';
                 }
                 field("Sender Country/Region Code"; Rec."Sender Country/Region Code")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Sender Country/Region Code.';
+                    ToolTip = 'Specifies the Sender Country/Region Code.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
@@ -287,7 +287,7 @@ page 5407856 "BET FN Freight Document Arch"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("&Print")
             {
@@ -296,7 +296,7 @@ page 5407856 "BET FN Freight Document Arch"
                 {
                     ApplicationArea = All;
                     Caption = 'Print Load List';
-                    Tooltip = 'Print Load List';
+                    ToolTip = 'Print Load List';
                     Image = PrintDocument;
 
                     trigger OnAction()
@@ -319,9 +319,9 @@ page 5407856 "BET FN Freight Document Arch"
                 {
                     ApplicationArea = Warehouse;
                     Caption = 'Post';
-                    Tooltip = 'Post';
+                    ToolTip = 'Post';
                     Image = PostDocument;
-                    ShortCutKey = 'F9';
+                    ShortcutKey = 'F9';
 
                     trigger OnAction()
                     var

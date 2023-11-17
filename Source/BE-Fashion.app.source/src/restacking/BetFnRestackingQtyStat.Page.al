@@ -11,10 +11,11 @@ page 5594121 "BET FN Restacking Qty. Stat."
     PageType = Worksheet;
     SourceTable = "BET FN Restacking Stat. Temp";
     SourceTableTemporary = true;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
@@ -23,39 +24,32 @@ page 5594121 "BET FN Restacking Qty. Stat."
                 field(Description; Rec.Description)
                 {
                     ToolTip = 'Specifies the Description.';
-                    ApplicationArea = All;
                 }
                 field("Code"; Rec.Code)
                 {
                     Visible = false;
                     ToolTip = 'Specifies the Code.';
-                    ApplicationArea = All;
                 }
                 field(Grouping; Rec.Grouping)
                 {
                     Visible = false;
                     ToolTip = 'Specifies the Grouping.';
-                    ApplicationArea = All;
                 }
                 field(Quantity; Rec.Quantity)
                 {
                     ToolTip = 'Specifies the Quantity.';
-                    ApplicationArea = All;
                 }
                 field(InventoryOld; Rec."Inventory old")
                 {
                     ToolTip = 'Specifies the Location Inventory old.';
-                    ApplicationArea = All;
                 }
                 field(InventoryNew; Rec."Inventory new")
                 {
                     ToolTip = 'Specifies the Location Inventory new.';
-                    ApplicationArea = All;
                 }
                 field(ToLocationCount; Rec."No. of To-Locations")
                 {
                     ToolTip = 'Specifies the No. of To-Locations.';
-                    ApplicationArea = All;
                 }
             }
         }
@@ -63,7 +57,7 @@ page 5594121 "BET FN Restacking Qty. Stat."
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("Functions Group")
             {
@@ -72,7 +66,6 @@ page 5594121 "BET FN Restacking Qty. Stat."
                 {
                     Caption = 'Edit Quantities';
                     Image = EditAdjustments;
-                    ApplicationArea = All;
                     ToolTip = 'Edit Quantities.';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action EditQuantities2';
@@ -90,7 +83,6 @@ page 5594121 "BET FN Restacking Qty. Stat."
                     Caption = 'Calculate Values';
                     ToolTip = 'Calculate Values.';
                     Image = Calculate;
-                    ApplicationArea = All;
 
                     trigger OnAction()
                     begin
@@ -110,8 +102,6 @@ page 5594121 "BET FN Restacking Qty. Stat."
                 {
                     Caption = 'Edit Quantities';
                     Image = EditAdjustments;
-
-                    ApplicationArea = All;
                     ToolTip = 'Edit Quantities.';
 
                     trigger OnAction()
@@ -123,7 +113,6 @@ page 5594121 "BET FN Restacking Qty. Stat."
                 {
                     Caption = 'Calculate Values';
                     Image = Calculate;
-                    ApplicationArea = All;
                     ToolTip = 'Calculate Values.';
                     ObsoleteState = Pending;
                     ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Calculate Values';
@@ -166,10 +155,10 @@ page 5594121 "BET FN Restacking Qty. Stat."
     end;
 
     var
-        DocumentNo_G: Code[20];
         FromLocation_G: Boolean;
         FromLocationCode: Code[10];
         ToLocationCode: Code[10];
+        DocumentNo_G: Code[20];
 
     procedure SetLocations(FromLocationCode2: Code[10]; ToLocationCode2: Code[10])
     begin
@@ -186,11 +175,11 @@ page 5594121 "BET FN Restacking Qty. Stat."
     procedure Calculate(DocumentNo_P: Code[20]; FromLocation_P: Boolean)
     var
         RestackingInboundQuantity_LT: Record "BET FN Restacking Inbound";
-        Dia_L: Dialog;
-        CalcValues_Lbl: Label 'Calculate Values...\@1@@@@@@@@@@@@@@@@@@@@@@@@';
-        TotalCount_L: Integer;
-        ActCount_L: Integer;
         LastUpdate_L: DateTime;
+        Dia_L: Dialog;
+        ActCount_L: Integer;
+        TotalCount_L: Integer;
+        CalcValues_Lbl: Label 'Calculate Values...\@1@@@@@@@@@@@@@@@@@@@@@@@@';
     begin
         if DocumentNo_P = '' then
             exit;
@@ -224,19 +213,19 @@ page 5594121 "BET FN Restacking Qty. Stat."
 
     local procedure WriteEntry(InQty_PT: Record "BET FN Restacking Inbound"; FromLoc_P: Boolean)
     var
-        OutQty_LT: Record "BET FN Restacking Outbound";
         ColToLoc_LT: Record "BET FN Restacking Col. To-Loc.";
+        OutQty_LT: Record "BET FN Restacking Outbound";
         Loc1_L: Code[10];
         Loc2_L: Code[10];
-        Col_L: Code[21];
-        Des_L: array[4] of Text;
-        Cod_L: array[4] of Code[50];
-        TransQty_L: Decimal;
-        Inv_L: array[4] of Decimal;
         ItemNo: Code[20];
+        Col_L: Code[21];
+        Cod_L: array[4] of Code[50];
+        Inv_L: array[4] of Decimal;
+        TransQty_L: Decimal;
+        Colour_Lbl: Label 'Colour';
         From_Lbl: Label 'from';
         To_Lbl: Label 'to';
-        Colour_Lbl: Label 'Colour';
+        Des_L: array[4] of Text;
     begin
         // Gruppierung erstellen
         if FromLoc_P then begin

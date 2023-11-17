@@ -11,12 +11,12 @@ pageextension 5079226 "BET FN Warehouse Activ Lt Ext" extends "Warehouse Activit
             field("BET FN Process Type"; Rec."BET FN Process Type")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Process Type.';
+                ToolTip = 'Specifies the Process Type.';
             }
             field("BET FN Created Date"; Rec."BET FN Created Date")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the creation date.';
+                ToolTip = 'Specifies the creation date.';
                 Visible = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
@@ -25,7 +25,7 @@ pageextension 5079226 "BET FN Warehouse Activ Lt Ext" extends "Warehouse Activit
             field("BET FN Created Time"; Rec."BET FN Created Time")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Creation Time.';
+                ToolTip = 'Specifies the Creation Time.';
                 Visible = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
@@ -34,7 +34,7 @@ pageextension 5079226 "BET FN Warehouse Activ Lt Ext" extends "Warehouse Activit
             field("BET FN Created By User"; Rec."BET FN Created By User")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the creating user.';
+                ToolTip = 'Specifies the creating user.';
                 Visible = false;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#15009 Pending removal - field will be replaced with System field';
@@ -57,7 +57,7 @@ pageextension 5079226 "BET FN Warehouse Activ Lt Ext" extends "Warehouse Activit
             field("BET FN Transport Medium"; Rec."BET FN Transport Medium")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Transport Medium.';
+                ToolTip = 'Specifies the Transport Medium.';
                 Visible = false;
                 Enabled = false;
                 ObsoleteState = Pending;
@@ -67,7 +67,7 @@ pageextension 5079226 "BET FN Warehouse Activ Lt Ext" extends "Warehouse Activit
             field("BET FN Transport Medium Desc"; Rec."BET FN Transport Medium Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Transport Medium Description.';
+                ToolTip = 'Specifies the Transport Medium Description.';
                 Visible = false;
                 Enabled = false;
                 ObsoleteState = Pending;

@@ -15,60 +15,52 @@ page 5138702 "BET FN Admeasurement Template"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("Template Name"; Rec."Template Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Template Name.';
+                    ToolTip = 'Specifies the Template Name.';
                     Importance = Promoted;
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                     Importance = Promoted;
                 }
                 field("Gradin Size Run"; Rec."Gradin Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Gradin Size Run.';
+                    ToolTip = 'Specifies the Gradin Size Run.';
                     Importance = Promoted;
                 }
                 field("Gradin Reference Size"; Rec."Gradin Reference Size")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Gradin Reference Size.';
+                    ToolTip = 'Specifies the Gradin Reference Size.';
                 }
             }
             part(Control1117300006; "BET FN Admeasurement Tmplt Ln")
             {
-                ApplicationArea = All;
                 SubPageLink = "Template Name" = field("Template Name"),
                               "Line Type" = const(Admeasurement);
                 SubPageView = sorting("Template Name", "Line No.");
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control5079201; "BET FN Fashion Doc Prevw Part")
             {
-                ApplicationArea = All;
                 SubPageLink = "Source Table" = const(5138697),
                             "Source SystemId" = field(SystemId),
                             "Default Picture" = const(true);
             }
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -76,11 +68,10 @@ page 5138702 "BET FN Admeasurement Template"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             action("&External Procedures")
             {
-                ApplicationArea = All;
                 Caption = 'External Procedures';
                 ToolTip = 'External Procedures';
                 Image = ExternalDocument;

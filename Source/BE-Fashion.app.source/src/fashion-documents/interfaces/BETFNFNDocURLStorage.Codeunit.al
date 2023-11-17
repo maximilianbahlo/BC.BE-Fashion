@@ -20,12 +20,12 @@ codeunit 5079273 "BET FN FN Doc URL Storage" implements "BET FN Fashion Doc Stor
     procedure FetchFileFromRemote(BETFNFashionDocument: Record "BET FN Fashion Document"; var ResponseTempBlob: Codeunit "Temp Blob")
     var
         BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
-        ResponseOutStream: OutStream;
-        ResponseInStream: InStream;
         Client: HttpClient;
         Response: HttpResponseMessage;
+        ResponseInStream: InStream;
         HttpResponseErr: Label 'Http GET Error.', Comment = '%1';
         HttpStatusErr: Label 'Http status: %1.', Comment = '%1';
+        ResponseOutStream: OutStream;
     begin
         Client.Clear();
 

@@ -13,7 +13,6 @@ table 5079283 "BET FN Item Request Header"
     {
         field(1; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
 
             trigger OnValidate()
@@ -32,7 +31,6 @@ table 5079283 "BET FN Item Request Header"
         }
         field(2; "Order Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Order Date';
             trigger OnValidate()
             begin
@@ -42,7 +40,6 @@ table 5079283 "BET FN Item Request Header"
         }
         field(4; "Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location;
 
@@ -54,7 +51,6 @@ table 5079283 "BET FN Item Request Header"
         }
         field(5; "Salesperson Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Salesperson Code';
             TableRelation = "Salesperson/Purchaser";
 
@@ -65,14 +61,12 @@ table 5079283 "BET FN Item Request Header"
         }
         field(6; "No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Editable = false;
             TableRelation = "No. Series";
         }
         field(7; "Posting No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Posting No. Series';
             TableRelation = "No. Series";
 
@@ -92,7 +86,6 @@ table 5079283 "BET FN Item Request Header"
         }
         field(8; Status; Enum "BET FN Item Request Status")
         {
-            DataClassification = CustomerContent;
             Caption = 'Status';
             Editable = false;
         }
@@ -105,52 +98,45 @@ table 5079283 "BET FN Item Request Header"
         }
         field(10; "Contact informed"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Contact informed';
         }
         field(12; Canceled; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Canceled';
         }
         field(13; "First Name"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'First Name';
 
             trigger OnValidate()
             begin
-                "Name" := StrSubstNo('%1 %2', "First Name", Surname);
+                Name := StrSubstNo('%1 %2', "First Name", Surname);
             end;
         }
         field(14; "Middle Name"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Middle Name';
 
             trigger OnValidate()
             begin
-                "Name" := StrSubstNo('%1 %2', "First Name", Surname);
+                Name := StrSubstNo('%1 %2', "First Name", Surname);
             end;
         }
         field(15; Surname; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Surname';
 
             trigger OnValidate()
             begin
-                "Name" := StrSubstNo('%1 %2', "First Name", Surname);
+                Name := StrSubstNo('%1 %2', "First Name", Surname);
             end;
         }
         field(16; "Job Title"; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Job Title';
         }
         field(17; "Is New Contact"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'New Contact';
 
 
@@ -163,11 +149,9 @@ table 5079283 "BET FN Item Request Header"
         field(18; "Last Receipt Date"; Date)
         {
             Caption = 'Last Receipt Date';
-            DataClassification = CustomerContent;
         }
         field(20; "Contact No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Contact No.';
             TableRelation = Contact;
 
@@ -185,53 +169,49 @@ table 5079283 "BET FN Item Request Header"
                     Surname := Contact.Surname;
                     "Phone No." := Contact."Phone No.";
                     "E-Mail" := Contact."E-Mail";
-                    "Name" := Contact.Name;
+                    Name := Contact.Name;
                     "Name 2" := Contact."Name 2";
                     Address := Contact.Address;
                     "Address 2" := Contact."Address 2";
-                    "City" := Contact.City;
+                    City := Contact.City;
                     "Post Code" := Contact."Post Code";
-                    "County" := Contact.County;
+                    County := Contact.County;
                     "Country/Region Code" := Contact."Country/Region Code";
                 end else begin
                     Clear("First Name");
                     Clear("Middle Name");
                     Clear(Surname);
-                    Clear("Name");
+                    Clear(Name);
                     Clear("Name 2");
                     Clear(Address);
                     Clear("Address 2");
-                    Clear("City");
+                    Clear(City);
                     Clear("Post Code");
-                    Clear("County");
+                    Clear(County);
                     Clear("Country/Region Code");
                     Clear("Phone No.");
                     Clear("E-Mail");
                 end;
             end;
         }
-        field(24; "Name"; Text[100])
+        field(24; Name; Text[100])
         {
             Caption = 'Name';
         }
         field(25; "Name 2"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Name 2';
         }
         field(26; Address; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Address';
         }
         field(27; "Address 2"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Address 2';
         }
-        field(28; "City"; Text[30])
+        field(28; City; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'City';
             TableRelation = "Post Code".City;
             ValidateTableRelation = false;
@@ -239,12 +219,11 @@ table 5079283 "BET FN Item Request Header"
             trigger OnValidate()
             begin
                 PostCode.ValidateCity(
-                    "City", "Post Code", "County", "Country/Region Code", (CurrFieldNo <> 0) and GuiAllowed);
+                    City, "Post Code", County, "Country/Region Code", (CurrFieldNo <> 0) and GuiAllowed);
             end;
         }
         field(29; "Post Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Post Code';
             TableRelation = "Post Code";
             ValidateTableRelation = false;
@@ -252,29 +231,25 @@ table 5079283 "BET FN Item Request Header"
             trigger OnValidate()
             begin
                 PostCode.ValidatePostCode(
-                    "City", "Post Code", "County", "Country/Region Code", (CurrFieldNo <> 0) and GuiAllowed);
+                    City, "Post Code", County, "Country/Region Code", (CurrFieldNo <> 0) and GuiAllowed);
             end;
         }
-        field(30; "County"; Text[30])
+        field(30; County; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'County';
         }
         field(31; "Country/Region Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Country/Region Code';
             TableRelation = "Country/Region";
         }
         field(40; "Phone No."; Text[30])
         {
-            DataClassification = CustomerContent;
             Caption = 'Phone No.';
             ExtendedDatatype = PhoneNo;
         }
         field(41; "E-Mail"; Text[80])
         {
-            DataClassification = CustomerContent;
             Caption = 'E-Mail';
             ExtendedDatatype = EMail;
         }
@@ -287,7 +262,6 @@ table 5079283 "BET FN Item Request Header"
         }
         field(60; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -312,7 +286,6 @@ table 5079283 "BET FN Item Request Header"
         }
         field(63; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour';
             TableRelation = if ("Item No." = filter(<> '')) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."))
             else
@@ -328,11 +301,10 @@ table 5079283 "BET FN Item Request Header"
         {
             Caption = 'Colour Description';
             FieldClass = FlowField;
-            CalcFormula = lookup("BET FN Colour".Description where(Code = field("Colour")));
+            CalcFormula = lookup("BET FN Colour".Description where(Code = field(Colour)));
         }
         field(65; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run';
             TableRelation = if ("Item No." = filter(<> '')) "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."))
             else
@@ -345,7 +317,6 @@ table 5079283 "BET FN Item Request Header"
         }
         field(66; Size; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size';
             TableRelation = if ("Size Run" = filter(<> '')) "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"))
             else
@@ -358,7 +329,6 @@ table 5079283 "BET FN Item Request Header"
         }
         field(67; "Variant Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
 
@@ -369,17 +339,14 @@ table 5079283 "BET FN Item Request Header"
         }
         field(70; "Source Type"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Type';
         }
         field(71; "Source Subtype"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Subtype';
         }
         field(72; "Source No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source No.';
         }
         field(204; "Doc. No. Occurrence"; Integer)
@@ -475,13 +442,13 @@ table 5079283 "BET FN Item Request Header"
         "Order Date" := WorkDate();
 
         WhseEmployee.Reset();
-        WhseEmployee.SetRange("User ID", UserID());
+        WhseEmployee.SetRange("User ID", UserId());
         WhseEmployee.SetRange(Default, true);
 
         if (WhseEmployee.Find('-')) and (WhseEmployee.Next() = 0) then
             Validate("Location Code", WhseEmployee."Location Code")
         else begin
-            Notification.Message := StrSubstNo(NoDefaultLocationMsg, UserID());
+            Notification.Message := StrSubstNo(NoDefaultLocationMsg, UserId());
             Notification.Scope := NotificationScope::LocalScope;
             Notification.Send();
         end;

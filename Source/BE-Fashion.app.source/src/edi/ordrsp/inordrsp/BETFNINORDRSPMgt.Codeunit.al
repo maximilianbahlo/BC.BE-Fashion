@@ -13,10 +13,10 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
 
     trigger OnRun()
     var
-        INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
         BETFNEDISetup: Record "BET FN EDI Setup";
-        RecordVariant: Variant;
+        INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+        RecordVariant: Variant;
     begin
         //BatchProcessInORDRSP(INORDRSPHeader_LT, true);
         BETFNEDISetup.Get();
@@ -37,29 +37,29 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
 
     procedure ImportFromFile2(FileName_P: Text[2048])
     var
-        INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
-        INORDRSPLine_LT: Record "BET FN IN ORDRSP Line";
-        INORDRSPHeaderBuffer_LT: Record "BET FN IN ORDRSP Header";
-        INORDRSPLineSearch_LT: Record "BET FN IN ORDRSP Line";
         EDIEventJournal_LT: Record "BET FN EDI Event Journal";
         EDISetup_LT: Record "BET FN EDI Setup";
+        INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
+        INORDRSPHeaderBuffer_LT: Record "BET FN IN ORDRSP Header";
         TempINORDRSPHeaderTemp_LTT: Record "BET FN IN ORDRSP Header" temporary;
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        INORDRSPLine_LT: Record "BET FN IN ORDRSP Line";
+        INORDRSPLineSearch_LT: Record "BET FN IN ORDRSP Line";
         DialogMgt_L: Codeunit "BET FN Dialog Mgt";
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        LineIndex_L: Integer;
+        NextLineNo_L: Integer;
         BETFNEDIStorage: Interface "BET FN EDI Storage";
+        CouldNotBeOpenedErr: Label 'Could not be opened.';
+        ImportFromFileTxt: Label 'Import from file';
+        UnexpectedRecordKeyErr: Label 'Unexpected Record Key on line %1', Comment = '%1';
+        UnknownRecordKeyErr: Label 'Unknown Record Key on line %1', Comment = '%1';
         ImportFileList: List of [Text];
-        Line_L: Text[1024];
-        RecordKey_L: Text[6];
         ConstSeparator_L: Text[1];
         ConstKeyInformation_L: Text[6];
         ConstKeyLine_L: Text[6];
         PreviousRecordKey_L: Text[6];
-        LineIndex_L: Integer;
-        NextLineNo_L: Integer;
-        CouldNotBeOpenedErr: Label 'Could not be opened.';
-        UnexpectedRecordKeyErr: Label 'Unexpected Record Key on line %1', Comment = '%1';
-        ImportFromFileTxt: Label 'Import from file';
-        UnknownRecordKeyErr: Label 'Unknown Record Key on line %1', Comment = '%1';
+        RecordKey_L: Text[6];
+        Line_L: Text[1024];
     begin
         EDISetup_LT.Get();
         EDISetup_LT.TestField(Separator);
@@ -256,23 +256,23 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
 
     procedure CheckINORDRSP(var INORDRSPHeader_PT: Record "BET FN IN ORDRSP Header"): Boolean
     var
-        INORDRSPLine_LT: Record "BET FN IN ORDRSP Line";
-        GLSetup_LT: Record "General Ledger Setup";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         EDIPartner_LT: Record "BET FN EDI Partner";
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        INORDRSPLine_LT: Record "BET FN IN ORDRSP Line";
+        GLSetup_LT: Record "General Ledger Setup";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-        ErrorText_L: Text;
-        DateBuffer_L: Date;
-        InternalParticipantNo_L: Code[20];
-        Paramater_L: Code[10];
-        CodeBuffer_L: Code[10];
-        CurrencyDate_L: Date;
         HasAtLeastOneError_L: Boolean;
+        CodeBuffer_L: Code[10];
+        Paramater_L: Code[10];
+        InternalParticipantNo_L: Code[20];
+        CurrencyDate_L: Date;
+        DateBuffer_L: Date;
         CheckLinesTxt: Label 'Check Lines: ';
-        NoLinesFoundErr: Label 'No lines found';
         ErrorInLineErr: Label 'Error in line %1', Comment = '%1';
+        NoLinesFoundErr: Label 'No lines found';
+        ErrorText_L: Text;
     begin
         INORDRSPHeader_PT."Has Error" := false;
 
@@ -413,13 +413,13 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         Item_LT: Record Item;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         FashionCheckMgt_LC: Codeunit "BET FN Fashion Check Mgt";
-        DateBuffer_L: Date;
-        ErrorText_L: Text;
-        InternalParticipantNo_L: Code[20];
         Paramater_L: Code[10];
+        InternalParticipantNo_L: Code[20];
         CurrencyDate_L: Date;
+        DateBuffer_L: Date;
         DecimalBuffer_L: Decimal;
         NotValidErr: Label '%1 not valid.', Comment = '%1';
+        ErrorText_L: Text;
     begin
         // beterna BL 30.07.2018 ...
         if INORDRSPLine_PT."Ignore Line" then
@@ -756,14 +756,14 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
 
     procedure CreatePurchOrderFromINORDRSP(var INORDRSPHeader_PT: Record "BET FN IN ORDRSP Header"; var INORDRSPLine_PT: Record "BET FN IN ORDRSP Line"): Boolean
     var
+        INORDRSPLine2_LT: Record "BET FN IN ORDRSP Line";
         PurchaseHeader_LT: Record "Purchase Header";
         TempPurchaseHeader_LTT: Record "Purchase Header" temporary;
         PurchaseLine_LT: Record "Purchase Line";
-        INORDRSPLine2_LT: Record "BET FN IN ORDRSP Line";
-        ReleasePurchaseDocument_LT: Codeunit "Release Purchase Document";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        NextLineNo_L: Integer;
+        ReleasePurchaseDocument_LT: Codeunit "Release Purchase Document";
         PurchaseLineFind_L: Boolean;
+        NextLineNo_L: Integer;
         CreatingDocumentTxt: Label 'Creating Document';
     begin
         //neue Funktion zur Verarbeitung der ORDRSP
@@ -886,20 +886,20 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
 
     procedure CreatePurchOrder(var INORDRSPHeader_PT: Record "BET FN IN ORDRSP Header"; var INORDRSPLine_PT: Record "BET FN IN ORDRSP Line"; var PurchaseHeader_PTT: Record "Purchase Header"): Boolean
     var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        PurchaseHeader_LT: Record "Purchase Header";
-        TempPurchaseHeader_LTT: Record "Purchase Header" temporary;
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
+        FashionSetup_LT: Record "BET FN Fashion Setup";
+        InboxTransaction_LT: Record "IC Inbox Transaction";
         ICPartner_LT: Record "IC Partner";
         ICSetup: Record "IC Setup";
-        InboxTransaction_LT: Record "IC Inbox Transaction";
-        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        PurchaseHeader_LT: Record "Purchase Header";
+        TempPurchaseHeader_LTT: Record "Purchase Header" temporary;
         ArchiveManagement_LT: Codeunit ArchiveManagement;
+        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
-        IntCustomerOrderNo_L: Code[35];
-        OrderType_L: Code[10];
         CreateNew_L: Boolean;
         Delete_L: Boolean;
+        OrderType_L: Code[10];
+        IntCustomerOrderNo_L: Code[35];
         i: Integer;
         MaxI_L: Integer;
         NoAutomatedPurchaseOrderCreationTxt: Label 'No automat. Creation of Purchase Orders. Please confirm process.';

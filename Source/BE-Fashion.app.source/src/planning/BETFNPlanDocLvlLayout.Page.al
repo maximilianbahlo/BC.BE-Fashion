@@ -12,10 +12,11 @@ page 5407584 "BET FN Plan Doc Lvl Layout"
     UsageCategory = None;
     DeleteAllowed = false;
     InsertAllowed = false;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -24,8 +25,7 @@ page 5407584 "BET FN Plan Doc Lvl Layout"
 
                 field(GlobalLayoutTemplateCode; PlanDoc_GT."Layout Template")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the GlobalLayout.';
+                    ToolTip = 'Specifies the GlobalLayout.';
                     Caption = 'Global Layout';
                     TableRelation = "BET FN Planning Layout Tmplt";
 
@@ -36,8 +36,7 @@ page 5407584 "BET FN Plan Doc Lvl Layout"
                 }
                 field(UseGlobalLayout; PlanDoc_GT."Use Global Layout")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies whether to use the global Layout.';
+                    ToolTip = 'Specifies whether to use the global Layout.';
                     Caption = 'Use Global Layout';
 
                     trigger OnValidate()
@@ -54,26 +53,22 @@ page 5407584 "BET FN Plan Doc Lvl Layout"
                 {
                     field(PlanningDocumentLevelIndex; Rec."Planning Document Level Index")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Planning Document Level Index.';
+                        ToolTip = 'Specifies the Planning Document Level Index.';
                         Caption = 'Planning Document Level Index';
                     }
                     field(IndexCode; Rec."Index Code")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Index Code.';
+                        ToolTip = 'Specifies the Index Code.';
                         Caption = 'Index Code';
                     }
                     field(IndexDescription; Rec."Index Description")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Index Description.';
+                        ToolTip = 'Specifies the Index Description.';
                         Caption = 'Index Description';
                     }
                     field(LayoutTemplateCode; Rec."Layout Template")
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Layout Template.';
+                        ToolTip = 'Specifies the Layout Template.';
                         Caption = 'Layout Template';
                     }
                 }

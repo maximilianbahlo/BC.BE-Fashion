@@ -9,27 +9,24 @@ table 5138697 "BET FN Admeasurement Template"
     //                      - ermöglicht das gezielte Erstellen von Maßtabellen mit den verwendeten Größen des Artikels
 
     Caption = 'Admeasurement Template';
-    DrillDownPageID = "BET FN Admeasurement Tmplt Lt";
-    LookupPageID = "BET FN Admeasurement Tmplt Lt";
+    DrillDownPageId = "BET FN Admeasurement Tmplt Lt";
+    LookupPageId = "BET FN Admeasurement Tmplt Lt";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Template Name"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Template Name';
             NotBlank = true;
         }
         field(2; Description; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
             Description = 'beterna FD 21.06.17 Length 30 -> 50';
         }
         field(3; "Gradin Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Gradin Size Run';
             TableRelation = "BET FN Size Runs Total";
 
@@ -42,7 +39,6 @@ table 5138697 "BET FN Admeasurement Template"
         }
         field(4; "Gradin Reference Size"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Gradin Reference Size';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Gradin Size Run"));
 
@@ -54,16 +50,14 @@ table 5138697 "BET FN Admeasurement Template"
         }
         field(5; "Template Column Header"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Template Column Header';
             TableRelation = "BET FN Admeasurement Col Tmplt".Code;
         }
-        field(6; Picture; BLOB)
+        field(6; Picture; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture';
             Description = 'BEDAV USC 30.08.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
     }
 
@@ -101,8 +95,8 @@ table 5138697 "BET FN Admeasurement Template"
         L_RecRef: RecordRef;
         L_FieldRef: FieldRef;
         i: Integer;
-        RemoveAllValuesQst: Label 'There are lines. All values will be removed. Do you want to continue?';
         CancelledByUserRequestErr: Label 'Canceled by user request.';
+        RemoveAllValuesQst: Label 'There are lines. All values will be removed. Do you want to continue?';
     begin
         if LP_AdmeasurementTemplateHeader."Template Name" = '' then
             exit;

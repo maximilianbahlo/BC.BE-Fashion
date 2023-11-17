@@ -12,34 +12,29 @@ page 5079317 "BET FN Shop Class Assgd"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Location Code"; Rec."Location Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Location Code.';
+                    ToolTip = 'Specifies the Location Code.';
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Category Code.';
+                    ToolTip = 'Specifies the Item Category Code.';
                 }
                 field("Item Category Description"; Rec."Item Category Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Category Description.';
+                    ToolTip = 'Specifies the Item Category Description.';
                 }
                 field("Shop Class Code"; Rec."Shop Class Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shop Class Code.';
+                    ToolTip = 'Specifies the Shop Class Code.';
                 }
                 field("Location Active"; Rec."Location Active")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the location is active.';
+                    ToolTip = 'Specifies if the location is active.';
                 }
             }
         }
@@ -47,13 +42,12 @@ page 5079317 "BET FN Shop Class Assgd"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action(CalcOverall)
             {
-                ApplicationArea = All;
                 Caption = 'Recalculate Shop Classes';
-                Tooltip = 'Recalculate Shop Classes';
+                ToolTip = 'Recalculate Shop Classes';
                 Image = CalculateHierarchy;
 
                 trigger OnAction()

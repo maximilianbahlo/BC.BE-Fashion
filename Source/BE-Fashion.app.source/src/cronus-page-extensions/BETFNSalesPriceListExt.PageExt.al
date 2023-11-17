@@ -12,14 +12,14 @@ pageextension 5079264 "BET FN Sales Price List Ext" extends "Sales Price List"
             field("BET FN Source Type"; Rec."BET FN Source Type")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the source of this price line.';
+                ToolTip = 'Specifies the source of this price line.';
                 Editable = false;
                 Visible = ShowBETFNSourceType;
             }
             field("BET FN Source No"; Rec."BET FN Source No")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the source no. of this price line.';
+                ToolTip = 'Specifies the source no. of this price line.';
                 Editable = false;
                 Visible = ShowBETFNSourceType;
             }
@@ -32,7 +32,7 @@ pageextension 5079264 "BET FN Sales Price List Ext" extends "Sales Price List"
         {
             action("BET FN Show Source Document")
             {
-                AccessByPermission = TableData "Sales Price Access" = R;
+                AccessByPermission = tabledata "Sales Price Access" = R;
                 ApplicationArea = Basic, Suite;
                 Caption = 'Open Source Document';
                 Image = Price;

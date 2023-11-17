@@ -14,15 +14,14 @@ table 5138689 "BET FN Admeasurement Scale"
     // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 10 No. Series
 
     Caption = 'Admeasurement Scale';
-    DrillDownPageID = "BET FN Admeasurement Scale Lt";
-    LookupPageID = "BET FN Admeasurement Scale Lt";
+    DrillDownPageId = "BET FN Admeasurement Scale Lt";
+    LookupPageId = "BET FN Admeasurement Scale Lt";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -34,21 +33,18 @@ table 5138689 "BET FN Admeasurement Scale"
         }
         field(2; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(3; Description; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
             Description = 'beterna FD 21.06.17 Length 30->50';
         }
         field(4; "Template Name"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Template Name';
-            TableRelation = "BET FN Admeasurement Template"."Template Name" WHERE("Gradin Size Run" = field("Size Run"));
+            TableRelation = "BET FN Admeasurement Template"."Template Name" where("Gradin Size Run" = field("Size Run"));
 
             trigger OnValidate()
             begin
@@ -76,7 +72,7 @@ table 5138689 "BET FN Admeasurement Scale"
         field(7; "Gradin Reference Size"; Code[10])
         {
 
-            CalcFormula = lookup("BET FN Admeasurement Template"."Gradin Reference Size" where("Template Name" = FIELD("Template Name")));
+            CalcFormula = lookup("BET FN Admeasurement Template"."Gradin Reference Size" where("Template Name" = field("Template Name")));
             Caption = 'Gradin Reference Size';
             Editable = false;
             FieldClass = FlowField;
@@ -84,7 +80,6 @@ table 5138689 "BET FN Admeasurement Scale"
         }
         field(8; Status; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Status';
             Editable = false;
             OptionCaption = 'Open,Released';
@@ -92,7 +87,6 @@ table 5138689 "BET FN Admeasurement Scale"
         }
         field(9; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
             Description = 'beterna FD 21.06.17';
 
@@ -108,20 +102,17 @@ table 5138689 "BET FN Admeasurement Scale"
         }
         field(10; "No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna FD 21.06.17, beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
         }
         field(11; "Active Version"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Active Version';
             Description = 'beterna FD 21.06.17';
         }
         field(12; "Version No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Version No.';
             Description = 'beterna FD 21.06.17';
             Editable = false;
@@ -129,34 +120,29 @@ table 5138689 "BET FN Admeasurement Scale"
         }
         field(13; "Last Date/Time Modified"; DateTime)
         {
-            DataClassification = CustomerContent;
             Caption = 'Last Date/Time Modified';
             Description = 'beterna FD 21.06.17';
         }
         field(14; "Last Modified by User"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Last Modified by User';
             Description = 'beterna FD 21.06.17';
         }
         field(15; "Creation Date/Time"; DateTime)
         {
-            DataClassification = CustomerContent;
             Caption = 'Creation Date/Time';
             Description = 'beterna FD 21.06.17';
         }
         field(16; "Created by User"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Created by User';
             Description = 'beterna FD 21.06.17';
         }
-        field(17; Picture; BLOB)
+        field(17; Picture; Blob)
         {
-            DataClassification = CustomerContent;
             Caption = 'Picture';
             Description = 'BEDAV USC 30.08.13';
-            SubType = Bitmap;
+            Subtype = Bitmap;
         }
     }
 
@@ -249,9 +235,9 @@ table 5138689 "BET FN Admeasurement Scale"
     end;
 
     var
-        PDMSetup_GT: Record "BET FN PDM Setup";
         AdmScaleLine_GT: Record "BET FN Admeasurement Scale Ln";
         AdmScaleText_GT: Record "BET FN Admeasurement Scale Txt";
+        PDMSetup_GT: Record "BET FN PDM Setup";
         Item_GT: Record Item;
         NoSeriesMgt_GC: Codeunit NoSeriesManagement;
         StatusCheckSuspended: Boolean;
@@ -376,16 +362,16 @@ table 5138689 "BET FN Admeasurement Scale"
         AdmeasureTemplateLine_LT: Record "BET FN Admeasurement Tmplt Ln";
         AdmeasureTemplateLineSize_LT: Record "BET FN Admeasurement Tmplt Ln";
         ItemVariant_LT: Record "Item Variant";
-        RecRefTemplate_LRR: RecordRef;
-        RecRefSize_LRR: RecordRef;
         RecRef_LRR: RecordRef;
+        RecRefSize_LRR: RecordRef;
+        RecRefTemplate_LRR: RecordRef;
         FieldRef_LFR: FieldRef;
         CodeBuffer_L: Code[10];
-        NextCounter_L: Integer;
         FieldIndex_L: Integer;
         i: Integer;
-        TemplateNotSuitableErr: Label 'Template is not suitable. %1 %2 for item %3 does not exist.', Comment = '%1, %2, %3';
+        NextCounter_L: Integer;
         DeleteAndReplaceLinesQst: Label 'Admeasurement Scale Lines already exist. Do you want to delete and replace them by the template?';
+        TemplateNotSuitableErr: Label 'Template is not suitable. %1 %2 for item %3 does not exist.', Comment = '%1, %2, %3';
     begin
         if AdmeasureHeader_PT."Template Name" = '' then
             exit;
@@ -506,7 +492,7 @@ table 5138689 "BET FN Admeasurement Scale"
     begin
     end;
 
-    [IntegrationEvent(TRUE, false)]
+    [IntegrationEvent(true, false)]
     local procedure OnAfterTestStatusOpen(var BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale")
     begin
     end;

@@ -13,28 +13,28 @@ page 5232611 "BET FN Accountant Activs FN"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             cuegroup(Receivables)
             {
                 Caption = 'Receivables';
                 field("Overdue Sales Invoices"; Rec."Overdue Sales Invoices")
                 {
-                    Tooltip = 'Specifies the value of the Overdue Sales Invoices field.';
+                    ToolTip = 'Specifies the value of the Overdue Sales Invoices field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "Customer Ledger Entries";
+                    DrillDownPageId = "Customer Ledger Entries";
                 }
                 field("SOs Shipped Not Invoiced"; Rec."SOs Shipped Not Invoiced")
                 {
-                    Tooltip = 'Specifies the value of the SOs Shipped Not Invoiced field.';
+                    ToolTip = 'Specifies the value of the SOs Shipped Not Invoiced field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "Sales Order List";
+                    DrillDownPageId = "Sales Order List";
                 }
                 field("Customers - Blocked"; Rec."Customers - Blocked")
                 {
-                    Tooltip = 'Specifies the value of the Customers - Blocked field.';
+                    ToolTip = 'Specifies the value of the Customers - Blocked field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "Customer List";
+                    DrillDownPageId = "Customer List";
                 }
             }
             cuegroup(Payables)
@@ -42,15 +42,15 @@ page 5232611 "BET FN Accountant Activs FN"
                 Caption = 'Payables';
                 field("Purchase Invoices Due Today"; Rec."Purchase Invoices Due Today")
                 {
-                    Tooltip = 'Specifies the value of the Purchase Invoices Due Today field.';
+                    ToolTip = 'Specifies the value of the Purchase Invoices Due Today field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "Vendor Ledger Entries";
+                    DrillDownPageId = "Vendor Ledger Entries";
                 }
                 field("Vendors - Payment on Hold"; Rec."Vendors - Payment on Hold")
                 {
-                    Tooltip = 'Specifies the value of the Vendors - Payment on Hold field.';
+                    ToolTip = 'Specifies the value of the Vendors - Payment on Hold field.';
                     ApplicationArea = All;
-                    DrillDownPageID = "Vendor List";
+                    DrillDownPageId = "Vendor List";
                 }
             }
         }
@@ -58,7 +58,7 @@ page 5232611 "BET FN Accountant Activs FN"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Set Up Cues")
             {
@@ -80,33 +80,33 @@ page 5232611 "BET FN Accountant Activs FN"
             {
                 ApplicationArea = All;
                 Caption = 'Edit Cash Receipt Journal';
-                Tooltip = 'Edit Cash Receipt Journal';
+                ToolTip = 'Edit Cash Receipt Journal';
                 Image = EditJournal;
-                RunObject = Page "Cash Receipt Journal";
+                RunObject = page "Cash Receipt Journal";
             }
             action(Navigate)
             {
                 ApplicationArea = All;
                 Caption = 'Navigate';
-                Tooltip = 'Navigate';
+                ToolTip = 'Navigate';
                 Image = Navigate;
-                RunObject = Page Navigate;
+                RunObject = page Navigate;
             }
             action("Edit Payment Journal")
             {
                 ApplicationArea = All;
                 Caption = 'Edit Payment Journal';
-                Tooltip = 'Edit Payment Journal';
+                ToolTip = 'Edit Payment Journal';
                 Image = EditJournal;
-                RunObject = Page "Payment Journal";
+                RunObject = page "Payment Journal";
             }
             action("Edit Bank Acc. Reconciliation")
             {
                 ApplicationArea = All;
                 Caption = 'Edit Bank Acc. Reconciliation';
-                Tooltip = 'Edit Bank Acc. Reconciliation';
+                ToolTip = 'Edit Bank Acc. Reconciliation';
                 Image = BankAccountRec;
-                RunObject = Page "Bank Acc. Reconciliation";
+                RunObject = page "Bank Acc. Reconciliation";
             }
         }
     }

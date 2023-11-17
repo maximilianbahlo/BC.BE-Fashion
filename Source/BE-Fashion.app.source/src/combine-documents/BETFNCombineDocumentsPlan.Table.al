@@ -15,7 +15,6 @@ table 5079260 "BET FN Combine Documents Plan."
         field(1; "Customer No."; Code[20])
         {
             Caption = 'Customer No.';
-            DataClassification = CustomerContent;
             NotBlank = true;
             TableRelation = Customer;
             ValidateTableRelation = false;
@@ -23,19 +22,16 @@ table 5079260 "BET FN Combine Documents Plan."
         field(2; "Line No."; Integer)
         {
             Caption = 'Line No.';
-            DataClassification = CustomerContent;
         }
         field(3; "Document Type"; Option)
         {
             Caption = 'Document Type';
-            DataClassification = CustomerContent;
             OptionCaption = 'Shipments,Return Receipts';
             OptionMembers = Shipments,"Return Receipts";
         }
         field(4; Interval; Option)
         {
             Caption = 'Interval';
-            DataClassification = CustomerContent;
             OptionCaption = 'Daily,Weekly,Decade,Monthly';
             OptionMembers = Daily,Weekly,Decade,Monthly;
 
@@ -47,7 +43,6 @@ table 5079260 "BET FN Combine Documents Plan."
         field(5; "Monthly Interval"; Option)
         {
             Caption = 'Monthly Interval';
-            DataClassification = CustomerContent;
             OptionCaption = 'First day,Last day,Specific day,Mid and end of month';
             OptionMembers = "First Day","Last Day","Specific Day","Mid End of Month";
 
@@ -59,7 +54,6 @@ table 5079260 "BET FN Combine Documents Plan."
         field(6; "Specific Day"; Option)
         {
             Caption = 'Specific Day';
-            DataClassification = CustomerContent;
             OptionCaption = '1.,2.,3.,4.,5.,6.,7.,8.,9.,10.,11.,12.,13.,14.,15.,16.,17.,18.,19.,20.,21.,22.,23.,24.,25.,26.,27.,28.,29.,30.,31.';
             OptionMembers = "1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31";
 
@@ -71,13 +65,11 @@ table 5079260 "BET FN Combine Documents Plan."
         field(7; "Next Execution Date"; Date)
         {
             Caption = 'Next Execution Date';
-            DataClassification = CustomerContent;
             Editable = false;
         }
         field(8; Monday; Boolean)
         {
             Caption = 'Monday';
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -87,7 +79,6 @@ table 5079260 "BET FN Combine Documents Plan."
         field(9; Tuesday; Boolean)
         {
             Caption = 'Tuesday';
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -97,7 +88,6 @@ table 5079260 "BET FN Combine Documents Plan."
         field(10; Wednesday; Boolean)
         {
             Caption = 'Wednesday';
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -107,7 +97,6 @@ table 5079260 "BET FN Combine Documents Plan."
         field(11; Thursday; Boolean)
         {
             Caption = 'Thursday';
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -117,7 +106,6 @@ table 5079260 "BET FN Combine Documents Plan."
         field(12; Friday; Boolean)
         {
             Caption = 'Friday';
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -127,7 +115,6 @@ table 5079260 "BET FN Combine Documents Plan."
         field(13; Saturday; Boolean)
         {
             Caption = 'Saturday';
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -137,7 +124,6 @@ table 5079260 "BET FN Combine Documents Plan."
         field(14; Sunday; Boolean)
         {
             Caption = 'Sunday';
-            DataClassification = CustomerContent;
 
             trigger OnValidate()
             begin
@@ -147,14 +133,12 @@ table 5079260 "BET FN Combine Documents Plan."
         field(15; "Filter Date On"; Option)
         {
             Caption = 'Filter Date On';
-            DataClassification = CustomerContent;
             OptionCaption = 'Posting Date,Order Date';
             OptionMembers = "Posting Date","Order Date";
         }
         field(16; "Filter Date Until"; Option)
         {
             Caption = 'Filter Date Until';
-            DataClassification = CustomerContent;
             OptionCaption = 'Execution date,End of last month,End of last week';
             OptionMembers = "Execution Date","End of last month","End of last week";
 
@@ -166,18 +150,15 @@ table 5079260 "BET FN Combine Documents Plan."
         field(17; "Calculation Until"; Date)
         {
             Caption = 'Calculation Until';
-            DataClassification = CustomerContent;
             Editable = false;
         }
         field(18; "Automatic Document Posting"; Boolean)
         {
             Caption = 'Automatic Document Posting';
-            DataClassification = CustomerContent;
         }
         field(19; "Last Execution"; DateTime)
         {
             Caption = 'Last Execution';
-            DataClassification = CustomerContent;
             Editable = false;
         }
         field(20; "Customer Name"; Text[100])
@@ -232,8 +213,8 @@ table 5079260 "BET FN Combine Documents Plan."
     local procedure CalcDates(var BETFNCombineDocumentsPlan: Record "BET FN Combine Documents Plan."; RefDate: Date; var NextExecutionDate: Date; var CalcUntilDate: Date)
     var
         Day: Integer;
-        CalcText: Text[20];
         UnknownIntervalErr: Label 'Unknown Interval.';
+        CalcText: Text[20];
     begin
         case BETFNCombineDocumentsPlan.Interval of
             Interval::Daily:
@@ -293,10 +274,10 @@ table 5079260 "BET FN Combine Documents Plan."
                         end;
                     "Monthly Interval"::"Mid End of Month":
                         begin
-                            Day := DATE2DMY(RefDate, 1);
+                            Day := Date2DMY(RefDate, 1);
                             case true of
                                 (Day < 15):
-                                    NextExecutionDate := DMY2DATE(15, DATE2DMY(RefDate, 2), DATE2DMY(RefDate, 3));
+                                    NextExecutionDate := DMY2Date(15, Date2DMY(RefDate, 2), Date2DMY(RefDate, 3));
                                 else
                                     NextExecutionDate := CalcDate('<CM>', RefDate);
                             end;

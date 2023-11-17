@@ -11,101 +11,85 @@ page 5232578 "BET FN Model Assigned Colours"
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Assigned Colours';
-    CardPageID = "BET FN Model Assigned Colours";
+    CardPageId = "BET FN Model Assigned Colours";
     DataCaptionFields = "Item No.", "Colour Code";
     PageType = List;
     SourceTable = "BET FN Colours Assigned";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                     Visible = false;
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Code.';
+                    ToolTip = 'Specifies the Colour Code.';
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Description.';
+                    ToolTip = 'Specifies the Colour Description.';
                 }
                 field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Statistic Colour Code.';
+                    ToolTip = 'Specifies the Statistic Colour Code.';
                 }
                 field("Nos. Seasons"; Rec."Nos. Seasons")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Seasons.';
+                    ToolTip = 'Specifies the number of Seasons.';
                     Visible = false;
                 }
                 field("Last Season"; Rec."Last Season")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Last Season.';
+                    ToolTip = 'Specifies the Last Season.';
                     Visible = false;
                 }
                 field(NOS; Rec.NOS)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the colour is defined as a "never out of stock"-colour.';
+                    ToolTip = 'Specifies if the colour is defined as a "never out of stock"-colour.';
                 }
                 field("Restocking by"; Rec."Restocking by")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Restocking by-Option.';
+                    ToolTip = 'Specifies the Restocking by-Option.';
                 }
                 field(Picture; Rec.Picture)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Picture.';
+                    ToolTip = 'Specifies the Picture.';
                 }
                 field("RGB Value"; Rec."RGB Value")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the RGB-Value.';
+                    ToolTip = 'Specifies the RGB-Value.';
                 }
                 field("RGB Value (Red)"; Rec."RGB Value (Red)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the RGB-Value (Red).';
+                    ToolTip = 'Specifies the RGB-Value (Red).';
                 }
                 field("RGB Value (Green)"; Rec."RGB Value (Green)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the RGB-Value (Green).';
+                    ToolTip = 'Specifies the RGB-Value (Green).';
                 }
                 field("RGB Value (Blue)"; Rec."RGB Value (Blue)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the RGB-Value (Blue).';
+                    ToolTip = 'Specifies the RGB-Value (Blue).';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
             }
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
             }
             part("BET FN Fashion Doc Prevw Part"; "BET FN Fashion Doc Prevw Part")
             {
-                ApplicationArea = All;
                 SubPageLink = "Source Table" = const(5079216),
                               "Source SystemId" = field(SystemId),
                               "Default Picture" = const(true);
@@ -115,29 +99,27 @@ page 5232578 "BET FN Model Assigned Colours"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Colour")
             {
                 Caption = 'Colour';
                 action("&Season")
                 {
-                    ApplicationArea = All;
                     Caption = 'Season';
-                    Tooltip = 'Season';
+                    ToolTip = 'Season';
                     Image = Category;
-                    RunObject = Page "BET FN Season Colours";
+                    RunObject = page "BET FN Season Colours";
                     RunPageLink = "Item No." = field("Item No."),
                                   "Colour Code" = field("Colour Code");
                     RunPageView = sorting("Item No.", "Colour Code", "Season Code");
                 }
                 action("Vendor Colours")
                 {
-                    ApplicationArea = All;
                     Caption = 'Vendor Colours';
-                    Tooltip = 'Vendor Colours';
+                    ToolTip = 'Vendor Colours';
                     Image = Category;
-                    RunObject = Page "BET FN Vendor Colours Assigned";
+                    RunObject = page "BET FN Vendor Colours Assigned";
                     RunPageLink = "Item No." = field("Item No."),
                                   "Colour Code" = field("Colour Code");
                     RunPageView = sorting("Item No.", "Colour Code", "Vendor No.", "Vendor Colour Code");
@@ -145,9 +127,8 @@ page 5232578 "BET FN Model Assigned Colours"
             }
             action("&External Dokumente")
             {
-                ApplicationArea = All;
                 Caption = 'External Documents';
-                Tooltip = 'External Documents';
+                ToolTip = 'External Documents';
                 Image = ExternalDocument;
                 ObsoleteState = Pending;
                 ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action External Documents';
@@ -168,9 +149,8 @@ page 5232578 "BET FN Model Assigned Colours"
             }
             action("External Documents")
             {
-                ApplicationArea = All;
                 Caption = 'External Documents';
-                Tooltip = 'External Documents.';
+                ToolTip = 'External Documents.';
                 Image = ExternalDocument;
 
                 trigger OnAction()
@@ -185,16 +165,15 @@ page 5232578 "BET FN Model Assigned Colours"
                 end;
             }
         }
-        area(processing)
+        area(Processing)
         {
             group("&Functions")
             {
                 Caption = 'Functions';
                 action("&Delete Colour Picture")
                 {
-                    ApplicationArea = All;
                     Caption = 'Delete Colour Picture';
-                    Tooltip = 'Delete Colour Picture';
+                    ToolTip = 'Delete Colour Picture';
                     Image = Delete;
 
                     trigger OnAction()
@@ -214,16 +193,15 @@ page 5232578 "BET FN Model Assigned Colours"
                 Caption = 'Validate Colour Pictures';
                 action("Run Validate Colour Pictures")
                 {
-                    ApplicationArea = All;
                     Caption = 'Run Validate Colour Pictures';
-                    Tooltip = 'Run Validate Colour Pictures';
+                    ToolTip = 'Run Validate Colour Pictures';
                     Image = UpdateDescription;
 
                     trigger OnAction()
                     var
                         BETFNColourFunctionsFN: Codeunit "BET FN Colour Functions FN";
                     begin
-                        BETFNColourFunctionsFN.ValidateColourPictureINColourAssigned();
+                        BETFNColourFunctionsFN.ValidateColourPictureInColourAssigned();
                     end;
                 }
             }

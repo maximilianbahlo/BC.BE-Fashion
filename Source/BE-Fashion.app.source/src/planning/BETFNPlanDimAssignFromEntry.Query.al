@@ -37,8 +37,4 @@ query 5138635 "BET FN Plan. Dim. Assign."
         }
     }
 
-    trigger OnBeforeOpen()
-    begin
-
-    end;
 }

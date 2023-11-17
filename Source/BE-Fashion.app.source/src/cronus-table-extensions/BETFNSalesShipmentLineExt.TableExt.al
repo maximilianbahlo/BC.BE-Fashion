@@ -211,7 +211,7 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
             DataClassification = CustomerContent;
             Caption = 'Option Order End Date';
         }
-        field(5079364; "BET FN Customer Type"; enum "BET FN Customer Type")
+        field(5079364; "BET FN Customer Type"; Enum "BET FN Customer Type")
         {
             DataClassification = CustomerContent;
             Caption = 'Customer Type';
@@ -329,7 +329,7 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
             DataClassification = CustomerContent;
             Caption = 'Substitute Order No.';
             TableRelation = "Sales Header"."No." where("Document Type" = const(Order),
-                                                        "No." = FIELD("BET FN Substitute Order No"));
+                                                        "No." = field("BET FN Substitute Order No"));
         }
         field(5079391; "BET FN Substitute Order Ln No"; Integer)
         {
@@ -340,8 +340,8 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
         {
             DataClassification = CustomerContent;
             Caption = 'From Return Order No.';
-            TableRelation = "Sales Header" WHERE("Document Type" = const("Return Order"),
-                                                  "No." = FIELD("BET FN From Return Order No"));
+            TableRelation = "Sales Header" where("Document Type" = const("Return Order"),
+                                                  "No." = field("BET FN From Return Order No"));
         }
         field(5079393; "BET FN From Return Order Ln No"; Integer)
         {

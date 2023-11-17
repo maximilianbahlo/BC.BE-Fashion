@@ -6,17 +6,17 @@ page 5594100 "BET FN Pull Back"
     Caption = 'Pull Back Document';
     PageType = Card;
     SourceTable = "BET FN Pull Back Header";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Allgemein)
             {
                 field(No; Rec."No.")
                 {
                     Importance = Promoted;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the No.';
 
                     trigger OnAssistEdit()
@@ -27,18 +27,15 @@ page 5594100 "BET FN Pull Back"
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Description.';
                 }
                 field("Document Type"; Rec."Document Type")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Document Type.';
                 }
                 field(PullBackToLocation; Rec."Pull Back to Location")
                 {
                     ShowMandatory = true;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Pull Back to Location.';
                     Enabled = Rec."Document Type" = Rec."Document Type"::"Pull back-to Location";
                     trigger OnValidate()
@@ -49,26 +46,22 @@ page 5594100 "BET FN Pull Back"
                 field(PullBackToLocationName; Rec."Pull Back to Location Name")
                 {
                     Importance = Promoted;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Pull Back to Location Name.';
                     Enabled = Rec."Document Type" = Rec."Document Type"::"Pull back-to Location";
                 }
                 field(PullBackToVendorNo; Rec."Pullback to Vendor No.")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Vendor No.';
                     Enabled = Rec."Document Type" = Rec."Document Type"::"Pull back-to Vendor";
                 }
                 field(PullBackToVendorName; Rec."Pullback to Vendor Name")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Vendor Name.';
                     Enabled = Rec."Document Type" = Rec."Document Type"::"Pull back-to Vendor";
                 }
                 field(ReturnReasonCode; Rec."Return Reason Code")
                 {
                     ShowMandatory = true;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Return Reason Code.';
 
                     trigger OnValidate()
@@ -80,24 +73,20 @@ page 5594100 "BET FN Pull Back"
                 {
                     Editable = false;
                     Importance = Promoted;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Return Reason Description.';
                 }
                 field(PurchaserCode; Rec."Purchaser Code")
                 {
                     Editable = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Purchaser Code.';
                 }
                 field(Startdate; Rec.Startdate)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Start date.';
                     ShowMandatory = true;
                 }
                 field(Enddate; Rec.Enddate)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the End date.';
                     ShowMandatory = true;
                 }
@@ -109,28 +98,23 @@ page 5594100 "BET FN Pull Back"
                     ObsoleteState = Pending;
 
                     Importance = Additional;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the All Sizes send back.';
                 }
                 field(ScanAllowOnlyThisItems; Rec."Scan allow only this Items")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Scan allow only this Items.';
                 }
                 field("Allow partly posting"; Rec."Allow partly posting")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies if the scan is allowed to post the document multiple times.';
                     Editable = not (Rec.Status = Rec.Status::Scan) or not (Rec.Status = Rec.Status::Finished);
                 }
                 field(NoOfFromLocations; Rec."No. of From Locations")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the No. of From Locations.';
                 }
                 field(NoOfItemColours; Rec."No. of Item Colours")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the No. of Item Colours.';
                 }
                 field(TotalInventory; Rec."Total Inventory")
@@ -138,14 +122,12 @@ page 5594100 "BET FN Pull Back"
                     BlankZero = true;
                     Style = Strong;
                     StyleExpr = true;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Total Inventory.';
                 }
                 field(Status; Rec.Status)
                 {
                     Editable = false;
                     Importance = Promoted;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Status.';
                 }
             }
@@ -153,48 +135,40 @@ page 5594100 "BET FN Pull Back"
             {
                 field(CreatedDate; Rec."Created Date")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Created Date.';
                 }
                 field(CreatedTime; Rec."Created Time")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Created Time.';
                 }
                 field(CreatedByUser; Rec."Created by user")
                 {
                     Importance = Promoted;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Created by user.';
                 }
                 field(ItemColourFiltertext; Rec."Item Colour Filtertext")
                 {
                     Editable = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Item Colour Filtertext.';
                 }
                 field(LocationFiltertext; Rec."Location Filtertext")
                 {
                     Editable = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Location Filtertext.';
                 }
                 field(LocationgroupFilter; Rec."Locationgroup Filter")
                 {
                     Editable = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Locationgroup Filter.';
                 }
                 field(UpdateSKUPerLocationDate; Rec."Update SKU per Location Date")
                 {
                     Editable = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Update SKU per Location Date.';
                 }
                 field(UpdateSKUPerLocationTime; Rec."Update SKU per Location Time")
                 {
                     Editable = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Update SKU per Location Time.';
                 }
             }
@@ -206,14 +180,12 @@ page 5594100 "BET FN Pull Back"
                     Caption = 'Item Colours';
                     SubPageLink = "Document No." = field("No.");
                     SubPageView = sorting("Document No.", "Item No.", "Colour Code");
-                    ApplicationArea = All;
                 }
                 part("From Locations"; "BET FN Pull Back Locations")
                 {
                     Caption = 'From Locations';
                     SubPageLink = "Document No." = field("No.");
                     SubPageView = sorting("Document No.", "From Location Code");
-                    ApplicationArea = All;
                 }
             }
             group(SKUPerLocation)
@@ -224,7 +196,6 @@ page 5594100 "BET FN Pull Back"
                     Caption = 'SKU per Location';
                     SubPageLink = "Document No." = field("No.");
                     SubPageView = sorting("Document No.", "Line No.");
-                    ApplicationArea = All;
                 }
             }
             part("Scan Request"; "BET FN Pull Back Scan Request")
@@ -232,32 +203,28 @@ page 5594100 "BET FN Pull Back"
                 Caption = 'Scan Request';
                 SubPageLink = "Document No." = field("No.");
                 SubPageView = sorting("Document No.", "From Location Code");
-                ApplicationArea = All;
                 Editable = false;
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control71527; Notes)
             {
-                ApplicationArea = All;
             }
             systempart(Control71528; Links)
             {
-                ApplicationArea = All;
             }
         }
     }
 
     actions
     {
-        area(reporting)
+        area(Reporting)
         {
             action(ScanRequestForLocation)
             {
                 Caption = 'Scan Request for Location';
                 Image = "Report";
-                ApplicationArea = All;
                 ToolTip = 'Scan Request for Location.';
 
                 trigger OnAction()
@@ -273,13 +240,12 @@ page 5594100 "BET FN Pull Back"
                 end;
             }
         }
-        area(processing)
+        area(Processing)
         {
             action("Get Item Colours")
             {
                 Caption = 'Get Item Colours';
                 Image = Item;
-                ApplicationArea = All;
                 ToolTip = 'Get Item Colours.';
 
                 trigger OnAction()
@@ -294,7 +260,6 @@ page 5594100 "BET FN Pull Back"
             {
                 Caption = 'Get Locations';
                 Image = MachineCenter;
-                ApplicationArea = All;
                 ToolTip = 'Get Locations.';
 
                 trigger OnAction()
@@ -310,7 +275,6 @@ page 5594100 "BET FN Pull Back"
                 Caption = 'Calculate SKU per Location';
                 Image = Calculate;
                 Visible = false;
-                ApplicationArea = All;
                 ToolTip = 'Calculate SKU per Location.';
 
                 trigger OnAction()
@@ -325,7 +289,6 @@ page 5594100 "BET FN Pull Back"
             {
                 Caption = 'Calc SKU per Locaton (from Inventory)';
                 Image = CalculateBalanceAccount;
-                ApplicationArea = All;
                 ToolTip = 'Calc SKU per Locaton (from Inventory).';
 
                 trigger OnAction()
@@ -340,7 +303,6 @@ page 5594100 "BET FN Pull Back"
             {
                 Caption = 'Release for Scan';
                 Image = ReleaseDoc;
-                ApplicationArea = All;
                 ToolTip = 'Release for Scan.';
 
                 trigger OnAction()
@@ -355,7 +317,6 @@ page 5594100 "BET FN Pull Back"
             {
                 Caption = 'Finish';
                 Image = Close;
-                ApplicationArea = All;
                 ToolTip = 'Finish.';
 
                 trigger OnAction()
@@ -370,7 +331,6 @@ page 5594100 "BET FN Pull Back"
             {
                 Caption = 'Reset Status';
                 Image = ReOpen;
-                ApplicationArea = All;
                 ToolTip = 'Reset Status.';
 
                 trigger OnAction()
@@ -385,10 +345,9 @@ page 5594100 "BET FN Pull Back"
             {
                 Caption = 'Statistic';
                 Image = Statistics;
-                RunObject = Page "BET FN Pull Back Statistic";
+                RunObject = page "BET FN Pull Back Statistic";
                 RunPageLink = "No." = field("No.");
                 RunPageView = sorting("No.");
-                ApplicationArea = All;
                 ToolTip = 'Statistic.';
                 Visible = false;
                 Enabled = false;
@@ -400,10 +359,9 @@ page 5594100 "BET FN Pull Back"
             {
                 Caption = 'Statistic';
                 Image = Statistics;
-                RunObject = Page "BET FN Pull Back Statistic";
+                RunObject = page "BET FN Pull Back Statistic";
                 RunPageLink = "No." = field("No.");
                 RunPageView = sorting("No.");
-                ApplicationArea = All;
                 ToolTip = 'Statistic.';
             }
         }

@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407767 "BET FN C13GenJnlPostBatchEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Gen. Jnl.-Post Batch", "OnPostAllocationsOnBeforeCopyFromGenJnlAlloc", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Gen. Jnl.-Post Batch", OnPostAllocationsOnBeforeCopyFromGenJnlAlloc, '', false, false)]
     local procedure OnPostAllocationsOnBeforeCopyFromGenJnlAlloc(var GenJournalLine: Record "Gen. Journal Line"; var AllocateGenJournalLine: Record "Gen. Journal Line"; var Reversing: Boolean)
     var
         GenJnlLineFunctions_LC: Codeunit "BET FN General Jnl Ln Funcs";

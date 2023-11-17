@@ -13,43 +13,37 @@ page 5079277 "BET FN Branch Ranking"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Purchaser Code"; Rec."Purchaser Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchaser Code.';
+                    ToolTip = 'Specifies the Purchaser Code.';
                 }
                 field("No. of Branches"; Rec."No. of Branches")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Branches.';
+                    ToolTip = 'Specifies the number of Branches.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -57,33 +51,31 @@ page 5079277 "BET FN Branch Ranking"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Branch Ranking")
             {
                 Caption = 'Branch Ranking';
                 action(Shares)
                 {
-                    ApplicationArea = All;
                     Caption = 'Shares';
-                    Tooltip = 'Shares';
+                    ToolTip = 'Shares';
                     Image = View;
-                    RunObject = Page "BET FN Branch Ranking Lines";
-                    RunPageLink = Code = FIELD(Code);
-                    RunPageView = SORTING(Code, "Location Code");
+                    RunObject = page "BET FN Branch Ranking Lines";
+                    RunPageLink = Code = field(Code);
+                    RunPageView = sorting(Code, "Location Code");
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action(Initialize)
                 {
-                    ApplicationArea = All;
                     Caption = 'Initialize';
-                    Tooltip = 'Initialize';
+                    ToolTip = 'Initialize';
                     Image = Start;
 
                     trigger OnAction()

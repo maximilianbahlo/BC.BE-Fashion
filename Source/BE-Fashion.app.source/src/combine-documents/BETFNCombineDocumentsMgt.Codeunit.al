@@ -81,8 +81,8 @@ codeunit 5079283 "BET FN Combine Documents Mgt."
     /// <param name="BETFNCombineDocumentsPlan">Record that specifies the relevant documents.</param>
     local procedure CombineReturnReceiptsForSinglePlan(var BETFNCombineDocumentsPlan: Record "BET FN Combine Documents Plan.")
     var
-        SalesHeader: Record "Sales Header";
         ReturnReceiptHeader: Record "Return Receipt Header";
+        SalesHeader: Record "Sales Header";
         CombineReturnReceipts: Report "Combine Return Receipts";
     begin
         SalesHeader.Reset();

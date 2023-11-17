@@ -21,348 +21,304 @@ page 5079369 "BET FN Create Variants View"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                     Editable = false;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
                     Editable = false;
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour.';
+                    ToolTip = 'Specifies the Colour.';
                     Editable = false;
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Description.';
+                    ToolTip = 'Specifies the Colour Description.';
                 }
                 field("Create Variant Size 1"; Rec."Create Variant Size 1")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 1.';
+                    ToolTip = 'Specifies the Size 1.';
                     CaptionClass = GetCaptionClassValue(1);
                 }
                 field("Create Variant Size 2"; Rec."Create Variant Size 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 2.';
+                    ToolTip = 'Specifies the Size 2.';
                     CaptionClass = GetCaptionClassValue(2);
                     Editable = FieldEditable2_G;
                     Visible = FieldVisible2_G;
                 }
                 field("Create Variant Size 3"; Rec."Create Variant Size 3")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 3.';
+                    ToolTip = 'Specifies the Size 3.';
                     CaptionClass = GetCaptionClassValue(3);
                     Editable = FieldEditable3_G;
                     Visible = FieldVisible3_G;
                 }
                 field("Create Variant Size 4"; Rec."Create Variant Size 4")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 4.';
+                    ToolTip = 'Specifies the Size 4.';
                     CaptionClass = GetCaptionClassValue(4);
                     Editable = FieldEditable4_G;
                     Visible = FieldVisible4_G;
                 }
                 field("Create Variant Size 5"; Rec."Create Variant Size 5")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 5.';
+                    ToolTip = 'Specifies the Size 5.';
                     CaptionClass = GetCaptionClassValue(5);
                     Editable = FieldEditable5_G;
                     Visible = FieldVisible5_G;
                 }
                 field("Create Variant Size 6"; Rec."Create Variant Size 6")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 6.';
+                    ToolTip = 'Specifies the Size 6.';
                     CaptionClass = GetCaptionClassValue(6);
                     Editable = FieldEditable6_G;
                     Visible = FieldVisible6_G;
                 }
                 field("Create Variant Size 7"; Rec."Create Variant Size 7")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 7.';
+                    ToolTip = 'Specifies the Size 7.';
                     CaptionClass = GetCaptionClassValue(7);
                     Editable = FieldEditable7_G;
                     Visible = FieldVisible7_G;
                 }
                 field("Create Variant Size 8"; Rec."Create Variant Size 8")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 8.';
+                    ToolTip = 'Specifies the Size 8.';
                     CaptionClass = GetCaptionClassValue(8);
                     Editable = FieldEditable8_G;
                     Visible = FieldVisible8_G;
                 }
                 field("Create Variant Size 9"; Rec."Create Variant Size 9")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 9.';
+                    ToolTip = 'Specifies the Size 9.';
                     CaptionClass = GetCaptionClassValue(9);
                     Editable = FieldEditable9_G;
                     Visible = FieldVisible9_G;
                 }
                 field("Create Variant Size 10"; Rec."Create Variant Size 10")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 10.';
+                    ToolTip = 'Specifies the Size 10.';
                     CaptionClass = GetCaptionClassValue(10);
                     Editable = FieldEditable10_G;
                     Visible = FieldVisible10_G;
                 }
                 field("Create Variant Size 11"; Rec."Create Variant Size 11")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 11.';
+                    ToolTip = 'Specifies the Size 11.';
                     CaptionClass = GetCaptionClassValue(11);
                     Editable = FieldEditable11_G;
                     Visible = FieldVisible11_G;
                 }
                 field("Create Variant Size 12"; Rec."Create Variant Size 12")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 12.';
+                    ToolTip = 'Specifies the Size 12.';
                     CaptionClass = GetCaptionClassValue(12);
                     Editable = FieldEditable12_G;
                     Visible = FieldVisible12_G;
                 }
                 field("Create Variant Size 13"; Rec."Create Variant Size 13")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 13.';
+                    ToolTip = 'Specifies the Size 13.';
                     CaptionClass = GetCaptionClassValue(13);
                     Editable = FieldEditable13_G;
                     Visible = FieldVisible13_G;
                 }
                 field("Create Variant Size 14"; Rec."Create Variant Size 14")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 14.';
+                    ToolTip = 'Specifies the Size 14.';
                     CaptionClass = GetCaptionClassValue(14);
                     Editable = FieldEditable14_G;
                     Visible = FieldVisible14_G;
                 }
                 field("Create Variant Size 15"; Rec."Create Variant Size 15")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 15.';
+                    ToolTip = 'Specifies the Size 15.';
                     CaptionClass = GetCaptionClassValue(15);
                     Editable = FieldEditable15_G;
                     Visible = FieldVisible15_G;
                 }
                 field("Create Variant Size 16"; Rec."Create Variant Size 16")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 16.';
+                    ToolTip = 'Specifies the Size 16.';
                     CaptionClass = GetCaptionClassValue(16);
                     Editable = FieldEditable16_G;
                     Visible = FieldVisible16_G;
                 }
                 field("Create Variant Size 17"; Rec."Create Variant Size 17")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 17.';
+                    ToolTip = 'Specifies the Size 17.';
                     CaptionClass = GetCaptionClassValue(17);
                     Editable = FieldEditable17_G;
                     Visible = FieldVisible17_G;
                 }
                 field("Create Variant Size 18"; Rec."Create Variant Size 18")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 18.';
+                    ToolTip = 'Specifies the Size 18.';
                     CaptionClass = GetCaptionClassValue(18);
                     Editable = FieldEditable18_G;
                     Visible = FieldVisible18_G;
                 }
                 field("Create Variant Size 19"; Rec."Create Variant Size 19")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 19.';
+                    ToolTip = 'Specifies the Size 19.';
                     CaptionClass = GetCaptionClassValue(19);
                     Editable = FieldEditable19_G;
                     Visible = FieldVisible19_G;
                 }
                 field("Create Variant Size 20"; Rec."Create Variant Size 20")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 20.';
+                    ToolTip = 'Specifies the Size 20.';
                     CaptionClass = GetCaptionClassValue(20);
                     Editable = FieldEditable20_G;
                     Visible = FieldVisible20_G;
                 }
                 field("Create Variant Size 21"; Rec."Create Variant Size 21")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 21.';
+                    ToolTip = 'Specifies the Size 21.';
                     CaptionClass = GetCaptionClassValue(21);
                     Editable = FieldEditable21_G;
                     Visible = FieldVisible21_G;
                 }
                 field("Create Variant Size 22"; Rec."Create Variant Size 22")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 22.';
+                    ToolTip = 'Specifies the Size 22.';
                     CaptionClass = GetCaptionClassValue(22);
                     Editable = FieldEditable22_G;
                     Visible = FieldVisible22_G;
                 }
                 field("Create Variant Size 23"; Rec."Create Variant Size 23")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 23.';
+                    ToolTip = 'Specifies the Size 23.';
                     CaptionClass = GetCaptionClassValue(23);
                     Editable = FieldEditable23_G;
                     Visible = FieldVisible23_G;
                 }
                 field("Create Variant Size 24"; Rec."Create Variant Size 24")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 24.';
+                    ToolTip = 'Specifies the Size 24.';
                     CaptionClass = GetCaptionClassValue(24);
                     Editable = FieldEditable24_G;
                     Visible = FieldVisible24_G;
                 }
                 field("Create Variant Size 25"; Rec."Create Variant Size 25")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 25.';
+                    ToolTip = 'Specifies the Size 25.';
                     CaptionClass = GetCaptionClassValue(25);
                     Editable = FieldEditable25_G;
                     Visible = FieldVisible25_G;
                 }
                 field("Create Variant Size 26"; Rec."Create Variant Size 26")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 26.';
+                    ToolTip = 'Specifies the Size 26.';
                     CaptionClass = GetCaptionClassValue(26);
                     Editable = FieldEditable26_G;
                     Visible = FieldVisible26_G;
                 }
                 field("Create Variant Size 27"; Rec."Create Variant Size 27")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 27.';
+                    ToolTip = 'Specifies the Size 27.';
                     CaptionClass = GetCaptionClassValue(27);
                     Editable = FieldEditable27_G;
                     Visible = FieldVisible27_G;
                 }
                 field("Create Variant Size 28"; Rec."Create Variant Size 28")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 28.';
+                    ToolTip = 'Specifies the Size 28.';
                     CaptionClass = GetCaptionClassValue(28);
                     Editable = FieldEditable28_G;
                     Visible = FieldVisible28_G;
                 }
                 field("Create Variant Size 29"; Rec."Create Variant Size 29")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 29.';
+                    ToolTip = 'Specifies the Size 29.';
                     CaptionClass = GetCaptionClassValue(29);
                     Editable = FieldEditable29_G;
                     Visible = FieldVisible29_G;
                 }
                 field("Create Variant Size 30"; Rec."Create Variant Size 30")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 30.';
+                    ToolTip = 'Specifies the Size 30.';
                     CaptionClass = GetCaptionClassValue(30);
                     Editable = FieldEditable30_G;
                     Visible = FieldVisible30_G;
                 }
                 field("Create Variant Size 31"; Rec."Create Variant Size 31")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 31.';
+                    ToolTip = 'Specifies the Size 31.';
                     CaptionClass = GetCaptionClassValue(31);
                     Editable = FieldEditable31_G;
                     Visible = FieldVisible31_G;
                 }
                 field("Create Variant Size 32"; Rec."Create Variant Size 32")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 32.';
+                    ToolTip = 'Specifies the Size 32.';
                     CaptionClass = GetCaptionClassValue(32);
                     Editable = FieldEditable32_G;
                     Visible = FieldVisible32_G;
                 }
                 field("Create Variant Size 33"; Rec."Create Variant Size 33")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 33.';
+                    ToolTip = 'Specifies the Size 33.';
                     CaptionClass = GetCaptionClassValue(33);
                     Editable = FieldEditable33_G;
                     Visible = FieldVisible33_G;
                 }
                 field("Create Variant Size 34"; Rec."Create Variant Size 34")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 34.';
+                    ToolTip = 'Specifies the Size 34.';
                     CaptionClass = GetCaptionClassValue(34);
                     Editable = FieldEditable34_G;
                     Visible = FieldVisible34_G;
                 }
                 field("Create Variant Size 35"; Rec."Create Variant Size 35")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 35.';
+                    ToolTip = 'Specifies the Size 35.';
                     CaptionClass = GetCaptionClassValue(35);
                     Editable = FieldEditable35_G;
                     Visible = FieldVisible35_G;
                 }
                 field("Create Variant Size 36"; Rec."Create Variant Size 36")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 36.';
+                    ToolTip = 'Specifies the Size 36.';
                     CaptionClass = GetCaptionClassValue(36);
                     Editable = FieldEditable36_G;
                     Visible = FieldVisible36_G;
                 }
                 field("Create Variant Size 37"; Rec."Create Variant Size 37")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 37.';
+                    ToolTip = 'Specifies the Size 37.';
                     CaptionClass = GetCaptionClassValue(37);
                     Editable = FieldEditable37_G;
                     Visible = FieldVisible37_G;
                 }
                 field("Create Variant Size 38"; Rec."Create Variant Size 38")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 38.';
+                    ToolTip = 'Specifies the Size 38.';
                     CaptionClass = GetCaptionClassValue(38);
                     Editable = FieldEditable38_G;
                     Visible = FieldVisible38_G;
                 }
                 field("Create Variant Size 39"; Rec."Create Variant Size 39")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 39.';
+                    ToolTip = 'Specifies the Size 39.';
                     CaptionClass = GetCaptionClassValue(39);
                     Editable = FieldEditable39_G;
                     Visible = FieldVisible39_G;
                 }
                 field("Create Variant Size 40"; Rec."Create Variant Size 40")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size 40.';
+                    ToolTip = 'Specifies the Size 40.';
                     CaptionClass = GetCaptionClassValue(40);
                     Editable = FieldEditable40_G;
                     Visible = FieldVisible40_G;
@@ -372,16 +328,15 @@ page 5079369 "BET FN Create Variants View"
     }
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("Set size run as current colour")
                 {
-                    ApplicationArea = All;
                     Caption = 'Set size run as current colour';
-                    Tooltip = 'Set size run as current colour';
+                    ToolTip = 'Set size run as current colour';
                     Image = ApplyTemplate;
 
                     trigger OnAction()
@@ -391,9 +346,8 @@ page 5079369 "BET FN Create Variants View"
                 }
                 action("Update Item Variants")
                 {
-                    ApplicationArea = All;
                     Caption = 'Update Item Variants';
-                    Tooltip = 'Update Item Variants';
+                    ToolTip = 'Update Item Variants';
                     Image = Start;
 
                     trigger OnAction()
@@ -447,47 +401,6 @@ page 5079369 "BET FN Create Variants View"
     end;
 
     var
-        SizeCaption_G: array[40] of Code[30];
-        ItemNo_G: Code[20];
-        FieldVisible2_G: Boolean;
-        FieldVisible3_G: Boolean;
-        FieldVisible4_G: Boolean;
-        FieldVisible5_G: Boolean;
-        FieldVisible6_G: Boolean;
-        FieldVisible7_G: Boolean;
-        FieldVisible8_G: Boolean;
-        FieldVisible9_G: Boolean;
-        FieldVisible10_G: Boolean;
-        FieldVisible11_G: Boolean;
-        FieldVisible12_G: Boolean;
-        FieldVisible13_G: Boolean;
-        FieldVisible14_G: Boolean;
-        FieldVisible15_G: Boolean;
-        FieldVisible16_G: Boolean;
-        FieldVisible17_G: Boolean;
-        FieldVisible18_G: Boolean;
-        FieldVisible19_G: Boolean;
-        FieldVisible20_G: Boolean;
-        FieldVisible21_G: Boolean;
-        FieldVisible22_G: Boolean;
-        FieldVisible23_G: Boolean;
-        FieldVisible24_G: Boolean;
-        FieldVisible25_G: Boolean;
-        FieldVisible26_G: Boolean;
-        FieldVisible27_G: Boolean;
-        FieldVisible28_G: Boolean;
-        FieldVisible29_G: Boolean;
-        FieldVisible30_G: Boolean;
-        FieldVisible31_G: Boolean;
-        FieldVisible32_G: Boolean;
-        FieldVisible33_G: Boolean;
-        FieldVisible34_G: Boolean;
-        FieldVisible35_G: Boolean;
-        FieldVisible36_G: Boolean;
-        FieldVisible37_G: Boolean;
-        FieldVisible38_G: Boolean;
-        FieldVisible39_G: Boolean;
-        FieldVisible40_G: Boolean;
         FieldEditable2_G: Boolean;
         FieldEditable3_G: Boolean;
         FieldEditable4_G: Boolean;
@@ -527,6 +440,47 @@ page 5079369 "BET FN Create Variants View"
         FieldEditable38_G: Boolean;
         FieldEditable39_G: Boolean;
         FieldEditable40_G: Boolean;
+        FieldVisible2_G: Boolean;
+        FieldVisible3_G: Boolean;
+        FieldVisible4_G: Boolean;
+        FieldVisible5_G: Boolean;
+        FieldVisible6_G: Boolean;
+        FieldVisible7_G: Boolean;
+        FieldVisible8_G: Boolean;
+        FieldVisible9_G: Boolean;
+        FieldVisible10_G: Boolean;
+        FieldVisible11_G: Boolean;
+        FieldVisible12_G: Boolean;
+        FieldVisible13_G: Boolean;
+        FieldVisible14_G: Boolean;
+        FieldVisible15_G: Boolean;
+        FieldVisible16_G: Boolean;
+        FieldVisible17_G: Boolean;
+        FieldVisible18_G: Boolean;
+        FieldVisible19_G: Boolean;
+        FieldVisible20_G: Boolean;
+        FieldVisible21_G: Boolean;
+        FieldVisible22_G: Boolean;
+        FieldVisible23_G: Boolean;
+        FieldVisible24_G: Boolean;
+        FieldVisible25_G: Boolean;
+        FieldVisible26_G: Boolean;
+        FieldVisible27_G: Boolean;
+        FieldVisible28_G: Boolean;
+        FieldVisible29_G: Boolean;
+        FieldVisible30_G: Boolean;
+        FieldVisible31_G: Boolean;
+        FieldVisible32_G: Boolean;
+        FieldVisible33_G: Boolean;
+        FieldVisible34_G: Boolean;
+        FieldVisible35_G: Boolean;
+        FieldVisible36_G: Boolean;
+        FieldVisible37_G: Boolean;
+        FieldVisible38_G: Boolean;
+        FieldVisible39_G: Boolean;
+        FieldVisible40_G: Boolean;
+        ItemNo_G: Code[20];
+        SizeCaption_G: array[40] of Code[30];
 
     procedure ShowSize()
     begin
@@ -592,14 +546,14 @@ page 5079369 "BET FN Create Variants View"
 
     procedure CreateTable()
     var
+        ColoursAssigned_LT: Record "BET FN Colours Assigned";
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
         SizesAssigned_LT: Record "BET FN Sizes Assigned";
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
         RecRef_LTR: RecordRef;
         FieldRef_L: FieldRef;
         SizeArray_L: array[40] of Code[10];
-        Index_L: Integer;
         FieldNo_L: Integer;
+        Index_L: Integer;
     begin
         Rec.Reset();
         Rec.SetRange("Item No.", ItemNo_G);
@@ -666,14 +620,14 @@ page 5079369 "BET FN Create Variants View"
         CreateVariants_LC: Codeunit "BET FN Create Vrnts And More";
         RecRef_LTR: RecordRef;
         CreateVariantForSize_L: Boolean;
+        CreatedVariantCode_L: Code[10];
         SizeCode_L: Code[10];
         CreatedVariants_L: Integer;
         DeletedVariants_L: Integer;
         FieldNo_L: Integer;
-        CreatedVariantCode_L: Code[10];
         MultipleVariantsFoundErr: Label 'Multiple variants found.';
-        VariantsCreatedDeletedMsg: Label '%1 variant(s) created, %2 variant(s) deleted.', Comment = '%1 %2';
         UpdateItemVariantsQst: Label 'Update item variants?';
+        VariantsCreatedDeletedMsg: Label '%1 variant(s) created, %2 variant(s) deleted.', Comment = '%1 %2';
     begin
         if not Confirm(UpdateItemVariantsQst, false) then
             exit(false);
@@ -729,8 +683,8 @@ page 5079369 "BET FN Create Variants View"
         RecRef_LTR: RecordRef;
         RecRefCurrentColour_LTR: RecordRef;
         FieldRef_L: FieldRef;
-        FieldNo_L: Integer;
         CreateVariantForSize_L: Boolean;
+        FieldNo_L: Integer;
     begin
         CreateVariants_LT.Reset();
         CreateVariants_LT.SetRange("Item No.", Rec."Item No.");

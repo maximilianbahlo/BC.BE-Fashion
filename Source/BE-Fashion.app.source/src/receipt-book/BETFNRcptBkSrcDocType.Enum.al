@@ -2,7 +2,7 @@ enum 5079203 "BET FN Rcpt Bk. Src. Doc. Type"
 {
     Extensible = true;
 
-    value(0; "None")
+    value(0; None)
     {
         Caption = '';
     }
@@ -12,7 +12,7 @@ enum 5079203 "BET FN Rcpt Bk. Src. Doc. Type"
         Caption = 'Purchase Order';
     }
 
-    value(2; "Advice")
+    value(2; Advice)
     {
         Caption = 'Advice';
     }

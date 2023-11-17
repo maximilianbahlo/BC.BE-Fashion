@@ -54,16 +54,16 @@ tableextension 5232562 "BET FN Return Shipment Ln Ext" extends "Return Shipment 
             DataClassification = CustomerContent;
             Caption = 'Colour Code';
             TableRelation = if (Type = const(Item),
-                                "No." = filter(<> '')) "BET FN Colours Assigned"."Colour Code" where("Item No." = FIELD("No."))
+                                "No." = filter(<> '')) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("No."))
             else
             if (Type = const(Item),
-                                         "No." = FILTER(= '')) "BET FN Colour";
+                                         "No." = filter(= '')) "BET FN Colour";
         }
         field(5079217; "BET FN Lot Code"; Code[10])
         {
             DataClassification = CustomerContent;
             Caption = 'Lot Code';
-            TableRelation = "BET FN Lot Header"."Lot Code" where("Item No." = FIELD("No."));
+            TableRelation = "BET FN Lot Header"."Lot Code" where("Item No." = field("No."));
         }
         field(5079218; "BET FN Lot Quantity"; Decimal)
         {

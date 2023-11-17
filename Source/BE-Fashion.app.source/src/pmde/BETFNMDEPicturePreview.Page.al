@@ -10,14 +10,14 @@ page 5407688 "BET FN MDE Picture Preview"
     SourceTable = Item;
     SourceTableTemporary = true;
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             usercontrol(BETADDButton; "BET ADD Button")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -31,7 +31,6 @@ page 5407688 "BET FN MDE Picture Preview"
             }
             usercontrol(BETADDPicture; "BET ADD Picture")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -47,11 +46,11 @@ page 5407688 "BET FN MDE Picture Preview"
 
     var
         FashionDocument_GT: Record "BET FN Fashion Document";
-        NextPictureLbl: Label 'Next Picture';
-        PictureNoCountLbl: Label 'Image %1 of %2', Comment = '%1 %2';
         ShowMorePictures_G: Boolean;
         ActualPicture_G: Integer;
         PictureCount_G: Integer;
+        NextPictureLbl: Label 'Next Picture';
+        PictureNoCountLbl: Label 'Image %1 of %2', Comment = '%1 %2';
 
     local procedure InitializeButton()
     begin
@@ -83,8 +82,8 @@ page 5407688 "BET FN MDE Picture Preview"
 
     local procedure GetImage(var Base64Img: Text): Boolean
     var
-        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
         Base64Convert: Codeunit "Base64 Convert";
+        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
         TempBlob: Codeunit "Temp Blob";
         InStream: InStream;
     begin

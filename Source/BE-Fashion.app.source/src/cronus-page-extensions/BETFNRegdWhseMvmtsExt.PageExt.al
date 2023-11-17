@@ -11,7 +11,7 @@ pageextension 5407889 "BET FN Regd Whse Mvmts Ext" extends "Registered Whse. Mov
             field("BET FN Transport Medium"; Rec."BET FN Transport Medium")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Transport Medium.';
+                ToolTip = 'Specifies the Transport Medium.';
                 Visible = false;
                 Enabled = false;
                 ObsoleteState = Pending;
@@ -21,7 +21,7 @@ pageextension 5407889 "BET FN Regd Whse Mvmts Ext" extends "Registered Whse. Mov
             field("BET FN Transport Medium Desc"; Rec."BET FN Transport Medium Desc")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Transport Medium Description.';
+                ToolTip = 'Specifies the Transport Medium Description.';
                 Visible = false;
                 Enabled = false;
                 ObsoleteState = Pending;
@@ -31,7 +31,7 @@ pageextension 5407889 "BET FN Regd Whse Mvmts Ext" extends "Registered Whse. Mov
             field("BET FN Warehouse Status"; Rec."BET FN Warehouse Status")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Whse. Status.';
+                ToolTip = 'Specifies the Whse. Status.';
                 Visible = false;
                 Enabled = false;
                 ObsoleteState = Pending;
@@ -42,7 +42,7 @@ pageextension 5407889 "BET FN Regd Whse Mvmts Ext" extends "Registered Whse. Mov
             field("BET FN Registering By User"; Rec."BET FN Registering By User")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the user that has registered the document.';
+                ToolTip = 'Specifies the user that has registered the document.';
             }
         }
 
@@ -51,7 +51,7 @@ pageextension 5407889 "BET FN Regd Whse Mvmts Ext" extends "Registered Whse. Mov
             field("BET FN No Of Whse Activ Rqsts"; Rec."BET FN No Of Whse Activ Rqsts")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the number of Whse. Activity Requests.';
+                ToolTip = 'Specifies the number of Whse. Activity Requests.';
                 Visible = false;
                 Enabled = false;
                 ObsoleteState = Pending;

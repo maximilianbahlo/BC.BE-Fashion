@@ -6,8 +6,8 @@ codeunit 5079294 "BET FN Loc Attr Mgt"
 
     procedure FindLocationsByAttribute(var FilterLocationAttributesBuffer: Record "BET FN Loc Attr Filter Buffer") LocationFilter: Text
     var
-        LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
         LocationAttribute: Record "BET FN Location Attribute";
+        LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
         AttributeValueIDFilter: Text;
         CurrentLocationFilter: Text;
     begin
@@ -38,8 +38,8 @@ codeunit 5079294 "BET FN Loc Attr Mgt"
 
     procedure FindLocationsByAttributes(var FilterLocationAttributesBuffer: Record "BET FN Loc Attr Filter Buffer"; var TempFilteredLocation: Record Location temporary)
     var
-        LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
         LocationAttribute: Record "BET FN Location Attribute";
+        LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
         AttributeValueIDFilter: Text;
     begin
         if not FilterLocationAttributesBuffer.FindSet() then
@@ -130,9 +130,9 @@ codeunit 5079294 "BET FN Loc Attr Mgt"
     var
         NextLocation: Record Location;
         SelectionFilterManagement: Codeunit SelectionFilterManagement;
-        PreviousNo: Text;
-        LocationNo: Text;
         FilterRangeStarted: Boolean;
+        LocationNo: Text;
+        PreviousNo: Text;
     begin
         if not TempFilteredLocation.FindSet() then begin
             FilterText := '<>*';
@@ -177,8 +177,8 @@ codeunit 5079294 "BET FN Loc Attr Mgt"
 
     procedure InheritAttributesFromLocationCategory(Location: Record Location; NewLocationCategoryCode: Code[20]; OldLocationCategoryCode: Code[20])
     var
-        TempLocationAttributeValueToInsert: Record "BET FN Loc Attr Value" temporary;
         TempLocationAttributeValueToDelete: Record "BET FN Loc Attr Value" temporary;
+        TempLocationAttributeValueToInsert: Record "BET FN Loc Attr Value" temporary;
     begin
         GenerateAttributesToInsertAndToDelete(
           TempLocationAttributeValueToInsert, TempLocationAttributeValueToDelete, NewLocationCategoryCode, OldLocationCategoryCode);
@@ -268,8 +268,8 @@ codeunit 5079294 "BET FN Loc Attr Mgt"
 
     procedure UpdateCategoryLocationsAttributeValueMapping(var TempNewLocationAttributeValue: Record "BET FN Loc Attr Value" temporary; var TempOldLocationAttributeValue: Record "BET FN Loc Attr Value" temporary; LocationCategoryCode: Code[20]; OldLocationCategoryCode: Code[20])
     var
-        TempLocationAttributeValueToInsert: Record "BET FN Loc Attr Value" temporary;
         TempLocationAttributeValueToDelete: Record "BET FN Loc Attr Value" temporary;
+        TempLocationAttributeValueToInsert: Record "BET FN Loc Attr Value" temporary;
     begin
         GenerateAttributeDifference(TempNewLocationAttributeValue, TempOldLocationAttributeValue, TempLocationAttributeValueToInsert);
         GenerateAttributeDifference(TempOldLocationAttributeValue, TempNewLocationAttributeValue, TempLocationAttributeValueToDelete);
@@ -287,10 +287,10 @@ codeunit 5079294 "BET FN Loc Attr Mgt"
 
     procedure DeleteCategoryLocationsAttributeValueMapping(var TempLocationAttributeValueToRemove: Record "BET FN Loc Attr Value" temporary; CategoryCode: Code[20])
     var
-        Location: Record Location;
         LocationCategory: Record "BET FN Location Attr Category";
-        LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
         LocationAttributeValue: Record "BET FN Loc Attr Value";
+        LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
+        Location: Record Location;
     begin
         Location.SetRange("BET FN Location Category Code", CategoryCode);
         if Location.FindSet() then
@@ -316,8 +316,8 @@ codeunit 5079294 "BET FN Loc Attr Mgt"
 
     procedure InsertCategoryLocationsAttributeValueMapping(var TempLocationAttributeValueToInsert: Record "BET FN Loc Attr Value" temporary; CategoryCode: Code[20])
     var
-        Location: Record Location;
         LocationCategory: Record "BET FN Location Attr Category";
+        Location: Record Location;
     begin
         Location.SetRange("BET FN Location Category Code", CategoryCode);
         if Location.FindSet() then
@@ -334,8 +334,8 @@ codeunit 5079294 "BET FN Loc Attr Mgt"
 
     procedure InsertCategoryLocationsBufferedAttributeValueMapping(var TempLocationAttributeValueToInsert: Record "BET FN Loc Attr Value" temporary; var TempInsertedLocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping" temporary; CategoryCode: Code[20])
     var
-        Location: Record Location;
         LocationCategory: Record "BET FN Location Attr Category";
+        Location: Record Location;
     begin
         Location.SetRange("BET FN Location Category Code", CategoryCode);
         if Location.FindSet() then
@@ -372,9 +372,9 @@ codeunit 5079294 "BET FN Loc Attr Mgt"
 
     procedure SearchCategoryLocationsForAttribute(CategoryCode: Code[20]; AttributeID: Integer): Boolean
     var
-        Location: Record Location;
         LocationCategory: Record "BET FN Location Attr Category";
         LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
+        Location: Record Location;
         IsHandled: Boolean;
     begin
         Location.SetRange("BET FN Location Category Code", CategoryCode);

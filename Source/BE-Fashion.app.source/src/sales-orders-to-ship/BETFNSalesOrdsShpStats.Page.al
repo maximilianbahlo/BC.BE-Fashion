@@ -12,15 +12,14 @@ page 5232547 "BET FN Sales Ords Shp Stats"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("Document No. Filter"; DocumentNoFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No. Filter.';
+                    ToolTip = 'Specifies the Document No. Filter.';
                     Caption = 'Document No. Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -45,8 +44,7 @@ page 5232547 "BET FN Sales Ords Shp Stats"
                 }
                 field("Sell to Customer No. Filter"; SelltoCustomerNoFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sell to Customer No. Filter.';
+                    ToolTip = 'Specifies the Sell to Customer No. Filter.';
                     Caption = 'Sell-to Customer No.';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -68,8 +66,7 @@ page 5232547 "BET FN Sales Ords Shp Stats"
                 }
                 field("Bill to Customer No. Filter"; BilltoCustomerNoFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Bill to Customer No. Filter.';
+                    ToolTip = 'Specifies the Bill to Customer No. Filter.';
                     Caption = 'Bill-to Customer No.';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -91,8 +88,7 @@ page 5232547 "BET FN Sales Ords Shp Stats"
                 }
                 field("Shipment Date Filter"; ShipmentDateFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipment Date Filter.';
+                    ToolTip = 'Specifies the Shipment Date Filter.';
                     Caption = 'Shipment Date';
 
                     trigger OnValidate()
@@ -102,8 +98,7 @@ page 5232547 "BET FN Sales Ords Shp Stats"
                 }
                 field("Order Season Filter"; OrderSeasonFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Season Filter.';
+                    ToolTip = 'Specifies the Order Season Filter.';
                     Caption = 'Order Season Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -127,8 +122,7 @@ page 5232547 "BET FN Sales Ords Shp Stats"
                 }
                 field("Agent No. Filter"; AgentNoFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Agent No. Filter.';
+                    ToolTip = 'Specifies the Agent No. Filter.';
                     Caption = 'Agent No. Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -152,8 +146,7 @@ page 5232547 "BET FN Sales Ords Shp Stats"
                 }
                 field("Order Type Filter"; OrderTypeFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Order Type Filter.';
+                    ToolTip = 'Specifies the Order Type Filter.';
                     Caption = 'Order Type Filter';
 
                     trigger OnLookup(var Text: Text): Boolean
@@ -182,16 +175,15 @@ page 5232547 "BET FN Sales Ords Shp Stats"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("Show Orders")
                 {
-                    ApplicationArea = All;
                     Caption = 'Show Orders';
-                    Tooltip = 'Show Orders';
+                    ToolTip = 'Show Orders';
                     Image = ViewPage;
 
                     trigger OnAction()
@@ -225,13 +217,13 @@ page 5232547 "BET FN Sales Ords Shp Stats"
     end;
 
     var
-        DocumentNoFilter_G: Text[50];
-        SelltoCustomerNoFilter_G: Code[50];
-        BilltoCustomerNoFilter_G: Code[50];
-        ShipmentDateFilter_G: Text[30];
-        OrderSeasonFilter_G: Code[50];
-        AgentNoFilter_G: Code[20];
         OrderTypeFilter_G: Code[10];
+        AgentNoFilter_G: Code[20];
+        BilltoCustomerNoFilter_G: Code[50];
+        OrderSeasonFilter_G: Code[50];
+        SelltoCustomerNoFilter_G: Code[50];
+        ShipmentDateFilter_G: Text[30];
+        DocumentNoFilter_G: Text[50];
 
     local procedure DocumentNoFilterGOnAfterValida()
     begin

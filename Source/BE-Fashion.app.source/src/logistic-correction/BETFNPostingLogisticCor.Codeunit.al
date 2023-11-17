@@ -4,29 +4,24 @@
 /// </summary>
 codeunit 5407654 "BET FN Posting Logistic Cor"
 {
-    // beterna MTH 15.08.18 div. Optimierungen #1186
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure PostCorrectionDoc(var LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr")
     var
         LogisticCorrectionLine_LT: Record "BET FN Logistic Correction Ln";
-        ItemJournalLine_LT: Record "Item Journal Line";
         PostedLogCorrectionHeader_LT: Record "BET FN Posted Logistic Cor Hdr";
+        ItemJournalLine_LT: Record "Item Journal Line";
         UserSetup_LT: Record "User Setup";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         ItemJnlPostBatch: Codeunit "Item Jnl.-Post Batch";
         PostingNo_L: Code[20];
         PostingNoSeries_L: Code[20];
-        PostLbl: Label 'Post:';
-        NothingToPostErr: Label 'There is nothing to post.';
         CancelledByUserErr: Label 'Cancelled by user.';
+        NoPermissionToPostErr: Label 'User %1 has no permission to post correction documents.', Comment = '%1';
+        NothingToPostErr: Label 'There is nothing to post.';
         PostingDateDifferentToWorkDateQst: Label 'Attention: Posting Date %1 is different to WorkDate() %2.\Continue?', Comment = '%1 %2';
         PostInventoryCorrectionDocumentQst: Label 'Would you like to post the inventory correction document %1?', Comment = '%1';
-        NoPermissionToPostErr: Label 'User %1 has no permission to post correction documents.', Comment = '%1';
+        PostLbl: Label 'Post:';
     begin
         if not Confirm(StrSubstNo(PostInventoryCorrectionDocumentQst, LogisticCorrectionHeader_PT."No.")) then
             Error(CancelledByUserErr);

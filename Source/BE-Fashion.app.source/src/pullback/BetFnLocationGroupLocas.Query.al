@@ -25,7 +25,7 @@ query 5594100 "BET FN Location Group Locas"
             column("Code"; "Code")
             {
             }
-            dataitem(Location_assigned; "BET FN Location assigned")
+            dataitem(Location_assigned; "BET FN Location Assigned")
             {
                 DataItemLink = "Location Code" = Location.Code;
                 filter(LocationGroup_Filter; "Location Group Code")

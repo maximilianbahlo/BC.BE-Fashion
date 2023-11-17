@@ -12,25 +12,22 @@ page 5079347 "BET FN Sales Bonus"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field("Sales Bonus Type"; Rec."Sales Bonus Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sales Bonus Type.';
+                    ToolTip = 'Specifies the Sales Bonus Type.';
                 }
                 field(Amount; Rec.Amount)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Amount.';
+                    ToolTip = 'Specifies the Amount.';
                 }
             }
         }
@@ -38,18 +35,17 @@ page 5079347 "BET FN Sales Bonus"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Sales Bonus")
             {
                 Caption = 'Sales Bonus';
                 action("&Item")
                 {
-                    ApplicationArea = All;
                     Caption = 'Item';
                     ToolTip = 'Item';
                     Image = ViewPage;
-                    RunObject = Page "BET FN Sales Bonus Item";
+                    RunObject = page "BET FN Sales Bonus Item";
                     RunPageLink = "Bonus Code" = field(Code);
                 }
             }

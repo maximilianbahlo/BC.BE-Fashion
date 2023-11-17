@@ -18,12 +18,12 @@ report 5079387 "BET FN NOS Proposal Create"
             trigger OnAfterGetRecord()
             var
                 KeepInStock_LT: Record "BET FN Keep In Stock Qties";
-                Location_LT: Record Location;
                 Item_LT: Record Item;
+                Location_LT: Record Location;
                 LotQtyLineRef: RecordRef;
                 LotQtyLineFieldRef: FieldRef;
-                VarCode_L: Code[10];
                 QtyCode: Code[10];
+                VarCode_L: Code[10];
                 i: Integer;
             begin
                 NOSPropLin_GT.Reset();
@@ -111,15 +111,15 @@ report 5079387 "BET FN NOS Proposal Create"
         ItemVar_GT: Record "Item Variant";
         Loca_GT: Record Location;
         DelBefore: Boolean;
-        DialWindow: Dialog;
-        "Sum": Integer;
-        Counter: Integer;
         DefaultQty: Decimal;
+        DialWindow: Dialog;
+        Counter: Integer;
+        "Sum": Integer;
 
     procedure CheckVariantExists(LotLineLoc: Record "BET FN NOS Proposal Line"; FieldNoLoc: Integer) ItemVarCode: Code[10]
     var
-        ItemVar: Record "Item Variant";
         LotSizeLineLoc: Record "BET FN NOS Proposal Line";
+        ItemVar: Record "Item Variant";
         LotSizeLineRef: RecordRef;
         LotSizeLineFieldRef: FieldRef;
         SizeCodeLoc: Code[10];

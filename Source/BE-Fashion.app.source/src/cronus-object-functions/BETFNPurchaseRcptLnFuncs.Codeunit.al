@@ -4,12 +4,7 @@
 /// </summary>
 codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
 {
-    // beterna KWE 09.09.2019 - angelegt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure SetVendorItemNoToUppercase(var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; var xPurchRcptLine_PT: Record "Purch. Rcpt. Line"; CurrFieldNo_P: Integer)
     begin

@@ -12,7 +12,7 @@ page 5407612 "BET FN Comp.Prov.Detail.Lines"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(General)
             {

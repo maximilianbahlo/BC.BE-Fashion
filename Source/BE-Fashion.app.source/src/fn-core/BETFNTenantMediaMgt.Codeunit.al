@@ -5,8 +5,8 @@
 /// </summary>
 codeunit 5079241 "BET FN Tenant Media Mgt"
 {
-    Permissions = TableData "Tenant Media" = rm,
-                  TableData "Tenant Media Set" = rm;
+    Permissions = tabledata "Tenant Media" = rm,
+                  tabledata "Tenant Media Set" = rm;
     /// <summary>
     /// Delete Tenant Media
     /// </summary>
@@ -49,8 +49,8 @@ codeunit 5079241 "BET FN Tenant Media Mgt"
     /// <param name="MediaSetId">Tenant MediaSet-ID that will be shrinked.</param>
     procedure ShrinkTenantMediaSet(MediaSetId: Guid)
     var
-        TenantMediaSet: Record "Tenant Media Set";
         TenantMedia: Record "Tenant Media";
+        TenantMediaSet: Record "Tenant Media Set";
         TenantMediaThumbnails: Record "Tenant Media Thumbnails";
     begin
         TenantMediaSet.Reset();
@@ -92,7 +92,7 @@ codeunit 5079241 "BET FN Tenant Media Mgt"
         if TenantMediaSet.FindSet(true) then
             repeat
                 TenantMedia.Get(TenantMediaSet."Media ID".MediaId());
-                TenantMedia.Testfield("Mime Type");
+                TenantMedia.TestField("Mime Type");
                 MimeType := TenantMedia."Mime Type";
                 if not MimeTypeIsImage(MimeType) then
                     exit(false);

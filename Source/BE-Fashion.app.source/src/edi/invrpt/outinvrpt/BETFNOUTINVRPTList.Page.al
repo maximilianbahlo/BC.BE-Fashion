@@ -6,7 +6,7 @@ page 5079477 "BET FN OUT INVRPT List"
 {
     ApplicationArea = All;
     Caption = 'OUT INVRPTs';
-    CardPageID = "BET FN OUT INVRPT";
+    CardPageId = "BET FN OUT INVRPT";
     DeleteAllowed = false;
     Editable = false;
     InsertAllowed = false;
@@ -17,183 +17,149 @@ page 5079477 "BET FN OUT INVRPT List"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Creation Date.';
+                    ToolTip = 'Specifies the Creation Date.';
                 }
                 field("Creation Time"; Rec."Creation Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Creation Time.';
+                    ToolTip = 'Specifies the Creation Time.';
                 }
                 field("File created"; Rec."File created")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the File created.';
+                    ToolTip = 'Specifies the File created.';
                 }
                 field("File Creation Date"; Rec."File Creation Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the File Creation Date.';
+                    ToolTip = 'Specifies the File Creation Date.';
                 }
                 field("File Creation Time"; Rec."File Creation Time")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the File Creation Time.';
+                    ToolTip = 'Specifies the File Creation Time.';
                 }
                 field("File Name"; Rec."File Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the File Name.';
+                    ToolTip = 'Specifies the File Name.';
                 }
                 field("Event No."; Rec."Event No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Event No.';
+                    ToolTip = 'Specifies the Event No.';
                 }
                 field("Record Key"; Rec."Record Key")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Record Key.';
+                    ToolTip = 'Specifies the Record Key.';
                 }
                 field("Message Name"; Rec."Message Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Message Name.';
+                    ToolTip = 'Specifies the Message Name.';
                 }
                 field("Message Version"; Rec."Message Version")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Message Version.';
+                    ToolTip = 'Specifies the Message Version.';
                 }
                 field("Message Release"; Rec."Message Release")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Message Release.';
+                    ToolTip = 'Specifies the Message Release.';
                 }
                 field("ID Receiver"; Rec."ID Receiver")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Receiver ID.';
+                    ToolTip = 'Specifies the Receiver ID.';
                 }
                 field("ID Sender"; Rec."ID Sender")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sender ID.';
+                    ToolTip = 'Specifies the Sender ID.';
                 }
                 field("Record Key 2"; Rec."Record Key 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Record Key 2.';
+                    ToolTip = 'Specifies the Record Key 2.';
                 }
                 field("Inventory Report No."; Rec."Inventory Report No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Inventory Report No.';
+                    ToolTip = 'Specifies the Inventory Report No.';
                 }
                 field("Document Date"; Rec."Document Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Date.';
+                    ToolTip = 'Specifies the Document Date.';
                 }
                 field("Inventory Report Date"; Rec."Inventory Report Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Inventory Report Date.';
+                    ToolTip = 'Specifies the Inventory Report Date.';
                 }
                 field("Start Date"; Rec."Start Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Start Date.';
+                    ToolTip = 'Specifies the Start Date.';
                 }
                 field("End Date"; Rec."End Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the End Date.';
+                    ToolTip = 'Specifies the End Date.';
                 }
                 field("GLN Seller"; Rec."GLN Seller")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the GLN Seller.';
+                    ToolTip = 'Specifies the GLN Seller.';
                 }
                 field("GLN Supplier"; Rec."GLN Supplier")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the GLN Supplier.';
+                    ToolTip = 'Specifies the GLN Supplier.';
                 }
                 field("GLN Reporter"; Rec."GLN Reporter")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the GLN Reporter.';
+                    ToolTip = 'Specifies the GLN Reporter.';
                 }
                 field("Purchasing Department"; Rec."Purchasing Department")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Purchasing Department.';
+                    ToolTip = 'Specifies the Purchasing Department.';
                 }
                 field("GLN Location"; Rec."GLN Location")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the GLN Location.';
+                    ToolTip = 'Specifies the GLN Location.';
                 }
                 field("Report Document Type"; Rec."Report Document Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Report Document Type.';
+                    ToolTip = 'Specifies the Report Document Type.';
                 }
                 field("GLN Sender Location"; Rec."GLN Sender Location")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the GLN Sender Location.';
+                    ToolTip = 'Specifies the GLN Sender Location.';
                 }
                 field("GLN Receiver Location"; Rec."GLN Receiver Location")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the GLN Receiver Location.';
+                    ToolTip = 'Specifies the GLN Receiver Location.';
                 }
                 field("Transfer Date"; Rec."Transfer Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Transfer Date.';
+                    ToolTip = 'Specifies the Transfer Date.';
                 }
                 field("Department of Branch Inv. Rep."; Rec."Department of Branch Inv. Rep.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Department of Branch Inv. Rep.';
+                    ToolTip = 'Specifies the Department of Branch Inv. Rep.';
                 }
                 field("Department of Receiving Branch"; Rec."Department of Receiving Branch")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Department of Receiving Branch.';
+                    ToolTip = 'Specifies the Department of Receiving Branch.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -201,14 +167,13 @@ page 5079477 "BET FN OUT INVRPT List"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
                 Caption = 'Functions';
                 action("Selected Lines &Export to file")
                 {
-                    ApplicationArea = All;
                     Caption = 'Selected Lines Export to file';
                     ToolTip = 'Selected Lines Export to file';
                     Image = Export;

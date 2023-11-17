@@ -168,28 +168,28 @@ report 5079412 "BET FN Sales Ords Shp Stats"
 
     var
         TempSOToShipStat_GTT: Record "BET FN Sales Ords Shp Stats" temporary;
-        Cust_GT: Record Customer;
         CompInfo_GT: Record "Company Information";
+        Cust_GT: Record Customer;
         GLSetup_GT: Record "General Ledger Setup";
         FirstLineZeile_G: Boolean;
         AmountShipped_G: Decimal;
-        OrderAmountOutst_G: Decimal;
         OrderAmountAllocated_G: Decimal;
+        OrderAmountOutst_G: Decimal;
+        TotalQtyAllocated_G: Decimal;
         TotalQtyOrder_G: Decimal;
         TotalQtyOutst_G: Decimal;
-        TotalQtyAllocated_G: Decimal;
+        Amount_shippedCaptionLbl: Label 'Amount shipped';
+        CurrencyCaptionLbl: Label 'Currency';
         Cust_No_CaptionLbl: Label 'Cust.No.';
         NameCaptionLbl: Label 'Name';
-        SOToShipStatTmp_GT__Document_No__CaptionLbl: Label 'Document No.';
-        Order_Amount_TotalCaptionLbl: Label 'Order Amount Total';
-        Orderquantity_TotalCaptionLbl: Label 'Orderquantity Total';
-        CurrencyCaptionLbl: Label 'Currency';
-        Quantity_ShippedCaptionLbl: Label 'Quantity Shipped';
-        Amount_shippedCaptionLbl: Label 'Amount shipped';
-        Order_Quantity_Outst_CaptionLbl: Label 'Order Quantity Outst.';
-        Order_Amount_Outst_CaptionLbl: Label 'Order Amount Outst.';
-        Order_Quantity_allocatedCaptionLbl: Label 'Order Quantity allocated';
         Order_Amount_allocatedCaptionLbl: Label 'Order Amount allocated';
+        Order_Amount_Outst_CaptionLbl: Label 'Order Amount Outst.';
+        Order_Amount_TotalCaptionLbl: Label 'Order Amount Total';
+        Order_Quantity_allocatedCaptionLbl: Label 'Order Quantity allocated';
+        Order_Quantity_Outst_CaptionLbl: Label 'Order Quantity Outst.';
+        Orderquantity_TotalCaptionLbl: Label 'Orderquantity Total';
+        Quantity_ShippedCaptionLbl: Label 'Quantity Shipped';
+        SOToShipStatTmp_GT__Document_No__CaptionLbl: Label 'Document No.';
         TotalCaptionLbl: Label 'Total';
 
     procedure GetLinesToPrint(var SOToShipStatTmp_PT: Record "BET FN Sales Ords Shp Stats")

@@ -7,20 +7,18 @@ table 5079355 "BET FN Stock Depr Div"
 {
     Caption = 'Stockt. Depr. Division';
     DataCaptionFields = "No.", Description;
-    DrillDownPageID = "BET FN Stocktaking Depr Div Lt";
-    LookupPageID = "BET FN Stocktaking Depr Div Lt";
+    DrillDownPageId = "BET FN Stocktaking Depr Div Lt";
+    LookupPageId = "BET FN Stocktaking Depr Div Lt";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
         }
         field(2; "Stocktaking Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Stocktaking Date';
         }
         field(4; Description; Text[30])
@@ -32,7 +30,6 @@ table 5079355 "BET FN Stock Depr Div"
         }
         field(5; Division; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Divison Code';
             TableRelation = "BET FN Division";
         }
@@ -71,13 +68,11 @@ table 5079355 "BET FN Stock Depr Div"
         }
         field(13; "Comparison Stocktaking"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Comparison Stocktaking';
             TableRelation = "BET FN Stocktaking Depr";
         }
         field(16; "Depreciation Type"; Enum "BET FN Depreciation Type")
         {
-            DataClassification = CustomerContent;
             Caption = 'Depreciation Type';
         }
     }

@@ -11,7 +11,7 @@ pageextension 5407814 "BET FN Pstd Sales Cr MemSb Ext" extends "Posted Sales Cr.
             field("BET FN No 2"; Rec."BET FN No 2")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the No. 2.';
+                ToolTip = 'Specifies the No. 2.';
             }
         }
 
@@ -20,22 +20,22 @@ pageextension 5407814 "BET FN Pstd Sales Cr MemSb Ext" extends "Posted Sales Cr.
             field("BET FN Colour"; Rec."BET FN Colour")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Colour.';
+                ToolTip = 'Specifies the Colour.';
             }
             field("BET FN Colour Description"; Rec."BET FN Colour Description")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Colour Description.';
+                ToolTip = 'Specifies the Colour Description.';
             }
             field("BET FN Size Run"; Rec."BET FN Size Run")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size Run.';
+                ToolTip = 'Specifies the Size Run.';
             }
             field("BET FN Size"; Rec."BET FN Size")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Size.';
+                ToolTip = 'Specifies the Size.';
             }
         }
     }
@@ -48,9 +48,9 @@ pageextension 5407814 "BET FN Pstd Sales Cr MemSb Ext" extends "Posted Sales Cr.
             {
                 ApplicationArea = All;
                 Caption = 'Commission Lines';
-                Tooltip = 'Commission Lines';
+                ToolTip = 'Commission Lines';
                 Image = LineDiscount;
-                RunObject = Page "BET FN Posted Doc Comm Lns";
+                RunObject = page "BET FN Posted Doc Comm Lns";
                 RunPageLink = Type = const(Sale),
                                   "Posted Document No." = field("Document No."),
                                   "Posted Document Line No." = field("Line No.");

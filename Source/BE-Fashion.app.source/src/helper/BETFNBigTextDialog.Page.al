@@ -17,13 +17,12 @@ page 5232592 "BET FN BigText Dialog"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             field(BigTextFieldCtrl; BigTextField_G)
             {
-                ApplicationArea = All;
                 Caption = 'Text';
-                Tooltip = 'Specifies the Text.';
+                ToolTip = 'Specifies the Text.';
                 MultiLine = true;
             }
         }

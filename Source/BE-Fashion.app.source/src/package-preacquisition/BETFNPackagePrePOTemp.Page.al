@@ -6,27 +6,25 @@ page 5581070 "BET FN Package Pre. P. O. Temp"
     SourceTableTemporary = true;
     InsertAllowed = false;
     DeleteAllowed = false;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(General)
             {
                 field(Transfer; Rec.Transfer)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies whether this purchase order is to be assigned to the document.';
                 }
                 field("Purchase Order No."; Rec."Purchase Order No.")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the number of the purchase order to assign to the document.';
                     Editable = false;
                 }
                 field("Purchase Order Quantity"; Rec."Purchase Order Quantity")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the outstanding and unassigned quantity of the purchase order.';
                     Editable = false;
                 }
@@ -40,7 +38,6 @@ page 5581070 "BET FN Package Pre. P. O. Temp"
         {
             action(TransferAction)
             {
-                ApplicationArea = All;
                 Caption = 'Transfer';
                 ToolTip = 'The selected purchase orders will be transfered into the package preacquisition.';
                 Image = SelectLineToApply;

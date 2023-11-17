@@ -4,9 +4,7 @@
 /// </summary>
 codeunit 5079474 "BET FN Production BOM Hd Funcs"
 {
-    trigger OnRun()
-    begin
-    end;
+
 
     procedure OnAfterValidateStatus_FN(var Rec: Record "Production BOM Header"; var XRec: Record "Production BOM Header"; CurrFieldNo: Integer)
     var
@@ -14,7 +12,7 @@ codeunit 5079474 "BET FN Production BOM Hd Funcs"
         LinesExistsMsg: Label 'This BOM exists in purchase lines as purchase component line.';
     begin
         //Change Status from Certified then Check
-        if not ((Rec.Status <> Rec.Status::Certified) and (xRec.Status = XRec.Status::Certified)) then
+        if not ((Rec.Status <> Rec.Status::Certified) and (XRec.Status = XRec.Status::Certified)) then
             exit;
 
         BETFNPurchaseComponentLine.Reset();

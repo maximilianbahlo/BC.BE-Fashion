@@ -11,6 +11,7 @@ page 5232694 "BET FN Mobile Size Info"
     DeleteAllowed = false;
     InsertAllowed = false;
     Caption = 'Sizes';
+    ApplicationArea = All;
 
     layout
     {
@@ -21,24 +22,20 @@ page 5232694 "BET FN Mobile Size Info"
                 field("Size Run Code"; Rec."Size Run Code")
                 {
                     Caption = 'Size Run Code';
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size Run Code field.';
                 }
                 field("Size Code"; Rec."Size Code")
                 {
                     Caption = 'Size Code';
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the value of the Size Code field.';
                 }
-                field("Unit Price"; Rec."Unit Price")
+                field("Unit Price"; Rec."Unit price")
                 {
-                    ApplicationArea = All;
                     Caption = 'Unit Price';
                     ToolTip = 'Specifies the value of the Unit Price field.';
                 }
-                field("Inventory"; Rec.Inventory)
+                field(Inventory; Rec.Inventory)
                 {
-                    ApplicationArea = All;
                     Caption = 'Inventory';
                     ToolTip = 'Specifies the value of the Inventory field.';
                     DecimalPlaces = 0 : 5;

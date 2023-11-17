@@ -18,7 +18,7 @@ page 5232623 "BET FN Posted Price Mgt Subp"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control5079215)
             {
@@ -26,84 +26,84 @@ page 5232623 "BET FN Posted Price Mgt Subp"
                 field("Item No."; Rec."Item No.")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                 }
                 field("Item No. 2"; Rec."Item No. 2")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No. 2.';
+                    ToolTip = 'Specifies the Item No. 2.';
                 }
                 field(Description; Rec.Description)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field(Brand; Rec.Brand)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Brand.';
+                    ToolTip = 'Specifies the Brand.';
                 }
                 field("Item Category Code"; Rec."Item Category Code")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Category Code.';
+                    ToolTip = 'Specifies the Item Category Code.';
                     Visible = false;
                 }
                 field("Vendor Item No."; Rec."Vendor Item No.")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Vendor Item No.';
+                    ToolTip = 'Specifies the Vendor Item No.';
                 }
                 field("Reduction Method"; Rec."Reduction Method")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Reduction Method.';
+                    ToolTip = 'Specifies the Reduction Method.';
                 }
                 field("Use Rounded Prices Table"; Rec."Use Rounded Prices Table")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies if the prices will be rounded according to the defined rounded prices.';
+                    ToolTip = 'Specifies if the prices will be rounded according to the defined rounded prices.';
                     Visible = false;
                 }
                 field("Expected Quantity"; Rec."Expected Quantity")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Expected Quantity.';
+                    ToolTip = 'Specifies the Expected Quantity.';
                 }
                 field("Exp. Inventory Sales Value"; Rec."Exp. Inventory Sales Value")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the sales value for the expected inventory.';
+                    ToolTip = 'Specifies the sales value for the expected inventory.';
                 }
                 field("Exp. New Inventory Sales Value"; Rec."Exp. New Inventory Sales Value")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the sales value for the expected new inventory .';
+                    ToolTip = 'Specifies the sales value for the expected new inventory .';
                 }
                 field("Exp. Reduction Amount"; Rec."Exp. Reduction Amount")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the expected reduction amount.';
+                    ToolTip = 'Specifies the expected reduction amount.';
                 }
                 field(Quantity; Rec.Quantity)
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity.';
+                    ToolTip = 'Specifies the Quantity.';
                 }
                 field("Inventory Sales Value"; Rec."Inventory Sales Value")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the sales value of the inventory.';
+                    ToolTip = 'Specifies the sales value of the inventory.';
                 }
                 field("New Inventory Sales Value"; Rec."New Inventory Sales Value")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the sales value of the new inventory.';
+                    ToolTip = 'Specifies the sales value of the new inventory.';
                 }
                 field("Reduction Amount"; Rec."Reduction Amount")
                 {
                     ApplicationArea = All;
-                    Tooltip = 'Specifies the Reduction Amount.';
+                    ToolTip = 'Specifies the Reduction Amount.';
                 }
             }
         }
@@ -111,22 +111,22 @@ page 5232623 "BET FN Posted Price Mgt Subp"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("&Detail Lines")
             {
                 ApplicationArea = All;
                 Caption = 'Detail Lines';
-                Tooltip = 'Detail Lines';
+                ToolTip = 'Detail Lines';
                 Image = ViewDocumentLine;
-                RunObject = Page "BET FN Posted Pr Mgt Dtl Lns";
+                RunObject = page "BET FN Posted Pr Mgt Dtl Lns";
                 RunPageLink = "Document No." = field("Document No."),
                               "Line No." = field("Line No.");
                 RunPageView = sorting("Document No.", "Line No.", "Entry No.");
             }
             action(SalesPriceLists)
             {
-                AccessByPermission = TableData "Sales Price Access" = R;
+                AccessByPermission = tabledata "Sales Price Access" = R;
                 ApplicationArea = Basic, Suite;
                 Caption = 'Sales Prices';
                 Image = Price;

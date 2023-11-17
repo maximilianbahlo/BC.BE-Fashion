@@ -11,7 +11,6 @@ table 5079341 "BET FN Fashion Ansis View Txt"
     {
         field(2; "Item Analysis View Code"; Code[40])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item Analysis View Code';
 
             trigger OnValidate()
@@ -23,7 +22,6 @@ table 5079341 "BET FN Fashion Ansis View Txt"
         }
         field(3; "Value Entry Fieldnumber"; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Value Entry Fieldnumber';
             TableRelation = Field."No." where(TableNo = const(5802),
                                                Type = const(Decimal),
@@ -47,7 +45,6 @@ table 5079341 "BET FN Fashion Ansis View Txt"
         }
         field(4; "Item Ledger Entry Type"; Enum "Item Ledger Entry Type")
         {
-            DataClassification = CustomerContent;
             Caption = 'Item Ledger Entry Type';
 
             trigger OnValidate()
@@ -109,7 +106,6 @@ table 5079341 "BET FN Fashion Ansis View Txt"
         }
         field(15; Vorjahresvergleichswert; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Compare Last Year Value';
 
             trigger OnValidate()
@@ -134,8 +130,8 @@ table 5079341 "BET FN Fashion Ansis View Txt"
     }
 
     var
-        Field_GT: Record "Field";
         ItemAnalysisViewEntry_GT: Record "BET FN Fashion Analy View Ent";
+        Field_GT: Record "Field";
         PostingsExistErr: Label 'There are Postings. You can not change this entry.';
 }
 

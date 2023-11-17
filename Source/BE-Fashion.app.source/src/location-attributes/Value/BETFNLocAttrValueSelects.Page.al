@@ -6,17 +6,17 @@ page 5079397 "BET FN Loc Attr Value Selects"
     PageType = ListPart;
     SourceTable = "BET FN Loc Attr Value Select";
     SourceTableTemporary = true;
+    ApplicationArea = "Basic, Suite";
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("Attribute Name"; Rec."Attribute Name")
                 {
-                    ApplicationArea = Basic, Suite;
                     AssistEdit = false;
                     Caption = 'Attribute';
                     TableRelation = "BET FN Location Attribute".Name where(Blocked = const(false));
@@ -24,9 +24,9 @@ page 5079397 "BET FN Loc Attr Value Selects"
 
                     trigger OnValidate()
                     var
+                        LocationAttribute: Record "BET FN Location Attribute";
                         LocationAttributeValue: Record "BET FN Loc Attr Value";
                         LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
-                        LocationAttribute: Record "BET FN Location Attribute";
                     begin
                         OnBeforeCheckAttributeName(Rec, RelatedRecordCode);
 
@@ -53,7 +53,6 @@ page 5079397 "BET FN Loc Attr Value Selects"
                 }
                 field(Value; Rec.Value)
                 {
-                    ApplicationArea = Basic, Suite;
                     Caption = 'Value';
                     TableRelation = if ("Attribute Type" = const(Option)) "BET FN Loc Attr Value".Value where("Attribute ID" = field("Attribute ID"),
                                                                                                                 Blocked = const(false));
@@ -61,9 +60,9 @@ page 5079397 "BET FN Loc Attr Value Selects"
 
                     trigger OnValidate()
                     var
+                        LocationAttribute: Record "BET FN Location Attribute";
                         LocationAttributeValue: Record "BET FN Loc Attr Value";
                         LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
-                        LocationAttribute: Record "BET FN Location Attribute";
                     begin
                         if not Rec.FindAttributeValue(LocationAttributeValue) then
                             Rec.InsertLocationAttributeValue(LocationAttributeValue, Rec);
@@ -108,9 +107,9 @@ page 5079397 "BET FN Loc Attr Value Selects"
     /// <param name="LocationCode">The Code of the Location</param>
     procedure LoadAttributes(LocationCode: Code[10])
     var
-        LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
-        TempLocationAttributeValue: Record "BET FN Loc Attr Value" temporary;
         LocationAttributeValue: Record "BET FN Loc Attr Value";
+        TempLocationAttributeValue: Record "BET FN Loc Attr Value" temporary;
+        LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
     begin
         RelatedRecordCode := LocationCode;
         LocationAttributeValueMapping.SetRange("Table ID", Database::Location);
@@ -128,8 +127,8 @@ page 5079397 "BET FN Loc Attr Value Selects"
 
     local procedure DeleteLocationAttributeValueMapping(AttributeToDeleteID: Integer)
     var
-        LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
         LocationAttribute: Record "BET FN Location Attribute";
+        LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
     begin
         LocationAttributeValueMapping.SetRange("Table ID", Database::Location);
         LocationAttributeValueMapping.SetRange(Code, RelatedRecordCode);

@@ -6,11 +6,10 @@ page 5407613 "BET FN Purch.Comp.Dialog"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             field(GetQuantity; GetQuantity)
             {
-                ApplicationArea = all;
                 Caption = 'Please insert a new quantity';
                 ToolTip = 'Specifies the new quantity.';
             }

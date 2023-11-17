@@ -9,31 +9,27 @@ table 5079242 "BET FN Posted Grat Hdr"
 
     Caption = 'Posted Gratification Header';
     DataCaptionFields = "No.", Description;
-    DrillDownPageID = "BET FN Posted Gratification Lt";
-    LookupPageID = "BET FN Posted Gratification Lt";
+    DrillDownPageId = "BET FN Posted Gratification Lt";
+    LookupPageId = "BET FN Posted Gratification Lt";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
         }
         field(2; "Creation Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Creation Date';
         }
         field(4; "Evaluation Period"; Text[250])
         {
-            DataClassification = CustomerContent;
             Caption = 'Evaluation Period';
             Editable = false;
         }
         field(5; Description; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(7; "No. Lines"; Integer)
@@ -47,7 +43,7 @@ table 5079242 "BET FN Posted Grat Hdr"
         field(8; "Calculated Grat. Amount (LCY)"; Decimal)
         {
 
-            CalcFormula = Sum("BET FN Gratification Entry"."Gratification Amount (Exp.)" where("Document No." = field("No.")));
+            CalcFormula = sum("BET FN Gratification Entry"."Gratification Amount (Exp.)" where("Document No." = field("No.")));
             Caption = 'Calculated Grat. Amount (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -72,46 +68,38 @@ table 5079242 "BET FN Posted Grat Hdr"
         }
         field(18; "No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
         }
         field(19; "Create Voucher"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Create Voucher';
         }
         field(20; "Gratification Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Gratification Type';
             OptionCaption = 'Sales,Date';
             OptionMembers = Umsatz,Datum;
         }
         field(21; "Posting Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Posting Date';
         }
         field(22; "Source Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Document No.';
         }
         field(23; "Starting Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Starting Date';
         }
         field(24; "Ending Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ending Date';
         }
         field(25; "Created by"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Created by';
         }
     }

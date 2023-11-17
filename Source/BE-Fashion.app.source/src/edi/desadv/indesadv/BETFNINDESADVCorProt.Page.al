@@ -16,68 +16,57 @@ page 5079430 "BET FN IN DESADV Cor Prot"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("Entry No."; Rec."Entry No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Entry No.';
+                    ToolTip = 'Specifies the Entry No.';
                 }
                 field("Source No."; Rec."Source No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source No.';
+                    ToolTip = 'Specifies the Source No.';
                 }
                 field("Source Line No."; Rec."Source Line No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Source Line No.';
+                    ToolTip = 'Specifies the Source Line No.';
                 }
                 field("IN DESADV No."; Rec."IN DESADV No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the IN DESADV No.';
+                    ToolTip = 'Specifies the IN DESADV No.';
                 }
                 field("IN DESADV Line No."; Rec."IN DESADV Line No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the IN DESADV Line No.';
+                    ToolTip = 'Specifies the IN DESADV Line No.';
                 }
                 field(EAN; Rec.EAN)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the EAN.';
+                    ToolTip = 'Specifies the EAN.';
                 }
                 field("EAN not ordered"; Rec."EAN not ordered")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the EAN was not ordered.';
+                    ToolTip = 'Specifies if the EAN was not ordered.';
                 }
                 field("Quantity (Source Doc.)"; Rec."Quantity (Source Doc.)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity in the Source Document.';
+                    ToolTip = 'Specifies the Quantity in the Source Document.';
                 }
                 field("Quantity (IN DESADV)"; Rec."Quantity (IN DESADV)")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity (IN DESADV).';
+                    ToolTip = 'Specifies the Quantity (IN DESADV).';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
         }

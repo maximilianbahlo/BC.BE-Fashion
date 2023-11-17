@@ -12,18 +12,18 @@ page 5407537 "BET FN Purchase Ord Split Subp"
     PageType = ListPart;
     ShowFilter = false;
     SourceTable = "BET FN Purchase Order Split Ln";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Control71037)
             {
                 ShowCaption = false;
                 field(TotalQuantityOrderSplit; TotalQuantityOrderSplit_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the total quantity for the order split.';
+                    ToolTip = 'Specifies the total quantity for the order split.';
                     Caption = 'Total Quantity Order Split';
                     DecimalPlaces = 0 : 0;
                     Editable = false;
@@ -35,60 +35,52 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 ShowCaption = false;
                 field("Document No."; Rec."Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No.';
+                    ToolTip = 'Specifies the Document No.';
                     StyleExpr = GeneralStyle_G;
                     Visible = false;
                 }
                 field("Line No."; Rec."Line No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Line No.';
+                    ToolTip = 'Specifies the Line No.';
                     StyleExpr = GeneralStyle_G;
                     Visible = false;
                 }
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                     Editable = false;
                     HideValue = HideValue_G;
                     StyleExpr = GeneralStyle_G;
                 }
                 field("Item Descritption"; Rec."Item Descritption")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Description.';
+                    ToolTip = 'Specifies the Item Description.';
                     HideValue = HideValue_G;
                     StyleExpr = GeneralStyle_G;
                 }
                 field(Colour; Rec.Colour)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour.';
+                    ToolTip = 'Specifies the Colour.';
                     Editable = false;
                     HideValue = HideValue_G;
                     StyleExpr = GeneralStyle_G;
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Description.';
+                    ToolTip = 'Specifies the Colour Description.';
                     HideValue = HideValue_G;
                     StyleExpr = GeneralStyle_G;
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
                     Editable = false;
                     HideValue = HideValue_G;
                     StyleExpr = GeneralStyle_G;
                 }
                 field("Planned Shipment Date"; Rec."Planned Shipment Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Planned Shipment Date.';
+                    ToolTip = 'Specifies the Planned Shipment Date.';
                     Editable = false;
                     HideValue = HideValue_G;
                     StyleExpr = GeneralStyle_G;
@@ -96,8 +88,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field("Realized Shipment Date"; Rec."Realized Shipment Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Realized Shipment Date.';
+                    ToolTip = 'Specifies the Realized Shipment Date.';
                     Editable = false;
                     HideValue = HideValue_G;
                     StyleExpr = GeneralStyle_G;
@@ -105,8 +96,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field("Expected Receipt Date"; Rec."Expected Receipt Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Expected Receipt Date.';
+                    ToolTip = 'Specifies the Expected Receipt Date.';
                     Editable = false;
                     HideValue = HideValue_G;
                     StyleExpr = GeneralStyle_G;
@@ -114,15 +104,13 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field("Line Type"; Rec."Line Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Line Type.';
+                    ToolTip = 'Specifies the Line Type.';
                     Editable = false;
                     StyleExpr = GeneralStyle_G;
                 }
                 field(Value41; ValueSet_G[41])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the total quantity.';
+                    ToolTip = 'Specifies the total quantity.';
                     BlankZero = true;
                     Caption = 'Total';
                     DecimalPlaces = 0 : 0;
@@ -137,8 +125,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value1; ValueSet_G[1])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 1.';
+                    ToolTip = 'Specifies the size 1.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 1");
                     DecimalPlaces = 0 : 0;
@@ -152,8 +139,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value2; ValueSet_G[2])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 2.';
+                    ToolTip = 'Specifies the size 2.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 2");
                     DecimalPlaces = 0 : 0;
@@ -167,8 +153,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value3; ValueSet_G[3])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 3.';
+                    ToolTip = 'Specifies the size 3.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 3");
                     DecimalPlaces = 0 : 0;
@@ -182,8 +167,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value4; ValueSet_G[4])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 4.';
+                    ToolTip = 'Specifies the size 4.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 4");
                     DecimalPlaces = 0 : 0;
@@ -197,8 +181,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value5; ValueSet_G[5])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 5.';
+                    ToolTip = 'Specifies the size 5.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 5");
                     DecimalPlaces = 0 : 0;
@@ -212,8 +195,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value6; ValueSet_G[6])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 6.';
+                    ToolTip = 'Specifies the size 6.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 6");
                     DecimalPlaces = 0 : 0;
@@ -227,8 +209,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value7; ValueSet_G[7])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 7.';
+                    ToolTip = 'Specifies the size 7.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 7");
                     DecimalPlaces = 0 : 0;
@@ -242,8 +223,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value8; ValueSet_G[8])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 8.';
+                    ToolTip = 'Specifies the size 8.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 8");
                     DecimalPlaces = 0 : 0;
@@ -257,8 +237,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value9; ValueSet_G[9])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 9.';
+                    ToolTip = 'Specifies the size 9.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 9");
                     DecimalPlaces = 0 : 0;
@@ -272,8 +251,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value10; ValueSet_G[10])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 10.';
+                    ToolTip = 'Specifies the size 10.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 10");
                     DecimalPlaces = 0 : 0;
@@ -287,8 +265,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value11; ValueSet_G[11])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 11.';
+                    ToolTip = 'Specifies the size 11.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 11");
                     DecimalPlaces = 0 : 0;
@@ -302,8 +279,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value12; ValueSet_G[12])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 12.';
+                    ToolTip = 'Specifies the size 12.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 12");
                     DecimalPlaces = 0 : 0;
@@ -317,8 +293,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value13; ValueSet_G[13])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 13.';
+                    ToolTip = 'Specifies the size 13.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 13");
                     DecimalPlaces = 0 : 0;
@@ -332,8 +307,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value14; ValueSet_G[14])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 14.';
+                    ToolTip = 'Specifies the size 14.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 14");
                     DecimalPlaces = 0 : 0;
@@ -347,8 +321,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value15; ValueSet_G[15])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 15.';
+                    ToolTip = 'Specifies the size 15.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 15");
                     DecimalPlaces = 0 : 0;
@@ -362,8 +335,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value16; ValueSet_G[16])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 16.';
+                    ToolTip = 'Specifies the size 16.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 16");
                     DecimalPlaces = 0 : 0;
@@ -377,8 +349,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value17; ValueSet_G[17])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 17.';
+                    ToolTip = 'Specifies the size 17.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 17");
                     DecimalPlaces = 0 : 0;
@@ -392,8 +363,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value18; ValueSet_G[18])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 18.';
+                    ToolTip = 'Specifies the size 18.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 18");
                     DecimalPlaces = 0 : 0;
@@ -407,8 +377,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value19; ValueSet_G[19])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 19.';
+                    ToolTip = 'Specifies the size 19.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 19");
                     DecimalPlaces = 0 : 0;
@@ -422,8 +391,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value20; ValueSet_G[20])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 20.';
+                    ToolTip = 'Specifies the size 20.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 20");
                     DecimalPlaces = 0 : 0;
@@ -437,8 +405,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value21; ValueSet_G[21])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 21.';
+                    ToolTip = 'Specifies the size 21.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 21");
                     DecimalPlaces = 0 : 0;
@@ -452,8 +419,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value22; ValueSet_G[22])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 22.';
+                    ToolTip = 'Specifies the size 22.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 22");
                     DecimalPlaces = 0 : 0;
@@ -467,8 +433,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value23; ValueSet_G[23])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 23.';
+                    ToolTip = 'Specifies the size 23.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 23");
                     DecimalPlaces = 0 : 0;
@@ -482,8 +447,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value24; ValueSet_G[24])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 24.';
+                    ToolTip = 'Specifies the size 24.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 24");
                     DecimalPlaces = 0 : 0;
@@ -497,8 +461,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value25; ValueSet_G[25])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 25.';
+                    ToolTip = 'Specifies the size 25.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 25");
                     DecimalPlaces = 0 : 0;
@@ -512,8 +475,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value26; ValueSet_G[26])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 26.';
+                    ToolTip = 'Specifies the size 26.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 26");
                     DecimalPlaces = 0 : 0;
@@ -527,8 +489,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value27; ValueSet_G[27])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 27.';
+                    ToolTip = 'Specifies the size 27.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 27");
                     DecimalPlaces = 0 : 0;
@@ -542,8 +503,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value28; ValueSet_G[28])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 28.';
+                    ToolTip = 'Specifies the size 28.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 28");
                     DecimalPlaces = 0 : 0;
@@ -557,8 +517,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value29; ValueSet_G[29])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 29.';
+                    ToolTip = 'Specifies the size 29.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 29");
                     DecimalPlaces = 0 : 0;
@@ -572,8 +531,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value30; ValueSet_G[30])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 30.';
+                    ToolTip = 'Specifies the size 30.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 30");
                     DecimalPlaces = 0 : 0;
@@ -587,8 +545,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value31; ValueSet_G[31])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 31.';
+                    ToolTip = 'Specifies the size 31.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 31");
                     DecimalPlaces = 0 : 0;
@@ -602,8 +559,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value32; ValueSet_G[32])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 32.';
+                    ToolTip = 'Specifies the size 32.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 32");
                     DecimalPlaces = 0 : 0;
@@ -617,8 +573,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value33; ValueSet_G[33])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 33.';
+                    ToolTip = 'Specifies the size 33.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 33");
                     DecimalPlaces = 0 : 0;
@@ -632,8 +587,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value34; ValueSet_G[34])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 34.';
+                    ToolTip = 'Specifies the size 34.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 34");
                     DecimalPlaces = 0 : 0;
@@ -647,8 +601,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value35; ValueSet_G[35])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 35.';
+                    ToolTip = 'Specifies the size 35.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 35");
                     DecimalPlaces = 0 : 0;
@@ -662,8 +615,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value36; ValueSet_G[36])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 36.';
+                    ToolTip = 'Specifies the size 36.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 36");
                     DecimalPlaces = 0 : 0;
@@ -677,8 +629,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value37; ValueSet_G[37])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 37.';
+                    ToolTip = 'Specifies the size 37.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 37");
                     DecimalPlaces = 0 : 0;
@@ -692,8 +643,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value38; ValueSet_G[38])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 38.';
+                    ToolTip = 'Specifies the size 38.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 38");
                     DecimalPlaces = 0 : 0;
@@ -707,8 +657,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value39; ValueSet_G[39])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 39.';
+                    ToolTip = 'Specifies the size 39.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 39");
                     DecimalPlaces = 0 : 0;
@@ -722,8 +671,7 @@ page 5407537 "BET FN Purchase Ord Split Subp"
                 }
                 field(Value40; ValueSet_G[40])
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the size 40.';
+                    ToolTip = 'Specifies the size 40.';
                     BlankZero = true;
                     CaptionClass = GetCaptionClassValue(Rec."Item No.", Rec."Variant 40");
                     DecimalPlaces = 0 : 0;
@@ -759,50 +707,6 @@ page 5407537 "BET FN Purchase Ord Split Subp"
 
     var
         OrderSplitMgt_GC: Codeunit "BET FN Purchase Order Spt Mgt";
-        ValueSet_G: array[41] of Decimal;
-        HideValue_G: Boolean;
-        GeneralStyle_G: Text;
-        TotalQuantityOrderSplit_G: Decimal;
-        Style1_G: Text;
-        Style2_G: Text;
-        Style3_G: Text;
-        Style4_G: Text;
-        Style5_G: Text;
-        Style6_G: Text;
-        Style7_G: Text;
-        Style8_G: Text;
-        Style9_G: Text;
-        Style10_G: Text;
-        Style11_G: Text;
-        Style12_G: Text;
-        Style13_G: Text;
-        Style14_G: Text;
-        Style15_G: Text;
-        Style16_G: Text;
-        Style17_G: Text;
-        Style18_G: Text;
-        Style19_G: Text;
-        Style20_G: Text;
-        Style21_G: Text;
-        Style22_G: Text;
-        Style23_G: Text;
-        Style24_G: Text;
-        Style25_G: Text;
-        Style26_G: Text;
-        Style27_G: Text;
-        Style28_G: Text;
-        Style29_G: Text;
-        Style30_G: Text;
-        Style31_G: Text;
-        Style32_G: Text;
-        Style33_G: Text;
-        Style34_G: Text;
-        Style35_G: Text;
-        Style36_G: Text;
-        Style37_G: Text;
-        Style38_G: Text;
-        Style39_G: Text;
-        Style40_G: Text;
         Editable1_G: Boolean;
         Editable2_G: Boolean;
         Editable3_G: Boolean;
@@ -843,6 +747,50 @@ page 5407537 "BET FN Purchase Ord Split Subp"
         Editable38_G: Boolean;
         Editable39_G: Boolean;
         Editable40_G: Boolean;
+        HideValue_G: Boolean;
+        TotalQuantityOrderSplit_G: Decimal;
+        ValueSet_G: array[41] of Decimal;
+        GeneralStyle_G: Text;
+        Style1_G: Text;
+        Style2_G: Text;
+        Style3_G: Text;
+        Style4_G: Text;
+        Style5_G: Text;
+        Style6_G: Text;
+        Style7_G: Text;
+        Style8_G: Text;
+        Style9_G: Text;
+        Style10_G: Text;
+        Style11_G: Text;
+        Style12_G: Text;
+        Style13_G: Text;
+        Style14_G: Text;
+        Style15_G: Text;
+        Style16_G: Text;
+        Style17_G: Text;
+        Style18_G: Text;
+        Style19_G: Text;
+        Style20_G: Text;
+        Style21_G: Text;
+        Style22_G: Text;
+        Style23_G: Text;
+        Style24_G: Text;
+        Style25_G: Text;
+        Style26_G: Text;
+        Style27_G: Text;
+        Style28_G: Text;
+        Style29_G: Text;
+        Style30_G: Text;
+        Style31_G: Text;
+        Style32_G: Text;
+        Style33_G: Text;
+        Style34_G: Text;
+        Style35_G: Text;
+        Style36_G: Text;
+        Style37_G: Text;
+        Style38_G: Text;
+        Style39_G: Text;
+        Style40_G: Text;
 
     procedure PostValue(PurchaseOrderSplitLine_PT: Record "BET FN Purchase Order Split Ln"; Variant_P: Code[10]; NewValue_P: Decimal)
     var

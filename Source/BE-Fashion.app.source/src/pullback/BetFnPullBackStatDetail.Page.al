@@ -6,110 +6,92 @@ page 5594108 "BET FN Pull Back Stat. Detail"
     Caption = 'Pull Back Statistic Detail';
     PageType = ListPart;
     SourceTable = "BET FN Pull Back Scan Request";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field(DocumentNo; Rec."Document No.")
                 {
                     Visible = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Document No..';
                 }
                 field(FromLocationCode; Rec."From Location Code")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the From Location Code.';
                 }
                 field(FromLocationName; Rec."From Location Name")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the From Location Name.';
                 }
                 field(ToLocationCode; Rec."To Location Code")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the To Location Code.';
                 }
                 field(ToLocationName; Rec."To Location Name")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the To Location Name.';
                 }
                 field(QuantityCalculated; Rec."Quantity Calculated")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Quantity Calculated.';
                 }
                 field(RequestCreatedUser; Rec."Request Created User")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Request Created User.';
                 }
                 field(RequestCreatedDate; Rec."Request Created Date")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Request Created Date.';
                 }
                 field(RequestCreatedTime; Rec."Request Created Time")
                 {
                     Visible = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Request Created Time.';
                 }
                 field(RequestlistPrinted; Rec."Requestlist Printed")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Requestlist Printed.';
                 }
                 field(ScanStarted; Rec."Scan Started")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Scan Started.';
                 }
                 field(ScanStartedFromUser; Rec."Scan Started from User")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Scan Started from User.';
                 }
                 field(ScanStartedDate; Rec."Scan Started Date")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Scan Started Date.';
                 }
                 field(ScanStartedTime; Rec."Scan Started Time")
                 {
                     Visible = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Scan Started Time.';
                 }
                 field(ScanFinished; Rec."Scan Finished")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Scan Finished.';
                 }
                 field(ScanFinishedFromUser; Rec."Scan Finished from User")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Scan Finished from User.';
                 }
                 field(ScanFinishedDate; Rec."Scan Finished Date")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Scan Finished Date.';
                 }
                 field(ScanFinishedTime; Rec."Scan Finished Time")
                 {
                     Visible = false;
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Scan Finished Time.';
                 }
                 field(DocumentFinished; Rec."Document Finished")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Document Finished.';
                 }
             }

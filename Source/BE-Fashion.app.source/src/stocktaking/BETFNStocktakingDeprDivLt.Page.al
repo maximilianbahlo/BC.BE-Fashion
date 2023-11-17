@@ -8,7 +8,7 @@ page 5079356 "BET FN Stocktaking Depr Div Lt"
     ApplicationArea = All;
     UsageCategory = Lists;
     Caption = 'Stockt. Depr. Division';
-    CardPageID = "BET FN Stocktaking Depr Div";
+    CardPageId = "BET FN Stocktaking Depr Div";
     DataCaptionFields = "No.", Description;
     Editable = false;
     PageType = List;
@@ -16,35 +16,30 @@ page 5079356 "BET FN Stocktaking Depr Div Lt"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("No."; Rec."No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the No.';
+                    ToolTip = 'Specifies the No.';
                 }
                 field("Stocktaking Date"; Rec."Stocktaking Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Stocktaking Date.';
+                    ToolTip = 'Specifies the Stocktaking Date.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field(Division; Rec.Division)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Division.';
+                    ToolTip = 'Specifies the Division.';
                 }
                 field("Comparison Stocktaking"; Rec."Comparison Stocktaking")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Comparison Stocktaking.';
+                    ToolTip = 'Specifies the Comparison Stocktaking.';
                 }
             }
         }

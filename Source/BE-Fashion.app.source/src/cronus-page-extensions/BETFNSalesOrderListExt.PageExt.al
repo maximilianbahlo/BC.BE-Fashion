@@ -19,17 +19,17 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
             field("BET FN Prices Including VAT"; Rec."Prices Including VAT")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies if the prices include VAT.';
+                ToolTip = 'Specifies if the prices include VAT.';
             }
             field("BET FN Substitute Order"; Rec."BET FN Substitute Order")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies if the sales order is a Substitute Order.';
+                ToolTip = 'Specifies if the sales order is a Substitute Order.';
             }
             field("BET FN Attached To Blk Ord No"; Rec."BET FN Attached To Blk Ord No")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Doument No. of the Block Order where this Sales Order is attached to.';
+                ToolTip = 'Specifies the Doument No. of the Block Order where this Sales Order is attached to.';
             }
         }
 
@@ -38,17 +38,17 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
             field("BET FN Order Season"; Rec."BET FN Order Season")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Order Season.';
+                ToolTip = 'Specifies the Order Season.';
             }
             field("BET FN Order Type Variable"; Rec."BET FN Order Type Variable")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Order Type (variable).';
+                ToolTip = 'Specifies the Order Type (variable).';
             }
             field("BET FN Order Date"; Rec."Order Date")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Order Date.';
+                ToolTip = 'Specifies the Order Date.';
             }
         }
 
@@ -57,7 +57,7 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
             field("BET FN Agent No"; Rec."BET FN Agent No")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Agent No.';
+                ToolTip = 'Specifies the Agent No.';
             }
         }
 
@@ -66,23 +66,23 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
             field("BET FN Order Quantity"; Rec."BET FN Order Quantity")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Order Quantity.';
+                ToolTip = 'Specifies the Order Quantity.';
             }
             field("BET FN Outstanding Order Qty"; Rec."BET FN Outstanding Order Qty")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Outstanding Order Quantity.';
+                ToolTip = 'Specifies the Outstanding Order Quantity.';
             }
             field("BET FN Net Outstanding Ord Amt"; Rec."BET FN Net Outstanding Ord Amt")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Net Outstanding Order Amount.';
+                ToolTip = 'Specifies the Net Outstanding Order Amount.';
                 BlankZero = true;
             }
             field("BET FN Block Order"; Rec."BET FN Block Order")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies if the sales order is a Block Order.';
+                ToolTip = 'Specifies if the sales order is a Block Order.';
             }
         }
 
@@ -91,7 +91,7 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
             field("BET FN Payment Method Code"; Rec."Payment Method Code")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Payment Method Code.';
+                ToolTip = 'Specifies the Payment Method Code.';
             }
         }
 
@@ -100,7 +100,7 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
             field("BET FN Collective Delivery"; Rec."BET FN Collective Delivery")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies if Collective Delivery is used.';
+                ToolTip = 'Specifies if Collective Delivery is used.';
             }
         }
 
@@ -137,9 +137,9 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
             {
                 ApplicationArea = All;
                 Caption = 'Customer Structure List';
-                Tooltip = 'Customer Structure List';
+                ToolTip = 'Customer Structure List';
                 Image = Hierarchy;
-                RunObject = Page "BET FN Customer Structure List";
+                RunObject = page "BET FN Customer Structure List";
             }
         }
         addlast(Category_Category9)
@@ -159,8 +159,8 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
     end;
 
     var
-        ShipDateStyle_G: Text;
         NoAttention_G: Boolean;
+        ShipDateStyle_G: Text;
 
     procedure BETFNGetSelectionFilter(): Text
     var

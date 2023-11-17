@@ -10,36 +10,33 @@ page 5079324 "BET FN Prod BOM Colour VrntsS"
     PopulateAllFields = true;
     RefreshOnActivate = true;
     SourceTable = "BET FN Colours Assigned";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
                 ShowCaption = false;
                 field("Colour Code"; Rec."Colour Code")
                 {
-                    Tooltip = 'Specifies the value of the Colour Code field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Colour Code field.';
                 }
                 field(ColourValue; Rec.Picture)
                 {
-                    Tooltip = 'Specifies the value of the ColourValue field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the ColourValue field.';
                     Caption = 'Farbe';
                     Style = Strong;
                     StyleExpr = true;
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    Tooltip = 'Specifies the value of the Colour Description field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Colour Description field.';
                 }
                 field("Item Description"; Rec."Item Description")
                 {
-                    Tooltip = 'Specifies the value of the Item Description field.';
-                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Item Description field.';
                 }
             }
         }
@@ -47,7 +44,7 @@ page 5079324 "BET FN Prod BOM Colour VrntsS"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group(Action_Lines)
             {
@@ -58,7 +55,6 @@ page 5079324 "BET FN Prod BOM Colour VrntsS"
                 ObsoleteReason = '#13653 Pending removal - group will be removed in future updates';
                 action("&Größenverbrauch")
                 {
-                    ApplicationArea = All;
                     Caption = 'Sizes Consumption';
                     ToolTip = 'Sizes Consumption';
                     Image = ConsumptionJournal;
@@ -82,7 +78,6 @@ page 5079324 "BET FN Prod BOM Colour VrntsS"
                 Caption = 'Functions';
                 action("&Copy quantities to a colour")
                 {
-                    ApplicationArea = All;
                     Caption = 'Copy quantities to a colour';
                     ToolTip = 'Copy quantities to a colour';
                     Image = CopyCostBudget;
@@ -99,7 +94,6 @@ page 5079324 "BET FN Prod BOM Colour VrntsS"
                 }
                 action("Copy quantities to &all colours")
                 {
-                    ApplicationArea = All;
                     Caption = 'Copy quantities to all colours';
                     ToolTip = 'Copy quantities to all colours';
                     Image = CopyCosttoGLBudget;

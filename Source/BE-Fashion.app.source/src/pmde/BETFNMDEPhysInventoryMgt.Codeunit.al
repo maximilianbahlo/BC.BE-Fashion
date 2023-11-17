@@ -5,9 +5,6 @@
 codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
 {
 
-    trigger OnRun()
-    begin
-    end;
 
 
     procedure ScannedItemCodeIsValid(var MDEProcess_PT: Record "BET FN MDE Process"; var MDEProcess2_PT: Record "BET FN MDE Process"; Value_P: Text; var ErrorMessage_P: Text; Cancel_P: Boolean): Boolean
@@ -67,8 +64,8 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     var
         Location_LT: Record Location;
         WarehouseEmployee_LT: Record "Warehouse Employee";
-        LocNotExistingTxt: Label 'Location %1 doesn''t exists.', Comment = '%1';
         LocNotConfiguredTxt: Label 'Location %1 for %2 %3 not setup.', Comment = '%1 %2 %3';
+        LocNotExistingTxt: Label 'Location %1 doesn''t exists.', Comment = '%1';
     begin
         if not Location_LT.Get(Value_P) then begin
             ErrorMessage_P := StrSubstNo(LocNotExistingTxt, Value_P);
@@ -125,8 +122,8 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
 
     procedure InitMDEPhysInvt(var MDEProcess_PT: Record "BET FN MDE Process"; BinMandantory_P: Boolean)
     var
-        WarehouseEmployee_LT: Record "Warehouse Employee";
         Location_LT: Record Location;
+        WarehouseEmployee_LT: Record "Warehouse Employee";
     begin
         MDEProcess_PT."Entry No." := 10000;
         MDEProcess_PT.Type := MDEProcess_PT.Type::"Phys. Inventory";
@@ -251,8 +248,8 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     var
         Location_LT: Record Location;
         WarehouseEmployee_LT: Record "Warehouse Employee";
-        NoWhseEmplExistMsg: Label 'There is no warehouse employee setup for User %1.', Comment = '%1';
         NoLocationFoundMsg: Label 'The user %1 assigned locations are not setup to use with an ADCS.', Comment = '%1';
+        NoWhseEmplExistMsg: Label 'There is no warehouse employee setup for User %1.', Comment = '%1';
         LocationFilter_L: Text;
     begin
         MDEProcess_PT.TestField("Bin Code", '');
@@ -400,10 +397,10 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         ItemTrackingCode_LT: Record "Item Tracking Code";
         ItemVariant_LT: Record "Item Variant";
         NextLineNo_L: Integer;
+        CantCancelErr: Label 'There is nothing to cancel.';
         MissingLotNoErr: Label 'Lot No. must be inserted.';
         MissingQtyErr: Label 'Quantity must be 0 or 1 for serial no. tracking.';
         MissingSerialNoErr: Label 'Serial No. must be inserted.';
-        CantCancelErr: Label 'There is nothing to cancel.';
     begin
         Item_LT.Get(ItemNo_P);
         if ItemTrackingCode_LT.Get(Item_LT."Item Tracking Code") then begin
@@ -482,12 +479,12 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
     local procedure CreateAndRegPhysInvtMDE(InventoryBuffer_PT: Record "Inventory Buffer"; RegisteringDate_P: Date; PhysInventoryQty_P: Decimal; var InventoryQty_P: Decimal; DocumentNo_P: Code[20]; SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; SourceLineNo_P: Integer; CalcWhseInventory_P: Boolean)
     var
         BEWarehouseSetup_LT: Record "BET FN BE Warehouse Setup";
+        MDEProcess_LT: Record "BET FN MDE Process";
         Bin2_LT: Record Bin;
         Bin_LT: Record Bin;
         Item_LT: Record Item;
         ItemUnitofMeasure_LT: Record "Item Unit of Measure";
         Location_LT: Record Location;
-        MDEProcess_LT: Record "BET FN MDE Process";
         SourceCodeSetup_LT: Record "Source Code Setup";
         WarehouseEntry_LT: Record "Warehouse Entry";
         WarehouseJournalBatch_LT: Record "Warehouse Journal Batch";
@@ -600,8 +597,8 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         PhysInvtRecordLine_LT: Record "Phys. Invt. Record Line";
         Quantity_L: Decimal;
         NextLineNo_L: Integer;
-        MissingQtyErr: Label 'Quantity must be 0 or 1 for serial no. tracking.';
         CantCancelErr: Label 'There is nothing to cancel.';
+        MissingQtyErr: Label 'Quantity must be 0 or 1 for serial no. tracking.';
     begin
         PhysInvtRecordLine_LT.Reset();
         PhysInvtRecordLine_LT.SetRange("Order No.", MDEProcess_PT."Phys. Inventory Order No.");

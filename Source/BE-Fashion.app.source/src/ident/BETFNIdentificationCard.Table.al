@@ -13,61 +13,52 @@ table 5079201 "BET FN Identification Card"
 
     Caption = 'Ident Card';
     DataCaptionFields = "No.";
-    DrillDownPageID = "BET FN Identification Nos Lt";
-    LookupPageID = "BET FN Identification Nos Lt";
+    DrillDownPageId = "BET FN Identification Nos Lt";
+    LookupPageId = "BET FN Identification Nos Lt";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
             NotBlank = true;
         }
         field(2; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
         }
         field(3; "Posting Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Posting Date';
             Editable = false;
         }
         field(4; "Vendor No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor No.';
             TableRelation = Vendor;
         }
         field(5; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(6; Description; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(7; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(8; Size; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
         }
         field(9; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 15.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
@@ -128,18 +119,15 @@ table 5079201 "BET FN Identification Card"
         }
         field(18; "Vendor Item No."; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Vendor Item No.';
             Description = 'Fashion Code20 -> Code35';
         }
         field(20; "Main Ident No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Main Ident No.';
         }
         field(21; "Variant Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
@@ -268,22 +256,18 @@ table 5079201 "BET FN Identification Card"
         }
         field(50; "Unit Cost (LCY)"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Unit Cost (LCY)';
         }
         field(51; "Gross Sales Price (LCY)"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Gross Sales Amount (LCY)';
         }
         field(52; "Label Price (LCY)"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Label Price (LCY)';
         }
         field(54; "Item Category Code"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             Editable = false;
@@ -291,20 +275,17 @@ table 5079201 "BET FN Identification Card"
         }
         field(55; "Inventory Posting Group"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Inventory Posting Group';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Inventory Posting Group";
         }
         field(56; "Label Type"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Label Type';
             TableRelation = "BET FN Label Type";
         }
         field(57; "Ident Numbers Type"; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Ident Numbers Type';
             Editable = false;
             OptionCaption = 'Default,Single Ident,Group Ident,EAN';
@@ -312,21 +293,18 @@ table 5079201 "BET FN Identification Card"
         }
         field(58; Season; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Season Code';
             Editable = false;
             TableRelation = "BET FN Season";
         }
         field(59; "Campaign No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Campaign No.';
             Editable = false;
             TableRelation = Campaign;
         }
         field(60; Brand; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Brand Code';
             Description = 'USC 30.11.11 Text => Code';
             Editable = false;
@@ -334,86 +312,72 @@ table 5079201 "BET FN Identification Card"
         }
         field(61; FDim1; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Fashion Dimension 1 Code';
             TableRelation = "BET FN Fashion Dimension 1";
         }
         field(62; FDim2; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Fashion Dimension 2 Code';
             TableRelation = "BET FN Fashion Dimension 2";
         }
         field(63; FDim3; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Fashion Dimension 3 Code';
             TableRelation = "BET FN Fashion Dimension 3";
         }
         field(64; FDim4; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Fashion Dimension 4 Code';
             TableRelation = "BET FN Fashion Dimension 4";
         }
         field(65; FDim5; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Fashion Dimension 5 Code';
             TableRelation = "BET FN Fashion Dimension 5";
         }
         field(66; FDim6; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Fashion Dimension 6 Code';
             TableRelation = "BET FN Fashion Dimension 6";
         }
         field(67; FDim7; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Fashion Dimension 7 Code';
             TableRelation = "BET FN Fashion Dimension 7";
         }
         field(68; FDim8; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Fashion Dimension 8 Code';
             TableRelation = "BET FN Fashion Dimension 8";
         }
         field(69; FDim9; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Fashion Dimension 9 Code';
             TableRelation = "BET FN Fashion Dimension 9";
         }
         field(70; FDim10; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Fashion Dimension 10 Code';
             TableRelation = "BET FN Fashion Dimension 10";
         }
         field(80; Division; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Divison Code';
             Editable = false;
             TableRelation = "BET FN Division";
         }
         field(81; "Main Waregroup"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Main Waregroup Code';
             Editable = false;
             TableRelation = "BET FN Main Waregroup";
         }
         field(99; "Transfer To Cash Reg."; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Transfer To Cash Reg.';
         }
         field(102; Canceled; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Canceled';
         }
     }
@@ -496,8 +460,8 @@ table 5079201 "BET FN Identification Card"
 
     procedure FashionIdNoHasEntries() Empty: Boolean
     var
-        ItemEntry_LT: Record "Item Ledger Entry";
         ItemJourn_LT: Record "Item Journal Line";
+        ItemEntry_LT: Record "Item Ledger Entry";
         // SalesLine_LT: Record "Sales Line";
         ReservEntry_LT: Record "Reservation Entry";
         TrackingSpecification_LT: Record "Tracking Specification";
@@ -564,10 +528,10 @@ table 5079201 "BET FN Identification Card"
 
     procedure UpdateIdentCardPrices(PurchaseReceiptLine_PT: Record "Purch. Rcpt. Line"; PurchaseLine_PT: Record "Purchase Line")
     var
+        IdentCard_LT: Record "BET FN Identification Card";
+        Item_LT: Record Item;
         ItemEntryRelation_LT: Record "Item Entry Relation";
         ItemLedgerEntry_LT: Record "Item Ledger Entry";
-        Item_LT: Record Item;
-        IdentCard_LT: Record "BET FN Identification Card";
     begin
         ItemEntryRelation_LT.Reset();
         ItemEntryRelation_LT.SetCurrentKey("Source ID", "Source Type");
@@ -644,9 +608,9 @@ table 5079201 "BET FN Identification Card"
     procedure GetInvoiceNo(IdentNo_P: Code[20]; var VendorInvoiceNo_P: Code[35]; var InvoiceDate_P: Date)
     var
         Identcard_LT: Record "BET FN Identification Card";
+        PurchInvHeader_LT: Record "Purch. Inv. Header";
         ValueEntry_LT: Record "Value Entry";
         ValueEntryInv_LT: Record "Value Entry";
-        PurchInvHeader_LT: Record "Purch. Inv. Header";
         InvoiceNo_L: Code[20];
     begin
         Identcard_LT.Reset();

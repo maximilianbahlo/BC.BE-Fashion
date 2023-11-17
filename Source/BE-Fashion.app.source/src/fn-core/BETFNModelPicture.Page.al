@@ -19,15 +19,15 @@ page 5232576 "BET FN Model Picture"
     ObsoleteState = Pending;
     ObsoleteReason = '#15365 Pending removal - page will be removed in future.';
     ObsoleteTag = '21.1';
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             field(Picture; Rec."BET FN Preview Picture")
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Picture.';
+                ToolTip = 'Specifies the Picture.';
                 ShowCaption = false;
             }
         }

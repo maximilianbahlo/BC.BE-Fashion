@@ -11,7 +11,7 @@ pageextension 5079213 "BET FN Shipping Agents Ext" extends "Shipping Agents"
             field("BET FN Resource No"; Rec."BET FN Resource No")
             {
                 ApplicationArea = All;
-                Tooltip = 'Specifies the Resource No.';
+                ToolTip = 'Specifies the Resource No.';
             }
         }
     }

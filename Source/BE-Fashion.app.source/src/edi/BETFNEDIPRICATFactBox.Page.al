@@ -8,40 +8,35 @@ page 5407761 "BET FN EDI PRICAT FactBox"
     Editable = false;
     PageType = CardPart;
     SourceTable = "BET FN IN PRICAT Line";
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             field("Item Category (internal)"; Rec."Item Category (internal)")
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Item Category (internal).';
+                ToolTip = 'Specifies the Item Category (internal).';
             }
             field("Size Run (internal)"; Rec."Size Run (internal)")
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Size Run (internal).';
+                ToolTip = 'Specifies the Size Run (internal).';
             }
             field("Size (internal)"; Rec."Size (internal)")
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Size (internal).';
+                ToolTip = 'Specifies the Size (internal).';
             }
             field("Colour (internal)"; Rec."Colour (internal)")
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Colour (internal).';
+                ToolTip = 'Specifies the Colour (internal).';
             }
             field("Brand (internal)"; Rec."Brand (internal)")
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Brand (internal).';
+                ToolTip = 'Specifies the Brand (internal).';
             }
             field("Season (internal)"; Rec."Season (internal)")
             {
-                ApplicationArea = All;
-                Tooltip = 'Specifies the Season (internal).';
+                ToolTip = 'Specifies the Season (internal).';
             }
         }
     }
@@ -57,11 +52,11 @@ page 5407761 "BET FN EDI PRICAT FactBox"
     end;
 
     var
-        Size_G: Code[10];
-        SizeRun_G: Code[10];
+        Brand_G: Code[10];
         ItemCategoryCode_G: Code[10];
         Season_G: Code[10];
-        Brand_G: Code[10];
+        Size_G: Code[10];
+        SizeRun_G: Code[10];
 
     procedure ClearValue()
     begin
@@ -74,10 +69,10 @@ page 5407761 "BET FN EDI PRICAT FactBox"
 
     procedure CalcValues()
     var
-        EDISizeConversion_LT: Record "BET FN EDI Size Conversion";
+        EDIBrandConversion_LT: Record "BET FN EDI Brand Conversion";
         EDIItemCategoryConversion_LT: Record "BET FN EDI Item Category Conv";
         EDISeasonConversion_LT: Record "BET FN EDI Season Conversion";
-        EDIBrandConversion_LT: Record "BET FN EDI Brand Conversion";
+        EDISizeConversion_LT: Record "BET FN EDI Size Conversion";
     begin
         if EDISizeConversion_LT.Get(Rec."Vendor No.",
                                     Rec."Size 1",

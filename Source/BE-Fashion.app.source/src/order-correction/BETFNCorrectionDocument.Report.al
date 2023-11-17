@@ -227,7 +227,7 @@ report 5079261 "BET FN Correction Document"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -262,19 +262,19 @@ report 5079261 "BET FN Correction Document"
 
     var
         CompanyInfo_GT: Record "Company Information";
+        Language_G: Code[10];
+        Artikelnr_Caption_Control1117300057Lbl: Label 'Item No.';
+        Artikelnr_Caption_Control1117300073Lbl: Label 'Item No.';
+        Artikelnr_CaptionLbl: Label 'Item No.';
+        CompanyInfo_GT__Bank_Account_No__CaptionLbl: Label 'Account No.';
+        CompanyInfo_GT__Bank_Name_CaptionLbl: Label 'Bank';
+        CompanyInfo_GT__Fax_No__CaptionLbl: Label 'Fax No.';
+        CompanyInfo_GT__Giro_No__CaptionLbl: Label 'Giro No.';
+        CompanyInfo_GT__Phone_No__CaptionLbl: Label 'Phone No.';
+        CompanyInfo_GT__Registration_No__CaptionLbl: Label 'Reg. No.';
+        CompanyInfo_GT__VAT_Registration_No__CaptionLbl: Label 'VAT Reg. No.';
         CompanyAddr_G: array[8] of Text[50];
         Text5079200_G: Text[80];
         Text5079201_G: Text[80];
-        Language_G: Code[10];
-        CompanyInfo_GT__Bank_Account_No__CaptionLbl: Label 'Account No.';
-        CompanyInfo_GT__Bank_Name_CaptionLbl: Label 'Bank';
-        CompanyInfo_GT__Giro_No__CaptionLbl: Label 'Giro No.';
-        CompanyInfo_GT__Registration_No__CaptionLbl: Label 'Reg. No.';
-        CompanyInfo_GT__VAT_Registration_No__CaptionLbl: Label 'VAT Reg. No.';
-        CompanyInfo_GT__Fax_No__CaptionLbl: Label 'Fax No.';
-        CompanyInfo_GT__Phone_No__CaptionLbl: Label 'Phone No.';
-        Artikelnr_CaptionLbl: Label 'Item No.';
-        Artikelnr_Caption_Control1117300057Lbl: Label 'Item No.';
-        Artikelnr_Caption_Control1117300073Lbl: Label 'Item No.';
 }
 

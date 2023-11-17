@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5407766 "BET FN C5895InventoryAdjmtEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Inventory Adjustment", "OnPostItemJnlLineCopyFromValueEntry", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Inventory Adjustment", OnPostItemJnlLineCopyFromValueEntry, '', false, false)]
     local procedure OnPostItemJnlLineCopyFromValueEntry(var ItemJournalLine: Record "Item Journal Line"; ValueEntry: Record "Value Entry")
     var
         ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";

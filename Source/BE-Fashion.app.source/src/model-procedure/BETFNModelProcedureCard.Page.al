@@ -11,76 +11,65 @@ page 5138687 "BET FN Model Procedure Card"
     PageType = Card;
     SourceTable = "BET FN Model Procedure Line";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
                 Caption = 'General';
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                     Editable = false;
                 }
                 field("FashItem_GT.Description"; FashItem_GT.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                     Caption = 'Description';
                 }
                 field("Desc. 2"; FashItem_GT."Description 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description 2.';
+                    ToolTip = 'Specifies the Description 2.';
                     Caption = 'Description 2';
                 }
                 field("Task Code"; Rec."Task Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Task Code.';
+                    ToolTip = 'Specifies the Task Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Description 2"; Rec."Description 2")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description 2.';
+                    ToolTip = 'Specifies the Description 2.';
                 }
                 field("Preparation Date"; Rec."Preparation Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Preparation Date.';
+                    ToolTip = 'Specifies the Preparation Date.';
                 }
                 field(Responsibility; Rec.Responsibility)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Responsibility.';
+                    ToolTip = 'Specifies the Responsibility.';
                 }
                 field("Due Date"; Rec."Due Date")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Due Date.';
+                    ToolTip = 'Specifies the Due Date.';
                 }
                 field(Status; Rec.Status)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Status.';
+                    ToolTip = 'Specifies the Status.';
                 }
                 field("Document Type"; Rec."Document Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document Type.';
+                    ToolTip = 'Specifies the Document Type.';
                 }
                 field("Document No."; Rec."Document No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Document No.';
+                    ToolTip = 'Specifies the Document No.';
                     AssistEdit = true;
 
                     trigger OnAssistEdit()
@@ -91,23 +80,19 @@ page 5138687 "BET FN Model Procedure Card"
                 }
                 field("Sample Type"; Rec."Sample Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Sample Type.';
+                    ToolTip = 'Specifies the Sample Type.';
                 }
                 field("Kind of receiver"; Rec."Kind of receiver")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Kind of receiver.';
+                    ToolTip = 'Specifies the Kind of receiver.';
                 }
                 field(Receiver; Rec.Receiver)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Receiver.';
+                    ToolTip = 'Specifies the Receiver.';
                 }
                 field("Receiver Name"; Rec."Receiver Name")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Receiver Name.';
+                    ToolTip = 'Specifies the Receiver Name.';
                 }
             }
             group(Input)
@@ -115,8 +100,7 @@ page 5138687 "BET FN Model Procedure Card"
                 Caption = 'Input';
                 field(MengenTyp1; QtyType_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity Type1.';
+                    ToolTip = 'Specifies the Quantity Type1.';
                     Caption = 'Quantity Type';
                     OptionCaption = 'One Variant,Per Colour one Variant,All Variants';
 
@@ -132,73 +116,62 @@ page 5138687 "BET FN Model Procedure Card"
                 }
                 field(Var1; Rec."Variant Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Variant Code.';
+                    ToolTip = 'Specifies the Variant Code.';
                     Editable = Var1Editable;
                 }
                 field(Var2; Rec.Colour)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour.';
+                    ToolTip = 'Specifies the Colour.';
                     Editable = Var2Editable;
                 }
                 field(Quantity; Rec.Quantity)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity.';
+                    ToolTip = 'Specifies the Quantity.';
                     Caption = 'Qty. per Variant';
                     DecimalPlaces = 0 : 3;
                 }
                 field(Date1; SourceShipDate_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Shipment Date.';
+                    ToolTip = 'Specifies the Shipment Date.';
                     Caption = 'Shipment Date';
                     Visible = Date1Visible;
                 }
                 field(Var3; Rec."Size Run")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size Run.';
+                    ToolTip = 'Specifies the Size Run.';
                     Editable = Var3Editable;
                 }
                 field(Var4; Rec.Size)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Size.';
+                    ToolTip = 'Specifies the Size.';
                     Caption = 'Size Code';
                     Editable = Var4Editable;
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part(Control1117300001; "BET FN Item Picture Part")
             {
-                ApplicationArea = All;
                 SubPageLink = "No." = field("Item No.");
                 Visible = not UseAssignedColours;
             }
             part("BET FN Col Assi Picture Part"; "BET FN Col Assi Picture Part")
             {
-                ApplicationArea = All;
                 Visible = UseAssignedColours;
                 SubPageLink = "Item No." = field("Item No."),
                               "Colour Code" = field(Colour);
             }
             part(Control1117300003; "BET FN Model Assgd Colrs FactB")
             {
-                ApplicationArea = All;
                 SubPageLink = "Item No." = field("Item No.");
             }
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -206,11 +179,10 @@ page 5138687 "BET FN Model Procedure Card"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("&Create Document")
             {
-                ApplicationArea = All;
                 Caption = 'Create Document';
                 ToolTip = 'Create Document';
                 Image = NewDocument;
@@ -237,11 +209,10 @@ page 5138687 "BET FN Model Procedure Card"
                 end;
             }
         }
-        area(navigation)
+        area(Navigation)
         {
             action("&Show Document")
             {
-                ApplicationArea = All;
                 Caption = 'Show Document';
                 ToolTip = 'Show Document';
                 Image = View;
@@ -311,18 +282,18 @@ page 5138687 "BET FN Model Procedure Card"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         FashItem_GT: Record Item;
-        QtyType_G: Option "Eine Variante","Pro Farbe eine Variante","Alle Varianten";
-        SourceShipDate_G: Date;
+        Date1Visible: Boolean;
+        DateText1Visible: Boolean;
         MengenTyp1Visible: Boolean;
         MengenTyp2Visible: Boolean;
         MengenTyp3Visible: Boolean;
-        Date1Visible: Boolean;
-        DateText1Visible: Boolean;
         Var1Editable: Boolean;
         Var2Editable: Boolean;
         Var3Editable: Boolean;
         Var4Editable: Boolean;
+        SourceShipDate_G: Date;
         NoValidSelectionErr: Label '%1 is not a valid selection.', Comment = ' %1';
+        QtyType_G: Option "Eine Variante","Pro Farbe eine Variante","Alle Varianten";
 
     procedure SwitchOnOff()
     begin

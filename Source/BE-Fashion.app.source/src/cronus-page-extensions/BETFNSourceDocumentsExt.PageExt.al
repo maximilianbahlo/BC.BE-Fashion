@@ -13,19 +13,19 @@ pageextension 5079217 "BET FN Source Documents Ext" extends "Source Documents"
                 ApplicationArea = Warehouse;
                 Caption = 'Card';
                 Image = EditLines;
-                ShortCutKey = 'Shift+F7';
+                ShortcutKey = 'Shift+F7';
                 ToolTip = 'View or change detailed information about the record on the document or journal line.';
                 Visible = false;
                 Enabled = false;
 
                 trigger OnAction()
                 var
+                    AdviceHeader_LT: Record "BET FN Advice Header";
+                    ProdOrder: Record "Production Order";
                     PurchHeader: Record "Purchase Header";
                     SalesHeader: Record "Sales Header";
-                    TransHeader: Record "Transfer Header";
-                    ProdOrder: Record "Production Order";
                     ServiceHeader: Record "Service Header";
-                    AdviceHeader_LT: Record "BET FN Advice Header";
+                    TransHeader: Record "Transfer Header";
                 begin
                     case Rec."Source Document" of
                         Rec."Source Document"::"Purchase Order":

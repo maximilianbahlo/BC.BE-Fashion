@@ -6,7 +6,7 @@ pageextension 5407715 "BET FN Item Registers Ext" extends "Item Registers"
 {
     actions
     {
-        addlast(reporting)
+        addlast(Reporting)
         {
             group("BET FN &Reports")
             {
@@ -16,7 +16,7 @@ pageextension 5407715 "BET FN Item Registers Ext" extends "Item Registers"
                 {
                     ApplicationArea = All;
                     Caption = 'Item Register - Quantity';
-                    Tooltip = 'Item Register - Quantity';
+                    ToolTip = 'Item Register - Quantity';
                     Image = ItemRegisters;
 
                     trigger OnAction()
@@ -34,7 +34,7 @@ pageextension 5407715 "BET FN Item Registers Ext" extends "Item Registers"
                 {
                     ApplicationArea = All;
                     Caption = 'Item Register - Value';
-                    Tooltip = 'Item Register - Value';
+                    ToolTip = 'Item Register - Value';
                     Image = JobRegisters;
 
                     trigger OnAction()

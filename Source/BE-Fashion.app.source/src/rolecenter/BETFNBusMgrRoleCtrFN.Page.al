@@ -6,6 +6,7 @@ page 5232606 "BET FN Bus Mgr Role Ctr FN"
 {
     Caption = 'Business Manager Role Center';
     PageType = RoleCenter;
+    ApplicationArea = All;
 
     layout
     {
@@ -16,15 +17,12 @@ page 5232606 "BET FN Bus Mgr Role Ctr FN"
                 ShowCaption = false;
                 part(Control1901157908; "BET FN Business Manager Activs")
                 {
-                    ApplicationArea = All;
                 }
                 systempart(Control1901420308; Outlook)
                 {
-                    ApplicationArea = All;
                 }
                 systempart(Control1901377608; MyNotes)
                 {
-                    ApplicationArea = All;
                 }
             }
         }
@@ -32,190 +30,167 @@ page 5232606 "BET FN Bus Mgr Role Ctr FN"
 
     actions
     {
-        area(reporting)
+        area(Reporting)
         {
             action(Statement)
             {
-                ApplicationArea = All;
                 Caption = 'Statement';
-                Tooltip = 'Statement';
-                RunObject = Report Statement;
+                ToolTip = 'Statement';
+                RunObject = report Statement;
             }
             separator(Action1119402035)
             {
             }
             action("Customer - Order Summary")
             {
-                ApplicationArea = All;
                 Caption = 'Customer - Order Summary';
-                Tooltip = 'Customer - Order Summary';
-                RunObject = Report "Customer - Order Summary";
+                ToolTip = 'Customer - Order Summary';
+                RunObject = report "Customer - Order Summary";
             }
             action("Customer - Top 10 List")
             {
-                ApplicationArea = All;
                 Caption = 'Customer - Top 10 List';
-                Tooltip = 'Customer - Top 10 List';
-                RunObject = Report "Customer - Top 10 List";
+                ToolTip = 'Customer - Top 10 List';
+                RunObject = report "Customer - Top 10 List";
             }
             action("Customer/Item Sales")
             {
-                ApplicationArea = All;
                 Caption = 'Customer/Item Sales';
-                Tooltip = 'Customer/Item Sales';
-                RunObject = Report "Customer/Item Sales";
+                ToolTip = 'Customer/Item Sales';
+                RunObject = report "Customer/Item Sales";
             }
             separator(Action1119402039)
             {
             }
             action("Salesperson - Sales Statistics")
             {
-                ApplicationArea = All;
                 Caption = 'Salesperson - Sales Statistics';
-                Tooltip = 'Salesperson - Sales Statistics';
-                RunObject = Report "Salesperson - Sales Statistics";
+                ToolTip = 'Salesperson - Sales Statistics';
+                RunObject = report "Salesperson - Sales Statistics";
             }
-            action("SalesPriceLists")
+            action(SalesPriceLists)
             {
-                ApplicationArea = All;
                 Caption = 'Sales Price Lists';
-                Tooltip = 'View the list of all sales price lists.';
+                ToolTip = 'View the list of all sales price lists.';
                 Image = Sales;
-                RunObject = Page "Sales Price Lists";
+                RunObject = page "Sales Price Lists";
             }
             separator(Action1119402042)
             {
             }
             action("Inventory - Sales Back Orders")
             {
-                ApplicationArea = All;
                 Caption = 'Inventory - Sales Back Orders';
-                Tooltip = 'Inventory - Sales Back Orders';
-                RunObject = Report "Inventory - Sales Back Orders";
+                ToolTip = 'Inventory - Sales Back Orders';
+                RunObject = report "Inventory - Sales Back Orders";
             }
             separator(Action1119402044)
             {
             }
             action("G/L Trial Balance")
             {
-                ApplicationArea = All;
                 Caption = 'G/L Trial Balance';
-                Tooltip = 'G/L Trial Balance';
-                RunObject = Report "Trial Balance";
+                ToolTip = 'G/L Trial Balance';
+                RunObject = report "Trial Balance";
             }
             action("Trial Balance by Period")
             {
-                ApplicationArea = All;
                 Caption = 'Trial Balance by Period';
-                Tooltip = 'Trial Balance by Period';
-                RunObject = Report "Trial Balance by Period";
+                ToolTip = 'Trial Balance by Period';
+                RunObject = report "Trial Balance by Period";
             }
             action("Closing Trial Balance")
             {
-                ApplicationArea = All;
                 Caption = 'Closing Trial Balance';
-                Tooltip = 'Closing Trial Balance';
-                RunObject = Report "Closing Trial Balance";
+                ToolTip = 'Closing Trial Balance';
+                RunObject = report "Closing Trial Balance";
             }
             action("G/L Total-Balance")
             {
-                ApplicationArea = All;
                 Caption = 'G/L Total-Balance';
-                Tooltip = 'G/L Total-Balance';
-                RunObject = Report "G/L Total-Balance";
+                ToolTip = 'G/L Total-Balance';
+                RunObject = report "G/L Total-Balance";
             }
             separator(Action1119402049)
             {
             }
             action("Aged Accounts Receivable")
             {
-                ApplicationArea = All;
                 Caption = 'Aged Accounts Receivable';
-                Tooltip = 'Aged Accounts Receivable';
-                RunObject = Report "Aged Accounts Receivable";
+                ToolTip = 'Aged Accounts Receivable';
+                RunObject = report "Aged Accounts Receivable";
             }
             action("Aged Accounts Payable")
             {
-                ApplicationArea = All;
                 Caption = 'Aged Accounts Payable';
-                Tooltip = 'Aged Accounts Payable';
-                RunObject = Report "Aged Accounts Payable";
+                ToolTip = 'Aged Accounts Payable';
+                RunObject = report "Aged Accounts Payable";
             }
             action("Reconcile Cust. and Vend. Accs")
             {
-                ApplicationArea = All;
                 Caption = 'Reconcile Cust. and Vend. Accs';
-                Tooltip = 'Reconcile Cust. and Vend. Accs';
-                RunObject = Report "Reconcile Cust. and Vend. Accs";
+                ToolTip = 'Reconcile Cust. and Vend. Accs';
+                RunObject = report "Reconcile Cust. and Vend. Accs";
             }
             action("Customer Total-Balance")
             {
-                ApplicationArea = All;
                 Caption = 'Customer Total-Balance';
-                Tooltip = 'Customer Total-Balance';
-                RunObject = Report "Customer Total-Balance";
+                ToolTip = 'Customer Total-Balance';
+                RunObject = report "Customer Total-Balance";
             }
             action("Vendor Total-Balance")
             {
-                ApplicationArea = All;
                 Caption = 'Vendor Total-Balance';
-                Tooltip = 'Vendor Total-Balance';
-                RunObject = Report "Vendor Total-Balance";
+                ToolTip = 'Vendor Total-Balance';
+                RunObject = report "Vendor Total-Balance";
             }
             separator(Action1119402055)
             {
             }
             action("VAT Registration No. Check")
             {
-                ApplicationArea = All;
                 Caption = 'VAT Registration No. Check';
-                Tooltip = 'VAT Registration No. Check';
-                RunObject = Report "VAT Registration No. Check";
+                ToolTip = 'VAT Registration No. Check';
+                RunObject = report "VAT Registration No. Check";
             }
             action("VAT Exceptions")
             {
-                ApplicationArea = All;
                 Caption = 'VAT Exceptions';
-                Tooltip = 'VAT Exceptions';
-                RunObject = Report "VAT Exceptions";
+                ToolTip = 'VAT Exceptions';
+                RunObject = report "VAT Exceptions";
             }
             action("VAT Statement")
             {
-                ApplicationArea = All;
                 Caption = 'VAT Statement';
-                Tooltip = 'VAT Statement';
-                RunObject = Report "VAT Statement Germany";
+                ToolTip = 'VAT Statement';
+                RunObject = report "VAT Statement Germany";
             }
             action("VAT - VIES Declaration Tax Auth")
             {
-                ApplicationArea = All;
                 Caption = 'VAT - VIES Declaration Tax Auth';
-                Tooltip = 'VAT - VIES Declaration Tax Auth';
-                RunObject = Report "VAT-Vies Declaration Tax - DE";
+                ToolTip = 'VAT - VIES Declaration Tax Auth';
+                RunObject = report "VAT-Vies Declaration Tax - DE";
             }
             action("VAT - VIES Declaration Disk")
             {
-                ApplicationArea = All;
                 Caption = 'VAT - VIES Declaration Disk';
-                Tooltip = 'VAT - VIES Declaration Disk';
-                RunObject = Report "VAT- VIES Declaration Disk";
+                ToolTip = 'VAT - VIES Declaration Disk';
+                RunObject = report "VAT- VIES Declaration Disk";
             }
             action("EC Sales List")
             {
-                ApplicationArea = All;
                 Caption = 'EC Sales List';
-                Tooltip = 'EC Sales List';
-                RunObject = Report "EC Sales List";
+                ToolTip = 'EC Sales List';
+                RunObject = report "EC Sales List";
             }
         }
         area(embedding)
         {
             action(Stores)
             {
-                ApplicationArea = All;
                 Caption = 'Stores';
-                Tooltip = 'Stores';
-                RunObject = Page "Location List";
+                ToolTip = 'Stores';
+                RunObject = page "Location List";
             }
         }
         area(sections)
@@ -226,21 +201,19 @@ page 5232606 "BET FN Bus Mgr Role Ctr FN"
                 Image = Setup;
                 action(Profiles)
                 {
-                    ApplicationArea = All;
                     Caption = 'Profiles';
-                    Tooltip = 'Profiles';
-                    RunObject = Page "Profile List";
+                    ToolTip = 'Profiles';
+                    RunObject = page "Profile List";
                 }
                 action("User Settings")
                 {
-                    ApplicationArea = All;
                     Caption = 'User Settings';
-                    Tooltip = 'User Settings';
-                    RunObject = Page "User Settings List";
+                    ToolTip = 'User Settings';
+                    RunObject = page "User Settings List";
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             separator(New)
             {
@@ -249,51 +222,45 @@ page 5232606 "BET FN Bus Mgr Role Ctr FN"
             }
             action(Customer)
             {
-                ApplicationArea = All;
                 Caption = 'Customer';
-                Tooltip = 'Customer';
-                RunObject = Page "Customer Card";
+                ToolTip = 'Customer';
+                RunObject = page "Customer Card";
             }
             action("Sales Order")
             {
-                ApplicationArea = All;
                 Caption = 'Sales Order';
-                Tooltip = 'Sales Order';
+                ToolTip = 'Sales Order';
                 Image = Document;
-                RunObject = Page "Sales Order";
+                RunObject = page "Sales Order";
             }
             action("Sales Credit Memo")
             {
-                ApplicationArea = All;
                 Caption = 'Sales Credit Memo';
-                Tooltip = 'Sales Credit Memo';
+                ToolTip = 'Sales Credit Memo';
                 Image = CreditMemo;
-                RunObject = Page "Sales Credit Memo";
+                RunObject = page "Sales Credit Memo";
             }
             action("Sales Reminder")
             {
-                ApplicationArea = All;
                 Caption = 'Sales Reminder';
-                Tooltip = 'Sales Reminder';
-                RunObject = Page Reminder;
+                ToolTip = 'Sales Reminder';
+                RunObject = page Reminder;
             }
             separator(Action1119402011)
             {
             }
             action(Vendor)
             {
-                ApplicationArea = All;
                 Caption = 'Vendor';
-                Tooltip = 'Vendor';
-                RunObject = Page "Vendor Card";
+                ToolTip = 'Vendor';
+                RunObject = page "Vendor Card";
             }
             action("Purchase Order")
             {
-                ApplicationArea = All;
                 Caption = 'Purchase Order';
-                Tooltip = 'Purchase Order';
+                ToolTip = 'Purchase Order';
                 Image = Document;
-                RunObject = Page "Purchase Order";
+                RunObject = page "Purchase Order";
             }
             separator(Tasks)
             {
@@ -302,76 +269,67 @@ page 5232606 "BET FN Bus Mgr Role Ctr FN"
             }
             action("Cash Receipt Journal")
             {
-                ApplicationArea = All;
                 Caption = 'Cash Receipt Journal';
-                Tooltip = 'Cash Receipt Journal';
+                ToolTip = 'Cash Receipt Journal';
                 Image = CashReceiptJournal;
-                RunObject = Page "Cash Receipt Journal";
+                RunObject = page "Cash Receipt Journal";
             }
             action("Vendor Payment Journal")
             {
-                ApplicationArea = All;
                 Caption = 'Vendor Payment Journal';
-                Tooltip = 'Vendor Payment Journal';
-                RunObject = Page "Payment Journal";
+                ToolTip = 'Vendor Payment Journal';
+                RunObject = page "Payment Journal";
             }
             separator(Action1119402020)
             {
             }
             action("Bank Account Reconciliation")
             {
-                ApplicationArea = All;
                 Caption = 'Bank Account Reconciliation';
-                Tooltip = 'Bank Account Reconciliation';
-                RunObject = Page "Bank Acc. Reconciliation";
+                ToolTip = 'Bank Account Reconciliation';
+                RunObject = page "Bank Acc. Reconciliation";
             }
             action("Adjust Exchange Rates")
             {
-                ApplicationArea = All;
                 Caption = 'Adjust Exchange Rates';
-                Tooltip = 'Adjust Exchange Rates';
+                ToolTip = 'Adjust Exchange Rates';
                 Ellipsis = true;
                 Image = AdjustExchangeRates;
-                RunObject = Report "Exch. Rate Adjustment";
+                RunObject = report "Exch. Rate Adjustment";
             }
             action("Adjust Item Costs/Prices")
             {
-                ApplicationArea = All;
                 Caption = 'Adjust Item Costs/Prices';
-                Tooltip = 'Adjust Item Costs/Prices';
+                ToolTip = 'Adjust Item Costs/Prices';
                 Image = AdjustItemCost;
-                RunObject = Report "Adjust Item Costs/Prices";
+                RunObject = report "Adjust Item Costs/Prices";
             }
             action("Adjust Cost - Item Entries")
             {
-                ApplicationArea = All;
                 Caption = 'Adjust Cost - Item Entries';
-                Tooltip = 'Adjust Cost - Item Entries';
+                ToolTip = 'Adjust Cost - Item Entries';
                 Image = AdjustEntries;
-                RunObject = Report "Adjust Cost - Item Entries";
+                RunObject = report "Adjust Cost - Item Entries";
             }
             action("Post Inventory Cost to G/L")
             {
-                ApplicationArea = All;
                 Caption = 'Post Inventory Cost to G/L';
-                Tooltip = 'Post Inventory Cost to G/L';
+                ToolTip = 'Post Inventory Cost to G/L';
                 Ellipsis = true;
-                RunObject = Report "Post Inventory Cost to G/L";
+                RunObject = report "Post Inventory Cost to G/L";
             }
             action("Calc. and Post VAT Settlement")
             {
-                ApplicationArea = All;
                 Caption = 'Calc. and Post VAT Settlement';
-                Tooltip = 'Calc. and Post VAT Settlement';
+                ToolTip = 'Calc. and Post VAT Settlement';
                 Ellipsis = true;
-                RunObject = Report "Calc. and Post VAT Settlement";
+                RunObject = report "Calc. and Post VAT Settlement";
             }
             action("GDPdU Export")
             {
-                ApplicationArea = All;
                 Caption = 'GDPdU Export';
-                Tooltip = 'GDPdU Export';
-                RunObject = Report "Export Business Data";
+                ToolTip = 'GDPdU Export';
+                RunObject = report "Export Business Data";
             }
             separator(Administration)
             {
@@ -380,17 +338,15 @@ page 5232606 "BET FN Bus Mgr Role Ctr FN"
             }
             action("General Ledger Setup")
             {
-                ApplicationArea = All;
                 Caption = 'General Ledger Setup';
-                Tooltip = 'General Ledger Setup';
-                RunObject = Page "General Ledger Setup";
+                ToolTip = 'General Ledger Setup';
+                RunObject = page "General Ledger Setup";
             }
             action("Sales && Receivables Setup")
             {
-                ApplicationArea = All;
                 Caption = 'Sales & Receivables Setup';
                 ToolTip = 'Sales & Receivables Setup';
-                RunObject = Page "Sales & Receivables Setup";
+                RunObject = page "Sales & Receivables Setup";
             }
             separator(History)
             {
@@ -399,11 +355,10 @@ page 5232606 "BET FN Bus Mgr Role Ctr FN"
             }
             action(Navigate)
             {
-                ApplicationArea = All;
                 Caption = 'Navigate';
-                Tooltip = 'Navigate';
+                ToolTip = 'Navigate';
                 Image = Navigate;
-                RunObject = Page Navigate;
+                RunObject = page Navigate;
             }
         }
     }

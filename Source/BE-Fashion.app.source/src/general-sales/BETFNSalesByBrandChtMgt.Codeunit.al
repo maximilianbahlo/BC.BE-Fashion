@@ -4,13 +4,7 @@
 /// </summary>
 codeunit 5407512 "BET FN Sales By Brand Cht Mgt"
 {
-    // BEDAV FD 16.03.16 New object to display sales by item (bar chart) with total sales trend (line chart)
-    // BEDAV FD 08.02.17 Query Performance
 
-
-    trigger OnRun()
-    begin
-    end;
 
     var
         UserChartPeriodSetup_GT: Record "BET FN User Chart Period Setup";
@@ -40,8 +34,8 @@ codeunit 5407512 "BET FN Sales By Brand Cht Mgt"
     procedure DrillDown(var BusChartBuf_PT: Record "Business Chart Buffer")
     var
         Item_LT: Record Item;
-        ToDate_L: Date;
         FromDate_L: Date;
+        ToDate_L: Date;
         MeasureValueString_L: Text;
     begin
         GetChartSetupForCurrentUser();
@@ -61,8 +55,8 @@ codeunit 5407512 "BET FN Sales By Brand Cht Mgt"
     local procedure CalcBrandSales(var BusChartBuf_PT: Record "Business Chart Buffer"; NoOfPeriods_P: Decimal)
     var
         Brand_LT: Record "BET FN Brand";
-        TotalSalesValue_L: array[100] of Decimal;
         SalesValue_L: array[100] of Decimal;
+        TotalSalesValue_L: array[100] of Decimal;
     begin
         //BEDAV AS FD 08.02.17
         BusChartBuf_PT.SetPeriodXAxis();

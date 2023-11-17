@@ -21,193 +21,158 @@ table 5079410 "BET FN Purchase Order Stats"
     {
         field(1; "Entry No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Entry No.';
         }
         field(10; "Document Type"; Enum "Purchase Document Type")
         {
-            DataClassification = CustomerContent;
             Caption = 'Document Type';
         }
         field(11; "Document No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Document No.';
             TableRelation = "Purchase Header"."No." where("Document Type" = field("Document Type"));
         }
         field(12; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
             TableRelation = Item;
         }
         field(13; Colour; Code[35])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Code';
             Description = 'BEDAV USC 21.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("No."));
         }
         field(14; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("No."));
         }
         field(50; "Buy-from Vendor No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Buy-from Vendor No.';
             Editable = false;
             TableRelation = Vendor;
         }
         field(51; "Buy-from Vendor Name"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Buy-from Vendor Name';
         }
         field(52; "Location Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Location Code';
             TableRelation = Location where("Use As In-Transit" = const(false));
         }
         field(53; Brand; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Brand Code';
             Description = 'USC 30.11.11 Text => Code';
             TableRelation = "BET FN Brand";
         }
         field(55; "Item Description"; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item Description';
             Description = 'USC 17.07.14 Text30 => Text50';
         }
         field(56; "Colour Description"; Text[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Colour Description';
             Description = 'BEDAV USC 21.10.15 Text30 => Text50';
         }
         field(57; "No. 2"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No. 2';
         }
         field(63; "Expected Receipt Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Expected Receipt Date';
         }
         field(69; "Shipping Agent Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Shipping Agent Code';
             TableRelation = "Shipping Agent";
         }
         field(70; "Shipping Agent Service Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Shipping Agent Service Code';
             TableRelation = "Shipping Agent Services".Code where("Shipping Agent Code" = field("Shipping Agent Code"));
         }
         field(71; "Shipping Time"; DateFormula)
         {
-            DataClassification = CustomerContent;
             Caption = 'Shipping Time';
         }
         field(73; "Order Season"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Order Season';
             TableRelation = "BET FN Season";
         }
         field(74; "Order Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Purchase Order Date';
         }
         field(80; Status; Enum "Purchase Document Status")
         {
-            DataClassification = CustomerContent;
             Caption = 'Status';
             Editable = false;
         }
         field(100; Quantity; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Quantity';
         }
         field(101; "Quantity Canceled"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Quantity Canceled';
         }
         field(102; "Quantity Shipped"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Quantity Shipped';
         }
         field(103; "Quantity Invoiced"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Quantity Invoiced';
         }
         field(104; "Quantity in Whs. Receipt"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Quantity in Whs. Shipment';
         }
         field(105; "Quantity Outst. Order"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Quantity Outst. Order';
         }
         field(106; "Quantity received"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Quantity received';
         }
         field(107; "Original Quantity"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Original Quantity';
         }
         field(120; "Amount (LCY)"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Amount (LCY)';
         }
         field(121; "Amount (LCY) Canceled"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Amount (LCY) Canceled';
         }
         field(122; "Amount (LCY) Shipped"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Amount (LCY) Shipped';
         }
         field(123; "Amount (LCY) Invoiced"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Amount (LCY) Invoiced';
         }
         field(124; "Amount (LCY) in Whs. Receipt"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Amount (LCY) in Whs. Receipt';
         }
         field(125; "Amount (LCY) Outst. Order"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Amount (LCY) Outst. Order';
         }
         field(126; "Amount (LCY) received"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Amount (LCY) received';
         }
         field(1000; "Buy-from Vendor No. Filter"; Code[50])
@@ -290,7 +255,7 @@ table 5079410 "BET FN Purchase Order Stats"
         key(Key1; "Entry No.")
         {
             Clustered = true;
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
             SumIndexFields = Quantity, "Quantity Canceled", "Quantity Shipped", "Quantity Invoiced", "Quantity in Whs. Receipt", "Quantity Outst. Order", "Amount (LCY)", "Amount (LCY) Canceled", "Amount (LCY) Shipped", "Amount (LCY) Invoiced", "Amount (LCY) in Whs. Receipt", "Amount (LCY) Outst. Order", "Quantity received";
         }
         key(Key2; "Document No.", "Buy-from Vendor No.")
@@ -361,8 +326,8 @@ table 5079410 "BET FN Purchase Order Stats"
     procedure CreateLinesWithQuery(var PurchaseOrderStatisticFilter_PT: Record "BET FN Purchase Order Stats"; var PurchaseOrderStatisticTemp_PT: Record "BET FN Purchase Order Stats")
     var
         PurchaseOrderStatistic_LQ: Query "BET FN Purchase Order Stats";
-        Nextcounter_L: Integer;
         DecimalBuffer_L: Decimal;
+        Nextcounter_L: Integer;
     begin
         Nextcounter_L := 10;
         PurchaseOrderStatisticTemp_PT.DeleteAll();

@@ -13,7 +13,6 @@ table 5594118 "BET FN Restacking To-Loc."
         field(1; "Document No."; Code[20])
         {
             Caption = 'Document No.';
-            DataClassification = CustomerContent;
             NotBlank = true;
             TableRelation = "BET FN Restacking Header";
             ValidateTableRelation = false;
@@ -21,9 +20,8 @@ table 5594118 "BET FN Restacking To-Loc."
         field(2; "To-Location Code"; Code[10])
         {
             Caption = 'To-Location Code';
-            DataClassification = CustomerContent;
             NotBlank = true;
-            TableRelation = Location.Code where("BET FN Attached to Company" = filter(<> ''));
+            TableRelation = Location.Code where("BET FN Attached To Company" = filter(<> ''));
 
             trigger OnValidate()
             var
@@ -31,7 +29,7 @@ table 5594118 "BET FN Restacking To-Loc."
             begin
                 if "To-Location Code" <> '' then begin
                     Location_LT.Get("To-Location Code");
-                    Location_LT.TestField("BET FN Attached to Company");
+                    Location_LT.TestField("BET FN Attached To Company");
 
                     case Location_LT."BET FN Type" of
                         Location_LT."BET FN Type"::Retail:
@@ -61,27 +59,23 @@ table 5594118 "BET FN Restacking To-Loc."
         field(10; Name; Text[100])
         {
             Caption = 'Name';
-            DataClassification = CustomerContent;
         }
         field(11; Address; Text[100])
         {
             Caption = 'Address';
-            DataClassification = CustomerContent;
         }
         field(12; City; Text[100])
         {
             Caption = 'City';
-            DataClassification = CustomerContent;
         }
         field(209; "Customer Price Group"; Code[10])
         {
             Caption = 'Customer Price Group';
-            DataClassification = CustomerContent;
             TableRelation = "Customer Price Group".Code;
         }
         field(300; "Attached to Company"; Text[30])
         {
-            CalcFormula = lookup(Location."BET FN Attached to Company" where(Code = field("To-Location Code")));
+            CalcFormula = lookup(Location."BET FN Attached To Company" where(Code = field("To-Location Code")));
             Caption = 'Attached to Company';
             Editable = false;
             FieldClass = FlowField;
@@ -91,7 +85,6 @@ table 5594118 "BET FN Restacking To-Loc."
         {
             BlankZero = true;
             Caption = 'Max. inbound Qty.';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 2;
             MinValue = 0;
 
@@ -104,7 +97,6 @@ table 5594118 "BET FN Restacking To-Loc."
         {
             BlankZero = true;
             Caption = 'Max. Qty. per Colour';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 2;
             MinValue = 0;
         }
@@ -112,7 +104,6 @@ table 5594118 "BET FN Restacking To-Loc."
         {
             BlankZero = true;
             Caption = 'Min. inbound Qty.';
-            DataClassification = CustomerContent;
             DecimalPlaces = 0 : 2;
             MinValue = 0;
 
@@ -167,10 +158,10 @@ table 5594118 "BET FN Restacking To-Loc."
 
     trigger OnInsert()
     var
-        RestToLoc_LT: Record "BET FN Restacking To-Loc.";
-        RestItemColour_LT: Record "BET FN Restacking Item Colour";
-        RestackingHeader_LT: Record "BET FN Restacking Header";
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        RestackingHeader_LT: Record "BET FN Restacking Header";
+        RestItemColour_LT: Record "BET FN Restacking Item Colour";
+        RestToLoc_LT: Record "BET FN Restacking To-Loc.";
         RestackingMgt_LC: Codeunit "BET FN Restacking Mgt.";
     begin
         TestField("Document No.");
@@ -197,8 +188,8 @@ table 5594118 "BET FN Restacking To-Loc."
     end;
 
     var
-        RenameNotAllowed_Err: Label 'Rename ist not allowed.';
         InboundLocationCanNotBeDeleted_Err: Label 'The inbound location %1 can not be deleted because there are already transfer quantities.', Comment = '%1 = Rec."To-Location Code"';
+        RenameNotAllowed_Err: Label 'Rename ist not allowed.';
 
     procedure CheckStatus(RestackingLocation_PT: Record "BET FN Restacking To-Loc.")
     var

@@ -254,7 +254,7 @@ report 5138632 "BET FN Planning Document Cmpsn"
 
         layout
         {
-            area(content)
+            area(Content)
             {
                 group(Options)
                 {
@@ -302,8 +302,8 @@ report 5138632 "BET FN Planning Document Cmpsn"
                             PlanDoc_LT: Record "BET FN Planning Document";
                             PlanDocLevel_LT: Record "BET FN Planning Document Level";
                             PlanDocNo: Code[20];
-                            SecondDocumentInvalidErr: Label '2. Document is invalid.';
                             FirstDocumentInvalidErr: Label '1. Document is invalid.';
+                            SecondDocumentInvalidErr: Label '2. Document is invalid.';
                         begin
                             if not PlanDoc_LT.Get(PlanDocNo1_G) then
                                 Error(FirstDocumentInvalidErr);
@@ -422,53 +422,53 @@ report 5138632 "BET FN Planning Document Cmpsn"
     }
 
     var
+        DateControlEnable: Boolean;
+        UseDate_G: Boolean;
+        PlanDocLevelCode_G: Code[10];
         PlanDocNo1_G: Code[20];
         PlanDocNo2_G: Code[20];
-        PlanDocLevelCode_G: Code[10];
-        UseDate_G: Boolean;
+        LimitEKAbweichung_G: Decimal;
+        LimitEKPlan_G: Decimal;
+        LimitEKVorgabe_G: Decimal;
+        UmsatzEKAbweichung_G: Decimal;
+        UmsatzEKPlan_G: Decimal;
+        UmsatzEKVorgabe_G: Decimal;
+        Comparison_DocumentCaptionLbl: Label 'Comparison Document';
+        DateCaptionLbl: Label 'Date';
+        FilterCaptionLbl: Label 'Filter';
+        IntersectionNotFoundErr: Label 'Intersection in %1 found.', Comment = '%1';
+        Limit_Purch__PlanCaptionLbl: Label 'Limit Purch. Plan';
+        Limit_Purch__TargetCaptionLbl: Label 'Limit Purch. Target';
+        Lkmit_Purch__Diff___CaptionLbl: Label 'Lkmit Purch. Diff. %';
+        Planning_Doc__Comparison_ListCaptionLbl: Label 'Planning Doc. Comparison List';
+        Sales_Cost_Diff___CaptionLbl: Label 'Sales Cost Diff. %';
+        Sales_Cost_PlanCaptionLbl: Label 'Sales Cost Plan';
+        Sales_Cost_TargetCaptionLbl: Label 'Sales Cost Target';
+        Target_Document_CaptionLbl: Label 'Target Document:';
+        IndexLabels: array[10] of Text[30];
         DateFilter_G: Text[100];
+        DivisFilter_G: Text[100];
+        ItemCatFilter_G: Text[100];
         LocFilter_G: Text[100];
         MainWGFilter_G: Text[100];
         SeasonFilter_G: Text[100];
-        ItemCatFilter_G: Text[100];
         VendorFilter_G: Text[100];
-        DivisFilter_G: Text[100];
-        IndexLabels: array[10] of Text[30];
-        UmsatzEKVorgabe_G: Decimal;
-        UmsatzEKPlan_G: Decimal;
-        UmsatzEKAbweichung_G: Decimal;
-        LimitEKVorgabe_G: Decimal;
-        LimitEKPlan_G: Decimal;
-        LimitEKAbweichung_G: Decimal;
-        DateControlEnable: Boolean;
-        IntersectionNotFoundErr: Label 'Intersection in %1 found.', Comment = '%1';
-        Target_Document_CaptionLbl: Label 'Target Document:';
-        Planning_Doc__Comparison_ListCaptionLbl: Label 'Planning Doc. Comparison List';
-        Comparison_DocumentCaptionLbl: Label 'Comparison Document';
-        FilterCaptionLbl: Label 'Filter';
-        DateCaptionLbl: Label 'Date';
-        Sales_Cost_TargetCaptionLbl: Label 'Sales Cost Target';
-        Sales_Cost_PlanCaptionLbl: Label 'Sales Cost Plan';
-        Sales_Cost_Diff___CaptionLbl: Label 'Sales Cost Diff. %';
-        Limit_Purch__TargetCaptionLbl: Label 'Limit Purch. Target';
-        Limit_Purch__PlanCaptionLbl: Label 'Limit Purch. Plan';
-        Lkmit_Purch__Diff___CaptionLbl: Label 'Lkmit Purch. Diff. %';
 
     procedure CheckLevelParity(PlanDocNo1_P: Code[20]; PlanDocNo2_P: Code[20]): Code[20]
     var
+        DestLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
+        SrcLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
         PlanDoc1_LT: Record "BET FN Planning Document";
         PlanDoc2_LT: Record "BET FN Planning Document";
-        SrcPlanDocLevel_LT: Record "BET FN Planning Document Level";
         DestPlanDocLevel_LT: Record "BET FN Planning Document Level";
-        SrcLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
-        DestLevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
-        level_vert: Integer;
-        buffer_counter: Integer;
+        SrcPlanDocLevel_LT: Record "BET FN Planning Document Level";
         stop: Boolean;
+        buffer_counter: Integer;
+        level_vert: Integer;
+        DocumentsDoNotHaveComparableDataErr: Label 'Documents do not have comparable data on chosen level.';
+        DocumentsHaveDifferentDateAreasErr: Label 'Document %1 and %2 have different date areas.', Comment = '%1 %2';
         FirstDocumentNoInvalidErr: Label '1. Document No. invalid.';
         SecondDocumentNoInvalidErr: Label '2. Document No. invalid.';
-        DocumentsHaveDifferentDateAreasErr: Label 'Document %1 and %2 have different date areas.', Comment = '%1 %2';
-        DocumentsDoNotHaveComparableDataErr: Label 'Documents do not have comparable data on chosen level.';
     begin
         if not PlanDoc1_LT.Get(PlanDocNo1_P) then
             Error(FirstDocumentNoInvalidErr);

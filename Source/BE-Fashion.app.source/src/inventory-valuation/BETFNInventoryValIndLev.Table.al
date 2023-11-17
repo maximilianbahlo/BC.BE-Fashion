@@ -15,7 +15,6 @@ table 5594084 "BET FN Inventory Val. Ind. Lev"
         field(1; "Reference Type"; Enum "BET FN Inventory Val Ref Type")
         {
             Caption = 'Reference Type';
-            DataClassification = CustomerContent;
             // OptionCaption = 'Division,Main Waregroup,Item Category,Item,Item Colour';
             // OptionMembers = Division,"Main Waregroup","Item Category",Item,"Item Colour";
 
@@ -30,7 +29,6 @@ table 5594084 "BET FN Inventory Val. Ind. Lev"
         field(2; "Source No. 1"; Code[20])
         {
             Caption = 'Source No. 1';
-            DataClassification = CustomerContent;
             NotBlank = true;
             TableRelation = if ("Reference Type" = const(Division)) "BET FN Division".Code
             else
@@ -45,24 +43,20 @@ table 5594084 "BET FN Inventory Val. Ind. Lev"
         field(3; "Source No. 2"; Code[35])
         {
             Caption = 'Source No. 2';
-            DataClassification = CustomerContent;
             TableRelation = if ("Reference Type" = const("Item Colour")) "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Source No. 1"));
         }
         field(10; Level; Integer)
         {
             Caption = 'Level';
-            DataClassification = CustomerContent;
             MinValue = 0;
         }
         field(11; Description; Text[50])
         {
             Caption = 'Description';
-            DataClassification = CustomerContent;
         }
         field(12; "Depreciation Pctg"; Decimal)
         {
             Caption = 'Depreciation %';
-            DataClassification = CustomerContent;
             MaxValue = 100;
             MinValue = 0;
         }

@@ -16,15 +16,14 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
     // beterna CLI 15.08.19 #1334 Code10 > Code20 Feld 11 No. Series
 
     Caption = 'Admeas. Prod. Development';
-    DrillDownPageID = "BET FN Admeas Prod Dvlpmt Lt";
-    LookupPageID = "BET FN Admeas Prod Dvlpmt Lt";
+    DrillDownPageId = "BET FN Admeas Prod Dvlpmt Lt";
+    LookupPageId = "BET FN Admeas Prod Dvlpmt Lt";
     DataClassification = CustomerContent;
 
     fields
     {
         field(1; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
 
@@ -38,18 +37,15 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         }
         field(2; "Size Run"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
         }
         field(3; Description; Text[100])
         {
-            DataClassification = CustomerContent;
             Caption = 'Description';
         }
         field(4; "Template Name"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Template Name';
             Editable = false;
             TableRelation = "BET FN Admeasurement Template"."Template Name" where("Gradin Size Run" = field("Size Run"));
@@ -78,7 +74,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         }
         field(7; "Gradin Reference Size"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Gradin Reference Size';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Gradin Size Run"));
 
@@ -92,7 +87,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         }
         field(8; "Template Column Header"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Template Column Header';
             Editable = false;
             TableRelation = "BET FN Admeasurement Col Tmplt".Code;
@@ -104,7 +98,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         }
         field(9; Status; Option)
         {
-            DataClassification = CustomerContent;
             Caption = 'Status';
             Editable = false;
             OptionCaption = 'Open,Released';
@@ -112,7 +105,6 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         }
         field(10; "No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No.';
             Description = 'beterna FD 21.06.17';
 
@@ -128,14 +120,12 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         }
         field(11; "No. Series"; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'No. Series';
             Description = 'beterna FD 21.06.17, beterna CLI 15.08.19 #1334 Code10 > Code20';
             TableRelation = "No. Series";
         }
         field(12; "Admeasurement Scale No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Admeasurement Scale No.';
             Description = 'beterna FD 21.06.17';
             TableRelation = "BET FN Admeasurement Scale"."No." where("Item No." = field("Item No."),
@@ -167,25 +157,21 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         }
         field(13; "Last Date/Time Modified"; DateTime)
         {
-            DataClassification = CustomerContent;
             Caption = 'Last Date/Time Modified';
             Description = 'beterna FD 21.06.17';
         }
         field(14; "Last Modified by User"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Last Modified by User';
             Description = 'beterna FD 21.06.17';
         }
         field(15; "Creation Date/Time"; DateTime)
         {
-            DataClassification = CustomerContent;
             Caption = 'Creation Date/Time';
             Description = 'beterna FD 21.06.17';
         }
         field(16; "Created by User"; Code[50])
         {
-            DataClassification = CustomerContent;
             Caption = 'Created by User';
             Description = 'beterna FD 21.06.17';
         }
@@ -208,7 +194,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         }
         key(Key2; "Item No.", "Size Run")
         {
-            MaintainSIFTIndex = false;
+            MaintainSiftIndex = false;
         }
     }
 
@@ -378,9 +364,9 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         RecordRef_L: RecordRef;
         FieldRef_L: FieldRef;
         value_l: Code[20];
+        ColumNo_L: Integer;
         i: Integer;
         L_NextCounter: Integer;
-        ColumNo_L: Integer;
     begin
         AdmeasProdDev_PT.TestField("Admeasurement Scale No.");  // beterna FD 21.06.17
 
@@ -503,17 +489,17 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
 
     procedure CopyValuesOnSameRecord(AdmeasProdDevelop_LP: Record "BET FN Admeas Prod Dvlpmt")
     var
-        AdmeasScaleProdDevLine_LT: Record "BET FN Admeas Prod Dvlpmt Ln";
         AdmeasScaleProdDevLine2_LT: Record "BET FN Admeas Prod Dvlpmt Ln";
+        AdmeasScaleProdDevLine_LT: Record "BET FN Admeas Prod Dvlpmt Ln";
         CopyValues_LP: Page "BET FN Copy Values";
         RecRef_L: RecordRef;
         FieldRef_L: FieldRef;
         FromColumn_L: Code[20];
         ToColumn_L: Code[20];
+        Value_L: Code[20];
         i: Integer;
         j: Integer;
         k: Integer;
-        Value_L: Code[20];
     begin
         if AdmeasProdDevelop_LP."Template Column Header" = '' then
             exit;
@@ -590,18 +576,18 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
 
     local procedure GetValues(var AdmeasProdDevelopment_PT: Record "BET FN Admeas Prod Dvlpmt")
     var
-        SizeLine_LT: Record "BET FN Admeas Prod Dvlpmt Ln";
         MeasureLine_LT: Record "BET FN Admeas Prod Dvlpmt Ln";
+        SizeLine_LT: Record "BET FN Admeas Prod Dvlpmt Ln";
         AdmeasProdRecordingLine_LT: Record "BET FN Admeas Prod Rcdg Ln";
-        RecRefSize_LRR: RecordRef;
         RecRefMeasure_LRR: RecordRef;
         RecRefRecValue_LRR: RecordRef;
+        RecRefSize_LRR: RecordRef;
         FieldRef_LFR: FieldRef;
-        FieldNo_L: Integer;
-        SizeIndex_L: Integer;
-        IntBuffer_L: Integer;
-        ColumnNo_L: Integer;
         DecBuffer_L: Decimal;
+        ColumnNo_L: Integer;
+        FieldNo_L: Integer;
+        IntBuffer_L: Integer;
+        SizeIndex_L: Integer;
     begin
         // beterna FD 22.06.17
         AdmeasProdDevelopment_PT.TestField("Gradin Reference Size");

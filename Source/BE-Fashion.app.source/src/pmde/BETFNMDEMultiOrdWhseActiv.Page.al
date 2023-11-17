@@ -12,18 +12,17 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
     ModifyAllowed = false;
     PageType = Document;
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
             {
-                ApplicationArea = All;
             }
             usercontrol(BETADDButton; "BET ADD Button")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -37,7 +36,6 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
             }
             usercontrol(BETFNScanField; "BET ADD ScanField")
             {
-                ApplicationArea = All;
 
                 trigger OnReady()
                 begin
@@ -51,7 +49,6 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
             }
             field("MDEProcess_GTT.Quantity"; TempBETFNMDEProcess.Quantity)
             {
-                ApplicationArea = All;
                 Caption = 'Quantity';
                 DecimalPlaces = 0 : 2;
                 Editable = false;
@@ -69,7 +66,6 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
             }
             field(NextScanInformation; TempBETFNMDEProcess."Next Scan Information 1")
             {
-                ApplicationArea = All;
                 Caption = 'Next Scan (Bin | EAN | Container |Quantity)';
                 Editable = false;
                 StyleExpr = StyleNextEAN_G;
@@ -77,42 +73,36 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
             }
             field(NextItem; TempBETFNMDEProcess."Next Scan Information 2")
             {
-                ApplicationArea = All;
                 Caption = 'next Item';
                 Editable = false;
                 ToolTip = 'Specifies the next element to scan';
             }
             field(ItemDescription; TempBETFNMDEProcess."Next Scan Information 3")
             {
-                ApplicationArea = All;
                 Caption = 'Item Description';
                 Editable = false;
                 ToolTip = 'Specifies the next element to scan';
             }
             field(ColourContainerNo; TempBETFNMDEProcess."Next Container Pic. For Pick")
             {
-                ApplicationArea = All;
                 Caption = 'Colour Container No.';
                 Editable = false;
                 ToolTip = 'Specifies the colour of container, to add the item.';
             }
             field(NextScan; TempBETFNMDEProcess."Bin Code" + ' |  ' + TempBETFNMDEProcess.Barcode + ' |  ' + TempBETFNMDEProcess."Container No.")
             {
-                ApplicationArea = All;
                 Caption = 'Next Scan (Bin | EAN | Container |Quantity)';
                 Editable = false;
                 ToolTip = 'Specifies the last scanned element.';
             }
             field(LastScanText; TempBETFNMDEProcess."Last Scan Text")
             {
-                ApplicationArea = All;
                 Caption = 'letzter Scan (Bin | EAN | Container |Quantity)';
                 Editable = false;
                 ToolTip = 'Specifies the last scanned element.';
             }
             field(LastLine_G; LastLine_G)
             {
-                ApplicationArea = All;
                 Caption = 'Picking Carriage No. | Picking No.';
                 Editable = false;
                 ToolTip = 'Specifies the last scanned element.';
@@ -122,7 +112,7 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group(Information)
             {
@@ -130,7 +120,6 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                 Image = Shipment;
                 action(ShowBinContent)
                 {
-                    ApplicationArea = All;
                     Caption = 'Bins';
                     Image = Bins;
                     ToolTip = 'Show the bin from the current barcode.';
@@ -143,7 +132,6 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                 }
                 action(Picture)
                 {
-                    ApplicationArea = All;
                     Caption = 'Picture';
                     Image = Picture;
                     ToolTip = 'Show the picture from the current Item.';
@@ -165,7 +153,6 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                 Image = Shipment;
                 action(AllPStatistic_N)
                 {
-                    ApplicationArea = All;
                     Caption = 'Pack. Statistic (all)';
                     Image = Statistics;
                     ToolTip = 'Show all assigned Package (Container) there are in use.';
@@ -177,7 +164,6 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                 }
                 action(PStatistic_N)
                 {
-                    ApplicationArea = All;
                     Caption = 'Pack. Statistic (current)';
                     Image = Statistics;
                     ToolTip = 'Show current statistic for current package.';
@@ -189,10 +175,9 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                 }
                 action("Package Statistic &Details (current)")
                 {
-                    ApplicationArea = All;
                     Caption = 'Package Statistic Details (current)';
                     Image = Statistics;
-                    ShortCutKey = 'F6';
+                    ShortcutKey = 'F6';
                     ToolTip = 'Show current statistic incl. lines and quantities for current package.';
 
                     trigger OnAction()
@@ -202,7 +187,6 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                 }
                 action(Statistic_N)
                 {
-                    ApplicationArea = All;
                     Caption = 'WS Statistic';
                     Image = Statistics;
                     ToolTip = 'Show current statistic from active Warhouse Shipment.';
@@ -214,10 +198,9 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                 }
                 action("&WS Statistic Details")
                 {
-                    ApplicationArea = All;
                     Caption = 'WS Statistic Details';
                     Image = Statistics;
-                    ShortCutKey = 'F7';
+                    ShortcutKey = 'F7';
                     ToolTip = 'Show current statistic from active Warhouse Shipment incl. Lines (Item SKU)';
 
                     trigger OnAction()
@@ -227,11 +210,10 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             action("Next SKU")
             {
-                ApplicationArea = All;
                 Caption = 'Next SKU';
                 Image = NextRecord;
                 ToolTip = 'Show next picking item';
@@ -243,7 +225,6 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
             }
             action(Fehlmenge)
             {
-                ApplicationArea = All;
                 Caption = 'Fehlmenge';
                 ToolTip = 'Current Item  Bin ist empty and confirm. Inventory would be set to zero. ';
                 Image = UntrackedQuantity;
@@ -270,7 +251,6 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
             }
             action("Missing Quantity")
             {
-                ApplicationArea = All;
                 Caption = 'Missing Quantity';
                 ToolTip = 'Current Item  Bin ist empty and confirm. Inventory would be set to zero. ';
                 Image = UntrackedQuantity;
@@ -355,19 +335,19 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
         TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
         BETFNPickingCarriageHeader: Record "BET FN Picking Carriage Header";
         WarehouseActivityHeader: Record "Warehouse Activity Header";
-        BETFNMDEMultiPickWhseMgt: Codeunit "BET FN MDE Multi Pick Whse Mgt";
         BETFNMDEGeneralMgt: Codeunit "BET FN MDE General Mgt";
+        BETFNMDEMultiPickWhseMgt: Codeunit "BET FN MDE Multi Pick Whse Mgt";
         BETFNMDEPickWhseMgt: Codeunit "BET FN MDE Pick Whse Mgt";
         DeactivateScan_G: Boolean;
-        StyleNextEAN_G: Text;
         FromExternal_G: Boolean;
-        LastLine_G: Text;
         ScanQty_G: Decimal;
         TotalQty_G: Decimal;
         LastLineLbl: Label '%1 | %2 (%3 | %4)', Comment = '%1 %2 %3 %4';
-        RecordBinLbl: Label 'Record Bin';
         PickingCarriageLbl: Label 'Picking Carriage';
+        RecordBinLbl: Label 'Record Bin';
         ScanRecordPickingCarriageLbl: Label 'Scan/Record Picking Carriage';
+        LastLine_G: Text;
+        StyleNextEAN_G: Text;
 
     local procedure InitializeButton()
     begin
@@ -467,9 +447,9 @@ page 5407701 "BET FN MDE Multi Ord WhseActiv"
 
     local procedure CheckAndUpdateClosePage()
     var
+        Selection_L: Integer;
         CancelQst: Label 'Picking Closed,Break,Cancel';
         ErrorMsg: Label 'Cancel by User.';
-        Selection_L: Integer;
     begin
         // beterna SFI 11.05.20
         //Wenn Kommissionierung beendet wird (und es noch Zeilen gibt dann Hinweise geben)

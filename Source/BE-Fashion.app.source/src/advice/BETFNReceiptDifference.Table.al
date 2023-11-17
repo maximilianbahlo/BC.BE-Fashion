@@ -11,12 +11,10 @@ table 5407690 "BET FN Receipt Difference"
     {
         field(1; "Entry No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Entry No.';
         }
         field(2; "Order No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Purchase Order No.';
             TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
 
@@ -32,63 +30,52 @@ table 5407690 "BET FN Receipt Difference"
         }
         field(3; "Item No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Item No.';
             TableRelation = Item;
         }
         field(4; "Variant Code"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'Variant Code';
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
         }
         field(5; "Correction Quantity"; Decimal)
         {
-            DataClassification = CustomerContent;
             Caption = 'Correction Quantity';
         }
         field(6; "Posting Date"; Date)
         {
-            DataClassification = CustomerContent;
             Caption = 'Posting Date';
         }
         field(7; "Purch. Credit Memo Created"; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Purch. Credit Memo Created';
         }
         field(8; "Purch. Credit Memo No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Purch. Credit Memo No.';
             TableRelation = "Purchase Header"."No." where("Document Type" = const("Credit Memo"));
         }
         field(9; Finished; Boolean)
         {
-            DataClassification = CustomerContent;
             Caption = 'Finished';
         }
         field(10; "Buy-From Vendor No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Buy-from Vendor No.';
             TableRelation = Vendor;
         }
         field(11; "Pay-To Vendor No."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'Pay-to Vendor No.';
             TableRelation = Vendor;
         }
         field(12; "Entry Type"; Enum "Item Ledger Entry Type")
         {
-            DataClassification = CustomerContent;
             Caption = 'Entry Type';
             ValuesAllowed = "Positive Adjmt.", "Negative Adjmt.";
         }
         field(13; "Source Item Ledg. Entry No."; Integer)
         {
-            DataClassification = CustomerContent;
             Caption = 'Source Item Ledg. Entry No.';
         }
     }

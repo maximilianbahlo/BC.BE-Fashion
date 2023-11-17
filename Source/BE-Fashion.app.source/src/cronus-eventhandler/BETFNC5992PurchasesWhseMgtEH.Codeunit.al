@@ -4,7 +4,7 @@
 /// </summary>
 codeunit 5079378 "BET FN C5992PurchasesWhseMgtEH"
 {
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purchases Warehouse Mgt.", "OnFromPurchLine2ShptLineOnAfterInitNewLine", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purchases Warehouse Mgt.", OnFromPurchLine2ShptLineOnAfterInitNewLine, '', false, false)]
     local procedure OnFromPurchLine2ShptLineOnAfterInitNewLine_FN(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; WarehouseShipmentHeader: Record "Warehouse Shipment Header"; PurchaseLine: Record "Purchase Line")
     var
         BETFNWarehouseShptLnFuncs: Codeunit "BET FN Warehouse Shpt Ln Funcs";
@@ -13,7 +13,7 @@ codeunit 5079378 "BET FN C5992PurchasesWhseMgtEH"
         BETFNWarehouseShptLnFuncs.FillFNFieldsInPurchLine2ShptLine(WarehouseShipmentLine, PurchaseLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purchases Warehouse Mgt.", "OnPurchLine2ReceiptLineOnAfterInitNewLine", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purchases Warehouse Mgt.", OnPurchLine2ReceiptLineOnAfterInitNewLine, '', false, false)]
     local procedure OnPurchLine2ReceiptLineOnAfterInitNewLine_FN(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; WarehouseReceiptHeader: Record "Warehouse Receipt Header"; PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     var
         BETFNWarehouseRcptLnFuncs: Codeunit "BET FN Warehouse Rcpt Ln Funcs";
@@ -22,7 +22,7 @@ codeunit 5079378 "BET FN C5992PurchasesWhseMgtEH"
         BETFNWarehouseRcptLnFuncs.FillFNFieldsInPurchLine2Receipt(WarehouseReceiptLine, PurchaseLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purchases Warehouse Mgt.", "OnPurchLine2ReceiptLineOnAfterSetQtysOnRcptLine", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purchases Warehouse Mgt.", OnPurchLine2ReceiptLineOnAfterSetQtysOnRcptLine, '', false, false)]
     local procedure OnPurchLine2ReceiptLineOnAfterSetQtysOnRcptLine_FN(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; PurchaseLine: Record "Purchase Line")
     var
         BETFNWarehouseRcptLnFuncs: Codeunit "BET FN Warehouse Rcpt Ln Funcs";
@@ -31,7 +31,7 @@ codeunit 5079378 "BET FN C5992PurchasesWhseMgtEH"
         BETFNWarehouseRcptLnFuncs.FillFNFieldsInPurchLine2ReceiptLine(WarehouseReceiptLine, PurchaseLine);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purchases Warehouse Mgt.", "OnBeforePurchLine2ReceiptLine", '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purchases Warehouse Mgt.", OnBeforePurchLine2ReceiptLine, '', false, false)]
     local procedure OnBeforePurchLine2ReceiptLine(WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean; var Result: Boolean)
     var
         BETFNINDESADVMgt: Codeunit "BET FN IN DESADV Mgt";

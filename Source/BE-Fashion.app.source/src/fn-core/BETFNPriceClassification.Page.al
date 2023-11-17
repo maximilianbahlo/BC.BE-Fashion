@@ -13,58 +13,49 @@ page 5079240 "BET FN Price Classification"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("No. of Price Ranges"; Rec."No. of Price Ranges")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Price Ranges.';
+                    ToolTip = 'Specifies the number of Price Ranges.';
                 }
                 field("No. of Low Signs"; Rec."No. of Low Signs")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of low price classes.';
+                    ToolTip = 'Specifies the number of low price classes.';
                 }
                 field("No. of Normal Signs"; Rec."No. of Normal Signs")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of normal price classes.';
+                    ToolTip = 'Specifies the number of normal price classes.';
                 }
                 field("No. of High Signs"; Rec."No. of High Signs")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of high price classes.';
+                    ToolTip = 'Specifies the number of high price classes.';
                 }
                 field("No. of Exclusive Signs"; Rec."No. of Exclusive Signs")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of exclusive price classes.';
+                    ToolTip = 'Specifies the number of exclusive price classes.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -72,18 +63,17 @@ page 5079240 "BET FN Price Classification"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Price Classes")
             {
                 Caption = 'Price Classes';
                 action("&Track")
                 {
-                    ApplicationArea = All;
                     Caption = 'Track';
                     ToolTip = 'Track';
                     Image = ViewPage;
-                    RunObject = Page "BET FN Price Class Rngs";
+                    RunObject = page "BET FN Price Class Rngs";
                     RunPageLink = "Price Class Code" = field(Code);
                 }
             }

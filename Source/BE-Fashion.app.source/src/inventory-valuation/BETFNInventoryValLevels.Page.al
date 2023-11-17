@@ -14,36 +14,31 @@ page 5594084 "BET FN Inventory Val. Levels"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field(Level; Rec.Level)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Level.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Description.';
                 }
                 field(Depreciation; Rec."Depreciation Pctg")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Depreciation %.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079206; Notes)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079207; Links)
             {
-                ApplicationArea = All;
             }
         }
     }

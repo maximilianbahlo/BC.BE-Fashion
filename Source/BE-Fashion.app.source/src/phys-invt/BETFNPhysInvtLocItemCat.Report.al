@@ -212,25 +212,25 @@ report 5079377 "BET FN Phys Invt Loc Item Cat"
     var
         MBLZ_GT: Record "Item Journal Line";
         ExpPurchAmount_G: Decimal;
-        PosDiff_G: Decimal;
         NegDiff_G: Decimal;
-        PosDiffPurchAmount_G: Decimal;
         NegDiffPurchAmount_G: Decimal;
-        List_of_the_calculated_and_counted_Inventory_Items_summed_by_Location_and_Item_CategoryCaptionLbl: Label 'List of the calculated and counted Inventory Items summed by Location and Item Category';
-        Physical_Inventory_List_sorted_by_Location_and_Item_CategoryCaptionLbl: Label 'Physical Inventory List sorted by Location and Item Category';
+        PosDiff_G: Decimal;
+        PosDiffPurchAmount_G: Decimal;
         BEDAV_Microsoft_Dynamics_NAV_FashionCaptionLbl: Label 'BEDAV Microsoft Dynamics NAV Fashion';
-        Example_EvaluationCaptionLbl: Label 'Example Evaluation';
-        PageCaptionLbl: Label 'Page';
-        Inventory_List_Location_Item_Cat_CaptionLbl: Label 'Inventory List Location/Item Cat.';
-        Location_CaptionLbl: Label 'Location:';
-        Qty___Inv__CaptionLbl: Label 'Qty. (Inv.)';
-        Qty___Calc__CaptionLbl: Label 'Qty. (Calc.)';
-        Purch__Amount__Calc__CaptionLbl: Label 'Purch. Amount (Calc.)';
-        Item_Cat_CaptionLbl: Label 'Item-Cat.';
-        Difference_QtyCaptionLbl: Label '+ Difference Qty';
-        Difference_Purchase_ValueCaptionLbl: Label '+ Difference Purchase Value';
-        difference_quantityCaptionLbl: Label '- difference quantity';
         difference_Purchase_ValueCaption_Control1117300025Lbl: Label '- difference Purchase Value';
+        Difference_Purchase_ValueCaptionLbl: Label '+ Difference Purchase Value';
+        Difference_QtyCaptionLbl: Label '+ Difference Qty';
+        difference_quantityCaptionLbl: Label '- difference quantity';
+        Example_EvaluationCaptionLbl: Label 'Example Evaluation';
+        Inventory_List_Location_Item_Cat_CaptionLbl: Label 'Inventory List Location/Item Cat.';
+        Item_Cat_CaptionLbl: Label 'Item-Cat.';
+        List_of_the_calculated_and_counted_Inventory_Items_summed_by_Location_and_Item_CategoryCaptionLbl: Label 'List of the calculated and counted Inventory Items summed by Location and Item Category';
+        Location_CaptionLbl: Label 'Location:';
+        PageCaptionLbl: Label 'Page';
+        Physical_Inventory_List_sorted_by_Location_and_Item_CategoryCaptionLbl: Label 'Physical Inventory List sorted by Location and Item Category';
+        Purch__Amount__Calc__CaptionLbl: Label 'Purch. Amount (Calc.)';
+        Qty___Calc__CaptionLbl: Label 'Qty. (Calc.)';
+        Qty___Inv__CaptionLbl: Label 'Qty. (Inv.)';
         Total_SumCaptionLbl: Label 'Total Sum';
 
     procedure SetRec(var MBLZ_PT: Record "Item Journal Line")

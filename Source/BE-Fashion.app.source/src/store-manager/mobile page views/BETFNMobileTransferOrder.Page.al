@@ -12,7 +12,7 @@ page 5407574 "BET FN Mobile Transfer Order"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(General)
             {
@@ -110,7 +110,7 @@ page 5407574 "BET FN Mobile Transfer Order"
                     field("BET FN FastEntry"; ItemNo2_G)
                     {
                         ApplicationArea = All;
-                        Tooltip = 'Enter an Item No. or an Item No. 2 to open the input matrix.';
+                        ToolTip = 'Enter an Item No. or an Item No. 2 to open the input matrix.';
                         Caption = 'Input Matrix (Item No./No. 2)';
 
                         trigger OnLookup(var Text: Text): Boolean
@@ -197,7 +197,7 @@ page 5407574 "BET FN Mobile Transfer Order"
 
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
@@ -235,7 +235,7 @@ page 5407574 "BET FN Mobile Transfer Order"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("O&rder")
             {
@@ -247,9 +247,9 @@ page 5407574 "BET FN Mobile Transfer Order"
                     Caption = 'Statistics';
                     Image = Statistics;
                     Visible = false;
-                    RunObject = Page "Transfer Statistics";
+                    RunObject = page "Transfer Statistics";
                     RunPageLink = "No." = field("No.");
-                    ShortCutKey = 'F7';
+                    ShortcutKey = 'F7';
                     ToolTip = 'View statistical information about the transfer order, such as the quantity and total weight transferred.';
                 }
                 action("Co&mments")
@@ -258,19 +258,19 @@ page 5407574 "BET FN Mobile Transfer Order"
                     Caption = 'Comments';
                     Image = ViewComments;
                     Visible = false;
-                    RunObject = Page "Inventory Comment Sheet";
+                    RunObject = page "Inventory Comment Sheet";
                     RunPageLink = "Document Type" = const("Transfer Order"),
                                   "No." = field("No.");
                     ToolTip = 'View or add comments for the record.';
                 }
                 action(Dimensions)
                 {
-                    AccessByPermission = TableData Dimension = R;
+                    AccessByPermission = tabledata Dimension = R;
                     ApplicationArea = Dimensions;
                     Caption = 'Dimensions';
                     Image = Dimensions;
                     Visible = false;
-                    ShortCutKey = 'Alt+D';
+                    ShortcutKey = 'Alt+D';
                     ToolTip = 'View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.';
 
                     trigger OnAction()
@@ -290,7 +290,7 @@ page 5407574 "BET FN Mobile Transfer Order"
                     Caption = 'Shipments';
                     Image = Shipment;
                     Visible = false;
-                    RunObject = Page "Posted Transfer Shipments";
+                    RunObject = page "Posted Transfer Shipments";
                     RunPageLink = "Transfer Order No." = field("No.");
                     ToolTip = 'View related posted transfer shipments.';
                 }
@@ -300,7 +300,7 @@ page 5407574 "BET FN Mobile Transfer Order"
                     Caption = 'Receipts';
                     Image = PostedReceipts;
                     Visible = false;
-                    RunObject = Page "Posted Transfer Receipts";
+                    RunObject = page "Posted Transfer Receipts";
                     RunPageLink = "Transfer Order No." = field("No.");
                     ToolTip = 'View related posted transfer receipts.';
                 }
@@ -315,7 +315,7 @@ page 5407574 "BET FN Mobile Transfer Order"
                     Caption = 'Whse. Shipments';
                     Image = Shipment;
                     Visible = false;
-                    RunObject = Page "Whse. Shipment Lines";
+                    RunObject = page "Whse. Shipment Lines";
                     RunPageLink = "Source Type" = const(5741),
                                   "Source Subtype" = const("0"),
                                   "Source No." = field("No.");
@@ -328,7 +328,7 @@ page 5407574 "BET FN Mobile Transfer Order"
                     Caption = 'Whse. Receipts';
                     Image = Receipt;
                     Visible = false;
-                    RunObject = Page "Whse. Receipt Lines";
+                    RunObject = page "Whse. Receipt Lines";
                     RunPageLink = "Source Type" = const(5741),
                                   "Source Subtype" = const("1"),
                                   "Source No." = field("No.");
@@ -341,7 +341,7 @@ page 5407574 "BET FN Mobile Transfer Order"
                     Caption = 'Invt. Put-away/Pick Lines';
                     Image = PickLines;
                     Visible = false;
-                    RunObject = Page "Warehouse Activity List";
+                    RunObject = page "Warehouse Activity List";
                     RunPageLink = "Source Document" = filter("Inbound Transfer" | "Outbound Transfer"),
                                   "Source No." = field("No.");
                     RunPageView = sorting("Source Document", "Source No.", "Location Code");
@@ -349,7 +349,7 @@ page 5407574 "BET FN Mobile Transfer Order"
                 }
             }
         }
-        area(processing)
+        area(Processing)
         {
             action("&Print")
             {
@@ -375,8 +375,8 @@ page 5407574 "BET FN Mobile Transfer Order"
                     ApplicationArea = Location;
                     Caption = 'Release';
                     Image = ReleaseDoc;
-                    RunObject = Codeunit "Release Transfer Document";
-                    ShortCutKey = 'Ctrl+F9';
+                    RunObject = codeunit "Release Transfer Document";
+                    ShortcutKey = 'Ctrl+F9';
                     ToolTip = 'Release the document to the next stage of processing. You must reopen the document before you can make changes to it.';
                 }
                 action("Reo&pen")
@@ -400,7 +400,7 @@ page 5407574 "BET FN Mobile Transfer Order"
                 Image = "Action";
                 action("Create Whse. S&hipment")
                 {
-                    AccessByPermission = TableData "Warehouse Shipment Header" = R;
+                    AccessByPermission = tabledata "Warehouse Shipment Header" = R;
                     ApplicationArea = Warehouse;
                     Caption = 'Create Whse. Shipment';
                     Image = NewShipment;
@@ -416,7 +416,7 @@ page 5407574 "BET FN Mobile Transfer Order"
                 }
                 action("Create &Whse. Receipt")
                 {
-                    AccessByPermission = TableData "Warehouse Receipt Header" = R;
+                    AccessByPermission = tabledata "Warehouse Receipt Header" = R;
                     ApplicationArea = Warehouse;
                     Caption = 'Create Whse. Receipt';
                     Image = NewReceipt;
@@ -446,7 +446,7 @@ page 5407574 "BET FN Mobile Transfer Order"
                 }
                 action("Get Bin Content")
                 {
-                    AccessByPermission = TableData "Bin Content" = R;
+                    AccessByPermission = tabledata "Bin Content" = R;
                     ApplicationArea = Warehouse;
                     Caption = 'Get Bin Content';
                     Ellipsis = true;
@@ -504,7 +504,7 @@ page 5407574 "BET FN Mobile Transfer Order"
                     Caption = 'Post';
                     Ellipsis = true;
                     Image = PostOrder;
-                    ShortCutKey = 'F9';
+                    ShortcutKey = 'F9';
                     ToolTip = 'Finalize the document or journal by posting the amounts and quantities to the related accounts in your company books.';
 
                     trigger OnAction()
@@ -517,7 +517,7 @@ page 5407574 "BET FN Mobile Transfer Order"
                     ApplicationArea = Location;
                     Caption = 'Post and Print';
                     Image = PostPrint;
-                    ShortCutKey = 'Shift+F9';
+                    ShortcutKey = 'Shift+F9';
                     ToolTip = 'Finalize and prepare to print the document or journal. The values and quantities are posted to the related accounts. A report request window where you can specify what to include on the print-out.';
 
                     trigger OnAction()
@@ -528,7 +528,7 @@ page 5407574 "BET FN Mobile Transfer Order"
             }
 
             #region [scancheck]
-            group("Scan")
+            group(Scan)
             {
                 Caption = 'Scan';
                 Image = BarCode;
@@ -564,7 +564,7 @@ page 5407574 "BET FN Mobile Transfer Order"
                 #endregion [scancheck]
             }
         }
-        area(reporting)
+        area(Reporting)
         {
             action("Inventory - Inbound Transfer")
             {
@@ -572,7 +572,7 @@ page 5407574 "BET FN Mobile Transfer Order"
                 Caption = 'Inventory - Inbound Transfer';
                 Image = "Report";
                 Visible = false;
-                RunObject = Report "Inventory - Inbound Transfer";
+                RunObject = report "Inventory - Inbound Transfer";
                 ToolTip = 'View which items are currently on inbound transfer orders.';
             }
         }
@@ -740,26 +740,26 @@ page 5407574 "BET FN Mobile Transfer Order"
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         FormatAddress: Codeunit "Format Address";
+
+        //Added from page extension
+        Cancel_G: Boolean;
         DocNoVisible: Boolean;
         IsFromCountyVisible: Boolean;
         IsToCountyVisible: Boolean;
         IsTransferLinesEditable: Boolean;
-
-        //Added from page extension
-        Cancel_G: Boolean;
-        LastScanItemNo_G: Code[20];
-        LastScanItemDescription_G: Text[50];
+        RejectItemRequestTransferOrderVisible: Boolean;
+        UseAssignedColours: Boolean;
         LastScanSize_G: Code[10];
-        LastScanColour_G: Code[35];
-        LastScanColourText_G: Text[50];
+        ItemNo2_G: Code[20];
         LastEAN_G: Code[20];
+        LastScanItemNo_G: Code[20];
+        LastScanColour_G: Code[35];
         QtyScannedLastSKU_G: Decimal;
         QtyTotalScanned_G: Decimal;
-        ItemNo2_G: Code[20];
-        RejectItemRequestTransferOrderVisible: Boolean;
 
         Text000: Label 'Do you want to change %1 in all related records in the warehouse?';
-        UseAssignedColours: Boolean;
+        LastScanColourText_G: Text[50];
+        LastScanItemDescription_G: Text[50];
 
     protected var
         EnableTransferFields: Boolean;

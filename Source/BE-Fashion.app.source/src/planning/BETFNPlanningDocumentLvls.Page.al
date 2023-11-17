@@ -17,7 +17,7 @@ page 5138644 "BET FN Planning Document Lvls"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1117300000)
             {
@@ -25,35 +25,30 @@ page 5138644 "BET FN Planning Document Lvls"
                 ShowCaption = false;
                 field("Planning Document Level Index"; Rec."Planning Document Level Index")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Planning Document Level Index.';
+                    ToolTip = 'Specifies the Planning Document Level Index.';
                     Caption = 'Level';
                     Editable = false;
                 }
                 field("Index Code"; Rec."Index Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Index Code.';
+                    ToolTip = 'Specifies the Index Code.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Index Description"; Rec."Index Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Index Description.';
+                    ToolTip = 'Specifies the Index Description.';
                     Editable = false;
                 }
                 field("Index Table No."; Rec."Index Table No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Index Table No.';
+                    ToolTip = 'Specifies the Index Table No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("No. of Source-Records"; Rec."No. of Source-Records")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Source-Records.';
+                    ToolTip = 'Specifies the number of Source-Records.';
                     Editable = false;
 
                     trigger OnDrillDown()
@@ -69,8 +64,7 @@ page 5138644 "BET FN Planning Document Lvls"
                 }
                 field("Activate Date Level"; Rec."Activate Date Level")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Activate Date Level.';
+                    ToolTip = 'Specifies the Activate Date Level.';
                     Editable = FunctionEnable_G;
 
                     trigger OnValidate()
@@ -105,16 +99,14 @@ page 5138644 "BET FN Planning Document Lvls"
                 }
                 field("No. of Records"; Rec."No. of Records")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Records.';
+                    ToolTip = 'Specifies the number of Records.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = WarningStyle_G;
                 }
                 field("No. of Records on Date Level"; Rec."No. of Records on Date Level")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the number of Records on Date Level.';
+                    ToolTip = 'Specifies the number of Records on Date Level.';
                     Editable = false;
                     Style = Strong;
                     StyleExpr = WarningStyleDate_G;
@@ -125,20 +117,19 @@ page 5138644 "BET FN Planning Document Lvls"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group(Levels)
             {
                 Caption = 'Levels';
                 action("Copy Levels from Planning Document")
                 {
-                    ApplicationArea = All;
                     Caption = 'Copy Levels from Planning Document';
-                    Tooltip = 'Copy Levels from Planning Document';
+                    ToolTip = 'Copy Levels from Planning Document';
                     Image = CopyBOM;
                     //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedIsBig = true;
-                    ShortCutKey = 'Ctrl+T';
+                    ShortcutKey = 'Ctrl+T';
 
                     trigger OnAction()
                     begin
@@ -149,13 +140,12 @@ page 5138644 "BET FN Planning Document Lvls"
                 }
                 action("Insert Level")
                 {
-                    ApplicationArea = All;
                     Caption = 'Insert Level';
-                    Tooltip = 'Insert Level';
+                    ToolTip = 'Insert Level';
                     Image = Add;
                     //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedIsBig = true;
-                    ShortCutKey = 'Ctrl+N';
+                    ShortcutKey = 'Ctrl+N';
 
                     trigger OnAction()
                     begin
@@ -164,13 +154,12 @@ page 5138644 "BET FN Planning Document Lvls"
                 }
                 action("Delete Level")
                 {
-                    ApplicationArea = All;
                     Caption = 'Delete Level';
-                    Tooltip = 'Delete Level';
+                    ToolTip = 'Delete Level';
                     Image = Delete;
                     //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedIsBig = true;
-                    ShortCutKey = 'Ctrl+E';
+                    ShortcutKey = 'Ctrl+E';
 
                     trigger OnAction()
                     begin
@@ -183,9 +172,8 @@ page 5138644 "BET FN Planning Document Lvls"
                 Caption = 'Functions';
                 action("Edit Source Records")
                 {
-                    ApplicationArea = All;
                     Caption = 'Edit Source Records';
-                    Tooltip = 'Edit Source Records';
+                    ToolTip = 'Edit Source Records';
                     Image = Edit;
                     //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedIsBig = true;
@@ -200,9 +188,8 @@ page 5138644 "BET FN Planning Document Lvls"
                 }
                 action("Open Planning Document")
                 {
-                    ApplicationArea = All;
                     Caption = 'Open Planning Document';
-                    Tooltip = 'Open Planning Document';
+                    ToolTip = 'Open Planning Document';
                     Image = PlanningWorksheet;
                     //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedIsBig = true;
@@ -214,12 +201,11 @@ page 5138644 "BET FN Planning Document Lvls"
                 }
                 action("Enter Percent Data for Date")
                 {
-                    ApplicationArea = All;
                     Caption = 'Enter Percent Data for Date';
-                    Tooltip = 'Enter Percent Data for Date';
+                    ToolTip = 'Enter Percent Data for Date';
                     Image = DataEntry;
                     Enabled = false;
-                    RunObject = Page "BET FN Planning Document D Ref";
+                    RunObject = page "BET FN Planning Document D Ref";
                     RunPageLink = "Planning Document No." = field("Planning Document No.");
                     Visible = false;
                 }
@@ -274,12 +260,12 @@ page 5138644 "BET FN Planning Document Lvls"
     end;
 
     var
-        PlanSetup_GT: Record "BET FN Planning Setup";
         PlanDoc_GT: Record "BET FN Planning Document";
-        NoSourceRecordsFoundErr: Label 'No Source-Records found.';
+        PlanSetup_GT: Record "BET FN Planning Setup";
+        FunctionEnable_G: Boolean;
         ChangingLevelsNotAllowedErr: Label 'Planning Document already created. Changing Levels not allowed.';
         NoAlterationOfLevelsPossibleErr: Label 'Planning Document already created. No alteration of Levels possible.';
-        FunctionEnable_G: Boolean;
+        NoSourceRecordsFoundErr: Label 'No Source-Records found.';
         WarningStyle_G: Text;
         WarningStyleDate_G: Text;
 

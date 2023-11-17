@@ -13,62 +13,52 @@ page 5407790 "BET FN EDI Ptnr INVRPT Doc Typ"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("EDI Partner Code"; Rec."EDI Partner Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the EDI Partner Code.';
+                    ToolTip = 'Specifies the EDI Partner Code.';
                     Visible = false;
                 }
                 field("INVRPT Document Type"; Rec."INVRPT Document Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the INVRPT Document Type.';
+                    ToolTip = 'Specifies the INVRPT Document Type.';
                 }
                 field("Process Inventory"; Rec."Process Inventory")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if Inventory is processed.';
+                    ToolTip = 'Specifies if Inventory is processed.';
                 }
                 field("Process Transfer"; Rec."Process Transfer")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the transfer was processed.';
+                    ToolTip = 'Specifies if the transfer was processed.';
                 }
                 field("Process Transit Transfer"; Rec."Process Transit Transfer")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if Transit Transfer is processed.';
+                    ToolTip = 'Specifies if Transit Transfer is processed.';
                 }
                 field("Process Inventory Correction"; Rec."Process Inventory Correction")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if Inventory Correction is processed.';
+                    ToolTip = 'Specifies if Inventory Correction is processed.';
                 }
                 field("Process Returned Quantity"; Rec."Process Returned Quantity")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if Returned Quantity is processed.';
+                    ToolTip = 'Specifies if Returned Quantity is processed.';
                 }
                 field("Process Inventory Withdraw"; Rec."Process Inventory Withdraw")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if Inventory Withdraw is processed.';
+                    ToolTip = 'Specifies if Inventory Withdraw is processed.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control71005; Notes)
             {
-                ApplicationArea = All;
             }
             systempart(Control71006; Links)
             {
-                ApplicationArea = All;
             }
         }
     }

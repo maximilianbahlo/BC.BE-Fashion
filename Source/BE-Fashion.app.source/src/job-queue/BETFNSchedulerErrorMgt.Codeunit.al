@@ -8,9 +8,9 @@ codeunit 5232538 "BET FN Scheduler Error Mgt"
     trigger OnRun()
     var
         NotificationTemplateHeader_LT: Record "BET FN Notification Tmplt Hdr";
+        TempCommentLine_LTT: Record "Comment Line" temporary;
         JobQueueLogEntry_LT: Record "Job Queue Log Entry";
         JobQueueLogEntryMod_LT: Record "Job Queue Log Entry";
-        TempCommentLine_LTT: Record "Comment Line" temporary;
         RecRef_L: RecordRef;
     begin
         // Nicht gesendete Fehler versenden........................................................................

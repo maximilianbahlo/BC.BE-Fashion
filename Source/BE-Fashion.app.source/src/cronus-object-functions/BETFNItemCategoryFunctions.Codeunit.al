@@ -4,13 +4,7 @@
 /// </summary>
 codeunit 5079411 "BET FN Item Category Functions"
 {
-    // beterna CLI 02.11.18 Object created
-    // beterna KWE 19.08.2019 - "OnBeforeRename_FN", "OnBeforeDelete_FN", "OnAfterDelete_FN" aus TAB5722 ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure DeleteFashionDefaultDimFromItemCategory(var ItemCategory_PT: Record "Item Category")
     var

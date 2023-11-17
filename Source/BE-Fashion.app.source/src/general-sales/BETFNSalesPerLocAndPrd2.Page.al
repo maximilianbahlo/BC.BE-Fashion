@@ -16,20 +16,20 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
     PageType = Document;
     ShowFilter = true;
     SourceTable = Location;
-    SourceTableView = WHERE("BET FN Active" = const(true),
+    SourceTableView = where("BET FN Active" = const(true),
                             "BET FN Shop" = const(true));
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             group(Allgemein)
             {
                 field("Branch Filter"; BranchFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Branch Filter.';
+                    ToolTip = 'Specifies the Branch Filter.';
                     Caption = 'Branch Filter';
                     TableRelation = Location where("BET FN Active" = const(true));
 
@@ -41,8 +41,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                 }
                 field("Item Category Filter"; ItemCategoryFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item Category Filter.';
+                    ToolTip = 'Specifies the Item Category Filter.';
                     Caption = 'Item Category Filter';
                     TableRelation = "Item Category";
                     Visible = false;
@@ -54,8 +53,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                 }
                 field("Item No. Filter"; ItemNoFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No. Filter.';
+                    ToolTip = 'Specifies the Item No. Filter.';
                     Caption = 'Item No. Filter';
                     TableRelation = Item;
                     Visible = false;
@@ -67,8 +65,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                 }
                 field("Date Filter"; DateFilter_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Date Filter.';
+                    ToolTip = 'Specifies the Date Filter.';
                     Caption = 'Date Filter';
 
                     trigger OnValidate()
@@ -81,8 +78,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                 }
                 field("Period Type"; AnalysisPeriodType)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Period Type.';
+                    ToolTip = 'Specifies the Period Type.';
                     Caption = 'View by';
 
                     trigger OnValidate()
@@ -92,8 +88,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                 }
                 field("Qty. Type"; QtyType_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Quantity Type.';
+                    ToolTip = 'Specifies the Quantity Type.';
                     Caption = 'View as';
                     OptionCaption = 'Net Change,Balance at Date';
                     Visible = false;
@@ -105,8 +100,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                 }
                 field("Type Col"; Type_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Type.';
+                    ToolTip = 'Specifies the Type.';
                     Caption = 'Type';
                     OptionCaption = 'Sales,Purchase,Positive Adjt.,Negative Adjt.,Inventory';
 
@@ -122,8 +116,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                 }
                 field("Value Type"; ValueType_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Value Type.';
+                    ToolTip = 'Specifies the Value Type.';
                     Caption = 'Show As';
                     OptionCaption = 'Real. Gross Sales Amount,Net Sales Amount,Purchase Amount,Exp. Sales Value,Menge';
 
@@ -134,8 +127,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                 }
                 field("Show Column Name"; ShowColumnName_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the column name will be shown.';
+                    ToolTip = 'Specifies if the column name will be shown.';
                     Caption = 'Show Column Name';
                     Visible = false;
 
@@ -146,8 +138,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                 }
                 field("Start Calculation"; StartCalculation_G)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if Calculation is started.';
+                    ToolTip = 'Specifies if Calculation is started.';
                     Caption = 'Calculate';
 
                     trigger OnValidate()
@@ -164,30 +155,25 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                     ShowCaption = false;
                     field("Code"; Rec.Code)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Code.';
+                        ToolTip = 'Specifies the Code.';
                     }
                     field(Name; Rec.Name)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Name.';
+                        ToolTip = 'Specifies the Name.';
                     }
                     field(Address; Rec.Address)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Address.';
+                        ToolTip = 'Specifies the Address.';
                         Visible = false;
                     }
                     field(City; Rec.City)
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the City.';
+                        ToolTip = 'Specifies the City.';
                         Visible = false;
                     }
                     field(Field1; MATRIX_CellData_G[1])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Field 1.';
+                        ToolTip = 'Specifies the Field 1.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[1];
                         DecimalPlaces = 0 : 0;
@@ -206,8 +192,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                     }
                     field(Field2; MATRIX_CellData_G[2])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Field 2.';
+                        ToolTip = 'Specifies the Field 2.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[2];
                         DecimalPlaces = 0 : 0;
@@ -226,8 +211,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                     }
                     field(Field3; MATRIX_CellData_G[3])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Field 3.';
+                        ToolTip = 'Specifies the Field 3.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[3];
                         DecimalPlaces = 0 : 0;
@@ -246,8 +230,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                     }
                     field(Field4; MATRIX_CellData_G[4])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Field 4.';
+                        ToolTip = 'Specifies the Field 4.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[4];
                         DecimalPlaces = 0 : 0;
@@ -266,8 +249,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                     }
                     field(Field5; MATRIX_CellData_G[5])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Field 5.';
+                        ToolTip = 'Specifies the Field 5.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[5];
                         DecimalPlaces = 0 : 0;
@@ -286,8 +268,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                     }
                     field(Field6; MATRIX_CellData_G[6])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Field 6.';
+                        ToolTip = 'Specifies the Field 6.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[6];
                         DecimalPlaces = 0 : 0;
@@ -306,8 +287,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                     }
                     field(Field7; MATRIX_CellData_G[7])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Field 7.';
+                        ToolTip = 'Specifies the Field 7.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[7];
                         DecimalPlaces = 0 : 0;
@@ -326,8 +306,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                     }
                     field(Field8; MATRIX_CellData_G[8])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Field 8.';
+                        ToolTip = 'Specifies the Field 8.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[8];
                         DecimalPlaces = 0 : 0;
@@ -346,8 +325,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                     }
                     field(Field9; MATRIX_CellData_G[9])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Field 9.';
+                        ToolTip = 'Specifies the Field 9.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[9];
                         DecimalPlaces = 0 : 0;
@@ -366,8 +344,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                     }
                     field(Field10; MATRIX_CellData_G[10])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Field 10.';
+                        ToolTip = 'Specifies the Field 10.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[10];
                         DecimalPlaces = 0 : 0;
@@ -386,8 +363,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                     }
                     field(Field11; MATRIX_CellData_G[11])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Field 11.';
+                        ToolTip = 'Specifies the Field 11.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[11];
                         DecimalPlaces = 0 : 0;
@@ -406,8 +382,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                     }
                     field(Field12; MATRIX_CellData_G[12])
                     {
-                        ApplicationArea = All;
-                        Tooltip = 'Specifies the Field 12.';
+                        ToolTip = 'Specifies the Field 12.';
                         BlankZero = true;
                         CaptionClass = '3,' + MatrixColumnCaptions_G[12];
                         DecimalPlaces = 0 : 0;
@@ -431,7 +406,7 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             group("F&unctions")
             {
@@ -440,7 +415,6 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
             }
             action("Previous Set")
             {
-                ApplicationArea = All;
                 Caption = 'Previous Set';
                 Image = PreviousSet;
                 ToolTip = 'Previous Set';
@@ -452,9 +426,8 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
             }
             action("Previous Column")
             {
-                ApplicationArea = All;
                 Caption = 'Previous Column';
-                Tooltip = 'Previous Column';
+                ToolTip = 'Previous Column';
                 Image = PreviousRecord;
 
                 trigger OnAction()
@@ -464,9 +437,8 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
             }
             action("Next Column")
             {
-                ApplicationArea = All;
                 Caption = 'Next Column';
-                Tooltip = 'Next Column';
+                ToolTip = 'Next Column';
                 Image = NextRecord;
 
                 trigger OnAction()
@@ -476,7 +448,6 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
             }
             action("Next Set")
             {
-                ApplicationArea = All;
                 Caption = 'Next Set';
                 Image = NextSet;
                 ToolTip = 'Next Set';
@@ -488,11 +459,10 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
             }
             action("Berechne Werte")
             {
-                ApplicationArea = All;
                 Caption = 'Calculate Values';
-                Tooltip = 'Calculate Values';
+                ToolTip = 'Calculate Values';
                 Image = CalculateCost;
-                ShortCutKey = 'F7';
+                ShortcutKey = 'F7';
                 ObsoleteState = Pending;
                 ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Calculate Values';
                 ObsoleteTag = '21.4';
@@ -510,11 +480,10 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
             }
             action("Calculate Values")
             {
-                ApplicationArea = All;
                 Caption = 'Calculate Values';
-                Tooltip = 'Calculate Values.';
+                ToolTip = 'Calculate Values.';
                 Image = CalculateCost;
-                ShortCutKey = 'F7';
+                ShortcutKey = 'F7';
 
                 trigger OnAction()
                 begin
@@ -583,20 +552,6 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
 
     var
         MatrixRecords_GT: array[12] of Record Date;
-        AnalysisPeriodType: Enum "Analysis Period Type";
-        QtyType_G: Option "Net Change","Balance at Date";
-        ValueType_G: Option Gross,Net,Purchase,"Sales Value",Quantity;
-        DateFilter_G: Text[30];
-        ShowColumnName_G: Boolean;
-        MatrixColumnCaptions_G: array[12] of Text[1024];
-        ColumnSet_G: Text[1024];
-        SetWanted_G: Option First,Previous,Same,Next,PreviousColumn,NextColumn;
-        PKFirstRecInCurrSet_G: Text[100];
-        CurrSetLength_G: Integer;
-        MATRIX_CellData_G: array[12] of Decimal;
-        BranchFilter_G: Text[100];
-        ItemNoFilter_G: Text[100];
-        ItemCategoryFilter_G: Text[100];
         Field1Visible_G: Boolean;
         Field2Visible_G: Boolean;
         Field3Visible_G: Boolean;
@@ -609,15 +564,29 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
         Field10Visible_G: Boolean;
         Field11Visible_G: Boolean;
         Field12Visible_G: Boolean;
+        ShowColumnName_G: Boolean;
+        StartCalculation_G: Boolean;
+        MATRIX_CellData_G: array[12] of Decimal;
+        AnalysisPeriodType: Enum "Analysis Period Type";
+        CurrSetLength_G: Integer;
         SalesPerLocAndPeriodLbl: Label 'Sales per Location an Period ML';
         Type_G: Option "0","1","2","3","4","5","6","7","8","9","10";
-        StartCalculation_G: Boolean;
+        SetWanted_G: Option First,Previous,Same,Next,PreviousColumn,NextColumn;
+        ValueType_G: Option Gross,Net,Purchase,"Sales Value",Quantity;
+        QtyType_G: Option "Net Change","Balance at Date";
+        DateFilter_G: Text[30];
+        BranchFilter_G: Text[100];
+        ItemCategoryFilter_G: Text[100];
+        ItemNoFilter_G: Text[100];
+        PKFirstRecInCurrSet_G: Text[100];
+        ColumnSet_G: Text[1024];
+        MatrixColumnCaptions_G: array[12] of Text[1024];
 
     procedure StartCalculation()
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        CalcValuesLbl: Label 'Calc. Values: ';
         Index_L: Integer;
+        CalcValuesLbl: Label 'Calc. Values: ';
     begin
         if Rec.FindSet() then begin
             Clear(DialogMgt_LC);
@@ -666,8 +635,8 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
 
     local procedure MatrixOnDrillDown(ColumnID: Integer)
     var
-        ValueEntry_LT: Record "Value Entry";
         Location_LT: Record Location;
+        ValueEntry_LT: Record "Value Entry";
     begin
         Location_LT.Get(Rec.Code);
 
@@ -685,9 +654,9 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
 
     local procedure MATRIXOnAfterGetRecord(ColumnOrdinal_P: Integer)
     var
-        ValueEntry_LT: Record "Value Entry";
-        Location_LT: Record Location;
         StockValueEntry_LT: Record "BET FN Stock Value Entry";
+        Location_LT: Record Location;
+        ValueEntry_LT: Record "Value Entry";
     begin
         Location_LT.Get(Rec.Code);
 

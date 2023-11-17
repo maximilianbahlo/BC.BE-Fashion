@@ -195,9 +195,9 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
 
             trigger OnValidate()
             var
-                Vendor_LT: Record Vendor;
                 Customer_LT: Record Customer;
                 Location_LT: Record Location;
+                Vendor_LT: Record Vendor;
                 WarehouseReceiptHeaderFunc_LC: Codeunit "BET FN Warehouse Rcpt Hdr Func";
             begin
                 // Fashion BEDAV FD 15.03.16...

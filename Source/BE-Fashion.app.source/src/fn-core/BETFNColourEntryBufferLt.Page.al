@@ -20,34 +20,30 @@ page 5232599 "BET FN Colour Entry Buffer Lt"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 Editable = false;
                 field("Item No."; Rec."Item No.")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Item No.';
+                    ToolTip = 'Specifies the Item No.';
                     Editable = false;
                     Visible = false;
                 }
                 field("Colour Code"; Rec."Colour Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Code.';
+                    ToolTip = 'Specifies the Colour Code.';
                     Editable = false;
                 }
                 field("Statistic Colour Code"; Rec."Statistic Colour Code")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Statistic Colour Code.';
+                    ToolTip = 'Specifies the Statistic Colour Code.';
                     Editable = false;
                 }
                 field("Colour Description"; Rec."Colour Description")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Colour Description.';
+                    ToolTip = 'Specifies the Colour Description.';
                 }
             }
         }
@@ -55,15 +51,14 @@ page 5232599 "BET FN Colour Entry Buffer Lt"
 
     actions
     {
-        area(processing)
+        area(Processing)
         {
             action("Neue Farbe")
             {
-                ApplicationArea = All;
                 Caption = 'Create New Colour';
-                Tooltip = 'Create New Colour';
+                ToolTip = 'Create New Colour';
                 Image = New;
-                ShortCutKey = 'Ctrl+F3';
+                ShortcutKey = 'Ctrl+F3';
                 ObsoleteState = Pending;
                 ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Create New Colour';
                 ObsoleteTag = '21.4';
@@ -77,11 +72,10 @@ page 5232599 "BET FN Colour Entry Buffer Lt"
             }
             action("Create New Colour")
             {
-                ApplicationArea = All;
                 Caption = 'Create New Colour';
-                Tooltip = 'Create New Colour.';
+                ToolTip = 'Create New Colour.';
                 Image = New;
-                ShortCutKey = 'Ctrl+F3';
+                ShortcutKey = 'Ctrl+F3';
 
                 trigger OnAction()
                 begin

@@ -4,14 +4,7 @@
 /// </summary>
 codeunit 5079449 "BET FN Purchase Post Prt Funcs"
 {
-    // beterna CLI 10.05.19 Objekte angelegt, Code-Isolierung: FN-Code aus COD92 ausgelagert
-    // beterna CLI 13.05.19 Anpassung analog Verarbeitung in COD81 / COD5407838 / COD5079430
-    // beterna CLI 14.05.19 keine Änderung
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure SetPostingFlagsForICPurchaseOrder(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
     var

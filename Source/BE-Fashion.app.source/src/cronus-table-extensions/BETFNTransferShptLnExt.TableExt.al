@@ -72,7 +72,7 @@ tableextension 5232671 "BET FN Transfer Shpt Ln Ext" extends "Transfer Shipment 
             DataClassification = CustomerContent;
             CaptionClass = '5079200,2,2,New';
             Caption = 'New Shortcut Dimension 2 Code';
-            TableRelation = "Dimension Value".Code where("Global Dimension No." = CONST(2));
+            TableRelation = "Dimension Value".Code where("Global Dimension No." = const(2));
         }
         field(5079303; "BET FN Transit Shc Dim 1 Code"; Code[20])
         {
@@ -130,7 +130,7 @@ tableextension 5232671 "BET FN Transfer Shpt Ln Ext" extends "Transfer Shipment 
 
             CalcFormula = sum("Value Entry"."Item Ledger Entry Quantity" where("Item No." = field("Item No."),
                                                                                 "Variant Code" = field("Variant Code"),
-                                                                                "Location Code" = FIELD("Transfer-from Code")));
+                                                                                "Location Code" = field("Transfer-from Code")));
             Caption = 'Inventory Quantiy';
             Editable = false;
             FieldClass = FlowField;

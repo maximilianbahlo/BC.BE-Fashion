@@ -4,14 +4,7 @@
 /// </summary>
 codeunit 5138716 "BET FN Warehouse Rcpt Hdr Func"
 {
-    // beterna CLI 31.07.19 Objekt angelegt, Code-isolierung: FN-Funktionen aus TAB7316 "Warehouse Receipt Header" ausgelagert:
-    //                                             - CheckIfLinesExists_FN
-    // beterna KWE 27.08.2019 - "OnBeforeDelete_FN", "OnAfterValidateLocationCode_FN" aus TAB7316 ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure CheckIfLinesExists_FN(WhsRecHeader_PT: Record "Warehouse Receipt Header")
     var

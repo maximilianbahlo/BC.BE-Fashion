@@ -9,8 +9,8 @@ codeunit 5079309 "BET FN FN Doc DB Storage Ex" implements "BET FN Fashion Doc St
     var
         TenantMedia: Record "Tenant Media";
         InStream: InStream;
-        OutStream: OutStream;
         FileEmbeddedErr: Label 'File is embedded and cannot be downloaded from remote';
+        OutStream: OutStream;
     begin
         if BETFNFashionDocument.Media.Count() <= 0 then
             Error(FileEmbeddedErr);
@@ -36,10 +36,10 @@ codeunit 5079309 "BET FN FN Doc DB Storage Ex" implements "BET FN Fashion Doc St
         DataCompression: Codeunit "Data Compression";
         TempBlob: Codeunit "Temp Blob";
         PictureInStream, ZipInStream : InStream;
-        ZipOutStream: OutStream;
-        ZipFileName: Text;
         PictureCount: Integer;
         DialogTitleTxt: Label 'Download zip file';
+        ZipOutStream: OutStream;
+        ZipFileName: Text;
     begin
         ZipFileName := BETFNFashionDocument."File Name" + '.zip';
         DataCompression.CreateZipArchive();
@@ -83,10 +83,10 @@ codeunit 5079309 "BET FN FN Doc DB Storage Ex" implements "BET FN Fashion Doc St
 
     procedure UploadBase64(var BETFNFashionDocument: Record "BET FN Fashion Document"; Data: Text; FileName: Text)
     var
-        TempBlob: Codeunit "Temp Blob";
         Base64Convert: Codeunit "Base64 Convert";
-        FileOutStream: OutStream;
+        TempBlob: Codeunit "Temp Blob";
         FileInStream: InStream;
+        FileOutStream: OutStream;
     begin
         Clear(BETFNFashionDocument.Media);
         TempBlob.CreateOutStream(FileOutStream);

@@ -97,9 +97,9 @@ report 5581063 "BET FN Whse. Rcpt. P. Label"
                 trigger OnAfterGetRecord()
                 var
                     CompanyInformation: Record "Company Information";
-                    PurchaseHeader: Record "Purchase Header";
-                    Location: Record Location;
                     Item: Record Item;
+                    Location: Record Location;
+                    PurchaseHeader: Record "Purchase Header";
                 begin
                     if Item.Get("Item No.") then
                         ItemDescription := Item.Description;
@@ -112,7 +112,7 @@ report 5581063 "BET FN Whse. Rcpt. P. Label"
                             CompanyInformation.Get();
                             ShipToName := CompanyInformation.Name;
                             if Location.Address <> '' then begin
-                                ShipToAdress := copystr(Location.Code + ' ' + Location.Name, 1, 100);
+                                ShipToAdress := CopyStr(Location.Code + ' ' + Location.Name, 1, 100);
                                 ShipToAdress2 := Location.Address;
                                 ShipToAdress3 := Location."Post Code" + ' ' + Location.City;
                             end else begin
@@ -128,8 +128,8 @@ report 5581063 "BET FN Whse. Rcpt. P. Label"
             var
                 BETFNFashionSetup: Record "BET FN Fashion Setup";
                 BETFNWhseReceiptPHeader: Record "BET FN Whse. Receipt P. Header";
-                BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
                 BETCODFunctions: Codeunit "BET COD Functions";
+                BETFNBarcodeMgt: Codeunit "BET FN Barcode Mgt";
             begin
                 // Barcodes
                 BETFNFashionSetup.Get();
@@ -150,17 +150,17 @@ report 5581063 "BET FN Whse. Rcpt. P. Label"
     }
 
     var
-        ShipToName: Text[100];
+        GrossWeightCaptionLbl: Label 'Gross Weight:';
+        HeightCaptionLbl: Label 'Height:';
+        ItemDescriptionCaptionLbl: Label 'Item Description:';
+        ItemNoCaptionLbl: Label 'Item No.:';
+        LengthCaptionLbl: Label 'Length:';
+        UnitOfMeasureCaptionLbl: Label 'Pcs';
+        WidthCaptionLbl: Label 'Width:';
+        PackageNoBarcodeBase64: Text;
+        ItemDescription: Text[100];
         ShipToAdress: Text[100];
         ShipToAdress2: Text[100];
         ShipToAdress3: Text[100];
-        ItemDescription: Text[100];
-        PackageNoBarcodeBase64: Text;
-        LengthCaptionLbl: Label 'Length:';
-        WidthCaptionLbl: Label 'Width:';
-        HeightCaptionLbl: Label 'Height:';
-        GrossWeightCaptionLbl: Label 'Gross Weight:';
-        ItemNoCaptionLbl: Label 'Item No.:';
-        ItemDescriptionCaptionLbl: Label 'Item Description:';
-        UnitOfMeasureCaptionLbl: Label 'Pcs';
+        ShipToName: Text[100];
 }

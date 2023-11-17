@@ -4,17 +4,7 @@
 /// </summary>
 codeunit 5138727 "BET FN Production Ord Ln Funcs"
 {
-    // beterna CLI 02.08.19 Code-Isolierung: FN-Funktionen aus TAB5406 "Prod. Order Line" ausgelagert
-    //                                                 - GetVariant_FN
-    //                                                 - CheckChangeOK_FN
-    //                                                 - GetEANValues_FN
-    // beterna KWE 16.08.2019 - "OnAfterValidateQuantity_FN", "OnAfterValidateVariantCode_FN" aus TAB5406 ausgelagert
-    // beterna KWE 19.08.2019 - "OnAfterCopyFromItem_FN" aus TAB5406 ausgelagert
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure GetVariant_FN(var ProdLine_PT: Record "Prod. Order Line")
     var
@@ -98,8 +88,8 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
 
     procedure OnAfterCopyFromItem_FN(var ProdOrderLine_PT: Record "Prod. Order Line"; var Item_PT: Record Item; var xProdOrderLine_PT: Record "Prod. Order Line")
     var
-        SizeRunAssi_LT: Record "BET FN Size Runs Assigned";
         ColourAssi_LT: Record "BET FN Colours Assigned";
+        SizeRunAssi_LT: Record "BET FN Size Runs Assigned";
         ProductionOrder_LT: Record "Production Order";
     begin
         // beterna KWE 19.08.2019

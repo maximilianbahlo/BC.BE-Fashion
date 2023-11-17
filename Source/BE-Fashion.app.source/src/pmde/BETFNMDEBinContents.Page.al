@@ -10,33 +10,30 @@ page 5407687 "BET FN MDE Bin Contents"
     PageType = List;
     SourceTable = "Bin Content";
     UsageCategory = None;
+    ApplicationArea = All;
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Bin Code"; Rec."Bin Code")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the current bin code.';
                 }
                 field("Bin Description"; Rec."BET FN Bin Description")
                 {
-                    ApplicationArea = All;
                     Style = Strong;
                     StyleExpr = true;
                     ToolTip = 'Specifies the Bin Description where the item located.';
                 }
                 field("Zone Code"; Rec."Zone Code")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the Zone Description where the item located.';
                 }
                 field("InventoryLbl + FORMAT(PhysicalInventory_G)"; InventoryLbl + Format(PhysicalInventory_G))
                 {
-                    ApplicationArea = All;
                     Caption = 'physically Inventory';
                     ShowCaption = false;
                     Style = Strong;
@@ -45,35 +42,29 @@ page 5407687 "BET FN MDE Bin Contents"
                 }
                 field("Colour Description"; Rec."BET FN Colour Description")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the current colour description.';
                 }
                 field("Size Run"; Rec."BET FN Size Run")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the current size run.';
                 }
                 field(Size; Rec."BET FN Size")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the current size.';
                 }
                 field(Colour; Rec."BET FN Colour")
                 {
-                    ApplicationArea = All;
                     ToolTip = 'Specifies the current colour code.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079202; Notes)
             {
-                ApplicationArea = All;
             }
             systempart(Control5079201; Links)
             {
-                ApplicationArea = All;
             }
         }
     }
@@ -94,9 +85,9 @@ page 5407687 "BET FN MDE Bin Contents"
 
     var
         PhysicalInventory_G: Decimal;
-        DataCaptionExpr_G: Text;
-        InventoryLbl: Label 'Inventory: ';
         BinContentLbl: Label 'Bin Content';
+        InventoryLbl: Label 'Inventory: ';
+        DataCaptionExpr_G: Text;
 
 
     procedure CalcValues()

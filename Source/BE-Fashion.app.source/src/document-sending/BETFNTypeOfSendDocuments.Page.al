@@ -12,57 +12,48 @@ page 5232690 "BET FN Type Of Send Documents"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Group)
             {
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field(Type; Rec.Type)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Type.';
+                    ToolTip = 'Specifies the Type.';
                 }
                 field("In Package"; Rec."In Package")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the document should be included in the package.';
+                    ToolTip = 'Specifies if the document should be included in the package.';
                 }
                 field(Letter; Rec.Letter)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the document should be sent as a letter.';
+                    ToolTip = 'Specifies if the document should be sent as a letter.';
                 }
                 field("E-Mail"; Rec."E-Mail")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the document should be sent as an Email.';
+                    ToolTip = 'Specifies if the document should be sent as an Email.';
                 }
                 field(EDI; Rec.EDI)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies if the document should be sent as a EDI-Document.';
+                    ToolTip = 'Specifies if the document should be sent as a EDI-Document.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control5079208; Links)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
             systempart(Control5079207; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }

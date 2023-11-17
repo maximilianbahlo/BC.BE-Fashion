@@ -4,28 +4,7 @@
 /// </summary>
 codeunit 5079410 "BET FN Item Functions"
 {
-    // beterna MTH 27.07.18 #1158
-    // beterna CLI 19.10.18 Objekt angelegt
-    // beterna KWE 22.07.2019 - Fkt. "OpenItemDetailsPage" angelegt
-    // beterna KWE 26.07.2019 - Fkt. "CreateEANCards_FN", "CheckValidateFDim_FN", "ItemSizesInText_FN"
-    //                          "CheckTransactionData_FN", "AssistEditIngredients_FN", "CheckItemNo2_FN" aus TAB27 übernommen
-    // beterna KWE 09.08.2019 - "CreateCorrectionEntryLineForDescription_FN", "CreateCorrectionEntryLineForVendorItemNo_FN",
-    //                          "OnAfterValidateIdentNumbersType_FN", "OnAfterValidateSeason_FN", "CreateCorrectionEntryLineForBrand_FN",
-    //                          "DeleteRelatedData_FN", "OnAfterValidateReplenishmentBy_FN", "OnAfterValidateDivision_FN",
-    //                          "OnAfterValidateMainWaregroup_FN", "OnAfterValidateNOSStartingDate_FN",
-    //                          "OnAfterValidateNOSEndingDate_FN", "OnAfterValidateNOS_FN", "OnAfterValidateFDim1_FN",
-    //                          "OnAfterValidateFDim2_FN", "OnAfterValidateFDim3_FN", "OnAfterValidateFDim4_FN",
-    //                          "OnAfterValidateFDim5_FN", "OnAfterValidateFDim6_FN", "OnAfterValidateFDim7_FN",
-    //                          "OnAfterValidateFDim8_FN", "OnAfterValidateFDim9_FN", "OnAfterValidateFDim10_FN",
-    //                          "OnAfterValidatePurchaseType_FN", "OnAfterValidateIngredient_FN", "OnAfterValidateDepositoryItem_FN",
-    //                          "OnAfterValidateNoCheckUnitCostNecessary_FN", "OnAfterValidateWebshopItem_FN",
-    //                          "OnAfterValidateRetailConsigmentType_FN", "OnAfterValidateItemCategoryCode_FN",
-    //                          "OnAfterValidateVendorNo_FN", "OnBeforeValidateBaseUnitOfMeasure_FN" angelegt
 
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure OpenItemDetailsPage(Item_PT: Record Item)
     var
@@ -90,14 +69,14 @@ codeunit 5079410 "BET FN Item Functions"
 
     procedure CreateEANCards_FN(Item_PT: Record Item)
     var
-        Vendor_LT: Record Vendor;
         ColourAssi_LT: Record "BET FN Colours Assigned";
-        ItemVariant_LT: Record "Item Variant";
-        VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
-        EAN_LT: Record "BET FN EAN";
         EAN2_LT: Record "BET FN EAN";
+        EAN_LT: Record "BET FN EAN";
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
         ItemJournalLine_LT: Record "Item Journal Line";
+        ItemVariant_LT: Record "Item Variant";
+        Vendor_LT: Record Vendor;
         CreateVariants_LC: Codeunit "BET FN Create Vrnts And More";
         NoSeriesManagement_LC: Codeunit NoSeriesManagement;
         IsHandled: Boolean;
@@ -211,11 +190,11 @@ codeunit 5079410 "BET FN Item Functions"
     [Obsolete('Function is obsolete', '21.5')]
     procedure CheckValidateFDim_FN(ItemNo_P: Code[20])
     var
-        SalesLine_LT: Record "Sales Line";
-        PurchLine_LT: Record "Purchase Line";
-        ValueEntry_LT: Record "Value Entry";
         ItemJnlLine_LT: Record "Item Journal Line";
+        PurchLine_LT: Record "Purchase Line";
+        SalesLine_LT: Record "Sales Line";
         TransferLine_LT: Record "Transfer Line";
+        ValueEntry_LT: Record "Value Entry";
         IsHandled: Boolean;
         EntriesExistErr: Label 'Modify not allowed, entries exists in table %1.', Comment = '%1';
     begin
@@ -260,8 +239,8 @@ codeunit 5079410 "BET FN Item Functions"
     procedure ItemSizesInText_FN(ItemNo: Code[20]): Text[1024]
     var
         SizesAssi_LT: Record "BET FN Sizes Assigned";
-        ItemVariant_LT: Record "Item Variant";
         TempSizeTemp_LT: Record "BET FN Sizes Total" temporary;
+        ItemVariant_LT: Record "Item Variant";
         SizesText_L: Text[1024];
     begin
         // beterna KWE 26.07.2019
@@ -301,8 +280,8 @@ codeunit 5079410 "BET FN Item Functions"
 
     procedure CheckTransactionData_FN(ItemNo_P: Code[20]): Boolean
     var
-        ItemLedgerEntry_LT: Record "Item Ledger Entry";
         ItemJournalLine_LT: Record "Item Journal Line";
+        ItemLedgerEntry_LT: Record "Item Ledger Entry";
         PurchaseLine_LT: Record "Purchase Line";
         SalesLine_LT: Record "Sales Line";
     begin
@@ -358,8 +337,8 @@ codeunit 5079410 "BET FN Item Functions"
     procedure CheckIfItemNo2IsUnique(Item_PT: Record Item)
     var
         Item_LT: Record Item;
-        IsUsedForErr: Label '%1 is used for %2 %3.', Comment = '%1 %2 %3';
         IsHandled: Boolean;
+        IsUsedForErr: Label '%1 is used for %2 %3.', Comment = '%1 %2 %3';
     begin
         IsHandled := false;
         OnBeforeCheckIfItemNo2IsUnique(Item_PT, IsHandled);
@@ -437,21 +416,21 @@ codeunit 5079410 "BET FN Item Functions"
 
     procedure DeleteRelatedData_FN(var Item_PT: Record Item)
     var
-        OverSize_LT: Record "BET FN Item Oversizes";
-        SizeRuns_LT: Record "BET FN Size Runs Assigned";
+        AdmeaDevel_LT: Record "BET FN Admeas Prod Dvlpmt";
+        AdmeasScales_LT: Record "BET FN Admeasurement Scale";
+        Calculation_LT: Record "BET FN Calculation Header";
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        Lots_LT: Record "BET FN Lot Header";
         EAN_LT: Record "BET FN EAN";
+        OverSize_LT: Record "BET FN Item Oversizes";
+        KeepInStock_LT: Record "BET FN Keep In Stock Qties";
+        Lots_LT: Record "BET FN Lot Header";
+        Properties_LT: Record "BET FN Model Property";
         PriceManagementDetailLine_LT: Record "BET FN Price Mgt Detail Line";
+        ProcessChainHeader_LT: Record "BET FN Process Chain Header";
         RetailAction_LT: Record "BET FN Retail Action Assigned";
         ItemBonusEntries_LT: Record "BET FN Sales Bonus Entry";
-        KeepInStock_LT: Record "BET FN Keep In Stock Qties";
-        Calculation_LT: Record "BET FN Calculation Header";
-        Properties_LT: Record "BET FN Model Property";
-        ProcessChainHeader_LT: Record "BET FN Process Chain Header";
-        AdmeasScales_LT: Record "BET FN Admeasurement Scale";
-        AdmeaDevel_LT: Record "BET FN Admeas Prod Dvlpmt";
         SeasonColour_LT: Record "BET FN Season Colour";
+        SizeRuns_LT: Record "BET FN Size Runs Assigned";
         VendorColoursAssigned_LT: Record "BET FN Vendor Colours Assigned";
         WashingLabelsassigned_LT: Record "BET FN Washing Labels Assigned";
         FashionExtendedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
@@ -739,12 +718,12 @@ codeunit 5079410 "BET FN Item Functions"
 
     procedure OnAfterValidateItemCategoryCode_FN(var Item: Record Item; var xItem: Record Item; CurrFieldNo_P: Integer)
     var
-        ItemCategory: Record "Item Category";
         BETFNFashionSetup: Record "BET FN Fashion Setup";
         DefaultDimensionCategory: Record "Default Dimension";
         DefaultDimensionItem: Record "Default Dimension";
-        ItemUnitOfMeasure: Record "Item Unit of Measure";
         GeneralLedgerSetup: Record "General Ledger Setup";
+        ItemCategory: Record "Item Category";
+        ItemUnitOfMeasure: Record "Item Unit of Measure";
         BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
         BETFNCorrectionMgtItem: Codeunit "BET FN Correction Mgt Item";
     begin
@@ -753,7 +732,7 @@ codeunit 5079410 "BET FN Item Functions"
         if (Item."Item Category Code" <> xItem."Item Category Code")
             or (xItem."Item Category Code" = '') then
             if ItemCategory.Get(Item."Item Category Code") then begin
-                
+
                 CopyDefaultValuesFromItemCategory(Item, xItem);
 
                 // [consignment] BEDAV CZ 12.02.16 ...

@@ -12,38 +12,33 @@ page 5138683 "BET FN Model Procedure Tmplt"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Code.';
+                    ToolTip = 'Specifies the Code.';
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Description.';
+                    ToolTip = 'Specifies the Description.';
                 }
                 field("Process Chain Type"; Rec."Process Chain Type")
                 {
-                    ApplicationArea = All;
-                    Tooltip = 'Specifies the Process Chain Type.';
+                    ToolTip = 'Specifies the Process Chain Type.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             systempart(Control1900383207; Links)
             {
-                ApplicationArea = All;
                 Visible = false;
             }
             systempart(Control1905767507; Notes)
             {
-                ApplicationArea = All;
                 Visible = true;
             }
         }
@@ -51,18 +46,17 @@ page 5138683 "BET FN Model Procedure Tmplt"
 
     actions
     {
-        area(navigation)
+        area(Navigation)
         {
             group("&Template")
             {
                 Caption = 'Template';
                 action(Tasks)
                 {
-                    ApplicationArea = All;
                     Caption = 'Tasks';
-                    Tooltip = 'Tasks';
+                    ToolTip = 'Tasks';
                     Image = View;
-                    RunObject = Page "BET FN Model Proc Tmplt Ln";
+                    RunObject = page "BET FN Model Proc Tmplt Ln";
                     RunPageLink = Code = field(Code);
                     RunPageView = sorting(Code);
                 }

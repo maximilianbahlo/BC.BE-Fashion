@@ -2,7 +2,7 @@ page 5079403 "BET FN Loc Attr Categories"
 {
     ApplicationArea = Basic, Suite;
     Caption = 'Location Attribute Categories';
-    CardPageID = "BET FN Loc Attr Category Card";
+    CardPageId = "BET FN Loc Attr Category Card";
     InsertAllowed = false;
     PageType = List;
     RefreshOnActivate = true;
@@ -13,7 +13,7 @@ page 5079403 "BET FN Loc Attr Categories"
 
     layout
     {
-        area(content)
+        area(Content)
         {
             repeater(Control1)
             {
@@ -23,7 +23,6 @@ page 5079403 "BET FN Loc Attr Categories"
                 ShowCaption = false;
                 field("Code"; Rec.Code)
                 {
-                    ApplicationArea = Basic, Suite;
                     StyleExpr = StyleTxt;
                     ToolTip = 'Specifies the code for the location category.';
                     Editable = false;
@@ -36,16 +35,14 @@ page 5079403 "BET FN Loc Attr Categories"
                 }
                 field(Description; Rec.Description)
                 {
-                    ApplicationArea = Basic, Suite;
                     ToolTip = 'Specifies a description of the location category.';
                 }
             }
         }
-        area(factboxes)
+        area(FactBoxes)
         {
             part("BET FN Location Attr Factbox"; "BET FN Location Attr Factbox")
             {
-                ApplicationArea = Basic, Suite;
                 Caption = 'Attributes';
             }
         }
@@ -53,11 +50,10 @@ page 5079403 "BET FN Loc Attr Categories"
 
     actions
     {
-        area(creation)
+        area(Creation)
         {
             action(Recalculate)
             {
-                ApplicationArea = Basic, Suite;
                 Caption = 'Recalculate';
                 Image = Hierarchy;
                 ToolTip = 'Update the tree of location categories based on recent changes.';
@@ -145,12 +141,12 @@ page 5079403 "BET FN Loc Attr Categories"
     var
         RecRef: RecordRef;
         FieldRef: FieldRef;
+        More: Boolean;
+        TempRecRefCount: Integer;
         FirstRecRef: Text;
         LastRecRef: Text;
-        SelectionFilter: Text;
         SavePos: Text;
-        TempRecRefCount: Integer;
-        More: Boolean;
+        SelectionFilter: Text;
     begin
         if TempRecRef.IsTemporary then begin
             RecRef := TempRecRef.Duplicate();

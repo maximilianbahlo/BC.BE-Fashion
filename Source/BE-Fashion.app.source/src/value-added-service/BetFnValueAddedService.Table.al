@@ -18,25 +18,21 @@ table 5594070 "BET FN Value Added Service"
         field(1; "Code"; Code[20])
         {
             Caption = 'Code';
-            DataClassification = CustomerContent;
             NotBlank = true;
         }
         field(2; Description; Text[100])
         {
             Caption = 'Description';
-            DataClassification = CustomerContent;
         }
         field(3; "Applies-To"; Option)
         {
             Caption = 'Applies-To';
-            DataClassification = CustomerContent;
             OptionCaption = 'Document,Position';
             OptionMembers = Document,Position;
         }
         field(4; Sequence; Integer)
         {
             Caption = 'Sequence';
-            DataClassification = CustomerContent;
         }
     }
 
