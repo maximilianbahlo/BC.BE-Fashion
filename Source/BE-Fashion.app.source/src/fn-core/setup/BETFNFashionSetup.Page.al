@@ -257,6 +257,12 @@ page 5079200 "BET FN Fashion Setup"
                 {
                     ToolTip = 'Specifies the Check Current Sales Season.';
                 }
+                #region [intercompany]
+                field("IC Order Type (Sale)"; Rec."IC Order Type (Sale)")
+                {
+                    ToolTip = 'Specifies the Sales Order Type for Intercompany.';
+                }
+                #endregion
                 field("Current Sales Season"; Rec."Current Sales Season")
                 {
                     ToolTip = 'Specifies the Current Sales Season.';
@@ -329,6 +335,12 @@ page 5079200 "BET FN Fashion Setup"
                 {
                     ToolTip = 'Specifies the Purch. Reorder Order Type.';
                 }
+                #region [intercompany]
+                field("IC Order Type (Purchase)"; Rec."IC Order Type (Purchase)")
+                {
+                    ToolTip = 'Specifies the Purchase Order Type for Intercompany.';
+                }
+                #endregion
                 field("Current Purchase Season"; Rec."Current Purchase Season")
                 {
                     ToolTip = 'Specifies the Current Purchase Season.';
@@ -657,6 +669,12 @@ page 5079200 "BET FN Fashion Setup"
                     ToolTip = 'Specifies a separate number-series for purchase split orders. Leave this field empty to use standard numbering of split orders (PurchaseOrderNo+1, PurchaseOrderNo+2 etc.)';
                 }
                 #endregion [purch-order-split]
+                #region [intercompany]
+                field("IC Order Nos."; Rec."IC Order Nos.")
+                {
+                    ToolTip = 'Specifies the IC Order Numberseries.';
+                }
+                #endregion
             }
             group(Dimensions)
             {

@@ -76,6 +76,17 @@ table 5232605 "BET FN Intercompany Setup"
             MinValue = 0;
             MaxValue = 100;
         }
+        field(2; "Use IC Transfer Order"; Boolean)
+        {
+            Caption = 'Use IC Transfer Order';
+            DataClassification = CustomerContent;
+        }
+        field(3; "Post Sales invoice"; Boolean)
+        {
+            Caption = 'Post Sales Invoice';
+            DataClassification = CustomerContent;
+        }
+
     }
 
     keys

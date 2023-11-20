@@ -8,18 +8,26 @@ codeunit 5407844 "BET FN T5740TransferHeaderEH"
     local procedure OnAfterValidateTransferFromCode_FN(var Rec: Record "Transfer Header"; var xRec: Record "Transfer Header"; CurrFieldNo: Integer)
     var
         TransferHeaderFunctions_LC: Codeunit "BET FN Transfer Header Funcs";
+        BETFNICTransferOrder: Codeunit "BET FN IC Transfer Order";
     begin
         // [cronus-object-functions] "Direkte Umlagerung" automatisch setzen, wenn kein Transitlagerort angegeben ist-
         TransferHeaderFunctions_LC.CheckDirectTransfer(Rec);
+
+        // [intercompany] Set direct Transfer if order is IC
+        BETFNICTransferOrder.SetDirectTransfer(Rec, false);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Header", OnAfterValidateEvent, 'Transfer-to Code', false, false)]
     local procedure OnAfterValidateTransferToCode_FN(var Rec: Record "Transfer Header"; var xRec: Record "Transfer Header"; CurrFieldNo: Integer)
     var
         TransferHeaderFunctions_LC: Codeunit "BET FN Transfer Header Funcs";
+        BETFNICTransferOrder: Codeunit "BET FN IC Transfer Order";
     begin
         // [cronus-object-functions] "Direkte Umlagerung" automatisch setzen, wenn kein Transitlagerort angegeben ist-
         TransferHeaderFunctions_LC.CheckDirectTransfer(Rec);
+
+        // [intercompany] Set direct Transfer if order is IC
+        BETFNICTransferOrder.SetDirectTransfer(Rec, false);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Header", OnAfterValidateEvent, 'In-Transit Code', false, false)]
@@ -35,18 +43,28 @@ codeunit 5407844 "BET FN T5740TransferHeaderEH"
     local procedure OnBeforeValidateTransferFromCode_FN(var Rec: Record "Transfer Header"; var xRec: Record "Transfer Header"; CurrFieldNo: Integer)
     var
         WHSGoodDataMgt_LC: Codeunit "BET FN Whse Good Data Mgt";
+        BETFNICTransferOrder: Codeunit "BET FN IC Transfer Order";
     begin
         // [general-whs] Wenn bereits Zeilen erfasst wurden ist keine Änderung mehr erlaubt.
         WHSGoodDataMgt_LC.TransferHeaderCheckLinesExist(Rec);
+
+        // [intercompany] Set the Company Name for the Transfer-from Location
+        BETFNICTransferOrder.SetCompanyNameOfLocation(Rec."Transfer-from Code", true, Rec."BET FN Transfer-from Company");
+        BETFNICTransferOrder.SetDirectTransfer(Rec, true);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Header", OnBeforeValidateEvent, 'Transfer-to Code', false, false)]
     local procedure OnBeforeValidateTransferToCode_FN(var Rec: Record "Transfer Header"; var xRec: Record "Transfer Header"; CurrFieldNo: Integer)
     var
         WHSGoodDataMgt_LC: Codeunit "BET FN Whse Good Data Mgt";
+        BETFNICTransferOrder: Codeunit "BET FN IC Transfer Order";
     begin
         // [general-whs] Wenn bereits Zeilen erfasst wurden ist keine Änderung mehr erlaubt.
         WHSGoodDataMgt_LC.TransferHeaderCheckLinesExist(Rec);
+
+        // [intercompany] Set the Company Name for the Transfer-to Location
+        BETFNICTransferOrder.SetCompanyNameOfLocation(Rec."Transfer-to Code", false, Rec."BET FN Transfer-to Company");
+        BETFNICTransferOrder.SetDirectTransfer(Rec, true);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Transfer Header", OnBeforeValidateEvent, 'In-Transit Code', false, false)]

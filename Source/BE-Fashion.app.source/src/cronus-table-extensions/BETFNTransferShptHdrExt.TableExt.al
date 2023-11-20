@@ -79,6 +79,26 @@ tableextension 5232577 "BET FN Transfer Shpt Hdr Ext" extends "Transfer Shipment
             ObsoleteTag = '22.1';
             ObsoleteReason = '#26273 Pending removal - field will be removed in future updates.';
         }
+        field(5079204; "BET FN Transfer-from Company"; Text[30])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Transfer-from Company Name';
+            Editable = false;
+            TableRelation = Company.Name;
+        }
+        field(5079202; "BET FN Transfer-to Company"; Text[30])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Transfer-to Company Name';
+            Editable = false;
+            TableRelation = Company.Name;
+        }
+        field(5079203; "BET FN Return Reason Code"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Return Reason Code';
+            TableRelation = "Return Reason";
+        }
     }
 
     trigger OnBeforeDelete()

@@ -99,5 +99,29 @@ codeunit 5407872 "BET FN T5741TransferLineEH"
         // [cronus-object-functions]
         TransferLineFunctions_LC.OnAfterValidateTransferToBinCode_FN(Rec, xRec);
     end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Transfer Line", 'OnBeforeCheckWarehouse', '', false, false)]
+    local procedure OnOnBeforeCheckWarehouse(TransferLine: Record "Transfer Line"; Location: Record Location; Receive: Boolean; var IsHandled: Boolean)
+    var
+        BETFNICTransferOrder: Codeunit "BET FN IC Transfer Order";
+    begin
+        if IsHandled then
+            exit;
+
+        // [intercompany] no message on direct transfer. Posting always without Warehouse Receipt
+        BETFNICTransferOrder.CheckWarehouse(TransferLine, Location, Receive, IsHandled);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Transfer Line", 'OnBeforeUpdateWithWarehouseShipReceive', '', false, false)]
+    local procedure OnBeforeUpdateWithWarehouseShipReceive(var TransferLine: Record "Transfer Line"; var IsHandled: Boolean)
+    var
+        BETFNICTransferOrder: Codeunit "BET FN IC Transfer Order";
+    begin
+        if IsHandled then
+            exit;
+
+        // [intercompany] Update Qty. to Receive = 0 only if not Direct Transfer
+        BETFNICTransferOrder.UpdateWithWarehouseShipReceive(TransferLine, IsHandled);
+    end;
 }
 

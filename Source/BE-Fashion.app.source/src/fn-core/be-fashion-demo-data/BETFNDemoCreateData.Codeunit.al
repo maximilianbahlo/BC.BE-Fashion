@@ -713,6 +713,11 @@ codeunit 5079287 "BET FN Demo Create Data"
         BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'UMSSCAN', 'Nummernserie UMSSCAN', true, false, 'UMSSCAN00001', '');
         BETFNFashionSetup."Restacking Scan Nos." := NoSeries.Code;
 
+        // [intercompany]
+        Clear(NoSeries);
+        BETFNDemoLibraryInventory.CreateNoSeriesCode(NoSeries, 'ICORDERS', 'Intercompanyauftrag', true, false, 'IC00001', '');
+        BETFNFashionSetup."IC Order Nos." := NoSeries.Code;
+
         BETFNFashionSetup.Modify();
 
         // [edi]
@@ -851,12 +856,19 @@ codeunit 5079287 "BET FN Demo Create Data"
         BETFNDemoLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Purchase, 'ROH', 'Rohmaterial', false, false);
         Clear(BETFNOrderType);
         BETFNDemoLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Purchase, 'SAMPLE', 'Mustereinkauf', false, false);
+        // [intercompany]
+        Clear(BETFNOrderType);
+        BETFNDemoLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Purchase, 'ICPURCHASE', 'Intercompany Purchase', false, true);
+
         Clear(BETFNOrderType);
         BETFNDemoLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, 'SAMPLE', 'Musterlieferung an Kunden', false, false);
         Clear(BETFNOrderType);
         BETFNDemoLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, 'SOFORT', 'Sofortauftrag', true, false);
         Clear(BETFNOrderType);
         BETFNDemoLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, 'VORORDER', 'Vororder', false, true);
+        // [intercompany]
+        Clear(BETFNOrderType);
+        BETFNDemoLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, 'ICSALES', 'Intercompany Sales', false, true);
 
         // use order types in test data
         BETFNFashionSetup.Get();
@@ -866,6 +878,8 @@ codeunit 5079287 "BET FN Demo Create Data"
         BETFNFashionSetup."Use Order Type (Variable) Pur." := true;
         BETFNFashionSetup."Purch. Preorder Order Type" := 'PREORDER';
         BETFNFashionSetup."Purch. Reorder Order Type" := 'REORDER';
+        BETFNFashionSetup."IC Order Type (Sale)" := 'ICSALES';
+        BETFNFashionSetup."IC Order Type (Purchase)" := 'ICPURCHASE';
         BETFNFashionSetup.Modify();
     end;
 

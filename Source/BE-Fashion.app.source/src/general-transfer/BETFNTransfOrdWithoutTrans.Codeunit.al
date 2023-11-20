@@ -26,19 +26,23 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
     trigger OnRun()
     var
         InnercompanyPostingMgt_LC: Codeunit "BET FN Innercompany Post Mgt";
+        BETFNICTransferOrder: Codeunit "BET FN IC Transfer Order";
         Inbound_L: Boolean;
         PostingType_L: Option Shipment,Receipt,WithoutTransit;
     begin
         OnBeforePostTransferWithoutTransit(Rec);
 
-        // Innercompany Umlagerungen: Es wird keine Umlagerung gebucht, sondern über VK- und EK-Rechnung gebucht.
+        // [Innercompany] Innercompany Umlagerungen: Es wird keine Umlagerung gebucht, sondern über VK- und EK-Rechnung gebucht.
         PostAsInnercompany_G := InnercompanyPostingMgt_LC.IsSalesNeeded(Rec, Inbound_L, PostingType_L::WithoutTransit);
         if PostAsInnercompany_G then
             InnercompanyPostingMgt_LC.PostTransferAsInvoiceFromTransferDocument(Rec, Inbound_L, PostingType_L::WithoutTransit);
 
         FashionPostShipment(Rec);
 
-        OnAfterPostTransferWithoutTransit(Rec, TransShptHeader_GT, TransRcptHeader_GT);
+        OnAfterPostTransferWithoutTransit(Rec, TransferShipmentHeader, TransferReceiptHeader);
+
+        // [intercompany] create and post sales order from transfer order if order is IC.
+        BETFNICTransferOrder.PostICSalesOrderFromTransfer(Rec, TransferShipmentHeader);
     end;
 
     var
@@ -57,9 +61,9 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         TransHeader_GT: Record "Transfer Header";
         TransferLine_PT: Record "Transfer Line";
         TransLine2_GT: Record "Transfer Line";
-        TransRcptHeader_GT: Record "Transfer Receipt Header";
+        TransferReceiptHeader: Record "Transfer Receipt Header";
         TransRcptLine_GT: Record "Transfer Receipt Line";
-        TransShptHeader_GT: Record "Transfer Shipment Header";
+        TransferShipmentHeader: Record "Transfer Shipment Header";
         TempWhseRcptHeader_GTT: Record "Warehouse Receipt Header" temporary;
         WhseRqst_GT: Record "Warehouse Request";
         TempWhseShptHeader_GT: Record "Warehouse Shipment Header" temporary;
@@ -96,6 +100,8 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         UpdateAnalysisView_LC: Codeunit "Update Analysis View";
         UpdateItemAnalysisView_LC: Codeunit "Update Item Analysis View";
         IsHandled: Boolean;
+        BETFNWhsePostingMgt: Codeunit "BET FN Whse Posting Mgt";
+        BETFNICTransferOrder: Codeunit "BET FN IC Transfer Order";
         LineCount_L: Integer;
         NextLineNo_L: Integer;
     begin
@@ -118,7 +124,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         TransHeader_GT.TestField(TransHeader_GT."In-Transit Code", '');
         TransHeader_GT.TestField(TransHeader_GT.Status, TransHeader_GT.Status::Released);
 
-        WHSPostWhseJnlLineBatch_LC.TransOrderPostWithoutTransPreparePosting(TransHeader_GT);
+        BETFNWhsePostingMgt.TransOrderPostWithoutTransPreparePosting(TransHeader_GT);
 
         TransHeader_GT.TestField(TransHeader_GT."Posting Date");
 
@@ -167,7 +173,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         IsHandled := false;
         OnBeforeCheckInventoryPostingTransferToLocation(TransHeader_GT, IsHandled);
 
-        if not IsHandled then begin
+        if not IsHandled or not BETFNICTransferOrder.IsIntercompanyTransfer(Rec_PT) then begin // Skip InventoryPostingSetup if Rec is IC 
             InventoryPostingSetup_GT.SetRange("Location Code", TransHeader_GT."Transfer-to Code");
             InventoryPostingSetup_GT.Find('-');
         end;
@@ -184,11 +190,11 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         InsertTransShptHeader(TransHeader_GT);
 
         if InvtSetup_GT."Copy Comments Order to Shpt." then
-            CopyCommentLines(Enum::"Inventory Comment Document Type"::"Transfer Order", Enum::"Inventory Comment Document Type"::"Posted Transfer Shipment", TransHeader_GT."No.", TransShptHeader_GT."No.");
+            CopyCommentLines(Enum::"Inventory Comment Document Type"::"Transfer Order", Enum::"Inventory Comment Document Type"::"Posted Transfer Shipment", TransHeader_GT."No.", TransferShipmentHeader."No.");
 
         if WhseShip_G then begin
             WhseShptHeader_GT.Get(TempWhseShptHeader_GT."No.");
-            WhsePostShpt_GC.CreatePostedShptHeader(PostedWhseShptHeader_GT, WhseShptHeader_GT, TransShptHeader_GT."No.", TransHeader_GT."Posting Date");
+            WhsePostShpt_GC.CreatePostedShptHeader(PostedWhseShptHeader_GT, WhseShptHeader_GT, TransferShipmentHeader."No.", TransHeader_GT."Posting Date");
         end;
         // Insert shipment lines
         LineCount_L := 0;
@@ -210,7 +216,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
                     Item_LT.TestField(Blocked, false);
                 end;
 
-                InsertTransShptLine(TransShptHeader_GT, TransferLine_PT);
+                InsertTransShptLine(TransferShipmentHeader, TransferLine_PT);
 
             until TransferLine_PT.Next() = 0;
 
@@ -260,6 +266,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
                 end;
 
                 TransferLine_PT.Validate("Quantity Shipped", TransferLine_PT."Quantity Shipped" + TransferLine_PT."Qty. to Ship");
+                TransferLine_PT.Validate("Qty. to Receive", TransferLine_PT."Qty. to Receive" + TransferLine_PT."Quantity Shipped");
 
                 TransferLine_PT.Modify();
             until TransferLine_PT.Next() = 0;
@@ -273,7 +280,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
             WhsePostShpt_GC.PostUpdateWhseDocuments(WhseShptHeader_GT);
             TempWhseShptHeader_GT.Delete();
         end;
-        TransHeader_GT."Last Shipment No." := TransShptHeader_GT."No.";
+        TransHeader_GT."Last Shipment No." := TransferShipmentHeader."No.";
         // Post receipt
         FashionPostReceipt(TransHeader_GT);
 
@@ -321,7 +328,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         InsertTransRcptHeader(TransHeader_PT);
 
         if InvtSetup_GT."Copy Comments Order to Rcpt." then
-            RCopyCommentLines(Enum::"Inventory Comment Document Type"::"Transfer Order", Enum::"Inventory Comment Document Type"::"Posted Transfer Receipt", TransHeader_PT."No.", TransRcptHeader_GT."No.");
+            RCopyCommentLines(Enum::"Inventory Comment Document Type"::"Transfer Order", Enum::"Inventory Comment Document Type"::"Posted Transfer Receipt", TransHeader_PT."No.", TransferReceiptHeader."No.");
         // Insert receipt lines
         LineCount_L := 0;
         TransRcptLine_GT.LockTable();
@@ -345,10 +352,10 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
                     Item_LT.TestField(Blocked, false);
                 end;
 
-                InsertTransRcptLine(TransRcptHeader_GT, TransferLine_PT);
+                InsertTransRcptLine(TransferReceiptHeader, TransferLine_PT);
             until TransferLine_PT.Next() = 0;
 
-        TransHeader_PT."Last Receipt No." := TransRcptHeader_GT."No.";
+        TransHeader_PT."Last Receipt No." := TransferReceiptHeader."No.";
 
         TransHeader_PT."BET FN Receiving No" := '';
 
@@ -434,18 +441,23 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         OnAfterCreateItemJnlLine(TransLine3_PT, TransShptHeader2_PT, TransShptLine2_PT, ItemJnlLine_GT);
     end;
 
-    local procedure PostItemJnlLine(var TransLine3_PT: Record "Transfer Line"; TransShptHeader2_PT: Record "Transfer Shipment Header"; TransShptLine2_PT: Record "Transfer Shipment Line")
+    local procedure PostItemJnlLine(var TransferLine: Record "Transfer Line"; TransferShipmentHeader: Record "Transfer Shipment Header"; TransShipmentLine: Record "Transfer Shipment Line")
     var
+        BETFNICTransferOrder: Codeunit "BET FN IC Transfer Order";
         IsHandled: Boolean;
     begin
         IsHandled := false;
-        OnBeforePostItemJnlLine(TransShptHeader2_PT, TransLine3_PT, TransShptLine2_PT, IsHandled);
+        OnBeforePostItemJnlLine(TransferShipmentHeader, TransferLine, TransShipmentLine, IsHandled);
 
         if IsHandled then
             exit;
 
+        // [intercompany] skip create Item Journal Line 
+        if BETFNICTransferOrder.IsIntercompanyTransfer(TransferShipmentHeader) then
+            exit;
+
         // Post transfer
-        CreateItemJnlLine(TransLine3_PT, TransShptHeader2_PT, TransShptLine2_PT);
+        CreateItemJnlLine(TransferLine, TransferShipmentHeader, TransShipmentLine);
         ItemJnlPostLine_GC.RunWithCheck(ItemJnlLine_GT);
     end;
 
@@ -623,7 +635,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         GetLocation(ItemJnlLine_PT."Location Code");
         if Location_GT."Bin Mandatory" then
             if WMSMgmt_LC.CreateWhseJnlLine(ItemJnlLine_PT, 1, WhseJnlLine_LT, false) then begin
-                WMSMgmt_LC.SetTransferLine(TransferLine_PT, WhseJnlLine_LT, 0, TransShptHeader_GT."No.");
+                WMSMgmt_LC.SetTransferLine(TransferLine_PT, WhseJnlLine_LT, 0, TransferShipmentHeader."No.");
 
                 ItemTrackingMgt_LC.SplitWhseJnlLine(
                   WhseJnlLine_LT, TempWhseJnlLine2_LT, TempWhseSplitSpecification_GT, true);
@@ -650,7 +662,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         GetLocation(ItemJnlLine."New Location Code");
         if Location_GT."Bin Mandatory" then
             if WMSMgmt.CreateWhseJnlLine(ItemJnlLine, 1, WhseJnlLine, true) then begin
-                WMSMgmt.SetTransferLine(TransferLine_PT, WhseJnlLine, 1, TransRcptHeader_GT."No.");
+                WMSMgmt.SetTransferLine(TransferLine_PT, WhseJnlLine, 1, TransferReceiptHeader."No.");
                 ItemTrackingMgt.SplitWhseJnlLine(WhseJnlLine, TempWhseJnlLine2, TempHandlingSpecification, true);
                 if TempWhseJnlLine2.Find('-') then
                     repeat
@@ -711,7 +723,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
                 repeat
                     ItemEntryRelation_LT := TempItemEntryRelation_GTT;
                     ItemEntryRelation_LT."Item Entry No." := TempReceiptItemLedgerEntry_LTT."Entry No.";
-                    TransferReceiptLine_LT.Get(TransRcptHeader_GT."No.", ItemEntryRelation_LT."Source Ref. No.");
+                    TransferReceiptLine_LT.Get(TransferReceiptHeader."No.", ItemEntryRelation_LT."Source Ref. No.");
                     ItemEntryRelation_LT.TransferFieldsTransRcptLine(TransferReceiptLine_LT);
                     ItemEntryRelation_LT.Insert();
                 until TempReceiptItemLedgerEntry_LTT.Next() = 0;
@@ -753,79 +765,82 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
 
     end;
 
-    local procedure InsertTransShptHeader(TransferHeader_LT: Record "Transfer Header")
+    local procedure InsertTransShptHeader(TransferHeader: Record "Transfer Header")
     var
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
     begin
         PostedWhseShptHeader_GT.LockTable();
-        TransShptHeader_GT.LockTable();
-        TransShptHeader_GT.Init();
-        TransShptHeader_GT."Transfer-from Code" := TransferHeader_LT."Transfer-from Code";
-        TransShptHeader_GT."Transfer-from Name" := TransferHeader_LT."Transfer-from Name";
-        TransShptHeader_GT."Transfer-from Name 2" := TransferHeader_LT."Transfer-from Name 2";
-        TransShptHeader_GT."Transfer-from Address" := TransferHeader_LT."Transfer-from Address";
-        TransShptHeader_GT."Transfer-from Address 2" := TransferHeader_LT."Transfer-from Address 2";
-        TransShptHeader_GT."Transfer-from Post Code" := TransferHeader_LT."Transfer-from Post Code";
-        TransShptHeader_GT."Transfer-from City" := TransferHeader_LT."Transfer-from City";
-        TransShptHeader_GT."Transfer-from County" := TransferHeader_LT."Transfer-from County";
-        TransShptHeader_GT."Trsf.-from Country/Region Code" := TransferHeader_LT."Trsf.-from Country/Region Code";
-        TransShptHeader_GT."Transfer-from Contact" := TransferHeader_LT."Transfer-from Contact";
-        TransShptHeader_GT."Transfer-to Code" := TransferHeader_LT."Transfer-to Code";
-        TransShptHeader_GT."Transfer-to Name" := TransferHeader_LT."Transfer-to Name";
-        TransShptHeader_GT."Transfer-to Name 2" := TransferHeader_LT."Transfer-to Name 2";
-        TransShptHeader_GT."Transfer-to Address" := TransferHeader_LT."Transfer-to Address";
-        TransShptHeader_GT."Transfer-to Address 2" := TransferHeader_LT."Transfer-to Address 2";
-        TransShptHeader_GT."Transfer-to Post Code" := TransferHeader_LT."Transfer-to Post Code";
-        TransShptHeader_GT."Transfer-to City" := TransferHeader_LT."Transfer-to City";
-        TransShptHeader_GT."Transfer-to County" := TransferHeader_LT."Transfer-to County";
-        TransShptHeader_GT."Trsf.-to Country/Region Code" := TransferHeader_LT."Trsf.-to Country/Region Code";
-        TransShptHeader_GT."Transfer-to Contact" := TransferHeader_LT."Transfer-to Contact";
-        TransShptHeader_GT."Transfer Order Date" := TransferHeader_LT."Posting Date";
-        TransShptHeader_GT."Posting Date" := TransferHeader_LT."Posting Date";
-        TransShptHeader_GT."Shipment Date" := TransferHeader_LT."Shipment Date";
-        TransShptHeader_GT."Receipt Date" := TransferHeader_LT."Receipt Date";
-        TransShptHeader_GT."Shortcut Dimension 1 Code" := TransferHeader_LT."Shortcut Dimension 1 Code";
-        TransShptHeader_GT."Shortcut Dimension 2 Code" := TransferHeader_LT."Shortcut Dimension 2 Code";
-        TransShptHeader_GT."Dimension Set ID" := TransferHeader_LT."Dimension Set ID";
-        TransShptHeader_GT."Transfer Order No." := TransferHeader_LT."No.";
-        TransShptHeader_GT."External Document No." := TransferHeader_LT."External Document No.";
-        TransShptHeader_GT."Direct Transfer" := TransferHeader_LT."Direct Transfer";
-        TransShptHeader_GT."In-Transit Code" := TransferHeader_LT."In-Transit Code";    // hier leer
-        TransShptHeader_GT."Shipping Agent Code" := TransferHeader_LT."Shipping Agent Code";
-        TransShptHeader_GT."Shipping Agent Service Code" := TransferHeader_LT."Shipping Agent Service Code";
-        TransShptHeader_GT."Shipment Method Code" := TransferHeader_LT."Shipment Method Code";
-        TransShptHeader_GT."Transaction Type" := TransferHeader_LT."Transaction Type";
-        TransShptHeader_GT."Transport Method" := TransferHeader_LT."Transport Method";
-        TransShptHeader_GT."Entry/Exit Point" := TransferHeader_LT."Entry/Exit Point";
-        TransShptHeader_GT.Area := TransferHeader_LT.Area;
-        TransShptHeader_GT."Transaction Specification" := TransferHeader_LT."Transaction Specification";
-        TransShptHeader_GT."No. Series" := InvtSetup_GT."Posted Transfer Shpt. Nos.";
+        TransferShipmentHeader.LockTable();
+        TransferShipmentHeader.Init();
+        TransferShipmentHeader."Transfer-from Code" := TransferHeader."Transfer-from Code";
+        TransferShipmentHeader."Transfer-from Name" := TransferHeader."Transfer-from Name";
+        TransferShipmentHeader."Transfer-from Name 2" := TransferHeader."Transfer-from Name 2";
+        TransferShipmentHeader."Transfer-from Address" := TransferHeader."Transfer-from Address";
+        TransferShipmentHeader."Transfer-from Address 2" := TransferHeader."Transfer-from Address 2";
+        TransferShipmentHeader."Transfer-from Post Code" := TransferHeader."Transfer-from Post Code";
+        TransferShipmentHeader."Transfer-from City" := TransferHeader."Transfer-from City";
+        TransferShipmentHeader."Transfer-from County" := TransferHeader."Transfer-from County";
+        TransferShipmentHeader."Trsf.-from Country/Region Code" := TransferHeader."Trsf.-from Country/Region Code";
+        TransferShipmentHeader."Transfer-from Contact" := TransferHeader."Transfer-from Contact";
+        TransferShipmentHeader."Transfer-to Code" := TransferHeader."Transfer-to Code";
+        TransferShipmentHeader."Transfer-to Name" := TransferHeader."Transfer-to Name";
+        TransferShipmentHeader."Transfer-to Name 2" := TransferHeader."Transfer-to Name 2";
+        TransferShipmentHeader."Transfer-to Address" := TransferHeader."Transfer-to Address";
+        TransferShipmentHeader."Transfer-to Address 2" := TransferHeader."Transfer-to Address 2";
+        TransferShipmentHeader."Transfer-to Post Code" := TransferHeader."Transfer-to Post Code";
+        TransferShipmentHeader."Transfer-to City" := TransferHeader."Transfer-to City";
+        TransferShipmentHeader."Transfer-to County" := TransferHeader."Transfer-to County";
+        TransferShipmentHeader."Trsf.-to Country/Region Code" := TransferHeader."Trsf.-to Country/Region Code";
+        TransferShipmentHeader."Transfer-to Contact" := TransferHeader."Transfer-to Contact";
+        TransferShipmentHeader."Transfer Order Date" := TransferHeader."Posting Date";
+        TransferShipmentHeader."Posting Date" := TransferHeader."Posting Date";
+        TransferShipmentHeader."Shipment Date" := TransferHeader."Shipment Date";
+        TransferShipmentHeader."Receipt Date" := TransferHeader."Receipt Date";
+        TransferShipmentHeader."Shortcut Dimension 1 Code" := TransferHeader."Shortcut Dimension 1 Code";
+        TransferShipmentHeader."Shortcut Dimension 2 Code" := TransferHeader."Shortcut Dimension 2 Code";
+        TransferShipmentHeader."Dimension Set ID" := TransferHeader."Dimension Set ID";
+        TransferShipmentHeader."Transfer Order No." := TransferHeader."No.";
+        TransferShipmentHeader."External Document No." := TransferHeader."External Document No.";
+        TransferShipmentHeader."Direct Transfer" := TransferHeader."Direct Transfer";
+        TransferShipmentHeader."In-Transit Code" := TransferHeader."In-Transit Code";    // hier leer
+        TransferShipmentHeader."Shipping Agent Code" := TransferHeader."Shipping Agent Code";
+        TransferShipmentHeader."Shipping Agent Service Code" := TransferHeader."Shipping Agent Service Code";
+        TransferShipmentHeader."Shipment Method Code" := TransferHeader."Shipment Method Code";
+        TransferShipmentHeader."Transaction Type" := TransferHeader."Transaction Type";
+        TransferShipmentHeader."Transport Method" := TransferHeader."Transport Method";
+        TransferShipmentHeader."Entry/Exit Point" := TransferHeader."Entry/Exit Point";
+        TransferShipmentHeader.Area := TransferHeader.Area;
+        TransferShipmentHeader."Transaction Specification" := TransferHeader."Transaction Specification";
+        TransferShipmentHeader."No. Series" := InvtSetup_GT."Posted Transfer Shpt. Nos.";
+        TransferShipmentHeader."BET FN Return Reason Code" := TransferHeader."BET FN Return Reason Code";
+        TransferShipmentHeader."BET FN Transfer-from Company" := TransferHeader."BET FN Transfer-from Company";
+        TransferShipmentHeader."BET FN Transfer-to Company" := TransferHeader."BET FN Transfer-to Company";
 
-        TransShptHeader_GT."BET FN Source Type" := TransferHeader_LT."BET FN Source Type";
-        TransShptHeader_GT."BET FN Source Subtype" := TransferHeader_LT."BET FN Source Subtype";
-        TransShptHeader_GT."BET FN Source No" := TransferHeader_LT."BET FN Source No";
+        TransferShipmentHeader."BET FN Source Type" := TransferHeader."BET FN Source Type";
+        TransferShipmentHeader."BET FN Source Subtype" := TransferHeader."BET FN Source Subtype";
+        TransferShipmentHeader."BET FN Source No" := TransferHeader."BET FN Source No";
 
-        TransShptHeader_GT."BET FN Creation Date" := TransferHeader_LT."BET FN Creation Date";
-        TransShptHeader_GT."BET FN Creation Time" := TransferHeader_LT."BET FN Creation Time";
+        TransferShipmentHeader."BET FN Creation Date" := TransferHeader."BET FN Creation Date";
+        TransferShipmentHeader."BET FN Creation Time" := TransferHeader."BET FN Creation Time";
 
-        if (TransferHeader_LT."BET FN Shipping No" <> '') then
-            TransShptHeader_GT."No." := TransferHeader_LT."BET FN Shipping No"
+        if (TransferHeader."BET FN Shipping No" <> '') then
+            TransferShipmentHeader."No." := TransferHeader."BET FN Shipping No"
         else
-            TransShptHeader_GT."No." :=
+            TransferShipmentHeader."No." :=
             NoSeriesMgt_LC.GetNextNo(
-              InvtSetup_GT."Posted Transfer Shpt. Nos.", TransferHeader_LT."Posting Date", true);
+              InvtSetup_GT."Posted Transfer Shpt. Nos.", TransferHeader."Posting Date", true);
 
-        TransShptHeader_GT."BET FN Creation From User" := TransferHeader_LT."BET FN Creation From User";
-        TransShptHeader_GT."BET FN Creation Date" := TransferHeader_LT."BET FN Creation Date";
+        TransferShipmentHeader."BET FN Creation From User" := TransferHeader."BET FN Creation From User";
+        TransferShipmentHeader."BET FN Creation Date" := TransferHeader."BET FN Creation Date";
 
-        TransShptHeader_GT."BET FN Transfer From Zone Code" := TransferHeader_LT."BET FN Transfer From Zone Code";
-        TransShptHeader_GT."BET FN Transfer To Zone Code" := TransferHeader_LT."BET FN Transfer To Zone Code";
+        TransferShipmentHeader."BET FN Transfer From Zone Code" := TransferHeader."BET FN Transfer From Zone Code";
+        TransferShipmentHeader."BET FN Transfer To Zone Code" := TransferHeader."BET FN Transfer To Zone Code";
 
-        TransShptHeader_GT."BET FN General Bus Post Gr" := TransferHeader_LT."BET FN General Bus Post Gr";
+        TransferShipmentHeader."BET FN General Bus Post Gr" := TransferHeader."BET FN General Bus Post Gr";
 
-        OnBeforeInsertTransferShipmentHeader(TransferHeader_LT, TransShptHeader_GT);
+        OnBeforeInsertTransferShipmentHeader(TransferHeader, TransferShipmentHeader);
 
-        TransShptHeader_GT.Insert();
+        TransferShipmentHeader.Insert();
     end;
 
     local procedure InsertTransShptLine(TransShptHeader_LT: Record "Transfer Shipment Header"; TransferLine_LT: Record "Transfer Line")
@@ -921,76 +936,79 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         TransShptLine_LT.Insert();
     end;
 
-    local procedure InsertTransRcptHeader(TransferHeader_LT: Record "Transfer Header")
+    local procedure InsertTransRcptHeader(TransferHeader: Record "Transfer Header")
     var
-        NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        NoSeriesManagement: Codeunit NoSeriesManagement;
     begin
-        TransRcptHeader_GT.LockTable();
-        TransRcptHeader_GT.Init();
-        TransRcptHeader_GT."Transfer-from Code" := TransferHeader_LT."Transfer-from Code";
-        TransRcptHeader_GT."Transfer-from Name" := TransferHeader_LT."Transfer-from Name";
-        TransRcptHeader_GT."Transfer-from Name 2" := TransferHeader_LT."Transfer-from Name 2";
-        TransRcptHeader_GT."Transfer-from Address" := TransferHeader_LT."Transfer-from Address";
-        TransRcptHeader_GT."Transfer-from Address 2" := TransferHeader_LT."Transfer-from Address 2";
-        TransRcptHeader_GT."Transfer-from Post Code" := TransferHeader_LT."Transfer-from Post Code";
-        TransRcptHeader_GT."Transfer-from City" := TransferHeader_LT."Transfer-from City";
-        TransRcptHeader_GT."Transfer-from County" := TransferHeader_LT."Transfer-from County";
-        TransRcptHeader_GT."Trsf.-from Country/Region Code" := TransferHeader_LT."Trsf.-from Country/Region Code";
-        TransRcptHeader_GT."Transfer-from Contact" := TransferHeader_LT."Transfer-from Contact";
-        TransRcptHeader_GT."Transfer-to Code" := TransferHeader_LT."Transfer-to Code";
-        TransRcptHeader_GT."Transfer-to Name" := TransferHeader_LT."Transfer-to Name";
-        TransRcptHeader_GT."Transfer-to Name 2" := TransferHeader_LT."Transfer-to Name 2";
-        TransRcptHeader_GT."Transfer-to Address" := TransferHeader_LT."Transfer-to Address";
-        TransRcptHeader_GT."Transfer-to Address 2" := TransferHeader_LT."Transfer-to Address 2";
-        TransRcptHeader_GT."Transfer-to Post Code" := TransferHeader_LT."Transfer-to Post Code";
-        TransRcptHeader_GT."Transfer-to City" := TransferHeader_LT."Transfer-to City";
-        TransRcptHeader_GT."Transfer-to County" := TransferHeader_LT."Transfer-to County";
-        TransRcptHeader_GT."Trsf.-to Country/Region Code" := TransferHeader_LT."Trsf.-to Country/Region Code";
-        TransRcptHeader_GT."Transfer-to Contact" := TransferHeader_LT."Transfer-to Contact";
-        TransRcptHeader_GT."Transfer Order Date" := TransferHeader_LT."Posting Date";
-        TransRcptHeader_GT."Posting Date" := TransferHeader_LT."Posting Date";
-        TransRcptHeader_GT."Shipment Date" := TransferHeader_LT."Shipment Date";
-        TransRcptHeader_GT."Receipt Date" := TransferHeader_LT."Receipt Date";
-        TransRcptHeader_GT."Shortcut Dimension 1 Code" := TransferHeader_LT."Shortcut Dimension 1 Code";
-        TransRcptHeader_GT."Shortcut Dimension 2 Code" := TransferHeader_LT."Shortcut Dimension 2 Code";
-        TransRcptHeader_GT."Dimension Set ID" := TransferHeader_LT."Dimension Set ID";
-        TransRcptHeader_GT."Transfer Order No." := TransferHeader_LT."No.";
-        TransRcptHeader_GT."External Document No." := TransferHeader_LT."External Document No.";
-        TransRcptHeader_GT."Direct Transfer" := TransferHeader_LT."Direct Transfer";
-        TransRcptHeader_GT."In-Transit Code" := TransferHeader_LT."In-Transit Code";
-        TransRcptHeader_GT."Shipping Agent Code" := TransferHeader_LT."Shipping Agent Code";
-        TransRcptHeader_GT."Shipping Agent Service Code" := TransferHeader_LT."Shipping Agent Service Code";
-        TransRcptHeader_GT."Shipment Method Code" := TransferHeader_LT."Shipment Method Code";
-        TransRcptHeader_GT."Transaction Type" := TransferHeader_LT."Transaction Type";
-        TransRcptHeader_GT."Transport Method" := TransferHeader_LT."Transport Method";
-        TransRcptHeader_GT."Entry/Exit Point" := TransferHeader_LT."Entry/Exit Point";
-        TransRcptHeader_GT.Area := TransferHeader_LT.Area;
-        TransRcptHeader_GT."Transaction Specification" := TransferHeader_LT."Transaction Specification";
-        TransRcptHeader_GT."No. Series" := InvtSetup_GT."Posted Transfer Rcpt. Nos.";
+        TransferReceiptHeader.LockTable();
+        TransferReceiptHeader.Init();
+        TransferReceiptHeader."Transfer-from Code" := TransferHeader."Transfer-from Code";
+        TransferReceiptHeader."Transfer-from Name" := TransferHeader."Transfer-from Name";
+        TransferReceiptHeader."Transfer-from Name 2" := TransferHeader."Transfer-from Name 2";
+        TransferReceiptHeader."Transfer-from Address" := TransferHeader."Transfer-from Address";
+        TransferReceiptHeader."Transfer-from Address 2" := TransferHeader."Transfer-from Address 2";
+        TransferReceiptHeader."Transfer-from Post Code" := TransferHeader."Transfer-from Post Code";
+        TransferReceiptHeader."Transfer-from City" := TransferHeader."Transfer-from City";
+        TransferReceiptHeader."Transfer-from County" := TransferHeader."Transfer-from County";
+        TransferReceiptHeader."Trsf.-from Country/Region Code" := TransferHeader."Trsf.-from Country/Region Code";
+        TransferReceiptHeader."Transfer-from Contact" := TransferHeader."Transfer-from Contact";
+        TransferReceiptHeader."Transfer-to Code" := TransferHeader."Transfer-to Code";
+        TransferReceiptHeader."Transfer-to Name" := TransferHeader."Transfer-to Name";
+        TransferReceiptHeader."Transfer-to Name 2" := TransferHeader."Transfer-to Name 2";
+        TransferReceiptHeader."Transfer-to Address" := TransferHeader."Transfer-to Address";
+        TransferReceiptHeader."Transfer-to Address 2" := TransferHeader."Transfer-to Address 2";
+        TransferReceiptHeader."Transfer-to Post Code" := TransferHeader."Transfer-to Post Code";
+        TransferReceiptHeader."Transfer-to City" := TransferHeader."Transfer-to City";
+        TransferReceiptHeader."Transfer-to County" := TransferHeader."Transfer-to County";
+        TransferReceiptHeader."Trsf.-to Country/Region Code" := TransferHeader."Trsf.-to Country/Region Code";
+        TransferReceiptHeader."Transfer-to Contact" := TransferHeader."Transfer-to Contact";
+        TransferReceiptHeader."Transfer Order Date" := TransferHeader."Posting Date";
+        TransferReceiptHeader."Posting Date" := TransferHeader."Posting Date";
+        TransferReceiptHeader."Shipment Date" := TransferHeader."Shipment Date";
+        TransferReceiptHeader."Receipt Date" := TransferHeader."Receipt Date";
+        TransferReceiptHeader."Shortcut Dimension 1 Code" := TransferHeader."Shortcut Dimension 1 Code";
+        TransferReceiptHeader."Shortcut Dimension 2 Code" := TransferHeader."Shortcut Dimension 2 Code";
+        TransferReceiptHeader."Dimension Set ID" := TransferHeader."Dimension Set ID";
+        TransferReceiptHeader."Transfer Order No." := TransferHeader."No.";
+        TransferReceiptHeader."External Document No." := TransferHeader."External Document No.";
+        TransferReceiptHeader."Direct Transfer" := TransferHeader."Direct Transfer";
+        TransferReceiptHeader."In-Transit Code" := TransferHeader."In-Transit Code";
+        TransferReceiptHeader."Shipping Agent Code" := TransferHeader."Shipping Agent Code";
+        TransferReceiptHeader."Shipping Agent Service Code" := TransferHeader."Shipping Agent Service Code";
+        TransferReceiptHeader."Shipment Method Code" := TransferHeader."Shipment Method Code";
+        TransferReceiptHeader."Transaction Type" := TransferHeader."Transaction Type";
+        TransferReceiptHeader."Transport Method" := TransferHeader."Transport Method";
+        TransferReceiptHeader."Entry/Exit Point" := TransferHeader."Entry/Exit Point";
+        TransferReceiptHeader.Area := TransferHeader.Area;
+        TransferReceiptHeader."Transaction Specification" := TransferHeader."Transaction Specification";
+        TransferReceiptHeader."No. Series" := InvtSetup_GT."Posted Transfer Rcpt. Nos.";
+        TransferReceiptHeader."BET FN Return Reason Code" := TransferHeader."BET FN Return Reason Code";
+        TransferReceiptHeader."BET FN Transfer-from Company" := TransferHeader."BET FN Transfer-from Company";
+        TransferReceiptHeader."BET FN Transfer-to Company" := TransferHeader."BET FN Transfer-to Company";
 
-        TransRcptHeader_GT."BET FN Source Type" := TransferHeader_LT."BET FN Source Type";
-        TransRcptHeader_GT."BET FN Source Subtype" := TransferHeader_LT."BET FN Source Subtype";
-        TransRcptHeader_GT."BET FN Source No" := TransferHeader_LT."BET FN Source No";
+        TransferReceiptHeader."BET FN Source Type" := TransferHeader."BET FN Source Type";
+        TransferReceiptHeader."BET FN Source Subtype" := TransferHeader."BET FN Source Subtype";
+        TransferReceiptHeader."BET FN Source No" := TransferHeader."BET FN Source No";
 
-        if (TransferHeader_LT."BET FN Receiving No" <> '') then
-            TransRcptHeader_GT."No." := TransferHeader_LT."BET FN Receiving No"
+        if (TransferHeader."BET FN Receiving No" <> '') then
+            TransferReceiptHeader."No." := TransferHeader."BET FN Receiving No"
         else
-            TransRcptHeader_GT."No." :=
-            NoSeriesMgt_LC.GetNextNo(
-              InvtSetup_GT."Posted Transfer Rcpt. Nos.", TransferHeader_LT."Posting Date", true);
+            TransferReceiptHeader."No." :=
+            NoSeriesManagement.GetNextNo(
+              InvtSetup_GT."Posted Transfer Rcpt. Nos.", TransferHeader."Posting Date", true);
 
-        TransRcptHeader_GT."BET FN Creation From User" := TransferHeader_LT."BET FN Creation From User";
-        TransRcptHeader_GT."BET FN Creation Date" := TransferHeader_LT."BET FN Creation Date";
-        TransRcptHeader_GT."BET FN Creation Time" := TransferHeader_LT."BET FN Creation Time";
+        TransferReceiptHeader."BET FN Creation From User" := TransferHeader."BET FN Creation From User";
+        TransferReceiptHeader."BET FN Creation Date" := TransferHeader."BET FN Creation Date";
+        TransferReceiptHeader."BET FN Creation Time" := TransferHeader."BET FN Creation Time";
 
-        TransRcptHeader_GT."BET FN Transfer From Zone Code" := TransferHeader_LT."BET FN Transfer From Zone Code";
-        TransRcptHeader_GT."BET FN Transfer To Zone Code" := TransferHeader_LT."BET FN Transfer To Zone Code";
+        TransferReceiptHeader."BET FN Transfer From Zone Code" := TransferHeader."BET FN Transfer From Zone Code";
+        TransferReceiptHeader."BET FN Transfer To Zone Code" := TransferHeader."BET FN Transfer To Zone Code";
 
-        TransRcptHeader_GT."BET FN General Bus Post Gr" := TransferHeader_LT."BET FN General Bus Post Gr";
+        TransferReceiptHeader."BET FN General Bus Post Gr" := TransferHeader."BET FN General Bus Post Gr";
 
-        OnBeforeInsertTransferReceiptHeader(TransferHeader_LT, TransRcptHeader_GT);
+        OnBeforeInsertTransferReceiptHeader(TransferHeader, TransferReceiptHeader);
 
-        TransRcptHeader_GT.Insert();
+        TransferReceiptHeader.Insert();
     end;
 
     local procedure InsertTransRcptLine(TransRcptHeader_PT: Record "Transfer Receipt Header"; var TransferLine: Record "Transfer Line")
@@ -1074,7 +1092,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
             TransShptLine_LT.FindFirst();
             TransShptLine_LT.TestField("Item No.", TransferLine."Item No.");
             TransShptLine_LT.TestField("Variant Code", TransferLine."Variant Code");
-            CreateItemJnlLine(TransferLine, TransShptHeader_GT, TransShptLine_LT); // create dummy journal line
+            CreateItemJnlLine(TransferLine, TransferShipmentHeader, TransShptLine_LT); // create dummy journal line
             PostWhseJnlLineForReceipt(ItemJnlLine_GT, OriginalQuantity_G, OriginalQuantityBase_G, TempWhseSplitSpecification_GT);
         end;
     end;

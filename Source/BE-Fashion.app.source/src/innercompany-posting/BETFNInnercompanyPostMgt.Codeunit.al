@@ -28,7 +28,6 @@ codeunit 5232606 "BET FN Innercompany Post Mgt"
                 IsHandled_P := true;
     end;
 
-
     procedure CheckAndPostAsSalesShipment(var TransferHeader_PT: Record "Transfer Header")
     var
         InnercompanyPostingMgt_LC: Codeunit "BET FN Innercompany Post Mgt";

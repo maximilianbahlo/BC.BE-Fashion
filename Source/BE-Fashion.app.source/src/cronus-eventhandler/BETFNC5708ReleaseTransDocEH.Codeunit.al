@@ -22,5 +22,15 @@ codeunit 5407874 "BET FN C5708ReleaseTransDocEH"
         WHSGoodDataMgt_LC.TransferHeaderClearZonesForHeader(TransferHeader);
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Transfer Document", OnBeforeCheckTransitLocations, '', false, false)]
+    local procedure OnBeforeCheckTransitLocations(var TransferHeader: Record "Transfer Header"; var IsHandled: Boolean)
+    var
+        BETFNICTransferOrder: Codeunit "BET FN IC Transfer Order";
+    begin
+        if IsHandled then
+            exit;
+
+        IsHandled := BETFNICTransferOrder.CheckTransitLocationsOnRelease(TransferHeader);
+    end;
 }
 

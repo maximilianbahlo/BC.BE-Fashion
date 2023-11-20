@@ -1121,7 +1121,27 @@ table 5079200 "BET FN Fashion Setup"
         {
             Caption = 'Skip Manual Whse.-Event Test';
         }
-
+        #region [intercompany]
+        field(5594117; "IC Order Nos."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'IC Order Nos.';
+            TableRelation = "No. Series".Code;
+        }
+        field(5594118; "IC Order Type (Sale)"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'IC Order Type (Sale)';
+            TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
+        }
+        field(24; "IC Order Type (Purchase)"; Code[10])
+        {
+            Caption = 'IC Order Type (Purchase)';
+            DataClassification = CustomerContent;
+            TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
+        }
+        
+        #endregion
     }
 
     keys

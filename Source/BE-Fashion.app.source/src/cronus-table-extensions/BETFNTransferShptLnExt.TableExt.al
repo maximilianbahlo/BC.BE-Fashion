@@ -188,4 +188,10 @@ tableextension 5232671 "BET FN Transfer Shpt Ln Ext" extends "Transfer Shipment 
             Caption = 'Retail Consignment Type';
         }
     }
+    keys
+    {
+        key(BETFNKey1; "Document No.", Quantity)
+        {
+        }
+    }
 }

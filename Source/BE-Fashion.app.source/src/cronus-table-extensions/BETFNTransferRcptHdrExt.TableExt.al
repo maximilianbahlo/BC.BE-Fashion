@@ -67,6 +67,26 @@ tableextension 5232576 "BET FN Transfer Rcpt Hdr Ext" extends "Transfer Receipt 
             Caption = 'Source No.';
             Editable = false;
         }
+        field(5079201; "BET FN Transfer-from Company"; Text[30])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Transfer-from Company Name';
+            Editable = false;
+            TableRelation = Company.Name;
+        }
+        field(5079202; "BET FN Transfer-to Company"; Text[30])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Transfer-to Company Name';
+            Editable = false;
+            TableRelation = Company.Name;
+        }
+        field(5079203; "BET FN Return Reason Code"; Code[10])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Return Reason Code';
+            TableRelation = "Return Reason";
+        }
     }
 
     trigger OnBeforeDelete()

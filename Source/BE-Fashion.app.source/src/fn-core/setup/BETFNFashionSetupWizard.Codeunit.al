@@ -461,6 +461,11 @@ codeunit 5079275 "BET FN Fashion Setup Wizard"
         CreateNoSeriesCode(NoSeries, 'LAGBEW', 'Nummernserie Lagerbewertungen', true, false, 'LBW000001', '');
         BETFNFashionSetup."Inventory Valuation Nos." := NoSeries.Code;
 
+        // [intercompany]
+        Clear(NoSeries);
+        CreateNoSeriesCode(NoSeries, 'ICORDERS', 'Intercompanyauftrag', true, false, 'IC00001', '');
+        BETFNFashionSetup."IC Order Nos." := NoSeries.Code;
+
 
         // [commission]
         if not BETFNCommissionSetup.Get() then begin

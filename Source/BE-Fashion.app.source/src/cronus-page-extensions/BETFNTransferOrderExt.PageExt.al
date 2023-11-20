@@ -6,6 +6,28 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
 {
     layout
     {
+        addafter("Transfer-from Name 2")
+        {
+            field("BET FN Transfer-from Company"; Rec."BET FN Transfer-from Company")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the Transfer-from Company name. Depends on the attached to company field for the transfer-from location';
+                QuickEntry = false;
+                Visible = ShowTransferCompanyFields;
+            }
+        }
+
+        addafter("Transfer-to Name 2")
+        {
+            field("BET FN Transfer-to Company"; Rec."BET FN Transfer-to Company")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the Transfer-to Company name. Depends on the attached to company field for the transfer-to location';
+                QuickEntry = false;
+                Visible = ShowTransferCompanyFields;
+            }
+        }
+
         addafter("In-Transit Code")
         {
             field("BET FN Return Reason Code"; Rec."BET FN Return Reason Code")
@@ -406,21 +428,16 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
     end;
 
     trigger OnOpenPage()
-    var
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         // [item-request]
         ShowRejectItemRequestTransferOrder();
-
-        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
-        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
-            UseAssignedColours := true
-        else
-            UseAssignedColours := false;
+        SetGlobals();
     end;
 
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
+        ShowTransferCompanyFields: Boolean;
         Cancel_G: Boolean;
         RejectItemRequestTransferOrderVisible: Boolean;
         UseAssignedColours: Boolean;
@@ -462,4 +479,22 @@ pageextension 5079218 "BET FN Transfer Order Ext" extends "Transfer Order"
     end;
 
     #endregion [item-request]
+
+    local procedure SetGlobals()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    begin
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Item Picture Level" = BETFNFashionSetup."Item Picture Level"::"Assigned Colours" then
+            UseAssignedColours := true
+        else
+            UseAssignedColours := false;
+
+        // [intercomapny]
+        BETFNHelpersSetup.GetFashionICSetup(BETFNIntercompanySetup);
+        if BETFNIntercompanySetup."Use IC Transfer Order" then
+            ShowTransferCompanyFields := true
+        else
+            ShowTransferCompanyFields := false;
+    end;
 }

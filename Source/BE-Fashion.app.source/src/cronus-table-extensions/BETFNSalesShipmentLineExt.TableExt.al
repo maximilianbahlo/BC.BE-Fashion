@@ -637,5 +637,8 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
         {
 
         }
+        key("BET FN Key12"; "Document No.", Type, Quantity, "Qty. Shipped Not Invoiced")
+        {
+        }
     }
 }

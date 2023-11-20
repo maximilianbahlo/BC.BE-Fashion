@@ -830,5 +830,13 @@ codeunit 5079260 "BET FN Helpers - Setup"
             Error(UserIdNotInSetupErr, UserId);
     end;
 
+    procedure GetFashionICSetup(var BETFNIntercompanySetup: Record "BET FN Intercompany Setup")
+    var
+        NoSetupFoundErr: Label 'No setup found for BE-terna Fashion IC. Please open Page "BET FN Intercompany Setup" to configure BE-terna Fashion IC.';
+    begin
+        if not BETFNIntercompanySetup.Get() then
+            Error(NoSetupFoundErr);
+    end;
+
 }
 

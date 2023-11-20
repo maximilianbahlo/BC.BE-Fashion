@@ -197,6 +197,20 @@ tableextension 5232703 "BET FN Transfer Header Ext" extends "Transfer Header"
             ObsoleteTag = '22.1';
             ObsoleteReason = '#26273 Pending removal - field will be removed in future updates.';
         }
+        field(5079202; "BET FN Transfer-from Company"; Text[30])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Transfer-from Company Name';
+            Editable = false;
+            TableRelation = Company.Name;
+        }
+        field(5079203; "BET FN Transfer-to Company"; Text[30])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Transfer-to Company Name';
+            Editable = false;
+            TableRelation = Company.Name;
+        }
     }
 
     keys

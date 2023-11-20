@@ -4,8 +4,6 @@
 /// </summary>
 table 5079204 "BET FN Order Type"
 {
-    // beterna SFI 09.07.18 Feld 5 "Check Season Colours" hinzugefügt
-
     Caption = 'Order Type';
     DrillDownPageId = "BET FN Order Types";
     LookupPageId = "BET FN Order Types";
@@ -34,7 +32,6 @@ table 5079204 "BET FN Order Type"
         }
         field(5; "Check Season Colours"; Boolean)
         {
-
             Caption = 'Check Season Colours';
             Description = 'Fashion beterna SFI 09.07.18';
 

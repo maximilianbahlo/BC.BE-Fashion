@@ -98,31 +98,32 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         end;
     end;
 
-    procedure CopyFromTransHeaderToTransShipHeader(var TransferShipmentHeader_PT: Record "Transfer Shipment Header"; TransferHeader_PT: Record "Transfer Header")
+    procedure CopyFromTransHeaderToTransShipHeader(var TransferShipmentHeader: Record "Transfer Shipment Header"; TransferHeader: Record "Transfer Header")
     begin
-        // beterna USC 01.02.2018
-        // FN Feldübertragungen auf Geb. Umlag.-Ausgang
-        // beterna USC 28.11.17 TransferHeader ergänzt (#1041)
-        TransferShipmentHeader_PT."BET FN General Bus Post Gr" := TransferHeader_PT."BET FN General Bus Post Gr";
-        // BEDAV CZ 22.04.15
-        // BEDAV SF 30.05.16...
-        TransferShipmentHeader_PT."BET FN Source Type" := TransferHeader_PT."BET FN Source Type";
-        TransferShipmentHeader_PT."BET FN Source Type2" := TransferHeader_PT."BET FN Source Type2";
-        TransferShipmentHeader_PT."BET FN Source Subtype" := TransferHeader_PT."BET FN Source Subtype";
-        TransferShipmentHeader_PT."BET FN Source No" := TransferHeader_PT."BET FN Source No";
+        TransferShipmentHeader."BET FN Source Type" := TransferHeader."BET FN Source Type";
+        TransferShipmentHeader."BET FN Source Type2" := TransferHeader."BET FN Source Type2";
+        TransferShipmentHeader."BET FN Source Subtype" := TransferHeader."BET FN Source Subtype";
+        TransferShipmentHeader."BET FN Source No" := TransferHeader."BET FN Source No";
+
+        TransferShipmentHeader."BET FN General Bus Post Gr" := TransferHeader."BET FN General Bus Post Gr";
+        TransferShipmentHeader."BET FN Transfer-from Company" := TransferHeader."BET FN Transfer-from Company";
+        TransferShipmentHeader."BET FN Transfer-to Company" := TransferHeader."BET FN Transfer-to Company";
+        TransferShipmentHeader."Direct Transfer" := TransferHeader."Direct Transfer";
+        TransferShipmentHeader."BET FN Return Reason Code" := TransferHeader."BET FN Return Reason Code";
     end;
 
-    procedure CopyFromTransHeaderToTransRecHeader(var TransferReceiptHeader_PT: Record "Transfer Receipt Header"; TransferHeader_PT: Record "Transfer Header")
+    procedure CopyFromTransHeaderToTransRecHeader(var TransferReceiptHeader: Record "Transfer Receipt Header"; TransferHeader: Record "Transfer Header")
     begin
-        // beterna USC 01.02.2018
-        // FN Feldübertragungen auf Geb. Umlag.-Eingang
-        TransferReceiptHeader_PT."BET FN General Bus Post Gr" := TransferHeader_PT."BET FN General Bus Post Gr";
-        // BEDAV CZ 22.04.15
-        //BEDAV SF 30.05.16...
-        TransferReceiptHeader_PT."BET FN Source Type" := TransferHeader_PT."BET FN Source Type";
-        TransferReceiptHeader_PT."BET FN Source Type2" := TransferHeader_PT."BET FN Source Type2";
-        TransferReceiptHeader_PT."BET FN Source Subtype" := TransferHeader_PT."BET FN Source Subtype";
-        TransferReceiptHeader_PT."BET FN Source No" := TransferHeader_PT."BET FN Source No";
+        TransferReceiptHeader."BET FN Source Type" := TransferHeader."BET FN Source Type";
+        TransferReceiptHeader."BET FN Source Type2" := TransferHeader."BET FN Source Type2";
+        TransferReceiptHeader."BET FN Source Subtype" := TransferHeader."BET FN Source Subtype";
+        TransferReceiptHeader."BET FN Source No" := TransferHeader."BET FN Source No";
+
+        TransferReceiptHeader."BET FN General Bus Post Gr" := TransferHeader."BET FN General Bus Post Gr";
+        TransferReceiptHeader."BET FN Transfer-from Company" := TransferHeader."BET FN Transfer-from Company";
+        TransferReceiptHeader."BET FN Transfer-to Company" := TransferHeader."BET FN Transfer-to Company";
+        TransferReceiptHeader."Direct Transfer" := TransferHeader."Direct Transfer";
+        TransferReceiptHeader."BET FN Return Reason Code" := TransferHeader."BET FN Return Reason Code";
 
     end;
 

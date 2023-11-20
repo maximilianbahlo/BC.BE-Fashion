@@ -12,7 +12,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     // BEDAV THK 28.02.17 Ticket 866: Zu-/Abschläge per IC
     // beterna IC TB 04.09.17 #1000 in Fkt. SalesLineCheckChange die Prüfungen angepasst
     // beterna CLI 13.05.19 Code-Isolierung: Funktionsaufrufe angepasst
-    // beterna KWE 26.07.2019 - UpdateICDocsFromSourceDoc() SalesHeaderFunctions_LC verwendet
+    // beterna KWE 26.07.2019 - UpdateICDocsFromSourceDoc() SalesHeaderFunctions verwendet
     // beterna CLI 07.08.19 Code-Isolierung: Funktionsaufruf SetIsCalledByICUpdate_FN wegen Nichtverwendung gelöscht
     // beterna CLI 09.08.19 Code-Isolierung: Kennzeichen "Allow Overship" in TAB7316 setzen (Fkt. CreateWhseRcptLine)
 
@@ -23,394 +23,398 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         CallCompleteICInboxAction(Rec);
     end;
 
-    procedure CheckIfInboxTransIsSalesOrder(ICInboxTransaction_PT: Record "IC Inbox Transaction"): Boolean
-    begin
-        exit((ICInboxTransaction_PT."Document Type" = ICInboxTransaction_PT."Document Type"::Order) and
-          (ICInboxTransaction_PT."Source Type" = ICInboxTransaction_PT."Source Type"::"Sales Document") and
-          (ICInboxTransaction_PT."Line Action" = ICInboxTransaction_PT."Line Action"::Accept));
-    end;
-
-    procedure CheckIfInboxTransIsPurchRcpt(ICInboxTransaction_PT: Record "IC Inbox Transaction"): Boolean
-    begin
-        // statt "Document Type" - eigene FN-Typen
-        exit((ICInboxTransaction_PT."Document Type" = ICInboxTransaction_PT."Document Type"::"BET FN Posted Shipment/Receipt") and
-          (ICInboxTransaction_PT."Source Type" = ICInboxTransaction_PT."Source Type"::"Purchase Document") and
-          (ICInboxTransaction_PT."Line Action" = ICInboxTransaction_PT."Line Action"::Accept));
-    end;
-
-    procedure CheckIfInboxTransIsInvoice(ICInboxTransaction_PT: Record "IC Inbox Transaction"): Boolean
-    begin
-        exit((ICInboxTransaction_PT."Document Type" = ICInboxTransaction_PT."Document Type"::Invoice) and
-          (ICInboxTransaction_PT."Source Type" = ICInboxTransaction_PT."Source Type"::"Purchase Document") and
-          (ICInboxTransaction_PT."Line Action" = ICInboxTransaction_PT."Line Action"::Accept));
-    end;
-
-    procedure CheckIfInboxTransIsRetRcpt(ICInboxTransaction_PT: Record "IC Inbox Transaction"): Boolean
-    begin
-        // statt "Document Type" - eigene FN-Typen
-        exit((ICInboxTransaction_PT."Document Type" = ICInboxTransaction_PT."Document Type"::"BET FN Posted Return Shpt/Rcpt") and
-          (ICInboxTransaction_PT."Source Type" = ICInboxTransaction_PT."Source Type"::"Sales Document") and
-          (ICInboxTransaction_PT."Line Action" = ICInboxTransaction_PT."Line Action"::Accept));
-    end;
-
-    procedure CheckIfInboxTransIsRetShpmt(ICInboxTransaction_PT: Record "IC Inbox Transaction"): Boolean
-    begin
-        // statt "Document Type" - eigene FN-Typen
-        exit((ICInboxTransaction_PT."Document Type" = ICInboxTransaction_PT."Document Type"::"BET FN Posted Return Shpt/Rcpt") and
-          (ICInboxTransaction_PT."Source Type" = ICInboxTransaction_PT."Source Type"::"Purchase Document") and
-          (ICInboxTransaction_PT."Line Action" = ICInboxTransaction_PT."Line Action"::Accept));
-    end;
-
-    procedure CheckIfInboxTransIsCrMemo(ICInboxTransaction_PT: Record "IC Inbox Transaction"): Boolean
-    begin
-        exit((ICInboxTransaction_PT."Document Type" = ICInboxTransaction_PT."Document Type"::"Credit Memo") and
-          (ICInboxTransaction_PT."Source Type" = ICInboxTransaction_PT."Source Type"::"Purchase Document") and
-          (ICInboxTransaction_PT."Line Action" = ICInboxTransaction_PT."Line Action"::Accept));
-    end;
-
-    procedure CheckIfInboxTransIsPurchOrder(ICInboxTransaction_PT: Record "IC Inbox Transaction"): Boolean
-    begin
-        exit((ICInboxTransaction_PT."Document Type" = ICInboxTransaction_PT."Document Type"::Order) and
-          (ICInboxTransaction_PT."Source Type" = ICInboxTransaction_PT."Source Type"::"Purchase Document") and
-          (ICInboxTransaction_PT."Line Action" = ICInboxTransaction_PT."Line Action"::Accept));
-    end;
-
-    procedure GetICPartner(ICPartnerCode_P: Code[20]; var ICPartner_PT: Record "IC Partner")
-    begin
-        ICPartner_PT.Get(ICPartnerCode_P);
-        ICPartner_PT.TestField("Inbox Type", ICPartner_PT."Inbox Type"::Database);
-        ICPartner_PT.TestField("Inbox Details");
-    end;
-
-    procedure UpdateICDocsFromSourceDoc(ICInboxTransaction_PT: Record "IC Inbox Transaction")
     var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        SourceFashionSetup_LT: Record "BET FN Fashion Setup";
-        GLSetup_LT: Record "General Ledger Setup";
-        SourceGLSetup_LT: Record "General Ledger Setup";
-        ICPartner_LT: Record "IC Partner";
-        PurchHeader_LT: Record "Purchase Header";
-        SourcePurchHeader_LT: Record "Purchase Header";
-        SourcePurchLine_LT: Record "Purchase Line";
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
-        SalesLineForDelete_LT: Record "Sales Line";
-        BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
-        SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
-        ReleaseSalesDocument_LC: Codeunit "Release Sales Document";
-        AtLeastOneLineCreated_L: Boolean;
+        BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
+        GotFashionICSetup: Boolean;
+
+    procedure CheckIfInboxTransIsSalesOrder(ICInboxTransaction: Record "IC Inbox Transaction"): Boolean
     begin
-        GetICPartner(ICInboxTransaction_PT."IC Partner Code", ICPartner_LT);
+        exit((ICInboxTransaction."Document Type" = ICInboxTransaction."Document Type"::Order) and
+          (ICInboxTransaction."Source Type" = ICInboxTransaction."Source Type"::"Sales Document") and
+          (ICInboxTransaction."Line Action" = ICInboxTransaction."Line Action"::Accept));
+    end;
 
-        if ICInboxTransaction_PT."BET FN Delete Sales Order No" <> '' then begin
-            SalesLine_LT.Reset();
-            SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
-            SalesLine_LT.SetRange("Document Type", SalesLine_LT."Document Type"::Order);
-            SalesLine_LT.SetRange("Document No.", ICInboxTransaction_PT."BET FN Delete Sales Order No");
-            SalesLine_LT.SetFilter("Purchase Order No.", '<>%1', '');
+    procedure CheckIfInboxTransIsPurchRcpt(ICInboxTransaction: Record "IC Inbox Transaction"): Boolean
+    begin
+        // statt "Document Type" - eigene FN-Typen
+        exit((ICInboxTransaction."Document Type" = ICInboxTransaction."Document Type"::"BET FN Posted Shipment/Receipt") and
+          (ICInboxTransaction."Source Type" = ICInboxTransaction."Source Type"::"Purchase Document") and
+          (ICInboxTransaction."Line Action" = ICInboxTransaction."Line Action"::Accept));
+    end;
 
-            if SalesLine_LT.FindFirst() and PurchHeader_LT.Get(PurchHeader_LT."Document Type"::Order,
-                SalesLine_LT."Purchase Order No.")
+    procedure CheckIfInboxTransIsInvoice(ICInboxTransaction: Record "IC Inbox Transaction"): Boolean
+    begin
+        exit((ICInboxTransaction."Document Type" = ICInboxTransaction."Document Type"::Invoice) and
+          (ICInboxTransaction."Source Type" = ICInboxTransaction."Source Type"::"Purchase Document") and
+          (ICInboxTransaction."Line Action" = ICInboxTransaction."Line Action"::Accept));
+    end;
+
+    procedure CheckIfInboxTransIsRetRcpt(ICInboxTransaction: Record "IC Inbox Transaction"): Boolean
+    begin
+        // statt "Document Type" - eigene FN-Typen
+        exit((ICInboxTransaction."Document Type" = ICInboxTransaction."Document Type"::"BET FN Posted Return Shpt/Rcpt") and
+          (ICInboxTransaction."Source Type" = ICInboxTransaction."Source Type"::"Sales Document") and
+          (ICInboxTransaction."Line Action" = ICInboxTransaction."Line Action"::Accept));
+    end;
+
+    procedure CheckIfInboxTransIsRetShpmt(ICInboxTransaction: Record "IC Inbox Transaction"): Boolean
+    begin
+        // statt "Document Type" - eigene FN-Typen
+        exit((ICInboxTransaction."Document Type" = ICInboxTransaction."Document Type"::"BET FN Posted Return Shpt/Rcpt") and
+          (ICInboxTransaction."Source Type" = ICInboxTransaction."Source Type"::"Purchase Document") and
+          (ICInboxTransaction."Line Action" = ICInboxTransaction."Line Action"::Accept));
+    end;
+
+    procedure CheckIfInboxTransIsCrMemo(ICInboxTransaction: Record "IC Inbox Transaction"): Boolean
+    begin
+        exit((ICInboxTransaction."Document Type" = ICInboxTransaction."Document Type"::"Credit Memo") and
+          (ICInboxTransaction."Source Type" = ICInboxTransaction."Source Type"::"Purchase Document") and
+          (ICInboxTransaction."Line Action" = ICInboxTransaction."Line Action"::Accept));
+    end;
+
+    procedure CheckIfInboxTransIsPurchOrder(ICInboxTransaction: Record "IC Inbox Transaction"): Boolean
+    begin
+        exit((ICInboxTransaction."Document Type" = ICInboxTransaction."Document Type"::Order) and
+          (ICInboxTransaction."Source Type" = ICInboxTransaction."Source Type"::"Purchase Document") and
+          (ICInboxTransaction."Line Action" = ICInboxTransaction."Line Action"::Accept));
+    end;
+
+    procedure GetICPartner(ICPartnerCode: Code[20]; var ICPartner: Record "IC Partner")
+    begin
+        ICPartner.Get(ICPartnerCode);
+        ICPartner.TestField("Inbox Type", ICPartner."Inbox Type"::Database);
+        ICPartner.TestField("Inbox Details");
+    end;
+
+    procedure UpdateICDocsFromSourceDoc(ICInboxTransaction: Record "IC Inbox Transaction")
+    var
+        SalesHeader: Record "Sales Header";
+        SourcePurchHeader: Record "Purchase Header";
+        ICPartner: Record "IC Partner";
+        SalesLine: Record "Sales Line";
+        SourcePurchLine: Record "Purchase Line";
+        SalesLineForDelete: Record "Sales Line";
+        PurchaseHeader: Record "Purchase Header";
+        FashionSetup: Record "BET FN Fashion Setup";
+        SourceFashionSetup: Record "BET FN Fashion Setup";
+        SourceGeneralLedgerSetup: Record "General Ledger Setup";
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        ReleaseSalesDocument: Codeunit "Release Sales Document";
+        SalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+        BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
+        AtLeastOneLineCreated: Boolean;
+    begin
+        GetICPartner(ICInboxTransaction."IC Partner Code", ICPartner);
+
+        if ICInboxTransaction."BET FN Delete Sales Order No" <> '' then begin
+            SalesLine.Reset();
+            SalesLine.SetCurrentKey("Document No.", "Line No.", "Document Type");
+            SalesLine.SetRange("Document Type", SalesLine."Document Type"::Order);
+            SalesLine.SetRange("Document No.", ICInboxTransaction."BET FN Delete Sales Order No");
+            SalesLine.SetFilter("Purchase Order No.", '<>%1', '');
+
+            if SalesLine.FindFirst() and PurchaseHeader.Get(PurchaseHeader."Document Type"::Order,
+                SalesLine."Purchase Order No.")
             then
-                PurchHeader_LT.Delete(true);
+                PurchaseHeader.Delete(true);
 
-            SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, ICInboxTransaction_PT."BET FN Delete Sales Order No");
-            SalesHeaderFunctions_LC.UpdatePmtDiscDate_FN(SalesHeader_LT);
-            SalesHeader_LT.Delete(true);
+            SalesHeader.Get(SalesHeader."Document Type"::Order, ICInboxTransaction."BET FN Delete Sales Order No");
+            SalesHeaderFunctions.UpdatePmtDiscDate_FN(SalesHeader);
+            SalesHeader.Delete(true);
 
             exit;
         end;
 
-        FashionSetup_LT.Get();
+        FashionSetup.Get();
 
-        SourceFashionSetup_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-        SourceFashionSetup_LT.Get();
+        SourceFashionSetup.ChangeCompany(ICPartner."Inbox Details");
+        SourceFashionSetup.Get();
 
-        SourceGLSetup_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-        SourceGLSetup_LT.Get();
+        SourceGeneralLedgerSetup.ChangeCompany(ICPartner."Inbox Details");
+        SourceGeneralLedgerSetup.Get();
 
-        GLSetup_LT.Get();
+        GeneralLedgerSetup.Get();
 
-        SourcePurchHeader_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-        SourcePurchHeader_LT.Get(SourcePurchHeader_LT."Document Type"::Order, ICInboxTransaction_PT."Document No.");
-        if SourcePurchHeader_LT."BET FN Intercompany Dest Co" <> '' then begin
-            SalesHeader_LT.Get(SourcePurchHeader_LT."BET FN Intercompany Dest Subt", SourcePurchHeader_LT."BET FN Intercompany Dest No");
+        SourcePurchHeader.ChangeCompany(ICPartner."Inbox Details");
+        SourcePurchHeader.Get(SourcePurchHeader."Document Type"::Order, ICInboxTransaction."Document No.");
+        if SourcePurchHeader."BET FN Intercompany Dest Co" <> '' then begin
+            SalesHeader.Get(SourcePurchHeader."BET FN Intercompany Dest Subt", SourcePurchHeader."BET FN Intercompany Dest No");
 
-            SalesHeader_LT.TestField("BET FN Intercompany Source No", SourcePurchHeader_LT."No.");
+            SalesHeader.TestField("BET FN Intercompany Source No", SourcePurchHeader."No.");
 
-            ReleaseSalesDocument_LC.Reopen(SalesHeader_LT);
-            if BETFNICDSSalesMgt.IsOnlyReOpenForICDropShipping(SalesHeader_LT, ICInboxTransaction_PT) then
+            ReleaseSalesDocument.Reopen(SalesHeader);
+            if BETFNICDSSalesMgt.IsOnlyReOpenForICDropShipping(SalesHeader, ICInboxTransaction) then
                 exit;
-            UpdateICSalesHeader(SalesHeader_LT, SourcePurchHeader_LT, ICPartner_LT."Inbox Details");
+            UpdateICSalesHeader(SalesHeader, SourcePurchHeader, ICPartner."Inbox Details");
         end else begin
-            SalesHeader_LT.SetHideValidationDialog(true);
-            SalesHeader_LT.Init();
-            SalesHeader_LT."Document Type" := SalesHeader_LT."Document Type"::Order;
-            SalesHeader_LT."No." := '';
-            SalesHeader_LT.Insert(true);
+            SalesHeader.SetHideValidationDialog(true);
+            SalesHeader.Init();
+            SalesHeader."Document Type" := SalesHeader."Document Type"::Order;
+            SalesHeader."No." := '';
+            SalesHeader.Insert(true);
 
-            if SalesHeader_LT."Posting Date" <> SourcePurchHeader_LT."Posting Date" then
-                SalesHeader_LT.Validate("Posting Date", SourcePurchHeader_LT."Posting Date");
+            if SalesHeader."Posting Date" <> SourcePurchHeader."Posting Date" then
+                SalesHeader.Validate("Posting Date", SourcePurchHeader."Posting Date");
 
-            if SalesHeader_LT."Document Date" <> SourcePurchHeader_LT."Document Date" then
-                SalesHeader_LT.Validate("Document Date", SourcePurchHeader_LT."Document Date");
+            if SalesHeader."Document Date" <> SourcePurchHeader."Document Date" then
+                SalesHeader.Validate("Document Date", SourcePurchHeader."Document Date");
 
-            SalesHeader_LT.Validate("IC Direction", SalesHeader_LT."IC Direction"::Outgoing);
-            SalesHeader_LT.Validate("Sell-to Customer No.", ICPartner_LT."Customer No.");
-            SalesHeader_LT.TestField("Location Code");
+            SalesHeader.Validate("IC Direction", SalesHeader."IC Direction"::Outgoing);
+            SalesHeader.Validate("Sell-to Customer No.", ICPartner."Customer No.");
+            SalesHeader.TestField("Location Code");
 
-            if (SourcePurchHeader_LT."Currency Code" = '') then begin
-                if (SourceGLSetup_LT."LCY Code" <> GLSetup_LT."LCY Code") then
-                    SalesHeader_LT.Validate("Currency Code", SourceGLSetup_LT."LCY Code")
+            if (SourcePurchHeader."Currency Code" = '') then begin
+                if (SourceGeneralLedgerSetup."LCY Code" <> GeneralLedgerSetup."LCY Code") then
+                    SalesHeader.Validate("Currency Code", SourceGeneralLedgerSetup."LCY Code")
                 else
-                    SalesHeader_LT.Validate("Currency Code", '');
+                    SalesHeader.Validate("Currency Code", '');
             end else
-                if SourcePurchHeader_LT."Currency Code" <> GLSetup_LT."LCY Code" then
-                    SalesHeader_LT.Validate("Currency Code", SourcePurchHeader_LT."Currency Code")
+                if SourcePurchHeader."Currency Code" <> GeneralLedgerSetup."LCY Code" then
+                    SalesHeader.Validate("Currency Code", SourcePurchHeader."Currency Code")
                 else
-                    SalesHeader_LT.Validate("Currency Code", '');
+                    SalesHeader.Validate("Currency Code", '');
 
-            SalesHeader_LT.Validate("Shipment Date", SourcePurchHeader_LT."Expected Receipt Date");
+            SalesHeader.Validate("Shipment Date", SourcePurchHeader."Expected Receipt Date");
 
-            SalesHeader_LT."BET FN Order Season" := SourcePurchHeader_LT."BET FN Order Season";
+            SalesHeader."BET FN Order Season" := SourcePurchHeader."BET FN Order Season";
 
-            SalesHeader_LT."BET FN Intercompany Source Co" := ICPartner_LT."Inbox Details";
-            SalesHeader_LT."BET FN Intercompany Src Subt" := SourcePurchHeader_LT."Document Type".AsInteger();
-            SalesHeader_LT."BET FN Intercompany Source No" := SourcePurchHeader_LT."No.";
+            SalesHeader."BET FN Intercompany Source Co" := ICPartner."Inbox Details";
+            SalesHeader."BET FN Intercompany Src Subt" := SourcePurchHeader."Document Type".AsInteger();
+            SalesHeader."BET FN Intercompany Source No" := SourcePurchHeader."No.";
 
-            case SourcePurchHeader_LT."BET FN Order Type Variable" of
-                SourceFashionSetup_LT."Purch. Preorder Order Type":
-                    SalesHeader_LT."BET FN Order Type Variable" := FashionSetup_LT."Sales Preorder Order Type";
-                SourceFashionSetup_LT."Purch. Reorder Order Type":
-                    SalesHeader_LT."BET FN Order Type Variable" := FashionSetup_LT."Sales Reorder Order Type";
+            case SourcePurchHeader."BET FN Order Type Variable" of
+                SourceFashionSetup."Purch. Preorder Order Type":
+                    SalesHeader."BET FN Order Type Variable" := FashionSetup."Sales Preorder Order Type";
+                SourceFashionSetup."Purch. Reorder Order Type":
+                    SalesHeader."BET FN Order Type Variable" := FashionSetup."Sales Reorder Order Type";
             end;
-            BETFNICDSSalesMgt.CallSetSalesHeaderFieldsFromSourceSalesHeader(SalesHeader_LT, SourcePurchHeader_LT);
-            OnBeforeModifyCreatedSalesHeader_UpdateICDocsFromSourceDoc(SalesHeader_LT, SourcePurchHeader_LT, ICInboxTransaction_PT);
-            SalesHeader_LT.Modify();
+            BETFNICDSSalesMgt.CallSetSalesHeaderFieldsFromSourceSalesHeader(SalesHeader, SourcePurchHeader);
+            OnBeforeModifyCreatedSalesHeader_UpdateICDocsFromSourceDoc(SalesHeader, SourcePurchHeader, ICInboxTransaction);
+            SalesHeader.Modify();
 
-            SourcePurchHeader_LT."BET FN Intercompany Dest Co" := CompanyName();
-            SourcePurchHeader_LT."BET FN Intercompany Dest Subt" := SalesHeader_LT."Document Type".AsInteger();
-            SourcePurchHeader_LT."BET FN Intercompany Dest No" := SalesHeader_LT."No.";
-            SourcePurchHeader_LT.Modify();
+            SourcePurchHeader."BET FN Intercompany Dest Co" := CompanyName();
+            SourcePurchHeader."BET FN Intercompany Dest Subt" := SalesHeader."Document Type".AsInteger();
+            SourcePurchHeader."BET FN Intercompany Dest No" := SalesHeader."No.";
+            SourcePurchHeader.Modify();
         end;
 
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
-        SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
-        if SalesLine_LT.FindSet(true) then
+        SalesLine.Reset();
+        SalesLine.SetCurrentKey("Document No.", "Line No.", "Document Type");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        if SalesLine.FindSet(true) then
             repeat
-                SourcePurchLine_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-                if not SourcePurchLine_LT.Get(Enum::"Purchase Document Type".FromInteger(SalesLine_LT."BET FN Intercompany Src Subt"), SalesLine_LT."BET FN Intercompany Source No", SalesLine_LT."BET FN Intercompany Src Ln No") then begin
-                    SalesLineForDelete_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.", SalesLine_LT."Line No.");
-                    SalesLineForDelete_LT.Delete(true);
+                SourcePurchLine.ChangeCompany(ICPartner."Inbox Details");
+                if not SourcePurchLine.Get(Enum::"Purchase Document Type".FromInteger(SalesLine."BET FN Intercompany Src Subt"), SalesLine."BET FN Intercompany Source No", SalesLine."BET FN Intercompany Src Ln No") then begin
+                    SalesLineForDelete.Get(SalesLine."Document Type", SalesLine."Document No.", SalesLine."Line No.");
+                    SalesLineForDelete.Delete(true);
                 end;
-            until SalesLine_LT.Next() = 0;
+            until SalesLine.Next() = 0;
 
-        SourcePurchLine_LT.Reset();
-        SourcePurchLine_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-        SourcePurchLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
-        SourcePurchLine_LT.SetRange("Document Type", SourcePurchHeader_LT."Document Type");
-        SourcePurchLine_LT.SetRange("Document No.", SourcePurchHeader_LT."No.");
-        if SourcePurchLine_LT.FindSet(true) then
+        SourcePurchLine.Reset();
+        SourcePurchLine.ChangeCompany(ICPartner."Inbox Details");
+        SourcePurchLine.SetCurrentKey("Document No.", "Line No.", "Document Type");
+        SourcePurchLine.SetRange("Document Type", SourcePurchHeader."Document Type");
+        SourcePurchLine.SetRange("Document No.", SourcePurchHeader."No.");
+        if SourcePurchLine.FindSet(true) then
             repeat
-                if SourcePurchLine_LT."BET FN Intercompany Dest Co" <> '' then begin
-                    SalesLine_LT.Get(SourcePurchLine_LT."BET FN Intercompany Dest Subt", SourcePurchLine_LT."BET FN Intercompany Dest No", SourcePurchLine_LT."BET FN Intercompany Dest Ln No");
-                    UpdateICSalesLine(SalesLine_LT, SourcePurchLine_LT);
+                if SourcePurchLine."BET FN Intercompany Dest Co" <> '' then begin
+                    SalesLine.Get(SourcePurchLine."BET FN Intercompany Dest Subt", SourcePurchLine."BET FN Intercompany Dest No", SourcePurchLine."BET FN Intercompany Dest Ln No");
+                    UpdateICSalesLine(SalesLine, SourcePurchLine);
                 end else begin
-                    if SalesLine_LT.Get(SalesHeader_LT."Document Type", SalesHeader_LT."No.", SourcePurchLine_LT."Line No.") then begin
-                        SalesLineForDelete_LT.Get(SalesLine_LT."Document Type", SalesLine_LT."Document No.", SalesLine_LT."Line No.");
-                        SalesLineForDelete_LT.Delete(true);
+                    if SalesLine.Get(SalesHeader."Document Type", SalesHeader."No.", SourcePurchLine."Line No.") then begin
+                        SalesLineForDelete.Get(SalesLine."Document Type", SalesLine."Document No.", SalesLine."Line No.");
+                        SalesLineForDelete.Delete(true);
                     end;
 
-                    SalesLine_LT.SetHideValidationDialog(true);
-                    SalesLine_LT.Init();
-                    SalesLine_LT."Document Type" := SalesHeader_LT."Document Type";
-                    SalesLine_LT."Document No." := SalesHeader_LT."No.";
-                    SalesLine_LT."Line No." := SourcePurchLine_LT."Line No.";
-                    SalesLine_LT.Insert(true);
+                    SalesLine.SetHideValidationDialog(true);
+                    SalesLine.Init();
+                    SalesLine."Document Type" := SalesHeader."Document Type";
+                    SalesLine."Document No." := SalesHeader."No.";
+                    SalesLine."Line No." := SourcePurchLine."Line No.";
+                    SalesLine.Insert(true);
 
-                    SalesLine_LT.Validate(Type, SourcePurchLine_LT.Type);
-                    SalesLine_LT.Validate("No.", SourcePurchLine_LT."No.");
-                    SalesLine_LT.Validate("Variant Code", SourcePurchLine_LT."Variant Code");
+                    SalesLine.Validate(Type, SourcePurchLine.Type);
+                    SalesLine.Validate("No.", SourcePurchLine."No.");
+                    SalesLine.Validate("Variant Code", SourcePurchLine."Variant Code");
 
                     // MIGRATION
-                    // SalesLine_LT."Quantity Shipped" := SourcePurchLine_LT."Quantity Received";
-                    // SalesLine_LT."Quantity Invoiced" := SourcePurchLine_LT."Quantity Invoiced";
+                    // SalesLine."Quantity Shipped" := SourcePurchLine."Quantity Received";
+                    // SalesLine."Quantity Invoiced" := SourcePurchLine."Quantity Invoiced";
 
-                    // SalesLine_LT."Qty. Shipped (Base)" := SourcePurchLine_LT."Qty. Received (Base)";
-                    // SalesLine_LT."Qty. Invoiced (Base)" := SourcePurchLine_LT."Qty. Invoiced (Base)";
+                    // SalesLine."Qty. Shipped (Base)" := SourcePurchLine."Qty. Received (Base)";
+                    // SalesLine."Qty. Invoiced (Base)" := SourcePurchLine."Qty. Invoiced (Base)";
 
 
-                    SalesLine_LT.Validate(Quantity, SourcePurchLine_LT.Quantity);
-                    SalesLine_LT.Validate("Unit Price", SourcePurchLine_LT."Direct Unit Cost");
-                    SalesLine_LT.Validate("Line Discount %", SourcePurchLine_LT."Line Discount %");
+                    SalesLine.Validate(Quantity, SourcePurchLine.Quantity);
+                    SalesLine.Validate("Unit Price", SourcePurchLine."Direct Unit Cost");
+                    SalesLine.Validate("Line Discount %", SourcePurchLine."Line Discount %");
 
-                    if SalesLine_LT.Quantity <> 0 then
-                        SalesLine_LT.Validate("Inv. Discount Amount", SourcePurchLine_LT."Inv. Discount Amount");
+                    if SalesLine.Quantity <> 0 then
+                        SalesLine.Validate("Inv. Discount Amount", SourcePurchLine."Inv. Discount Amount");
 
-                    SalesLine_LT.Validate("Shipment Date", SourcePurchLine_LT."Expected Receipt Date");
+                    SalesLine.Validate("Shipment Date", SourcePurchLine."Expected Receipt Date");
 
-                    SalesLine_LT."BET FN Intercompany Source Co" := ICPartner_LT."Inbox Details";
-                    SalesLine_LT."BET FN Intercompany Src Subt" := SourcePurchLine_LT."Document Type".AsInteger();
-                    SalesLine_LT."BET FN Intercompany Source No" := SourcePurchLine_LT."Document No.";
-                    SalesLine_LT."BET FN Intercompany Src Ln No" := SourcePurchLine_LT."Line No.";
-                    BETFNICDSSalesMgt.CallSetSalesLineFieldsFromSourceSalesLine(SalesHeader_LT, SalesLine_LT, SourcePurchLine_LT);
-                    OnBeforeModifyCreatedSalesLine_UpdateICDocsFromSourceDoc(SalesLine_LT, SourcePurchLine_LT, ICInboxTransaction_PT);
-                    SalesLine_LT.Modify();
+                    SalesLine."BET FN Intercompany Source Co" := ICPartner."Inbox Details";
+                    SalesLine."BET FN Intercompany Src Subt" := SourcePurchLine."Document Type".AsInteger();
+                    SalesLine."BET FN Intercompany Source No" := SourcePurchLine."Document No.";
+                    SalesLine."BET FN Intercompany Src Ln No" := SourcePurchLine."Line No.";
+                    BETFNICDSSalesMgt.CallSetSalesLineFieldsFromSourceSalesLine(SalesHeader, SalesLine, SourcePurchLine);
+                    OnBeforeModifyCreatedSalesLine_UpdateICDocsFromSourceDoc(SalesLine, SourcePurchLine, ICInboxTransaction);
+                    SalesLine.Modify();
 
-                    SourcePurchLine_LT."BET FN Intercompany Dest Co" := CompanyName();
-                    SourcePurchLine_LT."BET FN Intercompany Dest Subt" := SalesLine_LT."Document Type".AsInteger();
-                    SourcePurchLine_LT."BET FN Intercompany Dest No" := SalesLine_LT."Document No.";
-                    SourcePurchLine_LT."BET FN Intercompany Dest Ln No" := SalesLine_LT."Line No.";
-                    SourcePurchLine_LT.Modify();
+                    SourcePurchLine."BET FN Intercompany Dest Co" := CompanyName();
+                    SourcePurchLine."BET FN Intercompany Dest Subt" := SalesLine."Document Type".AsInteger();
+                    SourcePurchLine."BET FN Intercompany Dest No" := SalesLine."Document No.";
+                    SourcePurchLine."BET FN Intercompany Dest Ln No" := SalesLine."Line No.";
+                    SourcePurchLine.Modify();
 
-                    AtLeastOneLineCreated_L := true;
+                    AtLeastOneLineCreated := true;
                 end;
 
                 // BEDAV USC 17.10.14...
-                // SalesLine_LT.TestField("VAT %",SourcePurchLine_LT."VAT %");
-                SalesLine_LT.TestField("VAT Calculation Type", SourcePurchLine_LT."VAT Calculation Type");
-                if SalesLine_LT."VAT Calculation Type" <> SalesLine_LT."VAT Calculation Type"::"Reverse Charge VAT" then
-                    SalesLine_LT.TestField("VAT %", SourcePurchLine_LT."VAT %");
+                // SalesLine.TestField("VAT %",SourcePurchLine."VAT %");
+                SalesLine.TestField("VAT Calculation Type", SourcePurchLine."VAT Calculation Type");
+                if SalesLine."VAT Calculation Type" <> SalesLine."VAT Calculation Type"::"Reverse Charge VAT" then
+                    SalesLine.TestField("VAT %", SourcePurchLine."VAT %");
             // ..BEDAV USC 17.10.14
-            until SourcePurchLine_LT.Next() = 0;
+            until SourcePurchLine.Next() = 0;
 
-        ReleaseSalesDocument_LC.Run(SalesHeader_LT);
+        ReleaseSalesDocument.Run(SalesHeader);
     end;
 
-    procedure SendICPurchOrder(PurchHeader_PT: Record "Purchase Header"; IsDelete_P: Boolean)
+    procedure SendICPurchOrder(PurchHeader: Record "Purchase Header"; IsDelete: Boolean)
     var
-        ICOutboxTransaction_LT: Record "IC Outbox Transaction";
-        ICOutboxExportFunctions_LC: Codeunit "BET FN IC Outbx Expt Funcs";
+        ICOutboxTransaction: Record "IC Outbox Transaction";
+        ICOutboxExportFunctions: Codeunit "BET FN IC Outbx Expt Funcs";
     begin
-        if (PurchHeader_PT."Document Type" <> PurchHeader_PT."Document Type"::Order) or
-           (PurchHeader_PT."Buy-from IC Partner Code" = '')
+        if (PurchHeader."Document Type" <> PurchHeader."Document Type"::Order) or
+           (PurchHeader."Buy-from IC Partner Code" = '')
         then
             exit;
 
-        CheckPurchHeaderLocationCode(PurchHeader_PT);
-        CheckForInbTransBeforeCreatePu(PurchHeader_PT);
+        CheckPurchHeaderLocationCode(PurchHeader);
+        CheckForInbTransBeforeCreatePu(PurchHeader);
 
-        SendPurchDoc_FN(PurchHeader_PT, false, IsDelete_P, ICOutboxTransaction_LT);
+        SendPurchDoc_FN(PurchHeader, false, IsDelete, ICOutboxTransaction);
 
-        ICOutboxTransaction_LT."Line Action" := ICOutboxTransaction_LT."Line Action"::"Send to IC Partner";
+        ICOutboxTransaction."Line Action" := ICOutboxTransaction."Line Action"::"Send to IC Partner";
 
-        if IsDelete_P then
-            ICOutboxTransaction_LT."BET FN Delete Sales Order No" := PurchHeader_PT."BET FN Intercompany Dest No";
+        if IsDelete then
+            ICOutboxTransaction."BET FN Delete Sales Order No" := PurchHeader."BET FN Intercompany Dest No";
 
-        ICOutboxTransaction_LT.Modify();
+        ICOutboxTransaction.Modify();
 
-        ICOutboxTransaction_LT.SetRecFilter();
-        ICOutboxExportFunctions_LC.CallSendToInternalPartner_FN(ICOutboxTransaction_LT);  // beterna CLI 13.05.19
+        ICOutboxTransaction.SetRecFilter();
+        ICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);  // beterna CLI 13.05.19
     end;
 
-    procedure SendPurchDoc_FN(var PurchHeader_PT: Record "Purchase Header"; Post_P: Boolean; IsDelete_P: Boolean; var ICOutboxTransaction_PT: Record "IC Outbox Transaction")
+    procedure SendPurchDoc_FN(var PurchHeader: Record "Purchase Header"; Post: Boolean; IsDelete: Boolean; var ICOutboxTransaction: Record "IC Outbox Transaction")
     var
-        ICPartner_LT: Record "IC Partner";
+        ICPartner: Record "IC Partner";
         YouCannotSendICDocumentErr: Label 'You cannot send IC document because %1 %2 has %3 %4.', Comment = '%1 %2 %3 %4';
     begin
         // beterna SKe 02.07.2019
-        // Ersetzt die Verwendung von COD427 ICInboxOutboxMgt SendPurchDoc(), da FN-Funktionalität "IsDelete_P" dort nicht beachtet werden kann.
-        PurchHeader_PT.TestField("Send IC Document");
-        ICPartner_LT.Get(PurchHeader_PT."Buy-from IC Partner Code");
-        if ICPartner_LT."Inbox Type" = ICPartner_LT."Inbox Type"::"No IC Transfer" then
-            if Post_P then
+        // Ersetzt die Verwendung von COD427 ICInboxOutboxMgt SendPurchDoc(), da FN-Funktionalität "IsDelete" dort nicht beachtet werden kann.
+        PurchHeader.TestField("Send IC Document");
+        ICPartner.Get(PurchHeader."Buy-from IC Partner Code");
+        if ICPartner."Inbox Type" = ICPartner."Inbox Type"::"No IC Transfer" then
+            if Post then
                 exit
             else
-                Error(YouCannotSendICDocumentErr, ICPartner_LT.TableCaption(), ICPartner_LT.Code, ICPartner_LT.FieldCaption("Inbox Type"), ICPartner_LT."Inbox Type");
-        ICPartner_LT.TestField(Blocked, false);
-        if not Post_P and not IsDelete_P then
-            Codeunit.Run(Codeunit::"Release Purchase Document", PurchHeader_PT);
-        CreateOutboxPurchDocTrans_FN(PurchHeader_PT, false, Post_P, IsDelete_P, ICOutboxTransaction_PT);
+                Error(YouCannotSendICDocumentErr, ICPartner.TableCaption(), ICPartner.Code, ICPartner.FieldCaption("Inbox Type"), ICPartner."Inbox Type");
+        ICPartner.TestField(Blocked, false);
+        if not Post and not IsDelete then
+            Codeunit.Run(Codeunit::"Release Purchase Document", PurchHeader);
+        CreateOutboxPurchDocTrans_FN(PurchHeader, false, Post, IsDelete, ICOutboxTransaction);
     end;
 
-    procedure CreateOutboxPurchDocTrans_FN(PurchHeader_PT: Record "Purchase Header"; Rejection_P: Boolean; Post_P: Boolean; IsDelete_P: Boolean; var ICOutboxTransaction_PT: Record "IC Outbox Transaction")
+    procedure CreateOutboxPurchDocTrans_FN(PurchaseHeader: Record "Purchase Header"; Rejection: Boolean; Post: Boolean; IsDelete: Boolean; var ICOutboxTransaction: Record "IC Outbox Transaction")
     var
-        GLSetup_LT: Record "General Ledger Setup";
-        Vendor_LT: Record Vendor;
-        TransactionNo_L: Integer;
+        Vendor: Record Vendor;
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        TransactionNo: Integer;
     begin
         // beterna SKe 02.07.2019
         // Ersetzt die Verwendung von COD427 ICInboxOutboxMgt CreateOutboxPurchDocTrans()
-        GLSetup_LT.Get();
-        GLSetup_LT.LockTable();
-        TransactionNo_L := GLSetup_LT."Last IC Transaction No." + 1;
-        GLSetup_LT."Last IC Transaction No." := TransactionNo_L;
-        GLSetup_LT.Modify();
-        Vendor_LT.Get(PurchHeader_PT."Buy-from Vendor No.");
-        Vendor_LT.CheckBlockedVendOnDocs(Vendor_LT, false);
-        ICOutboxTransaction_PT.Init();
-        ICOutboxTransaction_PT."Transaction No." := TransactionNo_L;
-        ICOutboxTransaction_PT."IC Partner Code" := Vendor_LT."IC Partner Code";
-        ICOutboxTransaction_PT."Source Type" := ICOutboxTransaction_PT."Source Type"::"Purchase Document";
-        case PurchHeader_PT."Document Type" of
-            PurchHeader_PT."Document Type"::Order:
-                ICOutboxTransaction_PT."Document Type" := ICOutboxTransaction_PT."Document Type"::Order;
-            PurchHeader_PT."Document Type"::Invoice:
-                ICOutboxTransaction_PT."Document Type" := ICOutboxTransaction_PT."Document Type"::Invoice;
-            PurchHeader_PT."Document Type"::"Credit Memo":
-                ICOutboxTransaction_PT."Document Type" := ICOutboxTransaction_PT."Document Type"::"Credit Memo";
-            PurchHeader_PT."Document Type"::"Return Order":
-                ICOutboxTransaction_PT."Document Type" := ICOutboxTransaction_PT."Document Type"::"Return Order";
+        GeneralLedgerSetup.Get();
+        GeneralLedgerSetup.LockTable();
+        TransactionNo := GeneralLedgerSetup."Last IC Transaction No." + 1;
+        GeneralLedgerSetup."Last IC Transaction No." := TransactionNo;
+        GeneralLedgerSetup.Modify();
+        Vendor.Get(PurchaseHeader."Buy-from Vendor No.");
+        Vendor.CheckBlockedVendOnDocs(Vendor, false);
+        ICOutboxTransaction.Init();
+        ICOutboxTransaction."Transaction No." := TransactionNo;
+        ICOutboxTransaction."IC Partner Code" := Vendor."IC Partner Code";
+        ICOutboxTransaction."Source Type" := ICOutboxTransaction."Source Type"::"Purchase Document";
+        case PurchaseHeader."Document Type" of
+            PurchaseHeader."Document Type"::Order:
+                ICOutboxTransaction."Document Type" := ICOutboxTransaction."Document Type"::Order;
+            PurchaseHeader."Document Type"::Invoice:
+                ICOutboxTransaction."Document Type" := ICOutboxTransaction."Document Type"::Invoice;
+            PurchaseHeader."Document Type"::"Credit Memo":
+                ICOutboxTransaction."Document Type" := ICOutboxTransaction."Document Type"::"Credit Memo";
+            PurchaseHeader."Document Type"::"Return Order":
+                ICOutboxTransaction."Document Type" := ICOutboxTransaction."Document Type"::"Return Order";
         end;
-        ICOutboxTransaction_PT."Document No." := PurchHeader_PT."No.";
-        ICOutboxTransaction_PT."Posting Date" := PurchHeader_PT."Posting Date";
-        ICOutboxTransaction_PT."Document Date" := PurchHeader_PT."Document Date";
-        if Rejection_P then
-            ICOutboxTransaction_PT."Transaction Source" := ICOutboxTransaction_PT."Transaction Source"::"Rejected by Current Company"
+        ICOutboxTransaction."Document No." := PurchaseHeader."No.";
+        ICOutboxTransaction."Posting Date" := PurchaseHeader."Posting Date";
+        ICOutboxTransaction."Document Date" := PurchaseHeader."Document Date";
+        if Rejection then
+            ICOutboxTransaction."Transaction Source" := ICOutboxTransaction."Transaction Source"::"Rejected by Current Company"
         else
-            ICOutboxTransaction_PT."Transaction Source" := ICOutboxTransaction_PT."Transaction Source"::"Created by Current Company";
+            ICOutboxTransaction."Transaction Source" := ICOutboxTransaction."Transaction Source"::"Created by Current Company";
 
-        ICOutboxTransaction_PT."BET FN ReOpen Sales Document" := PurchHeader_PT."BET FN Reopen Sales Document";
-        PurchHeader_PT."BET FN Reopen Sales Document" := false;
-        ICOutboxTransaction_PT.Insert();
+        ICOutboxTransaction."BET FN ReOpen Sales Document" := PurchaseHeader."BET FN Reopen Sales Document";
+        PurchaseHeader."BET FN Reopen Sales Document" := false;
+        ICOutboxTransaction.Insert();
 
 
-        if not Post_P and not IsDelete_P then begin
-            PurchHeader_PT."IC Status" := PurchHeader_PT."IC Status"::Pending;
-            PurchHeader_PT.Modify();
+        if not Post and not IsDelete then begin
+            PurchaseHeader."IC Status" := PurchaseHeader."IC Status"::Pending;
+            PurchaseHeader.Modify();
         end;
     end;
 
-    procedure CheckForInbTransBeforeCreatePu(PurchHeader_PT: Record "Purchase Header")
+    procedure CheckForInbTransBeforeCreatePu(PurchaseHeader: Record "Purchase Header")
     var
-        InboxTransaction_LT: Record "IC Inbox Transaction";
-        ICPartner_LT: Record "IC Partner";
+        ICInboxTransaction: Record "IC Inbox Transaction";
+        ICPartner: Record "IC Partner";
         ICSetup: Record "IC Setup";
         WaitWhileProcessingFinishesErr: Label '%1 found in company %2. Please wait while the processing finishes.', Comment = '%1 %2';
     begin
-        InboxTransaction_LT.Reset();
-        InboxTransaction_LT.SetCurrentKey("Document No.", "Document Type", "IC Partner Code");
-        InboxTransaction_LT.LockTable();
+        ICInboxTransaction.Reset();
+        ICInboxTransaction.SetCurrentKey("Document No.", "Document Type", "IC Partner Code");
+        ICInboxTransaction.LockTable();
 
-        GetICPartner(PurchHeader_PT."Buy-from IC Partner Code", ICPartner_LT);
-        InboxTransaction_LT.ChangeCompany(ICPartner_LT."Inbox Details");
+        GetICPartner(PurchaseHeader."Buy-from IC Partner Code", ICPartner);
+        ICInboxTransaction.ChangeCompany(ICPartner."Inbox Details");
 
         ICSetup.Get();
-        InboxTransaction_LT.SetRange("IC Partner Code", ICSetup."IC Partner Code");
+        ICInboxTransaction.SetRange("IC Partner Code", ICSetup."IC Partner Code");
 
-        case PurchHeader_PT."Document Type" of
-            PurchHeader_PT."Document Type"::Order:
-                InboxTransaction_LT.SetRange("Document Type", InboxTransaction_LT."Document Type"::Order);
-            PurchHeader_PT."Document Type"::"Return Order":
-                InboxTransaction_LT.SetRange("Document Type", InboxTransaction_LT."Document Type"::"Return Order");
+        case PurchaseHeader."Document Type" of
+            PurchaseHeader."Document Type"::Order:
+                ICInboxTransaction.SetRange("Document Type", ICInboxTransaction."Document Type"::Order);
+            PurchaseHeader."Document Type"::"Return Order":
+                ICInboxTransaction.SetRange("Document Type", ICInboxTransaction."Document Type"::"Return Order");
         end;
 
-        InboxTransaction_LT.SetFilter("Line Action", '<>%1', InboxTransaction_LT."Line Action"::Cancel);   // BEDAV FL 17.09.15
+        ICInboxTransaction.SetFilter("Line Action", '<>%1', ICInboxTransaction."Line Action"::Cancel);   // BEDAV FL 17.09.15
 
-        InboxTransaction_LT.SetRange("Document No.", PurchHeader_PT."No.");
-        if not InboxTransaction_LT.IsEmpty() then
-            Error(WaitWhileProcessingFinishesErr, InboxTransaction_LT.TableCaption(), ICPartner_LT."Inbox Details");
+        ICInboxTransaction.SetRange("Document No.", PurchaseHeader."No.");
+        if not ICInboxTransaction.IsEmpty() then
+            Error(WaitWhileProcessingFinishesErr, ICInboxTransaction.TableCaption(), ICPartner."Inbox Details");
     end;
 
     procedure GetNextInboxTransaction(var ICInboxTransaction_PT: Record "IC Inbox Transaction"): Boolean
     var
-        ICInboxTransaction_LT: Record "IC Inbox Transaction";
+        ICInboxTransaction: Record "IC Inbox Transaction";
     begin
         ICInboxTransaction_PT.Reset();
-        ICInboxTransaction_PT.SetRange("Transaction Source", ICInboxTransaction_LT."Transaction Source"::"Created by Partner");
-        ICInboxTransaction_PT.SetFilter("Line Action", '<>%1', ICInboxTransaction_LT."Line Action"::Cancel);
+        ICInboxTransaction_PT.SetRange("Transaction Source", ICInboxTransaction."Transaction Source"::"Created by Partner");
+        ICInboxTransaction_PT.SetFilter("Line Action", '<>%1', ICInboxTransaction."Line Action"::Cancel);
         ICInboxTransaction_PT.SetRange("BET FN Has Error", false);
         ICInboxTransaction_PT.SetRange("BET FN Park", false);
         if ICInboxTransaction_PT.FindFirst() then
@@ -421,104 +425,104 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     procedure CallCompleteICInboxAction(ICInboxTransaction_PT: Record "IC Inbox Transaction")
     var
-        ICInboxTransaction_LT: Record "IC Inbox Transaction";
-        CompleteICInboxAction_LR: Report "Complete IC Inbox Action";
+        ICInboxTransaction: Record "IC Inbox Transaction";
+        CompleteICInboxAction: Report "Complete IC Inbox Action";
     begin
         ICInboxTransaction_PT.TestField("BET FN Park", false);
-        ICInboxTransaction_LT.Reset();
+        ICInboxTransaction.Reset();
 
         // LockSemaphore; aktuell nicht notwendig (wenn notwendig ggf. siehe NB)
-        ICInboxTransaction_LT.LockTable();
-        if ICInboxTransaction_LT.Find('+') then;
+        ICInboxTransaction.LockTable();
+        if ICInboxTransaction.Find('+') then;
 
-        ICInboxTransaction_LT.SetRange("Transaction No.", ICInboxTransaction_PT."Transaction No.");
-        ICInboxTransaction_LT.SetRange("IC Partner Code", ICInboxTransaction_PT."IC Partner Code");
-        ICInboxTransaction_LT.SetRange("Transaction Source", ICInboxTransaction_PT."Transaction Source");
-        ICInboxTransaction_LT.SetRange("Document Type", ICInboxTransaction_PT."Document Type");
-        ICInboxTransaction_LT.LockTable();
-        if ICInboxTransaction_LT.Find('-') then begin
-            if ICInboxTransaction_LT."Line Action" = ICInboxTransaction_LT."Line Action"::"No Action" then begin
-                ICInboxTransaction_LT."Line Action" := ICInboxTransaction_LT."Line Action"::Accept;
-                ICInboxTransaction_LT.Modify();
+        ICInboxTransaction.SetRange("Transaction No.", ICInboxTransaction_PT."Transaction No.");
+        ICInboxTransaction.SetRange("IC Partner Code", ICInboxTransaction_PT."IC Partner Code");
+        ICInboxTransaction.SetRange("Transaction Source", ICInboxTransaction_PT."Transaction Source");
+        ICInboxTransaction.SetRange("Document Type", ICInboxTransaction_PT."Document Type");
+        ICInboxTransaction.LockTable();
+        if ICInboxTransaction.Find('-') then begin
+            if ICInboxTransaction."Line Action" = ICInboxTransaction."Line Action"::"No Action" then begin
+                ICInboxTransaction."Line Action" := ICInboxTransaction."Line Action"::Accept;
+                ICInboxTransaction.Modify();
             end;
 
-            CompleteICInboxAction_LR.SetTableView(ICInboxTransaction_LT);
-            CompleteICInboxAction_LR.UseRequestPage(false);
-            CompleteICInboxAction_LR.RunModal();
+            CompleteICInboxAction.SetTableView(ICInboxTransaction);
+            CompleteICInboxAction.UseRequestPage(false);
+            CompleteICInboxAction.RunModal();
         end;
     end;
 
-    procedure PurchLineCheckChange(NewPurchLine_PT: Record "Purchase Line"; ChangedFieldNo_P: Integer)
+    procedure PurchLineCheckChange(NewPurchaseLine: Record "Purchase Line"; ChangedFieldNo: Integer)
     var
-        Field_LT: Record "Field";
-        PurchLine_LT: Record "Purchase Line";
-        SalesLine_LT: Record "Sales Line";
+        SalesLine: Record "Sales Line";
+        PurchaseLine: Record "Purchase Line";
+        Field: Record "Field";
         CannotChangeWasAlreadyAdvisedOrPostedErr: Label 'You cannot change %1, because the %2 was already advised or posted in company %3.', Comment = '%1 %2 %3';
         CannotChangeWasAlreadyAllocatedOrPostedErr: Label 'You cannot change %1, because the %2 was already allocated or posted in company %3.', Comment = '%1 %2 %3';
         CannotDeleteWasAlreadyAdvisedOrPostedErr: Label 'You cannot delete the %1 because it was already advised or posted in company %2.', Comment = '%1 %2';
         CannotDeleteWasAlreadyAllocatedOrPostedErr: Label 'You cannot delete the %1 because it was already allocated or posted in company %2.', Comment = '%1 %2';
         MustNotBeLessThanErr: Label 'must not be less than %1 + %2 in company %3', Comment = '%1 %2 %3';
     begin
-        if (NewPurchLine_PT."Document Type" <> NewPurchLine_PT."Document Type"::Order) or
-           (NewPurchLine_PT."BET FN Intercompany Dest Co" = '')
+        if (NewPurchaseLine."Document Type" <> NewPurchaseLine."Document Type"::Order) or
+           (NewPurchaseLine."BET FN Intercompany Dest Co" = '')
         then
             exit;
 
-        SalesLine_LT.ChangeCompany(NewPurchLine_PT."BET FN Intercompany Dest Co");
-        if not SalesLine_LT.Get(NewPurchLine_PT."BET FN Intercompany Dest Subt", NewPurchLine_PT."BET FN Intercompany Dest No",
-           NewPurchLine_PT."BET FN Intercompany Dest Ln No")
+        SalesLine.ChangeCompany(NewPurchaseLine."BET FN Intercompany Dest Co");
+        if not SalesLine.Get(NewPurchaseLine."BET FN Intercompany Dest Subt", NewPurchaseLine."BET FN Intercompany Dest No",
+           NewPurchaseLine."BET FN Intercompany Dest Ln No")
         then
             exit;
 
-        PurchLine_LT.ChangeCompany(NewPurchLine_PT."BET FN Intercompany Dest Co");
-        if PurchLine_LT.Get(PurchLine_LT."Document Type"::Order, SalesLine_LT."Purchase Order No.",
-           SalesLine_LT."Purch. Order Line No.")
+        PurchaseLine.ChangeCompany(NewPurchaseLine."BET FN Intercompany Dest Co");
+        if PurchaseLine.Get(PurchaseLine."Document Type"::Order, SalesLine."Purchase Order No.",
+           SalesLine."Purch. Order Line No.")
         then begin
-            PurchLine_LT.CalcFields("BET FN Advertised Quantity");
+            PurchaseLine.CalcFields("BET FN Advertised Quantity");
 
-            case ChangedFieldNo_P of
-                NewPurchLine_PT.FieldNo(Quantity):
-                    if (NewPurchLine_PT.Quantity * (PurchLine_LT."Quantity Received" + PurchLine_LT."BET FN Advertised Quantity") < 0) or
-                        (Abs(NewPurchLine_PT.Quantity) < Abs(PurchLine_LT."Quantity Received" + PurchLine_LT."BET FN Advertised Quantity"))
+            case ChangedFieldNo of
+                NewPurchaseLine.FieldNo(Quantity):
+                    if (NewPurchaseLine.Quantity * (PurchaseLine."Quantity Received" + PurchaseLine."BET FN Advertised Quantity") < 0) or
+                        (Abs(NewPurchaseLine.Quantity) < Abs(PurchaseLine."Quantity Received" + PurchaseLine."BET FN Advertised Quantity"))
                     then
-                        NewPurchLine_PT.FieldError(NewPurchLine_PT.Quantity, StrSubstNo(MustNotBeLessThanErr, NewPurchLine_PT.FieldCaption("Quantity Received"),
-                            NewPurchLine_PT.FieldCaption("BET FN Advertised Quantity"), NewPurchLine_PT."BET FN Intercompany Dest Co"));
+                        NewPurchaseLine.FieldError(NewPurchaseLine.Quantity, StrSubstNo(MustNotBeLessThanErr, NewPurchaseLine.FieldCaption("Quantity Received"),
+                            NewPurchaseLine.FieldCaption("BET FN Advertised Quantity"), NewPurchaseLine."BET FN Intercompany Dest Co"));
                 0: // delete
-                    if (PurchLine_LT."Quantity Received" <> 0) or (PurchLine_LT."BET FN Advertised Quantity" <> 0) then
-                        Error(CannotDeleteWasAlreadyAdvisedOrPostedErr, NewPurchLine_PT.TableCaption(), NewPurchLine_PT."BET FN Intercompany Dest Co");
+                    if (PurchaseLine."Quantity Received" <> 0) or (PurchaseLine."BET FN Advertised Quantity" <> 0) then
+                        Error(CannotDeleteWasAlreadyAdvisedOrPostedErr, NewPurchaseLine.TableCaption(), NewPurchaseLine."BET FN Intercompany Dest Co");
                 else
-                    if (PurchLine_LT."Quantity Received" <> 0) or (PurchLine_LT."BET FN Advertised Quantity" <> 0) then begin
-                        Field_LT.Get(Database::"Purchase Line", ChangedFieldNo_P);
-                        Error(CannotChangeWasAlreadyAdvisedOrPostedErr, Field_LT."Field Caption", NewPurchLine_PT.TableCaption(), NewPurchLine_PT."BET FN Intercompany Dest Co");
+                    if (PurchaseLine."Quantity Received" <> 0) or (PurchaseLine."BET FN Advertised Quantity" <> 0) then begin
+                        Field.Get(Database::"Purchase Line", ChangedFieldNo);
+                        Error(CannotChangeWasAlreadyAdvisedOrPostedErr, Field."Field Caption", NewPurchaseLine.TableCaption(), NewPurchaseLine."BET FN Intercompany Dest Co");
                     end;
             end;
         end else begin
-            SalesLine_LT.CalcFields("Whse. Outstanding Qty.");
+            SalesLine.CalcFields("Whse. Outstanding Qty.");
 
-            case ChangedFieldNo_P of
-                NewPurchLine_PT.FieldNo(Quantity):
-                    if (NewPurchLine_PT.Quantity * (SalesLine_LT."Quantity Shipped" + SalesLine_LT."Whse. Outstanding Qty.") < 0) or
-                        (Abs(NewPurchLine_PT.Quantity) < Abs(SalesLine_LT."Quantity Shipped" + SalesLine_LT."Whse. Outstanding Qty."))
+            case ChangedFieldNo of
+                NewPurchaseLine.FieldNo(Quantity):
+                    if (NewPurchaseLine.Quantity * (SalesLine."Quantity Shipped" + SalesLine."Whse. Outstanding Qty.") < 0) or
+                        (Abs(NewPurchaseLine.Quantity) < Abs(SalesLine."Quantity Shipped" + SalesLine."Whse. Outstanding Qty."))
                     then
-                        NewPurchLine_PT.FieldError(NewPurchLine_PT.Quantity, StrSubstNo(MustNotBeLessThanErr, SalesLine_LT.FieldCaption("Quantity Shipped"),
-                            SalesLine_LT.FieldCaption("Whse. Outstanding Qty."), NewPurchLine_PT."BET FN Intercompany Dest Co"));
+                        NewPurchaseLine.FieldError(NewPurchaseLine.Quantity, StrSubstNo(MustNotBeLessThanErr, SalesLine.FieldCaption("Quantity Shipped"),
+                            SalesLine.FieldCaption("Whse. Outstanding Qty."), NewPurchaseLine."BET FN Intercompany Dest Co"));
                 0: // delete
                     // BEDAV USC 06.07.15...
-                    // statt: if (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) then
-                    if (SalesLine_LT."Quantity Shipped" <> SalesLine_LT."Quantity Invoiced") or
-                        (SalesLine_LT."Whse. Outstanding Qty." <> 0)
+                    // statt: if (SalesLine."Quantity Shipped" <> 0) OR (SalesLine."Outst. Qty. in Warehouse" <> 0) then
+                    if (SalesLine."Quantity Shipped" <> SalesLine."Quantity Invoiced") or
+                        (SalesLine."Whse. Outstanding Qty." <> 0)
                     then
                         // ...BEDAV USC 06.07.15
-                        Error(CannotDeleteWasAlreadyAllocatedOrPostedErr, NewPurchLine_PT.TableCaption(), NewPurchLine_PT."BET FN Intercompany Dest Co");
+                        Error(CannotDeleteWasAlreadyAllocatedOrPostedErr, NewPurchaseLine.TableCaption(), NewPurchaseLine."BET FN Intercompany Dest Co");
                 else
                     // BEDAV USC 06.07.15...
-                    // statt: if (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) then
-                    if (SalesLine_LT."Quantity Shipped" <> SalesLine_LT."Quantity Invoiced") or
-                        (SalesLine_LT."Whse. Outstanding Qty." <> 0)
+                    // statt: if (SalesLine."Quantity Shipped" <> 0) OR (SalesLine."Outst. Qty. in Warehouse" <> 0) then
+                    if (SalesLine."Quantity Shipped" <> SalesLine."Quantity Invoiced") or
+                        (SalesLine."Whse. Outstanding Qty." <> 0)
                     then begin
                         // ...BEDAV USC 06.07.15
-                        Field_LT.Get(Database::"Purchase Line", ChangedFieldNo_P);
-                        Error(CannotChangeWasAlreadyAllocatedOrPostedErr, Field_LT."Field Caption", NewPurchLine_PT.TableCaption(), NewPurchLine_PT."BET FN Intercompany Dest Co");
+                        Field.Get(Database::"Purchase Line", ChangedFieldNo);
+                        Error(CannotChangeWasAlreadyAllocatedOrPostedErr, Field."Field Caption", NewPurchaseLine.TableCaption(), NewPurchaseLine."BET FN Intercompany Dest Co");
                     end;
             end;
         end;
@@ -526,131 +530,130 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     procedure ClearErrors()
     var
-        ICInboxTransaction_LT: Record "IC Inbox Transaction";
+        ICInboxTransaction: Record "IC Inbox Transaction";
         ResetErrorsQst: Label 'Reset all errors?';
     begin
         if not Confirm(ResetErrorsQst) then
             exit;
 
-        ICInboxTransaction_LT.Reset();
-        ICInboxTransaction_LT.SetRange("BET FN Has Error", true);
-        ICInboxTransaction_LT.ModifyAll("BET FN Error Date", 0D);
-        ICInboxTransaction_LT.ModifyAll("BET FN Error Time", 0T);
-        ICInboxTransaction_LT.ModifyAll("BET FN Has Error", false);
+        ICInboxTransaction.Reset();
+        ICInboxTransaction.SetRange("BET FN Has Error", true);
+        ICInboxTransaction.ModifyAll("BET FN Error Date", 0D);
+        ICInboxTransaction.ModifyAll("BET FN Error Time", 0T);
+        ICInboxTransaction.ModifyAll("BET FN Has Error", false);
     end;
 
-    procedure CreateSalesShpmtTrans(SalesShpmtHeader_PT: Record "Sales Shipment Header")
+    procedure CreateSalesShpmtTrans(SalesShipmentHeader: Record "Sales Shipment Header")
     var
-        Customer_LT: Record Customer;
-        GLSetup_LT: Record "General Ledger Setup";
-        ICOutboxTransaction_LT: Record "IC Outbox Transaction";
-        ICOutboxExportFunctions_LC: Codeunit "BET FN IC Outbx Expt Funcs";
-        TransactionNo_L: Integer;
+        ICOutboxTransaction: Record "IC Outbox Transaction";
+        Customer: Record Customer;
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        ICOutboxExportFunctions: Codeunit "BET FN IC Outbx Expt Funcs";
+        TransactionNo: Integer;
     begin
-        if SalesShpmtHeader_PT."BET FN Intercompany Source Co" = '' then
+        if SalesShipmentHeader."BET FN Intercompany Source Co" = '' then
             exit;
 
-        GLSetup_LT.LockTable();
-        GLSetup_LT.Get();
+        GeneralLedgerSetup.LockTable();
+        GeneralLedgerSetup.Get();
 
-        TransactionNo_L := GLSetup_LT."Last IC Transaction No." + 1;
-        GLSetup_LT."Last IC Transaction No." := TransactionNo_L;
-        GLSetup_LT.Modify();
+        TransactionNo := GeneralLedgerSetup."Last IC Transaction No." + 1;
+        GeneralLedgerSetup."Last IC Transaction No." := TransactionNo;
+        GeneralLedgerSetup.Modify();
 
-        Customer_LT.Get(SalesShpmtHeader_PT."Sell-to Customer No.");
+        Customer.Get(SalesShipmentHeader."Sell-to Customer No.");
 
-        ICOutboxTransaction_LT.Init();
-        ICOutboxTransaction_LT."Transaction No." := TransactionNo_L;
-        ICOutboxTransaction_LT."IC Partner Code" := Customer_LT."IC Partner Code";
-        ICOutboxTransaction_LT."Source Type" := ICOutboxTransaction_LT."Source Type"::"Sales Document";
-        ICOutboxTransaction_LT."Document Type" := ICOutboxTransaction_LT."Document Type"::"BET FN Posted Shipment/Receipt"; // statt "Document Type"
-        ICOutboxTransaction_LT."Document No." := SalesShpmtHeader_PT."No.";
-        ICOutboxTransaction_LT."Posting Date" := SalesShpmtHeader_PT."Posting Date";
-        ICOutboxTransaction_LT."Document Date" := SalesShpmtHeader_PT."Document Date";
-        ICOutboxTransaction_LT."Transaction Source" := ICOutboxTransaction_LT."Transaction Source"::"Created by Current Company";
-        ICOutboxTransaction_LT."Line Action" := ICOutboxTransaction_LT."Line Action"::"Send to IC Partner";
-        ICOutboxTransaction_LT.Insert();
+        ICOutboxTransaction.Init();
+        ICOutboxTransaction."Transaction No." := TransactionNo;
+        ICOutboxTransaction."IC Partner Code" := Customer."IC Partner Code";
+        ICOutboxTransaction."Source Type" := ICOutboxTransaction."Source Type"::"Sales Document";
+        ICOutboxTransaction."Document Type" := ICOutboxTransaction."Document Type"::"BET FN Posted Shipment/Receipt"; // statt "Document Type"
+        ICOutboxTransaction."Document No." := SalesShipmentHeader."No.";
+        ICOutboxTransaction."Posting Date" := SalesShipmentHeader."Posting Date";
+        ICOutboxTransaction."Document Date" := SalesShipmentHeader."Document Date";
+        ICOutboxTransaction."Transaction Source" := ICOutboxTransaction."Transaction Source"::"Created by Current Company";
+        ICOutboxTransaction."Line Action" := ICOutboxTransaction."Line Action"::"Send to IC Partner";
+        ICOutboxTransaction.Insert();
 
-        ICOutboxExportFunctions_LC.CallSendToInternalPartner_FN(ICOutboxTransaction_LT);  // beterna CLI 13.05.19
+        ICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);  // beterna CLI 13.05.19
     end;
 
     procedure CreateWhseRcptFromInboxTrans(var ICInboxTransaction_PT: Record "IC Inbox Transaction")
     var
-        ICSetup_LT: Record "BET FN Intercompany Setup";
-        ICInboxTransaction_LT: Record "IC Inbox Transaction";
-        ICPartner_LT: Record "IC Partner";
-        SalesShpmtHeader_LT: Record "Sales Shipment Header";
-        SalesShpmtLine_LT: Record "Sales Shipment Line";
-        WhseRcptHeader_LT: Record "Warehouse Receipt Header";
-        WhseRcptLine_LT: Record "Warehouse Receipt Line";
-        BETFNICDSFNICMgt: Codeunit "BET FN ICDS FN IC Mgt.";
+        SalesShipmentHeader: Record "Sales Shipment Header";
+        SalesShipmentLine: Record "Sales Shipment Line";
+        ICPartner: Record "IC Partner";
+        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
+        WarehouseReceiptLine: Record "Warehouse Receipt Line";
+        ICInboxTransaction: Record "IC Inbox Transaction";
         BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex";
+        BETFNICDSFNICMgt: Codeunit "BET FN ICDS FN IC Mgt.";
     begin
         if BETFNICDSFNICMgt.IsICDropShippingPurchaseReceipt(ICInboxTransaction_PT) then
             exit;
 
-        if (ICInboxTransaction_PT."BET FN Warehouse Receipt No" <> '') and WhseRcptHeader_LT.Get(ICInboxTransaction_PT."BET FN Warehouse Receipt No") then
-            WhseRcptHeader_LT.Delete(true);
+        if (ICInboxTransaction_PT."BET FN Warehouse Receipt No" <> '') and WarehouseReceiptHeader.Get(ICInboxTransaction_PT."BET FN Warehouse Receipt No") then
+            WarehouseReceiptHeader.Delete(true);
 
-        GetICPartner(ICInboxTransaction_PT."IC Partner Code", ICPartner_LT);
+        GetICPartner(ICInboxTransaction_PT."IC Partner Code", ICPartner);
 
-        SalesShpmtHeader_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-        SalesShpmtHeader_LT.Get(ICInboxTransaction_PT."Document No.");
+        SalesShipmentHeader.ChangeCompany(ICPartner."Inbox Details");
+        SalesShipmentHeader.Get(ICInboxTransaction_PT."Document No.");
 
-        if SalesShpmtHeader_LT."Order No." = '' then
+        if SalesShipmentHeader."Order No." = '' then
             exit;
 
-        SalesShpmtLine_LT.Reset();
-        SalesShpmtLine_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-        SalesShpmtLine_LT.SetRange("Document No.", ICInboxTransaction_PT."Document No.");
-        SalesShpmtLine_LT.SetRange(Type, SalesShpmtLine_LT.Type::Item);
-        SalesShpmtLine_LT.SetFilter(Quantity, '<>%1', 0);
-        if SalesShpmtLine_LT.Find('-') then begin
-            OnBeforeCreateWarehouseReceipt(ICInboxTransaction_PT, SalesShpmtHeader_LT);
+        SalesShipmentLine.Reset();
+        SalesShipmentLine.ChangeCompany(ICPartner."Inbox Details");
+        SalesShipmentLine.SetRange("Document No.", ICInboxTransaction_PT."Document No.");
+        SalesShipmentLine.SetRange(Type, SalesShipmentLine.Type::Item);
+        SalesShipmentLine.SetFilter(Quantity, '<>%1', 0);
+        if SalesShipmentLine.Find('-') then begin
+            UpdateICDocsFromDestinationDoc(ICInboxTransaction_PT, SalesShipmentHeader);
+            OnBeforeCreateWarehouseReceipt(ICInboxTransaction_PT, SalesShipmentHeader);
 
-            //CreateWhseRcptHeader(SalesShpmtHeader_LT, WhseRcptHeader_LT);
-            CreateWhseRcptHeaderEx(ICInboxTransaction_PT, SalesShpmtHeader_LT, WhseRcptHeader_LT);
-            ICInboxTransaction_LT.Get(ICInboxTransaction_PT."Transaction No.", ICInboxTransaction_PT."IC Partner Code",
+            CreateWhseRcptHeader(SalesShipmentHeader, WarehouseReceiptHeader);
+            ICInboxTransaction.Get(ICInboxTransaction_PT."Transaction No.", ICInboxTransaction_PT."IC Partner Code",
               ICInboxTransaction_PT."Transaction Source", ICInboxTransaction_PT."Document Type");
-            ICInboxTransaction_LT."BET FN Warehouse Receipt No" := WhseRcptHeader_LT."No.";
-            ICInboxTransaction_LT.Modify();
+            ICInboxTransaction."BET FN Warehouse Receipt No" := WarehouseReceiptHeader."No.";
+            ICInboxTransaction.Modify();
             repeat
-                CreateWhseRcptLine(SalesShpmtLine_LT, WhseRcptHeader_LT);
-            until SalesShpmtLine_LT.Next() = 0;
+                CreateWhseRcptLine(SalesShipmentLine, WarehouseReceiptHeader);
+            until SalesShipmentLine.Next() = 0;
         end;
 
-        ICSetup_LT.Get();
-        if ICSetup_LT."Post Whse. Receipts" then begin
-            WhseRcptLine_LT.Reset();
-            WhseRcptLine_LT.SetRange("No.", WhseRcptHeader_LT."No.");
-            if WhseRcptLine_LT.FindFirst() then begin
+        GetFashionICSetup();
+        if BETFNIntercompanySetup."Post Whse. Receipts" then begin
+            WarehouseReceiptLine.Reset();
+            WarehouseReceiptLine.SetRange("No.", WarehouseReceiptHeader."No.");
+            if WarehouseReceiptLine.FindFirst() then begin
                 Clear(BETFNWarehousePostRcptEx);
-                BETFNWarehousePostRcptEx.Run(WhseRcptLine_LT);
+                BETFNWarehousePostRcptEx.Run(WarehouseReceiptLine);
             end;
         end;
     end;
 
     [Obsolete('Obsolete, use CreateWhseRcptHeaderEx instead', '22.4')]
-    procedure CreateWhseRcptHeader(SalesShpmtHeader_PT: Record "Sales Shipment Header"; var WhseRcptHeader_PT: Record "Warehouse Receipt Header")
+    procedure CreateWhseRcptHeader(SalesShipmentHeader: Record "Sales Shipment Header"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     var
-        PurchHeader_LT: Record "Purchase Header";
+        PurchaseHeader: Record "Purchase Header";
     begin
-        WhseRcptHeader_PT.Init();
-        WhseRcptHeader_PT."No." := '';
-        WhseRcptHeader_PT.Insert(true);
+        WarehouseReceiptHeader.Init();
+        WarehouseReceiptHeader."No." := '';
+        WarehouseReceiptHeader.Insert(true);
 
-        PurchHeader_LT.Get(Enum::"Purchase Document Type".FromInteger(SalesShpmtHeader_PT."BET FN Intercompany Src Subt"), SalesShpmtHeader_PT."BET FN Intercompany Source No");
-        WhseRcptHeader_PT.Validate("BET FN Vendor No", PurchHeader_LT."Buy-from Vendor No.");
-        WhseRcptHeader_PT.Validate("Location Code", PurchHeader_LT."Location Code");
-        WhseRcptHeader_PT."BET FN Currency Code" := PurchHeader_LT."Currency Code";
-        WhseRcptHeader_PT."BET FN Crtd Frm ICInbx Transac" := true;
-        WhseRcptHeader_PT."Vendor Shipment No." := SalesShpmtHeader_PT."No.";
-        WhseRcptHeader_PT."BET FN Shipment No" := SalesShpmtHeader_PT."No.";
-        WhseRcptHeader_PT."Posting Date" := SalesShpmtHeader_PT."Posting Date";
+        PurchaseHeader.Get(Enum::"Purchase Document Type".FromInteger(SalesShipmentHeader."BET FN Intercompany Src Subt"), SalesShipmentHeader."BET FN Intercompany Source No");
+        WarehouseReceiptHeader.Validate("BET FN Vendor No", PurchaseHeader."Buy-from Vendor No.");
+        WarehouseReceiptHeader.Validate("Location Code", PurchaseHeader."Location Code");
+        WarehouseReceiptHeader."BET FN Currency Code" := PurchaseHeader."Currency Code";
+        WarehouseReceiptHeader."BET FN Crtd Frm ICInbx Transac" := true;
+        WarehouseReceiptHeader."Vendor Shipment No." := SalesShipmentHeader."No.";
+        WarehouseReceiptHeader."BET FN Shipment No" := SalesShipmentHeader."No.";
+        WarehouseReceiptHeader."Posting Date" := SalesShipmentHeader."Posting Date";
 
-        OnBeforeModifyWarehouseReceiptHeader(SalesShpmtHeader_PT, WhseRcptHeader_PT);
-        WhseRcptHeader_PT.Modify();
-        OnAfterModifyWarehouseReceiptHeader(SalesShpmtHeader_PT, WhseRcptHeader_PT);
+        OnBeforeModifyWarehouseReceiptHeader(SalesShipmentHeader, WarehouseReceiptHeader);
+        WarehouseReceiptHeader.Modify();
+        OnAfterModifyWarehouseReceiptHeader(SalesShipmentHeader, WarehouseReceiptHeader);
     end;
 
     procedure CreateWhseRcptHeaderEx(ICInboxTransaction: Record "IC Inbox Transaction"; SalesShipmentHeader: Record "Sales Shipment Header"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
@@ -677,1708 +680,1704 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         OnAfterModifyWarehouseReceiptHeaderEx(ICInboxTransaction, SalesShipmentHeader, WarehouseReceiptHeader);
     end;
 
-    procedure CreateWhseRcptLine(SalesShpmtLine_PT: Record "Sales Shipment Line"; var WhseRcptHeader_PT: Record "Warehouse Receipt Header")
+    procedure CreateWhseRcptLine(SalesShipmentLine: Record "Sales Shipment Line"; var WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     var
-        PurchaseLine_LT: Record "Purchase Line";
-        WhseRcptLine_LT: Record "Warehouse Receipt Line";
+        PurchaseLine: Record "Purchase Line";
+        WarehouseReceiptline: Record "Warehouse Receipt Line";
         PurchasesWarehouseMgt: Codeunit "Purchases Warehouse Mgt.";
         IsHandled: Boolean;
     begin
-        PurchaseLine_LT.Get(Enum::"Purchase Document Type".FromInteger(SalesShpmtLine_PT."BET FN Intercompany Src Subt"), SalesShpmtLine_PT."BET FN Intercompany Source No", SalesShpmtLine_PT."BET FN Intercompany Src Ln No");
-        PurchasesWarehouseMgt.PurchLine2ReceiptLine(WhseRcptHeader_PT, PurchaseLine_LT);
+        PurchaseLine.Get(Enum::"Purchase Document Type".FromInteger(SalesShipmentLine."BET FN Intercompany Src Subt"), SalesShipmentLine."BET FN Intercompany Source No", SalesShipmentLine."BET FN Intercompany Src Ln No");
+        PurchasesWarehouseMgt.PurchLine2ReceiptLine(WarehouseReceiptHeader, PurchaseLine);
 
-        WhseRcptLine_LT.Reset();
-        WhseRcptLine_LT.SetRange("No.", WhseRcptHeader_PT."No.");
-        WhseRcptLine_LT.SetRange("Source Type", Database::"Purchase Line");
-        WhseRcptLine_LT.SetRange("Source Subtype", PurchaseLine_LT."Document Type");
-        WhseRcptLine_LT.SetRange("Source No.", PurchaseLine_LT."Document No.");
-        WhseRcptLine_LT.SetRange("Source Line No.", PurchaseLine_LT."Line No.");
-        WhseRcptLine_LT.FindSet(true);
+        WarehouseReceiptline.Reset();
+        WarehouseReceiptline.SetRange("No.", WarehouseReceiptHeader."No.");
+        WarehouseReceiptline.SetRange("Source Type", Database::"Purchase Line");
+        WarehouseReceiptline.SetRange("Source Subtype", PurchaseLine."Document Type");
+        WarehouseReceiptline.SetRange("Source No.", PurchaseLine."Document No.");
+        WarehouseReceiptline.SetRange("Source Line No.", PurchaseLine."Line No.");
+        WarehouseReceiptline.FindSet(true);
 
         IsHandled := false;
-        OnBeforeSetAllowanceOvership(SalesShpmtLine_PT, WhseRcptHeader_PT, IsHandled);
+        OnBeforeSetAllowanceOvership(SalesShipmentLine, WarehouseReceiptHeader, IsHandled);
 
         if not IsHandled then begin
-            // beterna CLI 09.08.19...
-            // WhseRcptLine_LT.AllowingOverShip_FN(true);
-            WhseRcptHeader_PT."BET FN Allowance Overship" := true;
-            WhseRcptHeader_PT.Modify();
-            // ...beterna CLI 09.08.19
+            // Not allow overshippment for IC Transfer Order
+            if SalesShipmentLine."BET FN Source Type" = Database::"Transfer Shipment Line" then
+                WarehouseReceiptHeader."BET FN Allowance Overship" := true
+            else
+                WarehouseReceiptHeader."BET FN Allowance Overship" := true;
+            WarehouseReceiptHeader.Modify();
         end;
 
-        WhseRcptLine_LT.Validate(Quantity, WhseRcptLine_LT."Qty. Received" + SalesShpmtLine_PT.Quantity);
-        WhseRcptLine_LT.Validate("Qty. to Receive", SalesShpmtLine_PT.Quantity);
-        WhseRcptLine_LT."BET FN Shipment No" := SalesShpmtLine_PT."Document No.";
-        WhseRcptLine_LT."BET FN Shipment Line No" := SalesShpmtLine_PT."Line No.";
+        WarehouseReceiptline.Validate(Quantity, WarehouseReceiptline."Qty. Received" + SalesShipmentLine.Quantity);
+        WarehouseReceiptline.Validate("Qty. to Receive", SalesShipmentLine.Quantity);
+        WarehouseReceiptline."BET FN Shipment No" := SalesShipmentLine."Document No.";
+        WarehouseReceiptline."BET FN Shipment Line No" := SalesShipmentLine."Line No.";
 
-        OnBeforeModifyWarehouseReceiptLine(SalesShpmtLine_PT, WhseRcptLine_LT);
-        WhseRcptLine_LT.Modify();
-        OnAfterModifyWarehouseReceiptLine(SalesShpmtLine_PT, WhseRcptLine_LT);
+        OnBeforeModifyWarehouseReceiptLine(SalesShipmentLine, WarehouseReceiptline);
+        WarehouseReceiptline.Modify();
+        OnAfterModifyWarehouseReceiptLine(SalesShipmentLine, WarehouseReceiptline);
     end;
 
-    procedure ReopenOrTestPurchHeader(var PurchHeader_PT: Record "Purchase Header"; var PurchHeaderWasReopened_P: Boolean; PurchOrderNo_P: Code[20])
+    procedure ReopenOrTestPurchHeader(var PurchaseHeader: Record "Purchase Header"; var PurchHeaderWasReopened: Boolean; PurchOrderNo: Code[20])
     var
-        ReleasePurchaseDocument_LC: Codeunit "Release Purchase Document";
+        ReleasePurchaseDocument: Codeunit "Release Purchase Document";
     begin
-        if not PurchHeaderWasReopened_P then begin
-            PurchHeader_PT.Get(PurchHeader_PT."Document Type"::Order, PurchOrderNo_P);
-            if PurchHeader_PT.Status = PurchHeader_PT.Status::Released then
-                ReleasePurchaseDocument_LC.Reopen(PurchHeader_PT);
-            PurchHeaderWasReopened_P := true;
+        if not PurchHeaderWasReopened then begin
+            PurchaseHeader.Get(PurchaseHeader."Document Type"::Order, PurchOrderNo);
+            if PurchaseHeader.Status = PurchaseHeader.Status::Released then
+                ReleasePurchaseDocument.Reopen(PurchaseHeader);
+            PurchHeaderWasReopened := true;
         end else
-            PurchHeader_PT.TestField("No.", PurchOrderNo_P);
+            PurchaseHeader.TestField("No.", PurchOrderNo);
     end;
 
-    procedure UpdateICSalesLine(var SalesLine_PT: Record "Sales Line"; SourcePurchLine_PT: Record "Purchase Line")
+    procedure UpdateICSalesLine(var SalesLine: Record "Sales Line"; SourcePurchaseLine: Record "Purchase Line")
     var
         BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
-        ModifySalesLine_L: Boolean;
+        ModifySalesLine: Boolean;
     begin
-        if SalesLine_PT."No." <> SourcePurchLine_PT."No." then begin
-            SalesLine_PT.Validate("No.", SourcePurchLine_PT."No.");
+        if SalesLine."No." <> SourcePurchaseLine."No." then begin
+            SalesLine.Validate("No.", SourcePurchaseLine."No.");
 
-            if SalesLine_PT."Variant Code" = SourcePurchLine_PT."Variant Code" then
-                SalesLine_PT.Validate("Variant Code", SourcePurchLine_PT."Variant Code");
+            if SalesLine."Variant Code" = SourcePurchaseLine."Variant Code" then
+                SalesLine.Validate("Variant Code", SourcePurchaseLine."Variant Code");
 
-            ModifySalesLine_L := true;
+            ModifySalesLine := true;
         end;
 
-        if SalesLine_PT."Variant Code" <> SourcePurchLine_PT."Variant Code" then begin
-            SalesLine_PT.Validate("Variant Code", SourcePurchLine_PT."Variant Code");
-            ModifySalesLine_L := true;
+        if SalesLine."Variant Code" <> SourcePurchaseLine."Variant Code" then begin
+            SalesLine.Validate("Variant Code", SourcePurchaseLine."Variant Code");
+            ModifySalesLine := true;
         end;
 
-        if SalesLine_PT.Quantity <> SourcePurchLine_PT.Quantity then begin
-            SalesLine_PT.Validate(Quantity, SourcePurchLine_PT.Quantity);
+        if SalesLine.Quantity <> SourcePurchaseLine.Quantity then begin
+            SalesLine.Validate(Quantity, SourcePurchaseLine.Quantity);
 
-            SalesLine_PT."BET FN Canceled" := SourcePurchLine_PT."BET FN Canceled";
-            SalesLine_PT."BET FN Cancel Date" := SourcePurchLine_PT."BET FN Cancel Date";
-            SalesLine_PT."BET FN Canceled Quantity" := SourcePurchLine_PT."BET FN Canceled Quantity";
-            SalesLine_PT."BET FN Cancel Reason Code" := SourcePurchLine_PT."BET FN Cancel Reason Code";
+            SalesLine."BET FN Canceled" := SourcePurchaseLine."BET FN Canceled";
+            SalesLine."BET FN Cancel Date" := SourcePurchaseLine."BET FN Cancel Date";
+            SalesLine."BET FN Canceled Quantity" := SourcePurchaseLine."BET FN Canceled Quantity";
+            SalesLine."BET FN Cancel Reason Code" := SourcePurchaseLine."BET FN Cancel Reason Code";
 
-            ModifySalesLine_L := true;
+            ModifySalesLine := true;
         end;
 
-        if SalesLine_PT."Unit Price" <> SourcePurchLine_PT."Direct Unit Cost" then begin
-            SalesLine_PT.Validate("Unit Price", SourcePurchLine_PT."Direct Unit Cost");
-            ModifySalesLine_L := true;
+        if SalesLine."Unit Price" <> SourcePurchaseLine."Direct Unit Cost" then begin
+            SalesLine.Validate("Unit Price", SourcePurchaseLine."Direct Unit Cost");
+            ModifySalesLine := true;
         end;
 
-        if SalesLine_PT."Line Discount %" <> SourcePurchLine_PT."Line Discount %" then begin
-            SalesLine_PT.Validate("Line Discount %", SourcePurchLine_PT."Line Discount %");
-            ModifySalesLine_L := true;
+        if SalesLine."Line Discount %" <> SourcePurchaseLine."Line Discount %" then begin
+            SalesLine.Validate("Line Discount %", SourcePurchaseLine."Line Discount %");
+            ModifySalesLine := true;
         end;
 
-        if SalesLine_PT."Inv. Discount Amount" <> SourcePurchLine_PT."Inv. Discount Amount" then begin
-            SalesLine_PT.Validate("Inv. Discount Amount", SourcePurchLine_PT."Inv. Discount Amount");
-            ModifySalesLine_L := true;
+        if SalesLine."Inv. Discount Amount" <> SourcePurchaseLine."Inv. Discount Amount" then begin
+            SalesLine.Validate("Inv. Discount Amount", SourcePurchaseLine."Inv. Discount Amount");
+            ModifySalesLine := true;
         end;
 
-        if SalesLine_PT."Shipment Date" <> SourcePurchLine_PT."Expected Receipt Date" then begin
-            SalesLine_PT.Validate("Shipment Date", SourcePurchLine_PT."Expected Receipt Date");
-            ModifySalesLine_L := true;
+        if SalesLine."Shipment Date" <> SourcePurchaseLine."Expected Receipt Date" then begin
+            SalesLine.Validate("Shipment Date", SourcePurchaseLine."Expected Receipt Date");
+            ModifySalesLine := true;
         end;
 
-        BETFNICDSSalesMgt.UpdateSetSalesLineFieldsFromSourceSalesLine(SalesLine_PT, SourcePurchLine_PT, ModifySalesLine_L);
+        BETFNICDSSalesMgt.UpdateSetSalesLineFieldsFromSourceSalesLine(SalesLine, SourcePurchaseLine, ModifySalesLine);
 
-        if ModifySalesLine_L then
-            SalesLine_PT.Modify();
+        if ModifySalesLine then
+            SalesLine.Modify();
     end;
 
-    procedure CreateSalesInvoiceTrans(SalesInvoiceHeader_PT: Record "Sales Invoice Header")
+    procedure CreateSalesInvoiceTrans(SalesInvoiceHeader: Record "Sales Invoice Header")
     var
-        Customer_LT: Record Customer;
-        GLSetup_LT: Record "General Ledger Setup";
-        ICOutboxTransaction_LT: Record "IC Outbox Transaction";
-        ICOutboxExportFunctions_LC: Codeunit "BET FN IC Outbx Expt Funcs";
-        TransactionNo_L: Integer;
+        ICOutboxTransaction: Record "IC Outbox Transaction";
+        Customer: Record Customer;
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        BETFNICOutboxExportFunctions: Codeunit "BET FN IC Outbx Expt Funcs";
+        TransactionNo: Integer;
     begin
-        if SalesInvoiceHeader_PT."BET FN Intercompany Source Co" = '' then
+        if SalesInvoiceHeader."BET FN Intercompany Source Co" = '' then
             exit;
 
-        GLSetup_LT.LockTable();
-        GLSetup_LT.Get();
+        GeneralLedgerSetup.LockTable();
+        GeneralLedgerSetup.Get();
 
-        TransactionNo_L := GLSetup_LT."Last IC Transaction No." + 1;
-        GLSetup_LT."Last IC Transaction No." := TransactionNo_L;
-        GLSetup_LT.Modify();
+        TransactionNo := GeneralLedgerSetup."Last IC Transaction No." + 1;
+        GeneralLedgerSetup."Last IC Transaction No." := TransactionNo;
+        GeneralLedgerSetup.Modify();
 
-        Customer_LT.Get(SalesInvoiceHeader_PT."Sell-to Customer No.");
+        Customer.Get(SalesInvoiceHeader."Sell-to Customer No.");
 
-        ICOutboxTransaction_LT.Init();
-        ICOutboxTransaction_LT."Transaction No." := TransactionNo_L;
-        ICOutboxTransaction_LT."IC Partner Code" := Customer_LT."IC Partner Code";
-        ICOutboxTransaction_LT."Source Type" := ICOutboxTransaction_LT."Source Type"::"Sales Document";
-        ICOutboxTransaction_LT."Document Type" := ICOutboxTransaction_LT."Document Type"::Invoice;
-        ICOutboxTransaction_LT."Document No." := SalesInvoiceHeader_PT."No.";
-        ICOutboxTransaction_LT."Posting Date" := SalesInvoiceHeader_PT."Posting Date";
-        ICOutboxTransaction_LT."Document Date" := SalesInvoiceHeader_PT."Document Date";
-        ICOutboxTransaction_LT."Transaction Source" := ICOutboxTransaction_LT."Transaction Source"::"Created by Current Company";
-        ICOutboxTransaction_LT."Line Action" := ICOutboxTransaction_LT."Line Action"::"Send to IC Partner";
+        ICOutboxTransaction.Init();
+        ICOutboxTransaction."Transaction No." := TransactionNo;
+        ICOutboxTransaction."IC Partner Code" := Customer."IC Partner Code";
+        ICOutboxTransaction."Source Type" := ICOutboxTransaction."Source Type"::"Sales Document";
+        ICOutboxTransaction."Document Type" := ICOutboxTransaction."Document Type"::Invoice;
+        ICOutboxTransaction."Document No." := SalesInvoiceHeader."No.";
+        ICOutboxTransaction."Posting Date" := SalesInvoiceHeader."Posting Date";
+        ICOutboxTransaction."Document Date" := SalesInvoiceHeader."Document Date";
+        ICOutboxTransaction."Transaction Source" := ICOutboxTransaction."Transaction Source"::"Created by Current Company";
+        ICOutboxTransaction."Line Action" := ICOutboxTransaction."Line Action"::"Send to IC Partner";
 
-        ICOutboxTransaction_LT."BET FN Park" := not CheckIfAllICShpmtsPosted(SalesInvoiceHeader_PT, '', '');
-        ICOutboxTransaction_LT.Insert();
+        ICOutboxTransaction."BET FN Park" := not CheckIfAllICShpmtsPosted(SalesInvoiceHeader, '', '');
+        ICOutboxTransaction.Insert();
 
-        SetICTransactionNoInItemCharge(1, 2, SalesInvoiceHeader_PT."Pre-Assigned No.", ICOutboxTransaction_LT."Transaction No."); // BEDAV THK 28.02.17
-        ICOutboxExportFunctions_LC.CallSendToInternalPartner_FN(ICOutboxTransaction_LT);  // beterna CLI 13.05.19
+        SetICTransactionNoInItemCharge(1, 2, SalesInvoiceHeader."Pre-Assigned No.", ICOutboxTransaction."Transaction No."); // BEDAV THK 28.02.17
+        BETFNICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);  // beterna CLI 13.05.19
     end;
 
-    procedure CreatePurchInvFromInboxTrans(ICInboxTransaction_PT: Record "IC Inbox Transaction")
+    procedure CreatePurchInvFromInboxTrans(ICInboxTransaction: Record "IC Inbox Transaction")
     var
-        ICSetup_LT: Record "BET FN Intercompany Setup";
-        GLEntry_LT: Record "G/L Entry";
-        DestGLSetup_LT: Record "General Ledger Setup";
-        GLSetup_LT: Record "General Ledger Setup";
-        ICPartner_LT: Record "IC Partner";
-        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
-        PurchHeader_LT: Record "Purchase Header";
-        PurchLine_LT: Record "Purchase Line";
-        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
-        SalesInvoiceLine_LT: Record "Sales Invoice Line";
-        TempSalesInvoiceLine_LTT: Record "Sales Invoice Line" temporary;
-        SalesShpmtLine_LT: Record "Sales Shipment Line";
+        SalesInvoiceHeader: Record "Sales Invoice Header";
+        ICPartner: Record "IC Partner";
+        SalesInvoiceLine: Record "Sales Invoice Line";
+        PurchaseHeader: Record "Purchase Header";
+        SalesShipmentLine: Record "Sales Shipment Line";
+        PurchRcptLine: Record "Purch. Rcpt. Line";
+        PurchaseLine: Record "Purchase Line";
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        DestGeneralLedgerSetup: Record "General Ledger Setup";
+        GLEntry: Record "G/L Entry";
+        TempSalesInvoiceLineT: Record "Sales Invoice Line" temporary;
         BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
-        ICInboxOutboxMgt_LC: Codeunit ICInboxOutboxMgt;
-        PurchGetReceipt_LC: Codeunit "Purch.-Get Receipt";
-        AtLeastOneLineCreated_L: Boolean;
-        NextLineNo_L: Integer;
+        PurchGetReceipt: Codeunit "Purch.-Get Receipt";
+        ICInboxOutboxMgt: Codeunit ICInboxOutboxMgt;
+        BETFNFunctions: Codeunit "BET FN Functions";
+        AtLeastOneLineCreated: Boolean;
+        NextLineNo: Integer;
     begin
-        GetICPartner(ICInboxTransaction_PT."IC Partner Code", ICPartner_LT);
-        SalesInvoiceHeader_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-        SalesInvoiceHeader_LT.Get(ICInboxTransaction_PT."Document No.");
+        GetICPartner(ICInboxTransaction."IC Partner Code", ICPartner);
+        SalesInvoiceHeader.ChangeCompany(ICPartner."Inbox Details");
+        SalesInvoiceHeader.Get(ICInboxTransaction."Document No.");
 
-        DestGLSetup_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-        DestGLSetup_LT.Get();
+        DestGeneralLedgerSetup.ChangeCompany(ICPartner."Inbox Details");
+        DestGeneralLedgerSetup.Get();
 
-        GLSetup_LT.Get();
+        GeneralLedgerSetup.Get();
 
-        SalesInvoiceLine_LT.Reset();
-        SalesInvoiceLine_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-        SalesInvoiceLine_LT.SetRange("Document No.", SalesInvoiceHeader_LT."No.");
-        if not SalesInvoiceLine_LT.IsEmpty() then begin
-            PurchHeader_LT.Init();
-            PurchHeader_LT."Document Type" := PurchHeader_LT."Document Type"::Invoice;
-            PurchHeader_LT."No." := '';
-            PurchHeader_LT.Insert(true);
+        SalesInvoiceLine.Reset();
+        SalesInvoiceLine.ChangeCompany(ICPartner."Inbox Details");
+        SalesInvoiceLine.SetRange("Document No.", SalesInvoiceHeader."No.");
+        if not SalesInvoiceLine.IsEmpty() then begin
+            PurchaseHeader.Init();
+            PurchaseHeader."Document Type" := PurchaseHeader."Document Type"::Invoice;
+            PurchaseHeader."No." := '';
+            PurchaseHeader.Insert(true);
 
-            if PurchHeader_LT."Posting Date" <> SalesInvoiceHeader_LT."Posting Date" then
-                PurchHeader_LT.Validate("Posting Date", SalesInvoiceHeader_LT."Posting Date");
+            if PurchaseHeader."Posting Date" <> SalesInvoiceHeader."Posting Date" then
+                PurchaseHeader.Validate("Posting Date", SalesInvoiceHeader."Posting Date");
 
-            if PurchHeader_LT."Document Date" <> SalesInvoiceHeader_LT."Document Date" then
-                PurchHeader_LT.Validate("Document Date", SalesInvoiceHeader_LT."Document Date");
+            if PurchaseHeader."Document Date" <> SalesInvoiceHeader."Document Date" then
+                PurchaseHeader.Validate("Document Date", SalesInvoiceHeader."Document Date");
 
-            PurchHeader_LT.Validate("Buy-from Vendor No.", ICPartner_LT."Vendor No.");
+            PurchaseHeader.Validate("Buy-from Vendor No.", ICPartner."Vendor No.");
 
-            if (SalesInvoiceHeader_LT."Currency Code" = '') then begin
-                if (DestGLSetup_LT."LCY Code" <> GLSetup_LT."LCY Code") then
-                    PurchHeader_LT.Validate("Currency Code", DestGLSetup_LT."LCY Code")
+            if (SalesInvoiceHeader."Currency Code" = '') then begin
+                if (DestGeneralLedgerSetup."LCY Code" <> GeneralLedgerSetup."LCY Code") then
+                    PurchaseHeader.Validate("Currency Code", DestGeneralLedgerSetup."LCY Code")
                 else
-                    PurchHeader_LT.Validate("Currency Code", '');
+                    PurchaseHeader.Validate("Currency Code", '');
             end else
-                if SalesInvoiceHeader_LT."Currency Code" <> GLSetup_LT."LCY Code" then
-                    PurchHeader_LT.Validate("Currency Code", SalesInvoiceHeader_LT."Currency Code")
+                if SalesInvoiceHeader."Currency Code" <> GeneralLedgerSetup."LCY Code" then
+                    PurchaseHeader.Validate("Currency Code", SalesInvoiceHeader."Currency Code")
                 else
-                    PurchHeader_LT.Validate("Currency Code", '');
+                    PurchaseHeader.Validate("Currency Code", '');
 
-            PurchHeader_LT."BET FN Order Season" := SalesInvoiceHeader_LT."BET FN Order Season";
+            PurchaseHeader."BET FN Order Season" := SalesInvoiceHeader."BET FN Order Season";
 
-            PurchHeader_LT."Vendor Invoice No." := SalesInvoiceHeader_LT."No.";
-            PurchHeader_LT."BET FN Crtd Frm ICInbx Transac" := true;
+            PurchaseHeader."Vendor Invoice No." := SalesInvoiceHeader."No.";
+            PurchaseHeader."BET FN Crtd Frm ICInbx Transac" := true;
 
-            GLEntry_LT.Reset();
-            GLEntry_LT.SetCurrentKey("Document No.", "Posting Date");
-            GLEntry_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-            GLEntry_LT.SetRange("Posting Date", SalesInvoiceHeader_LT."Posting Date");
-            GLEntry_LT.SetRange("Document Type", GLEntry_LT."Document Type"::Invoice);
-            GLEntry_LT.SetRange("Document No.", SalesInvoiceHeader_LT."No.");
-            GLEntry_LT.FindFirst();
+            GLEntry.Reset();
+            GLEntry.SetCurrentKey("Document No.", "Posting Date");
+            GLEntry.ChangeCompany(ICPartner."Inbox Details");
+            GLEntry.SetRange("Posting Date", SalesInvoiceHeader."Posting Date");
+            GLEntry.SetRange("Document Type", GLEntry."Document Type"::Invoice);
+            GLEntry.SetRange("Document No.", SalesInvoiceHeader."No.");
+            GLEntry.FindFirst();
 
-            PurchHeader_LT."BET FN Intercompany Transac No" := GLEntry_LT."Transaction No.";
-            PurchHeader_LT.Modify();
+            PurchaseHeader."BET FN Intercompany Transac No" := GLEntry."Transaction No.";
+            PurchaseHeader.Modify();
         end;
 
-        SalesInvoiceLine_LT.SetFilter("Shipment No.", '<>%1', '');
-        SalesInvoiceLine_LT.SetFilter("Shipment Line No.", '<>%1', 0);
-        if SalesInvoiceLine_LT.Find('-') then begin
-            AtLeastOneLineCreated_L := true;
+        SalesInvoiceLine.SetFilter("Shipment No.", '<>%1', '');
+        SalesInvoiceLine.SetFilter("Shipment Line No.", '<>%1', 0);
+        if SalesInvoiceLine.Find('-') then begin
+            AtLeastOneLineCreated := true;
 
             repeat
-                SalesShpmtLine_LT.ChangeCompany(ICPartner_LT."Inbox Details");
+                SalesShipmentLine.ChangeCompany(ICPartner."Inbox Details");
                 ;
-                SalesShpmtLine_LT.Get(SalesInvoiceLine_LT."Shipment No.", SalesInvoiceLine_LT."Shipment Line No.");
+                SalesShipmentLine.Get(SalesInvoiceLine."Shipment No.", SalesInvoiceLine."Shipment Line No.");
 
-                PurchRcptLine_LT.Reset();
-                PurchRcptLine_LT.SetRange("BET FN Shipment No", SalesShpmtLine_LT."Document No.");
-                PurchRcptLine_LT.SetRange("BET FN Shipment Line No", SalesShpmtLine_LT."Line No.");
+                PurchRcptLine.Reset();
+                PurchRcptLine.SetRange("BET FN Shipment No", SalesShipmentLine."Document No.");
+                PurchRcptLine.SetRange("BET FN Shipment Line No", SalesShipmentLine."Line No.");
 
-                Clear(PurchGetReceipt_LC);
-                PurchGetReceipt_LC.SetPurchHeader(PurchHeader_LT);
+                Clear(PurchGetReceipt);
+                PurchGetReceipt.SetPurchHeader(PurchaseHeader);
 
-                // PurchGetReceipt_LC.SetIsCalledBySingleLine_FN(true);
+                // PurchGetReceipt.SetIsCalledBySingleLine_FN(true);
 
-                PurchGetReceipt_LC.CreateInvLines(PurchRcptLine_LT);
-                // PurchGetReceipt_LC.GetSinglePurchLine_FN(PurchLine_LT);
-                PurchLine_LT.Reset();
-                PurchLine_LT.SetCurrentKey("Receipt No.", "Receipt Line No.", "Document Type");
-                PurchLine_LT.SetRange("Receipt No.", PurchRcptLine_LT."Document No.");
-                PurchLine_LT.SetRange("Receipt Line No.", PurchRcptLine_LT."Line No.");
-                PurchLine_LT.SetRange("Document Type", PurchHeader_LT."Document Type");
-                PurchLine_LT.SetRange("Document No.", PurchHeader_LT."No.");
-                PurchLine_LT.FindLast();
+                PurchGetReceipt.CreateInvLines(PurchRcptLine);
+                // PurchGetReceipt.GetSinglePurchLine_FN(PurchaseLine);
+                PurchaseLine.Reset();
+                PurchaseLine.SetCurrentKey("Receipt No.", "Receipt Line No.", "Document Type");
+                PurchaseLine.SetRange("Receipt No.", PurchRcptLine."Document No.");
+                PurchaseLine.SetRange("Receipt Line No.", PurchRcptLine."Line No.");
+                PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+                PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+                PurchaseLine.FindLast();
 
-                if PurchLine_LT."Document No." <> '' then begin
-                    if PurchLine_LT.Quantity <> SalesInvoiceLine_LT.Quantity then
-                        PurchLine_LT.Validate(Quantity, SalesInvoiceLine_LT.Quantity);
+                if PurchaseLine."Document No." <> '' then begin
+                    if PurchaseLine.Quantity <> SalesInvoiceLine.Quantity then
+                        PurchaseLine.Validate(Quantity, SalesInvoiceLine.Quantity);
 
-                    if PurchLine_LT."Direct Unit Cost" <> SalesInvoiceLine_LT."Unit Price" then
-                        PurchLine_LT.Validate("Direct Unit Cost", SalesInvoiceLine_LT."Unit Price");
+                    if PurchaseLine."Direct Unit Cost" <> SalesInvoiceLine."Unit Price" then
+                        PurchaseLine.Validate("Direct Unit Cost", SalesInvoiceLine."Unit Price");
 
-                    if PurchLine_LT."Line Discount %" <> SalesInvoiceLine_LT."Line Discount %" then
-                        PurchLine_LT.Validate("Line Discount %", SalesInvoiceLine_LT."Line Discount %");
+                    if PurchaseLine."Line Discount %" <> SalesInvoiceLine."Line Discount %" then
+                        PurchaseLine.Validate("Line Discount %", SalesInvoiceLine."Line Discount %");
 
-                    if PurchLine_LT."Inv. Discount Amount" <> SalesInvoiceLine_LT."Inv. Discount Amount" then
-                        PurchLine_LT.Validate("Inv. Discount Amount", SalesInvoiceLine_LT."Inv. Discount Amount");
+                    if PurchaseLine."Inv. Discount Amount" <> SalesInvoiceLine."Inv. Discount Amount" then
+                        PurchaseLine.Validate("Inv. Discount Amount", SalesInvoiceLine."Inv. Discount Amount");
 
-                    PurchLine_LT."BET FN Posted Sales Doc No" := SalesInvoiceLine_LT."Document No.";
-                    PurchLine_LT."BET FN Posted Sales Doc Ln No" := SalesInvoiceLine_LT."Line No.";
-                    PurchLine_LT.Modify();
+                    PurchaseLine."BET FN Posted Sales Doc No" := SalesInvoiceLine."Document No.";
+                    PurchaseLine."BET FN Posted Sales Doc Ln No" := SalesInvoiceLine."Line No.";
+                    PurchaseLine.Modify();
 
                     // BEDAV USC 17.10.14...
-                    // PurchLine_LT.TestField("VAT %",SalesInvoiceLine_LT."VAT %");
-                    PurchLine_LT.TestField("VAT Calculation Type", SalesInvoiceLine_LT."VAT Calculation Type");
-                    if PurchLine_LT."VAT Calculation Type" <> PurchLine_LT."VAT Calculation Type"::"Reverse Charge VAT" then
-                        PurchLine_LT.TestField("VAT %", SalesInvoiceLine_LT."VAT %");
+                    // PurchaseLine.TestField("VAT %",SalesInvoiceLine."VAT %");
+                    PurchaseLine.TestField("VAT Calculation Type", SalesInvoiceLine."VAT Calculation Type");
+                    if PurchaseLine."VAT Calculation Type" <> PurchaseLine."VAT Calculation Type"::"Reverse Charge VAT" then
+                        PurchaseLine.TestField("VAT %", SalesInvoiceLine."VAT %");
                     // ...BEDAV USC 17.10.14
                 end else begin
-                    TempSalesInvoiceLine_LTT.Init();
-                    TempSalesInvoiceLine_LTT.TransferFields(SalesInvoiceLine_LT);
-                    TempSalesInvoiceLine_LTT.Insert();
+                    TempSalesInvoiceLineT.Init();
+                    TempSalesInvoiceLineT.TransferFields(SalesInvoiceLine);
+                    TempSalesInvoiceLineT.Insert();
                 end;
-            until SalesInvoiceLine_LT.Next() = 0;
+            until SalesInvoiceLine.Next() = 0;
         end;
 
-        SalesInvoiceLine_LT.SetRange("Shipment No.", '');
-        SalesInvoiceLine_LT.SetRange("Shipment Line No.", 0);
+        SalesInvoiceLine.SetRange("Shipment No.", '');
+        SalesInvoiceLine.SetRange("Shipment Line No.", 0);
         // BEDAV THK 28.02.17...
-        SalesInvoiceLine_LT.SetFilter(Type, '%1|%2|%3', SalesInvoiceLine_LT.Type::"G/L Account", SalesInvoiceLine_LT.Type::Item, SalesInvoiceLine_LT.Type::"Charge (Item)");
+        SalesInvoiceLine.SetFilter(Type, '%1|%2|%3', SalesInvoiceLine.Type::"G/L Account", SalesInvoiceLine.Type::Item, SalesInvoiceLine.Type::"Charge (Item)");
         //statt:
-        //SalesInvoiceLine_LT.SetFilter(Type,'%1|%2',SalesInvoiceLine_LT.Type::"G/L Account",SalesInvoiceLine_LT.Type::Item);
+        //SalesInvoiceLine.SetFilter(Type,'%1|%2',SalesInvoiceLine.Type::"G/L Account",SalesInvoiceLine.Type::Item);
         // ...BEDAV THK 28.02.17
-        SalesInvoiceLine_LT.SetFilter("No.", '<>%1', '');
-        if SalesInvoiceLine_LT.Find('-') then
+        SalesInvoiceLine.SetFilter("No.", '<>%1', '');
+        if SalesInvoiceLine.Find('-') then
             repeat
-                TempSalesInvoiceLine_LTT.Init();
-                TempSalesInvoiceLine_LTT.TransferFields(SalesInvoiceLine_LT);
-                TempSalesInvoiceLine_LTT.Insert();
-            until SalesInvoiceLine_LT.Next() = 0;
+                TempSalesInvoiceLineT.Init();
+                TempSalesInvoiceLineT.TransferFields(SalesInvoiceLine);
+                TempSalesInvoiceLineT.Insert();
+            until SalesInvoiceLine.Next() = 0;
 
-        TempSalesInvoiceLine_LTT.Reset();
-        if TempSalesInvoiceLine_LTT.Find('-') then begin
-            AtLeastOneLineCreated_L := true;
+        TempSalesInvoiceLineT.Reset();
+        if TempSalesInvoiceLineT.Find('-') then begin
+            AtLeastOneLineCreated := true;
 
-            PurchLine_LT.Reset();
-            PurchLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
-            PurchLine_LT.SetRange("Document Type", PurchHeader_LT."Document Type");
-            PurchLine_LT.SetRange("Document No.", PurchHeader_LT."No.");
-            if PurchLine_LT.FindLast() then
-                NextLineNo_L := PurchLine_LT."Line No." + 10000
+            PurchaseLine.Reset();
+            PurchaseLine.SetCurrentKey("Document No.", "Line No.", "Document Type");
+            PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+            PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+            if PurchaseLine.FindLast() then
+                NextLineNo := PurchaseLine."Line No." + 10000
             else
-                NextLineNo_L := 10000;
+                NextLineNo := 10000;
 
             repeat
-                PurchLine_LT.Init();
-                PurchLine_LT."Document Type" := PurchHeader_LT."Document Type";
-                PurchLine_LT."Document No." := PurchHeader_LT."No.";
-                PurchLine_LT."Line No." := NextLineNo_L;
+                PurchaseLine.Init();
+                PurchaseLine."Document Type" := PurchaseHeader."Document Type";
+                PurchaseLine."Document No." := PurchaseHeader."No.";
+                PurchaseLine."Line No." := NextLineNo;
 
-                NextLineNo_L := NextLineNo_L + 10000;
+                NextLineNo := NextLineNo + 10000;
 
-                PurchLine_LT.Insert(true);
-                PurchLine_LT.Validate(Type, TempSalesInvoiceLine_LTT.Type);
+                PurchaseLine.Insert(true);
+                PurchaseLine.Validate(Type, TempSalesInvoiceLineT.Type);
 
-                case PurchLine_LT.Type of
-                    PurchLine_LT.Type::"G/L Account":
+                case PurchaseLine.Type of
+                    PurchaseLine.Type::"G/L Account":
                         // beterna CLI 08.07.2019...#1322
-                        // statt: PurchLine_LT.Validate("No.", ICInboxOutboxMgt_LC.TranslateICGLAccount(TempSalesInvoiceLine_LTT."No."));
-                        if (TempSalesInvoiceLine_LTT."IC Partner Ref. Type" = TempSalesInvoiceLine_LTT."IC Partner Ref. Type"::"G/L Account") and
-                            (TempSalesInvoiceLine_LTT."IC Partner Reference" <> '')
+                        // statt: PurchaseLine.Validate("No.", ICInboxOutboxMgt.TranslateICGLAccount(TempSalesInvoiceLineT."No."));
+                        if (TempSalesInvoiceLineT."IC Partner Ref. Type" = TempSalesInvoiceLineT."IC Partner Ref. Type"::"G/L Account") and
+                            (TempSalesInvoiceLineT."IC Partner Reference" <> '')
                         then
-                            PurchLine_LT.Validate("No.", ICInboxOutboxMgt_LC.TranslateICGLAccount(TempSalesInvoiceLine_LTT."IC Partner Reference"))
+                            PurchaseLine.Validate("No.", ICInboxOutboxMgt.TranslateICGLAccount(TempSalesInvoiceLineT."IC Partner Reference"))
                         else
-                            PurchLine_LT.Validate("No.", ICInboxOutboxMgt_LC.TranslateICGLAccount(TempSalesInvoiceLine_LTT."No."));
+                            PurchaseLine.Validate("No.", ICInboxOutboxMgt.TranslateICGLAccount(TempSalesInvoiceLineT."No."));
                     // ...beterna CLI 08.07.2019
-                    PurchLine_LT.Type::Item,
-                  PurchLine_LT.Type::"Charge (Item)": // BEDAV THK 28.02.17
-                        PurchLine_LT.Validate("No.", TempSalesInvoiceLine_LTT."No.");
+                    PurchaseLine.Type::Item,
+                  PurchaseLine.Type::"Charge (Item)": // BEDAV THK 28.02.17
+                        PurchaseLine.Validate("No.", TempSalesInvoiceLineT."No.");
                 end;
 
-                if TempSalesInvoiceLine_LTT."Variant Code" <> '' then
-                    PurchLine_LT.Validate("Variant Code", TempSalesInvoiceLine_LTT."Variant Code");
+                if TempSalesInvoiceLineT."Variant Code" <> '' then
+                    PurchaseLine.Validate("Variant Code", TempSalesInvoiceLineT."Variant Code");
 
-                PurchLine_LT.Validate(Quantity, TempSalesInvoiceLine_LTT.Quantity);
-                PurchLine_LT.Validate("Direct Unit Cost", TempSalesInvoiceLine_LTT."Unit Price");
-                PurchLine_LT.Validate("Line Discount %", TempSalesInvoiceLine_LTT."Line Discount %");
-                PurchLine_LT.Validate("Inv. Discount Amount", TempSalesInvoiceLine_LTT."Inv. Discount Amount");
+                PurchaseLine.Validate(Quantity, TempSalesInvoiceLineT.Quantity);
+                PurchaseLine.Validate("Direct Unit Cost", TempSalesInvoiceLineT."Unit Price");
+                PurchaseLine.Validate("Line Discount %", TempSalesInvoiceLineT."Line Discount %");
+                PurchaseLine.Validate("Inv. Discount Amount", TempSalesInvoiceLineT."Inv. Discount Amount");
 
-                PurchLine_LT."BET FN Posted Sales Doc No" := TempSalesInvoiceLine_LTT."Document No.";
-                PurchLine_LT."BET FN Posted Sales Doc Ln No" := TempSalesInvoiceLine_LTT."Line No.";
-                if TempSalesInvoiceLine_LTT."Shortcut Dimension 1 Code" <> '' then
-                    PurchLine_LT.Validate("Shortcut Dimension 1 Code", TempSalesInvoiceLine_LTT."Shortcut Dimension 1 Code");
+                PurchaseLine."BET FN Posted Sales Doc No" := TempSalesInvoiceLineT."Document No.";
+                PurchaseLine."BET FN Posted Sales Doc Ln No" := TempSalesInvoiceLineT."Line No.";
+                if TempSalesInvoiceLineT."Shortcut Dimension 1 Code" <> '' then
+                    PurchaseLine.Validate("Shortcut Dimension 1 Code", TempSalesInvoiceLineT."Shortcut Dimension 1 Code");
 
-                PurchLine_LT.Modify();
+                PurchaseLine.Modify();
 
                 // BEDAV USC 17.10.14...
-                // PurchLine_LT.TestField("VAT %",TempSalesInvoiceLine_LTT."VAT %");
-                PurchLine_LT.TestField("VAT Calculation Type", TempSalesInvoiceLine_LTT."VAT Calculation Type");
-                if PurchLine_LT."VAT Calculation Type" <> PurchLine_LT."VAT Calculation Type"::"Reverse Charge VAT" then
-                    PurchLine_LT.TestField("VAT %", TempSalesInvoiceLine_LTT."VAT %");
+                // PurchaseLine.TestField("VAT %",TempSalesInvoiceLineT."VAT %");
+                PurchaseLine.TestField("VAT Calculation Type", TempSalesInvoiceLineT."VAT Calculation Type");
+                if PurchaseLine."VAT Calculation Type" <> PurchaseLine."VAT Calculation Type"::"Reverse Charge VAT" then
+                    PurchaseLine.TestField("VAT %", TempSalesInvoiceLineT."VAT %");
             // ...BEDAV USC 17.10.14
-            until TempSalesInvoiceLine_LTT.Next() = 0;
+            until TempSalesInvoiceLineT.Next() = 0;
         end;
 
-        SalesInvoiceLine_LT.SetRange(Type, SalesInvoiceLine_LT.Type::" ");
-        SalesInvoiceLine_LT.SetRange("No.");
-        if SalesInvoiceLine_LT.Find('-') then begin
-            PurchLine_LT.Reset();
-            PurchLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
-            PurchLine_LT.SetRange("Document Type", PurchHeader_LT."Document Type");
-            PurchLine_LT.SetRange("Document No.", PurchHeader_LT."No.");
-            if PurchLine_LT.FindLast() then
-                NextLineNo_L := PurchLine_LT."Line No." + 10000
+        SalesInvoiceLine.SetRange(Type, SalesInvoiceLine.Type::" ");
+        SalesInvoiceLine.SetRange("No.");
+        if SalesInvoiceLine.Find('-') then begin
+            PurchaseLine.Reset();
+            PurchaseLine.SetCurrentKey("Document No.", "Line No.", "Document Type");
+            PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+            PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+            if PurchaseLine.FindLast() then
+                NextLineNo := PurchaseLine."Line No." + 10000
             else
-                NextLineNo_L := 10000;
+                NextLineNo := 10000;
 
             repeat
-                PurchLine_LT.Init();
-                PurchLine_LT."Document Type" := PurchHeader_LT."Document Type";
-                PurchLine_LT."Document No." := PurchHeader_LT."No.";
-                PurchLine_LT."Line No." := NextLineNo_L;
+                PurchaseLine.Init();
+                PurchaseLine."Document Type" := PurchaseHeader."Document Type";
+                PurchaseLine."Document No." := PurchaseHeader."No.";
+                PurchaseLine."Line No." := NextLineNo;
 
-                NextLineNo_L := NextLineNo_L + 10000;
+                NextLineNo := NextLineNo + 10000;
 
-                PurchLine_LT.Insert(true);
-                PurchLine_LT.Validate(Type, PurchLine_LT.Type::" ");
-                PurchLine_LT.Validate("No.", SalesInvoiceLine_LT."No.");
-                PurchLine_LT.Description := SalesInvoiceLine_LT.Description;
-                PurchLine_LT.Modify();
-            until SalesInvoiceLine_LT.Next() = 0;
+                PurchaseLine.Insert(true);
+                PurchaseLine.Validate(Type, PurchaseLine.Type::" ");
+                PurchaseLine.Validate("No.", SalesInvoiceLine."No.");
+                PurchaseLine.Description := SalesInvoiceLine.Description;
+                PurchaseLine.Modify();
+            until SalesInvoiceLine.Next() = 0;
         end;
 
         // BEDAV THK 28.02.17...
-        PurchLine_LT.Reset();
-        PurchLine_LT.SetRange("Document Type", PurchHeader_LT."Document Type");
-        PurchLine_LT.SetRange("Document No.", PurchHeader_LT."No.");
-        PurchLine_LT.SetRange(Type, PurchLine_LT.Type::"Charge (Item)");
-        if PurchLine_LT.FindSet() then
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange(Type, PurchaseLine.Type::"Charge (Item)");
+        if PurchaseLine.FindSet() then
             repeat
-                CreateItemChargeAssPurch(ICInboxTransaction_PT, PurchLine_LT);
-            until PurchLine_LT.Next() = 0;
+                CreateItemChargeAssPurch(ICInboxTransaction, PurchaseLine);
+            until PurchaseLine.Next() = 0;
         // ...BEDAV THK 28.02.17
 
-        if AtLeastOneLineCreated_L then begin
-            ICSetup_LT.Get();
-            if ICSetup_LT."Post Purchase Invoice" then begin
+        if AtLeastOneLineCreated then begin
+            GetFashionICSetup();
+            if BETFNIntercompanySetup."Post Purchase Invoice" then begin
                 Clear(BETFNPurchasePostingFuncs);
-                BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PurchHeader_LT);
+                BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PurchaseHeader);
             end;
         end;
     end;
 
-    procedure UpdateICSalesHeader(var SalesHeader_PT: Record "Sales Header"; SourcePurchHeader_PT: Record "Purchase Header"; InboxDetails_P: Text[250])
+    procedure UpdateICSalesHeader(var SalesHeader: Record "Sales Header"; SourcePurchaseHeader: Record "Purchase Header"; InboxDetails: Text[250])
     var
         BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
-        ModifySalesHeader_L: Boolean;
+        ModifySalesHeader: Boolean;
     begin
-        if SalesHeader_PT."Shipment Date" <> SourcePurchHeader_PT."Expected Receipt Date" then begin
-            SalesHeader_PT.Validate("Shipment Date", SourcePurchHeader_PT."Expected Receipt Date");
+        if SalesHeader."Shipment Date" <> SourcePurchaseHeader."Expected Receipt Date" then begin
+            SalesHeader.Validate("Shipment Date", SourcePurchaseHeader."Expected Receipt Date");
 
-            ModifySalesHeader_L := true;
+            ModifySalesHeader := true;
         end;
-        BETFNICDSSalesMgt.SetSalesHeaderFieldsFromSourceSalesHeader(SalesHeader_PT, SourcePurchHeader_PT, ModifySalesHeader_L);
-        UpdateICSalesHeader_OnBeforeModifySalesHeader(SalesHeader_PT, SourcePurchHeader_PT, InboxDetails_P, ModifySalesHeader_L);
+        BETFNICDSSalesMgt.SetSalesHeaderFieldsFromSourceSalesHeader(SalesHeader, SourcePurchaseHeader, ModifySalesHeader);
+        UpdateICSalesHeader_OnBeforeModifySalesHeader(SalesHeader, SourcePurchaseHeader, InboxDetails, ModifySalesHeader);
 
-        if ModifySalesHeader_L then
-            SalesHeader_PT.Modify();
+        if ModifySalesHeader then
+            SalesHeader.Modify();
     end;
 
-    procedure CreateReturnShpmtTrans(ReturnShpmtHeader_PT: Record "Return Shipment Header")
+    procedure CreateReturnShpmtTrans(ReturnShipmentHeader: Record "Return Shipment Header")
     var
-        GLSetup_LT: Record "General Ledger Setup";
-        ICOutboxTransaction_LT: Record "IC Outbox Transaction";
-        Vendor_LT: Record Vendor;
-        ICOutboxExportFunctions_LC: Codeunit "BET FN IC Outbx Expt Funcs";
-        TransactionNo_L: Integer;
+        ICOutboxTransaction: Record "IC Outbox Transaction";
+        Vendor: Record Vendor;
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        ICOutboxExportFunctions: Codeunit "BET FN IC Outbx Expt Funcs";
+        TransactionNo: Integer;
     begin
-        if (ReturnShpmtHeader_PT."BET FN Buying Frm IC Ptnr Code" = '') or ReturnShpmtHeader_PT."BET FN IC Drop Shipping" then
+        if (ReturnShipmentHeader."BET FN Buying Frm IC Ptnr Code" = '') or ReturnShipmentHeader."BET FN IC Drop Shipping" then
             exit;
 
-        CheckRetShpHeaderLocationCode(ReturnShpmtHeader_PT);
+        CheckRetShpHeaderLocationCode(ReturnShipmentHeader);
 
-        GLSetup_LT.LockTable();
-        GLSetup_LT.Get();
+        GeneralLedgerSetup.LockTable();
+        GeneralLedgerSetup.Get();
 
-        TransactionNo_L := GLSetup_LT."Last IC Transaction No." + 1;
-        GLSetup_LT."Last IC Transaction No." := TransactionNo_L;
-        GLSetup_LT.Modify();
+        TransactionNo := GeneralLedgerSetup."Last IC Transaction No." + 1;
+        GeneralLedgerSetup."Last IC Transaction No." := TransactionNo;
+        GeneralLedgerSetup.Modify();
 
-        Vendor_LT.Get(ReturnShpmtHeader_PT."Buy-from Vendor No.");
+        Vendor.Get(ReturnShipmentHeader."Buy-from Vendor No.");
 
-        ICOutboxTransaction_LT.Init();
-        ICOutboxTransaction_LT."Transaction No." := TransactionNo_L;
-        ICOutboxTransaction_LT."IC Partner Code" := Vendor_LT."IC Partner Code";
-        ICOutboxTransaction_LT."Source Type" := ICOutboxTransaction_LT."Source Type"::"Purchase Document";
-        ICOutboxTransaction_LT."Document Type" := ICOutboxTransaction_LT."Document Type"::"BET FN Posted Return Shpt/Rcpt"; // statt "Document Type"
-        ICOutboxTransaction_LT."Document No." := ReturnShpmtHeader_PT."No.";
-        ICOutboxTransaction_LT."Posting Date" := ReturnShpmtHeader_PT."Posting Date";
-        ICOutboxTransaction_LT."Document Date" := ReturnShpmtHeader_PT."Document Date";
-        ICOutboxTransaction_LT."Transaction Source" := ICOutboxTransaction_LT."Transaction Source"::"Created by Current Company";
-        ICOutboxTransaction_LT."Line Action" := ICOutboxTransaction_LT."Line Action"::"Send to IC Partner";
-        ICOutboxTransaction_LT.Insert();
+        ICOutboxTransaction.Init();
+        ICOutboxTransaction."Transaction No." := TransactionNo;
+        ICOutboxTransaction."IC Partner Code" := Vendor."IC Partner Code";
+        ICOutboxTransaction."Source Type" := ICOutboxTransaction."Source Type"::"Purchase Document";
+        ICOutboxTransaction."Document Type" := ICOutboxTransaction."Document Type"::"BET FN Posted Return Shpt/Rcpt"; // statt "Document Type"
+        ICOutboxTransaction."Document No." := ReturnShipmentHeader."No.";
+        ICOutboxTransaction."Posting Date" := ReturnShipmentHeader."Posting Date";
+        ICOutboxTransaction."Document Date" := ReturnShipmentHeader."Document Date";
+        ICOutboxTransaction."Transaction Source" := ICOutboxTransaction."Transaction Source"::"Created by Current Company";
+        ICOutboxTransaction."Line Action" := ICOutboxTransaction."Line Action"::"Send to IC Partner";
+        ICOutboxTransaction.Insert();
 
-        ICOutboxExportFunctions_LC.CallSendToInternalPartner_FN(ICOutboxTransaction_LT);  // beterna CLI 13.05.19
+        ICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);  // beterna CLI 13.05.19
     end;
 
-    procedure CreateRetOrderFromInboxTrans(ICInboxTransaction_PT: Record "IC Inbox Transaction")
+    procedure CreateRetOrderFromInboxTrans(ICInboxTransaction: Record "IC Inbox Transaction")
     var
-        GLSetup_LT: Record "General Ledger Setup";
-        SourceGLSetup_LT: Record "General Ledger Setup";
-        ICPartner_LT: Record "IC Partner";
-        PurchLine_LT: Record "Purchase Line";
-        ReturnShpmtHeader_LT: Record "Return Shipment Header";
-        ReturnShpmtLine_LT: Record "Return Shipment Line";
-        SalesHeader_LT: Record "Sales Header";
-        SalesLine_LT: Record "Sales Line";
+        ReturnShipmentHeader: Record "Return Shipment Header";
+        ICPartner: Record "IC Partner";
+        ReturnShipmentLine: Record "Return Shipment Line";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        PurchaseLine: Record "Purchase Line";
+        SourceGeneralLedgerSetup: Record "General Ledger Setup";
+        GeneralLedgerSetup: Record "General Ledger Setup";
         BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
-        NextLineNo_L: Integer;
+        NextLineNo: Integer;
     begin
-        GetICPartner(ICInboxTransaction_PT."IC Partner Code", ICPartner_LT);
-        ReturnShpmtHeader_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-        ReturnShpmtHeader_LT.Get(ICInboxTransaction_PT."Document No.");
+        GetICPartner(ICInboxTransaction."IC Partner Code", ICPartner);
+        ReturnShipmentHeader.ChangeCompany(ICPartner."Inbox Details");
+        ReturnShipmentHeader.Get(ICInboxTransaction."Document No.");
 
-        SourceGLSetup_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-        SourceGLSetup_LT.Get();
+        SourceGeneralLedgerSetup.ChangeCompany(ICPartner."Inbox Details");
+        SourceGeneralLedgerSetup.Get();
 
-        GLSetup_LT.Get();
+        GeneralLedgerSetup.Get();
 
-        ReturnShpmtLine_LT.Reset();
-        ReturnShpmtLine_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-        ReturnShpmtLine_LT.SetRange("Document No.", ReturnShpmtHeader_LT."No.");
-        ReturnShpmtLine_LT.SetFilter(Quantity, '<>%1', 0);
-        if ReturnShpmtLine_LT.Find('-') then begin
-            SalesHeader_LT.Init();
-            SalesHeader_LT."Document Type" := SalesHeader_LT."Document Type"::"Return Order";
-            SalesHeader_LT."No." := '';
-            SalesHeader_LT.Insert(true);
+        ReturnShipmentLine.Reset();
+        ReturnShipmentLine.ChangeCompany(ICPartner."Inbox Details");
+        ReturnShipmentLine.SetRange("Document No.", ReturnShipmentHeader."No.");
+        ReturnShipmentLine.SetFilter(Quantity, '<>%1', 0);
+        if ReturnShipmentLine.Find('-') then begin
+            SalesHeader.Init();
+            SalesHeader."Document Type" := SalesHeader."Document Type"::"Return Order";
+            SalesHeader."No." := '';
+            SalesHeader.Insert(true);
 
-            if SalesHeader_LT."Posting Date" <> ReturnShpmtHeader_LT."Posting Date" then
-                SalesHeader_LT.Validate("Posting Date", ReturnShpmtHeader_LT."Posting Date");
+            if SalesHeader."Posting Date" <> ReturnShipmentHeader."Posting Date" then
+                SalesHeader.Validate("Posting Date", ReturnShipmentHeader."Posting Date");
 
-            if SalesHeader_LT."Document Date" <> ReturnShpmtHeader_LT."Document Date" then
-                SalesHeader_LT.Validate("Document Date", ReturnShpmtHeader_LT."Document Date");
+            if SalesHeader."Document Date" <> ReturnShipmentHeader."Document Date" then
+                SalesHeader.Validate("Document Date", ReturnShipmentHeader."Document Date");
 
-            SalesHeader_LT.Validate("Shipment Date", ReturnShpmtHeader_LT."Posting Date");
-            SalesHeader_LT.Validate("Sell-to Customer No.", ICPartner_LT."Customer No.");
-            SalesHeader_LT.Validate("Bill-to Customer No.", ICPartner_LT."Customer No.");
+            SalesHeader.Validate("Shipment Date", ReturnShipmentHeader."Posting Date");
+            SalesHeader.Validate("Sell-to Customer No.", ICPartner."Customer No.");
+            SalesHeader.Validate("Bill-to Customer No.", ICPartner."Customer No.");
 
-            if (ReturnShpmtHeader_LT."Currency Code" = '') then begin
-                if (SourceGLSetup_LT."LCY Code" <> GLSetup_LT."LCY Code") then
-                    SalesHeader_LT.Validate("Currency Code", SourceGLSetup_LT."LCY Code")
+            if (ReturnShipmentHeader."Currency Code" = '') then begin
+                if (SourceGeneralLedgerSetup."LCY Code" <> GeneralLedgerSetup."LCY Code") then
+                    SalesHeader.Validate("Currency Code", SourceGeneralLedgerSetup."LCY Code")
                 else
-                    SalesHeader_LT.Validate("Currency Code", '');
+                    SalesHeader.Validate("Currency Code", '');
             end else
-                if ReturnShpmtHeader_LT."Currency Code" <> GLSetup_LT."LCY Code" then
-                    SalesHeader_LT.Validate("Currency Code", ReturnShpmtHeader_LT."Currency Code")
+                if ReturnShipmentHeader."Currency Code" <> GeneralLedgerSetup."LCY Code" then
+                    SalesHeader.Validate("Currency Code", ReturnShipmentHeader."Currency Code")
                 else
-                    SalesHeader_LT.Validate("Currency Code", '');
+                    SalesHeader.Validate("Currency Code", '');
 
-            SalesHeader_LT."BET FN Intercompany Source Co" := ICPartner_LT."Inbox Details";
-            SalesHeader_LT."BET FN Intercompany Src Subt" := 0;
-            SalesHeader_LT."BET FN Intercompany Source No" := ReturnShpmtHeader_LT."No.";
-            OnBeforeModifyCreatedSalesHeader_CreateRetOrderFromInboxTrans(SalesHeader_LT, ReturnShpmtHeader_LT, ICInboxTransaction_PT);
-            SalesHeader_LT.Modify();
+            SalesHeader."BET FN Intercompany Source Co" := ICPartner."Inbox Details";
+            SalesHeader."BET FN Intercompany Src Subt" := 0;
+            SalesHeader."BET FN Intercompany Source No" := ReturnShipmentHeader."No.";
+            OnBeforeModifyCreatedSalesHeader_CreateRetOrderFromInboxTrans(SalesHeader, ReturnShipmentHeader, ICInboxTransaction);
+            SalesHeader.Modify();
 
-            NextLineNo_L := 10000;
+            NextLineNo := 10000;
             repeat
-                SalesLine_LT.Init();
-                SalesLine_LT."Document Type" := SalesHeader_LT."Document Type";
-                SalesLine_LT."Document No." := SalesHeader_LT."No.";
-                SalesLine_LT."Line No." := NextLineNo_L;
-                SalesLine_LT.Insert(true);
+                SalesLine.Init();
+                SalesLine."Document Type" := SalesHeader."Document Type";
+                SalesLine."Document No." := SalesHeader."No.";
+                SalesLine."Line No." := NextLineNo;
+                SalesLine.Insert(true);
 
-                NextLineNo_L := NextLineNo_L + 10000;
+                NextLineNo := NextLineNo + 10000;
 
-                SalesLine_LT.Validate(Type, ReturnShpmtLine_LT.Type);
-                SalesLine_LT.Validate("No.", ReturnShpmtLine_LT."No.");
-                SalesLine_LT.Validate("Variant Code", ReturnShpmtLine_LT."Variant Code");
-                SalesLine_LT.Validate(Quantity, ReturnShpmtLine_LT.Quantity);
+                SalesLine.Validate(Type, ReturnShipmentLine.Type);
+                SalesLine.Validate("No.", ReturnShipmentLine."No.");
+                SalesLine.Validate("Variant Code", ReturnShipmentLine."Variant Code");
+                SalesLine.Validate(Quantity, ReturnShipmentLine.Quantity);
 
-                SalesLine_LT.Validate("Unit Price", ReturnShpmtLine_LT."Direct Unit Cost");
-                SalesLine_LT.Validate("Line Discount %", ReturnShpmtLine_LT."Line Discount %");
+                SalesLine.Validate("Unit Price", ReturnShipmentLine."Direct Unit Cost");
+                SalesLine.Validate("Line Discount %", ReturnShipmentLine."Line Discount %");
 
-                PurchLine_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-                PurchLine_LT.Get(PurchLine_LT."Document Type"::"Return Order", ReturnShpmtLine_LT."Return Order No.",
-                  ReturnShpmtLine_LT."Return Order Line No.");
+                PurchaseLine.ChangeCompany(ICPartner."Inbox Details");
+                PurchaseLine.Get(PurchaseLine."Document Type"::"Return Order", ReturnShipmentLine."Return Order No.",
+                  ReturnShipmentLine."Return Order Line No.");
 
-                SalesLine_LT.Validate("Return Qty. to Receive", ReturnShpmtLine_LT.Quantity);
-                SalesLine_LT."Return Reason Code" := ReturnShpmtLine_LT."Return Reason Code";
-                SalesLine_LT."BET FN Intercompany Source Co" := ICPartner_LT."Inbox Details";
-                SalesLine_LT."BET FN Intercompany Src Subt" := 0;
-                SalesLine_LT."BET FN Intercompany Source No" := ReturnShpmtLine_LT."Document No.";
-                SalesLine_LT."BET FN Intercompany Src Ln No" := ReturnShpmtLine_LT."Line No.";
+                SalesLine.Validate("Return Qty. to Receive", ReturnShipmentLine.Quantity);
+                SalesLine."Return Reason Code" := ReturnShipmentLine."Return Reason Code";
+                SalesLine."BET FN Intercompany Source Co" := ICPartner."Inbox Details";
+                SalesLine."BET FN Intercompany Src Subt" := 0;
+                SalesLine."BET FN Intercompany Source No" := ReturnShipmentLine."Document No.";
+                SalesLine."BET FN Intercompany Src Ln No" := ReturnShipmentLine."Line No.";
 
-                OnBeforeModifyCreatedSalesLine_CreateRetOrderFromInboxTrans(SalesLine_LT, ReturnShpmtLine_LT, ICInboxTransaction_PT);
+                OnBeforeModifyCreatedSalesLine_CreateRetOrderFromInboxTrans(SalesLine, ReturnShipmentLine, ICInboxTransaction);
 
-                SalesLine_LT.Modify();
-            until ReturnShpmtLine_LT.Next() = 0;
+                SalesLine.Modify();
+            until ReturnShipmentLine.Next() = 0;
 
-            SalesHeader_LT.Receive := true;
-            SalesHeader_LT.Invoice := false;
+            SalesHeader.Receive := true;
+            SalesHeader.Invoice := false;
             Clear(BETFNSalesPostingFunctions);
-            BETFNSalesPostingFunctions.CallSalesPostWithSupressedCommit(SalesHeader_LT);
+            BETFNSalesPostingFunctions.CallSalesPostWithSupressedCommit(SalesHeader);
 
-            OnAfterPostSalesReturnOrder(SalesHeader_LT);
+            OnAfterPostSalesReturnOrder(SalesHeader);
         end;
     end;
 
-    procedure CreateCanceledReturnRcptTrans(ReturnRcptHeader_PT: Record "Return Receipt Header")
+    procedure CreateCanceledReturnRcptTrans(ReturnReceiptHeader: Record "Return Receipt Header")
     var
-        Customer_LT: Record Customer;
-        GLSetup_LT: Record "General Ledger Setup";
-        ICOutboxTransaction_LT: Record "IC Outbox Transaction";
-        ICOutboxExportFunctions_LC: Codeunit "BET FN IC Outbx Expt Funcs";
-        TransactionNo_L: Integer;
+        ICOutboxTransaction: Record "IC Outbox Transaction";
+        Customer: Record Customer;
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        BETFNICOutboxExportFunctions: Codeunit "BET FN IC Outbx Expt Funcs";
+        TransactionNo: Integer;
     begin
-        if ReturnRcptHeader_PT."BET FN Intercompany Source Co" = '' then
+        if ReturnReceiptHeader."BET FN Intercompany Source Co" = '' then
             exit;
 
-        GLSetup_LT.LockTable();
-        GLSetup_LT.Get();
+        GeneralLedgerSetup.LockTable();
+        GeneralLedgerSetup.Get();
 
-        TransactionNo_L := GLSetup_LT."Last IC Transaction No." + 1;
-        GLSetup_LT."Last IC Transaction No." := TransactionNo_L;
-        GLSetup_LT.Modify();
+        TransactionNo := GeneralLedgerSetup."Last IC Transaction No." + 1;
+        GeneralLedgerSetup."Last IC Transaction No." := TransactionNo;
+        GeneralLedgerSetup.Modify();
 
-        Customer_LT.Get(ReturnRcptHeader_PT."Sell-to Customer No.");
+        Customer.Get(ReturnReceiptHeader."Sell-to Customer No.");
 
-        ICOutboxTransaction_LT.Init();
-        ICOutboxTransaction_LT."Transaction No." := TransactionNo_L;
-        ICOutboxTransaction_LT."IC Partner Code" := Customer_LT."IC Partner Code";
-        ICOutboxTransaction_LT."Source Type" := ICOutboxTransaction_LT."Source Type"::"Sales Document";
-        ICOutboxTransaction_LT."Document Type" := ICOutboxTransaction_LT."Document Type"::"BET FN Posted Return Shpt/Rcpt"; // statt "Document Type" - eigene FN-Typen
-        ICOutboxTransaction_LT."Document No." := ReturnRcptHeader_PT."No.";
-        ICOutboxTransaction_LT."Posting Date" := ReturnRcptHeader_PT."Posting Date";
-        ICOutboxTransaction_LT."Document Date" := ReturnRcptHeader_PT."Document Date";
-        ICOutboxTransaction_LT."Transaction Source" := ICOutboxTransaction_LT."Transaction Source"::"Created by Current Company";
-        ICOutboxTransaction_LT."Line Action" := ICOutboxTransaction_LT."Line Action"::"Send to IC Partner";
-        ICOutboxTransaction_LT."BET FN Undo Return Shipment No" := ReturnRcptHeader_PT."BET FN Intercompany Source No";
-        ICOutboxTransaction_LT.Insert();
+        ICOutboxTransaction.Init();
+        ICOutboxTransaction."Transaction No." := TransactionNo;
+        ICOutboxTransaction."IC Partner Code" := Customer."IC Partner Code";
+        ICOutboxTransaction."Source Type" := ICOutboxTransaction."Source Type"::"Sales Document";
+        ICOutboxTransaction."Document Type" := ICOutboxTransaction."Document Type"::"BET FN Posted Return Shpt/Rcpt"; // statt "Document Type" - eigene FN-Typen
+        ICOutboxTransaction."Document No." := ReturnReceiptHeader."No.";
+        ICOutboxTransaction."Posting Date" := ReturnReceiptHeader."Posting Date";
+        ICOutboxTransaction."Document Date" := ReturnReceiptHeader."Document Date";
+        ICOutboxTransaction."Transaction Source" := ICOutboxTransaction."Transaction Source"::"Created by Current Company";
+        ICOutboxTransaction."Line Action" := ICOutboxTransaction."Line Action"::"Send to IC Partner";
+        ICOutboxTransaction."BET FN Undo Return Shipment No" := ReturnReceiptHeader."BET FN Intercompany Source No";
+        ICOutboxTransaction.Insert();
 
-        ICOutboxExportFunctions_LC.CallSendToInternalPartner_FN(ICOutboxTransaction_LT);  // beterna CLI 13.05.19
+        BETFNICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);  // beterna CLI 13.05.19
     end;
 
     procedure UndoRetShpmtFromInboxTrans(ICInboxTransaction_PT: Record "IC Inbox Transaction")
     var
-        ReturnShpmtLine_LT: Record "Return Shipment Line";
-        UndoReturnShpmtLine_LC: Codeunit "Undo Return Shipment Line";
+        ReturnShipmentLine: Record "Return Shipment Line";
+        UndoReturnShipmentLine: Codeunit "Undo Return Shipment Line";
     begin
-        ReturnShpmtLine_LT.Reset();
-        ReturnShpmtLine_LT.SetRange("Document No.", ICInboxTransaction_PT."BET FN Undo Return Shipment No");
-        UndoReturnShpmtLine_LC.SetHideDialog(true);
-        UndoReturnShpmtLine_LC.Run(ReturnShpmtLine_LT);
+        ReturnShipmentLine.Reset();
+        ReturnShipmentLine.SetRange("Document No.", ICInboxTransaction_PT."BET FN Undo Return Shipment No");
+        UndoReturnShipmentLine.SetHideDialog(true);
+        UndoReturnShipmentLine.Run(ReturnShipmentLine);
     end;
 
-    procedure CreateSalesCrMemoTrans(SalesCrMemoHeader_PT: Record "Sales Cr.Memo Header")
+    procedure CreateSalesCrMemoTrans(SalesCrMemoHeader: Record "Sales Cr.Memo Header")
     var
-        Customer_LT: Record Customer;
-        GLSetup_LT: Record "General Ledger Setup";
-        ICOutboxTransaction_LT: Record "IC Outbox Transaction";
-        ICOutboxExportFunctions_LC: Codeunit "BET FN IC Outbx Expt Funcs";
-        TransactionNo_L: Integer;
+        ICOutboxTransaction: Record "IC Outbox Transaction";
+        Customer: Record Customer;
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        BETFNICOutboxExportFunctions: Codeunit "BET FN IC Outbx Expt Funcs";
+        TransactionNo: Integer;
     begin
-        if SalesCrMemoHeader_PT."BET FN Intercompany Source Co" = '' then
+        if SalesCrMemoHeader."BET FN Intercompany Source Co" = '' then
             exit;
 
-        GLSetup_LT.LockTable();
-        GLSetup_LT.Get();
+        GeneralLedgerSetup.LockTable();
+        GeneralLedgerSetup.Get();
 
-        TransactionNo_L := GLSetup_LT."Last IC Transaction No." + 1;
-        GLSetup_LT."Last IC Transaction No." := TransactionNo_L;
-        GLSetup_LT.Modify();
+        TransactionNo := GeneralLedgerSetup."Last IC Transaction No." + 1;
+        GeneralLedgerSetup."Last IC Transaction No." := TransactionNo;
+        GeneralLedgerSetup.Modify();
 
-        Customer_LT.Get(SalesCrMemoHeader_PT."Sell-to Customer No.");
+        Customer.Get(SalesCrMemoHeader."Sell-to Customer No.");
 
-        ICOutboxTransaction_LT.Init();
-        ICOutboxTransaction_LT."Transaction No." := TransactionNo_L;
-        ICOutboxTransaction_LT."IC Partner Code" := Customer_LT."IC Partner Code";
-        ICOutboxTransaction_LT."Source Type" := ICOutboxTransaction_LT."Source Type"::"Sales Document";
-        ICOutboxTransaction_LT."Document Type" := ICOutboxTransaction_LT."Document Type"::"Credit Memo";
-        ICOutboxTransaction_LT."Document No." := SalesCrMemoHeader_PT."No.";
-        ICOutboxTransaction_LT."Posting Date" := SalesCrMemoHeader_PT."Posting Date";
-        ICOutboxTransaction_LT."Document Date" := SalesCrMemoHeader_PT."Document Date";
-        ICOutboxTransaction_LT."Transaction Source" := ICOutboxTransaction_LT."Transaction Source"::"Created by Current Company";
-        ICOutboxTransaction_LT."Line Action" := ICOutboxTransaction_LT."Line Action"::"Send to IC Partner";
-        ICOutboxTransaction_LT.Insert();
+        ICOutboxTransaction.Init();
+        ICOutboxTransaction."Transaction No." := TransactionNo;
+        ICOutboxTransaction."IC Partner Code" := Customer."IC Partner Code";
+        ICOutboxTransaction."Source Type" := ICOutboxTransaction."Source Type"::"Sales Document";
+        ICOutboxTransaction."Document Type" := ICOutboxTransaction."Document Type"::"Credit Memo";
+        ICOutboxTransaction."Document No." := SalesCrMemoHeader."No.";
+        ICOutboxTransaction."Posting Date" := SalesCrMemoHeader."Posting Date";
+        ICOutboxTransaction."Document Date" := SalesCrMemoHeader."Document Date";
+        ICOutboxTransaction."Transaction Source" := ICOutboxTransaction."Transaction Source"::"Created by Current Company";
+        ICOutboxTransaction."Line Action" := ICOutboxTransaction."Line Action"::"Send to IC Partner";
+        ICOutboxTransaction.Insert();
 
-        SetICTransactionNoInItemCharge(1, 3, SalesCrMemoHeader_PT."Pre-Assigned No.", ICOutboxTransaction_LT."Transaction No."); // BEDAV THK 28.02.17
-        ICOutboxExportFunctions_LC.CallSendToInternalPartner_FN(ICOutboxTransaction_LT);  // beterna CLI 13.05.19
+        SetICTransactionNoInItemCharge(1, 3, SalesCrMemoHeader."Pre-Assigned No.", ICOutboxTransaction."Transaction No."); // BEDAV THK 28.02.17
+        BETFNICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);  // beterna CLI 13.05.19
     end;
 
     procedure CreatePurchCrMemFromInboxTrans(ICInboxTransaction_PT: Record "IC Inbox Transaction")
     var
-        ICSetup_LT: Record "BET FN Intercompany Setup";
-        GLEntry_LT: Record "G/L Entry";
-        DestGLSetup_LT: Record "General Ledger Setup";
-        GLSetup_LT: Record "General Ledger Setup";
-        ICPartner_LT: Record "IC Partner";
-        PurchHeader_LT: Record "Purchase Header";
-        PurchLine_LT: Record "Purchase Line";
-        ReturnReceiptLine_LT: Record "Return Receipt Line";
-        ReturnShipmentLine_LT: Record "Return Shipment Line";
-        SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
-        SalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
-        TempSalesCrMemoLine_LTT: Record "Sales Cr.Memo Line" temporary;
+        SalesCrMemoHeader: Record "Sales Cr.Memo Header";
+        ICPartner: Record "IC Partner";
+        SalesCrMemoLine: Record "Sales Cr.Memo Line";
+        PurchaseHeader: Record "Purchase Header";
+        ReturnReceiptLine: Record "Return Receipt Line";
+        ReturnShipmentLine: Record "Return Shipment Line";
+        DestGeneralLedgerSetup: Record "General Ledger Setup";
+        GLEntry: Record "G/L Entry";
+        TempSalesCrMemoLineT: Record "Sales Cr.Memo Line" temporary;
+        PurchaseLine: Record "Purchase Line";
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        PurchGetReturnShipments: Codeunit "Purch.-Get Return Shipments";
+        ICInboxOutboxMgt: Codeunit ICInboxOutboxMgt;
         BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
-        ICInboxOutboxMgt_LC: Codeunit ICInboxOutboxMgt;
-        PurchGetReturnShipments_LC: Codeunit "Purch.-Get Return Shipments";
-        AtLeastOneLineCreated_L: Boolean;
-        NextLineNo_L: Integer;
+        BETFNFunctions: Codeunit "BET FN Functions";
+        AtLeastOneLineCreated: Boolean;
+        NextLineNo: Integer;
     begin
-        GetICPartner(ICInboxTransaction_PT."IC Partner Code", ICPartner_LT);
-        SalesCrMemoHeader_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-        SalesCrMemoHeader_LT.Get(ICInboxTransaction_PT."Document No.");
+        GetICPartner(ICInboxTransaction_PT."IC Partner Code", ICPartner);
+        SalesCrMemoHeader.ChangeCompany(ICPartner."Inbox Details");
+        SalesCrMemoHeader.Get(ICInboxTransaction_PT."Document No.");
 
-        DestGLSetup_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-        DestGLSetup_LT.Get();
+        DestGeneralLedgerSetup.ChangeCompany(ICPartner."Inbox Details");
+        DestGeneralLedgerSetup.Get();
 
-        GLSetup_LT.Get();
+        GeneralLedgerSetup.Get();
 
-        SalesCrMemoLine_LT.Reset();
-        SalesCrMemoLine_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-        SalesCrMemoLine_LT.SetRange("Document No.", SalesCrMemoHeader_LT."No.");
-        if not SalesCrMemoLine_LT.IsEmpty() then begin
-            PurchHeader_LT.Init();
-            PurchHeader_LT."Document Type" := PurchHeader_LT."Document Type"::"Credit Memo";
-            PurchHeader_LT."No." := '';
-            PurchHeader_LT.Insert(true);
+        SalesCrMemoLine.Reset();
+        SalesCrMemoLine.ChangeCompany(ICPartner."Inbox Details");
+        SalesCrMemoLine.SetRange("Document No.", SalesCrMemoHeader."No.");
+        if not SalesCrMemoLine.IsEmpty() then begin
+            PurchaseHeader.Init();
+            PurchaseHeader."Document Type" := PurchaseHeader."Document Type"::"Credit Memo";
+            PurchaseHeader."No." := '';
+            PurchaseHeader.Insert(true);
 
-            if PurchHeader_LT."Posting Date" <> SalesCrMemoHeader_LT."Posting Date" then
-                PurchHeader_LT.Validate("Posting Date", SalesCrMemoHeader_LT."Posting Date");
+            if PurchaseHeader."Posting Date" <> SalesCrMemoHeader."Posting Date" then
+                PurchaseHeader.Validate("Posting Date", SalesCrMemoHeader."Posting Date");
 
-            if PurchHeader_LT."Document Date" <> SalesCrMemoHeader_LT."Document Date" then
-                PurchHeader_LT.Validate("Document Date", SalesCrMemoHeader_LT."Document Date");
+            if PurchaseHeader."Document Date" <> SalesCrMemoHeader."Document Date" then
+                PurchaseHeader.Validate("Document Date", SalesCrMemoHeader."Document Date");
 
-            PurchHeader_LT.Validate("Buy-from Vendor No.", ICPartner_LT."Vendor No.");
+            PurchaseHeader.Validate("Buy-from Vendor No.", ICPartner."Vendor No.");
 
-            if (SalesCrMemoHeader_LT."Currency Code" = '') then begin
-                if (DestGLSetup_LT."LCY Code" <> GLSetup_LT."LCY Code") then
-                    PurchHeader_LT.Validate("Currency Code", DestGLSetup_LT."LCY Code")
+            if (SalesCrMemoHeader."Currency Code" = '') then begin
+                if (DestGeneralLedgerSetup."LCY Code" <> GeneralLedgerSetup."LCY Code") then
+                    PurchaseHeader.Validate("Currency Code", DestGeneralLedgerSetup."LCY Code")
                 else
-                    PurchHeader_LT.Validate("Currency Code", '');
+                    PurchaseHeader.Validate("Currency Code", '');
             end else
-                if SalesCrMemoHeader_LT."Currency Code" <> GLSetup_LT."LCY Code" then
-                    PurchHeader_LT.Validate("Currency Code", SalesCrMemoHeader_LT."Currency Code")
+                if SalesCrMemoHeader."Currency Code" <> GeneralLedgerSetup."LCY Code" then
+                    PurchaseHeader.Validate("Currency Code", SalesCrMemoHeader."Currency Code")
                 else
-                    PurchHeader_LT.Validate("Currency Code", '');
+                    PurchaseHeader.Validate("Currency Code", '');
 
-            PurchHeader_LT."BET FN Order Season" := SalesCrMemoHeader_LT."BET FN Order Season";
+            PurchaseHeader."BET FN Order Season" := SalesCrMemoHeader."BET FN Order Season";
 
-            PurchHeader_LT."Vendor Cr. Memo No." := SalesCrMemoHeader_LT."No.";
-            PurchHeader_LT."BET FN Crtd Frm ICInbx Transac" := true;
+            PurchaseHeader."Vendor Cr. Memo No." := SalesCrMemoHeader."No.";
+            PurchaseHeader."BET FN Crtd Frm ICInbx Transac" := true;
 
-            GLEntry_LT.Reset();
-            GLEntry_LT.SetCurrentKey("Document No.", "Posting Date");
-            GLEntry_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-            GLEntry_LT.SetRange("Posting Date", SalesCrMemoHeader_LT."Posting Date");
-            GLEntry_LT.SetRange("Document Type", GLEntry_LT."Document Type"::"Credit Memo");
-            GLEntry_LT.SetRange("Document No.", SalesCrMemoHeader_LT."No.");
-            GLEntry_LT.FindFirst();
+            GLEntry.Reset();
+            GLEntry.SetCurrentKey("Document No.", "Posting Date");
+            GLEntry.ChangeCompany(ICPartner."Inbox Details");
+            GLEntry.SetRange("Posting Date", SalesCrMemoHeader."Posting Date");
+            GLEntry.SetRange("Document Type", GLEntry."Document Type"::"Credit Memo");
+            GLEntry.SetRange("Document No.", SalesCrMemoHeader."No.");
+            GLEntry.FindFirst();
 
-            PurchHeader_LT."BET FN Intercompany Transac No" := GLEntry_LT."Transaction No.";
-            PurchHeader_LT.Modify();
+            PurchaseHeader."BET FN Intercompany Transac No" := GLEntry."Transaction No.";
+            PurchaseHeader.Modify();
         end;
 
-        SalesCrMemoLine_LT.SetFilter("Return Receipt No.", '<>%1', '');
-        SalesCrMemoLine_LT.SetFilter("Return Receipt Line No.", '<>%1', 0);
-        if SalesCrMemoLine_LT.Find('-') then begin
-            AtLeastOneLineCreated_L := true;
+        SalesCrMemoLine.SetFilter("Return Receipt No.", '<>%1', '');
+        SalesCrMemoLine.SetFilter("Return Receipt Line No.", '<>%1', 0);
+        if SalesCrMemoLine.Find('-') then begin
+            AtLeastOneLineCreated := true;
 
             repeat
-                ReturnReceiptLine_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-                ReturnReceiptLine_LT.Get(SalesCrMemoLine_LT."Return Receipt No.", SalesCrMemoLine_LT."Return Receipt Line No.");
+                ReturnReceiptLine.ChangeCompany(ICPartner."Inbox Details");
+                ReturnReceiptLine.Get(SalesCrMemoLine."Return Receipt No.", SalesCrMemoLine."Return Receipt Line No.");
 
-                ReturnShipmentLine_LT.Reset();
-                ReturnShipmentLine_LT.Get(ReturnReceiptLine_LT."BET FN Intercompany Source No", ReturnReceiptLine_LT."BET FN Intercompany Src Ln No");
-                ReturnShipmentLine_LT.SetRecFilter();
+                ReturnShipmentLine.Reset();
+                ReturnShipmentLine.Get(ReturnReceiptLine."BET FN Intercompany Source No", ReturnReceiptLine."BET FN Intercompany Src Ln No");
+                ReturnShipmentLine.SetRecFilter();
 
-                Clear(PurchGetReturnShipments_LC);
-                PurchGetReturnShipments_LC.SetPurchHeader(PurchHeader_LT);
-                PurchGetReturnShipments_LC.CreateInvLines(ReturnShipmentLine_LT);
+                Clear(PurchGetReturnShipments);
+                PurchGetReturnShipments.SetPurchHeader(PurchaseHeader);
+                PurchGetReturnShipments.CreateInvLines(ReturnShipmentLine);
                 // Erstellte Purchase Line finden
-                // PurchGetReturnShipments_LC.GetSinglePurchLine(PurchLine_LT);
-                PurchLine_LT.Reset();
-                PurchLine_LT.SetRange("Document Type", PurchHeader_LT."Document Type");
-                PurchLine_LT.SetRange("Document No.", PurchHeader_LT."No.");
-                PurchLine_LT.SetRange("Return Shipment No.", ReturnShipmentLine_LT."Document No.");
-                PurchLine_LT.SetRange("Return Shipment Line No.", ReturnShipmentLine_LT."Line No.");
-                PurchLine_LT.SetRange(Type, ReturnShipmentLine_LT.Type);
-                PurchLine_LT.SetRange("No.", ReturnShipmentLine_LT."No.");
-                PurchLine_LT.FindLast();
+                // PurchGetReturnShipments.GetSinglePurchLine(PurchaseLine);
+                PurchaseLine.Reset();
+                PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+                PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+                PurchaseLine.SetRange("Return Shipment No.", ReturnShipmentLine."Document No.");
+                PurchaseLine.SetRange("Return Shipment Line No.", ReturnShipmentLine."Line No.");
+                PurchaseLine.SetRange(Type, ReturnShipmentLine.Type);
+                PurchaseLine.SetRange("No.", ReturnShipmentLine."No.");
+                PurchaseLine.FindLast();
 
-                if PurchLine_LT."Document No." <> '' then begin
-                    if PurchLine_LT.Quantity <> SalesCrMemoLine_LT.Quantity then
-                        PurchLine_LT.Validate(Quantity, SalesCrMemoLine_LT.Quantity);
+                if PurchaseLine."Document No." <> '' then begin
+                    if PurchaseLine.Quantity <> SalesCrMemoLine.Quantity then
+                        PurchaseLine.Validate(Quantity, SalesCrMemoLine.Quantity);
 
-                    if PurchLine_LT."Direct Unit Cost" <> SalesCrMemoLine_LT."Unit Price" then
-                        PurchLine_LT.Validate("Direct Unit Cost", SalesCrMemoLine_LT."Unit Price");
+                    if PurchaseLine."Direct Unit Cost" <> SalesCrMemoLine."Unit Price" then
+                        PurchaseLine.Validate("Direct Unit Cost", SalesCrMemoLine."Unit Price");
 
-                    if PurchLine_LT."Line Discount %" <> SalesCrMemoLine_LT."Line Discount %" then
-                        PurchLine_LT.Validate("Line Discount %", SalesCrMemoLine_LT."Line Discount %");
+                    if PurchaseLine."Line Discount %" <> SalesCrMemoLine."Line Discount %" then
+                        PurchaseLine.Validate("Line Discount %", SalesCrMemoLine."Line Discount %");
 
-                    if PurchLine_LT."Inv. Discount Amount" <> SalesCrMemoLine_LT."Inv. Discount Amount" then
-                        PurchLine_LT.Validate("Inv. Discount Amount", SalesCrMemoLine_LT."Inv. Discount Amount");
+                    if PurchaseLine."Inv. Discount Amount" <> SalesCrMemoLine."Inv. Discount Amount" then
+                        PurchaseLine.Validate("Inv. Discount Amount", SalesCrMemoLine."Inv. Discount Amount");
 
-                    PurchLine_LT."BET FN Posted Sales Doc No" := SalesCrMemoLine_LT."Document No.";
-                    PurchLine_LT."BET FN Posted Sales Doc Ln No" := SalesCrMemoLine_LT."Line No.";
-                    PurchLine_LT.Modify();
+                    PurchaseLine."BET FN Posted Sales Doc No" := SalesCrMemoLine."Document No.";
+                    PurchaseLine."BET FN Posted Sales Doc Ln No" := SalesCrMemoLine."Line No.";
+                    PurchaseLine.Modify();
 
                     // BEDAV USC 17.10.14...
-                    // PurchLine_LT.TestField("VAT %",SalesCrMemoLine_LT."VAT %");
-                    PurchLine_LT.TestField("VAT Calculation Type", SalesCrMemoLine_LT."VAT Calculation Type");
-                    if PurchLine_LT."VAT Calculation Type" <> PurchLine_LT."VAT Calculation Type"::"Reverse Charge VAT" then
-                        PurchLine_LT.TestField("VAT %", SalesCrMemoLine_LT."VAT %");
+                    // PurchaseLine.TestField("VAT %",SalesCrMemoLine."VAT %");
+                    PurchaseLine.TestField("VAT Calculation Type", SalesCrMemoLine."VAT Calculation Type");
+                    if PurchaseLine."VAT Calculation Type" <> PurchaseLine."VAT Calculation Type"::"Reverse Charge VAT" then
+                        PurchaseLine.TestField("VAT %", SalesCrMemoLine."VAT %");
                     // ...BEDAV USC 17.10.14
                 end else begin
-                    TempSalesCrMemoLine_LTT.Init();
-                    TempSalesCrMemoLine_LTT.TransferFields(SalesCrMemoLine_LT);
-                    TempSalesCrMemoLine_LTT.Insert();
+                    TempSalesCrMemoLineT.Init();
+                    TempSalesCrMemoLineT.TransferFields(SalesCrMemoLine);
+                    TempSalesCrMemoLineT.Insert();
                 end;
-            until SalesCrMemoLine_LT.Next() = 0;
+            until SalesCrMemoLine.Next() = 0;
         end;
 
-        SalesCrMemoLine_LT.SetRange("Return Receipt No.", '');
-        SalesCrMemoLine_LT.SetRange("Return Receipt Line No.", 0);
+        SalesCrMemoLine.SetRange("Return Receipt No.", '');
+        SalesCrMemoLine.SetRange("Return Receipt Line No.", 0);
         // BEDAV THK 28.02.17...
-        SalesCrMemoLine_LT.SetFilter(Type, '%1|%2|%3', SalesCrMemoLine_LT.Type::"G/L Account", SalesCrMemoLine_LT.Type::Item, SalesCrMemoLine_LT.Type::"Charge (Item)");
+        SalesCrMemoLine.SetFilter(Type, '%1|%2|%3', SalesCrMemoLine.Type::"G/L Account", SalesCrMemoLine.Type::Item, SalesCrMemoLine.Type::"Charge (Item)");
         //statt:
-        //SalesCrMemoLine_LT.SetFilter(Type,'%1|%2',SalesCrMemoLine_LT.Type::"G/L Account",SalesCrMemoLine_LT.Type::Item);
+        //SalesCrMemoLine.SetFilter(Type,'%1|%2',SalesCrMemoLine.Type::"G/L Account",SalesCrMemoLine.Type::Item);
         // ...BEDAV THK 28.02.17
-        SalesCrMemoLine_LT.SetFilter("No.", '<>%1', '');
+        SalesCrMemoLine.SetFilter("No.", '<>%1', '');
 
-        if SalesCrMemoLine_LT.Find('-') then
+        if SalesCrMemoLine.Find('-') then
             repeat
-                TempSalesCrMemoLine_LTT.Init();
-                TempSalesCrMemoLine_LTT.TransferFields(SalesCrMemoLine_LT);
-                TempSalesCrMemoLine_LTT.Insert();
-            until SalesCrMemoLine_LT.Next() = 0;
+                TempSalesCrMemoLineT.Init();
+                TempSalesCrMemoLineT.TransferFields(SalesCrMemoLine);
+                TempSalesCrMemoLineT.Insert();
+            until SalesCrMemoLine.Next() = 0;
 
-        TempSalesCrMemoLine_LTT.Reset();
-        if TempSalesCrMemoLine_LTT.Find('-') then begin
-            AtLeastOneLineCreated_L := true;
+        TempSalesCrMemoLineT.Reset();
+        if TempSalesCrMemoLineT.Find('-') then begin
+            AtLeastOneLineCreated := true;
 
-            GLSetup_LT.Get();
+            GeneralLedgerSetup.Get();
 
-            PurchLine_LT.Reset();
-            PurchLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
-            PurchLine_LT.SetRange("Document Type", PurchHeader_LT."Document Type");
-            PurchLine_LT.SetRange("Document No.", PurchHeader_LT."No.");
-            if PurchLine_LT.FindLast() then
-                NextLineNo_L := PurchLine_LT."Line No." + 10000
+            PurchaseLine.Reset();
+            PurchaseLine.SetCurrentKey("Document No.", "Line No.", "Document Type");
+            PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+            PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+            if PurchaseLine.FindLast() then
+                NextLineNo := PurchaseLine."Line No." + 10000
             else
-                NextLineNo_L := 10000;
+                NextLineNo := 10000;
 
             repeat
-                PurchLine_LT.Init();
-                PurchLine_LT."Document Type" := PurchHeader_LT."Document Type";
-                PurchLine_LT."Document No." := PurchHeader_LT."No.";
-                PurchLine_LT."Line No." := NextLineNo_L;
+                PurchaseLine.Init();
+                PurchaseLine."Document Type" := PurchaseHeader."Document Type";
+                PurchaseLine."Document No." := PurchaseHeader."No.";
+                PurchaseLine."Line No." := NextLineNo;
 
-                NextLineNo_L := NextLineNo_L + 10000;
+                NextLineNo := NextLineNo + 10000;
 
-                PurchLine_LT.Insert(true);
-                PurchLine_LT.Validate(Type, TempSalesCrMemoLine_LTT.Type);
-                case PurchLine_LT.Type of
-                    PurchLine_LT.Type::"G/L Account":
+                PurchaseLine.Insert(true);
+                PurchaseLine.Validate(Type, TempSalesCrMemoLineT.Type);
+                case PurchaseLine.Type of
+                    PurchaseLine.Type::"G/L Account":
                         // beterna CLI 10.07.2019...#1322
-                        // statt:  PurchLine_LT.Validate("No.",ICInboxOutboxMgt_LC.TranslateICGLAccount(SalesCrMemoLine_LTT."No."));
-                        if (TempSalesCrMemoLine_LTT."IC Partner Ref. Type" = TempSalesCrMemoLine_LTT."IC Partner Ref. Type"::"G/L Account") and
-                            (TempSalesCrMemoLine_LTT."IC Partner Reference" <> '')
+                        // statt:  PurchaseLine.Validate("No.",ICInboxOutboxMgt.TranslateICGLAccount(SalesCrMemoLineT."No."));
+                        if (TempSalesCrMemoLineT."IC Partner Ref. Type" = TempSalesCrMemoLineT."IC Partner Ref. Type"::"G/L Account") and
+                            (TempSalesCrMemoLineT."IC Partner Reference" <> '')
                         then
-                            PurchLine_LT.Validate("No.", ICInboxOutboxMgt_LC.TranslateICGLAccount(TempSalesCrMemoLine_LTT."IC Partner Reference"))
+                            PurchaseLine.Validate("No.", ICInboxOutboxMgt.TranslateICGLAccount(TempSalesCrMemoLineT."IC Partner Reference"))
                         else
-                            PurchLine_LT.Validate("No.", ICInboxOutboxMgt_LC.TranslateICGLAccount(TempSalesCrMemoLine_LTT."No."));
+                            PurchaseLine.Validate("No.", ICInboxOutboxMgt.TranslateICGLAccount(TempSalesCrMemoLineT."No."));
                     // ...beterna CLI 10.07.2019
-                    PurchLine_LT.Type::Item,
-                  PurchLine_LT.Type::"Charge (Item)": // BEDAV THK 28.02.17
-                        PurchLine_LT.Validate("No.", TempSalesCrMemoLine_LTT."No.");
+                    PurchaseLine.Type::Item,
+                  PurchaseLine.Type::"Charge (Item)": // BEDAV THK 28.02.17
+                        PurchaseLine.Validate("No.", TempSalesCrMemoLineT."No.");
                 end;
 
-                if TempSalesCrMemoLine_LTT."Variant Code" <> '' then
-                    PurchLine_LT.Validate("Variant Code", TempSalesCrMemoLine_LTT."Variant Code");
+                if TempSalesCrMemoLineT."Variant Code" <> '' then
+                    PurchaseLine.Validate("Variant Code", TempSalesCrMemoLineT."Variant Code");
 
-                PurchLine_LT.Validate(Quantity, TempSalesCrMemoLine_LTT.Quantity);
-                PurchLine_LT.Validate("Direct Unit Cost", TempSalesCrMemoLine_LTT."Unit Price");
-                PurchLine_LT.Validate("Line Discount %", TempSalesCrMemoLine_LTT."Line Discount %");
-                PurchLine_LT.Validate("Inv. Discount Amount", TempSalesCrMemoLine_LTT."Inv. Discount Amount");
-                PurchLine_LT."Return Reason Code" := TempSalesCrMemoLine_LTT."Return Reason Code";
+                PurchaseLine.Validate(Quantity, TempSalesCrMemoLineT.Quantity);
+                PurchaseLine.Validate("Direct Unit Cost", TempSalesCrMemoLineT."Unit Price");
+                PurchaseLine.Validate("Line Discount %", TempSalesCrMemoLineT."Line Discount %");
+                PurchaseLine.Validate("Inv. Discount Amount", TempSalesCrMemoLineT."Inv. Discount Amount");
+                PurchaseLine."Return Reason Code" := TempSalesCrMemoLineT."Return Reason Code";
 
-                PurchLine_LT."BET FN Posted Sales Doc No" := TempSalesCrMemoLine_LTT."Document No.";
-                PurchLine_LT."BET FN Posted Sales Doc Ln No" := TempSalesCrMemoLine_LTT."Line No.";
+                PurchaseLine."BET FN Posted Sales Doc No" := TempSalesCrMemoLineT."Document No.";
+                PurchaseLine."BET FN Posted Sales Doc Ln No" := TempSalesCrMemoLineT."Line No.";
 
-                PurchLine_LT."Shortcut Dimension 1 Code" := TempSalesCrMemoLine_LTT."Shortcut Dimension 1 Code";
+                PurchaseLine."Shortcut Dimension 1 Code" := TempSalesCrMemoLineT."Shortcut Dimension 1 Code";
 
-                if TempSalesCrMemoLine_LTT."Shortcut Dimension 1 Code" <> '' then
-                    PurchLine_LT.Validate("Shortcut Dimension 1 Code", TempSalesCrMemoLine_LTT."Shortcut Dimension 1 Code");
-                PurchLine_LT.Modify();
+                if TempSalesCrMemoLineT."Shortcut Dimension 1 Code" <> '' then
+                    PurchaseLine.Validate("Shortcut Dimension 1 Code", TempSalesCrMemoLineT."Shortcut Dimension 1 Code");
+                PurchaseLine.Modify();
 
                 // BEDAV USC 17.10.14...
-                // PurchLine_LT.TestField("VAT %",SalesCrMemoLine_LTT."VAT %");
-                PurchLine_LT.TestField("VAT Calculation Type", TempSalesCrMemoLine_LTT."VAT Calculation Type");
-                if PurchLine_LT."VAT Calculation Type" <> PurchLine_LT."VAT Calculation Type"::"Reverse Charge VAT" then
-                    PurchLine_LT.TestField("VAT %", TempSalesCrMemoLine_LTT."VAT %");
+                // PurchaseLine.TestField("VAT %",SalesCrMemoLineT."VAT %");
+                PurchaseLine.TestField("VAT Calculation Type", TempSalesCrMemoLineT."VAT Calculation Type");
+                if PurchaseLine."VAT Calculation Type" <> PurchaseLine."VAT Calculation Type"::"Reverse Charge VAT" then
+                    PurchaseLine.TestField("VAT %", TempSalesCrMemoLineT."VAT %");
             // ...BEDAV USC 17.10.14
-            until TempSalesCrMemoLine_LTT.Next() = 0;
+            until TempSalesCrMemoLineT.Next() = 0;
         end;
 
-        SalesCrMemoLine_LT.SetRange(Type, SalesCrMemoLine_LT.Type::" ");
-        SalesCrMemoLine_LT.SetRange("No.");
-        if SalesCrMemoLine_LT.Find('-') then begin
-            PurchLine_LT.Reset();
-            PurchLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
-            PurchLine_LT.SetRange("Document Type", PurchHeader_LT."Document Type");
-            PurchLine_LT.SetRange("Document No.", PurchHeader_LT."No.");
-            if PurchLine_LT.FindLast() then
-                NextLineNo_L := PurchLine_LT."Line No." + 10000
+        SalesCrMemoLine.SetRange(Type, SalesCrMemoLine.Type::" ");
+        SalesCrMemoLine.SetRange("No.");
+        if SalesCrMemoLine.Find('-') then begin
+            PurchaseLine.Reset();
+            PurchaseLine.SetCurrentKey("Document No.", "Line No.", "Document Type");
+            PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+            PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+            if PurchaseLine.FindLast() then
+                NextLineNo := PurchaseLine."Line No." + 10000
             else
-                NextLineNo_L := 10000;
+                NextLineNo := 10000;
 
             repeat
-                PurchLine_LT.Init();
-                PurchLine_LT."Document Type" := PurchHeader_LT."Document Type";
-                PurchLine_LT."Document No." := PurchHeader_LT."No.";
-                PurchLine_LT."Line No." := NextLineNo_L;
+                PurchaseLine.Init();
+                PurchaseLine."Document Type" := PurchaseHeader."Document Type";
+                PurchaseLine."Document No." := PurchaseHeader."No.";
+                PurchaseLine."Line No." := NextLineNo;
 
-                NextLineNo_L := NextLineNo_L + 10000;
+                NextLineNo := NextLineNo + 10000;
 
-                PurchLine_LT.Insert(true);
-                PurchLine_LT.Validate(Type, PurchLine_LT.Type::" ");
-                PurchLine_LT.Validate("No.", SalesCrMemoLine_LT."No.");
-                PurchLine_LT.Description := SalesCrMemoLine_LT.Description;
-                PurchLine_LT.Modify();
-            until SalesCrMemoLine_LT.Next() = 0;
+                PurchaseLine.Insert(true);
+                PurchaseLine.Validate(Type, PurchaseLine.Type::" ");
+                PurchaseLine.Validate("No.", SalesCrMemoLine."No.");
+                PurchaseLine.Description := SalesCrMemoLine.Description;
+                PurchaseLine.Modify();
+            until SalesCrMemoLine.Next() = 0;
         end;
 
         // BEDAV THK 28.02.17...
-        PurchLine_LT.Reset();
-        PurchLine_LT.SetRange("Document Type", PurchHeader_LT."Document Type");
-        PurchLine_LT.SetRange("Document No.", PurchHeader_LT."No.");
-        PurchLine_LT.SetRange(Type, PurchLine_LT.Type::"Charge (Item)");
-        if PurchLine_LT.FindSet() then
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange(Type, PurchaseLine.Type::"Charge (Item)");
+        if PurchaseLine.FindSet() then
             repeat
-                CreateItemChargeAssPurch(ICInboxTransaction_PT, PurchLine_LT);
-            until PurchLine_LT.Next() = 0;
+                CreateItemChargeAssPurch(ICInboxTransaction_PT, PurchaseLine);
+            until PurchaseLine.Next() = 0;
 
-        if AtLeastOneLineCreated_L then begin
-            ICSetup_LT.Get();
-            if ICSetup_LT."Post Purchase Credit Memo" then begin
+        if AtLeastOneLineCreated then begin
+            GetFashionICSetup();
+            if BETFNIntercompanySetup."Post Purchase Credit Memo" then begin
                 Clear(BETFNPurchasePostingFuncs);
-                BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PurchHeader_LT);
+                BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PurchaseHeader);
             end;
         end;
 
         // statt:
         // if AtLeastOneLineCreated_L then begin
-        //  PurchPost_LC.Run(PurchHeader_LT);
+        //  PurchPost.Run(PurchaseHeader);
         // ...BEDAV THK 28.02.17
     end;
 
-    procedure CallCreateSalesShpmtTrans(PostedWhseDocNo_P: Code[20]; IsCalledByReceipt_P: Boolean)
+    procedure CallCreateSalesShpmtTrans(PostedWhseDocNo: Code[20]; IsCalledByReceipt: Boolean)
     var
-        PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
-        PostedWhseShipmentLine_LT: Record "Posted Whse. Shipment Line";
-        TempPurchRcptHeader_LTT: Record "Purch. Rcpt. Header" temporary;
-        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
-        SalesShpmtHeader_LT: Record "Sales Shipment Header";
-        TempSalesShpmtHeader_LTT: Record "Sales Shipment Header" temporary;
+        PostedWhseReceiptLine: Record "Posted Whse. Receipt Line";
+        PurchRcptLine: Record "Purch. Rcpt. Line";
+        TempPurchRcptHeaderT: Record "Purch. Rcpt. Header" temporary;
+        TempSalesShipmentHeaderT: Record "Sales Shipment Header" temporary;
+        SalesShipmentHeader: Record "Sales Shipment Header";
+        PostedWhseShipmentLine: Record "Posted Whse. Shipment Line";
     begin
-        if IsCalledByReceipt_P then begin
-            PostedWhseReceiptLine_LT.Reset();
-            PostedWhseReceiptLine_LT.SetRange("No.", PostedWhseDocNo_P);
-            if PostedWhseReceiptLine_LT.Find('-') then
+        if IsCalledByReceipt then begin
+            PostedWhseReceiptLine.Reset();
+            PostedWhseReceiptLine.SetRange("No.", PostedWhseDocNo);
+            if PostedWhseReceiptLine.Find('-') then
                 repeat
-                    if not TempPurchRcptHeader_LTT.Get(PostedWhseReceiptLine_LT."Posted Source No.") then begin
-                        PurchRcptLine_LT.Reset();
-                        PurchRcptLine_LT.SetRange("Document No.", PostedWhseReceiptLine_LT."Posted Source No.");
-                        PurchRcptLine_LT.SetFilter("BET FN Shipment No", '<>%1', '');
-                        if PurchRcptLine_LT.FindFirst() and not TempSalesShpmtHeader_LTT.Get(PurchRcptLine_LT."BET FN Shipment No") then begin
-                            TempSalesShpmtHeader_LTT.Init();
-                            TempSalesShpmtHeader_LTT."No." := PurchRcptLine_LT."BET FN Shipment No";
-                            TempSalesShpmtHeader_LTT.Insert();
+                    if not TempPurchRcptHeaderT.Get(PostedWhseReceiptLine."Posted Source No.") then begin
+                        PurchRcptLine.Reset();
+                        PurchRcptLine.SetRange("Document No.", PostedWhseReceiptLine."Posted Source No.");
+                        PurchRcptLine.SetFilter("BET FN Shipment No", '<>%1', '');
+                        if PurchRcptLine.FindFirst() and not TempSalesShipmentHeaderT.Get(PurchRcptLine."BET FN Shipment No") then begin
+                            TempSalesShipmentHeaderT.Init();
+                            TempSalesShipmentHeaderT."No." := PurchRcptLine."BET FN Shipment No";
+                            TempSalesShipmentHeaderT.Insert();
                         end;
 
-                        TempPurchRcptHeader_LTT.Init();
-                        TempPurchRcptHeader_LTT."No." := PostedWhseReceiptLine_LT."Posted Source No.";
-                        TempPurchRcptHeader_LTT.Insert();
+                        TempPurchRcptHeaderT.Init();
+                        TempPurchRcptHeaderT."No." := PostedWhseReceiptLine."Posted Source No.";
+                        TempPurchRcptHeaderT.Insert();
                     end;
-                until PostedWhseReceiptLine_LT.Next() = 0;
+                until PostedWhseReceiptLine.Next() = 0;
         end else begin
-            PostedWhseShipmentLine_LT.Reset();
+            PostedWhseShipmentLine.Reset();
 
-            PostedWhseShipmentLine_LT.SetCurrentKey("Posted Source No.", "Posting Date");
+            PostedWhseShipmentLine.SetCurrentKey("Posted Source No.", "Posting Date");
 
-            PostedWhseShipmentLine_LT.SetRange("No.", PostedWhseDocNo_P);
-            PostedWhseShipmentLine_LT.SetFilter("Posted Source No.", '<>%1', '');
-            if PostedWhseShipmentLine_LT.Find('-') then
+            PostedWhseShipmentLine.SetRange("No.", PostedWhseDocNo);
+            PostedWhseShipmentLine.SetFilter("Posted Source No.", '<>%1', '');
+            if PostedWhseShipmentLine.Find('-') then
                 repeat
-                    if not TempSalesShpmtHeader_LTT.Get(PostedWhseShipmentLine_LT."Posted Source No.") then begin
-                        TempSalesShpmtHeader_LTT.Init();
-                        TempSalesShpmtHeader_LTT."No." := PostedWhseShipmentLine_LT."Posted Source No.";
-                        TempSalesShpmtHeader_LTT.Insert();
+                    if not TempSalesShipmentHeaderT.Get(PostedWhseShipmentLine."Posted Source No.") then begin
+                        TempSalesShipmentHeaderT.Init();
+                        TempSalesShipmentHeaderT."No." := PostedWhseShipmentLine."Posted Source No.";
+                        TempSalesShipmentHeaderT.Insert();
                     end;
-                until PostedWhseShipmentLine_LT.Next() = 0;
+                until PostedWhseShipmentLine.Next() = 0;
         end;
 
-        TempSalesShpmtHeader_LTT.Reset();
-        if TempSalesShpmtHeader_LTT.Find('-') then
+        TempSalesShipmentHeaderT.Reset();
+        if TempSalesShipmentHeaderT.Find('-') then
             repeat
-                SalesShpmtHeader_LT.Get(TempSalesShpmtHeader_LTT."No.");
-                CreateSalesShpmtTrans(SalesShpmtHeader_LT);
-            until TempSalesShpmtHeader_LTT.Next() = 0;
+                SalesShipmentHeader.Get(TempSalesShipmentHeaderT."No.");
+                CreateSalesShpmtTrans(SalesShipmentHeader);
+            until TempSalesShipmentHeaderT.Next() = 0;
     end;
 
-    procedure CheckIfAllICShpmtsPosted(SalesInvoiceHeader_PT: Record "Sales Invoice Header"; CompanyName_P: Text[30]; CurrentWhseRcptNo_P: Code[20]): Boolean
+    procedure CheckIfAllICShpmtsPosted(SalesInvoiceHeader: Record "Sales Invoice Header"; CompanyName: Text[30]; CurrentWhseRcptNo: Code[20]): Boolean
     var
-        Customer_LT: Record Customer;
-        ICInboxTransaction_LT: Record "IC Inbox Transaction";
-        ICPartner_LT: Record "IC Partner";
+        SalesInvoiceLine: Record "Sales Invoice Line";
+        TempSalesShipmentHeaderT: Record "Sales Shipment Header" temporary;
+        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
+        Customer: Record Customer;
+        ICPartner: Record "IC Partner";
+        ICInboxTransaction: Record "IC Inbox Transaction";
+        SalesShipmentHeader: Record "Sales Shipment Header";
         ICSetup: Record "IC Setup";
-        SalesInvoiceLine_LT: Record "Sales Invoice Line";
-        SalesShipmentHeader_LT: Record "Sales Shipment Header";
-        TempSalesShipmentHeader_LTT: Record "Sales Shipment Header" temporary;
-        WhseRcptHeader_LT: Record "Warehouse Receipt Header";
     begin
-        SalesInvoiceLine_LT.Reset();
+        SalesInvoiceLine.Reset();
 
-        if CompanyName_P <> '' then
-            SalesInvoiceLine_LT.ChangeCompany(CompanyName_P);
+        if CompanyName <> '' then
+            SalesInvoiceLine.ChangeCompany(CompanyName);
 
-        SalesInvoiceLine_LT.SetRange("Document No.", SalesInvoiceHeader_PT."No.");
-        SalesInvoiceLine_LT.SetFilter("Shipment No.", '<>%1', '');
-        SalesInvoiceLine_LT.LockTable();
-        if SalesInvoiceLine_LT.Find('-') then
+        SalesInvoiceLine.SetRange("Document No.", SalesInvoiceHeader."No.");
+        SalesInvoiceLine.SetFilter("Shipment No.", '<>%1', '');
+        SalesInvoiceLine.LockTable();
+        if SalesInvoiceLine.Find('-') then
             repeat
-                if not TempSalesShipmentHeader_LTT.Get(SalesInvoiceLine_LT."Shipment No.") then begin
+                if not TempSalesShipmentHeaderT.Get(SalesInvoiceLine."Shipment No.") then begin
 
-                    Clear(SalesShipmentHeader_LT);
-                    if CompanyName_P <> '' then
-                        SalesShipmentHeader_LT.ChangeCompany(CompanyName_P);
-                    SalesShipmentHeader_LT.Get(SalesInvoiceLine_LT."Shipment No.");
-                    if SalesShipmentHeader_LT."Order No." <> '' then begin
-                        TempSalesShipmentHeader_LTT.Init();
-                        TempSalesShipmentHeader_LTT."No." := SalesInvoiceLine_LT."Shipment No.";
-                        TempSalesShipmentHeader_LTT.Insert();
+                    Clear(SalesShipmentHeader);
+                    if CompanyName <> '' then
+                        SalesShipmentHeader.ChangeCompany(CompanyName);
+                    SalesShipmentHeader.Get(SalesInvoiceLine."Shipment No.");
+                    if SalesShipmentHeader."Order No." <> '' then begin
+                        TempSalesShipmentHeaderT.Init();
+                        TempSalesShipmentHeaderT."No." := SalesInvoiceLine."Shipment No.";
+                        TempSalesShipmentHeaderT.Insert();
                     end;
                 end;
-            until SalesInvoiceLine_LT.Next() = 0;
+            until SalesInvoiceLine.Next() = 0;
 
-        if CompanyName_P = '' then begin
-            Customer_LT.Get(SalesInvoiceHeader_PT."Sell-to Customer No.");
-            GetICPartner(Customer_LT."IC Partner Code", ICPartner_LT);
+        if CompanyName = '' then begin
+            Customer.Get(SalesInvoiceHeader."Sell-to Customer No.");
+            GetICPartner(Customer."IC Partner Code", ICPartner);
         end;
 
-        if CompanyName_P <> '' then
-            ICSetup.ChangeCompany(CompanyName_P);
+        if CompanyName <> '' then
+            ICSetup.ChangeCompany(CompanyName);
 
         ICSetup.Get();
 
-        TempSalesShipmentHeader_LTT.Reset();
-        if TempSalesShipmentHeader_LTT.Find('-') then
+        TempSalesShipmentHeaderT.Reset();
+        if TempSalesShipmentHeaderT.Find('-') then
             repeat
-                WhseRcptHeader_LT.Reset();
+                WarehouseReceiptHeader.Reset();
 
-                if CompanyName_P = '' then
-                    WhseRcptHeader_LT.ChangeCompany(ICPartner_LT."Inbox Details");
+                if CompanyName = '' then
+                    WarehouseReceiptHeader.ChangeCompany(ICPartner."Inbox Details");
 
-                WhseRcptHeader_LT.SetCurrentKey("BET FN Shipment No");
-                WhseRcptHeader_LT.SetRange("BET FN Shipment No", TempSalesShipmentHeader_LTT."No.");
-                if not WhseRcptHeader_LT.IsEmpty() then
+                WarehouseReceiptHeader.SetCurrentKey("BET FN Shipment No");
+                WarehouseReceiptHeader.SetRange("BET FN Shipment No", TempSalesShipmentHeaderT."No.");
+                if not WarehouseReceiptHeader.IsEmpty() then
                     exit(false);
 
-                ICInboxTransaction_LT.Reset();
-                ICInboxTransaction_LT.SetCurrentKey("Document No.", "Document Type", "IC Partner Code");
+                ICInboxTransaction.Reset();
+                ICInboxTransaction.SetCurrentKey("Document No.", "Document Type", "IC Partner Code");
 
-                if CompanyName_P = '' then
-                    ICInboxTransaction_LT.ChangeCompany(ICPartner_LT."Inbox Details");
+                if CompanyName = '' then
+                    ICInboxTransaction.ChangeCompany(ICPartner."Inbox Details");
 
-                ICInboxTransaction_LT.SetRange("IC Partner Code", ICSetup."IC Partner Code");
-                ICInboxTransaction_LT.SetRange("Transaction Source", ICInboxTransaction_LT."Transaction Source"::"Created by Partner");
-                ICInboxTransaction_LT.SetRange("Document Type", ICInboxTransaction_LT."Document Type"::"BET FN Posted Shipment/Receipt"); // statt "Document Type"
-                ICInboxTransaction_LT.SetRange("Source Type", ICInboxTransaction_LT."Source Type"::"Purchase Document");
-                ICInboxTransaction_LT.SetRange("Document No.", TempSalesShipmentHeader_LTT."No.");
+                ICInboxTransaction.SetRange("IC Partner Code", ICSetup."IC Partner Code");
+                ICInboxTransaction.SetRange("Transaction Source", ICInboxTransaction."Transaction Source"::"Created by Partner");
+                ICInboxTransaction.SetRange("Document Type", ICInboxTransaction."Document Type"::"BET FN Posted Shipment/Receipt"); // statt "Document Type"
+                ICInboxTransaction.SetRange("Source Type", ICInboxTransaction."Source Type"::"Purchase Document");
+                ICInboxTransaction.SetRange("Document No.", TempSalesShipmentHeaderT."No.");
 
-                if CurrentWhseRcptNo_P <> '' then
-                    ICInboxTransaction_LT.SetFilter("BET FN Warehouse Receipt No", '<>%1', CurrentWhseRcptNo_P);
+                if CurrentWhseRcptNo <> '' then
+                    ICInboxTransaction.SetFilter("BET FN Warehouse Receipt No", '<>%1', CurrentWhseRcptNo);
 
-                ICInboxTransaction_LT.LockTable();
-                if not ICInboxTransaction_LT.IsEmpty() then
+                ICInboxTransaction.LockTable();
+                if not ICInboxTransaction.IsEmpty() then
                     exit(false);
 
-            until TempSalesShipmentHeader_LTT.Next() = 0;
+            until TempSalesShipmentHeaderT.Next() = 0;
         exit(true);
     end;
 
-    procedure CheckIfInvoicesToUnpark(PostedWhseRcptHeader_PT: Record "Posted Whse. Receipt Header")
+    procedure CheckIfInvoicesToUnpark(PostedWarehouseReceiptHeader: Record "Posted Whse. Receipt Header")
     var
-        HandledICInboxTrans_LT: Record "Handled IC Inbox Trans.";
+        HandledICInboxTrans: Record "Handled IC Inbox Trans.";
+        SalesInvoiceLine: Record "Sales Invoice Line";
+        ICPartner: Record "IC Partner";
+        TempSalesInvoiceHeaderT: Record "Sales Invoice Header" temporary;
+        SalesInvoiceHeader: Record "Sales Invoice Header";
+        ICInboxTransaction: Record "IC Inbox Transaction";
         ICInboxTransaction2: Record "IC Inbox Transaction";
-        ICInboxTransaction_LT: Record "IC Inbox Transaction";
-        ICPartner_LT: Record "IC Partner";
-        SalesInvoiceHeader_LT: Record "Sales Invoice Header";
-        TempSalesInvoiceHeader_LTT: Record "Sales Invoice Header" temporary;
-        SalesInvoiceLine_LT: Record "Sales Invoice Line";
-        ICPartnerCode_L: Code[20];
+        ICPartnerCode: Code[20];
     begin
-        if not PostedWhseRcptHeader_PT."BET FN Crtd Frm ICInbx Transac" then
+        if not PostedWarehouseReceiptHeader."BET FN Crtd Frm ICInbx Transac" then
             exit;
 
-        HandledICInboxTrans_LT.Reset();
-        HandledICInboxTrans_LT.SetCurrentKey("BET FN Warehouse Receipt No");
-        HandledICInboxTrans_LT.SetRange("BET FN Warehouse Receipt No", PostedWhseRcptHeader_PT."Whse. Receipt No.");
-        if not HandledICInboxTrans_LT.FindFirst() then begin
-            ICInboxTransaction_LT.Reset();
-            ICInboxTransaction_LT.SetCurrentKey("BET FN Warehouse Receipt No");
-            ICInboxTransaction_LT.SetRange("BET FN Warehouse Receipt No", PostedWhseRcptHeader_PT."Whse. Receipt No.");
-            ICInboxTransaction_LT.FindFirst();
-            ICPartnerCode_L := ICInboxTransaction_LT."IC Partner Code";
+        HandledICInboxTrans.Reset();
+        HandledICInboxTrans.SetCurrentKey("BET FN Warehouse Receipt No");
+        HandledICInboxTrans.SetRange("BET FN Warehouse Receipt No", PostedWarehouseReceiptHeader."Whse. Receipt No.");
+        if not HandledICInboxTrans.FindFirst() then begin
+            ICInboxTransaction.Reset();
+            ICInboxTransaction.SetCurrentKey("BET FN Warehouse Receipt No");
+            ICInboxTransaction.SetRange("BET FN Warehouse Receipt No", PostedWarehouseReceiptHeader."Whse. Receipt No.");
+            ICInboxTransaction.FindFirst();
+            ICPartnerCode := ICInboxTransaction."IC Partner Code";
         end else
-            ICPartnerCode_L := HandledICInboxTrans_LT."IC Partner Code";
+            ICPartnerCode := HandledICInboxTrans."IC Partner Code";
 
-        GetICPartner(ICPartnerCode_L, ICPartner_LT);
+        GetICPartner(ICPartnerCode, ICPartner);
 
-        SalesInvoiceLine_LT.Reset();
-        SalesInvoiceLine_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-        SalesInvoiceLine_LT.SetCurrentKey("Shipment No.", "Shipment Line No.");
-        SalesInvoiceLine_LT.SetRange("Shipment No.", PostedWhseRcptHeader_PT."BET FN Shipment No");
-        if SalesInvoiceLine_LT.Find('-') then
+        SalesInvoiceLine.Reset();
+        SalesInvoiceLine.ChangeCompany(ICPartner."Inbox Details");
+        SalesInvoiceLine.SetCurrentKey("Shipment No.", "Shipment Line No.");
+        SalesInvoiceLine.SetRange("Shipment No.", PostedWarehouseReceiptHeader."BET FN Shipment No");
+        if SalesInvoiceLine.Find('-') then
             repeat
-                if not TempSalesInvoiceHeader_LTT.Get(SalesInvoiceLine_LT."Document No.") then begin
-                    SalesInvoiceHeader_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-                    SalesInvoiceHeader_LT.Get(SalesInvoiceLine_LT."Document No.");
+                if not TempSalesInvoiceHeaderT.Get(SalesInvoiceLine."Document No.") then begin
+                    SalesInvoiceHeader.ChangeCompany(ICPartner."Inbox Details");
+                    SalesInvoiceHeader.Get(SalesInvoiceLine."Document No.");
 
-                    TempSalesInvoiceHeader_LTT.Init();
-                    TempSalesInvoiceHeader_LTT.TransferFields(SalesInvoiceHeader_LT);
-                    TempSalesInvoiceHeader_LTT.Insert();
+                    TempSalesInvoiceHeaderT.Init();
+                    TempSalesInvoiceHeaderT.TransferFields(SalesInvoiceHeader);
+                    TempSalesInvoiceHeaderT.Insert();
                 end;
-            until SalesInvoiceLine_LT.Next() = 0;
+            until SalesInvoiceLine.Next() = 0;
 
-        TempSalesInvoiceHeader_LTT.Reset();
-        if TempSalesInvoiceHeader_LTT.Find('-') then
+        TempSalesInvoiceHeaderT.Reset();
+        if TempSalesInvoiceHeaderT.Find('-') then
             repeat
-                if CheckIfAllICShpmtsPosted(TempSalesInvoiceHeader_LTT, ICPartner_LT."Inbox Details",
-                   PostedWhseRcptHeader_PT."Whse. Receipt No.")
+                if CheckIfAllICShpmtsPosted(TempSalesInvoiceHeaderT, ICPartner."Inbox Details",
+                   PostedWarehouseReceiptHeader."Whse. Receipt No.")
                 then begin
-                    ICInboxTransaction_LT.Reset();
-                    ICInboxTransaction_LT.SetRange("IC Partner Code", ICPartner_LT.Code);
-                    ICInboxTransaction_LT.SetRange("Transaction Source", ICInboxTransaction_LT."Transaction Source"::"Created by Partner");
-                    ICInboxTransaction_LT.SetRange("Document Type", ICInboxTransaction_LT."Document Type"::Invoice);
-                    ICInboxTransaction_LT.SetRange("Source Type", ICInboxTransaction_LT."Source Type"::"Purchase Document");
-                    ICInboxTransaction_LT.SetRange("Document No.", TempSalesInvoiceHeader_LTT."No.");
-                    ICInboxTransaction_LT.SetRange("BET FN Park", true);
-                    //ICInboxTransaction_LT.LockTable();
-                    //ICInboxTransaction_LT.ModifyAll("BET FN Park", false);
-                    if ICInboxTransaction_LT.FindSet(true) then
+                    ICInboxTransaction.Reset();
+                    ICInboxTransaction.SetRange("IC Partner Code", ICPartner.Code);
+                    ICInboxTransaction.SetRange("Transaction Source", ICInboxTransaction."Transaction Source"::"Created by Partner");
+                    ICInboxTransaction.SetRange("Document Type", ICInboxTransaction."Document Type"::Invoice);
+                    ICInboxTransaction.SetRange("Source Type", ICInboxTransaction."Source Type"::"Purchase Document");
+                    ICInboxTransaction.SetRange("Document No.", TempSalesInvoiceHeaderT."No.");
+                    ICInboxTransaction.SetRange("BET FN Park", true);
+                    //ICInboxTransaction.LockTable();
+                    //ICInboxTransaction.ModifyAll("BET FN Park", false);
+                    if ICInboxTransaction.FindSet(true) then
                         repeat
-                            ICInboxTransaction2 := ICInboxTransaction_LT;
+                            ICInboxTransaction2 := ICInboxTransaction;
 
                             ICInboxTransaction2."BET FN Park" := false;
                             ICInboxTransaction2.Modify();
 
                             OnAfterUnparkICInboxTransaction(ICInboxTransaction2);
-                        until ICInboxTransaction_LT.Next() = 0;
+                        until ICInboxTransaction.Next() = 0;
                 end;
-            until TempSalesInvoiceHeader_LTT.Next() = 0;
+            until TempSalesInvoiceHeaderT.Next() = 0;
     end;
 
-    procedure SendICSalesOrder(SalesHeader_PT: Record "Sales Header"; IsDelete_P: Boolean)
+    procedure SendICSalesOrder(SalesHeader: Record "Sales Header"; IsDelete: Boolean)
     var
-        ICOutboxTransaction_LT: Record "IC Outbox Transaction";
-        ICOutboxExportFunctions_LC: Codeunit "BET FN IC Outbx Expt Funcs";
+        ICOutboxTransaction: Record "IC Outbox Transaction";
+        BETFNICOutboxExportFunctions: Codeunit "BET FN IC Outbx Expt Funcs";
         IsHandled: Boolean;
     begin
-        OnBeforeSendICSalesOrder(SalesHeader_PT, IsDelete_P, IsHandled);
+        OnBeforeSendICSalesOrder(SalesHeader, IsDelete, IsHandled);
         if IsHandled then
             exit;
 
-        if (SalesHeader_PT."Document Type" <> SalesHeader_PT."Document Type"::Order) or
-           (SalesHeader_PT."Sell-to IC Partner Code" = '')
+        if (SalesHeader."Document Type" <> SalesHeader."Document Type"::Order) or
+           (SalesHeader."Sell-to IC Partner Code" = '')
         then
             exit;
 
-        CheckForInbTransBeforeCreateSa(SalesHeader_PT);
+        CheckForInbTransBeforeCreateSa(SalesHeader);
 
-        SendSalesDoc_FN(SalesHeader_PT, false, IsDelete_P, ICOutboxTransaction_LT);
+        SendSalesDoc_FN(SalesHeader, false, IsDelete, ICOutboxTransaction);
 
-        ICOutboxTransaction_LT."Line Action" := ICOutboxTransaction_LT."Line Action"::"Send to IC Partner";
+        ICOutboxTransaction."Line Action" := ICOutboxTransaction."Line Action"::"Send to IC Partner";
 
-        if IsDelete_P then
-            ICOutboxTransaction_LT."BET FN Delete Purchase Ord No" := SalesHeader_PT."BET FN Intercompany Source No";
+        if IsDelete then
+            ICOutboxTransaction."BET FN Delete Purchase Ord No" := SalesHeader."BET FN Intercompany Source No";
 
-        ICOutboxTransaction_LT.Modify();
+        ICOutboxTransaction.Modify();
 
-        ICOutboxExportFunctions_LC.CallSendToInternalPartner_FN(ICOutboxTransaction_LT);  // beterna CLI 13.05.19
+        BETFNICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);  // beterna CLI 13.05.19
     end;
 
-    procedure SendSalesDoc_FN(var SalesHeader_PT: Record "Sales Header"; Post_P: Boolean; IsDelete_P: Boolean; var ICOutboxTransaction_PT: Record "IC Outbox Transaction")
+    procedure SendSalesDoc_FN(var SalesHeader: Record "Sales Header"; Post: Boolean; IsDelete: Boolean; var ICOutboxTransaction: Record "IC Outbox Transaction")
     var
-        ICPartner_LT: Record "IC Partner";
+        ICPartner: Record "IC Partner";
         YouCannotSendICDocumentErr: Label 'You cannot send IC document because %1 %2 has %3 %4.', Comment = '%1 %2 %3 %4';
     begin
         // beterna SKe 27.06.2019
-        // Ersetzt die Verwendung von COD427 ICInboxOutboxMgt SendSalesDoc(), da FN-Funktionalität "IsDelete_P" dort nicht beachtet werden kann.
-        SalesHeader_PT.TestField("Send IC Document");
-        if SalesHeader_PT."Sell-to IC Partner Code" <> '' then
-            ICPartner_LT.Get(SalesHeader_PT."Sell-to IC Partner Code")
+        // Ersetzt die Verwendung von COD427 ICInboxOutboxMgt SendSalesDoc(), da FN-Funktionalität "IsDelete" dort nicht beachtet werden kann.
+        SalesHeader.TestField("Send IC Document");
+        if SalesHeader."Sell-to IC Partner Code" <> '' then
+            ICPartner.Get(SalesHeader."Sell-to IC Partner Code")
         else
-            ICPartner_LT.Get(SalesHeader_PT."Bill-to IC Partner Code");
-        if ICPartner_LT."Inbox Type" = ICPartner_LT."Inbox Type"::"No IC Transfer" then
-            if Post_P then
+            ICPartner.Get(SalesHeader."Bill-to IC Partner Code");
+        if ICPartner."Inbox Type" = ICPartner."Inbox Type"::"No IC Transfer" then
+            if Post then
                 exit
             else
-                Error(YouCannotSendICDocumentErr, ICPartner_LT.TableCaption(), ICPartner_LT.Code, ICPartner_LT.FieldCaption("Inbox Type"), ICPartner_LT."Inbox Type");
-        ICPartner_LT.TestField(Blocked, false);
-        if not Post_P and not IsDelete_P then
-            Codeunit.Run(Codeunit::"Release Sales Document", SalesHeader_PT);
-        if SalesHeader_PT."Sell-to IC Partner Code" <> '' then
-            CreateOutboxSalesDocTrans_FN(SalesHeader_PT, false, Post_P, IsDelete_P, ICOutboxTransaction_PT);
+                Error(YouCannotSendICDocumentErr, ICPartner.TableCaption(), ICPartner.Code, ICPartner.FieldCaption("Inbox Type"), ICPartner."Inbox Type");
+        ICPartner.TestField(Blocked, false);
+        if not Post and not IsDelete then
+            Codeunit.Run(Codeunit::"Release Sales Document", SalesHeader);
+        if SalesHeader."Sell-to IC Partner Code" <> '' then
+            CreateOutboxSalesDocTrans_FN(SalesHeader, false, Post, IsDelete, ICOutboxTransaction);
     end;
 
-    procedure CreateOutboxSalesDocTrans_FN(SalesHeader_PT: Record "Sales Header"; Rejection_P: Boolean; Post_P: Boolean; IsDelete_P: Boolean; var ICOutboxTransaction_PT: Record "IC Outbox Transaction")
+    procedure CreateOutboxSalesDocTrans_FN(SalesHeader: Record "Sales Header"; Rejection: Boolean; Post: Boolean; IsDelete: Boolean; var ICOutboxTransaction: Record "IC Outbox Transaction")
     var
-        Customer_LT: Record Customer;
-        GLSetup_LT: Record "General Ledger Setup";
-        TransactionNo_L: Integer;
+        Customer: Record Customer;
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        TransactionNo: Integer;
     begin
         // beterna SKe 28.06.2019
         // Ersetzt die Verwendung von COD427 ICInboxOutboxMgt CreateOutboxSalesDocTrans(),
-        GLSetup_LT.LockTable();
-        GLSetup_LT.Get();
-        TransactionNo_L := GLSetup_LT."Last IC Transaction No." + 1;
-        GLSetup_LT."Last IC Transaction No." := TransactionNo_L;
-        GLSetup_LT.Modify();
-        Customer_LT.Get(SalesHeader_PT."Sell-to Customer No.");
-        ICOutboxTransaction_PT.Init();
-        ICOutboxTransaction_PT."Transaction No." := TransactionNo_L;
-        ICOutboxTransaction_PT."IC Partner Code" := Customer_LT."IC Partner Code";
-        ICOutboxTransaction_PT."Source Type" := ICOutboxTransaction_PT."Source Type"::"Sales Document";
-        case SalesHeader_PT."Document Type" of
-            SalesHeader_PT."Document Type"::Order:
-                ICOutboxTransaction_PT."Document Type" := ICOutboxTransaction_PT."Document Type"::Order;
-            SalesHeader_PT."Document Type"::Invoice:
-                ICOutboxTransaction_PT."Document Type" := ICOutboxTransaction_PT."Document Type"::Invoice;
-            SalesHeader_PT."Document Type"::"Credit Memo":
-                ICOutboxTransaction_PT."Document Type" := ICOutboxTransaction_PT."Document Type"::"Credit Memo";
-            SalesHeader_PT."Document Type"::"Return Order":
-                ICOutboxTransaction_PT."Document Type" := ICOutboxTransaction_PT."Document Type"::"Return Order";
+        GeneralLedgerSetup.LockTable();
+        GeneralLedgerSetup.Get();
+        TransactionNo := GeneralLedgerSetup."Last IC Transaction No." + 1;
+        GeneralLedgerSetup."Last IC Transaction No." := TransactionNo;
+        GeneralLedgerSetup.Modify();
+        Customer.Get(SalesHeader."Sell-to Customer No.");
+        ICOutboxTransaction.Init();
+        ICOutboxTransaction."Transaction No." := TransactionNo;
+        ICOutboxTransaction."IC Partner Code" := Customer."IC Partner Code";
+        ICOutboxTransaction."Source Type" := ICOutboxTransaction."Source Type"::"Sales Document";
+        case SalesHeader."Document Type" of
+            SalesHeader."Document Type"::Order:
+                ICOutboxTransaction."Document Type" := ICOutboxTransaction."Document Type"::Order;
+            SalesHeader."Document Type"::Invoice:
+                ICOutboxTransaction."Document Type" := ICOutboxTransaction."Document Type"::Invoice;
+            SalesHeader."Document Type"::"Credit Memo":
+                ICOutboxTransaction."Document Type" := ICOutboxTransaction."Document Type"::"Credit Memo";
+            SalesHeader."Document Type"::"Return Order":
+                ICOutboxTransaction."Document Type" := ICOutboxTransaction."Document Type"::"Return Order";
         end;
-        ICOutboxTransaction_PT."Document No." := SalesHeader_PT."No.";
-        ICOutboxTransaction_PT."Posting Date" := SalesHeader_PT."Posting Date";
-        ICOutboxTransaction_PT."Document Date" := SalesHeader_PT."Document Date";
-        if Rejection_P then
-            ICOutboxTransaction_PT."Transaction Source" := ICOutboxTransaction_PT."Transaction Source"::"Rejected by Current Company"
+        ICOutboxTransaction."Document No." := SalesHeader."No.";
+        ICOutboxTransaction."Posting Date" := SalesHeader."Posting Date";
+        ICOutboxTransaction."Document Date" := SalesHeader."Document Date";
+        if Rejection then
+            ICOutboxTransaction."Transaction Source" := ICOutboxTransaction."Transaction Source"::"Rejected by Current Company"
         else
-            ICOutboxTransaction_PT."Transaction Source" := ICOutboxTransaction_PT."Transaction Source"::"Created by Current Company";
-        ICOutboxTransaction_PT.Insert();
+            ICOutboxTransaction."Transaction Source" := ICOutboxTransaction."Transaction Source"::"Created by Current Company";
+        ICOutboxTransaction.Insert();
 
 
-        if not Post_P and not IsDelete_P then begin
-            SalesHeader_PT."IC Status" := SalesHeader_PT."IC Status"::Pending;
-            SalesHeader_PT.Modify();
+        if not Post and not IsDelete then begin
+            SalesHeader."IC Status" := SalesHeader."IC Status"::Pending;
+            SalesHeader.Modify();
         end;
 
-        CreateICInboxOutboxItemChargeAss(1, SalesHeader_PT."Document Type".AsInteger(), SalesHeader_PT."No.", ICOutboxTransaction_PT."Transaction No."); // BEDAV THK 17.02.17
+        CreateICInboxOutboxItemChargeAss(1, SalesHeader."Document Type".AsInteger(), SalesHeader."No.", ICOutboxTransaction."Transaction No."); // BEDAV THK 17.02.17
     end;
 
-    procedure CheckForInbTransBeforeCreateSa(SalesHeader_PT: Record "Sales Header")
+    procedure CheckForInbTransBeforeCreateSa(SalesHeader: Record "Sales Header")
     var
-        InboxTransaction_LT: Record "IC Inbox Transaction";
-        ICPartner_LT: Record "IC Partner";
+        ICInboxTransaction: Record "IC Inbox Transaction";
+        ICPartner: Record "IC Partner";
         ICSetup: Record "IC Setup";
         WaitWhileProcessingFinishesErr: Label '%1 found in company %2. Please wait while the processing finishes.', Comment = '%1 %2';
     begin
-        InboxTransaction_LT.Reset();
-        InboxTransaction_LT.SetCurrentKey("Document No.", "Document Type", "IC Partner Code");
-        InboxTransaction_LT.LockTable();
+        ICInboxTransaction.Reset();
+        ICInboxTransaction.SetCurrentKey("Document No.", "Document Type", "IC Partner Code");
+        ICInboxTransaction.LockTable();
 
-        GetICPartner(SalesHeader_PT."Sell-to IC Partner Code", ICPartner_LT);
-        InboxTransaction_LT.ChangeCompany(ICPartner_LT."Inbox Details");
+        GetICPartner(SalesHeader."Sell-to IC Partner Code", ICPartner);
+        ICInboxTransaction.ChangeCompany(ICPartner."Inbox Details");
 
         ICSetup.Get();
-        InboxTransaction_LT.SetRange("IC Partner Code", ICSetup."IC Partner Code");
+        ICInboxTransaction.SetRange("IC Partner Code", ICSetup."IC Partner Code");
 
-        case SalesHeader_PT."Document Type" of
-            SalesHeader_PT."Document Type"::Order:
-                InboxTransaction_LT.SetRange("Document Type", InboxTransaction_LT."Document Type"::Order);
-            SalesHeader_PT."Document Type"::"Return Order":
-                InboxTransaction_LT.SetRange("Document Type", InboxTransaction_LT."Document Type"::"Return Order");
+        case SalesHeader."Document Type" of
+            SalesHeader."Document Type"::Order:
+                ICInboxTransaction.SetRange("Document Type", ICInboxTransaction."Document Type"::Order);
+            SalesHeader."Document Type"::"Return Order":
+                ICInboxTransaction.SetRange("Document Type", ICInboxTransaction."Document Type"::"Return Order");
         end;
 
-        InboxTransaction_LT.SetFilter("Line Action", '<>%1', InboxTransaction_LT."Line Action"::Cancel);   // BEDAV OL FL 17.09.15
+        ICInboxTransaction.SetFilter("Line Action", '<>%1', ICInboxTransaction."Line Action"::Cancel);   // BEDAV OL FL 17.09.15
 
-        InboxTransaction_LT.SetRange("Document No.", SalesHeader_PT."No.");
-        if not InboxTransaction_LT.IsEmpty() then
-            Error(WaitWhileProcessingFinishesErr, InboxTransaction_LT.TableCaption(), ICPartner_LT."Inbox Details");
+        ICInboxTransaction.SetRange("Document No.", SalesHeader."No.");
+        if not ICInboxTransaction.IsEmpty() then
+            Error(WaitWhileProcessingFinishesErr, ICInboxTransaction.TableCaption(), ICPartner."Inbox Details");
     end;
 
-    procedure UpdateICDocsFromDestinationDoc(ICInboxTransaction_PT: Record "IC Inbox Transaction")
+    procedure UpdateICDocsFromDestinationDoc(ICInboxTransaction: Record "IC Inbox Transaction")
     var
-        DestFashionSetup_LT: Record "BET FN Fashion Setup";
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        ICSetup_LT: Record "BET FN Intercompany Setup";
-        DestGLSetup_LT: Record "General Ledger Setup";
-        GLSetup_LT: Record "General Ledger Setup";
-        ICPartner_LT: Record "IC Partner";
-        PurchHeader_LT: Record "Purchase Header";
-        PurchLine_LT: Record "Purchase Line";
-        PurchLineForDelete_LT: Record "Purchase Line";
-        DestSalesHeader_LT: Record "Sales Header";
-        DestSalesLine_LT: Record "Sales Line";
-        ReleasePurchaseDocument_LC: Codeunit "Release Purchase Document";
+        PurchaseHeader: Record "Purchase Header";
+        DestSalesHeader: Record "Sales Header";
+        ICPartner: Record "IC Partner";
+        PurchaseLine: Record "Purchase Line";
+        DestSalesLine: Record "Sales Line";
+        PurchaseLineForDelete: Record "Purchase Line";
+        FashionSetup: Record "BET FN Fashion Setup";
+        DestFashionSetup: Record "BET FN Fashion Setup";
+        DestGeneralLedgerSetup: Record "General Ledger Setup";
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        ReleasePurchaseDocument: Codeunit "Release Purchase Document";
         AtLeastOneLineCreated_L: Boolean;
         IsHandled: Boolean;
     begin
         // ACHTUNG! Diese Funktion ist nicht für Direktlieferungen VK angepaßt (bei Bedarf siehe NB)
         IsHandled := false;
-        OnBeforeUpdateICDocsFromDestinationDoc(ICInboxTransaction_PT, IsHandled);
-
+        OnBeforeUpdateICDocsFromDestinationDoc(ICInboxTransaction, IsHandled);
         if IsHandled then
             exit;
 
-        ICSetup_LT.Get();
+        GetFashionICSetup();
+        GetICPartner(ICInboxTransaction."IC Partner Code", ICPartner);
 
-        GetICPartner(ICInboxTransaction_PT."IC Partner Code", ICPartner_LT);
-
-        if ICInboxTransaction_PT."BET FN Delete Purchase Ord No" <> '' then begin
-            PurchHeader_LT.Get(PurchHeader_LT."Document Type"::Order, ICInboxTransaction_PT."BET FN Delete Purchase Ord No");
-            PurchHeader_LT.Delete(true);
-
+        if ICInboxTransaction."BET FN Delete Purchase Ord No" <> '' then begin
+            PurchaseHeader.Get(PurchaseHeader."Document Type"::Order, ICInboxTransaction."BET FN Delete Purchase Ord No");
+            PurchaseHeader.Delete(true);
             exit;
         end;
 
-        FashionSetup_LT.Get();
-        FashionSetup_LT.TestField("Sales Preorder Order Type");
-        FashionSetup_LT.TestField("Sales Reorder Order Type");
-        FashionSetup_LT.TestField("Purch. Preorder Order Type");
-        FashionSetup_LT.TestField("Purch. Reorder Order Type");
+        FashionSetup.Get();
+        FashionSetup.TestField("Sales Preorder Order Type");
+        FashionSetup.TestField("Sales Reorder Order Type");
+        FashionSetup.TestField("Purch. Preorder Order Type");
+        FashionSetup.TestField("Purch. Reorder Order Type");
 
-        DestFashionSetup_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-        DestFashionSetup_LT.Get();
+        DestFashionSetup.ChangeCompany(ICPartner."Inbox Details");
+        DestFashionSetup.Get();
 
-        DestGLSetup_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-        DestGLSetup_LT.Get();
+        DestGeneralLedgerSetup.ChangeCompany(ICPartner."Inbox Details");
+        DestGeneralLedgerSetup.Get();
 
-        GLSetup_LT.Get();
+        GeneralLedgerSetup.Get();
 
-        DestSalesHeader_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-        DestSalesHeader_LT.Get(DestSalesHeader_LT."Document Type"::Order, ICInboxTransaction_PT."Document No.");
-        if DestSalesHeader_LT."BET FN Intercompany Source Co" <> '' then begin
-            PurchHeader_LT.Get(Enum::"Purchase Document Type".FromInteger(DestSalesHeader_LT."BET FN Intercompany Src Subt"), DestSalesHeader_LT."BET FN Intercompany Source No");
+        DestSalesHeader.ChangeCompany(ICPartner."Inbox Details");
+        DestSalesHeader.Get(DestSalesHeader."Document Type"::Order, ICInboxTransaction."Document No.");
+        if DestSalesHeader."BET FN Intercompany Source Co" <> '' then begin
+            PurchaseHeader.Get(Enum::"Purchase Document Type".FromInteger(DestSalesHeader."BET FN Intercompany Src Subt"), DestSalesHeader."BET FN Intercompany Source No");
 
-            PurchHeader_LT.TestField("Buy-from Vendor No.", ICPartner_LT."Vendor No.");
-            PurchHeader_LT.TestField("BET FN Intercompany Dest No", DestSalesHeader_LT."No.");
+            PurchaseHeader.TestField("Buy-from Vendor No.", ICPartner."Vendor No.");
+            PurchaseHeader.TestField("BET FN Intercompany Dest No", DestSalesHeader."No.");
 
-            ReleasePurchaseDocument_LC.Reopen(PurchHeader_LT);
-            UpdateICPurchHeaderDest(PurchHeader_LT, DestSalesHeader_LT, ICPartner_LT."Inbox Details");
+            ReleasePurchaseDocument.Reopen(PurchaseHeader);
+            UpdateICPurchHeaderDest(PurchaseHeader, DestSalesHeader, ICPartner."Inbox Details");
 
         end else begin
-            PurchHeader_LT.SetHideValidationDialog(true);
-            PurchHeader_LT.Init();
-            PurchHeader_LT."Document Type" := PurchHeader_LT."Document Type"::Order;
-            PurchHeader_LT."No." := '';
-            PurchHeader_LT.Insert(true);
+            PurchaseHeader.SetHideValidationDialog(true);
+            PurchaseHeader.Init();
+            PurchaseHeader."Document Type" := PurchaseHeader."Document Type"::Order;
+            PurchaseHeader."No." := '';
+            PurchaseHeader.Insert(true);
 
-            if PurchHeader_LT."Order Date" <> DestSalesHeader_LT."Order Date" then
-                PurchHeader_LT.Validate("Order Date", DestSalesHeader_LT."Order Date");
+            if PurchaseHeader."Order Date" <> DestSalesHeader."Order Date" then
+                PurchaseHeader.Validate("Order Date", DestSalesHeader."Order Date");
 
-            if PurchHeader_LT."Posting Date" <> DestSalesHeader_LT."Posting Date" then
-                PurchHeader_LT.Validate("Posting Date", DestSalesHeader_LT."Posting Date");
+            if PurchaseHeader."Posting Date" <> DestSalesHeader."Posting Date" then
+                PurchaseHeader.Validate("Posting Date", DestSalesHeader."Posting Date");
 
-            if PurchHeader_LT."Document Date" <> DestSalesHeader_LT."Document Date" then
-                PurchHeader_LT.Validate("Document Date", DestSalesHeader_LT."Document Date");
+            if PurchaseHeader."Document Date" <> DestSalesHeader."Document Date" then
+                PurchaseHeader.Validate("Document Date", DestSalesHeader."Document Date");
 
-            PurchHeader_LT.Validate("IC Direction", PurchHeader_LT."IC Direction"::Outgoing);
-            ICPartner_LT.TestField("Vendor No.");
-            PurchHeader_LT.Validate("Buy-from Vendor No.", ICPartner_LT."Vendor No.");
-            PurchHeader_LT.TestField("Location Code");
+            PurchaseHeader.Validate("IC Direction", PurchaseHeader."IC Direction"::Outgoing);
+            ICPartner.TestField("Vendor No.");
+            PurchaseHeader.Validate("Buy-from Vendor No.", ICPartner."Vendor No.");
+            PurchaseHeader.TestField("Location Code");
 
-            if (DestSalesHeader_LT."Currency Code" = '') then begin
-                if (DestGLSetup_LT."LCY Code" <> GLSetup_LT."LCY Code") then
-                    PurchHeader_LT.Validate("Currency Code", DestGLSetup_LT."LCY Code")
+            if (DestSalesHeader."Currency Code" = '') then begin
+                if (DestGeneralLedgerSetup."LCY Code" <> GeneralLedgerSetup."LCY Code") then
+                    PurchaseHeader.Validate("Currency Code", DestGeneralLedgerSetup."LCY Code")
                 else
-                    PurchHeader_LT.Validate("Currency Code", '');
+                    PurchaseHeader.Validate("Currency Code", '');
             end else
-                if DestSalesHeader_LT."Currency Code" <> GLSetup_LT."LCY Code" then
-                    PurchHeader_LT.Validate("Currency Code", DestSalesHeader_LT."Currency Code")
+                if DestSalesHeader."Currency Code" <> GeneralLedgerSetup."LCY Code" then
+                    PurchaseHeader.Validate("Currency Code", DestSalesHeader."Currency Code")
                 else
-                    PurchHeader_LT.Validate("Currency Code", '');
+                    PurchaseHeader.Validate("Currency Code", '');
 
-            PurchHeader_LT.Validate("Expected Receipt Date", DestSalesHeader_LT."Shipment Date");
+            PurchaseHeader.Validate("Expected Receipt Date", DestSalesHeader."Shipment Date");
 
-            PurchHeader_LT."BET FN Order Season" := DestSalesHeader_LT."BET FN Order Season";
+            PurchaseHeader."BET FN Order Season" := DestSalesHeader."BET FN Order Season";
 
-            PurchHeader_LT."BET FN Intercompany Dest Co" := ICPartner_LT."Inbox Details";
-            PurchHeader_LT."BET FN Intercompany Dest Subt" := DestSalesHeader_LT."Document Type".AsInteger();
-            PurchHeader_LT."BET FN Intercompany Dest No" := DestSalesHeader_LT."No.";
+            PurchaseHeader."BET FN Intercompany Dest Co" := ICPartner."Inbox Details";
+            PurchaseHeader."BET FN Intercompany Dest Subt" := DestSalesHeader."Document Type".AsInteger();
+            PurchaseHeader."BET FN Intercompany Dest No" := DestSalesHeader."No.";
 
-            case DestSalesHeader_LT."BET FN Order Type Variable" of
-                DestFashionSetup_LT."Sales Preorder Order Type":
-                    PurchHeader_LT."BET FN Order Type Variable" := FashionSetup_LT."Purch. Preorder Order Type";
-                DestFashionSetup_LT."Sales Reorder Order Type":
-                    PurchHeader_LT."BET FN Order Type Variable" := FashionSetup_LT."Purch. Reorder Order Type";
+            case DestSalesHeader."BET FN Order Type Variable" of
+                DestFashionSetup."Sales Preorder Order Type":
+                    PurchaseHeader."BET FN Order Type Variable" := FashionSetup."Purch. Preorder Order Type";
+                DestFashionSetup."Sales Reorder Order Type":
+                    PurchaseHeader."BET FN Order Type Variable" := FashionSetup."Purch. Reorder Order Type";
                 else
-                    PurchHeader_LT."BET FN Order Type Variable" := FashionSetup_LT."Purch. Reorder Order Type";
+                    PurchaseHeader."BET FN Order Type Variable" := FashionSetup."Purch. Reorder Order Type";
             end;
 
-            OnBeforeModifyCreatedPurchaseHeader_UpdateICDocsFromDestinationDoc(PurchHeader_LT, DestSalesHeader_LT, ICInboxTransaction_PT);
+            OnBeforeModifyCreatedPurchaseHeader_UpdateICDocsFromDestinationDoc(PurchaseHeader, DestSalesHeader, ICInboxTransaction);
 
-            PurchHeader_LT.Modify();
+            PurchaseHeader.Modify();
 
-            DestSalesHeader_LT."BET FN Intercompany Source Co" := CompanyName();
-            DestSalesHeader_LT."BET FN Intercompany Src Subt" := PurchHeader_LT."Document Type".AsInteger();
-            DestSalesHeader_LT."BET FN Intercompany Source No" := PurchHeader_LT."No.";
-            DestSalesHeader_LT.Modify();
+            DestSalesHeader."BET FN Intercompany Source Co" := CompanyName();
+            DestSalesHeader."BET FN Intercompany Src Subt" := PurchaseHeader."Document Type".AsInteger();
+            DestSalesHeader."BET FN Intercompany Source No" := PurchaseHeader."No.";
+            DestSalesHeader.Modify();
         end;
 
         // Bestellzeilen löschen, wenn ursprüngliche VK-Auftragszeile nicht mehr existiert.
-        PurchLine_LT.Reset();
-        PurchLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
-        PurchLine_LT.SetRange("Document Type", PurchHeader_LT."Document Type");
-        PurchLine_LT.SetRange("Document No.", PurchHeader_LT."No.");
-        if PurchLine_LT.FindSet(true) then
+        PurchaseLine.Reset();
+        PurchaseLine.SetCurrentKey("Document No.", "Line No.", "Document Type");
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        if PurchaseLine.FindSet(true) then
             repeat
-                DestSalesLine_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-                if not DestSalesLine_LT.Get(PurchLine_LT."BET FN Intercompany Dest Subt", PurchLine_LT."BET FN Intercompany Dest No", PurchLine_LT."BET FN Intercompany Dest Ln No") then begin
-                    PurchLineForDelete_LT.Get(PurchLine_LT."Document Type", PurchLine_LT."Document No.", PurchLine_LT."Line No.");
-                    PurchLineForDelete_LT.Delete(true);
+                DestSalesLine.ChangeCompany(ICPartner."Inbox Details");
+                if not DestSalesLine.Get(PurchaseLine."BET FN Intercompany Dest Subt", PurchaseLine."BET FN Intercompany Dest No", PurchaseLine."BET FN Intercompany Dest Ln No") then begin
+                    PurchaseLineForDelete.Get(PurchaseLine."Document Type", PurchaseLine."Document No.", PurchaseLine."Line No.");
+                    PurchaseLineForDelete.Delete(true);
                 end;
-            until PurchLine_LT.Next() = 0;
+            until PurchaseLine.Next() = 0;
 
-        DestSalesLine_LT.Reset();
-        DestSalesLine_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-        DestSalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
-        DestSalesLine_LT.SetRange("Document Type", DestSalesHeader_LT."Document Type");
-        DestSalesLine_LT.SetRange("Document No.", DestSalesHeader_LT."No.");
-        if DestSalesLine_LT.FindSet(true) then
+        DestSalesLine.Reset();
+        DestSalesLine.ChangeCompany(ICPartner."Inbox Details");
+        DestSalesLine.SetCurrentKey("Document No.", "Line No.", "Document Type");
+        DestSalesLine.SetRange("Document Type", DestSalesHeader."Document Type");
+        DestSalesLine.SetRange("Document No.", DestSalesHeader."No.");
+        if DestSalesLine.FindSet(true) then
             repeat
-                if DestSalesLine_LT."BET FN Intercompany Source Co" <> '' then begin
-                    PurchLine_LT.Get(Enum::"Purchase Document Type".FromInteger(DestSalesLine_LT."BET FN Intercompany Src Subt"), DestSalesLine_LT."BET FN Intercompany Source No",
-                      DestSalesLine_LT."BET FN Intercompany Src Ln No");
+                if DestSalesLine."BET FN Intercompany Source Co" <> '' then begin
+                    PurchaseLine.Get(Enum::"Purchase Document Type".FromInteger(DestSalesLine."BET FN Intercompany Src Subt"), DestSalesLine."BET FN Intercompany Source No",
+                      DestSalesLine."BET FN Intercompany Src Ln No");
 
-                    UpdateICPurchLineDest(PurchLine_LT, DestSalesLine_LT);
+                    UpdateICPurchLineDest(PurchaseLine, DestSalesLine);
                 end else begin
-                    if PurchLine_LT.Get(PurchHeader_LT."Document Type", PurchHeader_LT."No.", DestSalesLine_LT."Line No.") then begin
-                        PurchLineForDelete_LT.Get(PurchLine_LT."Document Type", PurchLine_LT."Document No.", PurchLine_LT."Line No.");
-                        PurchLineForDelete_LT.Delete(true);
+                    if PurchaseLine.Get(PurchaseHeader."Document Type", PurchaseHeader."No.", DestSalesLine."Line No.") then begin
+                        PurchaseLineForDelete.Get(PurchaseLine."Document Type", PurchaseLine."Document No.", PurchaseLine."Line No.");
+                        PurchaseLineForDelete.Delete(true);
                     end;
 
-                    PurchLine_LT.Init();
-                    PurchLine_LT."Document Type" := PurchHeader_LT."Document Type";
-                    PurchLine_LT."Document No." := PurchHeader_LT."No.";
-                    PurchLine_LT."Line No." := DestSalesLine_LT."Line No.";
-                    PurchLine_LT.Insert(true);
+                    PurchaseLine.Init();
+                    PurchaseLine."Document Type" := PurchaseHeader."Document Type";
+                    PurchaseLine."Document No." := PurchaseHeader."No.";
+                    PurchaseLine."Line No." := DestSalesLine."Line No.";
+                    PurchaseLine.Insert(true);
 
-                    PurchLine_LT.Validate(Type, DestSalesLine_LT.Type);
-                    PurchLine_LT.Validate("No.", DestSalesLine_LT."No.");
-                    PurchLine_LT.Validate("Variant Code", DestSalesLine_LT."Variant Code");
+                    PurchaseLine.Validate(Type, DestSalesLine.Type);
+                    PurchaseLine.Validate("No.", DestSalesLine."No.");
+                    PurchaseLine.Validate("Variant Code", DestSalesLine."Variant Code");
 
                     /*MIGRATION
-                    PurchLine_LT."Quantity Received" := DestSalesLine_LT."Quantity Shipped";
-                    PurchLine_LT."Quantity Invoiced" := DestSalesLine_LT."Quantity Invoiced";
+                    PurchaseLine."Quantity Received" := DestSalesLine."Quantity Shipped";
+                    PurchaseLine."Quantity Invoiced" := DestSalesLine."Quantity Invoiced";
 
-                    PurchLine_LT."Qty. Received (Base)" := DestSalesLine_LT."Qty. Shipped (Base)";
-                    PurchLine_LT."Qty. Invoiced (Base)" := DestSalesLine_LT."Qty. Invoiced (Base)";
+                    PurchaseLine."Qty. Received (Base)" := DestSalesLine."Qty. Shipped (Base)";
+                    PurchaseLine."Qty. Invoiced (Base)" := DestSalesLine."Qty. Invoiced (Base)";
                     */
 
-                    PurchLine_LT.Validate(Quantity, DestSalesLine_LT.Quantity);
-                    PurchLine_LT.Validate("Direct Unit Cost", DestSalesLine_LT."Unit Price");
-                    PurchLine_LT.Validate("Line Discount %", DestSalesLine_LT."Line Discount %");
+                    PurchaseLine.Validate(Quantity, DestSalesLine.Quantity);
+                    PurchaseLine.Validate("Direct Unit Cost", DestSalesLine."Unit Price");
+                    PurchaseLine.Validate("Line Discount %", DestSalesLine."Line Discount %");
 
-                    if PurchLine_LT.Quantity <> 0 then
-                        PurchLine_LT.Validate("Inv. Discount Amount", DestSalesLine_LT."Inv. Discount Amount");
+                    if PurchaseLine.Quantity <> 0 then
+                        PurchaseLine.Validate("Inv. Discount Amount", DestSalesLine."Inv. Discount Amount");
 
-                    PurchLine_LT.Validate("Expected Receipt Date", DestSalesLine_LT."Shipment Date");
+                    PurchaseLine.Validate("Expected Receipt Date", DestSalesLine."Shipment Date");
 
-                    PurchLine_LT."BET FN Intercompany Dest Co" := ICPartner_LT."Inbox Details";
-                    PurchLine_LT."BET FN Intercompany Dest Subt" := DestSalesLine_LT."Document Type".AsInteger();
-                    PurchLine_LT."BET FN Intercompany Dest No" := DestSalesLine_LT."Document No.";
-                    PurchLine_LT."BET FN Intercompany Dest Ln No" := DestSalesLine_LT."Line No.";
-                    PurchLine_LT."Return Reason Code" := DestSalesLine_LT."Return Reason Code";
+                    PurchaseLine."BET FN Intercompany Dest Co" := ICPartner."Inbox Details";
+                    PurchaseLine."BET FN Intercompany Dest Subt" := DestSalesLine."Document Type".AsInteger();
+                    PurchaseLine."BET FN Intercompany Dest No" := DestSalesLine."Document No.";
+                    PurchaseLine."BET FN Intercompany Dest Ln No" := DestSalesLine."Line No.";
+                    PurchaseLine."Return Reason Code" := DestSalesLine."Return Reason Code";
 
-                    PurchLine_LT.Modify();
+                    PurchaseLine.Modify();
 
-                    DestSalesLine_LT."BET FN Intercompany Source Co" := CompanyName();
-                    DestSalesLine_LT."BET FN Intercompany Src Subt" := PurchLine_LT."Document Type".AsInteger();
-                    DestSalesLine_LT."BET FN Intercompany Source No" := PurchLine_LT."Document No.";
-                    DestSalesLine_LT."BET FN Intercompany Src Ln No" := PurchLine_LT."Line No.";
-                    DestSalesLine_LT.Modify();
+                    DestSalesLine."BET FN Intercompany Source Co" := CompanyName();
+                    DestSalesLine."BET FN Intercompany Src Subt" := PurchaseLine."Document Type".AsInteger();
+                    DestSalesLine."BET FN Intercompany Source No" := PurchaseLine."Document No.";
+                    DestSalesLine."BET FN Intercompany Src Ln No" := PurchaseLine."Line No.";
+                    DestSalesLine.Modify();
 
                     AtLeastOneLineCreated_L := true;
                 end;
 
                 // BEDAV USC 17.10.14...
-                // PurchLine_LT.TestField("VAT %",DestSalesLine_LT."VAT %");
-                PurchLine_LT.TestField("VAT Calculation Type", DestSalesLine_LT."VAT Calculation Type");
-                if PurchLine_LT."VAT Calculation Type" <> PurchLine_LT."VAT Calculation Type"::"Reverse Charge VAT" then
-                    PurchLine_LT.TestField("VAT %", DestSalesLine_LT."VAT %");
+                // PurchaseLine.TestField("VAT %",DestSalesLine."VAT %");
+                PurchaseLine.TestField("VAT Calculation Type", DestSalesLine."VAT Calculation Type");
+                if PurchaseLine."VAT Calculation Type" <> PurchaseLine."VAT Calculation Type"::"Reverse Charge VAT" then
+                    PurchaseLine.TestField("VAT %", DestSalesLine."VAT %");
             // ...BEDAV USC 17.10.14
-            until DestSalesLine_LT.Next() = 0;
+            until DestSalesLine.Next() = 0;
 
         // BEDAV THK 28.02.17...
-        PurchLine_LT.Reset();
-        PurchLine_LT.SetRange("Document Type", PurchHeader_LT."Document Type");
-        PurchLine_LT.SetRange("Document No.", PurchHeader_LT."No.");
-        PurchLine_LT.SetRange(Type, PurchLine_LT.Type::"Charge (Item)");
-        // if PurchLine_LT.FindSet() then
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange(Type, PurchaseLine.Type::"Charge (Item)");
+        // if PurchaseLine.FindSet() then
         //     repeat
 
-        //     until PurchLine_LT.Next() = 0;
+        //     until PurchaseLine.Next() = 0;
         // ...BEDAV THK 28.02.17
 
-        ReleasePurchaseDocument_LC.Run(PurchHeader_LT);
-
+        ReleasePurchaseDocument.Run(PurchaseHeader);
     end;
 
-    procedure UpdateICPurchLineDest(var PurchLine_PT: Record "Purchase Line"; DestSalesLine_PT: Record "Sales Line")
+    procedure UpdateICPurchLineDest(var PurchaseLine: Record "Purchase Line"; DestSalesLine_PT: Record "Sales Line")
     var
-        ModifyPurchLine_L: Boolean;
+        ModifyPurchLine: Boolean;
     begin
-        if PurchLine_PT."No." <> DestSalesLine_PT."No." then begin
-            PurchLine_PT.Validate("No.", DestSalesLine_PT."No.");
+        if PurchaseLine."No." <> DestSalesLine_PT."No." then begin
+            PurchaseLine.Validate("No.", DestSalesLine_PT."No.");
 
-            if PurchLine_PT."Variant Code" = DestSalesLine_PT."Variant Code" then
-                PurchLine_PT.Validate("Variant Code", DestSalesLine_PT."Variant Code");
+            if PurchaseLine."Variant Code" = DestSalesLine_PT."Variant Code" then
+                PurchaseLine.Validate("Variant Code", DestSalesLine_PT."Variant Code");
 
-            ModifyPurchLine_L := true;
+            ModifyPurchLine := true;
         end;
 
-        if PurchLine_PT."Variant Code" <> DestSalesLine_PT."Variant Code" then begin
-            PurchLine_PT.Validate("Variant Code", DestSalesLine_PT."Variant Code");
-            ModifyPurchLine_L := true;
+        if PurchaseLine."Variant Code" <> DestSalesLine_PT."Variant Code" then begin
+            PurchaseLine.Validate("Variant Code", DestSalesLine_PT."Variant Code");
+            ModifyPurchLine := true;
         end;
 
-        if PurchLine_PT.Quantity <> DestSalesLine_PT.Quantity then begin
-            PurchLine_PT.Validate(Quantity, DestSalesLine_PT.Quantity);
+        if PurchaseLine.Quantity <> DestSalesLine_PT.Quantity then begin
+            PurchaseLine.Validate(Quantity, DestSalesLine_PT.Quantity);
 
-            PurchLine_PT."BET FN Canceled" := DestSalesLine_PT."BET FN Canceled";
-            PurchLine_PT."BET FN Cancel Date" := DestSalesLine_PT."BET FN Cancel Date";
-            PurchLine_PT."BET FN Canceled Quantity" := DestSalesLine_PT."BET FN Canceled Quantity";
+            PurchaseLine."BET FN Canceled" := DestSalesLine_PT."BET FN Canceled";
+            PurchaseLine."BET FN Cancel Date" := DestSalesLine_PT."BET FN Cancel Date";
+            PurchaseLine."BET FN Canceled Quantity" := DestSalesLine_PT."BET FN Canceled Quantity";
 
-            ModifyPurchLine_L := true;
+            ModifyPurchLine := true;
         end;
 
-        if PurchLine_PT."Direct Unit Cost" <> DestSalesLine_PT."Unit Price" then begin
-            PurchLine_PT.Validate("Direct Unit Cost", DestSalesLine_PT."Unit Price");
-            ModifyPurchLine_L := true;
+        if PurchaseLine."Direct Unit Cost" <> DestSalesLine_PT."Unit Price" then begin
+            PurchaseLine.Validate("Direct Unit Cost", DestSalesLine_PT."Unit Price");
+            ModifyPurchLine := true;
         end;
 
-        if PurchLine_PT."Line Discount %" <> DestSalesLine_PT."Line Discount %" then begin
-            PurchLine_PT.Validate("Line Discount %", DestSalesLine_PT."Line Discount %");
-            ModifyPurchLine_L := true;
+        if PurchaseLine."Line Discount %" <> DestSalesLine_PT."Line Discount %" then begin
+            PurchaseLine.Validate("Line Discount %", DestSalesLine_PT."Line Discount %");
+            ModifyPurchLine := true;
         end;
 
-        if PurchLine_PT."Inv. Discount Amount" <> DestSalesLine_PT."Inv. Discount Amount" then begin
-            PurchLine_PT.Validate("Inv. Discount Amount", DestSalesLine_PT."Inv. Discount Amount");
-            ModifyPurchLine_L := true;
+        if PurchaseLine."Inv. Discount Amount" <> DestSalesLine_PT."Inv. Discount Amount" then begin
+            PurchaseLine.Validate("Inv. Discount Amount", DestSalesLine_PT."Inv. Discount Amount");
+            ModifyPurchLine := true;
         end;
 
-        if PurchLine_PT."Expected Receipt Date" <> DestSalesLine_PT."Shipment Date" then begin
-            PurchLine_PT.Validate("Expected Receipt Date", DestSalesLine_PT."Shipment Date");
-            ModifyPurchLine_L := true;
+        if PurchaseLine."Expected Receipt Date" <> DestSalesLine_PT."Shipment Date" then begin
+            PurchaseLine.Validate("Expected Receipt Date", DestSalesLine_PT."Shipment Date");
+            ModifyPurchLine := true;
         end;
 
-        if ModifyPurchLine_L then
-            PurchLine_PT.Modify();
+        if ModifyPurchLine then
+            PurchaseLine.Modify();
     end;
 
-    procedure UpdateICPurchHeaderDest(var PurchHeader_PT: Record "Purchase Header"; DestSalesHeader_PT: Record "Sales Header"; InboxDetails_P: Text[250])
+    procedure UpdateICPurchHeaderDest(var PurchaseHeader: Record "Purchase Header"; DestSalesHeader: Record "Sales Header"; InboxDetails: Text[250])
     var
-        ModifyPurchHeader_L: Boolean;
+        ModifyPurchHeader: Boolean;
     begin
-        if PurchHeader_PT."Expected Receipt Date" <> DestSalesHeader_PT."Shipment Date" then begin
-            PurchHeader_PT.Validate("Expected Receipt Date", DestSalesHeader_PT."Shipment Date");
+        if PurchaseHeader."Expected Receipt Date" <> DestSalesHeader."Shipment Date" then begin
+            PurchaseHeader.Validate("Expected Receipt Date", DestSalesHeader."Shipment Date");
 
-            ModifyPurchHeader_L := true;
+            ModifyPurchHeader := true;
         end;
 
-        if ModifyPurchHeader_L then
-            PurchHeader_PT.Modify();
+        if ModifyPurchHeader then
+            PurchaseHeader.Modify();
     end;
 
-    procedure CheckBeforePurchHeaderReopen(PurchHeader_PT: Record "Purchase Header")
+    procedure CheckBeforePurchHeaderReopen(PurchaseHeader: Record "Purchase Header")
     var
-        InboxTransaction_LT: Record "IC Inbox Transaction";
-        ICPartner_LT: Record "IC Partner";
-        SalesHeader_LT: Record "Sales Header";
+        ICInboxTransaction: Record "IC Inbox Transaction";
+        ICPartner: Record "IC Partner";
+        SalesHeader: Record "Sales Header";
         WaitWhileProcessingFinishesErr: Label '%1 found. Please wait while the processing finishes.', Comment = '%1';
     begin
-        if (PurchHeader_PT."Document Type" <> PurchHeader_PT."Document Type"::Order) or
-           (PurchHeader_PT."Buy-from IC Partner Code" = '')
+        if (PurchaseHeader."Document Type" <> PurchaseHeader."Document Type"::Order) or
+           (PurchaseHeader."Buy-from IC Partner Code" = '')
         then
             exit;
 
-        GetICPartner(PurchHeader_PT."Buy-from IC Partner Code", ICPartner_LT);
-        SalesHeader_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-        if SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, PurchHeader_PT."BET FN Intercompany Dest No") then
-            SalesHeader_LT.TestField(Status, SalesHeader_LT.Status::Released);
+        GetICPartner(PurchaseHeader."Buy-from IC Partner Code", ICPartner);
+        SalesHeader.ChangeCompany(ICPartner."Inbox Details");
+        if SalesHeader.Get(SalesHeader."Document Type"::Order, PurchaseHeader."BET FN Intercompany Dest No") then
+            SalesHeader.TestField(Status, SalesHeader.Status::Released);
 
-        InboxTransaction_LT.Reset();
-        InboxTransaction_LT.SetCurrentKey("Document No.", "Document Type", "IC Partner Code");
-        InboxTransaction_LT.LockTable();
-        InboxTransaction_LT.SetRange("IC Partner Code", PurchHeader_PT."Buy-from IC Partner Code");
-        InboxTransaction_LT.SetRange("Document Type", InboxTransaction_LT."Document Type"::Order);
-        InboxTransaction_LT.SetRange("Document No.", PurchHeader_PT."BET FN Intercompany Dest No");
-        if not InboxTransaction_LT.IsEmpty() then
-            Error(WaitWhileProcessingFinishesErr, InboxTransaction_LT.TableCaption());
+        ICInboxTransaction.Reset();
+        ICInboxTransaction.SetCurrentKey("Document No.", "Document Type", "IC Partner Code");
+        ICInboxTransaction.LockTable();
+        ICInboxTransaction.SetRange("IC Partner Code", PurchaseHeader."Buy-from IC Partner Code");
+        ICInboxTransaction.SetRange("Document Type", ICInboxTransaction."Document Type"::Order);
+        ICInboxTransaction.SetRange("Document No.", PurchaseHeader."BET FN Intercompany Dest No");
+        if not ICInboxTransaction.IsEmpty() then
+            Error(WaitWhileProcessingFinishesErr, ICInboxTransaction.TableCaption());
     end;
 
-    procedure CheckIfInboxIsProcessedBeforeReopen(SalesHeader_PT: Record "Sales Header")
+    procedure CheckIfInboxIsProcessedBeforeReopen(SalesHeader: Record "Sales Header")
     var
-        InboxTransaction_LT: Record "IC Inbox Transaction";
+        ICInboxTransaction: Record "IC Inbox Transaction";
         WaitWhileProcessingFinishesErr: Label '%1 found. Please wait while the processing finishes.', Comment = '%1';
     begin
-        if (SalesHeader_PT."Document Type" <> SalesHeader_PT."Document Type"::Order) or
-           (SalesHeader_PT."Sell-to IC Partner Code" = '')
+        if (SalesHeader."Document Type" <> SalesHeader."Document Type"::Order) or
+           (SalesHeader."Sell-to IC Partner Code" = '')
         then
             exit;
 
-        InboxTransaction_LT.Reset();
-        InboxTransaction_LT.SetCurrentKey("Document No.", "Document Type", "IC Partner Code");
-        InboxTransaction_LT.LockTable();
-        InboxTransaction_LT.SetRange("IC Partner Code", SalesHeader_PT."Sell-to IC Partner Code");
-        InboxTransaction_LT.SetRange("Document Type", InboxTransaction_LT."Document Type"::Order);
-        InboxTransaction_LT.SetRange("Document No.", SalesHeader_PT."BET FN Intercompany Source No");
-        if not InboxTransaction_LT.IsEmpty() then
-            Error(WaitWhileProcessingFinishesErr, InboxTransaction_LT.TableCaption());
+        ICInboxTransaction.Reset();
+        ICInboxTransaction.SetCurrentKey("Document No.", "Document Type", "IC Partner Code");
+        ICInboxTransaction.LockTable();
+        ICInboxTransaction.SetRange("IC Partner Code", SalesHeader."Sell-to IC Partner Code");
+        ICInboxTransaction.SetRange("Document Type", ICInboxTransaction."Document Type"::Order);
+        ICInboxTransaction.SetRange("Document No.", SalesHeader."BET FN Intercompany Source No");
+        if not ICInboxTransaction.IsEmpty() then
+            Error(WaitWhileProcessingFinishesErr, ICInboxTransaction.TableCaption());
     end;
 
-    procedure CheckPurchHeaderOrderType(PurchHeader_PT: Record "Purchase Header")
+    procedure CheckPurchHeaderOrderType(PurchaseHeader: Record "Purchase Header")
     var
-        ICSetup_LT: Record "BET FN Intercompany Setup";
-        ICPartner_LT: Record "IC Partner";
+        ICPartner: Record "IC Partner";
+        BETFNIntercomapnySetup: Record "BET FN Intercompany Setup";
     begin
-        if (PurchHeader_PT."Document Type" <> PurchHeader_PT."Document Type"::Order) or
-           (PurchHeader_PT."Buy-from IC Partner Code" = '')
+        if (PurchaseHeader."Document Type" <> PurchaseHeader."Document Type"::Order) or
+           (PurchaseHeader."Buy-from IC Partner Code" = '')
         then
             exit;
 
-        GetICPartner(PurchHeader_PT."Buy-from IC Partner Code", ICPartner_LT);
-        ICSetup_LT.ChangeCompany(ICPartner_LT."Inbox Details");
+        GetICPartner(PurchaseHeader."Buy-from IC Partner Code", ICPartner);
+        BETFNIntercomapnySetup.ChangeCompany(ICPartner."Inbox Details");
 
-        if ICSetup_LT.Get() and ICSetup_LT."Use Fashion IC" then
-            PurchHeader_PT.TestField("BET FN Order Type Variable");
+        if BETFNIntercomapnySetup.Get() and BETFNIntercomapnySetup."Use Fashion IC" then
+            PurchaseHeader.TestField("BET FN Order Type Variable");
     end;
 
-    procedure KillICDocsFromSourceDoc(var PurchHeader_PT: Record "Purchase Header")
+    procedure KillICDocsFromSourceDoc(var PurchaseHeader: Record "Purchase Header")
     var
-        PurchLine_LT: Record "Purchase Line";
+        PurchaseLine: Record "Purchase Line";
     begin
-        PurchHeader_PT.TestField("BET FN Intercompany Dest Co");
+        PurchaseHeader.TestField("BET FN Intercompany Dest Co");
 
-        PurchLine_LT.Reset();
-        PurchLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
-        PurchLine_LT.SetRange("Document Type", PurchHeader_PT."Document Type");
-        PurchLine_LT.SetRange("Document No.", PurchHeader_PT."No.");
-        if PurchLine_LT.FindSet(true) then
+        PurchaseLine.Reset();
+        PurchaseLine.SetCurrentKey("Document No.", "Line No.", "Document Type");
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        if PurchaseLine.FindSet(true) then
             repeat
-                PurchLineCheckChange(PurchLine_LT, 0);
+                PurchLineCheckChange(PurchaseLine, 0);
 
-                PurchLine_LT."BET FN Intercompany Dest Co" := '';
-                PurchLine_LT."BET FN Intercompany Dest Subt" := 0;
-                PurchLine_LT."BET FN Intercompany Dest No" := '';
-                PurchLine_LT."BET FN Intercompany Dest Ln No" := 0;
-                PurchLine_LT.Modify();
-            until PurchLine_LT.Next() = 0;
+                PurchaseLine."BET FN Intercompany Dest Co" := '';
+                PurchaseLine."BET FN Intercompany Dest Subt" := 0;
+                PurchaseLine."BET FN Intercompany Dest No" := '';
+                PurchaseLine."BET FN Intercompany Dest Ln No" := 0;
+                PurchaseLine.Modify();
+            until PurchaseLine.Next() = 0;
 
-        SendICPurchOrder(PurchHeader_PT, true);
+        SendICPurchOrder(PurchaseHeader, true);
 
-        PurchHeader_PT."BET FN Intercompany Dest Co" := '';
-        PurchHeader_PT."BET FN Intercompany Dest Subt" := 0;
-        PurchHeader_PT."BET FN Intercompany Dest No" := '';
-        PurchHeader_PT.Modify();
+        PurchaseHeader."BET FN Intercompany Dest Co" := '';
+        PurchaseHeader."BET FN Intercompany Dest Subt" := 0;
+        PurchaseHeader."BET FN Intercompany Dest No" := '';
+        PurchaseHeader.Modify();
     end;
 
-    procedure KillICDocsFromDestinationDoc(var SalesHeader_PT: Record "Sales Header")
+    procedure KillICDocsFromDestinationDoc(var SalesHeader: Record "Sales Header")
     var
-        SalesLine_LT: Record "Sales Line";
-        WhseShpmtLine_LT: Record "Warehouse Shipment Line";
+        SalesLine: Record "Sales Line";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
         QuantityInWHSShipmentFoundErr: Label 'Quantity in Whse. Shipment found for %1 %2.', Comment = '%1 %2';
     begin
-        SalesHeader_PT.TestField("BET FN Intercompany Source Co");
+        SalesHeader.TestField("BET FN Intercompany Source Co");
 
-        WhseShpmtLine_LT.Reset();
-        WhseShpmtLine_LT.SetCurrentKey("Source No.", "Source Line No.", "Source Subtype", "Source Type");
-        WhseShpmtLine_LT.SetRange("Source Type", Database::"Sales Line");
-        WhseShpmtLine_LT.SetRange("Source Subtype", SalesHeader_PT."Document Type");
-        WhseShpmtLine_LT.SetRange("Source No.", SalesHeader_PT."No.");
-        if not WhseShpmtLine_LT.IsEmpty() then
-            Error(QuantityInWHSShipmentFoundErr, SalesHeader_PT."Document Type", SalesHeader_PT."No.");
+        WarehouseShipmentLine.Reset();
+        WarehouseShipmentLine.SetCurrentKey("Source No.", "Source Line No.", "Source Subtype", "Source Type");
+        WarehouseShipmentLine.SetRange("Source Type", Database::"Sales Line");
+        WarehouseShipmentLine.SetRange("Source Subtype", SalesHeader."Document Type");
+        WarehouseShipmentLine.SetRange("Source No.", SalesHeader."No.");
+        if not WarehouseShipmentLine.IsEmpty() then
+            Error(QuantityInWHSShipmentFoundErr, SalesHeader."Document Type", SalesHeader."No.");
 
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetCurrentKey("Document No.", "Line No.", "Document Type");
-        SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
+        SalesLine.Reset();
+        SalesLine.SetCurrentKey("Document No.", "Line No.", "Document Type");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
 
-        SalesLine_LT.SetFilter("Quantity Shipped", '<>%1', 0);
-        if SalesLine_LT.FindFirst() then
-            SalesLine_LT.TestField("Quantity Shipped", 0);
+        SalesLine.SetFilter("Quantity Shipped", '<>%1', 0);
+        if SalesLine.FindFirst() then
+            SalesLine.TestField("Quantity Shipped", 0);
 
-        SalesLine_LT.SetRange("Quantity Shipped");
+        SalesLine.SetRange("Quantity Shipped");
 
-        SalesLine_LT.ModifyAll("BET FN Intercompany Source Co", '');
-        SalesLine_LT.ModifyAll("BET FN Intercompany Src Subt", 0);
-        SalesLine_LT.ModifyAll("BET FN Intercompany Source No", '');
-        SalesLine_LT.ModifyAll("BET FN Intercompany Src Ln No", 0);
+        SalesLine.ModifyAll("BET FN Intercompany Source Co", '');
+        SalesLine.ModifyAll("BET FN Intercompany Src Subt", 0);
+        SalesLine.ModifyAll("BET FN Intercompany Source No", '');
+        SalesLine.ModifyAll("BET FN Intercompany Src Ln No", 0);
 
-        SendICSalesOrder(SalesHeader_PT, true);
+        SendICSalesOrder(SalesHeader, true);
 
-        SalesHeader_PT."BET FN Intercompany Source Co" := '';
-        SalesHeader_PT."BET FN Intercompany Src Subt" := 0;
-        SalesHeader_PT."BET FN Intercompany Source No" := '';
-        SalesHeader_PT.Modify();
+        SalesHeader."BET FN Intercompany Source Co" := '';
+        SalesHeader."BET FN Intercompany Src Subt" := 0;
+        SalesHeader."BET FN Intercompany Source No" := '';
+        SalesHeader.Modify();
     end;
 
-    procedure CheckPurchHeaderLocationCode(PurchHeader_PT: Record "Purchase Header")
+    procedure CheckPurchHeaderLocationCode(PurchaseHeader: Record "Purchase Header")
     var
-        PurchLine_LT: Record "Purchase Line";
+        PurchaseLine: Record "Purchase Line";
     begin
-        PurchHeader_PT.TestField("Location Code");
+        PurchaseHeader.TestField("Location Code");
 
-        PurchLine_LT.Reset();
-        PurchLine_LT.SetRange("Document Type", PurchHeader_PT."Document Type");
-        PurchLine_LT.SetRange("Document No.", PurchHeader_PT."No.");
-        PurchLine_LT.SetRange(Type, PurchLine_LT.Type::Item);
-        PurchLine_LT.SetFilter("Location Code", '<>%1', PurchHeader_PT."Location Code");
-        if PurchLine_LT.FindFirst() then
-            PurchLine_LT.TestField("Location Code", PurchHeader_PT."Location Code");
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetRange(Type, PurchaseLine.Type::Item);
+        PurchaseLine.SetFilter("Location Code", '<>%1', PurchaseHeader."Location Code");
+        if PurchaseLine.FindFirst() then
+            PurchaseLine.TestField("Location Code", PurchaseHeader."Location Code");
     end;
 
     procedure CheckRetShpHeaderLocationCode(ReturnShpmtHeader_PT: Record "Return Shipment Header")
     var
-        ReturnShpmtLine_LT: Record "Return Shipment Line";
+        ReturnShpmtLine: Record "Return Shipment Line";
     begin
         ReturnShpmtHeader_PT.TestField("Location Code");
 
-        ReturnShpmtLine_LT.Reset();
-        ReturnShpmtLine_LT.SetRange("Document No.", ReturnShpmtHeader_PT."No.");
-        ReturnShpmtLine_LT.SetRange(Type, ReturnShpmtLine_LT.Type::Item);
-        ReturnShpmtLine_LT.SetFilter("Location Code", '<>%1', ReturnShpmtHeader_PT."Location Code");
-        if ReturnShpmtLine_LT.FindFirst() then
-            ReturnShpmtLine_LT.TestField("Location Code", ReturnShpmtHeader_PT."Location Code");
+        ReturnShpmtLine.Reset();
+        ReturnShpmtLine.SetRange("Document No.", ReturnShpmtHeader_PT."No.");
+        ReturnShpmtLine.SetRange(Type, ReturnShpmtLine.Type::Item);
+        ReturnShpmtLine.SetFilter("Location Code", '<>%1', ReturnShpmtHeader_PT."Location Code");
+        if ReturnShpmtLine.FindFirst() then
+            ReturnShpmtLine.TestField("Location Code", ReturnShpmtHeader_PT."Location Code");
     end;
 
     procedure SalesLineCheckChange(NewSalesLine_PT: Record "Sales Line"; ChangedFieldNo_P: Integer)
     var
-        Field_LT: Record "Field";
-        PurchLine_LT: Record "Purchase Line";
-        SalesLine_LT: Record "Sales Line";
+        SalesLine: Record "Sales Line";
+        PurchaseLine: Record "Purchase Line";
+        Field: Record "Field";
         MustNotBeLessThanErr: Label 'must not be less than %1 + %2 in company %3', Comment = '%1 %2 %3';
         YouCannotChangeAlreadyAdvisedOrPostedErr: Label 'You cannot change %1, because the %2 was already advised or posted in company %3.', Comment = '%1 %2 %3';
         YouCannotChangeAlreadyAllocatedOrPostedErr: Label 'You cannot change %1, because the %2 was already allocated or posted in company %3.', Comment = '%1 %2 %3';
@@ -2390,421 +2389,421 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         then
             exit;
 
-        SalesLine_LT.Get(NewSalesLine_PT."Document Type", NewSalesLine_PT."Document No.", NewSalesLine_PT."Line No.");
+        SalesLine.Get(NewSalesLine_PT."Document Type", NewSalesLine_PT."Document No.", NewSalesLine_PT."Line No.");
 
-        if PurchLine_LT.Get(PurchLine_LT."Document Type"::Order, SalesLine_LT."Purchase Order No.",
-           SalesLine_LT."Purch. Order Line No.")
+        if PurchaseLine.Get(PurchaseLine."Document Type"::Order, SalesLine."Purchase Order No.",
+           SalesLine."Purch. Order Line No.")
         then begin
-            PurchLine_LT.CalcFields("BET FN Advertised Quantity");
+            PurchaseLine.CalcFields("BET FN Advertised Quantity");
 
             case ChangedFieldNo_P of
                 NewSalesLine_PT.FieldNo(Quantity):
-                    if (NewSalesLine_PT.Quantity * (PurchLine_LT."Quantity Received" + PurchLine_LT."BET FN Advertised Quantity") < 0) or
-                        (Abs(NewSalesLine_PT.Quantity) < Abs(PurchLine_LT."Quantity Received" + PurchLine_LT."BET FN Advertised Quantity"))
+                    if (NewSalesLine_PT.Quantity * (PurchaseLine."Quantity Received" + PurchaseLine."BET FN Advertised Quantity") < 0) or
+                        (Abs(NewSalesLine_PT.Quantity) < Abs(PurchaseLine."Quantity Received" + PurchaseLine."BET FN Advertised Quantity"))
                     then
-                        NewSalesLine_PT.FieldError(NewSalesLine_PT.Quantity, StrSubstNo(MustNotBeLessThanErr, PurchLine_LT.FieldCaption("Quantity Received"),
-                            PurchLine_LT.FieldCaption("BET FN Advertised Quantity"), CompanyName()));
+                        NewSalesLine_PT.FieldError(NewSalesLine_PT.Quantity, StrSubstNo(MustNotBeLessThanErr, PurchaseLine.FieldCaption("Quantity Received"),
+                            PurchaseLine.FieldCaption("BET FN Advertised Quantity"), CompanyName()));
                 0: // delete
-                    if (PurchLine_LT."Quantity Received" <> 0) or (PurchLine_LT."BET FN Advertised Quantity" <> 0) then
+                    if (PurchaseLine."Quantity Received" <> 0) or (PurchaseLine."BET FN Advertised Quantity" <> 0) then
                         Error(YouCannotDeleteAlreadyAdvisedOrPostedErr, NewSalesLine_PT.TableCaption(), CompanyName());
                 else
-                    if (PurchLine_LT."Quantity Received" <> 0) or (PurchLine_LT."BET FN Advertised Quantity" <> 0) then begin
-                        Field_LT.Get(Database::"Purchase Line", ChangedFieldNo_P);
-                        Error(YouCannotChangeAlreadyAdvisedOrPostedErr, Field_LT."Field Caption", NewSalesLine_PT.TableCaption(), CompanyName());
+                    if (PurchaseLine."Quantity Received" <> 0) or (PurchaseLine."BET FN Advertised Quantity" <> 0) then begin
+                        Field.Get(Database::"Purchase Line", ChangedFieldNo_P);
+                        Error(YouCannotChangeAlreadyAdvisedOrPostedErr, Field."Field Caption", NewSalesLine_PT.TableCaption(), CompanyName());
                     end;
             end;
         end else begin
-            SalesLine_LT.CalcFields("Whse. Outstanding Qty.");
+            SalesLine.CalcFields("Whse. Outstanding Qty.");
 
             case ChangedFieldNo_P of
                 NewSalesLine_PT.FieldNo(Quantity):
-                    if (NewSalesLine_PT.Quantity * (SalesLine_LT."Quantity Shipped" + SalesLine_LT."Whse. Outstanding Qty.") < 0) or
-                        (Abs(NewSalesLine_PT.Quantity) < Abs(SalesLine_LT."Quantity Shipped" + SalesLine_LT."Whse. Outstanding Qty."))
+                    if (NewSalesLine_PT.Quantity * (SalesLine."Quantity Shipped" + SalesLine."Whse. Outstanding Qty.") < 0) or
+                        (Abs(NewSalesLine_PT.Quantity) < Abs(SalesLine."Quantity Shipped" + SalesLine."Whse. Outstanding Qty."))
                     then
-                        NewSalesLine_PT.FieldError(NewSalesLine_PT.Quantity, StrSubstNo(MustNotBeLessThanErr, SalesLine_LT.FieldCaption("Quantity Shipped"),
-                            SalesLine_LT.FieldCaption("Whse. Outstanding Qty."), CompanyName()));
+                        NewSalesLine_PT.FieldError(NewSalesLine_PT.Quantity, StrSubstNo(MustNotBeLessThanErr, SalesLine.FieldCaption("Quantity Shipped"),
+                            SalesLine.FieldCaption("Whse. Outstanding Qty."), CompanyName()));
                 0:// delete
                     // beterna IC TB 04.09.17 ...
-                    //if (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) then
-                    if (SalesLine_LT."Qty. Shipped Not Invoiced" <> 0) or (SalesLine_LT."Whse. Outstanding Qty." <> 0) then
+                    //if (SalesLine."Quantity Shipped" <> 0) OR (SalesLine."Outst. Qty. in Warehouse" <> 0) then
+                    if (SalesLine."Qty. Shipped Not Invoiced" <> 0) or (SalesLine."Whse. Outstanding Qty." <> 0) then
                         // ... beterna IC TB 04.09.17
                         Error(YouCannotDeleteAlreadyAllocatedOrPostedErr, NewSalesLine_PT.TableCaption(), CompanyName());
                 else
                     // beterna IC TB 04.09.17 ...
-                    //if (SalesLine_LT."Quantity Shipped" <> 0) OR (SalesLine_LT."Outst. Qty. in Warehouse" <> 0) then begin
-                    if (SalesLine_LT."Qty. Shipped Not Invoiced" <> 0) or (SalesLine_LT."Whse. Outstanding Qty." <> 0) then begin
+                    //if (SalesLine."Quantity Shipped" <> 0) OR (SalesLine."Outst. Qty. in Warehouse" <> 0) then begin
+                    if (SalesLine."Qty. Shipped Not Invoiced" <> 0) or (SalesLine."Whse. Outstanding Qty." <> 0) then begin
                         // ... beterna IC TB 04.09.17
-                        Field_LT.Get(Database::"Purchase Line", ChangedFieldNo_P);
-                        Error(YouCannotChangeAlreadyAllocatedOrPostedErr, Field_LT."Field Caption", NewSalesLine_PT.TableCaption(), CompanyName());
+                        Field.Get(Database::"Purchase Line", ChangedFieldNo_P);
+                        Error(YouCannotChangeAlreadyAllocatedOrPostedErr, Field."Field Caption", NewSalesLine_PT.TableCaption(), CompanyName());
                     end;
             end;
         end;
     end;
 
-    procedure CreateItemChargeAssPurch(ICInboxTransaction_PT: Record "IC Inbox Transaction"; PurchaseLine_PT: Record "Purchase Line")
+    procedure CreateItemChargeAssPurch(ICInboxTransaction: Record "IC Inbox Transaction"; PurchaseLine_PT: Record "Purchase Line")
     var
-        ICInboxItemChargeAs2_LT: Record "BET FN IC Inbox Item Chrg";
-        ICInboxItemChargeAs_LT: Record "BET FN IC Inbox Item Chrg";
-        ICPartner_LT: Record "IC Partner";
-        ItemChargeAssignmentPurch2_LT: Record "Item Charge Assignment (Purch)";
-        ItemChargeAssignmentPurch_LT: Record "Item Charge Assignment (Purch)";
-        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
-        PurchaseLine_LT: Record "Purchase Line";
-        DestSalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
-        DestSalesCrMemoLine_LT: Record "Sales Cr.Memo Line";
-        DestSalesInvoiceHeader_LT: Record "Sales Invoice Header";
-        DestSalesInvoiceLine_LT: Record "Sales Invoice Line";
-        ItemChargeAssgntPurch_LC: Codeunit "Item Charge Assgnt. (Purch.)";
-        TotalQty_L: Decimal;
+        BETFNICInboxItemChargeAs: Record "BET FN IC Inbox Item Chrg";
+        BETFNICInboxItemChargeAs2: Record "BET FN IC Inbox Item Chrg";
+        PurchRcptLine: Record "Purch. Rcpt. Line";
+        ItemChargeAssignmentPurch: Record "Item Charge Assignment (Purch)";
+        ItemChargeAssignmentPurch2: Record "Item Charge Assignment (Purch)";
+        ICPartner: Record "IC Partner";
+        DestSalesCrMemoHeader: Record "Sales Cr.Memo Header";
+        DestSalesCrMemoLine: Record "Sales Cr.Memo Line";
+        DestSalesInvoiceHeader: Record "Sales Invoice Header";
+        DestSalesInvoiceLine: Record "Sales Invoice Line";
+        PurchaseLine: Record "Purchase Line";
+        ItemChargeAssgntPurch: Codeunit "Item Charge Assgnt. (Purch.)";
+        TotalQty: Decimal;
     begin
         // BEDAV THK 28.02.17
-        ICInboxItemChargeAs_LT.Reset();
-        ICInboxItemChargeAs_LT.SetCurrentKey("IC Transaction No.", Type, Handled);
-        ICInboxItemChargeAs_LT.SetRange("IC Transaction No.", ICInboxTransaction_PT."Transaction No.");
-        ICInboxItemChargeAs_LT.SetRange(Type, ICInboxItemChargeAs_LT.Type::Purchase);
-        ICInboxItemChargeAs_LT.SetRange(Handled, false);
-        ICInboxItemChargeAs_LT.SetRange("Document Line No.", PurchaseLine_PT."BET FN Posted Sales Doc Ln No");
-        if ICInboxItemChargeAs_LT.FindSet(true) then begin
+        BETFNICInboxItemChargeAs.Reset();
+        BETFNICInboxItemChargeAs.SetCurrentKey("IC Transaction No.", Type, Handled);
+        BETFNICInboxItemChargeAs.SetRange("IC Transaction No.", ICInboxTransaction."Transaction No.");
+        BETFNICInboxItemChargeAs.SetRange(Type, BETFNICInboxItemChargeAs.Type::Purchase);
+        BETFNICInboxItemChargeAs.SetRange(Handled, false);
+        BETFNICInboxItemChargeAs.SetRange("Document Line No.", PurchaseLine_PT."BET FN Posted Sales Doc Ln No");
+        if BETFNICInboxItemChargeAs.FindSet(true) then begin
             repeat
-                ICInboxItemChargeAs2_LT.Get(ICInboxItemChargeAs_LT.Type, ICInboxItemChargeAs_LT."Document Type", ICInboxItemChargeAs_LT."Document No.", ICInboxItemChargeAs_LT."Document Line No.", ICInboxItemChargeAs_LT."Line No.");
-                ItemChargeAssignmentPurch_LT.Reset();
-                ItemChargeAssignmentPurch_LT.SetRange("Document Type", PurchaseLine_PT."Document Type");
-                ItemChargeAssignmentPurch_LT.SetRange("Document No.", PurchaseLine_PT."Document No.");
-                ItemChargeAssignmentPurch_LT.SetRange("Document Line No.", PurchaseLine_PT."Line No.");
-                if not ItemChargeAssignmentPurch_LT.FindLast() then begin
-                    ItemChargeAssignmentPurch_LT.Init();
-                    ItemChargeAssignmentPurch_LT."Document Type" := PurchaseLine_PT."Document Type";
-                    ItemChargeAssignmentPurch_LT."Document No." := PurchaseLine_PT."Document No.";
-                    ItemChargeAssignmentPurch_LT."Document Line No." := PurchaseLine_PT."Line No.";
-                    ItemChargeAssignmentPurch_LT."Item Charge No." := PurchaseLine_PT."No.";
+                BETFNICInboxItemChargeAs2.Get(BETFNICInboxItemChargeAs.Type, BETFNICInboxItemChargeAs."Document Type", BETFNICInboxItemChargeAs."Document No.", BETFNICInboxItemChargeAs."Document Line No.", BETFNICInboxItemChargeAs."Line No.");
+                ItemChargeAssignmentPurch.Reset();
+                ItemChargeAssignmentPurch.SetRange("Document Type", PurchaseLine_PT."Document Type");
+                ItemChargeAssignmentPurch.SetRange("Document No.", PurchaseLine_PT."Document No.");
+                ItemChargeAssignmentPurch.SetRange("Document Line No.", PurchaseLine_PT."Line No.");
+                if not ItemChargeAssignmentPurch.FindLast() then begin
+                    ItemChargeAssignmentPurch.Init();
+                    ItemChargeAssignmentPurch."Document Type" := PurchaseLine_PT."Document Type";
+                    ItemChargeAssignmentPurch."Document No." := PurchaseLine_PT."Document No.";
+                    ItemChargeAssignmentPurch."Document Line No." := PurchaseLine_PT."Line No.";
+                    ItemChargeAssignmentPurch."Item Charge No." := PurchaseLine_PT."No.";
                 end;
-                ItemChargeAssignmentPurch_LT."Unit Cost" := PurchaseLine_PT."Unit Cost";
+                ItemChargeAssignmentPurch."Unit Cost" := PurchaseLine_PT."Unit Cost";
 
-                Clear(ItemChargeAssgntPurch_LC);
-                case ICInboxItemChargeAs2_LT."Applies-to Sales Doc. Type" of
-                    ICInboxItemChargeAs2_LT."Applies-to Sales Doc. Type"::Shipment:
+                Clear(ItemChargeAssgntPurch);
+                case BETFNICInboxItemChargeAs2."Applies-to Sales Doc. Type" of
+                    BETFNICInboxItemChargeAs2."Applies-to Sales Doc. Type"::Shipment:
                         begin
-                            PurchRcptLine_LT.Reset();
-                            PurchRcptLine_LT.SetCurrentKey("BET FN Shipment No", "BET FN Shipment Line No");
-                            PurchRcptLine_LT.SetRange("BET FN Shipment No", ICInboxItemChargeAs2_LT."Applies-to Doc. No.");
-                            PurchRcptLine_LT.SetRange("BET FN Shipment Line No", ICInboxItemChargeAs2_LT."Applies-to Doc. Line No.");
-                            PurchRcptLine_LT.CalcSums(Quantity);
-                            TotalQty_L := PurchRcptLine_LT.Quantity;
-                            if PurchRcptLine_LT.FindSet() and (TotalQty_L > 0) then begin
-                                ItemChargeAssgntPurch_LC.CreateRcptChargeAssgnt(PurchRcptLine_LT, ItemChargeAssignmentPurch_LT);
+                            PurchRcptLine.Reset();
+                            PurchRcptLine.SetCurrentKey("BET FN Shipment No", "BET FN Shipment Line No");
+                            PurchRcptLine.SetRange("BET FN Shipment No", BETFNICInboxItemChargeAs2."Applies-to Doc. No.");
+                            PurchRcptLine.SetRange("BET FN Shipment Line No", BETFNICInboxItemChargeAs2."Applies-to Doc. Line No.");
+                            PurchRcptLine.CalcSums(Quantity);
+                            TotalQty := PurchRcptLine.Quantity;
+                            if PurchRcptLine.FindSet() and (TotalQty > 0) then begin
+                                ItemChargeAssgntPurch.CreateRcptChargeAssgnt(PurchRcptLine, ItemChargeAssignmentPurch);
 
-                                PurchRcptLine_LT.FindSet();
+                                PurchRcptLine.FindSet();
                                 repeat
-                                    CreateAssignmentPurch(PurchaseLine_PT, ItemChargeAssignmentPurch2_LT."Applies-to Doc. Type"::Receipt, PurchRcptLine_LT."Document No.", PurchRcptLine_LT."Line No.", ICInboxItemChargeAs2_LT."Qty. to Assign");
-                                until PurchRcptLine_LT.Next() = 0;
+                                    CreateAssignmentPurch(PurchaseLine_PT, ItemChargeAssignmentPurch2."Applies-to Doc. Type"::Receipt, PurchRcptLine."Document No.", PurchRcptLine."Line No.", BETFNICInboxItemChargeAs2."Qty. to Assign");
+                                until PurchRcptLine.Next() = 0;
                             end;
                         end;
 
-                    ICInboxItemChargeAs2_LT."Applies-to Sales Doc. Type"::Invoice:
+                    BETFNICInboxItemChargeAs2."Applies-to Sales Doc. Type"::Invoice:
                         begin
-                            ItemChargeAssgntPurch_LC.CreateDocChargeAssgnt(ItemChargeAssignmentPurch_LT, '');
-                            ICPartner_LT.Get(ICInboxTransaction_PT."IC Partner Code");
-                            DestSalesInvoiceHeader_LT.Reset();
-                            DestSalesInvoiceHeader_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-                            DestSalesInvoiceHeader_LT.SetRange("Pre-Assigned No.", ICInboxItemChargeAs2_LT."Document No.");
-                            if DestSalesInvoiceHeader_LT.FindFirst() then begin
-                                DestSalesInvoiceLine_LT.Reset();
-                                DestSalesInvoiceLine_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-                                if DestSalesInvoiceLine_LT.Get(DestSalesInvoiceHeader_LT."No.", ICInboxItemChargeAs2_LT."Applies-to Doc. Line No.") then
-                                    PurchaseLine_LT.Reset();
-                                PurchaseLine_LT.SetRange("Document Type", PurchaseLine_PT."Document Type");
-                                PurchaseLine_LT.SetRange("Document No.", PurchaseLine_PT."Document No.");
-                                PurchaseLine_LT.SetRange("BET FN Posted Sales Doc No", DestSalesInvoiceLine_LT."Document No.");
-                                PurchaseLine_LT.SetRange("BET FN Posted Sales Doc Ln No", DestSalesInvoiceLine_LT."Line No.");
-                                if PurchaseLine_LT.FindSet() then
+                            ItemChargeAssgntPurch.CreateDocChargeAssgnt(ItemChargeAssignmentPurch, '');
+                            ICPartner.Get(ICInboxTransaction."IC Partner Code");
+                            DestSalesInvoiceHeader.Reset();
+                            DestSalesInvoiceHeader.ChangeCompany(ICPartner."Inbox Details");
+                            DestSalesInvoiceHeader.SetRange("Pre-Assigned No.", BETFNICInboxItemChargeAs2."Document No.");
+                            if DestSalesInvoiceHeader.FindFirst() then begin
+                                DestSalesInvoiceLine.Reset();
+                                DestSalesInvoiceLine.ChangeCompany(ICPartner."Inbox Details");
+                                if DestSalesInvoiceLine.Get(DestSalesInvoiceHeader."No.", BETFNICInboxItemChargeAs2."Applies-to Doc. Line No.") then
+                                    PurchaseLine.Reset();
+                                PurchaseLine.SetRange("Document Type", PurchaseLine_PT."Document Type");
+                                PurchaseLine.SetRange("Document No.", PurchaseLine_PT."Document No.");
+                                PurchaseLine.SetRange("BET FN Posted Sales Doc No", DestSalesInvoiceLine."Document No.");
+                                PurchaseLine.SetRange("BET FN Posted Sales Doc Ln No", DestSalesInvoiceLine."Line No.");
+                                if PurchaseLine.FindSet() then
                                     repeat
-                                        CreateAssignmentPurch(PurchaseLine_PT, ItemChargeAssignmentPurch2_LT."Applies-to Doc. Type"::Invoice, PurchaseLine_LT."Document No.", PurchaseLine_LT."Line No.", ICInboxItemChargeAs2_LT."Qty. to Assign");
-                                    until PurchaseLine_LT.Next() = 0;
+                                        CreateAssignmentPurch(PurchaseLine_PT, ItemChargeAssignmentPurch2."Applies-to Doc. Type"::Invoice, PurchaseLine."Document No.", PurchaseLine."Line No.", BETFNICInboxItemChargeAs2."Qty. to Assign");
+                                    until PurchaseLine.Next() = 0;
                             end;
                         end;
 
-                    ICInboxItemChargeAs2_LT."Applies-to Sales Doc. Type"::"Credit Memo":
+                    BETFNICInboxItemChargeAs2."Applies-to Sales Doc. Type"::"Credit Memo":
                         begin
-                            ItemChargeAssgntPurch_LC.CreateDocChargeAssgnt(ItemChargeAssignmentPurch_LT, '');
-                            ICPartner_LT.Get(ICInboxTransaction_PT."IC Partner Code");
-                            DestSalesCrMemoHeader_LT.Reset();
-                            DestSalesCrMemoHeader_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-                            DestSalesCrMemoHeader_LT.SetRange("Pre-Assigned No.", ICInboxItemChargeAs2_LT."Document No.");
-                            if DestSalesCrMemoHeader_LT.FindFirst() then begin
-                                DestSalesCrMemoLine_LT.Reset();
-                                DestSalesCrMemoLine_LT.ChangeCompany(ICPartner_LT."Inbox Details");
-                                if DestSalesCrMemoLine_LT.Get(DestSalesCrMemoHeader_LT."No.", ICInboxItemChargeAs2_LT."Applies-to Doc. Line No.") then
-                                    PurchaseLine_LT.Reset();
-                                PurchaseLine_LT.SetRange("Document Type", PurchaseLine_PT."Document Type");
-                                PurchaseLine_LT.SetRange("Document No.", PurchaseLine_PT."Document No.");
-                                PurchaseLine_LT.SetRange("BET FN Posted Sales Doc No", DestSalesCrMemoLine_LT."Document No.");
-                                PurchaseLine_LT.SetRange("BET FN Posted Sales Doc Ln No", DestSalesCrMemoLine_LT."Line No.");
-                                if PurchaseLine_LT.FindSet() then
+                            ItemChargeAssgntPurch.CreateDocChargeAssgnt(ItemChargeAssignmentPurch, '');
+                            ICPartner.Get(ICInboxTransaction."IC Partner Code");
+                            DestSalesCrMemoHeader.Reset();
+                            DestSalesCrMemoHeader.ChangeCompany(ICPartner."Inbox Details");
+                            DestSalesCrMemoHeader.SetRange("Pre-Assigned No.", BETFNICInboxItemChargeAs2."Document No.");
+                            if DestSalesCrMemoHeader.FindFirst() then begin
+                                DestSalesCrMemoLine.Reset();
+                                DestSalesCrMemoLine.ChangeCompany(ICPartner."Inbox Details");
+                                if DestSalesCrMemoLine.Get(DestSalesCrMemoHeader."No.", BETFNICInboxItemChargeAs2."Applies-to Doc. Line No.") then
+                                    PurchaseLine.Reset();
+                                PurchaseLine.SetRange("Document Type", PurchaseLine_PT."Document Type");
+                                PurchaseLine.SetRange("Document No.", PurchaseLine_PT."Document No.");
+                                PurchaseLine.SetRange("BET FN Posted Sales Doc No", DestSalesCrMemoLine."Document No.");
+                                PurchaseLine.SetRange("BET FN Posted Sales Doc Ln No", DestSalesCrMemoLine."Line No.");
+                                if PurchaseLine.FindSet() then
                                     repeat
-                                        CreateAssignmentPurch(PurchaseLine_PT, ItemChargeAssignmentPurch2_LT."Applies-to Doc. Type"::"Credit Memo", PurchaseLine_LT."Document No.", PurchaseLine_LT."Line No.", ICInboxItemChargeAs2_LT."Qty. to Assign");
-                                    until PurchaseLine_LT.Next() = 0;
+                                        CreateAssignmentPurch(PurchaseLine_PT, ItemChargeAssignmentPurch2."Applies-to Doc. Type"::"Credit Memo", PurchaseLine."Document No.", PurchaseLine."Line No.", BETFNICInboxItemChargeAs2."Qty. to Assign");
+                                    until PurchaseLine.Next() = 0;
                             end;
                         end;
                 end;
 
-                ICInboxItemChargeAs2_LT.Handled := true;
-                ICInboxItemChargeAs2_LT.Modify();
-            until ICInboxItemChargeAs_LT.Next() = 0;
+                BETFNICInboxItemChargeAs2.Handled := true;
+                BETFNICInboxItemChargeAs2.Modify();
+            until BETFNICInboxItemChargeAs.Next() = 0;
 
-            ItemChargeAssignmentPurch_LT.Reset();
-            ItemChargeAssignmentPurch_LT.SetRange("Document Type", PurchaseLine_PT."Document Type");
-            ItemChargeAssignmentPurch_LT.SetRange("Document No.", PurchaseLine_PT."Document No.");
-            ItemChargeAssignmentPurch_LT.SetRange("Document Line No.", PurchaseLine_PT."Line No.");
-            ItemChargeAssignmentPurch_LT.SetRange("Amount to Assign", 0);
-            if not ItemChargeAssignmentPurch_LT.IsEmpty() then
-                ItemChargeAssignmentPurch_LT.DeleteAll();
+            ItemChargeAssignmentPurch.Reset();
+            ItemChargeAssignmentPurch.SetRange("Document Type", PurchaseLine_PT."Document Type");
+            ItemChargeAssignmentPurch.SetRange("Document No.", PurchaseLine_PT."Document No.");
+            ItemChargeAssignmentPurch.SetRange("Document Line No.", PurchaseLine_PT."Line No.");
+            ItemChargeAssignmentPurch.SetRange("Amount to Assign", 0);
+            if not ItemChargeAssignmentPurch.IsEmpty() then
+                ItemChargeAssignmentPurch.DeleteAll();
         end;
     end;
 
     procedure CreateAssignmentPurch(PurchaseLine_PT: Record "Purchase Line"; AppliesToDocType_P: Enum "Purchase Applies-to Document Type"; AppliesToDocNo_P: Code[20]; AppliesToDocLineNo_P: Integer; QtyToAssign_P: Decimal)
     var
-        ItemChargeAssignmentPurch_LT: Record "Item Charge Assignment (Purch)";
+        ItemChargeAssignmentPurch: Record "Item Charge Assignment (Purch)";
     begin
         // BEDAV THK 28.02.17
-        ItemChargeAssignmentPurch_LT.Reset();
-        ItemChargeAssignmentPurch_LT.SetRange("Document Type", PurchaseLine_PT."Document Type");
-        ItemChargeAssignmentPurch_LT.SetRange("Document No.", PurchaseLine_PT."Document No.");
-        ItemChargeAssignmentPurch_LT.SetRange("Document Line No.", PurchaseLine_PT."Line No.");
-        ItemChargeAssignmentPurch_LT.SetRange("Applies-to Doc. Type", AppliesToDocType_P);
-        ItemChargeAssignmentPurch_LT.SetRange("Applies-to Doc. No.", AppliesToDocNo_P);
-        ItemChargeAssignmentPurch_LT.SetRange("Applies-to Doc. Line No.", AppliesToDocLineNo_P);
-        if ItemChargeAssignmentPurch_LT.FindSet(true) then begin
-            ItemChargeAssignmentPurch_LT.Validate("Qty. to Assign", QtyToAssign_P);
-            ItemChargeAssignmentPurch_LT.Modify();
+        ItemChargeAssignmentPurch.Reset();
+        ItemChargeAssignmentPurch.SetRange("Document Type", PurchaseLine_PT."Document Type");
+        ItemChargeAssignmentPurch.SetRange("Document No.", PurchaseLine_PT."Document No.");
+        ItemChargeAssignmentPurch.SetRange("Document Line No.", PurchaseLine_PT."Line No.");
+        ItemChargeAssignmentPurch.SetRange("Applies-to Doc. Type", AppliesToDocType_P);
+        ItemChargeAssignmentPurch.SetRange("Applies-to Doc. No.", AppliesToDocNo_P);
+        ItemChargeAssignmentPurch.SetRange("Applies-to Doc. Line No.", AppliesToDocLineNo_P);
+        if ItemChargeAssignmentPurch.FindSet(true) then begin
+            ItemChargeAssignmentPurch.Validate("Qty. to Assign", QtyToAssign_P);
+            ItemChargeAssignmentPurch.Modify();
         end;
     end;
 
-    procedure CreateICInboxOutboxItemChargeAss(Type_P: Integer; DocType_P: Integer; DocNo_P: Code[20]; ICTransactionNo_P: Integer)
+    procedure CreateICInboxOutboxItemChargeAss(Type: Integer; DocType: Integer; DocNo: Code[20]; ICTransactionNo: Integer)
     var
-        ICOutboxItemChargeAs_LT: Record "BET FN IC Outbx Item Chrg";
-        ItemChargeAssignmentSales_LT: Record "Item Charge Assignment (Sales)";
-        SalesLine_LT: Record "Sales Line";
-        SalesShipmentLine_LT: Record "Sales Shipment Line";
+        ItemChargeAssignmentSales: Record "Item Charge Assignment (Sales)";
+        BETFNICOutboxItemChargeAs: Record "BET FN IC Outbx Item Chrg";
+        SalesLine: Record "Sales Line";
+        SalesShipmentLine: Record "Sales Shipment Line";
     begin
         // BEDAV THK 17.02.17
-        case Type_P of
+        case Type of
             0:
                 ;
             1:
                 begin
-                    ItemChargeAssignmentSales_LT.Reset();
-                    ItemChargeAssignmentSales_LT.SetRange("Document Type", DocType_P);
-                    ItemChargeAssignmentSales_LT.SetRange("Document No.", DocNo_P);
-                    ItemChargeAssignmentSales_LT.SetFilter("Qty. to Assign", '<>%1', 0);
-                    ItemChargeAssignmentSales_LT.SetFilter("Amount to Assign", '<>%1', 0);
-                    if ItemChargeAssignmentSales_LT.FindSet() then
+                    ItemChargeAssignmentSales.Reset();
+                    ItemChargeAssignmentSales.SetRange("Document Type", DocType);
+                    ItemChargeAssignmentSales.SetRange("Document No.", DocNo);
+                    ItemChargeAssignmentSales.SetFilter("Qty. to Assign", '<>%1', 0);
+                    ItemChargeAssignmentSales.SetFilter("Amount to Assign", '<>%1', 0);
+                    if ItemChargeAssignmentSales.FindSet() then
                         repeat
-                            ICOutboxItemChargeAs_LT.Init();
-                            ICOutboxItemChargeAs_LT.TransferFields(ItemChargeAssignmentSales_LT);
+                            BETFNICOutboxItemChargeAs.Init();
+                            BETFNICOutboxItemChargeAs.TransferFields(ItemChargeAssignmentSales);
 
-                            case ItemChargeAssignmentSales_LT."Applies-to Doc. Type" of
-                                ItemChargeAssignmentSales_LT."Applies-to Doc. Type"::Invoice,
-                                ItemChargeAssignmentSales_LT."Applies-to Doc. Type"::"Credit Memo":
-                                    if SalesLine_LT.Get(ItemChargeAssignmentSales_LT."Applies-to Doc. Type",
-                                        ItemChargeAssignmentSales_LT."Applies-to Doc. No.",
-                                        ItemChargeAssignmentSales_LT."Applies-to Doc. Line No."
+                            case ItemChargeAssignmentSales."Applies-to Doc. Type" of
+                                ItemChargeAssignmentSales."Applies-to Doc. Type"::Invoice,
+                                ItemChargeAssignmentSales."Applies-to Doc. Type"::"Credit Memo":
+                                    if SalesLine.Get(ItemChargeAssignmentSales."Applies-to Doc. Type",
+                                        ItemChargeAssignmentSales."Applies-to Doc. No.",
+                                        ItemChargeAssignmentSales."Applies-to Doc. Line No."
                                     ) then
-                                        ICOutboxItemChargeAs_LT."Variant Code" := SalesLine_LT."Variant Code";
-                                ItemChargeAssignmentSales_LT."Applies-to Doc. Type"::Shipment:
-                                    if SalesShipmentLine_LT.Get(ItemChargeAssignmentSales_LT."Applies-to Doc. No.", ItemChargeAssignmentSales_LT."Applies-to Doc. Line No.") then
-                                        ICOutboxItemChargeAs_LT."Variant Code" := SalesShipmentLine_LT."Variant Code";
+                                        BETFNICOutboxItemChargeAs."Variant Code" := SalesLine."Variant Code";
+                                ItemChargeAssignmentSales."Applies-to Doc. Type"::Shipment:
+                                    if SalesShipmentLine.Get(ItemChargeAssignmentSales."Applies-to Doc. No.", ItemChargeAssignmentSales."Applies-to Doc. Line No.") then
+                                        BETFNICOutboxItemChargeAs."Variant Code" := SalesShipmentLine."Variant Code";
                             end;
 
-                            CreateICItemChargeAssignment(ICOutboxItemChargeAs_LT, ICTransactionNo_P, Type_P);
-                        until ItemChargeAssignmentSales_LT.Next() = 0;
+                            CreateICItemChargeAssignment(BETFNICOutboxItemChargeAs, ICTransactionNo, Type);
+                        until ItemChargeAssignmentSales.Next() = 0;
                 end;
         end;
     end;
 
-    procedure CreateICItemChargeAssignment(ICOutboxItemChargeAs_PT: Record "BET FN IC Outbx Item Chrg"; ICTransactionNo_P: Integer; Type_P: Integer)
+    procedure CreateICItemChargeAssignment(ICOutboxItemChargeAs_PT: Record "BET FN IC Outbx Item Chrg"; ICTransactionNo: Integer; Type: Integer)
     var
-        ICOutboxItemChargeAs_LT: Record "BET FN IC Outbx Item Chrg";
+        ICOutboxItemChargeAs: Record "BET FN IC Outbx Item Chrg";
     begin
         // BEDAV THK 17.02.17
-        if ItemChargeAssBelongsToICLine(Type_P,
+        if ItemChargeAssBelongsToICLine(Type,
                                         ICOutboxItemChargeAs_PT."Applies-to Doc. Type",
                                         ICOutboxItemChargeAs_PT."Applies-to Doc. No.",
                                         ICOutboxItemChargeAs_PT."Applies-to Doc. Line No.")
         then begin
-            if not ICOutboxItemChargeAs_LT.Get(ICOutboxItemChargeAs_PT.Type, ICOutboxItemChargeAs_PT."Document Type", ICOutboxItemChargeAs_PT."Document No.",
+            if not ICOutboxItemChargeAs.Get(ICOutboxItemChargeAs_PT.Type, ICOutboxItemChargeAs_PT."Document Type", ICOutboxItemChargeAs_PT."Document No.",
                                                ICOutboxItemChargeAs_PT."Document Line No.", ICOutboxItemChargeAs_PT."Line No.")
             then begin
-                ICOutboxItemChargeAs_LT.Init();
-                ICOutboxItemChargeAs_LT := ICOutboxItemChargeAs_PT;
-                ICOutboxItemChargeAs_LT.Type := Type_P;
-                case Type_P of
+                ICOutboxItemChargeAs.Init();
+                ICOutboxItemChargeAs := ICOutboxItemChargeAs_PT;
+                ICOutboxItemChargeAs.Type := Type;
+                case Type of
                     0:
                         begin
-                            ICOutboxItemChargeAs_LT."Applies-to Purch. Doc. Type" := ICOutboxItemChargeAs_PT."Applies-to Doc. Type";
-                            Clear(ICOutboxItemChargeAs_LT."Applies-to Sales Doc. Type");
+                            ICOutboxItemChargeAs."Applies-to Purch. Doc. Type" := ICOutboxItemChargeAs_PT."Applies-to Doc. Type";
+                            Clear(ICOutboxItemChargeAs."Applies-to Sales Doc. Type");
                         end;
                     1:
                         begin
-                            ICOutboxItemChargeAs_LT."Applies-to Sales Doc. Type" := ICOutboxItemChargeAs_PT."Applies-to Doc. Type";
-                            Clear(ICOutboxItemChargeAs_LT."Applies-to Purch. Doc. Type");
+                            ICOutboxItemChargeAs."Applies-to Sales Doc. Type" := ICOutboxItemChargeAs_PT."Applies-to Doc. Type";
+                            Clear(ICOutboxItemChargeAs."Applies-to Purch. Doc. Type");
                         end;
                 end;
-                ICOutboxItemChargeAs_LT.Insert();
+                ICOutboxItemChargeAs.Insert();
             end;
 
-            ICOutboxItemChargeAs_LT.TestField(Handled, false);
-            ICOutboxItemChargeAs_LT."IC Transaction No." := ICTransactionNo_P;
-            ICOutboxItemChargeAs_LT.Modify();
+            ICOutboxItemChargeAs.TestField(Handled, false);
+            ICOutboxItemChargeAs."IC Transaction No." := ICTransactionNo;
+            ICOutboxItemChargeAs.Modify();
         end;
     end;
 
-    procedure ItemChargeAssBelongsToICLine(Type_P: Integer; AppliesToDocType_P: Integer; AppliesToDocNo_P: Code[20]; AppliesToDocLineNo_P: Integer): Boolean
+    procedure ItemChargeAssBelongsToICLine(Type: Integer; AppliesToDocType: Integer; AppliesToDocNo: Code[20]; AppliesToDocLineNo: Integer): Boolean
     var
-        Customer_LT: Record Customer;
-        SalesLine_LT: Record "Sales Line";
-        SalesShipmentHeader_LT: Record "Sales Shipment Header";
+        SalesLine: Record "Sales Line";
+        SalesShipmentHeader: Record "Sales Shipment Header";
+        Customer: Record Customer;
     begin
         // BEDAV THK 17.02.17
-        case Type_P of
+        case Type of
             0:
                 ;
             1:
-                case AppliesToDocType_P of
+                case AppliesToDocType of
                     2, 3:
-                        if SalesLine_LT.Get(AppliesToDocType_P, AppliesToDocNo_P, AppliesToDocLineNo_P) then begin
-                            Customer_LT.Get(SalesLine_LT."Sell-to Customer No.");
-                            exit(Customer_LT."IC Partner Code" <> '');
+                        if SalesLine.Get(AppliesToDocType, AppliesToDocNo, AppliesToDocLineNo) then begin
+                            Customer.Get(SalesLine."Sell-to Customer No.");
+                            exit(Customer."IC Partner Code" <> '');
                         end;
                     6:
-                        if SalesShipmentHeader_LT.Get(AppliesToDocNo_P) then
-                            exit(SalesShipmentHeader_LT."BET FN Intercompany Source No" <> '');
+                        if SalesShipmentHeader.Get(AppliesToDocNo) then
+                            exit(SalesShipmentHeader."BET FN Intercompany Source No" <> '');
                     else
                         exit(false);
                 end;
         end;
     end;
 
-    procedure DeleteICItemChargeAssignment(Type_P: Integer; DocType_P: Integer; DocNo_P: Code[20]; ICTransactionNo_P: Integer)
+    procedure DeleteICItemChargeAssignment(Type: Integer; DocType: Integer; DocNo: Code[20]; ICTransactionNo: Integer)
     var
-        ICOutboxItemChargeAs_LT: Record "BET FN IC Outbx Item Chrg";
+        BETFNICOutboxItemChargeAs: Record "BET FN IC Outbx Item Chrg";
     begin
         // BEDAV THK 17.02.17
-        ICOutboxItemChargeAs_LT.Reset();
-        ICOutboxItemChargeAs_LT.SetRange(Type, Type_P);
-        ICOutboxItemChargeAs_LT.SetRange("Document Type", DocType_P);
-        ICOutboxItemChargeAs_LT.SetRange("Document No.", DocNo_P);
-        ICOutboxItemChargeAs_LT.SetRange(Handled, false);
-        if not ICOutboxItemChargeAs_LT.IsEmpty() then
-            ICOutboxItemChargeAs_LT.DeleteAll();
+        BETFNICOutboxItemChargeAs.Reset();
+        BETFNICOutboxItemChargeAs.SetRange(Type, Type);
+        BETFNICOutboxItemChargeAs.SetRange("Document Type", DocType);
+        BETFNICOutboxItemChargeAs.SetRange("Document No.", DocNo);
+        BETFNICOutboxItemChargeAs.SetRange(Handled, false);
+        if not BETFNICOutboxItemChargeAs.IsEmpty() then
+            BETFNICOutboxItemChargeAs.DeleteAll();
     end;
 
-    procedure SetICTransactionNoInItemCharge(Type_P: Integer; DocType_P: Integer; DocNo_P: Code[20]; ICTransactionNo_P: Integer)
+    procedure SetICTransactionNoInItemCharge(Type: Integer; DocType: Integer; DocNo: Code[20]; ICTransactionNo: Integer)
     var
-        ICOutboxItemChargeAs_LT: Record "BET FN IC Outbx Item Chrg";
+        BETFNICOutboxItemChargeAs: Record "BET FN IC Outbx Item Chrg";
     begin
         // BEDAV THK 17.02.17
-        ICOutboxItemChargeAs_LT.Reset();
-        ICOutboxItemChargeAs_LT.SetRange(Type, Type_P);
-        ICOutboxItemChargeAs_LT.SetRange("Document Type", DocType_P);
-        ICOutboxItemChargeAs_LT.SetRange("Document No.", DocNo_P);
-        if not ICOutboxItemChargeAs_LT.IsEmpty() then
-            ICOutboxItemChargeAs_LT.ModifyAll("IC Transaction No.", ICTransactionNo_P);
+        BETFNICOutboxItemChargeAs.Reset();
+        BETFNICOutboxItemChargeAs.SetRange(Type, Type);
+        BETFNICOutboxItemChargeAs.SetRange("Document Type", DocType);
+        BETFNICOutboxItemChargeAs.SetRange("Document No.", DocNo);
+        if not BETFNICOutboxItemChargeAs.IsEmpty() then
+            BETFNICOutboxItemChargeAs.ModifyAll("IC Transaction No.", ICTransactionNo);
     end;
 
-    procedure SendICSalesOrderOnSalesHeaderDelete(SalesHeader_PT: Record "Sales Header")
+    procedure SendICSalesOrderOnSalesHeaderDelete(SalesHeader: Record "Sales Header")
     var
-        ICInboxTransaction_LT: Record "IC Inbox Transaction";
+        ICInboxTransaction: Record "IC Inbox Transaction";
     begin
         // beterna SKe 12.08.2019
         // Verknüpfte Einkaufsbestellung löschen, wenn Verkaufsauftrag gelöscht wird
-        if (SalesHeader_PT."Document Type" <> SalesHeader_PT."Document Type"::Order) or
-            (SalesHeader_PT."Sell-to IC Partner Code" = '')
+        if (SalesHeader."Document Type" <> SalesHeader."Document Type"::Order) or
+            (SalesHeader."Sell-to IC Partner Code" = '')
         then
             exit;
 
-        if (SalesHeader_PT."BET FN Intercompany Source Co" <> '') then begin
+        if (SalesHeader."BET FN Intercompany Source Co" <> '') then begin
             // Wenn Löschvorgang aus IC Update stammt, dann darf die Sales Order nicht erneut gesendet werden.
-            ICInboxTransaction_LT.SetRange("Document Type", ICInboxTransaction_LT."Document Type"::Order);
-            ICInboxTransaction_LT.SetRange("BET FN Delete Sales Order No", SalesHeader_PT."No.");
-            ICInboxTransaction_LT.LockTable();
-            if ICInboxTransaction_LT.IsEmpty() then
-                SendICSalesOrder(SalesHeader_PT, true);
+            ICInboxTransaction.SetRange("Document Type", ICInboxTransaction."Document Type"::Order);
+            ICInboxTransaction.SetRange("BET FN Delete Sales Order No", SalesHeader."No.");
+            ICInboxTransaction.LockTable();
+            if ICInboxTransaction.IsEmpty() then
+                SendICSalesOrder(SalesHeader, true);
         end;
 
     end;
 
-    procedure SendICPurchOrderOnPurchHeaderDelete(PurchaseHeader_PT: Record "Purchase Header")
+    procedure SendICPurchOrderOnPurchHeaderDelete(PurchaseHeader: Record "Purchase Header")
     var
-        ICInboxTransaction_LT: Record "IC Inbox Transaction";
+        ICInboxTransaction: Record "IC Inbox Transaction";
     begin
         // beterna SKe 12.08.2019
         // Verknüpfter Verkaufsauftrag löschen, wenn Einkaufsbestellung gelöscht wird
-        if (PurchaseHeader_PT."Document Type" <> PurchaseHeader_PT."Document Type"::Order) or
-            (PurchaseHeader_PT."Buy-from IC Partner Code" = '')
+        if (PurchaseHeader."Document Type" <> PurchaseHeader."Document Type"::Order) or
+            (PurchaseHeader."Buy-from IC Partner Code" = '')
         then
             exit;
 
-        if (PurchaseHeader_PT."BET FN Intercompany Dest Co" <> '') then begin
+        if (PurchaseHeader."BET FN Intercompany Dest Co" <> '') then begin
             // Wenn Löschvorgang aus IC Update stammt, dann darf die Purchase Order nicht erneut gesendet werden.
-            ICInboxTransaction_LT.SetRange("Document Type", ICInboxTransaction_LT."Document Type"::Order);
-            ICInboxTransaction_LT.SetRange("BET FN Delete Purchase Ord No", PurchaseHeader_PT."No.");
-            ICInboxTransaction_LT.LockTable();
-            if ICInboxTransaction_LT.IsEmpty() then
-                SendICPurchOrder(PurchaseHeader_PT, true);
+            ICInboxTransaction.SetRange("Document Type", ICInboxTransaction."Document Type"::Order);
+            ICInboxTransaction.SetRange("BET FN Delete Purchase Ord No", PurchaseHeader."No.");
+            ICInboxTransaction.LockTable();
+            if ICInboxTransaction.IsEmpty() then
+                SendICPurchOrder(PurchaseHeader, true);
         end;
 
     end;
 
-    procedure SetICInboxDocumentTypeFN(var ICInboxTransaction_PT: Record "IC Inbox Transaction")
+    procedure SetICInboxDocumentTypeFN(var ICInboxTransaction_: Record "IC Inbox Transaction")
     begin
         // beterna SKe 10.02.2020
-        if ICInboxTransaction_PT."Document Type" = ICInboxTransaction_PT."Document Type"::" " then
-            ICInboxTransaction_PT."Document Type" := ICInboxTransaction_PT."Document Type"
+        if ICInboxTransaction_."Document Type" = ICInboxTransaction_."Document Type"::" " then
+            ICInboxTransaction_."Document Type" := ICInboxTransaction_."Document Type"
     end;
 
-    procedure SetICOutboxDocumentTypeFN(var ICOutboxTransaction_PT: Record "IC Outbox Transaction")
+    procedure SetICOutboxDocumentTypeFN(var ICOutboxTransaction: Record "IC Outbox Transaction")
     begin
         // beterna SKe 10.02.2020
-        if ICOutboxTransaction_PT."Document Type" = ICOutboxTransaction_PT."Document Type"::" " then
-            ICOutboxTransaction_PT."Document Type" := ICOutboxTransaction_PT."Document Type"
+        if ICOutboxTransaction."Document Type" = ICOutboxTransaction."Document Type"::" " then
+            ICOutboxTransaction."Document Type" := ICOutboxTransaction."Document Type"
     end;
 
-    procedure ResetICSourceCompanyInSalesDoc(var SalesHeader_PT: Record "Sales Header")
+    procedure ResetICSourceCompanyInSalesDoc(var SalesHeader: Record "Sales Header")
     begin
         // beterna SKe 25.06.2019
         // IC Source Company zurücksetzen
-        if (SalesHeader_PT."Document Type" in [SalesHeader_PT."Document Type"::Invoice, SalesHeader_PT."Document Type"::"Credit Memo"]) and
-    (SalesHeader_PT."Sell-to IC Partner Code" <> '') then
-            SalesHeader_PT."BET FN Intercompany Source Co" := '';
-        SalesHeader_PT.Modify();
+        if (SalesHeader."Document Type" in [SalesHeader."Document Type"::Invoice, SalesHeader."Document Type"::"Credit Memo"]) and
+    (SalesHeader."Sell-to IC Partner Code" <> '') then
+            SalesHeader."BET FN Intercompany Source Co" := '';
+        SalesHeader.Modify();
 
     end;
 
-    procedure SendICSalesOrderOnRelease(var SalesHeader_PT: Record "Sales Header")
+    procedure SendICSalesOrderOnRelease(var SalesHeader: Record "Sales Header")
     begin
         // beterna SKe 20.06.2019
         // Verkaufsauftrag per IC senden bei Freigabe
-        SendICSalesOrder(SalesHeader_PT, false);
-        CheckItemChargeForIC(SalesHeader_PT, true); // BEDAV THK 17.02.17
+        SendICSalesOrder(SalesHeader, false);
+        CheckItemChargeForIC(SalesHeader, true); // BEDAV THK 17.02.17
     end;
 
-    procedure CheckItemChargeForIC(SalesHeader_PT: Record "Sales Header"; Release_P: Boolean)
+    procedure CheckItemChargeForIC(SalesHeader: Record "Sales Header"; Release: Boolean)
     var
-        ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
+        ICPostingMgt: Codeunit "BET FN Intercompany Post Mgt";
     begin
         // BEDAV THK 17.02.17
         // IC Artikel Zu-/Abschl.-Zuweisung
-        if not (SalesHeader_PT."Document Type" in [SalesHeader_PT."Document Type"::Invoice, SalesHeader_PT."Document Type"::"Credit Memo"]) then
+        if not (SalesHeader."Document Type" in [SalesHeader."Document Type"::Invoice, SalesHeader."Document Type"::"Credit Memo"]) then
             exit;
 
-        if SalesHeader_PT."Sell-to IC Partner Code" = '' then
+        if SalesHeader."Sell-to IC Partner Code" = '' then
             exit;
 
-        Clear(ICPostingMgt_LC);
-        if Release_P then
-            ICPostingMgt_LC.CreateICInboxOutboxItemChargeAss(1, SalesHeader_PT."Document Type".AsInteger(), SalesHeader_PT."No.", 0)
+        Clear(ICPostingMgt);
+        if Release then
+            ICPostingMgt.CreateICInboxOutboxItemChargeAss(1, SalesHeader."Document Type".AsInteger(), SalesHeader."No.", 0)
         else
-            ICPostingMgt_LC.DeleteICItemChargeAssignment(1, SalesHeader_PT."Document Type".AsInteger(), SalesHeader_PT."No.", 0);
+            ICPostingMgt.DeleteICItemChargeAssignment(1, SalesHeader."Document Type".AsInteger(), SalesHeader."No.", 0);
     end;
 
     procedure CopyICFieldsToGLEntry(var GLEntry: Record "G/L Entry"; var GenJournalLine: Record "Gen. Journal Line")
@@ -2812,6 +2811,164 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         GLEntry."BET FN Intercompany Transac No" := GenJournalLine."BET FN Intercompany Transac No";
     end;
 
+    local procedure UpdateICDocsFromDestinationDoc(var ICInboxTransaction: Record "IC Inbox Transaction"; SalesShipmentHeader: Record "Sales Shipment Header")
+    var
+        PurchaseHeader: Record "Purchase Header";
+        DestSalesShipmentHeader: Record "Sales Shipment Header";
+        ICPartner: Record "IC Partner";
+        PurchaseLine: Record "Purchase Line";
+        DestSalesShipmentLine: Record "Sales Shipment Line";
+        PurchaseLineForDelete: Record "Purchase Line";
+        DestGeneralLedgerSetup: Record "General Ledger Setup";
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        TransferShipmentHeader: Record "Transfer Shipment Header";
+        ReleasePurchaseDocument: Codeunit "Release Purchase Document";
+        BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
+        BETFNICTransferOrder: Codeunit "BET FN IC Transfer Order";
+    begin
+        // ACHTUNG! Diese Funktion ist nicht für Direktlieferungen VK angepaßt (bei Bedarf siehe NB)
+        GetFashionICSetup();
+        if not BETFNIntercompanySetup."Use IC Transfer Order" then
+            exit;
+
+        if SalesShipmentHeader."BET FN Source Type" <> Database::"Transfer Shipment Header" then
+            exit;
+
+        BETFNIntercompanyPostMgt.GetICPartner(ICInboxTransaction."IC Partner Code", ICPartner);
+
+        if ICInboxTransaction."BET FN Delete Purchase Ord No" <> '' then begin
+            PurchaseHeader.Get(PurchaseHeader."Document Type"::Order, ICInboxTransaction."BET FN Delete Purchase Ord No");
+            PurchaseHeader.Delete(true);
+            exit;
+        end;
+
+        BETFNFashionSetup.Get();
+        if BETFNFashionSetup."IC Order Type (Purchase)" = '' then
+            BETFNICTransferOrder.TestICFields(Database::"BET FN Fashion Setup", BETFNFashionSetup.FieldNo("IC Order Type (Purchase)"));
+
+        DestGeneralLedgerSetup.ChangeCompany(ICPartner."Inbox Details");
+        DestGeneralLedgerSetup.Get();
+
+        GeneralLedgerSetup.Get();
+
+        DestSalesShipmentHeader.ChangeCompany(ICPartner."Inbox Details");
+        DestSalesShipmentHeader.Get(ICInboxTransaction."Document No.");  // has to exist
+
+        DestSalesShipmentHeader.TestField("BET FN Source Type", Database::"Transfer Shipment Header");
+        DestSalesShipmentHeader.TestField("BET FN Source No");
+
+        TransferShipmentHeader.ChangeCompany(ICPartner."Inbox Details");
+        TransferShipmentHeader.Get(DestSalesShipmentHeader."BET FN Source No"); // has to exist
+        TransferShipmentHeader.TestField("Transfer-to Code");
+        TransferShipmentHeader.TestField("BET FN Transfer-to Company", CompanyName());
+
+        Clear(PurchaseHeader);
+        PurchaseHeader.SetHideValidationDialog(true);
+        PurchaseHeader."Document Type" := PurchaseHeader."Document Type"::Order;
+        PurchaseHeader."No." := DestSalesShipmentHeader."BET FN Intercompany Source No";
+        PurchaseHeader.Insert(true);
+
+        if PurchaseHeader."Order Date" <> DestSalesShipmentHeader."Order Date" then
+            PurchaseHeader.Validate("Order Date", DestSalesShipmentHeader."Order Date");
+
+        if PurchaseHeader."Posting Date" <> DestSalesShipmentHeader."Posting Date" then
+            PurchaseHeader.Validate("Posting Date", DestSalesShipmentHeader."Posting Date");
+
+        if PurchaseHeader."Document Date" <> DestSalesShipmentHeader."Document Date" then
+            PurchaseHeader.Validate("Document Date", DestSalesShipmentHeader."Document Date");
+
+        PurchaseHeader.Validate("IC Direction", PurchaseHeader."IC Direction"::Outgoing);
+
+        ICPartner.TestField("Vendor No.");
+
+        PurchaseHeader.Validate("Buy-from Vendor No.", ICPartner."Vendor No.");
+        PurchaseHeader.TestField("Prices Including VAT", false);
+
+        PurchaseHeader.Validate("Location Code", TransferShipmentHeader."Transfer-to Code");
+
+        if (DestSalesShipmentHeader."Currency Code" = '') then begin
+            if (DestGeneralLedgerSetup."LCY Code" <> GeneralLedgerSetup."LCY Code") then
+                PurchaseHeader.Validate("Currency Code", DestGeneralLedgerSetup."LCY Code")
+            else
+                PurchaseHeader.Validate("Currency Code", '');
+        end else
+            if DestSalesShipmentHeader."Currency Code" <> GeneralLedgerSetup."LCY Code" then
+                PurchaseHeader.Validate("Currency Code", DestSalesShipmentHeader."Currency Code")
+            else
+                PurchaseHeader.Validate("Currency Code", '');
+
+        PurchaseHeader.Validate("Expected Receipt Date", DestSalesShipmentHeader."Shipment Date");
+
+        PurchaseHeader."BET FN Order Season" := DestSalesShipmentHeader."BET FN Order Season";
+
+        PurchaseHeader."BET FN Intercompany Dest Co" := CopyStr(ICPartner."Inbox Details", 1, 30);
+        PurchaseHeader."BET FN Intercompany Dest Subt" := Enum::"Sales Document Type"::Order.AsInteger();
+        PurchaseHeader."BET FN Intercompany Dest No" := DestSalesShipmentHeader."Order No.";
+
+        PurchaseHeader."BET FN Order Type Variable" := BETFNFashionSetup."IC Order Type (Purchase)";
+
+        PurchaseHeader."BET FN Source Type" := DestSalesShipmentHeader."BET FN Source Type";
+        PurchaseHeader."BET FN Source Subtype" := DestSalesShipmentHeader."BET FN Source Subtype";
+        PurchaseHeader."BET FN Source No" := DestSalesShipmentHeader."BET FN Source No";
+        PurchaseHeader.Modify();
+
+        DestSalesShipmentLine.Reset();
+        DestSalesShipmentLine.ChangeCompany(ICPartner."Inbox Details");
+        DestSalesShipmentLine.SetRange("Document No.", DestSalesShipmentHeader."No.");
+
+        if DestSalesShipmentLine.FindSet(true) then
+            repeat
+                if PurchaseLine.Get(PurchaseHeader."Document Type", PurchaseHeader."No.", DestSalesShipmentLine."Line No.") then begin
+                    PurchaseLineForDelete.Get(PurchaseLine."Document Type", PurchaseLine."Document No.", PurchaseLine."Line No.");
+                    PurchaseLineForDelete.Delete(true);
+                end;
+
+                Clear(PurchaseLine);
+                PurchaseLine."Document Type" := PurchaseHeader."Document Type";
+                PurchaseLine."Document No." := PurchaseHeader."No.";
+                PurchaseLine."Line No." := DestSalesShipmentLine."Line No.";
+                PurchaseLine.Insert(true);
+
+                PurchaseLine.Validate(Type, DestSalesShipmentLine.Type);
+                PurchaseLine.Validate("No.", DestSalesShipmentLine."No.");
+                PurchaseLine.Validate("Variant Code", DestSalesShipmentLine."Variant Code");
+                PurchaseLine.Validate(Quantity, DestSalesShipmentLine.Quantity);
+                PurchaseLine.Validate("Direct Unit Cost", DestSalesShipmentLine."Unit Price");
+                PurchaseLine.Validate("Line Discount %", DestSalesShipmentLine."Line Discount %");
+
+                PurchaseLine.Validate("Expected Receipt Date", DestSalesShipmentLine."Shipment Date");
+
+                PurchaseLine."BET FN Intercompany Dest Co" := CopyStr(ICPartner."Inbox Details", 1, 30);
+                PurchaseLine."BET FN Intercompany Dest Subt" := Enum::"Sales Document Type"::Order.AsInteger();
+                PurchaseLine."BET FN Intercompany Dest No" := DestSalesShipmentLine."Document No.";
+                PurchaseLine."BET FN Intercompany Dest Ln No" := DestSalesShipmentLine."Line No.";
+                PurchaseLine."Return Reason Code" := DestSalesShipmentLine."Return Reason Code";
+
+                PurchaseLine."BET FN Source Type" := DestSalesShipmentLine."BET FN Source Type";
+                PurchaseLine."BET FN Source Subtype" := DestSalesShipmentLine."BET FN Source Subtype";
+                PurchaseLine."BET FN Source No" := DestSalesShipmentLine."BET FN Source No";
+                PurchaseLine."BET FN Source Line No" := DestSalesShipmentLine."BET FN Source Line No";
+                PurchaseLine.Modify();
+
+                PurchaseLine.TestField("VAT Calculation Type", DestSalesShipmentLine."VAT Calculation Type");
+
+                if PurchaseLine."VAT Calculation Type" <> PurchaseLine."VAT Calculation Type"::"Reverse Charge VAT" then
+                    PurchaseLine.TestField("VAT %", DestSalesShipmentLine."VAT %");
+            until DestSalesShipmentLine.Next() = 0;
+
+        ReleasePurchaseDocument.Run(PurchaseHeader);
+    end;
+
+    local procedure GetFashionICSetup()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    begin
+        if not GotFashionICSetup then begin
+            BETFNHelpersSetup.GetFashionICSetup(BETFNIntercompanySetup);
+            GotFashionICSetup := true;
+        end;
+    end;
 
     #region EventPublisher
     [IntegrationEvent(false, false)]

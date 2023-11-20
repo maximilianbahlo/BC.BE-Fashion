@@ -24,6 +24,15 @@ page 5232645 "BET FN Intercompany Setup FN"
                 {
                     ToolTip = 'Specifies if BE-terna Fashion IC is used instead of default Business Central IC.';
                 }
+                field("Use IC Transfer Order"; Rec."Use IC Transfer Order")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Use IC Transfer Order field.';
+                }
+                field("Post Sales Invoice"; Rec."Post Sales invoice")
+                {
+                    ToolTip = 'Specifies if Sales Invoices are posted.';
+                }
                 field("Post Whse. Receipts"; Rec."Post Whse. Receipts")
                 {
                     ToolTip = 'Specifies if warehouse receipts are posted.';

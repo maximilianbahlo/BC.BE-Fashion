@@ -11,6 +11,7 @@ codeunit 5138678 "BET FN TransOrd PostYesNo Func"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         TransferLine_LT: Record "Transfer Line";
         BETFNScanCheckMgt: Codeunit "BET FN Scan Check Mgt";
+        BETFNICTransferOrder: Codeunit "BET FN IC Transfer Order";
         TransfOrderWithoutTransfer_LC: Codeunit "BET FN TransfOrd Without Trans";
         BETFNTransOrdPostRcptFct: Codeunit "BET FN Trans Ord Post Rcpt Fct";
         BETFNTransOrdPostShptFct: Codeunit "BET FN Trans Ord Post Shpt Fct";
@@ -26,6 +27,9 @@ codeunit 5138678 "BET FN TransOrd PostYesNo Func"
 
         // [scancheck] Check if scan header exists   
         BETFNScanCheckMgt.ExistsScanDocumentPostAbout(TransHeader_PT."No.", true);
+
+        // [intercompany] Check on IC Transfer Order if direct transfer.
+        BETFNICTransferOrder.CheckDirectTransfer(TransHeader_PT);
 
         if TransHeader_PT."In-Transit Code" = '' then
             DefaultNumber_L := 3
