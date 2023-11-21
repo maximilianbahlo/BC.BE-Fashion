@@ -274,13 +274,16 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
             end;
     end;
 
+    /// <summary>
+    /// Update EDI export entries when posting the purchase invoice.
+    /// </summary>
+    /// <param name="PurchInvLine_PT"></param>
     procedure UpdateEDIExportEntryForInvoice(var PurchInvLine_PT: Record "Purch. Inv. Line")
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
     begin
         // beterna SKe 08.05.2019
-        // EDI Exportposten aktualisieren bei Buchung der Einkaufsrechnung
         if PurchInvLine_PT."BET FN Source Type" = Database::"BET FN EDI Export Entry" then begin
             EDIExportEntry_LT.LockTable();
             if EDIExportEntry_LT.Get(PurchInvLine_PT."BET FN Source Entry No") then begin

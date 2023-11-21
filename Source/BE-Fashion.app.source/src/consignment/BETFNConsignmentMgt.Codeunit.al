@@ -1575,6 +1575,24 @@ codeunit 5407705 "BET FN Consignment Mgt"
             until PurchaseHeader_PT.Next() = 0;
     end;
 
+    /// <summary>
+    /// Check if purchase document is a consignment document and prevent manual posting
+    /// </summary>
+    procedure PreventPostingConsignmentDocuments(PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line")
+    var
+        Vendor: Record Vendor;
+        NoCorresOUTSLSRPTErr: Label 'For line no. %1 no corresponding OUT SLSRPT entry could be found. Posting is therefore not possible.', Comment = '%1 Line No.';
+    begin
+        Vendor.Get(PurchaseHeader."Buy-from Vendor No.");
+        if (Vendor."BET FN Retail Consignment Type" = Vendor."BET FN Retail Consignment Type"::" ") then
+            exit;
+
+        if (PurchaseLine."BET FN Source Entry No" = 0) or not (PurchaseLine."BET FN Source Type" = Database::"BET FN EDI Export Entry") then
+            Error(NoCorresOUTSLSRPTErr, PurchaseLine."Line No.")
+        else
+            exit;
+    end;
+
     procedure SetProcessedOnEDIExportEntry(PurchRcptLine_PT: Record "Purch. Rcpt. Line")
     var
         EDIExportEntry_LT: Record "BET FN EDI Export Entry";
@@ -1837,5 +1855,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
     local procedure OnBeforeCheckPurchLineConsignementDiffPostingGroups(PurchaseHeader: Record "Purchase Header"; ShowError: Boolean; var Result: Boolean; var IsHandled: Boolean)
     begin
     end;
+
 }
 

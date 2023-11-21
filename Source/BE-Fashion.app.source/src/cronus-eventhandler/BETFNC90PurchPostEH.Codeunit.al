@@ -165,7 +165,7 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         // [cronus-object-functions] FN Felder füllen in Purchase Invoice Line.
         PurchPostFunctions_LC.FillFNPurchInvLineFieldsInPostPurchLine(PurchInvLine, PurchaseLine);
 
-        // [edi] EDI Exportposten aktualisieren bei Buchung der Einkaufsrechnung.
+        // [edi] Update EDI export entries when posting the purchase invoice.
         PurchPostFunctions_LC.UpdateEDIExportEntryForInvoice(PurchInvLine);
     end;
 
@@ -305,6 +305,24 @@ codeunit 5407796 "BET FN C90PurchPostEH"
         BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
     begin
         BETFNICDropShippingMgt.CheckIgnoreInvoiceSequence(PurchaseLine."Location Code", IsHandled);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnPostPurchLineOnBeforeInsertInvoiceLine", '', false, false)]
+    local procedure OnPostPurchLineOnBeforeInsertInvoiceLine(PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean; var PurchInvLine: Record "Purch. Inv. Line");
+    var
+        BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
+    begin
+        // [consignment] Check if purchase document is a consignment document and prevent manual posting.
+        BETFNConsignmentMgt.PreventPostingConsignmentDocuments(PurchaseHeader, PurchaseLine);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", "OnPostPurchLineOnBeforeInsertCrMemoLine", '', false, false)]
+    local procedure OnPostPurchLineOnBeforeInsertCrMemoLine(PurchaseHeader: Record "Purchase Header"; PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean; var PurchCrMemoLine: Record "Purch. Cr. Memo Line"; xPurchaseLine: Record "Purchase Line");
+    var
+        BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
+    begin
+        // [consignment] Check if purchase document is a consignment document and prevent manual posting.
+        BETFNConsignmentMgt.PreventPostingConsignmentDocuments(PurchaseHeader, PurchaseLine);
     end;
 }
 
