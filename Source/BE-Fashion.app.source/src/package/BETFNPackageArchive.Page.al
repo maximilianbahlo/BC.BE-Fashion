@@ -122,14 +122,29 @@ page 5232567 "BET FN Package Archive"
                     field("Archived from user"; Rec."Archived from user")
                     {
                         ToolTip = 'Specifies the archiving user.';
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#28618 Pending removal - field will be removed in the future.';
+                        ObsoleteTag = '23.1';
+                        Enabled = false;
+                        Visible = false;
                     }
                     field("Archived at Date"; Rec."Archived at Date")
                     {
                         ToolTip = 'Specifies the Archive Date.';
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#28618 Pending removal - field will be removed in the future.';
+                        ObsoleteTag = '23.1';
+                        Enabled = false;
+                        Visible = false;
                     }
                     field("Archived at Time"; Rec."Archived at Time")
                     {
                         ToolTip = 'Specifies the Archive Time.';
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#28618 Pending removal - field will be removed in the future.';
+                        ObsoleteTag = '23.1';
+                        Enabled = false;
+                        Visible = false;
                     }
                 }
             }

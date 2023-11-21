@@ -109,14 +109,23 @@ table 5079423 "BET FN Package Header Archive"
         {
             Caption = 'Archived from user';
             Description = 'BEDAV USC 05.04.13 Code 20 => Code50';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#28618 Pending removal - field will be removed in the future.';
+            ObsoleteTag = '23.1';
         }
         field(1001; "Archived at Date"; Date)
         {
             Caption = 'Archived at Date';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#28618 Pending removal - field will be removed in the future.';
+            ObsoleteTag = '23.1';
         }
         field(1002; "Archived at Time"; Time)
         {
             Caption = 'Archived at Time';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#28618 Pending removal - field will be removed in the future.';
+            ObsoleteTag = '23.1';
         }
         field(5079236; "Ship-to Code"; Code[10])
         {
@@ -383,9 +392,6 @@ table 5079423 "BET FN Package Header Archive"
             repeat
                 PackageLineArchive_LT.Init();
                 PackageLineArchive_LT.TransferFields(PackageLine_LT);
-                PackageLineArchive_LT."Archived from user" := UserId();
-                PackageLineArchive_LT."Archived at Date" := WorkDate();
-                PackageLineArchive_LT."Archived at Time" := Time();
                 PackageLineArchive_LT.Insert();
 
                 PackageLine_LT.Delete(true);
@@ -393,9 +399,6 @@ table 5079423 "BET FN Package Header Archive"
 
         PackageHeaderArchiv_LT.Init();
         PackageHeaderArchiv_LT.TransferFields(PackageHeader_PT);
-        PackageHeaderArchiv_LT."Archived from user" := UserId();
-        PackageHeaderArchiv_LT."Archived at Date" := WorkDate();
-        PackageHeaderArchiv_LT."Archived at Time" := Time();
         OnArchivePackageBeforePackHeaderInsert(PackageHeaderArchiv_LT, PackageHeader_PT);
         PackageHeaderArchiv_LT.Insert();
 

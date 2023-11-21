@@ -128,14 +128,23 @@ table 5079424 "BET FN Package Line Archive"
         {
             Caption = 'Archived from user';
             Description = 'BEDAV USC 05.04.13 Code 20 => Code50';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#28618 Pending removal - field will be removed in the future.';
+            ObsoleteTag = '23.1';
         }
         field(1001; "Archived at Date"; Date)
         {
             Caption = 'Archived at Date';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#28618 Pending removal - field will be removed in the future.';
+            ObsoleteTag = '23.1';
         }
         field(1002; "Archived at Time"; Time)
         {
             Caption = 'Archived at Time';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#28618 Pending removal - field will be removed in the future.';
+            ObsoleteTag = '23.1';
         }
         field(5407507; "Colour Description"; Text[50])
         {

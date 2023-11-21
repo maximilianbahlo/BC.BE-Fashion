@@ -299,10 +299,6 @@ codeunit 5407507 "BET FN General Scan Mgt"
             repeat
                 PackageLineArchive_LT.Init();
                 PackageLineArchive_LT.TransferFields(PackageLine_LT);
-
-                PackageLineArchive_LT."Archived at Time" := Time();
-                PackageLineArchive_LT."Archived at Date" := WorkDate();
-                PackageLineArchive_LT."Archived from user" := UserId();
                 PackageLineArchive_LT.Insert();
 
                 PackageLine_LT.Delete(true);
@@ -310,9 +306,6 @@ codeunit 5407507 "BET FN General Scan Mgt"
 
         PackageHeaderArchiv_LT.Init();
         PackageHeaderArchiv_LT.TransferFields(PackageHeader_PT);
-        PackageHeaderArchiv_LT."Archived at Time" := Time();
-        PackageHeaderArchiv_LT."Archived at Date" := WorkDate();
-        PackageHeaderArchiv_LT."Archived from user" := UserId();
         PackageHeaderArchiv_LT.Insert();
 
         PackageHeader_PT.Delete(true);

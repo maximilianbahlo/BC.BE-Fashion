@@ -102,6 +102,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             RemoveValueEntryNoFromOutSlsrpt();
             UpgradeTagMgt.SetUpgradeTag(GetRemoveValueEntryNoFromOutSlsrptTag());
         end;
+
+        // Remove archive fields from Package Archive Header and Package Archive Line
+        if not UpgradeTagMgt.HasUpgradeTag(GetRemoveArchiveFieldsFromPackageArchiveTag()) then begin
+            RemoveArchiveFieldsFromPackageArchive();
+            UpgradeTagMgt.SetUpgradeTag(GetRemoveArchiveFieldsFromPackageArchiveTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -601,6 +607,38 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     #endregion edi
 
+    #region Package Archive
+    local procedure RemoveArchiveFieldsFromPackageArchive()
+    var
+        BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
+        BETFNPackageLineArchive: Record "BET FN Package Line Archive";
+    begin
+        BETFNPackageHeaderArchive.Reset();
+        if BETFNPackageHeaderArchive.FindSet(true) then
+            repeat
+                BETFNPackageHeaderArchive."Archived from user" := '';
+                BETFNPackageHeaderArchive."Archived at Date" := 0D;
+                BETFNPackageHeaderArchive."Archived at Time" := 0T;
+                BETFNPackageHeaderArchive.Modify();
+            until BETFNPackageHeaderArchive.Next() = 0;
+
+        BETFNPackageLineArchive.Reset();
+        if BETFNPackageLineArchive.FindSet(true) then
+            repeat
+                BETFNPackageLineArchive."Archived from user" := '';
+                BETFNPackageLineArchive."Archived at Date" := 0D;
+                BETFNPackageLineArchive."Archived at Time" := 0T;
+                BETFNPackageLineArchive.Modify();
+            until BETFNPackageLineArchive.Next() = 0;
+    end;
+
+    local procedure GetRemoveArchiveFieldsFromPackageArchiveTag(): Code[250]
+    begin
+        // #28618
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-28618-RemoveArchiveFieldsFromPackageArchive-20231121');
+    end;
+    #endregion Package Archive
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]]);
@@ -621,6 +659,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetUpdatePropertyTextDescriptionTag());
         PerCompanyUpgradeTags.Add(GetDisableChecklistSetupTag());
         PerCompanyUpgradeTags.Add(GetRemoveValueEntryNoFromOutSlsrptTag());
+        PerCompanyUpgradeTags.Add(GetRemoveArchiveFieldsFromPackageArchiveTag());
     end;
 
 }
