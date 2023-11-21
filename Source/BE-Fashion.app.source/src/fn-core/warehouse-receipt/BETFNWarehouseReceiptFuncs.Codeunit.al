@@ -110,6 +110,7 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
                 GetSourceDocuments_LR.UseRequestPage(false);
                 GetSourceDocuments_LR.SetTableView(WarehouseRequest_LT);
                 GetSourceDocuments_LR.RunModal();
+                WarehouseReceiptHeader_PT.Get(WarehouseReceiptHeader_PT."No.");
                 WarehouseReceiptHeader_PT."BET FN Source Type" := Database::"Purchase Line";
                 PurchOrder_P := '';
             end;
