@@ -25,19 +25,24 @@ page 5407509 "BET FN Scanpage Control Scng"
                 usercontrol(BETADDSoundHandler; "BET ADD SoundHandler")
                 {
                 }
+
                 usercontrol(BETADDFocusHandler; "BET ADD FocusHandler")
                 {
 
+                    Visible = false;
                     trigger OnReady()
                     begin
                         CurrPage.BETADDFocusHandler.Focus('Input');
                     end;
                 }
+
                 field(Input; Input_G)
                 {
                     ToolTip = 'Specifies the Input.';
                     Caption = 'Input';
                     Editable = InputIsEditable_G;
+                    QuickEntry = true;
+
 
                     trigger OnValidate()
                     begin
@@ -56,6 +61,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                     Caption = 'Input EAN';
                     Editable = MultiplierIsEditable_G;
                     MinValue = 1;
+                    QuickEntry = false;
                     Visible = MultiplierEditable_G;
 
                     trigger OnValidate()
@@ -73,12 +79,15 @@ page 5407509 "BET FN Scanpage Control Scng"
                     ToolTip = 'Specifies the Error Message.';
                     Caption = 'Error Msg.';
                     Editable = false;
+                    QuickEntry = false;
                     Style = Unfavorable;
                     StyleExpr = true;
                 }
                 field(Hint; Hint_G)
                 {
-                    ToolTip = 'Specifies the Hint.';
+                    ApplicationArea = All;
+                    QuickEntry = false;
+                    Tooltip = 'Specifies the Hint.';
                     Caption = 'Hint';
                     Editable = false;
                 }
@@ -445,7 +454,6 @@ page 5407509 "BET FN Scanpage Control Scng"
                         //BEDAV bf LT 03.03.16...
                         MultiplierIsEditable_G := true;
                         InputIsEditable_G := false;
-                        CurrPage.BETADDFocusHandler.Focus('Multiplier_N');
                         //...BEDAV bf LT 03.03.16
                     end;
                 }
@@ -943,8 +951,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                 SetError(StrSubstNo(InvalidValueTxt, Input_G));
         end;
         Input_G := '';
-        if OpenShipment_G = '' then
-            CurrPage.BETADDFocusHandler.Focus('Input'); //BEDAV bf LT 03.03.16
+
     end;
 
     local procedure SetError(ErrorMsg_P: Text)
