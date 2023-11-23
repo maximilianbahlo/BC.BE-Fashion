@@ -380,31 +380,31 @@ table 5079423 "BET FN Package Header Archive"
         PackageLineArchive_LT.DeleteAll(true);
     end;
 
-    procedure ArchivePackage(PackageHeader_PT: Record "BET FN Package Header")
+    procedure ArchivePackage(BETFNPackageHeader: Record "BET FN Package Header")
     var
-        PackageHeaderArchiv_LT: Record "BET FN Package Header Archive";
-        PackageLine_LT: Record "BET FN Package Line";
-        PackageLineArchive_LT: Record "BET FN Package Line Archive";
+        BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
+        BETFNPackageLine: Record "BET FN Package Line";
+        BETFNPackageLineArchive: Record "BET FN Package Line Archive";
     begin
-        PackageLine_LT.Reset();
-        PackageLine_LT.SetRange("Document No.", PackageHeader_PT."No.");
-        if PackageLine_LT.Find('-') then
+        BETFNPackageLine.Reset();
+        BETFNPackageLine.SetRange("Document No.", BETFNPackageHeader."No.");
+        if BETFNPackageLine.FindSet() then
             repeat
-                PackageLineArchive_LT.Init();
-                PackageLineArchive_LT.TransferFields(PackageLine_LT);
-                PackageLineArchive_LT.Insert();
+                BETFNPackageLineArchive.Init();
+                BETFNPackageLineArchive.TransferFields(BETFNPackageLine);
+                BETFNPackageLineArchive.Insert();
 
-                PackageLine_LT.Delete(true);
-            until PackageLine_LT.Next() = 0;
+                BETFNPackageLine.Delete(true);
+            until BETFNPackageLine.Next() = 0;
 
-        PackageHeaderArchiv_LT.Init();
-        PackageHeaderArchiv_LT.TransferFields(PackageHeader_PT);
-        OnArchivePackageBeforePackHeaderInsert(PackageHeaderArchiv_LT, PackageHeader_PT);
-        PackageHeaderArchiv_LT.Insert();
+        BETFNPackageHeaderArchive.Init();
+        BETFNPackageHeaderArchive.TransferFields(BETFNPackageHeader);
+        OnArchivePackageBeforePackHeaderInsert(BETFNPackageHeaderArchive, BETFNPackageHeader);
+        BETFNPackageHeaderArchive.Insert();
 
-        PackageHeaderArchiv_LT.CopyLinks(PackageHeader_PT); // ... BEDAV FN SAL ...
+        BETFNPackageHeaderArchive.CopyLinks(BETFNPackageHeader); // ... BEDAV FN SAL ...
 
-        PackageHeader_PT.Delete(true);
+        BETFNPackageHeader.Delete(true);
     end;
 
     [IntegrationEvent(false, false)]
