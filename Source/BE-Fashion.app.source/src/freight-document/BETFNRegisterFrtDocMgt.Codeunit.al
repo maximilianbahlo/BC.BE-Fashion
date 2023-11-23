@@ -22,13 +22,14 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
     var
         FreightDocumentHeaderArchive_LT: Record "BET FN Freight Doc Hdr Arch";
         RegisterFreightDocumentMgt_LC: Codeunit "BET FN Register Frt Doc Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         CancelledByUserErr: Label 'Canceled by User.';
         FreightDocumentRegisteredMsg: Label 'Freight Document was registered. Registered Number is\\%1', Comment = '%1';
         RegisterDocumentQst: Label 'Do you want do register the Document?\Continue?';
     begin
         FreightDocumentHeader_PT.TestField(Status, FreightDocumentHeader_PT.Status::Released);
 
-        if not Confirm(RegisterDocumentQst) then
+        if not ConfirmManagement.GetResponse(RegisterDocumentQst, false) then
             Error(CancelledByUserErr);
 
         if CheckExistsUnPostedDocuments(FreightDocumentHeader_PT) then
@@ -125,10 +126,11 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
 
     local procedure AnswerPostUnPostedDocuments(var FreightDocumentHeader_PT: Record "BET FN Freight Document Header")
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         BookUnpostedDocumentsQst: Label 'There are unposted Documents (Package/Whse.Shipments).\Should they be posted after registration?';
     begin
         //Sollen nach der Registrierung des Beleges die Pakete/WA's gebucht werden?
-        FreightDocumentHeader_PT."Logistic Document are to post" := Confirm(BookUnpostedDocumentsQst, true);
+        FreightDocumentHeader_PT."Logistic Document are to post" := ConfirmManagement.GetResponse(BookUnpostedDocumentsQst, true);
         FreightDocumentHeader_PT.Modify();
     end;
 
@@ -156,6 +158,7 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
         ModFreightDocumentLineArchive_LT: Record "BET FN Freight Doc Ln Arch";
         TempWarehouseShipmentHeader_LTT: Record "Warehouse Shipment Header" temporary;
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         CancelledByUserErr: Label 'Canceled by User. ';
         NoLinesToPostErr: Label 'No Lines to post.';
         PostLogisticDocumentsQst: Label 'Do you want to post logistic documents?\Continue?';
@@ -166,7 +169,7 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
         FreightDocumentHeaderArchive_PT.TestField("All Lines are posted", false);
 
         if Confirm_P then
-            if not Confirm(PostLogisticDocumentsQst) then
+            if not ConfirmManagement.GetResponse(PostLogisticDocumentsQst, false) then
                 Error(CancelledByUserErr);
 
         FreightDocumentLineArchive_LT.Reset();

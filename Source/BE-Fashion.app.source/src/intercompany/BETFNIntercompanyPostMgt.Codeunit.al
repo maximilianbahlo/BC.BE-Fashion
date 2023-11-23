@@ -531,9 +531,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
     procedure ClearErrors()
     var
         ICInboxTransaction: Record "IC Inbox Transaction";
+        ConfirmManagement: Codeunit "Confirm Management";
         ResetErrorsQst: Label 'Reset all errors?';
     begin
-        if not Confirm(ResetErrorsQst) then
+        if not ConfirmManagement.GetResponse(ResetErrorsQst, false) then
             exit;
 
         ICInboxTransaction.Reset();

@@ -151,6 +151,7 @@ codeunit 5079354 "BET FN Plan. Dim. Assign. Mgt."
         PlanDimAss_LT: Record "BET FN Plan. Dim. Assign.";
         PlanSetup_LT: Record "BET FN Planning Setup";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         PlanDimAss_LQ: Query "BET FN Plan. Dim. Assign.";
         IsHandled: Boolean;
         SourceType: Enum "Analysis Source Type";
@@ -168,7 +169,7 @@ codeunit 5079354 "BET FN Plan. Dim. Assign. Mgt."
         PlanSetup_LT.Get();
 
         if ShowConfirm_P then
-            if not Confirm(ConfirmLbl, false) then
+            if not ConfirmManagement.GetResponse(ConfirmLbl, false) then
                 exit;
 
         PlanDimAss_LT.Reset();

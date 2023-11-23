@@ -358,12 +358,13 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
         WarehouseEmployee_LT: Record "Warehouse Employee";
         WarehouseShipmentHeader2_LT: Record "Warehouse Shipment Header";
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
+        ConfirmManagement: Codeunit "Confirm Management";
         TotalAssigned_L: Integer;
         TotalSelected_L: Integer;
         RemoveExistingEntries_Qst: Label 'No warehouse employee was selected.\Do you want to remove existing entries in field %1?', Comment = '%1 = WarehouseShipmentHeader_RPT.FieldCaption("Assigned User ID")'; //'Es wurde kein Lagermitarbeiter ausgewählt.\Sollen vorhandene Einträge im Feld %1 entfernt werden?';
     begin
-        TotalSelected_L := WarehouseShipmentHeader_RPT.Count;
-        if not Confirm(AssignWhseEmployee_Qst, false, TotalSelected_L) then
+        TotalSelected_L := WarehouseShipmentHeader_RPT.Count();
+        if not ConfirmManagement.GetResponse(StrSubstNo(AssignWhseEmployee_Qst, TotalSelected_L), false) then
             exit;
 
         if not WarehouseShipmentHeader_RPT.FindSet(true) then
@@ -372,7 +373,7 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
         Commit();
         WarehouseEmployee_LT.SetRange("Location Code", WarehouseShipmentHeader_RPT."Location Code"); //Lagerort aller Zeilen indentisch
         if not (Page.RunModal(0, WarehouseEmployee_LT) = Action::LookupOK) then begin
-            if Confirm(RemoveExistingEntries_Qst, false, WarehouseShipmentHeader_RPT.FieldCaption("Assigned User ID")) then begin
+            if ConfirmManagement.GetResponse(StrSubstNo(RemoveExistingEntries_Qst, WarehouseShipmentHeader_RPT.FieldCaption("Assigned User ID")), false) then begin
                 repeat
                     if WarehouseShipmentHeader_RPT."Document Status" = WarehouseShipmentHeader_LT."Document Status"::" " then begin
                         WarehouseShipmentHeader2_LT := WarehouseShipmentHeader_RPT;
@@ -402,11 +403,12 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
     procedure ReleaseSelected()
     var
         WhseShipmentHeader_LT: Record "Warehouse Shipment Header";
+        ConfirmManagement: Codeunit "Confirm Management";
     begin
         WhseShipmentHeader_LT.Reset();
         CurrPage.SetSelectionFilter(WhseShipmentHeader_LT);
 
-        if not Confirm(ReleaseWhseShipments_Qst, false, WhseShipmentHeader_LT.Count) then
+        if not ConfirmManagement.GetResponse(StrSubstNo(ReleaseWhseShipments_Qst, WhseShipmentHeader_LT.Count()), false) then
             exit;
 
         if WhseShipmentHeader_LT.FindSet(true) then
@@ -438,11 +440,12 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
     var
         WhsShipHeader_LT: Record "Warehouse Shipment Header";
         PickingDocument_LR: Report "BET FN Picking Document FN";
+        ConfirmManagement: Codeunit "Confirm Management";
     begin
         WhsShipHeader_LT.Reset();
         CurrPage.SetSelectionFilter(WhsShipHeader_LT);
 
-        if not Confirm(PrintPickingSlips_Qst, false, WhsShipHeader_LT.Count) then
+        if not ConfirmManagement.GetResponse(StrSubstNo(PrintPickingSlips_Qst, WhsShipHeader_LT.Count()), false) then
             exit;
 
         Clear(PickingDocument_LR);
@@ -456,14 +459,15 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
     var
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         TotalAssigned_L: Integer;
         TotalSelected_L: Integer;
     begin
         WarehouseShipmentHeader_LT.Reset();
         CurrPage.SetSelectionFilter(WarehouseShipmentHeader_LT);
 
-        TotalSelected_L := WarehouseShipmentHeader_LT.Count;
-        if not Confirm(AssignShipmentsToPickOrder_Qst, false, TotalSelected_L) then
+        TotalSelected_L := WarehouseShipmentHeader_LT.Count();
+        if not ConfirmManagement.GetResponse(StrSubstNo(AssignShipmentsToPickOrder_Qst, TotalSelected_L), false) then
             exit;
 
         if not WarehouseShipmentHeader_LT.FindSet(true) then

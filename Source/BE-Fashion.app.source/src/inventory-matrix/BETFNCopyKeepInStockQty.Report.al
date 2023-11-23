@@ -32,9 +32,11 @@ report 5079389 "BET FN Copy Keep In Stock Qty"
             end;
 
             trigger OnPreDataItem()
+            var
+                ConfirmManagement: Codeunit "Confirm Management";
             begin
                 if LocationFilter_G = '' then
-                    if not Confirm(CopyWithoutLocationFilterQst) then
+                    if not ConfirmManagement.GetResponse(CopyWithoutLocationFilterQst, false) then
                         Error(CancelledByUserErr);
             end;
         }

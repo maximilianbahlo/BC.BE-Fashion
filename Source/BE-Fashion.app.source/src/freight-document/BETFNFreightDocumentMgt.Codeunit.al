@@ -9,6 +9,7 @@ codeunit 5407716 "BET FN Freight Document Mgt"
     procedure GetSourceDocuments(FreightDocumentHeader_PT: Record "BET FN Freight Document Header")
     var
         FreightDocumentLine_LT: Record "BET FN Freight Document Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         Selection_L: Integer;
         CancelledByUserErr: Label 'Canceled by User.';
         ChooseOptionTxt: Label 'Choose an option.';
@@ -24,7 +25,7 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         FreightDocumentHeader_PT.TestField("Shipment Date Filter");
 
         if ExistsFreightDocumentLines(FreightDocumentHeader_PT) then begin
-            if not Confirm(DeleteLinesQst) then
+            if not ConfirmManagement.GetResponse(DeleteLinesQst, false) then
                 Error(CancelledByUserErr);
 
             FreightDocumentLine_LT.Reset();
@@ -343,6 +344,7 @@ codeunit 5407716 "BET FN Freight Document Mgt"
 
     procedure ReleaseDocument(var FreightDocumentHeader_PT: Record "BET FN Freight Document Header"; Confirm_P: Boolean)
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         CancelledByUserErr: Label 'Canceled by User.';
         NothingToReleaseErr: Label 'There is nothing to release.';
         ReleaseDocumentQst: Label 'Do you want to release the Documentt %1?\Continue?', Comment = '%1';
@@ -357,7 +359,7 @@ codeunit 5407716 "BET FN Freight Document Mgt"
         end;
 
         if Confirm_P then
-            if not Confirm(ReleaseDocumentQst, true, FreightDocumentHeader_PT."No.") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(ReleaseDocumentQst, FreightDocumentHeader_PT."No."), true) then
                 Error(CancelledByUserErr);
 
         CheckAssignedLogisticDocumentCompletely(FreightDocumentHeader_PT);
@@ -369,6 +371,7 @@ codeunit 5407716 "BET FN Freight Document Mgt"
 
     procedure UnReleaseDocument(var FreightDocumentHeader_PT: Record "BET FN Freight Document Header"; Confirm_P: Boolean)
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         CancelledByUserErr: Label 'Canceled by User.';
         UnreleaseDocumentQst: Label 'Do you want to reopen the Document %1?\Continue?', Comment = '%1';
     begin
@@ -377,7 +380,7 @@ codeunit 5407716 "BET FN Freight Document Mgt"
 
         FreightDocumentHeader_PT.TestField("Printed by user", '');
         if Confirm_P then
-            if not Confirm(UnreleaseDocumentQst, true, FreightDocumentHeader_PT."No.") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(UnreleaseDocumentQst, FreightDocumentHeader_PT."No."), true) then
                 Error(CancelledByUserErr);
 
         FreightDocumentHeader_PT.Validate(Status, FreightDocumentHeader_PT.Status::Open);

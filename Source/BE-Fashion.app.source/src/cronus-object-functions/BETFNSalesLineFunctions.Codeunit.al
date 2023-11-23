@@ -529,6 +529,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
     procedure ChangeReturnReason_FN(var SalesLine_PT: Record "Sales Line")
     var
         ReturnReason_LT: Record "Return Reason";
+        ConfirmManagement: Codeunit "Confirm Management";
         ReturnReasons_LP: Page "Return Reasons";
         CancelledByUserErr: Label 'Canceled by User.';
         ChangeReturnReasonQst: Label 'Would you like to Change the return reason on the sales lines %1?\Continue.', Comment = '%1';
@@ -536,7 +537,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
     begin
         // beterna KWE 06.08.2019
         // Orig: TAB37 Sales Line SF 04.05.15
-        if not Confirm(ChangeReturnReasonQst, true, SalesLine_PT.Count()) then
+        if not ConfirmManagement.GetResponse(StrSubstNo(ChangeReturnReasonQst, SalesLine_PT.Count()), true) then
             Error(CancelledByUserErr);
 
         Message(ChooseReturnReasonMsg);

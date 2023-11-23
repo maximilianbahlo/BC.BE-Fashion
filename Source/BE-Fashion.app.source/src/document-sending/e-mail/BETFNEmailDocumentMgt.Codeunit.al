@@ -29,6 +29,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
         BETFNEmailDocumentEntry: Record "BET FN Email Document Entry";
         SalesCrMemoHeader: Record "Sales Cr.Memo Header";
         SalesInvoiceHeader: Record "Sales Invoice Header";
+        ConfirmManagement: Codeunit "Confirm Management";
         IsHandled: Boolean;
         SourceNo: Code[20];
         EntryNo: Integer;
@@ -63,11 +64,11 @@ codeunit 5079207 "BET FN Email Document Mgt"
             end;
         end;
 
-        if not Confirm(SendEmailQst, true, TableCaption, SourceNo) then
+        if not ConfirmManagement.GetResponse(StrSubstNo(SendEmailQst, TableCaption, SourceNo), true) then
             Error(CancelledByUserErr);
 
         if ExistsEmailDocumentEntry(SourceType, SourceSystemId, EntryNo) then
-            if not Confirm(EmailEntryExistsQst, true, TableCaption, SourceNo) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(EmailEntryExistsQst, TableCaption, SourceNo), true) then
                 Error(CancelledByUserErr);
 
         if EntryNo = 0 then
@@ -154,14 +155,15 @@ codeunit 5079207 "BET FN Email Document Mgt"
 
     procedure ResetEmailDocumentEntryBatch(var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; AskConfirm: Boolean)
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         FilterMustBeSetErr: Label 'Filter must be set.';
-        ResetSTatusQst: Label 'Do you want to reset the status (No. of Records: %1).\Continue?', Comment = '%1';
+        ResetStatusQst: Label 'Do you want to reset the status (No. of Records: %1).\Continue?', Comment = '%1';
     begin
         if BETFNEmailDocumentEntry.GetFilters() = '' then
             Error(FilterMustBeSetErr);
 
         if AskConfirm then
-            if not Confirm(ResetSTatusQst, true, BETFNEmailDocumentEntry.Count()) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(ResetStatusQst, BETFNEmailDocumentEntry.Count()), true) then
                 Error(CancelledByUserErr);
 
         BETFNEmailDocumentEntry.FindSet(true);
@@ -178,6 +180,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
     /// <param name="AskConfirm">True if should ask for confirmation, false otherwise.</param>
     procedure SendEmailDocumentEntryBatch(var BETFNEmailDocumentEntry: Record "BET FN Email Document Entry"; AskConfirm: Boolean)
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         SendMailsQst: Label 'Do you want to send the emails (no. of records: %1)?', Comment = '%1';
         WrongFunctionCallErr: Label 'Wrong function call.';
     begin
@@ -186,7 +189,7 @@ codeunit 5079207 "BET FN Email Document Mgt"
             Error(WrongFunctionCallErr);
 
         if AskConfirm then
-            if not Confirm(SendMailsQst, true, BETFNEmailDocumentEntry.Count()) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(SendMailsQst, BETFNEmailDocumentEntry.Count()), true) then
                 Error(CancelledByUserErr);
 
         BETFNEmailDocumentEntry.FindSet(true);

@@ -73,6 +73,7 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
     procedure GetSourceDocument_FN(var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; var PurchOrder_P: Code[20])
     var
         WarehouseRequest_LT: Record "Warehouse Request";
+        ConfirmManagement: Codeunit "Confirm Management";
         GetSourceAdvices_LR: Report "BET FN Get Source Advices";
         GetSourceDocuments_LR: Report "Get Source Documents";
         Notification_LN: Notification;
@@ -88,7 +89,7 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
             exit;
         end;
 
-        if not Confirm(StrSubstNo(GetPurchaseOrderToWarehouseReceiptQst, PurchOrder_P)) then
+        if not ConfirmManagement.GetResponse(StrSubstNo(GetPurchaseOrderToWarehouseReceiptQst, PurchOrder_P), false) then
             exit;
 
         // Find warehouse request for PurchOrder_P

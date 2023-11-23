@@ -605,6 +605,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
     procedure UpateItemsAssignedConsignment(Vendor_PT: Record Vendor; AksQuestion_P: Boolean)
     var
         Item_LT: Record Item;
+        ConfirmManagement: Codeunit "Confirm Management";
         ChangeRetailConsignmentTypeQst: Label 'Change Retail Consignment type for items of current Vendor. Continue?';
         QuitErr: Label 'Quit.';
     begin
@@ -619,7 +620,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
             exit;
 
         if AksQuestion_P then
-            if not Confirm(ChangeRetailConsignmentTypeQst, false) then
+            if not ConfirmManagement.GetResponse(ChangeRetailConsignmentTypeQst, false) then
                 Error(QuitErr);
 
         Item_LT.FindSet(true);
@@ -972,6 +973,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
     procedure CreateInvoiceLinesFromSLSRPTEntry(PurchaseHeader_PT: Record "Purchase Header"; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; PostingDateFilter_P: Text; QuantityFilter_P: Text; var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; ShowRequest_P: Boolean; CreateRcptReturnShptLines_P: Boolean)
     var
         PurchRcptLine_LT: Record "Purch. Rcpt. Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         GetPurRcptOUTSLSRPTEntry_LQ: Query "BET FN Purch Rcpt OUT SLSRPT";
         NextLineNo_L: Integer;
         QuantityBuffer_L: Integer;
@@ -1049,7 +1051,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
             if ShowRequest_P and
                not CreateRcptReturnShptLines_P
             then
-                if Confirm(StrSubstNo(CreatePurchaseLinesQst, EDIExportEntry_PT."Item No.", EDIExportEntry_PT.Colour, EDIExportEntry_PT.Size), false) then
+                if ConfirmManagement.GetResponse(StrSubstNo(CreatePurchaseLinesQst, EDIExportEntry_PT."Item No.", EDIExportEntry_PT.Colour, EDIExportEntry_PT.Size), false) then
                     CreateRcptReturnShptLines_P := true;
 
             if not CreateRcptReturnShptLines_P then
@@ -1138,6 +1140,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
     procedure CreateCrMemoLinesFromSLSRPTEntry(PurchaseHeader_PT: Record "Purchase Header"; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; PostingDateFilter_P: Text; QuantityFilter_P: Text; var ReturnShipmentLine_PT: Record "Return Shipment Line"; ShowRequest_P: Boolean; CreateRcptReturnShptLines_P: Boolean)
     var
         ReturnShipmentLine_LT: Record "Return Shipment Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         GetRetShptOUTSLSRPTEntry_LQ: Query "BET FN Return Rcpt OUT SLSRPT";
         NextLineNo_L: Integer;
         QuantityBuffer_L: Integer;
@@ -1200,7 +1203,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
             if ShowRequest_P and
                not CreateRcptReturnShptLines_P
             then
-                if Confirm(StrSubstNo(CreatePurchaseLinesQst, EDIExportEntry_PT."Item No.", EDIExportEntry_PT.Colour, EDIExportEntry_PT.Size), false) then
+                if ConfirmManagement.GetResponse(StrSubstNo(CreatePurchaseLinesQst, EDIExportEntry_PT."Item No.", EDIExportEntry_PT.Colour, EDIExportEntry_PT.Size), false) then
                     CreateRcptReturnShptLines_P := true;
 
             if not CreateRcptReturnShptLines_P then

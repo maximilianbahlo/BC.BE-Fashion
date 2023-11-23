@@ -144,13 +144,14 @@ page 5594121 "BET FN Restacking Qty. Stat."
 
     trigger OnOpenPage()
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         CalcValuesNow_Qst: Label 'Calculate values now?';
     begin
         if DocumentNo_G <> '' then
             if (FromLocationCode <> '') or (ToLocationCode <> '') then
                 Calculate(DocumentNo_G, FromLocation_G)
             else
-                if Confirm(CalcValuesNow_Qst, true) then
+                if ConfirmManagement.GetResponse(CalcValuesNow_Qst, true) then
                     Calculate(DocumentNo_G, FromLocation_G);
     end;
 

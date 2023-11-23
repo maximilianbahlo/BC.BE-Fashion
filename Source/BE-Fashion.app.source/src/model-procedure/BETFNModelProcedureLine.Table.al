@@ -1360,6 +1360,7 @@ table 5138678 "BET FN Model Procedure Line"
     var
         ProcLine_LT: Record "BET FN Model Procedure Line";
         PurchHeader_LT: Record "Purchase Header";
+        ConfirmManagement: Codeunit "Confirm Management";
         ReleasePurchDoc_LC: Codeunit "Release Purchase Document";
         Reopen_L: Boolean;
         NewExDate_L: Date;
@@ -1457,7 +1458,7 @@ table 5138678 "BET FN Model Procedure Line"
             //  PurchHeader_LT.Validate("Shipping Date (ETD)",NewShippingDate_L);
             if (NewShippingDate_L <> 0D) then
                 if (NewShippingDate_L <> PurchHeader_LT."BET FN Shipping Date ETD") then
-                    if Confirm(UpdateShippingDateQst, false, PurchHeader_LT."No.") then
+                    if ConfirmManagement.GetResponse(StrSubstNo(UpdateShippingDateQst, PurchHeader_LT."No."), false) then
                         PurchHeader_LT.Validate("BET FN Shipping Date ETD", NewShippingDate_L)
                     else
                         Error('');

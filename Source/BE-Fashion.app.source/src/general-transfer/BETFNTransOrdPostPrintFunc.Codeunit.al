@@ -14,6 +14,7 @@ codeunit 5138679 "BET FN TransOrd PostPrint Func"
         TransfOrderWithoutTransfer_LC: Codeunit "BET FN TransfOrd Without Trans";
         BETFNTransOrdPostRcptFct: Codeunit "BET FN Trans Ord Post Rcpt Fct";
         BETFNTransOrdPostShptFct: Codeunit "BET FN Trans Ord Post Shpt Fct";
+        ConfirmManagement: Codeunit "Confirm Management";
         DefaultNumber_L: Integer;
         PostPrintWithoutTransitLocationQst: Label 'Post and print direct transfer without transit location?';
         ShipReceiveWithoutTransitTxt: Label '&Ship,&Receive,&Without Transit';
@@ -48,7 +49,7 @@ codeunit 5138679 "BET FN TransOrd PostPrint Func"
             // beterna DAN 10.04.18..
             FashionSetup_LT.Get();
             if FashionSetup_LT."Post direct Transfer with FN" then begin
-                if Confirm(PostPrintWithoutTransitLocationQst, true) then begin
+                if ConfirmManagement.GetResponse(PostPrintWithoutTransitLocationQst, true) then begin
                     TransfOrderWithoutTransfer_LC.Run(TransHeader_PT);
                     PrintReport(TransHeader_PT, Selection_L::WithoutTransit);
                 end;

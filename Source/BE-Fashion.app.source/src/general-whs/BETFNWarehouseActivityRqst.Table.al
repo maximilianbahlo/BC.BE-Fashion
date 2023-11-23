@@ -684,11 +684,12 @@ table 5407674 "BET FN Warehouse Activity Rqst"
     procedure CancelQuantities(WarehouseActivityHeader_PT: Record "Warehouse Activity Header"; ItemNo_P: Code[20]; ItemVariant_P: Code[10]; FromZone_P: Code[10]; ToBin_P: Code[20]; AskQuestion_P: Boolean)
     var
         WarehouseActivityRequest_LT: Record "BET FN Warehouse Activity Rqst";
+        ConfirmManagement: Codeunit "Confirm Management";
         CancelQty_L: Decimal;
         CancelWhseActivRequestsQst: Label 'Cancel Whse. Act. Requests. Continue?';
     begin
         if AskQuestion_P then
-            if not Confirm(CancelWhseActivRequestsQst, false) then
+            if not ConfirmManagement.GetResponse(CancelWhseActivRequestsQst, false) then
                 exit;
 
         WarehouseActivityRequest_LT.Reset();

@@ -484,6 +484,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         SalesLine2_LT: Record "Sales Line";
         SalesLine_LT: Record "Sales Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         ActivatingCancelQst: Label 'Activating Cancel for %1 line(s). Continue?', Comment = '%1';
         CancelledTxt: Label 'Canceled...';
         DeactivatingCancelQst: Label 'Deactivating Cancel for %1 line(s). Continue?', Comment = '%1';
@@ -503,10 +504,10 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                     exit;
 
             if IsCancel_P then begin
-                if not Confirm(ActivatingCancelQst, false, SalesLine_LT.Count()) then
+                if not ConfirmManagement.GetResponse(StrSubstNo(ActivatingCancelQst, SalesLine_LT.Count()), false) then
                     exit;
             end else
-                if not Confirm(DeactivatingCancelQst, false, SalesLine_LT.Count()) then
+                if not ConfirmManagement.GetResponse(StrSubstNo(DeactivatingCancelQst, SalesLine_LT.Count()), false) then
                     exit;
 
             SalesLine_LT.FindSet(true);

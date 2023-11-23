@@ -202,6 +202,7 @@ codeunit 5407732 "BET FN Register Component Prov"
         TransferHeader_LT: Record "Transfer Header";
         TransferShipmentHeader_LT: Record "Transfer Shipment Header";
         WarehouseShipmentHeader_LT: Record "Warehouse Shipment Header";
+        ConfirmManagement: Codeunit "Confirm Management";
         ReleaseTransferDocument_LC: Codeunit "Release Transfer Document";
         WhseShipmentRelease_LC: Codeunit "Whse.-Shipment Release";
         CannotUndoRegistrationErr: Label 'Cannot undo registration.\Transfer already posted';
@@ -210,7 +211,7 @@ codeunit 5407732 "BET FN Register Component Prov"
         ComponentProvidingHeader_PT.TestField("Providing Registered", true);
 
         if AskConfirm_P then
-            if not Confirm(UndoRegistrationQst, false, ComponentProvidingHeader_PT."No.") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(UndoRegistrationQst, ComponentProvidingHeader_PT."No."), false) then
                 Error('');
 
         //### gibt es gebuchte Umlagerungen:

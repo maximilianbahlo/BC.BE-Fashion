@@ -448,9 +448,11 @@ page 5407703 "BET FN MDE Phys Inventory Bin"
     end;
 
     local procedure CheckBeforeClose()
+    var
+        ConfirmManagement: Codeunit "Confirm Management";
     begin
         if TempMDEProcess_GTT.Count() > 0 then
-            if not Confirm(ConfirmBeforeCloseQst) then
+            if not ConfirmManagement.GetResponse(ConfirmBeforeCloseQst, false) then
                 Error(CanceldbyUserErr);
     end;
 }

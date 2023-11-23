@@ -155,6 +155,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
 
     procedure RemoveDocumentEx(var BETFNFashionDocument: Record "BET FN Fashion Document"; Prompt: Boolean): Boolean
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         Remove: Boolean;
         RemoveQst: Label 'Do you want to remove %1?', Comment = '%1: External Document';
     begin
@@ -162,7 +163,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
         Remove := true;
 
         if Prompt then
-            if not Confirm(RemoveQst, false, BETFNFashionDocument.TableCaption()) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(RemoveQst, BETFNFashionDocument.TableCaption()), false) then
                 Remove := false;
 
         if Remove then begin
@@ -185,6 +186,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
     procedure RemoveDocumentsEx(RecordRef: RecordRef; ShowWarning: Boolean)
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";
+        ConfirmManagement: Codeunit "Confirm Management";
         DeleteRecordAndAttachmentsQst: Label 'External Document found. Delete Record and Attachments?';
         DocumentDeletionErr: Label 'Error while deleting the external document.';
         ExistingDocumentsErr: Label 'Cancelled due to existing documents.';
@@ -194,7 +196,7 @@ codeunit 5232724 "BET FN Fashion Document Mgt"
 
         if not BETFNFashionDocument.IsEmpty() then begin
             if ShowWarning then
-                if not Confirm(DeleteRecordAndAttachmentsQst, false) then
+                if not ConfirmManagement.GetResponse(DeleteRecordAndAttachmentsQst, false) then
                     Error(ExistingDocumentsErr);
 
             BETFNFashionDocument.FindSet(true);

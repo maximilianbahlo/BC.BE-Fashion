@@ -62,6 +62,7 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
     procedure CalculateReduce_FN(var PurchaseHeader_PT: Record "Purchase Header")
     var
         PurchaseLine_LT: Record "Purchase Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         DiscardChangesErr: Label 'Discard Changes.';
         UpdatePurchaseLinesQst: Label 'Update Purchase Lines?';
     begin
@@ -89,7 +90,7 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
         PurchaseLine_LT.SetRange("Document No.", PurchaseHeader_PT."No.");
         PurchaseLine_LT.SetRange(Type, PurchaseLine_LT.Type::Item);
         if PurchaseLine_LT.Find('-') then
-            if Confirm(UpdatePurchaseLinesQst, true) then
+            if ConfirmManagement.GetResponse(UpdatePurchaseLinesQst, true) then
                 repeat
                     PurchaseLine_LT.Validate("Line Discount %", PurchaseHeader_PT."BET FN Total Discount Pctg");
                     PurchaseLine_LT.Modify();

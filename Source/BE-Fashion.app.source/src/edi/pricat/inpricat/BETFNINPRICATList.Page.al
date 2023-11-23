@@ -111,12 +111,13 @@ page 5079452 "BET FN IN PRICAT List"
                     BETFNEDISetup: Record "BET FN EDI Setup";
                     INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
                     BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                    ConfirmManagement: Codeunit "Confirm Management";
                     CreateConversionsQst: Label 'Check %1 IN PRICAT Documents and create possible conversions?', Comment = '%1';
                     RecordVariant: Variant;
                 begin
                     INPRICATHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(INPRICATHeader_LT);
-                    if Confirm(CreateConversionsQst, false, INPRICATHeader_LT.Count(), Rec."No.") then begin
+                    if ConfirmManagement.GetResponse(StrSubstNo(CreateConversionsQst, INPRICATHeader_LT.Count(), Rec."No."), false) then begin
                         //INPRICATMgt_LC.BatchCheckInPricat(INPRICATHeader_LT);
                         BETFNEDISetup.Get();
                         BETFNEDISetup.TestField("PRICAT Message Name");
@@ -139,12 +140,13 @@ page 5079452 "BET FN IN PRICAT List"
                     INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
                     //INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
                     BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                    ConfirmManagement: Codeunit "Confirm Management";
                     ProcessInPricatDocQst: Label 'Do you want to process %1 IN PRICAT Documents?', Comment = '%1';
                     RecordVariant: Variant;
                 begin
                     INPRICATHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(INPRICATHeader_LT);
-                    if Confirm(ProcessInPricatDocQst, false, INPRICATHeader_LT.Count(), Rec."No.") then begin
+                    if ConfirmManagement.GetResponse(StrSubstNo(ProcessInPricatDocQst, INPRICATHeader_LT.Count(), Rec."No."), false) then begin
                         //INPRICATMgt_LC.ProcessBatchInPricat(INPRICATHeader_LT, false, false);
                         BETFNEDISetup.Get();
                         BETFNEDISetup.TestField("PRICAT Message Name");

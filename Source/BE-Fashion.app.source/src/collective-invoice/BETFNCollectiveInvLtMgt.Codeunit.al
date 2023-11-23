@@ -13,6 +13,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         SalesCrMemoHeader_LT: Record "Sales Cr.Memo Header";
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";
         VATEntry_LT: Record "VAT Entry";
+        ConfirmManagement: Codeunit "Confirm Management";
         DocExists_L: Boolean;
         DocType_L: Integer;
         NextLineNo_L: Integer;
@@ -34,7 +35,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         InvoiceListLine_LT.SetRange("Document No.", InvoiceListHeader_PT."No.");
         InvoiceListLine_LT.LockTable();
         if not InvoiceListLine_LT.IsEmpty() then
-            if not Confirm(ExistingLinesWillBeDeletedQst, false, InvoiceListHeader_PT."No.") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(ExistingLinesWillBeDeletedQst, InvoiceListHeader_PT."No."), false) then
                 exit;
 
         //deletes lines
@@ -349,6 +350,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         SalesInvoiceHeader_LT: Record "Sales Invoice Header";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         DocumentCreated_L: Boolean;
         Database_L: Integer;
         CreateOUTINVOICTxt: Label 'Create OUT INVOIC';
@@ -358,7 +360,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
         InvoiceListHeader_PT.TestField(Status, InvoiceListHeader_PT.Status::Released);
 
         if AskConfirm_P then
-            if not Confirm(DoYouWantToSendContainedDataQst, false) then
+            if not ConfirmManagement.GetResponse(DoYouWantToSendContainedDataQst, false) then
                 exit;
 
         CheckCreateEDIINVOIC(InvoiceListHeader_PT);
@@ -444,6 +446,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
     var
         InvoiceListLine_LT: Record "BET FN Collective Inv Lt Ln";
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
+        ConfirmManagement: Codeunit "Confirm Management";
         CancelCollectiveInvoiceQst: Label 'Do you really want to cancel the collective invoice list ''%1''?', Comment = '%1';
         ResetCancelCollectiveInvoiceQst: Label 'Do you really want to reset the cancel for collecting invoice list ''%1''?', Comment = '%1';
     begin
@@ -452,7 +455,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
 
         if Cancel_P then begin
             if AskConfirm_P then
-                if not Confirm(CancelCollectiveInvoiceQst, false, InvoiceListHeader_PT."No.") then
+                if not ConfirmManagement.GetResponse(StrSubstNo(CancelCollectiveInvoiceQst, InvoiceListHeader_PT."No."), false) then
                     exit;
 
             InvoiceListHeader_PT.Validate(Canceled, true);
@@ -477,7 +480,7 @@ codeunit 5407735 "BET FN Collective Inv Lt Mgt"
                 until InvoiceListLine_LT.Next() = 0;
         end else begin
             if AskConfirm_P then
-                if not Confirm(ResetCancelCollectiveInvoiceQst, false, InvoiceListHeader_PT."No.") then
+                if not ConfirmManagement.GetResponse(StrSubstNo(ResetCancelCollectiveInvoiceQst, InvoiceListHeader_PT."No."), false) then
                     exit;
 
             InvoiceListHeader_PT.Validate(Canceled, false);

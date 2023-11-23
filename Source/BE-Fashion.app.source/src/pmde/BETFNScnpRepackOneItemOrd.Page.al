@@ -602,10 +602,12 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     end;
 
     local procedure SetError(ErrorMsg_P: Text)
+    var
+        ConfirmManagement: Codeunit "Confirm Management";
     begin
         ErrorMsg_G := ErrorMsg_P;
 
-        while not Confirm(ErrorMsg_G, false) do;
+        while not ConfirmManagement.GetResponse(ErrorMsg_G, false) do;
     end;
 
 
@@ -1043,6 +1045,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
     procedure CheckBeforePosting(ShowError_P: Boolean): Boolean
     var
         PackageHeader_LT: Record "BET FN Package Header";
+        ConfirmManagement: Codeunit "Confirm Management";
         PackWithNoWeight_L: Integer;
     begin
         UpdateQuantities();
@@ -1051,10 +1054,10 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                 SetError(StrSubstNo(NoPackageForWhsShipmentErr, WarehouseShipmentHeader_GT."No."));
                 exit(false);
             end else
-                if not Confirm(NoPackageScanErr, false, WarehouseShipmentHeader_GT."No.") then
+                if not ConfirmManagement.GetResponse(StrSubstNo(NoPackageScanErr, WarehouseShipmentHeader_GT."No."), false) then
                     exit(false);
         if QtyTotalToPack_G > 0 then
-            if not Confirm(NotCompletlyScannedErr, false, WarehouseShipmentHeader_GT."No.", QtyTotalToPack_G) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(NotCompletlyScannedErr, WarehouseShipmentHeader_GT."No.", QtyTotalToPack_G), false) then
                 exit(false);
 
         PackageHeader_LT.SetCurrentKey("Shipment No.");
@@ -1069,7 +1072,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                 SetError(StrSubstNo(PackagesWithoutWeightErr, WarehouseShipmentHeader_GT."No."));
                 exit(false);
             end else
-                if Confirm(PackagesWithoutWeightErr, true, PackWithNoWeight_L) then
+                if ConfirmManagement.GetResponse(StrSubstNo(PackagesWithoutWeightErr, PackWithNoWeight_L), true) then
                     exit(false);
 
         exit(true);

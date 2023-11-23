@@ -144,11 +144,12 @@ page 5138686 "BET FN Model Procedure Line"
                     trigger OnAction()
                     var
                         ModProcTempl_LT: Record "BET FN Model Procedure Tmplt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         GettemplateForItemQst: Label 'Get Template %1 for Item %2 (Existing lines will be deleted)?', Comment = '%1 %2';
                     begin
                         ModProcTempl_LT.Reset();
                         if Page.RunModal(Page::"BET FN Model Procedure Tmplt", ModProcTempl_LT) = Action::LookupOK then begin
-                            if not Confirm(GettemplateForItemQst, false, ModProcTempl_LT.Code, Rec.GetFilter("Item No.")) then
+                            if not ConfirmManagement.GetResponse(StrSubstNo(GettemplateForItemQst, ModProcTempl_LT.Code, Rec.GetFilter("Item No.")), false) then
                                 exit;
                             Rec.GetTemplate(ModProcTempl_LT, Rec.GetFilter("Item No."));
                         end;
@@ -177,9 +178,10 @@ page 5138686 "BET FN Model Procedure Line"
 
                         trigger OnAction()
                         var
+                            ConfirmManagement: Codeunit "Confirm Management";
                             CalcForwardFromStartDateQst: Label 'Calc forward from Start Date ("previous task" controls sequence)';
                         begin
-                            if Confirm(CalcForwardFromStartDateQst) then
+                            if ConfirmManagement.GetResponse(CalcForwardFromStartDateQst, false) then
                                 Rec.CalcDueDate(Rec, 0);
                         end;
                     }
@@ -191,9 +193,10 @@ page 5138686 "BET FN Model Procedure Line"
 
                         trigger OnAction()
                         var
+                            ConfirmManagement: Codeunit "Confirm Management";
                             CalcBackwardFromDueDateQst: Label 'Calc backward from Due Date ("previous task" controls sequence)';
                         begin
-                            if Confirm(CalcBackwardFromDueDateQst) then
+                            if ConfirmManagement.GetResponse(CalcBackwardFromDueDateQst, false) then
                                 Rec.CalcDueDate(Rec, 1);
                         end;
                     }

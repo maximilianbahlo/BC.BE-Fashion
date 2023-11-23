@@ -118,6 +118,7 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         SrcAdvancedTextMgtHeader_LT: Record "BET FN Advanced Text Mgt Hdr";
         DstAdvancedTextMgtLine_LT: Record "BET FN Advanced Text Mgt Ln";
         SrcAdvancedTextMgtLine_LT: Record "BET FN Advanced Text Mgt Ln";
+        ConfirmManagement: Codeunit "Confirm Management";
         EditExistingTextsQst: Label 'There are already texts recorded. Do you want to edit this texts?';
         EditTextsQst: Label 'Do you want to edit the texts?';
         OverwriteTextsQst: Label 'There are already texts recorded. Do you want to overwrite this texts?';
@@ -135,7 +136,7 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
             if not Unconditionally_P then begin
                 Message(CreateFailureMessage(SrcArray_L));
                 if CheckAdvancedTextExist(DstRecRef_PRR, DstArray_L) then
-                    if Confirm(EditExistingTextsQst, true) then
+                    if ConfirmManagement.GetResponse(EditExistingTextsQst, true) then
                         EditAdvancedText(DstRecRef_PRR, false);
             end;
             exit;
@@ -143,7 +144,7 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
 
         if CheckAdvancedTextExist(DstRecRef_PRR, DstArray_L) then
             if not Unconditionally_P then begin
-                if Confirm(OverwriteTextsQst, false) then
+                if ConfirmManagement.GetResponse(OverwriteTextsQst, false) then
                     DeleteAdvancedText(DstRecRef_PRR, DstArray_L, DeleteManuallyTexts_P, SrcRecRef_PRR.Number());
             end else
                 DeleteAdvancedText(DstRecRef_PRR, DstArray_L, DeleteManuallyTexts_P, SrcRecRef_PRR.Number());
@@ -169,7 +170,7 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
         until SrcAdvancedTextMgtHeader_LT.Next() = 0;
 
         if not Unconditionally_P then
-            if Confirm(EditTextsQst, true) then
+            if ConfirmManagement.GetResponse(EditTextsQst, true) then
                 EditAdvancedText(DstRecRef_PRR, false);
     end;
 

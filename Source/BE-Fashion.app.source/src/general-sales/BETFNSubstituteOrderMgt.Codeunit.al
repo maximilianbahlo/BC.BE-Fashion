@@ -11,6 +11,7 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
         NewSalesHeader_LT: Record "Sales Header";
         TempSalesHeaderCreated_LTT: Record "Sales Header" temporary;
         NewSalesLine_LT: Record "Sales Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         ReleaseSalesDoc_LC: Codeunit "Release Sales Document";
         Window_L: Dialog;
         Count_L: Integer;
@@ -25,7 +26,7 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
             Count_L := SalesLine_PT.Count();
 
             if not HideDialog_P then
-                if not Confirm(StrSubstNo(CreateSubstituteOrdersQst, Count_L)) then
+                if not ConfirmManagement.GetResponse(StrSubstNo(CreateSubstituteOrdersQst, Count_L), false) then
                     exit;
 
             Window_L.Open(CreateSubstituteOrdersLbl);

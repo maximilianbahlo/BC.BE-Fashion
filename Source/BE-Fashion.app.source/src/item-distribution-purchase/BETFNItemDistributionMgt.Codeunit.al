@@ -990,6 +990,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         DistributionHeaderEx_LT: Record "BET FN Distribution Hdr Purch";
         DistributionLineEx_LT: Record "BET FN Distribution Line Purch";
         DistributionLineNew_LT: Record "BET FN Distribution Line Purch";
+        ConfirmManagement: Codeunit "Confirm Management";
         DeleteLinesQst: Label 'Lines existing. Delete them?';
         UserAbortErr: Label 'User abort.';
         YouCannotCopyDistributionIntoItselfErr: Label 'You cannot copy the distruibution into himself.';
@@ -1009,7 +1010,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
             DistributionLineNew_LT.Reset();
             DistributionLineNew_LT.SetRange("Distribution No.", DistributionHeader_PT."No.");
             if DistributionLineNew_LT.Count() <> 0 then
-                if Confirm(DeleteLinesQst, true) then
+                if ConfirmManagement.GetResponse(DeleteLinesQst, true) then
                     DistributionLineNew_LT.DeleteAll()
                 else
                     Error(UserAbortErr);
@@ -1828,6 +1829,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         NEWPurchaseHeader_LT: Record "Purchase Header";
         SourcePurchHead_LT: Record "Purchase Header";
         SourceOrderLine_LT: Record "Purchase Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         ReleasePurchaseDocument_LC: Codeunit "Release Purchase Document";
         BranchRecordRef_LRR: RecordRef;
         SizeRecordRef_LRR: RecordRef;
@@ -1894,7 +1896,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         if Empty_L then
             Error(NothingToPostErr);
 
-        if not Confirm(InputFinishedQst, false) then
+        if not ConfirmManagement.GetResponse(InputFinishedQst, false) then
             exit;
         // ... BEDAV MTH 01.07.15
 
@@ -2428,6 +2430,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         SizeDistributionLine_LT: Record "BET FN Distribution Line Purch";
         SalesHeader_LT: Record "Sales Header";
         SalesLine_LT: Record "Sales Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         BranchRecordRef_LRR: RecordRef;
         SizeRecordRef_LRR: RecordRef;
         BranchFieldRef_LFR: FieldRef;
@@ -2444,7 +2447,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
 
         DistributionHeader_PT.TestField(Stored, false);
 
-        if not Confirm(CreateICSalesOrdersQst, true, DistributionHeader_PT."No.") then
+        if not ConfirmManagement.GetResponse(StrSubstNo(CreateICSalesOrdersQst, DistributionHeader_PT."No."), true) then
             exit;
 
         BranchDistributionLine_LT.Reset();

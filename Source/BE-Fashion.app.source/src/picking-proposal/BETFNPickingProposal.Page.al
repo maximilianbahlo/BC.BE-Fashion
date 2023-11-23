@@ -184,13 +184,14 @@ page 5232717 "BET FN Picking Proposal"
                         PickingProposalPresFilter_LT: Record "BET FN Picking Prpsl Pres Fltr";
                         PickingProposalPreselection_LR: Report "BET FN Picking Proposal Presel";
                         PickingProposalMgt_LC: Codeunit "BET FN Picking Proposal Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         NotFinishedDocsContinueQst: Label 'There exist not finished documents. Continue anyway?';
                     begin
                         PickingProposalHeader_LT.Reset();
                         PickingProposalHeader_LT.SetFilter("No.", '<>%1', Rec."No.");
                         PickingProposalHeader_LT.SetFilter(Status, '<>%1', PickingProposalHeader_LT.Status::Finished);
                         if not PickingProposalHeader_LT.IsEmpty() then
-                            if not Confirm(NotFinishedDocsContinueQst) then
+                            if not ConfirmManagement.GetResponse(NotFinishedDocsContinueQst, false) then
                                 exit;
 
                         Clear(PickingProposalPreselection_LR);

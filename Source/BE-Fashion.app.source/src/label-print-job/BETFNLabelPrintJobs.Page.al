@@ -116,11 +116,12 @@ page 5079320 "BET FN Label Print Jobs"
     var
         BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header";
         BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         CreatePrintJobsQst: Label 'Do you want to release and print %1 label print jobs?', Comment = '%1 = No. of label print jobs';
     begin
         BETFNLabelPrintJobHeader.CopyFilters(Rec);
         BETFNLabelPrintJobHeader.SetFilter(Status, '%1|%2', BETFNLabelPrintJobHeader.Status::Open, BETFNLabelPrintJobHeader.Status::Released);
-        if Confirm(CreatePrintJobsQst, false, BETFNLabelPrintJobHeader.Count) then
+        if ConfirmManagement.GetResponse(StrSubstNo(CreatePrintJobsQst, BETFNLabelPrintJobHeader.Count()), false) then
             if BETFNLabelPrintJobHeader.FindSet(true) then
                 repeat
                     if BETFNLabelPrintJobHeader.Status = BETFNLabelPrintJobHeader.Status::Open then

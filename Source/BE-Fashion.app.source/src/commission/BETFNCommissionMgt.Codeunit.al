@@ -298,13 +298,14 @@ codeunit 5079326 "BET FN Commission Mgt"
     procedure SetSalesInvoiceCommissionBlocked(var SalesInvoiceHeader_PT: Record "Sales Invoice Header"; NoCommission_P: Boolean)
     var
         CommissionEntry_LT: Record "BET FN Commission Entry";
+        ConfirmManagement: Codeunit "Confirm Management";
         BlockInvoiceForCommissionQst: Label 'Do You really want to block invoice "%1" for commission?', Comment = '%1';
         InvoiceAlreadyCapturedErr: Label 'The invoice "%1" is already captured in calculation document "%2".', Comment = '%1 %2';
         ReleaseInvoiceForCommissionQst: Label 'Do You really want to release invoice "%1" for commission?', Comment = '%1';
     begin
         // beterna MTH 08.03.18
         if NoCommission_P then begin
-            if not Confirm(BlockInvoiceForCommissionQst, false, SalesInvoiceHeader_PT."No.") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(BlockInvoiceForCommissionQst, SalesInvoiceHeader_PT."No."), false) then
                 exit;
 
             CommissionEntry_LT.Reset();
@@ -322,7 +323,7 @@ codeunit 5079326 "BET FN Commission Mgt"
                 CommissionEntry_LT.ModifyAll("Document Comm. Blocked", true);
             end;
         end else begin
-            if not Confirm(ReleaseInvoiceForCommissionQst, false, SalesInvoiceHeader_PT."No.") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(ReleaseInvoiceForCommissionQst, SalesInvoiceHeader_PT."No."), false) then
                 exit;
 
             CommissionEntry_LT.Reset();
@@ -364,6 +365,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         CommissionCalculationHeader_LT: Record "BET FN Commission Calcu Hdr";
         CommissionCalculationLine_LT: Record "BET FN Commission Calcu Ln";
         ReplenishmentLocations_LT: Record "BET FN Replenishment Locations";
+        ConfirmManagement: Codeunit "Confirm Management";
         CommissionCalculation_LR: Report "BET FN Create Commission Calcu";
         FilterPage_LP: FilterPageBuilder;
         CalculationPeriodTxt: Label 'Calculation Period';
@@ -375,7 +377,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         // beterna MTH 08.03.18
         Agent_PT.SetRange("No Commission", false);
 
-        if not Confirm(GenerateCommissionDocumentForAgentsQst, true, Agent_PT.Count()) then
+        if not ConfirmManagement.GetResponse(StrSubstNo(GenerateCommissionDocumentForAgentsQst, Agent_PT.Count()), true) then
             Error(CancelledByUserErr);
 
         FilterPage_LP.AddRecord(OnlyPaidDocumentsTxt, Agent_LT);
@@ -431,6 +433,7 @@ codeunit 5079326 "BET FN Commission Mgt"
     var
         Agent_LT: Record "BET FN Agent";
         NewDocumentCommissionLine_LT: Record "BET FN Document Commission Ln";
+        ConfirmManagement: Codeunit "Confirm Management";
         AgentList_LP: Page "BET FN Agent List";
         CancelledByUserErr: Label 'Canceled by User.';
         CommissionLineCreatedMsg: Label 'Commission Line was created.';
@@ -445,7 +448,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         AgentList_LP.LookupMode(true);
         if AgentList_LP.RunModal() = Action::LookupOK then begin
             AgentList_LP.GetRecord(Agent_LT);
-            if not Confirm(CreateManualCommissionLineQst, true, Agent_LT.Code, Agent_LT.Description) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(CreateManualCommissionLineQst, Agent_LT.Code, Agent_LT.Description), true) then
                 Error(CancelledByUserErr);
 
             NewDocumentCommissionLine_LT.Init();
@@ -1594,6 +1597,7 @@ codeunit 5079326 "BET FN Commission Mgt"
     var
         Agent_LT: Record "BET FN Agent";
         CommissionLine_LT: Record "BET FN Commission Calcu Ln";
+        ConfirmManagement: Codeunit "Confirm Management";
         AccountDocumentCreatedErr: Label 'Account Document (%1 %2) created, yet.', Comment = '%1 %2';
         CreatePurchaseInvoiceQst: Label 'Would you like to create a purchase invoice from commission document?';
         CreateSalesCreditMemoQst: Label 'Would you like to create a sale credit memo from commission document?';
@@ -1618,10 +1622,10 @@ codeunit 5079326 "BET FN Commission Mgt"
             CommissionHeader_PT.Status::closed:
                 case Agent_LT."Accounting Type" of
                     Agent_LT."Accounting Type"::"Sales Credit Memo":
-                        if not Confirm(CreateSalesCreditMemoQst, false) then
+                        if not ConfirmManagement.GetResponse(CreateSalesCreditMemoQst, false) then
                             Error('');
                     Agent_LT."Accounting Type"::"Purchase Invoice":
-                        if not Confirm(CreatePurchaseInvoiceQst, false) then
+                        if not ConfirmManagement.GetResponse(CreatePurchaseInvoiceQst, false) then
                             Error('');
                     else
                         Error('');

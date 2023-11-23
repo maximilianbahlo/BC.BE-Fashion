@@ -41,6 +41,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         CorrectionEntryItem2_LT: Record "BET FN Correction Entry Item";
         CorrectionEntryItem_LT: Record "BET FN Correction Entry Item";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         ItemCorrection_LQ: Query "BET FN Item Correction";
         ContinueQst: Label 'Start Item Correction. Continue?';
         ItemCorrectionSuccessfulMsg: Label 'Item Correction sucessfull.';
@@ -53,7 +54,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         //           Tabelle Artikel, Feld "To Correct" NICHT in MDM Verteilung aufnehmen
 
         if AskQuestion_P then
-            if not Confirm(ContinueQst, false) then
+            if not ConfirmManagement.GetResponse(ContinueQst, false) then
                 exit;
 
         Clear(ItemCorrection_LQ);

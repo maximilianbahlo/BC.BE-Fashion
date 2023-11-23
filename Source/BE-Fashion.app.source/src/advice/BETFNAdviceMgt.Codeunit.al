@@ -771,6 +771,7 @@ codeunit 5079203 "BET FN Advice Mgt"
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
         PurchRcptHeader_LT: Record "Purch. Rcpt. Header";
         TempPurchRcptHeader_LTT: Record "Purch. Rcpt. Header" temporary;
+        ConfirmManagement: Codeunit "Confirm Management";
         IsHandled: Boolean;
         CancelAdviceQst: Label 'Would you like to cancel the completed Advice\Continue?';
         CancelledByUserErr: Label 'Cancelled by User.';
@@ -781,7 +782,7 @@ codeunit 5079203 "BET FN Advice Mgt"
             exit;
 
         //Storno Avis nur über AVIS
-        if not Confirm(CancelAdviceQst) then
+        if not ConfirmManagement.GetResponse(CancelAdviceQst, false) then
             Error(CancelledByUserErr);
 
         TempPurchRcptHeader_LTT.Reset();
@@ -1022,12 +1023,13 @@ codeunit 5079203 "BET FN Advice Mgt"
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         WhseRqst_LT: Record "Warehouse Request";
         GetSourceAdvices_LR: Report "BET FN Get Source Advices";
+        ConfirmManagement: Codeunit "Confirm Management";
         WhseReceiptCreated_L: Boolean;
         CancelledByUserErr: Label 'Canceled by user.';
         CreateWhseRecQst: Label 'Would you like to create a whs. receipt for advice %1?', Comment = '%1';
     begin
         if AskConfirm_P then
-            if not Confirm(StrSubstNo(CreateWhseRecQst, AdviceHeader_PT."No.")) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(CreateWhseRecQst, AdviceHeader_PT."No."), false) then
                 Error(CancelledByUserErr);
 
         FindWarehouseRequestForAdvice_FN(WhseRqst_LT, AdviceHeader_PT);

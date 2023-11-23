@@ -10,12 +10,13 @@ codeunit 5079246 "BET FN Gratification Mgt"
     var
         GratificationDetailLines_LT: Record "BET FN Gratification Dtl Lns";
         GratificationLine_LT: Record "BET FN Gratification Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         DocumentIsAlreadyFinishedMsg: Label 'The document is already finished.';
         DocumentIsAlreadyReleasedMsg: Label 'The document is already released.';
         NothingToReleaseMsg: Label 'There is nothing to release.';
         ReleaseDocumentQst: Label 'Do you really want to release the document?';
     begin
-        if not Confirm(ReleaseDocumentQst) then
+        if not ConfirmManagement.GetResponse(ReleaseDocumentQst, false) then
             exit;
 
         case GratificationHeader_PT.Status of

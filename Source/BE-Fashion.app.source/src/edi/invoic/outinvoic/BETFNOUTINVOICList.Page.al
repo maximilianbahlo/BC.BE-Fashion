@@ -355,9 +355,10 @@ page 5079423 "BET FN OUT INVOIC List"
                         OUTINVOICHeader_LT: Record "BET FN OUT INVOIC Header";
                         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
                         OUTINVOICMgt_LC: Codeunit "BET FN OUT INVOIC Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         ExportOutInvoicToFileQst: Label 'Should selected OUT INVOICE be exported to file?';
                     begin
-                        if Confirm(ExportOutInvoicToFileQst, false) then begin
+                        if ConfirmManagement.GetResponse(ExportOutInvoicToFileQst, false) then begin
                             CurrPage.SetSelectionFilter(OUTINVOICHeader_LT);
                             OUTINVOICHeader_LT.FindSet();
                             repeat

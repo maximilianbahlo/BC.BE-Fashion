@@ -189,12 +189,13 @@ page 5138687 "BET FN Model Procedure Card"
 
                 trigger OnAction()
                 var
+                    ConfirmManagement: Codeunit "Confirm Management";
                     CreateDocQst: Label 'Create document according to task %1?', Comment = '%1';
                     DefineShipmentDateErr: Label 'Define shipment date.';
                 begin
                     Rec.TestField(Status, Rec.Status::Open);
 
-                    if Confirm(CreateDocQst, false, Rec.Description) then begin
+                    if ConfirmManagement.GetResponse(StrSubstNo(CreateDocQst, Rec.Description), false) then begin
                         if SourceShipDate_G = 0D then
                             Error(DefineShipmentDateErr);
                         case Rec."Kind of receiver" of

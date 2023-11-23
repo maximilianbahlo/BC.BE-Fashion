@@ -202,6 +202,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
                 PurchaseLineBuffer_LT: Record "Purchase Line";
                 PurchaseLineFlags_LC: Codeunit "BET FN Purchase Line Flags";
                 WhseRcptLineFunctions_LC: Codeunit "BET FN Warehouse Rcpt Ln Funcs";
+                ConfirmManagement: Codeunit "Confirm Management";
                 SetOutstandingQtyToZeroQst: Label 'Do Your really want to set the outstanding quantity to "0"?';
             begin
                 TestField("Source Document", "Source Document"::"Purchase Order");
@@ -210,7 +211,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
                     //beterna MTH 15.02.17...
                     if CurrFieldNo <> 0 then
                         if "Qty. to Receive" + "Qty. Received" = 0 then
-                            if not Confirm(SetOutstandingQtyToZeroQst, false) then
+                            if not ConfirmManagement.GetResponse(SetOutstandingQtyToZeroQst, false) then
                                 Error('');
                     //...beterna MTH 15.02.17
 

@@ -386,10 +386,11 @@ page 5079458 "BET FN IN ORDERS"
                     var
                         INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
                         INORDERSMgt_LC: Codeunit "BET FN IN ORDERS Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         CheckQst: Label 'Check %1 %2?', Comment = '%1 %2';
                     begin
                         CurrPage.SetSelectionFilter(INORDERSHeader_LT);
-                        if Confirm(CheckQst, false, Rec.TableCaption(), Rec."No.") then
+                        if ConfirmManagement.GetResponse(StrSubstNo(CheckQst, Rec.TableCaption(), Rec."No."), false) then
                             INORDERSMgt_LC.BatchCheckINORDERS(INORDERSHeader_LT);
                         CurrPage.Update(false);
                     end;
@@ -410,10 +411,11 @@ page 5079458 "BET FN IN ORDERS"
                     var
                         INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
                         INORDERSMgt_LC: Codeunit "BET FN IN ORDERS Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         CreateSalesOrderQst: Label 'Create a Sales Order from %1 %2?', Comment = '%1 %2';
                     begin
                         CurrPage.SetSelectionFilter(INORDERSHeader_LT);
-                        if Confirm(CreateSalesOrderQst, false, Rec.TableCaption(), Rec."No.") then
+                        if ConfirmManagement.GetResponse(StrSubstNo(CreateSalesOrderQst, Rec.TableCaption(), Rec."No."), false) then
                             INORDERSMgt_LC.BatchProcessInORDERS(INORDERSHeader_LT, false);
                     end;
                 }
@@ -428,10 +430,11 @@ page 5079458 "BET FN IN ORDERS"
                     var
                         INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
                         INORDERSMgt_LC: Codeunit "BET FN IN ORDERS Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         CreateSalesOrderQst: Label 'Create a Sales Order from %1 %2?', Comment = '%1 %2';
                     begin
                         CurrPage.SetSelectionFilter(INORDERSHeader_LT);
-                        if Confirm(CreateSalesOrderQst, false, Rec.TableCaption(), Rec."No.") then
+                        if ConfirmManagement.GetResponse(StrSubstNo(CreateSalesOrderQst, Rec.TableCaption(), Rec."No."), false) then
                             INORDERSMgt_LC.BatchProcessInORDERS(INORDERSHeader_LT, false);
                     end;
                 }

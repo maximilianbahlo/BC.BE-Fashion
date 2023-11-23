@@ -141,12 +141,13 @@ table 5079274 "BET FN Location Attr Category"
         TempCategoryLocationAttributeValue: Record "BET FN Loc Attr Value" temporary;
         CategoryLocation: Record Location;
         LocationAttributeManagement: Codeunit "BET FN Loc Attr Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         DeleteLocationInheritedAttributes: Boolean;
     begin
         CategoryLocation.SetRange("BET FN Location Category Code", Code);
         if CategoryLocation.IsEmpty() then
             exit;
-        DeleteLocationInheritedAttributes := Confirm(StrSubstNo(DeleteLocationInheritedAttributesQst, Code));
+        DeleteLocationInheritedAttributes := ConfirmManagement.GetResponse(StrSubstNo(DeleteLocationInheritedAttributesQst, Code), false);
         if DeleteLocationInheritedAttributes then
             TempCategoryLocationAttributeValue.LoadCategoryAttributesFactBoxData(Code);
         if CategoryLocation.Find('-') then

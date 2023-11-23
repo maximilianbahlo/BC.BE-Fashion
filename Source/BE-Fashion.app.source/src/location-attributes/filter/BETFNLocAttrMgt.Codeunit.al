@@ -179,6 +179,7 @@ codeunit 5079294 "BET FN Loc Attr Mgt"
     var
         TempLocationAttributeValueToDelete: Record "BET FN Loc Attr Value" temporary;
         TempLocationAttributeValueToInsert: Record "BET FN Loc Attr Value" temporary;
+        ConfirmManagement: Codeunit "Confirm Management";
     begin
         GenerateAttributesToInsertAndToDelete(
           TempLocationAttributeValueToInsert, TempLocationAttributeValueToDelete, NewLocationCategoryCode, OldLocationCategoryCode);
@@ -187,7 +188,7 @@ codeunit 5079294 "BET FN Loc Attr Mgt"
             if not GuiAllowed then
                 DeleteLocationAttributeValueMapping(Location, TempLocationAttributeValueToDelete)
             else
-                if Confirm(StrSubstNo(DeleteAttributesInheritedFromOldCategoryQst, OldLocationCategoryCode)) then
+                if ConfirmManagement.GetResponse(StrSubstNo(DeleteAttributesInheritedFromOldCategoryQst, OldLocationCategoryCode), false) then
                     DeleteLocationAttributeValueMapping(Location, TempLocationAttributeValueToDelete);
 
         if not TempLocationAttributeValueToInsert.IsEmpty() then
@@ -270,6 +271,7 @@ codeunit 5079294 "BET FN Loc Attr Mgt"
     var
         TempLocationAttributeValueToDelete: Record "BET FN Loc Attr Value" temporary;
         TempLocationAttributeValueToInsert: Record "BET FN Loc Attr Value" temporary;
+        ConfirmManagement: Codeunit "Confirm Management";
     begin
         GenerateAttributeDifference(TempNewLocationAttributeValue, TempOldLocationAttributeValue, TempLocationAttributeValueToInsert);
         GenerateAttributeDifference(TempOldLocationAttributeValue, TempNewLocationAttributeValue, TempLocationAttributeValueToDelete);
@@ -278,7 +280,7 @@ codeunit 5079294 "BET FN Loc Attr Mgt"
             if not GuiAllowed then
                 DeleteCategoryLocationsAttributeValueMapping(TempLocationAttributeValueToDelete, LocationCategoryCode)
             else
-                if Confirm(StrSubstNo(DeleteLocationInheritedParentCategoryAttributesQst, LocationCategoryCode, OldLocationCategoryCode)) then
+                if ConfirmManagement.GetResponse(StrSubstNo(DeleteLocationInheritedParentCategoryAttributesQst, LocationCategoryCode, OldLocationCategoryCode), false) then
                     DeleteCategoryLocationsAttributeValueMapping(TempLocationAttributeValueToDelete, LocationCategoryCode);
 
         if not TempLocationAttributeValueToInsert.IsEmpty() then

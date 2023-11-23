@@ -369,9 +369,10 @@ page 5407529 "BET FN Customer Structure List"
                 trigger OnAction()
                 var
                     CustomerStructureMgt_LC: Codeunit "BET FN Customer Structure Mgt";
+                    ConfirmManagement: Codeunit "Confirm Management";
                     RefreshQst: Label 'Refresh?';
                 begin
-                    if Confirm(RefreshQst) then begin
+                    if ConfirmManagement.GetResponse(RefreshQst, false) then begin
                         Rec.Reset();
                         Rec.DeleteAll();
                         CustomerStructureMgt_LC.SetFilters(CustNoFilter_G,

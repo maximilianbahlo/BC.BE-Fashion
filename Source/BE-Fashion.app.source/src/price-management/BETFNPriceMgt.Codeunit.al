@@ -338,6 +338,7 @@ codeunit 5079252 "BET FN Price Mgt"
         VATPostingSetup: Record "VAT Posting Setup";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        ConfirmManagement: Codeunit "Confirm Management";
         IsHandled: Boolean;
         NextEntryNo: Integer;
         AlreadyReleasedMsg: Label '%1 %2 is already released.', Comment = '%1, %2';
@@ -371,7 +372,7 @@ codeunit 5079252 "BET FN Price Mgt"
             PriceManagement_PT.Status::Processed:
                 begin
                     if not HideDialog_G then
-                        if not Confirm(StrSubstNo(DoYouWantToReleaseQst, PriceManagement_PT.TableCaption(), PriceManagement_PT."No."), false) then
+                        if not ConfirmManagement.GetResponse(StrSubstNo(DoYouWantToReleaseQst, PriceManagement_PT.TableCaption(), PriceManagement_PT."No."), false) then
                             exit;
 
                     // Check if new sales price = 0 for item exists 
@@ -421,6 +422,7 @@ codeunit 5079252 "BET FN Price Mgt"
     procedure ReopenPriceManagement(var PriceManagement_PT: Record "BET FN Price Mgt Header")
     var
         PriceManagementLine_LT: Record "BET FN Price Mgt Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         IsHandled: Boolean;
         ChangeStatusQst: Label 'Do you really want to change the status from %1 to %2?', Comment = '%1 %2';
         IsAlreadyReleasedErr: Label '%1 %2 is already released.', Comment = '%1 %2';
@@ -434,7 +436,7 @@ codeunit 5079252 "BET FN Price Mgt"
             PriceManagement_PT.Status::Processed:
                 begin
                     if not HideDialog_G then
-                        if not Confirm(StrSubstNo(ChangeStatusQst, PriceManagement_PT.TableCaption(), PriceManagement_PT."No."), false) then
+                        if not ConfirmManagement.GetResponse(StrSubstNo(ChangeStatusQst, PriceManagement_PT.TableCaption(), PriceManagement_PT."No."), false) then
                             exit;
 
                     PriceManagement_PT.Status := PriceManagement_PT.Status::Open;
@@ -459,6 +461,7 @@ codeunit 5079252 "BET FN Price Mgt"
     procedure FinishProcessing(var PriceManagement_PT: Record "BET FN Price Mgt Header")
     var
         PriceManagementLine_LT: Record "BET FN Price Mgt Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         IsHandled: Boolean;
         AlreadyReleasedErr: Label '%1 %2 is already released.', Comment = '%1 %2';
         FinishProcessingQst: Label 'Do you really want to finish the processing of %1 %2?', Comment = '%1 %2';
@@ -472,7 +475,7 @@ codeunit 5079252 "BET FN Price Mgt"
             PriceManagement_PT.Status::Open:
                 begin
                     if not HideDialog_G then
-                        if not Confirm(StrSubstNo(FinishProcessingQst, PriceManagement_PT.TableCaption(), PriceManagement_PT."No."), false) then
+                        if not ConfirmManagement.GetResponse(StrSubstNo(FinishProcessingQst, PriceManagement_PT.TableCaption(), PriceManagement_PT."No."), false) then
                             exit;
 
                     // Check if new sales price = 0 for item exists 
@@ -688,6 +691,7 @@ codeunit 5079252 "BET FN Price Mgt"
     procedure CheckIfZeroPosting(PriceManagement_PT: Record "BET FN Price Mgt Header"): Boolean
     var
         PriceMgtDetailLine_LT: Record "BET FN Price Mgt Detail Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         PerformItemReductionQst: Label 'This document contain items which will be reduced to 0.\\Is this correct and shall the reduction be performed?';
     begin
         // Check if new sales price = 0 for item exists 
@@ -696,7 +700,7 @@ codeunit 5079252 "BET FN Price Mgt"
         PriceMgtDetailLine_LT.SetRange(Value, 0);
         if not PriceMgtDetailLine_LT.IsEmpty() then
             if not HideDialog_G then
-                if not Confirm(PerformItemReductionQst, false) then
+                if not ConfirmManagement.GetResponse(PerformItemReductionQst, false) then
                     exit(false)
                 else
                     exit(true)
@@ -1695,6 +1699,7 @@ codeunit 5079252 "BET FN Price Mgt"
     /// <param name="Complete">If true the status will be set to Completed, if false it will be set to Open</param>
     procedure CompleteOpenYesNo(var BETFNPriceNotifBuffer: Record "BET FN Price Notif. Buffer"; Complete: Boolean)
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         Selection: Integer;
         CompleteAllLocationQst: Label 'Do you want to complete all Price Managements for Location %1?', Comment = '%1 = Location Code';
         OpenAllLocationQst: Label 'Do you want to open all Price Managements for Location %1?', Comment = '%1 = Location Code';
@@ -1715,7 +1720,7 @@ codeunit 5079252 "BET FN Price Mgt"
 
                     // If the user confirms that they want to complete/open all Price Mgts for that Location then all Entries
                     // for that Location will be Completed/Open
-                    if Dialog.Confirm(StrSubstNo(AllLocationQst, BETFNPriceNotifBuffer."Location Code")) then begin
+                    if ConfirmManagement.GetResponse(StrSubstNo(AllLocationQst, BETFNPriceNotifBuffer."Location Code"), false) then begin
                         BETFNPriceNotifBuffer.SetRange("Location Code", BETFNPriceNotifBuffer."Location Code");
                         if Complete then begin
                             BETFNPriceNotifBuffer.ModifyAll(Status, BETFNPriceNotifBuffer.Status::Completed);
@@ -1866,6 +1871,7 @@ codeunit 5079252 "BET FN Price Mgt"
     /// <param name="Complete">If true the status will be set to Completed, if false it will be set to Open</param>
     procedure CompleteOpenSelection(var BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry"; Complete: Boolean)
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         CompleteQst: Label 'Do you want to complete labeling for %1 Price Notifications?', Comment = '%1 = number of Price Notifications';
         OpenQst: Label 'Do you want to open labeling for %1 Price Notifications?', Comment = '%1 = number of Price Notifications';
         Qst: Text;
@@ -1875,7 +1881,7 @@ codeunit 5079252 "BET FN Price Mgt"
         else
             Qst := OpenQst;
 
-        if Confirm(Qst, false, BETFNPriceNotifEntry.Count()) then begin
+        if ConfirmManagement.GetResponse(StrSubstNo(Qst, BETFNPriceNotifEntry.Count()), false) then begin
             BETFNPriceNotifEntry.LockTable();
             if not BETFNPriceNotifEntry.IsEmpty() then
                 if Complete then

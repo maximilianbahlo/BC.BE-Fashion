@@ -137,6 +137,7 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
     var
         DstValueAddedServicesAssigned_LT: Record "BET FN Value Added Serv. Ass.";
         SrcValueAddedServicesAssigned_LT: Record "BET FN Value Added Serv. Ass.";
+        ConfirmManagement: Codeunit "Confirm Management";
         EditRecordedServices_Qst: Label 'There are already services recorded. Do you want to edit these services?';
         EditServices_Qst: Label 'Do you want to edit the services?';
         OverwriteRecords_Qst: Label 'There are already services recorded. Do you want to overwrite these services?';
@@ -147,14 +148,14 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
             if not Unconditionally_P then
                 // Message(CreateFailureMessage(SrcArray_L));
                 if CheckVASExists(DstRecRef_PRR) then
-                    if Confirm(EditRecordedServices_Qst, true) then
+                    if ConfirmManagement.GetResponse(EditRecordedServices_Qst, true) then
                         EditValueAddedServices(DstRecRef_PRR, false, false);
             exit;
         end;
 
         if CheckVASExists(DstRecRef_PRR) then
             if not Unconditionally_P then begin
-                if Confirm(OverwriteRecords_Qst, false) then
+                if ConfirmManagement.GetResponse(OverwriteRecords_Qst, false) then
                     DeleteValueAddedService(DstRecRef_PRR, SrcRecRef_PRR.Number);
             end else
                 DeleteValueAddedService(DstRecRef_PRR, SrcRecRef_PRR.Number);
@@ -173,7 +174,7 @@ codeunit 5594070 "BET FN Value Added Serv. Mgt."
         until SrcValueAddedServicesAssigned_LT.Next() = 0;
 
         if not Unconditionally_P then
-            if Confirm(EditServices_Qst, true) then
+            if ConfirmManagement.GetResponse(EditServices_Qst, true) then
                 EditValueAddedServices(DstRecRef_PRR, false, false);
     end;
 

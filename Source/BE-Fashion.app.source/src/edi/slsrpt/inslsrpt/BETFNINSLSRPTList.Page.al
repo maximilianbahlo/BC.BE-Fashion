@@ -190,12 +190,13 @@ page 5079469 "BET FN IN SLSRPT List"
                     INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
                     BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
                     INSLSRPTMgt_LC: Codeunit "BET FN IN SLSRPT Mgt";
+                    ConfirmManagement: Codeunit "Confirm Management";
                     CheckInSlsrptDocQst: Label 'Check %1 IN SLSRPT Documents?', Comment = '%1';
                     RecordVariant: Variant;
                 begin
                     INSLSRPTHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(INSLSRPTHeader_LT);
-                    if Confirm(CheckInSlsrptDocQst, false, INSLSRPTHeader_LT.Count(), Rec."No.") then begin
+                    if ConfirmManagement.GetResponse(StrSubstNo(CheckInSlsrptDocQst, INSLSRPTHeader_LT.Count(), Rec."No."), false) then begin
                         //INSLSRPTMgt_LC.BatchCheckINSLSRPT(INSLSRPTHeader_LT);
                         BETFNEDISetup.Get();
                         BETFNEDISetup.TestField("SLSRPT Message name");
@@ -225,13 +226,14 @@ page 5079469 "BET FN IN SLSRPT List"
                     INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
                     BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
                     INSLSRPTMgt_LC: Codeunit "BET FN IN SLSRPT Mgt";
+                    ConfirmManagement: Codeunit "Confirm Management";
                     ProcessInSlsrptDocQst: Label 'Do you want to process %1 IN SLSRPT Documents?', Comment = '%1';
                     RecordVariant: Variant;
                 begin
                     INSLSRPTHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(INSLSRPTHeader_LT);
 
-                    if Confirm(ProcessInSlsrptDocQst, false, INSLSRPTHeader_LT.Count(), Rec."No.") then begin
+                    if ConfirmManagement.GetResponse(StrSubstNo(ProcessInSlsrptDocQst, INSLSRPTHeader_LT.Count(), Rec."No."), false) then begin
                         //INSLSRPTMgt_LC.BatchProcessInSLSRPT(INSLSRPTHeader_LT, false);
                         BETFNEDISetup.Get();
                         BETFNEDISetup.TestField("SLSRPT Message name");
@@ -255,13 +257,14 @@ page 5079469 "BET FN IN SLSRPT List"
                     INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
                     BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
                     INSLSRPTMgt_LC: Codeunit "BET FN IN SLSRPT Mgt";
+                    ConfirmManagement: Codeunit "Confirm Management";
                     ProcessInSlsrptDocQst: Label 'Do you want to process %1 IN SLSRPT Documents?', Comment = '%1';
                     RecordVariant: Variant;
                 begin
                     INSLSRPTHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(INSLSRPTHeader_LT);
 
-                    if Confirm(ProcessInSlsrptDocQst, false, INSLSRPTHeader_LT.Count(), Rec."No.") then begin
+                    if ConfirmManagement.GetResponse(StrSubstNo(ProcessInSlsrptDocQst, INSLSRPTHeader_LT.Count(), Rec."No."), false) then begin
                         //INSLSRPTMgt_LC.BatchProcessInSLSRPT(INSLSRPTHeader_LT, false);
                         BETFNEDISetup.Get();
                         BETFNEDISetup.TestField("SLSRPT Message name");

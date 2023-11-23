@@ -20,9 +20,10 @@ codeunit 5407674 "BET FN Picking Carriage Funcs"
 
     procedure ClearUserOnPickingCarriage(var PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header")
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         RemoveUserQst: Label 'Really remove user from picking carriage?';
     begin
-        if not Confirm(RemoveUserQst, false) then
+        if not ConfirmManagement.GetResponse(RemoveUserQst, false) then
             exit;
         PickingCarriageHeader_PT."User-ID Picking" := '';
         PickingCarriageHeader_PT.Modify();

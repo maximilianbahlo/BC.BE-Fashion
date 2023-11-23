@@ -254,6 +254,7 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
         BETFNPackagePreacquLine: Record "BET FN Package Preacqu. Line";
         BETFNPackagePreacquLot: Record "BET FN Package Preacqu. Lot";
         BETFNPackagePreacquUnit: Record "BET FN Package Preacqu. Unit";
+        ConfirmManagement: Codeunit "Confirm Management";
         StatusFinishedErr: Label 'You cannot reset the status because the document has already been completed.';
         StatusProcessPackQst: Label 'Do you really want to reopen the document? The Assignment of internal packages will be deleted.';
         StatusPurchOrdersAssQst: Label 'Do you really want to reopen the document? The Assignments of purchase orders and packaging units will be deleted.';
@@ -266,7 +267,7 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
 
             BETFNPackagePreacquHeader.Status::"Purchase Orders Assigned":
                 begin
-                    if not Confirm(StatusPurchOrdersAssQst) then
+                    if not ConfirmManagement.GetResponse(StatusPurchOrdersAssQst, false) then
                         exit;
 
                     BETFNPackagePrePurchO.Reset();
@@ -296,7 +297,7 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
 
             BETFNPackagePreacquHeader.Status::"Processing Packages":
                 begin
-                    if not Confirm(StatusProcessPackQst) then
+                    if not ConfirmManagement.GetResponse(StatusProcessPackQst, false) then
                         exit;
 
                     BETFNPackagePreacquHeader.TestField("Input by Scanning", false);
@@ -455,6 +456,7 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
         PurchaseLine: Record "Purchase Line";
         TempPurchaseLine: Record "Purchase Line" temporary;
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         HideDialog: Boolean;
         IsHandled: Boolean;
         OutstQty: Decimal;
@@ -472,7 +474,7 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
             exit;
 
         if not HideDialog then
-            if not Confirm(CreateWhseRcptPackagesQst, false, BETFNPackagePreacquHeader."No.") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(CreateWhseRcptPackagesQst, BETFNPackagePreacquHeader."No."), false) then
                 exit;
 
         BETFNPackagePreSetup.Get();
@@ -484,7 +486,7 @@ codeunit 5581063 "BET FN Package Pre. Mgt."
         BETFNPackagePreacquUnit.CalcSums("Quantity to Pack", "Quantity Packed");
         if BETFNPackagePreacquUnit."Quantity Packed" < BETFNPackagePreacquUnit."Quantity to Pack" then
             if not HideDialog then
-                if not Confirm(QuantityPackedQst) then
+                if not ConfirmManagement.GetResponse(QuantityPackedQst, false) then
                     exit;
 
         if not TempPurchaseLine.IsTemporary then

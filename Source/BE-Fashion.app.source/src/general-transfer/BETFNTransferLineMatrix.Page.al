@@ -1256,11 +1256,12 @@ page 5079368 "BET FN Transfer Line Matrix"
     local procedure DisbandMatrix(AskConfirm_P: Boolean)
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         DisbandMatrixQst: Label 'Would you like to disband the Matrix?';
     begin
         //BEDAV SF 18.03.16
         if AskConfirm_P then
-            if not Confirm(DisbandMatrixQst) then
+            if not ConfirmManagement.GetResponse(DisbandMatrixQst, false) then
                 exit;
         MatrixMgt_LC.DisbandMatrixIntoTransferLine(TempMatrixBuffer_GTT, TransferLine_GT);
 

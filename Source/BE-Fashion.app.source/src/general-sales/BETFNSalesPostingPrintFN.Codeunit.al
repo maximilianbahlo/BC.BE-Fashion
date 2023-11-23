@@ -95,7 +95,7 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
             SalesHeader."Document Type"::Order:
                 // beterna MTH 14.09.18... #1206
                 if SalesHeader."BET FN Transfer Customer" then
-                    if not Confirm(PostTransferQst, false, SalesHeader."Location Code", SalesHeader."BET FN Transfer Cust Loc Code") then
+                    if not ConfirmManagement.GetResponse(StrSubstNo(PostTransferQst, SalesHeader."Location Code", SalesHeader."BET FN Transfer Cust Loc Code"), false) then
                         exit
                     else begin
                         // ...beterna MTH 14.09.18
@@ -112,7 +112,7 @@ codeunit 5138680 "BET FN Sales Posting Print FN"
                     SalesHeader.TestField(SalesHeader."BET FN Intercompany Source Co", '');
                     // IC
                     if SalesHeader."BET FN Transfer Customer" then
-                        if not Confirm(PostTransferQst, false, SalesHeader."BET FN Transfer Cust Loc Code", SalesHeader."Location Code") then
+                        if not ConfirmManagement.GetResponse(StrSubstNo(PostTransferQst, SalesHeader."BET FN Transfer Cust Loc Code", SalesHeader."Location Code"), false) then
                             exit
                         else begin
                             // ...beterna MTH 14.09.18

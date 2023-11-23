@@ -132,10 +132,11 @@ page 5079374 "BET FN NOS Proposal"
 
     procedure Numbering(WithConfirm_P: Boolean)
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         RenumberPriceListQst: Label 'Renumber the price list?';
     begin
         if WithConfirm_P then
-            if not Confirm(RenumberPriceListQst, false) then
+            if not ConfirmManagement.GetResponse(RenumberPriceListQst, false) then
                 exit;
         PriceLine_GT.Reset();
         PriceLine_GT.SetRange("Document No.", Rec."No.");

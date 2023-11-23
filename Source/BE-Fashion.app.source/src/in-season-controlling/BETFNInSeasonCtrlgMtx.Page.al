@@ -733,6 +733,7 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                         GrossSalesPriceRedLine_LT: Record "BET FN Price Mgt Line";
                         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
                         ControllingMatrixMgt_LC: Codeunit "BET FN In Season Ctrlg Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         CreateReduction_L: Boolean;
                         UpdateReduction_L: Boolean;
                         ProposeGrossSalesPriceValue_L: Decimal;
@@ -761,7 +762,7 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                                 then begin
 
                                     if ProposeGrossSalesPriceValue_L <> TempControllingMatrix2_LTT."New Gr. Sales Price" then begin
-                                        if Confirm(StrSubstNo(UpdateReductionQst, TempControllingMatrix2_LTT."Item No.", TempControllingMatrix2_LTT."Colour Code",
+                                        if ConfirmManagement.GetResponse(StrSubstNo(UpdateReductionQst, TempControllingMatrix2_LTT."Item No.", TempControllingMatrix2_LTT."Colour Code",
                                                    TempControllingMatrix2_LTT."New Gr. Sales Price", ProposeGrossSalesPriceValue_L), false)
                                         then begin
                                             UpdateReduction_L := true;
@@ -1196,6 +1197,7 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
 
     procedure GOnAfterValidate(VarType_L: Option ItemNo,Colour,CompressionType,Summary,Season,Vendor,ItemCategory,PurchaseArea,SeasonType,,,,,Location,,Company,StartDate,PriceGroup)
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         ConfirmBoolean_L: Boolean;
         RecalculateDataQst: Label 'The filter criterias have changed. The data has to be recalculated.\\Continue and recalculate data?';
     begin
@@ -1209,7 +1211,7 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
         end;
 
         if ConfirmBoolean_L then
-            if Confirm(RecalculateDataQst, false) then
+            if ConfirmManagement.GetResponse(RecalculateDataQst, false) then
                 CallMatrixCreation();
     end;
 
@@ -1224,6 +1226,7 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
     var
         InSeasonControllingMatrix_LTT: Record "BET FN In Season Ctrlg Mtx";
         InSeasonControllingMgt_LC: Codeunit "BET FN In Season Ctrlg Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         OvertakeChangedValuesQst: Label 'There exist records with changed values for %1. Do you want to take over the changed values to price depreciations?', Comment = '%1';
     begin
         if EntriesModified_G then begin
@@ -1231,7 +1234,7 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
             Rec.SetRange("Record Modified", true);
             Rec.SetFilter("New Gr. Sales Price", '>%1', 0);
             if Rec.Find('-') then begin
-                if Confirm(StrSubstNo(OvertakeChangedValuesQst, Rec.FieldCaption("New Gr. Sales Price")), false) then
+                if ConfirmManagement.GetResponse(StrSubstNo(OvertakeChangedValuesQst, Rec.FieldCaption("New Gr. Sales Price")), false) then
                     repeat
                         Clear(InSeasonControllingMgt_LC);
                         Clear(InSeasonControllingMatrix_LTT);

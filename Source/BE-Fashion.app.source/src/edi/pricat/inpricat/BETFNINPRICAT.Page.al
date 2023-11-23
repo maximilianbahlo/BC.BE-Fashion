@@ -164,11 +164,12 @@ page 5079450 "BET FN IN PRICAT"
                         BETFNEDISetup: Record "BET FN EDI Setup";
                         BETFNINPRICATHeader: Record "BET FN IN PRICAT Header";
                         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         //INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
                         CreateConversionsQst: Label 'Check %1 %2 and create possible conversions?', Comment = '%1 %2';
                         RecordVariant: Variant;
                     begin
-                        if Confirm(CreateConversionsQst, false, Rec.TableCaption(), Rec."No.") then begin
+                        if ConfirmManagement.GetResponse(StrSubstNo(CreateConversionsQst, Rec.TableCaption(), Rec."No."), false) then begin
                             //INPRICATMgt_LC.CheckINPRICAT(Rec);
                             BETFNEDISetup.Get();
                             BETFNEDISetup.TestField("PRICAT Message Name");

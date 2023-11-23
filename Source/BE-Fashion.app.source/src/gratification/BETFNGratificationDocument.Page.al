@@ -207,10 +207,11 @@ page 5079244 "BET FN Gratification Document"
                     trigger OnAction()
                     var
                         PostGratification_LC: Codeunit "BET FN Posting Gratification";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         PostDocumentQst: Label 'Post gratification document %1?', Comment = '%1';
                     begin
                         Clear(PostGratification_LC);
-                        if not Confirm(PostDocumentQst, true, Rec."No.") then
+                        if not ConfirmManagement.GetResponse(StrSubstNo(PostDocumentQst, Rec."No."), true) then
                             exit;
                         PostGratification_LC.Run(Rec);
                     end;

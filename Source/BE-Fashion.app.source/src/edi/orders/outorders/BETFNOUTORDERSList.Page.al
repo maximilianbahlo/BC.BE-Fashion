@@ -239,9 +239,10 @@ page 5079463 "BET FN OUT ORDERS List"
                         OUTORDERSHeader_LT: Record "BET FN OUT ORDERS Header";
                         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
                         OUTORDERSMgt_LC: Codeunit "BET FN OUT ORDERS Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         ExportOutOrdersToFileQst: Label 'Should selected OUT ORDERS be exported to file?';
                     begin
-                        if Confirm(ExportOutOrdersToFileQst, false) then begin
+                        if ConfirmManagement.GetResponse(ExportOutOrdersToFileQst, false) then begin
                             CurrPage.SetSelectionFilter(OUTORDERSHeader_LT);
                             OUTORDERSHeader_LT.FindSet();
                             repeat

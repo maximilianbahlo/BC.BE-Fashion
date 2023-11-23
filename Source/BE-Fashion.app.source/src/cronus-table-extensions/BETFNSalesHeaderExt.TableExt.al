@@ -532,6 +532,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             trigger OnValidate()
             var
                 BETFNDocumentCommissionLn: Record "BET FN Document Commission Ln";
+                ConfirmManagement: Codeunit "Confirm Management";
                 UpdateSalesLines: Boolean;
                 RecreateProvLinesMsg: Label 'If you change %1, the existing commission lines will be deleted and new commission lines based on the new information on the header will be created.\\Do you want to continue?', Comment = '%1: FieldCaption';
             begin
@@ -549,7 +550,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
                         if GetHideValidationDialog() then
                             UpdateSalesLines := true
                         else
-                            UpdateSalesLines := Dialog.Confirm(RecreateProvLinesMsg, false, Rec.FieldCaption("BET FN Agent No"));
+                            UpdateSalesLines := ConfirmManagement.GetResponse(StrSubstNo(RecreateProvLinesMsg, Rec.FieldCaption("BET FN Agent No")), false);
                 end;
 
                 if UpdateSalesLines then

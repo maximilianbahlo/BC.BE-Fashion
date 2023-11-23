@@ -1384,6 +1384,7 @@ page 5138669 "BET FN Planning View OTB"
         PlanDoc_LT: Record "BET FN Planning Document";
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
+        ConfirmManagement: Codeunit "Confirm Management";
         time1_L: DateTime;
         time2_L: DateTime;
         // msg_L: Text[250];
@@ -1436,12 +1437,12 @@ page 5138669 "BET FN Planning View OTB"
           msg_L := Text001_L
         else
           msg_L := StrSubstNo(Text002_L, Format(PlanDoc_LT."Last Update Control Doc."));
-        if Confirm(msg_L, false, PlanDoc_LT."Last Update Control Doc.") then begin
+        if ConfirmManagement.GetResponse(StrSubstNo(msg_L, PlanDoc_LT."Last Update Control Doc."), false) then begin
           UpdateOTB();
         end;
         */
         if PlanDoc_LT."Last Update Control Doc." = 0DT then
-            if Confirm(UpdateDocumentQst, false, PlanDoc_LT."Last Update Control Doc.") then
+            if ConfirmManagement.GetResponse(StrSubstNo(UpdateDocumentQst, PlanDoc_LT."Last Update Control Doc."), false) then
                 UpdateOTB();
 
         time2_L := CurrentDateTime();
@@ -2136,9 +2137,10 @@ page 5138669 "BET FN Planning View OTB"
     var
         PlanView_LT: Record "BET FN Planning View";
         CalcTopDown_LC: Codeunit "BET FN Calculate Top Down";
+        ConfirmManagement: Codeunit "Confirm Management";
         CalcTopDownQst: Label 'Calculate top-down?';
     begin
-        if Confirm(CalcTopDownQst, true) then begin
+        if ConfirmManagement.GetResponse(CalcTopDownQst, true) then begin
             PlanView_LT.Reset();
             PlanView_LT.SetRange("Planning Document No.", Rec."Planning Document No.");
             PlanView_LT.SetRange("Planning Document Level", Rec."Planning Document Level");
@@ -2200,6 +2202,7 @@ page 5138669 "BET FN Planning View OTB"
     var
         PlanDoc_LT: Record "BET FN Planning Document";
         CalcRefValue_LC: Codeunit "BET FN Reference Value Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         CalcRefValueQst: Label 'Calculate reference values?';
         DocumentReleasedErr: Label 'Document is already released';
     begin
@@ -2207,7 +2210,7 @@ page 5138669 "BET FN Planning View OTB"
             if PlanDoc_LT.Status <> PlanDoc_LT.Status::Open then
                 Error(DocumentReleasedErr)
             else
-                if Confirm(CalcRefValueQst, false) then
+                if ConfirmManagement.GetResponse(CalcRefValueQst, false) then
                     CalcRefValue_LC.CalcReferenceValueCube(PlanDoc_LT);
     end;
 
@@ -2586,10 +2589,11 @@ page 5138669 "BET FN Planning View OTB"
     var
         PlanDoc_LT: Record "BET FN Planning Document";
         ControlDocMgt_LC: Codeunit "BET FN Control Document Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         UpdateQst: Label 'Update %1?', Comment = '%1';
     begin
         //### komplette Aktualisierung des Kontrollbelegs
-        if not Confirm(UpdateQst, false, ControlDocMgt_LC.GetDescriptionOTB()) then
+        if not ConfirmManagement.GetResponse(StrSubstNo(UpdateQst, ControlDocMgt_LC.GetDescriptionOTB()), false) then
             exit;
 
 
@@ -2603,10 +2607,11 @@ page 5138669 "BET FN Planning View OTB"
     var
         PlanDoc_LT: Record "BET FN Planning Document";
         ControlDocMgt_LC: Codeunit "BET FN Control Document Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         UpdatePlanningValuesQst: Label 'Update planning values from planning entries?';
     begin
         //### Laden der Planwerte aus den Planungsposten
-        if not Confirm(UpdatePlanningValuesQst, false) then
+        if not ConfirmManagement.GetResponse(UpdatePlanningValuesQst, false) then
             exit;
 
         PlanDoc_LT.Get(PlanDoc_GT."No.");

@@ -75,6 +75,7 @@ table 5079314 "BET FN Shop Class Assgd"
         Location_LT: Record Location;
         ValueEntry_LT: Record "Value Entry";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         TempItemCat_L: Code[10];
         Date_L: Date;
         EndDate_L: Date;
@@ -104,7 +105,7 @@ table 5079314 "BET FN Shop Class Assgd"
             ConfirmText_L := StrSubstNo(RefillTable2Qst, ShopClassesAssigned_LT.TableCaption(), TempText_L);
         end;
 
-        if Confirm(ConfirmText_L, true, ShopClassesAssigned_LT.TableCaption()) then begin
+        if ConfirmManagement.GetResponse(StrSubstNo(ConfirmText_L, ShopClassesAssigned_LT.TableCaption()), true) then begin
 
             ShopClassesAssigned_LT.Reset();
             if LocFilter_P <> '' then

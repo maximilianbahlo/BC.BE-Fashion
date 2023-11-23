@@ -206,11 +206,12 @@ page 5407802 "BET FN OLAP Setup Wizard"
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         GuidedExperience: Codeunit "Guided Experience";
     begin
         if CloseAction = Action::OK then
             if GuidedExperience.AssistedSetupExistsAndIsNotComplete(ObjectType::Page, Page::"BET FN OLAP Setup Wizard") then
-                if not Confirm(QuitQst, false) then
+                if not ConfirmManagement.GetResponse(QuitQst, false) then
                     Error('');
     end;
 

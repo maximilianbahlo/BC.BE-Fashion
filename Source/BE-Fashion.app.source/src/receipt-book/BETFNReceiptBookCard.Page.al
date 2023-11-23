@@ -181,9 +181,10 @@ page 5079393 "BET FN Receipt Book Card"
                     trigger OnAction()
                     var
                         BETFNDeficiencyMgt: Codeunit "BET FN Deficiency Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         CreateDeficiencyListsQst: Label 'Do you really want to create deficiency lists?';
                     begin
-                        if Confirm(CreateDeficiencyListsQst, true) then
+                        if ConfirmManagement.GetResponse(CreateDeficiencyListsQst, true) then
                             BETFNDeficiencyMgt.CreateDeficiencyFromReceiptBook(Rec);
                     end;
                 }

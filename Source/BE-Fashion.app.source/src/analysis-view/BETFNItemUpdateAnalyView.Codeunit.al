@@ -10,10 +10,12 @@ codeunit 5079250 "BET FN Item Update Analy View"
     TableNo = "BET FN Fashion Analysis View";
 
     trigger OnRun()
+    var
+        ConfirmManagement: Codeunit "Confirm Management";
     begin
         MaxNumber_G := 2147483647;
         if Rec.Code <> '' then
-            if Confirm(UpdateQst, true, Rec.TableCaption(), Rec.Code) then begin
+            if ConfirmManagement.GetResponse(StrSubstNo(UpdateQst, Rec.TableCaption(), Rec.Code), true) then begin
                 Rec.Modify();
                 UpdateOne(Rec, 2, true);
             end;

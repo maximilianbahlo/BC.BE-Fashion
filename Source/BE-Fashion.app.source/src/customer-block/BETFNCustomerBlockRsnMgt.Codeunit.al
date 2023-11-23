@@ -141,9 +141,10 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
     var
         SalesHeader_LT: Record "Sales Header";
         TempSalesHeaderToModify_LTT: Record "Sales Header" temporary;
+        ConfirmManagement: Codeunit "Confirm Management";
         UpdateCustomerBlockReasonQst: Label 'Do you want to update the customer block reason for existing orders?';
     begin
-        if not Confirm(UpdateCustomerBlockReasonQst) then
+        if not ConfirmManagement.GetResponse(UpdateCustomerBlockReasonQst, false) then
             exit;
 
         SalesHeader_LT.Reset();

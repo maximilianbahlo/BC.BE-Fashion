@@ -59,11 +59,13 @@ codeunit 5079270 "BET FN Item Desc Sync Mgt"
     end;
 
     procedure ResetManualDescription(var ItemVariant: Record "Item Variant")
+    var
+        ConfirmManagement: Codeunit "Confirm Management";
     begin
         ItemVariant.SetRange("BET FN Manual Description", true);
         if not ItemVariant.IsEmpty() then begin
 
-            if not Confirm(ResetFlagQst, false, ItemVariant.Count()) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(ResetFlagQst, ItemVariant.Count()), false) then
                 exit;
 
             ItemVariant.LockTable();
@@ -72,11 +74,13 @@ codeunit 5079270 "BET FN Item Desc Sync Mgt"
     end;
 
     procedure ResetManualDescription2(var ItemVariant: Record "Item Variant")
+    var
+        ConfirmManagement: Codeunit "Confirm Management";
     begin
         ItemVariant.SetRange("BET FN Manual Description 2", true);
         if not ItemVariant.IsEmpty() then begin
 
-            if not Confirm(ResetFlagQst, false, ItemVariant.Count()) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(ResetFlagQst, ItemVariant.Count()), false) then
                 exit;
 
             ItemVariant.LockTable();
@@ -88,8 +92,9 @@ codeunit 5079270 "BET FN Item Desc Sync Mgt"
     var
         Item: Record Item;
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
     begin
-        if not Confirm(CopyDescQst, false, ItemVariant.Count) then
+        if not ConfirmManagement.GetResponse(StrSubstNo(CopyDescQst, ItemVariant.Count), false) then
             exit;
 
         ItemVariant.SetCurrentKey("Item No.", "Code");

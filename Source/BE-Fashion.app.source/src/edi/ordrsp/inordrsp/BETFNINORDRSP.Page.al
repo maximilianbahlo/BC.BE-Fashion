@@ -246,10 +246,11 @@ page 5079478 "BET FN IN ORDRSP"
                         BETFNEDISetup: Record "BET FN EDI Setup";
                         BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header";
                         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         CreateConversionsQst: Label 'Check %1 %2 and create possible conversions?', Comment = '%1 %2';
                         RecordVariant: Variant;
                     begin
-                        if Confirm(CreateConversionsQst, false, Rec.TableCaption(), Rec."No.") then begin
+                        if ConfirmManagement.GetResponse(StrSubstNo(CreateConversionsQst, Rec.TableCaption(), Rec."No."), false) then begin
                             //INORDRSPMgt_LC.CheckINORDRSP(Rec);
                             BETFNEDISetup.Get();
                             BETFNEDISetup.TestField("ORDRSP Message name");

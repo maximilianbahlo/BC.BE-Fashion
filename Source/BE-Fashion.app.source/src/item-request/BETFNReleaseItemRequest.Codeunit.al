@@ -55,12 +55,13 @@ codeunit 5079296 "BET FN Release Item Request"
     procedure Reopen(var BETFNItemRequestHeader: Record "BET FN Item Request Header")
     var
         TransferHeader: Record "Transfer Header";
+        ConfirmManagement: Codeunit "Confirm Management";
         ReOpenQst: Label 'Do you really want to reopen the item request?';
     begin
         BETFNItemRequestHeader.TestField(Status, BETFNItemRequestHeader.Status::Released);
 
         if TransferHeader.FindSet() then
-            if not Confirm(ReOpenQst, false) then
+            if not ConfirmManagement.GetResponse(ReOpenQst, false) then
                 exit;
 
         BETFNItemRequestHeader.Status := BETFNItemRequestHeader.Status::Open;

@@ -529,10 +529,12 @@ page 5407704 "BET FN Scnp Repack Multi Order"
     end;
 
     local procedure SetError(ErrorMsg_P: Text)
+    var
+        ConfirmManagement: Codeunit "Confirm Management";
     begin
         ErrorMsg_G := ErrorMsg_P;
 
-        while not Confirm(ErrorMsg_G, false) do;
+        while not ConfirmManagement.GetResponse(ErrorMsg_G, false) do;
     end;
 
 

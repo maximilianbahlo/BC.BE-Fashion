@@ -144,6 +144,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         Bin_LT: Record Bin;
         BinContent_LT: Record "Bin Content";
         TempInventoryBuffer_LTT: Record "Inventory Buffer" temporary;
+        ConfirmManagement: Codeunit "Confirm Management";
         BETFNGetBinContentsForPhysInventory_LQ: Query "BET FN GetBinCtntForPhysInvt";
         ItemMissed_L: Boolean;
         Quantity_L: Decimal;
@@ -200,7 +201,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
 
         // Wenn keine einzige Variante eines erwarteten Artikels gescannt wurde, dann nachfragen
         if ItemMissed_L then
-            if not Confirm(UnscannedItemsQst, false, MDEProcess_PT."Bin Code") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(UnscannedItemsQst, MDEProcess_PT."Bin Code"), false) then
                 exit(false);
 
         // Registrieren

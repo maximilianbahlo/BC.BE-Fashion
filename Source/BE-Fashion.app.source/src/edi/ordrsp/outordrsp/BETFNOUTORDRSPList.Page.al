@@ -107,9 +107,10 @@ page 5079488 "BET FN OUT ORDRSP List"
                         OUTORDRSPHeader_LT: Record "BET FN OUT ORDRSP Header";
                         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
                         OUTORDRSPMgt_LC: Codeunit "BET FN OUT ORDRSP Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         ExportOutOrdrspToFileQst: Label 'Should selected OUT ORDRSP be exported to file?';
                     begin
-                        if Confirm(ExportOutOrdrspToFileQst, false) then begin
+                        if ConfirmManagement.GetResponse(ExportOutOrdrspToFileQst, false) then begin
                             CurrPage.SetSelectionFilter(OUTORDRSPHeader_LT);
                             OUTORDRSPHeader_LT.FindSet();
                             repeat

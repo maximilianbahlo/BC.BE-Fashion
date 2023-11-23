@@ -131,9 +131,10 @@ page 5079498 "BET FN OUT DESADV List"
                         OUTDESADVHeader_LT: Record "BET FN OUT DESADV Header";
                         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
                         OUTDESADVMgt_LC: Codeunit "BET FN OUT DESADV Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         ExportOutDesadvToFileQst: Label 'Should selected OUT DESADV be exported to file?';
                     begin
-                        if Confirm(ExportOutDesadvToFileQst, false) then begin
+                        if ConfirmManagement.GetResponse(ExportOutDesadvToFileQst, false) then begin
                             CurrPage.SetSelectionFilter(OUTDESADVHeader_LT);
                             OUTDESADVHeader_LT.FindSet();
                             repeat

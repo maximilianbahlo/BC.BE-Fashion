@@ -8,12 +8,13 @@ codeunit 5079449 "BET FN Purchase Post Prt Funcs"
 
     procedure SetPostingFlagsForICPurchaseOrder(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         PostAndPrintQst: Label 'Do you want to post and print the %1?', Comment = '%1 = Document Type';
     begin
         // [intercompany]
         if PurchaseHeader."Buy-from IC Partner Code" <> '' then begin
             IsHandled := true;
-            if not Confirm(PostAndPrintQst, false, PurchaseHeader."Document Type") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(PostAndPrintQst, PurchaseHeader."Document Type"), false) then
                 exit;
 
             PurchaseHeader.Ship := true;

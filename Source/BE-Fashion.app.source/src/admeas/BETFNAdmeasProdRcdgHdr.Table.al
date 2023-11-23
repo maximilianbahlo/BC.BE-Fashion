@@ -130,11 +130,12 @@ table 5407729 "BET FN Admeas Prod Rcdg Hdr"
 
     procedure CreateNewRecording(AdmeasProdDevelopment_PT: Record "BET FN Admeas Prod Dvlpmt"; var AdmeasProdRecordingHeader_PT: Record "BET FN Admeas Prod Rcdg Hdr"; Confirm_P: Boolean): Boolean
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         NextRecordingNo_L: Integer;
         CreateNewRecordingQst: Label 'Do you really want to create a new recording for %1 %2?', Comment = '%1: AdmeasProdDevelopment_PT.TableCaption(), %2: AdmeasProdDevelopment_PT."No."';
     begin
         if Confirm_P then
-            if not Confirm(CreateNewRecordingQst, false, AdmeasProdDevelopment_PT.TableCaption(), AdmeasProdDevelopment_PT."No.") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(CreateNewRecordingQst, AdmeasProdDevelopment_PT.TableCaption(), AdmeasProdDevelopment_PT."No."), false) then
                 exit(false);
 
         AdmeasProdDevelopment_PT.TestField("Item No.");
@@ -167,6 +168,7 @@ table 5407729 "BET FN Admeas Prod Rcdg Hdr"
         AdmeasProdRecordingLine_LT: Record "BET FN Admeas Prod Rcdg Ln";
         AdmeasScale_LT: Record "BET FN Admeasurement Scale";
         AdmeasScaleLine_LT: Record "BET FN Admeasurement Scale Ln";
+        ConfirmManagement: Codeunit "Confirm Management";
         RecordRefDest_LRR: RecordRef;
         RecordRefSource_LRR: RecordRef;
         FieldRefDest_LFR: FieldRef;
@@ -187,7 +189,7 @@ table 5407729 "BET FN Admeas Prod Rcdg Hdr"
             AdmeasProdRecordingLine_LT.SetRange("Recording No.", AdmeasProdRecordingHeader_PT."Recording No.");
             AdmeasProdRecordingLine_LT.SetRange("Line Type", AdmeasProdRecordingLine_LT."Line Type"::Admeasurement);
             if not AdmeasProdRecordingLine_LT.IsEmpty() then
-                if Confirm(LinesAlreadyExistErr) then
+                if ConfirmManagement.GetResponse(LinesAlreadyExistErr, false) then
                     AdmeasProdRecordingLine_LT.DeleteAll()
                 else
                     exit;

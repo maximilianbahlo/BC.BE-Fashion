@@ -318,6 +318,7 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
     procedure UpdateWarehouseShipmentAddress(SalesHeader: Record "Sales Header"; FieldNumber: Integer)
     var
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        ConfirmManagement: Codeunit "Confirm Management";
         UpdateWhseShipAddrQst: Label 'Update ship-to address fields on %1 warehouse shipment(s)?.', Comment = '%1, %2';
     begin
         WarehouseShipmentHeader.Reset();
@@ -327,7 +328,7 @@ codeunit 5079426 "BET FN Whse Shpt Hdr Funcs"
         WarehouseShipmentHeader.SetRange("BET FN Source Subtype", SalesHeader."Document Type".AsInteger());
         WarehouseShipmentHeader.SetRange("BET FN Source No", SalesHeader."No.");
         if not WarehouseShipmentHeader.IsEmpty() and GuiAllowed() and (FieldNumber <> 0) then
-            if not Confirm(UpdateWhseShipAddrQst, false, WarehouseShipmentHeader.Count()) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(UpdateWhseShipAddrQst, WarehouseShipmentHeader.Count()), false) then
                 exit;
         if WarehouseShipmentHeader.FindSet(true) then
             repeat

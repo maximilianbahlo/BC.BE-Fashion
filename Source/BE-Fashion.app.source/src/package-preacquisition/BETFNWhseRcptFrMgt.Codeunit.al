@@ -143,6 +143,7 @@ codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
     var
         PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header";
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
+        ConfirmManagement: Codeunit "Confirm Management";
         BETFNWhseReceiptPStatus: Enum "BET FN Whse. Receipt P. Status";
         PostedWhseRcptsExistsErr: Label 'The status cannot be reset because there are already posted warehouse receipts for the document.';
         ReOpenQst: Label 'Do you really want to reopen the document %1?', Comment = '%1 Freight Doc. No.';
@@ -153,7 +154,7 @@ codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
         if BETFNWhseRcptFreightH.Status = BETFNWhseRcptFreightH.Status::Open then
             exit;
 
-        if not Confirm(ReOpenQst, false, BETFNWhseRcptFreightH."No.") then
+        if not ConfirmManagement.GetResponse(StrSubstNo(ReOpenQst, BETFNWhseRcptFreightH."No."), false) then
             exit;
 
         case BETFNWhseRcptFreightH.Status of
@@ -225,6 +226,7 @@ codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
         WarehouseRequest: Record "Warehouse Request";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         PurchasesWarehouseMgt: Codeunit "Purchases Warehouse Mgt.";
         WhsePurchRelease: Codeunit "Whse.-Purch. Release";
         HideDialog: Boolean;
@@ -246,7 +248,7 @@ codeunit 5581065 "BET FN Whse. Rcpt. Fr. Mgt."
         BETFNWhseRcptFreightH.TestField(Status, BETFNWhseRcptFreightH.Status::Released);
 
         if not HideDialog then
-            if not Confirm(CreateWhseRcptQst, false, BETFNWhseRcptFreightH."No.") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(CreateWhseRcptQst, BETFNWhseRcptFreightH."No."), false) then
                 exit;
 
         if not TempPurchaseHeader.IsTemporary then

@@ -1036,10 +1036,11 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     procedure StartCompleteConfirmation(BETFNScanCheckHeader: Record "BET FN Scan Check Header"; WithConfirm: Boolean)
     var
         BETFNScanCheckLine: Record "BET FN Scan Check Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         QtyCompleteQst: Label 'Confirm complete quantity in document?';
     begin
         if WithConfirm then
-            if not Confirm(QtyCompleteQst, false) then
+            if not ConfirmManagement.GetResponse(QtyCompleteQst, false) then
                 exit;
 
         BETFNScanCheckLine.Reset();
@@ -1064,10 +1065,11 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     procedure FinishScanPostDocDeleteScan(var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; ShowDialog: Boolean): Boolean
     var
         TempBETFNScanCheckHeader: Record "BET FN Scan Check Header" temporary;
+        ConfirmManagement: Codeunit "Confirm Management";
         FinalizeQst: Label 'Do you really want to post the %1 "%2"?', Comment = '%1, %2';
     begin
         if ShowDialog then
-            if not Confirm(FinalizeQst, false, GetTableCaption(BETFNScanCheckHeader."Source Type"), BETFNScanCheckHeader."Source No.") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(FinalizeQst, GetTableCaption(BETFNScanCheckHeader."Source Type"), BETFNScanCheckHeader."Source No."), false) then
                 exit;
 
         if not BETFNScanCheckHeader."Scan Finished" then
@@ -1090,6 +1092,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     procedure FinishScanCheck(var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; ShowDialog: Boolean)
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         FinishQst: Label 'Do You really want to finish %1 "%2"?', Comment = '%1 %2';
         ScanAlreadyFinishedErr: Label 'Scan is finished already.';
     begin
@@ -1101,7 +1104,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         end;
 
         if ShowDialog then
-            if not Confirm(FinishQst, false, BETFNScanCheckHeader.TableCaption, BETFNScanCheckHeader."Document No.") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(FinishQst, BETFNScanCheckHeader.TableCaption(), BETFNScanCheckHeader."Document No."), false) then
                 exit;
 
         case BETFNScanCheckHeader."Source Type" of
@@ -1125,6 +1128,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     procedure ReOpenScanCheck(var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; ShowDialog: Boolean)
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         AlreadyPostedErr: Label 'The scan page cannot be reopened because the document to scan for is already posted!';
         NotFinishedErr: Label 'The scan page cannot be reopened because the scan page is not finished!';
         ReopenQst: Label 'Do You really want to reopen %1 "%2"?', Comment = '%1 %2';
@@ -1138,7 +1142,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 Error(AlreadyPostedErr);
 
         if ShowDialog then
-            if not Confirm(ReopenQst, false, BETFNScanCheckHeader.TableCaption, BETFNScanCheckHeader."Document No.") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(ReopenQst, BETFNScanCheckHeader.TableCaption(), BETFNScanCheckHeader."Document No."), false) then
                 exit;
 
         BETFNScanCheckHeader.Validate("Scan Finished", false);
@@ -1281,6 +1285,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     procedure ApproveScanCheck(var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; ShowDialog: Boolean)
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         ConfResultQst: Label 'You will approve %1 \Confirm scan inputs?', Comment = '%1';
         NoAppNeededErr: Label 'No approval needed.';
         ScanUnfinishedErr: Label 'Scan must be finished.';
@@ -1298,7 +1303,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 exit;
 
         if ShowDialog then
-            if not Confirm(ConfResultQst, false, BETFNScanCheckHeader."Approval Reason".Replace(';', 'and')) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(ConfResultQst, BETFNScanCheckHeader."Approval Reason".Replace(';', 'and')), false) then
                 exit;
 
         BETFNScanCheckHeader."Document is approved" := true;
@@ -1312,6 +1317,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     #region Posting
     procedure PostScanCheck(var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; ShowDialog: Boolean)
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         DocNotApprErr: Label 'Document not approved.';
         DocPostedErr: Label 'Document already posted.';
         FinishQst: Label 'Do You really want to post document %1 "%2" with %3 "%4"?', Comment = '%1 %2 %3 %4';
@@ -1336,7 +1342,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 exit;
 
         if ShowDialog then
-            if not Confirm(FinishQst, false, BETFNScanCheckHeader."Source Type", BETFNScanCheckHeader."Source No.", BETFNScanCheckHeader.TableCaption, BETFNScanCheckHeader."Document No.") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(FinishQst, BETFNScanCheckHeader."Source Type", BETFNScanCheckHeader."Source No.", BETFNScanCheckHeader.TableCaption(), BETFNScanCheckHeader."Document No."), false) then
                 exit;
 
         case BETFNScanCheckHeader."Source Type" of
@@ -2265,6 +2271,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     procedure DeleteScanCheck(SourceType: Integer; SourceSubType: Option; SourceNo: Code[20]; ShowDialog: Boolean): Boolean
     var
         BETFNScanCheckHeader: Record "BET FN Scan Check Header";
+        ConfirmManagement: Codeunit "Confirm Management";
         DeleteScanDocumentQst: Label 'Do you really want to delete the Scan Check Document %1 for the document no. "%2"', Comment = '%1, %2';
         NoScanDocFoundMsg: Label 'Could not find any Scan Check Document for your current document';
     begin
@@ -2273,7 +2280,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         BETFNScanCheckHeader.SetRange("Source Subtype", SourceSubType);
         BETFNScanCheckHeader.SetRange("Source No.", SourceNo);
         if BETFNScanCheckHeader.FindFirst() then
-            if Confirm(DeleteScanDocumentQst, false, BETFNScanCheckHeader."Document No.", SourceNo) then
+            if ConfirmManagement.GetResponse(StrSubstNo(DeleteScanDocumentQst, BETFNScanCheckHeader."Document No.", SourceNo), false) then
                 exit(BETFNScanCheckHeader.Delete(true))
             else
                 exit(false)

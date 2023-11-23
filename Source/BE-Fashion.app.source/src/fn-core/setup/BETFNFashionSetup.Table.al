@@ -996,10 +996,11 @@ table 5079200 "BET FN Fashion Setup"
             trigger OnValidate()
             var
                 BETFNPriceMgt: Codeunit "BET FN Price Mgt";
+                ConfirmManagement: Codeunit "Confirm Management";
                 UsePriceNotifEntryQst: Label 'Are you sure you want to switch to the new Price Management Location design?';
             begin
                 if Rec."Use Price Notif. Entry" = true then
-                    if Dialog.Confirm(UsePriceNotifEntryQst) then
+                    if ConfirmManagement.GetResponse(UsePriceNotifEntryQst, false) then
                         BETFNPriceMgt.UpdatePriceMgtLocation();
             end;
         }

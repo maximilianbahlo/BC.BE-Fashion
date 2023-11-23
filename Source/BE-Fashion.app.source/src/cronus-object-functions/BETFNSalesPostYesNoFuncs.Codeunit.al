@@ -42,6 +42,7 @@ codeunit 5079430 "BET FN Sales Post Yes No Funcs"
 
     local procedure ConfirmPost(var SalesHeader: Record "Sales Header"): Boolean
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         Selection: Integer;
         PostConfirmQst: Label 'Do you want to post the %1?', Comment = '%1 = Document Type';
         ReceiveInvoiceQst: Label '&Receive,&Invoice,Receive &and Invoice';
@@ -73,7 +74,7 @@ codeunit 5079430 "BET FN Sales Post Yes No Funcs"
                     SalesHeader.Invoice := Selection in [2, 3];
                 end
             else
-                if not Confirm(PostConfirmQst, false, Format(SalesHeader."Document Type")) then
+                if not ConfirmManagement.GetResponse(StrSubstNo(PostConfirmQst, Format(SalesHeader."Document Type")), false) then
                     exit(false);
         end;
         SalesHeader."Print Posted Documents" := false;
@@ -83,6 +84,7 @@ codeunit 5079430 "BET FN Sales Post Yes No Funcs"
 
     local procedure AskConfirmForTransfer(var SalesHeader_PT: Record "Sales Header"; var HideDialog_P: Boolean): Boolean
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         PostTransferQst: Label 'Post transfer from location %1 to location %2?', Comment = '%1, %2';
     begin
         // beterna SKe 17.04.2019
@@ -91,14 +93,14 @@ codeunit 5079430 "BET FN Sales Post Yes No Funcs"
             case SalesHeader_PT."Document Type" of
                 SalesHeader_PT."Document Type"::Order:
                     if SalesHeader_PT."BET FN Transfer Customer" then
-                        if not Confirm(PostTransferQst, false, SalesHeader_PT."Location Code", SalesHeader_PT."BET FN Transfer Cust Loc Code") then
+                        if not ConfirmManagement.GetResponse(StrSubstNo(PostTransferQst, SalesHeader_PT."Location Code", SalesHeader_PT."BET FN Transfer Cust Loc Code"), false) then
                             exit(false);
                 SalesHeader_PT."Document Type"::"Return Order":
                     begin
                         SalesHeader_PT.TestField(SalesHeader_PT."BET FN Intercompany Source Co", '');
                         // IC
                         if SalesHeader_PT."BET FN Transfer Customer" then
-                            if not Confirm(PostTransferQst, false, SalesHeader_PT."BET FN Transfer Cust Loc Code", SalesHeader_PT."Location Code") then
+                            if not ConfirmManagement.GetResponse(StrSubstNo(PostTransferQst, SalesHeader_PT."BET FN Transfer Cust Loc Code", SalesHeader_PT."Location Code"), false) then
                                 exit(false);
                     end
             end;

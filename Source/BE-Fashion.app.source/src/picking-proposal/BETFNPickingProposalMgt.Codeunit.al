@@ -682,10 +682,11 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalAggregation_LT: Record "BET FN Picking Proposal Agg";
         PickingProposalLine_LT: Record "BET FN Picking Proposal Line";
         PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
+        ConfirmManagement: Codeunit "Confirm Management";
         ReopeningQst: Label 'Reopening %1 %2. Continue?', Comment = '%1 %2';
     begin
         if not IsCalledFromDelete_P then begin
-            if not Confirm(ReopeningQst, false, PickingProposalHeader_PT.TableCaption(), PickingProposalHeader_PT."No.") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(ReopeningQst, PickingProposalHeader_PT.TableCaption(), PickingProposalHeader_PT."No."), false) then
                 exit;
 
             PickingProposalHeader_PT.Status := PickingProposalHeader_PT.Status::Open;
@@ -822,10 +823,11 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     procedure FinishPickingProposal(var PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"; AskConfirm_P: Boolean)
     var
         PickingProposalLine_LT: Record "BET FN Picking Proposal Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         FinishingQst: Label 'Finishing %1 %2. Continue?', Comment = '%1 %2';
     begin
         if AskConfirm_P then
-            if not Confirm(FinishingQst, false, PickingProposalHeader_PT.TableCaption(), PickingProposalHeader_PT."No.") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(FinishingQst, PickingProposalHeader_PT.TableCaption(), PickingProposalHeader_PT."No."), false) then
                 exit;
 
         PickingProposalHeader_PT.Status := PickingProposalHeader_PT.Status::Finished;
@@ -1432,6 +1434,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalLine_LT: Record "BET FN Picking Proposal Line";
         PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
         SalesLine_LT: Record "Sales Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         Dialog_L: Dialog;
         Count_L: Integer;
         Index_L: Integer;
@@ -1446,7 +1449,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             Error(StatusMustBePresetErr);
 
         if not SkipAskConfirm_G then    // beterna MTH 26.09.18
-            if not Confirm(StrSubstNo(StartAllocationForLinesQst, PickingProposalPreselection_PT.Count())) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(StartAllocationForLinesQst, PickingProposalPreselection_PT.Count()), false) then
                 exit;
 
         PickingProposalLine_LT.Reset();
@@ -1527,6 +1530,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     var
         PickingProposalLine_LT: Record "BET FN Picking Proposal Line";
         PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
+        ConfirmManagement: Codeunit "Confirm Management";
         Dialog_L: Dialog;
         Count_L: Integer;
         Index_L: Integer;
@@ -1540,7 +1544,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             Error(StatusMustBePresetErr);
 
         if not SkipAskConfirm_G then    // beterna MTH 26.09.18
-            if not Confirm(StrSubstNo(DeleteAllocationQst, PickingProposalPreselection_PT.Count())) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(DeleteAllocationQst, PickingProposalPreselection_PT.Count()), false) then
                 exit;
 
         PickingProposalPreselection_PT.SetFilter("Line Type", '<>%1', PickingProposalPreselection_PT."Line Type"::"Empty Line");
@@ -1632,6 +1636,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
         TempCustomerCreated_LTT: Record Customer temporary;
         TempWhsShipHeaderCreated_LTT: Record "Warehouse Shipment Header" temporary;
+        ConfirmManagement: Codeunit "Confirm Management";
         StartAllocation_L: Boolean;
         AllocablePercent_L: Decimal;
         CreateWhseShipmentsForLinesQst: Label 'Would you like to create the whs. shipments for %1 lines?', Comment = '%1';
@@ -1640,7 +1645,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalPreselection_PT.SetRange("Whs. Shipment created", false);
         PickingProposalPreselection_PT.SetRange(Allocated, true);
         if not SkipAskConfirm_G then    // beterna MTH 26.09.18
-            if not Confirm(StrSubstNo(CreateWhseShipmentsForLinesQst, PickingProposalPreselection_PT.Count())) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(CreateWhseShipmentsForLinesQst, PickingProposalPreselection_PT.Count()), false) then
                 exit;
 
         PickingProposalPreselection_PT.SetRange("Whs. Shipment created");
@@ -1675,7 +1680,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     if (PickingProposalPreselection_LT."Shipping Advice" = PickingProposalPreselection_LT."Shipping Advice"::Complete) and
                        (PickingProposalPreselection_LT."Not Allocable Amount (LCY)" <> 0)
                     then
-                        StartAllocation_L := Confirm(StrSubstNo(CreateWhseShipmentsWithPartialQst, PickingProposalPreselection_LT."No."))
+                        StartAllocation_L := ConfirmManagement.GetResponse(StrSubstNo(CreateWhseShipmentsWithPartialQst, PickingProposalPreselection_LT."No."), false)
                     else
                         StartAllocation_L := true;
 
@@ -2057,6 +2062,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PostedWhseReceiptHeader_LT: Record "Posted Whse. Receipt Header";
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         NextLineNo_L: Integer;
         TakeWhseReceiptInPickingProposalInputQst: Label 'Do you want to insert the posted whse. receipt %1 into the picking proposal?', Comment = '%1';
         TransferPostedWhseReceiptLbl: Label 'Transfer posted whs. receipt';
@@ -2064,7 +2070,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         if Page.RunModal(0, PostedWhseReceiptHeader_LT) = Action::LookupOK then begin
             if PostedWhseReceiptHeader_LT.IsEmpty() then
                 exit;
-            if Confirm(StrSubstNo(TakeWhseReceiptInPickingProposalInputQst, PostedWhseReceiptHeader_LT."No.")) then begin
+            if ConfirmManagement.GetResponse(StrSubstNo(TakeWhseReceiptInPickingProposalInputQst, PostedWhseReceiptHeader_LT."No."), false) then begin
 
                 PickingProposalItemPresel_LT.Reset();
                 PickingProposalItemPresel_LT.SetRange("Picking Proposal No.", PickingProposalItemPresel_PT."Picking Proposal No.");
@@ -2119,10 +2125,11 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
     procedure CreatePickingPropFromSalesOrder(SalesHeader_PT: Record "Sales Header"; ShowWhseShipments_P: Boolean; ReleaseWhseShipments_P: Boolean; AskConfirm_P: Boolean)
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         CreatePickingListForSalesOrderQst: Label 'Do you want to create a picking list for sales order %1?', Comment = '%1';
     begin
         if AskConfirm_P then
-            if not Confirm(StrSubstNo(CreatePickingListForSalesOrderQst, SalesHeader_PT."No.")) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(CreatePickingListForSalesOrderQst, SalesHeader_PT."No."), false) then
                 exit;
 
         PickProposalFromSingleOrder(SalesHeader_PT, ShowWhseShipments_P, ReleaseWhseShipments_P);

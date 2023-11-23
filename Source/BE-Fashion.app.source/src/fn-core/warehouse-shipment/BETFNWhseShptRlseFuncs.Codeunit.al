@@ -174,6 +174,7 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
     procedure ReleaseWhsShipmInBatch_FN(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; AskConfirm_P: Boolean)
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         WhseShipmentRelease_LC: Codeunit "Whse.-Shipment Release";
         ReleaseWhseShipmentLbl: Label 'Release Whs. Shipment';
         ReleaseWhseShipmentsInBatchQst: Label 'Would you like to release %1 whs. shipments in batch?', Comment = '%1';
@@ -181,7 +182,7 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
         // Fashion BEDAV SF 18.02.16
         // WA feigeben (Auswahl)
         if AskConfirm_P then
-            if not Confirm(StrSubstNo(ReleaseWhseShipmentsInBatchQst, WarehouseShipmentHeader_PT.Count())) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(ReleaseWhseShipmentsInBatchQst, WarehouseShipmentHeader_PT.Count()), false) then
                 exit;
 
         WarehouseShipmentHeader_PT.FindSet(true);
@@ -199,6 +200,7 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
     procedure ReopenWhsShipmInBatch_FN(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; AskConfirm_P: Boolean)
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         WhseShipmentRelease_LC: Codeunit "Whse.-Shipment Release";
         ReopenWhseShipmentLbl: Label 'Reopen Whs. Shipment';
         ReopenWhseShipmentsInBatchQst: Label 'Would you like to reopen %1 whs. shipments in batch?', Comment = '%1';
@@ -206,7 +208,7 @@ codeunit 5138677 "BET FN Whse Shpt Rlse Funcs"
         // Fashion BEDAV SF 18.02.16
         // WA Status zurücksetzen (Auswahl)
         if AskConfirm_P then
-            if not Confirm(StrSubstNo(ReopenWhseShipmentsInBatchQst, WarehouseShipmentHeader_PT.Count())) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(ReopenWhseShipmentsInBatchQst, WarehouseShipmentHeader_PT.Count()), false) then
                 exit;
 
         WarehouseShipmentHeader_PT.FindSet(true);

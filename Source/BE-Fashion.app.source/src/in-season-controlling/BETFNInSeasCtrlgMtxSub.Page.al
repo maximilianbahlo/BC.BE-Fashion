@@ -356,6 +356,7 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
                     GrossSalesPriceRedLine_LT: Record "BET FN Price Mgt Line";
                     DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
                     ControllingMatrixMgt_LC: Codeunit "BET FN In Season Ctrlg Mgt";
+                    ConfirmManagement: Codeunit "Confirm Management";
                     CreateReduction_L: Boolean;
                     UpdateReduction_L: Boolean;
                     ProposeGrossSalesPriceValue_L: Decimal;
@@ -384,7 +385,7 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
                             then begin
 
                                 if ProposeGrossSalesPriceValue_L <> TempControllingMatrix2_LTT."New Gr. Sales Price" then begin
-                                    if Confirm(StrSubstNo(UpdateItemReductionQst, TempControllingMatrix2_LTT."Item No.", TempControllingMatrix2_LTT."Colour Code",
+                                    if ConfirmManagement.GetResponse(StrSubstNo(UpdateItemReductionQst, TempControllingMatrix2_LTT."Item No.", TempControllingMatrix2_LTT."Colour Code",
                                                TempControllingMatrix2_LTT."New Gr. Sales Price", ProposeGrossSalesPriceValue_L), false)
                                     then begin
                                         UpdateReduction_L := true;

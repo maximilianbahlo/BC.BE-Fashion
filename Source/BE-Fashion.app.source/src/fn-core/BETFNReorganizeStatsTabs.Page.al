@@ -90,13 +90,14 @@ page 5079335 "BET FN Reorganize Stats Tabs"
                 trigger OnAction()
                 var
                     Item_LT: Record Item;
+                    ConfirmManagement: Codeunit "Confirm Management";
                     DeleteLbl: Label 'Delete #1###############################', Comment = '#1';
                     ItemCategorySizeRunsTxt: Label 'Item Category Size Runs';
                     ItemCategoryVendorTxt: Label 'Item category Vendor';
                     ItemLedgerEntriesLbl: Label 'Item Ledger Entries @1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
                     StartQst: Label 'Start?';
                 begin
-                    if not Confirm(StartQst, false) then
+                    if not ConfirmManagement.GetResponse(StartQst, false) then
                         exit;
 
                     DialWindow_G.Open(DeleteLbl);

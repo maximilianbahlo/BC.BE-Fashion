@@ -530,9 +530,11 @@ page 5407716 "BET FN MDE Warehouse Cor"
     end;
 
     local procedure CheckBeforeClose()
+    var
+        ConfirmManagement: Codeunit "Confirm Management";
     begin
         if TempMDEProcess_GTT.Count > 0 then
-            if not Confirm(ConfirmBeforeCloseQst) then
+            if not ConfirmManagement.GetResponse(ConfirmBeforeCloseQst, false) then
                 Error(CanceldbyUserErr);
     end;
 }

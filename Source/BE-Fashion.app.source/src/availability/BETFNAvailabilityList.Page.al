@@ -368,9 +368,10 @@ page 5232537 "BET FN Availability List"
                     trigger OnAction()
                     var
                         AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         RecalculateValuesQst: Label 'Would you like to recalculate the values?';
                     begin
-                        if not Confirm(RecalculateValuesQst) then
+                        if not ConfirmManagement.GetResponse(RecalculateValuesQst, false) then
                             exit;
 
                         Clear(AvailabilityCalcMgt_LC);

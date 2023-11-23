@@ -109,6 +109,7 @@ page 5232543 "BET FN Purchase Lines Stats"
 
     procedure CalculateTotals(var PurchaseLine_PT: Record "Purchase Line"): Boolean
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         Price_L: Decimal;
         Window_L: Dialog;
         Count_L: Integer;
@@ -129,7 +130,7 @@ page 5232543 "BET FN Purchase Lines Stats"
 
         LineCount_L := PurchaseLine_PT.Count();
         if LineCount_L > 10000 then
-            if not Confirm(ContinueQst, true, LineCount_L) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(ContinueQst, LineCount_L), true) then
                 exit(false);
 
         if PurchaseLine_PT.Find('-') then begin

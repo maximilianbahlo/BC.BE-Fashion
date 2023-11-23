@@ -847,6 +847,7 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         WhseReceiptLine2_LT: Record "Warehouse Receipt Line";
         WhseReceiptLine_LT: Record "Warehouse Receipt Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         ReleasePurchaseDoc_LC: Codeunit "Release Purchase Document";
         RR_L: RecordRef;
         RRSize_L: RecordRef;
@@ -956,7 +957,7 @@ codeunit 5079205 "BET FN Whse Rcpt Ln Mtx Mgt"
 
                     if DecQty_L > 0 then begin
                         if not AcceptSurplus_L then
-                            if not Confirm(AcceptSurplusInReceiptQst, false) then
+                            if not ConfirmManagement.GetResponse(AcceptSurplusInReceiptQst, false) then
                                 Error(ProcessingCancelledMsg)
                             else
                                 AcceptSurplus_L := true;

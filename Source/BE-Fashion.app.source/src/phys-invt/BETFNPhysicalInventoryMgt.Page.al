@@ -169,9 +169,10 @@ page 5407531 "BET FN Physical Inventory Mgt"
 
                     trigger OnAction()
                     var
+                        ConfirmManagement: Codeunit "Confirm Management";
                         CreateInvtForConfirmedKeyDatesQst: Label 'Do you really want to create the inventories for confirmed key dates?';
                     begin
-                        if not Confirm(CreateInvtForConfirmedKeyDatesQst, false) then
+                        if not ConfirmManagement.GetResponse(CreateInvtForConfirmedKeyDatesQst, false) then
                             exit;
 
                         Clear(PhysInventoryMgt_GC);
@@ -211,9 +212,10 @@ page 5407531 "BET FN Physical Inventory Mgt"
 
                     trigger OnAction()
                     var
+                        ConfirmManagement: Codeunit "Confirm Management";
                         SetupInvtForBranchQst: Label 'Do you really want to set up inventory for branch %1 on %2?', Comment = '%1 %2';
                     begin
-                        if not Confirm(StrSubstNo(SetupInvtForBranchQst, Rec."Location Code", Rec."Phys. Inventory Date"), false) then
+                        if not ConfirmManagement.GetResponse(StrSubstNo(SetupInvtForBranchQst, Rec."Location Code", Rec."Phys. Inventory Date"), false) then
                             exit;
 
                         Clear(PhysInventoryMgt_GC);
@@ -230,9 +232,10 @@ page 5407531 "BET FN Physical Inventory Mgt"
 
                     trigger OnAction()
                     var
+                        ConfirmManagement: Codeunit "Confirm Management";
                         CreateInvtForTransitLocOfBranchQst: Label 'Do you really want to create the inventory for the transit location of branch %1 at %2?', Comment = '%1 %2';
                     begin
-                        if not Confirm(StrSubstNo(CreateInvtForTransitLocOfBranchQst, Rec."Location Code", Rec."Phys. Inventory Date"), false) then
+                        if not ConfirmManagement.GetResponse(StrSubstNo(CreateInvtForTransitLocOfBranchQst, Rec."Location Code", Rec."Phys. Inventory Date"), false) then
                             exit;
 
                         Clear(PhysInventoryMgt_GC);
@@ -249,10 +252,11 @@ page 5407531 "BET FN Physical Inventory Mgt"
 
                     trigger OnAction()
                     var
+                        ConfirmManagement: Codeunit "Confirm Management";
                         RecalculateInvtQtyFromTransitLocQst: Label 'Do you really want to recalculate the inventory quantities from transit storage location %1?', Comment = '%1';
                     begin
                         if Rec."In-Transit" then begin
-                            if not Confirm(StrSubstNo(RecalculateInvtQtyFromTransitLocQst, Rec."Location Code"), false) then
+                            if not ConfirmManagement.GetResponse(StrSubstNo(RecalculateInvtQtyFromTransitLocQst, Rec."Location Code"), false) then
                                 exit;
 
                             PhysInventoryMgt_GC.UpdateTransitQuantities(Rec);
@@ -283,9 +287,10 @@ page 5407531 "BET FN Physical Inventory Mgt"
 
                     trigger OnAction()
                     var
+                        ConfirmManagement: Codeunit "Confirm Management";
                         SteInventoryManuallyToCheckedQst: Label 'Do you really want to manually set the inventory to checked?';
                     begin
-                        if Confirm(SteInventoryManuallyToCheckedQst, false) then begin
+                        if ConfirmManagement.GetResponse(SteInventoryManuallyToCheckedQst, false) then begin
                             Rec."POS Data imported" := true;
                             Rec."Phys. Inventory Checked" := true;
                             Rec."POS Data assigned to Journal" := true;
@@ -303,9 +308,10 @@ page 5407531 "BET FN Physical Inventory Mgt"
 
                     trigger OnAction()
                     var
+                        ConfirmManagement: Codeunit "Confirm Management";
                         PostInvtForBranchQst: Label 'Do you really want to post inventory for branch %1 at %2?', Comment = '%1 %2';
                     begin
-                        if not Confirm(StrSubstNo(PostInvtForBranchQst, Rec."Location Code", Rec."Phys. Inventory Date"), false) then
+                        if not ConfirmManagement.GetResponse(StrSubstNo(PostInvtForBranchQst, Rec."Location Code", Rec."Phys. Inventory Date"), false) then
                             exit;
 
                         Clear(PhysInventoryMgt_GC);
@@ -325,10 +331,10 @@ page 5407531 "BET FN Physical Inventory Mgt"
 
                     trigger OnAction()
                     var
-
+                        ConfirmManagement: Codeunit "Confirm Management";
                         ArchiveInvtDateforBranchQst: Label 'Do you really want to archive the inventory date for branch %1 on %2?', Comment = '%1 %2';
                     begin
-                        if not Confirm(StrSubstNo(ArchiveInvtDateforBranchQst, Rec."Location Code", Rec."Phys. Inventory Date"), false) then
+                        if not ConfirmManagement.GetResponse(StrSubstNo(ArchiveInvtDateforBranchQst, Rec."Location Code", Rec."Phys. Inventory Date"), false) then
                             exit;
 
                         Clear(PhysInventoryMgt_GC);
@@ -343,10 +349,10 @@ page 5407531 "BET FN Physical Inventory Mgt"
 
                     trigger OnAction()
                     var
-
+                        ConfirmManagement: Codeunit "Confirm Management";
                         ArchiveInvtDateforBranchQst: Label 'Do you really want to archive the inventory date for branch %1 on %2?', Comment = '%1 %2';
                     begin
-                        if not Confirm(StrSubstNo(ArchiveInvtDateforBranchQst, Rec."Location Code", Rec."Phys. Inventory Date"), false) then
+                        if not ConfirmManagement.GetResponse(StrSubstNo(ArchiveInvtDateforBranchQst, Rec."Location Code", Rec."Phys. Inventory Date"), false) then
                             exit;
 
                         Clear(PhysInventoryMgt_GC);

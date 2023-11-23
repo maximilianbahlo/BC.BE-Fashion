@@ -744,10 +744,11 @@ page 5079440 "BET FN EDI Setup"
                 trigger OnAction()
                 var
                     DeleteEDIDataArchive_LC: Codeunit "BET FN Delete EDI Data Archive";
+                    ConfirmManagement: Codeunit "Confirm Management";
                     DeleteHistDataContinueQst: Label 'Delete historical Data. Continue?';
                 begin
                     // BEDAV FL 09.02.17...
-                    if Confirm(DeleteHistDataContinueQst, false) then
+                    if ConfirmManagement.GetResponse(DeleteHistDataContinueQst, false) then
                         DeleteEDIDataArchive_LC.Run();
                     // ...BEDAV FL 09.02.17
                 end;

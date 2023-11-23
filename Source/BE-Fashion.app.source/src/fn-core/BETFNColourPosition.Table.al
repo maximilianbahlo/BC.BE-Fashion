@@ -82,6 +82,7 @@ table 5138671 "BET FN Colour Position"
         ColourPosition_LT: Record "BET FN Colour Position";
         ColourPositionText2_LT: Record "BET FN Colour Position Text";
         ColourPositionText_LT: Record "BET FN Colour Position Text";
+        ConfirmManagement: Codeunit "Confirm Management";
         Item_LT: Record Item;
         ColourPositionsWillBeDeletedQst: Label 'There are colour positions for this item, which will be deleted. Continue?';
     begin
@@ -93,7 +94,7 @@ table 5138671 "BET FN Colour Position"
             ColourPosition_LT.Reset();
             ColourPosition_LT.SetRange("Item No.", ItemNo_P);
             if not ColourPosition_LT.IsEmpty() then
-                if Confirm(ColourPositionsWillBeDeletedQst, false) then begin
+                if ConfirmManagement.GetResponse(ColourPositionsWillBeDeletedQst, false) then begin
                     ColourPosition_LT.DeleteAll(true);
                     Commit();
                 end else

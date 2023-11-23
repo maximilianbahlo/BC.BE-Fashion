@@ -833,6 +833,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         PackageLine_LT: Record "BET FN Package Line";
         PackageLineCheck_LT: Record "BET FN Package Line";
         LogisticMgt_LC: Codeunit "BET FN General Scan Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         DeletePackageQst: Label 'Do you want to delete the package %1?', Comment = '%1';
         LinesExistDeletePackageQst: Label 'Lines exists for package.\Delete the package?';
     begin
@@ -841,13 +842,13 @@ page 5407509 "BET FN Scanpage Control Scng"
             exit;
         end;
 
-        if not Confirm(DeletePackageQst, false, PackageHeader_GT."No.") then
+        if not ConfirmManagement.GetResponse(StrSubstNo(DeletePackageQst, PackageHeader_GT."No."), false) then
             exit;
 
         PackageLineCheck_LT.Reset();
         PackageLineCheck_LT.SetRange("Document No.", PackageHeader_GT."No.");
         if not PackageLineCheck_LT.IsEmpty() then
-            if not Confirm(LinesExistDeletePackageQst) then
+            if not ConfirmManagement.GetResponse(LinesExistDeletePackageQst, false) then
                 exit;
 
         PackageLine_LT.SetRange("Document No.", PackageHeader_GT."No.");
@@ -956,6 +957,7 @@ page 5407509 "BET FN Scanpage Control Scng"
 
     local procedure SetError(ErrorMsg_P: Text)
     var
+        ConfirmManagement: Codeunit "Confirm Management";
     // [RunOnClient]
     // SystemSounds_L: DotNet SystemSounds;
     begin
@@ -973,7 +975,7 @@ page 5407509 "BET FN Scanpage Control Scng"
         else
         */
 
-        while not Confirm(ErrorMsg_G, false) do;
+        while not ConfirmManagement.GetResponse(ErrorMsg_G, false) do;
 
     end;
 
@@ -1440,6 +1442,7 @@ page 5407509 "BET FN Scanpage Control Scng"
     procedure CheckBeforePosting(ShowError_P: Boolean): Boolean
     var
         PackageHeader_LT: Record "BET FN Package Header";
+        ConfirmManagement: Codeunit "Confirm Management";
         PackWithNoWeight_L: Integer;
         NoPackageScannedForWhseShipQst: Label 'There was no package scanned for Whse. Shipment %1.\Do you want to continue?', Comment = '%1';
         PacketsWithoutWeightQst: Label 'There are %1 packets without weight.\Back to the scanning mask?', Comment = '%1';
@@ -1452,7 +1455,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                 SetError(StrSubstNo(NopackagesAvailForShipTxt, WarehouseShipmentHeader_GT."No."));
                 exit(false);
             end else
-                if not Confirm(NoPackageScannedForWhseShipQst, false, WarehouseShipmentHeader_GT."No.") then
+                if not ConfirmManagement.GetResponse(StrSubstNo(NoPackageScannedForWhseShipQst, WarehouseShipmentHeader_GT."No."), false) then
                     exit(false);
         if QtyTotalToPack_G > 0 then
             /*
@@ -1465,7 +1468,7 @@ page 5407509 "BET FN Scanpage Control Scng"
               exit(false);
             end;
             */
-            if not Confirm(WhseShipNotFullyScannedQst, false, WarehouseShipmentHeader_GT."No.", QtyTotalToPack_G) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(WhseShipNotFullyScannedQst, WarehouseShipmentHeader_GT."No.", QtyTotalToPack_G), false) then
                 exit(false);
 
         PackageHeader_LT.SetCurrentKey("Shipment No.");
@@ -1480,7 +1483,7 @@ page 5407509 "BET FN Scanpage Control Scng"
                 SetError(StrSubstNo(PacketsWithoutWeightTxt, WarehouseShipmentHeader_GT."No."));
                 exit(false);
             end else
-                if Confirm(PacketsWithoutWeightQst, true, PackWithNoWeight_L) then
+                if ConfirmManagement.GetResponse(StrSubstNo(PacketsWithoutWeightQst, PackWithNoWeight_L), true) then
                     exit(false);
 
         exit(true);

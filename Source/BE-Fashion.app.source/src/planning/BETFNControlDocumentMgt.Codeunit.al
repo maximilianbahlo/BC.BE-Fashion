@@ -28,12 +28,13 @@ codeunit 5138635 "BET FN Control Document Mgt"
         PlanSetup_LT: Record "BET FN Planning Setup";
         PlanView_LT: Record "BET FN Planning View";
         RefValueMgmt_LC: Codeunit "BET FN Reference Value Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
         NewDocNo_L: Code[20];
         CreateControlDocumentQst: Label 'Create control document?';
         ShowNewDocumentQst: Label 'Show new document %1 ?', Comment = '%1';
     begin
-        if not Confirm(CreateControlDocumentQst) then
+        if not ConfirmManagement.GetResponse(CreateControlDocumentQst, false) then
             exit;
 
         //### erstmal neue Belegnummer holen...
@@ -63,7 +64,7 @@ codeunit 5138635 "BET FN Control Document Mgt"
         UpdateControlDocComplete(ControlDoc_LT);
 
         PlanView_LT.Init();
-        if Confirm(ShowNewDocumentQst, true, NewDocNo_L) then begin
+        if ConfirmManagement.GetResponse(StrSubstNo(ShowNewDocumentQst, NewDocNo_L), true) then begin
             PlanView_LT.Reset();
             PlanView_LT.SetCurrentKey("Planning Document No.", "Planning Document Level", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
             PlanView_LT.SetRange("Planning Document No.", NewDocNo_L);

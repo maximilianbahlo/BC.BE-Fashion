@@ -45,9 +45,10 @@ pageextension 5079268 "BET FN Concurrent Ssn List Ext" extends "Concurrent Sessi
 
                 trigger OnAction()
                 var
+                    ConfirmManagement: Codeunit "Confirm Management";
                     KillSessionQst: Label 'Would you like to kill the Session? (%1, %2)', Comment = '%1, %2';
                 begin
-                    if Confirm(KillSessionQst, true, Rec."Session ID", Rec."User ID") then
+                    if ConfirmManagement.GetResponse(StrSubstNo(KillSessionQst, Rec."Session ID", Rec."User ID"), true) then
                         StopSession(Rec."Session ID");
                 end;
             }

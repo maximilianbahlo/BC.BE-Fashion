@@ -726,9 +726,10 @@ page 5079457 "BET FN Availability Editing"
 
     trigger OnClosePage()
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         DisbandMatrixQst: Label 'Would you like to disband the Matrix?';
     begin
-        if Confirm(DisbandMatrixQst) then
+        if ConfirmManagement.GetResponse(DisbandMatrixQst, false) then
             CallDisband();
 
         CurrPage.Close();

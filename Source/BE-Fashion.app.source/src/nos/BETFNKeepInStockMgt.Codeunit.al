@@ -115,6 +115,7 @@ codeunit 5079229 "BET FN Keep In Stock Mgt"
 
     procedure CreateKeepInStockQtyFromDistribPurchaseFromDocument(var DistributionHeaderPurchase_PT: Record "BET FN Distribution Hdr Purch"; AskQuestion_P: Boolean)
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         FilterPageBuilder_LP: FilterPageBuilder;
         DoNotDeleteExistingKeepInStockQty_L: Boolean;
         StartDate_L: Date;
@@ -122,7 +123,7 @@ codeunit 5079229 "BET FN Keep In Stock Mgt"
         CreateStockKeepingQtyTxt: Label 'Create Stock Keeping Qty. - Entry Filters';
     begin
         if not AskQuestion_P then
-            if not Confirm(CreateKeepInStockQuantitiesQst, true) then
+            if not ConfirmManagement.GetResponse(CreateKeepInStockQuantitiesQst, true) then
                 exit;
 
         DistributionHeaderPurchase_PT.TestField("No.");

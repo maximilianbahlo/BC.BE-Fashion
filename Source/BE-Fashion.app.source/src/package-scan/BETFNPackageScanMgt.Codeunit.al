@@ -301,6 +301,7 @@ codeunit 5079316 "BET FN Package Scan Mgt."
         BETFNPackageScanHdrArch: Record "BET FN Package Scan Hdr Arch";
         BETFNPackageScanLine: Record "BET FN Package Scan Line";
         BETFNMultiChannelMgt: Codeunit "BET FN Multi-Channel Mgt.";
+        ConfirmManagement: Codeunit "Confirm Management";
         ConfirmFinishQst: Label 'Do you want to finish the scan and process %1 line(s)?', Comment = '%1: Line Count';
         NoPackagesMsg: Label 'There are no lines to process.';
     begin
@@ -309,7 +310,7 @@ codeunit 5079316 "BET FN Package Scan Mgt."
         BETFNPackageScanLine.SetRange("Document Type", BETFNPackageScanHeader."Document Type");
         if BETFNPackageScanLine.FindSet(false) then begin
             if WithConfirm then
-                if not Confirm(ConfirmFinishQst, false, BETFNPackageScanLine.Count()) then
+                if not ConfirmManagement.GetResponse(StrSubstNo(ConfirmFinishQst, BETFNPackageScanLine.Count()), false) then
                     exit;
 
             case
@@ -424,6 +425,7 @@ codeunit 5079316 "BET FN Package Scan Mgt."
         PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
         SalesHeader: Record "Sales Header";
         BETFNEmailDocumentMgt: Codeunit "BET FN Email Document Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         EmailDocEntryNo: Integer;
         MailWasSentMsg: Label 'E-mail was sent.';
         PackageClaimedErr: Label 'Package %1 was claimed already.', Comment = '%1: Package ID';
@@ -437,7 +439,7 @@ codeunit 5079316 "BET FN Package Scan Mgt."
             if BETFNPackageHeaderArchive."Package Claimed" then
                 Error(PackageClaimedErr, BETFNPackageHeaderArchive."No.");
 
-            if not Confirm(SendMailQst, false) then
+            if not ConfirmManagement.GetResponse(SendMailQst, false) then
                 exit;
         end else begin
             // [multi-channel]

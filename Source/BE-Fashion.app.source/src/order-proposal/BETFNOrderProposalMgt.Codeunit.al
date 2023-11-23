@@ -22,6 +22,7 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
     procedure CreateReplenishmentDoc(var OrderProposalHeader_PT: Record "BET FN Order Proposal Header")
     var
         OrderProposalLine_LT: Record "BET FN Order Proposal Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         IsHandled: Boolean;
     begin
         OnBeforeCreateReplenishmentDoc(OrderProposalHeader_PT, IsHandled);
@@ -30,7 +31,7 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
 
         OrderProposalHeader_PT.TestField(OrderProposalHeader_PT."No.");
         OrderProposalHeader_PT.TestField(OrderProposalHeader_PT."Replenishment Date");
-        if not Confirm(CreateReplenishmentDocumentsQst, true, OrderProposalHeader_PT."No.") then
+        if not ConfirmManagement.GetResponse(StrSubstNo(CreateReplenishmentDocumentsQst, OrderProposalHeader_PT."No."), true) then
             Error('');
         if not (OrderProposalHeader_PT.Status in [OrderProposalHeader_PT.Status::Open, OrderProposalHeader_PT.Status::Ordered]) then
             OrderProposalHeader_PT.TestField(OrderProposalHeader_PT.Status, OrderProposalHeader_PT.Status::Open);

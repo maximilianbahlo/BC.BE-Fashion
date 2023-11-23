@@ -192,9 +192,10 @@ page 5232661 "BET FN OUT RECADV"
                     trigger OnAction()
                     var
                         OUTRECADVMgt_LC: Codeunit "BET FN OUT RECADV Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         ExportOutRecadvToFileQst: Label 'Should OUT RECADV %1 be exported to file?', Comment = '%1';
                     begin
-                        if Confirm(ExportOutRecadvToFileQst, false, Rec."No.") then begin
+                        if ConfirmManagement.GetResponse(StrSubstNo(ExportOutRecadvToFileQst, Rec."No."), false) then begin
                             OUTRECADVMgt_LC.AddRECADVToGlobalTempRec(Rec);
                             OUTRECADVMgt_LC.ExportGlobalTempRecToFile();
                         end;

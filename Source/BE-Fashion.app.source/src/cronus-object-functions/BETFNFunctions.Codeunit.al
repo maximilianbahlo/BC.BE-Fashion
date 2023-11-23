@@ -28,13 +28,15 @@ codeunit 5079431 "BET FN Functions"
 
     [Obsolete('#18569', '20.4')]
     procedure ConfirmPostICPurchase(var PurchaseHeader_PT: Record "Purchase Header"; var HideDialog_P: Boolean; var IsHandled_P: Boolean)
+    var
+        ConfirmManagement: Codeunit "Confirm Management";
     begin
         // beterna CLI 15.03.19
         case PurchaseHeader_PT."Document Type" of
             PurchaseHeader_PT."Document Type"::"Return Order":
                 // [intercompany]
                 if PurchaseHeader_PT."Buy-from IC Partner Code" <> '' then
-                    if not Confirm(PostConfirmQst, false, PurchaseHeader_PT."Document Type") then begin
+                    if not ConfirmManagement.GetResponse(StrSubstNo(PostConfirmQst, PurchaseHeader_PT."Document Type"), false) then begin
                         IsHandled_P := true;
                         exit;
                     end else begin

@@ -189,12 +189,13 @@ page 5232564 "BET FN Get Purchase Receipts"
 
                 trigger OnAction()
                 var
+                    ConfirmManagement: Codeunit "Confirm Management";
                     TransferPurchReceiptsQst: Label 'Do you really want to transfer marked Purchase Receipt to Invoice? (Purchase Receipt with different currency will be ignored.)', Comment = '%1';
                 begin
                     TempPurchRcptHeader_GTT.Reset();
                     TempPurchRcptHeader_GTT.SetRange("BET FN Pick To Invoice", true);
                     if not TempPurchRcptHeader_GTT.IsEmpty() then
-                        if Confirm(TransferPurchReceiptsQst, false) then
+                        if ConfirmManagement.GetResponse(TransferPurchReceiptsQst, false) then
                             CreateInvLines();
                     CurrPage.Close();
                 end;
@@ -309,6 +310,7 @@ page 5232564 "BET FN Get Purchase Receipts"
     var
         PurchRcptLines_LT: Record "Purch. Rcpt. Line";
         PurchInvLines_LT: Record "Purchase Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         PurchGetReceipts_LC: Codeunit "Purch.-Get Receipt";
         FirstRcpt_L: Boolean;
         Window_L: Dialog;
@@ -350,7 +352,7 @@ page 5232564 "BET FN Get Purchase Receipts"
                     end;
 
                     if PurchInvHeader_GT."Currency Factor" <> TempPurchRcptHeader_GTT."Currency Factor" then
-                        if not Confirm(StrSubstNo(ContinueQst, TempPurchRcptHeader_GTT.FieldCaption("Currency Factor")), false) then
+                        if not ConfirmManagement.GetResponse(StrSubstNo(ContinueQst, TempPurchRcptHeader_GTT.FieldCaption("Currency Factor")), false) then
                             exit;
 
                     PurchGetReceipts_LC.SetPurchHeader(PurchInvHeader_GT);

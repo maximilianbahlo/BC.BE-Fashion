@@ -387,14 +387,14 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         Customer_LT: Record Customer;
         ShipToAddress2_LT: Record "Ship-to Address";
         ShipToAddress_LT: Record "Ship-to Address";
+        ConfirmManagement: Codeunit "Confirm Management";
         InsertBeneathQst: Label 'Customer cannot be created beneath level ''%1''. Insert beneath %2 ''%3''?', Comment = '%1 %2 %3';
     begin
         //Pruefung Erstellungsebene
         if LineType_P = LineType_P::Customer then
-            if Confirm(InsertBeneathQst, false,
-                        SourceCustomer_PT.FieldCaption("BET FN Is Customer"),
+            if ConfirmManagement.GetResponse(StrSubstNo(InsertBeneathQst, SourceCustomer_PT.FieldCaption("BET FN Is Customer"),
                         SourceCustomer_PT.FieldCaption("BET FN Organization Unit No"),
-                        SourceCustomer_PT."BET FN Organization Unit No") then begin
+                        SourceCustomer_PT."BET FN Organization Unit No"), false) then begin
                 Customer2_LT.Get(SourceCustomer_PT."BET FN Organization Unit No");
                 SourceCustomer_PT := Customer2_LT;
                 LineType_P := LineType_P::"Organization Unit";
@@ -650,6 +650,7 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
     procedure CreateSalesOrderFromCustomerStructur(var CustomerStructureBuffer_PTT: Record "BET FN Customer Structure Buf" temporary; AskConfirm_P: Boolean)
     var
         SalesHeader_LT: Record "Sales Header";
+        ConfirmManagement: Codeunit "Confirm Management";
         FashionSalesOrder_LP: Page "Sales Order";
         CancelledByUserErr: Label 'Canceled by User.';
         CreatedSalesOrderMsg: Label 'Sales Order %1 was created.', Comment = '%1';
@@ -659,7 +660,7 @@ codeunit 5407529 "BET FN Customer Structure Mgt"
         CustomerStructureBuffer_PTT.TestField("Line Type", CustomerStructureBuffer_PTT."Line Type"::Customer);
 
         if AskConfirm_P then
-            if not Confirm(CreateSalesOrderForCustomerQst, true, CustomerStructureBuffer_PTT.Name, CustomerStructureBuffer_PTT."Customer No.") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(CreateSalesOrderForCustomerQst, CustomerStructureBuffer_PTT.Name, CustomerStructureBuffer_PTT."Customer No."), true) then
                 Error(CancelledByUserErr);
 
         CreateSalesInitSalesOrder(CustomerStructureBuffer_PTT, SalesHeader_LT);

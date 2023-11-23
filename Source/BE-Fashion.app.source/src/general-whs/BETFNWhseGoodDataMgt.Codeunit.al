@@ -235,6 +235,7 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
     var
         Bin_LT: Record Bin;
         BinContent_LT: Record "Bin Content";
+        ConfirmManagement: Codeunit "Confirm Management";
         NoOfDeletedRec_L: Integer;
         NoOfTotalRecToDelete_L: Integer;
         BinContentsDeletedMsg: Label '%1 of %2 Bin Contents are deleted.', Comment = '%1 %2';
@@ -253,7 +254,7 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
             QuestionText_L := StrSubstNo(DeleteBinContentQst, NoOfTotalRecToDelete_L);
         end;
 
-        if not Confirm(QuestionText_L, false) then
+        if not ConfirmManagement.GetResponse(QuestionText_L, false) then
             exit;
 
         if OnlyActuallRec_P then

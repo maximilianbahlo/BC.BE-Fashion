@@ -85,9 +85,10 @@ page 5079324 "BET FN Prod BOM Colour VrntsS"
                     trigger OnAction()
                     var
                         ProdBOMMgt_LC: Codeunit "BET FN Prod BOM Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         CopyConsumptionToOtherColourQst: Label 'Would you like to copy the consumption to ONE other colour?';
                     begin
-                        if not Confirm(CopyConsumptionToOtherColourQst) then
+                        if not ConfirmManagement.GetResponse(CopyConsumptionToOtherColourQst, false) then
                             exit;
                         ProdBOMMgt_LC.CopyConsumptionToOtherColour(BomNo_G, Rec."Item No.", Rec."Colour Code", false);
                     end;
@@ -101,9 +102,10 @@ page 5079324 "BET FN Prod BOM Colour VrntsS"
                     trigger OnAction()
                     var
                         ProdBOMMgt_LC: Codeunit "BET FN Prod BOM Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         CopyConsumptionToAllOtherColoursQst: Label 'Would you like to copy the consumption to ALL other colours?';
                     begin
-                        if not Confirm(CopyConsumptionToAllOtherColoursQst) then
+                        if not ConfirmManagement.GetResponse(CopyConsumptionToAllOtherColoursQst, false) then
                             exit;
 
                         ProdBOMMgt_LC.CopyConsumptionToOtherColour(BomNo_G, Rec."Item No.", Rec."Colour Code", true);

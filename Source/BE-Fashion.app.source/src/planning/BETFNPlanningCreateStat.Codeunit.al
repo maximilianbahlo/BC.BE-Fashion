@@ -9,6 +9,7 @@ codeunit 5079352 "BET FN Planning Create Stat."
     procedure CreateStatistics(ShowDialog: Boolean)
     var
         BETFNPlanningSetup: Record "BET FN Planning Setup";
+        ConfirmManagement: Codeunit "Confirm Management";
         IsHandled: Boolean;
         ConfirmLbl: Label 'Update planning statistic?';
     begin
@@ -17,7 +18,7 @@ codeunit 5079352 "BET FN Planning Create Stat."
         if not IsHandled then begin
 
             if ShowDialog then
-                if not Confirm(ConfirmLbl, false) then
+                if not ConfirmManagement.GetResponse(ConfirmLbl, false) then
                     exit;
 
             BETFNPlanningSetup.Reset();

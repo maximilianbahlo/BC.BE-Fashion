@@ -15,6 +15,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         ItemVariant_LT: Record "Item Variant";
         PullBackGetItem_LR: Report "BET FN Pull Back Get Item";
         Dialog_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         Canceled_Err: Label 'Canceled.';
         DeleteExistingValues_Qst: Label 'Item Colours assigned. Would you like to delete the existing values?';
         GetItemColoursForDoc_Qst: Label 'Would you like to get item colours for the document?';
@@ -27,13 +28,13 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
         PullBackItemColour_LT.CheckHeaderStatus(PullBackHeader_PT); // div. Prüfungen
 
-        if not Confirm(GetItemColoursForDoc_Qst, true) then
+        if not ConfirmManagement.GetResponse(GetItemColoursForDoc_Qst, true) then
             exit;
 
         PullBackItemColour_LT.Reset();
         PullBackItemColour_LT.SetRange("Document No.", PullBackHeader_PT."No.");
         if not PullBackItemColour_LT.IsEmpty() then begin
-            if not Confirm(DeleteExistingValues_Qst) then
+            if not ConfirmManagement.GetResponse(DeleteExistingValues_Qst, false) then
                 Error('');
             PullBackItemColour_LT.DeleteAll(true);
             Commit();
@@ -89,6 +90,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         ItemVariant_LT: Record "Item Variant";
         PullBackGetItemColour_LR: Report "BET FN Pull Back Get Item Col.";
         Dialog_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         DeleteExistingValues_Qst: Label 'Item Colours assigned. Would you like to delete the existing values?';
         GetItemColours_Lbl: Label 'Get Item Colours';
         GetItemColoursForDoc_Qst: Label 'Would you like to get item colours for the document?';
@@ -98,7 +100,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         if not (PullBackHeader_PT.Status in [PullBackHeader_PT.Status::Open, PullBackHeader_PT.Status::Prepared]) then
             Error(StatusNotOpenOrPrepared_Err);
 
-        if not Confirm(GetItemColoursForDoc_Qst, true) then
+        if not ConfirmManagement.GetResponse(GetItemColoursForDoc_Qst, true) then
             exit;
 
         Clear(PullBackGetItemColour_LR);
@@ -113,7 +115,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         PullBackItemColour_LT.Reset();
         PullBackItemColour_LT.SetRange("Document No.", PullBackHeader_PT."No.");
         if not PullBackItemColour_LT.IsEmpty() then begin
-            if not Confirm(DeleteExistingValues_Qst) then
+            if not ConfirmManagement.GetResponse(DeleteExistingValues_Qst, false) then
                 Error('');
             PullBackItemColour_LT.DeleteAll(true);
         end;
@@ -148,6 +150,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
     var
         PullBackFromLocation_LT: Record "BET FN Pull Back From Location";
         TempAllFilters_LT: Record Location temporary;
+        ConfirmManagement: Codeunit "Confirm Management";
         GetFilters_LR: Report "BET FN Pull Back Get Locations";
         LocationGroupLocations_LQ: Query "BET FN Location Group Locas";
         DoIt_L: Boolean;
@@ -161,7 +164,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         if not (PullBackHeader_PT.Status in [PullBackHeader_PT.Status::Open, PullBackHeader_PT.Status::Prepared]) then
             Error(StatusNotOpenOrPrepared_Err);
 
-        if not Confirm(GetLocationsForDoc_Qst, true) then
+        if not ConfirmManagement.GetResponse(GetLocationsForDoc_Qst, true) then
             exit;
 
         TempAllFilters_LT.SetRange("BET FN Active", true);
@@ -177,7 +180,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         PullBackFromLocation_LT.Reset();
         PullBackFromLocation_LT.SetRange("Document No.", PullBackHeader_PT."No.");
         if not PullBackFromLocation_LT.IsEmpty() then begin
-            if not Confirm(DeleteExistingValues_Qst) then
+            if not ConfirmManagement.GetResponse(DeleteExistingValues_Qst, false) then
                 Error('');
             PullBackFromLocation_LT.DeleteAll(true);
         end;
@@ -225,6 +228,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         LocationGroup_LT: Record "BET FN Location Group";
         PullBackFromLocation_LT: Record "BET FN Pull Back From Location";
         Location_LT: Record Location;
+        ConfirmManagement: Codeunit "Confirm Management";
         PullBackGetLocations_LR: Report "BET FN Pull Back Get Locations";
         Dialog_LC: Codeunit "BET FN Dialog Mgt";
         DeleteExistingValues_Qst: Label 'Locations are assigned. Would you like to delete the existing values?';
@@ -235,7 +239,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         LocationGroupFilter_L: Text;
         LocationFilter_L: Text[1024];
     begin
-        if not Confirm(GetLocationsForDoc_Qst, true) then
+        if not ConfirmManagement.GetResponse(GetLocationsForDoc_Qst, true) then
             exit;
 
         if not (PullBackHeader_PT.Status in [PullBackHeader_PT.Status::Open, PullBackHeader_PT.Status::Prepared])
@@ -256,7 +260,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         PullBackFromLocation_LT.Reset();
         PullBackFromLocation_LT.SetRange("Document No.", PullBackHeader_PT."No.");
         if not PullBackFromLocation_LT.IsEmpty() then begin
-            if not Confirm(DeleteExistingValues_Qst) then
+            if not ConfirmManagement.GetResponse(DeleteExistingValues_Qst, false) then
                 Error('');
             PullBackFromLocation_LT.DeleteAll(true);
         end;
@@ -376,6 +380,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         ItemVariant_LT: Record "Item Variant";
         Location_LT: Record Location;
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         Further_L: Boolean;
         InvQty_L: Decimal;
         NextLineNo_L: Integer;
@@ -384,7 +389,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         OneFieldMustBeFilled_Err: Label 'One of the following fields can´t be empty: %1, %2', Comment = '%1 = PullBackHeader_PT.FieldCaption("Pull Back to Location"); %2 = PullBackHeader_PT.FieldCaption("Pull Back to all. Block. Loc.")';
         StatusNotOPenOrPrepared_Err: Label 'Status not prepared or SKU per Location calculated!';
     begin
-        if not Confirm(CalcSKUPerLocation_Qst, true) then
+        if not ConfirmManagement.GetResponse(CalcSKUPerLocation_Qst, true) then
             exit;
 
         if not (PullBackHeader_PT.Status in [PullBackHeader_PT.Status::Prepared, PullBackHeader_PT.Status::"SKU per Location calculated"])
@@ -484,10 +489,11 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         PullBackScanRequest_LT: Record "BET FN Pull Back Scan Request";
         PullBackSKUperLocation_LT: Record "BET FN Pull Back SKU per Loc.";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         CreteScanRequests_Lbl: Label 'Create Scan Requests';
         ReleaseDocForScan_Qst: Label 'Would you like to release the document for scan?';
     begin
-        if not Confirm(ReleaseDocForScan_Qst, true) then
+        if not ConfirmManagement.GetResponse(ReleaseDocForScan_Qst, true) then
             exit;
 
         PullBackHeader_PT.TestField(Status, PullBackHeader_PT.Status::"SKU per Location calculated");
@@ -527,9 +533,10 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
     procedure FinishDocument(var PullBackHeader_PT: Record "BET FN Pull Back Header")
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         FinishDoc_Qst: Label 'Would you like to finish the document?';
     begin
-        if not Confirm(FinishDoc_Qst, true) then
+        if not ConfirmManagement.GetResponse(FinishDoc_Qst, true) then
             exit;
 
         PullBackHeader_PT.TestField(Status, PullBackHeader_PT.Status::Scan);
@@ -544,12 +551,13 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         PullBackItemColour_LT: Record "BET FN Pull Back Item Colour";
         PullBackScanRequest_LT: Record "BET FN Pull Back Scan Request";
         PullBackSKUperLocation_LT: Record "BET FN Pull Back SKU per Loc.";
+        ConfirmManagement: Codeunit "Confirm Management";
         ActionNotAllowed_Err: Label 'Action not allowed, documents printed!';
         ActionNotAllowedErr: Label 'Action not allowed, scan already began or finished!';
         DeleteExistingValues_Qst: Label 'Scan Request exists. Would you like to delete the existing values?';
         ResetStatus_Qst: Label 'Would you like to reset the status?';
     begin
-        if not Confirm(ResetStatus_Qst, true) then
+        if not ConfirmManagement.GetResponse(ResetStatus_Qst, true) then
             exit;
 
         case PullBackHeader_PT.Status of
@@ -591,7 +599,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
                     if not PullBackScanRequest_LT.IsEmpty() then
                         Error(ActionNotAllowedErr);
 
-                    if not Confirm(DeleteExistingValues_Qst) then
+                    if not ConfirmManagement.GetResponse(DeleteExistingValues_Qst, false) then
                         Error('');
 
                     PullBackScanRequest_LT.SetRange("Requestlist Printed");
@@ -708,6 +716,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         TransferHeader: Record "Transfer Header";
         TransferRoute: Record "Transfer Route";
         BETFNRestackingMgt: Codeunit "BET FN Restacking Mgt.";
+        ConfirmManagement: Codeunit "Confirm Management";
         TransitLocationCode: Code[10];
         ErrorInfo: ErrorInfo;
         SourceType: Integer;
@@ -717,7 +726,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         StartTransferForDocQst: Label 'Start transfer for Document %1. Continue?', Comment = '%1 = SourceDocumentNo';
     begin
         if AskQuestion then
-            if not Confirm(StrSubstNo(StartTransferForDocQst, SourceDocumentNo), true) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(StartTransferForDocQst, SourceDocumentNo), true) then
                 exit;
         // find source document
         FindSourcePullBackOrRestackingDocument(SourceDocumentType, SourceDocumentNo, FromLocationCode, ToLocationCode, BETFNPullBackScanRequest, BETFNRestackingScanRequest, true);
@@ -850,13 +859,14 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         BETFNPullBackScanRequest: Record "BET FN Pull Back Scan Request";
         BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request";
         PurchaseHeader: Record "Purchase Header";
+        ConfirmManagement: Codeunit "Confirm Management";
         VendorNo: Code[20];
         SourceType: Integer;
         DocTypeNotDefined_Err: Label 'Document Type not defined.';
         StartPurchReturnForDoc_Qst: Label 'Start purchase return for Document %1. Continue?', Comment = '%1 = SourceDocumentNo_P';
     begin
         if AskQuestion_P then
-            if not Confirm(StrSubstNo(StartPurchReturnForDoc_Qst, SourceDocumentNo_P), true) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(StartPurchReturnForDoc_Qst, SourceDocumentNo_P), true) then
                 exit;
 
         FindSourcePullBackOrRestackingDocument(SourceDocumentType_P, SourceDocumentNo_P, FromLocationCode_P, ToLocationCode_P, BETFNPullBackScanRequest, BETFNRestackingScanRequest, true);
@@ -1244,10 +1254,11 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
     procedure FinishScan(var BETFNPullBackScanRequest: Record "BET FN Pull Back Scan Request"; ShowConfirm: Boolean)
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         FinishPullBackScanQst: Label 'Do you really want to finish the scan process for the pull back %1?', Comment = '%1';
     begin
         if ShowConfirm then
-            if not Confirm(FinishPullBackScanQst, false, BETFNPullBackScanRequest."Document No.") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(FinishPullBackScanQst, BETFNPullBackScanRequest."Document No."), false) then
                 exit;
 
         if not BETFNPullBackScanRequest."Scan Started" then
@@ -1309,6 +1320,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
     var
         PullBackScanRequest: Record "BET FN Pull Back Scan Request";
         RestackingScanRequest: Record "BET FN Restacking Scan Request";
+        ConfirmManagement: Codeunit "Confirm Management";
         IsHandled: Boolean;
         CloseScanRequestsQst: Label 'There is no order / posted order for the scan request %1. Close the Scan request. Continue?', Comment = '%1';
         DocTypeNotDefinedErr: Label 'Document Type not defined.';
@@ -1316,7 +1328,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         ScanRequestCompletedLbl: Label 'Scan request %1 completed successfully.', Comment = '%1 = SourceDocumentNo_P';
     begin
         if AskQuestion then
-            if not Confirm(StrSubstNo(FinishDoc_Qst, SourceDocumentNo), true) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(FinishDoc_Qst, SourceDocumentNo), true) then
                 exit;
 
         // // find source document
@@ -1326,7 +1338,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         if SourceDocumentType <> SourceDocumentType::"Price Labeling" then
             if not CheckIfDocumentIsExisting(SourceDocumentType, SourceDocumentNo, FromLocationCode, ToLocationCode) then
                 if AskQuestion then
-                    if not Confirm(StrSubstNo(CloseScanRequestsQst, SourceDocumentNo), false) then
+                    if not ConfirmManagement.GetResponse(StrSubstNo(CloseScanRequestsQst, SourceDocumentNo), false) then
                         exit;
 
         //  update scan request status

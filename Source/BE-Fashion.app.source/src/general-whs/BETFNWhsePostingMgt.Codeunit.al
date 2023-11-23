@@ -162,12 +162,13 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
 
     procedure TransOrdPostShptPreparePosting(var TransferHeader_PT: Record "Transfer Header")
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         ChangePostingDateQst: Label 'Should the Posting Date be changed to Workdate?';
     begin
         // BEDAV USC 04.12.14 ...
         if GuiAllowed() then
             if TransferHeader_PT."Posting Date" <> WorkDate() then
-                if Confirm(ChangePostingDateQst, false) then begin
+                if ConfirmManagement.GetResponse(ChangePostingDateQst, false) then begin
                     // ...BEDAV USC 04.12.14
                     TransferHeader_PT.Validate("Posting Date", WorkDate());
                     TransferHeader_PT.Modify();
@@ -195,12 +196,13 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
 
     procedure TransOrdPostRcptPreparePosting(var TransferHeader_PT: Record "Transfer Header")
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         ChangePostingDateQst: Label 'Should the Posting Date be changed to Workdate?';
     begin
         // BEDAV USC 04.12.14 ...
         if GuiAllowed() then
             if TransferHeader_PT."Posting Date" <> WorkDate() then
-                if Confirm(ChangePostingDateQst, false) then begin
+                if ConfirmManagement.GetResponse(ChangePostingDateQst, false) then begin
                     // ...BEDAV USC 04.12.14
                     TransferHeader_PT.Validate("Posting Date", WorkDate());
                     TransferHeader_PT.Modify();
@@ -228,12 +230,13 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
 
     procedure TransOrderPostWithoutTransPreparePosting(var TransferHeader_PT: Record "Transfer Header")
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         ChangePostingDateQst: Label 'Should the Posting Date be changed to Workdate?';
     begin
         // BEDAV USC 04.12.14 ...
         if GuiAllowed() then
             if TransferHeader_PT."Posting Date" <> WorkDate() then
-                if Confirm(ChangePostingDateQst, false) then begin
+                if ConfirmManagement.GetResponse(ChangePostingDateQst, false) then begin
                     // ...BEDAV USC 04.12.14
                     TransferHeader_PT.Validate("Posting Date", WorkDate());
                     TransferHeader_PT.Modify();
@@ -263,13 +266,14 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
 
     procedure AdvicePostingPreparePosting(var AdviceHeader_PT: Record "BET FN Advice Header")
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         ChangePostingDateQst: Label 'Should the Posting Date be changed to Workdate?';
     begin
         // BEDAV USC 04.12.14 ...
         if GuiAllowed() then
             if AdviceHeader_PT."Posting Date" <> WorkDate() then
-                if Confirm(ChangePostingDateQst, false) then begin //BEDAV CLI 05.10.15 Ticket #552
-                                                                   // ...BEDAV USC 04.12.14
+                if ConfirmManagement.GetResponse(ChangePostingDateQst, false) then begin //BEDAV CLI 05.10.15 Ticket #552
+                                                                                         // ...BEDAV USC 04.12.14
                     AdviceHeader_PT.Validate("Posting Date", WorkDate());
                     AdviceHeader_PT.Modify();
                 end;  // BEDAV USC 04.12.14
@@ -324,6 +328,7 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
         ItemJournalBatch_LT: Record "Item Journal Batch";
         Location_LT: Record Location;
         WarehouseEntry_LT: Record "Warehouse Entry";
+        ConfirmManagement: Codeunit "Confirm Management";
         CalcQtyOnHand: Report "Calculate Inventory";
         Window_L: Dialog;
         a: Integer;
@@ -333,7 +338,7 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
         ItemPreparationLbl: Label 'Preparation\item #1######## @2@@@@@@@@@@@@@@@@@@\line   #3######## @4@@@@@@@@@@@@@@@@@@', Comment = '%1 %2 %3 %4';
         JournalLineNotEmptyErr: Label 'Journal Line not empty.';
     begin
-        if not Confirm(GetItemsFromAssignedBinQst, false) then
+        if not ConfirmManagement.GetResponse(GetItemsFromAssignedBinQst, false) then
             exit;
 
         if not ItemJournalLine_PT.IsEmpty() then

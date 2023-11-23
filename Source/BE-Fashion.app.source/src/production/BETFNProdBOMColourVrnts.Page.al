@@ -167,9 +167,10 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
                     trigger OnAction()
                     var
                         ProductionBOMMgt_LC: Codeunit "BET FN Prod BOM Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         CreateProdBomVariantQst: Label 'Create Production BOM Variant for Prod. BOM %1?', Comment = '%1';
                     begin
-                        if not Confirm(StrSubstNo(CreateProdBomVariantQst, Rec."No.")) then
+                        if not ConfirmManagement.GetResponse(StrSubstNo(CreateProdBomVariantQst, Rec."No."), false) then
                             exit;
                         Clear(ProductionBOMMgt_LC);
                         ProductionBOMMgt_LC.CreateProdBOMVariant(Rec);

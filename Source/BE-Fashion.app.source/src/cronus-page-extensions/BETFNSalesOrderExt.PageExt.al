@@ -760,12 +760,13 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 trigger OnAction()
                 var
                     CreatePurchOrderFromSalesOr_LC: Codeunit "BET FN Crt Purch Ord Frm Sales";
+                    ConfirmManagement: Codeunit "Confirm Management";
                     CreatePurchaseOrderQst: Label 'Should for sales order %1 create purchase orders?', Comment = '%1';
                 begin
                     // [licensing]
                     CheckLicence();
 
-                    if not Confirm(CreatePurchaseOrderQst, false, Rec."No.") then
+                    if not ConfirmManagement.GetResponse(StrSubstNo(CreatePurchaseOrderQst, Rec."No."), false) then
                         exit;
                     CreatePurchOrderFromSalesOr_LC.Run(Rec);
                 end;
@@ -825,13 +826,14 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 trigger OnAction()
                 var
                     KeepInStockMgt_LC: Codeunit "BET FN Keep In Stock Mgt";
+                    ConfirmManagement: Codeunit "Confirm Management";
                     CreateKeepInStockQtyQst: Label 'Would you like to create the keep in stock quantities?';
                 begin
                     // [licensing]
                     CheckLicence();
 
                     // Fashion BEDAV YB 29.11.2016 ...
-                    if not Confirm(CreateKeepInStockQtyQst) then
+                    if not ConfirmManagement.GetResponse(CreateKeepInStockQtyQst, false) then
                         exit;
 
                     KeepInStockMgt_LC.CreateKeepInStockQtyFromSalesOrder(Rec, true);

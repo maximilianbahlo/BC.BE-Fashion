@@ -30,10 +30,11 @@ page 5138645 "BET FN Planning Doc Lvl Lyo"
 
                     trigger OnValidate()
                     var
+                        ConfirmManagement: Codeunit "Confirm Management";
                         TransferGlobalLayoutQst: Label 'Transfer global Layout to all Levels?';
                     begin
                         if GlobalLayout_G then begin
-                            if Confirm(TransferGlobalLayoutQst, false) then begin
+                            if ConfirmManagement.GetResponse(TransferGlobalLayoutQst, false) then begin
                                 Rec.SetLevelLayoutToGlobal(Rec."Planning Document No.");
                                 CurrPage.Update();
                             end

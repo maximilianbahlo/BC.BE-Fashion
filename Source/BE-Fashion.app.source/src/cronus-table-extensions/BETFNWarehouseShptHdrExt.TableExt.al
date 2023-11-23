@@ -327,6 +327,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
             trigger OnValidate()
             var
                 PrepaymentFNMgt_LC: Codeunit "BET FN Prepayment Fashion Mgt";
+                ConfirmManagement: Codeunit "Confirm Management";
                 CancelledByUserErr: Label 'Canceled by User.';
                 UnpaidPrepaymentInvoicesQst: Label 'There are unpaid prepayment invoices that are related to the Whse. Shipment %1.\Still Continue?', Comment = '%1';
             begin
@@ -342,7 +343,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
 
                 if "BET FN Advance Prepayments" then begin
                     if not PrepaymentFNMgt_LC.CheckSETAdvancePrepayments(Rec) then
-                        if not Confirm(UnpaidPrepaymentInvoicesQst, true, "No.") then
+                        if not ConfirmManagement.GetResponse(StrSubstNo(UnpaidPrepaymentInvoicesQst, "No."), true) then
                             Error(CancelledByUserErr);
                     PrepaymentFNMgt_LC.ReleaseWhseShipment(Rec);
                 end;

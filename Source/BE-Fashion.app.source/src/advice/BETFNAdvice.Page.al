@@ -319,9 +319,10 @@ page 5232557 "BET FN Advice"
                     trigger OnAction()
                     var
                         AdviceMgt_LC: Codeunit "BET FN Advice Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         PostToTargetLocQst: Label 'Would you like to post to target location?';
                     begin
-                        if not Confirm(PostToTargetLocQst) then
+                        if not ConfirmManagement.GetResponse(PostToTargetLocQst, false) then
                             exit;
 
                         AdviceMgt_LC.PostReceiveTransfer(Rec."No.");
@@ -336,9 +337,10 @@ page 5232557 "BET FN Advice"
                     trigger OnAction()
                     var
                         AdviceMgt_LC: Codeunit "BET FN Advice Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         FinishAdviceQst: Label 'Would you like to finish the advice?';
                     begin
-                        if not Confirm(FinishAdviceQst) then
+                        if not ConfirmManagement.GetResponse(FinishAdviceQst, false) then
                             exit;
 
                         Clear(AdviceMgt_LC);

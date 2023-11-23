@@ -174,9 +174,10 @@ page 5079293 "BET FN Distribution Order"
 
                     trigger OnAction()
                     var
+                        ConfirmManagement: Codeunit "Confirm Management";
                         CancelInputQst: Label 'Cancel input and start again?';
                     begin
-                        if not Confirm(CancelInputQst) then
+                        if not ConfirmManagement.GetResponse(CancelInputQst, false) then
                             exit;
                         Rec.CheckIfOrdersCreated(Rec);
                         case Rec."Item Allocation Type" of
@@ -196,9 +197,10 @@ page 5079293 "BET FN Distribution Order"
 
                     trigger OnAction()
                     var
+                        ConfirmManagement: Codeunit "Confirm Management";
                         CreateOrdersQst: Label 'Create Sales Orders from Distribution Order?';
                     begin
-                        if not Confirm(CreateOrdersQst, false) then
+                        if not ConfirmManagement.GetResponse(CreateOrdersQst, false) then
                             exit;
                         Rec.CreateOrders(Rec);
                     end;

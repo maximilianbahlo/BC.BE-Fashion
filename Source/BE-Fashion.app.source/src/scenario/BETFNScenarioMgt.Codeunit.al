@@ -25,6 +25,7 @@ codeunit 5138641 "BET FN Scenario Mgt"
         ScenarioDimension_LT: Record "BET FN Scenario Dimension";
         ScenarioDimLine_LT: Record "BET FN Scenario Dimension Line";
         Date_LT: Record Date;
+        ConfirmManagement: Codeunit "Confirm Management";
         DimWithZeroLine_L: Code[20];
         Fluctuation_L: Decimal;
         RandomFactor_L: Decimal;
@@ -40,11 +41,11 @@ codeunit 5138641 "BET FN Scenario Mgt"
     begin
         Time1_L := Time();
 
-        if not Confirm(CreateStatisticsEntriesForScenarioQst, false, Scenario_P) then
+        if not ConfirmManagement.GetResponse(StrSubstNo(CreateStatisticsEntriesForScenarioQst, Scenario_P), false) then
             exit;
 
         //### optionales Löschen der bisherigen Statistik
-        if Confirm(DeleteStatisticsEntriesQst, false, Scenario_P) then begin
+        if ConfirmManagement.GetResponse(StrSubstNo(DeleteStatisticsEntriesQst, Scenario_P), false) then begin
             Window_G.Open(DeleteEntriesLbl);
             FSE_LT.Reset();
             FSE_LT.DeleteAll();
@@ -54,7 +55,7 @@ codeunit 5138641 "BET FN Scenario Mgt"
         Scenario_LT.Get(Scenario_P);
         DimWithZeroLine_L := CheckActiveDimLineZeroPercent(Scenario_P);
         if ScenarioDimension_LT.Get(Scenario_P, DimWithZeroLine_L) then
-            if not Confirm(DimensionHasActiveLinesWithPercentileQst, false, DimWithZeroLine_L) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(DimensionHasActiveLinesWithPercentileQst, DimWithZeroLine_L), false) then
                 exit;
 
 
@@ -404,6 +405,7 @@ codeunit 5138641 "BET FN Scenario Mgt"
         ScenarioDimension_LT: Record "BET FN Scenario Dimension";
         ScenarioDimLine_LT: Record "BET FN Scenario Dimension Line";
         Date_LT: Record Date;
+        ConfirmManagement: Codeunit "Confirm Management";
         DimWithZeroLine_L: Code[20];
         Fluctuation_L: Decimal;
         OutstAmNet_L: Decimal;
@@ -419,13 +421,13 @@ codeunit 5138641 "BET FN Scenario Mgt"
         //### - akt. + 4 Monate zurück + 7 Monate vorwärts = 12 Monate mit 100%
         //### - %-Satz des in Bestellungen befindlichen gesamten Jahres-WE: 40%
 
-        if not Confirm(DeleteOrderEntriesAndCreateValuesForScenarioQst, false, Scenario_P) then
+        if not ConfirmManagement.GetResponse(StrSubstNo(DeleteOrderEntriesAndCreateValuesForScenarioQst, Scenario_P), false) then
             exit;
 
         Scenario_LT.Get(Scenario_P);
         DimWithZeroLine_L := CheckActiveDimLineZeroPercent(Scenario_P);      //### 090630
         if ScenarioDimension_LT.Get(Scenario_P, DimWithZeroLine_L) then
-            if not Confirm(DimensionHasActiveLinesWithPercentileQst, false, DimWithZeroLine_L) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(DimensionHasActiveLinesWithPercentileQst, DimWithZeroLine_L), false) then
                 exit;
 
         Window_G.Open(DeleteEntriesLbl);
@@ -599,6 +601,7 @@ codeunit 5138641 "BET FN Scenario Mgt"
         ScenarioDimensionNew_LT: Record "BET FN Scenario Dimension";
         ScenarioDimLine_LT: Record "BET FN Scenario Dimension Line";
         ScenarioDimLineNew_LT: Record "BET FN Scenario Dimension Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         InputPage_LP: Page "BET FN Planning Input Page";
         NewScenarioCode_L: Code[10];
         CopyScenarioQst: Label 'Copy scenario %1 to scenario %2?', Comment = '%1 %2';
@@ -606,7 +609,7 @@ codeunit 5138641 "BET FN Scenario Mgt"
         EmptyScenarioCodeNotAllowedErr: Label 'Empty scenario code not allowed.';
         InsertNewScenarioCodeLbl: Label 'Insert new scenario code.';
     begin
-        if not Confirm(CreateCopyFromScenarioQst, false, Scenario_P) then
+        if not ConfirmManagement.GetResponse(StrSubstNo(CreateCopyFromScenarioQst, Scenario_P), false) then
             exit;
 
 
@@ -622,7 +625,7 @@ codeunit 5138641 "BET FN Scenario Mgt"
 
 
 
-        if not Confirm(CopyScenarioQst, false, Scenario_P, NewScenarioCode_L) then
+        if not ConfirmManagement.GetResponse(StrSubstNo(CopyScenarioQst, Scenario_P, NewScenarioCode_L), false) then
             exit;
 
         //### Szenario:

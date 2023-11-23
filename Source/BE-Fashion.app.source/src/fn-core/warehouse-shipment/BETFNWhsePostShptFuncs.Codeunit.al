@@ -41,6 +41,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
     procedure CheckQty_FN(WhsShipHeader_PT: Record "Warehouse Shipment Header")
     var
         PackageLine_LT: Record "BET FN Package Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         CancelledByUserErr: Label 'Cancelled by User.';
         QuantityWhseShipmentQst: Label 'Attention: Quantity in Warehouse Shipment %1, Quantity in Package %2. Post anyway?', Comment = '%1 %2';
     begin
@@ -54,7 +55,7 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         PackageLine_LT.CalcSums(Quantity);
 
         if PackageLine_LT.Quantity < WhsShipHeader_PT."BET FN Total Quantity Outstd" then
-            if not Confirm(StrSubstNo(QuantityWhseShipmentQst, WhsShipHeader_PT."BET FN Total Quantity Outstd", PackageLine_LT.Quantity)) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(QuantityWhseShipmentQst, WhsShipHeader_PT."BET FN Total Quantity Outstd", PackageLine_LT.Quantity), false) then
                 Error(CancelledByUserErr);
     end;
 

@@ -151,9 +151,10 @@ page 5079426 "BET FN OUT SLSRPT List"
                         OUTSLSRPTHeader_LT: Record "BET FN OUT SLSRPT Header";
                         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
                         OUTSLSRPTMgt_LC: Codeunit "BET FN OUT SLSRPT Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         ExportOutSlsrptToFileQst: Label 'Should selected OUT SLSRPT be exported to file?';
                     begin
-                        if Confirm(ExportOutSlsrptToFileQst, false) then begin
+                        if ConfirmManagement.GetResponse(ExportOutSlsrptToFileQst, false) then begin
                             CurrPage.SetSelectionFilter(OUTSLSRPTHeader_LT);
                             OUTSLSRPTHeader_LT.FindSet();
                             repeat

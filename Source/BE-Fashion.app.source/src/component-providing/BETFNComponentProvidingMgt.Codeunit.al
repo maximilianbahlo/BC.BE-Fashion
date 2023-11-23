@@ -126,6 +126,7 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         ComponentProvidingLine_LT: Record "BET FN Component Providing Ln";
         Item_LT: Record Item;
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         UpdateQuantity_L: Boolean;
         CalculateProposalForQtyToTransferQst: Label 'Calculate proposal for quantity to transfer and quantity to provide? Existing quantities will be deleted.';
         UpdateInventoryQst: Label 'Update inventory?';
@@ -134,12 +135,12 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         ComponentProvidingHeader_PT.TestField("Providing Registered", false);
 
         if ShowDialog_P then
-            if not Confirm(UpdateInventoryQst, false) then
+            if not ConfirmManagement.GetResponse(UpdateInventoryQst, false) then
                 exit;
 
         UpdateQuantity_L := true;
         if ConfirmIfCalcQuantity_P then
-            UpdateQuantity_L := Confirm(CalculateProposalForQtyToTransferQst, true);
+            UpdateQuantity_L := ConfirmManagement.GetResponse(CalculateProposalForQtyToTransferQst, true);
 
         ComponentProvidingLine_LT.Reset();
         ComponentProvidingLine_LT.SetRange("Document No.", ComponentProvidingHeader_PT."No.");
@@ -362,6 +363,7 @@ codeunit 5407731 "BET FN Component Providing Mgt"
     var
         ComponentProvidingLine_LT: Record "BET FN Component Providing Ln";
         RegisterCompProvidingMgt_LC: Codeunit "BET FN Register Component Prov";
+        ConfirmManagement: Codeunit "Confirm Management";
         SomethingToRegister_L: Boolean;
         CreateTransferOrderQst: Label 'Do You really want to create a transfer order for providing document "%1"?', Comment = '%1';
         NothingToRegistrateErr: Label 'There is nothing to registrate';
@@ -379,7 +381,7 @@ codeunit 5407731 "BET FN Component Providing Mgt"
             Error(NothingToRegistrateErr);
 
         if AskConfirm_P then
-            if not Confirm(CreateTransferOrderQst, false, ComponentProvidingHeader_PT."No.") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(CreateTransferOrderQst, ComponentProvidingHeader_PT."No."), false) then
                 exit;
 
         Clear(RegisterCompProvidingMgt_LC);

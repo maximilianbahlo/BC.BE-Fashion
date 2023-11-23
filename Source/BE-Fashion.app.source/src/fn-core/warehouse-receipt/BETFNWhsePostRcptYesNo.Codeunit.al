@@ -20,6 +20,7 @@ codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
         WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt Ex";
+        ConfirmManagement: Codeunit "Confirm Management";
         CreateInvoice_L: Boolean;
         Receive_L: Boolean;
         Selection_L: Integer;
@@ -44,7 +45,7 @@ codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
                     Selection_L := StrMenu(ReceiveReceiveAndCreateInvoiceLbl, 1)
                 else begin
                     if not HideDialog_P then
-                        if not Confirm(PostReceiptQst, false) then
+                        if not ConfirmManagement.GetResponse(PostReceiptQst, false) then
                             exit;
                     Selection_L := 1;
                 end;
@@ -52,7 +53,7 @@ codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
                     exit;
                 if Selection_L = 1 then
                     if not HideDialog_P then
-                        if not Confirm(LostVendorInvNoQst, false) then
+                        if not ConfirmManagement.GetResponse(LostVendorInvNoQst, false) then
                             exit;
                 Receive_L := Selection_L in [1, 2];
                 CreateInvoice_L := Selection_L in [2];

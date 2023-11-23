@@ -1625,6 +1625,7 @@ page 5079313 "BET FN Sales Line Matrix 2"
     procedure ShowAvailability(var SalesLine_PT: Record "Sales Line"; MatrixBuffer_PT: Record "BET FN Matrix Buffer"): Boolean
     var
         AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         AvailabilityEditing_LP: Page "BET FN Availability Editing";
         NotEnoughAvailabilityForErr: Label 'Not enough availability for %1=''%2'', %3=''%4'', %5=''%6'', %7=''%8 at %9.', Comment = '%1 %2 %3 %4 %5 %6 %7 %8 %9';
         OpenDeliveryDistributionQst: Label 'Not enough availability. Open delivery distribution?';
@@ -1637,7 +1638,7 @@ page 5079313 "BET FN Sales Line Matrix 2"
 
         if IsAvailCheck_G then begin
             IsAvailCheck_G := false;
-            if not Confirm(OpenDeliveryDistributionQst, true) then
+            if not ConfirmManagement.GetResponse(OpenDeliveryDistributionQst, true) then
                 exit(false);
         end;
 
@@ -1848,11 +1849,12 @@ page 5079313 "BET FN Sales Line Matrix 2"
     local procedure DisbandMatrix(AskConfirm_P: Boolean): Boolean
     var
         MatrixMgt_LC: Codeunit "BET FN Matrix Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         DisbandMatrixQst: Label 'Would you like to disband the Matrix?';
     begin
         //BEDAV SF 18.03.16
         if AskConfirm_P then
-            if not Confirm(DisbandMatrixQst) then
+            if not ConfirmManagement.GetResponse(DisbandMatrixQst, false) then
                 exit(false);
 
         if MatrixMgt_LC.DisbandMatrixIntoSalesLine(TempMatrixBufferForProcesses_GTT, SalesLine_GT) then begin

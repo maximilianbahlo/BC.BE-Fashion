@@ -17,6 +17,7 @@ codeunit 5138665 "BET FN Whse Post Rec Prt Func"
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
         ScanCheckMgt_LC: Codeunit "BET FN Scan Check Mgt";
         WhsePostReceiptFN_LC: Codeunit "BET FN Warehouse Post Rcpt Ex";
+        ConfirmManagement: Codeunit "Confirm Management";
         CreateInvoice_L: Boolean;
         Ship_L: Boolean;
         PrintedDocuments_L: Integer;
@@ -38,7 +39,7 @@ codeunit 5138665 "BET FN Whse Post Rec Prt Func"
             then
                 Selection_L := StrMenu(ShipShipAndCreateInvoiceLbl, 1)
             else begin
-                if not Confirm(PostAndPrintReceiptQst, false) then
+                if not ConfirmManagement.GetResponse(PostAndPrintReceiptQst, false) then
                     exit;
                 Selection_L := 1;
             end;

@@ -388,9 +388,10 @@ page 5079421 "BET FN OUT INVOIC"
                     trigger OnAction()
                     var
                         OUTINVOICMgt_LC: Codeunit "BET FN OUT INVOIC Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         ExportOutInvoicToFileQst: Label 'Should OUT INVOIC %1 be exported to file?', Comment = '%1';
                     begin
-                        if Confirm(ExportOutInvoicToFileQst, false, Rec."No.") then begin
+                        if ConfirmManagement.GetResponse(StrSubstNo(ExportOutInvoicToFileQst, Rec."No."), false) then begin
                             OUTINVOICMgt_LC.AddINVOICToGlobalTempRec(Rec);
                             OUTINVOICMgt_LC.ExportGlobalTempRecToFile(true);
                         end;

@@ -94,9 +94,10 @@ page 5079278 "BET FN Branch Ranking Lines"
 
                     trigger OnAction()
                     var
+                        ConfirmManagement: Codeunit "Confirm Management";
                         SetSequenceQst: Label 'Set Sequence in Order to Ranking?';
                     begin
-                        if not Confirm(SetSequenceQst, false) then
+                        if not ConfirmManagement.GetResponse(SetSequenceQst, false) then
                             exit;
                         RankingLine_GT.Reset();
                         RankingLine_GT.SetRange(RankingLine_GT.Code, Rec.Code);
@@ -119,9 +120,10 @@ page 5079278 "BET FN Branch Ranking Lines"
 
                     trigger OnAction()
                     var
+                        ConfirmManagement: Codeunit "Confirm Management";
                         ResetSequenceQst: Label 'Reset Sequence on default?';
                     begin
-                        if not Confirm(ResetSequenceQst, false) then
+                        if not ConfirmManagement.GetResponse(ResetSequenceQst, false) then
                             exit;
                         RankingLine_GT.Reset();
                         RankingLine_GT.SetRange(RankingLine_GT.Code, Rec.Code);

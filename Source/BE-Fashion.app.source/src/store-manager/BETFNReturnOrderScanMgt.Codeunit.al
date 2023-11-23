@@ -46,12 +46,13 @@ codeunit 5079339 "BET FN Return Order Scan Mgt"
 
     procedure SetPostFlagForPurchOrdFromPullBackScanReq(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean; var Result: Boolean)
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         PostAndPrintQst: Label 'Do you want to post and print the %1 %2?', Comment = '%1 = Document Type, %2 = Document No.';
     begin
         if (PurchaseHeader."Document Type" = PurchaseHeader."Document Type"::"Return Order") and (PurchaseHeader."BET FN Source Type" = Database::"BET FN Pull Back Scan Request") then begin
             IsHandled := true;
 
-            if not Confirm(PostAndPrintQst, false, PurchaseHeader."Document Type", PurchaseHeader."No.") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(PostAndPrintQst, PurchaseHeader."Document Type", PurchaseHeader."No."), false) then
                 exit;
 
             PurchaseHeader.Ship := true;

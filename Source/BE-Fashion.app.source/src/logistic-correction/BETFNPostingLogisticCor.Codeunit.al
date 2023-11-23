@@ -13,6 +13,7 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
         ItemJournalLine_LT: Record "Item Journal Line";
         UserSetup_LT: Record "User Setup";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         ItemJnlPostBatch: Codeunit "Item Jnl.-Post Batch";
         PostingNo_L: Code[20];
         PostingNoSeries_L: Code[20];
@@ -23,7 +24,7 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
         PostInventoryCorrectionDocumentQst: Label 'Would you like to post the inventory correction document %1?', Comment = '%1';
         PostLbl: Label 'Post:';
     begin
-        if not Confirm(StrSubstNo(PostInventoryCorrectionDocumentQst, LogisticCorrectionHeader_PT."No.")) then
+        if not ConfirmManagement.GetResponse(StrSubstNo(PostInventoryCorrectionDocumentQst, LogisticCorrectionHeader_PT."No."), false) then
             Error(CancelledByUserErr);
 
         Clear(DialogMgt_LC);
@@ -36,7 +37,7 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
         LogisticCorrectionHeader_PT.TestField("Posting Date");
         LogisticCorrectionHeader_PT.TestField("Gen. Bus. Posting Group");
         if LogisticCorrectionHeader_PT."Posting Date" <> WorkDate() then
-            if not Confirm(PostingDateDifferentToWorkDateQst, false, LogisticCorrectionHeader_PT."Posting Date", WorkDate()) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(PostingDateDifferentToWorkDateQst, LogisticCorrectionHeader_PT."Posting Date", WorkDate()), false) then
                 Error(CancelledByUserErr);
 
         LogisticCorrectionLine_LT.Reset();

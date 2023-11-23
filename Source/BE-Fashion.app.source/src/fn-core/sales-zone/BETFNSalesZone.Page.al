@@ -88,9 +88,10 @@ page 5079388 "BET FN Sales Zone"
 
                         trigger OnAction()
                         var
+                            ConfirmManagement: Codeunit "Confirm Management";
                             InitLevelSalesZoneQst: Label 'Initialize level sales zone for %1?', Comment = '%1';
                         begin
-                            if not Confirm(InitLevelSalesZoneQst, false, Rec.Code + ' ' + Rec.Description) then
+                            if not ConfirmManagement.GetResponse(StrSubstNo(InitLevelSalesZoneQst, Rec.Code + ' ' + Rec.Description), false) then
                                 exit;
                             Location_GT.Reset();
                             Location_GT.SetRange("BET FN Shop", true);
@@ -120,9 +121,10 @@ page 5079388 "BET FN Sales Zone"
 
                         trigger OnAction()
                         var
+                            ConfirmManagement: Codeunit "Confirm Management";
                             InitLevelDivQst: Label 'Initialize level division for %1?', Comment = '%1';
                         begin
-                            if not Confirm(InitLevelDivQst, false, Rec.Code + ' ' + Rec.Description) then
+                            if not ConfirmManagement.GetResponse(StrSubstNo(InitLevelDivQst, Rec.Code + ' ' + Rec.Description), false) then
                                 exit;
                             Division_GT.Reset();
                             Location_GT.Reset();
@@ -156,9 +158,10 @@ page 5079388 "BET FN Sales Zone"
 
                         trigger OnAction()
                         var
+                            ConfirmManagement: Codeunit "Confirm Management";
                             InitLevelMainWaregroupQst: Label 'Initialize level main waregroup for %1?', Comment = '%1';
                         begin
-                            if not Confirm(InitLevelMainWaregroupQst, false, Rec.Code + ' ' + Rec.Description) then
+                            if not ConfirmManagement.GetResponse(StrSubstNo(InitLevelMainWaregroupQst, Rec.Code + ' ' + Rec.Description), false) then
                                 exit;
                             MWGroup_GT.Reset();
                             Location_GT.Reset();
@@ -192,9 +195,10 @@ page 5079388 "BET FN Sales Zone"
 
                         trigger OnAction()
                         var
+                            ConfirmManagement: Codeunit "Confirm Management";
                             InitLevelWaregroupQst: Label 'Initialize level waregroup for %1?', Comment = '%1';
                         begin
-                            if not Confirm(InitLevelWaregroupQst, false, Rec.Code + ' ' + Rec.Description) then
+                            if not ConfirmManagement.GetResponse(StrSubstNo(InitLevelWaregroupQst, Rec.Code + ' ' + Rec.Description), false) then
                                 exit;
                             ItemCat_GT.Reset();
                             Location_GT.Reset();

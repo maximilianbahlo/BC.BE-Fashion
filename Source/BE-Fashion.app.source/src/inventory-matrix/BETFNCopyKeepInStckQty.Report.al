@@ -189,6 +189,7 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
     var
         BETFNKeepInStockQtiesCopyFrom: Record "BET FN Keep In Stock Qties";
         BETFNKeepInStockQtiesCopyTo: Record "BET FN Keep In Stock Qties";
+        ConfirmManagement: Codeunit "Confirm Management";
         Dialog: Dialog;
         Counter: Integer;
         CountTotal: Integer;
@@ -203,10 +204,10 @@ report 5079208 "BET FN Copy Keep In Stck Qty"
         TotalLbl: Label 'Total        @4@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
     begin
         if IsCopyAllItems then begin
-            if not Confirm(StrSubstNo(CopyKeepInStockQuantitiesQstForAllItemsQst, CopyFromLocationGlobal, CopyToLocationsGlobal)) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(CopyKeepInStockQuantitiesQstForAllItemsQst, CopyFromLocationGlobal, CopyToLocationsGlobal), false) then
                 exit
         end else
-            if not Confirm(StrSubstNo(CopyKeepInStockQuantitiesQstForOneItemQst, CopyFromLocationGlobal, CopyToLocationsGlobal, CopyFromItemGlobal)) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(CopyKeepInStockQuantitiesQstForOneItemQst, CopyFromLocationGlobal, CopyToLocationsGlobal, CopyFromItemGlobal), false) then
                 exit;
 
         // Delete the keep in Stock qty if desired

@@ -712,6 +712,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
         PurchaseHeader2_LT: Record "Purchase Header";
         PurchaseLine2_LT: Record "Purchase Line";
         PurchaseLine_LT: Record "Purchase Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         ReleasePurchaseDocument_LC: Codeunit "Release Purchase Document";
         Confirmed_L: Boolean;
         ReOpen_L: Boolean;
@@ -734,9 +735,9 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
         if PurchaseLine_LT.FindFirst() then
             if not PurchaseHeader_PT.GetHideValidationDialog() then
                 if LineNo_P <> 0 then
-                    Confirmed_L := Confirm(TakeOverQuantityLineQst, true, PurchaseLine_LT."Document No.", PurchaseLine_LT."Line No.", PurchaseLine_LT."BET FN Attached To Order No", PurchaseLine_LT."BET FN Assigned Order Line No")
+                    Confirmed_L := ConfirmManagement.GetResponse(StrSubstNo(TakeOverQuantityLineQst, PurchaseLine_LT."Document No.", PurchaseLine_LT."Line No.", PurchaseLine_LT."BET FN Attached To Order No", PurchaseLine_LT."BET FN Assigned Order Line No"), true)
                 else
-                    Confirmed_L := Confirm(TakeOverQuantityQst, true, PurchaseHeader_PT."No.", PurchaseHeader_PT."BET FN Attached To Order")
+                    Confirmed_L := ConfirmManagement.GetResponse(StrSubstNo(TakeOverQuantityQst, PurchaseHeader_PT."No.", PurchaseHeader_PT."BET FN Attached To Order"), true)
             else
                 Confirmed_L := true;
 

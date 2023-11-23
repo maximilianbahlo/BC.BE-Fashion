@@ -263,9 +263,10 @@ page 5079461 "BET FN OUT ORDER"
                     trigger OnAction()
                     var
                         OUTORDERSMgt_LC: Codeunit "BET FN OUT ORDERS Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         ExportOutOrdersToFileQst: Label 'Should OUT ORDERS %1 be exported to file?', Comment = '%1';
                     begin
-                        if Confirm(ExportOutOrdersToFileQst, false, Rec."No.") then begin
+                        if ConfirmManagement.GetResponse(StrSubstNo(ExportOutOrdersToFileQst, Rec."No."), false) then begin
                             OUTORDERSMgt_LC.AddORDERSToGlobalTempRec(Rec);
                             OUTORDERSMgt_LC.ExportGlobalTempRecToFile(true); //BEDAV BL 27.05.2016 true
                         end;

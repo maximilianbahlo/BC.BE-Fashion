@@ -627,11 +627,12 @@ page 5079489 "BET FN IN INVOIC"
                         BETFNEDISetup: Record "BET FN EDI Setup";
                         BETFNININVOICHeader: Record "BET FN IN INVOIC Header";
                         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         CreateConversionsQst: Label 'Check %1 %2 and create possible conversions?', Comment = '%1 %2';
                         RecordVariant: Variant;
                     begin
                         Clear(ININVOICMgt_GC);
-                        if Confirm(CreateConversionsQst, false, Rec.TableCaption(), Rec."No.") then begin
+                        if ConfirmManagement.GetResponse(StrSubstNo(CreateConversionsQst, Rec.TableCaption(), Rec."No."), false) then begin
                             //ININVOICMgt_GC.CheckININVOIC(Rec);
                             BETFNEDISetup.Get();
                             BETFNEDISetup.TestField("INVOIC Message name");

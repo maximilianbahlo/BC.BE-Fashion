@@ -180,10 +180,11 @@ page 5079328 "BET FN Commission Calculation"
                     trigger OnAction()
                     var
                         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         RefreshCommissionQst: Label 'Do You really want to refresh the Commission % for all lines?';
                     begin
 
-                        if not Confirm(RefreshCommissionQst, false) then
+                        if not ConfirmManagement.GetResponse(RefreshCommissionQst, false) then
                             exit;
 
                         Clear(CommissionMgt_LC);
@@ -238,10 +239,11 @@ page 5079328 "BET FN Commission Calculation"
                     trigger OnAction()
                     var
                         CommissionMgt_LC: Codeunit "BET FN Commission Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         DeleteCommissionLinesQst: Label 'Do you really want to delete all commission lines for commission document %1 that are not paid?', Comment = '%1';
                     begin
 
-                        if not Confirm(DeleteCommissionLinesQst, false, Rec."No.") then
+                        if not ConfirmManagement.GetResponse(StrSubstNo(DeleteCommissionLinesQst, Rec."No."), false) then
                             exit;
 
                         Clear(CommissionMgt_LC);

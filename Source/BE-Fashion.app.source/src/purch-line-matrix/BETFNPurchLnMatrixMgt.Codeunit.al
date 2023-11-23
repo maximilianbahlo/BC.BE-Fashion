@@ -651,6 +651,7 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         MatrixLine_LT: Record "BET FN Purchase Line Matrix";
         MatrixLineSize_LT: Record "BET FN Purchase Line Matrix";
         OrderLine_LT: Record "Purchase Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         MatrixLineRefEKPrice_LTR: RecordRef;
         MatrixLineRefLPrice_LTR: RecordRef;
         MatrixLineRefVKPrice_LTR: RecordRef;
@@ -665,7 +666,7 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         DisbandMatrixQst: Label 'Would you like to disband the Matrix?';
     begin
         if AskConfirm then
-            if not Confirm(DisbandMatrixQst) then
+            if not ConfirmManagement.GetResponse(DisbandMatrixQst, false) then
                 exit(false);
 
         MatrixLine_PT.TestField("Document Class", MatrixLine_PT."Document Class"::Purchase);

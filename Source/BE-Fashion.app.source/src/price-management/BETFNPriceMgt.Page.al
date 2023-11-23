@@ -238,10 +238,11 @@ page 5079252 "BET FN Price Mgt"
 
                     trigger OnAction()
                     var
+                        ConfirmManagement: Codeunit "Confirm Management";
                         PostDocQst: Label 'Post price management %1?', Comment = '%1';
                     begin
                         Clear(PostPriceManagment_GC);
-                        if not Confirm(PostDocQst, true, Rec."No.") then
+                        if not ConfirmManagement.GetResponse(StrSubstNo(PostDocQst, Rec."No."), true) then
                             exit;
                         PostPriceManagment_GC.Run(Rec);
                     end;

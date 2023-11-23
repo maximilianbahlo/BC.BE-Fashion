@@ -574,6 +574,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         Location: Record Location;
         WarehouseActivityHeader: Record "Warehouse Activity Header";
         TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary;
+        ConfirmManagement: Codeunit "Confirm Management";
         IsHandled: Boolean;
         NextBinNotScannedErr: Label 'Scan Bin for "Stock-Out" process';
         ProcessStockOutQst: Label 'Do you want to process stock out for Item %1, Colour %2, Size %3 on Bin %4. %5 items will be transfered to the adjustment bin ? ', Comment = '%1 Item No., %2 Colour, %3 Size, %4 Bin %5 Quantity';
@@ -603,7 +604,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         BinContent.SetRange("Bin Code", TempBETFNMDEProcess."Next Bin Code For Pick");
         if BinContent.FindSet() then begin
             BinContent.CalcFields(Quantity);
-            if not Confirm(ProcessStockOutQst, false, BinContent."Item No.", BinContent."BET FN Colour", BinContent."BET FN Size", BinContent."Bin Code", BinContent.Quantity) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(ProcessStockOutQst, BinContent."Item No.", BinContent."BET FN Colour", BinContent."BET FN Size", BinContent."Bin Code", BinContent.Quantity), false) then
                 exit;
             //Buchen
             MoveBinContentToAdjustmentBin(BinContent);
@@ -1212,6 +1213,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
     procedure ManuallyCompletePicking(var BETFNMDEProcess: Record "BET FN MDE Process")
     var
         WarehouseActivityHeader: Record "Warehouse Activity Header";
+        ConfirmManagement: Codeunit "Confirm Management";
         IsHandled: Boolean;
         OpenPosExistingQst: Label 'Open positions exist. Do you really want to close picking?';
     begin
@@ -1223,7 +1225,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         if not (BETFNMDEProcess.Type in [BETFNMDEProcess.Type::"Multi Picking", BETFNMDEProcess.Type::"One Item Picking"]) then
             exit;
 
-        if not Confirm(OpenPosExistingQst) then
+        if not ConfirmManagement.GetResponse(OpenPosExistingQst, false) then
             exit;
 
         WarehouseActivityHeader.Get(BETFNMDEProcess."Source Document Type", BETFNMDEProcess."Source Document No.");

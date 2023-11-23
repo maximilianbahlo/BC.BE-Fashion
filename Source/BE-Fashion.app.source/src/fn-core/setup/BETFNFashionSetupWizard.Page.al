@@ -612,11 +612,12 @@ page 5079276 "BET FN Fashion Setup Wizard"
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         GuidedExperience: Codeunit "Guided Experience";
     begin
         if CloseAction = Action::OK then
             if GuidedExperience.AssistedSetupExistsAndIsNotComplete(ObjectType::Page, Page::"BET FN Fashion Setup Wizard") then
-                if not Confirm(QuitQst, false) then
+                if not ConfirmManagement.GetResponse(QuitQst, false) then
                     Error('');
     end;
 

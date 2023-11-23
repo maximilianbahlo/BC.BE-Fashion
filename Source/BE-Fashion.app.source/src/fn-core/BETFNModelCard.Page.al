@@ -1952,9 +1952,10 @@ page 5138671 "BET FN Model Card"
                     trigger OnAction()
                     var
                         BETFNItemFunctions: Codeunit "BET FN Item Functions";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         CreateEanCardQst: Label 'Create EAN Codes now?';
                     begin
-                        if not Confirm(CreateEanCardQst, false) then
+                        if not ConfirmManagement.GetResponse(CreateEanCardQst, false) then
                             exit;
                         BETFNItemFunctions.CreateEANCards_FN(Rec);
                     end;

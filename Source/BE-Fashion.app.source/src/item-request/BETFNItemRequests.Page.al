@@ -88,8 +88,9 @@ page 5232593 "BET FN Item Requests"
                 trigger OnAction()
                 var
                     BETFNItemRequestMgt: Codeunit "BET FN Item Request Mgt";
+                    ConfirmManagement: Codeunit "Confirm Management";
                 begin
-                    if Confirm(StrSubstNo(ConfirmArchiveEntryQst, Rec."No.")) then
+                    if ConfirmManagement.GetResponse(StrSubstNo(ConfirmArchiveEntryQst, Rec."No."), false) then
                         BETFNItemRequestMgt.ArchiveItemRequest(Rec);
                 end;
             }

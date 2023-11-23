@@ -262,11 +262,12 @@ page 5079310 "BET FN Item Distribution"
 
                     trigger OnAction()
                     var
+                    ConfirmManagement: Codeunit "Confirm Management";
                         ChangeOrderQtyQst: Label 'Change order quantities?';
                     begin
                         Clear(ItemDistributionMgt_GC);
 
-                        if Confirm(ChangeOrderQtyQst, true) then
+                        if ConfirmManagement.GetResponse(ChangeOrderQtyQst, true) then
                             ItemDistributionMgt_GC.AdjustOrderQuantity(Rec);
                     end;
                 }

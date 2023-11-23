@@ -263,13 +263,14 @@ table 5407653 "BET FN Logistic Correction Hdr"
     local procedure UpdateLines(ChangedFieldName_P: Text[100]; AskQuestion_P: Boolean)
     var
         LogisticCorrectionLine_LT: Record "BET FN Logistic Correction Ln";
+        ConfirmManagement: Codeunit "Confirm Management";
         UpdateLinesQst: Label 'You have changed Field %1.\Update Lines?', Comment = '%1';
     begin
         LogisticCorrectionLine_LT.Reset();
         LogisticCorrectionLine_LT.SetRange("Document No.", "No.");
         if not LogisticCorrectionLine_LT.IsEmpty() then begin
             if AskQuestion_P then
-                if not Confirm(UpdateLinesQst, true, ChangedFieldName_P) then
+                if not ConfirmManagement.GetResponse(StrSubstNo(UpdateLinesQst, ChangedFieldName_P), true) then
                     exit;
             case ChangedFieldName_P of
                 FieldCaption("Posting Date"):
@@ -327,6 +328,7 @@ table 5407653 "BET FN Logistic Correction Hdr"
     local procedure UpdateAllLineDim(NewParentDimSetID_P: Integer; OldParentDimSetID_P: Integer)
     var
         LogisticCorrectionLine_LT: Record "BET FN Logistic Correction Ln";
+        ConfirmManagement: Codeunit "Confirm Management";
         DimMgt_LC: Codeunit DimensionManagement;
         NewDimSetID_L: Integer;
         UpdateLinesQst: Label 'You may have changed a dimension.\\Do you want to update the lines?';
@@ -335,7 +337,7 @@ table 5407653 "BET FN Logistic Correction Hdr"
         if NewParentDimSetID_P = OldParentDimSetID_P then
             exit;
 
-        if not Confirm(UpdateLinesQst) then
+        if not ConfirmManagement.GetResponse(UpdateLinesQst, false) then
             exit;
 
         LogisticCorrectionLine_LT.Reset();

@@ -206,10 +206,11 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
 
                     trigger OnAction()
                     var
+                        ConfirmManagement: Codeunit "Confirm Management";
                         CreateNewQst: Label 'Do you really want to create a new %1 for %2 %3?', Comment = '%1, %2, %3';
                     begin
                         // beterna FD 21.06.17...
-                        if Confirm(CreateNewQst, true, Rec.TableCaption(), Rec."Item No.", Rec."Size Run") then begin
+                        if ConfirmManagement.GetResponse(StrSubstNo(CreateNewQst, Rec.TableCaption(), Rec."Item No.", Rec."Size Run"), true) then begin
                             Rec.Get(Rec.CreateNewAdmeasurement(Rec."Item No.", Rec."Size Run"));
                             CurrPage.Update(false);
                         end;

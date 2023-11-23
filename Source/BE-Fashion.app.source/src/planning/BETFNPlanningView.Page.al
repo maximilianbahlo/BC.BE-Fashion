@@ -1633,9 +1633,10 @@ page 5138653 "BET FN Planning View"
     var
         PlanView_LT: Record "BET FN Planning View";
         CalcTopDown_LC: Codeunit "BET FN Calculate Top Down";
+        ConfirmManagement: Codeunit "Confirm Management";
         CalculateTopDownQst: Label 'Calculate top-down?';
     begin
-        if Confirm(CalculateTopDownQst, true) then begin
+        if ConfirmManagement.GetResponse(CalculateTopDownQst, true) then begin
             PlanView_LT.Reset();
             PlanView_LT.SetRange("Planning Document No.", Rec."Planning Document No.");
             PlanView_LT.SetRange("Planning Document Level", Rec."Planning Document Level");
@@ -1714,6 +1715,7 @@ page 5138653 "BET FN Planning View"
     var
         PlanDoc_LT: Record "BET FN Planning Document";
         CalcRefValue_LC: Codeunit "BET FN Reference Value Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         CalculateReferenceValuesQst: Label 'Calculate reference values?';
         DocumentAlreadyReleasedErr: Label 'Document is already released';
     begin
@@ -1721,7 +1723,7 @@ page 5138653 "BET FN Planning View"
             if PlanDoc_LT.Status <> PlanDoc_LT.Status::Open then
                 Error(DocumentAlreadyReleasedErr)
             else
-                if Confirm(CalculateReferenceValuesQst, false) then
+                if ConfirmManagement.GetResponse(CalculateReferenceValuesQst, false) then
                     CalcRefValue_LC.CalcReferenceValueCube(PlanDoc_LT);
     end;
 
@@ -1776,9 +1778,10 @@ page 5138653 "BET FN Planning View"
 
     procedure ImportPlanningValues()
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         ImportPlanningValuesQst: Label 'Import planning values ?\\ATTENTION: current planning values will be overwritten.';
     begin
-        if not Confirm(ImportPlanningValuesQst, false) then
+        if not ConfirmManagement.GetResponse(ImportPlanningValuesQst, false) then
             exit;
 
         //### hier Importfunktion aufrufen:
@@ -1924,12 +1927,13 @@ page 5138653 "BET FN Planning View"
         TempPlanBuffer_LTT: Record "BET FN Planning Doc Lvl Buf" temporary;
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PLFunctions_LC: Codeunit "BET FN Planning Functions";
+        ConfirmManagement: Codeunit "Confirm Management";
         IndexCode_L: Code[20];
         CannotCopyValuesErr: Label 'Can not copy values at this planning level.';
         CopyPlanningValuesQst: Label 'Copy planning values?';
     begin
         //### Kopieren von Planwerten innerhalb des Belegs (z.B. Filiale A auf Filiale B)
-        if not Confirm(CopyPlanningValuesQst, false) then
+        if not ConfirmManagement.GetResponse(CopyPlanningValuesQst, false) then
             exit;
 
         //### temp. Buffertabelle für Auswahl:
@@ -1957,7 +1961,7 @@ page 5138653 "BET FN Planning View"
 
         if Page.RunModal(Page::"BET FN Planning Buffer Selctn", TempPlanBuffer_LTT) = Action::LookupOK then begin
             PlanDocLevel_LT.Get(Rec."Planning Document No.", Rec."Planning Document Level");
-            if not Confirm(CopyPlanningValuesQst, false, PlanDocLevel_LT."Index Description", IndexCode_L, TempPlanBuffer_LTT."Index Code") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(CopyPlanningValuesQst, PlanDocLevel_LT."Index Description", IndexCode_L, TempPlanBuffer_LTT."Index Code"), false) then
                 exit;
 
             PLFunctions_LC.CopyPlanningValuesWithinDocument(Rec."Planning Document No.", Rec."Planning Document Level",

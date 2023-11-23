@@ -244,9 +244,10 @@ table 5079257 "BET FN Retail Action Assigned"
 
     procedure FashionCreateSalesPriceLines(Campaign: Record Campaign)
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         ActivatePricesQst: Label 'Activate Prices?';
     begin
-        if not Confirm(ActivatePricesQst, false) then
+        if not ConfirmManagement.GetResponse(ActivatePricesQst, false) then
             exit;
 
         Campaign.TestField(Campaign."BET FN Price Relevant");

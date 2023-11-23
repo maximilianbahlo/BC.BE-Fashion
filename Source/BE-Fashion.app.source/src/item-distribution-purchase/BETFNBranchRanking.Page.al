@@ -80,11 +80,12 @@ page 5079277 "BET FN Branch Ranking"
 
                     trigger OnAction()
                     var
-                        "InitRankingFor PurchaserQst": Label 'Initialize ranking %1 for purchaser %2 now?', Comment = '%1 %2';
+                        ConfirmManagement: Codeunit "Confirm Management";
+                        InitRankingForPurchaserQst: Label 'Initialize ranking %1 for purchaser %2 now?', Comment = '%1 %2';
                     begin
                         Rec.TestField("Purchaser Code");
                         Clear(Counter_G);
-                        if not Confirm("InitRankingFor PurchaserQst", false, Rec.Code, Rec."Purchaser Code") then
+                        if not ConfirmManagement.GetResponse(StrSubstNo(InitRankingForPurchaserQst, Rec.Code, Rec."Purchaser Code"), false) then
                             exit;
 
                         BranchRankLines_GT.SetRange(BranchRankLines_GT.Code, Rec.Code);

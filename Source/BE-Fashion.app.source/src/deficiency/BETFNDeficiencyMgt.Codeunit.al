@@ -64,6 +64,7 @@ codeunit 5594090 "BET FN Deficiency Mgt"
     var
         BETFNAdviceLine: Record "BET FN Advice Line";
         BETFNDeficiencyHeader: Record "BET FN Deficiency Header";
+        ConfirmManagement: Codeunit "Confirm Management";
         IsHandled: Boolean;
         OneDeficiencyPerOrder: Boolean;
         OrderNo: Code[20];
@@ -87,7 +88,7 @@ codeunit 5594090 "BET FN Deficiency Mgt"
                 BETFNAdviceLine.SetFilter(BETFNAdviceLine."Source No.", '<>%1', BETFNAdviceLine."Source No.");
                 if BETFNAdviceLine.FindFirst() then
                     if GuiAllowed() then
-                        if Confirm(CreateDeficiencyListQst, true, BETFNReceiptBook."Source Document", BETFNReceiptBook."Source Document No.") then
+                        if ConfirmManagement.GetResponse(StrSubstNo(CreateDeficiencyListQst, BETFNReceiptBook."Source Document", BETFNReceiptBook."Source Document No."), true) then
                             OneDeficiencyPerOrder := true
                         else
                             OneDeficiencyPerOrder := false;
@@ -166,6 +167,7 @@ codeunit 5594090 "BET FN Deficiency Mgt"
         PurchaseLine: Record "Purchase Line";
         Vendor: Record Vendor;
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         PostedPurchaseCreditMemo: Page "Posted Purchase Credit Memo";
         PurchaseCreditMemo: Page "Purchase Credit Memo";
         IsHandled: Boolean;
@@ -180,7 +182,7 @@ codeunit 5594090 "BET FN Deficiency Mgt"
         if BETFNDeficiencyHeader_PT.Status = BETFNDeficiencyHeader_PT.Status::Open then
             BETFNDeficiencyHeader_PT.FieldError(Status);
 
-        if not Confirm(CreateCreditMemoQst) then
+        if not ConfirmManagement.GetResponse(CreateCreditMemoQst, false) then
             exit;
 
         GeneralLedgerSetup.Get();
@@ -321,12 +323,13 @@ codeunit 5594090 "BET FN Deficiency Mgt"
 
     procedure CloseDeficiency(var BETFNDeficiencyHeader: Record "BET FN Deficiency Header")
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         CloseWithoutCreatingCreditMemoQst: Label 'Close deficiency list without creating a credit memo?';
         InsertReasonInFieldErr: Label 'Please insert a reason in field %1.', Comment = '%1';
     begin
         if BETFNDeficiencyHeader.Status <> BETFNDeficiencyHeader.Status::Finished then
             if not BETFNDeficiencyHeader."Credit Memo created" and not BETFNDeficiencyHeader."Credit Memo posted" then begin
-                if not Confirm(CloseWithoutCreatingCreditMemoQst) then
+                if not ConfirmManagement.GetResponse(CloseWithoutCreatingCreditMemoQst, false) then
                     exit;
                 if BETFNDeficiencyHeader.Comment = '' then
                     Error(InsertReasonInFieldErr, BETFNDeficiencyHeader.FieldCaption(Comment));

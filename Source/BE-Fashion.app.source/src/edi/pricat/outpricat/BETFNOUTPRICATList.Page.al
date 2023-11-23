@@ -107,9 +107,10 @@ page 5079455 "BET FN OUT PRICAT List"
                         OUTPRICATHeader_LT: Record "BET FN OUT PRICAT Header";
                         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
                         OUTPRICATMgt_LC: Codeunit "BET FN OUT PRICAT Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         ExportOutPricatToFileQst: Label 'Should selected OUT PRICAT be exported to file?';
                     begin
-                        if Confirm(ExportOutPricatToFileQst, false) then begin
+                        if ConfirmManagement.GetResponse(ExportOutPricatToFileQst, false) then begin
                             CurrPage.SetSelectionFilter(OUTPRICATHeader_LT);
                             OUTPRICATHeader_LT.FindSet();
                             repeat

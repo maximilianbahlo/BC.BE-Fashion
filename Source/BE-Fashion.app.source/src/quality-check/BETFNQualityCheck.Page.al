@@ -299,10 +299,11 @@ page 5232671 "BET FN Quality Check"
                 trigger OnAction()
                 var
                     WhseReceiptQualityMgt_LC: Codeunit "BET FN Warehouse Rcpt Qlty Mgt";
+                    ConfirmManagement: Codeunit "Confirm Management";
                     ReleaseQualityCheckQst: Label 'Do you really want to release quality check %1?', Comment = '%1';
                 begin
                     Clear(WhseReceiptQualityMgt_LC);
-                    if Confirm(ReleaseQualityCheckQst, false, Rec."No.") then
+                    if ConfirmManagement.GetResponse(StrSubstNo(ReleaseQualityCheckQst, Rec."No."), false) then
                         WhseReceiptQualityMgt_LC.ReleaseQualityCheckDocument(Rec);
                 end;
             }
@@ -315,10 +316,11 @@ page 5232671 "BET FN Quality Check"
                 trigger OnAction()
                 var
                     WhseReceiptQualityMgt_LC: Codeunit "BET FN Warehouse Rcpt Qlty Mgt";
+                    ConfirmManagement: Codeunit "Confirm Management";
                     FinishQualityControlQst: Label 'Do you really want to finish Quality Control %1?', Comment = '%1';
                 begin
                     Clear(WhseReceiptQualityMgt_LC);
-                    if Confirm(FinishQualityControlQst, false, Rec."No.") then
+                    if ConfirmManagement.GetResponse(StrSubstNo(FinishQualityControlQst, Rec."No."), false) then
                         WhseReceiptQualityMgt_LC.FinishQualityCheckDocument(Rec);
                 end;
             }

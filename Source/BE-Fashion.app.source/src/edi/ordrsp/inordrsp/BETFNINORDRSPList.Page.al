@@ -185,12 +185,13 @@ page 5079480 "BET FN IN ORDRSP List"
                     BETFNEDISetup: Record "BET FN EDI Setup";
                     INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
                     BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                    ConfirmManagement: Codeunit "Confirm Management";
                     CheckInOrdrspDocQst: Label 'Check %1 IN ORDRSP Documents?', Comment = '%1';
                     RecordVariant: Variant;
                 begin
                     INORDRSPHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(INORDRSPHeader_LT);
-                    if Confirm(CheckInOrdrspDocQst, false, INORDRSPHeader_LT.Count(), Rec."No.") then begin
+                    if ConfirmManagement.GetResponse(StrSubstNo(CheckInOrdrspDocQst, INORDRSPHeader_LT.Count(), Rec."No."), false) then begin
                         //INORDRSPMgt_LC.BatchCheckINORDRSP(INORDRSPHeader_LT);
                         BETFNEDISetup.Get();
                         BETFNEDISetup.TestField("ORDRSP Message name");
@@ -219,13 +220,14 @@ page 5079480 "BET FN IN ORDRSP List"
                     BETFNEDISetup: Record "BET FN EDI Setup";
                     INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
                     BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                    ConfirmManagement: Codeunit "Confirm Management";
                     ProcessInOrdrspDocQst: Label 'Do you want to process %1 IN ORDRSP Documents?', Comment = '%1';
                     RecordVariant: Variant;
                 begin
                     INORDRSPHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(INORDRSPHeader_LT);
 
-                    if Confirm(ProcessInOrdrspDocQst, false, INORDRSPHeader_LT.Count(), Rec."No.") then begin
+                    if ConfirmManagement.GetResponse(StrSubstNo(ProcessInOrdrspDocQst, INORDRSPHeader_LT.Count(), Rec."No."), false) then begin
                         //INORDRSPMgt_LC.BatchProcessInORDRSP(INORDRSPHeader_LT, false);
                         BETFNEDISetup.Get();
                         BETFNEDISetup.TestField("ORDRSP Message name");
@@ -248,13 +250,14 @@ page 5079480 "BET FN IN ORDRSP List"
                     BETFNEDISetup: Record "BET FN EDI Setup";
                     INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
                     BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                    ConfirmManagement: Codeunit "Confirm Management";
                     ProcessInOrdrspDocQst: Label 'Do you want to process %1 IN ORDRSP Documents?', Comment = '%1';
                     RecordVariant: Variant;
                 begin
                     INORDRSPHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(INORDRSPHeader_LT);
 
-                    if Confirm(ProcessInOrdrspDocQst, false, INORDRSPHeader_LT.Count(), Rec."No.") then begin
+                    if ConfirmManagement.GetResponse(StrSubstNo(ProcessInOrdrspDocQst, INORDRSPHeader_LT.Count(), Rec."No."), false) then begin
                         //INORDRSPMgt_LC.BatchProcessInORDRSP(INORDRSPHeader_LT, false);
                         BETFNEDISetup.Get();
                         BETFNEDISetup.TestField("ORDRSP Message name");

@@ -114,6 +114,7 @@ table 5138688 "BET FN Process Chain Header"
                 ModelProcTask_LT: Record "BET FN Model Procedure Tasks";
                 ModelProcTempl_LT: Record "BET FN Model Procedure Tmplt";
                 ModelProcTemplLine_LT: Record "BET FN Model Proc Tmplt Ln";
+                ConfirmManagement: Codeunit "Confirm Management";
                 LastLinePDM_L: Integer;
                 CancelledByUserErr: Label 'Canceled by User.';
                 UpdateSCMLinesQst: Label 'Update Supply Chain Lines for Shipment?';
@@ -126,7 +127,7 @@ table 5138688 "BET FN Process Chain Header"
                         ModelProcLine_LT.SetRange("Model Procedur Template Code", xRec."Procedure Template Shipment");
                         if not ModelProcLine_LT.IsEmpty() then
                             if CurrFieldNo = FieldNo("Procedure Template Shipment") then begin
-                                if Confirm(UpdateSCMLinesQst, false) then
+                                if ConfirmManagement.GetResponse(UpdateSCMLinesQst, false) then
                                     ModelProcLine_LT.DeleteAll()
                                 else
                                     Error(CancelledByUserErr);
@@ -307,6 +308,7 @@ table 5138688 "BET FN Process Chain Header"
         ProcessChain_LT: Record "BET FN Process Chain Header";
         PurchHeader_LT: Record "Purchase Header";
         PurchaseLine_LT: Record "Purchase Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         ItemNo_L: Code[20];
         NoSupplyChainFoundErr: Label 'No Supply Chain is found for Item %1 and Purchase Order %2.\\Do you want to create a Supply Chain?', Comment = '%1, %2';
     begin
@@ -337,7 +339,7 @@ table 5138688 "BET FN Process Chain Header"
                         end;
                         ProcessChain_LT.SetRange("Assigned Order No.", PurchHeader_LT."No.");
                     end else begin
-                        if not Confirm(StrSubstNo(NoSupplyChainFoundErr, ItemNo_L, OrderNo_P), false) then
+                        if not ConfirmManagement.GetResponse(StrSubstNo(NoSupplyChainFoundErr, ItemNo_L, OrderNo_P), false) then
                             exit;
 
                         ProcessChain_LT.Reset();

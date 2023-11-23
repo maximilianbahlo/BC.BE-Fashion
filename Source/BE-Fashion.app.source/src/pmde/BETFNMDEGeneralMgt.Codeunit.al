@@ -823,6 +823,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
     procedure ShowErrorText(Message: Text) ReturnValue: Boolean
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
+        ConfirmManagement: Codeunit "Confirm Management";
         IsHandled: Boolean;
     //     MessageState: Option ,success,info,warning,danger,primary,default;
     begin
@@ -837,7 +838,7 @@ codeunit 5407666 "BET FN MDE General Mgt"
         //else
         BETFNBEWarehouseSetup.Get();
         if BETFNBEWarehouseSetup."MDE Error as Confirm" then begin
-            while not Confirm(Message, false) do;
+            while not ConfirmManagement.GetResponse(Message, false) do;
             exit(true);
         end else
             Message(Message);   // HIER EXTRA FÜR PHONE CLIENT DIE MESSAGE VERWENDET, DA DIE VERARBEITUNG DENNOCH AN DIESER STELLE ANHÄLT!!!

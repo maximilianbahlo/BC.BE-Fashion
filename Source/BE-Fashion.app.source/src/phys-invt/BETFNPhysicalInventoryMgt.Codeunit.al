@@ -1085,18 +1085,19 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
     var
         PhysInvtRecordingHeader_LT: Record "Phys. Invt. Record Header";
         PostedPhysInvtRecHeader_LT: Record "Pstd. Phys. Invt. Record Hdr";
+        ConfirmManagement: Codeunit "Confirm Management";
         FileMgt_LC: Codeunit "File Management";
     begin
         PhysInvtRecordingHeader_LT.Reset();
         PhysInvtRecordingHeader_LT.SetRange("BET FN File Name", FileMgt_LC.GetFileName(FileName_P));
         if PhysInvtRecordingHeader_LT.FindFirst() then
-            if not Dialog.Confirm(FileHasAlreadyBeenImportedErr, true, PhysInvtRecordingHeader_LT."Order No.", PhysInvtRecordingHeader_LT."Recording No.") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(FileHasAlreadyBeenImportedErr, PhysInvtRecordingHeader_LT."Order No.", PhysInvtRecordingHeader_LT."Recording No."), true) then
                 exit(false);
 
         PostedPhysInvtRecHeader_LT.Reset();
         PostedPhysInvtRecHeader_LT.SetRange("BET FN File Name", FileMgt_LC.GetFileName(FileName_P));
         if PostedPhysInvtRecHeader_LT.FindFirst() then
-            if not Dialog.Confirm(FileHasAlreadyBeenImportedErr, true, PostedPhysInvtRecHeader_LT."Order No.", PostedPhysInvtRecHeader_LT."Recording No.") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(FileHasAlreadyBeenImportedErr, PostedPhysInvtRecHeader_LT."Order No.", PostedPhysInvtRecHeader_LT."Recording No."), true) then
                 exit(false);
 
         exit(true);

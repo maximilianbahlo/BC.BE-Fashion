@@ -125,9 +125,10 @@ page 5079453 "BET FN OUT PRICAT"
                     trigger OnAction()
                     var
                         OUTPRICATMgt_LC: Codeunit "BET FN OUT PRICAT Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         ExportOutPricatToFileQst: Label 'Should OUT PRICAT %1 be exported to file?', Comment = '%1';
                     begin
-                        if Confirm(ExportOutPricatToFileQst, false, Rec."No.") then begin
+                        if ConfirmManagement.GetResponse(StrSubstNo(ExportOutPricatToFileQst, Rec."No."), false) then begin
                             OUTPRICATMgt_LC.AddPRICATToGlobalTempRec(Rec);
                             OUTPRICATMgt_LC.ExportGlobalTempRecToFile(true);
                         end;

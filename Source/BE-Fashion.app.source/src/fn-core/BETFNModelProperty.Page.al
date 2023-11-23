@@ -143,11 +143,12 @@ page 5138708 "BET FN Model Property"
                     trigger OnAction()
                     var
                         ModPropTempl_LT: Record "BET FN Property Template";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         GettemplateForItemQst: Label 'Get Template %1 for Item %2 (Existing lines will be deleted)?', Comment = '%1 %2';
                     begin
                         ModPropTempl_LT.Reset();
                         if Page.RunModal(Page::"BET FN Property Template", ModPropTempl_LT) = Action::LookupOK then begin
-                            if not Confirm(GettemplateForItemQst, false, ModPropTempl_LT.Code, Rec.GetFilter("Item No.")) then
+                            if not ConfirmManagement.GetResponse(StrSubstNo(GettemplateForItemQst, ModPropTempl_LT.Code, Rec.GetFilter("Item No.")), false) then
                                 exit;
                             Rec.GetTemplate(ModPropTempl_LT);
                         end;

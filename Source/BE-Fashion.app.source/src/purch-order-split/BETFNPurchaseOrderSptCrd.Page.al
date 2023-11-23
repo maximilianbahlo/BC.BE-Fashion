@@ -114,6 +114,7 @@ page 5407536 "BET FN Purchase Order Spt Crd"
                 trigger OnAction()
                 var
                     OrderSplitMgt_LC: Codeunit "BET FN Purchase Order Spt Mgt";
+                    ConfirmManagement: Codeunit "Confirm Management";
                     NoSplitQtyInsertedErr: Label 'No split quantities are given.';
                     PurchOrderGeneratedMsg: Label 'The purchase split order %2 was created for purchase order %1.', Comment = '%1 %2';
                     SplitPurchOrderQst: Label 'Do you want to split the purchase order %1?', Comment = '%1';
@@ -122,7 +123,7 @@ page 5407536 "BET FN Purchase Order Spt Crd"
                     if not OrderSplitMgt_LC.CheckSplitQuantities(Rec) then
                         Error(NoSplitQtyInsertedErr);
 
-                    if Confirm(SplitPurchOrderQst, false, Rec."Source Document No.") then
+                    if ConfirmManagement.GetResponse(StrSubstNo(SplitPurchOrderQst, Rec."Source Document No."), false) then
                         if OrderSplitMgt_LC.CreateOrderFromOrderSplitDocument(Rec) then
                             Message(PurchOrderGeneratedMsg, Rec."Source Document No.", Rec."Destination Document No.");
                 end;

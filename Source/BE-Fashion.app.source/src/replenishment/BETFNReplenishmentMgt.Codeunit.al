@@ -54,6 +54,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         Location: Record Location;
         TransitLocation_LT: Record Location;
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         IsHandled: Boolean;
         AvailQty_L: Decimal;
         CorrFactor_L: Decimal;
@@ -79,7 +80,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         ReplenishmentHeader_PT.CheckIfLinesExists(ReplenishmentHeader_PT, true);
 
         if AskConfirm_P then
-            if not Confirm(CalculateReplacementProposalQst) then
+            if not ConfirmManagement.GetResponse(CalculateReplacementProposalQst, false) then
                 exit;
 
         if ReplenishmentHeader_PT."Type of Replenishment" = ReplenishmentHeader_PT."Type of Replenishment"::"Create Purchase Order" then begin
@@ -714,6 +715,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
         TempTransferHeaderToRelease_LTT: Record "Transfer Header" temporary;
         TransferHeader_LT: Record "Transfer Header";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         ReleasePurchOrder_LC: Codeunit "Release Purchase Document";
         ReleaseSalesDocument: Codeunit "Release Sales Document";
         ReleaseTransferDocument_LC: Codeunit "Release Transfer Document";
@@ -734,7 +736,7 @@ codeunit 5079327 "BET FN Replenishment Mgt"
                 StrMenuResult := 1
         else
             if AskConfirm_P then
-                if not Confirm(CreateDocumentsQst) then
+                if not ConfirmManagement.GetResponse(CreateDocumentsQst, false) then
                     exit;
 
         ReplenishmentHeader_PT.TestField("Documents Created", false);
@@ -1205,9 +1207,10 @@ codeunit 5079327 "BET FN Replenishment Mgt"
     procedure UpdateColourAssignedFromItem(Item_PT: Record Item; FieldNo_P: Integer)
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        ConfirmManagement: Codeunit "Confirm Management";
         UpdateColoursAssignedQst: Label 'Would you like to update the colours assigned?';
     begin
-        if not Confirm(UpdateColoursAssignedQst) then
+        if not ConfirmManagement.GetResponse(UpdateColoursAssignedQst, false) then
             exit;
 
         ColoursAssigned_LT.Reset();

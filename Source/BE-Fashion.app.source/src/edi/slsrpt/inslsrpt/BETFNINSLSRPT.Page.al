@@ -306,10 +306,11 @@ page 5079467 "BET FN IN SLSRPT"
                         BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header";
                         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
                         INSLSRPTMgt_LC: Codeunit "BET FN IN SLSRPT Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         CreateConversionsQst: Label 'Check %1 %2 and create possible conversions?', Comment = '%1 %2';
                         RecordVariant: Variant;
                     begin
-                        if Confirm(CreateConversionsQst, false, Rec.TableCaption(), Rec."No.") then begin
+                        if ConfirmManagement.GetResponse(StrSubstNo(CreateConversionsQst, Rec.TableCaption(), Rec."No."), false) then begin
                             //INSLSRPTMgt_LC.CheckINSLSRPT(Rec);
                             BETFNEDISetup.Get();
                             BETFNEDISetup.TestField("SLSRPT Message name");

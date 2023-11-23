@@ -1869,9 +1869,10 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
     procedure CancelRestacking(InvMatrixRestacking_PT: Record "BET FN Inventory Matrix Rstkg"; Variant_P: Code[10])
     var
         InvRestackingLines_LT: Record "BET FN Inventory Rstkg Lns";
+        ConfirmManagement: Codeunit "Confirm Management";
         CancelRestackingQst: Label 'Cancel restacking?';
     begin
-        if not Confirm(CancelRestackingQst, false) then
+        if not ConfirmManagement.GetResponse(CancelRestackingQst, false) then
             exit;
 
         InvRestackingLines_LT.Reset();
@@ -2180,13 +2181,14 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         InvRestackingLines_LT: Record "BET FN Inventory Rstkg Lns";
         RegInvRestackingLines_LT: Record "BET FN Regd Invt Rstkg Lns";
+        ConfirmManagement: Codeunit "Confirm Management";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
         RegistrationNo_L: Code[20];
         FinishRestackingQst: Label 'Finish restacking?';
     begin
         Clear(Result);
 
-        if not Confirm(FinishRestackingQst, false) then
+        if not ConfirmManagement.GetResponse(FinishRestackingQst, false) then
             exit(Result);
 
         ProcessItemTracking();

@@ -533,9 +533,10 @@ page 5232591 "BET FN Item Request"
                 trigger OnAction()
                 var
                     BETFNItemRequestMgt: Codeunit "BET FN Item Request Mgt";
+                    ConfirmManagement: Codeunit "Confirm Management";
                     ConfirmArchiveEntryQst: Label 'You will archive the document no = %1 \\Do you want to continue?', Comment = '%1: Document no';
                 begin
-                    if Confirm(StrSubstNo(ConfirmArchiveEntryQst, Rec."No.")) then
+                    if ConfirmManagement.GetResponse(StrSubstNo(ConfirmArchiveEntryQst, Rec."No."), false) then
                         BETFNItemRequestMgt.ArchiveItemRequest(Rec);
                 end;
             }
@@ -821,9 +822,10 @@ page 5232591 "BET FN Item Request"
 
     local procedure ConfirmRelease(): Boolean
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         ReleaseQst: Label 'Do you want to release the item request?';
     begin
-        if not Confirm(ReleaseQst, false) then
+        if not ConfirmManagement.GetResponse(ReleaseQst, false) then
             exit(false);
         exit(true)
     end;

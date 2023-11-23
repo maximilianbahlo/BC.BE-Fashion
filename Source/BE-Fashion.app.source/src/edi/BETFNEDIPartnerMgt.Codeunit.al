@@ -108,6 +108,7 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
         EDIPartnerItemHirarchyConv_LT: Record "BET FN EDI Ptnr ItemHrchy Conv";
         CopyEDIPartnerProductGroupConv_LT: Record "BET FN EDI Ptnr Prod Gr Conv";
         EDIPartnerProductGroupConv_LT: Record "BET FN EDI Ptnr Prod Gr Conv";
+        ConfirmManagement: Codeunit "Confirm Management";
         EDIPartnerList_LP: Page "BET FN EDI Partner List";
         CancelledByUserErr: Label 'No Copy created. Cancelled by User.';
         ChooseEdiPartnerMsg: Label 'Choose EDI Partner.';
@@ -128,7 +129,7 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
         EDIPartnerList_LP.LookupMode(true);
         if EDIPartnerList_LP.RunModal() = Action::LookupOK then begin
             EDIPartnerList_LP.GetRecord(EDIPartner_LT);
-            if not Confirm(StrSubstNo(CopyFromEdiPartnerQst, EDIPartner_LT.Code, EDIPartner_LT.Description)) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(CopyFromEdiPartnerQst, EDIPartner_LT.Code, EDIPartner_LT.Description), false) then
                 Error(CancelledByUserErr);
         end else
             Error(CancelledByUserErr);

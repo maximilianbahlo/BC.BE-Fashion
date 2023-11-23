@@ -187,12 +187,13 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
 
                 trigger OnAction()
                 var
+                    ConfirmManagement: Codeunit "Confirm Management";
                     TransferReturnShipmentQst: Label 'Do you really want to transfer marked Return Shipments to Cr Memo? (Return Shipments with different currency will be ignored.)';
                 begin
                     Rec.Reset();
                     Rec.SetRange("BET FN Pick To Credit Memo", true);
                     if not Rec.IsEmpty() then
-                        if Confirm(TransferReturnShipmentQst, false) then
+                        if ConfirmManagement.GetResponse(TransferReturnShipmentQst, false) then
                             CreateInvLines();
                     CurrPage.Close();
                 end;
@@ -278,6 +279,7 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
         PurchCrMemoLines_LT: Record "Purchase Line";
         ReturnShipmentLine_LT: Record "Return Shipment Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         GetReturnShipments_LC: Codeunit "Purch.-Get Return Shipments";
         FirstRcpt_L: Boolean;
         ContinueQst: Label 'Actual %1 from Cr.Memo  is different to %1 from return shipment. Continue anyway?', Comment = '%1';
@@ -317,7 +319,7 @@ page 5407530 "BET FN Get Purchase Ret Shpts"
                     end;
 
                     if PurchCrMemoHeader_GT."Currency Factor" <> Rec."Currency Factor" then
-                        if not Confirm(StrSubstNo(ContinueQst, Rec.FieldCaption("Currency Factor")), false) then
+                        if not ConfirmManagement.GetResponse(StrSubstNo(ContinueQst, Rec.FieldCaption("Currency Factor")), false) then
                             exit;
                     GetReturnShipments_LC.SetPurchHeader(PurchCrMemoHeader_GT);
                     GetReturnShipments_LC.CreateInvLines(ReturnShipmentLine_LT);

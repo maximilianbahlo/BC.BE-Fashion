@@ -312,13 +312,14 @@ table 5138689 "BET FN Admeasurement Scale"
         OldAdmeasurementLine_LT: Record "BET FN Admeasurement Scale Ln";
         AdmeasurementScaleText_LT: Record "BET FN Admeasurement Scale Txt";
         OldAdmeasurementScaleText_LT: Record "BET FN Admeasurement Scale Txt";
+        ConfirmManagement: Codeunit "Confirm Management";
         DoYouWantToCreateNewActiveVersionQst: Label 'Do you really want to create a new active version of %1 %2 %3?', Comment = '%1, %2, %3';
         VersionIsCurrentlyActiveVersionMsg: Label 'Version %1 of %2 %3 %4 ist the currently the active version.', Comment = '%1, %2, %3, %4';
     begin
         // beterna FD 21.06.17
         OldAdmeasurementHeader_LT.TestField("Active Version", true);  // beterna FD 23.06.17
 
-        if not Confirm(DoYouWantToCreateNewActiveVersionQst, false, OldAdmeasurementHeader_LT.TableCaption(), OldAdmeasurementHeader_LT."Item No.", OldAdmeasurementHeader_LT."Size Run") then
+        if not ConfirmManagement.GetResponse(StrSubstNo(DoYouWantToCreateNewActiveVersionQst, OldAdmeasurementHeader_LT.TableCaption(), OldAdmeasurementHeader_LT."Item No.", OldAdmeasurementHeader_LT."Size Run"), false) then
             exit;
 
         AdmeasurementHeader_LT.Init();
@@ -362,6 +363,7 @@ table 5138689 "BET FN Admeasurement Scale"
         AdmeasureTemplateLine_LT: Record "BET FN Admeasurement Tmplt Ln";
         AdmeasureTemplateLineSize_LT: Record "BET FN Admeasurement Tmplt Ln";
         ItemVariant_LT: Record "Item Variant";
+        ConfirmManagement: Codeunit "Confirm Management";
         RecRef_LRR: RecordRef;
         RecRefSize_LRR: RecordRef;
         RecRefTemplate_LRR: RecordRef;
@@ -393,7 +395,7 @@ table 5138689 "BET FN Admeasurement Scale"
         AdmeasureTemplateLine_LT.Reset();
         AdmeasureTemplateLine_LT.SetRange("Template Name", AdmeasureHeader_PT."Template Name");
         if not AdmeasureTemplateLine_LT.Find('-') then begin
-            if Confirm(DeleteAndReplaceLinesQst) then begin
+            if ConfirmManagement.GetResponse(DeleteAndReplaceLinesQst, false) then begin
                 AdmeasureLine_LT.Reset();
                 AdmeasureLine_LT.SetRange("Document No.", AdmeasureHeader_PT."No.");
                 AdmeasureLine_LT.DeleteAll();
@@ -406,7 +408,7 @@ table 5138689 "BET FN Admeasurement Scale"
         AdmeasureTemplateLineSize_LT.SetRange("Template Name", AdmeasureHeader_PT."Template Name");
         AdmeasureTemplateLineSize_LT.SetRange("Line Type", AdmeasureTemplateLineSize_LT."Line Type"::Size);
         if not AdmeasureTemplateLineSize_LT.FindFirst() then begin
-            if Confirm(DeleteAndReplaceLinesQst) then begin
+            if ConfirmManagement.GetResponse(DeleteAndReplaceLinesQst, false) then begin
                 AdmeasureLine_LT.Reset();
                 AdmeasureLine_LT.SetRange("Document No.", AdmeasureHeader_PT."No.");
                 AdmeasureLine_LT.DeleteAll();
@@ -421,7 +423,7 @@ table 5138689 "BET FN Admeasurement Scale"
         AdmeasureLine_LT.SetRange("Document No.", AdmeasureHeader_PT."No.");  // beterna FD 21.06.17
         AdmeasureLine_LT.SetRange("Line Type", AdmeasureLine_LT."Line Type"::Admeasurement);
         if not AdmeasureLine_LT.IsEmpty() then
-            if Confirm(DeleteAndReplaceLinesQst) then begin
+            if ConfirmManagement.GetResponse(DeleteAndReplaceLinesQst, false) then begin
                 AdmeasureLine_LT.SetRange("Line Type");  // beterna FD 23.06.17
                 AdmeasureLine_LT.DeleteAll();
             end else

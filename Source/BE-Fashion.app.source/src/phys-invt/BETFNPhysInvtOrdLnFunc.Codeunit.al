@@ -208,9 +208,10 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
     procedure ResetOnRecordingLinesSelection(var PhysInvtOrderLine: Record "Phys. Invt. Order Line")
     var
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         ResetQst: Label 'Do you want to reset On Recording Lines for %1 Phys. Invt. Order Lines?', Comment = '%1 = number of Phys. Invt. Order Lines';
     begin
-        if Confirm(ResetQst, false, PhysInvtOrderLine.Count()) then begin
+        if ConfirmManagement.GetResponse(StrSubstNo(ResetQst, PhysInvtOrderLine.Count()), false) then begin
             PhysInvtOrderLine.SetRange("No. Finished Rec.-Lines", 0);
             if PhysInvtOrderLine.FindSet(true) then begin
                 BETFNDialogMgt.OpenDialog(PhysInvtOrderLine.Count(), CopyStr(PhysInvtOrderLine.TableCaption(), 1, 100));

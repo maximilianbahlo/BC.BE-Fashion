@@ -211,10 +211,12 @@ page 5594081 "BET FN Inventory Val."
                     ToolTip = 'Calculate Inventory Value';
 
                     trigger OnAction()
+                    var
+                        ConfirmManagement: Codeunit "Confirm Management";
                     begin
                         Rec.TestField("Journal Created", false);
 
-                        if not Confirm(CalcLinesToRevaluate_Qst, false) then
+                        if not ConfirmManagement.GetResponse(CalcLinesToRevaluate_Qst, false) then
                             exit;
 
                         BETFNInventoryValMgt_GC.CreateLinesFromQuery(Rec);
@@ -228,10 +230,12 @@ page 5594081 "BET FN Inventory Val."
                     ToolTip = 'Calculate Depreciation %';
 
                     trigger OnAction()
+                    var
+                        ConfirmManagement: Codeunit "Confirm Management";
                     begin
                         Rec.TestField("Journal Created", false);
 
-                        if not Confirm(CalcDepreciation_Qst, false) then
+                        if not ConfirmManagement.GetResponse(CalcDepreciation_Qst, false) then
                             exit;
 
                         BETFNInventoryValMgt_GC.CalculateReduction(Rec);
@@ -275,10 +279,12 @@ page 5594081 "BET FN Inventory Val."
                     ToolTip = 'Create Journal';
 
                     trigger OnAction()
+                    var
+                        ConfirmManagement: Codeunit "Confirm Management";
                     begin
                         Rec.TestField("Journal Created", false);
 
-                        if not Confirm(CreateRevaluationJnl_Qst, false, Rec."No.") then
+                        if not ConfirmManagement.GetResponse(StrSubstNo(CreateRevaluationJnl_Qst, Rec."No."), false) then
                             exit;
 
                         BETFNInventoryValMgt_GC.CreateJournal(Rec);
@@ -315,8 +321,10 @@ page 5594081 "BET FN Inventory Val."
                     ToolTip = 'Post';
 
                     trigger OnAction()
+                    var
+                        ConfirmManagement: Codeunit "Confirm Management";
                     begin
-                        if not Confirm(PostRevaluation_Qst, false) then
+                        if not ConfirmManagement.GetResponse(PostRevaluation_Qst, false) then
                             exit;
 
                         BETFNInventoryValMgt_GC.PostJournal(Rec);

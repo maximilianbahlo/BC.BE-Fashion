@@ -102,6 +102,7 @@ table 5079327 "BET FN Commission Calcu Hdr"
             trigger OnValidate()
             var
                 CommissionLine_LT: Record "BET FN Commission Calcu Ln";
+                ConfirmManagement: Codeunit "Confirm Management";
                 CloseCommissionQst: Label 'Do you really want to close the commission document?';
                 CommissionCannotBeEditedErr: Label 'The commission document can no longer be edited.';
                 CommissionCanOnlyBeClosedErr: Label 'The commission document can only be closed. ';
@@ -117,7 +118,7 @@ table 5079327 "BET FN Commission Calcu Hdr"
                             if CommissionLine_LT.IsEmpty() then
                                 Error(NoCommissionLinesErr);
 
-                            if not Confirm(CloseCommissionQst, false) then
+                            if not ConfirmManagement.GetResponse(CloseCommissionQst, false) then
                                 Error('');
                         end else
                             if not (Status = Status::open) then
@@ -235,12 +236,13 @@ table 5079327 "BET FN Commission Calcu Hdr"
                 CommissionLine_LT: Record "BET FN Commission Calcu Ln";
                 Currency_LT: Record Currency;
                 CurrencyExchangeRate_LT: Record "Currency Exchange Rate";
+                ConfirmManagement: Codeunit "Confirm Management";
                 DoYouWantToChangeQst: Label 'Do you really want to change the %1 from %2 to %3?', Comment = '%1, %2, %3';
             begin
 
                 TestField(Status, Status::open);
 
-                if not Confirm(DoYouWantToChangeQst, false, FieldCaption("Currency Code (Agent)"), xRec."Currency Code (Agent)", "Currency Code (Agent)") then
+                if not ConfirmManagement.GetResponse(StrSubstNo(DoYouWantToChangeQst, FieldCaption("Currency Code (Agent)"), xRec."Currency Code (Agent)", "Currency Code (Agent)"), false) then
                     Error('');
 
                 CommissionLine_LT.Reset();

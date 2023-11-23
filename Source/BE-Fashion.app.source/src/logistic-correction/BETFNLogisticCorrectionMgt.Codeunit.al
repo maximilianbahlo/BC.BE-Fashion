@@ -130,6 +130,7 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
     var
         LogisticCorrectionLine_LT: Record "BET FN Logistic Correction Ln";
         Item_LT: Record Item;
+        ConfirmManagement: Codeunit "Confirm Management";
         InventoryPerLocation_LQ: Query "BET FN Inventory Per Location";
         Window_L: Dialog;
         NextLineNo_L: Integer;
@@ -152,7 +153,7 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
             Error(LinesAlreadyExistErr);
 
         if Confirm_P then
-            if not Confirm(PasteToTransferOrderQst, true, LogisticCorrectionHeader_PT."Location Code") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(PasteToTransferOrderQst, LogisticCorrectionHeader_PT."Location Code"), true) then
                 Error(CancelledByUserErr);
         // beterna CLI 20.05.20 #1238...
         // statt:

@@ -178,10 +178,11 @@ page 5232578 "BET FN Model Assigned Colours"
 
                     trigger OnAction()
                     var
+                        ConfirmManagement: Codeunit "Confirm Management";
                         DeletePictureQst: Label 'Do you want to delete the picture of item %1, assigned colour %2?', Comment = '%1 %2';
                     begin
                         if Rec.Picture.HasValue() then
-                            if Confirm(DeletePictureQst, false, Rec."Item No.", Rec."Colour Code") then begin
+                            if ConfirmManagement.GetResponse(StrSubstNo(DeletePictureQst, Rec."Item No.", Rec."Colour Code"), false) then begin
                                 Clear(Rec.Picture);
                                 CurrPage.SaveRecord();
                             end;

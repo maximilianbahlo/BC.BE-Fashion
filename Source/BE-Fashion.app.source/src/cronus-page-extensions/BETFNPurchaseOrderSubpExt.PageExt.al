@@ -629,6 +629,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
     var
         Item: Record Item;
         BETFNCreateItemsFromOrder: Codeunit "BET FN Create Items From Order";
+        ConfirmManagement: Codeunit "Confirm Management";
         IsHandled: Boolean;
         CreateItemCardQst: Label 'Create new item?';
     begin
@@ -650,7 +651,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 Rec.TestField("BET FN Colour");
             end;
 
-            if Confirm(CreateItemCardQst, true) then begin
+            if ConfirmManagement.GetResponse(CreateItemCardQst, true) then begin
                 CurrPage.SaveRecord();
                 BETFNCreateItemsFromOrder.SetBETFNPriceListSourceType(Enum::"BET FN Price List Source Type"::"Purchase Order");
                 // BETFNCreateItemsFromOrder.SetBETFNPriceListSourceSubtype();
@@ -749,12 +750,13 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
     procedure BETFNDefNewVendorItem()
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         NewVendorItemQst: Label 'New Vendor Item with the same Vendor Item No.?';
     begin
         Rec.TestField(Type, Rec.Type::Item);
         Rec.TestField("No.");
         Rec.TestField("Quantity Received", 0);
-        if not Confirm(NewVendorItemQst) then
+        if not ConfirmManagement.GetResponse(NewVendorItemQst, false) then
             exit;
 
         Rec."No." := '';
@@ -786,6 +788,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
         PurchHeader_LT: Record "Purchase Header";
         PurchLine_LT: Record "Purchase Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         ActivatingCancelQst: Label 'Activating Cancel for %1 line(s). Continue?', Comment = '%1';
         CancelledTxt: Label 'Canceled...';
         DeactivatingCancelQst: Label 'Deactivating Cancel for %1 line(s). Continue?', Comment = '%1';
@@ -801,10 +804,10 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                     exit;
 
             if IsCancel_P then begin
-                if not Confirm(ActivatingCancelQst, false, PurchLine_LT.Count()) then
+                if not ConfirmManagement.GetResponse(StrSubstNo(ActivatingCancelQst, PurchLine_LT.Count()), false) then
                     exit;
             end else
-                if not Confirm(DeactivatingCancelQst, false, PurchLine_LT.Count()) then
+                if not ConfirmManagement.GetResponse(StrSubstNo(DeactivatingCancelQst, PurchLine_LT.Count()), false) then
                     exit;
 
             PurchLine_LT.FindSet(true);

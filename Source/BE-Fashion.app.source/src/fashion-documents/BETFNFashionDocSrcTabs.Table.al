@@ -65,6 +65,7 @@ table 5232724 "BET FN Fashion Doc Src Tabs"
     var
         BETFNFashionDocument: Record "BET FN Fashion Document";
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         ClearAllMediaFieldsQst: Label 'Do you want to clear all pictures on the source table?';
         UpdateAllMediaFieldsQst: Label 'Do you want to update all pictures on the source table?';
     begin
@@ -73,10 +74,10 @@ table 5232724 "BET FN Fashion Doc Src Tabs"
                 BETFNFashionDocument.Reset();
                 BETFNFashionDocument.SetRange("Source Table", Rec."Source Table No.");
                 if not BETFNFashionDocument.IsEmpty() then
-                    if Confirm(UpdateAllMediaFieldsQst) then
+                    if ConfirmManagement.GetResponse(UpdateAllMediaFieldsQst, false) then
                         BETFNFashionDocumentMgt.UpdateMediaOnSourceTableForAllExternalDocuments(Rec)
                     else
-                        if Confirm(ClearAllMediaFieldsQst) then
+                        if ConfirmManagement.GetResponse(ClearAllMediaFieldsQst, false) then
                             BETFNFashionDocumentMgt.DeleteMediaOnSourceTableForAllExternalDocuments(Rec)
             end;
     end;

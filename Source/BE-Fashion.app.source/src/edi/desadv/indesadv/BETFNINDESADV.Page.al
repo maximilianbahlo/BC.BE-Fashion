@@ -229,10 +229,11 @@ page 5079493 "BET FN IN DESADV"
                         BETFNEDISetup: Record "BET FN EDI Setup";
                         BETFNINDESADVHeader: Record "BET FN IN DESADV Header";
                         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         CreateConversionQst: Label 'Check %1 %2 and create possible conversions?', Comment = '%1 %2';
                         RecordVariant: Variant;
                     begin
-                        if Confirm(CreateConversionQst, false, Rec.TableCaption(), Rec."No.") then begin
+                        if ConfirmManagement.GetResponse(StrSubstNo(CreateConversionQst, Rec.TableCaption(), Rec."No."), false) then begin
                             //INDESADVMgt_LC.CheckINDESADV(Rec);
                             BETFNEDISetup.Get();
                             BETFNEDISetup.TestField("DESADV Message name");
@@ -264,10 +265,11 @@ page 5079493 "BET FN IN DESADV"
                         BETFNEDISetup: Record "BET FN EDI Setup";
                         BETFNINDESADVHeader: Record "BET FN IN DESADV Header";
                         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         ProcesQst: Label 'Process %1 %2?', Comment = '%1 %2';
                         RecordVariant: Variant;
                     begin
-                        if Confirm(ProcesQst, false, Rec.TableCaption(), Rec."No.") then begin
+                        if ConfirmManagement.GetResponse(StrSubstNo(ProcesQst, Rec.TableCaption(), Rec."No."), false) then begin
                             // INDESADVMgt_LC.StartProcessInDESADV(Rec, false);
                             BETFNEDISetup.Get();
                             BETFNEDISetup.TestField("DESADV Message name");
@@ -294,10 +296,11 @@ page 5079493 "BET FN IN DESADV"
                         BETFNEDISetup: Record "BET FN EDI Setup";
                         BETFNINDESADVHeader: Record "BET FN IN DESADV Header";
                         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         ProcesQst: Label 'Process %1 %2?', Comment = '%1 %2';
                         RecordVariant: Variant;
                     begin
-                        if Confirm(ProcesQst, false, Rec.TableCaption(), Rec."No.") then begin
+                        if ConfirmManagement.GetResponse(StrSubstNo(ProcesQst, Rec.TableCaption(), Rec."No."), false) then begin
                             //INDESADVMgt_LC.StartProcessInDESADV(Rec, false);
                             BETFNEDISetup.Get();
                             BETFNEDISetup.TestField("DESADV Message name");
@@ -322,9 +325,10 @@ page 5079493 "BET FN IN DESADV"
                     trigger OnAction()
                     var
                         INDESADVMgt_LC: Codeunit "BET FN IN DESADV Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         CreateManPurchOrderLinesQst: Label 'Create manual Purchase Order Lines?';
                     begin
-                        if Confirm(CreateManPurchOrderLinesQst, false) then
+                        if ConfirmManagement.GetResponse(CreateManPurchOrderLinesQst, false) then
                             INDESADVMgt_LC.StartManualProcessInDESADVforPurchaseOrder(Rec);
                     end;
                 }

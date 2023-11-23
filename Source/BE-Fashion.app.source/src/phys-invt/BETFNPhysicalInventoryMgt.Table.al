@@ -238,13 +238,15 @@ table 5407531 "BET FN Physical Inventory Mgt"
             Caption = 'Phys. Inventory Checked';
 
             trigger OnValidate()
+            var
+                ConfirmManagement: Codeunit "Confirm Management";
             begin
                 TestField("Phys. Inventory Posted", false);
                 if "Phys. Inventory Checked" then begin
                     TestField("Journal Created", true);
                     if not "POS Data imported" then
                         //TestField("POS Data imported",true);
-                        if not Confirm('Achtung Kassendaten wurden noch nicht importiert. Trotzdem fortsetzen?', false) then
+                        if not ConfirmManagement.GetResponse('Achtung Kassendaten wurden noch nicht importiert. Trotzdem fortsetzen?', false) then
                             Error('Abbruch durch Benutzer');
                 end;
             end;
@@ -392,7 +394,8 @@ table 5407531 "BET FN Physical Inventory Mgt"
             trigger OnValidate()
             var
                 UserSetup_LT: Record "User Setup";
-                PostBySchedulerQst: Label 'Do you really want to post %1 %2 from %2 with the Scheduler?', Comment = '%1, %2, %3';
+                ConfirmManagement: Codeunit "Confirm Management";
+                PostBySchedulerQst: Label 'Do you really want to post %1 %2 from %3 with the Scheduler?', Comment = '%1, %2, %3';
             begin
                 UserSetup_LT.Get(UserId());
                 //!!!UserSetup_GT.TestField("Allow Sched. To Post Phys. Inv",true);
@@ -400,7 +403,7 @@ table 5407531 "BET FN Physical Inventory Mgt"
                 if "To Post by Scheduler" and
                   ("To Post by Scheduler" <> xRec."To Post by Scheduler")
                 then
-                    if not Confirm(StrSubstNo(PostBySchedulerQst, "Phys. Inventory Type", "Location Code", "Phys. Inventory Date"), false) then begin
+                    if not ConfirmManagement.GetResponse(StrSubstNo(PostBySchedulerQst, "Phys. Inventory Type", "Location Code", "Phys. Inventory Date"), false) then begin
                         "To Post by Scheduler" := false;
                         exit;
                     end;

@@ -135,6 +135,7 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
         SalesHeader_CrMemo: Record "Sales Header";
         SalesLine: Record "Sales Line";
         BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
+        ConfirmManagement: Codeunit "Confirm Management";
         GetSourceDocInbound: Codeunit "Get Source Doc. Inbound";
         ReleaseSalesDocument: Codeunit "Release Sales Document";
         SalesPostPrint: Codeunit "Sales-Post + Print";
@@ -153,7 +154,7 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
         if not SalesLine.FindFirst() then
             Error(NoLinesErr);
 
-        if not Confirm(ConfirmFinishQst, false) then
+        if not ConfirmManagement.GetResponse(ConfirmFinishQst, false) then
             exit;
 
         Location.Get(SalesHeader."Location Code");
@@ -170,7 +171,7 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
                 FindAndPostSalesCrMemoForFinishStoreReturn(SalesHeader, SalesLine, SalesHeader_CrMemo);
                 Commit();
 
-                if Confirm(WithPrintQst, true) then
+                if ConfirmManagement.GetResponse(WithPrintQst, true) then
                     SalesPostPrint.PrintCrMemo(SalesHeader_CrMemo);
             end;
         end else begin
@@ -182,7 +183,7 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
             BETFNSalesPostingFunctions.CallSalesPostWithSupressedCommit(SalesHeader);
             Commit();
 
-            if Confirm(WithPrintQst, true) then
+            if ConfirmManagement.GetResponse(WithPrintQst, true) then
                 SalesPostPrint.PrintCrMemo(SalesHeader);
         end;
 
@@ -254,6 +255,7 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
         BETFNSalesChannel: Record "BET FN Sales Channel";
         SalesHeader: Record "Sales Header";
         BETFNEmailDocumentMgt: Codeunit "BET FN Email Document Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         EmailDocEntryNo: Integer;
         MailWasSentMsg: Label 'E-mail was sent.';
         PackageClaimedErr: Label 'Posted Warehouse Shipment %1 was collected already.', Comment = '%1: Posted Warehouse Shipment ID';
@@ -273,7 +275,7 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
             if PostedWhseShipmentHeader."BET FN Collected" then
                 Error(PackageClaimedErr, PostedWhseShipmentHeader."No.");
 
-            if not Confirm(SendMailQst, false) then
+            if not ConfirmManagement.GetResponse(SendMailQst, false) then
                 exit;
         end;
 
@@ -299,6 +301,7 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
         BETFNItemRequestHeader: Record "BET FN Item Request Header";
         BETFNSalesChannel: Record "BET FN Sales Channel";
         BETFNEmailDocumentMgt: Codeunit "BET FN Email Document Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         EmailDocEntryNo: Integer;
         MailWasSentMsg: Label 'E-mail was sent.';
         NoItemRequestErr: Label 'There is no Item Request for this order.';
@@ -322,7 +325,7 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
             if not BETFNItemRequestHeader.FindFirst() then
                 Error(NoItemRequestErr);
 
-            if not Confirm(SendMailQst, false) then
+            if not ConfirmManagement.GetResponse(SendMailQst, false) then
                 exit;
 
             FailedRequest := CheckRequestFailed(BETFNItemRequestHeader);
@@ -432,6 +435,7 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
         SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
         BETFNSalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+        ConfirmManagement: Codeunit "Confirm Management";
         Confirmed: Boolean;
         WithPrint: Boolean;
         WithPrintQst: Label 'Print the invoice(s)?';
@@ -450,7 +454,7 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
                 SalesLine.SetRange("BET FN Posted Whse Shpt No", PostedWhseShipmentHeader."No.");
                 if SalesLine.FindFirst() then begin
                     if GuiAllowed() and not Confirmed then begin
-                        WithPrint := Confirm(WithPrintQst, true);
+                        WithPrint := ConfirmManagement.GetResponse(WithPrintQst, true);
                         Confirmed := true;
                     end;
 

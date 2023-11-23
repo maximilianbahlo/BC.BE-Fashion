@@ -30,6 +30,7 @@ codeunit 5079410 "BET FN Item Functions"
     procedure UpdateWeights(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
+        ConfirmManagement: Codeunit "Confirm Management";
         UpdateWeightsOnItemVariantsQst: Label 'Do You also want to update the weights on the item variants?';
     begin
         // beterna MTH 27.07.18 #1158
@@ -39,7 +40,7 @@ codeunit 5079410 "BET FN Item Functions"
             ItemVariant_LT.Reset();
             ItemVariant_LT.SetRange("Item No.", Item_PT."No.");
             if ItemVariant_LT.FindSet(true) then
-                if Confirm(UpdateWeightsOnItemVariantsQst, false) then
+                if ConfirmManagement.GetResponse(UpdateWeightsOnItemVariantsQst, false) then
                     repeat
                         ItemVariant_LT.Validate("BET FN Net Weight", Item_PT."Net Weight");
                         ItemVariant_LT.Validate("BET FN Gross Weight", Item_PT."Gross Weight");
@@ -694,6 +695,7 @@ codeunit 5079410 "BET FN Item Functions"
 
     procedure OnAfterValidateNoCheckUnitCostNecessary_FN(var Item_PT: Record Item; var xItem_PT: Record Item; CurrFieldNo_P: Integer)
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         PostWithoutUnitCostQst: Label 'Post any Pos. Adjustment without Unit Cost for Item %1. Continue?', Comment = '%1';
     begin
         // beterna KWE 09.08.2019
@@ -701,7 +703,7 @@ codeunit 5079410 "BET FN Item Functions"
 
         // beterna SFI 08.06.18 ...
         if Item_PT."BET FN No Check Unit Cost Nec" and (CurrFieldNo_P = Item_PT.FieldNo(Item_PT."BET FN No Check Unit Cost Nec")) then
-            if not Confirm(PostWithoutUnitCostQst, false, Item_PT."No.") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(PostWithoutUnitCostQst, Item_PT."No."), false) then
                 Item_PT.Validate(Item_PT."BET FN No Check Unit Cost Nec", false);
         // ... beterna SFI 08.06.18
     end;

@@ -81,6 +81,7 @@ page 5079407 "BET FN Loc Category Attributes"
         TempLocationAttributeValueToDelete: Record "BET FN Loc Attr Value" temporary;
         LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
         LocationAttributeManagement: Codeunit "BET FN Loc Attr Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
     begin
         if Rec."Inherited-From Key Value" <> '' then
             Error(DeleteInheritedAttribErr);
@@ -90,7 +91,7 @@ page 5079407 "BET FN Loc Category Attributes"
         LocationAttributeValueMapping.SetRange("Location Attribute ID", Rec."Attribute ID");
         LocationAttributeValueMapping.FindFirst();
         if LocationAttributeManagement.SearchCategoryLocationsForAttribute(LocationCategoryCode, Rec."Attribute ID") then
-            if Confirm(StrSubstNo(DeleteLocationInheritedParentCategoryAttributesQst, LocationCategoryCode, LocationCategoryCode)) then begin
+            if ConfirmManagement.GetResponse(StrSubstNo(DeleteLocationInheritedParentCategoryAttributesQst, LocationCategoryCode, LocationCategoryCode), false) then begin
                 LocationAttributeValue.SetRange("Attribute ID", Rec."Attribute ID");
                 LocationAttributeValue.SetRange(ID, LocationAttributeValueMapping."Location Attribute Value ID");
                 LocationAttributeValue.FindFirst();

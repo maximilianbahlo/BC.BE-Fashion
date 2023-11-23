@@ -63,6 +63,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
     procedure CalculateReduce_FN(var SalesHeader_PT: Record "Sales Header")
     var
         SalesLine_LT: Record "Sales Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         DiscardChangesErr: Label 'Discard Changes.';
         UpdatePurchaseLinesQst: Label 'Update Sales Lines?';
     begin
@@ -90,7 +91,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
         SalesLine_LT.SetRange(Type, SalesLine_LT.Type::Item);
         if SalesLine_LT.Find('-') then
-            if Confirm(UpdatePurchaseLinesQst, true) then
+            if ConfirmManagement.GetResponse(UpdatePurchaseLinesQst, true) then
                 repeat
                     SalesLine_LT.Validate("Line Discount %", SalesHeader_PT."BET FN Whole Discount Pctg");
                     SalesLine_LT.Modify();
@@ -241,6 +242,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
     var
         BETFNSalesPostingFunctions: Codeunit "BET FN Sales Posting Functions";
         SalesPostPrint_LC: Codeunit "Sales-Post + Print";
+        ConfirmManagement: Codeunit "Confirm Management";
         PostAndPrintMarkedQst: Label 'Would you like to post and print the %1 marked %2?', Comment = '%1 %2';
         PostMarkedQst: Label 'Would you like to post the %1 marked %2?', Comment = '%1 %2';
         WrongDocumentTypeForPostingErr: Label 'No posting with document type %1', Comment = '%1';
@@ -258,10 +260,10 @@ codeunit 5079400 "BET FN Sales Header Functions"
         //SalesHeader_PT.SetRange("Document Type",SalesHeader_PT."Document Type"::Invoice);
         if AskConfirm_P then
             if Print_P then
-                if not Confirm(StrSubstNo(PostAndPrintMarkedQst, SalesHeader_PT.Count(), Format(SalesHeader_PT."Document Type"))) then
+                if not ConfirmManagement.GetResponse(StrSubstNo(PostAndPrintMarkedQst, SalesHeader_PT.Count(), Format(SalesHeader_PT."Document Type")), false) then
                     exit
                 else
-                    if not Confirm(StrSubstNo(PostMarkedQst, SalesHeader_PT.Count(), Format(SalesHeader_PT."Document Type"))) then
+                    if not ConfirmManagement.GetResponse(StrSubstNo(PostMarkedQst, SalesHeader_PT.Count(), Format(SalesHeader_PT."Document Type")), false) then
                         exit;
 
         SalesHeader_PT.FindSet(true);
@@ -683,13 +685,14 @@ codeunit 5079400 "BET FN Sales Header Functions"
     procedure RegisterReturnOrder(var SalesHeader: Record "Sales Header"; WithConfirmation: Boolean)
     var
         SalesLine: Record "Sales Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         RegisterQst: Label 'Do you want to register the return order?';
     begin
         if SalesHeader."BET FN Return Registered" then
             exit;
 
         if WithConfirmation and GuiAllowed() then
-            if not Confirm(RegisterQst, false) then
+            if not ConfirmManagement.GetResponse(RegisterQst, false) then
                 exit;
 
         SalesLine.Reset();

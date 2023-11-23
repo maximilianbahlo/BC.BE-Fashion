@@ -2503,6 +2503,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
     var
         MatrixBuffer_LT: Record "BET FN Matrix Buffer";
         TempMatrixBuffer_LTT: Record "BET FN Matrix Buffer" temporary;
+        ConfirmManagement: Codeunit "Confirm Management";
         RecRefFrom_LTR: RecordRef;
         RecRefTo_LTR: RecordRef;
         FieldRef_LFR: FieldRef;
@@ -2510,7 +2511,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         Index_L: Integer;
         CopyAllQuantitiesQst: Label 'Copying all quantities from %1 till %2 to %3 till %4. Continue?', Comment = '%1 %2 %3 %4';
     begin
-        if not Confirm(CopyAllQuantitiesQst, false, FromShipmentDate_P, FromLatestShipmentDate_P, ToShipmentDate_P, ToLatestShipmentDate_P) then
+        if not ConfirmManagement.GetResponse(StrSubstNo(CopyAllQuantitiesQst, FromShipmentDate_P, FromLatestShipmentDate_P, ToShipmentDate_P, ToLatestShipmentDate_P), false) then
             exit;
 
         Integer_PT.Reset();
@@ -2582,13 +2583,14 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure DeleteQuantitiesForShpmtDate(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; ShipmentDate_P: Date; LatestShipmentDate_P: Date; var Integer_PT: Record "Integer")
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         RecRef_LTR: RecordRef;
         FieldRef_LFR: FieldRef;
         DecimalBuffer_L: Decimal;
         Index_L: Integer;
         DeleteAllQuantitiesQst: Label 'Deleting all quantities for Order %1 Item %2, %3 till %4. Continue?', Comment = '%1 %2 %3 %4';
     begin
-        if not Confirm(DeleteAllQuantitiesQst, false, MatrixBuffer_PT."Source No.", MatrixBuffer_PT."Item No.", ShipmentDate_P, LatestShipmentDate_P) then
+        if not ConfirmManagement.GetResponse(StrSubstNo(DeleteAllQuantitiesQst, MatrixBuffer_PT."Source No.", MatrixBuffer_PT."Item No.", ShipmentDate_P, LatestShipmentDate_P), false) then
             exit;
 
         Integer_PT.Reset();
@@ -2694,6 +2696,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
     procedure DeleteQuantitiesForColSizeRun(var MatrixBuffer_PT: Record "BET FN Matrix Buffer"; Colour_P: Code[35]; SizeRun_P: Code[10])
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         RecRef_LTR: RecordRef;
         FieldRef_LFR: FieldRef;
         DecimalBuffer_L: Decimal;
@@ -2701,7 +2704,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
         DeleteAllQuantitiesQst: Label 'Delete all quantities for Order %1 Item %2, Colour %3, Size Run %4. Continue?', Comment = '%1 %2 %3 %4';
     begin
         // BEDAV USC 03.11.15 Colour_P Code 10=>Code35
-        if not Confirm(DeleteAllQuantitiesQst, false, MatrixBuffer_PT."Source No.", MatrixBuffer_PT."Item No.", Colour_P, SizeRun_P) then
+        if not ConfirmManagement.GetResponse(StrSubstNo(DeleteAllQuantitiesQst, MatrixBuffer_PT."Source No.", MatrixBuffer_PT."Item No.", Colour_P, SizeRun_P), false) then
             exit;
 
         MatrixBuffer_PT.Reset();
@@ -3269,6 +3272,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
     var
         CountrySizeTranslation_LT: Record "BET FN Country Size Tranln";
         CountryRegion_LT: Record "Country/Region";
+        ConfirmManagement: Codeunit "Confirm Management";
         DeleteAllQst: Label 'Deleting all %1 for %2 %3. Continue?', Comment = '%1 %2 %3';
         FurtherCreationNotSupportedErr: Label 'Creating of further %1 is not supported.', Comment = '%1';
     begin
@@ -3291,7 +3295,7 @@ codeunit 5079202 "BET FN Matrix Mgt"
             CountrySizeTranslation_LT.SetRange("Country Code", CountryRegion_PT.Code);
             CountrySizeTranslation_LT.SetFilter(Size, '<>%1', '');
             if not CountrySizeTranslation_LT.IsEmpty() then begin
-                if not Confirm(DeleteAllQst, true, CountrySizeTranslation_LT.TableCaption(), CountryRegion_PT.TableCaption(), CountryRegion_PT.Code) then
+                if not ConfirmManagement.GetResponse(StrSubstNo(DeleteAllQst, CountrySizeTranslation_LT.TableCaption(), CountryRegion_PT.TableCaption(), CountryRegion_PT.Code), true) then
                     exit;
 
                 CountrySizeTranslation_LT.FindSet(true);

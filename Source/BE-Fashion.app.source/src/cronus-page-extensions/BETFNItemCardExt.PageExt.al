@@ -415,9 +415,10 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 trigger OnAction()
                 var
                     ItemFunctions_LC: Codeunit "BET FN Item Functions";
+                    ConfirmManagement: Codeunit "Confirm Management";
                     CreateEANCardQst: Label 'Create EAN Codes now?';
                 begin
-                    if not Confirm(CreateEANCardQst, false) then
+                    if not ConfirmManagement.GetResponse(CreateEANCardQst, false) then
                         exit;
                     ItemFunctions_LC.CreateEANCards_FN(Rec);
                 end;

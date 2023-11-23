@@ -21,6 +21,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
         BETFNPlanningType: Record "BET FN Planning Type";
         PlanView2_LT: Record "BET FN Planning View";
         CalcPlanValues_LC: Codeunit "BET FN Calculate Planning Vals";
+        ConfirmManagement: Codeunit "Confirm Management";
         datetime_L: DateTime;
         Count_L: Integer;
         i_L: Integer;
@@ -41,7 +42,7 @@ codeunit 5138639 "BET FN Calculate Top Down"
         //### 070731
         if PlanDoc_LT.Get(PlanView_RT.GetFilter("Planning Document No.")) and
           (PlanDoc_LT."Distribution Type" <> PlanDoc_LT."Distribution Type"::Planwerte) then
-            if not Confirm(DistributeQst, false, PlanDoc_LT."Distribution Type") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(DistributeQst, PlanDoc_LT."Distribution Type"), false) then
                 exit;
 
         //### BEDAV LINK 120502...

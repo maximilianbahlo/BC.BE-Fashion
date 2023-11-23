@@ -304,6 +304,7 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         ToTransferLine_LT: Record "Transfer Line";
         FromTransferRcptHeader_LT: Record "Transfer Receipt Header";
         FromTransferShptHeader_LT: Record "Transfer Shipment Header";
+        ConfirmManagement: Codeunit "Confirm Management";
         ReleaseDocument: Boolean;
         NextLineNo: Integer;
     begin
@@ -322,7 +323,7 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
             if ToTransferLine_LT.Find('-') then begin
                 Commit();
                 if not
-                   Confirm(SelectPostedShipmentQst, true, ToTransferHeader_PT."No.")
+                   ConfirmManagement.GetResponse(StrSubstNo(SelectPostedShipmentQst, ToTransferHeader_PT."No."), true)
                 then
                     exit;
                 ToTransferLine_LT.DeleteAll(true);

@@ -137,10 +137,12 @@ page 5079302 "BET FN Thirty Day Trial Dialog"
     end;
 
     trigger OnQueryClosePage(CloseAction: Action): Boolean
+    var
+        ConfirmManagement: Codeunit "Confirm Management";
     begin
         if CloseAction = Action::OK then
             if not TrialWizardCompleted then
-                if not Confirm(AbortTrialQst, false) then
+                if not ConfirmManagement.GetResponse(AbortTrialQst, false) then
                     Error('');
     end;
 

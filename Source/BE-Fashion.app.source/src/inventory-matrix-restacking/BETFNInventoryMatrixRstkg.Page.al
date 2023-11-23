@@ -496,17 +496,18 @@ page 5407804 "BET FN Inventory Matrix Rstkg"
     trigger OnClosePage()
     var
         InvRestackingLines_LT: Record "BET FN Inventory Rstkg Lns";
+        ConfirmManagement: Codeunit "Confirm Management";
         DiscardChangesQst: Label '%1 found for %2 %3. Discard changes?', Comment = '%1 %2 %3';
         PrintsFoundDiscardChangesQst: Label 'Already printed %1 found for %2 %3. Really discard changes?', Comment = '%1 %2 %3';
     begin
         UpdateLinesExisting();
         if LinesExisting_G then
-            if Confirm(DiscardChangesQst, false, InvRestackingLines_LT.TableCaption(), InvRestackingLines_LT.FieldCaption("User ID"), UserId()) then begin
+            if ConfirmManagement.GetResponse(StrSubstNo(DiscardChangesQst, InvRestackingLines_LT.TableCaption(), InvRestackingLines_LT.FieldCaption("User ID"), UserId()), false) then begin
                 InvRestackingLines_LT.Reset();
                 InvRestackingLines_LT.SetRange("User ID", UserId());
                 InvRestackingLines_LT.SetFilter("First Printing Date", '<>%1', 0D);
                 if not InvRestackingLines_LT.IsEmpty() then begin
-                    if Confirm(PrintsFoundDiscardChangesQst, false, InvRestackingLines_LT.TableCaption(), InvRestackingLines_LT.FieldCaption("User ID"), UserId()) then begin
+                    if ConfirmManagement.GetResponse(StrSubstNo(PrintsFoundDiscardChangesQst, InvRestackingLines_LT.TableCaption(), InvRestackingLines_LT.FieldCaption("User ID"), UserId()), false) then begin
                         InvRestackingLines_LT.Reset();
                         InvRestackingLines_LT.SetRange("User ID", UserId());
                         InvRestackingLines_LT.DeleteAll();

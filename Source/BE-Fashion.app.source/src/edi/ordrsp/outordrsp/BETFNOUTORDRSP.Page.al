@@ -123,9 +123,10 @@ page 5079486 "BET FN OUT ORDRSP"
                     trigger OnAction()
                     var
                         OUTORDRSPMgt_LC: Codeunit "BET FN OUT ORDRSP Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         ExportOutOrdrspToFileQst: Label 'Should OUT ORDRSP %1 be exported to file?', Comment = '%1';
                     begin
-                        if Confirm(ExportOutOrdrspToFileQst, false, Rec."No.") then begin
+                        if ConfirmManagement.GetResponse(StrSubstNo(ExportOutOrdrspToFileQst, Rec."No."), false) then begin
                             OUTORDRSPMgt_LC.AddORDRSPToGlobalTempRec(Rec);
                             OUTORDRSPMgt_LC.ExportGlobalTempRecToFile(true);
                         end;

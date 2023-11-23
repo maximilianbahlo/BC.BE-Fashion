@@ -50,6 +50,7 @@ page 5407578 "BET FN Feature Management"
 
                     trigger OnValidate()
                     var
+                        ConfirmManagement: Codeunit "Confirm Management";
                         Confirmed: Boolean;
                     begin
                         case Rec.Enabled of
@@ -58,7 +59,7 @@ page 5407578 "BET FN Feature Management"
                                     Error(OneWayAlreadyEnabledErr);
                             else begin
                                 if Rec."Is One Way" then
-                                    Confirmed := Confirm(OneWayWarningMsg)
+                                    Confirmed := ConfirmManagement.GetResponse(OneWayWarningMsg, false)
                                 else
                                     Confirmed := true;
                                 if not Confirmed then

@@ -522,11 +522,12 @@ table 5079415 "BET FN Package Header"
     procedure DeleteEmptyPackage(PackageHeader_PT: Record "BET FN Package Header"; AskConfirm_P: Boolean)
     var
         PackageLine_LT: Record "BET FN Package Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         DeletePackageQst: Label 'Would you like to delete the package?';
         LinesAlreadyExistErr: Label 'Packagelines exists for package %1.', Comment = '%1';
     begin
         if AskConfirm_P then
-            if not Confirm(DeletePackageQst) then
+            if not ConfirmManagement.GetResponse(DeletePackageQst, false) then
                 exit;
 
         PackageLine_LT.Reset();
@@ -539,10 +540,11 @@ table 5079415 "BET FN Package Header"
 
     procedure DeleteManualPackage(PackageHeader_PT: Record "BET FN Package Header"; AskConfirm_P: Boolean)
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         DeletePackageQst: Label 'Would you like to delete the package?';
     begin
         if AskConfirm_P then
-            if not Confirm(DeletePackageQst) then
+            if not ConfirmManagement.GetResponse(DeletePackageQst, false) then
                 exit;
 
         PackageHeader_PT.TestField("Manual Package", true);
@@ -551,11 +553,12 @@ table 5079415 "BET FN Package Header"
 
     procedure UpdateGeneralValues(var PackageHeader_PT: Record "BET FN Package Header"; FieldNo_P: Integer; ResetValues_P: Boolean)
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         ChangesForSelectionQst: Label 'Changes for selection?';
         CheckMDEModuleErr: Label 'Module MDE must be checked';
     begin
         // Fashion FL 29.03.16
-        if not Confirm(ChangesForSelectionQst, false) then
+        if not ConfirmManagement.GetResponse(ChangesForSelectionQst, false) then
             exit;
 
         case true of

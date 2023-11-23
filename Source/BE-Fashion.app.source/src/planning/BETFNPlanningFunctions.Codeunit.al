@@ -180,6 +180,7 @@ codeunit 5138647 "BET FN Planning Functions"
         PlanDoc_LT: Record "BET FN Planning Document";
         PlanDocDateRef_LT: Record "BET FN Planning Document D Ref";
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
+        ConfirmManagement: Codeunit "Confirm Management";
         Window_L: Dialog;
         i_L: Integer;
         ProgressLbl: Label 'Progress: #1## of #2##', Comment = '%1 %2';
@@ -189,7 +190,7 @@ codeunit 5138647 "BET FN Planning Functions"
         //### und in der Datumstabelle (Date Ref.) und Verteilt für alle Ebenen
         //### die 100% gleichmäßig auf alle (nicht sonstige) Elemente
 
-        if Confirm(ValueRedistributionQst, false) then begin
+        if ConfirmManagement.GetResponse(ValueRedistributionQst, false) then begin
             Window_L.Open(ProgressLbl);
             PlanDoc_LT.Reset();
             LevelBuffer_LT.Reset();
@@ -615,6 +616,7 @@ codeunit 5138647 "BET FN Planning Functions"
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanCube_LT: Record "BET FN Planning Value Cube";
         PlanView_LT: Record "BET FN Planning View";
+        ConfirmManagement: Codeunit "Confirm Management";
         Window_L: Dialog;
         i_L: Integer;
         TotalLineLbl: Label 'Total line';
@@ -664,7 +666,7 @@ codeunit 5138647 "BET FN Planning Functions"
         else
             MsgText_L := StrSubstNo(CancelFixationQst, MsgText_L);
 
-        if not Confirm(MsgText_L, false) then
+        if not ConfirmManagement.GetResponse(MsgText_L, false) then
             exit;
 
 

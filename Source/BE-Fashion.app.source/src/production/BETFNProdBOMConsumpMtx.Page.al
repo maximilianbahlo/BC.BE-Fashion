@@ -716,9 +716,10 @@ page 5079427 "BET FN Prod BOM Consump Mtx"
 
                     trigger OnAction()
                     var
+                        ConfirmManagement: Codeunit "Confirm Management";
                         TransferValuesFromBasisQst: Label 'Existing Values will be deleted. Do want to transfer the values from basis?';
                     begin
-                        if not Confirm(TransferValuesFromBasisQst) then
+                        if not ConfirmManagement.GetResponse(TransferValuesFromBasisQst, false) then
                             exit;
 
                         ProdBOMMatrix_GC.InitConsumptionFromBaseBOM(ProdBOMNo_G, ModelNo_G, ModelColour_G);

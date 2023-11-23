@@ -759,13 +759,14 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                 trigger OnAction()
                 var
                     KeepInStockMgt_LC: Codeunit "BET FN Keep In Stock Mgt";
+                    ConfirmManagement: Codeunit "Confirm Management";
                     CreateKeepInStockQtyQst: Label 'Would you like to create the keep in stock quantities?';
                 begin
                     // [licensing]
                     CheckLicence();
 
                     // Fashion BEDAV YB 29.11.16 ...
-                    if not Confirm(CreateKeepInStockQtyQst) then
+                    if not ConfirmManagement.GetResponse(CreateKeepInStockQtyQst, false) then
                         exit;
 
                     KeepInStockMgt_LC.CreateKeepInStockQtyFromPurchOrder(Rec, true);

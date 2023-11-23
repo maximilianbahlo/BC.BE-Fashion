@@ -31,13 +31,14 @@ table 5079225 "BET FN Loc Attr Value"
             trigger OnValidate()
             var
                 LocationAttribute: Record "BET FN Location Attribute";
+                ConfirmManagement: Codeunit "Confirm Management";
             begin
                 if xRec.Value = Value then
                     exit;
 
                 TestField(Value);
                 if HasBeenUsed() then
-                    if not Confirm(RenameUsedAttributeValueQst) then
+                    if not ConfirmManagement.GetResponse(RenameUsedAttributeValueQst, false) then
                         Error('');
 
                 CheckValueUniqueness(Rec, Value);
@@ -122,9 +123,10 @@ table 5079225 "BET FN Loc Attr Value"
     var
         LocationAttrValueTranslation: Record "BET FN Loc Attr Val Trans";
         LocationAttributeValueMapping: Record "BET FN Loc Attr Value Mapping";
+        ConfirmManagement: Codeunit "Confirm Management";
     begin
         if HasBeenUsed() then
-            if not Confirm(DeleteUsedAttributeValueQst) then
+            if not ConfirmManagement.GetResponse(DeleteUsedAttributeValueQst, false) then
                 Error('');
         LocationAttributeValueMapping.SetRange("Location Attribute ID", "Attribute ID");
         LocationAttributeValueMapping.SetRange("Location Attribute Value ID", ID);
@@ -209,12 +211,13 @@ table 5079225 "BET FN Loc Attr Value"
     local procedure DeleteTranslationsConditionally(LocationAttributeValue: Record "BET FN Loc Attr Value"; NameToCheck: Text[250])
     var
         LocationAttrValueTranslation: Record "BET FN Loc Attr Val Trans";
+        ConfirmManagement: Codeunit "Confirm Management";
     begin
         if (LocationAttributeValue.Value <> '') and (LocationAttributeValue.Value <> NameToCheck) then begin
             LocationAttrValueTranslation.SetRange("Attribute ID", "Attribute ID");
             LocationAttrValueTranslation.SetRange(ID, ID);
             if not LocationAttrValueTranslation.IsEmpty() then
-                if not Confirm(StrSubstNo(ReuseValueTranslationsQst, LocationAttributeValue.Value, NameToCheck)) then
+                if not ConfirmManagement.GetResponse(StrSubstNo(ReuseValueTranslationsQst, LocationAttributeValue.Value, NameToCheck), false) then
                     LocationAttrValueTranslation.DeleteAll();
         end;
     end;

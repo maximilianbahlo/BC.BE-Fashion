@@ -118,6 +118,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
                 NoTransitLocation_LT: Record Location;
                 TransLocation_LT: Record Location;
                 Route_LT: Record "Transfer Route";
+                ConfirmManagement: Codeunit "Confirm Management";
                 IsHandled: Boolean;
                 TransLocationString_L: Code[10];
                 CreateTransitLocationQst: Label 'Create Transit Location %1?', Comment = '%1';
@@ -135,7 +136,7 @@ tableextension 5407866 "BET FN Location Ext" extends Location
                     if TransLocation_LT.Get(TransLocationString_L) then
                         TransLocation_LT.TestField("Use As In-Transit")
                     else
-                        if Confirm(CreateTransitLocationQst, true, TransLocationString_L) then begin
+                        if ConfirmManagement.GetResponse(StrSubstNo(CreateTransitLocationQst, TransLocationString_L), true) then begin
                             TransLocation_LT.Reset();
                             TransLocation_LT.Init();
                             TransLocation_LT := Rec;
@@ -375,10 +376,11 @@ tableextension 5407866 "BET FN Location Ext" extends Location
 
             trigger OnValidate()
             var
+                ConfirmManagement: Codeunit "Confirm Management";
                 PostWithoutUnitCostQst: Label 'Post any Pos. Adjustment without Unit Cost for Location %1. Continue?', Comment = '%1';
             begin
                 if "BET FN No Check Unit Cost Nec" and (CurrFieldNo = FieldNo("BET FN No Check Unit Cost Nec")) then
-                    if not Confirm(PostWithoutUnitCostQst, false, Code) then
+                    if not ConfirmManagement.GetResponse(StrSubstNo(PostWithoutUnitCostQst, Code), false) then
                         Validate("BET FN No Check Unit Cost Nec", false);
             end;
         }

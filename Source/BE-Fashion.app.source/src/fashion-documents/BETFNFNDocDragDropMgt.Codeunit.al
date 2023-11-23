@@ -12,13 +12,14 @@ codeunit 5079267 "BET FN FNDoc DragDrop Mgt" implements "BET ADD DragDrop"
         BETFNFashionDocTypAssgd: Record "BET FN Fashion Doc Typ Assgd";
         BETFNFashionDocument: Record "BET FN Fashion Document";
         BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         BETFNFashionDocTypAssgdPage: Page "BET FN Fashion Doc Typ Assgd";
         ChooseAttachmentCnfrmLbl: Label 'Please choose an attachment type in the next window.';
     begin
         if RecordRef.Number() = 0 then
             exit;
 
-        if not Confirm(ChooseAttachmentCnfrmLbl) then
+        if not ConfirmManagement.GetResponse(ChooseAttachmentCnfrmLbl, false) then
             exit;
 
         BETFNFashionDocTypAssgd.FilterGroup(2);

@@ -315,11 +315,12 @@ codeunit 5407507 "BET FN General Scan Mgt"
     var
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         ProposalManualPackageTxt: Label 'Proposal manual package';
         ProposeNotPickedQtyQst: Label 'Would you like to propose the not picked qty. for a manual package for whs. shipment %1?', Comment = '%1';
     begin
         if AskConfirm_P then
-            if not Confirm(StrSubstNo(ProposeNotPickedQtyQst, WarehouseShipmentHeader_PT."No.")) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(ProposeNotPickedQtyQst, WarehouseShipmentHeader_PT."No."), false) then
                 exit;
         WarehouseShipmentLine_LT.Reset();
         WarehouseShipmentLine_LT.SetRange("No.", WarehouseShipmentHeader_PT."No.");
@@ -349,13 +350,14 @@ codeunit 5407507 "BET FN General Scan Mgt"
         EAN_LT: Record "BET FN EAN";
         PackageHeader_LT: Record "BET FN Package Header";
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         PackageNo_L: Code[20];
         CreateManualPackageQst: Label 'Wouly you like to create a manual package for whs. shipment %1?', Comment = '%1';
         NoQuantitiesExistErr: Label 'No quantitites for manuel packages exists.';
         PackageCreatedMsg: Label 'Package %1 created.', Comment = '%1';
     begin
         if AskConfirm_P then
-            if not Confirm(StrSubstNo(CreateManualPackageQst, WarehouseShipmentHeader_PT."No.")) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(CreateManualPackageQst, WarehouseShipmentHeader_PT."No."), false) then
                 exit;
 
         WarehouseShipmentLine_LT.Reset();

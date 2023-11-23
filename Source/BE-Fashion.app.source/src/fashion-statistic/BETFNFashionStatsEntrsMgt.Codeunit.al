@@ -12,6 +12,7 @@ codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
     trigger OnRun()
     var
         PlanSetup_LT: Record "BET FN Planning Setup";
+        ConfirmManagement: Codeunit "Confirm Management";
         PlanningSetupNotFoundErr: Label 'Planning setup not found.';
         RecreatePlanningStatisticsQst: Label 'Planung-Statistikposten wirklich neu aufbauen?';
     begin
@@ -34,7 +35,7 @@ codeunit 5138632 "BET FN Fashion Stats Entrs Mgt"
             PlanSetup_LT."Next Update Fash. Stat. Entr."::Complete:
                 begin
                     if Confirm_G then
-                        if not Confirm(RecreatePlanningStatisticsQst, false) then
+                        if not ConfirmManagement.GetResponse(RecreatePlanningStatisticsQst, false) then
                             exit;
                     RebuildTable();
                 end;

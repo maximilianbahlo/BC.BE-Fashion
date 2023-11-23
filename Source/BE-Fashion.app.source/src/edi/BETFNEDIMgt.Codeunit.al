@@ -1439,6 +1439,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
         INSLSRPTLine_LT: Record "BET FN IN SLSRPT Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         FieldRef1_LFR: FieldRef;
         FieldRef2_LFR: FieldRef;
         DoYouWantToArchiveQst: Label 'Do you want to archive the document?';
@@ -1446,7 +1447,7 @@ codeunit 5079459 "BET FN EDI Mgt"
     begin
         // BEDAV CZ 10.02.16
         //Manuelles Archivieren von EDI Belegen...
-        if not Confirm(DoYouWantToArchiveQst, false) then
+        if not ConfirmManagement.GetResponse(DoYouWantToArchiveQst, false) then
             exit;
 
         if RecRefToMove_PTR.FindSet(true) then begin

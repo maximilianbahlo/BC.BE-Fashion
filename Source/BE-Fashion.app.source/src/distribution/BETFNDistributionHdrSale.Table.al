@@ -383,6 +383,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
     procedure UpdateDistributionLines(ChangedFieldName_P: Text[100]; AskQuestion_P: Boolean)
     var
         DistributionLine_LT: Record "BET FN Distribution Line Sale";
+        ConfirmManagement: Codeunit "Confirm Management";
         UpdateLines_L: Boolean;
         UpdateLinesQst: Label 'Do you want to update the lines?';
         YouHaveModifiedMsg: Label 'You have modified %1.\\', Comment = '%1';
@@ -392,7 +393,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
             Question_L := StrSubstNo(
               YouHaveModifiedMsg +
               UpdateLinesQst, ChangedFieldName_P);
-            if not Dialog.Confirm(Question_L, true) then
+            if not ConfirmManagement.GetResponse(Question_L, true) then
                 exit
             else
                 UpdateLines_L := true;
@@ -912,6 +913,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
         DistribLineSizRun_LT: Record "BET FN Distribution Line Sale";
         DistributionLineRest_LT: Record "BET FN Distribution Line Sale";
         SalesHeader_LT: Record "Sales Header";
+        ConfirmManagement: Codeunit "Confirm Management";
         BranchLine_LRR: RecordRef;
         RestLine_LRR: RecordRef;
         SizeRunLine_LRR: RecordRef;
@@ -949,7 +951,7 @@ table 5079291 "BET FN Distribution Hdr Sale"
 
         // Blockmenge erhöhen oder Fehlerabbruch
         if NegativeRestExists_L then begin
-            if not Confirm(IncreaseBlockOrderQtyQst) then
+            if not ConfirmManagement.GetResponse(IncreaseBlockOrderQtyQst, false) then
                 Error(QuantityLowerThanZeroErr);
             ChangeNegRestQty(DistribHead_PT);
         end;

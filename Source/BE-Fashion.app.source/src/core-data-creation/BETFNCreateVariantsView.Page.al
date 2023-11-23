@@ -618,6 +618,7 @@ page 5079369 "BET FN Create Variants View"
         CreateVariants_LT: Record "BET FN Create Variants";
         ItemVariant_LT: Record "Item Variant";
         CreateVariants_LC: Codeunit "BET FN Create Vrnts And More";
+        ConfirmManagement: Codeunit "Confirm Management";
         RecRef_LTR: RecordRef;
         CreateVariantForSize_L: Boolean;
         CreatedVariantCode_L: Code[10];
@@ -629,7 +630,7 @@ page 5079369 "BET FN Create Variants View"
         UpdateItemVariantsQst: Label 'Update item variants?';
         VariantsCreatedDeletedMsg: Label '%1 variant(s) created, %2 variant(s) deleted.', Comment = '%1 %2';
     begin
-        if not Confirm(UpdateItemVariantsQst, false) then
+        if not ConfirmManagement.GetResponse(UpdateItemVariantsQst, false) then
             exit(false);
 
         CreateVariants_LT.Reset();

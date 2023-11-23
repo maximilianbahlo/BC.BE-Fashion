@@ -457,10 +457,11 @@ page 5138673 "BET FN Calculation"
                     var
                         CalcTempl_LT: Record "BET FN Calculation Tmplt Hdr";
                         CalcMgt_LC: Codeunit "BET FN Calculation Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         ImportCalcRuleQst: Label 'Import calculation rule from default? Attention: Existing line sill be deleted.';
                     begin
                         Rec.TestField(Status, Rec.Status::Preparation);
-                        if not Confirm(ImportCalcRuleQst) then
+                        if not ConfirmManagement.GetResponse(ImportCalcRuleQst, false) then
                             exit;
                         CalcTempl_LT.Reset();
                         if Page.RunModal(Page::"BET FN Calculation Templates", CalcTempl_LT) = Action::LookupOK then begin

@@ -600,12 +600,13 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         PlanDoc_LT: Record "BET FN Planning Document";
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanLevel_LT: Record "BET FN Planning Level";
+        ConfirmManagement: Codeunit "Confirm Management";
         ChangingLevelsNotAllowedErr: Label 'Planning document already created.\Changing levels is not allowed.';
         InsertNewLevelBelowQst: Label 'Insert New Level Below %1 ?', Comment = '%1';
     begin
         //### Ebenenübersicht direkt aufrufen
         if PlanDoc_LT.Get(PlanDocLevel_PT."Planning Document No.") and (PlanDoc_LT."Planning Document Created" = 0DT) then begin
-            if Confirm(InsertNewLevelBelowQst, true, PlanDocLevel_PT."Index Description") then begin
+            if ConfirmManagement.GetResponse(StrSubstNo(InsertNewLevelBelowQst, PlanDocLevel_PT."Index Description"), true) then begin
                 PlanLevel_LT.Reset();
                 PlanLevel_LT.SetRange(Activated, true);
 
@@ -832,6 +833,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
         PlanDoc_LT: Record "BET FN Planning Document";
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
+        ConfirmManagement: Codeunit "Confirm Management";
         DeleteLevelQst: Label 'Really delete level %1 ?', Comment = '%1';
         DeleteLowestLevelFirstErr: Label 'Delete lowest level first.';
         LevelChangeNotAllowedErr: Label 'Planning document already created.\Changing levels is not allowed.';
@@ -844,7 +846,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             if PlanDocLevel_PT."Planning Document Level Index" = 0 then
                 Error(LevelZeroCannotBeDeletedErr);
 
-            if Confirm(DeleteLevelQst, false, PlanDocLevel_PT."Index Description") then begin
+            if ConfirmManagement.GetResponse(StrSubstNo(DeleteLevelQst, PlanDocLevel_PT."Index Description"), false) then begin
                 PlanDocLevel_PT.Delete(true);
 
                 //### und Einträge in der Puffertabelle löschen:
@@ -2270,10 +2272,11 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         PlanDocLevel2_LT: Record "BET FN Planning Document Level";
         PlanDocLevel_LT: Record "BET FN Planning Document Level";
         PlanDocLevelNew_LT: Record "BET FN Planning Document Level";
+        ConfirmManagement: Codeunit "Confirm Management";
         UseLevelSettingsFromOtherPlanningDocumentQst: Label 'Use level settings from other planning document?\Existing levels will be deleted.';
     begin
         //### Kopieren einer Ebenenstruktur in einen anderen Beleg
-        if not Confirm(UseLevelSettingsFromOtherPlanningDocumentQst, false) then
+        if not ConfirmManagement.GetResponse(UseLevelSettingsFromOtherPlanningDocumentQst, false) then
             exit;
 
         //### dann Beleg zum Kopieren aussuchen und Ebenen kopieren:
@@ -2366,6 +2369,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         PlanViewSrc_LT: Record "BET FN Planning View";
         RefCubeDest_LT: Record "BET FN Reference Value Cube";
         RefCubeSrc_LT: Record "BET FN Reference Value Cube";
+        ConfirmManagement: Codeunit "Confirm Management";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
         PlanDocNoNew_L: Code[20];
         Window_L: Dialog;
@@ -2380,7 +2384,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         //### Kopieren eines kompletten Belegs
 
         if UseConfirm_P then
-            if not Confirm(CreateCopyOfPlanningDocumentQst, false) then
+            if not ConfirmManagement.GetResponse(CreateCopyOfPlanningDocumentQst, false) then
                 exit;
 
         //### Anzahl der Datensätze für Fortschrittsbalken ermitteln:
@@ -2622,6 +2626,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         PlanView_LT: Record "BET FN Planning View";
         Date_LT: Record Date;
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         firstmonth_L: Boolean;
         IsHandled: Boolean;
         LastDatePlan_L: Date;
@@ -2641,7 +2646,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             PlanDoc_PT.TestField("Planning Document Created", 0DT);
 
             if ShowConfirm_P then
-                if not Confirm(CreateLevelsForPlanDocQst, true) then
+                if not ConfirmManagement.GetResponse(CreateLevelsForPlanDocQst, true) then
                     exit;
 
             //### Datumstabelle anlegen
@@ -2810,6 +2815,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         PlanType_LT: Record "BET FN Planning Type";
         ExportPlanResult_LC: Codeunit "BET FN Export Planning Result";
         PlanFunctions_LC: Codeunit "BET FN Planning Functions";
+        ConfirmManagement: Codeunit "Confirm Management";
         IsHandled: Boolean;
         ExportPlanningDataQst: Label 'Release document and export planning values?';
     begin
@@ -2817,7 +2823,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         OnBeforeReleasePlanDoc(PlanDoc_PT, IsHandled);
         if not IsHandled then begin
             if ShowConfirm_P then
-                if not Confirm(ExportPlanningDataQst, true) then
+                if not ConfirmManagement.GetResponse(ExportPlanningDataQst, true) then
                     exit;
 
             CheckPlanDocCreated(PlanDoc_PT, true);
@@ -2876,8 +2882,8 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         PlanViewSrc_LT: Record "BET FN Planning View";
         RefCubeDest_LT: Record "BET FN Reference Value Cube";
         RefCubeSrc_LT: Record "BET FN Reference Value Cube";
-
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
         IsHandled: Boolean;
         PlanDocNoNew_L: Code[20];
@@ -2896,7 +2902,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
             exit;
 
         if UseConfirm_P then
-            if not Confirm(ConfirmCreateCopyLbl, false) then
+            if not ConfirmManagement.GetResponse(ConfirmCreateCopyLbl, false) then
                 exit;
 
         //### Anzahl der Datensätze für Fortschrittsbalken ermitteln:

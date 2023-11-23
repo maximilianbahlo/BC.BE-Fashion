@@ -76,6 +76,7 @@ codeunit 5079217 "BET FN Advice Import Info Mgt"
         AdviceLine_LT: Record "BET FN Advice Line";
         PurchaseLine_LT: Record "Purchase Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         AdviceHeaderwithOutstQty_LQ: Query "BET FN Advc Hdr W Outst Qty";
         AdviceLinewithOutstQty_LQ: Query "BET FN Advc Line W Outst Qty";
         PurchHeaderwithOutstQty_LQ: Query "BET FN Purch Hdr W Outst Qty";
@@ -87,7 +88,7 @@ codeunit 5079217 "BET FN Advice Import Info Mgt"
         // Überlegung anstatt der Repeat Until auf dem REcord dies auf ein Querry umzustellen --> dies ist performanter, jedoch können dann individuelle Filter des Anwenders nicht dynamisch auf den Query übernommen werden!!!
 
         if AskQuestion_P then
-            if not Confirm(CreateView_Qst, false) then
+            if not ConfirmManagement.GetResponse(CreateView_Qst, false) then
                 exit;
 
         if AdviceInformationBufferMDE_PT.IsTemporary then

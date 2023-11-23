@@ -241,10 +241,11 @@ codeunit 5079210 "BET FN Lot Mgt"
     var
         LotHeader_LT: Record "BET FN Lot Header";
         SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
+        ConfirmManagement: Codeunit "Confirm Management";
         CreateNewLotForItemQst: Label 'Do you really want to create a new lot for item %1?', Comment = '%1';
         OneSizeRunMustBeAssignedErr: Label 'At least one size run must be assigned to item.';
     begin
-        if not Confirm(CreateNewLotForItemQst, false, Item_PT."No.") then
+        if not ConfirmManagement.GetResponse(StrSubstNo(CreateNewLotForItemQst, Item_PT."No."), false) then
             exit;
 
         SizeRunsAssigned_LT.Reset();
@@ -328,6 +329,7 @@ codeunit 5079210 "BET FN Lot Mgt"
     var
         SalesLine2_LT: Record "Sales Line";
         SalesLine_LT: Record "Sales Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         LotCodeToDelete_L: Code[10];
         DeleteAllSalesLinesQst: Label 'The Sales line contains a %1 ''%2''. Should all Sales Lines be deleted?', Comment = '%1 %2';
     begin
@@ -337,7 +339,7 @@ codeunit 5079210 "BET FN Lot Mgt"
             exit;
 
         //if not HideValidationDialog then
-        if not Confirm(DeleteAllSalesLinesQst, false, SalesLine_PT.FieldCaption("BET FN Lot Code"), SalesLine_PT."BET FN Lot Code") then
+        if not ConfirmManagement.GetResponse(StrSubstNo(DeleteAllSalesLinesQst, SalesLine_PT.FieldCaption("BET FN Lot Code"), SalesLine_PT."BET FN Lot Code"), false) then
             exit;
 
         LotCodeToDelete_L := SalesLine_PT."BET FN Lot Code";
@@ -362,6 +364,7 @@ codeunit 5079210 "BET FN Lot Mgt"
     var
         PurchaseLine2_LT: Record "Purchase Line";
         PurchaseLine_LT: Record "Purchase Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         LotCodeToDelete_L: Code[10];
         DeleteAllPurchaseLinesQst: Label 'The Purchase line contains a %1 ''%2''. Should all Purchase Lines be deleted?', Comment = '%1 %2';
     begin
@@ -371,7 +374,7 @@ codeunit 5079210 "BET FN Lot Mgt"
             exit;
 
         //if not HideValidationDialog then
-        if not Confirm(DeleteAllPurchaseLinesQst, false, PurchaseLine_PT.FieldCaption("BET FN Lot Code"), PurchaseLine_PT."BET FN Lot Code") then
+        if not ConfirmManagement.GetResponse(StrSubstNo(DeleteAllPurchaseLinesQst, PurchaseLine_PT.FieldCaption("BET FN Lot Code"), PurchaseLine_PT."BET FN Lot Code"), false) then
             exit;
 
         LotCodeToDelete_L := PurchaseLine_PT."BET FN Lot Code";

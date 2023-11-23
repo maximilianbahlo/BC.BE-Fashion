@@ -1917,24 +1917,21 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     var
         INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
         INPRICATLine_LT: Record "BET FN IN PRICAT Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         ArchivePricatDocumentQst: Label 'Do you want to archive PRICAT Document %1?', Comment = '%1';
     begin
         //Funktion zum archivieren eines IN PRICAT Belegs...
         INPRICATHeader_LT.Reset();
         INPRICATHeader_LT.SetRange("No.", INPRICATHeader_PT."No.");
         if INPRICATHeader_LT.FindSet(true) then
-            if GuiAllowed() then
-                if Confirm(StrSubstNo(ArchivePricatDocumentQst, INPRICATHeader_LT."No."), false) then begin
-                    //1. Setzen des Manuellen archivieren Kennzeichens auf den Zeilen..
-                    INPRICATLine_LT.Reset();
-                    INPRICATLine_LT.SetRange("Document No.", INPRICATHeader_LT."No.");
-                    if not INPRICATLine_LT.IsEmpty() then
-
-
-                        //2. Archivieren des kompletten Beleges...
-                        INPRICATHeader_LT.FindSet(true);
-
-                end;
+            if ConfirmManagement.GetResponse(StrSubstNo(ArchivePricatDocumentQst, INPRICATHeader_LT."No."), false) then begin
+                //1. Setzen des Manuellen archivieren Kennzeichens auf den Zeilen..
+                INPRICATLine_LT.Reset();
+                INPRICATLine_LT.SetRange("Document No.", INPRICATHeader_LT."No.");
+                if not INPRICATLine_LT.IsEmpty() then
+                    //2. Archivieren des kompletten Beleges...
+                    INPRICATHeader_LT.FindSet(true);
+            end;
     end;
 
     procedure SetHideDialog(HideDialog_P: Boolean)

@@ -125,10 +125,11 @@ page 5594071 "BET FN Value Added Serv. Ass."
     var
         ValueAddedServiceGroup_LT: Record "BET FN Value Added Serv. Group";
         ValueAddedServicesMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
+        ConfirmManagement: Codeunit "Confirm Management";
         RecRef_LRR: RecordRef;
         AddValueAddedServicesFromGroup_Qst: Label 'Do you really want to add value added services from a group?\ Next please choose the group to add.';
     begin
-        if not Confirm(AddValueAddedServicesFromGroup_Qst, false) then
+        if not ConfirmManagement.GetResponse(AddValueAddedServicesFromGroup_Qst, false) then
             exit;
 
         RecRef_LRR.GetTable(Rec);

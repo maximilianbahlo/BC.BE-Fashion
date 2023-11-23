@@ -80,6 +80,7 @@ table 5079261 "BET FN Order Correction Header"
             trigger OnValidate()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
+                ConfirmManagement: Codeunit "Confirm Management";
                 ModifySalesLineWithoutAvailabilityCheckQst: Label 'Sales Lines will be modified without checking the availabilty.\Continue...';
             begin
                 CheckLinesExists(Rec, true);
@@ -102,7 +103,7 @@ table 5079261 "BET FN Order Correction Header"
                     FashionSetup_LT.TestField("Sales Preorder Order Type");
 
                     if (Type = Type::"New Shipment Date") and ("Order Type (variable)" <> FashionSetup_LT."Sales Preorder Order Type") then
-                        if not Confirm(ModifySalesLineWithoutAvailabilityCheckQst) then
+                        if not ConfirmManagement.GetResponse(ModifySalesLineWithoutAvailabilityCheckQst, false) then
                             CorrectionDoc_GT.TestField("Order Type (variable)", FashionSetup_LT."Sales Preorder Order Type");
                 end;
             end;

@@ -1107,6 +1107,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         KeepinStockQuantities_LT: Record "BET FN Keep In Stock Qties";
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
+        ConfirmManagement: Codeunit "Confirm Management";
         RecRef_L: RecordRef;
         FieldRef_L: FieldRef;
         Sizes_L: array[40] of Code[10];
@@ -1121,7 +1122,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
     begin
         //FN ROP 12.09.18 Size_L 20--> 40
         if SetConfirm_P then
-            if not Confirm(SaveKeepInStockQtyQst) then
+            if not ConfirmManagement.GetResponse(SaveKeepInStockQtyQst, false) then
                 exit;
         // BEDAV TK 06.05.13..
         TempInventoryMatrix_LTT.Reset();
@@ -1236,6 +1237,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         BETFNKeepInStockQties: Record "BET FN Keep In Stock Qties";
         Item: Record Item;
         ItemVariant: Record "Item Variant";
+        ConfirmManagement: Codeunit "Confirm Management";
         RecordRef: RecordRef;
         FieldRef: FieldRef;
         IsHandled: Boolean;
@@ -1254,7 +1256,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
             exit;
 
         if SetConfirm then
-            if not Confirm(SaveKeepInStockQst) then
+            if not ConfirmManagement.GetResponse(SaveKeepInStockQst, false) then
                 exit;
         TempBETFNInventoryMatrix.Reset();
         TempBETFNInventoryMatrix.DeleteAll();
@@ -1473,6 +1475,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         Item2_LT: Record Item;
         Item_LT: Record Item;
         ItemVariant_LT: Record "Item Variant";
+        ConfirmManagement: Codeunit "Confirm Management";
         UseLine_L: Boolean;
         Dialog_L: Dialog;
         CountItem_L: Integer;
@@ -1489,7 +1492,7 @@ codeunit 5079330 "BET FN Create Inventory Matrix"
         TotalLbl: Label 'Total               @6@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
     begin
 #pragma warning disable AL0432
-        if not Confirm(StrSubstNo(CopyKeepInStockQuantitiesQst, InventoryMatrixRec_PT."Item No.", Item_PT.GetFilters())) then
+        if not ConfirmManagement.GetResponse(StrSubstNo(CopyKeepInStockQuantitiesQst, InventoryMatrixRec_PT."Item No.", Item_PT.GetFilters()), false) then
             exit;
 
         Item2_LT.Get(InventoryMatrixRec_PT."Item No.");

@@ -368,12 +368,13 @@ page 5079491 "BET FN IN INVOIC List"
                     BETFNEDISetup: Record "BET FN EDI Setup";
                     ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
                     BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                    ConfirmManagement: Codeunit "Confirm Management";
                     CheckInInvoiceDocQst: Label 'Check %1 IN INVOIC Documents?', Comment = '%1';
                     RecordVariant: Variant;
                 begin
                     ININVOICHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(ININVOICHeader_LT);
-                    if Confirm(StrSubstNo(CheckInInvoiceDocQst, ININVOICHeader_LT.Count()), false) then begin
+                    if ConfirmManagement.GetResponse(StrSubstNo(CheckInInvoiceDocQst, ININVOICHeader_LT.Count()), false) then begin
                         //ININVOICMgt_GC.BatchCheckININVOIC(ININVOICHeader_LT);
                         BETFNEDISetup.Get();
                         BETFNEDISetup.TestField("INVOIC Message name");
@@ -402,12 +403,13 @@ page 5079491 "BET FN IN INVOIC List"
                     BETFNEDISetup: Record "BET FN EDI Setup";
                     ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
                     BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                    ConfirmManagement: Codeunit "Confirm Management";
                     ProcesInInvoicDocQst: Label 'Do you want to process %1 IN INVOIC Documents?', Comment = '%1';
                     RecordVariant: Variant;
                 begin
                     ININVOICHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(ININVOICHeader_LT);
-                    if Confirm(StrSubstNo(ProcesInInvoicDocQst, ININVOICHeader_LT.Count()), false) then begin
+                    if ConfirmManagement.GetResponse(StrSubstNo(ProcesInInvoicDocQst, ININVOICHeader_LT.Count()), false) then begin
                         //ININVOICMgt_GC.BatchProcessInINVOIC(ININVOICHeader_LT, false);
                         BETFNEDISetup.Get();
                         BETFNEDISetup.TestField("INVOIC Message name");
@@ -428,12 +430,13 @@ page 5079491 "BET FN IN INVOIC List"
                     BETFNEDISetup: Record "BET FN EDI Setup";
                     ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
                     BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
+                    ConfirmManagement: Codeunit "Confirm Management";
                     ProcesInInvoicDocQst: Label 'Do you want to process %1 IN INVOIC Documents?', Comment = '%1';
                     RecordVariant: Variant;
                 begin
                     ININVOICHeader_LT.Reset();
                     CurrPage.SetSelectionFilter(ININVOICHeader_LT);
-                    if Confirm(StrSubstNo(ProcesInInvoicDocQst, ININVOICHeader_LT.Count()), false) then begin
+                    if ConfirmManagement.GetResponse(StrSubstNo(ProcesInInvoicDocQst, ININVOICHeader_LT.Count()), false) then begin
                         //ININVOICMgt_GC.BatchProcessInINVOIC(ININVOICHeader_LT, false);
                         BETFNEDISetup.Get();
                         BETFNEDISetup.TestField("INVOIC Message name");

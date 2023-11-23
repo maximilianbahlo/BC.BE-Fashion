@@ -421,10 +421,11 @@ page 5079472 "BET FN IN INVRPT"
                         BETFNININVRPTHeader: Record "BET FN IN INVRPT Header";
                         BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
                         ININVRPTMgt_LC: Codeunit "BET FN IN INVRPT Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         CreateConversionsQst: Label 'Check %1 %2 and create possible conversions?', Comment = '%1 %2';
                         RecordVariant: Variant;
                     begin
-                        if Confirm(CreateConversionsQst, false, Rec.TableCaption(), Rec."No.") then begin
+                        if ConfirmManagement.GetResponse(StrSubstNo(CreateConversionsQst, Rec.TableCaption(), Rec."No."), false) then begin
                             //ININVRPTMgt_LC.CheckININVRPT(Rec);
                             BETFNEDISetup.Get();
                             BETFNEDISetup.TestField("INVRPT Message name");

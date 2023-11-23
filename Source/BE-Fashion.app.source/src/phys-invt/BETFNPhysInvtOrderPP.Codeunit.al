@@ -11,10 +11,11 @@ codeunit 5079256 "BET FN Phys Invt Order-P P"
     trigger OnRun()
     var
         BETFNPhysInvtOrdPostFunc: Codeunit "BET FN Phys Invt Ord Post Func";
+        ConfirmManagement: Codeunit "Confirm Management";
     begin
         PhysInvtOrderHeader.Copy(Rec);
 
-        if not Confirm(ConfirmPostQst, false) then
+        if not ConfirmManagement.GetResponse(ConfirmPostQst, false) then
             exit;
 
         // Codeunit.Run(Codeunit::"Phys. Invt. Order-Post", PhysInvtOrderHeader);

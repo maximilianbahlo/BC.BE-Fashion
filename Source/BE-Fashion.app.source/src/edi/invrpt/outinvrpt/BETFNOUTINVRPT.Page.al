@@ -189,9 +189,10 @@ page 5079475 "BET FN OUT INVRPT"
                     trigger OnAction()
                     var
                         OUTINVRPTMgt_LC: Codeunit "BET FN OUT INVRPT Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         ExportOutInvrptToFileQst: Label 'Should OUT INVRPT %1 be exported to file?', Comment = '%1';
                     begin
-                        if Confirm(ExportOutInvrptToFileQst, false, Rec."No.") then begin
+                        if ConfirmManagement.GetResponse(StrSubstNo(ExportOutInvrptToFileQst, Rec."No."), false) then begin
                             OUTINVRPTMgt_LC.AddINVRPTToGlobalTempRec(Rec);
                             OUTINVRPTMgt_LC.ExportGlobalTempRecToFile(true);
                         end;

@@ -29,6 +29,7 @@ codeunit 5407683 "BET FN Test Functions"
     var
         BinContent_LT: Record "Bin Content";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         MaxQuantity_L: Decimal;
         MinQuantity_L: Decimal;
         SetMinMaxValuesForBinContentsQst: Label 'Set min/max values for the selected Bin Contents. Continue?';
@@ -37,7 +38,7 @@ codeunit 5407683 "BET FN Test Functions"
         CheckTestDatabase();
 
         if AskQuestion_P then
-            if not Confirm(SetMinMaxValuesForBinContentsQst, false) then
+            if not ConfirmManagement.GetResponse(SetMinMaxValuesForBinContentsQst, false) then
                 exit;
 
         if (not SetMinQuantity_P) and (not SetMaxQuantity_P) then

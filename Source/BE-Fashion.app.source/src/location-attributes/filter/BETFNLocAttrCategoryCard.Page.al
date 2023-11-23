@@ -60,8 +60,10 @@ page 5079408 "BET FN Loc Attr Category Card"
                 ToolTip = 'Delete the record.';
 
                 trigger OnAction()
+                var
+                    ConfirmManagement: Codeunit "Confirm Management";
                 begin
-                    if Confirm(StrSubstNo(DeleteQst, Rec.Code)) then
+                    if ConfirmManagement.GetResponse(StrSubstNo(DeleteQst, Rec.Code), false) then
                         Rec.Delete(true);
                 end;
             }

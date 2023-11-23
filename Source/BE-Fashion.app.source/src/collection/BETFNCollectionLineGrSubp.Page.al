@@ -169,9 +169,10 @@ page 5138728 "BET FN Collection Line Gr Subp"
 
                 trigger OnAction()
                 var
+                    ConfirmManagement: Codeunit "Confirm Management";
                     CreateItemOptionsQst: Label 'Create Item Options?';
                 begin
-                    if not Confirm(CreateItemOptionsQst) then
+                    if not ConfirmManagement.GetResponse(CreateItemOptionsQst, false) then
                         exit;
                     FormCreateItems();
                 end;
@@ -184,9 +185,10 @@ page 5138728 "BET FN Collection Line Gr Subp"
 
                 trigger OnAction()
                 var
+                    ConfirmManagement: Codeunit "Confirm Management";
                     CreateItemOptionsQst: Label 'Create Item Options?';
                 begin
-                    if not Confirm(CreateItemOptionsQst) then
+                    if not ConfirmManagement.GetResponse(CreateItemOptionsQst, false) then
                         exit;
                     FormCreateItems();
                 end;

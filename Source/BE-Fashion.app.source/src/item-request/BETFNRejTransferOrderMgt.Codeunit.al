@@ -46,6 +46,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
         BETFNItemRequestLine: Record "BET FN Item Request Line";
         TransferLine: Record "Transfer Line";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         ReleaseTransferDocument: Codeunit "Release Transfer Document";
         QtyTooHighErr: Label 'The quantity (%1) of the Transfer Line %2 is higher than the quantity (%3) on the Item Request Line %4. That is not allowed!', Comment = '%1; %2; %3; %4';
         RejectTransferOrderCompletelyQst: Label 'Are you sure you want to reject the transfer %1 order completely?', Comment = '%1';
@@ -56,10 +57,10 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
 
         if GuiAllowed() then begin
             if isCompleteReject then
-                if not Confirm(RejectTransferOrderCompletelyQst, false, TransferHeader."No.") then
+                if not ConfirmManagement.GetResponse(StrSubstNo(RejectTransferOrderCompletelyQst, TransferHeader."No."), false) then
                     exit;
             if not isCompleteReject then
-                if not Confirm(RejectTransferOrderPartlyQst, false, TransferHeader."No.") then
+                if not ConfirmManagement.GetResponse(StrSubstNo(RejectTransferOrderPartlyQst, TransferHeader."No."), false) then
                     exit;
         end;
 
@@ -131,6 +132,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
         BETFNItemRequestProcess: Codeunit "BET FN Item Request Process";
         BETFNReleaseItemRequest: Codeunit "BET FN Release Item Request";
+        ConfirmManagement: Codeunit "Confirm Management";
         NewTransferFromLocationCode: Code[10];
         NextLineNo: Integer;
         DeleteTransferOrderAndRejectItemRequestQst: Label 'No new location found for item %1, colour %2, size run %3, size %4. Reject transfer order anyway?', Comment = '%1, %2, %3, %4';
@@ -150,9 +152,8 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
                 NewTransferFromLocationCode := BETFNReleaseItemRequest.CalcTransferFromLocation(BETFNItemRequestLine);
 
                 if NewTransferFromLocationCode = '' then begin
-                    if GuiAllowed() then
-                        if not Confirm(DeleteTransferOrderAndRejectItemRequestQst, false, BETFNItemRequestLine."Item No.", BETFNItemRequestLine.Colour, BETFNItemRequestLine."Size Run", BETFNItemRequestLine.Size) then
-                            Error('');
+                    if not ConfirmManagement.GetResponse(StrSubstNo(DeleteTransferOrderAndRejectItemRequestQst, BETFNItemRequestLine."Item No.", BETFNItemRequestLine.Colour, BETFNItemRequestLine."Size Run", BETFNItemRequestLine.Size), false) then
+                        Error('');
 
                     NewTransferFromLocationCode := BETFNItemRequestLine."Transfer-from Code";
                 end;
@@ -488,6 +489,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
     local procedure CheckCancelReasonCode(TransferHeader: Record "Transfer Header"; ShowDialog: Boolean): Boolean
     var
         TransferLine: Record "Transfer Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         ContinueWithoutReasonQst: Label 'Lines without %1 existing. Continue?', Comment = '%1: Cancel reason code';
     begin
         if not ShowDialog then
@@ -502,7 +504,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
 
         if not TransferLine.IsEmpty() then
             if BETFNItemRequestSetup."Cancel Reason necessary" then
-                if not Confirm(ContinueWithoutReasonQst, false, TransferLine.FieldCaption("BET FN Cancel Reason Code")) then
+                if not ConfirmManagement.GetResponse(StrSubstNo(ContinueWithoutReasonQst, TransferLine.FieldCaption("BET FN Cancel Reason Code")), false) then
                     exit(false);
         exit(true);
     end;

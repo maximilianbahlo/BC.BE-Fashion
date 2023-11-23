@@ -325,10 +325,11 @@ page 5232540 "BET FN Sales Order Stats Fltr"
     trigger OnQueryClosePage(CloseAction: Action): Boolean
     var
         TempSalesOrderStatistic_LTT: Record "BET FN Sales Order Statistic" temporary;
+        ConfirmManagement: Codeunit "Confirm Management";
         SalesOrderStatistic_LP: Page "BET FN Sales Order Statistic";
         CalcStatisticsQst: Label 'Do you want to calculate the statistics?\Continue.';
     begin
-        if not Confirm(CalcStatisticsQst) then
+        if not ConfirmManagement.GetResponse(CalcStatisticsQst, false) then
             exit;
 
         if CloseAction in [Action::OK, Action::LookupOK] then begin

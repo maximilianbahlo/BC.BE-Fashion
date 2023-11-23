@@ -208,12 +208,13 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         BETFNInSeasonItemTrkg: Record "BET FN In Season Item Trkg";
         ItemLedgerEntry: Record "Item Ledger Entry";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         ConfirmActiveTxt: Label 'This will create all records in %1 for existing Item Ledger Entries. Do you want to continue?', Comment = '%1: Item No.';
         ConfirmDeactiveTxt: Label 'This will delete all records in %1 for existing Item Ledger Entries. Do you want to continue?', Comment = '%1: Item No.';
         DialogTxt: Label 'Processing...';
     begin
         if Item."BET FN In Seas Item Trkg Activ" then begin
-            if Confirm(ConfirmActiveTxt, true, BETFNInSeasonItemTrkg.TableCaption()) then begin
+            if ConfirmManagement.GetResponse(StrSubstNo(ConfirmActiveTxt, BETFNInSeasonItemTrkg.TableCaption()), true) then begin
                 ItemLedgerEntry.Reset();
                 ItemLedgerEntry.SetRange("Item No.", Item."No.");
                 if ItemLedgerEntry.FindSet() then begin
@@ -227,7 +228,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
             end;
         end
         else
-            if Confirm(ConfirmDeactiveTxt, true, Item."No.") then begin
+            if ConfirmManagement.GetResponse(StrSubstNo(ConfirmDeactiveTxt, Item."No."), true) then begin
                 BETFNInSeasonItemTrkg.SetRange("Item No.", Item."No.");
                 Clear(BETFNDialogMgt);
                 BETFNDialogMgt.OpenDialog(BETFNInSeasonItemTrkg.Count, DialogTxt);
@@ -774,6 +775,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
     procedure CallCreateReduction(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; CompressionType_P: Option "Item Category",Item,"Item Colour",SKU; HideValidationDialog_P: Boolean): Boolean
     var
         Item_LT: Record Item;
+        ConfirmManagement: Codeunit "Confirm Management";
         IncludeNOS_L: Boolean;
         IncludeReturn_L: Boolean;
         CancelledMsg: Label 'Canceled';
@@ -785,7 +787,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         if CompressionType_P in [CompressionType_P::Item, CompressionType_P::"Item Colour"] then
             if ControllingMatrix_PT.NOS or (ControllingMatrix_PT."Item Status" = ControllingMatrix_PT."Item Status"::Retoure) then begin
                 if not HideValidationDialog_P then
-                    if not Confirm(StrSubstNo(ItemHasFollowingPropertiesQst, ControllingMatrix_PT."Item No.", ControllingMatrix_PT.FieldCaption(ControllingMatrix_PT.NOS), ControllingMatrix_PT.NOS, ControllingMatrix_PT.FieldCaption(ControllingMatrix_PT."Item Status"), ControllingMatrix_PT."Item Status"), false)
+                    if not ConfirmManagement.GetResponse(StrSubstNo(ItemHasFollowingPropertiesQst, ControllingMatrix_PT."Item No.", ControllingMatrix_PT.FieldCaption(ControllingMatrix_PT.NOS), ControllingMatrix_PT.NOS, ControllingMatrix_PT.FieldCaption(ControllingMatrix_PT."Item Status"), ControllingMatrix_PT."Item Status"), false)
                     then begin
                         Message(CancelledMsg);
                         exit(false);
@@ -800,7 +802,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
             CompressionType_P::Item:
                 if ControllingMatrix_PT."Item No." <> '' then begin
                     if not HideValidationDialog_P then
-                        if not Confirm(StrSubstNo(ReduceCompleteItemQst, ControllingMatrix_PT."Item No."), false) then begin
+                        if not ConfirmManagement.GetResponse(StrSubstNo(ReduceCompleteItemQst, ControllingMatrix_PT."Item No."), false) then begin
                             Message(CancelledMsg);
                             exit(false);
                         end;
@@ -812,7 +814,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
             CompressionType_P::"Item Colour":
                 if ControllingMatrix_PT."Item No." <> '' then begin
                     if not HideValidationDialog_P then
-                        if not Confirm(StrSubstNo(ReduceItemInColourQst, ControllingMatrix_PT."Item No.", ControllingMatrix_PT."Colour Code"), false) then begin
+                        if not ConfirmManagement.GetResponse(StrSubstNo(ReduceItemInColourQst, ControllingMatrix_PT."Item No.", ControllingMatrix_PT."Colour Code"), false) then begin
                             Message(CancelledMsg);
                             exit(false);
                         end;
@@ -909,6 +911,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
 
     procedure CallCreateRestacking(var ControllingMatrix_PT: Record "BET FN In Season Ctrlg Mtx"; CompressionType_P: Option "Item Category",Item,"Item Colour",SKU)
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         CancelledMsg: Label 'Canceled';
         RestackCompleteItemQst: Label 'Do you really want to restack the complete item %1?', Comment = '%1';
         RestackingNotPossibleErr: Label 'Restacking is not possible for compression type %1.', Comment = '%1';
@@ -920,7 +923,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                 Error(RestackingNotPossibleErr, CompressionType_P);
             CompressionType_P::Item:
                 if ControllingMatrix_PT."Item No." <> '' then begin
-                    if not Confirm(StrSubstNo(RestackCompleteItemQst, ControllingMatrix_PT."Item No."), false) then begin
+                    if not ConfirmManagement.GetResponse(StrSubstNo(RestackCompleteItemQst, ControllingMatrix_PT."Item No."), false) then begin
                         Message(CancelledMsg);
                         exit;
                     end;
@@ -928,7 +931,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                 end;
             CompressionType_P::"Item Colour":
                 if ControllingMatrix_PT."Item No." <> '' then begin
-                    if not Confirm(StrSubstNo(RestackItemInColourQst, ControllingMatrix_PT."Item No.", ControllingMatrix_PT."Colour Code"), false) then begin
+                    if not ConfirmManagement.GetResponse(StrSubstNo(RestackItemInColourQst, ControllingMatrix_PT."Item No.", ControllingMatrix_PT."Colour Code"), false) then begin
                         Message(CancelledMsg);
                         exit;
                     end;
@@ -1121,6 +1124,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
     procedure UpdateGrSalesPriceRedLine(var ControllingMatrix_PTT: Record "BET FN In Season Ctrlg Mtx" temporary; var GrossSalesPriceRedLine_PT: Record "BET FN Price Mgt Line"; HideDialog_P: Boolean)
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         Confirmed_L: Boolean;
         ChangePriceQst: Label 'Do you want to change the current depreciation price of %1 to %2?', Comment = '%1 %2';
         DeleteItemQst: Label 'Do you want to delete Item %1, colour %2 from the Gross Sales Price Reduction Document?', Comment = '%1 %2';
@@ -1136,7 +1140,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                     if ControllingMatrix_PTT."New Gr. Sales Price" <> 0 then begin
                         //ML axS 25.01.13...
                         if GrossSalesPriceRedLine_PT."Perform Reduction" then
-                            Confirmed_L := Confirm(StrSubstNo(ChangePriceQst, GrossSalesPriceRedLine_PT.Value, ControllingMatrix_PTT."New Gr. Sales Price"), true)
+                            Confirmed_L := ConfirmManagement.GetResponse(StrSubstNo(ChangePriceQst, GrossSalesPriceRedLine_PT.Value, ControllingMatrix_PTT."New Gr. Sales Price"), true)
                         else
                             Confirmed_L := true;
                         if Confirmed_L then begin
@@ -1147,7 +1151,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                         end;
                     end else
                         if ControllingMatrix_PTT."New Gr. Sales Price" = 0 then begin
-                            if Confirm(StrSubstNo(DeleteItemQst, ControllingMatrix_PTT."Item No.", ControllingMatrix_PTT."Colour Text"), false) then begin
+                            if ConfirmManagement.GetResponse(StrSubstNo(DeleteItemQst, ControllingMatrix_PTT."Item No.", ControllingMatrix_PTT."Colour Text"), false) then begin
                                 GrossSalesPriceRedLine_PT.SetRecFilter();
                                 GrossSalesPriceRedLine_PT.Delete(true);
                             end;
@@ -1166,13 +1170,14 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         TempControllingMatrix_LTT: Record "BET FN In Season Ctrlg Mtx" temporary;
         GrossSalesPriceRedLine_LT: Record "BET FN Price Mgt Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         MatrixEntryNo_L: Integer;
         CancelledMsg: Label 'Canceled';
         ThereAreXWithValueZeroQst: Label 'There are %1 with value 0. Continue?', Comment = '%1';
         UpdateLbl: Label 'Update';
     begin
         if CheckIfNewPriceIsZero(ControllingMatrix_PTT) then
-            if not Confirm(StrSubstNo(ThereAreXWithValueZeroQst, ControllingMatrix_PTT.FieldCaption("New Gr. Sales Price")), true) then begin
+            if not ConfirmManagement.GetResponse(StrSubstNo(ThereAreXWithValueZeroQst, ControllingMatrix_PTT.FieldCaption("New Gr. Sales Price")), true) then begin
                 Message(CancelledMsg);
                 exit;
             end;

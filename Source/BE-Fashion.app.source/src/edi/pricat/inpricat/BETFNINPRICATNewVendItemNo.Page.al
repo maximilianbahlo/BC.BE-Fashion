@@ -423,9 +423,10 @@ page 5079456 "BET FN IN PRICAT NewVendItemNo"
                     trigger OnAction()
                     var
                         INPRICATLine_LT: Record "BET FN IN PRICAT Line";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         MoveEanToCodesQst: Label 'Move all filtered EAN to internal codes?';
                     begin
-                        if not Confirm(MoveEanToCodesQst) then
+                        if not ConfirmManagement.GetResponse(MoveEanToCodesQst, false) then
                             exit;
 
                         INPRICATLine_LT.Reset();

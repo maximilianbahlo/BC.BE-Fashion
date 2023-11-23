@@ -134,14 +134,20 @@ report 5079200 "BET FN Clear Commission Code"
     }
 
     trigger OnPostReport()
+    var
+        ConfirmManagement: Codeunit "Confirm Management";
+        AreYouSureQst: Label 'Are you sure?';
     begin
-        if not Confirm('wirklich?') then
+        if not ConfirmManagement.GetResponse(AreYouSureQst, false) then
             Error('');
     end;
 
     trigger OnPreReport()
+    var
+        ConfirmManagement: Codeunit "Confirm Management";
+        ClearProvisionCodeQst: Label 'Should the commission code field be emptied on all documents?';
     begin
-        if not Confirm('Soll auf ALLEN Belegen das Feld Provisionscode geleert werden?') then
+        if not ConfirmManagement.GetResponse(ClearProvisionCodeQst, false) then
             Error('');
     end;
 }

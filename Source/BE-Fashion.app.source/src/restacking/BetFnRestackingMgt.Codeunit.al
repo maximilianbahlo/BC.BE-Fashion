@@ -18,6 +18,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         ItemVariant_LT: Record "Item Variant";
         PullBackGetItem_LR: Report "BET FN Pull Back Get Item";
         Dialog_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         AllowItemsWithKeepInStock_L: Boolean;
         AllowItemsWithNOS_L: Boolean;
         CanceledByUser_Err: Label 'Canceled by User!';
@@ -35,7 +36,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         RestackingItemColour_LT.Reset();
         RestackingItemColour_LT.SetRange("Document No.", RestackingHeader_PT."No.");
         if not RestackingItemColour_LT.IsEmpty() then
-            if not Confirm(GetItemColoursForDoc_Qst) then
+            if not ConfirmManagement.GetResponse(GetItemColoursForDoc_Qst, false) then
                 exit;
 
         Item_LT.SetFilter("BET FN Colour Filter", '*');
@@ -55,7 +56,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         RestackingItemColour_LT.Reset();
         RestackingItemColour_LT.SetRange("Document No.", RestackingHeader_PT."No.");
         if not RestackingItemColour_LT.IsEmpty() then begin
-            if not Confirm(DeleteExistingValues_Qst) then
+            if not ConfirmManagement.GetResponse(DeleteExistingValues_Qst, false) then
                 Error(CanceledByUser_Err);
             RestackingItemColour_LT.DeleteAll(true);
         end;
@@ -119,6 +120,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         Location_LT: Record Location;
         PullBackGetLocations_LR: Report "BET FN Pull Back Get Locations";
         Dialog_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         CanceledByUser_Err: Label 'Canceled by User!';
         DeleteExistingValues_Qst: Label 'From-Locations are assigned. Would you like to delete the existing values?';
         GetFromLocations_Lbl: Label 'Get From-Locations';
@@ -135,7 +137,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         FromLocation_LT.Reset();
         FromLocation_LT.SetRange("Document No.", RestackingHeader_PT."No.");
         if not FromLocation_LT.IsEmpty() then
-            if not Confirm(GetFromLocationsForDoc_Qst) then
+            if not ConfirmManagement.GetResponse(GetFromLocationsForDoc_Qst, false) then
                 exit;
 
         Clear(PullBackGetLocations_LR);
@@ -153,7 +155,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         FromLocation_LT.Reset();
         FromLocation_LT.SetRange("Document No.", RestackingHeader_PT."No.");
         if not FromLocation_LT.IsEmpty() then begin
-            if not Confirm(DeleteExistingValues_Qst) then
+            if not ConfirmManagement.GetResponse(DeleteExistingValues_Qst, false) then
                 Error(CanceledByUser_Err);
             FromLocation_LT.DeleteAll(true);
         end;
@@ -195,6 +197,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         Location_LT: Record Location;
         PullBackGetLocations_LR: Report "BET FN Pull Back Get Locations";
         Dialog_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         CanceledByUser_Err: Label 'Canceled by User!';
         DeleteExistingValues_Qst: Label 'To-Locations are assigned. Would you like to delete the existing values?';
         GetFromLocationsForDoc_Qst: Label 'Would you like to get to-locations for the document?';
@@ -211,7 +214,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         RestackingLocation_LT.Reset();
         RestackingLocation_LT.SetRange("Document No.", RestackingHeader_PT."No.");
         if not RestackingLocation_LT.IsEmpty() then
-            if not Confirm(GetFromLocationsForDoc_Qst) then
+            if not ConfirmManagement.GetResponse(GetFromLocationsForDoc_Qst, false) then
                 exit;
 
         Clear(PullBackGetLocations_LR);
@@ -229,7 +232,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         RestackingLocation_LT.Reset();
         RestackingLocation_LT.SetRange("Document No.", RestackingHeader_PT."No.");
         if not RestackingLocation_LT.IsEmpty() then begin
-            if not Confirm(DeleteExistingValues_Qst) then
+            if not ConfirmManagement.GetResponse(DeleteExistingValues_Qst, false) then
                 Error(CanceledByUser_Err);
             RestackingLocation_LT.DeleteAll(true);
         end;
@@ -272,6 +275,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         OutboundQuantity_LT: Record "BET FN Restacking Outbound";
         ItemVariant: Record "Item Variant";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         RestackingCalcLoop_LQ: Query "BET FN Restacking Calc Loop";
         VariantsFound_L: Boolean;
         DistrQty_L: Decimal;
@@ -286,7 +290,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         if RestackingHeader_PT."Starting Date Sales Rate" = 0D then
             RestackingHeader_PT."Starting Date Sales Rate" := RestackingHeader_PT."Ending Date Sales Rate" - 30;
 
-        if not Confirm(CalcColoursPerLocation_Qst) then
+        if not ConfirmManagement.GetResponse(CalcColoursPerLocation_Qst, false) then
             exit;
 
         if RestackingHeader_PT.Status in [RestackingHeader_PT.Status::Open, RestackingHeader_PT.Status::Prepared] then
@@ -1229,6 +1233,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         OutboundQuantity_LT: Record "BET FN Restacking Outbound";
         RestackToLocation_LT: Record "BET FN Restacking To-Loc.";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         MaxInboundOk_L: Boolean;
         LineNo_L: Integer;
         CalcRestacking_Lbl: Label 'Calculate restacking...\';
@@ -1236,7 +1241,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         NoColourPerlOcationLines_Err: Label 'No lines existing!';
         NoLinesExisting_Err: Label 'No lines "%1" existing!', Comment = '%1 = RestackToLocation_LT.TableCaption';
     begin
-        if not Confirm(CalcTransferQuantities_Qst, true) then
+        if not ConfirmManagement.GetResponse(CalcTransferQuantities_Qst, true) then
             exit;
 
         if RestackingHeader_PT.Status <> RestackingHeader_PT.Status::"Outbound Qty. calc." then
@@ -1394,11 +1399,12 @@ codeunit 5594111 "BET FN Restacking Mgt."
         ScanRequest_LT: Record "BET FN Restacking Scan Request";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        ConfirmManagement: Codeunit "Confirm Management";
         CreateScanRequests_Lbl: Label 'Create Scan Requests';
         ReleaseDocForScan_Qst: Label 'Would you like to release the document for scan?';
         ScanRequestsExist_Err: Label 'Scan requests exists!';
     begin
-        if not Confirm(ReleaseDocForScan_Qst) then
+        if not ConfirmManagement.GetResponse(ReleaseDocForScan_Qst, false) then
             exit;
 
         RestackingHeader_PT.TestField(RestackingHeader_PT.Status, RestackingHeader_PT.Status::"Inbound Qty. calc.");
@@ -1458,9 +1464,10 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
     procedure FinishDocument(var RestackingHeader_PT: Record "BET FN Restacking Header")
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         FinishDoc_Qst: Label 'Would you like to finish the document?';
     begin
-        if not Confirm(FinishDoc_Qst) then
+        if not ConfirmManagement.GetResponse(FinishDoc_Qst, false) then
             exit;
         RestackingHeader_PT.TestField(RestackingHeader_PT.Status, RestackingHeader_PT.Status::Released);
         RestackingHeader_PT.Validate(RestackingHeader_PT.Status, RestackingHeader_PT.Status::Finished);
@@ -1620,13 +1627,14 @@ codeunit 5594111 "BET FN Restacking Mgt."
         RestackingInboundQuantity_LT: Record "BET FN Restacking Inbound";
         SaveRecPos_LT: Record "BET FN Restacking Inbound";
         RestackingScanRequest_LT: Record "BET FN Restacking Scan Request";
+        ConfirmManagement: Codeunit "Confirm Management";
         LineNo_L: Integer;
         SplitTransferQty_Qst: Label 'Do you want to split the transfer quantities for %1?', Comment = '%1 = RestackingInboundQuantity_PT."Document No."';
     begin
         SaveRecPos_LT := RestackingInboundQuantity_PT;
         RestackingInboundQuantity_PT.TestField("Document No.");
 
-        if not Confirm(SplitTransferQty_Qst, true, RestackingInboundQuantity_PT."Document No.") then
+        if not ConfirmManagement.GetResponse(StrSubstNo(SplitTransferQty_Qst, RestackingInboundQuantity_PT."Document No."), true) then
             exit;
 
         RestackingScanRequest_LT.SetRange("Document No.", RestackingInboundQuantity_PT."Document No.");
@@ -1713,11 +1721,12 @@ codeunit 5594111 "BET FN Restacking Mgt."
         RestackingInboundQuantity_LT: Record "BET FN Restacking Inbound";
         SaveRecPos_LT: Record "BET FN Restacking Inbound";
         RestackingScanRequest_LT: Record "BET FN Restacking Scan Request";
+        ConfirmManagement: Codeunit "Confirm Management";
         ChangeInboundLocation_Qst: Label 'Do you want to change the inbound locations for %1?', Comment = '%1 = RestackingInboundQuantity_PT."Document No."';
     begin
         SaveRecPos_LT := RestackingInboundQuantity_PT;
         RestackingInboundQuantity_PT.TestField(RestackingInboundQuantity_PT."Document No.");
-        if not Confirm(ChangeInboundLocation_Qst, true, RestackingInboundQuantity_PT."Document No.") then
+        if not ConfirmManagement.GetResponse(StrSubstNo(ChangeInboundLocation_Qst, RestackingInboundQuantity_PT."Document No."), true) then
             exit;
 
         RestackingScanRequest_LT.Reset();
@@ -2074,6 +2083,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         TransferQty_LT: Record "BET FN Restacking Inbound";
         ColourFromLocation_LT: Record "BET FN Restacking Outbound";
         RestackingScanRequest_LT: Record "BET FN Restacking Scan Request";
+        ConfirmManagement: Codeunit "Confirm Management";
         CanceledByUser_Err: Label 'Canceled by User!';
         DeleteExistingScanRequests_Qst: Label 'Scan Request exists. Would you like to delete the existing values?';
         DeleteExistingTransferProposals_Qst: Label 'Transfer Proposals exists. Would you like to delete the existing values?';
@@ -2083,7 +2093,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         if RestackingHeader_PT.Status = RestackingHeader_PT.Status::Open then
             exit;
 
-        if not Confirm(ResetStatus_Qst) then
+        if not ConfirmManagement.GetResponse(ResetStatus_Qst, false) then
             exit;
 
         case RestackingHeader_PT.Status of
@@ -2118,7 +2128,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
                 end;
             RestackingHeader_PT.Status::"Inbound Qty. calc.":
                 begin
-                    if not Confirm(DeleteExistingTransferProposals_Qst) then
+                    if not ConfirmManagement.GetResponse(DeleteExistingTransferProposals_Qst, false) then
                         Error(CanceledByUser_Err);
 
                     TransferQty_LT.Reset();
@@ -2134,7 +2144,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
                 end;
             RestackingHeader_PT.Status::Released:
                 begin
-                    if not Confirm(DeleteExistingScanRequests_Qst) then
+                    if not ConfirmManagement.GetResponse(DeleteExistingScanRequests_Qst, false) then
                         Error(CanceledByUser_Err);
 
                     RestackingScanRequest_LT.Reset();
@@ -2364,10 +2374,11 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
     procedure FinishScan(var BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request"; ShowConfirm: Boolean)
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         FinishRestackingScanQst: Label 'Do you really want to finish the scan process for the restacking %1?', Comment = '%1="Document No."';
     begin
         if ShowConfirm then
-            if not Confirm(FinishRestackingScanQst, false, BETFNRestackingScanRequest."Document No.") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(FinishRestackingScanQst, BETFNRestackingScanRequest."Document No."), false) then
                 exit;
 
         if not BETFNRestackingScanRequest."Scan started" then

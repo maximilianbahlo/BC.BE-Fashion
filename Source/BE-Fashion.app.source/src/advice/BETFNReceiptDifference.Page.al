@@ -326,9 +326,10 @@ page 5407710 "BET FN Receipt Difference"
 
                 trigger OnAction()
                 var
+                    ConfirmManagement: Codeunit "Confirm Management";
                     FinishMarkedLinesQst: Label 'Do you really want to finish the marked lines?';
                 begin
-                    if not Confirm(FinishMarkedLinesQst, false) then
+                    if not ConfirmManagement.GetResponse(FinishMarkedLinesQst, false) then
                         exit;
 
                     Rec.CreateCreditMemoFromRcptDiff(Rec, PostingDateInput);

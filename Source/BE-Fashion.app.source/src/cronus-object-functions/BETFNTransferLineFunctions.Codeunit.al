@@ -457,11 +457,12 @@ codeunit 5079406 "BET FN Transfer Line Functions"
 
     procedure ConfirmShippedDimChange_FN(TransferLine_PT: Record "Transfer Line"): Boolean
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         CancelledErr: Label 'Cancelled.';
         KeepChangedDimensionQst: Label 'You have changed one or more dimensions on the %1, which is already shipped. When you post the line with the changed dimension to General Ledger, amounts on the Inventory Interim account will be out of balance when reported per dimension.\\Do you want to keep the changed dimension?', Comment = '%1';
     begin
         // beterna CLI 02.08.19 aus TAB5741 Transfer Line
-        if not Confirm(KeepChangedDimensionQst, false, TransferLine_PT.TableCaption()) then
+        if not ConfirmManagement.GetResponse(StrSubstNo(KeepChangedDimensionQst, TransferLine_PT.TableCaption()), false) then
             Error(CancelledErr);
 
         exit(true);

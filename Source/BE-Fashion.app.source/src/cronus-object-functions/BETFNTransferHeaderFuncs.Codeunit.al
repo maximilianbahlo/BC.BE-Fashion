@@ -187,6 +187,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
     var
         Item_LT: Record Item;
         TransferLine_LT: Record "Transfer Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         InventoryPerLocation_LQ: Query "BET FN Inventory Per Location";
         Window_L: Dialog;
         NextLineNo_L: Integer;
@@ -206,7 +207,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
             Error(LinesAreAlreadyExistingErr);
 
         if Confirm_P then
-            if not Confirm(PasteCompleteInventoryToTransferOrderQst, true, TransferHeader_PT."Transfer-from Code") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(PasteCompleteInventoryToTransferOrderQst, TransferHeader_PT."Transfer-from Code"), true) then
                 Error(CancelledByUserErr);
         Clear(InventoryPerLocation_LQ);
         // beterna CLI 20.05.20 #1238...
@@ -251,6 +252,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         SetItemFilter_LR: Report "BET FN Set Item Filter";
         AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         AvailQty_L: Decimal;
         NextLineNo_L: Integer;
         CalculateInventoryLbl: Label 'Calculate Inventory';
@@ -269,7 +271,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         if not TransferLine_LT.IsEmpty() then
             Error(LinesExistErr);
 
-        if not Confirm(PasteInventoryIntoTransferOrderQst, true, TransferHeader_PT."Transfer-from Code") then
+        if not ConfirmManagement.GetResponse(StrSubstNo(PasteInventoryIntoTransferOrderQst, TransferHeader_PT."Transfer-from Code"), true) then
             Error(CancelledByUserErr);
 
         NextLineNo_L := 10000;

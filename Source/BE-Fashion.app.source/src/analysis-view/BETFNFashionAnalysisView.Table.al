@@ -271,6 +271,7 @@ table 5079342 "BET FN Fashion Analysis View"
 
     procedure ValidateDelete(FieldName_P: Text[100])
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         ChangeContentQst: Label 'If you change the contents of the %1 field, the analysis view entries will be deleted.', Comment = '%1';
         EnterNewValueQst: Label '\You will have to update again.\\Do you want to enter a new value in the %1 field?', Comment = '%1';
         Question_L: Text[250];
@@ -278,12 +279,13 @@ table 5079342 "BET FN Fashion Analysis View"
         Question_L := StrSubstNo(
           ChangeContentQst +
           EnterNewValueQst, FieldName_P);
-        if not Dialog.Confirm(Question_L, true) then
+        if not ConfirmManagement.GetResponse(Question_L, true) then
             Error(UpdateHasBeenInterruptedErr);
     end;
 
     procedure ValidateModify(FieldName_P: Text[100])
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         ChangeContentsQst: Label 'If you change the contents of the %1 field, the analysis view entries will be changed as well.\\', Comment = '%1';
         EnterNewValueQst: Label 'Do you want to enter a new value in the %1 field?', Comment = '%1';
         Question_L: Text[250];
@@ -291,7 +293,7 @@ table 5079342 "BET FN Fashion Analysis View"
         Question_L := StrSubstNo(
           ChangeContentsQst +
           EnterNewValueQst, FieldName_P);
-        if not Dialog.Confirm(Question_L, true) then
+        if not ConfirmManagement.GetResponse(Question_L, true) then
             Error(UpdateHasBeenInterruptedErr);
     end;
 }

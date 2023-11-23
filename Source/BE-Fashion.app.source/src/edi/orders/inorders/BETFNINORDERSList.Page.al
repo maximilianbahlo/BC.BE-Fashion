@@ -300,12 +300,13 @@ page 5079460 "BET FN IN ORDERS List"
                     var
                         INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
                         INORDERSMgt_LC: Codeunit "BET FN IN ORDERS Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         CheckQst: Label 'Check %1 %2?', Comment = '%1 %2';
                     begin
                         //BEDAV BL 07.04.2016
                         CurrPage.SetSelectionFilter(INORDERSHeader_LT);
                         if INORDERSHeader_LT.FindSet(true) then
-                            if Confirm(CheckQst, false, INORDERSHeader_LT.Count(), Rec.TableCaption()) then
+                            if ConfirmManagement.GetResponse(StrSubstNo(CheckQst, INORDERSHeader_LT.Count(), Rec.TableCaption()), false) then
                                 INORDERSMgt_LC.BatchCheckINORDERS(INORDERSHeader_LT);
                         CurrPage.Update(false);
 
@@ -339,12 +340,13 @@ page 5079460 "BET FN IN ORDERS List"
                     var
                         INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
                         INORDERSMgt_LC: Codeunit "BET FN IN ORDERS Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         CreateSalesOrderQst: Label 'Create %1 Sales Orders?', Comment = '%1';
                     begin
                         //BEDAV BL 07.04.2016
                         CurrPage.SetSelectionFilter(INORDERSHeader_LT);
                         if INORDERSHeader_LT.FindSet(true) then
-                            if Confirm(CreateSalesOrderQst, false, INORDERSHeader_LT.Count()) then
+                            if ConfirmManagement.GetResponse(StrSubstNo(CreateSalesOrderQst, INORDERSHeader_LT.Count()), false) then
                                 INORDERSMgt_LC.BatchProcessInORDERS(INORDERSHeader_LT, false);
                         CurrPage.Update(false);
 
@@ -373,12 +375,13 @@ page 5079460 "BET FN IN ORDERS List"
                     var
                         INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
                         INORDERSMgt_LC: Codeunit "BET FN IN ORDERS Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         CreateSalesOrderQst: Label 'Create %1 Sales Orders?', Comment = '%1';
                     begin
                         //BEDAV BL 07.04.2016
                         CurrPage.SetSelectionFilter(INORDERSHeader_LT);
                         if INORDERSHeader_LT.FindSet(true) then
-                            if Confirm(CreateSalesOrderQst, false, INORDERSHeader_LT.Count()) then
+                            if ConfirmManagement.GetResponse(StrSubstNo(CreateSalesOrderQst, INORDERSHeader_LT.Count()), false) then
                                 INORDERSMgt_LC.BatchProcessInORDERS(INORDERSHeader_LT, false);
                         CurrPage.Update(false);
 

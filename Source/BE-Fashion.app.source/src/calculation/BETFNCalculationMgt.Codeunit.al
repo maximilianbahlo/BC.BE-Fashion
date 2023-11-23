@@ -539,6 +539,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
         CalculationBOM_LT: Record "BET FN Calcu BOM";
         ProductionBOMHeader_LT: Record "Production BOM Header";
         ProductionBOMLine_LT: Record "Production BOM Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         BOMSelector_LR: Report "BET FN BOM Selctor";
         Canceled_L: Boolean;
         Window_L: Dialog;
@@ -562,7 +563,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
         CalculationBOM_LT.Reset();
         CalculationBOM_LT.SetRange("No.", CalculationHeader_PT."No.");
         if not CalculationBOM_LT.IsEmpty() then begin
-            if Confirm(DeleteExistingLinesQst, false) then begin
+            if ConfirmManagement.GetResponse(DeleteExistingLinesQst, false) then begin
                 CalculationBOM_LT.DeleteAll(true);
                 NextCounter_L := 10000;
             end else begin
@@ -640,6 +641,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
         CalculationLine_LT: Record "BET FN Calculation Line";
         CustomerPriceGroup_LT: Record "Customer Price Group";
         Item_LT: Record Item;
+        ConfirmManagement: Codeunit "Confirm Management";
         CreateSalesPriceQst: Label 'Would you like to create the sales prices? Existing sales prices for the item will be set to inactive.';
         NoCalculationLinesFoundErr: Label 'No calculation lines with a customer price group were found.';
         NoSalesPriceFoundErr: Label 'No sales prices found for type %1.', Comment = '%1';
@@ -648,7 +650,7 @@ codeunit 5138651 "BET FN Calculation Mgt"
     begin
         //BEDAV SF 18.07.16
         if AskConfirm_P then
-            if not Confirm(CreateSalesPriceQst) then
+            if not ConfirmManagement.GetResponse(CreateSalesPriceQst, false) then
                 exit;
 
         if (CalculationHeader_PT."Create Sales Price Calc 1" = false) and

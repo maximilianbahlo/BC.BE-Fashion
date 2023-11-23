@@ -92,6 +92,7 @@ table 5138697 "BET FN Admeasurement Template"
     procedure ClearLines(LP_AdmeasurementTemplateHeader: Record "BET FN Admeasurement Template")
     var
         LT_AdmeasurementTemplateLine: Record "BET FN Admeasurement Tmplt Ln";
+        ConfirmManagement: Codeunit "Confirm Management";
         L_RecRef: RecordRef;
         L_FieldRef: FieldRef;
         i: Integer;
@@ -104,7 +105,7 @@ table 5138697 "BET FN Admeasurement Template"
         LT_AdmeasurementTemplateLine.SetRange("Template Name", LP_AdmeasurementTemplateHeader."Template Name");
         LT_AdmeasurementTemplateLine.SetRange("Line Type", LT_AdmeasurementTemplateLine."Line Type"::Admeasurement);  // beterna FD 23.06.17
         if LT_AdmeasurementTemplateLine.Find('-') then begin
-            if not Confirm(RemoveAllValuesQst) then
+            if not ConfirmManagement.GetResponse(RemoveAllValuesQst, false) then
                 Error(CancelledByUserRequestErr);
 
             Clear(L_RecRef);

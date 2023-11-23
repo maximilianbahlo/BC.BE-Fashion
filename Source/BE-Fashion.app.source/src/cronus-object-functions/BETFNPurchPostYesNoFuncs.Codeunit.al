@@ -56,6 +56,7 @@ codeunit 5079451 "BET FN Purch Post Yes No Funcs"
 
     local procedure ConfirmPost_FN(var PurchaseHeader: Record "Purchase Header"): Boolean
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         Selection: Integer;
         PostConfirmQst: Label 'Do you want to post the %1?', Comment = '%1 = Document Type';
         ReceiveInvoiceQst: Label '&Receive,&Invoice,Receive &and Invoice';
@@ -81,7 +82,7 @@ codeunit 5079451 "BET FN Purch Post Yes No Funcs"
                     PurchaseHeader.Invoice := Selection in [2, 3];
                 end
             else
-                if not Confirm(PostConfirmQst, false, Format(PurchaseHeader."Document Type")) then
+                if not ConfirmManagement.GetResponse(StrSubstNo(PostConfirmQst, Format(PurchaseHeader."Document Type")), false) then
                     exit(false);
         end;
         PurchaseHeader."Print Posted Documents" := false;
@@ -91,6 +92,7 @@ codeunit 5079451 "BET FN Purch Post Yes No Funcs"
 
     local procedure AskConfirmIC_FN(var PurchaseHeader_PT: Record "Purchase Header"; var HideDialog_P: Boolean): Boolean
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         PostConfirmQst: Label 'Do you want to post the %1?', Comment = '%1 = Document Type';
     begin
         // beterna CLI 13.05.19
@@ -99,7 +101,7 @@ codeunit 5079451 "BET FN Purch Post Yes No Funcs"
             case PurchaseHeader_PT."Document Type" of
                 PurchaseHeader_PT."Document Type"::"Return Order":
                     if PurchaseHeader_PT."Buy-from IC Partner Code" <> '' then begin
-                        if not Confirm(PostConfirmQst, false, PurchaseHeader_PT."Document Type") then
+                        if not ConfirmManagement.GetResponse(StrSubstNo(PostConfirmQst, PurchaseHeader_PT."Document Type"), false) then
                             exit(false);
 
                         PurchaseHeader_PT.Ship := true;

@@ -20,13 +20,15 @@ table 5079221 "BET FN Location Attribute" // 5079221 "BET FN Location Attribute"
             NotBlank = true;
 
             trigger OnValidate()
+            var
+                ConfirmManagement: Codeunit "Confirm Management";
             begin
                 if xRec.Name = Name then
                     exit;
 
                 TestField(Name);
                 if HasBeenUsed() then
-                    if not Confirm(RenameUsedAttributeQst) then
+                    if not ConfirmManagement.GetResponse(RenameUsedAttributeQst, false) then
                         Error('');
 
                 CheckNameUniqueness(Rec, Name);
@@ -77,9 +79,11 @@ table 5079221 "BET FN Location Attribute" // 5079221 "BET FN Location Attribute"
     }
 
     trigger OnDelete()
+    var
+        ConfirmManagement: Codeunit "Confirm Management";
     begin
         if HasBeenUsed() then
-            if not Confirm(DeleteUsedAttributeQst) then
+            if not ConfirmManagement.GetResponse(DeleteUsedAttributeQst, false) then
                 Error('');
 
         DeleteValuesAndTranslations();
@@ -207,10 +211,11 @@ table 5079221 "BET FN Location Attribute" // 5079221 "BET FN Location Attribute"
     procedure OpenLocationAttributeValues()
     var
         LocationAttributeValue: Record "BET FN Loc Attr Value";
+        ConfirmManagement: Codeunit "Confirm Management";
     begin
         LocationAttributeValue.SetRange("Attribute ID", ID);
         if (Type <> Type::Option) and LocationAttributeValue.IsEmpty() then
-            if Confirm(ChangeToOptionQst) then begin
+            if ConfirmManagement.GetResponse(ChangeToOptionQst, false) then begin
                 Validate(Type, Type::Option);
                 Modify();
             end;
@@ -228,6 +233,7 @@ table 5079221 "BET FN Location Attribute" // 5079221 "BET FN Location Attribute"
     var
         LocationAttributeTranslation: Record "BET FN Loc Attr Translation";
         LocationAttributeValue: Record "BET FN Loc Attr Value";
+        ConfirmManagement: Codeunit "Confirm Management";
         ValuesOrTranslationsExist: Boolean;
     begin
         if (LocationAttribute.Name <> '') and (LocationAttribute.Name <> NameToCheck) then begin
@@ -235,7 +241,7 @@ table 5079221 "BET FN Location Attribute" // 5079221 "BET FN Location Attribute"
             LocationAttributeTranslation.SetRange("Attribute ID", ID);
             ValuesOrTranslationsExist := not (LocationAttributeValue.IsEmpty() and LocationAttributeTranslation.IsEmpty());
             if ValuesOrTranslationsExist then
-                if not Confirm(StrSubstNo(ReuseValueTranslationsQst, LocationAttribute.Name, NameToCheck)) then
+                if not ConfirmManagement.GetResponse(StrSubstNo(ReuseValueTranslationsQst, LocationAttribute.Name, NameToCheck), false) then
                     DeleteValuesAndTranslations();
         end;
     end;

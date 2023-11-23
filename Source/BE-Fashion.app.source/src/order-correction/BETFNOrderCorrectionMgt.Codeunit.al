@@ -387,6 +387,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         CorrectionEntry_LT: Record "BET FN Posting Order Cor Ent";
         PostOrderCorrectionHeader_LT: Record "BET FN Posting Order Cor Hdr";
         PostOrderCorrectionLine_LT: Record "BET FN Posting Order Cor Ln";
+        ConfirmManagement: Codeunit "Confirm Management";
         NoSeriesMgmt_LC: Codeunit NoSeriesManagement;
         EntriesExisting_L: Boolean;
         Window_L: Dialog;
@@ -404,7 +405,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
             else
             */
             QuestionText_L := StrSubstNo(PostCorrectionDocumentQst, OrderCorrectionHeader_PT."No.");
-            if not Confirm(QuestionText_L, false) then
+            if not ConfirmManagement.GetResponse(QuestionText_L, false) then
                 exit;
         end;
         OrderCorrectionHeader_PT.TestField(Status, OrderCorrectionHeader_PT.Status::Released);

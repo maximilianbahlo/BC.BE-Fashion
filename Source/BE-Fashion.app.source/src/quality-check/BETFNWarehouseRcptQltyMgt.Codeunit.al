@@ -121,12 +121,13 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
     var
         PostedWhseReceiptLine_LT: Record "Posted Whse. Receipt Line";
         BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex";
+        ConfirmManagement: Codeunit "Confirm Management";
         CreateNewQualityCheckDocumentQst: Label 'Do you want to create a new Quality Check Document?\Continue?';
         NoQmLinesFoundErr: Label 'No QM lines were found.';
         QualityCheckWasCreatedMsg: Label 'Quality Check Document was created.';
     begin
         //vom geb. WE nacherzeugen
-        if not Confirm(CreateNewQualityCheckDocumentQst) then
+        if not ConfirmManagement.GetResponse(CreateNewQualityCheckDocumentQst, false) then
             exit;
 
         PostedWhseReceiptHeader_PT.TestField("BET FN Create Advice", false);
@@ -294,13 +295,14 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
         Location_LT: Record Location;
         TransferHeader_LT: Record "Transfer Header";
         PostWhseReceiptQuality_LC: Codeunit "BET FN Posting Whse Rcpt Qlty";
+        ConfirmManagement: Codeunit "Confirm Management";
         PostTransfer_L: Boolean;
         CreateTransferOrderQst: Label 'Do you really want to transfer the remaining quantities from document %1?', Comment = '%1';
         PostTransferOrderQst: Label 'Post created transfer order immediately?';
     begin
         QualityCheckHeader_PT.TestField("Transfer Order QM Qty. Created", false);
         QualityCheckHeader_PT.TestField("QM Released (Yes/No)", true);
-        if not Confirm(CreateTransferOrderQst, false, QualityCheckHeader_PT."No.") then
+        if not ConfirmManagement.GetResponse(StrSubstNo(CreateTransferOrderQst, QualityCheckHeader_PT."No."), false) then
             exit;
 
         Location_LT.Reset();
@@ -311,7 +313,7 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
         if Page.RunModal(0, Location_LT) <> Action::LookupOK then
             exit;
 
-        PostTransfer_L := Confirm(PostTransferOrderQst, true);
+        PostTransfer_L := ConfirmManagement.GetResponse(PostTransferOrderQst, true);
 
         //Buchen Abgang
         QualityCheckLine_LT.Reset();

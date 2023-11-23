@@ -164,6 +164,7 @@ page 5407859 "BET FN Campaign Location Sched"
         Campaign_LT: Record Campaign;
         Location2_LT: Record Location;
         Location_LT: Record Location;
+        ConfirmManagement: Codeunit "Confirm Management";
         LocationList_LF: Page "Location List";
         Counter_L: Integer;
         AddMoreStoresQst: Label 'Stores have already been added.\\Do you still want to continue and add more stores?';
@@ -179,7 +180,7 @@ page 5407859 "BET FN Campaign Location Sched"
         CampLocationSchedule_LT.Reset();
         CampLocationSchedule_LT.SetRange("Campaign No.", Campaign_LT."No.");
         if not CampLocationSchedule_LT.IsEmpty() then
-            if not Confirm(AddMoreStoresQst, false) then
+            if not ConfirmManagement.GetResponse(AddMoreStoresQst, false) then
                 exit;
 
         Location_LT.Reset();

@@ -38,9 +38,10 @@ page 5407566 "BET FN IN EDI Message Setup"
 
                 trigger OnAction()
                 var
+                    ConfirmManagement: Codeunit "Confirm Management";
                     ReallyInitSetupQst: Label 'Really init the implementations of the IN EDI Message Interface? (existing setups are not overwritten)';
                 begin
-                    if not Confirm(ReallyInitSetupQst, false) then
+                    if not ConfirmManagement.GetResponse(ReallyInitSetupQst, false) then
                         exit;
 
                     Rec.InsertEDIINInterfaceImplementations();

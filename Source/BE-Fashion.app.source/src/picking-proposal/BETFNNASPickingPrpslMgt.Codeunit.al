@@ -54,12 +54,13 @@ codeunit 5407734 "BET FN NAS Picking Prpsl Mgt"
         PickPropPreselection_LT: Record "BET FN Picking Proposal Presel";
         PickingProposalPresFilter_LT: Record "BET FN Picking Prpsl Pres Fltr";
         PickingProposalMgt_LC: Codeunit "BET FN Picking Proposal Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         AutomaticRunTxt: Label 'Automatic run %1', Comment = '%1';
         CancelledByUserErr: Label 'Canceled by user.';
         StartBatchFunctionManuallyQst: Label 'Do you want to start the batch function for type %1 manually?\Continue?', Comment = '%1';
     begin
         if not FromNAS_P then
-            if not Confirm(StartBatchFunctionManuallyQst, true, PickPropBatchSetup_PT.Code) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(StartBatchFunctionManuallyQst, PickPropBatchSetup_PT.Code), true) then
                 Error(CancelledByUserErr);
         // Abschliessen vorhandener Belege mit gleichem Batch-Zyklus
         FinishPickPropHeadersWithBatchSetupCode(PickPropBatchSetup_PT.Code);

@@ -601,20 +601,22 @@ page 5138640 "BET FN Planning Document"
     procedure GetReferenceValues()
     var
         CalcRefValue_LC: Codeunit "BET FN Reference Value Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         CalcRefValuesQst: Label 'Calculate Reference Values?';
     begin
         if Rec."Planning Document Created" = 0DT then
             Error(DocumentNotCreatedErr);
-        if Confirm(CalcRefValuesQst, false) then
+        if ConfirmManagement.GetResponse(CalcRefValuesQst, false) then
             CalcRefValue_LC.CalcReferenceValueCube(Rec);
     end;
 
     procedure ResetPlanningDocument()
     var
         PlanDocMgmt_LC: Codeunit "BET FN Planning Document Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         DeleteLevelsForPlanDocQst: Label 'Delete Levels for Planning Document ?';
     begin
-        if Confirm(DeleteLevelsForPlanDocQst, false, PlanningDocumentMsg) then
+        if ConfirmManagement.GetResponse(StrSubstNo(DeleteLevelsForPlanDocQst, PlanningDocumentMsg), false) then
             PlanDocMgmt_LC.ResetPlanningDocument(Rec);
     end;
 
@@ -642,9 +644,10 @@ page 5138640 "BET FN Planning Document"
     procedure UpdateDescriptions()
     var
         PlanDocMgt_LC: Codeunit "BET FN Planning Document Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         UpdateDescriptionsQst: Label 'Update descriptions in this document?';
     begin
-        if not Confirm(UpdateDescriptionsQst, false) then
+        if not ConfirmManagement.GetResponse(UpdateDescriptionsQst, false) then
             exit;
 
         PlanDocMgt_LC.UpdateDescriptions(Rec."No.");

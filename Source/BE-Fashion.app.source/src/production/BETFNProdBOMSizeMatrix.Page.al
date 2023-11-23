@@ -1124,9 +1124,10 @@ page 5079419 "BET FN Prod BOM Size Matrix"
                     trigger OnAction()
                     var
                         ProdBOMHeader_LT: Record "Production BOM Header";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         InitiliazeQst: Label 'Do you want to inititialize?';
                     begin
-                        if not Confirm(InitiliazeQst) then
+                        if not ConfirmManagement.GetResponse(InitiliazeQst, false) then
                             exit;
 
                         ProdBOMHeader_LT.Reset();

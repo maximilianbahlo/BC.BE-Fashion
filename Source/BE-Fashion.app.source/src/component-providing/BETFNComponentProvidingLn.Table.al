@@ -407,6 +407,7 @@ table 5407833 "BET FN Component Providing Ln"
 
     local procedure CheckValues()
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         CorrectionQty_L: Decimal;
         InvalidQuantityErr: Label '%1 is invalid. Change Quantities?', Comment = '%1';
         QuantityLessThanZeroErr: Label 'Quantity less than 0 is not allowed.';
@@ -428,7 +429,7 @@ table 5407833 "BET FN Component Providing Ln"
         if ("Quantity to Provide (Base)" > ("Avail. Qty. (Vendor) (Base)" + "Quantity to Transfer (Base)"))
             and ("Quantity to Provide (Base)" <> 0)
         then
-            if Confirm(InvalidQuantityErr, true, FieldCaption("Quantity to Provide (Base)")) then begin
+            if ConfirmManagement.GetResponse(StrSubstNo(InvalidQuantityErr, FieldCaption("Quantity to Provide (Base)")), true) then begin
                 CorrectionQty_L := "Quantity to Provide (Base)" - "Avail. Qty. (Vendor) (Base)" + "Quantity to Transfer (Base)";
                 if CorrectionQty_L <> 0 then
                     if CorrectionQty_L > "Quantity to Provide (Base)" then begin

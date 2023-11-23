@@ -97,6 +97,7 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
     procedure OnBeforeValidateQtytoReceive_FN(var WarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; var xWarehouseReceiptLine_PT: Record "Warehouse Receipt Line"; CurrFieldNo_P: Integer)
     var
         WarehouseReceiptHeader_LT: Record "Warehouse Receipt Header";
+        ConfirmManagement: Codeunit "Confirm Management";
         IsHandled: Boolean;
         IncreaseOrderQuantityQst: Label 'Increase Order Quantity from %1 up to %2 ?', Comment = '%1 %2';
     begin
@@ -117,7 +118,7 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
                             OnBeforeConfirmIncreaseOrderQty(WarehouseReceiptLine_PT, xWarehouseReceiptLine_PT, WarehouseReceiptHeader_LT, CurrFieldNo_P, IsHandled);
                             if IsHandled then
                                 exit;
-                            if Confirm(IncreaseOrderQuantityQst, false, WarehouseReceiptLine_PT."Qty. Outstanding", WarehouseReceiptLine_PT."Qty. to Receive") then
+                            if ConfirmManagement.GetResponse(StrSubstNo(IncreaseOrderQuantityQst, WarehouseReceiptLine_PT."Qty. Outstanding", WarehouseReceiptLine_PT."Qty. to Receive"), false) then
                                 // beterna CLI 09.08.19...
                                 // OverShipAllowed_G :=TRUE;
                                 WarehouseReceiptHeader_LT."BET FN Allowance Overship" := true;

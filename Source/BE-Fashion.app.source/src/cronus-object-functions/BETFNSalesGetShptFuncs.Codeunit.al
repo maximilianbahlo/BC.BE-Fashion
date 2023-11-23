@@ -225,6 +225,7 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
         SalesShipmentHeader_LT: Record "Sales Shipment Header";
         SalesShpmtLine_LT: Record "Sales Shipment Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         SalesGetShipment_LC: Codeunit "Sales-Get Shipment";
         PostedSalesShipmentsSelection_LP: Page "BET FN Pstd Sales Shpts Selctn";
         GetShipmentsLbl: Label 'Get Shipments';
@@ -250,7 +251,7 @@ codeunit 5079436 "BET FN Sales Get Shpt Funcs"
         if PostedSalesShipmentsSelection_LP.RunModal() = Action::LookupOK then begin
             PostedSalesShipmentsSelection_LP.GetSelectedRecords_FN(SalesShipmentHeader_LT);
             if SalesShipmentHeader_LT.FindSet() then begin
-                if not Confirm(GetShipmentsQst, true, SalesShipmentHeader_LT.Count()) then
+                if not ConfirmManagement.GetResponse(StrSubstNo(GetShipmentsQst, SalesShipmentHeader_LT.Count()), true) then
                     exit;
 
                 DialogMgt_LC.OpenDialog(SalesShipmentHeader_LT.Count(), GetShipmentsLbl);

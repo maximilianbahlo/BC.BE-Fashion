@@ -183,9 +183,10 @@ page 5079477 "BET FN OUT INVRPT List"
                         OUTINVRPTHeader_LT: Record "BET FN OUT INVRPT Header";
                         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
                         OUTINVRPTMgt_LC: Codeunit "BET FN OUT INVRPT Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         ExportOutInvrptToFileQst: Label 'Should selected OUT INVRPT be exported to file?';
                     begin
-                        if Confirm(ExportOutInvrptToFileQst, false) then begin
+                        if ConfirmManagement.GetResponse(ExportOutInvrptToFileQst, false) then begin
                             CurrPage.SetSelectionFilter(OUTINVRPTHeader_LT);
                             OUTINVRPTHeader_LT.FindSet();
                             repeat

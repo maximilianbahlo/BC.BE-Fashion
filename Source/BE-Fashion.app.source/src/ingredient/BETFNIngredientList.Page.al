@@ -841,9 +841,10 @@ page 5232585 "BET FN Ingredient List"
                     trigger OnAction()
                     var
                         ItemFunctions_LC: Codeunit "BET FN Item Functions";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         CreateEanCardQst: Label 'Create EAN Codes now?';
                     begin
-                        if not Confirm(CreateEanCardQst, false) then
+                        if not ConfirmManagement.GetResponse(CreateEanCardQst, false) then
                             exit;
                         ItemFunctions_LC.CreateEANCards_FN(Rec);
                     end;

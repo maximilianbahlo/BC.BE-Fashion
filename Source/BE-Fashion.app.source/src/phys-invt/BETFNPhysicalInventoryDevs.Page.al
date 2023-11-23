@@ -41,9 +41,11 @@ page 5407534 "BET FN Physical Inventory Devs"
                     OptionCaption = ' ,Division,Main Waregroup,Item Category,Item';
 
                     trigger OnValidate()
+                    var
+                        ConfirmManagement: Codeunit "Confirm Management";
                     begin
                         if (xStartingLevel_G <> StartingLevel_G) then
-                            if Confirm(RecalculatePhysInvtDevianceQst, true) then
+                            if ConfirmManagement.GetResponse(RecalculatePhysInvtDevianceQst, true) then
                                 CallCalcFunctionFast();
                         xStartingLevel_G := StartingLevel_G;
                     end;
@@ -54,9 +56,11 @@ page 5407534 "BET FN Physical Inventory Devs"
                     Caption = 'Document Type';
 
                     trigger OnValidate()
+                    var
+                        ConfirmManagement: Codeunit "Confirm Management";
                     begin
                         if (xSourceType_G <> SourceType_G) then
-                            if Confirm(RecalculatePhysInvtDevianceQst, true) then
+                            if ConfirmManagement.GetResponse(RecalculatePhysInvtDevianceQst, true) then
                                 CallCalcFunctionFast();
                         xStartingLevel_G := StartingLevel_G;
                     end;
@@ -70,6 +74,7 @@ page 5407534 "BET FN Physical Inventory Devs"
                     var
                         PhysInventoryOrderHeader_LT: Record "Phys. Invt. Order Header";
                         PstdPhysInvtOrderHdr_LT: Record "Pstd. Phys. Invt. Order Hdr";
+                        ConfirmManagement: Codeunit "Confirm Management";
                     begin
                         if SourceType_G <> SourceType_G::" " then
                             if SourceType_G = SourceType_G::Inventurauftrag then begin
@@ -87,15 +92,17 @@ page 5407534 "BET FN Physical Inventory Devs"
                                             DocumentFilter_G := PstdPhysInvtOrderHdr_LT."No.";
 
                         if (xDocumentFilter_G <> DocumentFilter_G) then
-                            if Confirm(RecalculatePhysInvtDevianceQst, true) then
+                            if ConfirmManagement.GetResponse(RecalculatePhysInvtDevianceQst, true) then
                                 CallCalcFunctionFast();
                         xDocumentFilter_G := DocumentFilter_G;
                     end;
 
                     trigger OnValidate()
+                    var
+                        ConfirmManagement: Codeunit "Confirm Management";
                     begin
                         if (xDocumentFilter_G <> DocumentFilter_G) then
-                            if Confirm(RecalculatePhysInvtDevianceQst, true) then
+                            if ConfirmManagement.GetResponse(RecalculatePhysInvtDevianceQst, true) then
                                 CallCalcFunctionFast();
                         xDocumentFilter_G := DocumentFilter_G;
                     end;

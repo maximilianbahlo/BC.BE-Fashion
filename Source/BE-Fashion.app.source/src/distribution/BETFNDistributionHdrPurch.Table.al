@@ -167,11 +167,12 @@ table 5079311 "BET FN Distribution Hdr Purch"
             var
                 DistributionLine_LT: Record "BET FN Distribution Line Purch";
                 TransferHeader_LT: Record "Transfer Header";
+                ConfirmManagement: Codeunit "Confirm Management";
                 DoYouWantToResetQst: Label 'Do You want reset distribution header %1? ', Comment = '%1';
                 UseFunctionErr: Label 'To store please use the Function.';
             begin
                 if xRec.Stored and not Stored then begin
-                    if not Confirm(DoYouWantToResetQst, false, "No.") then
+                    if not ConfirmManagement.GetResponse(StrSubstNo(DoYouWantToResetQst, "No."), false) then
                         Error('');
 
                     // BEDAV MTH 01.07.15 ...

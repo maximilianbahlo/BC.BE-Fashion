@@ -247,12 +247,13 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
     var
         NEWPurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
         PurchaseLine_LT: Record "Purchase Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         LineNo_L: Integer;
         CopyComponentQst: Label 'Do You really want to copy the component "%1" to all other lines of purchase order "%2"?', Comment = '%1, %2';
     begin
 
         if AskConfirm_P then
-            if not Confirm(CopyComponentQst, false, PurchaseComponentLine_PT."Item No.", PurchaseComponentLine_PT."Document No.") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(CopyComponentQst, PurchaseComponentLine_PT."Item No.", PurchaseComponentLine_PT."Document No."), false) then
                 exit;
 
         PurchaseLine_LT.Reset();
@@ -671,6 +672,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
     procedure UpdatePurchaseComponentFromT38(var PurchaseHeader: Record "Purchase Header"; AskConfirm: Boolean)
     var
         PurchaseLine: Record "Purchase Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         BomListWasUpdatedMsg: Label 'Purchase Components was updated';
         CanceledbyUserErr: Label 'Canceled by User.';
         ConfirmUpdatePurchCompQst: Label 'Do you want to update the purchase components?';
@@ -680,7 +682,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         PurchaseHeader.TestField("Document Type", PurchaseHeader."Document Type"::Order);
         PurchaseHeader.TestField(Status, PurchaseHeader.Status::Open);
         if AskConfirm then
-            if not Confirm(ConfirmUpdatePurchCompQst, true) then
+            if not ConfirmManagement.GetResponse(ConfirmUpdatePurchCompQst, true) then
                 Error(CanceledbyUserErr);
 
         PurchaseLine.Reset();
@@ -701,6 +703,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
     var
         xPurchaseLine: Record "Purchase Line";
         BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         BomListWasUpdatedMsg: Label 'Purchase Components was updated';
         CanceledbyUserErr: Label 'Canceled by User.';
         ConfirmUpdatePurchCompQst: Label 'Do you want to update the purchase components?';
@@ -708,7 +711,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
     begin
         //Called from Purchase Header or possible from Purchase line
         if AskConfirm then
-            if not Confirm(ConfirmUpdatePurchCompQst, true) then
+            if not ConfirmManagement.GetResponse(ConfirmUpdatePurchCompQst, true) then
                 Error(CanceledbyUserErr);
 
         PurchaseLine.FindSet(true);
@@ -729,6 +732,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
     procedure UpdateQuantityOnPurchaseComponentLine(BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line"; AskConfirm: Boolean; NewValueByExternalCall: Decimal)
     var
         BETFNPurchaseComponentLine2: Record "BET FN Purchase Component Line";
+        ConfirmManagement: Codeunit "Confirm Management";
         BETFNPurchCompDialog: Page "BET FN Purch.Comp.Dialog";
         MyDecimal: Decimal;
         NewComponentQty: Decimal;
@@ -778,7 +782,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
             Error(WrongInputErr);
 
         if AskConfirm then
-            if not Confirm(AllocateQtyOnPurchCompQst, true, MyDecimal, BETFNPurchaseComponentLine."Unit of Measure Code") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(AllocateQtyOnPurchCompQst, MyDecimal, BETFNPurchaseComponentLine."Unit of Measure Code"), true) then
                 Error(CanceledByUserErr);
 
         //now allocate 

@@ -121,9 +121,10 @@ page 5079496 "BET FN OUT DESADV"
                     trigger OnAction()
                     var
                         OUTDESADVMgt_LC: Codeunit "BET FN OUT DESADV Mgt";
+                        ConfirmManagement: Codeunit "Confirm Management";
                         ExportOutDesadvToFileQst: Label 'Should OUT DESADV %1 be exported to file?', Comment = '%1';
                     begin
-                        if Confirm(ExportOutDesadvToFileQst, false, Rec."No.") then begin
+                        if ConfirmManagement.GetResponse(StrSubstNo(ExportOutDesadvToFileQst, Rec."No."), false) then begin
                             OUTDESADVMgt_LC.AddDESADVToGlobalTempRec(Rec);
                             OUTDESADVMgt_LC.ExportGlobalTempRecToFile(true);
                         end;

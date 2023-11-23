@@ -138,10 +138,11 @@ page 5079211 "BET FN Lot Card"
 
                     trigger OnAction()
                     var
+                        ConfirmManagement: Codeunit "Confirm Management";
                         CreateEanCardQst: Label 'Create EAN Codes now?';
                     begin
                         if Rec."EAN-Code" = '' then begin
-                            if not Confirm(CreateEanCardQst, false) then
+                            if not ConfirmManagement.GetResponse(CreateEanCardQst, false) then
                                 exit;
                             Rec.CreateEANCard(Rec);
                         end;

@@ -779,6 +779,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
     var
         LabelPrintJobLine_LT: Record "BET FN Label Print Job Line";
         LabelType_LT: Record "BET FN Label Type";
+        ConfirmManagement: Codeunit "Confirm Management";
         IsHandled_L: Boolean;
         DocNotReleasedMsg: Label 'The document must be released.';
         InterfaceMsg: Label 'Here you can realize an interface e. g. to a label printer.';
@@ -800,11 +801,11 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                 end;
             LabelPrintJobHeader_PT.Status::Released:
                 if not HideDialog_P then
-                    if not Confirm(PrintLabelsQst, false, LabelPrintJobHeader_PT."No.") then
+                    if not ConfirmManagement.GetResponse(StrSubstNo(PrintLabelsQst, LabelPrintJobHeader_PT."No."), false) then
                         exit;
             LabelPrintJobHeader_PT.Status::Printed:
                 if not HideDialog_P then
-                    if not Confirm(ReprintLabelsQst, false, LabelPrintJobHeader_PT."No.") then
+                    if not ConfirmManagement.GetResponse(StrSubstNo(ReprintLabelsQst, LabelPrintJobHeader_PT."No."), false) then
                         exit;
         end;
 
@@ -1178,6 +1179,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
     var
         Location_LT: Record Location;
         LabelPrintJobMgt_LC: Codeunit "BET FN Label Print Job Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         DocNotFoundErr: Label 'No label print job found for warehouse shipment %1.', Comment = '%1';
         DocNotFoundQst: Label 'No label print job found for warehouse shipment %1. Should the warehouse shipment be posted?', Comment = '%1';
     begin
@@ -1187,7 +1189,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
             exit;
 
         if not LabelPrintJobMgt_LC.CheckIfPrintJobExists(Database::"Warehouse Shipment Header", 0, WarehouseShipmentHeader_PT."No.") then
-            if not Confirm(DocNotFoundQst, false, WarehouseShipmentHeader_PT."No.") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(DocNotFoundQst, WarehouseShipmentHeader_PT."No."), false) then
                 Error(DocNotFoundErr, WarehouseShipmentHeader_PT."No.");
     end;
 
@@ -1195,6 +1197,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
     var
         Location_LT: Record Location;
         LabelPrintJobMgt_LC: Codeunit "BET FN Label Print Job Mgt";
+        ConfirmManagement: Codeunit "Confirm Management";
         NoPrintJobFoundErr: Label 'No label print job found for warehouse receipt %1.', Comment = '%1';
         PostWhseReceiptQst: Label 'No label print job found for warehouse receipt %1. Should the warehouse receipt be posted?', Comment = '%1';
     begin
@@ -1204,7 +1207,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
             exit;
 
         if not LabelPrintJobMgt_LC.CheckIfPrintJobExists(Database::"Warehouse Receipt Header", 0, WarehouseReceiptHeader_PT."No.") then
-            if not Confirm(PostWhseReceiptQst, false, WarehouseReceiptHeader_PT."No.") then
+            if not ConfirmManagement.GetResponse(StrSubstNo(PostWhseReceiptQst, WarehouseReceiptHeader_PT."No."), false) then
                 Error(NoPrintJobFoundErr, WarehouseReceiptHeader_PT."No.");
     end;
 
@@ -1324,10 +1327,11 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
 
     local procedure ConfirmDialog(HideDialog_P: Boolean; Text001_P: Text; DocumentNo_P: Code[20]): Boolean
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         CreatePrintJobLbl: Label 'Do you really want to create label print jobs for %1 %2?', Comment = '%1 %2';
     begin
         if not HideDialog_P then
-            if not Confirm(StrSubstNo(CreatePrintJobLbl, Text001_P, DocumentNo_P)) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(CreatePrintJobLbl, Text001_P, DocumentNo_P), false) then
                 exit(false);
         exit(true);
     end;

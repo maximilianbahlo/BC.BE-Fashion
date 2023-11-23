@@ -102,12 +102,13 @@ codeunit 5407707 "BET FN EDI Export Mgt"
 
     procedure CancelExportEntry(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"): Boolean
     var
+        ConfirmManagement: Codeunit "Confirm Management";
         CancelExportEntriesQst: Label 'Do you really want to cancel %1 Export Entries?', Comment = '%1';
     begin
         // Fehlerhafte Einträge notfalls löschen...
         // !! EDIExportHandler_PT.SetRange("Has Error",true);
         if not EDIExportHandler_PT.IsEmpty() then begin
-            if not Confirm(StrSubstNo(CancelExportEntriesQst, EDIExportHandler_PT.Count()), false) then
+            if not ConfirmManagement.GetResponse(StrSubstNo(CancelExportEntriesQst, EDIExportHandler_PT.Count()), false) then
                 exit(false);
 
             EDIExportHandler_PT.FindSet();
