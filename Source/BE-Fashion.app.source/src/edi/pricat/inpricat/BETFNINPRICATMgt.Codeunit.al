@@ -836,6 +836,15 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             EDIColourConversion_LT."EDI Partner Code" := Vendor_LT."BET FN EDI Partner Code";
             EDIColourConversion_LT.Insert();
 
+            // Ansatzpunkt, dass Kreditorenfarbe = int. Farbcode ist
+            OnBeforeCreateColourFromINPRICATLine(INPRICATLine_PT);
+            if EDIPartner_LT."IN PRICAT V.-Col. is int. Col." then
+                if not Colour_LT.Get(INPRICATLine_PT.Colour) then begin
+                    Colour_LT.Init();
+                    Colour_LT.Code := INPRICATLine_PT.Colour;
+                    Colour_LT.Insert(true);
+                end;
+
             //Anlage der Kreditorenfarbe bzw. Prüfung, ob bereits vorhanden
             Vendor_LT.TestField("BET FN Unified Vend Colour Lt", true);
 
@@ -857,16 +866,8 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             EDIColourConversion_LT."Vendor Colour (internal)" := VendorColour_LT."Vendor Colour Code";
             EDIColourConversion_LT."Vendor Colour Descr. (int.) 2" := VendorColour_LT."Vendor Colour Description 2";
 
-            // Ansatzpunkt, dass Kreditorenfarbe = int. Farbcode ist
-            OnBeforeCreateColourFromINPRICATLine(INPRICATLine_PT);
-            if EDIPartner_LT."IN PRICAT V.-Col. is int. Col." then begin
-                if not Colour_LT.Get(INPRICATLine_PT.Colour) then begin
-                    Colour_LT.Init();
-                    Colour_LT.Code := INPRICATLine_PT.Colour;
-                    Colour_LT.Insert(true);
-                end;
+            if EDIPartner_LT."IN PRICAT V.-Col. is int. Col." then
                 EDIColourConversion_LT."Colour (internal)" := INPRICATLine_PT.Colour;
-            end;
 
             EDIColourConversion_LT.Modify();
 
