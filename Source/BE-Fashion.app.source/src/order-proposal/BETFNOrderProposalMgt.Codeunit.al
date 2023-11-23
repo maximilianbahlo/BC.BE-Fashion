@@ -503,7 +503,13 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
     procedure GetPurchOrderQty(OrderProposalLine_PT: Record "BET FN Order Proposal Line"; ToDate_P: Date): Decimal
     var
         PurchaseLine_LT: Record "Purchase Line";
+        IsHandled: Boolean;
+        PurchOrderQty: Decimal;
     begin
+        OnBeforeGetPurchOrderQty(OrderProposalLine_PT, ToDate_P, PurchOrderQty, IsHandled);
+        if IsHandled then
+            exit(PurchOrderQty);
+
         SetFilter39(PurchaseLine_LT, OrderProposalLine_PT, ToDate_P);
         PurchaseLine_LT.CalcSums("Outstanding Qty. (Base)");
         exit(PurchaseLine_LT."Outstanding Qty. (Base)");
@@ -512,7 +518,13 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
     procedure GetAdviceQty(OrderProposalLine_PT: Record "BET FN Order Proposal Line"; ToDate_P: Date): Decimal
     var
         AdviceLine_LT: Record "BET FN Advice Line";
+        IsHandled: Boolean;
+        AdviceQty: Decimal;
     begin
+        OnBeforeGetAdviceQty(OrderProposalLine_PT, ToDate_P, AdviceQty, IsHandled);
+        if IsHandled then
+            exit(AdviceQty);
+
         SetFilter5079407(AdviceLine_LT, OrderProposalLine_PT, ToDate_P);
         AdviceLine_LT.CalcSums("Outstanding Quantity (Base)");    // beterna MTH 10.09.18 Basismenge
         exit(AdviceLine_LT."Outstanding Quantity (Base)");        // beterna MTH 10.09.18 Basismenge
@@ -675,6 +687,16 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetPurchCompQty(var BETFNOrderProposalLine: Record "BET FN Order Proposal Line"; ToDate: Date; var PurchCompQty: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetPurchOrderQty(var BETFNOrderProposalLine: Record "BET FN Order Proposal Line"; ToDate: Date; var PurchOrderQty: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetAdviceQty(var BETFNOrderProposalLine: Record "BET FN Order Proposal Line"; ToDate: Date; var AdviceQty: Decimal; var IsHandled: Boolean)
     begin
     end;
 
