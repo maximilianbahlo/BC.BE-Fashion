@@ -5,6 +5,9 @@
 codeunit 5079405 "BET FN Transfer Header Funcs"
 {
 
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+
 
     [Obsolete('moved to codeunit "BET FN Trans Ord Post Shpt Fct"', '22.0')]
     procedure CheckDirectTransferWithFN(TransferHeader_PT: Record "Transfer Header")
@@ -31,7 +34,7 @@ codeunit 5079405 "BET FN Transfer Header Funcs"
         // beterna SKe 26.07.2019
         // FN Felder füllen bei InitRecord() auf Transfer Header
         // Erstellt durch
-        TransferHeader_PT."BET FN Creation From User" := UserId();
+        TransferHeader_PT."BET FN Creation From User" := BETFNHelpersGeneral.ReturnUserId();
         TransferHeader_PT."BET FN Creation Date" := WorkDate();
         TransferHeader_PT."BET FN Creation Time" := Time();
         // Geschäftsbuchungsgruppe Umlagerung

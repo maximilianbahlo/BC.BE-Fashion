@@ -100,19 +100,19 @@ table 5594111 "BET FN Restacking Header"
                         begin
                             "Update outbound Qty. Date" := WorkDate();
                             "Update outbound Qty. Time" := Time();
-                            "Update outbound by user" := UserId();
+                            "Update outbound by user" := BETFNHelpersGeneral.ReturnUserId();
                         end;
                     Status::"Inbound Qty. calc.":
                         begin
                             "Update inbound Qty. Date" := WorkDate();
                             "Update inbound Qty. Time" := Time();
-                            "Update inbound by user" := UserId();
+                            "Update inbound by user" := BETFNHelpersGeneral.ReturnUserId();
                         end;
                     Status::Released:
                         begin
                             "Released Date" := WorkDate();
                             "Released Time" := Time();
-                            "Released by user" := UserId();
+                            "Released by user" := BETFNHelpersGeneral.ReturnUserId();
 
                             RestackingScanRequest_LT.Reset();
                             RestackingScanRequest_LT.SetRange("Document No.", "No.");
@@ -127,7 +127,7 @@ table 5594111 "BET FN Restacking Header"
                         begin
                             "Finished Date" := WorkDate();
                             "Finished Time" := Time();
-                            "Finished by user" := UserId();
+                            "Finished by user" := BETFNHelpersGeneral.ReturnUserId();
 
                             RestackingScanRequest_LT.Reset();
                             RestackingScanRequest_LT.SetRange("Document No.", "No.");
@@ -430,7 +430,7 @@ table 5594111 "BET FN Restacking Header"
 
         "Created Date" := WorkDate();
         "Created Time" := Time();
-        "Created by user" := UserId();
+        "Created by user" := BETFNHelpersGeneral.ReturnUserId();
 
         if not UserSetup_LT.Get(UserId()) then
             Clear(UserSetup_LT);
@@ -445,6 +445,7 @@ table 5594111 "BET FN Restacking Header"
     end;
 
     var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         DatesInWrongOrderErr: Label '%1 must be after %2.', Comment = '%1 = Rec.FieldCaption("Starting Date Sales Rate"); %2 = Rec.FieldCaption("Ending Date Sales Rate")';
 
     procedure AssistEdit(RestackingHeader_PT: Record "BET FN Restacking Header"): Boolean

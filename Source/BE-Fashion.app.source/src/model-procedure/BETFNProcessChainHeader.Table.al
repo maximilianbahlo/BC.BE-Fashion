@@ -278,7 +278,7 @@ table 5138688 "BET FN Process Chain Header"
         end;
 
         "Creation Date" := WorkDate();
-        "Created by User" := UserId();
+        "Created by User" := BETFNHelpersGeneral.ReturnUserId();
     end;
 
     trigger OnRename()
@@ -291,6 +291,7 @@ table 5138688 "BET FN Process Chain Header"
     var
         FashionSetup_GT: Record "BET FN Fashion Setup";
         NoSeriesMgt_GC: Codeunit NoSeriesManagement;
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
     procedure AssistEdit(): Boolean
     begin

@@ -450,7 +450,7 @@ table 5407590 "BET FN Quality Check Header"
 
         "Creation Date" := WorkDate();
         "Creation Time" := Time();
-        "Created By User" := UserId();
+        "Created By User" := BETFNHelpersGeneral.ReturnUserId();
 
         GetFirstShipmentDate(Rec);
     end;
@@ -470,6 +470,7 @@ table 5407590 "BET FN Quality Check Header"
     var
         QualityCheckSetup_GT: Record "BET FN Quality Check Setup";
         NoSeriesMgt_GC: Codeunit NoSeriesManagement;
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
     procedure AssistEdit(): Boolean
     begin

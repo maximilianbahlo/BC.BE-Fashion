@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5407674 "BET FN Picking Carriage Funcs"
 {
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
 
     #region Picking Carriage
@@ -153,7 +155,7 @@ codeunit 5407674 "BET FN Picking Carriage Funcs"
     begin
         PickingCarriageHeader_PT.TestField(Status, PickingCarriageHeader_PT.Status::"Picking Complete");
         PickingCarriageHeader_PT.Status := PickingCarriageHeader_PT.Status::Pack;
-        PickingCarriageHeader_PT."Handover Pack User ID" := UserId();
+        PickingCarriageHeader_PT."Handover Pack User ID" := BETFNHelpersGeneral.ReturnUserId();
         PickingCarriageHeader_PT."Handover Pack Date" := WorkDate();
         PickingCarriageHeader_PT."Handover Pack Time" := Time();
         PickingCarriageHeader_PT.Modify();

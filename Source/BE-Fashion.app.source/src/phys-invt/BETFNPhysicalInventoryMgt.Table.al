@@ -471,6 +471,9 @@ table 5407531 "BET FN Physical Inventory Mgt"
     {
     }
 
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+
     trigger OnDelete()
     var
         InventoryControl_LT: Record "BET FN Inventory Control";
@@ -500,7 +503,7 @@ table 5407531 "BET FN Physical Inventory Mgt"
     begin
         "Last Modification Date" := WorkDate();
         "Last Modification Time" := Time();
-        "Last Modification by User" := UserId();
+        "Last Modification by User" := BETFNHelpersGeneral.ReturnUserId();
     end;
 
     trigger OnRename()

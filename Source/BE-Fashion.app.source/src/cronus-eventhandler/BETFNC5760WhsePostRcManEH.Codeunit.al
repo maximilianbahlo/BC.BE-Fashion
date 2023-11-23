@@ -488,7 +488,7 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
         end;
 
         WarehouseJournalLine."Qty. (Absolute, Base)" := PostedWhseRcptLine."Qty. (Base)";
-        WarehouseJournalLine."User ID" := UserId();
+        WarehouseJournalLine."User ID" := BETFNHelpersGeneral.ReturnUserId();
         WarehouseJournalLine."Variant Code" := PostedWhseRcptLine."Variant Code";
         WarehouseJournalLine.SetSource(PostedWhseRcptLine."Source Type", PostedWhseRcptLine."Source Subtype", PostedWhseRcptLine."Source No.", PostedWhseRcptLine."Source Line No.", 0);
         WarehouseJournalLine."Source Document" := PostedWhseRcptLine."Source Document";
@@ -567,6 +567,7 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
 
     var
         TempWarehouseJournalLine: Record "Warehouse Journal Line" temporary;
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         CreateInvoice: Boolean;
         RecordIsNotTemporaryErr: Label 'The record variable ''%1'' in function ''%2'' must be temporary.';
 }

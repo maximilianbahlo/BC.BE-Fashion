@@ -161,7 +161,7 @@ table 5079396 "BET FN Replenishment Header"
             trigger OnValidate()
             begin
                 if "Documents Created" then begin
-                    "Documents Created From User" := UserId();
+                    "Documents Created From User" := BETFNHelpersGeneral.ReturnUserId();
                     "Documents Created Date" := WorkDate();
                     "Documents Created Time" := Time();
                 end else begin
@@ -227,7 +227,7 @@ table 5079396 "BET FN Replenishment Header"
         end;
         "Create Date" := WorkDate();
         "Create Time" := Time();
-        "Create from User ID" := UserId();
+        "Create from User ID" := BETFNHelpersGeneral.ReturnUserId();
     end;
 
     trigger OnModify()
@@ -237,6 +237,7 @@ table 5079396 "BET FN Replenishment Header"
 
     var
         ReplenishmentHeader_GT: Record "BET FN Replenishment Header";
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
     procedure AssistEdit(ReplenishmentHeader_PT: Record "BET FN Replenishment Header"): Boolean
     var

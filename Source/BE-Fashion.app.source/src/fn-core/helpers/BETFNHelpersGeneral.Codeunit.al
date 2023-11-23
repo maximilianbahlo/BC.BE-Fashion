@@ -32,4 +32,11 @@ codeunit 5079362 "BET FN Helpers General"
 
         exit(WarehouseEmployee."Location Code");
     end;
+
+    procedure ReturnUserId(): Text[50]
+    var
+        User: Record User;
+    begin
+        exit(CopyStr(UserId(), 1, MaxStrLen(User."User Name")));
+    end;
 }

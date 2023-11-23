@@ -292,7 +292,7 @@ table 5079251 "BET FN Price Mgt Header"
         end;
 
         "Reduction Date" := WorkDate() + 1;
-        "Created by User" := UserId();
+        "Created by User" := BETFNHelpersGeneral.ReturnUserId();
         "Creation Date" := WorkDate();
 
         if FashionSetup_LT."Retail Price Group" <> '' then
@@ -312,7 +312,7 @@ table 5079251 "BET FN Price Mgt Header"
     end;
 
     var
-
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         NoSeriesMgmt_GC: Codeunit NoSeriesManagement;
 
     procedure AssistEdit(PriceManagement_PT: Record "BET FN Price Mgt Header"): Boolean

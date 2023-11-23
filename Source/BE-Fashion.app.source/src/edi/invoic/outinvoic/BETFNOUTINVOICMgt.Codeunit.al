@@ -24,6 +24,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
 
     var
         TempOUTINVOICHeader_GTT: Record "BET FN OUT INVOIC Header" temporary;
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         HideDialog_G: Boolean;
 
     procedure ExportGlobalTempRecToFile(SummarizedExport_P: Boolean)
@@ -1939,7 +1940,7 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
             (PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::"Credit Memo")
         then begin
             CalcInvoiceDifference_FN(PurchaseHeader_PT);
-            PurchaseHeader_PT."BET FN Released User" := UserId();
+            PurchaseHeader_PT."BET FN Released User" := BETFNHelpersGeneral.ReturnUserId();
             PurchaseHeader_PT."BET FN Released Date" := Today();
             PurchaseHeader_PT."BET FN Released Time" := Time();
         end;

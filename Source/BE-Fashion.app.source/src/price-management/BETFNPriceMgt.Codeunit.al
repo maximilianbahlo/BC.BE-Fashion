@@ -7,6 +7,7 @@ codeunit 5079252 "BET FN Price Mgt"
 
 
     var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         HideDialog_G: Boolean;
         ReductionDate_G: Date;
         SourceParameter_G: Integer;
@@ -1596,7 +1597,7 @@ codeunit 5079252 "BET FN Price Mgt"
             then
                 PriceManagement_LT."Reduction Date" := ReductionDate_G;
 
-            PriceManagement_LT."Created by User" := UserId();
+            PriceManagement_LT."Created by User" := BETFNHelpersGeneral.ReturnUserId();
 
             PriceManagement_LT.Modify();
         end;

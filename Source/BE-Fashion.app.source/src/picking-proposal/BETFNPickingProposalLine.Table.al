@@ -97,7 +97,7 @@ table 5232715 "BET FN Picking Proposal Line"
 
                     if not "Quantity man. updated" then begin
                         "Quantity man. updated" := true;
-                        "Quantity man. updated from" := UserId();
+                        "Quantity man. updated from" := BETFNHelpersGeneral.ReturnUserId();
                         "Quantity man. updated Date" := WorkDate();
                         "Quantity man. updated Time" := Time();
                         "Quantity man. updated OrigQty" := xRec.Quantity;
@@ -344,5 +344,8 @@ table 5232715 "BET FN Picking Proposal Line"
     fieldgroups
     {
     }
+
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 }
 

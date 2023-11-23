@@ -10,6 +10,9 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
 
     SingleInstance = true;
 
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+
 
     var
         BEWarehouseSetup_GT: Record "BET FN BE Warehouse Setup";
@@ -78,7 +81,7 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
         WhseJnlLine.Description := PostedWhseShptLine.Description;
         WhseJnlLine."Qty. (Absolute)" := PostedWhseShptLine.Quantity;
         WhseJnlLine."Qty. (Absolute, Base)" := PostedWhseShptLine."Qty. (Base)";
-        WhseJnlLine."User ID" := UserId();
+        WhseJnlLine."User ID" := BETFNHelpersGeneral.ReturnUserId();
         WhseJnlLine."Variant Code" := PostedWhseShptLine."Variant Code";
         WhseJnlLine."Unit of Measure Code" := PostedWhseShptLine."Unit of Measure Code";
         WhseJnlLine."Qty. per Unit of Measure" := PostedWhseShptLine."Qty. per Unit of Measure";
@@ -261,7 +264,7 @@ codeunit 5079417 "BET FN Warehouse Jnl Ln Buf"
         end;
 
         TempWhseJnlLine_GTT."Qty. (Absolute, Base)" := PostedWhseRcptLine_PT."Qty. (Base)";
-        TempWhseJnlLine_GTT."User ID" := UserId();
+        TempWhseJnlLine_GTT."User ID" := BETFNHelpersGeneral.ReturnUserId();
         TempWhseJnlLine_GTT."Variant Code" := PostedWhseRcptLine_PT."Variant Code";
         TempWhseJnlLine_GTT.SetSource(PostedWhseRcptLine_PT."Source Type", PostedWhseRcptLine_PT."Source Subtype", PostedWhseRcptLine_PT."Source No.", PostedWhseRcptLine_PT."Source Line No.", 0);
         TempWhseJnlLine_GTT."Source Document" := PostedWhseRcptLine_PT."Source Document";

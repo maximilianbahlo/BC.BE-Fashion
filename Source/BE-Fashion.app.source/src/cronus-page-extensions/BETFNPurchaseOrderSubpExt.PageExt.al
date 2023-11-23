@@ -622,6 +622,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
     }
 
     var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         SourceRef: RecordRef;
         BETFNShowVendorColours: Boolean;
 
@@ -821,7 +822,7 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                     PurchLine_LT.Validate("BET FN Canceled", true);
                     if PurchLine_LT."BET FN Canceled Quantity" > 0 then begin  //BEDAV LT 20.04.15
                         PurchLine_LT."BET FN Cancel Reason Code" := CancelReasonCode_LT.Code;
-                        PurchLine_LT."BET FN Cancel User" := UserId();
+                        PurchLine_LT."BET FN Cancel User" := BETFNHelpersGeneral.ReturnUserId();
                     end;
                 end else begin
                     PurchLine_LT.Validate("BET FN Canceled", false);

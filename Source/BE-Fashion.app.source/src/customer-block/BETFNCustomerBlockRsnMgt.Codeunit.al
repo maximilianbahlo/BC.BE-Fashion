@@ -5,6 +5,8 @@
 codeunit 5138653 "BET FN Customer Block Rsn Mgt"
 {
 
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
     procedure SetDefaultCustomerBlockReasonOnCustomer(var Rec: Record Customer; RunTrigger: Boolean)
     begin
@@ -257,7 +259,7 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
         CustBlockChangelogEntry_LT."Source No." := SourceNo_P;
         CustBlockChangelogEntry_LT."Old Value" := OldValue_P;
         CustBlockChangelogEntry_LT."New Value" := NewValue_P;
-        CustBlockChangelogEntry_LT."Changed By User" := UserId();
+        CustBlockChangelogEntry_LT."Changed By User" := BETFNHelpersGeneral.ReturnUserId();
         CustBlockChangelogEntry_LT."Changed At Datetime" := CurrentDateTime();
         CustBlockChangelogEntry_LT."Customer No." := SellToCustomer_P;
         CustBlockChangelogEntry_LT."Bill-To Customer No." := BillToCustomer_P;

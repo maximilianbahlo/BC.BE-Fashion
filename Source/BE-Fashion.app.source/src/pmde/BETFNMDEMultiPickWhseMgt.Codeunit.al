@@ -7,6 +7,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
 
 
     var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         BETFNMDEGeneralMgtGlobal: Codeunit "BET FN MDE General Mgt";
 
     procedure InitMDEProcessFromMultiOrder(var MDEProcess_PT: Record "BET FN MDE Process"; var PickingCarriageHeader_PT: Record "BET FN Picking Carriage Header"; var WarehouseActivityHeader_PT: Record "Warehouse Activity Header")
@@ -727,7 +728,7 @@ codeunit 5407675 "BET FN MDE Multi Pick Whse Mgt"
                 //    WAPackageLine_LT."Picked from User" := KLTPackageLine_LT."Create from User";
                 //    WAPackageLine_LT."Picked at Date" := KLTPackageLine_LT."Create at Date";
                 //    WAPackageLine_LT."Picked at Time" := KLTPackageLine_LT."Create at Time";
-                WhseShipPackageLine_LT."Create from User" := UserId();
+                WhseShipPackageLine_LT."Create from User" := BETFNHelpersGeneral.ReturnUserId();
                 WhseShipPackageLine_LT."Create at Date" := WorkDate();
                 WhseShipPackageLine_LT."Create at Time" := Time();
                 WhseShipPackageLine_LT.Insert();

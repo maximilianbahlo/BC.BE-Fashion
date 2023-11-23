@@ -49,7 +49,7 @@ table 5594115 "BET FN Restacking Scan Request"
             trigger OnValidate()
             begin
                 if "Scan started" then begin
-                    "Scan started from User" := UserId();
+                    "Scan started from User" := BETFNHelpersGeneral.ReturnUserId();
                     "Scan started Date" := WorkDate();
                     "Scan started Time" := Time();
                 end else begin
@@ -79,7 +79,7 @@ table 5594115 "BET FN Restacking Scan Request"
             trigger OnValidate()
             begin
                 if "Scan finished" then begin
-                    "Scan finished from User" := UserId();
+                    "Scan finished from User" := BETFNHelpersGeneral.ReturnUserId();
                     "Scan finished Date" := WorkDate();
                     "Scan finished Time" := Time();
                 end else begin
@@ -172,6 +172,9 @@ table 5594115 "BET FN Restacking Scan Request"
     fieldgroups
     {
     }
+
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
     trigger OnInsert()
     begin

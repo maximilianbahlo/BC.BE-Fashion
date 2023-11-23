@@ -192,12 +192,15 @@ table 5232725 "BET FN Pickg Prpsl Item Presel"
     {
     }
 
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+
     trigger OnInsert()
     begin
         TestField("Picking Proposal No.");
         TestField("Line No.");
 
-        "Created from User" := UserId();
+        "Created from User" := BETFNHelpersGeneral.ReturnUserId();
         "Created Date" := Today();
         "Created Time" := Time();
     end;

@@ -45,7 +45,7 @@ table 5594104 "BET FN Pull Back Scan Request"
             trigger OnValidate()
             begin
                 if "Scan Started" then begin
-                    "Scan Started from User" := UserId();
+                    "Scan Started from User" := BETFNHelpersGeneral.ReturnUserId();
                     "Scan Started Date" := WorkDate();
                     "Scan Started Time" := Time();
                 end else begin
@@ -75,7 +75,7 @@ table 5594104 "BET FN Pull Back Scan Request"
             trigger OnValidate()
             begin
                 if "Scan Finished" then begin
-                    "Scan Finished from User" := UserId();
+                    "Scan Finished from User" := BETFNHelpersGeneral.ReturnUserId();
                     "Scan Finished Date" := WorkDate();
                     "Scan Finished Time" := Time();
                 end else begin
@@ -185,9 +185,12 @@ table 5594104 "BET FN Pull Back Scan Request"
     {
     }
 
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+
     trigger OnInsert()
     begin
-        "Request Created User" := UserId();
+        "Request Created User" := BETFNHelpersGeneral.ReturnUserId();
         "Request Created Date" := WorkDate();
         "Request Created Time" := Time();
     end;

@@ -63,6 +63,9 @@ table 5079297 "BET FN Package Scan Hdr Arch"
         }
     }
 
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+
     trigger OnDelete()
     var
         BETFNPackageScanLineArch: Record "BET FN Package Scan Line Arch";
@@ -92,7 +95,7 @@ table 5079297 "BET FN Package Scan Hdr Arch"
             repeat
                 BETFNPackageScanLineArch.Init();
                 BETFNPackageScanLineArch.TransferFields(BETFNPackageScanLine);
-                BETFNPackageScanLineArch."Archived by user" := UserId();
+                BETFNPackageScanLineArch."Archived by user" := BETFNHelpersGeneral.ReturnUserId();
                 BETFNPackageScanLineArch."Archived at Date" := WorkDate();
                 BETFNPackageScanLineArch."Archived at Time" := Time();
                 BETFNPackageScanLineArch.Insert();
@@ -102,7 +105,7 @@ table 5079297 "BET FN Package Scan Hdr Arch"
 
         BETFNPackageScanHdrArch.Init();
         BETFNPackageScanHdrArch.TransferFields(BETFNPackageScanHeader);
-        BETFNPackageScanHdrArch."Archived by user" := UserId();
+        BETFNPackageScanHdrArch."Archived by user" := BETFNHelpersGeneral.ReturnUserId();
         BETFNPackageScanHdrArch."Archived at Date" := WorkDate();
         BETFNPackageScanHdrArch."Archived at Time" := Time();
         BETFNPackageScanHdrArch.Insert();

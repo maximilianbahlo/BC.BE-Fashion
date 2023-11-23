@@ -145,7 +145,7 @@ table 5079247 "BET FN Gratification Header"
             NoSeriesMgt_GC.InitSeries(FashionSetup_GT.Gratifications, xRec."No. Series", 0D, "No.", "No. Series");
         end;
         "Creation Date" := WorkDate();
-        "Created by" := UserId();
+        "Created by" := BETFNHelpersGeneral.ReturnUserId();
     end;
 
     trigger OnModify()
@@ -158,6 +158,7 @@ table 5079247 "BET FN Gratification Header"
         GratificationHeader_GT: Record "BET FN Gratification Header";
         GratificationLine_GT: Record "BET FN Gratification Line";
         NoSeriesMgt_GC: Codeunit NoSeriesManagement;
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
     procedure AssistEdit(OldBonus_PT: Record "BET FN Gratification Header"): Boolean
     begin

@@ -312,6 +312,9 @@ table 5594100 "BET FN Pull Back Header"
     {
     }
 
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+
     trigger OnDelete()
     var
         PullBackLocations_LT: Record "BET FN Pull Back From Location";
@@ -350,7 +353,7 @@ table 5594100 "BET FN Pull Back Header"
 
         "Created Date" := WorkDate();
         "Created Time" := Time();
-        "Created by user" := UserId();
+        "Created by user" := BETFNHelpersGeneral.ReturnUserId();
 
         if not UserSetup_LT.Get(UserId()) then
             Clear(UserSetup_LT);

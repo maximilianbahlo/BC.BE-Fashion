@@ -5,6 +5,10 @@
 codeunit 5079400 "BET FN Sales Header Functions"
 {
 
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+
+
 
     procedure InitSalesHeader_FN(var SalesHeader_PT: Record "Sales Header")
     var
@@ -21,7 +25,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
     begin
         // beterna USC 01.02.2018
         // set modification fields
-        SalesHeader_PT."BET FN Last Modn User ID" := UserId();
+        SalesHeader_PT."BET FN Last Modn User ID" := BETFNHelpersGeneral.ReturnUserId();
         SalesHeader_PT."BET FN Last Modification Date" := WorkDate();
         SalesHeader_PT."BET FN Last Modification Time" := Time();
 

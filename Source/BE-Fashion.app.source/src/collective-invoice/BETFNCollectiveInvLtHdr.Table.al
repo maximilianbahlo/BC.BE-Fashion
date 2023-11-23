@@ -82,7 +82,7 @@ table 5407837 "BET FN Collective Inv Lt Hdr"
             begin
                 if Canceled then begin
                     "Cancel DateTime" := CurrentDateTime();
-                    "Cancel User ID" := UserId();
+                    "Cancel User ID" := BETFNHelpersGeneral.ReturnUserId();
                 end else begin
                     "Cancel DateTime" := 0DT;
                     "Cancel User ID" := '';
@@ -156,6 +156,7 @@ table 5407837 "BET FN Collective Inv Lt Hdr"
     var
         FashionSetup_GT: Record "BET FN Fashion Setup";
         NoSeriesManagement_GC: Codeunit NoSeriesManagement;
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
     procedure AssistEdit(OldInvoiceListHeader_PT: Record "BET FN Collective Inv Lt Hdr"): Boolean
     var

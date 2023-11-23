@@ -166,7 +166,7 @@ table 5407724 "BET FN IN SLSRPT Statistic Ent"
             begin
                 //HB SKe 22.02.16.. Ticket #1853
                 if Canceled then begin
-                    "Cancel User" := UserId();
+                    "Cancel User" := BETFNHelpersGeneral.ReturnUserId();
                     "Cancel Date" := Today();
                     "Cancel Time" := Time();
                 end;
@@ -207,6 +207,8 @@ table 5407724 "BET FN IN SLSRPT Statistic Ent"
     fieldgroups
     {
     }
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
     procedure GetSLSRPTQty(var ReplenishmentLine_PTT: Record "BET FN Replenishment Line" temporary; LastInventoryReportDate_P: Date): Decimal
     var

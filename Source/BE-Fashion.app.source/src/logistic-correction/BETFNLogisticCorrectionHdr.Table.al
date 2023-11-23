@@ -217,7 +217,7 @@ table 5407653 "BET FN Logistic Correction Hdr"
         "Posting Date" := WorkDate();
         "Creation Date" := WorkDate();
         "Creation Time" := Time();
-        "Created by User" := UserId();
+        "Created by User" := BETFNHelpersGeneral.ReturnUserId();
 
         //beterna MTH 15.08.18...
         FashionSetup_GT.TestField("Logistic Corr. Reason Code");
@@ -231,6 +231,7 @@ table 5407653 "BET FN Logistic Correction Hdr"
     var
         FashionSetup_GT: Record "BET FN Fashion Setup";
         LogisticCorrectionHeader_GT: Record "BET FN Logistic Correction Hdr";
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
     local procedure TestNoSeries()
     begin

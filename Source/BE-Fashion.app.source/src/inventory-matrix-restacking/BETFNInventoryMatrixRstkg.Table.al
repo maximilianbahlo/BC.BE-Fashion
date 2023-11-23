@@ -1256,7 +1256,7 @@ table 5407802 "BET FN Inventory Matrix Rstkg"
         
           if not PrinterSelection_LT.Get(UserId(),65500) then begin
             PrinterSelection_LT.Reset();
-            PrinterSelection_LT."User ID" := UserId();
+            PrinterSelection_LT."User ID" := BETFNHelpersGeneral.ReturnUserId();
             PrinterSelection_LT."Report ID" := 65500;
             PrinterSelection_LT."Printer Name" := PDFSetup_LT."PDF Printer";
             PrinterSelection_LT.Insert();

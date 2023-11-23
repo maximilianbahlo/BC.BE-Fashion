@@ -168,6 +168,9 @@ table 5407655 "BET FN Posted Logistic Cor Hdr"
     {
     }
 
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+
     trigger OnDelete()
     var
         PostedLogCorrectionLine_LT: Record "BET FN Posted Logistic Cor Ln";
@@ -181,7 +184,7 @@ table 5407655 "BET FN Posted Logistic Cor Hdr"
     begin
         "Posted Date" := WorkDate();
         "Posted Time" := Time();
-        "Posted by User" := UserId();
+        "Posted by User" := BETFNHelpersGeneral.ReturnUserId();
     end;
 
     procedure ShowDimensions()

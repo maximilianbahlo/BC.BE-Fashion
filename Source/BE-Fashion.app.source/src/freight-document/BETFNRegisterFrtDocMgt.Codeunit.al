@@ -6,6 +6,9 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
 {
     TableNo = "BET FN Freight Document Header";
 
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+
     trigger OnRun()
     begin
         Code(Rec);
@@ -90,7 +93,7 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
         FreightDocumentHeaderArchive_PT."Document No." := FreightDocumentHeader_PT."No.";
         FreightDocumentHeaderArchive_PT."Document No. Series" := FreightDocumentHeader_PT."No. Series";
 
-        FreightDocumentHeaderArchive_PT."Registering by User" := UserId();
+        FreightDocumentHeaderArchive_PT."Registering by User" := BETFNHelpersGeneral.ReturnUserId();
         FreightDocumentHeaderArchive_PT."Registering Date" := WorkDate();
         FreightDocumentHeaderArchive_PT."Registering Time" := Time();
 

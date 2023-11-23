@@ -320,6 +320,8 @@ table 5079327 "BET FN Commission Calcu Hdr"
     fieldgroups
     {
     }
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
     trigger OnDelete()
     var
@@ -339,7 +341,7 @@ table 5079327 "BET FN Commission Calcu Hdr"
         NoSeriesManagement_LC: Codeunit NoSeriesManagement;
     begin
         "Creation Date" := WorkDate();
-        "Created by User" := UserId();
+        "Created by User" := BETFNHelpersGeneral.ReturnUserId();
 
         if "No." = '' then begin
             CommissionSetup_LT.Get();

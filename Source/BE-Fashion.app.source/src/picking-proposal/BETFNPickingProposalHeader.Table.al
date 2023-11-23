@@ -309,6 +309,9 @@ table 5232714 "BET FN Picking Proposal Header"
     {
     }
 
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+
     trigger OnDelete()
     var
         PickingProposalMgt_LC: Codeunit "BET FN Picking Proposal Mgt";
@@ -322,7 +325,7 @@ table 5232714 "BET FN Picking Proposal Header"
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
     begin
         "Creation Date" := WorkDate();
-        "Created by User" := UserId();
+        "Created by User" := BETFNHelpersGeneral.ReturnUserId();
         FashionSetup_LT.Get();
         if "No." = '' then begin
             FashionSetup_LT.TestField(Allocations);

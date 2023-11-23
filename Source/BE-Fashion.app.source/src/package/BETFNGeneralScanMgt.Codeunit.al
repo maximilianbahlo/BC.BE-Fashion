@@ -7,6 +7,7 @@ codeunit 5407507 "BET FN General Scan Mgt"
 
 
     var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         IsManualPackage_G: Boolean;
         ShippingUnit_G: Code[20];
         WarehouseActivityNo_G: Code[20];

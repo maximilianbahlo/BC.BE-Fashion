@@ -65,6 +65,7 @@ table 5232610 "BET FN Notification Tmplt Hdr"
     end;
 
     var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         LinkToTxt: Label 'Link to';
         MailWasSentAutomaticallyTxt: Label 'This mail was sent automatically.<br>The legal details are under %1.', Comment = '%1';
 
@@ -122,7 +123,7 @@ table 5232610 "BET FN Notification Tmplt Hdr"
         if NotificationUseSetup_PT."Sender User ID" <> '' then
             SenderUserID_L := NotificationUseSetup_PT."Sender User ID"
         else
-            SenderUserID_L := UserId();
+            SenderUserID_L := BETFNHelpersGeneral.ReturnUserId();
 
         NOTTempReceipassigned_LT.Reset();
         NOTTempReceipassigned_LT.SetRange("Notification Template Code", NotificationUseSetup_PT."Notification Template Code");
@@ -220,7 +221,7 @@ table 5232610 "BET FN Notification Tmplt Hdr"
         if NotificationUseSetup_PT."Sender User ID" <> '' then
             SenderUserID_L := NotificationUseSetup_PT."Sender User ID"
         else
-            SenderUserID_L := UserId();
+            SenderUserID_L := BETFNHelpersGeneral.ReturnUserId();
         SenderUserSetup_LT.Get(SenderUserID_L);
         SenderUserSetup_LT.TestField("E-Mail");
 

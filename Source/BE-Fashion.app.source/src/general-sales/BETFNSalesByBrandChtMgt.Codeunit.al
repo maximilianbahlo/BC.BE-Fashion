@@ -8,6 +8,7 @@ codeunit 5407512 "BET FN Sales By Brand Cht Mgt"
 
     var
         UserChartPeriodSetup_GT: Record "BET FN User Chart Period Setup";
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         TotalSalesLCYTxt: Label 'Total Sales (LCY)';
 
     procedure OnInitPage()
@@ -131,7 +132,7 @@ codeunit 5407512 "BET FN Sales By Brand Cht Mgt"
     local procedure GetChartSetupForCurrentUser()
     begin
         if not UserChartPeriodSetup_GT.Get(UserId()) then begin
-            UserChartPeriodSetup_GT."User ID" := UserId();
+            UserChartPeriodSetup_GT."User ID" := BETFNHelpersGeneral.ReturnUserId();
             UserChartPeriodSetup_GT."Start Date" := WorkDate();
             UserChartPeriodSetup_GT."Period Length" := UserChartPeriodSetup_GT."Period Length"::Week;
             UserChartPeriodSetup_GT.Insert();

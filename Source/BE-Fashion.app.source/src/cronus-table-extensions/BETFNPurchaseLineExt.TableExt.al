@@ -533,7 +533,7 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                         "BET FN Canceled Amount LCY" := 0;
                     end else begin
                         "BET FN Cancel Date" := WorkDate();
-                        "BET FN Cancel User" := UserId();
+                        "BET FN Cancel User" := BETFNHelpersGeneral.ReturnUserId();
                         "BET FN Canceled" := true;
                         "BET FN Canceled Amount LCY" := PurchaseLineFunctions_LC.CalcCanceledAmountLCY_FN(PurchaseLineCopy_LT);
                     end;
@@ -1527,6 +1527,9 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         }
         key("BET FN Key35"; "BET FN Source Entry No", "BET FN Source Type") { }
     }
+
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
     local procedure GetItem_BETFN(var Item_PT: Record Item; ItemNo_P: Code[20])
     begin

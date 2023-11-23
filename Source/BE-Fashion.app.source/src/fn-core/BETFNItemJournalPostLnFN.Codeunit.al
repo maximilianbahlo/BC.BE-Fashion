@@ -37,6 +37,7 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
 
     var
         TempWhseJournalLine_GTT: Record "Warehouse Journal Line" temporary;
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         GlobalItemLedgEntry_G: Integer;
         NextLineNo_G: Integer;
 
@@ -91,7 +92,7 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
             WhseJournalLine_LT."Journal Template Name" := BEWarehouseSetup_LT."MDE Whse. J. Template";
             WhseJournalLine_LT."Journal Batch Name" := BEWarehouseSetup_LT."MDE Whse. J. Batch Name";
 
-            WhseJournalLine_LT."User ID" := UserId();
+            WhseJournalLine_LT."User ID" := BETFNHelpersGeneral.ReturnUserId();
             WhseJournalLine_LT."Whse. Document No." := ItemJnlLine_PT."Document No.";
             WhseJournalLine_LT."BET FN From Item Journal Line" := true;
             WhseJournalLine_LT.Validate("Location Code", Location_LT.Code);
@@ -232,7 +233,7 @@ codeunit 5079440 "BET FN Item Journal Post Ln FN"
         WhseJournalLine_LT."Journal Template Name" := BEWarehouseSetup_LT."MDE Whse. J. Template";
         WhseJournalLine_LT."Journal Batch Name" := BEWarehouseSetup_LT."MDE Whse. J. Batch Name";
 
-        WhseJournalLine_LT."User ID" := UserId();
+        WhseJournalLine_LT."User ID" := BETFNHelpersGeneral.ReturnUserId();
         WhseJournalLine_LT."Whse. Document No." := ItemLedgerEntry_LT."Document No.";
         WhseJournalLine_LT."BET FN From Item Journal Line" := true;
         WhseJournalLine_LT.Validate("Location Code", Location_LT.Code);

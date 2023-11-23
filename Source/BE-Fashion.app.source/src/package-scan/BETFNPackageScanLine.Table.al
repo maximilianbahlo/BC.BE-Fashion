@@ -122,10 +122,13 @@ table 5079299 "BET FN Package Scan Line"
         }
     }
 
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+
     trigger OnInsert()
     begin
         "Created Date" := WorkDate();
         "Created Time" := Time();
-        "Created by user" := UserId();
+        "Created by user" := BETFNHelpersGeneral.ReturnUserId();
     end;
 }

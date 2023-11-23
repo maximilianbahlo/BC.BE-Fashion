@@ -8,6 +8,7 @@ codeunit 5407514 "BET FN Adviced Cubage Cht Mgt"
 
     var
         UserChartPeriodSetup_GT: Record "BET FN User Chart Period Setup";
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         TotalCubageTxt: Label 'Total Cubage';
 
     procedure OnInitPage()
@@ -139,7 +140,7 @@ codeunit 5407514 "BET FN Adviced Cubage Cht Mgt"
     begin
         if not UserChartPeriodSetup_GT.Get(UserId()) then begin
             UserChartPeriodSetup_GT.Init();
-            UserChartPeriodSetup_GT."User ID" := UserId();
+            UserChartPeriodSetup_GT."User ID" := BETFNHelpersGeneral.ReturnUserId();
             UserChartPeriodSetup_GT."Start Date" := WorkDate();
             UserChartPeriodSetup_GT."Period Length" := UserChartPeriodSetup_GT."Period Length"::Week;
             UserChartPeriodSetup_GT.Insert();

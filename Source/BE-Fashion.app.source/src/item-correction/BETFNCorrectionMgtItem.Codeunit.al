@@ -27,6 +27,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                   tabledata "Posted Whse. Shipment Line" = rm;
 
     var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         UpdateTxt: Label 'Update %1', Comment = '%1';
 
     trigger OnRun()
@@ -74,7 +75,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
                         if StartCorrection(CorrectionEntryItem2_LT) then begin
 
                             CorrectionEntryItem2_LT."Correction Done" := true;
-                            CorrectionEntryItem2_LT."Corrcetion Done From User" := UserId();
+                            CorrectionEntryItem2_LT."Corrcetion Done From User" := BETFNHelpersGeneral.ReturnUserId();
                             CorrectionEntryItem2_LT."Corrcetion Done Date" := Today();
                             CorrectionEntryItem2_LT."Corrcetion Done Time" := Time();
                             CorrectionEntryItem2_LT.Modify();

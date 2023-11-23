@@ -334,7 +334,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
                 TestField(Status, Status::Open);
                 TestField("BET FN Prepayment Invoice Pstd", true);
                 if "BET FN Advance Prepayments" then begin
-                    "BET FN Advance Prepayments Frm" := UserId();
+                    "BET FN Advance Prepayments Frm" := BETFNHelpersGeneral.ReturnUserId();
                     "BET FN Advance Prepayments At" := CurrentDateTime();
                 end else begin
                     "BET FN Advance Prepayments Frm" := '';
@@ -654,4 +654,6 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
             ObsoleteTag = '21.1';
         }
     }
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 }

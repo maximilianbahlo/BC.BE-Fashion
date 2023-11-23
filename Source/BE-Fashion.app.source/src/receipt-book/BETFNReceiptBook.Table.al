@@ -228,13 +228,14 @@ table 5079390 "BET FN Receipt Book"
         if "Receipt Date" = 0D then
             "Receipt Date" := WorkDate();
         Time := Time();
-        "User ID" := UserId();
+        "User ID" := BETFNHelpersGeneral.ReturnUserId();
     end;
 
     var
         FashionSetup_GT: Record "BET FN Fashion Setup";
         ReceiptBook_GT: Record "BET FN Receipt Book";
         NoSeriesMgmt_GC: Codeunit NoSeriesManagement;
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
     procedure AssistEdit(OldReceiptBook_PT: Record "BET FN Receipt Book"): Boolean
     begin

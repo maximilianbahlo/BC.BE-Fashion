@@ -371,6 +371,9 @@ table 5079423 "BET FN Package Header Archive"
     {
     }
 
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+
     trigger OnDelete()
     var
         PackageLineArchive_LT: Record "BET FN Package Line Archive";

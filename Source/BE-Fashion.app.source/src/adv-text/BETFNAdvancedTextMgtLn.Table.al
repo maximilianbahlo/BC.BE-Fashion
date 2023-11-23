@@ -50,18 +50,21 @@ table 5232601 "BET FN Advanced Text Mgt Ln"
     {
     }
 
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+
     trigger OnInsert()
     begin
         "Change Date" := Today();
         "Change Time" := Time();
-        "Change User" := UserId();
+        "Change User" := BETFNHelpersGeneral.ReturnUserId();
     end;
 
     trigger OnModify()
     begin
         "Change Date" := Today();
         "Change Time" := Time();
-        "Change User" := UserId();
+        "Change User" := BETFNHelpersGeneral.ReturnUserId();
     end;
 }
 

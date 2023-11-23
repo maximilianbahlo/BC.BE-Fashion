@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079473 "BET FN Identification No Mgt"
 {
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
 
     procedure InsertReservationEntry(Variant_PV: Variant; IdentCard_PT: Record "BET FN Identification Card"; Quantity_P: Decimal)
@@ -152,7 +154,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
 
         ReservationEntry_LT."Quantity Invoiced (Base)" := 0;
         ReservationEntry_LT."Creation Date" := WorkDate();
-        ReservationEntry_LT."Created By" := UserId();
+        ReservationEntry_LT."Created By" := BETFNHelpersGeneral.ReturnUserId();
         ReservationEntry_LT."Source Subtype" := PurchaseLine_PT."Document Type".AsInteger();
         ReservationEntry_LT."Source ID" := PurchaseLine_PT."Document No.";
         ReservationEntry_LT.Description := PurchaseLine_PT.Description;
@@ -270,7 +272,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
 
         ReservationEntry_LT."Quantity Invoiced (Base)" := 0;
         ReservationEntry_LT."Creation Date" := WorkDate();
-        ReservationEntry_LT."Created By" := UserId();
+        ReservationEntry_LT."Created By" := BETFNHelpersGeneral.ReturnUserId();
         ReservationEntry_LT."Source Subtype" := SalesLine_PT."Document Type".AsInteger();
         ReservationEntry_LT."Source ID" := SalesLine_PT."Document No.";
         ReservationEntry_LT.Description := SalesLine_PT.Description;
@@ -356,7 +358,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
         ReservationEntry_LT."Item No." := TransferLine_PT."Item No.";
         ReservationEntry_LT."Reservation Status" := ReservationEntry_LT."Reservation Status"::Surplus;
         ReservationEntry_LT."Creation Date" := WorkDate();
-        ReservationEntry_LT."Created By" := UserId();
+        ReservationEntry_LT."Created By" := BETFNHelpersGeneral.ReturnUserId();
         ReservationEntry_LT."Qty. per Unit of Measure" := TransferLine_PT."Qty. per Unit of Measure";
         ReservationEntry_LT."Variant Code" := TransferLine_PT."Variant Code";
         ReservationEntry_LT."BET FN Size Run" := TransferLine_PT."BET FN Size Run";
@@ -499,7 +501,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
 
         ReservationEntry_LT."Quantity Invoiced (Base)" := 0;
         ReservationEntry_LT."Creation Date" := WorkDate();
-        ReservationEntry_LT."Created By" := UserId();
+        ReservationEntry_LT."Created By" := BETFNHelpersGeneral.ReturnUserId();
         ReservationEntry_LT."Source Subtype" := ItemJournalLine_PT."Entry Type".AsInteger();
         ReservationEntry_LT."Source ID" := ItemJournalLine_PT."Journal Template Name";
         ReservationEntry_LT."Source Type" := Database::"Item Journal Line";
@@ -606,7 +608,7 @@ codeunit 5079473 "BET FN Identification No Mgt"
 
         ReservationEntry_LT."Quantity Invoiced (Base)" := 0;
         ReservationEntry_LT."Creation Date" := WorkDate();
-        ReservationEntry_LT."Created By" := UserId();
+        ReservationEntry_LT."Created By" := BETFNHelpersGeneral.ReturnUserId();
         ReservationEntry_LT."Source Subtype" := ItemJournalLine_PT."Entry Type".AsInteger();
         ReservationEntry_LT."Source ID" := ItemJournalLine_PT."Journal Template Name";
         ReservationEntry_LT."Source Type" := Database::"Item Journal Line";

@@ -1219,6 +1219,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
         TempInventoryMatrix_GTT: Record "BET FN Inventory Matrix Rstkg" temporary;
         Cancel_G: Boolean;
         CollectDelivery_G: Boolean;
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         Field1Visible_G: Boolean;
         Field2Visible_G: Boolean;
         Field3Visible_G: Boolean;
@@ -1768,7 +1769,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
                 InventoryRestackingLines_LT."Size Run" := ItemVariant_LT."BET FN Size Run";
                 InventoryRestackingLines_LT.Size := ItemVariant_LT."BET FN Size";
 
-                InventoryRestackingLines_LT."User ID" := UserId();
+                InventoryRestackingLines_LT."User ID" := BETFNHelpersGeneral.ReturnUserId();
                 InventoryRestackingLines_LT."Creation Date" := WorkDate();
                 InventoryRestackingLines_LT."Creation Time" := Time();
 
@@ -1840,7 +1841,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
                 InventoryRestackingLines2_LT."To Location" := MatrixLine_PT."Location Code";
 
-                InventoryRestackingLines2_LT."User ID" := UserId();
+                InventoryRestackingLines2_LT."User ID" := BETFNHelpersGeneral.ReturnUserId();
                 InventoryRestackingLines2_LT."Creation Date" := WorkDate();
                 InventoryRestackingLines2_LT."Creation Time" := Time();
 

@@ -5,6 +5,9 @@
 codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
 {
 
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+
 
 
     procedure ScannedItemCodeIsValid(var MDEProcess_PT: Record "BET FN MDE Process"; var MDEProcess2_PT: Record "BET FN MDE Process"; Value_P: Text; var ErrorMessage_P: Text; Cancel_P: Boolean): Boolean
@@ -217,7 +220,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         Bin_LT.Get(MDEProcess_PT."Location Code", MDEProcess_PT."Bin Code");
         Bin_LT."BET FN Last Physical Invt Date" := WorkDate();
         Bin_LT."BET FN Last Physical Invt Time" := Time();
-        Bin_LT."BET FN Last Physical Invt User" := UserId();
+        Bin_LT."BET FN Last Physical Invt User" := BETFNHelpersGeneral.ReturnUserId();
         Bin_LT.Modify();
 
         BinContent_LT.Reset();
@@ -380,7 +383,7 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         PhysInvtRecordHeader_LT.Init();
         PhysInvtRecordHeader_LT."Order No." := MDEProcess_PT."Phys. Inventory Order No.";
         PhysInvtRecordHeader_LT."Recording No." := 0;
-        PhysInvtRecordHeader_LT."BET FN User Recorded" := UserId();
+        PhysInvtRecordHeader_LT."BET FN User Recorded" := BETFNHelpersGeneral.ReturnUserId();
         PhysInvtRecordHeader_LT."Date Recorded" := WorkDate();
         PhysInvtRecordHeader_LT."Time Recorded" := Time();
         PhysInvtRecordHeader_LT."Allow Recording Without Order" := true;

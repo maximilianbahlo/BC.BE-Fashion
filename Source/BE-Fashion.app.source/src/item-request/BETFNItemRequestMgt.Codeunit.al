@@ -5,6 +5,7 @@
 codeunit 5079295 "BET FN Item Request Mgt"
 {
     var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         OpenMatrix: Boolean;
 
     /// <summary>
@@ -308,7 +309,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
         // Archive Header
         BETFNItemRequestHeaderArchive.Init();
         BETFNItemRequestHeaderArchive.TransferFields(BETFNItemRequestHeader);
-        BETFNItemRequestHeaderArchive."Archived By" := UserId();
+        BETFNItemRequestHeaderArchive."Archived By" := BETFNHelpersGeneral.ReturnUserId();
         BETFNItemRequestHeaderArchive."Date Archived" := WorkDate();
         BETFNItemRequestHeaderArchive."Time Archived" := Time();
         BETFNItemRequestHeaderArchive."Version No." := GetNextVersionNo(BETFNItemRequestHeader."No.", BETFNItemRequestHeader."Doc. No. Occurrence");

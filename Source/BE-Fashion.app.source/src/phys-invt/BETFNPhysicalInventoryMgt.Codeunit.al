@@ -7,6 +7,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
 
 
     var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         CalledByScheduler_G: Boolean;
         HideDialog_G: Boolean;
         DifferenceDocumentLineAndDocumentNoErr: Label '%1 in Document Line differs from %1 in Document Header', Comment = '%1';
@@ -1286,7 +1287,7 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         PhysInvtRecordingLine_LT."Order No." := PhysInvtRecordingHeader_PT."Order No.";
         PhysInvtRecordingLine_LT."Recording No." := PhysInvtRecordingHeader_PT."Recording No.";
         PhysInvtRecordingLine_LT."Line No." := LineNo_P;
-        PhysInvtRecordingLine_LT."Person Recorded" := UserId();
+        PhysInvtRecordingLine_LT."Person Recorded" := BETFNHelpersGeneral.ReturnUserId();
         PhysInvtRecordingLine_LT."Location Code" := PurchRcptLine_PT."Location Code";
         PhysInvtRecordingLine_LT.Recorded := true;
         PhysInvtRecordingLine_LT.Validate(PhysInvtRecordingLine_LT."Item No.", PurchRcptLine_PT."No.");

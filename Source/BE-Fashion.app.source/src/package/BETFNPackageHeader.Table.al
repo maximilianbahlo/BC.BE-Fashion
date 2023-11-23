@@ -357,7 +357,7 @@ table 5079415 "BET FN Package Header"
             begin
                 if "Label Printed" then begin
                     "Label Printed at Date" := Today();
-                    "Label Printed from User" := UserId();
+                    "Label Printed from User" := BETFNHelpersGeneral.ReturnUserId();
                 end else begin
                     "Label Printed at Date" := 0D;
                     "Label Printed from User" := '';
@@ -460,6 +460,9 @@ table 5079415 "BET FN Package Header"
     {
     }
 
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+
     trigger OnDelete()
     var
         PackageLine_LT: Record "BET FN Package Line";
@@ -482,7 +485,7 @@ table 5079415 "BET FN Package Header"
 
         "Created Date" := WorkDate();
         "Created Time" := Time();
-        "Created by user" := UserId();
+        "Created by user" := BETFNHelpersGeneral.ReturnUserId();
     end;
 
     trigger OnModify()

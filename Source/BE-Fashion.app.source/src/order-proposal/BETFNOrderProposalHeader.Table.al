@@ -291,7 +291,7 @@ table 5232710 "BET FN Order Proposal Header"
         end;
         "Creation Date" := WorkDate();
         "Creation Time" := Time();
-        "User ID" := UserId();
+        "User ID" := BETFNHelpersGeneral.ReturnUserId();
     end;
 
     trigger OnModify()
@@ -303,6 +303,7 @@ table 5232710 "BET FN Order Proposal Header"
     var
         FashionSetup_GT: Record "BET FN Fashion Setup";
         NoSeriesMgt_GC: Codeunit NoSeriesManagement;
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
     procedure AssistEdit(OldOrderProposalHeader_PT: Record "BET FN Order Proposal Header"): Boolean
     var

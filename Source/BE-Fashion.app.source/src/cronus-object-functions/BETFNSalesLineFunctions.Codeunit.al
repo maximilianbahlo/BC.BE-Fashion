@@ -24,10 +24,11 @@ codeunit 5079401 "BET FN Sales Line Functions"
     //                          "ChangeWhseShipmentDateOnSalesLines_FN", "ChangeReturnReason_FN", "GetWeights_FN" aus TAB37 ausgelagert.
     // SKe 30.08.2021 - #14759 Disable cronus availability notification.
 
+    Permissions = TableData "Sales Shipment Line" = rm,
+                  TableData "Return Receipt Line" = rm;
 
-    Permissions = tabledata "Sales Shipment Line" = rm,
-                  tabledata "Return Receipt Line" = rm;
-
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
     procedure AssignHeaderValues_FN(var SalesLine_PT: Record "Sales Line"; SalesHeader_PT: Record "Sales Header")
     begin
@@ -585,7 +586,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
     begin
         // beterna SKe 06.09.2019
         // Set last modification fields
-        SalesLine_PT."BET FN Last Modn User ID" := UserId();
+        SalesLine_PT."BET FN Last Modn User ID" := BETFNHelpersGeneral.ReturnUserId();
         SalesLine_PT."BET FN Last Modification Date" := WorkDate();
         SalesLine_PT."BET FN Last Modification Time" := Time();
     end;

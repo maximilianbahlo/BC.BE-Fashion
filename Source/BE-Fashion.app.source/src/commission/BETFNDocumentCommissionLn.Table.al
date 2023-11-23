@@ -193,7 +193,7 @@ table 5079336 "BET FN Document Commission Ln"
 
             trigger OnValidate()
             begin
-                "Manually Created Line by" := UserId();
+                "Manually Created Line by" := BETFNHelpersGeneral.ReturnUserId();
                 "Manually Created Line at" := WorkDate();
             end;
         }
@@ -223,5 +223,7 @@ table 5079336 "BET FN Document Commission Ln"
     fieldgroups
     {
     }
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 }
 

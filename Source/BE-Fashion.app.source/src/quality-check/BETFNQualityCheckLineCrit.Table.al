@@ -210,6 +210,9 @@ table 5407595 "BET FN Quality Check Line Crit"
     {
     }
 
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+
     local procedure SetChecked(var AssQualityCheckLineCrit_PT: Record "BET FN Quality Check Line Crit")
     begin
         AssQualityCheckLineCrit_PT.Validate(Checked, AssQualityCheckLineCrit_PT."Check o.k." or
@@ -219,7 +222,7 @@ table 5407595 "BET FN Quality Check Line Crit"
         if AssQualityCheckLineCrit_PT.Checked then begin
             AssQualityCheckLineCrit_PT."Check Date" := WorkDate();
             AssQualityCheckLineCrit_PT."Check Time" := Time();
-            AssQualityCheckLineCrit_PT."Checked by User" := UserId();
+            AssQualityCheckLineCrit_PT."Checked by User" := BETFNHelpersGeneral.ReturnUserId();
         end;
     end;
 }

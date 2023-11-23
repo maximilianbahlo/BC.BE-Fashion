@@ -1613,6 +1613,9 @@ table 5138642 "BET FN Planning Document"
     {
     }
 
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+
     trigger OnDelete()
     var
         LevelBuffer_LT: Record "BET FN Planning Doc Lvl Buf";
@@ -1690,7 +1693,7 @@ table 5138642 "BET FN Planning Document"
         "No." := NoSeriesMgt_LC.GetNextNo(PlanSetup_LT."No. Series", 0D, true);
         "Use Global Layout" := true;
         "Layout Template" := PlanSetup_LT."Default Layout Template";
-        "Owner ID" := UserId();
+        "Owner ID" := BETFNHelpersGeneral.ReturnUserId();
 
         //### Gesamtebene einfügen
         PlanDocLevel_LT.Init();
@@ -1813,7 +1816,7 @@ table 5138642 "BET FN Planning Document"
 
     procedure SetChanged()
     begin
-        "User ID" := UserId();
+        "User ID" := BETFNHelpersGeneral.ReturnUserId();
         "Last Alteration" := CurrentDateTime();
     end;
 

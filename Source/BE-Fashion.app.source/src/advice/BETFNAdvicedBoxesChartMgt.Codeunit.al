@@ -8,6 +8,7 @@ codeunit 5407513 "BET FN Adviced Boxes Chart Mgt"
 
     var
         UserChartPeriodSetup_GT: Record "BET FN User Chart Period Setup";
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         TotalBoxesTxt: Label 'Total No. of Boxes';
 
     procedure OnInitPage()
@@ -139,7 +140,7 @@ codeunit 5407513 "BET FN Adviced Boxes Chart Mgt"
     begin
         if not UserChartPeriodSetup_GT.Get(UserId()) then begin
             UserChartPeriodSetup_GT.Init();
-            UserChartPeriodSetup_GT."User ID" := UserId();
+            UserChartPeriodSetup_GT."User ID" := BETFNHelpersGeneral.ReturnUserId();
             UserChartPeriodSetup_GT."Start Date" := WorkDate();
             UserChartPeriodSetup_GT."Period Length" := UserChartPeriodSetup_GT."Period Length"::Week;
             UserChartPeriodSetup_GT.Insert();

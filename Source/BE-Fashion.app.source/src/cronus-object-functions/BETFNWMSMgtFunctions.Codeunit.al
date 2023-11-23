@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079433 "BET FN WMS Mgt Functions"
 {
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
 
     procedure SetIsHandled_FN(var IsHandled_P: Boolean)
@@ -56,7 +58,7 @@ codeunit 5079433 "BET FN WMS Mgt Functions"
         // Übernommen aus TAB5766 "Warehouse Activity Header" OnInsert().
         WarehouseActivityHeader_PT."BET FN Created Date" := WorkDate();
         WarehouseActivityHeader_PT."BET FN Created Time" := Time();
-        WarehouseActivityHeader_PT."BET FN Created By User" := UserId();
+        WarehouseActivityHeader_PT."BET FN Created By User" := BETFNHelpersGeneral.ReturnUserId();
     end;
 
     procedure GetLocationFilterFromWhseEmployee_FN(User_P: Code[50]) LocaFilters_RP: Text

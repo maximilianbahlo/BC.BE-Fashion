@@ -63,6 +63,9 @@ table 5079298 "BET FN Package Scan Header"
         }
     }
 
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+
     trigger OnDelete()
     var
         BETFNPackageScanLine: Record "BET FN Package Scan Line";
@@ -86,6 +89,6 @@ table 5079298 "BET FN Package Scan Header"
 
         "Created Date" := WorkDate();
         "Created Time" := Time();
-        "Created by user" := UserId();
+        "Created by user" := BETFNHelpersGeneral.ReturnUserId();
     end;
 }

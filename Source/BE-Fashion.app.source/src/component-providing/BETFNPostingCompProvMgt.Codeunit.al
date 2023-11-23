@@ -9,6 +9,9 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
     TableNo = "BET FN Post Consumptions";
     Permissions = tabledata "BET FN Post Consumptions" = rm;
 
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+
     trigger OnRun()
     begin
         if PostConsumptions(Rec."Purchase Order No.", Rec."Purch. Rcpt. No.") then begin
@@ -171,7 +174,7 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
             BETFNPostConsumptions.Init();
             BETFNPostConsumptions."Purch. Rcpt. No." := PurchRcpHdrNo;
             BETFNPostConsumptions."Created at" := CurrentDateTime();
-            BETFNPostConsumptions."Created from" := UserId();
+            BETFNPostConsumptions."Created from" := BETFNHelpersGeneral.ReturnUserId();
             BETFNPostConsumptions."Purchase Order No." := PurchaseOrderNo;
             BETFNPostConsumptions.Insert();
         end;

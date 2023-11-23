@@ -4,6 +4,8 @@
 /// </summary>
 codeunit 5079413 "BET FN Whse Activity Ln Funcs"
 {
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
 
     procedure FillFNFieldsInWhseActivLine(WhseActivLine_PT: Record "Warehouse Activity Line"; PostedWhseReceiptLine_PT: Record "Posted Whse. Receipt Line")
@@ -15,7 +17,7 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
         WhseActivLine_PT."BET FN Size Run" := PostedWhseReceiptLine_PT."BET FN Size Run";
         WhseActivLine_PT."BET FN Size" := PostedWhseReceiptLine_PT."BET FN Size";
         WhseActivLine_PT."BET FN EAN Code" := PostedWhseReceiptLine_PT."BET FN EAN Code";
-        WhseActivLine_PT."BET FN Create From User" := UserId();
+        WhseActivLine_PT."BET FN Create From User" := BETFNHelpersGeneral.ReturnUserId();
         WhseActivLine_PT."BET FN Create Date" := WorkDate();
         WhseActivLine_PT."BET FN Create Time" := Time();
         WhseActivLine_PT."BET FN Process Type" := WhseActivLine_PT."BET FN Process Type"::Stacking;
@@ -46,7 +48,7 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
 
         TempWarehouseActivityLine_PT."BET FN Create Date" := WorkDate();
         TempWarehouseActivityLine_PT."BET FN Create Time" := Time();
-        TempWarehouseActivityLine_PT."BET FN Create From User" := UserId();
+        TempWarehouseActivityLine_PT."BET FN Create From User" := BETFNHelpersGeneral.ReturnUserId();
     end;
 
     procedure VerifyFashionAttributes_FN(var WarehouseActivityLine_PT: Record "Warehouse Activity Line"; CalledByFieldNo_P: Integer)

@@ -29,6 +29,7 @@ codeunit 5079459 "BET FN EDI Mgt"
     // BEDAV FL 09.02.17 ARchivierung EDI ERROR Codes inkl. Archiv Datum --> Verwendung in der Löschfunktion
 
     var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         SkipError_G: Boolean;
         SkipGetStamp_G: Boolean;
 
@@ -382,11 +383,15 @@ codeunit 5079459 "BET FN EDI Mgt"
     end;
 
     procedure ConvertInternalDate(InternalDate_P: Date): Text[8]
+    var
+        InternalDateBuffer: Text;
     begin
-        if InternalDate_P <> 0D then
-            exit(Format(Date2DMY(InternalDate_P, 3)) +
-              PadStringfromLeft(Format(Date2DMY(InternalDate_P, 2)), '0', 2) +
-              PadStringfromLeft(Format(Date2DMY(InternalDate_P, 1)), '0', 2))
+        if InternalDate_P <> 0D then begin
+            InternalDateBuffer := Format(Date2DMY(InternalDate_P, 3)) +
+                  PadStringfromLeft(Format(Date2DMY(InternalDate_P, 2)), '0', 2) +
+                  PadStringfromLeft(Format(Date2DMY(InternalDate_P, 1)), '0', 2);
+            exit(CopyStr(InternalDateBuffer, 1, 8));
+        end
         else
             exit('');
     end;
@@ -475,7 +480,19 @@ codeunit 5079459 "BET FN EDI Mgt"
           StrLen(Format(InternalWeight_P * Multiplicator_L, 0, 1)) - (DecLength_L - 3)) + Filler_L);
     end;
 
+    [Obsolete('#28593 Pending - replaced by procedure ConvertOutCharacters2', '23.0')]
     procedure ConvertOutCharacters(var Line_P: Text[1024])
+    begin
+        Line_P := ConvertStr(Line_P, 'Ä', '');
+        Line_P := ConvertStr(Line_P, 'ä', 'õ');
+        Line_P := ConvertStr(Line_P, 'Ö', 'Í');
+        Line_P := ConvertStr(Line_P, 'ö', '÷');
+        Line_P := ConvertStr(Line_P, 'Ü', 'œ');
+        Line_P := ConvertStr(Line_P, 'ü', '³');
+        Line_P := ConvertStr(Line_P, 'ß', '');
+    end;
+
+    procedure ConvertOutCharacters2(var Line_P: Text)
     begin
         Line_P := ConvertStr(Line_P, 'Ä', '');
         Line_P := ConvertStr(Line_P, 'ä', 'õ');
@@ -588,7 +605,7 @@ codeunit 5079459 "BET FN EDI Mgt"
             AddBOM(Line_P);
 
         if ConvertCharacters_P then
-            ConvertOutCharacters(Line_P);
+            ConvertOutCharacters2(Line_P);
 
         exit(true);
     end;
@@ -1707,7 +1724,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                     INORDRSPHeaderArchive_LT.TransferFields(INORDRSPHeader_LT);
                     INORDRSPHeaderArchive_LT."Time Archived" := Time();
                     INORDRSPHeaderArchive_LT."Date Archived" := WorkDate();
-                    INORDRSPHeaderArchive_LT."Archived By" := UserId();
+                    INORDRSPHeaderArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
                     INORDRSPHeaderArchive_LT."Version No." := IntegerBuffer_L + 1;
                     INORDRSPHeaderArchive_LT.Insert();
                 end;
@@ -1727,7 +1744,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                     INORDRSPLineArchive_LT.TransferFields(INORDRSPLine_LT);
                     INORDRSPLineArchive_LT."Time Archived" := Time();
                     INORDRSPLineArchive_LT."Date Archived" := WorkDate();
-                    INORDRSPLineArchive_LT."Archived By" := UserId();
+                    INORDRSPLineArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
                     INORDRSPLineArchive_LT."Version No." := IntegerBuffer_L + 1;
                     INORDRSPLineArchive_LT.Insert();
                 end;
@@ -1745,7 +1762,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                     INDESADVHeaderArchive_LT.TransferFields(INDESADVHeader_LT);
                     INDESADVHeaderArchive_LT."Time Archived" := Time();
                     INDESADVHeaderArchive_LT."Date Archived" := WorkDate();
-                    INDESADVHeaderArchive_LT."Archived By" := UserId();
+                    INDESADVHeaderArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
                     INDESADVHeaderArchive_LT."Version No." := IntegerBuffer_L + 1;
                     INDESADVHeaderArchive_LT.Insert();
                 end;
@@ -1765,7 +1782,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                     INDESADVLineArchive_LT.TransferFields(INDESADVLine_LT);
                     INDESADVLineArchive_LT."Time Archived" := Time();
                     INDESADVLineArchive_LT."Date Archived" := WorkDate();
-                    INDESADVLineArchive_LT."Archived By" := UserId();
+                    INDESADVLineArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
                     INDESADVLineArchive_LT."Version No." := IntegerBuffer_L + 1;
                     INDESADVLineArchive_LT.Insert();
                 end;
@@ -1785,7 +1802,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                     INPRICATLineArchive_LT.TransferFields(INPRICATLine_LT);
                     INPRICATLineArchive_LT."Time Archived" := Time();
                     INPRICATLineArchive_LT."Date Archived" := WorkDate();
-                    INPRICATLineArchive_LT."Archived By" := UserId();
+                    INPRICATLineArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
                     INPRICATLineArchive_LT."Version No." := IntegerBuffer_L + 1;
                     INPRICATLineArchive_LT.Insert();
                 end;
@@ -1803,7 +1820,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                     ININVOICHeaderArchive_LT.TransferFields(ININVOICHeader_LT);
                     ININVOICHeaderArchive_LT."Time Archived" := Time();
                     ININVOICHeaderArchive_LT."Date Archived" := WorkDate();
-                    ININVOICHeaderArchive_LT."Archived By" := UserId();
+                    ININVOICHeaderArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
                     ININVOICHeaderArchive_LT."Version No." := IntegerBuffer_L + 1;
                     ININVOICHeaderArchive_LT.Insert();
                 end;
@@ -1821,7 +1838,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                     ININVOICHeaderExtArchive_LT.TransferFields(ININVOICHeaderExtension_LT);
                     ININVOICHeaderExtArchive_LT."Time Archived" := Time();
                     ININVOICHeaderExtArchive_LT."Date Archived" := WorkDate();
-                    ININVOICHeaderExtArchive_LT."Archived By" := UserId();
+                    ININVOICHeaderExtArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
                     ININVOICHeaderExtArchive_LT."Version No." := IntegerBuffer_L + 1;
                     ININVOICHeaderExtArchive_LT.Insert();
                 end;
@@ -1841,7 +1858,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                     ININVOICLineArchive_LT.TransferFields(ININVOICLine_LT);
                     ININVOICLineArchive_LT."Time Archived" := Time();
                     ININVOICLineArchive_LT."Date Archived" := WorkDate();
-                    ININVOICLineArchive_LT."Archived By" := UserId();
+                    ININVOICLineArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
                     ININVOICLineArchive_LT."Version No." := IntegerBuffer_L + 1;
                     ININVOICLineArchive_LT.Insert();
                 end;
@@ -1859,7 +1876,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                     INORDERSHeaderArchive_LT.TransferFields(INORDERSHeader_LT);
                     INORDERSHeaderArchive_LT."Time Archived" := Time();
                     INORDERSHeaderArchive_LT."Date Archived" := WorkDate();
-                    INORDERSHeaderArchive_LT."Archived By" := UserId();
+                    INORDERSHeaderArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
                     INORDERSHeaderArchive_LT."Version No." := IntegerBuffer_L + 1;
                     INORDERSHeaderArchive_LT.Insert();
                 end;
@@ -1879,7 +1896,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                     INORDERSLineArchive_LT.TransferFields(INORDERSLine_LT);
                     INORDERSLineArchive_LT."Time Archived" := Time();
                     INORDERSLineArchive_LT."Date Archived" := WorkDate();
-                    INORDERSLineArchive_LT."Archived By" := UserId();
+                    INORDERSLineArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
                     INORDERSLineArchive_LT."Version No." := IntegerBuffer_L + 1;
                     INORDERSLineArchive_LT.Insert();
                 end;
@@ -1897,7 +1914,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                     INSLSRPTHeaderArchive_LT.TransferFields(INSLSRPTHeader_LT);
                     INSLSRPTHeaderArchive_LT."Time Archived" := Time();
                     INSLSRPTHeaderArchive_LT."Date Archived" := WorkDate();
-                    INSLSRPTHeaderArchive_LT."Archived By" := UserId();
+                    INSLSRPTHeaderArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
                     INSLSRPTHeaderArchive_LT."Version No." := IntegerBuffer_L + 1;
                     INSLSRPTHeaderArchive_LT.Insert();
                 end;
@@ -1917,7 +1934,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                     INSLSRPTLineArchive_LT.TransferFields(INSLSRPTLine_LT);
                     INSLSRPTLineArchive_LT."Time Archived" := Time();
                     INSLSRPTLineArchive_LT."Date Archived" := WorkDate();
-                    INSLSRPTLineArchive_LT."Archived By" := UserId();
+                    INSLSRPTLineArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
                     INSLSRPTLineArchive_LT."Version No." := IntegerBuffer_L + 1;
                     INSLSRPTLineArchive_LT.Insert();
                 end;
@@ -1935,7 +1952,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                     ININVRPTHeaderArchive_LT.TransferFields(ININVRPTHeader_LT);
                     ININVRPTHeaderArchive_LT."Time Archived" := Time();
                     ININVRPTHeaderArchive_LT."Date Archived" := WorkDate();
-                    ININVRPTHeaderArchive_LT."Archived By" := UserId();
+                    ININVRPTHeaderArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
                     ININVRPTHeaderArchive_LT."Version No." := IntegerBuffer_L + 1;
                     ININVRPTHeaderArchive_LT.Insert();
                 end;
@@ -1955,7 +1972,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                     ININVRPTLineArchive_LT.TransferFields(ININVRPTLine_LT);
                     ININVRPTLineArchive_LT."Time Archived" := Time();
                     ININVRPTLineArchive_LT."Date Archived" := WorkDate();
-                    ININVRPTLineArchive_LT."Archived By" := UserId();
+                    ININVRPTLineArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
                     ININVRPTLineArchive_LT."Version No." := IntegerBuffer_L + 1;
                     ININVRPTLineArchive_LT.Insert();
                 end;
@@ -1982,7 +1999,7 @@ codeunit 5079459 "BET FN EDI Mgt"
                     EDIErrorCodesAssArchive_LT.TransferFields(EDIErrorCodesAssigned_LT);
                     EDIErrorCodesAssArchive_LT."Time Archived" := Time();
                     EDIErrorCodesAssArchive_LT."Date Archived" := WorkDate();
-                    EDIErrorCodesAssArchive_LT."Archived By" := UserId();
+                    EDIErrorCodesAssArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
                     EDIErrorCodesAssArchive_LT."Version No." := IntegerBuffer_L + 1;
 
                     EDIErrorCodesAssArchive_LT.Insert();
@@ -1995,10 +2012,17 @@ codeunit 5079459 "BET FN EDI Mgt"
     end;
 
     procedure PadStringfromLeft(StringToPad_P: Text[250]; Filler_P: Text[1]; Length_P: Integer): Text[250]
+    var
+        StringToPadBuffer: Text;
+        OverflowErr: Label 'The lenght couldn''t be more that 250.';
     begin
-        while StrLen(StringToPad_P) < Length_P do
-            StringToPad_P := Filler_P + StringToPad_P;
+        if Length_P > 250 then
+            Error(OverflowErr);
+        StringToPadBuffer := StringToPad_P;
+        while StrLen(StringToPadBuffer) < Length_P do
+            StringToPadBuffer := Filler_P + StringToPadBuffer;
 
+        StringToPad_P := CopyStr(StringToPadBuffer, 1, 250);
         exit(StringToPad_P);
     end;
 

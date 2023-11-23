@@ -8,6 +8,7 @@ codeunit 5079203 "BET FN Advice Mgt"
 
     var
         WhseReceiptHeader_GT: Record "Warehouse Receipt Header";
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         IsCalledFromWhseRcptPosting_G: Boolean;
 
     // Start Avis erstellen
@@ -50,7 +51,7 @@ codeunit 5079203 "BET FN Advice Mgt"
         end;
 
         PostedWhseReceiptHeader_LT."BET FN Advice Created" := true;
-        PostedWhseReceiptHeader_LT."BET FN Advice Created From" := UserId();
+        PostedWhseReceiptHeader_LT."BET FN Advice Created From" := BETFNHelpersGeneral.ReturnUserId();
         PostedWhseReceiptHeader_LT."BET FN Advice Created Date" := WorkDate();
         PostedWhseReceiptHeader_LT."BET FN Advice Created Time" := Time();
         PostedWhseReceiptHeader_LT."BET FN Advice No" := AdviceHeader_LT."No.";
@@ -85,7 +86,7 @@ codeunit 5079203 "BET FN Advice Mgt"
             BETFNAdviceHeader.Insert(true);
 
             BETFNAdviceHeader."Creation Date" := WorkDate();
-            BETFNAdviceHeader."Created by User" := UserId();
+            BETFNAdviceHeader."Created by User" := BETFNHelpersGeneral.ReturnUserId();
             BETFNAdviceHeader."Location Code" := PostedWhseReceiptHeader."Location Code";
             BETFNAdviceHeader."Vendor Shipment No." := PostedWhseReceiptHeader."Vendor Shipment No.";
             BETFNAdviceHeader."Vendor Invoice No." := PostedWhseReceiptHeader."BET FN Vendor Invoice No";
@@ -852,7 +853,7 @@ codeunit 5079203 "BET FN Advice Mgt"
             if not AdviceHeader_LT.Canceled then begin
                 AdviceHeader_LT.Canceled := true;
                 AdviceHeader_LT."Cancel Date" := WorkDate();
-                AdviceHeader_LT."Canceled by" := UserId();
+                AdviceHeader_LT."Canceled by" := BETFNHelpersGeneral.ReturnUserId();
                 AdviceHeader_LT.Modify();
 
                 DeleteWhseRequest(AdviceHeader_LT);
@@ -916,7 +917,7 @@ codeunit 5079203 "BET FN Advice Mgt"
 
         BETFNPostedAdviceHeader."Source Advice No." := AdviceHeader."No.";
         BETFNPostedAdviceHeader."Creation Date" := WorkDate();
-        BETFNPostedAdviceHeader."Created by User" := UserId();
+        BETFNPostedAdviceHeader."Created by User" := BETFNHelpersGeneral.ReturnUserId();
         BETFNPostedAdviceHeader.Insert();
 
         BETFNAdviceLine.Reset();
@@ -936,7 +937,7 @@ codeunit 5079203 "BET FN Advice Mgt"
 
         if Finish then begin
             BETFNPostedAdviceHeader.Finished := Finish;
-            BETFNPostedAdviceHeader."Finished from User" := UserId();
+            BETFNPostedAdviceHeader."Finished from User" := BETFNHelpersGeneral.ReturnUserId();
             BETFNPostedAdviceHeader."Finished at Date" := WorkDate();
             BETFNPostedAdviceHeader."Finished at Time" := Time();
             BETFNPostedAdviceHeader."Posting Date" := BETFNPostedAdviceHeader."Finished at Date"; //Für NAVIGATE

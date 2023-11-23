@@ -162,6 +162,9 @@ table 5079308 "BET FN Posting Order Cor Hdr"
     {
     }
 
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+
     trigger OnDelete()
     var
         PostCorrDocLine_LT: Record "BET FN Posting Order Cor Ln";
@@ -174,7 +177,7 @@ table 5079308 "BET FN Posting Order Cor Hdr"
     begin
         "Creation Date" := WorkDate();
         "Creation Time" := Time();
-        "Created by" := UserId();
+        "Created by" := BETFNHelpersGeneral.ReturnUserId();
     end;
 }
 

@@ -6,6 +6,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
 {
     // TODO
     var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         BETFNMDEGeneralMgtGlobal: Codeunit "BET FN MDE General Mgt";
 
     trigger OnRun()
@@ -647,7 +648,7 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         BETFNMDEPostDocuments.FillWarehouseJournalLineFromBinContent(BinContent, WarehouseJournalLine, BinContent."Bin Code", Location."Adjustment Bin Code");
         WarehouseJournalLine.Validate("Entry Type", WarehouseJournalLine."Entry Type"::Movement);
         WarehouseJournalLine."Whse. Document No." := 'Stock-Out';
-        WarehouseJournalLine."User ID" := UserId();
+        WarehouseJournalLine."User ID" := BETFNHelpersGeneral.ReturnUserId();
         WhseJnlRegisterLine.Run(WarehouseJournalLine);
     end;
 

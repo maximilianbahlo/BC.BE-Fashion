@@ -8,6 +8,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
 
     var
         SalesBonus_LT: Record "BET FN Sales Bonus";
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
     procedure FillFNFieldsInInsertCapValueEntry(var ValueEntry_PT: Record "Value Entry"; ItemJnlLine_PT: Record "Item Journal Line")
     begin
@@ -118,7 +119,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
 
         PhysInvtLedgEntry_PT."BET FN Journal Template Name" := ItemJournalLine_PT."Journal Template Name";
         PhysInvtLedgEntry_PT."BET FN Journal Line No" := ItemJournalLine_PT."Line No.";
-        PhysInvtLedgEntry_PT."User ID" := UserId();
+        PhysInvtLedgEntry_PT."User ID" := BETFNHelpersGeneral.ReturnUserId();
 
     end;
 
@@ -322,7 +323,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
             SalesBonusEntry_LT."Document No." := ItemJournalLine_PT."Document No.";
             SalesBonusEntry_LT."Location Code" := ItemJournalLine_PT."Location Code";
             SalesBonusEntry_LT."Salespers./Purch. Code" := ItemJournalLine_PT."Salespers./Purch. Code";
-            SalesBonusEntry_LT."User ID" := UserId();
+            SalesBonusEntry_LT."User ID" := BETFNHelpersGeneral.ReturnUserId();
             SalesBonusEntry_LT."External Document No." := ItemJournalLine_PT."External Document No.";
             SalesBonusEntry_LT."Serial No." := ValueEntry_PT."BET FN Serial No";
             // beterna DAN 06.04.16 vom Wertposten

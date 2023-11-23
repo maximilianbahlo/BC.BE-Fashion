@@ -170,6 +170,9 @@ table 5079416 "BET FN Package Line"
     {
     }
 
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+
     trigger OnInsert()
     var
         PackageHeader_LT: Record "BET FN Package Header";
@@ -178,7 +181,7 @@ table 5079416 "BET FN Package Line"
         PackageHeader_LT.TestField(Status, PackageHeader_LT.Status::Open);
         "Shipment No." := PackageHeader_LT."Shipment No.";
 
-        "Create from User" := UserId();
+        "Create from User" := BETFNHelpersGeneral.ReturnUserId();
         "Create at Date" := WorkDate();
         "Create at Time" := Time();
     end;

@@ -342,13 +342,15 @@ table 5079418 "BET FN Advice Header"
             MaintainSiftIndex = false;
         }
     }
-
     fieldgroups
     {
         fieldgroup(DropDown; "No.", "Vendor Shipment No.", "Expected Receipt Date", "Target Location Code")
         {
         }
     }
+
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
     trigger OnDelete()
     var
@@ -369,7 +371,7 @@ table 5079418 "BET FN Advice Header"
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
     begin
         "Creation Date" := WorkDate();
-        "Created by User" := UserId();
+        "Created by User" := BETFNHelpersGeneral.ReturnUserId();
 
         if "No." = '' then begin
             FashionSetup_LT.Get();

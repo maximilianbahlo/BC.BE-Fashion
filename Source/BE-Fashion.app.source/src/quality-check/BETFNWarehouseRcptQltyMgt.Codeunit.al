@@ -5,6 +5,8 @@
 codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
 {
 
+    var
+        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
     procedure CreateQualityCheckDocumentFromPostedWhseReceipt(PostedWhseReceiptHeader_PT: Record "Posted Whse. Receipt Header")
     var
@@ -215,7 +217,7 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
         QualityCheckHeader_LT."QM Released (Yes/No)" := true;
         QualityCheckHeader_LT."QM Released Date" := Today();
         QualityCheckHeader_LT."QM Released Time" := Time();
-        QualityCheckHeader_LT."QM Released User" := UserId();
+        QualityCheckHeader_LT."QM Released User" := BETFNHelpersGeneral.ReturnUserId();
         QualityCheckHeader_LT.Modify();
 
         QualityCheckLine_LT.Reset();
@@ -236,7 +238,7 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
             QualityCheckHeader_PT.Finished := true;
             QualityCheckHeader_PT."Finishing Date" := Today();
             QualityCheckHeader_PT."Finishing Time" := Time();
-            QualityCheckHeader_PT."Finished by User" := UserId();
+            QualityCheckHeader_PT."Finished by User" := BETFNHelpersGeneral.ReturnUserId();
             QualityCheckHeader_PT.Modify();
         end;
     end;
