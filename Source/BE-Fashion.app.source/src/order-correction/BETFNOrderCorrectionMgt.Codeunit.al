@@ -503,6 +503,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         a: Integer;
         Count1: Integer;
         Count2: Integer;
+        IsHandled: Boolean;
         CorrectionSalesLinesLbl: Label 'Correction Sales Lines #1######## @2@@@@@@@@@@@@@@@@@@', Comment = '%1';
     begin
         if not OrderCorrectionHeader_PT."Process Sales Orders" then
@@ -565,30 +566,33 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                                 SalesLine2_LT.Validate("BET FN Cancel Reason Code", OrderCorrectionHeader_PT."Cancel Reason Code");
 
                                 if OrderCorrectionLine_PT.Type = OrderCorrectionLine_PT.Type::Substitute then begin
-                                    // Ursprungsartikel Prüfung ob Standardartikel
-                                    NewItem_LT.Get(OrderCorrectionLine_PT."Substitute Item No.");
-                                    if NewItem_LT."BET FN Identification Nos Type" <> NewItem_LT."BET FN Identification Nos Type"::Default then
-                                        OrderCorrectionLine_PT.TestField("Substitute Variant Code");
+                                    OnBeforeCreateSubstituteSalesLine(OrderCorrectionLine_PT, SalesLine2_LT, IsHandled);
+                                    IF not IsHandled then begin
+                                        // Ursprungsartikel Prüfung ob Standardartikel
+                                        NewItem_LT.Get(OrderCorrectionLine_PT."Substitute Item No.");
+                                        if NewItem_LT."BET FN Identification Nos Type" <> NewItem_LT."BET FN Identification Nos Type"::Default then
+                                            OrderCorrectionLine_PT.TestField("Substitute Variant Code");
 
-                                    Clear(NewSalesLine_LT);
-                                    NewSalesLine_LT.Init();
-                                    NewSalesLine_LT."Document Type" := SalesLine_LT."Document Type";
-                                    NewSalesLine_LT."Document No." := SalesLine_LT."Document No.";
-                                    NewSalesLine_LT."Line No." := GetNewLineNo(Database::"Sales Line", SalesLine_LT."Document Type",
-                                                                               SalesLine_LT."Document No.", SalesLine_LT."Line No.");
-                                    NewSalesLine_LT.Validate(Type, SalesLine_LT.Type);
-                                    NewSalesLine_LT.Validate("No.", OrderCorrectionLine_PT."Substitute Item No.");
-                                    NewSalesLine_LT.Validate("Variant Code", OrderCorrectionLine_PT."Substitute Variant Code");
-                                    NewSalesLine_LT.Validate("Location Code", NewSalesLine_LT."Location Code");
-                                    NewSalesLine_LT.Validate(Quantity, QuantityToCancel_L);
-                                    if OrderCorrectionHeader_PT."By Substitute Save Price/Disc" then begin //BEDAV SF 22.02.16
-                                        NewSalesLine_LT.Validate("Unit Price", SalesLine_LT."Unit Price");
-                                        NewSalesLine_LT.Validate("Line Discount %", SalesLine_LT."Line Discount %");
-                                    end;//BEDAV SF 22.02.16
-                                    NewSalesLine_LT.Insert(true);
-                                    OnInsertTextCodeInSalesLine(SalesLine_LT);
-                                    CorrTextCopyToSalesItem(OrderCorrectionLine_PT, SalesLine_LT);
-                                    CorrTextCopyToSalesSubs(OrderCorrectionLine_PT, NewSalesLine_LT);
+                                        Clear(NewSalesLine_LT);
+                                        NewSalesLine_LT.Init();
+                                        NewSalesLine_LT."Document Type" := SalesLine_LT."Document Type";
+                                        NewSalesLine_LT."Document No." := SalesLine_LT."Document No.";
+                                        NewSalesLine_LT."Line No." := GetNewLineNo(Database::"Sales Line", SalesLine_LT."Document Type",
+                                                                                   SalesLine_LT."Document No.", SalesLine_LT."Line No.");
+                                        NewSalesLine_LT.Validate(Type, SalesLine_LT.Type);
+                                        NewSalesLine_LT.Validate("No.", OrderCorrectionLine_PT."Substitute Item No.");
+                                        NewSalesLine_LT.Validate("Variant Code", OrderCorrectionLine_PT."Substitute Variant Code");
+                                        NewSalesLine_LT.Validate("Location Code", NewSalesLine_LT."Location Code");
+                                        NewSalesLine_LT.Validate(Quantity, QuantityToCancel_L);
+                                        if OrderCorrectionHeader_PT."By Substitute Save Price/Disc" then begin //BEDAV SF 22.02.16
+                                            NewSalesLine_LT.Validate("Unit Price", SalesLine_LT."Unit Price");
+                                            NewSalesLine_LT.Validate("Line Discount %", SalesLine_LT."Line Discount %");
+                                        end;//BEDAV SF 22.02.16
+                                        NewSalesLine_LT.Insert(true);
+                                        OnInsertTextCodeInSalesLine(SalesLine_LT);
+                                        CorrTextCopyToSalesItem(OrderCorrectionLine_PT, SalesLine_LT);
+                                        CorrTextCopyToSalesSubs(OrderCorrectionLine_PT, NewSalesLine_LT);
+                                    end;
                                 end;
                             end;
                         OrderCorrectionLine_PT.Type::"New Shipment Date":
@@ -605,7 +609,9 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                         SalesLine2_LT.Validate("Unit Price", OldSalesLine_LT."Unit Price");
                     if SalesLine2_LT."Line Discount %" <> OldSalesLine_LT."Line Discount %" then
                         SalesLine2_LT.Validate("Line Discount %", OldSalesLine_LT."Line Discount %");
+                    OnBeforeModifySalesLine(OrderCorrectionLine_PT, SalesLine2_LT, NewSalesLine_LT);
                     SalesLine2_LT.Modify();
+                    OnAfterModifySalesLine(OrderCorrectionLine_PT, SalesLine2_LT, NewSalesLine_LT);
 
                     EntriesExisting_P := true;
 
@@ -682,6 +688,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         PostOrderCorrectionEntry_LT.Quantity := Qty_P;
         PostOrderCorrectionEntry_LT."Source Doc. Quantity Canceled" := CanceldeQty_P;
         PostOrderCorrectionEntry_LT."Shipment Date" := OldShipmentDate_P;
+        OnBeforeInsertPostOrderCorrectionEntry(PostOrderCorrectionEntry_LT, OrderCorrectionLine_PT);
         PostOrderCorrectionEntry_LT.Insert(true);
     end;
 
@@ -788,7 +795,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         SalesCommentLine_LT.SetRange("No.", OrderCorrectionLine_PT."Document No.");
         SalesCommentLine_LT.SetRange("Document Line No.", OrderCorrectionLine_PT."Line No.");
         SalesCommentLine_LT.FilterGroup(0);
-        Page.Run(Page::"Sales Comment Sheet", SalesCommentLine_LT);
+        Page.Run(Page::"BET FN Order Cor Comments", SalesCommentLine_LT);
     end;
 
     procedure CorrLineTextExistSubst(OrderCorrectionLine_PT: Record "BET FN Order Correction Line"): Boolean
@@ -810,7 +817,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         SalesCommentLine_LT.SetRange("No.", OrderCorrectionLine_PT."Document No.");
         SalesCommentLine_LT.SetRange("Document Line No.", OrderCorrectionLine_PT."Line No.");
         SalesCommentLine_LT.FilterGroup(0);
-        Page.Run(Page::"Sales Comment Sheet", SalesCommentLine_LT);
+        Page.Run(Page::"BET FN Order Cor Comments", SalesCommentLine_LT);
     end;
 
     procedure CorrLineTextDelete(OrderCorrectionLine_PT: Record "BET FN Order Correction Line")
@@ -833,7 +840,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         SalesCommentLine_LT.SetRange("No.", PostOrderCorrectionLine_PT."Document No.");
         SalesCommentLine_LT.SetRange("Document Line No.", PostOrderCorrectionLine_PT."Line No.");
         SalesCommentLine_LT.FilterGroup(0);
-        Page.Run(0, SalesCommentLine_LT);
+        Page.Run(Page::"BET FN Order Cor Comments", SalesCommentLine_LT);
     end;
 
     procedure PstCorrLineTextShowSubs(PostOrderCorrectionLine_PT: Record "BET FN Posting Order Cor Ln")
@@ -845,7 +852,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         SalesCommentLine_LT.SetRange("No.", PostOrderCorrectionLine_PT."Document No.");
         SalesCommentLine_LT.SetRange("Document Line No.", PostOrderCorrectionLine_PT."Line No.");
         SalesCommentLine_LT.FilterGroup(0);
-        Page.Run(0, SalesCommentLine_LT);
+        Page.Run(Page::"BET FN Order Cor Comments", SalesCommentLine_LT);
     end;
 
     procedure PstCorrLineTextDelete(PostOrderCorrectionLine_PT: Record "BET FN Posting Order Cor Ln")
@@ -1053,6 +1060,26 @@ codeunit 5079261 "BET FN Order Correction Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnInsertTextCodeInSalesLine(var SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifySalesLine(OrderCorrectionLine: Record "BET FN Order Correction Line"; var SalesLine2: Record "Sales Line"; var NewSalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterModifySalesLine(OrderCorrectionLine: Record "BET FN Order Correction Line"; var SalesLine2: Record "Sales Line"; var NewSalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateSubstituteSalesLine(OrderCorrectionLine: Record "BET FN Order Correction Line"; var SalesLine2: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertPostOrderCorrectionEntry(var BETFNPostingOrderCorEnt: Record "BET FN Posting Order Cor Ent"; OrderCorrectionLine: Record "BET FN Order Correction Line")
     begin
     end;
 
