@@ -183,9 +183,14 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
         if IsHandled then
             exit;
 
-        OrderProposalHeader_PT.TestField(OrderProposalHeader_PT."No.");
-        OrderProposalHeader_PT.TestField(OrderProposalHeader_PT."Sales Orders until Ship.-Date");
-        OrderProposalHeader_PT.TestField(OrderProposalHeader_PT."Purch.-Orders until Rcpt.-Date");
+        IsHandled := false;
+        OnBeforeTestFields(OrderProposalHeader_PT, IsHandled);
+        if not IsHandled then begin
+            OrderProposalHeader_PT.TestField(OrderProposalHeader_PT."No.");
+            OrderProposalHeader_PT.TestField(OrderProposalHeader_PT."Sales Orders until Ship.-Date");
+            OrderProposalHeader_PT.TestField(OrderProposalHeader_PT."Purch.-Orders until Rcpt.-Date");
+        end;
+
         OrderProposalLine_LT.SetRange("Order Proposal No.", OrderProposalHeader_PT."No.");
         if OrderProposalLine_LT.IsEmpty() then
             OrderProposalHeader_PT.Status := OrderProposalHeader_PT.Status::New;
@@ -711,5 +716,9 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeTestFields(var BETFNOrderProposalHeader: Record "BET FN Order Proposal Header"; var IsHandled: Boolean)
+    begin
+    end;
 }
 
