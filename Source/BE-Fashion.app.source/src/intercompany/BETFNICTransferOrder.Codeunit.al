@@ -309,6 +309,10 @@ codeunit 5079254 "BET FN IC Transfer Order"
         WarehouseRequiredLbl: Label 'Warehouse %1 is required for %2 = %3.', Comment = '%1 Dialog Text, %2 Transfer Line No Caption, %3 Transfer Line No';
         InformationMayBeDisregardedLbl: Label '\The entered information may be disregarded by warehouse operations.';
     begin
+        OnBeforeCheckWarehouse(TransferLine, Location, Receive, IsHandled);
+        if IsHandled then
+            exit;
+
         if Location."Directed Put-away and Pick" then begin
             ShowDialog := ShowDialog::Error;
 
@@ -586,6 +590,11 @@ codeunit 5079254 "BET FN IC Transfer Order"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterModifySalesHeader(var SalesHeader: Record "Sales Header"; TransferShipmentHeader: Record "Transfer Shipment Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckWarehouse(TransferLine: Record "Transfer Line"; Location: Record Location; Receive: Boolean; var IsHandled: Boolean)
     begin
     end;
 }
