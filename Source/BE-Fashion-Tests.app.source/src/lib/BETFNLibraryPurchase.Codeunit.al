@@ -478,8 +478,10 @@ codeunit 92006 "BET FN Library - Purchase"
     end;
 
     procedure CreateVendorNo(): Code[20]
+    var
+        BETFNPostingGroupHelper: Codeunit "BET FN Posting Group Helper";
     begin
-        exit(LibraryPurchase.CreateVendorWithVATBusPostingGroup('NATIONAL'));
+        exit(LibraryPurchase.CreateVendorWithVATBusPostingGroup(BETFNPostingGroupHelper.GetDefaultVendorVATBusPostingGroup()));
     end;
 
     [IntegrationEvent(false, false)]

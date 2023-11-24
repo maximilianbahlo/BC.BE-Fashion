@@ -797,8 +797,10 @@ codeunit 92000 "BET FN Library - Sales"
     end;
 
     procedure CreateCustomerNo(): Code[20]
+    var
+        BETFNPostingGroupHelper: Codeunit "BET FN Posting Group Helper";
     begin
-        exit(LibrarySales.CreateCustomerWithVATBusPostingGroup('NATIONAL'));
+        exit(LibrarySales.CreateCustomerWithVATBusPostingGroup(BETFNPostingGroupHelper.GetDefaultCustomerVATBusPostingGroup()));
     end;
 }
 

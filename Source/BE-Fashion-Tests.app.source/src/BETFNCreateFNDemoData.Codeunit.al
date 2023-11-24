@@ -115,6 +115,9 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         if not CompanyInformation.Get() then
             CompanyInformation.Insert();
+
+        if not BETFNItemRequestSetup.Get() then
+            BETFNItemRequestSetup.Insert();
     end;
 
     local procedure CreateUnitOfMeasureCodes()

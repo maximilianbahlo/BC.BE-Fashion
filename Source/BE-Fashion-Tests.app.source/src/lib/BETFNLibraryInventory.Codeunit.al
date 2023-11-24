@@ -21,6 +21,7 @@ codeunit 92001 "BET FN Library - Inventory"
         BETFNSeason: Record "BET FN Season";
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
+        BETFNPostingGroupHelper: Codeunit "BET FN Posting Group Helper";
         RandomRetailSalesPrice: Decimal;
         RandomWSSalesPrice: Decimal;
         IsHandled: Boolean;
@@ -34,10 +35,7 @@ codeunit 92001 "BET FN Library - Inventory"
             Item."Description 2" := CopyStr(LibraryRandom.RandText(MaxStrLen(Item."Description 2")), 1, MaxStrLen(Item."Description 2"));
 
             // Fashion AG Buchungsgruppen
-            Item.Validate("Gen. Prod. Posting Group", 'HANDEL');
-            Item.Validate("VAT Prod. Posting Group", 'VAT19');
-            Item.Validate("VAT Bus. Posting Gr. (Price)", 'NATIONAL');
-            Item.Validate("Inventory Posting Group", '1');
+            BETFNPostingGroupHelper.SetDefaultPostingGroupsToItem(Item);
 
             // LibraryERM.CreateVATPostingSetupWithAccounts(VATPostingSetup, VATPostingSetup."VAT Calculation Type"::"Normal VAT", 19);
             // LibraryERM.FindGeneralPostingSetup(GeneralPostingSetup);
@@ -69,6 +67,7 @@ codeunit 92001 "BET FN Library - Inventory"
             Item."Last Direct Cost" := Item."Unit Cost";
             // Item.Validate("Price Includes VAT", true);
             Item."Price Includes VAT" := true;
+            OnCreateItemFNBeforeModifyItem(Item);
             Item.Modify(true);
         end;
 
@@ -311,6 +310,7 @@ codeunit 92001 "BET FN Library - Inventory"
         ItemCategory.Validate("BET FN Def Gen Prod Post Gr", Item."Gen. Prod. Posting Group");
         ItemCategory.Validate("BET FN Def Inventory Post Gr", Item."Inventory Posting Group");
         ItemCategory.Validate("BET FN Def VAT Bus Post Gr Pr", Item."VAT Bus. Posting Gr. (Price)");
+        OnCreateFullItemCategoryForItemBeforeModify(ItemCategory);
         ItemCategory.Modify(true);
     end;
 
@@ -319,15 +319,14 @@ codeunit 92001 "BET FN Library - Inventory"
     /// </summary>
     procedure CreateFullItemCategory(var ItemCategory: Record "Item Category")
     var
+        BETFNPostingGroupHelper: Codeunit "BET FN Posting Group Helper";
         IsHandled: Boolean;
     begin
         CreateItemCategory(ItemCategory);
         IsHandled := false;
         OnBeforeValidateItemCategories(ItemCategory, IsHandled);
         if not IsHandled then begin
-            ItemCategory.Validate("BET FN Def Gen Prod Post Gr", 'BET FN HANDEL');
-            ItemCategory.Validate("BET FN Def Inventory Post Gr", '1');
-            ItemCategory.Validate("BET FN Def VAT Bus Post Gr Pr", 'NATIONAL');
+            BETFNPostingGroupHelper.SetDefaultPostinggroupsToItemCategory(ItemCategory);
             ItemCategory.Modify(true);
         end;
     end;
@@ -982,6 +981,16 @@ codeunit 92001 "BET FN Library - Inventory"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateAdvancedTextMgtHdrs(var BETFNAdvancedTextMgtHdr: Record "BET FN Advanced Text Mgt Hdr"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateItemFNBeforeModifyItem(var Item: Record Item)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateFullItemCategoryForItemBeforeModify(var ItemCategory: Record "Item Category")
     begin
     end;
 
