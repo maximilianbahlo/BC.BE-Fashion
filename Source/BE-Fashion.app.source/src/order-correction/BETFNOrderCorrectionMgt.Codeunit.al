@@ -4,8 +4,6 @@
 /// </summary>
 codeunit 5079261 "BET FN Order Correction Mgt"
 {
-
-
     var
         TempSalesHeader_GTT: Record "Sales Header" temporary;
         LastCorrectionEntryNo_G: Integer;
@@ -353,7 +351,13 @@ codeunit 5079261 "BET FN Order Correction Mgt"
     end;
 
     procedure FilterSalesLines(OrderCorrectionHeader_PT: Record "BET FN Order Correction Header"; OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; var SalesLine_PT: Record "Sales Line")
+    var
+        IsHandled: Boolean;
     begin
+        OnBeforeFilterSalesLines(OrderCorrectionHeader_PT, OrderCorrectionLine_PT, SalesLine_PT, IsHandled);
+        if IsHandled then
+            exit;
+
         SalesLine_PT.Reset();
         SalesLine_PT.SetCurrentKey("No.", "Variant Code");
         SalesLine_PT.SetRange("Document Type", SalesLine_PT."Document Type"::Order);
@@ -378,6 +382,8 @@ codeunit 5079261 "BET FN Order Correction Mgt"
 
         if (OrderCorrectionHeader_PT."From Order No." <> '') and (OrderCorrectionHeader_PT."To Order No." <> '') then
             SalesLine_PT.SetRange("Document No.", OrderCorrectionHeader_PT."From Order No.", OrderCorrectionHeader_PT."To Order No.");
+
+        OnAfterFilterSalesLines(OrderCorrectionHeader_PT, OrderCorrectionLine_PT, SalesLine_PT);
     end;
 
     procedure PostDocument(OrderCorrectionHeader_PT: Record "BET FN Order Correction Header"; AskQuestion_P: Boolean)
@@ -563,12 +569,16 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                         OrderCorrectionLine_PT.Type::Substitute,
                         OrderCorrectionLine_PT.Type::Cancel:
                             begin
-                                SalesLine2_LT.Validate("BET FN Canceled Quantity", SalesLine2_LT."BET FN Canceled Quantity" + QuantityToCancel_L);
-                                SalesLine2_LT.Validate("BET FN Cancel Reason Code", OrderCorrectionHeader_PT."Cancel Reason Code");
+                                OnBeforeCancelSalesLine(OrderCorrectionLine_PT, SalesLine2_LT, IsHandled);
+                                if not IsHandled then begin
+                                    SalesLine2_LT.Validate("BET FN Canceled Quantity", SalesLine2_LT."BET FN Canceled Quantity" + QuantityToCancel_L);
+                                    SalesLine2_LT.Validate("BET FN Cancel Reason Code", OrderCorrectionHeader_PT."Cancel Reason Code");
+                                end;
+                                OnAfterCancelSalesLine(OrderCorrectionLine_PT, SalesLine2_LT);
 
                                 if OrderCorrectionLine_PT.Type = OrderCorrectionLine_PT.Type::Substitute then begin
                                     OnBeforeCreateSubstituteSalesLine(OrderCorrectionLine_PT, SalesLine2_LT, IsHandled);
-                                    IF not IsHandled then begin
+                                    if not IsHandled then begin
                                         // Ursprungsartikel Prüfung ob Standardartikel
                                         NewItem_LT.Get(OrderCorrectionLine_PT."Substitute Item No.");
                                         if NewItem_LT."BET FN Identification Nos Type" <> NewItem_LT."BET FN Identification Nos Type"::Default then
@@ -594,6 +604,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                                         CorrTextCopyToSalesItem(OrderCorrectionLine_PT, SalesLine_LT);
                                         CorrTextCopyToSalesSubs(OrderCorrectionLine_PT, NewSalesLine_LT);
                                     end;
+                                    OnAfterCreateSubstituteSalesLine(OrderCorrectionLine_PT, SalesLine2_LT, NewSalesLine_LT);
                                 end;
                             end;
                         OrderCorrectionLine_PT.Type::"New Shipment Date":
@@ -1081,6 +1092,31 @@ codeunit 5079261 "BET FN Order Correction Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertPostOrderCorrectionEntry(var BETFNPostingOrderCorEnt: Record "BET FN Posting Order Cor Ent"; OrderCorrectionLine: Record "BET FN Order Correction Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterSalesLines(OrderCorrectionHeader_PT: Record "BET FN Order Correction Header"; OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; var SalesLine_PT: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFilterSalesLines(OrderCorrectionHeader_PT: Record "BET FN Order Correction Header"; OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; var SalesLine_PT: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateSubstituteSalesLine(var OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; var SalesLine2_LT: Record "Sales Line"; var NewSalesLine_LT: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCancelSalesLine(var OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; var SalesLine2_LT: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCancelSalesLine(var OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; var SalesLine2_LT: Record "Sales Line")
     begin
     end;
 
