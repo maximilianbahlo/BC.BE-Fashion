@@ -221,23 +221,32 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
                 TempOrderProposalLine_LTT."Outs. Qty. Purch. Order (Base)" := GetPurchOrderQty(TempOrderProposalLine_LTT, OrderProposalHeader_PT."Purch.-Orders until Rcpt.-Date");
                 TempOrderProposalLine_LTT."Outs. Qty. Advice (Base)" := GetAdviceQty(TempOrderProposalLine_LTT, OrderProposalHeader_PT."Purch.-Orders until Rcpt.-Date");
                 TempOrderProposalLine_LTT."Outs. Qty. To Provide (Base)" := GetPurchCompQty(TempOrderProposalLine_LTT, OrderProposalHeader_PT."Purch.-Comp. until Provi.-Date");
-                // beterna MTH 17.08.18
-                TempOrderProposalLine_LTT."Balance (Base)" := TempOrderProposalLine_LTT."Outs. Qty. Sales Order (Base)"
-                                                 - TempOrderProposalLine_LTT."Outs. Qty. Purch. Order (Base)"
-                                                 - TempOrderProposalLine_LTT."Outs. Qty. Advice (Base)";
-                if TempOrderProposalLine_LTT."Inventory Quantity" > 0 then
-                    TempOrderProposalLine_LTT."Balance (Base)" -= TempOrderProposalLine_LTT."Inventory Quantity";
-                // beterna MTH 17.08.18...
-                if TempOrderProposalLine_LTT."Outs. Qty. To Provide (Base)" > 0 then
-                    TempOrderProposalLine_LTT."Balance (Base)" += TempOrderProposalLine_LTT."Outs. Qty. To Provide (Base)";
-                //Addieren!
-                // ...beterna MTH 17.08.18
-                if TempOrderProposalLine_LTT."Balance (Base)" < 0 then
-                    TempOrderProposalLine_LTT."Balance (Base)" := 0;
-                // beterna MTH 10.09.18...
-                TempOrderProposalLine_LTT.TestField("Qty. per Unit of Measure");
-                TempOrderProposalLine_LTT.Balance := Round(TempOrderProposalLine_LTT."Balance (Base)" / TempOrderProposalLine_LTT."Qty. per Unit of Measure", 0.00001);
-                // ...beterna MTH 10.09.18
+
+                IsHandled := false;
+                OnBeforeCalcBalance(TempOrderProposalLine_LTT, OrderProposalHeader_PT, IsHandled);
+                if not IsHandled then begin
+
+                    // beterna MTH 17.08.18
+                    TempOrderProposalLine_LTT."Balance (Base)" := TempOrderProposalLine_LTT."Outs. Qty. Sales Order (Base)"
+                                                     - TempOrderProposalLine_LTT."Outs. Qty. Purch. Order (Base)"
+                                                     - TempOrderProposalLine_LTT."Outs. Qty. Advice (Base)";
+                    if TempOrderProposalLine_LTT."Inventory Quantity" > 0 then
+                        TempOrderProposalLine_LTT."Balance (Base)" -= TempOrderProposalLine_LTT."Inventory Quantity";
+                    // beterna MTH 17.08.18...
+                    if TempOrderProposalLine_LTT."Outs. Qty. To Provide (Base)" > 0 then
+                        TempOrderProposalLine_LTT."Balance (Base)" += TempOrderProposalLine_LTT."Outs. Qty. To Provide (Base)";
+                    //Addieren!
+                    // ...beterna MTH 17.08.18
+                    if TempOrderProposalLine_LTT."Balance (Base)" < 0 then
+                        TempOrderProposalLine_LTT."Balance (Base)" := 0;
+                    // beterna MTH 10.09.18...
+                    TempOrderProposalLine_LTT.TestField("Qty. per Unit of Measure");
+                    TempOrderProposalLine_LTT.Balance := Round(TempOrderProposalLine_LTT."Balance (Base)" / TempOrderProposalLine_LTT."Qty. per Unit of Measure", 0.00001);
+                    // ...beterna MTH 10.09.18
+                end;
+
+                OnAfterCalcBalance(TempOrderProposalLine_LTT);      // e.g. optional surcharge and rounding
+
                 // beterna MTH 17.08.18
                 if (TempOrderProposalLine_LTT."Inventory Quantity" <> 0) or
                    (TempOrderProposalLine_LTT."Outs. Qty. Sales Order (Base)" <> 0) or
@@ -718,6 +727,16 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeTestFields(var BETFNOrderProposalHeader: Record "BET FN Order Proposal Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcBalance(var BETFNOrderProposalLine: Record "BET FN Order Proposal Line" temporary; var BETFNOrderProposalHeader: Record "BET FN Order Proposal Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCalcBalance(var BETFNOrderProposalLine: Record "BET FN Order Proposal Line" temporary)
     begin
     end;
 }
