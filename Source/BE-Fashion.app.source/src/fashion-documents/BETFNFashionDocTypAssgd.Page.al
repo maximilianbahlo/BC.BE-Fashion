@@ -111,6 +111,10 @@ page 5232723 "BET FN Fashion Doc Typ Assgd"
                         Rec.SetAzSharedAccessSignature(AzSharedAccessSignature);
                     end;
                 }
+                field("SAS Expiry Date"; Rec."SAS Expiry Date")
+                {
+                    ToolTip = 'Specifies the SAS-token Expiry Date';
+                }
             }
         }
 

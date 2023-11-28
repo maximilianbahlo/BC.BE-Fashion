@@ -148,11 +148,23 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
     var
         StorageServiceAuthorization: Codeunit "Storage Service Authorization";
         Authorization: Interface "Storage Service Authorization";
+        ListOfServices: List of [Enum "SAS Service Type"];
+        ListOfResources: List of [Enum "SAS Resource Type"];
+        ListOfPermissions: List of [Enum "SAS Permission"];
         DoubleKeysErr: Label 'Please use either ''%1'' or ''%2'' in External Document Setup', Comment = '%1: Az Shared Access Signature, %2: Az Shared Key';
         MissingKeysErr: Label 'Missing ''%1'' or ''%2'' in External Document Setup.', Comment = '%1: Az Shared Access Signature, %2: Az Shared Key';
     begin
         BETFNFashionDocTypAssgd.TestField("Az Storage Account");
         BETFNFashionDocTypAssgd.TestField("Az Storage Container");
+
+        ListOfServices.Add(Enum::"SAS Service Type"::Blob);
+        ListOfResources.Add(Enum::"SAS Resource Type"::Object);
+        ListOfPermissions.Add(Enum::"SAS Permission"::Read);
+        ListOfPermissions.Add(Enum::"SAS Permission"::Add);
+        ListOfPermissions.Add(Enum::"SAS Permission"::Create);
+        ListOfPermissions.Add(Enum::"SAS Permission"::Write);
+        ListOfPermissions.Add(Enum::"SAS Permission"::Delete);
+        ListOfPermissions.Add(Enum::"SAS Permission"::List);
 
         if (BETFNFashionDocTypAssgd.GetAzSharedAccessSignature() = '') and (BETFNFashionDocTypAssgd.GetAzSharedKey() = '') then
             Error(MissingKeysErr, 'Az Shared Access Signature', 'Az Shared Key');
@@ -163,7 +175,7 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
         if BETFNFashionDocTypAssgd.GetAzSharedAccessSignature() = '' then
             Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNFashionDocTypAssgd.GetAzSharedKey())
         else
-            Authorization := CreateAccountSAS(BETFNFashionDocTypAssgd.GetAzSharedAccessSignature());
+            Authorization := StorageServiceAuthorization.CreateAccountSAS(BETFNFashionDocTypAssgd.GetAzSharedAccessSignature(), Enum::"Storage Service API Version"::"2022-11-02", ListOfServices, ListOfResources, ListOfPermissions, BETFNFashionDocTypAssgd."SAS Expiry Date");
 
         ABSBlobClient.Initialize(BETFNFashionDocTypAssgd."Az Storage Account", BETFNFashionDocTypAssgd."Az Storage Container", Authorization);
     end;
@@ -298,6 +310,7 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
     /// </summary>
     /// <param name="URL">The URL to connect a ABS via SAS</param>
     /// <returns>An account SAS authorization.</returns>
+    [Obsolete('Procedure will be replaced with CreateAccountSAS from codeunit "Storage Service Authorization"')]
     procedure CreateAccountSAS(URL: Text): Interface "Storage Service Authorization"
     var
         BETFNStorServAuthSASURL: Codeunit "BET FN Stor Serv Auth SAS URL";

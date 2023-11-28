@@ -139,6 +139,10 @@ page 5079440 "BET FN EDI Setup"
                             Rec.SetABSSAStoken(ABSSAStoken);
                         end;
                     }
+                    field("ABS SAS Expiry Date"; Rec."ABS SAS Expiry Date")
+                    {
+                        ToolTip = 'Specifies the azure blob storage sas-token expiry date.';
+                    }
                     field("ABS StgAcc."; Rec."ABS StgAcc.")
                     {
                         ToolTip = 'Specifies the azure blob storage account on which EDI-files to be processed are made available.';
@@ -202,6 +206,10 @@ page 5079440 "BET FN EDI Setup"
                         begin
                             Rec.SetABSSAStokenTest(ABSSAStokenTest);
                         end;
+                    }
+                    field("ABS SAS Expiry Date Test"; Rec."ABS SAS Expiry Date Test")
+                    {
+                        ToolTip = 'Specifies the azure blob storage sas-token expiry date for the test system.';
                     }
                     field("ABS StgAcc. Test"; Rec."ABS StgAcc. Test")
                     {

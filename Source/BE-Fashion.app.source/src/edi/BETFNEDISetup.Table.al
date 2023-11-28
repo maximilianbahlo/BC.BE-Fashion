@@ -132,6 +132,10 @@ table 5079440 "BET FN EDI Setup"
         {
             Caption = 'ABS Storage Container Export Archive';
         }
+        field(54; "ABS SAS Expiry Date"; DateTime)
+        {
+            Caption = 'ABS SAS Expiry Date';
+        }
         #endregion
         #region ABS test
         field(46; "ABS Shared Key Test"; Text[100])
@@ -175,6 +179,10 @@ table 5079440 "BET FN EDI Setup"
                 if (Rec."ABS Shared Key Test" <> '') and (xRec."ABS Shared Access Sign. Test" <> Rec."ABS Shared Access Sign. Test") and (Rec."ABS Shared Access Sign. Test" <> '') then
                     Rec."ABS Shared Key Test" := '';
             end;
+        }
+        field(55; "ABS SAS Expiry Date Test"; DateTime)
+        {
+            Caption = 'ABS SAS Expiry Date Test';
         }
         #endregion
         field(74; "Days Tolerance Delivery"; Integer)

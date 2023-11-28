@@ -81,24 +81,36 @@ codeunit 5079259 "BET FN EDI DragDrop Management" implements "BET ADD DragDrop"
     [NonDebuggable]
     local procedure GetAuth(): Interface "Storage Service Authorization"
     var
-        BETFNEDIAzBlobStorage: Codeunit "BET FN EDI Az Blob Storage";
         StorageServiceAuthorization: Codeunit "Storage Service Authorization";
         Authorization: Interface "Storage Service Authorization";
+        ListOfServices: List of [Enum "SAS Service Type"];
+        ListOfResources: List of [Enum "SAS Resource Type"];
+        ListOfPermissions: List of [Enum "SAS Permission"];
     begin
         GetEDISetup();
         GetFashionSetup();
+
+        ListOfServices.Add(Enum::"SAS Service Type"::Blob);
+        ListOfResources.Add(Enum::"SAS Resource Type"::Object);
+        ListOfPermissions.Add(Enum::"SAS Permission"::Read);
+        ListOfPermissions.Add(Enum::"SAS Permission"::Add);
+        ListOfPermissions.Add(Enum::"SAS Permission"::Create);
+        ListOfPermissions.Add(Enum::"SAS Permission"::Write);
+        ListOfPermissions.Add(Enum::"SAS Permission"::Delete);
+        ListOfPermissions.Add(Enum::"SAS Permission"::List);
+
         if BETFNFashionSetup."Test Database" then begin
             // Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup."ABS Shared Key Test");
             if BETFNEDISetup.GetABSSAStokenTest() = '' then
                 Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup.GetABSSharedKeyImportTest())
             else
-                Authorization := BETFNEDIAzBlobStorage.CreateAccountSAS(BETFNEDISetup.GetABSSAStokenTest());
+                Authorization := StorageServiceAuthorization.CreateAccountSAS(BETFNEDISetup.GetABSSAStokenTest(), Enum::"Storage Service API Version"::"2022-11-02", ListOfServices, ListOfResources, ListOfPermissions, BETFNEDISetup."ABS SAS Expiry Date Test");
         end else
             // Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup."ABS Shared Key");
             if BETFNEDISetup.GetABSSAStoken() = '' then
                 Authorization := StorageServiceAuthorization.CreateSharedKey(BETFNEDISetup.GetABSSharedKeyImport())
             else
-                Authorization := BETFNEDIAzBlobStorage.CreateAccountSAS(BETFNEDISetup.GetABSSAStoken());
+                Authorization := StorageServiceAuthorization.CreateAccountSAS(BETFNEDISetup.GetABSSAStoken(), Enum::"Storage Service API Version"::"2022-11-02", ListOfServices, ListOfResources, ListOfPermissions, BETFNEDISetup."ABS SAS Expiry Date");
         exit(Authorization);
     end;
 }

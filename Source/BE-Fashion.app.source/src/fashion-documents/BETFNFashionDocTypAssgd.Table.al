@@ -147,6 +147,10 @@ table 5232723 "BET FN Fashion Doc Typ Assgd"
         {
             Caption = 'Shrink Image';
         }
+        field(21; "SAS Expiry Date"; DateTime)
+        {
+            Caption = 'SAS-token Expiry Date';
+        }
     }
 
     keys
