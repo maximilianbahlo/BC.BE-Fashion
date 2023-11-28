@@ -108,6 +108,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             RemoveArchiveFieldsFromPackageArchive();
             UpgradeTagMgt.SetUpgradeTag(GetRemoveArchiveFieldsFromPackageArchiveTag());
         end;
+
+        // Update Fashion Setup Check Identcard Existing
+        if not UpgradeTagMgt.HasUpgradeTag(GetUpdateFashionSetupCheckIdentcardExistingTag()) then begin
+            UpdateFashionSetupCheckIdentcardExisting();
+            UpgradeTagMgt.SetUpgradeTag(GetUpdateFashionSetupCheckIdentcardExistingTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -640,6 +646,25 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     #endregion Package Archive
 
+    #region Update Fashion Setup Check Identcard Existing
+    local procedure UpdateFashionSetupCheckIdentcardExisting()
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        if BETFNFashionSetup.Get() then begin
+            BETFNFashionSetup."Check Identcard existing" := true;
+            BETFNFashionSetup.Modify();
+        end
+    end;
+
+    local procedure GetUpdateFashionSetupCheckIdentcardExistingTag(): Code[250]
+    begin
+        // #28631
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-28631-UpdateFashionSetupCheckIdentcardExisting-20231128');
+    end;
+    #endregion Update Fashion Setup Check Identcard Existing
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]]);
@@ -661,6 +686,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetDisableChecklistSetupTag());
         PerCompanyUpgradeTags.Add(GetRemoveValueEntryNoFromOutSlsrptTag());
         PerCompanyUpgradeTags.Add(GetRemoveArchiveFieldsFromPackageArchiveTag());
+        PerCompanyUpgradeTags.Add(GetUpdateFashionSetupCheckIdentcardExistingTag());
     end;
 
 }

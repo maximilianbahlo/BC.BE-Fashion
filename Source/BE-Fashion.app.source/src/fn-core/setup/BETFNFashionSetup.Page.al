@@ -463,6 +463,10 @@ page 5079200 "BET FN Fashion Setup"
                 {
                     ToolTip = 'Specifies if Single Idents are allowed.';
                 }
+                field("Check Identcard existing"; Rec."Check Identcard existing")
+                {
+                    ToolTip = 'Specifies whether it should be checked whether an Identcard exists.';
+                }
                 field("Disable Reservation"; Rec."Disable Reservation")
                 {
                     ToolTip = 'Specifies if Reservation is disabled.';

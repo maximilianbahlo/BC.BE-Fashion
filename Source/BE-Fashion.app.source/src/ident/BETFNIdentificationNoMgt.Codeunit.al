@@ -920,14 +920,17 @@ codeunit 5079473 "BET FN Identification No Mgt"
         Item_LT: Record Item;
         ItemJournalLine_LT: Record "Item Journal Line";
         PurchaseLine_LT: Record "Purchase Line";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         IdentNo_L: Code[20];
         MainIdentNo_L: Code[20];
     begin
         if (ReservationEntry_PT."Serial No." = '') and (ReservationEntry_PT."Lot No." = '') then
             exit;
+        BETFNFashionSetup.Get();
         if ReservationEntry_PT."Serial No." <> '' then begin
             if IdentCard_LT.Get(ReservationEntry_PT."Serial No.") then begin
-                CheckExistingIdentCard(ReservationEntry_PT, IdentCard_LT);
+                if BETFNFashionSetup."Check Identcard existing" then
+                    CheckExistingIdentCard(ReservationEntry_PT, IdentCard_LT);
                 if IdentCard_LT."Main Ident No." <> ReservationEntry_PT."Lot No." then begin
                     //TODO Check Posted
                     IdentCard_LT."Main Ident No." := ReservationEntry_PT."Lot No.";
@@ -941,7 +944,8 @@ codeunit 5079473 "BET FN Identification No Mgt"
         end else begin
             if IdentCard_LT.Get(ReservationEntry_PT."Lot No.") then begin
                 //TODO if (ReservationEntry_PT."Item No." <> IdentCard_LT."Item No.") OR (ReservationEntry_PT."Variant Code" <> IdentCard_LT."Variant Code") then
-                CheckExistingIdentCard(ReservationEntry_PT, IdentCard_LT);
+                if BETFNFashionSetup."Check Identcard existing" then
+                    CheckExistingIdentCard(ReservationEntry_PT, IdentCard_LT);
                 exit;
             end;
             IdentNo_L := ReservationEntry_PT."Lot No.";

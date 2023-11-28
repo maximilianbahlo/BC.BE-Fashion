@@ -1141,8 +1141,13 @@ table 5079200 "BET FN Fashion Setup"
             DataClassification = CustomerContent;
             TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
         }
-        
         #endregion
+        field(32; "Check Identcard existing"; Boolean)
+        {
+            Caption = 'Check Identcard existing';
+            DataClassification = CustomerContent;
+            InitValue = true;
+        }
     }
 
     keys
