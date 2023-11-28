@@ -583,23 +583,25 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                                         NewItem_LT.Get(OrderCorrectionLine_PT."Substitute Item No.");
                                         if NewItem_LT."BET FN Identification Nos Type" <> NewItem_LT."BET FN Identification Nos Type"::Default then
                                             OrderCorrectionLine_PT.TestField("Substitute Variant Code");
-
-                                        Clear(NewSalesLine_LT);
-                                        NewSalesLine_LT.Init();
-                                        NewSalesLine_LT."Document Type" := SalesLine_LT."Document Type";
-                                        NewSalesLine_LT."Document No." := SalesLine_LT."Document No.";
-                                        NewSalesLine_LT."Line No." := GetNewLineNo(Database::"Sales Line", SalesLine_LT."Document Type",
-                                                                                   SalesLine_LT."Document No.", SalesLine_LT."Line No.");
-                                        NewSalesLine_LT.Validate(Type, SalesLine_LT.Type);
-                                        NewSalesLine_LT.Validate("No.", OrderCorrectionLine_PT."Substitute Item No.");
-                                        NewSalesLine_LT.Validate("Variant Code", OrderCorrectionLine_PT."Substitute Variant Code");
-                                        NewSalesLine_LT.Validate("Location Code", NewSalesLine_LT."Location Code");
-                                        NewSalesLine_LT.Validate(Quantity, QuantityToCancel_L);
-                                        if OrderCorrectionHeader_PT."By Substitute Save Price/Disc" then begin //BEDAV SF 22.02.16
-                                            NewSalesLine_LT.Validate("Unit Price", SalesLine_LT."Unit Price");
-                                            NewSalesLine_LT.Validate("Line Discount %", SalesLine_LT."Line Discount %");
-                                        end;//BEDAV SF 22.02.16
-                                        NewSalesLine_LT.Insert(true);
+                                        OnBeforeNewSubstituteSalesLine(OrderCorrectionLine_PT, SalesLine2_LT, NewSalesLine_LT, IsHandled);
+                                        if not IsHandled then begin
+                                            Clear(NewSalesLine_LT);
+                                            NewSalesLine_LT.Init();
+                                            NewSalesLine_LT."Document Type" := SalesLine_LT."Document Type";
+                                            NewSalesLine_LT."Document No." := SalesLine_LT."Document No.";
+                                            NewSalesLine_LT."Line No." := GetNewLineNo(Database::"Sales Line", SalesLine_LT."Document Type",
+                                                                                    SalesLine_LT."Document No.", SalesLine_LT."Line No.");
+                                            NewSalesLine_LT.Validate(Type, SalesLine_LT.Type);
+                                            NewSalesLine_LT.Validate("No.", OrderCorrectionLine_PT."Substitute Item No.");
+                                            NewSalesLine_LT.Validate("Variant Code", OrderCorrectionLine_PT."Substitute Variant Code");
+                                            NewSalesLine_LT.Validate("Location Code", NewSalesLine_LT."Location Code");
+                                            NewSalesLine_LT.Validate(Quantity, QuantityToCancel_L);
+                                            if OrderCorrectionHeader_PT."By Substitute Save Price/Disc" then begin //BEDAV SF 22.02.16
+                                                NewSalesLine_LT.Validate("Unit Price", SalesLine_LT."Unit Price");
+                                                NewSalesLine_LT.Validate("Line Discount %", SalesLine_LT."Line Discount %");
+                                            end;//BEDAV SF 22.02.16
+                                            NewSalesLine_LT.Insert(true);
+                                        end;
                                         OnInsertTextCodeInSalesLine(SalesLine_LT);
                                         CorrTextCopyToSalesItem(OrderCorrectionLine_PT, SalesLine_LT);
                                         CorrTextCopyToSalesSubs(OrderCorrectionLine_PT, NewSalesLine_LT);
@@ -1068,8 +1070,6 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         exit(not SalesLine_LT.IsEmpty());
     end;
 
-
-
     [IntegrationEvent(false, false)]
     local procedure OnInsertTextCodeInSalesLine(var SalesLine: Record "Sales Line")
     begin
@@ -1120,5 +1120,9 @@ codeunit 5079261 "BET FN Order Correction Mgt"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeNewSubstituteSalesLine(var OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; var SalesLine2_LT: Record "Sales Line"; var NewSalesLine_LT: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
 }
 
