@@ -266,7 +266,6 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
                 end;
 
                 TransferLine_PT.Validate("Quantity Shipped", TransferLine_PT."Quantity Shipped" + TransferLine_PT."Qty. to Ship");
-                TransferLine_PT.Validate("Qty. to Receive", TransferLine_PT."Qty. to Receive" + TransferLine_PT."Quantity Shipped");
 
                 TransferLine_PT.Modify();
             until TransferLine_PT.Next() = 0;

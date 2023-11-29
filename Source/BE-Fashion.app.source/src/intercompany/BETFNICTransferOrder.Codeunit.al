@@ -313,6 +313,9 @@ codeunit 5079254 "BET FN IC Transfer Order"
         if IsHandled then
             exit;
 
+        if not IsIntercompanyTransfer(TransferLine) then
+            exit;
+
         if Location."Directed Put-away and Pick" then begin
             ShowDialog := ShowDialog::Error;
 
@@ -371,6 +374,9 @@ codeunit 5079254 "BET FN IC Transfer Order"
     var
         Location: Record Location;
     begin
+        if not IsIntercompanyTransfer(TransferLine) then
+            exit;
+
         if Location.RequireShipment(TransferLine."Transfer-from Code") then
             TransferLine.Validate("Qty. to Ship", 0)
         else
@@ -431,10 +437,8 @@ codeunit 5079254 "BET FN IC Transfer Order"
 
         if not IsIntercompanyTransfer(TransferHeader) then
             exit;
-        // if TransferHeader."Direct Transfer" <> IsICTransfer then
-        //     if IsICTransfer then 
-        if not OnBeforeEvent then begin
 
+        if not OnBeforeEvent then begin
             GetFashionSetup();
             // IC Transfer only with FN-Codeunit
             if not BETFNFashionSetup."Post direct Transfer with FN" then
@@ -460,6 +464,21 @@ codeunit 5079254 "BET FN IC Transfer Order"
     procedure IsIntercompanyTransfer(TransferShipmentHeader: Record "Transfer Shipment Header"): Boolean
     begin
         exit(IsIntercompanyTransfer(TransferShipmentHeader."Transfer-from Code", TransferShipmentHeader."Transfer-to Code", TransferShipmentHeader."BET FN Transfer-from Company", TransferShipmentHeader."BET FN Transfer-to Company"))
+    end;
+
+    /// <summary>
+    /// Checks if the current Transfer Order is a intercompany process.
+    /// </summary>
+    /// <param name="TransferLine"></param>
+    /// <returns></returns>
+    procedure IsIntercompanyTransfer(TransferLine: Record "Transfer Line"): Boolean
+    var
+        TransferHeader: Record "Transfer Header";
+    begin
+        if TransferHeader.Get(TransferLine."Document No.") then
+            exit(IsIntercompanyTransfer(TransferHeader."Transfer-from Code", TransferHeader."Transfer-to Code", TransferHeader."BET FN Transfer-from Company", TransferHeader."BET FN Transfer-to Company"))
+        else
+            exit(false);
     end;
 
     /// <summary>
