@@ -126,6 +126,16 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
                 ToolTip = 'Specifies the canceled quantity.';
                 BlankZero = true;
             }
+            field("BET FN Cancel Reason Code"; Rec."BET FN Cancel Reason Code")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the Cancel Reason Code field.';
+            }
+            field("BET FN Canceled Amount LCY"; Rec."BET FN Canceled Amount LCY")
+            {
+                ApplicationArea = All;
+                ToolTip = 'Specifies the value of the Canceled Amount (LCY) field.';
+            }
         }
 
         addlast(Control1)
