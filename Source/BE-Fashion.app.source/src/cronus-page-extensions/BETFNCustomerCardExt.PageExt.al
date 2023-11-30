@@ -235,6 +235,25 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                     ToolTip = 'Specifies the Location Description of the Transfer Customer.';
                 }
             }
+            group("BET FN Shadow Stock")
+            {
+                Caption = 'Shadow Stock';
+                field("BET FN Shadow Loc Customer"; Rec."BET FN Shadow Loc Customer")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Shadow Location Customer.';
+                }
+                field("BET FN Shadow Location Code"; Rec."BET FN Shadow Location Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Shadow Location Code.';
+                }
+                field("BET FN Shadow Location Desc"; Rec."BET FN Shadow Location Desc")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Shadow Location Description.';
+                }
+            }
         }
     }
 
