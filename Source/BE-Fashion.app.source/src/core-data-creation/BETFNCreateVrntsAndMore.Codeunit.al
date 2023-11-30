@@ -239,7 +239,7 @@ codeunit 5079305 "BET FN Create Vrnts And More"
     /// 
     /// </summary>
     /// <param name="ItemNo"></param>
-    /// <returns>Next free variant code. -1 if new code cannot be found.</returns>
+    /// <returns>Next free variant code.</returns>
     procedure GetNextVariantCode(ItemNo: Code[20]) VariantCodeInt: Integer
     var
         ItemVariant: Record "Item Variant";
@@ -253,7 +253,7 @@ codeunit 5079305 "BET FN Create Vrnts And More"
             exit(VariantCodeInt + 1);
         end;
 
-        exit(-1);
+        exit(1); // no variant existing
     end;
 
     /// <summary>
