@@ -4,8 +4,6 @@
 /// </summary>
 codeunit 5232554 "BET FN Customer Functions"
 {
-
-
     /// <summary>
     /// Check if deletion is allowed (Customer hierarchy).
     /// </summary>
@@ -67,5 +65,55 @@ codeunit 5232554 "BET FN Customer Functions"
         SupplierCondition_LT.SetRange("Source No.", Customer_PT."No.");
         SupplierCondition_LT.DeleteAll(true);
     end;
-}
 
+    /// <summary>
+    /// Check whether customer is set up for shadow postings.
+    /// </summary>
+    /// <param name="Customer">source customer</param>
+    /// <param name="xCustomer">source customer before modification</param>
+    procedure CheckTransferAndShadowCustomer(var Customer: Record Customer; var xCustomer: Record Customer);
+    var
+        LocationErr: Label 'The value of the field "%1" of record "%2" must be false.', Comment = '%1 = Fieldcaption, %2 = RecordId';
+    begin
+        // [shadow-stock]
+        if Customer."BET FN Transfer Customer" then
+            if Customer."BET FN Shadow Loc Customer" then
+                Error(LocationErr, Customer.FieldCaption("BET FN Shadow Loc Customer"), Customer.RecordId());
+
+        if Customer."BET FN Shadow Loc Customer" then
+            if Customer."BET FN Transfer Customer" then
+                Error(LocationErr, Customer.FieldCaption("BET FN Transfer Customer"), Customer.RecordId());
+    end;
+
+    /// <summary>
+    /// Resets the values for shadow postings for customer.
+    /// </summary>
+    /// <param name="Customer">source customer</param>
+    /// <param name="xCustomer">source customer before modification</param>
+    /// <param name="CurrFieldNo_P">current field no.</param>
+    procedure OnAfterValidateShadowLocationCustomer(var Customer: Record Customer; var xCustomer: Record Customer; CurrFieldNo_P: Integer);
+    begin
+        // [shadow-stock]
+        if Customer."BET FN Shadow Loc Customer" then begin
+            Customer."BET FN Transfer Customer" := false;
+            Customer."BET FN Transfer Cust Loc Code" := '';
+            Customer."BET FN Shadow Location Code" := '';
+        end;
+    end;
+
+    /// <summary>
+    /// Resets the values for shadow postings for customer.
+    /// </summary>
+    /// <param name="Customer">source customer</param>
+    /// <param name="xCustomer">source customer before modification</param>
+    /// <param name="CurrFieldNo">current field no.</param>
+    procedure OnAfterValidateTransferCustomer(var Customer: Record Customer; var xCustomer: Record Customer; CurrFieldNo: Integer);
+    begin
+        // [shadow-stock]
+        if Customer."BET FN Transfer Customer" then begin
+            Customer."BET FN Shadow Loc Customer" := false;
+            Customer."BET FN Shadow Location Code" := '';
+            Customer."BET FN Transfer Cust Loc Code" := '';
+        end;
+    end;
+}

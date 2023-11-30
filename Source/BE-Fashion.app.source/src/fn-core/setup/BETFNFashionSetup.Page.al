@@ -763,6 +763,36 @@ page 5079200 "BET FN Fashion Setup"
                         ToolTip = 'Specifies the Default Deficiency Account.';
                     }
                 }
+                #region [shadow-stock]
+                group("Shadow Stock")
+                {
+                    Caption = 'Shadow Stock';
+                    field("Pos.Adj.Shadow Posting Group"; Rec."Pos.Adj.Shadow Posting Group")
+                    {
+                        ToolTip = 'Specifies the Pos.Adj.Shadow Posting Group.';
+                    }
+                    field("Neg.Adj.Shadow Posting Group"; Rec."Neg.Adj.Shadow Posting Group")
+                    {
+                        ToolTip = 'Specifies the Neg.Adj.Shadow Posting Group.';
+                    }
+                    field("Transfer Shadow Posting Group"; Rec."Transfer Shadow Posting Group")
+                    {
+                        ToolTip = 'Specifies the Transfer Shadow Posting Group.';
+                    }
+                    field("Pos.Adj.Shadow Inv.PostingGrp"; Rec."Pos.Adj.Shadow Inv.PostingGrp")
+                    {
+                        ToolTip = 'Specifies the Pos.Adj.Shadow Inv.PostingGrp.';
+                    }
+                    field("Neg.Adj.Shadow Inv.PostingGrp"; Rec."Neg.Adj.Shadow Inv.PostingGrp")
+                    {
+                        ToolTip = 'Specifies the Neg.Adj.Shadow Inv.PostingGrp.';
+                    }
+                    field("Transfer Shadow Inv.PostingGrp"; Rec."Transfer Shadow Inv.PostingGrp")
+                    {
+                        ToolTip = 'Specifies the Transfer Shadow Inv.PostingGrp.';
+                    }
+                }
+                #endregion [shadow-stock]
                 group("Price Management")
                 {
                     Caption = 'Price Management';

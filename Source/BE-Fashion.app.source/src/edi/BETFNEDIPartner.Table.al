@@ -324,6 +324,13 @@ table 5407700 "BET FN EDI Partner"
             Caption = 'SLSRPT Proccesing Type';
             OptionCaption = ' ,Statistic only,Shipment,Shipment and Invoice,Item Posting only';
             OptionMembers = " ","Statistic only",Shipment,"Shipment and Invoice","Item Posting only";
+
+            trigger OnValidate()
+            var
+                BETFNEDIPartnerMgt: Codeunit "BET FN EDI Partner Mgt";
+            begin
+                BETFNEDIPartnerMgt.CheckEDIPartnerSLSRPTProcessingType(Rec);
+            end;
         }
         field(1202; "Realized Sales Price incl. VAT"; Boolean)
         {

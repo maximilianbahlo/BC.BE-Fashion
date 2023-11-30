@@ -4,8 +4,6 @@
 /// </summary>
 codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
 {
-
-
     procedure GetVariant_FN(var PhysInvOrderLine_PT: Record "Phys. Invt. Order Line")
     var
         ItemVariant_LT: Record "Item Variant";
@@ -155,13 +153,27 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
 
     procedure OnAfterValidateLocationCode(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
     var
-        PhysInvtOrderHeader_LT: Record "Phys. Invt. Order Header";
-        SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
+        PhysInvtOrderHeader: Record "Phys. Invt. Order Header";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        Location: Record Location;
+        BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
+        ValueMustNotBeEmptyFashionSetupErr: Label 'The value of the field "%1" in "%2" must not be empty.', Comment = '%1 = Fieldcaption, %2 = TableCaption';
     begin
         // beterna CLI 19.08.19 aus TAB5876 "Phys Invt.Order Line" Location Code - OnValidate
-        PhysInvtOrderHeader_LT.Get(PhysInvtOrderLine_PT."Document No.");
-        PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, PhysInvtOrderLine_PT."Item No.", PhysInvtOrderLine_PT."Variant Code", PhysInvtOrderLine_PT."Location Code", PhysInvtOrderHeader_LT."Order Date"));
+        PhysInvtOrderHeader.Get(PhysInvtOrderLine_PT."Document No.");
+        PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Gross Sales Price LCY", BETFNSalesPriceCalcFuncs.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, PhysInvtOrderLine_PT."Item No.", PhysInvtOrderLine_PT."Variant Code", PhysInvtOrderLine_PT."Location Code", PhysInvtOrderHeader."Order Date"));
         //--> für Standardartikel
+
+        #region [shadow-stock]
+        if Location.Get(PhysInvtOrderLine_PT."Location Code") and Location."BET FN Shadow Location" then begin
+            BETFNFashionSetup.Get();
+            if BETFNFashionSetup."Pos.Adj.Shadow Inv.PostingGrp" = '' then
+                Error(ValueMustNotBeEmptyFashionSetupErr, BETFNFashionSetup.FieldCaption("Pos.Adj.Shadow Inv.PostingGrp"), BETFNFashionSetup.TableCaption());
+
+            if PhysInvtOrderLine_PT."Inventory Posting Group" <> BETFNFashionSetup."Pos.Adj.Shadow Inv.PostingGrp" then
+                PhysInvtOrderLine_PT."Inventory Posting Group" := BETFNFashionSetup."Pos.Adj.Shadow Inv.PostingGrp";
+        end;
+        #endregion [shadow-stock]
     end;
 
     procedure OnAfterValidateUnitCost(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")

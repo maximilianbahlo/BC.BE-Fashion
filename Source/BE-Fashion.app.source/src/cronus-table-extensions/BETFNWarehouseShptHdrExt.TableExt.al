@@ -608,6 +608,27 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
             OptionMembers = "Single Order","Multi Order","One Item Order";
         }
         #endregion [pmde]
+        #region [shadow-stock]
+        field(5594090; "BET FN Shadow Loc Customer"; Boolean)
+        {
+            Caption = 'Shadow Location Customer';
+            DataClassification = CustomerContent;
+        }
+        field(5594091; "BET FN Shadow Location Code"; Code[10])
+        {
+            Caption = 'Shadow Location Code';
+            DataClassification = CustomerContent;
+            TableRelation = Location where("BET FN Shadow Location" = const(true),
+                                           "Use As In-Transit" = const(false));
+        }
+        field(5594092; "BET FN Shadow Location Desc"; Text[50])
+        {
+            CalcFormula = lookup(Location."BET FN Description" where(Code = field("BET FN Shadow Location Code")));
+            Caption = 'Shadow Location Description';
+            FieldClass = FlowField;
+            Editable = false;
+        }
+        #endregion [shadow-stock]
     }
 
     keys

@@ -317,6 +317,42 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         BETFNValueAddedServMgt_LC.TraceSalesHeaderValidates(Rec, xRec, CurrFieldNo);
     end;
 
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterValidateEvent, 'BET FN Shadow Loc Customer', false, false)]
+    local procedure OnAfterValidateShadowLocationCustomer_FN(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer);
+    var
+        SalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+    begin
+        // [shadow-stock]
+        SalesHeaderFunctions.OnAfterValidateShadowLocationCustomer_FN(Rec, xRec, CurrFieldNo);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterValidateEvent, 'BET FN Shadow Location Code', false, false)]
+    local procedure OnAfterValidateShadowLocationCode_FN(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer);
+    var
+        SalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+    begin
+        // [shadow-stock]
+        SalesHeaderFunctions.OnAfterValidateShadowLocationCode_FN(Rec, xRec, CurrFieldNo);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnBeforeValidateEvent, 'BET FN Transfer Customer', false, false)]
+    local procedure OnBeforeValidateTransferCustomer_FN(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer);
+    var
+        SalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+    begin
+        // [shadow-stock]
+        SalesHeaderFunctions.CheckTransferAndShadowCustomer(Rec, xRec);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnBeforeValidateEvent, 'BET FN Shadow Loc Customer', false, false)]
+    local procedure OnBeforeValidateShadowLocationCustomer_FN(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer);
+    var
+        SalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+    begin
+        // [shadow-stock]
+        SalesHeaderFunctions.CheckTransferAndShadowCustomer(Rec, xRec);
+    end;
+
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterInitDefaultDimensionSources, '', false, false)]
     local procedure OnAfterInitDefaultDimensionSources(var SalesHeader: Record "Sales Header"; var DefaultDimSource: List of [Dictionary of [Integer, Code[20]]]; FieldNo: Integer)
     var

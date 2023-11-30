@@ -4,8 +4,6 @@
 /// </summary>
 codeunit 5407653 "BET FN Logistic Correction Mgt"
 {
-
-
     procedure InsertEANFromBarcodeToLogisticCorrDocumentline(var Barcode_P: Code[20]; IsCancel_P: Boolean; LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr")
     var
         EAN_LT: Record "BET FN EAN";
@@ -249,5 +247,94 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
     end;
 
     #endregion [pmde]
+
+    #region [shadow-stock]
+    procedure AssignShadowStockPostingGroups(var BETFNLogisticCorrectionHdr: Record "BET FN Logistic Correction Hdr")
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNShadowStockMgt: Codeunit "BET FN Shadow Stock Mgt.";
+    begin
+        if BETFNShadowStockMgt.IsShadowLocation(BETFNLogisticCorrectionHdr."Location Code") then
+            BETFNLogisticCorrectionHdr.Validate("Gen. Bus. Posting Group", GetShadowGenBusPostingGrp(BETFNLogisticCorrectionHdr."Entry Type", true))
+        else begin
+            BETFNFashionSetup.Get();
+            BETFNLogisticCorrectionHdr.Validate("Gen. Bus. Posting Group", BETFNFashionSetup."Logistic Corr. PostingGroup");
+        end;
+    end;
+
+    procedure CheckChangeAllowedInLines(var BETFNLogisticCorrectionLn: Record "BET FN Logistic Correction Ln"; xBETFNLogisticCorrectionLn: Record "BET FN Logistic Correction Ln"; FieldNo: Integer): Boolean
+    var
+        BETFNLogisticCorrectionHdr: Record "BET FN Logistic Correction Hdr";
+        BETFNShadowStockMgt: Codeunit "BET FN Shadow Stock Mgt.";
+        LocationNotAllowedErr: Label 'Mix of Shadow and Normal Locations is not allowed in %1 %2.', Comment = 'DEU=Mischung aus Schattenlager und normales Lager nicht erlaubt in %1 %2.;ENU=Mix of Shadow and Normal Locations not allowed in %1 %2.';
+        ValueNotAllowedErr: Label 'The value of field "%1" of record "%2" is "%3" but should be "%4".', Comment = '%1 = FieldCaption; %2 = RecordId; %3 = FieldValue; %4 = FieldValue';
+    begin
+        BETFNLogisticCorrectionHdr.Get(BETFNLogisticCorrectionLn."Document No.");
+        if BETFNShadowStockMgt.IsShadowLocation(BETFNLogisticCorrectionLn."Location Code") <> BETFNShadowStockMgt.IsShadowLocation(BETFNLogisticCorrectionHdr."Location Code") then
+            Error(LocationNotAllowedErr, BETFNLogisticCorrectionHdr.TableCaption(), BETFNLogisticCorrectionLn."Document No.");
+
+        case FieldNo of
+            BETFNLogisticCorrectionLn.FieldNo("Location Code"):
+                if BETFNLogisticCorrectionLn."Location Code" <> BETFNLogisticCorrectionHdr."Location Code" then
+                    Error(ValueNotAllowedErr, BETFNLogisticCorrectionLn.FieldCaption("Location Code"), BETFNLogisticCorrectionLn.RecordId(), BETFNLogisticCorrectionLn."Location Code", BETFNLogisticCorrectionHdr."Location Code");
+            BETFNLogisticCorrectionLn.FieldNo("Entry Type"):
+                if BETFNLogisticCorrectionLn."Entry Type" <> BETFNLogisticCorrectionHdr."Entry Type" then
+                    Error(ValueNotAllowedErr, BETFNLogisticCorrectionLn.FieldCaption("Entry Type"), BETFNLogisticCorrectionLn.RecordId(), BETFNLogisticCorrectionLn."Entry Type", BETFNLogisticCorrectionHdr."Entry Type");
+            BETFNLogisticCorrectionLn.FieldNo("Gen. Bus. Posting Group"):
+                if BETFNLogisticCorrectionLn."Gen. Bus. Posting Group" <> BETFNLogisticCorrectionHdr."Gen. Bus. Posting Group" then
+                    Error(ValueNotAllowedErr, BETFNLogisticCorrectionLn.FieldCaption("Gen. Bus. Posting Group"), BETFNLogisticCorrectionLn.RecordId(), BETFNLogisticCorrectionLn."Gen. Bus. Posting Group", BETFNLogisticCorrectionHdr."Gen. Bus. Posting Group");
+        end;
+    end;
+
+    procedure GetShadowGenBusPostingGrp(Type: Option PositiveAdjmt,NegativeAdjmt; WithTestfield: Boolean): Code[20]
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        ValueMustNotBeEmptyFashionSetupErr: Label 'The value of the field "%1" in "%2" must not be empty.', Comment = '%1 = Fieldcaption, %2 = TableCaption';
+    begin
+        BETFNFashionSetup.Get();
+        case Type of
+            Type::PositiveAdjmt:
+                begin
+                    if WithTestfield then
+                        if BETFNFashionSetup."Pos.Adj.Shadow Posting Group" = '' then
+                            Error(ValueMustNotBeEmptyFashionSetupErr, BETFNFashionSetup.FieldCaption("Pos.Adj.Shadow Posting Group"), BETFNFashionSetup.TableCaption());
+                    exit(BETFNFashionSetup."Pos.Adj.Shadow Posting Group");
+                end;
+            Type::NegativeAdjmt:
+                begin
+                    if WithTestfield then
+                        if BETFNFashionSetup."Neg.Adj.Shadow Posting Group" = '' then
+                            Error(ValueMustNotBeEmptyFashionSetupErr, BETFNFashionSetup.FieldCaption("Neg.Adj.Shadow Posting Group"), BETFNFashionSetup.TableCaption());
+                    exit(BETFNFashionSetup."Neg.Adj.Shadow Posting Group");
+                end;
+        end;
+        exit('');
+    end;
+
+    procedure GetShadowInvBusPostingGrp(Type: Option PositiveAdjmt,NegativeAdjmt; WithTestfield: Boolean): Code[20]
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        ValueMustNotBeEmptyFashionSetupErr: Label 'The value of the field "%1" in "%2" must not be empty.', Comment = '%1 = Fieldcaption, %2 = TableCaption';
+    begin
+        BETFNFashionSetup.Get();
+        case Type of
+            Type::PositiveAdjmt:
+                begin
+                    if WithTestfield then
+                        if BETFNFashionSetup."Pos.Adj.Shadow Inv.PostingGrp" = '' then
+                            Error(ValueMustNotBeEmptyFashionSetupErr, BETFNFashionSetup.FieldCaption("Pos.Adj.Shadow Inv.PostingGrp"), BETFNFashionSetup.TableCaption());
+                    exit(BETFNFashionSetup."Pos.Adj.Shadow Inv.PostingGrp");
+                end;
+            Type::NegativeAdjmt:
+                begin
+                    if WithTestfield then
+                        if BETFNFashionSetup."Neg.Adj.Shadow Inv.PostingGrp" = '' then
+                            Error(ValueMustNotBeEmptyFashionSetupErr, BETFNFashionSetup.FieldCaption("Neg.Adj.Shadow Inv.PostingGrp"), BETFNFashionSetup.TableCaption());
+                    exit(BETFNFashionSetup."Neg.Adj.Shadow Inv.PostingGrp");
+                end;
+        end;
+        exit('');
+    end;
+    #endregion [shadow-stock]
 }
 

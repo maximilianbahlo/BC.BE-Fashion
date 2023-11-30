@@ -281,6 +281,26 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                     Importance = Additional;
                 }
             }
+            #region [shadow-stock]
+            group("BET FN Shadow Stock")
+            {
+                Caption = 'Shadow Stock';
+                field("BET FN Shadow Loc Customer"; Rec."BET FN Shadow Loc Customer")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Shadow Location Customer.';
+                    Importance = Additional;
+                    Editable = false;
+                }
+                field("BET FN Shadow Location Code"; Rec."BET FN Shadow Location Code")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Shadow Location Code.';
+                    Importance = Additional;
+                    Editable = false;
+                }
+            }
+            #endregion [shadow-stock]
         }
 
         // addlast("Foreign Trade")

@@ -8,8 +8,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
-
-
     procedure InitSalesHeader_FN(var SalesHeader_PT: Record "Sales Header")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -450,7 +448,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         SalesLine_LT.LockTable();
         if not SalesLine_LT.IsEmpty() then
             SalesLine_LT.ModifyAll("BET FN Ship To Code", SalesHeader_PT."Ship-to Code");
-
     end;
 
     procedure UpdateDueDateOnSalesLines(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer)
@@ -458,7 +455,6 @@ codeunit 5079400 "BET FN Sales Header Functions"
         // beterna KWE 20.08.2019
         // update "Due Date"" on sales line
         // Übernommen aus TAB36 "Sales Header" Due Date - OnValidate().
-
         SalesHeader_PT.UpdateSalesLines(SalesHeader_PT.FieldCaption(SalesHeader_PT."Due Date"), false);
     end;
 
@@ -469,8 +465,64 @@ codeunit 5079400 "BET FN Sales Header Functions"
         // Übernommen aus TAB36 "Sales Header" Shipment Date - OnValidate().
         if SalesHeader_PT."Document Type" = SalesHeader_PT."Document Type"::Order then
             SalesHeader_PT.Validate(SalesHeader_PT."BET FN Value Date Days");
-
     end;
+
+    #region [shadow-stock]
+    procedure OnAfterValidateShadowLocationCustomer_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer);
+    var
+        Customer: Record Customer;
+        ShadowLocationCodeErr: Label 'Shadow location code must not be equal to the location code.', Comment = 'DEU=Schattenlagerort Code darf nicht gleich Lagerort Code sein.;ENU=Shadow must not be equal to the location code.';
+        ValueNotFalseErr: Label 'The value of the field "%1" of record "%2" must be false.', Comment = '%1 = Fieldcaption, %2 = RecordId';
+        ValueNotTrueErr: Label 'The value of the field "%1" of record "%2" must be true.', Comment = '%1 = Fieldcaption, %2 = RecordId';
+        ShadowLocCodeErr: Label 'The value of the field "%1" of record "%2" must not be empty.', Comment = '%1 = Fieldcaption, %2 = RecordId';
+    begin
+        // beterna FD 27.01.2022
+        if SalesHeader_PT."BET FN Shadow Loc Customer" then
+            if SalesHeader_PT."BET FN Transfer Customer" then
+                Error(ValueNotFalseErr, SalesHeader_PT.FieldCaption("BET FN Transfer Customer"), SalesHeader_PT.RecordId());
+
+        if CurrFieldNo_P = SalesHeader_PT.FieldNo("BET FN Shadow Loc Customer") then
+            if not SalesHeader_PT."BET FN Shadow Loc Customer" then
+                SalesHeader_PT.Validate("BET FN Shadow Location Code", '')
+            else begin
+                Customer.Get(SalesHeader_PT."Sell-to Customer No.");
+                if not Customer."BET FN Shadow Loc Customer" then
+                    Error(ValueNotTrueErr, Customer.FieldCaption("BET FN Shadow Loc Customer"), Customer.RecordId());
+                if Customer."BET FN Shadow Location Code" = '' then
+                    Error(ShadowLocCodeErr, Customer.FieldCaption("BET FN Shadow Location Code"), Customer.RecordId());
+                SalesHeader_PT.Validate("BET FN Shadow Location Code", Customer."BET FN Shadow Location Code");
+
+                //Nur Schatten, und manuelle Rechnung, nicht vom Zentrallager, damit Zugang auf Schattenlager erfolgt auch bei Korrekturrechnungen
+                //Bei Gutschrift auch, dort wird dann ein Abgang gebucht
+                case SalesHeader_PT."Document Type" of
+                    SalesHeader_PT."Document Type"::Invoice,
+                  SalesHeader_PT."Document Type"::"Credit Memo":
+                        if SalesHeader_PT."Location Code" = Customer."BET FN Shadow Location Code" then
+                            Error(ShadowLocationCodeErr);
+                end;
+            end;
+    end;
+
+    procedure OnAfterValidateShadowLocationCode_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CurrFieldNo_P: Integer);
+    begin
+        // beterna FD 27.01.2022
+        if CurrFieldNo_P = SalesHeader_PT.FieldNo("BET FN Shadow Location Code") then
+            SalesHeader_PT.Validate("BET FN Shadow Loc Customer", SalesHeader_PT."BET FN Shadow Location Code" <> '');
+    end;
+
+    procedure CheckTransferAndShadowCustomer(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header");
+    var
+        ValueNotFalseErr: Label 'The value of the field "%1" of record "%2" must be false.', Comment = '%1 = Fieldcaption, %2 = RecordId';
+    begin
+        if SalesHeader_PT."BET FN Transfer Customer" then
+            if SalesHeader_PT."BET FN Shadow Loc Customer" then
+                Error(ValueNotFalseErr, SalesHeader_PT.FieldCaption("BET FN Shadow Loc Customer"), SalesHeader_PT.RecordId());
+
+        if SalesHeader_PT."BET FN Shadow Loc Customer" then
+            if SalesHeader_PT."BET FN Transfer Customer" then
+                Error(ValueNotFalseErr, SalesHeader_PT.FieldCaption("BET FN Transfer Customer"), SalesHeader_PT.RecordId());
+    end;
+    #endregion [shadow-stock]
 
     procedure CalcDueDate2_FN(var SalesHeader_PT: Record "Sales Header"; var xSalesHeader_PT: Record "Sales Header"; CalledByFieldNo_P: Integer; CallingFieldNo_P: Integer; var IsHandled_P: Boolean)
     var

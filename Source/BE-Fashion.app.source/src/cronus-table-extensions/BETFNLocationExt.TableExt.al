@@ -638,6 +638,13 @@ tableextension 5407866 "BET FN Location Ext" extends Location
             Editable = false;
             FieldClass = FlowField;
         }
+        #region [shadow-stock]
+        field(5594090; "BET FN Shadow Location"; Boolean)
+        {
+            Caption = 'Shadow Location';
+            DataClassification = CustomerContent;
+        }
+        #endregion [shadow-stock]
         field(5594100; "BET FN Location Group Filter"; Code[10])
         {
             Caption = 'Location Group Filter';

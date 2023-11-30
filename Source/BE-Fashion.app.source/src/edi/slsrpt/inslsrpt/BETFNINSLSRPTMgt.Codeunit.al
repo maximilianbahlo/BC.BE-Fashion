@@ -4,8 +4,6 @@
 /// </summary>
 codeunit 5079462 "BET FN IN SLSRPT Mgt"
 {
-
-
     var
         HideDialog_G: Boolean;
 
@@ -674,13 +672,13 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         if not EDIMgt_LC.CheckCustomerForOrderImport(Customer_LT, false, Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.") then
             INSLSRPTLine_PT."Has Error" := true;
 
-        if Customer_LT."BET FN Transfer Cust Loc Code" = '' then begin
+        if (Customer_LT."BET FN Transfer Cust Loc Code" = '') and (Customer_LT."BET FN Shadow Location Code" = '') then begin
             INSLSRPTLine_PT."Has Error" := true;
             ErrorText_L := StrSubstNo(IsNotDefinedErr, Customer_LT.FieldCaption("BET FN Transfer Cust Loc Code"));
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
         end;
-        if not Location_LT.Get(Customer_LT."BET FN Transfer Cust Loc Code") then begin
+        if not Location_LT.Get(Customer_LT."BET FN Transfer Cust Loc Code") and not Location_LT.Get(Customer_LT."BET FN Shadow Location Code") then begin
             INSLSRPTLine_PT."Has Error" := true;
             ErrorText_L := StrSubstNo(DoesNotExistErr, Location_LT.TableCaption(), Customer_LT."BET FN Transfer Cust Loc Code");
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
@@ -1125,13 +1123,18 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         INSLSRPTLine_LT: Record "BET FN IN SLSRPT Line";
         Customer_LT: Record Customer;
         CreateReturnOrder_L: Boolean;
+        ValueMustNotBeEmptyErr: Label 'The value of the field "%1" of record "%2" must not be empty.', Comment = '%1 = Fieldcaption, %2 = RecordId';
+        ValueMustBeEmptyErr: Label 'The value of the field "%1" of record "%2" must be empty.', Comment = '%1 = Fieldcaption, %2 = RecordId';
     begin
         EDISetup_LT.Get();
         EDISetup_LT.TestField("Order Type Consignation");
         EDISetup_LT.TestField("Return Reason Consignation");
 
         Customer_LT.Get(INSLSRPTLine_PT."Sell-to Customer No.");
-        Customer_LT.TestField("BET FN Transfer Cust Loc Code");
+        if Customer_LT."BET FN Transfer Cust Loc Code" = '' then
+            Error(ValueMustNotBeEmptyErr, Customer_LT.FieldCaption("BET FN Transfer Cust Loc Code"), Customer_LT.RecordId());
+        if Customer_LT."BET FN Shadow Location Code" <> '' then
+            Error(ValueMustBeEmptyErr, Customer_LT.FieldCaption("BET FN Shadow Location Code"), Customer_LT.RecordId());
 
         CreateReturnOrder_L := false;
         if Invoice_P then begin
@@ -1348,9 +1351,38 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
     procedure CreateItemJournalLine(INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; var ItemJournalLine_PT: Record "Item Journal Line")
     var
         Customer_LT: Record Customer;
+        Location: Record Location;
+        FashionSetup: Record "BET FN Fashion Setup";
+        LocationCodesNotDefinedErr: Label '%1 and %2 not defined', Comment = 'DEU=%1 und %2 nicht definiert;ENU=%1 and %2 not defined';
+        LocationCode: Code[10];
+        EqualValueErr: Label 'The value of field "%1" of record "%2" must not be the same as the value of field "%3" of record "%4".', Comment = '%1 = FieldCaption, %2 = Customer.RecordId, %3 = FieldCaption", %4 = Location.RecordId';
+        NotEqualValueErr: Label 'The value of field "%1" of record "%2" must be the same as the value of field "%3" of record "%4".', Comment = '%1 = FieldCaption, %2 = Customer.RecordId, %3 = FieldCaption", %4 = Location.RecordId';
+        ValueMustNotBeEmptyErr: Label 'The value of the field "%1" of record "%2" must not be empty.', Comment = '%1 = Fieldcaption, %2 = TableCaption';
     begin
         Customer_LT.Get(INSLSRPTLine_PT."Sell-to Customer No.");
-        Customer_LT.TestField("BET FN Transfer Cust Loc Code");
+
+        if (Customer_LT."BET FN Transfer Cust Loc Code" = '') and
+            (Customer_LT."BET FN Shadow Location Code" = '')
+        then
+            Error(LocationCodesNotDefinedErr, Customer_LT.FieldCaption("BET FN Transfer Cust Loc Code"), Customer_LT.FieldCaption("BET FN Shadow Location Code"));
+
+        LocationCode := Customer_LT."BET FN Transfer Cust Loc Code";
+        if LocationCode = '' then
+            LocationCode := Customer_LT."BET FN Shadow Location Code";
+
+        Location.Get(LocationCode);
+
+        if Customer_LT."BET FN Transfer Customer" = Location."BET FN Shadow Location" then
+            Error(EqualValueErr, Customer_LT.FieldCaption("BET FN Transfer Customer"), Customer_LT.RecordId(), Location.FieldCaption("BET FN Shadow Location"), Location.RecordId());
+        if Customer_LT."BET FN Shadow Loc Customer" <> Location."BET FN Shadow Location" then
+            Error(NotEqualValueErr, Customer_LT.FieldCaption("BET FN Shadow Loc Customer"), Customer_LT.RecordId(), Location.FieldCaption("BET FN Shadow Location"), Location.RecordId());
+        if Location."BET FN Shadow Location" then begin
+            FashionSetup.Get();
+            if FashionSetup."Pos.Adj.Shadow Posting Group" = '' then
+                Error(ValueMustNotBeEmptyErr, FashionSetup.FieldCaption("Pos.Adj.Shadow Posting Group"), FashionSetup.TableCaption());
+            if FashionSetup."Pos.Adj.Shadow Inv.PostingGrp" = '' then
+                Error(ValueMustNotBeEmptyErr, FashionSetup.FieldCaption("Pos.Adj.Shadow Inv.PostingGrp"), FashionSetup.TableCaption());
+        end;
 
         ItemJournalLine_PT.Init();
         ItemJournalLine_PT.Validate("Entry Type", ItemJournalLine_PT."Entry Type"::Sale);
@@ -1373,11 +1405,19 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         ItemJournalLine_PT.Validate("Variant Code", INSLSRPTLine_PT."Variant Code (internal)");
         ItemJournalLine_PT."BET FN EAN Code" := INSLSRPTLine_PT.EAN;
 
-        ItemJournalLine_PT.Validate("Location Code", Customer_LT."BET FN Transfer Cust Loc Code");
+        ItemJournalLine_PT.Validate("Location Code", Location.Code);
 
         ItemJournalLine_PT.Validate(Quantity, INSLSRPTLine_PT."Sales Quantity (internal)");
         ItemJournalLine_PT.Validate("BET FN Real Gs Sales Pr LCY", INSLSRPTLine_PT."Real. Gross Sales Price (int.)"); // beterna BL 30.07.2018
         ItemJournalLine_PT.Validate("Unit Amount", INSLSRPTLine_PT."Unit Price");
+
+        #region [shadow-stock]
+        // Bei Zugang auf Schattenlager werden die Buchungsgruppen verwendet. das muss dann beim verkauf auch so sein!
+        if Location."BET FN Shadow Location" then begin
+            ItemJournalLine_PT.Validate("Gen. Bus. Posting Group", FashionSetup."Pos.Adj.Shadow Posting Group");
+            ItemJournalLine_PT.Validate("Inventory Posting Group", FashionSetup."Pos.Adj.Shadow Inv.PostingGrp");
+        end;
+        #endregion [shadow-stock]
     end;
 
     procedure UpdateSalesInvoiceBuffer(INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; var SalesInvoiceBuffer_PTT: Record "Sales Header" temporary)

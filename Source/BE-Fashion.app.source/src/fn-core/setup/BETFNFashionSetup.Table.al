@@ -1029,6 +1029,38 @@ table 5079200 "BET FN Fashion Setup"
             TableRelation = "No. Series";
         }
         #endregion [purch-order-split]
+        #region [shadow-stock]
+        field(5594090; "Pos.Adj.Shadow Posting Group"; Code[10])
+        {
+            Caption = 'Pos.Adj.Shadow Posting Group';
+            TableRelation = "Gen. Business Posting Group";
+        }
+        field(5594091; "Pos.Adj.Shadow Inv.PostingGrp"; Code[10])
+        {
+            Caption = 'Pos.Adj.Shadow Inv.PostingGrp';
+            TableRelation = "Inventory Posting Group";
+        }
+        field(5594092; "Neg.Adj.Shadow Posting Group"; Code[10])
+        {
+            Caption = 'Neg.Adj.Shadow Posting Group';
+            TableRelation = "Gen. Business Posting Group";
+        }
+        field(5594093; "Neg.Adj.Shadow Inv.PostingGrp"; Code[10])
+        {
+            Caption = 'Neg.Adj.Shadow Inv.PostingGrp';
+            TableRelation = "Inventory Posting Group";
+        }
+        field(5594094; "Transfer Shadow Inv.PostingGrp"; Code[10])
+        {
+            Caption = 'Transfer Shadow Inv.PostingGrp';
+            TableRelation = "Inventory Posting Group";
+        }
+        field(5594095; "Transfer Shadow Posting Group"; Code[10])
+        {
+            Caption = 'Transfer Shadow Posting Group';
+            TableRelation = "Gen. Business Posting Group";
+        }
+        #endregion [shadow-stock]
         #region [restacking and pullback]
         field(5594100; "Pull Back Nos."; Code[20])
         {
@@ -1125,20 +1157,17 @@ table 5079200 "BET FN Fashion Setup"
         #region [intercompany]
         field(5594117; "IC Order Nos."; Code[20])
         {
-            DataClassification = CustomerContent;
             Caption = 'IC Order Nos.';
             TableRelation = "No. Series".Code;
         }
         field(5594118; "IC Order Type (Sale)"; Code[10])
         {
-            DataClassification = CustomerContent;
             Caption = 'IC Order Type (Sale)';
             TableRelation = "BET FN Order Type".Code where(Type = const(Sale));
         }
         field(24; "IC Order Type (Purchase)"; Code[10])
         {
             Caption = 'IC Order Type (Purchase)';
-            DataClassification = CustomerContent;
             TableRelation = "BET FN Order Type".Code where(Type = const(Purchase));
         }
         #endregion

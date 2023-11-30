@@ -131,6 +131,13 @@ pageextension 5407716 "BET FN Location Card Ext" extends "Location Card"
                     ApplicationArea = All;
                     ToolTip = 'Specifies if Direct Shipment is used.';
                 }
+                #region [shadow-stock]
+                field("BET FN Shadow Location";Rec."BET FN Shadow Location")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Shadow Location.';
+                }
+                #endregion [shadow-stock]
                 field("BET FN Location Price Group"; Rec."BET FN Location Price Group")
                 {
                     ApplicationArea = All;

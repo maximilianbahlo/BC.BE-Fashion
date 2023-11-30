@@ -4,8 +4,6 @@
 /// </summary>
 codeunit 5407654 "BET FN Posting Logistic Cor"
 {
-
-
     procedure PostCorrectionDoc(var LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr")
     var
         LogisticCorrectionLine_LT: Record "BET FN Logistic Correction Ln";
@@ -119,6 +117,10 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
     local procedure CreateItemJnlLine(LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr"; LogisticCorrectionLine_PT: Record "BET FN Logistic Correction Ln"; var ItemJnlIne_PT: Record "Item Journal Line"; Description_P: Text[50]; PostingNo_P: Code[20]; PostingNoSeries_P: Code[20])
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
+        BETFNShadowStockMgt: Codeunit "BET FN Shadow Stock Mgt.";
+        BETFNLogisticCorrectionMgt: Codeunit "BET FN Logistic Correction Mgt";
+        InvPostingGroupCode: Code[20];
+        ValueMustNotBeEmptyErr: Label 'The value of the field "%1" of record "%2" must not be empty.', Comment = '%1 = FieldCaption, %2 = RecordId';
     begin
         ItemJnlIne_PT.Init();
         case LogisticCorrectionLine_PT."Entry Type" of
@@ -162,9 +164,20 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
         if LogisticCorrectionLine_PT."Bin Code" <> '' then
             ItemJnlIne_PT.Validate("Bin Code", LogisticCorrectionLine_PT."Bin Code");
 
-        ItemJnlIne_PT.TestField("Location Code");
-        ItemJnlIne_PT.TestField("Gen. Bus. Posting Group");
-        ItemJnlIne_PT.TestField("Reason Code");
+        #region [shadow-stock]
+        if BETFNShadowStockMgt.IsShadowLocation(LogisticCorrectionLine_PT."Location Code") then begin
+            InvPostingGroupCode := BETFNLogisticCorrectionMgt.GetShadowInvBusPostingGrp(LogisticCorrectionLine_PT."Entry Type", true);
+            if ItemJnlIne_PT."Inventory Posting Group" <> InvPostingGroupCode then
+                ItemJnlIne_PT."Inventory Posting Group" := InvPostingGroupCode;
+        end;
+        #endregion [shadow-stock]
+
+        if ItemJnlIne_PT."Location Code" = '' then
+            Error(ValueMustNotBeEmptyErr, ItemJnlIne_PT.FieldCaption("Location Code"), ItemJnlIne_PT.RecordId());
+        if ItemJnlIne_PT."Gen. Bus. Posting Group" = '' then
+            Error(ValueMustNotBeEmptyErr, ItemJnlIne_PT.FieldCaption("Gen. Bus. Posting Group"), ItemJnlIne_PT.RecordId());
+        if ItemJnlIne_PT."Reason Code" = '' then
+            Error(ValueMustNotBeEmptyErr, ItemJnlIne_PT.FieldCaption("Reason Code"), ItemJnlIne_PT.RecordId());
 
         ItemJnlIne_PT.Insert(true);
     end;

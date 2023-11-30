@@ -176,6 +176,11 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         // [pmde]
         PostedWhseShipmentHeader_PT."BET FN Picking Type" := WhseShptHeader_PT."BET FN Picking Type"; //beterna SFI 09.04.20
 
+        #region [shadow-stock]
+        PostedWhseShipmentHeader_PT."BET FN Shadow Loc Customer" := WhseShptHeader_PT."BET FN Shadow Loc Customer";
+        PostedWhseShipmentHeader_PT."BET FN Shadow Location Code" := WhseShptHeader_PT."BET FN Shadow Location Code";
+        #endregion [shadow-stock]
+
         // [receiving-address]
         PostedWhseShipmentHeader_PT."BET FN Receiving Location Code" := WhseShptHeader_PT."BET FN Receiving Location Code";
         PostedWhseShipmentHeader_PT."BET FN Receiving Name" := WhseShptHeader_PT."BET FN Receiving Name";

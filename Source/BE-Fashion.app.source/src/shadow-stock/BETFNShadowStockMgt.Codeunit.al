@@ -1,0 +1,314 @@
+/// <summary>
+/// beterna FD 27.01.2022  - #16973 Schattenbestände
+/// Modules: [shadow-stock]
+/// </summary>
+codeunit 5079384 "BET FN Shadow Stock Mgt."
+{
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+
+    procedure SalesPostOnAfterPostSalesDoc(var SalesHeader: Record "Sales Header"; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line"; SalesShptHdrNo: Code[20]; RetRcpHdrNo: Code[20]; SalesInvHdrNo: Code[20]; SalesCrMemoHdrNo: Code[20])
+    var
+        SalesShipmentHeader: Record "Sales Shipment Header";
+        ReturnReceiptHeader: Record "Return Receipt Header";
+    begin
+        // Event OnAfterPostSalesDoc COD80
+        if (SalesShptHdrNo <> '') and SalesHeader.Ship then begin
+            SalesShipmentHeader.Get(SalesShptHdrNo);
+            PostPosAdjFromPostedWhseShipment(SalesShipmentHeader);
+        end;
+
+        if (RetRcpHdrNo <> '') and SalesHeader.Receive then begin
+            ReturnReceiptHeader.Get(RetRcpHdrNo);
+            PostNegAdjFromPostedReturnReceipt(ReturnReceiptHeader);
+        end;
+    end;
+
+    procedure PostPosAdjFromPostedWhseShipment(SalesShipmentHeader: Record "Sales Shipment Header")
+    var
+        SalesShipmentLine: Record "Sales Shipment Line";
+        ItemJournalLine: Record "Item Journal Line";
+        Location: Record Location;
+        ItemJnlPostLine: Codeunit "Item Jnl.-Post Line";
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        QtyToReduce: Decimal;
+        NoQuantityInPostedWhseShipmentErr: Label 'No Quantity in posted Whse. Shipment.', Comment = 'DEU=Keine geb. Mengen vorhanden.;ENU=No Quantity in posted Whse. Shipment.';
+        PosAdjPostLbl: Label 'Pos.Adj. Post', Comment = 'DEU=Zugang buchen.;ENU=Pos.Adj. Post';
+        ValueMustNotBeEmptyErr: Label 'The value of the field "%1" of record "%2" must not be empty.', Comment = '%1 = FieldCaption, %2 = RecordId';
+        ValueNotTrueErr: Label 'The value of the field "%1" of record "%2" must be true.', Comment = '%1 = FieldCaption, %2 = RecordId';
+        ValueMustNotBeEmptyFashionSetupErr: Label 'The value of the field "%1" in "%2" must not be empty.', Comment = '%1 = Fieldcaption, %2 = TableCaption';
+    begin
+        //Schattenlager, gelieferte Positionen auf Schattenlager zubuchen
+        if not SalesShipmentHeader."BET FN Shadow Loc Customer" then
+            exit;
+
+        if SalesShipmentHeader."BET FN Shadow Location Code" = '' then
+            Error(ValueMustNotBeEmptyErr, SalesShipmentHeader.FieldCaption("BET FN Shadow Location Code"), SalesShipmentHeader.RecordId());
+        Location.Get(SalesShipmentHeader."BET FN Shadow Location Code");
+        if not Location."BET FN Shadow Location" then
+            Error(ValueNotTrueErr, Location.FieldCaption("BET FN Shadow Location"), Location.RecordId());
+
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Pos.Adj.Shadow Inv.PostingGrp" = '' then
+            Error(ValueMustNotBeEmptyFashionSetupErr, BETFNFashionSetup.FieldCaption("Pos.Adj.Shadow Inv.PostingGrp"), BETFNFashionSetup.TableCaption());
+        if BETFNFashionSetup."Pos.Adj.Shadow Posting Group" = '' then
+            Error(ValueMustNotBeEmptyFashionSetupErr, BETFNFashionSetup.FieldCaption("Pos.Adj.Shadow Posting Group"), BETFNFashionSetup.TableCaption());
+
+        SalesShipmentLine.Reset();
+        SalesShipmentLine.SetRange("Document No.", SalesShipmentHeader."No.");
+        SalesShipmentLine.SetRange(Type, SalesShipmentLine.Type::Item);
+        SalesShipmentLine.SetFilter(Quantity, '>%1', 0);
+        if SalesShipmentLine.IsEmpty() then
+            Error(NoQuantityInPostedWhseShipmentErr);
+
+        SalesShipmentLine.LockTable();
+        if SalesShipmentLine.Find('-') then begin
+            BETFNDialogMgt.OpenDialog(SalesShipmentLine.Count(), PosAdjPostLbl);
+            repeat
+                BETFNDialogMgt.UpdateDialog(10);
+                QtyToReduce := SalesShipmentLine.Quantity;
+
+                //Abgang der Fehlmengen buchen
+                if QtyToReduce > 0 then begin
+                    Clear(ItemJournalLine);
+                    CreateItemJnlLinePosAdj(SalesShipmentLine,
+                                            ItemJournalLine,
+                                            '',
+                                            QtyToReduce,
+                                            SalesShipmentHeader."BET FN Shadow Location Code",
+                                            BETFNFashionSetup."Pos.Adj.Shadow Posting Group",
+                                            BETFNFashionSetup."Pos.Adj.Shadow Inv.PostingGrp");
+
+
+                    Clear(ItemJnlPostLine);
+                    ItemJnlPostLine.Run(ItemJournalLine);
+                end;
+            until SalesShipmentLine.Next() = 0;
+            BETFNDialogMgt.CloseDialog();
+        end;
+    end;
+
+    procedure CreateItemJnlLinePosAdj(SalesShipmentLine: Record "Sales Shipment Line"; var ItemJournalLine: Record "Item Journal Line"; ReasonCode: Code[10]; Quantity: Decimal; Location: Code[10]; GenBusPostingGroup: Code[10]; InvPostingGroup: Code[10])
+    var
+        ValueMustNotBeEmptyErr: Label 'The value of the field "%1" of record "%2" must not be empty.', Comment = '%1 = FieldCaption, %2 = RecordId';
+    begin
+        Clear(ItemJournalLine);
+        ItemJournalLine.Reset();
+
+        ItemJournalLine.Init();
+        ItemJournalLine.Validate("Entry Type", ItemJournalLine."Entry Type"::"Positive Adjmt.");
+        ItemJournalLine.Validate("Posting Date", WorkDate());
+        ItemJournalLine.Validate("Document No.", SalesShipmentLine."Document No.");
+        ItemJournalLine.Validate("Item No.", SalesShipmentLine."No.");
+
+        if GenBusPostingGroup <> '' then
+            ItemJournalLine.Validate("Gen. Bus. Posting Group", GenBusPostingGroup);
+
+        ItemJournalLine.Validate("Location Code", Location);
+
+        if InvPostingGroup <> '' then
+            ItemJournalLine.Validate("Inventory Posting Group", InvPostingGroup);
+
+        ItemJournalLine.Validate("Variant Code", SalesShipmentLine."Variant Code");
+        ItemJournalLine.Validate(Quantity, Quantity);
+        ItemJournalLine."Reason Code" := ReasonCode;
+        ItemJournalLine."Document Line No." := SalesShipmentLine."Line No.";
+        ItemJournalLine."BET FN EAN Code" := SalesShipmentLine."BET FN EAN Code";
+
+        if ItemJournalLine."Location Code" = '' then
+            Error(ValueMustNotBeEmptyErr, ItemJournalLine.FieldCaption("Location Code"), ItemJournalLine.RecordId());
+    end;
+
+    procedure IsShadowLocation(LocationCode: Code[10]): Boolean
+    var
+        Location: Record Location;
+    begin
+        if not Location.Get(LocationCode) then
+            exit(false);
+
+        if not Location."BET FN Shadow Location" then
+            exit(false);
+
+        exit(true);
+    end;
+
+    procedure ShowPosAdjForeingWarehFromPostedWshShip(PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header")
+    var
+        SalesShipmentLine: Record "Sales Shipment Line";
+        TempSalesShipmentHeader: Record "Sales Shipment Header" temporary;
+        ValueEntry: Record "Value Entry";
+        TempValueEntry: Record "Value Entry" temporary;
+    begin
+        if not PostedWhseShipmentHeader."BET FN Shadow Loc Customer" then
+            exit;
+
+        SalesShipmentLine.Reset();
+        SalesShipmentLine.SetCurrentKey("BET FN Posted Whse Shpt No");
+        SalesShipmentLine.SetRange("BET FN Posted Whse Shpt No", PostedWhseShipmentHeader."No.");
+        SalesShipmentLine.FindSet();
+        repeat
+            if not TempSalesShipmentHeader.Get(SalesShipmentLine."Document No.") then begin
+                TempSalesShipmentHeader.Init();
+                TempSalesShipmentHeader."No." := SalesShipmentLine."Document No.";
+                TempSalesShipmentHeader.Insert();
+            end;
+        until SalesShipmentLine.Next() = 0;
+
+        TempSalesShipmentHeader.Reset();
+        if TempSalesShipmentHeader.FindSet() then
+            repeat
+                ValueEntry.Reset();
+                ValueEntry.SetCurrentKey("Document No.");
+                ValueEntry.SetRange("Document No.", TempSalesShipmentHeader."No.");
+                ValueEntry.SetRange("Item Ledger Entry Type", ValueEntry."Item Ledger Entry Type"::"Positive Adjmt.");
+                ValueEntry.FindSet();
+                repeat
+                    TempValueEntry.Init();
+                    TempValueEntry.TransferFields(ValueEntry);
+                    TempValueEntry.Insert();
+                until ValueEntry.Next() = 0;
+            until TempSalesShipmentHeader.Next() = 0;
+
+        TempValueEntry.Reset();
+        Page.RunModal(0, TempValueEntry);
+    end;
+
+    procedure PostNegAdjFromPostedReturnReceipt(ReturnReceiptHeader: Record "Return Receipt Header")
+    var
+        ReturnReceiptLine: Record "Return Receipt Line";
+        ItemJournalLine: Record "Item Journal Line";
+        Location: Record Location;
+        ItemJnlPostLine: Codeunit "Item Jnl.-Post Line";
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        QtyToReduce: Decimal;
+        NoQuantityInPostedWhseShipmentErr: Label 'No Quantity in posted Whse. Shipment.', Comment = 'DEU=Keine geb. Mengen vorhanden.;ENU=No Quantity in posted Whse. Shipment.';
+        NegAdjPostLbl: Label 'Neg.Adj. Post', Comment = 'DEU=Abgang buchen.;ENU=Neg.Adj. Post';
+        ValueMustNotBeEmptyErr: Label 'The value of the field "%1" of record "%2" must not be empty.', Comment = '%1 = FieldCaption, %2 = RecordId';
+        ValueNotTrueErr: Label 'The value of the field "%1" of record "%2" must be true.', Comment = '%1 = FieldCaption, %2 = RecordId';
+        ValueMustNotBeEmptyFashionSetupErr: Label 'The value of the field "%1" in "%2" must not be empty.', Comment = '%1 = Fieldcaption, %2 = TableCaption';
+    begin
+        //Schattenlager, gelieferte Positionen auf Schattenlager zubuchen
+        if not ReturnReceiptHeader."BET FN Shadow Loc Customer" then
+            exit;
+
+        // ReturnReceiptHeader_PT.TestField("BET FN Shadow Location Code");
+        if ReturnReceiptHeader."BET FN Shadow Location Code" = '' then
+            Error(ValueMustNotBeEmptyErr, ReturnReceiptHeader.FieldCaption("BET FN Shadow Location Code"), ReturnReceiptHeader.RecordId());
+        Location.Get(ReturnReceiptHeader."BET FN Shadow Location Code");
+        if not Location."BET FN Shadow Location" then
+            Error(ValueNotTrueErr, Location.FieldCaption("BET FN Shadow Location"), Location.RecordId());
+        //Location_LT.TestField("No Check Unit Cost necessary",TRUE);   //Damit EP  = 0 validiert werden kann!
+
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if BETFNFashionSetup."Neg.Adj.Shadow Inv.PostingGrp" = '' then
+            Error(ValueMustNotBeEmptyFashionSetupErr, BETFNFashionSetup.FieldCaption("Neg.Adj.Shadow Inv.PostingGrp"), BETFNFashionSetup.TableCaption());
+        if BETFNFashionSetup."Neg.Adj.Shadow Posting Group" = '' then
+            Error(ValueMustNotBeEmptyFashionSetupErr, BETFNFashionSetup.FieldCaption("Neg.Adj.Shadow Posting Group"), BETFNFashionSetup.TableCaption());
+
+        ReturnReceiptLine.Reset();
+        ReturnReceiptLine.SetRange("Document No.", ReturnReceiptHeader."No.");
+        ReturnReceiptLine.SetRange(Type, ReturnReceiptLine.Type::Item);
+        ReturnReceiptLine.SetFilter(Quantity, '>%1', 0);
+        if ReturnReceiptLine.IsEmpty() then
+            Error(NoQuantityInPostedWhseShipmentErr);
+
+        ReturnReceiptLine.LockTable();
+        if ReturnReceiptLine.Find('-') then begin
+            BETFNDialogMgt.OpenDialog(ReturnReceiptLine.Count(), NegAdjPostLbl);
+            repeat
+                BETFNDialogMgt.UpdateDialog(10);
+                QtyToReduce := ReturnReceiptLine.Quantity;
+
+                //Abgang der Fehlmengen buchen
+                if QtyToReduce > 0 then begin
+                    Clear(ItemJournalLine);
+                    CreateItemJnlLineNegAdj(ReturnReceiptLine,
+                                            ItemJournalLine,
+                                            '',
+                                            QtyToReduce,
+                                            ReturnReceiptHeader."BET FN Shadow Location Code",
+                                            BETFNFashionSetup."Neg.Adj.Shadow Posting Group",
+                                            BETFNFashionSetup."Neg.Adj.Shadow Inv.PostingGrp");
+
+
+                    Clear(ItemJnlPostLine);
+                    ItemJnlPostLine.Run(ItemJournalLine);
+                end;
+            until ReturnReceiptLine.Next() = 0;
+            BETFNDialogMgt.CloseDialog();
+        end;
+    end;
+
+    procedure CreateItemJnlLineNegAdj(ReturnReceiptLine: Record "Return Receipt Line"; var ItemJournalLine: Record "Item Journal Line"; ReasonCode: Code[10]; Quantity: Decimal; Location: Code[10]; GenBusPostingGroup: Code[10]; InvPostingGroup: Code[10])
+    var
+        ValueMustNotBeEmptyErr: Label 'The value of the field "%1" of record "%2" must not be empty.', Comment = '%1 = FieldCaption, %2 = RecordId';
+    begin
+        Clear(ItemJournalLine);
+        ItemJournalLine.Reset();
+
+        ItemJournalLine.Init();
+        ItemJournalLine.Validate("Entry Type", ItemJournalLine."Entry Type"::"Negative Adjmt.");
+        ItemJournalLine.Validate("Posting Date", WorkDate());
+        ItemJournalLine.Validate("Document No.", ReturnReceiptLine."Document No.");
+        ItemJournalLine.Validate("Item No.", ReturnReceiptLine."No.");
+
+        if GenBusPostingGroup <> '' then
+            ItemJournalLine.Validate("Gen. Bus. Posting Group", GenBusPostingGroup);
+
+        ItemJournalLine.Validate("Location Code", Location);
+
+        if InvPostingGroup <> '' then
+            ItemJournalLine.Validate("Inventory Posting Group", InvPostingGroup);
+
+        ItemJournalLine.Validate("Variant Code", ReturnReceiptLine."Variant Code");
+        ItemJournalLine.Validate(Quantity, Quantity);
+        ItemJournalLine."Reason Code" := ReasonCode;
+        ItemJournalLine."Document Line No." := ReturnReceiptLine."Line No.";
+        ItemJournalLine."BET FN EAN Code" := ReturnReceiptLine."BET FN EAN Code";
+
+        if ItemJournalLine."Location Code" = '' then
+            Error(ValueMustNotBeEmptyErr, ItemJournalLine.FieldCaption("Location Code"), ItemJournalLine.RecordId());
+    end;
+
+    procedure ShowNegAdjFromPostedReturnReceipt(ReturnReceiptHeader: Record "Return Receipt Header")
+    var
+        ReturnReceiptLine: Record "Return Receipt Line";
+        TempReturnReceiptHeader: Record "Return Receipt Header" temporary;
+        ValueEntry: Record "Value Entry";
+        TempValueEntry: Record "Value Entry" temporary;
+    begin
+        if not ReturnReceiptHeader."BET FN Shadow Loc Customer" then
+            exit;
+
+        ReturnReceiptLine.Reset();
+        ReturnReceiptLine.SetRange("Document No.", ReturnReceiptHeader."No.");
+        ReturnReceiptLine.FindSet();
+        repeat
+            if not TempReturnReceiptHeader.Get(ReturnReceiptLine."Document No.") then begin
+                TempReturnReceiptHeader.Init();
+                TempReturnReceiptHeader."No." := ReturnReceiptLine."Document No.";
+                TempReturnReceiptHeader.Insert();
+            end;
+        until ReturnReceiptLine.Next() = 0;
+
+        TempReturnReceiptHeader.Reset();
+        if TempReturnReceiptHeader.FindSet() then
+            repeat
+                ValueEntry.Reset();
+                ValueEntry.SetCurrentKey("Document No.");
+                ValueEntry.SetRange("Document No.", TempReturnReceiptHeader."No.");
+                ValueEntry.SetRange("Item Ledger Entry Type", ValueEntry."Item Ledger Entry Type"::"Negative Adjmt.");
+                ValueEntry.FindSet();
+                repeat
+                    TempValueEntry.Init();
+                    TempValueEntry.TransferFields(ValueEntry);
+                    TempValueEntry.Insert();
+                until ValueEntry.Next() = 0;
+            until TempReturnReceiptHeader.Next() = 0;
+
+        TempValueEntry.Reset();
+        Page.RunModal(0, TempValueEntry);
+    end;
+}

@@ -25,5 +25,14 @@ codeunit 5407779 "BET FN T5875PhysInvtOrdHdrEH"
         PhysInventoryMgt_LC.FillGenBusPostingGroup(PhysInvtOrderHeader);
     end;
 
+    [EventSubscriber(ObjectType::Table, Database::"Phys. Invt. Order Header", OnAfterValidateEvent, "Location Code", false, false)]
+    local procedure OnAfterValidateLocationCode(var Rec: Record "Phys. Invt. Order Header"; var xRec: Record "Phys. Invt. Order Header"; CurrFieldNo: Integer);
+    var
+        PhysInvtOrderHeaderFunc_LC: Codeunit "BET FN Phys Invt Ord Hdr Func";
+    begin
+        // [phys-invt]
+        PhysInvtOrderHeaderFunc_LC.FillGenBusPostingGroup(Rec);
+    end;
+
 }
 

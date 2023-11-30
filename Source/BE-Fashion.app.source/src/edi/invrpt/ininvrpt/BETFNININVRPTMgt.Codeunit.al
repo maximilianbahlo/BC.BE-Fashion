@@ -4,8 +4,6 @@
 /// </summary>
 codeunit 5079463 "BET FN IN INVRPT Mgt"
 {
-
-
     var
         HideDialog_G: Boolean;
 
@@ -281,12 +279,14 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         EDISetup_LT: Record "BET FN EDI Setup";
+        Location_LT: Record Location;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         GenJnlCheckLine_LC: Codeunit "Gen. Jnl.-Check Line";
         DateBuffer_L: Date;
         IncorrectErr: Label '%1/%2 incorrect', Comment = '%1, %2';
         PostingDateNotAllowedErr: Label 'Posting Date not allowed';
         ErrorText_L: Text;
+        CurrLocationNotValidErr: Label 'Current location %1 is a %2.\Not valid for process %3.', Comment = 'DEU=Aktueller Lagerort %1 ist ein %2.\Für den Prozess %3 nicht nicht gültig.;ENU=Current location %1 is a %2.\Not valid for process %3.';
     begin
         EDISetup_LT.Get();
 
@@ -345,6 +345,64 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
                                                       EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
                 end;
         end;
+
+        #region [shadow-stock]
+        // beterna FD 27.01.2022...Prüfung das Lagerort für Schatten keine Aufträge/Retouren erzeugt werden
+        if Location_LT.Get(ININVRPTHeader_PT."Location Code (internal)")
+            and Location_LT."BET FN Shadow Location"
+        then begin
+            if ININVRPTHeader_PT."Process Transfer" then;
+            //nothing to do;
+
+            if ININVRPTHeader_PT."Process Transit Transfer" then;
+            //nothing to do;
+
+            if ININVRPTHeader_PT."Process Inventory Withdraw" then begin
+                ININVRPTHeader_PT."Has Error" := true;
+                ErrorText_L := StrSubstNo(CurrLocationNotValidErr,
+                                          Location_LT.Code,
+                                          Location_LT.FieldCaption("BET FN Shadow Location"),
+                                          ININVRPTHeader_PT.FieldCaption("Process Inventory Withdraw"));
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVRPT Header",
+                                                  ININVRPTHeader_PT."No.",
+                                                  0,
+                                                  EDIErrorCodesSetup_LT."Default Error Code",
+                                                  ErrorText_L,
+                                                  '');
+            end;
+
+            if ININVRPTHeader_PT."Process Inventory Correction" and ININVRPTHeader_PT."Post INVRPT Correction as Sale" then begin
+                ININVRPTHeader_PT."Has Error" := true;
+                ErrorText_L := StrSubstNo(CurrLocationNotValidErr,
+                                          Location_LT.Code,
+                                          Location_LT.FieldCaption("BET FN Shadow Location"),
+                                          ININVRPTHeader_PT.FieldCaption("Process Inventory Correction"));
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVRPT Header",
+                                                  ININVRPTHeader_PT."No.",
+                                                  0,
+                                                  EDIErrorCodesSetup_LT."Default Error Code",
+                                                  ErrorText_L,
+                                                  '');
+            end;
+
+            if ININVRPTHeader_PT."Process Returned Quantity" then begin
+                ININVRPTHeader_PT."Has Error" := true;
+                ErrorText_L := StrSubstNo(CurrLocationNotValidErr,
+                                          Location_LT.Code,
+                                          Location_LT.FieldCaption("BET FN Shadow Location"),
+                                          ININVRPTHeader_PT.FieldCaption("Process Returned Quantity"));
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN INVRPT Header",
+                                                  ININVRPTHeader_PT."No.",
+                                                  0,
+                                                  EDIErrorCodesSetup_LT."Default Error Code",
+                                                  ErrorText_L,
+                                                  '');
+            end;
+
+            if ININVRPTHeader_PT."Process Inventory" then;
+            //nothing to do;
+        end;
+        #endregion [shadow-stock]
 
         if ININVRPTHeader_PT."Process Inventory" or
           ININVRPTHeader_PT."Process Transit Transfer" or
@@ -695,7 +753,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         Parameter_L: Code[10];
         InternalParticipantNo_L: Code[20];
-        CouldNotFindErr: Label 'Could not find %1 in %2 %3', Comment = '%1 %2 %3';
+        CouldNotFindErr: Label 'Could not find %1 or %2 in %3 %4', Comment = 'DEU=%1 oder %2 für %3 %4 konnte nicht ermittelt werden;ENU=Could not find %1 or %2 in %3 %4';
     begin
 
         LocationCode_P := '';
@@ -709,13 +767,15 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
             if not Customer_LT.Get(InternalParticipantNo_L) then
                 exit(false);
 
-        if Customer_LT."BET FN Transfer Cust Loc Code" <> '' then begin
+        if (Customer_LT."BET FN Transfer Cust Loc Code" <> '') or (Customer_LT."BET FN Shadow Location Code" <> '') then begin
             LocationCode_P := Customer_LT."BET FN Transfer Cust Loc Code";
+            if LocationCode_P = '' then
+                LocationCode_P := Customer_LT."BET FN Shadow Location Code";
             CustomerNo_P := Customer_LT."No.";
             exit(true);
         end else begin
             //BEDAV SCH BL 17.01.2017... (#819)
-            ErrorText_P := StrSubstNo(CouldNotFindErr, Customer_LT.FieldCaption("BET FN Transfer Cust Loc Code"), Customer_LT.TableCaption(), Customer_LT."No.");
+            ErrorText_P := StrSubstNo(CouldNotFindErr, Customer_LT.FieldCaption("BET FN Transfer Cust Loc Code"), Customer_LT.FieldCaption("BET FN Shadow Location Code"), Customer_LT.TableCaption(), Customer_LT."No.");
             exit(false);
             //...BEDAV BL 17.01.2017
         end; //BEDAV BL 17.01.2017
@@ -929,6 +989,10 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
     end;
 
     procedure CreateItemJournalLine(ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; ININVRPTLine_PT: Record "BET FN IN INVRPT Line"; JournalTemplateName_P: Code[10]; JournalBatchName_P: Code[10]; LineNo_P: Integer; EntryType_P: Option Transfer,PositiveAdj,NegativeAdj; PostingDate_P: Date; Quantity_P: Decimal; LocationCode_P: Code[10]; ToLocationCode_P: Code[10]; var ItemJournalLine_PT: Record "Item Journal Line")
+    var
+        FashionSetup_LT: Record "BET FN Fashion Setup";
+        Location_LT: Record Location;
+        ValueMustNotBeEmptyFashionSetupErr: Label 'The value of the field "%1" in "%2" must not be empty.', Comment = '%1 = Fieldcaption, %2 = TableCaption';
     begin
         ItemJournalLine_PT.Init();
         ItemJournalLine_PT."Journal Template Name" := JournalTemplateName_P;
@@ -956,6 +1020,43 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
             ItemJournalLine_PT.Validate("New Location Code", ToLocationCode_P);
         end else
             ItemJournalLine_PT.Validate("Location Code", LocationCode_P);
+
+        #region [shadow-stock]
+        // Behandlung abweichender Lagerbuchungs und Produktbuchungsgruppen bei Schattenlager
+        FashionSetup_LT.Get();
+        Location_LT.Get(LocationCode_P);
+        if Location_LT."BET FN Shadow Location" then
+            case EntryType_P of
+                EntryType_P::Transfer:
+                    begin
+                        if FashionSetup_LT."Transfer Shadow Inv.PostingGrp" = '' then
+                            Error(ValueMustNotBeEmptyFashionSetupErr, FashionSetup_LT.FieldCaption("Transfer Shadow Inv.PostingGrp"), FashionSetup_LT.TableCaption());
+                        if FashionSetup_LT."Transfer Shadow Posting Group" = '' then
+                            Error(ValueMustNotBeEmptyFashionSetupErr, FashionSetup_LT.FieldCaption("Transfer Shadow Posting Group"), FashionSetup_LT.TableCaption());
+                        ItemJournalLine_PT."Inventory Posting Group" := FashionSetup_LT."Transfer Shadow Inv.PostingGrp";
+                        ItemJournalLine_PT."Gen. Bus. Posting Group" := FashionSetup_LT."Transfer Shadow Posting Group";
+                    end;
+                EntryType_P::PositiveAdj:
+                    begin
+                        if FashionSetup_LT."Pos.Adj.Shadow Inv.PostingGrp" = '' then
+                            Error(ValueMustNotBeEmptyFashionSetupErr, FashionSetup_LT.FieldCaption("Pos.Adj.Shadow Inv.PostingGrp"), FashionSetup_LT.TableCaption());
+                        if FashionSetup_LT."Pos.Adj.Shadow Posting Group" = '' then
+                            Error(ValueMustNotBeEmptyFashionSetupErr, FashionSetup_LT.FieldCaption("Pos.Adj.Shadow Posting Group"), FashionSetup_LT.TableCaption());
+
+                        ItemJournalLine_PT."Inventory Posting Group" := FashionSetup_LT."Pos.Adj.Shadow Inv.PostingGrp";
+                        ItemJournalLine_PT."Gen. Bus. Posting Group" := FashionSetup_LT."Pos.Adj.Shadow Posting Group";
+                    end;
+                EntryType_P::NegativeAdj:
+                    begin
+                        if FashionSetup_LT."Neg.Adj.Shadow Inv.PostingGrp" = '' then
+                            Error(ValueMustNotBeEmptyFashionSetupErr, FashionSetup_LT.FieldCaption("Neg.Adj.Shadow Inv.PostingGrp"), FashionSetup_LT.TableCaption());
+                        if FashionSetup_LT."Neg.Adj.Shadow Posting Group" = '' then
+                            Error(ValueMustNotBeEmptyFashionSetupErr, FashionSetup_LT.FieldCaption("Neg.Adj.Shadow Posting Group"), FashionSetup_LT.TableCaption());
+                        ItemJournalLine_PT."Inventory Posting Group" := FashionSetup_LT."Neg.Adj.Shadow Inv.PostingGrp";
+                        ItemJournalLine_PT."Gen. Bus. Posting Group" := FashionSetup_LT."Neg.Adj.Shadow Posting Group";
+                    end;
+            end;
+        #endregion [shadow-stock]
 
         ItemJournalLine_PT."Document No." := ININVRPTHeader_PT."No.";
         ItemJournalLine_PT."Document Line No." := ININVRPTLine_PT."Line No.";
@@ -1532,8 +1633,11 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
     procedure CreatePhysInventoryOrder(ININVRPTHeader_PT: Record "BET FN IN INVRPT Header"; var PhysInventoryOrderHeader_PT: Record "Phys. Invt. Order Header")
     var
         Item_LT: Record Item;
+        FashionSetup_LT: Record "BET FN Fashion Setup";
+        Location_LT: Record Location;
         CalcPhysInvtOrderLines: Report "Calc. Phys. Invt. Order Lines";
         PhysInvtOrderAlreadyExistingErr: Label 'Phys. Inventory Order already existing for Location %1', Comment = '%1';
+        ValueMustNotBeEmptyFashionSetupErr: Label 'The value of the field "%1" in "%2" must not be empty.', Comment = '%1 = Fieldcaption, %2 = TableCaption';
     begin
         PhysInventoryOrderHeader_PT.Reset();
 
@@ -1557,6 +1661,17 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
 
         PhysInventoryOrderHeader_PT."BET FN Source Type" := Database::"BET FN IN INVRPT Header";
         PhysInventoryOrderHeader_PT."BET FN Source No" := ININVRPTHeader_PT."No.";
+
+        #region [shadow-stock]
+        FashionSetup_LT.Get();
+        if FashionSetup_LT."Pos.Adj.Shadow Posting Group" = '' then
+            Error(ValueMustNotBeEmptyFashionSetupErr, FashionSetup_LT.FieldCaption("Pos.Adj.Shadow Posting Group"), FashionSetup_LT.TableCaption());
+
+        Location_LT.Get(PhysInventoryOrderHeader_PT."Location Code");
+        if Location_LT."BET FN Shadow Location" then
+            PhysInventoryOrderHeader_PT."Gen. Bus. Posting Group" := FashionSetup_LT."Pos.Adj.Shadow Posting Group";
+        #endregion [shadow-stock]
+
         PhysInventoryOrderHeader_PT.Modify(true);
 
         //Bestand berechnen

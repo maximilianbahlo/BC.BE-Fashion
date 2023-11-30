@@ -49,10 +49,13 @@ table 5407653 "BET FN Logistic Correction Hdr"
             TableRelation = Location;
 
             trigger OnValidate()
+            var
+                BETFNLogisticCorrectionMgt: Codeunit "BET FN Logistic Correction Mgt";
             begin
-                if (xRec."Location Code" <> "Location Code") then
+                if (xRec."Location Code" <> "Location Code") then begin
                     UpdateLines(FieldCaption("Location Code"), CurrFieldNo <> 0);
-
+                    BETFNLogisticCorrectionMgt.AssignShadowStockPostingGroups(Rec);
+                end;
             end;
         }
         field(5; "Posting Date"; Date)
@@ -71,8 +74,11 @@ table 5407653 "BET FN Logistic Correction Hdr"
             OptionMembers = "Positive Adjmt.","Negative Adjmt.";
 
             trigger OnValidate()
+            var
+                BETFNLogisticCorrectionMgt: Codeunit "BET FN Logistic Correction Mgt";
             begin
                 UpdateLines(FieldCaption("Entry Type"), false);
+                BETFNLogisticCorrectionMgt.AssignShadowStockPostingGroups(Rec);
             end;
         }
         field(7; "Document Date"; Date)
@@ -106,6 +112,11 @@ table 5407653 "BET FN Logistic Correction Hdr"
             Caption = 'Gen. Bus. Posting Group';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Gen. Business Posting Group";
+
+            trigger OnValidate()
+            begin
+                UpdateLines(FieldCaption("Gen. Bus. Posting Group"), CurrFieldNo <> 0);
+            end;
         }
         field(13; "Dimension Set ID"; Integer)
         {
@@ -282,6 +293,8 @@ table 5407653 "BET FN Logistic Correction Hdr"
                     LogisticCorrectionLine_LT.ModifyAll("Reason Code", "Reason Code");
                 FieldCaption("Entry Type"):
                     LogisticCorrectionLine_LT.ModifyAll("Entry Type", "Entry Type");
+                FieldCaption("Gen. Bus. Posting Group") :
+                    LogisticCorrectionLine_LT.ModifyAll("Gen. Bus. Posting Group","Gen. Bus. Posting Group");
             end;
         end;
     end;

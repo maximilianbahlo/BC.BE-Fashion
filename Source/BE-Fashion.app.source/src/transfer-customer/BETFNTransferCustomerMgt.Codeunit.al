@@ -641,6 +641,10 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
                 begin
                     SalesHeader_PT."BET FN Transfer Customer" := Customer_PT."BET FN Transfer Customer";
                     SalesHeader_PT."BET FN Transfer Cust Loc Code" := Customer_PT."BET FN Transfer Cust Loc Code";
+                    #region [shadow-stock]
+                    SalesHeader_PT."BET FN Shadow Loc Customer" := Customer_PT."BET FN Shadow Loc Customer";
+                    SalesHeader_PT."BET FN Shadow Location Code" := Customer_PT."BET FN Shadow Location Code";
+                    #endregion [shadow-stock]
                 end;
             SalesHeader_PT."Document Type"::Invoice,
                 SalesHeader_PT."Document Type"::"Credit Memo":

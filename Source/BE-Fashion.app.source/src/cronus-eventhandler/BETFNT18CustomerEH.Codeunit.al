@@ -59,5 +59,23 @@ codeunit 5407802 "BET FN T18CustomerEH"
             CustomerFunctions_LC.DeleteSupplierConditions(Rec);
         end;
     end;
+
+    [EventSubscriber(ObjectType::Table, Database::Customer, OnBeforeValidateEvent, 'BET FN Transfer Customer', false, false)]
+    local procedure OnBeforeValidateTransferCustomer_FN(var Rec: Record Customer; var xRec: Record Customer; CurrFieldNo: Integer);
+    var
+        CustomerFunctions: Codeunit "BET FN Customer Functions";
+    begin
+        // [shadow-stock]
+        CustomerFunctions.CheckTransferAndShadowCustomer(Rec, xRec);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::Customer, OnBeforeValidateEvent, 'BET FN Shadow Loc Customer', false, false)]
+    local procedure OnBeforeValidateShadowCustomer_FN(var Rec: Record Customer; var xRec: Record Customer; CurrFieldNo: Integer);
+    var
+        CustomerFunctions: Codeunit "BET FN Customer Functions";
+    begin
+        // [shadow-stock]
+        CustomerFunctions.CheckTransferAndShadowCustomer(Rec, xRec);
+    end;
 }
 

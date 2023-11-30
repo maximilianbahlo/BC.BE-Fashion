@@ -4,8 +4,6 @@
 /// </summary>
 codeunit 5407709 "BET FN EDI Partner Mgt"
 {
-
-
     procedure GetEDIPartnerSeason(EDIPartnerCode_P: Code[10]; SeasonCodeInternal_P: Code[10]): Text[30]
     var
         EDIPartnerSeasonConversion_LT: Record "BET FN EDI Partner Season Conv";
@@ -309,4 +307,30 @@ codeunit 5407709 "BET FN EDI Partner Mgt"
                 exit(EDIPartner_LT."Process Type IN ORDERS" = EDIPartner_LT."Process Type IN ORDERS"::Blocked); //BEDAV BL 06.04.2016
         end;
     end;
+
+    #region [shadow-stock]
+    procedure CheckEDIPartnerSLSRPTProcessingType(var BETFNEDIPartner: Record "BET FN EDI Partner");
+    var
+        Customer: Record Customer;
+        ValueNotTrueErr: Label 'The value of the field "%1" of record "%2" must be true.', Comment = '%1 = FieldCaption, %2 = RecordId';
+        ValueNotFalseErr: Label 'The value of the field "%1" of record "%2" must be false.', Comment = '%1 = FieldCaption, %2 = RecordId';
+    begin
+        // beterna FD 31.01.2022
+        if BETFNEDIPartner."IN SLSRPT Proccesing Type" in [BETFNEDIPartner."IN SLSRPT Proccesing Type"::Shipment,
+                                                        BETFNEDIPartner."IN SLSRPT Proccesing Type"::"Shipment and Invoice"]
+        then begin
+            Customer.Reset();
+            Customer.SetCurrentKey("BET FN EDI Partner Code");
+            Customer.SetRange("BET FN EDI Partner Code", BETFNEDIPartner.Code);
+            Customer.SetRange("BET FN Is Customer", true);
+            if Customer.Find('-') then
+                repeat
+                    if not Customer."BET FN Transfer Customer" then
+                        Error(ValueNotTrueErr, Customer.FieldCaption("BET FN Transfer Customer"), Customer.RecordId());
+                    if Customer."BET FN Shadow Loc Customer" then
+                        Error(ValueNotFalseErr, Customer.FieldCaption("BET FN Shadow Loc Customer"), Customer.RecordId());
+                until Customer.Next() = 0;
+        end;
+    end;
+    #endregion [shadow-stock]
 }

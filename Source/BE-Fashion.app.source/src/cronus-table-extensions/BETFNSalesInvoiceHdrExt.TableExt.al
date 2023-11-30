@@ -349,12 +349,35 @@ tableextension 5232705 "BET FN Sales Invoice Hdr Ext" extends "Sales Invoice Hea
             DataClassification = CustomerContent;
             Caption = 'Source No.';
         }
+        #region [component providing]
         field(5407832; "BET FN Component Prov Doc No"; Code[20])
         {
             Caption = 'Comp. Document No.';
             DataClassification = CustomerContent;
             TableRelation = "BET FN Component Providing Hdr"."No.";
         }
+        #endregion [component providing]
+        #region [shadow-stock]
+        field(5594090; "BET FN Shadow Loc Customer"; Boolean)
+        {
+            Caption = 'Shadow Location Customer';
+            DataClassification = CustomerContent;
+        }
+        field(5594091; "BET FN Shadow Location Code"; Code[10])
+        {
+            Caption = 'Shadow Location Code';
+            DataClassification = CustomerContent;
+            TableRelation = Location where("BET FN Shadow Location" = const(true),
+                                           "Use As In-Transit" = const(false));
+        }
+        field(5594092; "BET FN Shadow Location Desc"; Text[50])
+        {
+            CalcFormula = lookup(Location."BET FN Description" where(Code = field("BET FN Shadow Location Code")));
+            Caption = 'Shadow Location Description';
+            FieldClass = FlowField;
+            Editable = false;
+        }
+        #endregion [shadow-stock]
     }
 
     keys

@@ -4,8 +4,6 @@
 /// </summary>
 codeunit 5138724 "BET FN Phys Invt Ord Hdr Func"
 {
-
-
     procedure FindFirstAllowedRec_FN(var PhysInvtOrderHeader_PT: Record "Phys. Invt. Order Header"; Which_P: Text[1024]): Boolean
     var
         PhysInventoryOrderHeader_LT: Record "Phys. Invt. Order Header";
@@ -78,5 +76,21 @@ codeunit 5138724 "BET FN Phys Invt Ord Hdr Func"
         end;
     end;
 
+    procedure FillGenBusPostingGroup(var PhysInvtOrderHeader: Record "Phys. Invt. Order Header")
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        Location: Record Location;
+        ValueMustNotBeEmptyFashionSetupErr: Label 'The value of the field "%1" in "%2" must not be empty.', Comment = '%1 = Fieldcaption, %2 = TableCaption';
+    begin
+        BETFNFashionSetup.Get();
+        if Location.Get(PhysInvtOrderHeader."Location Code") and Location."BET FN Shadow Location" then begin
+            if BETFNFashionSetup."Pos.Adj.Shadow Inv.PostingGrp" = '' then
+                Error(ValueMustNotBeEmptyFashionSetupErr, BETFNFashionSetup.FieldCaption("Pos.Adj.Shadow Inv.PostingGrp"), BETFNFashionSetup.TableCaption());
+            if PhysInvtOrderHeader."Gen. Bus. Posting Group" <> BETFNFashionSetup."Pos.Adj.Shadow Posting Group" then
+                PhysInvtOrderHeader."Gen. Bus. Posting Group" := BETFNFashionSetup."Pos.Adj.Shadow Posting Group";
+        end else
+            if BETFNFashionSetup."Gen. Bus. Posting Gr. P. Inv." <> '' then
+                PhysInvtOrderHeader."Gen. Bus. Posting Group" := BETFNFashionSetup."Gen. Bus. Posting Gr. P. Inv.";
+    end;
 }
 

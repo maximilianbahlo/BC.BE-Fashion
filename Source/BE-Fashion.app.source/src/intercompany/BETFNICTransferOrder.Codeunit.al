@@ -406,7 +406,7 @@ codeunit 5079254 "BET FN IC Transfer Order"
         Location: Record Location;
         TransferHeader: Record "Transfer Header";
         LocationCompanyIsNotCurrentCompanyErr: Label 'The location %1 must be attached to the current company %2 to use it as %3.', Comment = '%1 location code, %2 company name, %3 field caption of transfer-from code';
-        InTransitIsNotAllowedErr: Label 'Location %1 is not allowed beacuase it is a In-Transit Location! Please use another Location.', Comment = '%1 location code';
+        InTransitIsNotAllowedErr: Label 'Location %1 is not allowed beacause it is a In-Transit Location! Please use another Location.', Comment = '%1 location code';
     begin
         Clear(CompanyName);
 

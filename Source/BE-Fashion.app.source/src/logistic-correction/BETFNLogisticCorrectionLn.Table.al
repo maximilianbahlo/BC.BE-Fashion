@@ -32,6 +32,13 @@ table 5407654 "BET FN Logistic Correction Ln"
             Caption = 'Entry Type';
             OptionCaption = 'Positive Adjmt.,Negative Adjmt.';
             OptionMembers = "Positive Adjmt.","Negative Adjmt.";
+
+            trigger OnValidate()
+            var
+                BETFNLogisticCorrectionMgt: Codeunit "BET FN Logistic Correction Mgt";
+            begin
+                BETFNLogisticCorrectionMgt.CheckChangeAllowedInLines(Rec,xRec,Rec.FieldNo("Entry Type"));
+            end;
         }
         field(5; "Item No."; Code[20])
         {
@@ -84,7 +91,10 @@ table 5407654 "BET FN Logistic Correction Ln"
             TableRelation = Location;
 
             trigger OnValidate()
+            var
+                BETFNLogisticCorrectionMgt: Codeunit "BET FN Logistic Correction Mgt";
             begin
+                BETFNLogisticCorrectionMgt.CheckChangeAllowedInLines(Rec,xRec,Rec.FieldNo("Location Code"));
                 CreateDim(Database::Item, "Item No.",
                           Database::Location, "Location Code");
                 CalcCosts(Rec); // Fashion beterna SFI 11.06.18
@@ -234,6 +244,13 @@ table 5407654 "BET FN Logistic Correction Ln"
             Caption = 'Gen. Bus. Posting Group';
             Description = 'beterna USC 13.03.2018 Code10 => Code20';
             TableRelation = "Gen. Business Posting Group";
+
+            trigger OnValidate()
+            var
+                BETFNLogisticCorrectionMgt: Codeunit "BET FN Logistic Correction Mgt";
+            begin
+                BETFNLogisticCorrectionMgt.CheckChangeAllowedInLines(Rec,xRec,Rec.FieldNo("Gen. Bus. Posting Group"));
+            end;
         }
         field(21; "Unit Cost (LCY)"; Decimal)
         {
