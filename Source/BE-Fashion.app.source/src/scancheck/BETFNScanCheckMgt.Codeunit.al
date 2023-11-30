@@ -1322,7 +1322,12 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         DocPostedErr: Label 'Document already posted.';
         FinishQst: Label 'Do You really want to post document %1 "%2" with %3 "%4"?', Comment = '%1 %2 %3 %4';
         ScanFinishedErr: Label 'Scan must be finished.';
+        IsHandled: Boolean;
     begin
+        OnBeforePostScanCheck(BETFNScanCheckHeader, ShowDialog, IsHandled);
+        if IsHandled then
+            exit;
+
         if not BETFNScanCheckHeader."Scan Finished" then
             if ShowDialog then
                 Error(ScanFinishedErr)
@@ -1476,7 +1481,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         case BETFNScanCheckHeader."Scan Check Process Type" of
             BETFNScanCheckHeader."Scan Check Process Type"::"Shipment":
 
-                 BETFNTransOrdPostShptFct.CallTransOrdPostShipmentWithSupressedCommit(TransferHeader);
+                BETFNTransOrdPostShptFct.CallTransOrdPostShipmentWithSupressedCommit(TransferHeader);
             BETFNScanCheckHeader."Scan Check Process Type"::Receive:
                 BETFNTransOrdPostRcptFct.CallTransOrdPostReceiptWithSupressedCommit(TransferHeader);
             else
@@ -2666,6 +2671,11 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeAddNewLineForWarehouseReceipt(var BETFNScanCheckLine: Record "BET FN Scan Check Line"; QtyToAssign: Decimal; var NextLineNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostScanCheck(var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; var ShowDialog: Boolean; var IsHandled: Boolean)
     begin
     end;
 
