@@ -21321,6 +21321,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Matrix View for non editable - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 1573332209 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Neg.Adj.Shadow Inv.PostingGrp</source>
+          <target state="translated">Lagerabgang bei Schattenlager Lagerbuchungsgruppe</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Neg.Adj.Shadow Inv.PostingGrp - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 3909781454 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Neg.Adj.Shadow Posting Group</source>
+          <target state="translated">Lagerabgang bei Schattenlager Geschäftsbuchungsgruppe</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Neg.Adj.Shadow Posting Group - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3778302012 - Field 1704502952 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Negativ Inventory allowed</source>
           <target state="translated">Negativer Bestand erlaubt</target>
@@ -21362,6 +21374,18 @@
           <target state="translated">Pakete</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Packages - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 172786161 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pos.Adj.Shadow Inv.PostingGrp</source>
+          <target state="translated">Lagerzugang bei Schattenlager Lagerbuchungsgruppe</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Pos.Adj.Shadow Inv.PostingGrp - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 1389845710 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pos.Adj.Shadow Posting Group</source>
+          <target state="translated">Lagerzugang bei Schattenlager Geschäftsbuchungsgruppe</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Pos.Adj.Shadow Posting Group - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 2695795576 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Post direct Transfer with FN</source>
@@ -21668,6 +21692,18 @@
           <target state="translated">Artikelverfolgungscode Einzelidentnummern</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Tracking Code Single Ident - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 1155575665 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer Shadow Inv.PostingGrp</source>
+          <target state="translated">Umlagerung bei Schattenlager Lagerbuchungsgruppe</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Transfer Shadow Inv.PostingGrp - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 1704816206 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Transfer Shadow Posting Group</source>
+          <target state="translated">Umlagerung bei Schattenlager Geschäftsbuchungsgruppe</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Transfer Shadow Posting Group - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 3443083907 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Use Calendar for Purchase</source>
@@ -59032,8 +59068,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Physical Inventory Mgt - Field To Post by Scheduler - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2530805830 - Field 1040057097 - Method 2126772001 - NamedType 2306514798" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Do you really want to post %1 %2 from %2 with the Scheduler?</source>
-          <target state="translated">Wollen Sie wirklich %1 %2 vom %3 mit dem Scheduler buchen lassen?</target>
+          <source>Do you really want to post %1 %2 from %3 with the Scheduler?</source>
+          <target state="needs-adaptation">Wollen Sie wirklich %1 %2 vom %3 mit dem Scheduler buchen lassen?</target>
           <note from="Developer" annotates="general" priority="2">%1, %2, %3</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Physical Inventory Mgt - Field To Post by Scheduler - Method OnValidate - NamedType PostBySchedulerQst</note>
         </trans-unit>
@@ -95991,6 +96027,12 @@
           <note from="Developer" annotates="general" priority="2">%1 %2 %3 %4</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Consignment Mgt - Method CreateInvoiceLinesFromSLSRPTEntry - NamedType NotEnoughPostedPurchaseLinesErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2487948186 - Method 2224888059 - NamedType 2378550134" size-unit="char" translate="yes" xml:space="preserve">
+          <source>For line no. %1 no corresponding OUT SLSRPT entry could be found. Posting is therefore not possible.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 Line No.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Consignment Mgt - Method PreventPostingConsignmentDocuments - NamedType NoCorresOUTSLSRPTErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2487948186 - Method 3918799917 - NamedType 3282360775" size-unit="char" translate="yes" xml:space="preserve">
           <source>Item %1 with Consign type "%2" cannot be used in inventory order.</source>
           <target state="translated">Artikel %1 ist vom Konsinationstyp "%2" und darf nicht in einer Inventur inventiert werden.</target>
@@ -96344,6 +96386,12 @@
           <target state="translated">Sie können %1 %2 nicht löschen, da noch ein(e) %3 (oder mehrere) für diesen Debitor vorhanden ist.</target>
           <note from="Developer" annotates="general" priority="2">%1 %2 %3</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Customer Functions - Method CheckIfDeletionIsAllowed - NamedType CannotDeleteBecauseOutstandingSalesErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4085527682 - Method 931138608 - NamedType 2994410988" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of the field "%1" of record "%2" must be false.</source>
+          <target state="translated">Der Wert von Feld "%1" des Datensatzes "%2" muss falsch/nein sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Fieldcaption, %2 = RecordId</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Customer Functions - Method CheckTransferAndShadowCustomer - NamedType LocationErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 3727914299 - NamedType 76061626" size-unit="char" translate="yes" xml:space="preserve">
           <source>Customer</source>
@@ -97413,6 +97461,24 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Mgt - Method MoveEDIRecordManualToArchive - NamedType MoveToArchiveTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2911429831 - Method 1239044719 - NamedType 561567251" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The lenght couldn't be more that 250.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Mgt - Method PadStringfromLeft - NamedType OverflowErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4020506869 - Method 2976928539 - NamedType 2355302303" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of the field "%1" of record "%2" must be true.</source>
+          <target state="translated">Der Wert von Feld "%1" des Datensatzes "%2" muss wahr/ja sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = FieldCaption, %2 = RecordId</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Partner Mgt - Method CheckEDIPartnerSLSRPTProcessingType - NamedType ValueNotTrueErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4020506869 - Method 2976928539 - NamedType 158321050" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of the field "%1" of record "%2" must be false.</source>
+          <target state="translated">Der Wert von Feld "%1" des Datensatzes "%2" muss falsch/nein sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = FieldCaption, %2 = RecordId</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN EDI Partner Mgt - Method CheckEDIPartnerSLSRPTProcessingType - NamedType ValueNotFalseErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 4020506869 - Method 587455829 - NamedType 3235645552" size-unit="char" translate="yes" xml:space="preserve">
           <source>No Copy created. Cancelled by User.</source>
           <target state="translated">Kopieren abgebrochen. Abbruch durch Benutzer.</target>
@@ -97509,11 +97575,11 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Email Document Mgt - Method ResetEmailDocumentEntryBatch - NamedType FilterMustBeSetErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1393624490 - Method 370535618 - NamedType 2514085521" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Codeunit 1393624490 - Method 370535618 - NamedType 2553158769" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to reset the status (No. of Records: %1).\Continue?</source>
-          <target state="translated">Wollen Sie den Status zurücksetzen (Anzahl Datensätze:%1).\Fortfahren?</target>
+          <target state="translated">Wollen Sie den Status zurücksetzen (Anzahl Datensätze: %1).\Fortfahren?</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Email Document Mgt - Method ResetEmailDocumentEntryBatch - NamedType ResetSTatusQst</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Email Document Mgt - Method ResetEmailDocumentEntryBatch - NamedType ResetStatusQst</note>
         </trans-unit>
         <trans-unit id="Codeunit 1393624490 - Method 1616544181 - NamedType 2476748180" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order</source>
@@ -98506,7 +98572,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IC Transfer Order - Method SetCompanyNameOfLocation - NamedType LocationCompanyIsNotCurrentCompanyErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 863495560 - Method 792587202 - NamedType 2811962174" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Location %1 is not allowed beacuase it is a In-Transit Location! Please use another Location.</source>
+          <source>Location %1 is not allowed beacause it is a In-Transit Location! Please use another Location.</source>
           <target state="translated">Der Lagerort %1 ist nicht erlaubt, weil es ein In-Transit Lagerort ist. Bitte nutzen Sie einen anderen Lagerort.</target>
           <note from="Developer" annotates="general" priority="2">%1 location code</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IC Transfer Order - Method SetCompanyNameOfLocation - NamedType InTransitIsNotAllowedErr</note>
@@ -98973,11 +99039,23 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN INVRPT Mgt - Method CheckININVRPTHeader - NamedType PostingDateNotAllowedErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2477361367 - Method 3001412979 - NamedType 388647007" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Current location %1 is a %2.\Not valid for process %3.</source>
+          <target state="translated">Aktueller Lagerort %1 ist ein %2.\Für den Prozess %3 nicht gültig.</target>
+          <note from="Developer" annotates="general" priority="2">DEU=Aktueller Lagerort %1 ist ein %2.\Für den Prozess %3 nicht nicht gültig.;ENU=Current location %1 is a %2.\Not valid for process %3.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN INVRPT Mgt - Method CheckININVRPTHeader - NamedType CurrLocationNotValidErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2477361367 - Method 2049844652 - NamedType 2836731936" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1/%2 incorrect</source>
           <target state="translated">%1/%2 fehlerhaft</target>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN INVRPT Mgt - Method CheckININVRPTLine - NamedType IncorrectErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2477361367 - Method 243561130 - NamedType 1678344615" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of the field "%1" in "%2" must not be empty.</source>
+          <target state="translated">Der Wert von Feld "%1" in "%2" darf nicht leer sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Fieldcaption, %2 = TableCaption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN INVRPT Mgt - Method CreateItemJournalLine - NamedType ValueMustNotBeEmptyFashionSetupErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2477361367 - Method 3078876078 - NamedType 3162883563" size-unit="char" translate="yes" xml:space="preserve">
           <source>Phys. Inventory Order already existing for Location %1</source>
@@ -98985,10 +99063,16 @@
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN INVRPT Mgt - Method CreatePhysInventoryOrder - NamedType PhysInvtOrderAlreadyExistingErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 2477361367 - Method 3078876078 - NamedType 1678344615" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of the field "%1" in "%2" must not be empty.</source>
+          <target state="translated">Der Wert von Feld "%1" in "%2" darf nicht leer sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Fieldcaption, %2 = TableCaption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN INVRPT Mgt - Method CreatePhysInventoryOrder - NamedType ValueMustNotBeEmptyFashionSetupErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 2477361367 - Method 88092272 - NamedType 312826424" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Could not find %1 in %2 %3</source>
+          <source>Could not find %1 or %2 in %3 %4</source>
           <target state="translated">%1 für %2 %3 konnte nicht ermittelt werden</target>
-          <note from="Developer" annotates="general" priority="2">%1 %2 %3</note>
+          <note from="Developer" annotates="general" priority="2">DEU=%1 oder %2 für %3 %4 konnte nicht ermittelt werden;ENU=Could not find %1 or %2 in %3 %4</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN INVRPT Mgt - Method GetCustomerLocationFromGLN - NamedType CouldNotFindErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 2477361367 - Method 1498185628 - NamedType 3162883563" size-unit="char" translate="yes" xml:space="preserve">
@@ -99776,6 +99860,42 @@
           <target state="translated">Debitorenpreisgruppe ist nicht gepflegt für Debitor %1</target>
           <note from="Developer" annotates="general" priority="2">%1 is Customer No. of Bill to Customer of SLSRPT Header</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN SLSRPT Mgt - Method CheckSLSRPTLineCustPriceGroup - NamedType CustPriceGrErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1193015460 - Method 243561130 - NamedType 1938711214" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 and %2 not defined</source>
+          <target state="translated">%1 und %2 sind nicht definiert</target>
+          <note from="Developer" annotates="general" priority="2">DEU=%1 und %2 nicht definiert;ENU=%1 and %2 not defined</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN SLSRPT Mgt - Method CreateItemJournalLine - NamedType LocationCodesNotDefinedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1193015460 - Method 243561130 - NamedType 2524064278" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of field "%1" of record "%2" must not be the same as the value of field "%3" of record "%4".</source>
+          <target state="translated">Der Wert von Feld "%1" des Datensatzes "%2" darf nicht den gleichen Wert haben wie der Wert des Feldes "%3" des Datensatzes "%4".</target>
+          <note from="Developer" annotates="general" priority="2">%1 = FieldCaption, %2 = Customer.RecordId, %3 = FieldCaption", %4 = Location.RecordId</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN SLSRPT Mgt - Method CreateItemJournalLine - NamedType EqualValueErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1193015460 - Method 243561130 - NamedType 1610577377" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of field "%1" of record "%2" must be the same as the value of field "%3" of record "%4".</source>
+          <target state="translated">Der Wert von Feld "%1" des Datensatzes "%2" muss den gleichen Wert haben wie der Wert des Feldes "%3" des Datensatzes "%4".</target>
+          <note from="Developer" annotates="general" priority="2">%1 = FieldCaption, %2 = Customer.RecordId, %3 = FieldCaption", %4 = Location.RecordId</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN SLSRPT Mgt - Method CreateItemJournalLine - NamedType NotEqualValueErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1193015460 - Method 243561130 - NamedType 1179891706" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of the field "%1" of record "%2" must not be empty.</source>
+          <target state="translated">Der Wert von Feld "%1" des Datensatzes "%2" darf nicht leer sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Fieldcaption, %2 = TableCaption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN SLSRPT Mgt - Method CreateItemJournalLine - NamedType ValueMustNotBeEmptyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1193015460 - Method 997454135 - NamedType 1179891706" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of the field "%1" of record "%2" must not be empty.</source>
+          <target state="translated">Der Wert von Feld "%1" des Datensatzes "%2" darf nicht leer sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Fieldcaption, %2 = RecordId</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN SLSRPT Mgt - Method CreateSalesOrderHeader - NamedType ValueMustNotBeEmptyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1193015460 - Method 997454135 - NamedType 2687748917" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of the field "%1" of record "%2" must be empty.</source>
+          <target state="translated">Der Wert von Feld "%1" des Datensatzes "%2" muss leer sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Fieldcaption, %2 = RecordId</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN SLSRPT Mgt - Method CreateSalesOrderHeader - NamedType ValueMustBeEmptyErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1193015460 - Method 4235677478 - NamedType 2088206027" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 not defined</source>
@@ -100767,6 +100887,18 @@
           <note from="Developer" annotates="general" priority="2">%1 - location category code,%2 - location category code</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Loc Attr Mgt - NamedType DeleteLocationInheritedParentCategoryAttributesQst</note>
         </trans-unit>
+        <trans-unit id="Codeunit 4038828709 - Method 2517579614 - NamedType 74444351" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mix of Shadow and Normal Locations is not allowed in %1 %2.</source>
+          <target state="translated">Mischung aus Schattenlager und normalem Lager nicht erlaubt in %1 %2.</target>
+          <note from="Developer" annotates="general" priority="2">DEU=Mischung aus Schattenlager und normales Lager nicht erlaubt in %1 %2.;ENU=Mix of Shadow and Normal Locations not allowed in %1 %2.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Logistic Correction Mgt - Method CheckChangeAllowedInLines - NamedType LocationNotAllowedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4038828709 - Method 2517579614 - NamedType 382238845" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of field "%1" of record "%2" is "%3" but should be "%4".</source>
+          <target state="translated">Der Wert von Feld "%1" des Datensatzes "%2" ist "%3" sollte aber "%4" sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = FieldCaption; %2 = RecordId; %3 = FieldValue; %4 = FieldValue</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Logistic Correction Mgt - Method CheckChangeAllowedInLines - NamedType ValueNotAllowedErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 4038828709 - Method 1001269623 - NamedType 4029666562" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate Inventory</source>
           <target state="translated">Bestand berechnen</target>
@@ -100796,6 +100928,18 @@
           <target state="translated">Wollen Sie den kompletten Verfügbaren Mengen des Lagers %1 in einen Umlagerungsauftrag einfügen?\Fortfahren.</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Logistic Correction Mgt - Method GetCompletlyInventory - NamedType PasteToTransferOrderQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4038828709 - Method 2956298583 - NamedType 1678344615" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of the field "%1" in "%2" must not be empty.</source>
+          <target state="translated">Der Wert von Feld "%1" in "%2" darf nicht leer sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Fieldcaption, %2 = TableCaption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Logistic Correction Mgt - Method GetShadowGenBusPostingGrp - NamedType ValueMustNotBeEmptyFashionSetupErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 4038828709 - Method 2625996 - NamedType 1678344615" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of the field "%1" in "%2" must not be empty.</source>
+          <target state="translated">Der Wert von Feld "%1" in "%2" darf nicht leer sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Fieldcaption, %2 = TableCaption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Logistic Correction Mgt - Method GetShadowInvBusPostingGrp - NamedType ValueMustNotBeEmptyFashionSetupErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 4038828709 - Method 1402484123 - NamedType 300722734" size-unit="char" translate="yes" xml:space="preserve">
           <source>Cancellation not possible.</source>
@@ -102675,11 +102819,23 @@
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Phys Invt Ord Hdr Func - Method ErrorIfUserIsNotWhseEmployee_FN - NamedType SetupUserAsWHSEmployeeErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 663545335 - Method 299544900 - NamedType 1678344615" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of the field "%1" in "%2" must not be empty.</source>
+          <target state="translated">Der Wert von Feld "%1" in "%2" darf nicht leer sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Fieldcaption, %2 = TableCaption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Phys Invt Ord Hdr Func - Method FillGenBusPostingGroup - NamedType ValueMustNotBeEmptyFashionSetupErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3597848643 - Method 2729504997 - NamedType 1866077190" size-unit="char" translate="yes" xml:space="preserve">
           <source>Changing Attributes not allowed.</source>
           <target state="translated">Änderung der Attribute ist nicht mehr erlaubt.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Phys Invt Ord Ln Func - Method CheckChangeOK_FN - NamedType AttributeChangeNotAllowedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3597848643 - Method 3493391861 - NamedType 1678344615" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of the field "%1" in "%2" must not be empty.</source>
+          <target state="translated">Der Wert von Feld "%1" in "%2" darf nicht leer sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Fieldcaption, %2 = TableCaption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Phys Invt Ord Ln Func - Method OnAfterValidateLocationCode - NamedType ValueMustNotBeEmptyFashionSetupErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 3597848643 - Method 2640759832 - NamedType 1516037821" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to reset On Recording Lines for %1 Phys. Invt. Order Lines?</source>
@@ -103508,6 +103664,12 @@
           <target state="translated">Buche Bonusbeleg ...</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Posting Gratification - Method PostGratificationDocument - NamedType PostingDocumentLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1109992503 - Method 1467203449 - NamedType 1179891706" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of the field "%1" of record "%2" must not be empty.</source>
+          <target state="translated">Der Wert von Feld "%1" des Datensatzes "%2" darf nicht leer sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = FieldCaption, %2 = RecordId</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Posting Logistic Cor - Method CreateItemJnlLine - NamedType ValueMustNotBeEmptyErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1109992503 - Method 3525454674 - NamedType 3235645552" size-unit="char" translate="yes" xml:space="preserve">
           <source>Cancelled by user.</source>
@@ -105249,11 +105411,41 @@
           <note from="Developer" annotates="general" priority="2">%1 %2 %3</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Header Functions - Method CheckSalesInvoiceOrCRMemoItemWithoutShipment_FN - NamedType ItemsWithoutShipmentNotAllowedErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 1059613335 - Method 931138608 - NamedType 158321050" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of the field "%1" of record "%2" must be false.</source>
+          <target state="translated">Der Wert von Feld "%1" des Datensatzes "%2" muss falsch/nein sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Fieldcaption, %2 = RecordId</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Header Functions - Method CheckTransferAndShadowCustomer - NamedType ValueNotFalseErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 1059613335 - Method 3003650458 - NamedType 1006708029" size-unit="char" translate="yes" xml:space="preserve">
           <source>You can not change field %1 on the sales header, because sales lines exists.</source>
           <target state="translated">Sie können das Feld %1 im Verkaufskopf nicht ändern, da Verkaufszeilen existieren!</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Header Functions - Method ErrorIfSalesLinesExist_FN - NamedType SalesLinesExistErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1059613335 - Method 3463198965 - NamedType 68349509" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shadow location code must not be equal to the location code.</source>
+          <target state="translated">Schattenlagerort Cide darf nicht gleich Lagerort Code sein.</target>
+          <note from="Developer" annotates="general" priority="2">DEU=Schattenlagerort Code darf nicht gleich Lagerort Code sein.;ENU=Shadow must not be equal to the location code.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Header Functions - Method OnAfterValidateShadowLocationCustomer_FN - NamedType ShadowLocationCodeErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1059613335 - Method 3463198965 - NamedType 158321050" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of the field "%1" of record "%2" must be false.</source>
+          <target state="translated">Der Wert von Feld "%1" des Datensatzes "%2" muss falsch/nein sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Fieldcaption, %2 = RecordId</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Header Functions - Method OnAfterValidateShadowLocationCustomer_FN - NamedType ValueNotFalseErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1059613335 - Method 3463198965 - NamedType 2355302303" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of the field "%1" of record "%2" must be true.</source>
+          <target state="translated">Der Wert von Feld "%1" des Datensatzes "%2" muss wahr/ja sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Fieldcaption, %2 = RecordId</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Header Functions - Method OnAfterValidateShadowLocationCustomer_FN - NamedType ValueNotTrueErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1059613335 - Method 3463198965 - NamedType 4134255642" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of the field "%1" of record "%2" must not be empty.</source>
+          <target state="translated">Der Wert von Feld "%1" des Datensatzes "%2" darf nicht leer sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Fieldcaption, %2 = RecordId</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Sales Header Functions - Method OnAfterValidateShadowLocationCustomer_FN - NamedType ShadowLocCodeErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1059613335 - Method 1947454953 - NamedType 954600500" size-unit="char" translate="yes" xml:space="preserve">
           <source>Would you like to post and print the %1 marked %2?</source>
@@ -105902,6 +106094,78 @@
           <target state="translated">Dimension %1 besitzt aktive Zeilen mit Prozentanteil = 0!\Trotzdem fortfahren?</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Scenario Mgt - Method CreatePurchaseStatisticEntries - NamedType DimensionHasActiveLinesWithPercentileQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2726344039 - Method 816419800 - NamedType 1179891706" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of the field "%1" of record "%2" must not be empty.</source>
+          <target state="translated">Der Wert von Feld "%1" des Datensatzes "%2" darf nicht leer sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = FieldCaption, %2 = RecordId</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Shadow Stock Mgt. - Method CreateItemJnlLineNegAdj - NamedType ValueMustNotBeEmptyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2726344039 - Method 733386568 - NamedType 1179891706" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of the field "%1" of record "%2" must not be empty.</source>
+          <target state="translated">Der Wert von Feld "%1" des Datensatzes "%2" darf nicht leer sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = FieldCaption, %2 = RecordId</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Shadow Stock Mgt. - Method CreateItemJnlLinePosAdj - NamedType ValueMustNotBeEmptyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2726344039 - Method 2181070630 - NamedType 381981788" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No Quantity in posted Whse. Shipment.</source>
+          <target state="translated">Keine gebuchten Mengen vorhanden</target>
+          <note from="Developer" annotates="general" priority="2">DEU=Keine geb. Mengen vorhanden.;ENU=No Quantity in posted Whse. Shipment.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Shadow Stock Mgt. - Method PostNegAdjFromPostedReturnReceipt - NamedType NoQuantityInPostedWhseShipmentErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2726344039 - Method 2181070630 - NamedType 781157123" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Neg.Adj. Post</source>
+          <target state="translated">Abgang buchen</target>
+          <note from="Developer" annotates="general" priority="2">DEU=Abgang buchen.;ENU=Neg.Adj. Post</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Shadow Stock Mgt. - Method PostNegAdjFromPostedReturnReceipt - NamedType NegAdjPostLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2726344039 - Method 2181070630 - NamedType 1179891706" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of the field "%1" of record "%2" must not be empty.</source>
+          <target state="translated">Der Wert von Feld "%1" des Datensatzes "%2" darf nicht leer sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = FieldCaption, %2 = RecordId</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Shadow Stock Mgt. - Method PostNegAdjFromPostedReturnReceipt - NamedType ValueMustNotBeEmptyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2726344039 - Method 2181070630 - NamedType 2355302303" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of the field "%1" of record "%2" must be true.</source>
+          <target state="translated">Der Wert von Feld "%1" des Datensatzes "%2" muss wahr/ja sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = FieldCaption, %2 = RecordId</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Shadow Stock Mgt. - Method PostNegAdjFromPostedReturnReceipt - NamedType ValueNotTrueErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2726344039 - Method 2181070630 - NamedType 1678344615" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of the field "%1" in "%2" must not be empty.</source>
+          <target state="translated">Der Wert von Feld "%1" in "%2" darf nicht leer sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Fieldcaption, %2 = TableCaption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Shadow Stock Mgt. - Method PostNegAdjFromPostedReturnReceipt - NamedType ValueMustNotBeEmptyFashionSetupErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2726344039 - Method 806686559 - NamedType 381981788" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No Quantity in posted Whse. Shipment.</source>
+          <target state="translated">Keine gebuchten Mengen vorhanden</target>
+          <note from="Developer" annotates="general" priority="2">DEU=Keine geb. Mengen vorhanden.;ENU=No Quantity in posted Whse. Shipment.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Shadow Stock Mgt. - Method PostPosAdjFromPostedWhseShipment - NamedType NoQuantityInPostedWhseShipmentErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2726344039 - Method 806686559 - NamedType 1818386435" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Pos.Adj. Post</source>
+          <target state="translated">Zugang buchen</target>
+          <note from="Developer" annotates="general" priority="2">DEU=Zugang buchen.;ENU=Pos.Adj. Post</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Shadow Stock Mgt. - Method PostPosAdjFromPostedWhseShipment - NamedType PosAdjPostLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2726344039 - Method 806686559 - NamedType 1179891706" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of the field "%1" of record "%2" must not be empty.</source>
+          <target state="translated">Der Wert von Feld "%1" des Datensatzes "%2" darf nicht leer sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = FieldCaption, %2 = RecordId</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Shadow Stock Mgt. - Method PostPosAdjFromPostedWhseShipment - NamedType ValueMustNotBeEmptyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2726344039 - Method 806686559 - NamedType 2355302303" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of the field "%1" of record "%2" must be true.</source>
+          <target state="translated">Der Wert von Feld "%1" des Datensatzes "%2" muss wahr/ja sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = FieldCaption, %2 = RecordId</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Shadow Stock Mgt. - Method PostPosAdjFromPostedWhseShipment - NamedType ValueNotTrueErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2726344039 - Method 806686559 - NamedType 1678344615" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The value of the field "%1" in "%2" must not be empty.</source>
+          <target state="translated">Der Wert von Feld "%1" in "%2" darf nicht leer sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Fieldcaption, %2 = TableCaption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Shadow Stock Mgt. - Method PostPosAdjFromPostedWhseShipment - NamedType ValueMustNotBeEmptyFashionSetupErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 849723035 - Method 1417043025 - NamedType 3435470116" size-unit="char" translate="yes" xml:space="preserve">
           <source>Renaming is not allowed.</source>
@@ -116811,11 +117075,11 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Branch Ranking - Action Initialize - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Page 1615830851 - Action 59423316 - Method 1377591017 - NamedType 516594612" size-unit="char" translate="yes" xml:space="preserve">
+        <trans-unit id="Page 1615830851 - Action 59423316 - Method 1377591017 - NamedType 3130748996" size-unit="char" translate="yes" xml:space="preserve">
           <source>Initialize ranking %1 for purchaser %2 now?</source>
-          <target state="translated">Verteilschlüssel %1 für Verkäufer %2 jetzt initialisieren?</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Branch Ranking - Action Initialize - Method OnAction - NamedType InitRankingFor PurchaserQst</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Branch Ranking - Action Initialize - Method OnAction - NamedType InitRankingForPurchaserQst</note>
         </trans-unit>
         <trans-unit id="Page 1615830851 - Action 3383493608 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process</source>
@@ -146889,6 +147153,48 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Use Price Notif. Entry - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 3778302012 - Control 2587532290 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Shadow Stock</source>
+          <target state="translated">Schattenbestand</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Shadow Stock - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3778302012 - Control 1573332209 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Neg.Adj.Shadow Inv.PostingGrp.</source>
+          <target state="translated">Gibt Lagerabgang bei Schattenlager Lagerbuchungsgruppe an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Neg.Adj.Shadow Inv.PostingGrp - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3778302012 - Control 3909781454 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Neg.Adj.Shadow Posting Group.</source>
+          <target state="translated">Gibt Lagerabgang bei Schattenlager Geschäftsbuchungsgruppe an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Neg.Adj.Shadow Posting Group - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3778302012 - Control 172786161 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Pos.Adj.Shadow Inv.PostingGrp.</source>
+          <target state="translated">Gibt Lagerzugang bei Schattenlager Lagerbuchungsgruppe an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Pos.Adj.Shadow Inv.PostingGrp - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3778302012 - Control 1389845710 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Pos.Adj.Shadow Posting Group.</source>
+          <target state="translated">Gibt Lagerzugang bei Schattenlager Geschäftsbuchungsgruppe an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Pos.Adj.Shadow Posting Group - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3778302012 - Control 1155575665 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Transfer Shadow Inv.PostingGrp.</source>
+          <target state="translated">Gibt Umlagerung bei Schattenlager Lagerbuchungsgruppe an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Transfer Shadow Inv.PostingGrp - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3778302012 - Control 1704816206 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the Transfer Shadow Posting Group.</source>
+          <target state="translated">Gibt Umlagerung bei Schattenlager Geschäftsbuchungsgruppe an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Transfer Shadow Posting Group - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="Page 3778302012 - Control 2336152139 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Availability</source>
           <target state="translated">Verfügbarkeit</target>
@@ -147809,7 +148115,7 @@
         </trans-unit>
         <trans-unit id="Page 3778302012 - Control 1197995142 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the Check Current Sales Season.</source>
-          <target state="needs-translation"/>
+          <target state="translated">Gibt an, ob die aktuelle Verkaufssaison geprüft werden soll.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Check Current Sales Season - Property ToolTip</note>
         </trans-unit>
@@ -195725,7 +196031,7 @@
         </trans-unit>
         <trans-unit id="Page 3748066428 - Control 2764901035 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source/>
-          <target state="translated">Gibt an, ob der Lagerbestand berechnet wird.</target>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Mob Storemanager Setup - Control Show Inventory - Property ToolTip</note>
         </trans-unit>
@@ -207368,6 +207674,60 @@
           <target state="translated">Gibt 'Wochentag' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Opening Times - Control Weekday - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4084937485 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Order Correction Comment Sheet</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Order Cor Comments - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 4084937485 - Control 3494130568 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the comment is for a Credit Memo.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Order Cor Comments - Control BET FN Credit Memo - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4084937485 - Control 1946898457 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the comment is for a Delivery Note.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Order Cor Comments - Control BET FN Delivery Note - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4084937485 - Control 4121553726 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the comment is for a Invoice.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Order Cor Comments - Control BET FN Invoice - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4084937485 - Control 2781672934 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the comment is for an Order Confirmation.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Order Cor Comments - Control BET FN Order Confirmation - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4084937485 - Control 893790111 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if the comment is for a Picking Document.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Order Cor Comments - Control BET FN Picking Document - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4084937485 - Control 3004954119 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies a code for the comment.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Order Cor Comments - Control Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4084937485 - Control 2790486453 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the comment itself.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Order Cor Comments - Control Comment - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 4084937485 - Control 3192175264 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the date the comment was created.</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Order Cor Comments - Control Date - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1873272477 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Correction Document</source>
@@ -278409,6 +278769,18 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Chief Executive Info - Control Show Size Matrix - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Report 3979174470 - Method 2736589801 - NamedType 1333961654" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Are you sure?</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Clear Commission Code - Method OnPostReport - NamedType AreYouSureQst</note>
+        </trans-unit>
+        <trans-unit id="Report 3979174470 - Method 1544076788 - NamedType 2039170901" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Should the commission code field be emptied on all documents?</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Report BET FN Clear Commission Code - Method OnPreReport - NamedType ClearProvisionCodeQst</note>
+        </trans-unit>
         <trans-unit id="Report 2259054040 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Collective Invoice List</source>
           <target state="translated">Rechnungssammelliste</target>
@@ -296145,6 +296517,30 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Customer Card Ext - Control BET FN No Of Customer GLN - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="PageExtension 3206764238 - Control 2620621375 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 523354100">
+          <source>Shadow Stock</source>
+          <target state="translated">Schattenbestand</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Customer Card Ext - Control BET FN Shadow Stock - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3206764238 - Control 871471059 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 523354100">
+          <source>Specifies the Shadow Location Customer.</source>
+          <target state="translated">Gibt an, ob es ein Schattenlager Debitor ist.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Customer Card Ext - Control BET FN Shadow Loc Customer - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3206764238 - Control 2459072007 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 523354100">
+          <source>Specifies the Shadow Location Code.</source>
+          <target state="translated">Gibt den Schattenlager Code an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Customer Card Ext - Control BET FN Shadow Location Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 3206764238 - Control 3006823667 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 523354100">
+          <source>Specifies the Shadow Location Description.</source>
+          <target state="translated">Gibt die Schattenlager Beschreibung an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Customer Card Ext - Control BET FN Shadow Location Desc - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="PageExtension 3206764238 - Control 467138092 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 523354100">
           <source>Transfer Customer</source>
           <target state="translated">Umlagerungsdebitor</target>
@@ -299222,6 +299618,12 @@
           <target state="translated">Gibt 'Reihenfolge für Nachschub' an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN Sequence For Distrn - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 117673333 - Control 2061665500 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
+          <source>Specifies the Shadow Location.</source>
+          <target state="translated">Gibt an, ob es ein Schattenlager ist.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Location Card Ext - Control BET FN Shadow Location - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="PageExtension 117673333 - Control 66437393 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 3870787835">
           <source>Specifies if the Location is a Shop.</source>
@@ -306213,6 +306615,24 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Ext - Control BET FN Receiving Post Code - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="PageExtension 1736498840 - Control 2620621375 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
+          <source>Shadow Stock</source>
+          <target state="translated">Schattenbestand</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Ext - Control BET FN Shadow Stock - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1736498840 - Control 871471059 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
+          <source>Specifies the Shadow Location Customer.</source>
+          <target state="translated">Gibt den Schattenlager Debitor an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Ext - Control BET FN Shadow Loc Customer - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 1736498840 - Control 2459072007 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
+          <source>Specifies the Shadow Location Code.</source>
+          <target state="translated">Gibt den Schattenlager Code an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Sales Order Ext - Control BET FN Shadow Location Code - Property ToolTip</note>
+        </trans-unit>
         <trans-unit id="PageExtension 1736498840 - Control 467138092 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 1673401186">
           <source>Transfer</source>
           <target state="translated">Umlagerung</target>
@@ -312003,6 +312423,24 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Customer Ext - Field BET FN Sales Person Name - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 1428850034 - Field 871471059 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
+          <source>Shadow Location Customer</source>
+          <target state="translated">Schattenlager Debitor</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Customer Ext - Field BET FN Shadow Loc Customer - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1428850034 - Field 2459072007 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
+          <source>Shadow Location Code</source>
+          <target state="translated">Schattenlager Code</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Customer Ext - Field BET FN Shadow Location Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1428850034 - Field 3006823667 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
+          <source>Shadow Location Description</source>
+          <target state="translated">Schattenlager Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Customer Ext - Field BET FN Shadow Location Desc - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 1428850034 - Field 748664351 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1994964448">
           <source>Shipment Method Description</source>
           <target state="translated">Lieferbedingung Beschreibung</target>
@@ -314391,6 +314829,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Sequence For Distrn - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 2324853329 - Field 2061665500 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
+          <source>Shadow Location</source>
+          <target state="translated">Schattenlager</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Location Ext - Field BET FN Shadow Location - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 2324853329 - Field 95981143 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3891454143">
           <source>Shipping Agent Code</source>
           <target state="translated">Zustellercode</target>
@@ -316754,6 +317198,24 @@
           <target state="translated">Annahme PLZ</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Pstd Whse Shpt Hdr Ext - Field BET FN Receiving Post Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 52841523 - Field 871471059 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2260220107">
+          <source>Shadow Location Customer</source>
+          <target state="translated">Schattenlager Debitor</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Pstd Whse Shpt Hdr Ext - Field BET FN Shadow Loc Customer - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 52841523 - Field 2459072007 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2260220107">
+          <source>Shadow Location Code</source>
+          <target state="translated">Schattenlager Code</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Pstd Whse Shpt Hdr Ext - Field BET FN Shadow Location Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 52841523 - Field 3006823667 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2260220107">
+          <source>Shadow Location Description</source>
+          <target state="translated">Schattenlager Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Pstd Whse Shpt Hdr Ext - Field BET FN Shadow Location Desc - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 52841523 - Field 90760600 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2260220107">
           <source>Ship-to Address</source>
@@ -321939,6 +322401,24 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Receipt Hdr Ext - Field BET FN Season - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 384718590 - Field 871471059 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2925931323">
+          <source>Shadow Location Customer</source>
+          <target state="translated">Schattenlager Debitor</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Receipt Hdr Ext - Field BET FN Shadow Loc Customer - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 384718590 - Field 2459072007 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2925931323">
+          <source>Shadow Location Code</source>
+          <target state="translated">Schattenlager Code</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Receipt Hdr Ext - Field BET FN Shadow Location Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 384718590 - Field 3006823667 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2925931323">
+          <source>Shadow Location Description</source>
+          <target state="translated">Schattenlager Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Return Receipt Hdr Ext - Field BET FN Shadow Location Desc - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 384718590 - Field 618464921 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 2925931323">
           <source>Source No.</source>
           <target state="translated">Herkunftsnr.</target>
@@ -323468,6 +323948,24 @@
           <target state="translated">Saisoncode</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cr Memo Hdr Ext - Field BET FN Season - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 541504273 - Field 871471059 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 552782286">
+          <source>Shadow Location Customer</source>
+          <target state="translated">Schattenlager Debitor</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cr Memo Hdr Ext - Field BET FN Shadow Loc Customer - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 541504273 - Field 2459072007 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 552782286">
+          <source>Shadow Location Code</source>
+          <target state="translated">Schattenlager Code</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cr Memo Hdr Ext - Field BET FN Shadow Location Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 541504273 - Field 3006823667 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 552782286">
+          <source>Shadow Location Description</source>
+          <target state="translated">Schattenlager Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Cr Memo Hdr Ext - Field BET FN Shadow Location Desc - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 541504273 - Field 748664351 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 552782286">
           <source>Shipment Method Description</source>
@@ -325125,6 +325623,24 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Ext - Field BET FN Sales Channel Code - Property Caption</note>
         </trans-unit>
+        <trans-unit id="TableExtension 111366647 - Field 871471059 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>Shadow Location Customer</source>
+          <target state="translated">Schattenlager Debitor</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Ext - Field BET FN Shadow Loc Customer - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 111366647 - Field 2459072007 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>Shadow Location Code</source>
+          <target state="translated">Schattenlager Code</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Ext - Field BET FN Shadow Location Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 111366647 - Field 3006823667 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
+          <source>Shadow Location Description</source>
+          <target state="translated">Schattenlager Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Header Ext - Field BET FN Shadow Location Desc - Property Caption</note>
+        </trans-unit>
         <trans-unit id="TableExtension 111366647 - Field 748664351 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 1192395785">
           <source>Shipment Method Description</source>
           <target state="translated">Lieferbedingung Beschreibung</target>
@@ -325496,6 +326012,24 @@
           <target state="translated">Saisoncode</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Invoice Hdr Ext - Field BET FN Season - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1228409415 - Field 871471059 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809936682">
+          <source>Shadow Location Customer</source>
+          <target state="translated">Schattenlager Debitor</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Invoice Hdr Ext - Field BET FN Shadow Loc Customer - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1228409415 - Field 2459072007 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809936682">
+          <source>Shadow Location Code</source>
+          <target state="translated">Schattenlager Code</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Invoice Hdr Ext - Field BET FN Shadow Location Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1228409415 - Field 3006823667 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809936682">
+          <source>Shadow Location Description</source>
+          <target state="translated">Schattenlager Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Invoice Hdr Ext - Field BET FN Shadow Location Desc - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1228409415 - Field 748664351 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 809936682">
           <source>Shipment Method Description</source>
@@ -327602,6 +328136,24 @@
           <target state="translated">Saisoncode</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Shipment Hdr Ext - Field BET FN Season - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1045529256 - Field 871471059 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3118382297">
+          <source>Shadow Location Customer</source>
+          <target state="translated">Schattenlager Debitor</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Shipment Hdr Ext - Field BET FN Shadow Loc Customer - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1045529256 - Field 2459072007 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3118382297">
+          <source>Shadow Location Code</source>
+          <target state="translated">Schattenlager Code</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Shipment Hdr Ext - Field BET FN Shadow Location Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 1045529256 - Field 3006823667 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3118382297">
+          <source>Shadow Location Description</source>
+          <target state="translated">Schattenlager Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Sales Shipment Hdr Ext - Field BET FN Shadow Location Desc - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 1045529256 - Field 748664351 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3118382297">
           <source>Shipment Method Description</source>
@@ -330920,6 +331472,24 @@
           <target state="translated">Scannen begonnen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Shpt Hdr Ext - Field BET FN Scan Started - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 988468914 - Field 871471059 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3880947038">
+          <source>Shadow Location Customer</source>
+          <target state="translated">Schattenlager Debitor</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Shpt Hdr Ext - Field BET FN Shadow Loc Customer - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 988468914 - Field 2459072007 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3880947038">
+          <source>Shadow Location Code</source>
+          <target state="translated">Schattenlager Code</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Shpt Hdr Ext - Field BET FN Shadow Location Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="TableExtension 988468914 - Field 3006823667 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3880947038">
+          <source>Shadow Location Description</source>
+          <target state="translated">Schattenlager Beschreibung</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Warehouse Shpt Hdr Ext - Field BET FN Shadow Location Desc - Property Caption</note>
         </trans-unit>
         <trans-unit id="TableExtension 988468914 - Field 90760600 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 3880947038">
           <source>Ship-to Address</source>
