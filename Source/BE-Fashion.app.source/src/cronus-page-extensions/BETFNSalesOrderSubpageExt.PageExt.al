@@ -557,6 +557,7 @@ pageextension 5079401 "BET FN Sales Order Subpage Ext" extends "Sales Order Subf
         SalesLine_LT: Record "Sales Line";
         DistribShipDate_LF: Page "BET FN Distribution Shipment D";
     begin
+        // [distribution]
         Rec.TestField("BET FN Block Order");
         Clear(DistribShipDate_LF);
         Clear(DistribHeader_LT);

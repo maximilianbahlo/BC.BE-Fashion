@@ -26,11 +26,13 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
                 ApplicationArea = All;
                 ToolTip = 'Specifies if the sales order is a Substitute Order.';
             }
+            #region [distribution]
             field("BET FN Attached To Blk Ord No"; Rec."BET FN Attached To Blk Ord No")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Doument No. of the Block Order where this Sales Order is attached to.';
             }
+            #endregion [distribution]
         }
 
         addafter("Sell-to Customer Name")
@@ -79,11 +81,13 @@ pageextension 5407905 "BET FN Sales Order List Ext" extends "Sales Order List"
                 ToolTip = 'Specifies the Net Outstanding Order Amount.';
                 BlankZero = true;
             }
+            #region [distribution]
             field("BET FN Block Order"; Rec."BET FN Block Order")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies if the sales order is a Block Order.';
             }
+            #endregion [distribution]
         }
 
         addafter("Due Date")

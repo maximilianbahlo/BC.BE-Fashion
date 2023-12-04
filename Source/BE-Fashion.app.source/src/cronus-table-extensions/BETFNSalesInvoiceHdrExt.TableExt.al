@@ -40,6 +40,7 @@ tableextension 5232705 "BET FN Sales Invoice Hdr Ext" extends "Sales Invoice Hea
             Caption = 'Season Code';
             TableRelation = "BET FN Season";
         }
+        #region [distribution]
         field(5079241; "BET FN Block Order"; Boolean)
         {
             DataClassification = CustomerContent;
@@ -51,6 +52,7 @@ tableextension 5232705 "BET FN Sales Invoice Hdr Ext" extends "Sales Invoice Hea
             Caption = 'Attached to Bock Order No.';
             TableRelation = "Sales Header"."No." where("Document Type" = const(Order));
         }
+        #endregion [distribution]
         field(5079243; "BET FN Only One Shpt Allowd"; Boolean)
         {
             DataClassification = CustomerContent;

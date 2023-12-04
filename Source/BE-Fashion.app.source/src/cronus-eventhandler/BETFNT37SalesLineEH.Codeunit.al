@@ -29,14 +29,14 @@ codeunit 5407826 "BET FN T37SalesLineEH"
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnBeforeDeleteEvent, '', false, false)]
     local procedure OnBeforeDeleteEvent_FN(var Rec: Record "Sales Line"; RunTrigger: Boolean)
     var
+        BETFNBlockOrderMgt: Codeunit "BET FN Block Order Mgt";
         BETFNICDSSalesMgt: Codeunit "BET FN ICDS Sales Mgt.";
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
         BETFNInvoicedQtyMgt: Codeunit "BET FN Invoiced Qty Mgt";
-        SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
     begin
         if RunTrigger and not Rec.IsTemporary() then begin
-            // [cronus-object-functions] Set block order quantity if sales order is a block order.
-            SalesLineFunctions_LC.SetBlockOrderQuantity(Rec);
+            // [distribution] Set block order quantity if sales order is a block order.
+            BETFNBlockOrderMgt.SetBlockOrderQuantity(Rec);
 
             // [invoiced-qty] Reset "Quantity in Cr. Memo" on return receipt line.
             BETFNInvoicedQtyMgt.ResetQuantityInCrMemo(Rec);

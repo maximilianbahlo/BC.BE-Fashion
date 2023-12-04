@@ -305,11 +305,13 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             TableRelation = "BET FN Supplier Condition".Code where(Type = const(Customer),
                                                              "Source No." = field("No."));
         }
+        #region [distribution]
         field(5079373; "BET FN Block Order"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Block Order';
         }
+        #endregion [distribution]
         field(5079374; "BET FN No Of Branches"; Integer)
         {
 

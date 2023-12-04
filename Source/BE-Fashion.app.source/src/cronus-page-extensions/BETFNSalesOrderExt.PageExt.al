@@ -83,11 +83,13 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Order Season.';
             }
+            #region [distribution]
             field("BET FN Block Order"; Rec."BET FN Block Order")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies if the sales order is a Block Order.';
             }
+            #endregion [distribution]
             field("BET FN Per Order One Whse Shpt"; Rec."BET FN Per Order One Whse Shpt")
             {
                 ApplicationArea = All;

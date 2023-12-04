@@ -321,6 +321,7 @@ tableextension 5232700 "BET FN Sales Line Archive Ext" extends "Sales Line Archi
             DecimalPlaces = 0 : 5;
             Editable = false;
         }
+        #region [distribution]
         field(5079385; "BET FN Block Order Quantity"; Decimal)
         {
             DataClassification = CustomerContent;
@@ -339,6 +340,7 @@ tableextension 5232700 "BET FN Sales Line Archive Ext" extends "Sales Line Archi
             TableRelation = "Sales Line"."Line No." where("Document Type" = const(Order),
                                                            "Document No." = field("Blanket Order No."));
         }
+        #endregion [distribution]
         field(5079388; "BET FN Cancel Reason Code"; Code[10])
         {
             DataClassification = CustomerContent;
@@ -456,11 +458,13 @@ tableextension 5232700 "BET FN Sales Line Archive Ext" extends "Sales Line Archi
             DataClassification = CustomerContent;
             Caption = 'Priority';
         }
+        #region [distribution]
         field(5079406; "BET FN Block Order"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Block Order';
         }
+        #endregion [distribution]
         field(5079407; "BET FN Suggested Retail Price"; Decimal)
         {
             DataClassification = CustomerContent;

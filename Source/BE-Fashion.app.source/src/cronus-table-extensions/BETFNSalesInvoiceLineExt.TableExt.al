@@ -304,6 +304,7 @@ tableextension 5232706 "BET FN Sales Invoice Line Ext" extends "Sales Invoice Li
             DecimalPlaces = 0 : 5;
             Editable = false;
         }
+        #region [distribution]
         field(5079385; "BET FN Block Order Quantity"; Decimal)
         {
             DataClassification = CustomerContent;
@@ -322,6 +323,7 @@ tableextension 5232706 "BET FN Sales Invoice Line Ext" extends "Sales Invoice Li
             TableRelation = "Sales Line"."Line No." where("Document Type" = const(Order),
                                                            "Document No." = field("Blanket Order No."));
         }
+        #endregion [distribution]
         field(5079388; "BET FN Cancel Reason Code"; Code[10])
         {
             DataClassification = CustomerContent;

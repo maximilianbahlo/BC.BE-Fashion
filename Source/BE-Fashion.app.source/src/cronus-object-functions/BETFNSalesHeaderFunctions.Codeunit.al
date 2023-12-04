@@ -4,7 +4,6 @@
 /// </summary>
 codeunit 5079400 "BET FN Sales Header Functions"
 {
-
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
@@ -585,11 +584,13 @@ codeunit 5079400 "BET FN Sales Header Functions"
             SalesHeader_PT."BET FN Deleted Manually" := true;
     end;
 
+    [Obsolete('replaced by BETFNBlockOrderMgt.SetBlockOrderFromCustomer()', '23.1')]
     procedure SetBlockOrderFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
+    var
+        BETFNBlockOrderMgt: Codeunit "BET FN Block Order Mgt";
     begin
         // beterna SKe 02.09.2019
-        // Set "Block Order"
-        SalesHeader_PT.Validate(SalesHeader_PT."BET FN Block Order", Customer_PT."BET FN Block Order");
+        BETFNBlockOrderMgt.SetBlockOrderFromCustomer(SalesHeader_PT, Customer_PT);
     end;
 
     procedure SetShipToCountryRegionCodeFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)

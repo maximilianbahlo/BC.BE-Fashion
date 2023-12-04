@@ -175,11 +175,13 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the default Condition.';
                 }
+                #region [distribution]
                 field("BET FN Block Order"; Rec."BET FN Block Order")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies if Sales Orders are blocked.';
+                    ToolTip = 'Specifies if the customer uses block orders.';
                 }
+                #endregion [distribution]
                 field("BET FN No Of Branches"; Rec."BET FN No Of Branches")
                 {
                     ApplicationArea = All;

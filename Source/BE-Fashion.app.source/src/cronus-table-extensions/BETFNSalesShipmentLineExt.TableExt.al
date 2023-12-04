@@ -293,6 +293,7 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
             DecimalPlaces = 0 : 5;
             Editable = false;
         }
+        #region [distribution]
         field(5079385; "BET FN Block Order Quantity"; Decimal)
         {
             DataClassification = CustomerContent;
@@ -311,6 +312,7 @@ tableextension 5232709 "BET FN Sales Shipment Line Ext" extends "Sales Shipment 
             TableRelation = "Sales Line"."Line No." where("Document Type" = const(Order),
                                                            "Document No." = field("Blanket Order No."));
         }
+        #endregion [distribution]
         field(5079388; "BET FN Cancel Reason Code"; Code[10])
         {
             DataClassification = CustomerContent;

@@ -168,8 +168,11 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         PurchLine_PT."BET FN Cancel Date" := 0D;
         PurchLine_PT."BET FN Canceled Quantity" := 0;
         PurchLine_PT."BET FN Cancel User" := '';
-        //PurchLine_PT."Agent No." := '';     // [commission]
-        PurchLine_PT."BET FN Commission Code" := '';     // [commission]
+
+        // [commission]
+        //PurchLine_PT."Agent No." := '';
+        PurchLine_PT."BET FN Commission Code" := '';
+
         PurchLine_PT."BET FN Vendor Order No" := '';
         PurchLine_PT."BET FN Campaign No" := '';
         PurchLine_PT."BET FN Assigned Order Line No" := 0;
@@ -215,37 +218,39 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         PurchHeader_PT."BET FN Deleted Manually" := false;
 
 
-        // [intercompany]...
+        // [intercompany]
         PurchHeader_PT."BET FN Intercompany Dest Co" := '';
         PurchHeader_PT."BET FN Intercompany Dest Subt" := 0;
         PurchHeader_PT."BET FN Intercompany Dest No" := '';
         PurchHeader_PT."BET FN Crtd Frm ICInbx Transac" := false;
         PurchHeader_PT."BET FN Intercompany Transac No" := 0;
-        // ...[intercompany]
 
+        // [commission]
         PurchHeader_PT."BET FN Component Prov Doc No" := '';    // beterna MTH 25.07.18
-        PurchHeader_PT."BET FN Created From Commission" := false;    // [commission]
+        PurchHeader_PT."BET FN Created From Commission" := false;
     end;
 
     procedure ClearSalesHeadFashionFields_FN(var SalesHeader_PT: Record "Sales Header")
     begin
         // beterna CLI 18.07.19 aus COD6620
         SalesHeader_PT."BET FN Allocation Document No" := '';
+
+        // [distribution]
         SalesHeader_PT."BET FN Block Order" := false;
         SalesHeader_PT."BET FN Attached To Blk Ord No" := '';
         SalesHeader_PT."BET FN From Return Order No" := '';
+
         SalesHeader_PT."BET FN Deleted Manually" := false;
 
-
-        // [intercompany]...
+        // [intercompany]
         SalesHeader_PT."BET FN Intercompany Source Co" := '';
         SalesHeader_PT."BET FN Intercompany Src Subt" := 0;
         SalesHeader_PT."BET FN Intercompany Source No" := '';
         SalesHeader_PT."BET FN Intercompany Transac No" := 0;
-        // ...[intercompany]
 
+        // [commission]
         SalesHeader_PT."BET FN Component Prov Doc No" := '';    // beterna MTH 25.07.18
-        SalesHeader_PT."BET FN Created From Commission" := false;    // [commission]
+        SalesHeader_PT."BET FN Created From Commission" := false;
     end;
 
     procedure ClearSalesLineFashionFields_FN(var SalesLine_PT: Record "Sales Line")
@@ -267,9 +272,12 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         //"Due Date" := 0D; // beterna BL 16.05.2017
         SalesLine_PT."BET FN Quantity To Package" := 0;
         SalesLine_PT."BET FN Quantity To Pkg Base" := 0;
+
+        // [distribution]
         SalesLine_PT."BET FN Block Order Quantity" := 0;
         SalesLine_PT."BET FN Attached To Blk Ord No" := '';
         SalesLine_PT."BET FN Attached To Blk Ord Ln" := 0;
+
         SalesLine_PT."BET FN Cancel Reason Code" := '';
         SalesLine_PT."BET FN Canceled Amount LCY" := 0;
         SalesLine_PT."BET FN Substitute Order No" := '';

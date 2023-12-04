@@ -30,6 +30,7 @@ tableextension 5232698 "BET FN Sales Header Arch Ext" extends "Sales Header Arch
             Caption = 'Last archieved version';
             InitValue = true;
         }
+        #region [distribution]
         field(5079241; "BET FN Block Order"; Boolean)
         {
             DataClassification = CustomerContent;
@@ -41,6 +42,7 @@ tableextension 5232698 "BET FN Sales Header Arch Ext" extends "Sales Header Arch
             Caption = 'Attached to Block Order No.';
             TableRelation = "Sales Header"."No." where("Document Type" = const(Order));
         }
+        #endregion [distribution]
         field(5079243; "BET FN Only One Shpt Allowd"; Boolean)
         {
             DataClassification = CustomerContent;

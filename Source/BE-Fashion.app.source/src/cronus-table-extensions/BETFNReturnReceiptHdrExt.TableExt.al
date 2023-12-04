@@ -34,6 +34,7 @@ tableextension 5232697 "BET FN Return Receipt Hdr Ext" extends "Return Receipt H
             Enabled = false;
             FieldClass = FlowField;
         }
+        #region [distribution]
         field(5079241; "BET FN Block Order"; Boolean)
         {
             DataClassification = CustomerContent;
@@ -45,6 +46,7 @@ tableextension 5232697 "BET FN Return Receipt Hdr Ext" extends "Return Receipt H
             Caption = 'Attached to Block Order No.';
             TableRelation = "Sales Header"."No." where("Document Type" = const(Order));
         }
+        #endregion [distribution]
         field(5079243; "BET FN Only One Shpt Allowd"; Boolean)
         {
             DataClassification = CustomerContent;

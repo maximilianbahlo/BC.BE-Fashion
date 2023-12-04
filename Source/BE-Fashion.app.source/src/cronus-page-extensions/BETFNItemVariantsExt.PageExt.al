@@ -90,7 +90,7 @@ pageextension 5079250 "BET FN Item Variants Ext" extends "Item Variants"
             {
                 ApplicationArea = All;
                 Caption = 'Add sequences';
-                ToolTip = 'Add sequences';
+                ToolTip = 'This report updates the sequence field with the corresponding variant code.';
                 Image = Add;
                 RunObject = report "BET FN Add Seq To Item Vrnt";
             }

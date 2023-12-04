@@ -13,6 +13,7 @@ pageextension 5407901 "BET FN Sales List Ext" extends "Sales List"
 
         addafter("No.")
         {
+            #region [distribution]
             field("BET FN Block Order"; Rec."BET FN Block Order")
             {
                 ApplicationArea = All;
@@ -23,6 +24,7 @@ pageextension 5407901 "BET FN Sales List Ext" extends "Sales List"
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Doument No. of the Block Order where this Sales Order is attached to.';
             }
+            #endregion [distribution]
         }
 
         addafter("Sell-to Customer Name")

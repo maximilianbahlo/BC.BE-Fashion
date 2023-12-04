@@ -298,6 +298,7 @@ tableextension 5232563 "BET FN Return Receipt Line Ext" extends "Return Receipt 
             DecimalPlaces = 0 : 5;
             Editable = false;
         }
+        #region [distribution]
         field(5079385; "BET FN Block Order Quantity"; Decimal)
         {
             DataClassification = CustomerContent;
@@ -316,6 +317,7 @@ tableextension 5232563 "BET FN Return Receipt Line Ext" extends "Return Receipt 
             TableRelation = "Sales Line"."Line No." where("Document Type" = const(Order),
                                                            "Document No." = field("Blanket Order No."));
         }
+        #endregion [distribution]
         field(5079388; "BET FN Cancel Reason Code"; Code[10])
         {
             DataClassification = CustomerContent;

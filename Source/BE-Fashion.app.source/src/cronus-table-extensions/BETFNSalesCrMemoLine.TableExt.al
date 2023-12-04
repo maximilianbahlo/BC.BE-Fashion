@@ -302,6 +302,7 @@ tableextension 5232708 "BET FN Sales Cr Memo Line" extends "Sales Cr.Memo Line"
             DecimalPlaces = 0 : 5;
             Editable = false;
         }
+        #region [distribution]
         field(5079385; "BET FN Block Order Quantity"; Decimal)
         {
             DataClassification = CustomerContent;
@@ -320,6 +321,7 @@ tableextension 5232708 "BET FN Sales Cr Memo Line" extends "Sales Cr.Memo Line"
             TableRelation = "Sales Line"."Line No." where("Document Type" = const(Order),
                                                            "Document No." = field("Blanket Order No."));
         }
+        #endregion [distribution]
         field(5079388; "BET FN Cancel Reason Code"; Code[10])
         {
             DataClassification = CustomerContent;

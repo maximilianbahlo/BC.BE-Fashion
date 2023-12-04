@@ -43,11 +43,13 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
             Caption = 'Not Complete in Invoice';
             FieldClass = FlowField;
         }
+        #region [distribution]
         field(5079241; "BET FN Block Order"; Boolean)
         {
             DataClassification = CustomerContent;
             Caption = 'Block Order';
         }
+        #endregion [distribution]
         field(5079242; "BET FN Attached To Blk Ord No"; Code[20])
         {
             DataClassification = CustomerContent;

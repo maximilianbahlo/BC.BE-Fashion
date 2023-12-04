@@ -51,6 +51,7 @@ codeunit 5079373 "BET FN ICDS Sales Mgt."
                 SalesHeader."BET FN ICDS Company Name" := SalesHeader."BET FN Intercompany Source Co";
                 SalesHeader."BET FN ICDS Sales Doc. No." := SalesHeader2."No.";
                 SalesHeader."BET FN Final Customer No." := SalesHeader2."Sell-to Customer No.";
+                //[distribution]
                 SalesHeader."BET FN Block Order" := SalesHeader2."BET FN Block Order";
                 SalesHeader."BET FN Priority" := SalesHeader2."BET FN Priority";
                 SalesHeader."BET FN Per Order One Whse Shpt" := SalesHeader2."BET FN Per Order One Whse Shpt";

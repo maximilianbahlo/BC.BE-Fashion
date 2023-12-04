@@ -55,6 +55,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             DataClassification = CustomerContent;
             Caption = 'Allocation Document';
         }
+        #region [distribution]
         field(5079241; "BET FN Block Order"; Boolean)
         {
             DataClassification = CustomerContent;
@@ -91,6 +92,7 @@ tableextension 5079435 "BET FN Sales Header Ext" extends "Sales Header"
             Caption = 'Attached to Block Order No.';
             TableRelation = "Sales Header"."No." where("Document Type" = const(Order));
         }
+        #endregion [distribution]
         field(5079243; "BET FN Only One Shpt Allowd"; Boolean)
         {
             DataClassification = CustomerContent;

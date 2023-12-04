@@ -30,24 +30,27 @@ codeunit 5079401 "BET FN Sales Line Functions"
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
-    procedure AssignHeaderValues_FN(var SalesLine_PT: Record "Sales Line"; SalesHeader_PT: Record "Sales Header")
+    procedure AssignHeaderValues_FN(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header")
     begin
         // beterna USC 01.02.2018
         // Copy FN fields from header to line
-        SalesLine_PT."BET FN Order Date" := SalesHeader_PT."Order Date";
-        SalesLine_PT."BET FN Order Season" := SalesHeader_PT."BET FN Order Season";
-        SalesLine_PT."BET FN Agent No" := SalesHeader_PT."BET FN Agent No";
-        SalesLine_PT."BET FN Option Order" := SalesHeader_PT."BET FN Option Order";
-        SalesLine_PT."BET FN Option Order End Date" := SalesHeader_PT."BET FN Option Order End Date";
-        SalesLine_PT."BET FN Customer Type" := SalesHeader_PT."BET FN Customer Type";
-        SalesLine_PT."BET FN Business Type" := SalesHeader_PT."BET FN Business Type";
-        SalesLine_PT."BET FN Order Type Variable" := SalesHeader_PT."BET FN Order Type Variable";
-        SalesLine_PT."BET FN Status" := SalesHeader_PT.Status;
-        SalesLine_PT."BET FN Priority" := SalesHeader_PT."BET FN Priority";
-        SalesLine_PT."BET FN Ship To Code" := SalesHeader_PT."Ship-to Code";
-        SalesLine_PT."BET FN Ship To Cntry Rgn Code" := SalesHeader_PT."Ship-to Country/Region Code";
-        SalesLine_PT."BET FN Block Order" := SalesHeader_PT."BET FN Block Order";
-        SalesLine_PT."BET FN Due Date" := SalesHeader_PT."Due Date";  // beterna USC 28.11.17 #1049
+        SalesLine."BET FN Order Date" := SalesHeader."Order Date";
+        SalesLine."BET FN Order Season" := SalesHeader."BET FN Order Season";
+        SalesLine."BET FN Agent No" := SalesHeader."BET FN Agent No";
+        SalesLine."BET FN Option Order" := SalesHeader."BET FN Option Order";
+        SalesLine."BET FN Option Order End Date" := SalesHeader."BET FN Option Order End Date";
+        SalesLine."BET FN Customer Type" := SalesHeader."BET FN Customer Type";
+        SalesLine."BET FN Business Type" := SalesHeader."BET FN Business Type";
+        SalesLine."BET FN Order Type Variable" := SalesHeader."BET FN Order Type Variable";
+        SalesLine."BET FN Status" := SalesHeader.Status;
+        SalesLine."BET FN Priority" := SalesHeader."BET FN Priority";
+        SalesLine."BET FN Ship To Code" := SalesHeader."Ship-to Code";
+        SalesLine."BET FN Ship To Cntry Rgn Code" := SalesHeader."Ship-to Country/Region Code";
+
+        // [distribution]
+        SalesLine."BET FN Block Order" := SalesHeader."BET FN Block Order";
+
+        SalesLine."BET FN Due Date" := SalesHeader."Due Date";  // beterna USC 28.11.17 #1049
     end;
 
     procedure CalcSumQtiesCanceled_FN(SalesHeader_PT: Record "Sales Header"; var Quantity_P: Decimal; var Amount_P: Decimal)
@@ -435,7 +438,7 @@ codeunit 5079401 "BET FN Sales Line Functions"
         AvailabilityCalcMgt_LC: Codeunit "BET FN Availability Calc Mgt";
         IsHandled: Boolean;
         AvailQty_L: Decimal;
-        AvailableQuantityErr: Label 'Die availaible quantity for item %1 variant %2 is %3.', Comment = '%1, %2, %3';
+        AvailableQuantityErr: Label 'The available quantity for item %1 variant %2 is %3.', Comment = '%1: item, %2: variant, %3: quantity';
     begin
         OnBeforeCheckAvailabilityInSalesOrderLine_FN(SalesLine_PT, CurrFieldNo_P, IsHandled);
         if IsHandled then
@@ -780,15 +783,12 @@ codeunit 5079401 "BET FN Sales Line Functions"
         end;
     end;
 
+    [Obsolete('replaced by BETFNBlockOrderMgt.SetBlockOrderQuantity()', '23.1')]
     procedure SetBlockOrderQuantity(var SalesLine_PT: Record "Sales Line")
     var
-        SalesHeader_LT: Record "Sales Header";
+        BETFNBlockOrderMgt: Codeunit "BET FN Block Order Mgt";
     begin
-        // beterna SKe 17.09.2019
-        // Set block order quantity
-        SalesHeader_LT.Get(SalesLine_PT."Document Type", SalesLine_PT."Document No.");
-        if SalesHeader_LT."BET FN Block Order" then
-            SalesLine_PT."BET FN Block Order Quantity" := SalesLine_PT.Quantity;
+        BETFNBlockOrderMgt.SetBlockOrderQuantity(SalesLine_PT);
 
     end;
 

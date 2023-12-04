@@ -205,6 +205,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterCheckSellToCust, '', false, false)]
     local procedure OnAfterCheckSellToCust_FN(var SalesHeader: Record "Sales Header"; xSalesHeader: Record "Sales Header"; Customer: Record Customer)
     var
+        BETFNBlockOrderMgt: Codeunit "BET FN Block Order Mgt";
         CustomerBlockReasonMgt_LC: Codeunit "BET FN Customer Block Rsn Mgt";
         SalesHeaderFunctions_LC: Codeunit "BET FN Sales Header Functions";
         TransferCustomerMgt_LC: Codeunit "BET FN Transfer Customer Mgt";
@@ -215,8 +216,8 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         // [customer-block] Set "Customer Block Reason Code".
         CustomerBlockReasonMgt_LC.SetBlockReasonFromCustomer(SalesHeader, Customer);
 
-        // [cronus-object-functions] Set "Block Order".
-        SalesHeaderFunctions_LC.SetBlockOrderFromCustomer(SalesHeader, Customer);
+        // [distribution] Set "Block Order".
+        BETFNBlockOrderMgt.SetBlockOrderFromCustomer(SalesHeader, Customer);
 
         // [cronus-object-functions] Set "Priority".
         SalesHeaderFunctions_LC.SetPriorityFromCustomer(SalesHeader, Customer);

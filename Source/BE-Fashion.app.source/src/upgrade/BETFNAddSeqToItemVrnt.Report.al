@@ -4,7 +4,7 @@
 /// </summary>
 report 5079202 "BET FN Add Seq To Item Vrnt"
 {
-    Caption = 'ReportName';
+    Caption = 'Item Variants Sequence';
     UsageCategory = None;
     ApplicationArea = All;
     ProcessingOnly = true;
