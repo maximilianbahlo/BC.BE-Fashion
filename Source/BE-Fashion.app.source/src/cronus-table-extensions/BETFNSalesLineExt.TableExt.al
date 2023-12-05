@@ -794,7 +794,12 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             trigger OnLookup()
             var
                 Item_LT: Record Item;
+                IsHandled: Boolean;
             begin
+                BETFNBeforeOnLookUpNo2(Rec, CurrFieldNo, IsHandled);
+                if IsHandled then
+                    exit;
+                
                 Item_LT.Reset();
                 if (Type = Type::Item) and ("No." <> '') then
                     Item_LT.Get("No.");
@@ -808,8 +813,13 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
             var
                 Item_LT: Record Item;
                 SalesLineFunctions_LC: Codeunit "BET FN Sales Line Functions";
+                IsHandled: Boolean;
                 NoIsNotUniqueErr: Label 'No. 2 is not unique.';
             begin
+                BETFNBeforeOnValidateNo2(Rec, CurrFieldNo, IsHandled);
+                if IsHandled then
+                    exit;
+                
                 if "BET FN No 2" <> '' then begin
                     Item_LT.Reset();
                     Item_LT.SetCurrentKey("No. 2");
@@ -1119,4 +1129,13 @@ tableextension 5079436 "BET FN Sales Line Ext" extends "Sales Line"
         exit(WorkDate());
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure BETFNBeforeOnLookUpNo2(var SalesLine: Record "Sales Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure BETFNBeforeOnValidateNo2(var SalesLine: Record "Sales Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
 }
