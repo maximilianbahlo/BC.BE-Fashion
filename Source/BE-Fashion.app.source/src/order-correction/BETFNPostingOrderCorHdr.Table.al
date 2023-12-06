@@ -53,11 +53,9 @@ table 5079308 "BET FN Posting Order Cor Hdr"
             Caption = 'Order Season';
             TableRelation = "BET FN Season";
         }
-        field(10; Type; Option)
+        field(10; Type; Enum "BET FN Order Correction Type")
         {
             Caption = 'Type';
-            OptionCaption = 'Substitute,Cancel,New Shipment Date,,,,,Order Text';
-            OptionMembers = Substitute,Cancel,"New Shipment Date",,,,,"Order Text";
         }
         field(11; "Order Type (variable)"; Code[10])
         {

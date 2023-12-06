@@ -30,11 +30,9 @@ table 5079262 "BET FN Order Correction Line"
         {
             Caption = 'Posting Date';
         }
-        field(10; Type; Option)
+        field(10; Type; Enum "BET FN Order Correction Type")
         {
             Caption = 'Type';
-            OptionCaption = 'Substitute,Cancel,New Shipment Date,,,,,Order Text';
-            OptionMembers = Substitute,Cancel,"New Shipment Date",,,,,"Order Text";
 
             trigger OnValidate()
             var

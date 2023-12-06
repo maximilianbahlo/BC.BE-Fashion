@@ -31,11 +31,9 @@ table 5079263 "BET FN Posting Order Cor Ent"
             Caption = 'Quantity';
             DecimalPlaces = 0 : 5;
         }
-        field(10; Type; Option)
+        field(10; Type; Enum "BET FN Order Correction Type")
         {
             Caption = 'Type';
-            OptionCaption = 'Substitute,Cancel,New Shipment Date,,,,,Order Text';
-            OptionMembers = Substitute,Cancel,"New Shipment Date",,,,,"Order Text";
         }
         field(11; "Item No."; Code[20])
         {

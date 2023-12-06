@@ -29,7 +29,9 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         CheckLines(OrderCorrectionHeader_PT);
 
         OrderCorrectionHeader_PT.Status := OrderCorrectionHeader_PT.Status::Released;
+        OnBeforeModifyReleaseDocument(OrderCorrectionHeader_PT);
         OrderCorrectionHeader_PT.Modify();
+        OnAfterModifyReleaseDocument(OrderCorrectionHeader_PT);
 
     end;
 
@@ -135,7 +137,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                     FilterSalesLines(OrderCorrectionHeader_PT, OrderCorrectionLine_LT, SalesLine_LT);
                     if SalesLine_LT.FindSet() then
                         repeat
-                            if Decide2CorrectSourceLine(OrderCorrectionHeader_PT.Type,
+                            if Decide2CorrectSourceLine2(OrderCorrectionHeader_PT.Type,
                                                         Database::"Sales Line", SalesLine_LT."Document Type",
                                                         SalesLine_LT."Document No.", SalesLine_LT."Line No.",
                                                         SalesLine_LT."Outstanding Quantity",
@@ -269,39 +271,54 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         end;
     end;
 
+    [Obsolete('Replaced by Decide2CorrectSourceLine2()', '23.1')]
     procedure Decide2CorrectSourceLine(CorrectionType_P: Option Substitute,Cancel,"New Shipment Date"; SourceType_P: Integer; DocumentType_P: Enum "Sales Document Type"; DocumentNo_P: Code[20]; DocumentLineNo_P: Integer; OutStandingQty_P: Decimal; OldShipmentDate_P: Date; NewShipmentDate_P: Date; var QtyToCorrect_P: Decimal) CorrectSourceLine_RP: Boolean
     var
-        SalesLine_LT: Record "Sales Line";
-        WhseShpmtLine_LT: Record "Warehouse Shipment Line";
+        BETFNOrderCorrectionType: Enum "BET FN Order Correction Type";
     begin
-        CorrectSourceLine_RP := false;
-        QtyToCorrect_P := 0;
+        BETFNOrderCorrectionType := Enum::"BET FN Order Correction Type".FromInteger(CorrectionType_P);
+        Decide2CorrectSourceLine2(BETFNOrderCorrectionType, SourceType_P, DocumentType_P, DocumentNo_P, DocumentLineNo_P, OutStandingQty_P, OldShipmentDate_P, NewShipmentDate_P, QtyToCorrect_P);
+    end;
 
-        if OutStandingQty_P = 0 then
+    local procedure Decide2CorrectSourceLine2(CorrectionType: Enum "BET FN Order Correction Type"; SourceType_P: Integer;
+                                                            DocumentType: Enum "Sales Document Type";
+                                                            DocumentNo: Code[20];
+                                                            DocumentLineNo: Integer;
+                                                            OutStandingQty: Decimal;
+                                                            OldShipmentDate: Date;
+                                                            NewShipmentDate_P: Date; var QtyToCorrect: Decimal) CorrectSourceLine: Boolean
+    var
+        SalesLine: Record "Sales Line";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+    begin
+        CorrectSourceLine := false;
+        QtyToCorrect := 0;
+
+        if OutStandingQty = 0 then
             exit;
 
-        case CorrectionType_P of
-            CorrectionType_P::"New Shipment Date":
-                if OldShipmentDate_P = NewShipmentDate_P then
+        case CorrectionType of
+            CorrectionType::"New Shipment Date":
+                if OldShipmentDate = NewShipmentDate_P then
                     exit;
         end;
 
-        WhseShpmtLine_LT.Reset();
-        WhseShpmtLine_LT.SetCurrentKey("Source No.", "Source Line No.", "Source Subtype", "Source Type");
-        WhseShpmtLine_LT.SetRange("Source Type", SourceType_P);  // BEDAV USC 01.09.14 korrigiert
-        WhseShpmtLine_LT.SetRange("Source Subtype", DocumentType_P);
-        WhseShpmtLine_LT.SetRange("Source No.", DocumentNo_P);
-        WhseShpmtLine_LT.SetRange("Source Line No.", DocumentLineNo_P);
+        WarehouseShipmentLine.Reset();
+        WarehouseShipmentLine.SetCurrentKey("Source No.", "Source Line No.", "Source Subtype", "Source Type");
+        WarehouseShipmentLine.SetRange("Source Type", SourceType_P);  // BEDAV USC 01.09.14 korrigiert
+        WarehouseShipmentLine.SetRange("Source Subtype", DocumentType);
+        WarehouseShipmentLine.SetRange("Source No.", DocumentNo);
+        WarehouseShipmentLine.SetRange("Source Line No.", DocumentLineNo);
 
-        WhseShpmtLine_LT.CalcSums("Qty. Outstanding (Base)");
-        QtyToCorrect_P := OutStandingQty_P - WhseShpmtLine_LT."Qty. Outstanding (Base)";
+        WarehouseShipmentLine.CalcSums("Qty. Outstanding (Base)");
+        QtyToCorrect := OutStandingQty - WarehouseShipmentLine."Qty. Outstanding (Base)";
 
         if SourceType_P = Database::"Sales Line" then begin
-            SalesLine_LT.Get(DocumentType_P, DocumentNo_P, DocumentLineNo_P);
-            CheckAssocPurchOrder(SalesLine_LT, QtyToCorrect_P);
+            SalesLine.Get(DocumentType, DocumentNo, DocumentLineNo);
+            CheckAssocPurchOrder(SalesLine, QtyToCorrect);
         end;
 
-        if QtyToCorrect_P = 0 then
+        if QtyToCorrect = 0 then
             exit(false);
 
         exit(true);
@@ -314,7 +331,8 @@ codeunit 5079261 "BET FN Order Correction Mgt"
             QtytoCancel_P := 0;
     end;
 
-    procedure GetNewLineNo(DocumentTableNo_P: Integer; DocumentType_P: Enum "Sales Document Type"; DocumentNo_P: Code[20]; DocumentLineNo_P: Integer): Integer
+    procedure GetNewLineNo(DocumentTableNo_P: Integer; DocumentType_P: Enum "Sales Document Type"; DocumentNo_P: Code[20];
+                                                                           DocumentLineNo_P: Integer): Integer
     var
         PurchaseLine_LT: Record "Purchase Line";
         SalesLine_LT: Record "Sales Line";
@@ -414,6 +432,8 @@ codeunit 5079261 "BET FN Order Correction Mgt"
             if not ConfirmManagement.GetResponse(QuestionText_L, false) then
                 exit;
         end;
+        OnBeforeCheckPostDocument(OrderCorrectionHeader_PT, AskQuestion_P);
+
         OrderCorrectionHeader_PT.TestField(Status, OrderCorrectionHeader_PT.Status::Released);
         if OrderCorrectionHeader_PT.Type in [OrderCorrectionHeader_PT.Type::Substitute, OrderCorrectionHeader_PT.Type::Cancel] then
             OrderCorrectionHeader_PT.TestField("Cancel Reason Code");
@@ -540,7 +560,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                 if SourceItem_LT."BET FN Identification Nos Type" <> SourceItem_LT."BET FN Identification Nos Type"::Default then
                     OrderCorrectionLine_PT.TestField("Variant Code");
 
-                if Decide2CorrectSourceLine(OrderCorrectionHeader_PT.Type,
+                if Decide2CorrectSourceLine2(OrderCorrectionHeader_PT.Type,
                                             Database::"Sales Line", SalesLine_LT."Document Type",
                                             SalesLine_LT."Document No.", SalesLine_LT."Line No.",
                                             SalesLine_LT."Outstanding Quantity",
@@ -577,12 +597,14 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                                 OnAfterCancelSalesLine(OrderCorrectionLine_PT, SalesLine2_LT);
 
                                 if OrderCorrectionLine_PT.Type = OrderCorrectionLine_PT.Type::Substitute then begin
+                                    IsHandled := false;
                                     OnBeforeCreateSubstituteSalesLine(OrderCorrectionLine_PT, SalesLine2_LT, IsHandled);
                                     if not IsHandled then begin
                                         // Ursprungsartikel Prüfung ob Standardartikel
                                         NewItem_LT.Get(OrderCorrectionLine_PT."Substitute Item No.");
                                         if NewItem_LT."BET FN Identification Nos Type" <> NewItem_LT."BET FN Identification Nos Type"::Default then
                                             OrderCorrectionLine_PT.TestField("Substitute Variant Code");
+                                        IsHandled := false;
                                         OnBeforeNewSubstituteSalesLine(OrderCorrectionLine_PT, SalesLine2_LT, NewSalesLine_LT, IsHandled);
                                         if not IsHandled then begin
                                             Clear(NewSalesLine_LT);
@@ -617,7 +639,11 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                             end;
                         OrderCorrectionLine_PT.Type::"Order Text":
                             CorrTextCopyToSalesItem(OrderCorrectionLine_PT, SalesLine_LT);
+                        else
+                            OnElseCheckTypes(OrderCorrectionLine_PT, OrderCorrectionHeader_PT, SalesLine_LT, SalesLine2_LT, NewSalesLine_LT);
                     end;
+
+                    OnAfterCheckTypes(OrderCorrectionLine_PT, OrderCorrectionHeader_PT, SalesLine_LT, SalesLine2_LT, NewSalesLine_LT);
 
                     if SalesLine2_LT."Unit Price" <> OldSalesLine_LT."Unit Price" then
                         SalesLine2_LT.Validate("Unit Price", OldSalesLine_LT."Unit Price");
@@ -630,13 +656,17 @@ codeunit 5079261 "BET FN Order Correction Mgt"
                     EntriesExisting_P := true;
 
                     // Korrekturposten schreiben
-                    CreateCorrectionEntry(OrderCorrectionLine_PT, OrderCorrectionHeader_PT."Posted Corr. Document No.",
-                                          Database::"Sales Line", SalesLine2_LT."Document Type", SalesLine2_LT."Document No.",
-                                          SalesLine2_LT."Line No.",
-                                          NewSalesLine_LT."Line No.",
-                                          0, SalesLine2_LT."Sell-to Customer No.",
-                                          OldSalesLine_LT.Quantity, SalesLine2_LT."BET FN Canceled Quantity" - OldSalesLine_LT."BET FN Canceled Quantity",
-                                          SalesLine2_LT."Shipment Date");
+                    IsHandled := false;
+                    OnBeforeCreateCorrectionEntry(OrderCorrectionHeader_PT, OrderCorrectionLine_PT, SalesLine2_LT, NewSalesLine_LT, OldSalesLine_LT, IsHandled);
+                    IF Not IsHandled then
+                        CreateCorrectionEntry(OrderCorrectionLine_PT, OrderCorrectionHeader_PT."Posted Corr. Document No.",
+                                              Database::"Sales Line", SalesLine2_LT."Document Type", SalesLine2_LT."Document No.",
+                                              SalesLine2_LT."Line No.",
+                                              NewSalesLine_LT."Line No.",
+                                              0, SalesLine2_LT."Sell-to Customer No.",
+                                              OldSalesLine_LT.Quantity, SalesLine2_LT."BET FN Canceled Quantity" - OldSalesLine_LT."BET FN Canceled Quantity",
+                                              SalesLine2_LT."Shipment Date");
+                    OnAfterCreateCorrectionEntry(OrderCorrectionHeader_PT, OrderCorrectionLine_PT, SalesLine2_LT, NewSalesLine_LT, OldSalesLine_LT);
                 end;
             until SalesLine_LT.Next() = 0;
 
@@ -644,7 +674,14 @@ codeunit 5079261 "BET FN Order Correction Mgt"
             Window_L.Close();
     end;
 
-    procedure CreateCorrectionEntry(OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; PostedDocumentNo_P: Code[20]; DocumentTableNo_P: Integer; DocumentType_P: Enum "Sales Document Type"; DocumentNo_P: Code[20]; DocumentLineNo_P: Integer; NewDocumentLineNo_P: Integer; SourceType_P: Option Customer,Locaton; SourceNo_P: Code[20]; Qty_P: Decimal; CanceldeQty_P: Decimal; OldShipmentDate_P: Date)
+    procedure CreateCorrectionEntry(OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; PostedDocumentNo_P: Code[20]; DocumentTableNo_P: Integer; DocumentType_P: Enum "Sales Document Type"; DocumentNo_P: Code[20];
+                                                                                                                                                                                 DocumentLineNo_P: Integer;
+                                                                                                                                                                                 NewDocumentLineNo_P: Integer;
+                                                                                                                                                                                 SourceType_P: Option Customer,Locaton;
+                                                                                                                                                                                 SourceNo_P: Code[20];
+                                                                                                                                                                                 Qty_P: Decimal;
+                                                                                                                                                                                 CanceldeQty_P: Decimal;
+                                                                                                                                                                                 OldShipmentDate_P: Date)
     var
         PostOrderCorrectionEntry_LT: Record "BET FN Posting Order Cor Ent";
         Customer_LT: Record Customer;
@@ -706,7 +743,8 @@ codeunit 5079261 "BET FN Order Correction Mgt"
         PostOrderCorrectionEntry_LT.Insert(true);
     end;
 
-    procedure UpdateShipmentDateWhseShip(OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; DocumentTableNo_P: Integer; DocumentType_P: Enum "Sales Document Type"; DocumentNo_P: Code[20]; DocumentLineNo_P: Integer)
+    procedure UpdateShipmentDateWhseShip(OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; DocumentTableNo_P: Integer; DocumentType_P: Enum "Sales Document Type"; DocumentNo_P: Code[20];
+                                                                                                                                                        DocumentLineNo_P: Integer)
     var
         WarehouseShipmentLine_LT: Record "Warehouse Shipment Line";
         UpdateLine_L: Boolean;
@@ -1124,5 +1162,41 @@ codeunit 5079261 "BET FN Order Correction Mgt"
     local procedure OnBeforeNewSubstituteSalesLine(var OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; var SalesLine2_LT: Record "Sales Line"; var NewSalesLine_LT: Record "Sales Line"; var IsHandled: Boolean)
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyReleaseDocument(var OrderCorrectionHeader_PT: Record "BET FN Order Correction Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterModifyReleaseDocument(var OrderCorrectionHeader_PT: Record "BET FN Order Correction Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckPostDocument(var OrderCorrectionHeader_PT: Record "BET FN Order Correction Header"; AskQuestion_P: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckTypes(var OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; OrderCorrectionHeader_PT: Record "BET FN Order Correction Header"; var SalesLine_LT: Record "Sales Line"; var SalesLine2_LT: Record "Sales Line"; var NewSalesLine_LT: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnElseCheckTypes(var OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; OrderCorrectionHeader_PT: Record "BET FN Order Correction Header"; var SalesLine_LT: Record "Sales Line"; var SalesLine2_LT: Record "Sales Line"; var NewSalesLine_LT: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateCorrectionEntry(OrderCorrectionHeader_PT: Record "BET FN Order Correction Header"; var OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; var SalesLine2_LT: Record "Sales Line"; var NewSalesLine_LT: Record "Sales Line"; var OldSalesLine_LT: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateCorrectionEntry(OrderCorrectionHeader_PT: Record "BET FN Order Correction Header"; var OrderCorrectionLine_PT: Record "BET FN Order Correction Line"; var SalesLine2_LT: Record "Sales Line"; var NewSalesLine_LT: Record "Sales Line"; var OldSalesLine_LT: Record "Sales Line")
+    begin
+    end;
+
 }
 

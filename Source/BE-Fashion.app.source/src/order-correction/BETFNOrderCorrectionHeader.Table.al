@@ -70,13 +70,10 @@ table 5079261 "BET FN Order Correction Header"
             OptionCaption = 'Open,Released';
             OptionMembers = Open,Released;
         }
-        field(10; Type; Option)
+        field(10; Type; Enum "BET FN Order Correction Type")
         {
             Caption = 'Type';
             InitValue = Cancel;
-            OptionCaption = 'Substitute,Cancel,New Shipment Date,,,,,Order Text';
-            OptionMembers = Substitute,Cancel,"New Shipment Date",,,,,"Order Text";
-
             trigger OnValidate()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
@@ -96,8 +93,10 @@ table 5079261 "BET FN Order Correction Header"
                             "New Shipment Date" := 0D;
                             "Cancel Reason Code" := '';
                         end;
+                    else
+                        OnElseCheckType(Rec, CurrFieldNo);
                 end;
-
+                OnAfterCheckType(Rec, CurrFieldNo);
                 if Type <> xRec.Type then begin
                     FashionSetup_LT.Get();
                     FashionSetup_LT.TestField("Sales Preorder Order Type");
@@ -299,6 +298,16 @@ table 5079261 "BET FN Order Correction Header"
                 end;
                 OrderCorrectionLine_LT.Modify();
             until OrderCorrectionLine_LT.Next() = 0;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckType(BETFNOrderCorrectionHeader: Record "BET FN Order Correction Header"; CurrFieldNo: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnElseCheckType(BETFNOrderCorrectionHeader: Record "BET FN Order Correction Header"; CurrFieldNo: Integer)
+    begin
     end;
 }
 
