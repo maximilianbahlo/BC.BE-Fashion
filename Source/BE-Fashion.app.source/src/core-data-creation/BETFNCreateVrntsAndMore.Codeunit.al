@@ -248,12 +248,11 @@ codeunit 5079305 "BET FN Create Vrnts And More"
         ItemVariant.Reset();
         ItemVariant.SetCurrentKey("Item No.", "BET FN Sequence"); // sort by sequence (integer) instead of PK (code) to find the highest integer.
         ItemVariant.SetRange("Item No.", ItemNo);
-        if ItemVariant.FindLast() then begin
+        if ItemVariant.FindLast() then
             Evaluate(VariantCodeInt, ItemVariant.Code);
-            exit(VariantCodeInt + 1);
-        end;
 
-        exit(1); // no variant existing
+
+        exit(VariantCodeInt + 1);
     end;
 
     /// <summary>
