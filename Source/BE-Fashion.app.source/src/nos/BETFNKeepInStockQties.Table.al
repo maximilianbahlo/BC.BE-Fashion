@@ -25,12 +25,10 @@ table 5079395 "BET FN Keep In Stock Qties"
 
             trigger OnValidate()
             var
-                Item_LT: Record Item;
+                Item: Record Item;
             begin
-                // BEDAV USC 18.06.14..
-                if Item_LT.Get("Item No.") then
-                    Validate("Unit of Measure", Item_LT."Base Unit of Measure");
-                // ..BEDAV USC 18.06.14
+                if Item.Get("Item No.") then
+                    Validate("Unit of Measure", Item."Base Unit of Measure");
             end;
         }
         field(2; "Variant Code"; Code[10])
@@ -40,15 +38,13 @@ table 5079395 "BET FN Keep In Stock Qties"
 
             trigger OnValidate()
             var
-                ItemVariant_LT: Record "Item Variant";
+                ItemVariant: Record "Item Variant";
             begin
-                // BEDAV USC 18.06.14..
-                if ItemVariant_LT.Get("Item No.", "Variant Code") then begin
-                    Validate("Size Run", ItemVariant_LT."BET FN Size Run");
-                    Validate(Size, ItemVariant_LT."BET FN Size");
-                    Validate(Colour, ItemVariant_LT."BET FN Colour");
+                if ItemVariant.Get("Item No.", "Variant Code") then begin
+                    Validate("Size Run", ItemVariant."BET FN Size Run");
+                    Validate(Size, ItemVariant."BET FN Size");
+                    Validate(Colour, ItemVariant."BET FN Colour");
                 end;
-                // ..BEDAV USC 18.06.14
             end;
         }
         field(3; "Location Code"; Code[10])
@@ -77,7 +73,6 @@ table 5079395 "BET FN Keep In Stock Qties"
         field(12; Colour; Code[35])
         {
             Caption = 'Colour Code';
-            Description = 'BEDAV USC 29.10.15 Code10 => Code35';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
         }
         field(13; "Colour Desription"; Text[50])
@@ -86,7 +81,6 @@ table 5079395 "BET FN Keep In Stock Qties"
             CalcFormula = lookup("BET FN Colours Assigned"."Colour Description" where("Item No." = field("Item No."),
                                                                                 "Colour Code" = field(Colour)));
             Caption = 'Colour Description';
-            Description = 'beterna MTH 15.02.17';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -125,32 +119,40 @@ table 5079395 "BET FN Keep In Stock Qties"
 
     trigger OnInsert()
     var
-        Item_LT: Record Item;
-        ItemVariant_LT: Record "Item Variant";
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        FieldMustBeFilledErr: Label 'The field %1 must be filled.', Comment = '%1 Fieldcaption';
     begin
-        TestField("Item No.");
-        Item_LT.Get("Item No.");
+        if "Item No." = '' then
+            Error(FieldMustBeFilledErr, Rec.FieldCaption("Item No."));
+        if "Location Code" = '' then
+            Error(FieldMustBeFilledErr, Rec.FieldCaption("Location Code"));
 
-        TestField("Location Code");
+        Item.Get("Item No.");
+        if Item."BET FN Identification Nos Type" <> Item."BET FN Identification Nos Type"::Default then begin
+            if "Variant Code" = '' then
+                Error(FieldMustBeFilledErr, Rec.FieldCaption("Variant Code"));
 
-        if Item_LT."BET FN Identification Nos Type" <> Item_LT."BET FN Identification Nos Type"::Default then begin
-            TestField("Variant Code");
-            if ItemVariant_LT.Get("Item No.", "Variant Code") then begin
-                Colour := ItemVariant_LT."BET FN Colour";
-                Size := ItemVariant_LT."BET FN Size";
-                "Size Run" := ItemVariant_LT."BET FN Size Run";
+            if ItemVariant.Get("Item No.", "Variant Code") then begin
+                Colour := ItemVariant."BET FN Colour";
+                Size := ItemVariant."BET FN Size";
+                "Size Run" := ItemVariant."BET FN Size Run";
             end;
         end;
+
+        CheckMultipleApplicableStartingDates()
     end;
 
     trigger OnModify()
     var
-        Item_LT: Record Item;
+        FieldMustBeFilledErr: Label 'The field %1 must be filled.', Comment = '%1 Fieldcaption';
     begin
-        TestField("Item No.");
-        Item_LT.Get("Item No.");
-        TestField("Variant Code");
-        TestField("Location Code");
+        if "Item No." = '' then
+            Error(FieldMustBeFilledErr, Rec.FieldCaption("Item No."));
+        if "Variant Code" = '' then
+            Error(FieldMustBeFilledErr, Rec.FieldCaption("Variant Code"));
+        if "Location Code" = '' then
+            Error(FieldMustBeFilledErr, Rec.FieldCaption("Location Code"));
     end;
 
     trigger OnRename()
@@ -158,6 +160,29 @@ table 5079395 "BET FN Keep In Stock Qties"
         RenameNotAllowedErr: Label 'Rename is not allowed.';
     begin
         Error(RenameNotAllowedErr);
+    end;
+
+    /// <summary>
+    /// Checks if the item variant on the current line has multiple applicable lines with different starting dates. 
+    /// If this is the case set an ending date = starting date - 1 for all lines with a starting date earlier than the current one. 
+    /// </summary>
+    local procedure CheckMultipleApplicableStartingDates()
+    var
+        BETFNKeepInStockQties: Record "BET FN Keep In Stock Qties";
+    begin
+        if Rec."Starting Date" = 0D then
+            exit;
+
+        BETFNKeepInStockQties.Reset();
+        BETFNKeepInStockQties.SetCurrentKey("Item No.", "Variant Code", "Location Code", "Starting Date");
+        BETFNKeepInStockQties.SetRange("Item No.", Rec."Item No.");
+        BETFNKeepInStockQties.SetRange("Variant Code", Rec."Variant Code");
+        BETFNKeepInStockQties.SetRange("Location Code", Rec."Location Code");
+        BETFNKeepInStockQties.SetFilter("Starting Date", '<%1&<>%2', Rec."Starting Date", 0D);
+        if BETFNKeepInStockQties.IsEmpty() then
+            exit;
+
+        BETFNKeepInStockQties.ModifyAll("Ending Date", Rec."Starting Date" - 1);
     end;
 }
 
