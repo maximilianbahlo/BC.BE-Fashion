@@ -187,6 +187,20 @@ codeunit 92006 "BET FN Library - Purchase"
 
     end;
 
+    procedure SetQtyToReceive(WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    var
+        WarehouseReceiptLine: Record "Warehouse Receipt Line";
+    begin
+        WarehouseReceiptLine.Reset();
+        WarehouseReceiptLine.SetRange("No.", WarehouseReceiptHeader."No.");
+        WarehouseReceiptLine.FindSet(true);
+
+        repeat
+            WarehouseReceiptLine.Validate("Qty. to Receive", WarehouseReceiptLine.Quantity);
+            WarehouseReceiptLine.Modify();
+        until WarehouseReceiptLine.Next() = 0;
+    end;
+
     /// <summary>
     /// WE buchen mit FN Buchungsfunktion
     /// </summary>
@@ -202,6 +216,18 @@ codeunit 92006 "BET FN Library - Purchase"
         WarehouseReceiptLine.FindFirst();
         BETFNWarehousePostRcpt.SetCreateInvoice_FN(CreateInvoice_P);
         BETFNWarehousePostRcpt.Run(WarehouseReceiptLine);
+    end;
+
+    procedure GetLastPostedWhseReceipt(WhseReceiptNo: Code[20]): Record "Posted Whse. Receipt Header"
+    var
+        PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header";
+    begin
+        PostedWhseReceiptHeader.Reset();
+        PostedWhseReceiptHeader.SetCurrentKey("Whse. Receipt No.");
+        PostedWhseReceiptHeader.SetRange("Whse. Receipt No.", WhseReceiptNo);
+        PostedWhseReceiptHeader.FindLast();
+
+        exit(PostedWhseReceiptHeader);
     end;
 
     /// <summary>
