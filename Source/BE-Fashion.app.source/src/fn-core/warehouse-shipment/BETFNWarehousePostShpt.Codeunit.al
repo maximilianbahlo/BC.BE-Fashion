@@ -797,13 +797,14 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
     end;
 
     local procedure PostSourceTransferDocument(var TransferPostShipment: Codeunit "TransferOrder-Post Shipment")
-    var
-        BETFNTransOrdPostShptFct: Codeunit "BET FN Trans Ord Post Shpt Fct";
     begin
         OnBeforePostSourceTransferDocument(TransferPostShipment, TransHeader);
 
-        Clear(BETFNTransOrdPostShptFct);
-        BETFNTransOrdPostShptFct.CallTransOrdPostShipmentWithSupressedCommit(TransHeader);
+        // BE-terna Fashion ...
+        TransferPostShipment.SetSuppressCommit(true);
+        // ... BE-terna Fashion
+
+        TransferPostShipment.Run(TransHeader);
         CounterSourceDocOK := CounterSourceDocOK + 1;
 
         OnAfterPostSourceTransferDocument(CounterSourceDocOK, TransferPostShipment, TransHeader);
