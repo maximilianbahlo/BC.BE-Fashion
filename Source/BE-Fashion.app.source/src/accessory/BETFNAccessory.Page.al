@@ -74,9 +74,8 @@ page 5138719 "BET FN Accessory"
     {
     }
 
-    procedure PushFilter(var Accessoir_LT: Record "BET FN Accessory")
+    procedure PushFilter(var BETFNAccessory: Record "BET FN Accessory")
     begin
-        Accessoir_LT.CopyFilters(Rec);
+        BETFNAccessory.CopyFilters(Rec);
     end;
 }
-

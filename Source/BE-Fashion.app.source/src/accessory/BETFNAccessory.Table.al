@@ -4,12 +4,6 @@
 /// </summary>
 table 5138701 "BET FN Accessory"
 {
-    // BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt
-    // BEDAV DAN 15.04.2014 Anpassung für [fashion-documents]
-    // BEDAV USC 22.07.15 Description: Text30 => Text50
-    //                    Description 2: Text30 => Text50
-    // BEDAV FD 30.05.16 Feldlänge Producer (10 => 20) und "Producer Name" (30 => 50)
-
     Caption = 'Accessories';
     DrillDownPageId = "BET FN Accessory";
     LookupPageId = "BET FN Accessory";
@@ -20,31 +14,24 @@ table 5138701 "BET FN Accessory"
         field(1; "Code"; Code[10])
         {
             Caption = 'Code';
-            Description = 'BEDAV USC 30.04.2013 Property NotBlank auf YES gesetzt';
             NotBlank = true;
         }
         field(2; Description; Text[50])
         {
             Caption = 'Description';
-            Description = 'BEDAV USC 22.07.15 Text30 => Text50';
         }
         field(3; "Description 2"; Text[50])
         {
             Caption = 'Description 2';
-            Description = 'BEDAV USC 22.07.15 Text30 => Text50';
         }
         field(4; Producer; Code[20])
         {
             Caption = 'Producer';
-            Description = 'BEDAV FD 30.05.16 Code10 -> Code20';
             TableRelation = Vendor;
-            //This property is currently not supported
-            //TestTableRelation = false;
             ValidateTableRelation = false;
         }
         field(5; "Producer Name"; Text[100])
         {
-
             CalcFormula = lookup(Vendor.Name where("No." = field(Producer)));
             Caption = 'Producer Name';
             Editable = false;
@@ -66,7 +53,6 @@ table 5138701 "BET FN Accessory"
         }
         field(13; "Nos. Description Lines"; Integer)
         {
-
             CalcFormula = count("BET FN Material Description" where("Source Code" = field(Code),
                                                               Type = const(Accessoire)));
             Caption = 'Nos. Description Lines';
@@ -89,18 +75,18 @@ table 5138701 "BET FN Accessory"
 
     trigger OnDelete()
     var
-        MatDescrip_LT: Record "BET FN Material Description";
-        FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
-        RecRef_LRR: RecordRef;
+        BETFNMaterialDescription: Record "BET FN Material Description";
+        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+        RecordRef: RecordRef;
     begin
-        MatDescrip_LT.Reset();
-        MatDescrip_LT.SetRange(Type, MatDescrip_LT.Type::Accessoire);
-        MatDescrip_LT.SetRange("Source Code", Code);
-        MatDescrip_LT.DeleteAll();
+        BETFNMaterialDescription.Reset();
+        BETFNMaterialDescription.SetRange(Type, BETFNMaterialDescription.Type::Accessoire);
+        BETFNMaterialDescription.SetRange("Source Code", Code);
+        BETFNMaterialDescription.DeleteAll();
 
         // PDM
-        RecRef_LRR.GetTable(Rec);
-        FashionDocumentMgt_LC.RemoveDocumentsEx(RecRef_LRR, false);
+        RecordRef.GetTable(Rec);
+        BETFNFashionDocumentMgt.RemoveDocumentsEx(RecordRef, false);
     end;
 
     trigger OnRename()
@@ -110,4 +96,3 @@ table 5138701 "BET FN Accessory"
         Error(RenameNotAllowedErr);
     end;
 }
-

@@ -4,8 +4,6 @@
 /// </summary>
 page 5138721 "BET FN Accessory Card"
 {
-    // BEDAV DAN 15.04.2014 Anpassung für [fashion-documents]
-
     Caption = 'Accessory';
     PageType = ListPlus;
     SourceTable = "BET FN Accessory";
@@ -82,7 +80,7 @@ page 5138721 "BET FN Accessory Card"
                 action("&Producer")
                 {
                     Caption = 'Producer';
-                    ToolTip = 'Producer';
+                    ToolTip = 'Open the Producer.';
                     Image = Production;
                     RunObject = page "BET FN Material Producer";
                     RunPageLink = Type = const(Accessoire),
@@ -96,16 +94,16 @@ page 5138721 "BET FN Accessory Card"
             action("&External Attachments")
             {
                 Caption = 'External Attachments';
-                ToolTip = 'External Attachments';
+                ToolTip = 'Open External Attachments.';
                 Image = Attachments;
 
                 trigger OnAction()
                 var
-                    FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
-                    RecRef_LRR: RecordRef;
+                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+                    RecordRef: RecordRef;
                 begin
-                    RecRef_LRR.GetTable(Rec);
-                    FashionDocumentMgt_LC.EditDocuments(RecRef_LRR);
+                    RecordRef.GetTable(Rec);
+                    BETFNFashionDocumentMgt.EditDocuments(RecordRef);
                 end;
             }
         }
@@ -122,4 +120,3 @@ page 5138721 "BET FN Accessory Card"
         }
     }
 }
-
