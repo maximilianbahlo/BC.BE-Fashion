@@ -78,11 +78,12 @@ codeunit 5079406 "BET FN Transfer Line Functions"
         // beterna KWE 02.01.2020
         // Übernommen aus TAB5741 "Transfer Line" - Variant Code - OnValidate().
 
-        ItemVariant_LT.Get(Rec."Item No.", Rec."Variant Code");
-
-        Rec."BET FN Colour" := ItemVariant_LT."BET FN Colour";
-        Rec."BET FN Size Run" := ItemVariant_LT."BET FN Size Run";
-        Rec."BET FN Size" := ItemVariant_LT."BET FN Size";
+        if Rec."Variant Code" <> '' then begin
+            ItemVariant_LT.Get(Rec."Item No.", Rec."Variant Code");
+            Rec."BET FN Colour" := ItemVariant_LT."BET FN Colour";
+            Rec."BET FN Size Run" := ItemVariant_LT."BET FN Size Run";
+            Rec."BET FN Size" := ItemVariant_LT."BET FN Size";
+        end;
 
         if Rec."Variant Code" <> xRec."Variant Code" then
             Rec."BET FN EAN Code" := '';

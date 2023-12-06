@@ -131,13 +131,14 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
     begin
         // beterna CLI 19.08.19 aus TAB5876 "Phys Invt.Order Line" Variant Code - OnValidate
-        if PhysInvtOrderLine_PT."BET FN Identification Nos Type" <> PhysInvtOrderLine_PT."BET FN Identification Nos Type"::Default then begin
-            ItemVariant_LT.Get(PhysInvtOrderLine_PT."Item No.", PhysInvtOrderLine_PT."Variant Code");
-            PhysInvtOrderHeader_LT.Get(PhysInvtOrderLine_PT."Document No.");
-            PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Colour", ItemVariant_LT."BET FN Colour");
-            PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Size Run", ItemVariant_LT."BET FN Size Run");
-            PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Size", ItemVariant_LT."BET FN Size");
-        end;
+        if PhysInvtOrderLine_PT."BET FN Identification Nos Type" <> PhysInvtOrderLine_PT."BET FN Identification Nos Type"::Default then
+            if PhysInvtOrderLine_PT."Variant Code" <> '' then begin
+                ItemVariant_LT.Get(PhysInvtOrderLine_PT."Item No.", PhysInvtOrderLine_PT."Variant Code");
+                PhysInvtOrderHeader_LT.Get(PhysInvtOrderLine_PT."Document No.");
+                PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Colour", ItemVariant_LT."BET FN Colour");
+                PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Size Run", ItemVariant_LT."BET FN Size Run");
+                PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Size", ItemVariant_LT."BET FN Size");
+            end;
 
         PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, PhysInvtOrderLine_PT."Item No.", PhysInvtOrderLine_PT."Variant Code", PhysInvtOrderLine_PT."Location Code", PhysInvtOrderHeader_LT."Order Date"));
         //--> für Standardartikel

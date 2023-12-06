@@ -114,10 +114,13 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
     begin
         // beterna KWE 22.08.2019
         // Übernommen aus TAB246 "Requisition Line" Variant Code - OnValidate().
-        ItemVariant_LT.Get(RequisitionLine_PT."No.", RequisitionLine_PT."Variant Code");
-        RequisitionLine_PT.Validate(RequisitionLine_PT."BET FN Colour", ItemVariant_LT."BET FN Colour");
-        RequisitionLine_PT.Validate(RequisitionLine_PT."BET FN Size Run", ItemVariant_LT."BET FN Size Run");
-        RequisitionLine_PT.Validate(RequisitionLine_PT."BET FN Size", ItemVariant_LT."BET FN Size");
+        if RequisitionLine_PT."Variant Code" <> '' then begin
+            ItemVariant_LT.Get(RequisitionLine_PT."No.", RequisitionLine_PT."Variant Code");
+            RequisitionLine_PT.Validate(RequisitionLine_PT."BET FN Colour", ItemVariant_LT."BET FN Colour");
+            RequisitionLine_PT.Validate(RequisitionLine_PT."BET FN Size Run", ItemVariant_LT."BET FN Size Run");
+            RequisitionLine_PT.Validate(RequisitionLine_PT."BET FN Size", ItemVariant_LT."BET FN Size");
+        end;
+
         if (RequisitionLine_PT."BET FN Identification Nos Type" = RequisitionLine_PT."BET FN Identification Nos Type"::EAN) and (RequisitionLine_PT."BET FN EAN Code" = '') then
             RequisitionLineFunctions_LC.GetEANCode_FN(RequisitionLine_PT);
 
