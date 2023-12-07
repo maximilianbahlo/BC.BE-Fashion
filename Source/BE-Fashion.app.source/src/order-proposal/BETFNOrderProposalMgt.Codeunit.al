@@ -460,7 +460,7 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
                 if BETFNPurchCompOrdPrps.Outstanding_Quantity__Base_ > 0 then begin
                     OrderProposalLine_PTT.Reset();
                     OrderProposalLine_PTT.SetRange("Order Proposal No.", OrderProposalHeader_PT."No.");
-                    OrderProposalLine_PTT.SetRange("Item No.", BETFNPurchCompOrdPrps.ItemNo2);
+                    OrderProposalLine_PTT.SetRange("Item No.", BETFNPurchCompOrdPrps.ItemNo);
                     OrderProposalLine_PTT.SetRange("Variant Code", BETFNPurchCompOrdPrps.VariantCode);
                     OrderProposalLine_PTT.SetRange("Location Code", ProvidingSetup_LT."Prod. Component Location Code");
                     if OrderProposalLine_PTT.IsEmpty() then begin
