@@ -24,7 +24,13 @@ codeunit 5079254 "BET FN IC Transfer Order"
         ItemLedgerEntry: Record "Item Ledger Entry";
         LineNo: Integer;
         InsufficientInventoryForTransferErr: Label 'There is not enough inventory (currently %1) to transfer the quantity %2 of item %3, colour %4 and size %5.', Comment = '%1 inventory, %2 transfer quantity, %3 item no., %4 colour description, %5 size';
+        IsHandled: Boolean;
     begin
+
+        OnBeforePostICSalesOrderFromTransfer(TransferHeader, TransferShipmentHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         if not IsIntercompanyTransfer(TransferHeader) then
             exit;
 
@@ -133,10 +139,16 @@ codeunit 5079254 "BET FN IC Transfer Order"
     var
         SalesLine: Record "Sales Line";
         ItemVariant: Record "Item Variant";
-        // WTPurchasePriceMgt: Codeunit "WT Purchase Price Mgt."; // TODO Price mgt
+        Item: Record Item;
+        BETFNPurchasePrCalcFuncs: Codeunit "BET FN Purchase Pr Calc Funcs";
         ICSalesPrice: Decimal;
-    // LastValueEntryNo: Integer; // TODO Price mgt
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCreateSalesOrderLineFromTransferShipment(SalesHeader, SalesLine, TransferShipmentHeader, TransferShipmentLine, LineNo, IsHandled);
+        if IsHandled then
+            exit;
+
         SalesHeader.TestField("Document Type", SalesHeader."Document Type"::Order);
         SalesHeader.TestField("No.");
 
@@ -150,8 +162,11 @@ codeunit 5079254 "BET FN IC Transfer Order"
         OnAfterInsertSalesLine(SalesLine, TransferShipmentLine);
 
         ItemVariant.Get(TransferShipmentLine."Item No.", TransferShipmentLine."Variant Code"); // has to exist
-        ICSalesPrice := 12;
-        //ICSalesPrice := WTPurchasePriceMgt.CalcCountryPurchasePrice(ItemVariant, SalesHeader."Location Code", SalesHeader."Bill-to Country/Region Code", SalesHeader."Posting Date", LastValueEntryNo); // TODO Price mgt 
+        Item.Get(TransferShipmentLine."Item No.");
+
+        OnBeforeSetICSalesPrice(SalesHeader, SalesLine, TransferShipmentHeader, TransferShipmentLine, LineNo, IsHandled);
+        if not IsHandled then
+            ICSalesPrice := BETFNPurchasePrCalcFuncs.GetPurchasePriceV16(Item."Vendor No.", Item."No.", ItemVariant.Code, SalesHeader."Bill-to Country/Region Code", SalesHeader."Posting Date", '', '');
 
         SalesLine.Validate(Type, SalesLine.Type::Item);
         SalesLine.Validate("No.", TransferShipmentLine."Item No.");
@@ -170,7 +185,6 @@ codeunit 5079254 "BET FN IC Transfer Order"
         SalesLine."BET FN Intercompany Src Subt" := Enum::"Purchase Document Type"::Order.AsInteger(); // Destination Company gets same order nr an order type
         SalesLine."BET FN Intercompany Source No" := SalesLine."Document No.";
         SalesLine."BET FN Intercompany Src Ln No" := SalesLine."Line No.";
-        // SalesLine."WT Last Value Entry No." := LastValueEntryNo; // TODO Price mgt
         OnBeforeModifySalesLine(SalesLine, TransferShipmentLine);
         SalesLine.Modify(true);
         OnAfterModifySalesLine(SalesLine, TransferShipmentLine);
@@ -263,6 +277,29 @@ codeunit 5079254 "BET FN IC Transfer Order"
     end;
 
     #region helper funcs
+
+    procedure CheckForConsignmentItemOnTransferLine(var TransferLine: Record "Transfer Line"; var xTransferLine: Record "Transfer Line"; CurrFieldNo: Integer)
+    var
+        TransferHeader: Record "Transfer Header";
+        ConsiItemNotAllowedErr: Label 'It is not allowed to use a consignment item for an intercompany transfer order. The item %1 on transfer line %2 has the %3 "%4".', Comment = 'Item %1, TransferLine %2, FieldCaption %3, FieldValue %4';
+        IsHandled: Boolean;
+    begin
+        OnBeforeCheckForConsignmentItemOnTransferLine(TransferLine, xTransferLine, CurrFieldNo, IsHandled);
+        if IsHandled then
+            exit;
+
+        if TransferHeader.Get(TransferLine."Document No.") then
+            if IsIntercompanyTransfer(TransferHeader) then
+                if CurrFieldNo = TransferLine.FieldNo(TransferLine."Item No.") then
+                    if xTransferLine."Item No." <> TransferLine."Item No." then
+                        if TransferLine."BET FN Retail Consignment Type" <> TransferLine."BET FN Retail Consignment Type"::" " then
+                            Error(ConsiItemNotAllowedErr,
+                                TransferLine."Item No.",
+                                TransferLine."Line No.",
+                                TransferLine.FieldCaption("BET FN Retail Consignment Type"),
+                                TransferLine."BET FN Retail Consignment Type");
+    end;
+
     procedure CheckDirectTransfer(TransferHeader: Record "Transfer Header")
     var
         DirectTransferIsMandatoryForICErr: Label 'Direct transfer is mandatory for intercompany transfers. Please use "direct transfer" or change a transfer location!';
@@ -439,6 +476,7 @@ codeunit 5079254 "BET FN IC Transfer Order"
             exit;
 
         if not OnBeforeEvent then begin
+
             GetFashionSetup();
             // IC Transfer only with FN-Codeunit
             if not BETFNFashionSetup."Post direct Transfer with FN" then
@@ -469,6 +507,16 @@ codeunit 5079254 "BET FN IC Transfer Order"
     /// <summary>
     /// Checks if the current Transfer Order is a intercompany process.
     /// </summary>
+    /// <param name="TransferHeader"></param>
+    /// <returns></returns>
+    procedure IsIntercompanyTransfer(TransferHeader: Record "Transfer Header"): Boolean
+    begin
+        exit(IsIntercompanyTransfer(TransferHeader."Transfer-from Code", TransferHeader."Transfer-to Code", TransferHeader."BET FN Transfer-from Company", TransferHeader."BET FN Transfer-to Company"))
+    end;
+
+    /// <summary>
+    /// Checks if the current Transfer Order is a intercompany process.
+    /// </summary>
     /// <param name="TransferLine"></param>
     /// <returns></returns>
     procedure IsIntercompanyTransfer(TransferLine: Record "Transfer Line"): Boolean
@@ -479,16 +527,6 @@ codeunit 5079254 "BET FN IC Transfer Order"
             exit(IsIntercompanyTransfer(TransferHeader."Transfer-from Code", TransferHeader."Transfer-to Code", TransferHeader."BET FN Transfer-from Company", TransferHeader."BET FN Transfer-to Company"))
         else
             exit(false);
-    end;
-
-    /// <summary>
-    /// Checks if the current Transfer Order is a intercompany process.
-    /// </summary>
-    /// <param name="TransferHeader"></param>
-    /// <returns></returns>
-    procedure IsIntercompanyTransfer(TransferHeader: Record "Transfer Header"): Boolean
-    begin
-        exit(IsIntercompanyTransfer(TransferHeader."Transfer-from Code", TransferHeader."Transfer-to Code", TransferHeader."BET FN Transfer-from Company", TransferHeader."BET FN Transfer-to Company"))
     end;
 
     local procedure IsIntercompanyTransfer(TransferFromCode: Code[10]; TransferToCode: Code[10]; TransferFromCompanyName: Text[30]; TransferToCompanyName: Text[30]): Boolean
@@ -609,6 +647,26 @@ codeunit 5079254 "BET FN IC Transfer Order"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterModifySalesHeader(var SalesHeader: Record "Sales Header"; TransferShipmentHeader: Record "Transfer Shipment Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostICSalesOrderFromTransfer(TransferHeader: Record "Transfer Header"; TransferShipmentHeader: Record "Transfer Shipment Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckForConsignmentItemOnTransferLine(var TransferLine: Record "Transfer Line"; var xTransferLine: Record "Transfer Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetICSalesPrice(var SalesHeader: Record "Sales Header"; var SalesLine: Record "Sales Line"; TransferShipmentHeader: Record "Transfer Shipment Header"; TransferShipmentLine: Record "Transfer Shipment Line"; LineNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateSalesOrderLineFromTransferShipment(SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; TransferShipmentHeader: Record "Transfer Shipment Header"; TransferShipmentLine: Record "Transfer Shipment Line"; LineNo: Integer; var IsHandled: Boolean)
     begin
     end;
 

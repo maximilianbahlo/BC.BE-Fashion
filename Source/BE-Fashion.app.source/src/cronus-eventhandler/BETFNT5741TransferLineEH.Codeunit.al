@@ -31,9 +31,13 @@ codeunit 5407872 "BET FN T5741TransferLineEH"
     local procedure OnAfterValidateItemNo(var Rec: Record "Transfer Line"; var xRec: Record "Transfer Line"; CurrFieldNo: Integer)
     var
         TransferLineFunctions_LC: Codeunit "BET FN Transfer Line Functions";
+        BETFNICTransferOrder: Codeunit "BET FN IC Transfer Order";
     begin
         // [cronus-object-functions]
         TransferLineFunctions_LC.OnAfterValidateItemNo_FN(Rec, xRec, CurrFieldNo);
+
+        // [intercompany] Consignment items are not allowed.
+        BETFNICTransferOrder.CheckForConsignmentItemOnTransferLine(Rec, xRec, CurrFieldNo);
     end;
 
 
