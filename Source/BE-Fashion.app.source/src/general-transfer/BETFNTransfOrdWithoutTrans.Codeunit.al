@@ -173,9 +173,11 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         IsHandled := false;
         OnBeforeCheckInventoryPostingTransferToLocation(TransHeader_GT, IsHandled);
 
-        if not IsHandled or not BETFNICTransferOrder.IsIntercompanyTransfer(Rec_PT) then begin // Skip InventoryPostingSetup if Rec is IC 
-            InventoryPostingSetup_GT.SetRange("Location Code", TransHeader_GT."Transfer-to Code");
-            InventoryPostingSetup_GT.Find('-');
+        if not IsHandled then begin
+            if not BETFNICTransferOrder.IsIntercompanyTransfer(Rec_PT) then begin   // Skip InventoryPostingSetup if Rec is IC 
+                InventoryPostingSetup_GT.SetRange("Location Code", TransHeader_GT."Transfer-to Code");
+                InventoryPostingSetup_GT.Find('-');
+            end;
         end;
 
         if TransHeader_GT.RecordLevelLocking() then begin
