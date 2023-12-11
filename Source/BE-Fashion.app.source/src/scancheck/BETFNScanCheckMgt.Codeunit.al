@@ -784,7 +784,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ItemNo: Code[20];
         Colour: Code[35];
         TableID: Integer;
-        NotAllowedToScanErr: Label 'Not allowed to scan item "%1" (colour: "%2", size: "%3 - %4").', Comment = 'item %1, colour %2, sizerun %3, size %4';
+        NotAllowedToScanErr: Label 'Not allowed to this:\item: %1\colour: %2\sizerun: %3\size: %4\EAN: %5\\In Line: %6', Comment = 'item %1, colour %2, sizerun %3, size %4, EAN %5, LineNo %6';
         QtyNotValidErr: Label 'Quantity must be 1 for single ident items.';
         UnkownBarcodeErr: Label 'Unknown Barcode "%1"', Comment = '%1';
     begin
@@ -880,7 +880,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                                 if BETFNScanCheckHeader."Add new Lines allowed" and not Cancel then
                                     AddNewLineFromControlScan(BETFNScanCheckLine, BETFNScanCheckHeader, TableID, ItemNo, VarCode, Barcode, BETFNWhseReceiptPLine.Quantity)
                                 else
-                                    Error(NotAllowedToScanErr, ItemNo, BETFNEAN."Colour Code", BETFNEAN."Size Run", BETFNEAN.Size);
+                                    Error(NotAllowedToScanErr, ItemNo, BETFNEAN."Colour Code", BETFNEAN."Size Run", BETFNEAN.Size, BETFNEAN.Code, BETFNScanCheckLine."Line No.");
                             end;
                         until BETFNWhseReceiptPLine.Next() = 0;
                     exit(0);
@@ -889,18 +889,15 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 Error(UnkownBarcodeErr, Barcode);
         end;
 
-        // 2. Check scanned input 
-        ChecksOnScanning(BETFNScanCheckHeader, ItemNo, VarCode);
-
-        // 3. New Line for Unknown SKU
+        // 2. New Line for Unknown SKU
         OnBeforeHandleUnknownSKU(BETFNScanCheckHeader, BETFNScanCheckLine, Qty, Cancel, Barcode);
 
         if not BETFNScanCheckLine.FindFirst() then begin
             if BETFNScanCheckHeader."Add new Lines allowed" and not Cancel then
                 AddNewLineFromControlScan(BETFNScanCheckLine, BETFNScanCheckHeader, TableID, ItemNo, VarCode, Barcode, Qty)
             else
-                Error(NotAllowedToScanErr, ItemNo, Colour, SizeRun, Size);
-            // 4. Update quantity for the line
+                Error(NotAllowedToScanErr, ItemNo, Colour, SizeRun, Size, BETFNScanCheckLine."EAN-Code", BETFNScanCheckLine."Line No.");
+            // 3. Update quantity for the line
         end else begin
             BETFNScanCheckLine.TestField("Line processed", false);
 
@@ -910,6 +907,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                 BETFNScanCheckLine.Validate("Qty. Recorded", BETFNScanCheckLine."Qty. Recorded" + Qty);
             BETFNScanCheckLine.Modify();
         end;
+
+        // 4. Check scanned input 
+        ChecksOnScanning(BETFNScanCheckHeader, BETFNScanCheckLine, ItemNo, VarCode);
 
         OnAfterControlScan(BETFNScanCheckLine, Barcode);
         exit(BETFNScanCheckLine."Line No.");
@@ -923,7 +923,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     /// <param name="BETFNScanCheckHeader"></param>
     /// <param name="ItemNo"></param>
     /// <param name="VarCode"></param>
-    local procedure ChecksOnScanning(BETFNScanCheckHeader: Record "BET FN Scan Check Header"; ItemNo: Code[20]; VarCode: Code[10])
+    local procedure ChecksOnScanning(BETFNScanCheckHeader: Record "BET FN Scan Check Header"; BETFNScanCheckLine: Record "BET FN Scan Check Line"; ItemNo: Code[20]; VarCode: Code[10])
     var
         Item: Record Item;
         ItemVariant: Record "Item Variant";
@@ -934,13 +934,12 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         ItemHasNoInvErr: Label 'Item %1 (Variant Code %2) has no inventory on location %3', Comment = '%1, %2, %3';
         ItemNotFromVendorMsg: Label 'Item No. %1 is connected with Vendor %2 Vendor Item %3. Current Vendor is %4', Comment = '%1, %2, %3, %4';
     begin
-
         case BETFNScanCheckHeader."Source Type" of
             Database::"Transfer Header":
                 // Check for Inventory
                 if TransferHeader.Get(BETFNScanCheckHeader."Source No.") and ItemVariant.Get(ItemNo, VarCode) then begin
                     Quantity := CalcInventory(ItemNo, VarCode, TransferHeader."Transfer-from Code");
-                    if Quantity = 0 then
+                    if Quantity < BETFNScanCheckLine."Qty. Recorded" then
                         Error(ItemHasNoInvErr, ItemNo, VarCode, TransferHeader."Transfer-from Code");
                 end;
             Database::"Transfer Receipt Header":
@@ -1275,12 +1274,19 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     end;
 
     local procedure SetApprovalReason(var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; Reason: Text)
+    var
+        Notification: Notification;
+        NeedApprovalNotificationLbl: Label 'Document is not posted yet. The current scan %1 needs to be approved. Reason: %2', Comment = '%1 ScanDocNo, %2 Approval Reason';
     begin
         BETFNScanCheckHeader."Approval needed" := true;
         if BETFNScanCheckHeader."Approval Reason" = '' then
             BETFNScanCheckHeader."Approval Reason" := CopyStr(Reason, 1, 100)
         else
             BETFNScanCheckHeader."Approval Reason" := CopyStr(BETFNScanCheckHeader."Approval Reason" + ' ; ' + Reason, 1, MaxStrLen(BETFNScanCheckHeader."Approval Reason"));
+
+        Notification.Message := StrSubstNo(NeedApprovalNotificationLbl, BETFNScanCheckHeader."Document No.", BETFNScanCheckHeader."Approval Reason");
+        Notification.Scope := NotificationScope::LocalScope;
+        Notification.Send();
     end;
 
     procedure ApproveScanCheck(var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; ShowDialog: Boolean)
@@ -2032,6 +2038,10 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         TransferLine.Validate("Item No.", BETFNScanCheckLine."Item No.");
         TransferLine.Validate("Variant Code", BETFNScanCheckLine."Variant Code");
         TransferLine.Validate(Quantity, QtyToAssign);
+        TransferLine.Validate("BET FN Source No", BETFNScanCheckLine."Document No.");
+        TransferLine.Validate("BET FN Source Type", Database::"BET FN Scan Check Header");
+        TransferLine.Validate("BET FN Source Line No", 0);
+        TransferLine.Validate("BET FN Source Subtype", 0);
         TransferLine.Insert();
         exit(TransferLine."Line No.");
     end;
@@ -2131,6 +2141,10 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                     PurchaseLine.Validate("Variant Code", BETFNScanCheckLine."Variant Code");
                     PurchaseLine.Validate("Return Reason Code", ReturnReasonCode);
                     PurchaseLine.Validate(Quantity, QtyToAssign);
+                    PurchaseLine.Validate("BET FN Source No", BETFNScanCheckLine."Document No.");
+                    PurchaseLine.Validate("BET FN Source Type", Database::"BET FN Scan Check Header");
+                    PurchaseLine.Validate("BET FN Source Line No", 0);
+                    PurchaseLine.Validate("BET FN Source Subtype", 0);
                     PurchaseLine.Insert();
                     exit(PurchaseLine."Line No.");
                 end;
@@ -2184,6 +2198,14 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         end
     end;
 
+    procedure OpenScanCheckByError(ErrorInfo: ErrorInfo)
+    var
+        BETFNScanCheckHeader: Record "BET FN Scan Check Header";
+    begin
+        BETFNScanCheckHeader.GetBySystemId(ErrorInfo.SystemId);
+        OpenScanCheck(BETFNScanCheckHeader."Document No.");
+    end;
+
     procedure OpenScanCheckList(SourceTable: Integer; SourceSubType: Option)
     var
         BETFNScanCheckHeader: Record "BET FN Scan Check Header";
@@ -2224,7 +2246,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     procedure ExistsScanDocumentPostAbout(DocumentNo: Code[20]; ShowError: Boolean): Boolean
     var
         BETFNScanCheckHeader: Record "BET FN Scan Check Header";
-        DocExistingErr: Label 'There is a scan document. Please use it for the posting.';
+        ErrorInfo: ErrorInfo;
+        ScanDocExistsErr: Label 'There is a scan document.';
+        ReasonForErrLbl: Label 'You are not allowed to post the document in this way because there is a scan document for the document no. %1.\You can post the document over the scan document or delete the scan document and post it as you intended', Comment = '%1 DocumentNo';
     begin
         // if scan check lines exists dont post document without the scan check doc
         BETFNScanCheckHeader.Reset();
@@ -2233,8 +2257,15 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         if BETFNScanCheckHeader.IsEmpty() then
             exit(false);
 
-        if ShowError then
-            Error(DocExistingErr)
+        if ShowError then begin
+            ErrorInfo.Title := ScanDocExistsErr;
+            ErrorInfo.Message := StrSubstNo(ReasonForErrLbl, DocumentNo);
+            BETFNScanCheckHeader.FindFirst();
+            ErrorInfo.SystemId := BETFNScanCheckHeader.SystemId;
+            ErrorInfo.AddAction('Open Scan', Codeunit::"BET FN Scan Check Mgt", 'OpenScanCheckErr');
+            ErrorInfo.AddAction('Delete Scan', Codeunit::"BET FN Scan Check Mgt", 'DeleteScanCheckErr');
+            Error(ErrorInfo)
+        end
         else
             exit(true);
     end;
@@ -2271,6 +2302,14 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             exit(true)
         end;
         exit(false);
+    end;
+
+    procedure DeleteScanCheckByError(ErrorInfo: ErrorInfo)
+    var
+        BETFNScanCheckHeader: Record "BET FN Scan Check Header";
+    begin
+        BETFNScanCheckHeader.GetBySystemId(ErrorInfo.SystemId);
+        BETFNScanCheckHeader.Delete(true);
     end;
 
     procedure DeleteScanCheck(SourceType: Integer; SourceSubType: Option; SourceNo: Code[20]; ShowDialog: Boolean): Boolean

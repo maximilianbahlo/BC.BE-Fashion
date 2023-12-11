@@ -218,5 +218,14 @@ codeunit 5079425 "BET FN Selctn Fltr Mgt Funcs"
         RecRef_L.GetTable(LocationGroup_PT);
         exit(SelectionFilterManagement_LC.GetSelectionFilter(RecRef_L, LocationGroup_PT.FieldNo(Code)));
     end;
+
+    procedure GetSelectionFilterForItemNoFromItemSearch(var BETFNItemSearch: Record "BET FN Item Search"): Text
+    var
+        SelectionFilterManagement: Codeunit SelectionFilterManagement;
+        RecRef: RecordRef;
+    begin
+        RecRef.GetTable(BETFNItemSearch);
+        exit(SelectionFilterManagement.GetSelectionFilter(RecRef, BETFNItemSearch.FieldNo("Item No.")));
+    end;
 }
 

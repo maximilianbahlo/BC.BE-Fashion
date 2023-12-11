@@ -9,23 +9,37 @@ codeunit 5079362 "BET FN Helpers General"
     procedure GetDefaultLocation(UserId: Code[50]; ThrowErrors: Boolean): Code[10]
     var
         WarehouseEmployee: Record "Warehouse Employee";
+        ErrorInfo: ErrorInfo;
+        MultipleDefaultLocationLbl: Label 'Multiple default locations';
         MultipleDefaultLocationErr: Label 'Multiple default locations set up for the warehouse employee %1.', Comment = '%1';
+        NoDefaultLocationLbl: Label 'Need default Location';
         NoDefaultLocationErr: Label 'No default location set up for the warehouse employee %1.', Comment = '%1';
+        ShowWarehouseEmplyoeeLbl: Label '%1', Comment = 'Table Caption %1';
     begin
         WarehouseEmployee.Reset();
         WarehouseEmployee.SetRange("User ID", UserId);
         WarehouseEmployee.SetRange(Default, true);
 
-        if not WarehouseEmployee.Find('-') then begin
-            if ThrowErrors then
-                Error(NoDefaultLocationErr, UserId());
+        if not WarehouseEmployee.FindSet() then begin
+            if ThrowErrors then begin
+                ErrorInfo.Title := NoDefaultLocationLbl;
+                ErrorInfo.Message := StrSubstNo(NoDefaultLocationErr, UserId());
+                ErrorInfo.PageNo(Page::"Warehouse Employees");
+                ErrorInfo.AddNavigationAction(StrSubstNo(ShowWarehouseEmplyoeeLbl, WarehouseEmployee.TableCaption()));
+                Error(ErrorInfo);
+            end;
 
             exit('');
         end;
 
         if not (WarehouseEmployee.Next() = 0) then begin
-            if ThrowErrors then
-                Error(MultipleDefaultLocationErr, UserId());
+            if ThrowErrors then begin
+                ErrorInfo.Title := MultipleDefaultLocationLbl;
+                ErrorInfo.Message := StrSubstNo(MultipleDefaultLocationErr, UserId());
+                ErrorInfo.PageNo(Page::"Warehouse Employees");
+                ErrorInfo.AddNavigationAction(StrSubstNo(ShowWarehouseEmplyoeeLbl, WarehouseEmployee.TableCaption()));
+                Error(ErrorInfo);
+            end;
 
             exit('');
         end;

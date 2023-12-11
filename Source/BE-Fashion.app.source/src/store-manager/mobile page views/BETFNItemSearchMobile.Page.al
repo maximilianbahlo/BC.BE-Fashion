@@ -585,8 +585,8 @@ page 5407555 "BET FN Item Search Mobile"
             }
             action("BET FN Items b&y Colours And Sizes")
             {
-                Caption = 'Inventory Matrix';
-                ToolTip = 'Inventory Matrix';
+                Caption = 'Inventory Matrix (Selection)';
+                ToolTip = 'Set Filter and open Inventory Matrix with all selected Records.';
                 Image = ShowList;
 
                 trigger OnAction()
@@ -594,17 +594,18 @@ page 5407555 "BET FN Item Search Mobile"
                     BETFNMobileInventoryMatrix: Page "BET FN Mobile Inventory Matrix";
                 begin
                     Clear(BETFNMobileInventoryMatrix);
-                    BETFNMobileInventoryMatrix.SetItemFilter(Rec."Item No.");
+                    BETFNMobileInventoryMatrix.SetItemFilter(CopyStr(GetSelectionFilter(), 1, 250));
                     BETFNMobileInventoryMatrix.SetOnlyItemWithInv(true);
                     BETFNMobileInventoryMatrix.SetSkipSales(true);
                     BETFNMobileInventoryMatrix.SetSkipPurchases(true);
 
-                    if Rec."Location Filter" <> '' then
-                        BETFNMobileInventoryMatrix.SetLocationFilter(CopyStr(Rec."Location Filter", 1, 250));
-                    if Rec."Colour Filter" <> '' then
-                        BETFNMobileInventoryMatrix.SetColourFilter(CopyStr(Rec."Colour Filter", 1, 250));
-                    if Rec."Size Run Filter" <> '' then
-                        BETFNMobileInventoryMatrix.SetSizeRunFilter(CopyStr(Rec."Size Run Filter", 1, 250));
+                    if ItemSearch_GT."Location Filter" <> '' then
+                        BETFNMobileInventoryMatrix.SetLocationFilter(CopyStr(ItemSearch_GT."Location Filter", 1, 250));
+                    if ItemSearch_GT."Colour Filter" <> '' then
+                        BETFNMobileInventoryMatrix.SetColourFilter(CopyStr(ItemSearch_GT."Colour Filter", 1, 250));
+                    if ItemSearch_GT."Size Run Filter" <> '' then
+                        BETFNMobileInventoryMatrix.SetSizeRunFilter(CopyStr(ItemSearch_GT."Size Run Filter", 1, 250));
+
                     BETFNMobileInventoryMatrix.Run();
                 end;
             }
@@ -978,6 +979,14 @@ page 5407555 "BET FN Item Search Mobile"
     procedure GetSelectedItemNo(): Code[20]
     begin
         exit(Rec."Item No.");
+    end;
+
+    local procedure GetSelectionFilter(): Text
+    var
+        BETFNSelctnFltrMgtFuncs: Codeunit "BET FN Selctn Fltr Mgt Funcs";
+    begin
+        CurrPage.SetSelectionFilter(Rec);
+        exit(BETFNSelctnFltrMgtFuncs.GetSelectionFilterForItemNoFromItemSearch(Rec));
     end;
 
     /// <summary>
