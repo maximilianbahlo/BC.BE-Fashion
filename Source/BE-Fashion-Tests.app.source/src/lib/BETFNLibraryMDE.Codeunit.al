@@ -2,18 +2,25 @@ codeunit 92047 "BET FN Library MDE"
 {
     var
         LibraryWarehouse: Codeunit "Library - Warehouse";
+        BETFNLibraryWarehouse: Codeunit "BET FN Library - Warehouse";
         LibraryRandom: Codeunit "Library - Random";
         BETFNMDEPutAwayMgt: Codeunit "BET FN MDE Put Away Mgt";
+        BETFNMDEPickWhseMgt: Codeunit "BET FN MDE Pick Whse Mgt";
         PutAwayIsInitialized: Boolean;
-        CreatedZones: Dictionary of [Code[10], Code[20]];
+        CreatedZones: Dictionary of [Code[10], Code[10]];
         ErrorText: Text;
-
+        BinMandatoryMDELocationInitialized: Boolean;
+        BinMandatoryMDELocation: Record Location;
     #region Setup Test Data 
 
     procedure GetBinMandatoryLocationForMDE(): Record Location
     var
         Location: Record Location;
+        BETFNZoneGroup: Record "BET FN Zone Group";
     begin
+        if BinMandatoryMDELocationInitialized then
+            exit(BinMandatoryMDELocation);
+
         LibraryWarehouse.CreateLocationWMS(Location, true, false, false, true, true);
         Location."Directed Put-away and Pick" := true;
         Location.Modify();
@@ -21,7 +28,13 @@ codeunit 92047 "BET FN Library MDE"
         CreateZonesForMDELocation(Location);
         CreateAndSetBins(Location, CreatedZones);
 
+        BETFNZoneGroup := BETFNLibraryWarehouse.CreateZoneGroup();
+        BETFNLibraryWarehouse.AssignZone2Group(BETFNZoneGroup, Location.Code, CreatedZones.Get('Picking'));
+
+        Location.Validate("BET FN Allocation Zone Group", BETFNZoneGroup.Code);
         Location.Modify();
+        BinMandatoryMDELocation.Get(Location.Code);
+        BinMandatoryMDELocationInitialized := true;
         exit(Location);
     end;
 
@@ -95,7 +108,7 @@ codeunit 92047 "BET FN Library MDE"
         Clear(Zone);
     end;
 
-    local procedure CreateAndSetBins(var Location: Record Location; LocationZones: Dictionary of [Code[10], Code[20]])
+    local procedure CreateAndSetBins(var Location: Record Location; LocationZones: Dictionary of [Code[10], Code[10]])
     var
         Bin: Record Bin;
         Zone: Record Zone;
@@ -126,7 +139,14 @@ codeunit 92047 "BET FN Library MDE"
     var
         Zone: Record Zone;
     begin
-        Zone.Get(LocationCode, CreatedZones.Get('Picking'));
+        if CreatedZones.ContainsKey('Picking') then
+            Zone.Get(LocationCode, CreatedZones.Get('Picking'))
+        else begin
+            Zone.Reset();
+            Zone.SetRange("Location Code", LocationCode);
+            Zone.SetRange("Bin Type Code", LibraryWarehouse.SelectBinType(false, false, true, true));
+            Zone.FindFirst();
+        end;
         exit(CreatePickingBin(LocationCode, Zone));
     end;
 
@@ -191,6 +211,36 @@ codeunit 92047 "BET FN Library MDE"
                 Error(ErrorText);
         end;
     end;
+
+    procedure ProcessMDEPickingSingleOrder(WarehouseActivityHeader: Record "Warehouse Activity Header")
+    var
+        WarehouseActivityLine: Record "Warehouse Activity Line";
+        TempWarehouseActivityLine: Record "Warehouse Activity Line" temporary;
+        TempBETFNMDEProcess: Record "BET FN MDE Process" temporary;
+        PickPackNo: Code[5];
+    begin
+        Clear(TempBETFNMDEProcess);
+
+        InitiMDESingleOrderPicking(WarehouseActivityHeader, WarehouseActivityLine, TempBETFNMDEProcess);
+        PickPackNo := GetPickingPackageCode();
+
+        BETFNMDEPickWhseMgt.GetNextWhseActivityLineForPicking(TempBETFNMDEProcess, TempWarehouseActivityLine);
+        ScanValueSingleOrderPicking(TempBETFNMDEProcess, WarehouseActivityHeader, WarehouseActivityLine, PickPackNo);
+
+        repeat
+            case true of
+                TempBETFNMDEProcess."Bin Code" = '':
+                    ScanValueSingleOrderPicking(TempBETFNMDEProcess, WarehouseActivityHeader, WarehouseActivityLine, TempWarehouseActivityLine."Bin Code");
+                else
+                    ScanValueSingleOrderPicking(TempBETFNMDEProcess, WarehouseActivityHeader, WarehouseActivityLine, TempWarehouseActivityLine."BET FN EAN Code");
+            end;
+
+            if (not TempBETFNMDEProcess."Picking Complete") then
+                BETFNMDEPickWhseMgt.GetNextWhseActivityLineForPicking(TempBETFNMDEProcess, TempWarehouseActivityLine);
+        until TempBETFNMDEProcess."Picking Complete";
+
+
+    end;
     #endregion MDE Processing Helper
 
     #region Initialize MDE Process
@@ -213,14 +263,105 @@ codeunit 92047 "BET FN Library MDE"
         PutAwayIsInitialized := true;
     end;
 
+    procedure InitiMDESingleOrderPicking(var WarehouseActivityHeader: Record "Warehouse Activity Header"; var WarehouseActivityLine: Record "Warehouse Activity Line"; var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary)
+    begin
+        WarehouseActivityHeader.Validate("Assigned User ID", UserId);
+        WarehouseActivityHeader.Modify();
+
+        if not BETFNMDEPickWhseMgt.GetWarehouseActivityLine(WarehouseActivityHeader, WarehouseActivityLine, ErrorText) then
+            error(ErrorText);
+
+        BETFNMDEPickWhseMgt.InitMDEProcessFromPick(TempBETFNMDEProcess, WarehouseActivityHeader, WarehouseActivityLine."Whse. Document No.");
+
+    end;
+
     #endregion Initialize MDE Process
 
     #region Getter / Setter
 
-    procedure GetCreatedZones(): Dictionary of [Code[10], Code[20]]
+    procedure GetCreatedZones(): Dictionary of [Code[10], Code[10]]
     begin
         exit(CreatedZones);
     end;
 
     #endregion Getter / Setter
+
+    #region Picking Helper
+    procedure CreatePickingDoc(WarehouseShipmentHeader: Record "Warehouse Shipment Header"): Record "Warehouse Activity Header"
+    var
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        WhseShipmentCreatePick: Report "Whse.-Shipment - Create Pick";
+    begin
+        WarehouseShipmentHeader.TestField(Status, WarehouseShipmentHeader.Status::Released);
+        WarehouseShipmentLine.Reset();
+        WarehouseShipmentLine.SetRange("No.", WarehouseShipmentHeader."No.");
+        WarehouseShipmentLine.SetFilter(Quantity, '>0');
+        WarehouseShipmentLine.SetRange("Completely Picked", false);
+        if WarehouseShipmentLine.Find('-') then begin
+            WhseShipmentCreatePick.Initialize('', "Whse. Activity Sorting Method"::"Bin Ranking", false, true, false);
+            WhseShipmentCreatePick.SetWhseShipmentLine(WarehouseShipmentLine, WarehouseShipmentHeader);
+            WhseShipmentCreatePick.SetHideValidationDialog(true);
+            WhseShipmentCreatePick.UseRequestPage(false);
+            WhseShipmentCreatePick.RunModal();
+            WhseShipmentCreatePick.GetResultMessage();
+            Clear(WhseShipmentCreatePick);
+        end;
+
+        exit(GetLastPickDoc(WarehouseShipmentHeader));
+    end;
+
+    procedure GetLastPickDoc(var WarehouseShipmentHeader: Record "Warehouse Shipment Header") WarehouseActivityHeader: Record "Warehouse Activity Header"
+    var
+        WarehouseActivityLine: Record "Warehouse Activity Line";
+    begin
+        WarehouseActivityLine.Reset();
+        WarehouseActivityLine.SetCurrentKey("Activity Type", "No.", "Whse. Document Type", "Whse. Document No.", "Whse. Document Line No.");
+
+        WarehouseActivityLine.SetRange("Activity Type", "Warehouse Activity Type"::Pick);
+        WarehouseActivityLine.SetRange("Whse. Document Type", "Warehouse ACtivity Document Type"::Shipment);
+        WarehouseActivityLine.SetRange("Whse. Document No.", WarehouseShipmentHeader."No.");
+
+        if WarehouseActivityLine.FindLast() then
+            WarehouseActivityHeader.Get(WarehouseActivityLine."Activity Type", WarehouseActivityLine."No.")
+        else
+            Clear(WarehouseActivityHeader);
+
+        exit(WarehouseActivityHeader);
+
+    end;
+
+    procedure GetPickingPackageCode(): Code[5]
+    var
+        PickPackBuffer: Code[5];
+    begin
+        PickPackBuffer := 'PAK' + Format(LibraryRandom.RandIntInRange(0, 99));
+        exit(PickPackBuffer);
+    end;
+
+    local procedure ScanValueSingleOrderPicking(var TempBETFNMDEProcess: Record "BET FN MDE Process" temporary; var WarehouseActivityHeader: Record "Warehouse Activity Header"; var WarehouseActivityLine: Record "Warehouse Activity Line"; Value: Text[50])
+    begin
+        if not BETFNMDEPickWhseMgt.HandleScanFieldValidatePickWhseActivity(TempBETFNMDEProcess
+                                                                        , WarehouseActivityHeader
+                                                                        , WarehouseActivityLine
+                                                                        , Value
+                                                                        , ErrorText)
+        then
+            Error(ErrorText);
+
+        Commit();
+    end;
+    #endregion Picking Helper
+
+    #region Setups
+    procedure MDESingleOrderPickingSetup()
+    var
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
+    begin
+        // No Multi Order Picking in Single Order Picking Test!!
+        BETFNBEWarehouseSetup.Get();
+        BETFNBEWarehouseSetup."Mulit Order Max.No.Of.Pos.Whse" := 0;
+        BETFNBEWarehouseSetup."Mulit Order Max.No.Of.Qty.Whse" := 0;
+        BETFNBEWarehouseSetup.Modify();
+    end;
+    #endregion Setups
 }

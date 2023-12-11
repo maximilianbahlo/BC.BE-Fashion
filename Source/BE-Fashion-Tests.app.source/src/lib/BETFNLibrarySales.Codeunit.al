@@ -802,5 +802,83 @@ codeunit 92000 "BET FN Library - Sales"
     begin
         exit(LibrarySales.CreateCustomerWithVATBusPostingGroup(BETFNPostingGroupHelper.GetDefaultCustomerVATBusPostingGroup()));
     end;
+
+    #region Helper
+
+    procedure PostInventorySalesOrder(var SalesHeader: Record "Sales Header")
+    var
+        Location: Record Location;
+        PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header";
+        TargetBin: Record Bin;
+        BETFNCrtPurchOrdFrmSales: Codeunit "BET FN Crt Purch Ord Frm Sales";
+        BETFNLibraryMDE: Codeunit "BET FN Library MDE";
+        CreatedPurchOrders: List of [Code[20]];
+        CreatedWhseReceipts: List of [Code[20]];
+        WhseReceiptNo: Code[20];
+
+    begin
+        Location.Get(SalesHeader."Location Code");
+        if not Location."Bin Mandatory" then
+            error('ToDo');
+
+        BETFNCrtPurchOrdFrmSales.Run(SalesHeader);
+        CreatedPurchOrders := GetCreatedPurchOrders(SalesHeader);
+        PrepareCreatedPOsForWhseReceipt(CreatedPurchOrders);
+
+        CreatedWhseReceipts := BETFNLibraryWarehouse.CreateAndPostWhseReceipt4PO(CreatedPurchOrders, Location.Code);
+
+        foreach WhseReceiptNo in CreatedWhseReceipts do begin
+            PostedWhseReceiptHeader := BETFNLibraryPurchase.GetLastPostedWhseReceipt(WhseReceiptNo);
+            TargetBin := BETFNLibraryMDE.CreatePickingBin(Location.Code);
+            BETFNLibraryMDE.ProcessPutAway(PostedWhseReceiptHeader, TargetBin.Code);
+        end;
+    end;
+
+    local procedure GetCreatedPurchOrders(SalesHeader: Record "Sales Header"): List of [Code[20]]
+    var
+        SalesLine: Record "Sales Line";
+        CreatedPurchOrders: List of [Code[20]];
+    begin
+        Clear(CreatedPurchOrders);
+
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet(false);
+
+        repeat
+            If (SalesLine."Special Order Purchase No." <> '') and
+                (not CreatedPurchOrders.Contains(SalesLine."Special Order Purchase No."))
+            then
+                CreatedPurchOrders.Add(SalesLine."Special Order Purchase No.");
+
+        until SalesLine.Next() = 0;
+
+        exit(CreatedPurchOrders);
+    end;
+
+    local procedure PrepareCreatedPOsForWhseReceipt(CreatedPurchOrders: List of [Code[20]])
+    var
+        PurchaseHeader: Record "Purchase Header";
+        PurchOrderNo: Code[20];
+    begin
+
+        foreach PurchOrderNo in CreatedPurchOrders Do begin
+            PurchaseHeader.Get("Purchase Document Type"::Order, PurchOrderNo);
+            LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
+        end;
+    end;
+
+    procedure AllocateSalesOrder(SalesHeader: Record "Sales Header"): Record "Warehouse Shipment Header"
+    var
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        BETFNPickingProposalMgt: Codeunit "BET FN Picking Proposal Mgt";
+    begin
+        BETFNPickingProposalMgt.CreatePickingPropFromSalesOrder(SalesHeader, false, true, false);
+        GetFirstWhseShipmentForSalesOrder(SalesHeader."No.", WarehouseShipmentHeader);
+        exit(WarehouseShipmentHeader);
+    end;
+
+    #endregion Helper
 }
 

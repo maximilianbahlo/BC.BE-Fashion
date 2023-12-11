@@ -5,6 +5,7 @@ codeunit 92001 "BET FN Library - Inventory"
         LibraryRandom: Codeunit "Library - Random";
         LibraryInventory: Codeunit "Library - Inventory";
         LibraryPriceCalculation: Codeunit "Library - Price Calculation";
+        LibraryPurchase: Codeunit "Library - Purchase";
 
     trigger OnRun()
     begin
@@ -21,6 +22,7 @@ codeunit 92001 "BET FN Library - Inventory"
         BETFNSeason: Record "BET FN Season";
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
+        Vendor: Record Vendor;
         BETFNPostingGroupHelper: Codeunit "BET FN Posting Group Helper";
         RandomRetailSalesPrice: Decimal;
         RandomWSSalesPrice: Decimal;
@@ -67,6 +69,10 @@ codeunit 92001 "BET FN Library - Inventory"
             Item."Last Direct Cost" := Item."Unit Cost";
             // Item.Validate("Price Includes VAT", true);
             Item."Price Includes VAT" := true;
+
+            LibraryPurchase.CreateVendor(Vendor);
+            Item.Validate("Vendor No.", Vendor."No.");
+
             OnCreateItemFNBeforeModifyItem(Item);
             Item.Modify(true);
         end;
@@ -563,8 +569,8 @@ codeunit 92001 "BET FN Library - Inventory"
 
         BETFNEAN.Init();
         BETFNEAN.Validate(Code, StrNumber);
-        BETFNEAN."Item No." := ItemVariant."Item No.";
-        BETFNEAN."Variant Code" := ItemVariant.Code;
+        BETFNEAN.Validate("Item No.", ItemVariant."Item No.");
+        BETFNEAN.Validate("Variant Code", ItemVariant.Code);
         BETFNEAN.Insert(true);
     end;
 

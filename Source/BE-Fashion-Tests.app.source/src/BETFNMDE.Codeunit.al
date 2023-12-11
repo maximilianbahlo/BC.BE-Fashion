@@ -5,8 +5,12 @@ codeunit 92046 "BET FN MDE"
     var
         BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
         BETFNLibraryMDE: Codeunit "BET FN Library MDE";
+        BETFNLibrarySales: Codeunit "BET FN Library - Sales";
+        LibraryVariableStorage: Codeunit "Library - Variable Storage";
+        LibrarySales: Codeunit "Library - Sales";
         Assert: Codeunit Assert;
         DemoSetupRun: Boolean;
+        SingleOrderPickSetupRun: Boolean;
         FieldOnTableTxt: Label '%1 on %2', Comment = '%1 is Field Name, %2 is Tablecaption';
 
     [Test]
@@ -44,6 +48,49 @@ codeunit 92046 "BET FN MDE"
         VerifyPutAway(PostedWhseReceiptHeader, TargetBin.Code);
     end;
 
+    [Test]
+    [HandlerFunctions('PickSingleOrderMessHandler')]
+    procedure SingleOrderPicking()
+    var
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        WarehouseActivityHeader: Record "Warehouse Activity Header";
+        OrdersCreatedMsg: Label 'Orders created';
+        PickFinMsg: Label 'Picking finished';
+    begin
+        // [FEATURE] [WAREHOUSE] [MDE]
+        // [SCENARIO] [MDE Picking Process for Warehouse Shipment]
+
+        // [GIVEN] Call neccessary Setups
+        CallDemoSetup();
+        CallMDESingleOrderPickingSetup();
+
+        LibraryVariableStorage.Enqueue(OrdersCreatedMsg);
+        LibraryVariableStorage.Enqueue(PickFinMsg);
+
+
+        // [GIVEN] Location
+        Location := BETFNLibraryMDE.GetBinMandatoryLocationForMDE();
+
+        // [GIVEN] Sales Order with Inventory
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        BETFNLibrarySales.PostInventorySalesOrder(SalesHeader);
+
+        // [GIVEN] Warehouse Shipment for Sales Order
+        WarehouseShipmentHeader := BETFNLibrarySales.AllocateSalesOrder(SalesHeader);
+
+        // [GIVEN Picking Document]
+        WarehouseActivityHeader := BETFNLibraryMDE.CreatePickingDoc(WarehouseShipmentHeader);
+
+        // [WHEN] Process MDE (Single Order) Picking
+        BETFNLibraryMDE.ProcessMDEPickingSingleOrder(WarehouseActivityHeader);
+
+        // [THEN] Verify that all items (quantities) are in Shipment Zone
+        VerifyPickingSingleOrder(WarehouseShipmentHeader);
+    end;
+
     #region Verify Functions
     local procedure VerifyPutAway(PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header"; TargeBinCode: Code[20])
     var
@@ -78,6 +125,25 @@ codeunit 92046 "BET FN MDE"
 
         Assert.AreEqual(PostedWhseReceiptLine.Quantity, BinContent.Quantity, StrSubstNo(FieldOnTableTxt, BinContent.FieldCaption(Quantity), BinContent.TableCaption));
     end;
+
+    local procedure VerifyPickingSingleOrder(WarehouseShipmentHeader: Record "Warehouse Shipment Header")
+    var
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        BinContent: Record "Bin Content";
+        Location: Record Location;
+    begin
+        Location.Get(WarehouseShipmentHeader."Location Code");
+
+        WarehouseShipmentLine.Reset();
+        WarehouseShipmentLine.SetRange("No.", WarehouseShipmentHeader."No.");
+        WarehouseShipmentLine.FindSet(false);
+        repeat
+            BinContent.Get(WarehouseShipmentLine."Location Code", Location."Shipment Bin Code", WarehouseShipmentLine."Item No.", WarehouseShipmentLine."Variant Code", WarehouseShipmentLine."Unit of Measure Code");
+
+            BinContent.CalcFields(Quantity);
+            Assert.AreEqual(WarehouseShipmentLine.Quantity, BinContent.Quantity, StrSubstNo(FieldOnTableTxt, BinContent.Quantity, BinContent.TableCaption));
+        until WarehouseShipmentLine.Next() = 0;
+    end;
     #endregion Verify Functions
 
     #region Helper
@@ -92,5 +158,24 @@ codeunit 92046 "BET FN MDE"
         BETFNDemoCreateData.Run();  // Must be refactored, called from every Testcodeunit
     end;
 
+    procedure CallMDESingleOrderPickingSetup();
+    begin
+        if SingleOrderPickSetupRun then
+            exit;
+
+        BETFNLibraryMDE.MDESingleOrderPickingSetup();
+        SingleOrderPickSetupRun := true;
+    end;
+
     #endregion Helper
+
+    #region Handler Functions
+    [MessageHandler]
+    procedure PickSingleOrderMessHandler(Message: Text[1024])
+    begin
+        Assert.ExpectedMessage(LibraryVariableStorage.DequeueText(), Message);
+    end;
+
+
+    #endregion Handler Functions
 }

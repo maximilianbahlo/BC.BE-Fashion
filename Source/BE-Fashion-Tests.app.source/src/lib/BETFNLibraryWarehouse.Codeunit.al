@@ -9,6 +9,7 @@ codeunit 92057 "BET FN Library - Warehouse"
         LibraryWarehouse: Codeunit "Library - Warehouse";
         LibraryAssembly: Codeunit "Library - Assembly";
         LibraryInventory: Codeunit "Library - Inventory";
+        LibraryRandom: Codeunit "Library - Random";
 
     procedure UpdateInventoryOnLocationWithDirectedPutAwayAndPick(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; Quantity: Decimal; WithItemTracking: Boolean)
     var
@@ -167,4 +168,97 @@ codeunit 92057 "BET FN Library - Warehouse"
         BETFNBEWarehouseSetup."MDE Whse. J. Batch Name" := WarehouseJournalBatch.Name;
         BETFNBEWarehouseSetup.Modify();
     end;
+
+    #region Warehouse Receipt
+    procedure CreateAndPostWhseReceipt4PO(CreatedPOs: List of [Code[20]]; LocationCode: Code[10]): List of [Code[20]]
+    var
+        PurchaseHeader: Record "Purchase Header";
+        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
+        WarehouseEmployee: Record "Warehouse Employee";
+        BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
+        CreatedWhseReceipts: List of [Code[20]];
+        PurchOrderNo: Code[20];
+    begin
+        Clear(CreatedWhseReceipts);
+        LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, LocationCode, false);
+
+        foreach PurchOrderNo in CreatedPOs Do begin
+            PurchaseHeader.Get("Purchase Document Type"::Order, PurchOrderNo);
+            WarehouseReceiptHeader := CreateWhseReceiptAndPrepareForPosting(PurchaseHeader);
+            CreatedWhseReceipts.Add(WarehouseReceiptHeader."No.");
+            PrepareWhseReceiptLine4Posting(WarehouseReceiptHeader);
+            BETFNLibraryPurchase.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, false);
+        end;
+
+        exit(CreatedWhseReceipts);
+    end;
+
+    procedure CreateWhseReceiptAndPrepareForPosting(PurchaseHeader: Record "Purchase Header"): Record "Warehouse Receipt Header"
+    var
+        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
+    begin
+        LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
+        WarehouseReceiptHeader := FindWarehouseReceiptForPO(PurchaseHeader);
+        WarehouseReceiptHeader.Validate("BET FN Expected Receipt Date", WorkDate());
+        WarehouseReceiptHeader."Vendor Shipment No." := LibraryUtility.GenerateRandomCode(WarehouseReceiptHeader.FieldNo("Vendor Shipment No."), Database::"Warehouse Receipt Header");
+        WarehouseReceiptHeader.Modify();
+        exit(WarehouseReceiptHeader);
+    end;
+
+    procedure FindWarehouseReceiptForPO(PurchaseHeader: Record "Purchase Header"): Record "Warehouse Receipt Header"
+    var
+        WarehouseReceiptLine: Record "Warehouse Receipt Line";
+        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
+    begin
+        WarehouseReceiptLine.Reset();
+        WarehouseReceiptLine.SetCurrentKey("Source Type", "Source Subtype", "Source No.", "Source Line No.");
+        WarehouseReceiptLine.SetRange("Source Type", Database::"Purchase Line");
+        WarehouseReceiptLine.SetRange("Source Subtype", PurchaseHeader."Document Type");
+        WarehouseReceiptLine.SetRange("Source No.", PurchaseHeader."No.");
+
+        WarehouseReceiptLine.FindLast();
+
+        WarehouseReceiptHeader.Get(WarehouseReceiptLine."No.");
+
+        exit(WarehouseReceiptHeader);
+    end;
+
+    procedure PrepareWhseReceiptLine4Posting(WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    var
+        WarehouseReceiptLine: Record "Warehouse Receipt Line";
+    begin
+        WarehouseReceiptLine.Reset();
+        WarehouseReceiptLine.SetRange("No.", WarehouseReceiptHeader."No.");
+        WarehouseReceiptLine.FindSet(true);
+        repeat
+            WarehouseReceiptLine.Validate("Qty. to Receive", WarehouseReceiptLine.Quantity);
+            WarehouseReceiptLine.Modify();
+        until WarehouseReceiptLine.Next() = 0;
+    end;
+    #endregion Warehouse Receipt
+
+    #region Setup Zones and Bins
+    procedure CreateZoneGroup(): Record "BET FN Zone Group"
+    var
+        BETFNZoneGroup: Record "BET FN Zone Group";
+    begin
+        BETFNZoneGroup.Init();
+        BETFNZoneGroup.Code := LibraryUtility.GenerateRandomCodeWithLength(BETFNZoneGroup.FieldNo(Code), Database::"BET FN Zone Group", MaxStrLen(BETFNZoneGroup.Code));
+        BETFNZoneGroup.Description := CopyStr(LibraryUtility.GenerateRandomAlphabeticText(MaxStrLen(BETFNZoneGroup.Description), 0), 1, MaxStrLen(BETFNZoneGroup.Description));
+        BETFNZoneGroup.Insert();
+
+        exit(BETFNZoneGroup);
+    end;
+
+    procedure AssignZone2Group(BETFNZoneGroup: Record "BET FN Zone Group"; LocationCode: Code[10]; ZoneCode: Code[10])
+    var
+        BETFNZoneAssigned: Record "BET FN Zone Assigned";
+    begin
+        BETFNZoneAssigned.Init();
+        BETFNZoneAssigned."Location Code" := LocationCode;
+        BETFNZoneAssigned."Zone Group" := BETFNZoneGroup.Code;
+        BETFNZoneAssigned."Zone Code" := ZoneCode;
+        BETFNZoneAssigned.Insert();
+    end;
+    #endregion Setup Zones and Bins
 }
