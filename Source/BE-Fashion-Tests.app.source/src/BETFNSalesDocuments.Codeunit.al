@@ -27,7 +27,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure SalesOrderCreation()
     var
         SalesHeader: Record "Sales Header";
@@ -62,7 +61,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure SalesOrderDeletion()
     var
         SalesHeaderArchive: Record "Sales Header Archive";
@@ -102,7 +100,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure SalesOrderCreationAndRelease()
     var
         Location: Record Location;
@@ -129,7 +126,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure SalesOrderAsShip_FN()
     var
         SalesHeader: Record "Sales Header";
@@ -169,7 +165,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure SalesOrderAsInvoice_FN()
     var
         Location: Record Location;
@@ -203,7 +198,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure SalesOrderForWarehouseLocation_FN()
     var
         Location: Record Location;
@@ -257,7 +251,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure SalesOrderForWarehouseLocationAndPostSalesInvoice()
     var
         Location: Record Location;
@@ -334,7 +327,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure SalesReturnOrderCreation()
     var
         Location: Record Location;
@@ -361,7 +353,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure SalesReturnOrderCreationAndRelease()
     var
         Location: Record Location;
@@ -386,7 +377,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure SalesReturnOrderRecieveandInvoice()
     var
         SalesHeader: Record "Sales Header";
@@ -411,7 +401,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure SalesOrderAsShipWithFNWhsePosting_FN()
     var
         SalesHeader: Record "Sales Header";
@@ -496,7 +485,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure SalesOrderWarehouseShipmentWithFNWhsePosting_FN()
     var
         ItemLedgerEntry: Record "Item Ledger Entry";
@@ -589,7 +577,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure MultipleSalesOrderWarehouseShipmentWithFNWhsePosting_FN()
     var
         BinContent: Record "Bin Content";
@@ -729,7 +716,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure SalesOrderWhseShipmentReleaseChecks()
     var
         Location: Record Location;
@@ -772,7 +758,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure SalesOrderWhseShipmentForBlockedCustomer()
     var
         Customer: Record Customer;
@@ -821,7 +806,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure CreateOUTORDRSPOnWarehouseRelease()
     var
         Customer: Record Customer;
@@ -931,7 +915,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure SalesOrderCreationWithCommission()
     var
         SalesHeader: Record "Sales Header";
@@ -1001,7 +984,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure SalesOrderCreationWithCommissionAndReopenSO()
     var
         SalesHeader: Record "Sales Header";
@@ -1061,7 +1043,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure SalesOrderCreationWithCommissionAndRecreateSalesLines()
     var
         Customer: Record Customer;
@@ -1200,7 +1181,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure SalesOrderCreationWithCommissionAndLineUpdates()
     var
         SalesHeader: Record "Sales Header";
@@ -1251,7 +1231,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure SalesOrderCreationWithCommissionAndUpdateCommissionCode()
     var
         BETFNAgent: Record "BET FN Agent";
@@ -1323,7 +1302,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure CreateSubstituteOrder()
     var
         Location: Record Location;
@@ -1377,7 +1355,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure CreateSubstituteOrderAndDeleteIt()
     var
         Location: Record Location;
@@ -1422,7 +1399,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure CreateSubstituteOrderAndDeleteReturnOrder()
     var
         Location: Record Location;
@@ -1469,7 +1445,6 @@ codeunit 92003 "BET FN Sales Documents"
 
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure CheckGrossSalesPrice()
     var
         SalesHeader: Record "Sales Header";
@@ -1502,7 +1477,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure CalcFNAmountFields()
     var
         SalesHeader: Record "Sales Header";
@@ -1539,7 +1513,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure ResetFNAmountFields()
     var
         SalesHeader: Record "Sales Header";
@@ -1578,7 +1551,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure CheckCanceledAmountLCYOnSalesLine()
     var
         SalesHeader: Record "Sales Header";
@@ -1611,7 +1583,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure CheckRealizedGrossSalesPriceCalculation()
     var
         SalesHeader: Record "Sales Header";
@@ -1638,7 +1609,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure CreateSalesOrderWithItemWithAdvText()
     var
         SalesHeader: Record "Sales Header";
@@ -1672,7 +1642,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure CreateSalesOrderWithItemWithAdvTextAndDeleteSalesLine()
     var
         SalesHeader: Record "Sales Header";
@@ -1717,7 +1686,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure CreateSalesOrderWithItemWithAdvTextAndUpdateSalesLine()
     var
         SalesHeader: Record "Sales Header";
@@ -1755,7 +1723,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure CheckWeightsFromItemVariantOnSalesLine()
     var
         SalesHeader: Record "Sales Header";
@@ -1793,7 +1760,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure CheckNetOutstandingAmounts()
     var
         SalesHeader: Record "Sales Header";
@@ -1844,7 +1810,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure GetUnitPriceForReturnOrderFromLastPostedInvoice()
     var
         Location: Record Location;
@@ -1910,7 +1875,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure CheckWholeDiscountForSalesReturnOrderV15()
     var
         Location: Record Location;
@@ -1962,7 +1926,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure CheckDoCompleteWhseShipments()
     var
         Location: Record Location;
@@ -2016,7 +1979,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure CheckDoNotCompleteWhseShipments()
     var
         Location: Record Location;
@@ -2075,7 +2037,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure CheckFNFieldsOnPostedWhseShptLine()
     var
         Location: Record Location;
@@ -2130,7 +2091,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure CheckFNFieldsOnPostedWhseShpHeader()
     var
         Location: Record Location;
@@ -2206,7 +2166,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure CheckFNFieldsOnWhseEntriesPostedFromWarehouseShipment()
     var
         Item: Record Item;
@@ -2260,7 +2219,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure CheckFNFieldsOnWhseEntriesPostedFromWarehouseShipmentWithFNWhsePosting()
     var
         Item: Record Item;
@@ -2367,7 +2325,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure ShipmentDateWithoutCalendar()
     var
         Location: Record Location;
@@ -2403,7 +2360,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure CheckWhseShipmentNosInSalesInvoice()
     var
         Location: Record Location;
@@ -2500,7 +2456,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure CheckRealGrossSPOnILEForPostedSalesOrder()
     var
         ItemLedgerEntry: Record "Item Ledger Entry";
@@ -2548,7 +2503,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure CheckRealGrossSPOnILEForPostedSalesInvoice()
     var
         ItemLedgerEntry: Record "Item Ledger Entry";
@@ -2598,7 +2552,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure SalesReturnOrderCreationAndCheckUnitCostV15()
     var
         Location: Record Location;
@@ -2638,7 +2591,6 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure SalesReturnOrderCreationAndCheckUnitCostV16()
     var
         Item: Record Item;

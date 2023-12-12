@@ -18,7 +18,6 @@ codeunit 92031 "BET FN Email"
     #region invoice
 
     [Test]
-    [HandlerFunctions('ConfirmHandler')]
     procedure PostInvoice()
     var
         Location: Record Location;
@@ -54,7 +53,6 @@ codeunit 92031 "BET FN Email"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandler')]
     procedure PostInvoiceAndDontCreateEntry()
     var
         Location: Record Location;
@@ -90,7 +88,6 @@ codeunit 92031 "BET FN Email"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandler')]
     procedure PostInvoiceAndDontCreateEntry2()
     var
         Location: Record Location;
@@ -122,7 +119,6 @@ codeunit 92031 "BET FN Email"
     #region crmemo
 
     [Test]
-    [HandlerFunctions('ConfirmHandler')]
     procedure PostCrMemo()
     var
         BETFNEmailDocumentEntry: Record "BET FN Email Document Entry";
@@ -158,7 +154,6 @@ codeunit 92031 "BET FN Email"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandler')]
     procedure PostCrMemoAndDontCreateEntry()
     var
         BETFNEmailDocumentEntry: Record "BET FN Email Document Entry";
@@ -194,7 +189,6 @@ codeunit 92031 "BET FN Email"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandler')]
     procedure PostCrMemoAndDontCreateEntry2()
     var
         BETFNEmailDocumentEntry: Record "BET FN Email Document Entry";

@@ -20,7 +20,6 @@ codeunit 92041 "BET FN IC Drop Shipping"
         IsInitialized: Boolean;
 
     [Test]
-    [HandlerFunctions('GeneralConfirmHandler')]
     procedure CreateICDSDocument()
     var
         ICPartner: Record "IC Partner";
@@ -55,7 +54,6 @@ codeunit 92041 "BET FN IC Drop Shipping"
     end;
 
     [Test]
-    [HandlerFunctions('GeneralConfirmHandler')]
     procedure CreateAndModifyICDSDocument()
     var
         ICPartner: Record "IC Partner";
@@ -108,7 +106,6 @@ codeunit 92041 "BET FN IC Drop Shipping"
     end;
 
     [Test]
-    [HandlerFunctions('GeneralConfirmHandler')]
     procedure CreateAndDeleteICDSDocument()
     var
         ICPartner: Record "IC Partner";

@@ -9,7 +9,6 @@ codeunit 92018 "BET FN Package"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandler')]
     procedure FillWhseShipmentWithManualPackageQty()
     var
         Location: Record Location;
@@ -45,7 +44,6 @@ codeunit 92018 "BET FN Package"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandler')]
     procedure CreateWhseShipmentWithManualPackage()
     var
         Location: Record Location;
@@ -83,7 +81,6 @@ codeunit 92018 "BET FN Package"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandler')]
     procedure PostWhseShipmentWithManualPackage()
     var
         Location: Record Location;

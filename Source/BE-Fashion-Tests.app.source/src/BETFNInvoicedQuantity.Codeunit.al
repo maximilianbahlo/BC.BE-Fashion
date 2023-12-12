@@ -164,7 +164,6 @@ codeunit 92039 "BET FN Invoiced Quantity"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandler')]
     procedure SalesCreditMemoQuantityInCrMemo()
     var
         Location: Record Location;
@@ -204,7 +203,6 @@ codeunit 92039 "BET FN Invoiced Quantity"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandler')]
     procedure SalesInvoiceQuantityInInvoice()
     var
         Location: Record Location;
@@ -249,7 +247,6 @@ codeunit 92039 "BET FN Invoiced Quantity"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandler')]
     procedure SalesOrderAsInvoiceQuantityInInvoice()
     var
         Location: Record Location;
@@ -290,7 +287,6 @@ codeunit 92039 "BET FN Invoiced Quantity"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandler')]
     procedure SalesReturnOrderAsInvoiceQuantityInCrMemo()
     var
         SalesHeader_LT: Record "Sales Header";
@@ -362,7 +358,6 @@ codeunit 92039 "BET FN Invoiced Quantity"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandler')]
     procedure SetReturnReceiptLineQtyInCrMemo()
     var
         SalesHeader: Record "Sales Header";
@@ -453,7 +448,6 @@ codeunit 92039 "BET FN Invoiced Quantity"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandler')]
     procedure SetSalesShipmentQtyInInvoice()
     var
         Location: Record Location;
@@ -547,7 +541,6 @@ codeunit 92039 "BET FN Invoiced Quantity"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandler')]
     procedure UpdateReturnReceiptLineQtyInCrMemo()
     var
         SalesHeader: Record "Sales Header";
@@ -637,7 +630,6 @@ codeunit 92039 "BET FN Invoiced Quantity"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandler')]
     procedure UpdateSalesCrMemoQtyAndCheckReturnReceiptLineQtyInCrMemo()
     var
         SalesHeader: Record "Sales Header";
@@ -689,7 +681,6 @@ codeunit 92039 "BET FN Invoiced Quantity"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandler')]
     procedure UpdateSalesInvoiceQtyAndCheckSalesShipQtyInInvoice()
     var
         Location: Record Location;
@@ -745,7 +736,6 @@ codeunit 92039 "BET FN Invoiced Quantity"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandler')]
     procedure UpdateSalesShipmentQtyInInvoice()
     var
         Location: Record Location;

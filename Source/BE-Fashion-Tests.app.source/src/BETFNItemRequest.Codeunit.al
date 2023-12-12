@@ -243,7 +243,7 @@ codeunit 92032 "BET FN Item Request"
     end;
 
     [Test]
-    [HandlerFunctions('StrMenuHandler,MessageHandler,ConfirmHandler')]
+    [HandlerFunctions('StrMenuHandler,MessageHandler')]
     procedure UpdateItemRequestOnTransferReceiptAll()
     var
         BETFNItemRequestHeader: Record "BET FN Item Request Header";

@@ -54,6 +54,9 @@ codeunit 92019 "BET FN Create FN Demo Data"
 
         // Setup reports
         SetupReports();
+
+        // Disable SetSupressCommitt checks
+        DisableSuppressCommit();
     end;
 
     local procedure InsertSetupTables()
@@ -1874,6 +1877,15 @@ codeunit 92019 "BET FN Create FN Demo Data"
             ReportSelections.Validate("Report ID", ReportID);
             ReportSelections.Insert(true);
         end;
+    end;
+
+    local procedure DisableSuppressCommit()
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Suppress Commit" := false;
+        BETFNFashionSetup.Modify();
     end;
 
 }

@@ -20,7 +20,6 @@ codeunit 92026 "BET FN Freight Costs"
         isInitialized: Boolean;
 
     [Test]
-    [HandlerFunctions('ConfirmHandler')]
     procedure FreightCostsFromPackage()
     var
         Location: Record Location;
@@ -65,7 +64,6 @@ codeunit 92026 "BET FN Freight Costs"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandler')]
     procedure FreightCostsFromSalesOrder()
     var
         Location: Record Location;
@@ -109,7 +107,6 @@ codeunit 92026 "BET FN Freight Costs"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandler')]
     procedure FreightCostsFromWhseShipment()
     var
         Location: Record Location;

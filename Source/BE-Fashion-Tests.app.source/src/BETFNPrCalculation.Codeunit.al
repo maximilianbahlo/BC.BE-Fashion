@@ -949,7 +949,6 @@ codeunit 92058 "BET FN Pr Calculation"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandler')]
     procedure CheckWholeDiscountForSalesReturnOrderV16()
     var
         Location: Record Location;

@@ -17,7 +17,6 @@ codeunit 92040 "BET FN Document Lines Check 2"
         IsInitialized: Boolean;
     #region test funcs
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure SalesOrderValidateAfterReopenShip()
     var
         SalesHeader: Record "Sales Header";
@@ -52,7 +51,6 @@ codeunit 92040 "BET FN Document Lines Check 2"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandlerTrue')]
     procedure SalesOrderValidateAfterReopenShipAndInvoice()
     var
         SalesHeader: Record "Sales Header";

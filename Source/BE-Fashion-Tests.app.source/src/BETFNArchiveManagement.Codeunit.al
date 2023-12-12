@@ -80,7 +80,6 @@ codeunit 92016 "BET FN Archive Management"
     end;
 
     [Test]
-    [HandlerFunctions('ConfirmHandler')]
     procedure ArchiveSalesOrder()
     var
         Location: Record Location;
