@@ -259,7 +259,13 @@ table 5079262 "BET FN Order Correction Line"
             trigger OnLookup()
             var
                 Item_LT: Record Item;
+                IsHandled: Boolean;
             begin
+
+                BETFNOnBeforeLookUpNo2(Rec, CurrFieldNo, IsHandled);
+                IF IsHandled then
+                    exit;
+
                 Item_LT.Reset();
                 if Page.RunModal(0, Item_LT) = Action::LookupOK then
                     Validate("Item No. 2", Item_LT."No. 2");
@@ -269,7 +275,12 @@ table 5079262 "BET FN Order Correction Line"
             var
                 Item_LT: Record Item;
                 NoIsNotUniqueErr: Label 'No. 2 is not unique.';
+                IsHandled: Boolean;
             begin
+                BETFNOnBeforeValidateNo2(Rec, CurrFieldNo, IsHandled);
+                IF IsHandled then
+                    exit;
+
                 if "Item No. 2" <> '' then begin
                     Item_LT.Reset();
                     Item_LT.SetCurrentKey("No. 2");
@@ -568,6 +579,16 @@ table 5079262 "BET FN Order Correction Line"
                     CorrectionDocumentLine_PT.Validate("Substitute Size", SizesAss_LT.Size);
             end;
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure BETFNOnBeforeLookUpNo2(var BETFNOrderCorrectionLine: Record "BET FN Order Correction Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure BETFNOnBeforeValidateNo2(var BETFNOrderCorrectionLine: Record "BET FN Order Correction Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
+    begin
     end;
 }
 
