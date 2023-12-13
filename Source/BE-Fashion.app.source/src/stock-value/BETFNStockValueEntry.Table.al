@@ -116,6 +116,11 @@ table 5232589 "BET FN Stock Value Entry"
         {
             Caption = 'Reduction Quantity';
         }
+        field(23; "Price Correction"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Price Correction';
+        }
         field(30; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';

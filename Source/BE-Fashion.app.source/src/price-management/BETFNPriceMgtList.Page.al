@@ -88,7 +88,7 @@ page 5079251 "BET FN Price Mgt List"
                 action("Detail Lines")
                 {
                     Caption = 'Detail Lines';
-                    ToolTip = 'Detail Lines';
+                    Tooltip = 'Shows Detail Lines.';
                     Image = AllLines;
                     RunObject = page "BET FN Price Mgt Dtl Lns";
                     RunPageLink = "Document No." = field("No.");

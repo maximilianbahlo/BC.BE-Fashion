@@ -69,6 +69,11 @@ page 5232624 "BET FN Price Mgt Entries"
                 {
                     ToolTip = 'Specifies the New Gross Sales Price (LCY).';
                 }
+                field(PriceCorrection; Rec."Price Correction")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies if entry have price correction.';
+                }
                 field("Remaining Quantity"; Rec."Remaining Quantity")
                 {
                     ToolTip = 'Specifies the Remaining Quantity.';

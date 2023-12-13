@@ -88,6 +88,11 @@ page 5079252 "BET FN Price Mgt"
                         CurrPage.Update();
                     end;
                 }
+                field("Price Correction"; Rec."Price Correction")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the Price Correction';
+                }
                 field("Use Rounded Prices"; Rec."Use Rounded Prices")
                 {
                     ToolTip = 'Specifies if rounded prices should be used.';

@@ -70,10 +70,20 @@ page 5232621 "BET FN Posted Price Mgt Lt"
                 Caption = 'Price Management';
                 action(Entries)
                 {
-                    Caption = 'Entries';
-                    ToolTip = 'Entries';
+                    Caption = 'Posted Price Mgt. Entries';
+                    ToolTip = 'Shows Posted Price Mgt. Entries.';
                     Image = EntriesList;
                     RunObject = page "BET FN Price Mgt Entries";
+                    RunPageLink = "Document No." = field("No.");
+                    RunPageView = sorting("Entry No.");
+                }
+                action(StockValueEntries)
+                {
+                    ApplicationArea = All;
+                    Caption = 'Stock Value Entries';
+                    ToolTip = 'Shows Stock Value Entries.';
+                    Image = EntriesList;
+                    RunObject = page "BET FN Stock Value Entries";
                     RunPageLink = "Document No." = field("No.");
                     RunPageView = sorting("Entry No.");
                 }
@@ -106,6 +116,9 @@ page 5232621 "BET FN Posted Price Mgt Lt"
                 Caption = 'Process';
 
                 actionref(Entries_Promoted; Entries)
+                {
+                }
+                actionref(StockValueEnties_Promoted; StockValueEntries)
                 {
                 }
                 actionref("Price Notifications_Promoted"; "Price Notifications")

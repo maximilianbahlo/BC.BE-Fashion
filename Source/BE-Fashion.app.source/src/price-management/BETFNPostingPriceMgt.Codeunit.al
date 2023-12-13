@@ -35,6 +35,7 @@ codeunit 5079251 "BET FN Posting Price Mgt"
         VATPostingSetup_LT: Record "VAT Posting Setup";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         StockValueEntriesMgt_LC: Codeunit "BET FN Stock Value Entries Mgt";
+        BETFNPriceMgt: Codeunit "BET FN Price Mgt";
         IsHandled: Boolean;
         NextPriceMgtEntryNo_L: Integer;
         NextStockValueEntryNo_L: Integer;
@@ -76,6 +77,7 @@ codeunit 5079251 "BET FN Posting Price Mgt"
             CreatePostedDocument(PriceManagement_PT, PstdPriceManagement_LT);
 
             repeat
+                BETFNPriceMgt.CheckStockValueEntryPriceMgtDetailLine(PriceManagement_PT, PriceMgtDetailLine_LT);
                 ItemLedgerEntry_LT.SetRange("Item No.", PriceMgtDetailLine_LT."Item No.");
 
                 // Update unit price on item
@@ -178,6 +180,7 @@ codeunit 5079251 "BET FN Posting Price Mgt"
                                * ItemLedgerEntry_PT."Remaining Quantity";
         PriceManagementEntry_LT."Location Code" := ItemLedgerEntry_PT."Location Code";
         PriceManagementEntry_LT."Equation Location Code" := ItemLedgerEntry_PT."BET FN Equation Location Code";
+        PriceManagementEntry_LT."Price Correction" := PostedPriceManagement_PT."Price Correction";
         PriceManagementEntry_LT.Insert();
 
     end;
@@ -193,6 +196,7 @@ codeunit 5079251 "BET FN Posting Price Mgt"
         PostedPriceManagement_PT."No." := '';
         PostedPriceManagement_PT."No. Series" := '';
         PostedPriceManagement_PT."Source Document No." := PriceManagement_PT."No.";
+        PostedPriceManagement_PT."Price Correction" := PriceManagement_PT."Price Correction";
 
         OnBeforePostedPriceManagementInsert(PriceManagement_PT, PostedPriceManagement_PT);
         PostedPriceManagement_PT.Insert(true);

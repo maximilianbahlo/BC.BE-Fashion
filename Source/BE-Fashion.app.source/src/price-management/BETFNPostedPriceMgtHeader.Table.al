@@ -104,6 +104,11 @@ table 5079256 "BET FN Posted Price Mgt Header"
             Caption = 'From In-Season Controlling';
             Description = 'beterna FD 05.09.18 Kopplung In-Season <> Preisverwaltung';
         }
+        field(22; "Price Correction"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Price Correction';
+        }
     }
 
     keys

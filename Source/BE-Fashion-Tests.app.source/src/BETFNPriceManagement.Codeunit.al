@@ -719,6 +719,8 @@ codeunit 92022 "BET FN Price Management"
         LibraryPriceCalculation.DisableExtendedPriceCalculation();
     end;
 
+    //TODO test
+
     #region handler
 
     [ConfirmHandler]

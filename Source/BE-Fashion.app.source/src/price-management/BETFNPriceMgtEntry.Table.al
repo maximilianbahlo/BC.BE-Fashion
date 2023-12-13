@@ -92,6 +92,11 @@ table 5079276 "BET FN Price Mgt Entry"
         {
             Caption = 'Item Ledger Entry Type';
         }
+        field(20; "Price Correction"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Price Correction';
+        }
     }
 
     keys

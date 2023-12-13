@@ -118,6 +118,11 @@ page 5232589 "BET FN Stock Value Entries"
                 {
                     ToolTip = 'Specifies if the entry is an adjustment.';
                 }
+                field(PriceCorrection; Rec."Price Correction")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies if entry have price correction.';
+                }
             }
         }
         area(FactBoxes)

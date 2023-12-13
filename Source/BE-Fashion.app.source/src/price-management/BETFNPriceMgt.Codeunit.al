@@ -396,6 +396,7 @@ codeunit 5079252 "BET FN Price Mgt"
                     if PriceMgtDetailLine_LT.FindSet() then begin
                         DialogMgt_LC.OpenDialog(PriceMgtDetailLine_LT.Count(), CalculateTxt);
                         repeat
+                            CheckStockValueEntryPriceMgtDetailLine(PriceManagement_PT, PriceMgtDetailLine_LT);
                             // Create location notifications
                             if BETFNFashionSetup."Use Price Notif. Entry" then
                                 CreatePriceNotificationForDetailLine(PriceMgtDetailLine_LT, NextEntryNo)
@@ -497,7 +498,7 @@ codeunit 5079252 "BET FN Price Mgt"
                                 PriceManagementLine_LT.Modify();
                             end;
                         until PriceManagementLine_LT.Next() = 0;
-
+                    CheckStockValueEntryPriceMgtLine(PriceManagement_PT, PriceManagementLine_LT);
                 end;
             PriceManagement_PT.Status::Processed:
                 Message(AlreadyReleasedErr, PriceManagement_PT.TableCaption(), PriceManagement_PT."No.");
@@ -506,6 +507,45 @@ codeunit 5079252 "BET FN Price Mgt"
         end;
 
         OnAfterFinishProcessing(PriceManagement_PT);
+    end;
+
+
+    procedure CheckStockValueEntryPriceMgtDetailLine(BETFNPriceMgtHeader: Record "BET FN Price Mgt Header"; BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line")
+    begin
+        if not BETFNPriceMgtHeader."Price Correction" then
+            exit;
+        CheckStockValueEntry(BETFNPriceMgtDetailLine."Item No.", BETFNPriceMgtDetailLine."Variant Code");
+    end;
+
+    procedure CheckStockValueEntryPriceMgtLine(BETFNPriceMgtHeader: Record "BET FN Price Mgt Header"; BETFNPriceMgtLine: Record "BET FN Price Mgt Line")
+    var
+        BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line";
+    begin
+        if not BETFNPriceMgtHeader."Price Correction" then
+            exit;
+        BETFNPriceMgtDetailLine.Reset();
+        BETFNPriceMgtDetailLine.SetRange("Document No.", BETFNPriceMgtLine."Document No.");
+        BETFNPriceMgtDetailLine.SetRange("Line No.", BETFNPriceMgtLine."Line No.");
+        if BETFNPriceMgtDetailLine.FindSet() then
+            repeat
+                CheckStockValueEntry(BETFNPriceMgtDetailLine."Item No.", BETFNPriceMgtDetailLine."Variant Code");
+            until BETFNPriceMgtDetailLine.Next() = 0;
+    end;
+
+    local procedure CheckStockValueEntry(ItemNo: Code[20]; VariantCode: Code[10])
+    var
+        BETFNStockValueEntry: Record "BET FN Stock Value Entry";
+        ReductionErr: Label 'There is an expected reduction amount for item %1 in variant %2. In this case, you will not be able to make the price correction until you have canceled the reduction.', Comment = '%1 - item no. %2 - item variant';
+    begin
+        if ItemNo = '' then
+            exit;
+        BETFNStockValueEntry.Reset();
+        BETFNStockValueEntry.SetCurrentKey("Item No.");
+        BETFNStockValueEntry.SetRange("Item No.", ItemNo);
+        BETFNStockValueEntry.SetRange("Variant Code", VariantCode);
+        BETFNStockValueEntry.CalcSums(BETFNStockValueEntry."Reduction (Expected)");
+        if BETFNStockValueEntry."Reduction (Expected)" <> 0 then
+            Error(ReductionErr, ItemNo, VariantCode);
     end;
 
     [Obsolete('Use CreatePriceMgtLocationForDetailLine(PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line"; var NextEntryNo: Integer) instead. This method will be removed.', '21.4')]

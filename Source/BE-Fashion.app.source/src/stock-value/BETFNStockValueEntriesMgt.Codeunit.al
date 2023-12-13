@@ -296,6 +296,7 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
         end;
     end;
 
+    [Obsolete('#15099 Pending - Replaced by procedure InsertEntriesFromReduction2', '23.1')]
     procedure InsertEntriesFromReduction(ItemLedgerEntry_PT: Record "Item Ledger Entry"; PostingDate_P: Date; ValuationPrice_P: Decimal; DocumentNo_P: Code[20]; var NextEntryNo_P: Integer)
     var
         Item_LT: Record Item;
@@ -330,7 +331,45 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
         StockValueEntry_GT."Serial No." := ItemLedgerEntry_PT."Serial No.";
         StockValueEntry_GT."Lot No." := ItemLedgerEntry_PT."Lot No.";
         StockValueEntry_GT.Insert();
+    end;
 
+    procedure InsertEntriesFromReduction2(ItemLedgerEntry_PT: Record "Item Ledger Entry"; PostingDate_P: Date; ValuationPrice_P: Decimal; DocumentNo_P: Code[20]; var NextEntryNo_P: Integer; PriceCorrection: Boolean)
+    var
+        Item_LT: Record Item;
+    begin
+        // VK-Lagerwertposten aus Brutto-Preisabschrift
+        StockValueEntry_GT.Init();
+        StockValueEntry_GT."Entry No." := NextEntryNo_P;
+        NextEntryNo_P := NextEntryNo_P + 1;
+        StockValueEntry_GT."Posting Date" := PostingDate_P;
+        StockValueEntry_GT."Item No." := ItemLedgerEntry_PT."Item No.";
+        StockValueEntry_GT."Variant Code" := ItemLedgerEntry_PT."Variant Code";
+        StockValueEntry_GT."Location Code" := ItemLedgerEntry_PT."Location Code";
+        StockValueEntry_GT."Item Ledger Entry Type" := ItemLedgerEntry_PT."Entry Type";
+        StockValueEntry_GT."Item Ledger Entry No." := ItemLedgerEntry_PT."Entry No.";
+        StockValueEntry_GT.Positive := ItemLedgerEntry_PT.Positive;
+        StockValueEntry_GT."Stock Value Entry Type" := StockValueEntry_GT."Stock Value Entry Type"::Reduction;
+        StockValueEntry_GT."Valued Quantity" := ItemLedgerEntry_PT."Remaining Quantity";
+        StockValueEntry_GT."Valuation Price" := ValuationPrice_P;
+        StockValueEntry_GT."Sales Stock Value" := StockValueEntry_GT."Valued Quantity" * StockValueEntry_GT."Valuation Price";
+        StockValueEntry_GT."Reduction (Expected)" := -StockValueEntry_GT."Sales Stock Value";
+        StockValueEntry_GT."Reduction (Actual)" := 0;
+        StockValueEntry_GT."Reduction Quantity" := ItemLedgerEntry_PT."Remaining Quantity";
+        StockValueEntry_GT.Expected := true;
+        StockValueEntry_GT."Equation Location Code" := ItemLedgerEntry_PT."BET FN Equation Location Code";
+        StockValueEntry_GT."Document No." := DocumentNo_P;
+        StockValueEntry_GT."Size Run" := ItemLedgerEntry_PT."BET FN Size Run";
+        StockValueEntry_GT.Size := ItemLedgerEntry_PT."BET FN Size";
+        StockValueEntry_GT.Colour := ItemLedgerEntry_PT."BET FN Colour";
+        StockValueEntry_GT."EAN-Code" := ItemLedgerEntry_PT."BET FN EAN Code";
+        Item_LT.Get(ItemLedgerEntry_PT."Item No.");
+        StockValueEntry_GT."Ident Numbers Type" := Item_LT."BET FN Identification Nos Type";
+        StockValueEntry_GT."Serial No." := ItemLedgerEntry_PT."Serial No.";
+        StockValueEntry_GT."Lot No." := ItemLedgerEntry_PT."Lot No.";
+        StockValueEntry_GT."Price Correction" := PriceCorrection;
+        if StockValueEntry_GT."Price Correction" then
+            StockValueEntry_GT."Reduction (Expected)" := 0;
+        StockValueEntry_GT.Insert();
     end;
 
     procedure FindAppliedEntriesToAdjust(ItemLedgerEntry_PT: Record "Item Ledger Entry"; StockValue_P: Decimal; ReductionExp_P: Decimal)
@@ -429,7 +468,7 @@ codeunit 5232589 "BET FN Stock Value Entries Mgt"
                                                     - (NewValuationPrice_L * ItemLedgerEntry_PT."Remaining Quantity");
 
         if NewValuationPrice_L <> 0 then
-            InsertEntriesFromReduction(ItemLedgerEntry_PT, WorkDate(), NewValuationPrice_L, PstdPriceManagement_PT."No.", NextStockValueEntryNo_P);
+            InsertEntriesFromReduction2(ItemLedgerEntry_PT, WorkDate(), NewValuationPrice_L, PstdPriceManagement_PT."No.", NextStockValueEntryNo_P, PstdPriceManagement_PT."Price Correction");
     end;
 
 

@@ -201,6 +201,15 @@ table 5079251 "BET FN Price Mgt Header"
         {
             Caption = 'From In-Season Controlling';
         }
+        field(22; "Price Correction"; Boolean)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Price Correction';
+            trigger OnValidate()
+            begin
+                TestField(Status, Status::Open);
+            end;
+        }
         field(30; "Expected Quantity"; Decimal)
         {
             CalcFormula = sum("BET FN Price Mgt Detail Line"."Expected Quantity" where("Document No." = field("No.")));
