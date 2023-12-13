@@ -2399,7 +2399,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         BETFNRestackingScanRequest.TestField("Document No.");
         BETFNRestackingScanRequest.TestField("Sub Document No.");
 
-        BETFNPullBackMgt.CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType::"Restacking Document", BETFNRestackingScanRequest."Sub Document No.", BETFNRestackingScanRequest."From Location Code", BETFNRestackingScanRequest."To Location Code", TransferHeader, false);
+        BETFNPullBackMgt.CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType::"Restacking Document", BETFNRestackingScanRequest."Document No.", BETFNRestackingScanRequest."From Location Code", BETFNRestackingScanRequest."To Location Code", TransferHeader, false);
 
         if TransferHeader."No." <> '' then
             BETFNScanCheckMgt.CreateScanDocument(TransferHeader, true)

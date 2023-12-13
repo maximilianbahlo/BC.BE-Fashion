@@ -21,11 +21,11 @@ page 5594122 "BET FN Restacking Scan Reqs."
             {
                 field(DocumentNo; Rec."Document No.")
                 {
-                    Visible = false;
                     ToolTip = 'Specifies the Document No..';
                 }
                 field(SubDocumentNo; Rec."Sub Document No.")
                 {
+                    Visible = false;
                     ToolTip = 'Specifies the Sub Document No..';
                 }
                 field(FromLocationCode; Rec."From Location Code")
@@ -199,7 +199,7 @@ page 5594122 "BET FN Restacking Scan Reqs."
                 begin
                     TransferHeader.Reset();
                     TransferHeader.SetRange("BET FN Source Type", Database::"BET FN Restacking Scan Request");
-                    TransferHeader.SetRange("BET FN Source No", Rec."Sub Document No.");
+                    TransferHeader.SetRange("BET FN Source No", Rec."Document No.");
                     TransferHeader.SetRange("BET FN Source Subtype", 0);
                     TransferHeader.SetRange("Transfer-from Code", Rec."From Location Code");
                     TransferHeader.SetRange("Transfer-to Code", Rec."To Location Code");
