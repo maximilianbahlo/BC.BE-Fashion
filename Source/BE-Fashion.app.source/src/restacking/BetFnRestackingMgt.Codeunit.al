@@ -2361,6 +2361,10 @@ codeunit 5594111 "BET FN Restacking Mgt."
         until TransferLine.Next() = 0;
     end;
 
+    /// <summary>
+    /// Will finish the scan request if something is scanned and partly posting is NOT allowed.
+    /// </summary>
+    /// <param name="BETFNRestackingScanRequest"></param>
     procedure CheckPartlyPostingAllowed(var BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request")
     var
         BETFNRestackingHeader: Record "BET FN Restacking Header";
@@ -2376,7 +2380,12 @@ codeunit 5594111 "BET FN Restacking Mgt."
     var
         ConfirmManagement: Codeunit "Confirm Management";
         FinishRestackingScanQst: Label 'Do you really want to finish the scan process for the restacking %1?', Comment = '%1="Document No."';
+        IsHandled: Boolean;
     begin
+        OnBeforeFinishScan(BETFNRestackingScanRequest, ShowConfirm, IsHandled);
+        if IsHandled then
+            exit;
+
         if ShowConfirm then
             if not ConfirmManagement.GetResponse(StrSubstNo(FinishRestackingScanQst, BETFNRestackingScanRequest."Document No."), false) then
                 exit;
@@ -2434,6 +2443,11 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterGetInventoryQty(var RestFromLoc_P: Code[10]; var BETFNRestackingItemColour_PT: Record "BET FN Restacking Item Colour"; var StartDate_P: Date; var EndDate_P: Date; var Return: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFinishScan(var BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request"; ShowConfirm: Boolean; var IsHandled: Boolean)
     begin
     end;
 }

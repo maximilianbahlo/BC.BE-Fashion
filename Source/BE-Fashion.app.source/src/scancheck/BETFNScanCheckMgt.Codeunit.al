@@ -1066,7 +1066,12 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         TempBETFNScanCheckHeader: Record "BET FN Scan Check Header" temporary;
         ConfirmManagement: Codeunit "Confirm Management";
         FinalizeQst: Label 'Do you really want to post the %1 "%2"?', Comment = '%1, %2';
+        IsHandled, Result : Boolean;
     begin
+        OnBeforeFinishScanPostDocDeleteScan(BETFNScanCheckHeader, ShowDialog, IsHandled, Result);
+        if IsHandled then
+            exit(Result);
+
         if ShowDialog then
             if not ConfirmManagement.GetResponse(StrSubstNo(FinalizeQst, GetTableCaption(BETFNScanCheckHeader."Source Type"), BETFNScanCheckHeader."Source No."), false) then
                 exit;
@@ -2724,6 +2729,11 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePostScanCheck(var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; var ShowDialog: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFinishScanPostDocDeleteScan(var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; ShowDialog: Boolean; var IsHandled: Boolean; var Result: Boolean)
     begin
     end;
 

@@ -1191,6 +1191,11 @@ codeunit 5594100 "BET FN Pull Back Mgt."
         exit(true)
     end;
 
+
+    /// <summary>
+    /// Will finish the scan request if something is scanned and partly posting is NOT allowed.
+    /// </summary>
+    /// <param name="BETFNPullBackScanRequest"></param>
     procedure CheckPartlyPostingAllowed(var BETFNPullBackScanRequest: Record "BET FN Pull Back Scan Request")
     var
         BETFNPullBackHeader: Record "BET FN Pull Back Header";
@@ -1256,7 +1261,12 @@ codeunit 5594100 "BET FN Pull Back Mgt."
     var
         ConfirmManagement: Codeunit "Confirm Management";
         FinishPullBackScanQst: Label 'Do you really want to finish the scan process for the pull back %1?', Comment = '%1';
+        IsHandled: Boolean;
     begin
+        OnBeforeFinishScan(BETFNPullBackScanRequest, ShowConfirm, IsHandled);
+        if IsHandled then
+            exit;
+
         if ShowConfirm then
             if not ConfirmManagement.GetResponse(StrSubstNo(FinishPullBackScanQst, BETFNPullBackScanRequest."Document No."), false) then
                 exit;
@@ -1379,6 +1389,11 @@ codeunit 5594100 "BET FN Pull Back Mgt."
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterFinishPullBackOrRestackingDocument(var BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request"; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFinishScan(var BETFNPullBackScanRequest: Record "BET FN Pull Back Scan Request"; ShowConfirm: Boolean; var IsHandled: Boolean)
     begin
     end;
 }
