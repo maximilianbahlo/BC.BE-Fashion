@@ -1158,6 +1158,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
     var
         BETFNScanCheckLine: Record "BET FN Scan Check Line";
         UnknownSKUTxt: Label 'Unknown SKU';
+        OvershipmentTxt: Label 'Overshipment';
     begin
         BETFNScanCheckLine.SetRange("Document No.", BETFNScanCheckHeader."Document No.");
         BETFNScanCheckLine.SetRange("Line Type", BETFNScanCheckLine."Line Type"::SKU);
@@ -1165,6 +1166,14 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         BETFNScanCheckLine.SetFilter("Qty. Recorded", '>%1', 0);
         if not BETFNScanCheckLine.IsEmpty() then
             SetApprovalReason(BETFNScanCheckHeader, UnknownSKUTxt);
+
+        BETFNScanCheckLine.Reset();
+        BETFNScanCheckLine.SetRange("Document No.", BETFNScanCheckHeader."Document No.");
+        BETFNScanCheckLine.SetRange("Line Type", BETFNScanCheckLine."Line Type"::SKU);
+        BETFNScanCheckLine.SetRange("Manually created", false);
+        BETFNScanCheckLine.SetFilter("Qty. Difference", '>%1', 0);
+        if not BETFNScanCheckLine.IsEmpty() then
+            SetApprovalReason(BETFNScanCheckHeader, OvershipmentTxt);
     end;
 
     local procedure CheckApprovalTransferReceipt(var BETFNScanCheckHeader: Record "BET FN Scan Check Header")

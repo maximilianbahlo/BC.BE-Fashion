@@ -761,7 +761,7 @@ codeunit 5594100 "BET FN Pull Back Mgt."
             ErrorInfo.ErrorType := ErrorInfo.ErrorType::Client;
             ErrorInfo.Title := NoTransferRouteTitleErr;
             ErrorInfo.Message := StrSubstNo(NoTransferRouteErr, FromLocationCode, ToLocationCode);
-            ErrorInfo.AddAction('Open Transfer Route', Codeunit::"BET FN Transfer Header Funcs", 'OpenTransferRoutes');
+            ErrorInfo.AddAction(TransferRoute.TableCaption(), Codeunit::"BET FN Transfer Header Funcs", 'OpenTransferRoutes');
             Error(ErrorInfo);
         end;
 
