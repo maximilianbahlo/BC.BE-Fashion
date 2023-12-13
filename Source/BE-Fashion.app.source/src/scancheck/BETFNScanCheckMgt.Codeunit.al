@@ -1681,6 +1681,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         until BETFNScanCheckLine.Next() = 0;
 
+        OnAfterModifyQtyOnBeforePostWarehouseReceipt(BETFNScanCheckHeader, WarehouseReceiptHeader);
+
         WarehouseReceiptLine.Reset();
         WarehouseReceiptLine.SetRange("No.", BETFNScanCheckLine."Source ID");
         BETFNWarehousePostRcptEx.Run(WarehouseReceiptLine);
@@ -2734,6 +2736,11 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeFinishScanPostDocDeleteScan(var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; ShowDialog: Boolean; var IsHandled: Boolean; var Result: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterModifyQtyOnBeforePostWarehouseReceipt(var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; WarehouseReceiptHeader: Record "Warehouse Receipt Header")
     begin
     end;
 
