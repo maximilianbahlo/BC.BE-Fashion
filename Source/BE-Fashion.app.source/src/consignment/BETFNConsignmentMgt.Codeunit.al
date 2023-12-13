@@ -1632,7 +1632,13 @@ codeunit 5407705 "BET FN Consignment Mgt"
     end;
 
     procedure PurchDiffOrderEntryNoOnBETFNEDIExportEntry(ItemLedgerEntry: Record "Item Ledger Entry"; ItemLedgerDocumentType: Enum "Item Ledger Document Type"; DocumentNo: Code[20]; LineNo: Integer; Quantity: Decimal)
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
+        BETFNFashionSetup.Get();
+        if not BETFNFashionSetup."Advanced Consignment Handling" then
+            exit;
+
         if Quantity = 0 then
             exit;
 
