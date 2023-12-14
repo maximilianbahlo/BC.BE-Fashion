@@ -302,7 +302,13 @@ table 5079262 "BET FN Order Correction Line"
             trigger OnLookup()
             var
                 Item_LT: Record Item;
+                IsHandled: Boolean;
             begin
+
+                BETFNOnBeforeLookUpSubstituteNo2(Rec, CurrFieldNo, IsHandled);
+                IF IsHandled then
+                    exit;
+
                 Item_LT.Reset();
                 if Page.RunModal(0, Item_LT) = Action::LookupOK then
                     Validate("Substitute Item No. 2", Item_LT."No. 2");
@@ -311,8 +317,12 @@ table 5079262 "BET FN Order Correction Line"
             trigger OnValidate()
             var
                 Item_LT: Record Item;
+                IsHandled: Boolean;
                 NoIsNotUniqueErr: Label 'No. 2 is not unique.';
             begin
+                BETFNOnBeforeValidateSubstituteNo2(Rec, CurrFieldNo, IsHandled);
+                IF IsHandled then
+                    exit;
                 if "Substitute Item No. 2" <> '' then begin
                     Item_LT.Reset();
                     Item_LT.SetCurrentKey("No. 2");
@@ -588,6 +598,16 @@ table 5079262 "BET FN Order Correction Line"
 
     [IntegrationEvent(false, false)]
     local procedure BETFNOnBeforeValidateNo2(var BETFNOrderCorrectionLine: Record "BET FN Order Correction Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure BETFNOnBeforeLookUpSubstituteNo2(var BETFNOrderCorrectionLine: Record "BET FN Order Correction Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure BETFNOnBeforeValidateSubstituteNo2(var BETFNOrderCorrectionLine: Record "BET FN Order Correction Line"; CurrFieldNo: Integer; var IsHandled: Boolean)
     begin
     end;
 }
