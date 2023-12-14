@@ -349,11 +349,11 @@ table 5407679 "BET FN Scan Check Line"
     begin
         if "Variant Code" <> '' then begin
             CalcFields("Colour Description");
-            "Variant Text" := Colour + ' - ' + "Colour Description" + ', ' + "Size Run" + ' ' + Size;
+            "Variant Text" := CopyStr(Colour + ' - ' + "Colour Description" + ', ' + "Size Run" + ' ' + Size, 1, 50);
         end else
             if Colour <> '' then begin
                 CalcFields("Colour Description");
-                "Variant Text" := Colour + ' - ' + "Colour Description";
+                "Variant Text" := CopyStr(Colour + ' - ' + "Colour Description", 1, 50);
             end else
                 "Variant Text" := '';
     end;
