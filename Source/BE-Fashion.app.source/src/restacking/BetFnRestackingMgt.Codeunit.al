@@ -1289,7 +1289,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
                             MaxInboundOk_L :=
                                 (RestackToLocation_LT."Inbound Qty." + OutboundQuantity_LT."Qty. to distribute")
                                 //+ GetCurrentInventory(OutboundQuantity_LT."Item No.", RestackToLocation_LT."To-Location Code", ''))
-                                < RestackToLocation_LT."Max. inbound Qty.";
+                                <= RestackToLocation_LT."Max. inbound Qty.";
                         end else
                             MaxInboundOk_L := true;
 
