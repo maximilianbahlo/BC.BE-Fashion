@@ -356,7 +356,7 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
             "Entry No." := "Entry No." + 1;
 
         if "Starting Date" = 0D then
-            "Starting Date" := Today();
+            "Starting Date" := WorkDate();
     end;
 
     trigger OnRename()
