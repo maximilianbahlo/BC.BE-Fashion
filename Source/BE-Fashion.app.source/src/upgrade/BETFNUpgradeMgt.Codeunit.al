@@ -114,6 +114,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             UpdateFashionSetupCheckIdentcardExisting();
             UpgradeTagMgt.SetUpgradeTag(GetUpdateFashionSetupCheckIdentcardExistingTag());
         end;
+
+        // Remove Creation Date field
+        if not UpgradeTagMgt.HasUpgradeTag(GetRemoveCreationDateTag()) then begin
+            RemoveCreationDate();
+            UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationDateTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -611,6 +617,22 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
         exit('Be-Fashion-27992-RemoveValueEntryNoFromOutSlsrpt-20231017');
     end;
+
+    local procedure RemoveCreationDate()
+    var
+        Item: Record Item;
+    begin
+        Item.LockTable();
+        if not Item.IsEmpty() then
+            Item.ModifyAll("BET FN Creation Date", 0D);
+    end;
+
+    local procedure GetRemoveCreationDateTag(): Code[250]
+    begin
+        // #27992
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-28899-RemoveCreationDate-20231215');
+    end;
     #endregion edi
 
     #region Package Archive
@@ -687,6 +709,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetRemoveValueEntryNoFromOutSlsrptTag());
         PerCompanyUpgradeTags.Add(GetRemoveArchiveFieldsFromPackageArchiveTag());
         PerCompanyUpgradeTags.Add(GetUpdateFashionSetupCheckIdentcardExistingTag());
+        PerCompanyUpgradeTags.Add(GetRemoveCreationDateTag());
     end;
 
 }

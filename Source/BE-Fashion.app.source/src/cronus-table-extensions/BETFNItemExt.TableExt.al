@@ -577,6 +577,9 @@ tableextension 5407857 "BET FN Item Ext" extends Item
         {
             DataClassification = CustomerContent;
             Caption = 'Creation Date';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#28899 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(5079442; "BET FN Keep in Stock"; Decimal)
         {

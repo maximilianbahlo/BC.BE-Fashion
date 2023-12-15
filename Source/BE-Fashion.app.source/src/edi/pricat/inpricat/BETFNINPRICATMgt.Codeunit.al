@@ -1339,7 +1339,6 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
                 Item_LT.Get(TempPurchaseLine_LTT."No.");
                 Item_LT."BET FN Created From IN PRICAT" := true;
-                Item_LT."BET FN Creation Date" := WorkDate();
 
                 Item_LT."Gross Weight" := INPRICATLine_PT."Gross Weight (int.)";
                 Item_LT."Net Weight" := INPRICATLine_PT."Gross Weight (int.)";
