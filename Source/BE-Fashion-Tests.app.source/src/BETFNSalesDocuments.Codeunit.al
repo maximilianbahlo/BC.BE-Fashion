@@ -808,9 +808,10 @@ codeunit 92003 "BET FN Sales Documents"
     [Test]
     procedure CreateOUTORDRSPOnWarehouseRelease()
     var
-        Customer: Record Customer;
         BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
         BETFNEDIPartner: Record "BET FN EDI Partner";
+        BETFNEDIPartnerOrderType: Record "BET FN EDI Partner Order Type";
+        Customer: Record Customer;
         Location: Record Location;
         SalesHeader: Record "Sales Header";
         NoSeriesManagement: Codeunit NoSeriesManagement;
@@ -833,6 +834,10 @@ codeunit 92003 "BET FN Sales Documents"
         BETFNEDIPartner.Modify();
 
         BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, Customer."No.");
+
+        // [GIVEN] Create EDI Partner Assigned Order Type
+        BETFNLibraryEDI.CreateEDIPartnerOrderType(BETFNEDIPartnerOrderType, BETFNEDIPartner.Code, 1, SalesHeader."BET FN Order Type Variable", 2, 0, 0); // Create on Whse Rls
+
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 

@@ -151,7 +151,17 @@ codeunit 92012 "BET FN Library - EDI"
         BETFNEDIErrorCodes.Insert();
     end;
 
-
+    procedure CreateEDIPartnerOrderType(var BETFNEDIPartnerOrderType: Record "BET FN EDI Partner Order Type"; EDIPartnerCode: Code[10]; OrderType: Integer; OrderTypeCode: Code[10]; CreateOUTORDRSP: Integer; CreateOUTPRICAT: Integer; CreateOUTORDER: Integer)
+    begin
+        BETFNEDIPartnerOrderType.Init();
+        BETFNEDIPartnerOrderType."EDI Partner Code" := EDIPartnerCode;
+        BETFNEDIPartnerOrderType."Order Type" := OrderType;
+        BETFNEDIPartnerOrderType."Order Code" := OrderTypeCode;
+        BETFNEDIPartnerOrderType."Create OUT ORDRSP" := CreateOUTORDRSP;
+        BETFNEDIPartnerOrderType."Create OUT PRICAT" := CreateOUTPRICAT;
+        BETFNEDIPartnerOrderType."Create OUT ORDER" := CreateOUTORDER;
+        BETFNEDIPartnerOrderType.Insert();
+    end;
 
 
 }
