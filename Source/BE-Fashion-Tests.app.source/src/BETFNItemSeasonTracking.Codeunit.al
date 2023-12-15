@@ -30,7 +30,9 @@ codeunit 92034 "BET FN Item Season Tracking"
         // beterna MTo 12.09.2023
         // [FEATURE] [in season item tracking]
         // [SCENARIO] Check InsertInSeasonFromItemLedgerEntry(ItemLedgerEntry). 
-        //Create item jnl line with purchase order and check if entries are inserted in In Season Item Tracking.
+        // Create item jnl line with purchase order and check if entries are inserted in In Season Item Tracking.
+
+        Initialize();
 
         // [GIVEN] Create Location and Purchase Order
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
@@ -66,8 +68,10 @@ codeunit 92034 "BET FN Item Season Tracking"
         // beterna MTo 12.09.2023
         // [FEATURE] [in season item tracking]
         // [SCENARIO] Check InsertInSeasonFromItemLedgerEntry(ItemLedgerEntry). 
-        //Create item jnl line with purchase order, modify Item field "BET FN In Seas Item Trkg Activ" to false, 
-        //and check if entries are deleted from In Season Item Tracking table.
+        // Create item jnl line with purchase order, modify Item field "BET FN In Seas Item Trkg Activ" to false, 
+        // and check if entries are deleted from In Season Item Tracking table.
+
+        Initialize();
 
         //[GIVEN] Create Purchase Order
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
