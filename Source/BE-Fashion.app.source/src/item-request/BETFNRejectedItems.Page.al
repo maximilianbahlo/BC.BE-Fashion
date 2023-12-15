@@ -76,6 +76,13 @@ page 5407559 "BET FN Rejected Items"
                     ToolTip = 'Specifies from which location the item is delivered.';
                     Style = StrongAccent;
                     StyleExpr = true;
+                    Visible = false;
+                }
+                field("Canceled By Location"; Rec."Canceled By Location")
+                {
+                    ToolTip = 'Specifies the value of the Canceled By Location field.';
+                    Style = Attention;
+                    StyleExpr = true;
                 }
                 field(Canceled; Rec.Canceled)
                 {
@@ -89,6 +96,7 @@ page 5407559 "BET FN Rejected Items"
                 {
                     ToolTip = 'Specifies the value of the Cancel Reason Code field.';
                 }
+
             }
         }
     }

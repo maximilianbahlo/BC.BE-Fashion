@@ -404,6 +404,13 @@ table 5079284 "BET FN Item Request Line"
             Caption = 'Canceled Quantity';
             DecimalPlaces = 0 : 5;
         }
+        field(85; "Canceled By Location"; Code[20])
+        {
+            Caption = 'Canceled By Location';
+            DataClassification = CustomerContent;
+            TableRelation = Location where("Use As In-Transit" = const(false));
+        }
+
     }
 
     keys

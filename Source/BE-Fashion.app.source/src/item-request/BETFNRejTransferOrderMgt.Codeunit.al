@@ -85,6 +85,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
                 if isCompleteReject then begin
                     BETFNItemRequestLine."Canceled Quantity" := BETFNItemRequestLine.Quantity;
                     BETFNItemRequestLine."Outstanding Quantity" := 0;
+                    BETFNItemRequestLine."Canceled By Location" := BETFNItemRequestLine."Transfer-from Code";
                     BETFNItemRequestLine."Transfer-from Code" := '';
                     BETFNItemRequestLine.Canceled := true;
                     BETFNItemRequestLine.Modify();
@@ -94,6 +95,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
                             BETFNItemRequestLine."Cancel Reason Code" := TransferLine."BET FN Cancel Reason Code";
                             BETFNItemRequestLine."Canceled Quantity" := BETFNItemRequestLine.Quantity - TransferLine."Outstanding Quantity";
                             BETFNItemRequestLine."Outstanding Quantity" := BETFNItemRequestLine.Quantity - BETFNItemRequestLine."Canceled Quantity";
+                            BETFNItemRequestLine."Canceled By Location" := BETFNItemRequestLine."Transfer-from Code";
                             BETFNItemRequestLine.Canceled := true;
                             BETFNItemRequestLine.Modify();
                         end else
@@ -102,6 +104,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
                     end else begin // no transfer line found for item request line
                         BETFNItemRequestLine."Canceled Quantity" := BETFNItemRequestLine.Quantity;
                         BETFNItemRequestLine."Outstanding Quantity" := 0;
+                        BETFNItemRequestLine."Canceled By Location" := BETFNItemRequestLine."Transfer-from Code";
                         BETFNItemRequestLine."Transfer-from Code" := '';
                         BETFNItemRequestLine.Canceled := true;
                         BETFNItemRequestLine.Modify();
