@@ -432,9 +432,11 @@ page 5079307 "BET FN Whole Sale Availability"
         CalcDateMinusCurrWeekPlus5DaysTxt: Label '<-CW+5D>';
         CalcDateMinusCurrWeekPlus6DaysTxt: Label '<-CW+6D>';
         CalcDateMinusCurrWeekTxt: Label '<-CW>';
-        AnalysType_G: Option None,Inventory,Availability,TheoInventory,SalesOrder,"Order";
         CompName_G: Text[30];
         LocationFilter_G: Text[30];
+
+    protected var
+        AnalysType_G: Option None,Inventory,Availability,TheoInventory,SalesOrder,"Order";
 
     procedure Calculate()
     var
