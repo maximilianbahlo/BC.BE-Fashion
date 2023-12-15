@@ -586,9 +586,10 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICPartner: Record "IC Partner";
         WarehouseReceiptHeader: Record "Warehouse Receipt Header";
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
-        ICInboxTransaction: Record "IC Inbox Transaction";
         BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex";
         BETFNICDSFNICMgt: Codeunit "BET FN ICDS FN IC Mgt.";
+        BETFNICWhseReceiptBuf: Codeunit "BET FN IC Whse Receipt Buf";
+
     begin
         if BETFNICDSFNICMgt.IsICDropShippingPurchaseReceipt(ICInboxTransaction_PT) then
             exit;
@@ -614,10 +615,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             OnBeforeCreateWarehouseReceipt(ICInboxTransaction_PT, SalesShipmentHeader);
 
             CreateWhseRcptHeader(SalesShipmentHeader, WarehouseReceiptHeader);
-            ICInboxTransaction.Get(ICInboxTransaction_PT."Transaction No.", ICInboxTransaction_PT."IC Partner Code",
-              ICInboxTransaction_PT."Transaction Source", ICInboxTransaction_PT."Document Type");
-            ICInboxTransaction."BET FN Warehouse Receipt No" := WarehouseReceiptHeader."No.";
-            ICInboxTransaction.Modify();
+
+            // Single Instance to update WhseRcptHeaderNo
+            BETFNICWhseReceiptBuf.ClearBuffer();
+            BETFNICWhseReceiptBuf.SetWarehouseReceiptHeader(WarehouseReceiptHeader);
+
             repeat
                 CreateWhseRcptLine(SalesShipmentLine, WarehouseReceiptHeader);
             until SalesShipmentLine.Next() = 0;

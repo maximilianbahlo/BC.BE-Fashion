@@ -45,8 +45,14 @@ codeunit 5138676 "BET FN Complete IC Inbx Funcs"
     end;
 
     procedure CopyFieldsInBox2HandledInbox(var HandledICInboxTrans: Record "Handled IC Inbox Trans."; InboxTransaction: Record "IC Inbox Transaction")
+    var
+        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
+        BETFNICWhseReceiptBuf: Codeunit "BET FN IC Whse Receipt Buf";
     begin
-        HandledICInboxTrans."BET FN Warehouse Receipt No" := InboxTransaction."BET FN Warehouse Receipt No";
+        BETFNICWhseReceiptBuf.GetWarehouseReceiptHeader(WarehouseReceiptHeader); // Single Instance
+        BETFNICWhseReceiptBuf.ClearBuffer();
+
+        HandledICInboxTrans."BET FN Warehouse Receipt No" := WarehouseReceiptHeader."No.";
         HandledICInboxTrans."BET FN Delete Sales Order No" := InboxTransaction."BET FN Delete Sales Order No";
         HandledICInboxTrans."BET FN Delete Purchase Ord No" := InboxTransaction."BET FN Delete Purchase Ord No";
         HandledICInboxTrans."BET FN Undo Return Shipment No" := InboxTransaction."BET FN Undo Return Shipment No";
