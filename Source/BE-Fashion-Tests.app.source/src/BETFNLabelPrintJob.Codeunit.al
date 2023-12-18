@@ -205,7 +205,7 @@ codeunit 92023 "BET FN Label Print Job"
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
 
-        // FN Standardeinrichtung aktivieren
+        // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();
 
         IsInitialized := true;

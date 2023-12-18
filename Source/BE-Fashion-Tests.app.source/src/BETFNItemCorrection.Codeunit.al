@@ -82,7 +82,7 @@ codeunit 92029 "BET FN Item Correction"
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
 
-        // FN Standardeinrichtung aktivieren
+        // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();
 
         LibraryApplicationArea.EnableFoundationSetup();

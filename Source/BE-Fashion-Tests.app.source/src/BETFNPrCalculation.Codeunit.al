@@ -1167,7 +1167,7 @@ codeunit 92058 "BET FN Pr Calculation"
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
 
-        // FN Standardeinrichtung aktivieren
+        // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();
 
         SetAllowEditingActivePrice(Enum::"Price Type"::Purchase);

@@ -174,7 +174,7 @@ codeunit 92016 "BET FN Archive Management"
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
 
-        // FN Standardeinrichtung aktivieren
+        // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();
 
         // Artikel-BuchblŽñtter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit

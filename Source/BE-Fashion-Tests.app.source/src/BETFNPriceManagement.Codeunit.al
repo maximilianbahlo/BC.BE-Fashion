@@ -968,10 +968,10 @@ codeunit 92022 "BET FN Price Management"
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
 
-        // FN Standardeinrichtung aktivieren
+        // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();
 
-        // Keine VK-Preis-Prüfung für Zugänge
+        // No sales price check for posted pos. adjustments
         BETFNHelpersSetup.EnableNonGrossSalesPricenecess();
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit

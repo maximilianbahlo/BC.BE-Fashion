@@ -2,14 +2,17 @@ codeunit 92046 "BET FN MDE"
 {
     Subtype = Test;
     TestPermissions = Disabled;
+
     var
-        BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
-        BETFNLibraryMDE: Codeunit "BET FN Library MDE";
-        BETFNLibrarySales: Codeunit "BET FN Library - Sales";
-        LibraryVariableStorage: Codeunit "Library - Variable Storage";
-        LibrarySales: Codeunit "Library - Sales";
         Assert: Codeunit Assert;
-        DemoSetupRun: Boolean;
+        BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
+        BETFNLibrarySales: Codeunit "BET FN Library - Sales";
+        BETFNLibraryWarehouse: Codeunit "BET FN Library - Warehouse";
+        BETFNLibraryMDE: Codeunit "BET FN Library MDE";
+        LibrarySales: Codeunit "Library - Sales";
+        LibraryVariableStorage: Codeunit "Library - Variable Storage";
+        BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
+        isInitialized: Boolean;
         SingleOrderPickSetupRun: Boolean;
         FieldOnTableTxt: Label '%1 on %2', Comment = '%1 is Field Name, %2 is Tablecaption';
 
@@ -26,10 +29,13 @@ codeunit 92046 "BET FN MDE"
         // [SCENARIO] [Put Away Items from a posted Warehouse Receipt]
 
         // [GIVEN] Fashion Demo Setup
-        CallDemoSetup();
+        Initialize();
 
         // [GIVEN] Bin Mandatory Location
         Location := BETFNLibraryMDE.GetBinMandatoryLocationForMDE();
+
+        // [GIVEN] Setup Whse Journal
+        BETFNLibraryWarehouse.InitMDEWhseJournal(Location.Code);
 
         // [GIVEN] Create Posted Whse. Receipt
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, '');
@@ -63,15 +69,17 @@ codeunit 92046 "BET FN MDE"
         // [SCENARIO] [MDE Picking Process for Warehouse Shipment]
 
         // [GIVEN] Call neccessary Setups
-        CallDemoSetup();
+        Initialize();
         CallMDESingleOrderPickingSetup();
 
         LibraryVariableStorage.Enqueue(OrdersCreatedMsg);
         LibraryVariableStorage.Enqueue(PickFinMsg);
 
-
         // [GIVEN] Location
         Location := BETFNLibraryMDE.GetBinMandatoryLocationForMDE();
+
+        // [GIVEN] Setup Whse Journal
+        BETFNLibraryWarehouse.InitMDEWhseJournal(Location.Code);
 
         // [GIVEN] Sales Order with Inventory
         BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
@@ -147,18 +155,39 @@ codeunit 92046 "BET FN MDE"
     #endregion Verify Functions
 
     #region Helper
-    procedure CallDemoSetup()
+    local procedure Initialize()
     var
-        BETFNDemoCreateData: Codeunit "BET FN Demo Create Data";
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
+        BETFNShippingUnit: Record "BET FN Shipping Unit";
+        BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
+        BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-        if DemoSetupRun then
+        if isInitialized then
             exit;
 
-        DemoSetupRun := true;
-        BETFNDemoCreateData.Run();  // Must be refactored, called from every Testcodeunit
+        // Create FN Demo Data
+        BETFNCreateFNDemoData.Run();  // Must be refactored, called from every Testcodeunit
+
+        // Enable fashion default setup
+        BETFNFashionInitialize.EnableDefaultFNChecks();
+
+        // MDE Default Shipping Unit
+        Clear(BETFNShippingUnit);
+        BETFNLibraryInventory.CreateShippingUnit(BETFNShippingUnit);
+        BETFNBEWarehouseSetup."MDE Default Shipping Unit" := BETFNShippingUnit.Code;
+        BETFNBEWarehouseSetup.Modify();
+
+        // No sales price check for posted pos. adjustments
+        BETFNHelpersSetup.EnableNonGrossSalesPricenecess();
+
+        BETFNHelpersSetup.DisableUnitPriceCheckInSalesDocument();
+
+        isInitialized := true;
+        Commit();
     end;
 
-    procedure CallMDESingleOrderPickingSetup();
+    local procedure CallMDESingleOrderPickingSetup();
     begin
         if SingleOrderPickSetupRun then
             exit;
@@ -175,7 +204,6 @@ codeunit 92046 "BET FN MDE"
     begin
         Assert.ExpectedMessage(LibraryVariableStorage.DequeueText(), Message);
     end;
-
 
     #endregion Handler Functions
 }

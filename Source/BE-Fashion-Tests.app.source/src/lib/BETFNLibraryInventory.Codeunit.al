@@ -6,6 +6,7 @@ codeunit 92001 "BET FN Library - Inventory"
         LibraryInventory: Codeunit "Library - Inventory";
         LibraryPriceCalculation: Codeunit "Library - Price Calculation";
         LibraryPurchase: Codeunit "Library - Purchase";
+        BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
 
     trigger OnRun()
     begin
@@ -70,8 +71,7 @@ codeunit 92001 "BET FN Library - Inventory"
             // Item.Validate("Price Includes VAT", true);
             Item."Price Includes VAT" := true;
 
-            LibraryPurchase.CreateVendor(Vendor);
-            Item.Validate("Vendor No.", Vendor."No.");
+            Item.Validate("Vendor No.", BETFNLibraryPurchase.CreateVendorNo()); // uses fn VAT posting group. Should be replaced with LibraryPurchase.CreateVendor(Vendor); after refactoring to cronus posting groups
 
             OnCreateItemFNBeforeModifyItem(Item);
             Item.Modify(true);
@@ -968,6 +968,13 @@ codeunit 92001 "BET FN Library - Inventory"
         PhysInvtRecordLine.Validate(Quantity, Qty);
         PhysInvtRecordLine.Validate(Recorded, true);
         PhysInvtRecordLine.Insert(true);
+    end;
+
+    procedure CreateShippingUnit(var BETFNShippingUnit: Record "BET FN Shipping Unit")
+    begin
+        BETFNShippingUnit.Init();
+        BETFNShippingUnit.Validate(Code, LibraryUtility.GenerateRandomCode(BETFNShippingUnit.FieldNo(Code), Database::"BET FN Shipping Unit"));
+        BETFNShippingUnit.Insert(true);
     end;
 
     [IntegrationEvent(false, false)]

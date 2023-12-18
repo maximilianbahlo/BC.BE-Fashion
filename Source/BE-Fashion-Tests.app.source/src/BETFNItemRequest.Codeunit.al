@@ -642,7 +642,7 @@ codeunit 92032 "BET FN Item Request"
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
 
-        // FN Standardeinrichtung aktivieren
+        // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();
         BETFNHelpersSetup.DisableInitQtyToShipInWhseShipment();
 

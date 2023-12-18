@@ -219,7 +219,7 @@ codeunit 92034 "BET FN Item Season Tracking"
         // Create FN Demo Data
         BETFNCreateFNDemoData.Run();
 
-        // FN Standardeinrichtung aktivieren
+        // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();
         BETFNHelpersSetup.DisableInitQtyToShipInWhseShipment();
 
@@ -228,7 +228,7 @@ codeunit 92034 "BET FN Item Season Tracking"
 
         BETFNHelpersSetup.EnableCompleteWhseShipment();
 
-        // Keine VK-Preis-Prüfung für Zugänge
+        // No sales price check for posted pos. adjustments
         BETFNHelpersSetup.EnableNonGrossSalesPricenecess();
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
