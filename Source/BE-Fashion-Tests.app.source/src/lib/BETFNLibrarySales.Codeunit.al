@@ -879,6 +879,16 @@ codeunit 92000 "BET FN Library - Sales"
         exit(WarehouseShipmentHeader);
     end;
 
+    procedure UpdateReturnReceiptOnCrMemoSalesSetup(ReturnReceiptOnCreditMemo: Boolean)
+    var
+        SalesReceivablesSetup: Record "Sales & Receivables Setup";
+    begin
+        SalesReceivablesSetup.Get();
+        SalesReceivablesSetup.Validate("Return Receipt on Credit Memo", ReturnReceiptOnCreditMemo);
+        SalesReceivablesSetup.Modify(true);
+    end;
+
+
     #endregion Helper
 }
 

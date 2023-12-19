@@ -173,9 +173,11 @@ codeunit 92039 "BET FN Invoiced Quantity"
         PostedSalesCrMemoCode: Code[20];
     begin
         // [FEATURE] [Return] [Credit Memo] [invoiced-qty]
-        // [SCENARIO] Post sales credit memo with ship & ínvoice. Check if return receipt lines have the "BET FN Complete in Cr Memo"-flag.
+        // [SCENARIO] Post sales credit memo with ship & invoice. Check if return receipt lines have the "BET FN Complete in Cr Memo"-flag.
 
         Initialize();
+
+        BETFNLibrarySales.UpdateReturnReceiptOnCrMemoSalesSetup(true);
 
         // [GIVEN] Create sales credit memo
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false); // Simple Location w/o Shipment/Receive
@@ -200,6 +202,9 @@ codeunit 92039 "BET FN Invoiced Quantity"
             ReturnReceiptLine.TestField("BET FN Complete in Cr Memo", true);
             ReturnReceiptLine.TestField("BET FN Quantity in Cr Memo", ReturnReceiptLine."Quantity Invoiced");
         until SalesCrMemoLine.Next() = 0;
+
+        // teardown
+        BETFNLibrarySales.UpdateReturnReceiptOnCrMemoSalesSetup(false);
     end;
 
     [Test]
@@ -299,6 +304,8 @@ codeunit 92039 "BET FN Invoiced Quantity"
 
         Initialize();
 
+        BETFNLibrarySales.UpdateReturnReceiptOnCrMemoSalesSetup(true);
+
         // [WHEN] Create Sales Return Order and post & invoice.
         LibraryWarehouse.CreateLocationWMS(Location_LT, false, false, false, false, false); // Simple Location w/o Shipment/Receive
         BETFNLibrarySales.CreateSalesReturnOrder_FN(SalesHeader_LT, Location_LT.Code, '');
@@ -317,6 +324,9 @@ codeunit 92039 "BET FN Invoiced Quantity"
             ReturnReceiptLine_LT.TestField("BET FN Complete in Cr Memo", true);
             ReturnReceiptLine_LT.TestField("BET FN Quantity in Cr Memo", ReturnReceiptLine_LT."Quantity Invoiced");
         until SalesLine_LT.Next() = 0;
+
+        // teardown
+        BETFNLibrarySales.UpdateReturnReceiptOnCrMemoSalesSetup(false);
     end;
 
     [Test]
@@ -372,6 +382,8 @@ codeunit 92039 "BET FN Invoiced Quantity"
         // [GIVEN] Setup FN demonstration data.
         Initialize();
 
+        BETFNLibrarySales.UpdateReturnReceiptOnCrMemoSalesSetup(true);
+
         // [GIVEN] Create Sales Return Order and ship.
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false); // Simple Location w/o Shipment/Receive
         BETFNLibrarySales.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
@@ -399,6 +411,9 @@ codeunit 92039 "BET FN Invoiced Quantity"
             ReturnReceiptLine.TestField("BET FN Complete In Cr Memo", true);
             ReturnReceiptLine.TestField("BET FN Quantity In Cr Memo", SalesLine.Quantity);
         until SalesLine.Next() = 0;
+
+        // teardown
+        BETFNLibrarySales.UpdateReturnReceiptOnCrMemoSalesSetup(false);
     end;
 
     [Test]
@@ -555,6 +570,8 @@ codeunit 92039 "BET FN Invoiced Quantity"
         // [GIVEN] Setup FN demonstration data.
         Initialize();
 
+        BETFNLibrarySales.UpdateReturnReceiptOnCrMemoSalesSetup(true);
+
         // [GIVEN] Create Sales Return Order and ship.
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false); // Simple Location w/o Shipment/Receive
         BETFNLibrarySales.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
@@ -588,6 +605,9 @@ codeunit 92039 "BET FN Invoiced Quantity"
         ReturnReceiptLine.FindFirst();
         ReturnReceiptLine.TestField("BET FN Complete In Cr Memo", false);
         ReturnReceiptLine.TestField("BET FN Quantity In Cr Memo", 0);
+
+        // teardown
+        BETFNLibrarySales.UpdateReturnReceiptOnCrMemoSalesSetup(false);
     end;
 
     [Test]
@@ -644,6 +664,8 @@ codeunit 92039 "BET FN Invoiced Quantity"
         // [GIVEN] Setup FN demonstration data.
         Initialize();
 
+        BETFNLibrarySales.UpdateReturnReceiptOnCrMemoSalesSetup(true);
+
         // [GIVEN] Create Sales Return Order and ship.
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false); // Simple Location w/o Shipment/Receive
         BETFNLibrarySales.CreateSalesReturnOrder_FN(SalesHeader, Location.Code, '');
@@ -678,6 +700,9 @@ codeunit 92039 "BET FN Invoiced Quantity"
         ReturnReceiptLine.FindFirst();
         ReturnReceiptLine.TestField("BET FN Complete In Cr Memo", false);
         ReturnReceiptLine.TestField("BET FN Quantity In Cr Memo", SalesLine.Quantity);
+
+        // teardown
+        BETFNLibrarySales.UpdateReturnReceiptOnCrMemoSalesSetup(false);
     end;
 
     [Test]

@@ -473,6 +473,8 @@ codeunit 92020 "BET FN Transfer Customer"
         // [SCENARIO] Create sales return order for transfer customer. Post Sales shipment and transfer via sales/purchase invoice instead of item transfer (innercompany transfer).
         Initialize();
 
+        BETFNLibrarySales.UpdateReturnReceiptOnCrMemoSalesSetup(true);
+
         // [GIVEN] Create sales return order.
         BETFNLibrarySales.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader, true, false);
         Location.Get(SalesHeader."BET FN Transfer Cust Loc Code");
@@ -503,6 +505,9 @@ codeunit 92020 "BET FN Transfer Customer"
 
         // Single instance buffer must be empty
         TestIfBufferIsEmpty();
+
+        // teardown
+        BETFNLibrarySales.UpdateReturnReceiptOnCrMemoSalesSetup(false);
     end;
 
     [Test]
@@ -518,6 +523,8 @@ codeunit 92020 "BET FN Transfer Customer"
         // [SCENARIO] Create sales return order for transfer customer. Post Sales shipment and transfer via sales/purchase invoice instead of item transfer (innercompany transfer).
         // [SCENARIO] Use Qty. to receive = 1 instead of full quantity.
         Initialize();
+
+        BETFNLibrarySales.UpdateReturnReceiptOnCrMemoSalesSetup(true);
 
         // [GIVEN] Create sales return order.
         BETFNLibrarySales.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader, true, false);
@@ -550,6 +557,9 @@ codeunit 92020 "BET FN Transfer Customer"
 
         // Single instance buffer must be empty
         TestIfBufferIsEmpty();
+
+        // teardown
+        BETFNLibrarySales.UpdateReturnReceiptOnCrMemoSalesSetup(false);
     end;
 
     [Test]
@@ -563,6 +573,8 @@ codeunit 92020 "BET FN Transfer Customer"
         // [FEATURE] [Sales] [transfer-customer]
         // [SCENARIO] Create sales return order for transfer customer with whse. receipt. Post whse. receipt.
         Initialize();
+
+        BETFNLibrarySales.UpdateReturnReceiptOnCrMemoSalesSetup(true);
 
         // [GIVEN] Create sales order
         BETFNLibrarySales.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader, false, false);
@@ -593,6 +605,9 @@ codeunit 92020 "BET FN Transfer Customer"
 
         // Single instance buffer must be empty
         TestIfBufferIsEmpty();
+
+        // teardown
+        BETFNLibrarySales.UpdateReturnReceiptOnCrMemoSalesSetup(false);
     end;
 
     [Test]
@@ -608,6 +623,8 @@ codeunit 92020 "BET FN Transfer Customer"
         // [SCENARIO] Create sales return order for transfer customer. Post Sales shipment and transfer via sales/purchase invoice instead of item transfer (innercompany transfer).
         // [SCENARIO] Use warehouse receipt.
         Initialize();
+
+        BETFNLibrarySales.UpdateReturnReceiptOnCrMemoSalesSetup(true);
 
         // [GIVEN] Create sales return order.
         BETFNLibrarySales.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader, true, false);
@@ -639,6 +656,9 @@ codeunit 92020 "BET FN Transfer Customer"
 
         // Single instance buffer must be empty
         TestIfBufferIsEmpty();
+
+        // teardown
+        BETFNLibrarySales.UpdateReturnReceiptOnCrMemoSalesSetup(false);
     end;
 
     [Test]
@@ -702,6 +722,8 @@ codeunit 92020 "BET FN Transfer Customer"
         // [SCENARIO] The difference between defined quantity and inventory should be posted via positive/negative adjustments instead of a regular transfer posting.
         Initialize();
 
+        BETFNLibrarySales.UpdateReturnReceiptOnCrMemoSalesSetup(true);
+
         // [GIVEN] Create sales order
         BETFNLibrarySales.CreateSalesReturnOrderForTransferCustomer_FN(SalesHeader, false, false);
 
@@ -763,6 +785,9 @@ codeunit 92020 "BET FN Transfer Customer"
 
         // Single instance buffer must be empty
         TestIfBufferIsEmpty();
+
+        // teardown
+        BETFNLibrarySales.UpdateReturnReceiptOnCrMemoSalesSetup(false);
     end;
 
     [Test]
