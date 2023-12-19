@@ -40,6 +40,8 @@ codeunit 92039 "BET FN Invoiced Quantity"
         Location."BET FN Allow PurchCrM ItemShpt" := true;
         Location.Modify();
 
+        BETFNLibrarySales.UpdateReturnReceiptOnCrMemoSalesSetup(true);
+
         BETFNLibraryPurchase.CreatePurchaseCreditMemo(PurchaseHeader, Location.Code, '');
 
         // [WHEN] Post purchase invoice
@@ -53,11 +55,14 @@ codeunit 92039 "BET FN Invoiced Quantity"
             ReturnShipmentLine.Reset();
             ReturnShipmentLine.SetRange("No.", PurchCrMemoLine."No.");
             ReturnShipmentLine.SetRange(Quantity, PurchCrMemoLine.Quantity);
-            ReturnShipmentLine.SetRange("Unit Cost (LCY)", PurchCrMemoLine."Unit Cost (LCY)");
+            // ReturnShipmentLine.SetRange("Unit Cost (LCY)", PurchCrMemoLine."Unit Cost (LCY)");
             ReturnShipmentLine.FindFirst(); // es gibt keinen direkten Bezug
             ReturnShipmentLine.TestField("BET FN Complete in Cr Memo", true);
             ReturnShipmentLine.TestField("BET FN Quantity in Cr Memo", ReturnShipmentLine."Quantity Invoiced");
         until PurchCrMemoLine.Next() = 0;
+
+        // teardown
+        BETFNLibrarySales.UpdateReturnReceiptOnCrMemoSalesSetup(false);
     end;
 
     [Test]

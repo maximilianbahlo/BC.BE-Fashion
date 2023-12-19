@@ -338,6 +338,7 @@ codeunit 92017 "BET FN Warehouse"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure UpdateAddressOnWhseShipment()
     var
         Location: Record Location;
