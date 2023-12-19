@@ -385,6 +385,18 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup_LT."IN ORDERS Date Not Valid", ErrorText_L, INORDERSHeader_PT.FieldCaption("First Delivery Date"));
         end;
 
+        //Check Last Delivery Date
+        If INORDERSHeader_PT."Last Delivery Date" <> '' then begin
+            DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INORDERSHeader_PT."Last Delivery Date");
+            If StrLen(INORDERSHeader_PT."Last Delivery Date") = 8 then
+                INORDERSHeader_PT."Last Delivery Date (internal)" := DateBuffer_L
+            else begin
+                INORDERSHeader_PT."Has Error" := true;
+                ErrorText_L := StrSubstNo(NotValidErr, INORDERSHeader_PT.FieldCaption("Last Delivery Date"), INORDERSHeader_PT."Last Delivery Date");
+                EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN ORDERS Header", INORDERSHeader_PT."No.", 0, EDIErrorCodesSetup_LT."IN ORDRSP Date not valid", ErrorText_L, INORDERSHeader_PT.FieldCaption("Last Delivery Date"));
+            end;
+        end;
+
         //GLN Käufer - - muss gefunden werden, darüber wird EDI Partner ermittelt
         GetEDIParticipantCustomerGLN(INORDERSHeader_PT, EDIErrorCodesSetup_LT, Customer_LT, Parameter_L);
 
@@ -811,7 +823,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         SalesHeader_PT."BET FN Source Type" := Database::"BET FN IN ORDERS Header";
         SalesHeader_PT."BET FN Source Subtype" := 0;
         SalesHeader_PT."BET FN Source No" := INORDERSHeader_PT."No.";
-
+        OnCrtSlsHdrFromINORDEROnBeforeSalesHeaderModify(SalesHeader_PT, INORDERSHeader_PT);
         SalesHeader_PT.Modify();
     end;
 
@@ -1008,6 +1020,11 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetPArticipantConsigneeGLN(var INORDERSHeader: Record "BET FN IN ORDERS Header"; var Parameter: Code[10]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCrtSlsHdrFromINORDEROnBeforeSalesHeaderModify(var SalesHeader: Record "Sales Header"; BETFNINORDERSHeader: Record "BET FN IN ORDERS Header")
     begin
     end;
 }
