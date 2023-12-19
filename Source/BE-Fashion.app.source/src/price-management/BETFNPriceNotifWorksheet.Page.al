@@ -8,6 +8,7 @@ page 5407571 "BET FN Price Notif. Worksheet"
     UsageCategory = None;
     Caption = 'Price Notification Worksheet';
     PageType = Worksheet;
+    AnalysisModeEnabled = false;
     SourceTable = "BET FN Price Notif. Buffer";
 
     layout

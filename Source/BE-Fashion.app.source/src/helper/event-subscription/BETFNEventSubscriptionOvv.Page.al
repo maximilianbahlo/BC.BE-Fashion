@@ -11,6 +11,7 @@ page 5079203 "BET FN Event Subscription Ovv"
     Caption = 'Event Subscription Overview';
     Editable = false;
     PageType = Worksheet;
+    AnalysisModeEnabled = false;
     SourceTable = "BET FN Event Subscription Buf";
     SourceTableTemporary = true;
 

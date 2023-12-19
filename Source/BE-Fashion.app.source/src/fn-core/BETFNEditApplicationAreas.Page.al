@@ -2,6 +2,7 @@ page 5232565 "BET FN Edit Application Areas"
 {
     Caption = 'Edit Application Areas';
     PageType = Worksheet;
+    AnalysisModeEnabled = false;
     SourceTable = "Application Area Setup";
     UsageCategory = None;
     ApplicationArea = All;

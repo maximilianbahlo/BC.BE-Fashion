@@ -9,6 +9,7 @@ page 5407513 "BET FN Scnp Whse Shpt StatsDtl"
     Caption = 'Scanpage WS Statistic Details';
     Editable = false;
     PageType = Worksheet;
+    AnalysisModeEnabled = false;
     SourceTable = "Warehouse Shipment Line";
 
     layout

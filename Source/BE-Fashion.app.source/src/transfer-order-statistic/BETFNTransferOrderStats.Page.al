@@ -13,6 +13,7 @@ page 5407540 "BET FN Transfer Order Stats"
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = Worksheet;
+    AnalysisModeEnabled = false;
     SourceTable = "BET FN Transfer Order Stats";
 
     layout

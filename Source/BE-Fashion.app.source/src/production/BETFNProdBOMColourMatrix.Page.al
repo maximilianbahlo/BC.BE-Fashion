@@ -14,6 +14,7 @@ page 5079336 "BET FN Prod BOM Colour Matrix"
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Worksheet;
+    AnalysisModeEnabled = false;
     SourceTable = "Production BOM Line";
     SourceTableView = sorting(Type, "No.")
                       where(Type = const(Item));

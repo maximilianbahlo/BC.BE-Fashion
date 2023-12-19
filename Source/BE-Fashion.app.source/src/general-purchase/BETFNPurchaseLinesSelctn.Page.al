@@ -16,6 +16,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = Worksheet;
+    AnalysisModeEnabled = false;
     SourceTable = "Purchase Line";
     UsageCategory = ReportsAndAnalysis;
 

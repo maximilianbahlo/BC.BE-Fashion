@@ -11,6 +11,7 @@ page 5232647 "BET FN Process Chain"
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Worksheet;
+    AnalysisModeEnabled = false;
     SourceTable = "BET FN Process Chain Header";
 
     layout

@@ -10,6 +10,7 @@ page 5079295 "BET FN Distribution Shipment D"
     UsageCategory = Lists;
     Caption = 'Distribution Shipment Date';
     PageType = Worksheet;
+    AnalysisModeEnabled = false;
     PopulateAllFields = true;
     SourceTable = "BET FN Distribution Hdr Sale";
 

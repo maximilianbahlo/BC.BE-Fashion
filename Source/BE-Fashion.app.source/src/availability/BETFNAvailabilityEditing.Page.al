@@ -14,6 +14,7 @@ page 5079457 "BET FN Availability Editing"
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Worksheet;
+    AnalysisModeEnabled = false;
     SourceTable = "BET FN Availability Matrix Ln";
     SourceTableTemporary = true;
     SourceTableView = sorting("Source Type", "Source Document Type", "Source Document No.", "Item No.", "Size Run", Colour, "Line No.")

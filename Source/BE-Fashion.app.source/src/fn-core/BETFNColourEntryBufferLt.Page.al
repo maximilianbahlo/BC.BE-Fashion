@@ -14,6 +14,7 @@ page 5232599 "BET FN Colour Entry Buffer Lt"
     LinksAllowed = false;
     ModifyAllowed = false;
     PageType = Worksheet;
+    AnalysisModeEnabled = false;
     ShowFilter = false;
     SourceTable = "BET FN Colour Entry Buffer";
     SourceTableTemporary = true;

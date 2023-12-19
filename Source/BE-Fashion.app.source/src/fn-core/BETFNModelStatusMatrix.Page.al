@@ -13,6 +13,7 @@ page 5138690 "BET FN Model Status Matrix"
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Worksheet;
+    AnalysisModeEnabled = false;
     SourceTable = "BET FN Model Proc Tmplt Ln";
     UsageCategory = ReportsAndAnalysis;
 

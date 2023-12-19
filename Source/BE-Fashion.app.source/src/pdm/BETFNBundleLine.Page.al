@@ -9,6 +9,7 @@ page 5079218 "BET FN Bundle Line"
     AutoSplitKey = true;
     Caption = 'Bundle Line';
     PageType = Worksheet;
+    AnalysisModeEnabled = false;
     SourceTable = "BET FN Bundle Line";
 
     layout

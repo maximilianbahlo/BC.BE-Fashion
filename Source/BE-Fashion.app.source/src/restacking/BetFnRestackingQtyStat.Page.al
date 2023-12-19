@@ -9,6 +9,7 @@ page 5594121 "BET FN Restacking Qty. Stat."
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = Worksheet;
+    AnalysisModeEnabled = false;
     SourceTable = "BET FN Restacking Stat. Temp";
     SourceTableTemporary = true;
     ApplicationArea = All;

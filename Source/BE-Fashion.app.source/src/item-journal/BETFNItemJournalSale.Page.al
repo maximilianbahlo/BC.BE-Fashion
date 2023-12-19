@@ -10,6 +10,7 @@ page 5079404 "BET FN Item Journal Sale"
     DataCaptionFields = "Journal Batch Name";
     DelayedInsert = true;
     PageType = Worksheet;
+    AnalysisModeEnabled = false;
     SaveValues = true;
     SourceTable = "Item Journal Line";
     UsageCategory = Tasks;

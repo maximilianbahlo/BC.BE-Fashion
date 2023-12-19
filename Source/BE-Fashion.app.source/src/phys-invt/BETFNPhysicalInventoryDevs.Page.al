@@ -13,6 +13,7 @@ page 5407534 "BET FN Physical Inventory Devs"
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = Worksheet;
+    AnalysisModeEnabled = false;
     SourceTable = "BET FN Temporary Phys Invt Dev";
     SourceTableTemporary = true;
 

@@ -14,6 +14,7 @@ page 5079419 "BET FN Prod BOM Size Matrix"
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Worksheet;
+    AnalysisModeEnabled = false;
     SourceTable = "BET FN Prod BOM Mtx Buf";
 
     SourceTableTemporary = true;

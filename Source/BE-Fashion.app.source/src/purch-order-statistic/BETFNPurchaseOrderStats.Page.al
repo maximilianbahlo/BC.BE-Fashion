@@ -12,6 +12,7 @@ page 5232539 "BET FN Purchase Order Stats"
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = Worksheet;
+    AnalysisModeEnabled = false;
     SourceTable = "BET FN Purchase Order Stats";
 
     layout

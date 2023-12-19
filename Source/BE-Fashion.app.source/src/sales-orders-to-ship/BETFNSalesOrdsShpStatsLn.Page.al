@@ -11,6 +11,7 @@ page 5232548 "BET FN Sales Ords Shp Stats Ln"
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = Worksheet;
+    AnalysisModeEnabled = false;
     SourceTable = "BET FN Sales Ords Shp Stats";
     SourceTableView = sorting("Sell-to Customer No.");
 

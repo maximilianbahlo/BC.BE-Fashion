@@ -7,6 +7,7 @@ page 5594135 "BET FN Ext. Doc. Statistic"
     InsertAllowed = false;
     LinksAllowed = false;
     PageType = Worksheet;
+    AnalysisModeEnabled = false;
     ShowFilter = false;
     SourceTable = "BET FN Ext. Doc. Stat. Buffer";
     SourceTableTemporary = true;
