@@ -8,7 +8,6 @@ page 5232667 "BET FN Generic Matrix"
     Caption = 'Generic Matrix';
     UsageCategory = Administration;
     PageType = Worksheet;
-    AnalysisModeEnabled = false;
     SourceTable = "BET FN Generic Matrix";
     SourceTableTemporary = true;
 

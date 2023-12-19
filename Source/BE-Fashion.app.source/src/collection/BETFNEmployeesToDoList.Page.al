@@ -7,7 +7,6 @@ page 5079439 "BET FN Employees To Do List"
     ApplicationArea = All;
     Caption = 'Employees To Do List';
     PageType = Worksheet;
-    AnalysisModeEnabled = false;
     SaveValues = true;
     SourceTable = "Salesperson/Purchaser";
     UsageCategory = Tasks;

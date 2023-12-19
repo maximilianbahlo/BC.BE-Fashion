@@ -2,7 +2,6 @@ page 5581068 "BET FN Package Pre. Matrix"
 {
     Caption = 'Package Preacquisition Matrix';
     PageType = Worksheet;
-    AnalysisModeEnabled = false;
     SourceTable = "BET FN Package Preacqu. Matrix";
     InsertAllowed = false;
     DeleteAllowed = false;

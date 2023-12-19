@@ -13,7 +13,6 @@ page 5232625 "BET FN Price Mgt Matrix"
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Worksheet;
-    AnalysisModeEnabled = false;
     SourceTable = "BET FN Matrix Buffer";
     SourceTableTemporary = true;
     ApplicationArea = All;

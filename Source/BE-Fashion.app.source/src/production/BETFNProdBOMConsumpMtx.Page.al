@@ -13,7 +13,6 @@ page 5079427 "BET FN Prod BOM Consump Mtx"
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Worksheet;
-    AnalysisModeEnabled = false;
     SourceTable = "BET FN Prod BOM Mtx Buf";
     UsageCategory = None;
     SourceTableView = where("Line Type" = const(Component));

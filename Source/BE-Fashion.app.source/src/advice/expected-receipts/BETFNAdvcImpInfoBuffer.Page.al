@@ -8,7 +8,6 @@ page 5407735 "BET FN Advc Imp Info Buffer"
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = Worksheet;
-    AnalysisModeEnabled = false;
     SourceTable = "BET FN Advc Info Buffer MDE";
     SourceTableTemporary = true;
     SourceTableView = sorting("Expected Receipt Date");

@@ -8,7 +8,6 @@ page 5407584 "BET FN Plan Doc Lvl Layout"
     Caption = 'Planning Document Level Layout';
     DataCaptionFields = "Planning Document No.", "Planning Document Level Index";
     PageType = Worksheet;
-    AnalysisModeEnabled = false;
     SourceTable = "BET FN Planning Document Level";
     UsageCategory = None;
     DeleteAllowed = false;

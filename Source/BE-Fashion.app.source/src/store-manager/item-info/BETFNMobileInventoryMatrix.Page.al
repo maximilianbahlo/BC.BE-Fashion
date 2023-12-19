@@ -8,7 +8,6 @@ page 5232708 "BET FN Mobile Inventory Matrix"
     Caption = 'Inventory Matrix';
     DeleteAllowed = false;
     PageType = Worksheet;
-    AnalysisModeEnabled = false;
     PromotedActionCategories = 'New,Process,Report,Keep in Stock Qty.';
     SourceTable = "BET FN Inventory Matrix";
     UsageCategory = None;

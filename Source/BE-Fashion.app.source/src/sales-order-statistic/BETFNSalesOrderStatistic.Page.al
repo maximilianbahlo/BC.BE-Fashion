@@ -9,7 +9,6 @@ page 5232541 "BET FN Sales Order Statistic"
     Caption = 'Sales Order Statistic';
     Editable = false;
     PageType = Worksheet;
-    AnalysisModeEnabled = false;
     SourceTable = "BET FN Sales Order Statistic";
     SourceTableView = sorting("Document No.", "Sell-to Customer No.");
 

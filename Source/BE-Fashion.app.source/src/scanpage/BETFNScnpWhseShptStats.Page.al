@@ -10,7 +10,6 @@ page 5407512 "BET FN Scnp Whse Shpt Stats"
     UsageCategory = Lists;
     Caption = 'Scanpage WS Statistic';
     PageType = Worksheet;
-    AnalysisModeEnabled = false;
 
     layout
     {

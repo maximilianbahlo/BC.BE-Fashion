@@ -12,7 +12,6 @@ page 5079368 "BET FN Transfer Line Matrix"
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Worksheet;
-    AnalysisModeEnabled = false;
     SourceTable = "BET FN Matrix Buffer";
     UsageCategory = None;
     ApplicationArea = All;

@@ -11,7 +11,6 @@ page 5594085 "BET FN Inventory Val. Buffer"
     InsertAllowed = false;
     LinksAllowed = false;
     PageType = Worksheet;
-    AnalysisModeEnabled = false;
     SourceTable = "BET FN Inventory Val. Buffer";
     SourceTableTemporary = true;
     ApplicationArea = All;

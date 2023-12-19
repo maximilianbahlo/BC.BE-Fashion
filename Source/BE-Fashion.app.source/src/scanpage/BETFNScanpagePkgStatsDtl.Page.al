@@ -9,7 +9,6 @@ page 5407515 "BET FN Scanpage Pkg Stats Dtl"
     Caption = 'Scanpage Pack. Statistic Det.';
     Editable = false;
     PageType = Worksheet;
-    AnalysisModeEnabled = false;
     SourceTable = "BET FN Package Line";
 
     layout

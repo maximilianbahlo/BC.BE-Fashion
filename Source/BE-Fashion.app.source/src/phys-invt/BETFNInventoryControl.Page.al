@@ -8,7 +8,6 @@ page 5407533 "BET FN Inventory Control"
     UsageCategory = Lists;
     Caption = 'Inventory Control';
     PageType = Worksheet;
-    AnalysisModeEnabled = false;
     SourceTable = "BET FN Inventory Control";
 
     layout

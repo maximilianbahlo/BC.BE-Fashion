@@ -14,7 +14,6 @@ page 5232545 "BET FN Item Availability Mtx"
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Worksheet;
-    AnalysisModeEnabled = false;
     SourceTable = "BET FN Whole Sale Availability";
     SourceTableView = sorting("Line No.");
     UsageCategory = None;

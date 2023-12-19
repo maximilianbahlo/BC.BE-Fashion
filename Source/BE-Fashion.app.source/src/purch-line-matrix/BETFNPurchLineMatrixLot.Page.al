@@ -19,7 +19,6 @@ page 5079373 "BET FN Purch Line Matrix Lot"
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = Worksheet;
-    AnalysisModeEnabled = false;
     SourceTable = "BET FN Matrix Buffer";
     SourceTableTemporary = true;
     UsageCategory = None;

@@ -13,7 +13,6 @@ page 5232549 "BET FN Sales Ords Shp StatsDtl"
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = Worksheet;
-    AnalysisModeEnabled = false;
     SourceTable = "BET FN Sales Ord Shp Stats Dtl";
 
     layout

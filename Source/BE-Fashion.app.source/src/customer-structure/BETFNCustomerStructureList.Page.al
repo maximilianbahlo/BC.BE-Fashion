@@ -11,7 +11,6 @@ page 5407529 "BET FN Customer Structure List"
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = Worksheet;
-    AnalysisModeEnabled = false;
     SourceTable = "BET FN Customer Structure Buf";
     UsageCategory = Documents;
     SourceTableTemporary = true;

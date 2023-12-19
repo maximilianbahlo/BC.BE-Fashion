@@ -11,7 +11,6 @@ page 5407749 "BET FN Item Cost Tracing"
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = Worksheet;
-    AnalysisModeEnabled = false;
     SourceTable = "Average Cost Calc. Overview";
     SourceTableTemporary = true;
 

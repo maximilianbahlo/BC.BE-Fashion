@@ -17,7 +17,6 @@ page 5079331 "BET FN Sales Line Matrix"
     Caption = 'Sales Line Matrix';
     DataCaptionFields = "Document Type", "Document No.";
     PageType = Worksheet;
-    AnalysisModeEnabled = false;
     SourceTable = "BET FN Sales Line Matrix";
 
     layout
