@@ -352,6 +352,8 @@ codeunit 92017 "BET FN Warehouse"
         Initialize();
         LibrarySales.SetStockoutWarning(false);
 
+        BETFNHelpersSetup.DisableUnitPriceCheckInSalesDocument();
+
         // [GIVEN] Create sales order with warehouse shipment.
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
         BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
@@ -377,6 +379,9 @@ codeunit 92017 "BET FN Warehouse"
         Assert.AreEqual(SalesHeader."Ship-to City", WarehouseShipmentHeader."BET FN Ship To City", '');
         Assert.AreEqual(SalesHeader."Ship-to Post Code", WarehouseShipmentHeader."BET FN Ship To Posting Code", '');
         Assert.AreEqual(SalesHeader."Ship-to Country/Region Code", WarehouseShipmentHeader."BET FN Ship To Cntry Rgn Code", '');
+
+        // teardown
+        BETFNHelpersSetup.EnableUnitPriceCheckInSalesDocument();
     end;
 
     #region helpers

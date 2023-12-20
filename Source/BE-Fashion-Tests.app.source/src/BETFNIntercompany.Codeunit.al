@@ -31,7 +31,7 @@ codeunit 92009 "BET FN Intercompany"
     begin
         // beterna SKe 17.06.2019
         // [FEATURE] [Sales] [intercompany]
-        // [SCENARIO] Anlage & Freigabe eines Verkaufsauftrags, Prüfung ob IC Inbox im Zielmandanten erstellt wird.
+        // [SCENARIO] Creation and release of a Sales Order. Check if IC Inbox is created in IC Target Company.
 
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
@@ -39,21 +39,21 @@ codeunit 92009 "BET FN Intercompany"
         // [GIVEN] FN Test Setup.
         Initialize();
 
-        // [GIVEN] Eigenen IC Partnercode in Firmendaten aktualisieren
+        // [GIVEN] Update own IC Partner Code in Company Information
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
-        CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Eigener Code, 2 Code des Partners
+        CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Own Code, 2 Partner Code
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner.Code);
 
-        // [WHEN] Auftrag anlegen und freigeben
+        // [WHEN] Create Sales Order and release
         BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, ICPartner."Customer No.");
-        LibrarySales.ReleaseSalesDocument(SalesHeader); // erstellt IC Outbox und kopiert diese in Zielmandanten als IC Inbox
+        LibrarySales.ReleaseSalesDocument(SalesHeader); // creates IC Outbox Transaction and copies it to target company as IC Inbox Transaction
 
-        // [THEN] IC Inbox Transaktionmuss existieren
+        // [THEN] IC Inbox Transaction must exist
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
         if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", SalesHeader."No.") then
-            Error('IC Inbox nicht gefunden');
+            Error('IC Inbox not found');
 
-        // [THEN] IC Status muss "Pending" sein
+        // [THEN] IC Status must be "Pending"
         SalesHeader.Get(SalesHeader."Document Type", SalesHeader."No.");
         SalesHeader.TestField("IC Status", SalesHeader."IC Status"::Pending);
 
@@ -78,36 +78,36 @@ codeunit 92009 "BET FN Intercompany"
     begin
         // beterna SKe 17.06.2019
         // [FEATURE] [Sales] [intercompany]
-        // [SCENARIO] Anlage & Freigabe eines Verkaufsauftrags, Verarbeitung IC Inbox im Zielmandanten, Prüfen ob EK-Bestellung erstellt wurde.
+        // [SCENARIO] Creation and release of a Sales Order. Process IC Inbox in target company. Check if Purchase Order has been created.
 
         // [GIVEN] FN Test Setup.
         Initialize();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
-        // [GIVEN] Lagerorort anlegen
+        // [GIVEN] Create Location
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
 
-        // [GIVEN] Eigenen IC Partnercode in Firmendaten aktualisieren
-        CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Eigener Code, 2 Code des Partners
+        // [GIVEN] Update own IC Partner Code in Company Information
+        CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Own Code, 2 Partner Code
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner.Code);
 
-        // [GIVEN] Verkaufsauftrag anlegen und freigeben
+        // [GIVEN] Create Sales Order and release
         BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, ICPartner."Customer No.");
-        LibrarySales.ReleaseSalesDocument(SalesHeader); // erstellt IC Outbox und kopiert diese in Zielmandanten als IC Inbox
+        LibrarySales.ReleaseSalesDocument(SalesHeader); // creates IC Outbox Transaction and copies it to target company as IC Inbox Transaction
         SalesHeader.Get(SalesHeader."Document Type", SalesHeader."No.");
         SalesHeader.TestField("IC Status", SalesHeader."IC Status"::Pending);
 
-        // [WHEN] IC Inbox verarbeiten
+        // [WHEN] Process IC Inbox
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
         FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::Order, SalesHeader."No.");
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
-        // [THEN] Handled IC Inbox Transaktion finden
+        // [THEN] Find Handled IC Inbox
         if not FindHandledInboxTransaction(HandledICInboxTrans, ICPartner.Code, Enum::"IC Transaction Document Type"::Order, SalesHeader."No.") then
             Error('Handled IC Inbox nicht gefunden');
 
-        // [THEN] Erstellte Einkaufsbestellung prüfen
+        // [THEN] Check created Purchase Order
         PurchaseHeader.Reset();
         PurchaseHeader.SetRange("BET FN Intercompany Dest Subt", SalesHeader."Document Type");
         PurchaseHeader.SetRange("BET FN Intercompany Dest No", SalesHeader."No.");
@@ -150,32 +150,32 @@ codeunit 92009 "BET FN Intercompany"
     begin
         // beterna SKe 17.06.2019
         // [FEATURE] [Sales] [intercompany]
-        // [SCENARIO] Anlage & Freigabe eines Verkaufsauftrags, Verarbeitung IC Inbox im Zielmandanten, Prüfen ob EK-Bestellung erstellt wurde.
-        // [SCENARIO] Ändern des VK-Auftrages -> Prüfen, ob EK-Bestellung aktualisiert wurde
+        // [SCENARIO] Creation and release of a Sales Order. Process IC Inbox in target company. Check if Purchase Order has been created.
+        // [SCENARIO] Modify Sales Order -> Check if Purchase Order has been modified.
 
         // [GIVEN] FN Test Setup.
         Initialize();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
-        // [GIVEN] Auftrag anlegen und freigeben
+        // [GIVEN] Create Sales Order and release
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
 
-        // Eigenen IC Partnercode in Firmendaten aktualisieren
-        CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Eigener Code, 2 Code des Partners
+        // Update own IC Partner Code in Company Information
+        CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Own Code, 2 Partner Code
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner.Code);
 
         BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, ICPartner."Customer No.");
-        LibrarySales.ReleaseSalesDocument(SalesHeader); // erstellt IC Outbox und kopiert diese in Zielmandanten als IC Inbox
+        LibrarySales.ReleaseSalesDocument(SalesHeader); // creates IC Outbox Transaction and copies it to target company as IC Inbox Transaction
         SalesHeader.Get(SalesHeader."Document Type", SalesHeader."No.");
         SalesHeader.TestField("IC Status", SalesHeader."IC Status"::Pending);
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
-        // [GIVEN] IC Inbox verarbeiten
+        // [GIVEN] Process IC Inbox
         if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::Order, SalesHeader."No.") then
-            Error('IC Inbox nicht gefunden');
+            Error('IC Inbox not found');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
-        // [GIVEN] Auftrag zurücksetzen und Auftragszeilen mit neuen Mengen und Preisen aktualisieren
+        // [GIVEN] Reset Sales Order and update Sales Order Lines with new Quantities and Prices
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner.Code);
         SalesHeader.Get(SalesHeader."Document Type", SalesHeader."No.");
         LibrarySales.ReopenSalesDocument(SalesHeader);
@@ -185,24 +185,24 @@ codeunit 92009 "BET FN Intercompany"
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         if SalesLine.FindSet() then
             repeat
-                // Mengen verdoppeln und Preise halbieren
+                // Double quantities and halve prices
                 SalesLine.Validate(Quantity, SalesLine.Quantity * 2);
                 SalesLine.Validate("Unit Price", Round(SalesLine."Unit Price" / 2));
                 SalesLine.Modify();
             until SalesLine.Next() = 0;
 
-        // [GIVEN] Letzte Auftragszeile löschen -> Bestellzeile muss gelöscht werden.
+        // [GIVEN] Delete last Sales Order Line -> Purchase Order Line must be deleted.
         LastLineNo := SalesLine."Line No.";
         SalesLine.Delete(true);
 
-        // [WHEN] Verkaufsauftrag erneut freigeben und IC Inbox Transaktion verarbeiten
+        // [WHEN] Re-release sales order and process IC Inbox transaction
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
         if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::Order, SalesHeader."No.") then
-            Error('IC Inbox nicht gefunden');
+            Error('IC Inbox not found');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
-        // [THEN] Aktualisierung prüfen: Bestellzeilen müssen zu Auftragszeilen passen
+        // [THEN] Check update: Purchase order lines must match sales order lines
         SalesLine.Reset();
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.SetRange("Document No.", SalesHeader."No.");
@@ -220,7 +220,7 @@ codeunit 92009 "BET FN Intercompany"
                 PurchaseLine.TestField("Line Discount %", SalesLine."Line Discount %");
             until SalesLine.Next() = 0;
 
-        // [THEN] Bestellzeile zur gelöschten Auftragszeile darf nicht mehr existieren
+        // [THEN] Purchasing order line for the deleted sales order line must no longer exist
         PurchaseLine.Reset();
         PurchaseLine.SetRange("BET FN Intercompany Dest Subt", SalesLine."Document Type");
         PurchaseLine.SetRange("BET FN Intercompany Dest No", SalesLine."Document No.");
@@ -246,26 +246,26 @@ codeunit 92009 "BET FN Intercompany"
     begin
         // beterna SKe 26.06.2019
         // [FEATURE] [Sales] [intercompany] [Invoice]
-        // [SCENARIO] Verkaufsauftrag buchen (liefern/fakturieren). Prüfen, Einkaufslieferung/-rechnung gebucht worden sind.
+        // [SCENARIO] Post Sales Order (Ship/Invoice). Check if Purchase Receipt and Purchase Invoice have been posted.
 
         // [GIVEN] FN Test Setup.
         Initialize();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
-        // [GIVEN] Verkaufsauftrag anlegen und IC Inboxtransaktion verarbeiten
-        // Eigenen IC Partnercode in Firmendaten aktualisieren
+        // [GIVEN] Create Sales Order and IC Inbox Transaction.
+        // Update own IC Partner Code in Company Information
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, true);
-        CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Eigener Code, 2 Code des Partners
+        CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Own Code, 2 Partner Code
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner.Code);
 
         BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, ICPartner."Customer No.");
-        LibrarySales.ReleaseSalesDocument(SalesHeader); // erstellt IC Outbox und kopiert diese in Zielmandanten als IC Inbox
+        LibrarySales.ReleaseSalesDocument(SalesHeader); // creates IC Outbox Transaction and copies it to target company as IC Inbox Transaction
         if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::Order, SalesHeader."No.") then
             Error('IC Inbox Auftragsfreigabe nicht gefunden');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
-        // [WHEN] Auftrag buchen (liefern/fakturieren)
+        // [WHEN] Post Sales Order (Ship/Invoice)
         SalesLine.Reset();
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.SetRange("Document No.", SalesHeader."No.");
@@ -276,11 +276,11 @@ codeunit 92009 "BET FN Intercompany"
         until SalesLine.Next() = 0;
         SalesHeader.Get(SalesHeader."Document Type", SalesHeader."No.");
 
-        // [THEN] Auftrag darf sich nicht buchen lassen
+        // [THEN] Sales Order cannot be posted
 
         asserterror LibrarySales.PostSalesDocument(SalesHeader, true, true);
         //if copystr(GETLASTERRORTEXT, 1, 20) <> copystr(Text001Msg, 1, 20) then
-        //    Error('IC wird für direkte Verkaufsauftragsbuchun', copystr(GETLASTERRORTEXT, 1, 20), copystr(Text001, 1, 20));
+        //    Error('IC wird für direkte Verkaufsauftragsbuchung', copystr(GETLASTERRORTEXT, 1, 20), copystr(Text001, 1, 20));
 
         // teardown
         LibraryPriceCalculation.DisableExtendedPriceCalculation();
@@ -304,28 +304,28 @@ codeunit 92009 "BET FN Intercompany"
     begin
         // beterna SKe 17.06.2019
         // [FEATURE] [Sales] [intercompany]
-        // [SCENARIO] Verkaufsauftrag mit WA anlegen und WA buchen. Prüfen, ob Wareneingang erstellt wird
+        // [SCENARIO] Create Sales Order with Warehouse Shipment. Post Warehouse Shipment. Check, if Warehouse Receipt is created.
 
         // [GIVEN] FN Test Setup.
         Initialize();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
-        // [GIVEN] Verkaufsauftrag anlegen und IC Inboxtransaktion verarbeiten
-        // Eigenen IC Partnercode in Firmendaten aktualisieren
+        // [GIVEN] Create Sales Order and process IC Inbox Transaction.
+        // Update own IC Partner Code in Company Information
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, true);
-        CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Eigener Code, 2 Code des Partners
+        CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Own Code, 2 Partner Code
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner.Code);
 
-        // Auftrag anlegen und freigeben
+        // Create Sales Order and release
         BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, ICPartner."Customer No.");
-        LibrarySales.ReleaseSalesDocument(SalesHeader); // erstellt IC Outbox und kopiert diese in Zielmandanten als IC Inbox
+        LibrarySales.ReleaseSalesDocument(SalesHeader); // creates IC Outbox Transaction and copies it to target company as IC Inbox Transaction
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner.Code);
         if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::Order, SalesHeader."No.") then
-            Error('IC Inbox nicht gefunden (VK-Auftrag)');
+            Error('IC Inbox not found (Sales Order)');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
-        // [GIVEN] WA anlegen und buchen
+        // [GIVEN] Create and post Warehouse Shipment
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
         NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), false);
 
@@ -338,13 +338,13 @@ codeunit 92009 "BET FN Intercompany"
         // Post Warehouse Document as Ship.
         ShipWarehouseShipmentDocument(SalesHeader."No.", 0, true);
 
-        // [WHEN] IC Inboxtransaktion für WA verarbeiten
+        // [WHEN] Process IC Inbox Transaction for Warehouse Shipment
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
         if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"BET FN Posted Shipment/Receipt", GetSalesShipmentNo(SalesHeader)) then
-            Error('IC Inbox nicht gefunden (WA)');
+            Error('IC Inbox not found (Warehouse Shipment)');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
-        // [THEN] Wareneingang für EK-Bestellung muss gebucht worden sein
+        // [THEN] Warehouse Receipt for Purchase Order must be posted
         SalesLine.Reset();
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.SetRange("Document No.", SalesHeader."No.");
@@ -396,31 +396,31 @@ codeunit 92009 "BET FN Intercompany"
     begin
         // beterna SKe 24.06.2019
         // [FEATURE] [Sales] [intercompany] [Invoice]
-        // [SCENARIO] Verkaufsauftrag mit WA anlegen und WA buchen. VK-Rechnung erstellen und buchen. Prüfen, ob Geb. EK-Rechnung korrekt ist.
+        // [SCENARIO] Create Sales Order with Warehouse Shipment. Post Warehouse Shipment. Create Sales Invoice and post it. Check, if Posted Purchase Invoice is correct.
 
         // [GIVEN] FN Test Setup.
         Initialize();
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
-        // [GIVEN] Verkaufsauftrag anlegen und IC Inboxtransaktion verarbeiten
-        // Eigenen IC Partnercode in Firmendaten aktualisieren
+        // [GIVEN] Create Sales Order and process IC Inbox Transaction
+        // Update own IC Partner Code in Company Information
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, true);
-        CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Eigener Code, 2 Code des Partners
+        CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Own Code, 2 Partner Code
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner.Code);
 
-        // Auftrag anlegen und freigeben
+        // Create Sales Order and release
         BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, ICPartner."Customer No.");
-        LibrarySales.ReleaseSalesDocument(SalesHeader); // erstellt IC Outbox und kopiert diese in Zielmandanten als IC Inbox
+        LibrarySales.ReleaseSalesDocument(SalesHeader); // creates IC Outbox Transaction and copies it to target company as IC Inbox Transaction
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner.Code);
         if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::Order, SalesHeader."No.") then
-            Error('IC Inbox nicht gefunden');
+            Error('IC Inbox not found');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
         NoOfICInboxTransactions := GetNoOfICInboxTransactions();
         NoOfICOutboxTransactions := GetNoOfICOutboxTransactions();
 
-        // [GIVEN] WA mit Verkaufsrechnung anlegen und beide Belege buchen
+        // [GIVEN] Create Warehouse Shipment with Sales Invoice and post both documents
         BETFNLibrarySales.CreateTypeOfSendDocument_FN(BETFNTypeofSendDocument, 0, true, false, false, false);
         Customer.Get(SalesHeader."Sell-to Customer No.");
         Customer."BET FN Type Of Send Invoice" := BETFNTypeofSendDocument.Code;
@@ -437,32 +437,32 @@ codeunit 92009 "BET FN Intercompany"
         // Post Warehouse Document as Ship.
         ShipWarehouseShipmentDocument(SalesHeader."No.", 0, true);
 
-        // [GIVEN] 1. Eingangstransaktion für WA finden & verarbeiten
+        // [GIVEN] 1. Find IC Inbox Transaction for Warehouse Shipment and process it
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
         if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"BET FN Posted Shipment/Receipt", GetSalesShipmentNo(SalesHeader)) then
-            Error('IC Inbox nicht gefunden');
+            Error('IC Inbox not found');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
-        // [WHEN] 2. Eingangstransaktion für EK-Rechnung finden & verarbeiten
+        // [WHEN] 2. Find IC Inbox Transaction for Purchase Invoice and process it
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
         if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Invoice", GetSalesInvoiceNo(SalesHeader)) then
-            Error('IC Inbox nicht gefunden');
+            Error('IC Inbox not found');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
-        // [THEN] Geb. Verkaufsrechnung und Geb. Einkaufsrechnung müssen existeren
+        // [THEN] Posted Sales Invoice and Posted Purchase Invoice must exist
         SalesLine.Reset();
         SalesLine.SetRange("Document Type", SalesHeader."Document Type");
         SalesLine.SetRange("Document No.", SalesHeader."No.");
         if SalesLine.FindSet() then
             repeat
-                // [THEN] Prüfung zug. Geb. Verkaufsrechnungszeile
+                // [THEN] Check related Posted Sales Invoice
                 SalesInvoiceLine.Reset();
                 SalesInvoiceLine.SetRange("Order No.", SalesLine."Document No.");
                 SalesInvoiceLine.SetRange("Order Line No.", SalesLine."Line No.");
                 SalesInvoiceLine.FindFirst();
                 SalesInvoiceHeader.Get(SalesInvoiceLine."Document No.");
                 SalesInvoiceHeader.TestField("BET FN Intercompany Source Co", ICPartner."Inbox Details");
-                // [THEN] zug. Geb. Einkaufsrechnungszeile
+                // [THEN] Check related Posted Purchase Invoice
                 PurchInvLine.Reset();
                 PurchInvLine.SetRange("BET FN Posted Sales Doc No", SalesInvoiceLine."Document No.");
                 PurchInvLine.SetRange("BET FN Posted Sales Doc Ln No", SalesInvoiceLine."Line No.");
@@ -472,7 +472,7 @@ codeunit 92009 "BET FN Intercompany"
                 PurchInvLine.TestField("Inv. Discount Amount", SalesInvoiceLine."Inv. Discount Amount");
             until SalesLine.Next() = 0;
 
-        // [THEN] Es dürfen keine weiteren IC Inbox/Outbox Transaktionen bestehen, die ggf. erzeugt wurden (durch CRONUS-Standard IC).
+        // [THEN] There must be no further IC inbox/outbox transactions that may have been generated (by CRONUS standard IC).
         if NoOfICInboxTransactions <> GetNoOfICInboxTransactions() then
             Error('Zusätzliche IC Inbox Transaktion');
         if NoOfICOutboxTransactions <> GetNoOfICOutboxTransactions() then
@@ -504,23 +504,23 @@ codeunit 92009 "BET FN Intercompany"
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
-        // [GIVEN] Verkaufsauftrag anlegen und IC Inboxtransaktion verarbeiten
+        // [GIVEN] Create Sales Order and process IC Inbox Transaction
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
 
-        // Eigenen IC Partnercode in Firmendaten aktualisieren
-        CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Eigener Code, 2 Code des Partners
+        // Update own IC Partner Code in Company Information
+        CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Own Code, 2 Partner Code
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner.Code);
 
-        // Auftrag anlegen und freigeben
+        // Create Sales Order and release
         BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, ICPartner."Customer No.");
-        LibrarySales.ReleaseSalesDocument(SalesHeader); // erstellt IC Outbox und kopiert diese in Zielmandanten als IC Inbox
+        LibrarySales.ReleaseSalesDocument(SalesHeader); // creates IC Outbox Transaction and copies it to target company as IC Inbox Transaction
         SalesHeader.Get(SalesHeader."Document Type", SalesHeader."No.");
         SalesHeader.TestField("IC Status", SalesHeader."IC Status"::Pending);
 
-        // IC Inbox verarbeiten
+        // Process IC Inbox
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
         if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", SalesHeader."No.") then
-            Error('IC Inbox nicht gefunden');
+            Error('IC Inbox not found');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
         PurchaseHeader.Reset();
@@ -536,7 +536,7 @@ codeunit 92009 "BET FN Intercompany"
 
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
         if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", SalesHeader."No.") then
-            Error('IC Inbox nicht gefunden');
+            Error('IC Inbox not found');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
         // [THEN] Es darf keine neue IC Inbox zum Löschen des VK-Auftrags erzeugt worden sein (Endlosschleife)
@@ -585,9 +585,9 @@ codeunit 92009 "BET FN Intercompany"
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // [GIVEN] Einkaufsbestellung anlegen und IC Inboxtransaktion verarbeiten
-        // Eigenen IC Partnercode in Firmendaten aktualisieren
+        // Update own IC Partner Code in Company Information
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
-        CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Eigener Code, 2 Code des Partners
+        CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Own Code, 2 Partner Code
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner.Code);
 
         // [GIVEN] Einkaufsbestellung anlegen
@@ -633,16 +633,16 @@ codeunit 92009 "BET FN Intercompany"
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // [GIVEN] Einkaufsbestellung anlegen und freigeben
-        // Eigenen IC Partnercode in Firmendaten aktualisieren
+        // Update own IC Partner Code in Company Information
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
-        CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Eigener Code, 2 Code des Partners
+        CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Own Code, 2 Partner Code
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner.Code);
 
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, ICPartner."Vendor No.");
         SetReOrderType(PurchaseHeader);
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
 
-        // [WHEN] IC Inbox verarbeiten
+        // [WHEN] Process IC Inbox
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
         if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", PurchaseHeader."No.") then
             Error('IC Inbox EK-Bestellung nicht gefunden');
@@ -712,10 +712,10 @@ codeunit 92009 "BET FN Intercompany"
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
-        // [GIVEN] Einkaufsbestellung anlegen und freigeben, IC Inbox verarbeiten
-        // Eigenen IC Partnercode in Firmendaten aktualisieren
+        // [GIVEN] Einkaufsbestellung anlegen und freigeben, Process IC Inbox
+        // Update own IC Partner Code in Company Information
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
-        CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Eigener Code, 2 Code des Partners
+        CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Own Code, 2 Partner Code
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner.Code);
 
         // EK-Bestellung anlegen und freigeben
@@ -754,7 +754,7 @@ codeunit 92009 "BET FN Intercompany"
         // [WHEN] Verarbeiten der IC Inbox
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
         if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", PurchaseHeader."No.") then
-            Error('IC Inbox nicht gefunden');
+            Error('IC Inbox not found');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
         // [THEN] Prüfen ob aktualisierte Auftragszeilen zu Bestellzeilen passen
@@ -815,10 +815,10 @@ codeunit 92009 "BET FN Intercompany"
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
-        // [GIVEN] Einkaufsbestellung anlegen und freigeben, IC Inbox verarbeiten
-        // Eigenen IC Partnercode in Firmendaten aktualisieren
+        // [GIVEN] Einkaufsbestellung anlegen und freigeben, Process IC Inbox
+        // Update own IC Partner Code in Company Information
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, true);
-        CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Eigener Code, 2 Code des Partners
+        CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Own Code, 2 Partner Code
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner.Code);
 
         // EK-Bestellung anlegen und freigeben
@@ -904,10 +904,10 @@ codeunit 92009 "BET FN Intercompany"
         LibraryPriceCalculation.EnableExtendedPriceCalculation();
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
-        // [GIVEN] Einkaufsbestellung anlegen und freigeben, IC Inbox verarbeiten
-        // Eigenen IC Partnercode in Firmendaten aktualisieren
+        // [GIVEN] Einkaufsbestellung anlegen und freigeben, Process IC Inbox
+        // Update own IC Partner Code in Company Information
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, true, true);
-        CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Eigener Code, 2 Code des Partners
+        CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Own Code, 2 Partner Code
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner.Code);
         BETFNLibrarySales.CreateTypeOfSendDocument_FN(BETFNTypeofSendDocument, 0, true, false, false, false);
         Customer.Get(ICPartner2."Customer No.");
@@ -1015,9 +1015,9 @@ codeunit 92009 "BET FN Intercompany"
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // [GIVEN] EK-Bestellung anlegen und freigeben
-        // Eigenen IC Partnercode in Firmendaten aktualisieren
+        // Update own IC Partner Code in Company Information
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
-        CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Eigener Code, 2 Code des Partners
+        CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Own Code, 2 Partner Code
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner.Code);
 
         // EK-Bestellung anlegen und freigeben
@@ -1025,7 +1025,7 @@ codeunit 92009 "BET FN Intercompany"
         SetReOrderType(PurchaseHeader);
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
 
-        // IC Inbox verarbeiten
+        // Process IC Inbox
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
         if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", PurchaseHeader."No.") then
             Error('IC Inbox EK-Bestellung nicht gefunden');
@@ -1043,10 +1043,10 @@ codeunit 92009 "BET FN Intercompany"
         LibraryPurchase.ReopenPurchaseDocument(PurchaseHeader);
         PurchaseHeader.Delete(true);
 
-        // [WHEN] IC Inbox verarbeiten
+        // [WHEN] Process IC Inbox
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
         if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, Enum::"IC Transaction Document Type"::"Order", PurchaseHeader."No.") then
-            Error('IC Inbox nicht gefunden');
+            Error('IC Inbox not found');
         BETFNIntercompanyPostMgt.Run(ICInboxTransaction);
 
         // [THEN] Es darf keine neue IC Inbox zum Löschen der EK-Bestellung erzeugt worden sein (Endlosschleife)
@@ -1098,9 +1098,9 @@ codeunit 92009 "BET FN Intercompany"
         LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
 
         // [GIVEN] EK-Reklamation anlegen und freigeben.
-        // Eigenen IC Partnercode in Firmendaten aktualisieren
+        // Update own IC Partner Code in Company Information
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
-        CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Eigener Code, 2 Code des Partners
+        CreateICPartners(ICPartner, ICPartner2, Location.Code); // 1 Own Code, 2 Partner Code
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner.Code);
 
         // EK-Reklamation anlegen und freigeben
@@ -1110,7 +1110,7 @@ codeunit 92009 "BET FN Intercompany"
         // IC Inbox wird im Gegensatz zum Verkaufsauftrag erst mit Buchung und nicht mit Freigabe erstellt.
         PostedDocumentNo := LibraryPurchase.PostPurchaseDocument(PurchaseHeader, true, false);
 
-        // IC Inbox verarbeiten
+        // Process IC Inbox
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner2.Code);
         if not FindICInboxTransaction(ICInboxTransaction, ICPartner.Code, ICInboxTransaction."Document Type"::"BET FN Posted Return Shpt/Rcpt", PostedDocumentNo) then
             Error('IC Inbox aus EK-Reklamation nicht gefunden');
@@ -1145,7 +1145,7 @@ codeunit 92009 "BET FN Intercompany"
             SalesLine.TestField("BET FN Intercompany Src Ln No", ReturnShipmentLine."Line No.");
         until ReturnShipmentLine.Next() = 0;
 
-        // [THEN] Handled IC Inbox Transaktion muss existieren.
+        // [THEN] Handled IC Inbox Transaction must exist.
         FindHandledInboxTransaction(HandledICInboxTrans, ICPartner.Code, HandledICInboxTrans."Document Type"::"BET FN Posted Return Shpt/Rcpt", PostedDocumentNo);
 
         // teardown
