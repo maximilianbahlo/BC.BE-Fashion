@@ -510,6 +510,15 @@ codeunit 92006 "BET FN Library - Purchase"
         exit(LibraryPurchase.CreateVendorWithVATBusPostingGroup(BETFNPostingGroupHelper.GetDefaultVendorVATBusPostingGroup()));
     end;
 
+    procedure UpdateRetShpmtOnCrMemoPurchSetup(RetShpmtOnCrMemo: Boolean)
+    var
+        PurchasesPayablesSetup: Record "Purchases & Payables Setup";
+    begin
+        PurchasesPayablesSetup.Get();
+        PurchasesPayablesSetup.Validate("Return Shipment on Credit Memo", RetShpmtOnCrMemo);
+        PurchasesPayablesSetup.Modify(true);
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateWarehouseReceiptHeaders(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var IsHandled: Boolean)
     begin

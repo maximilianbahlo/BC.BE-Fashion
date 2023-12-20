@@ -40,7 +40,7 @@ codeunit 92039 "BET FN Invoiced Quantity"
         Location."BET FN Allow PurchCrM ItemShpt" := true;
         Location.Modify();
 
-        BETFNLibrarySales.UpdateReturnReceiptOnCrMemoSalesSetup(true);
+        BETFNLibraryPurchase.UpdateRetShpmtOnCrMemoPurchSetup(true);
 
         BETFNLibraryPurchase.CreatePurchaseCreditMemo(PurchaseHeader, Location.Code, '');
 
@@ -62,7 +62,7 @@ codeunit 92039 "BET FN Invoiced Quantity"
         until PurchCrMemoLine.Next() = 0;
 
         // teardown
-        BETFNLibrarySales.UpdateReturnReceiptOnCrMemoSalesSetup(false);
+        BETFNLibraryPurchase.UpdateRetShpmtOnCrMemoPurchSetup(false);
     end;
 
     [Test]
