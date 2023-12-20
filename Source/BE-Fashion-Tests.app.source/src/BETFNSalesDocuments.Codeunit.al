@@ -2698,6 +2698,7 @@ codeunit 92003 "BET FN Sales Documents"
     begin
         GeneralLedgerSetup.Get();
         GLEntry.SetRange("Document No.", DocumentNo);
+        GLEntry.SetRange("Document Type", GLEntry."Document Type"::Invoice);
         GLEntry.SetFilter(Amount, '>0');
         GLEntry.CalcSums(Amount);
         TotalGLAmount += GLEntry.Amount;
