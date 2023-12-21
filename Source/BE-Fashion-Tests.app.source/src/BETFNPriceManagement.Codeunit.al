@@ -719,7 +719,92 @@ codeunit 92022 "BET FN Price Management"
         LibraryPriceCalculation.DisableExtendedPriceCalculation();
     end;
 
-    //TODO test
+    [Test]
+    [HandlerFunctions('ConfirmHandlerFinish,MsgHandler')]
+    procedure CheckPriceCorrectionAndReductionExpected()
+    var
+        BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
+        BETFNPriceMgtLine: Record "BET FN Price Mgt Line";
+        BETFNPostedPriceMgtHeader: Record "BET FN Posted Price Mgt Header";
+        BETFNPostedPriceMgtDtlLn: Record "BET FN Posted Price Mgt Dtl Ln";
+        BETFNPriceMgtEntry: Record "BET FN Price Mgt Entry";
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        BETFNStockValueEntry: Record "BET FN Stock Value Entry";
+        PriceListLine: Record "Price List Line";
+        PriceListHeader: Record "Price List Header";
+    begin
+        // [FEATURE] [Inventory] [WHS]
+        // [SCENARIO] Post price management and check Price Correction field and Reduction (Expected)
+
+        Initialize();
+        SetFNSetupReductionLevel(0); // item reduction
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
+        PriceListHeader.Get(LibraryPriceCalculation.SetDefaultPriceList(Enum::"Price Type"::Sale, Enum::"Price Source Group"::Customer));
+        SetPriceMgtSalesPriceListType(Enum::"BET FN Item Creation Pr Lt Typ"::"Default Price List");
+
+        // [GIVEN] Create new price management
+        BETFNLibraryInventory.CreateItemWithDifferentVariants(Item, ItemVariant, 0);
+        CreatePriceManagementHeader(BETFNPriceMgtHeader, 0D, '');
+        BETFNPriceMgtHeader."Price Correction" := true;
+        BETFNPriceMgtHeader.Modify();
+
+        // Create variant prices
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Sale);
+        PriceListLine.SetRange("Asset No.", Item."No.");
+        PriceListLine.DeleteAll();
+        AddItemVariantSalesPricesV16(PriceListHeader, Item, BETFNPriceMgtHeader, 100, 10);
+
+        AddStockForItem(Item, 100, BETFNPriceMgtHeader."Customer Price Group");
+        CreatePriceManagementLine(BETFNPriceMgtHeader, BETFNPriceMgtLine, Item."No.");
+        BETFNPriceMgtLine.Validate("Reduction Method", BETFNPriceMgtLine."Reduction Method"::"Reduction %");
+        BETFNPriceMgtLine.Validate(Value, 50); // 50%
+        BETFNPriceMgtLine.Modify(true);
+
+        // [WHEN] Post new price management
+        FinishAndReleasePriceMgt(BETFNPriceMgtHeader);
+        PostPriceMgt(BETFNPriceMgtHeader);
+
+        // [THEN] Price Correction must be true at Posted Price Mgt
+        BETFNPostedPriceMgtHeader.Reset();
+        BETFNPostedPriceMgtHeader.SetRange("Source Document No.", BETFNPriceMgtHeader."No.");
+        BETFNPostedPriceMgtHeader.FindFirst();
+        BETFNPostedPriceMgtHeader.TestField("Price Correction", true);
+
+        BETFNPostedPriceMgtDtlLn.Reset();
+        BETFNPostedPriceMgtDtlLn.SetRange("Document No.", BETFNPostedPriceMgtHeader."No.");
+        BETFNPostedPriceMgtDtlLn.FindSet();
+        repeat
+            ItemLedgerEntry.Reset();
+            ItemLedgerEntry.SetRange(Open, true);
+            ItemLedgerEntry.SetRange("Item No.", BETFNPostedPriceMgtDtlLn."Item No.");
+            ItemLedgerEntry.SetRange("Variant Code", BETFNPostedPriceMgtDtlLn."Variant Code");
+            ItemLedgerEntry.FindSet();
+            repeat
+                // [THEN] Price Correction must be true and Reduction (Expected) = 0 at Stock Value Entry
+                BETFNStockValueEntry.Reset();
+                BETFNStockValueEntry.SetRange("Item Ledger Entry No.", ItemLedgerEntry."Entry No.");
+                BETFNStockValueEntry.SetRange("Document No.", BETFNPostedPriceMgtHeader."No.");
+                BETFNStockValueEntry.FindFirst();
+                BETFNStockValueEntry.TestField("Price Correction", true);
+                BETFNStockValueEntry.TestField("Reduction (Expected)", 0);
+
+                // [THEN] Price Correction must be true at Price Mgt Entry
+                BETFNPriceMgtEntry.Reset();
+                BETFNPriceMgtEntry.SetRange("Item Ledger Entry No.", ItemLedgerEntry."Entry No.");
+                BETFNPriceMgtEntry.SetRange("Document No.", BETFNPostedPriceMgtHeader."No.");
+                BETFNPriceMgtEntry.FindFirst();
+                BETFNPriceMgtEntry.TestField("Price Correction", true);
+            until ItemLedgerEntry.Next() = 0;
+        until BETFNPostedPriceMgtDtlLn.Next() = 0;
+
+        // teardown
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
+    end;
 
     #region handler
 
