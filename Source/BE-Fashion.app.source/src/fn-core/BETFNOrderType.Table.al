@@ -38,10 +38,12 @@ table 5079204 "BET FN Order Type"
             trigger OnValidate()
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
+                BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
             begin
                 FashionSetup_LT.Get();
                 if "Check Season Colours" then
-                    FashionSetup_LT.TestField("Use Colour Seasons");
+                    if not FashionSetup_LT."Use Colour Seasons" then
+                        BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Use Colour Seasons"));
             end;
         }
     }

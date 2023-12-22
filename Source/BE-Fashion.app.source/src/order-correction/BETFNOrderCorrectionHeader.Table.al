@@ -78,6 +78,7 @@ table 5079261 "BET FN Order Correction Header"
             var
                 FashionSetup_LT: Record "BET FN Fashion Setup";
                 ConfirmManagement: Codeunit "Confirm Management";
+                BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
                 ModifySalesLineWithoutAvailabilityCheckQst: Label 'Sales Lines will be modified without checking the availabilty.\Continue...';
             begin
                 CheckLinesExists(Rec, true);
@@ -99,7 +100,8 @@ table 5079261 "BET FN Order Correction Header"
                 OnAfterCheckType(Rec, CurrFieldNo);
                 if Type <> xRec.Type then begin
                     FashionSetup_LT.Get();
-                    FashionSetup_LT.TestField("Sales Preorder Order Type");
+                    if FashionSetup_LT."Sales Preorder Order Type" = '' then
+                        BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Sales Preorder Order Type"));
 
                     if (Type = Type::"New Shipment Date") and ("Order Type (variable)" <> FashionSetup_LT."Sales Preorder Order Type") then
                         if not ConfirmManagement.GetResponse(ModifySalesLineWithoutAvailabilityCheckQst, false) then

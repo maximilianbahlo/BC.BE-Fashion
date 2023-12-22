@@ -1222,13 +1222,15 @@ table 5079200 "BET FN Fashion Setup"
     procedure IsTestDatabase(ShowErrorIfDatabasIsNoTestDatabase_P: Boolean): Boolean
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Reset();
         if not FashionSetup_LT.FindFirst() then
             exit(false);
 
         if ShowErrorIfDatabasIsNoTestDatabase_P then
-            FashionSetup_LT.TestField("Test Database", true);
+            if not FashionSetup_LT."Test Database" then
+                BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Test Database"));
 
         exit(FashionSetup_LT."Test Database");
     end;

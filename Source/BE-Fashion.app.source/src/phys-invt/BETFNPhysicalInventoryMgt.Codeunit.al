@@ -199,9 +199,11 @@ codeunit 5407530 "BET FN Physical Inventory Mgt"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         PhysInventoryMgtLine_LT: Record "BET FN Physical Inventory Mgt";
         TransferRoute_LT: Record "Transfer Route";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
-        FashionSetup_LT.TestField("Central Warehouse Retail");
+        if FashionSetup_LT."Central Warehouse Retail" = '' then
+            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Central Warehouse Retail"));
 
         if TransferRoute_LT.Get(FashionSetup_LT."Central Warehouse Retail", PhysInventoryMgtLine_PT."Location Code") and
            (TransferRoute_LT."In-Transit Code" <> '') then begin

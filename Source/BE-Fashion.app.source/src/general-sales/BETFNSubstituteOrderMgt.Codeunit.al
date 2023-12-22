@@ -73,6 +73,7 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
     procedure CreateSalesOrderHeader(SalesHeader_PT: Record "Sales Header"; var NewSalesHeader_PT: Record "Sales Header")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         NewSalesHeader_PT.Reset();
         NewSalesHeader_PT.SetRange("Document Type", NewSalesHeader_PT."Document Type"::Order);
@@ -82,7 +83,8 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
             exit;
 
         FashionSetup_LT.Get();
-        FashionSetup_LT.TestField("Sales Reorder Order Type");
+        if FashionSetup_LT."Sales Reorder Order Type" = '' then
+            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Sales Reorder Order Type"));
 
         NewSalesHeader_PT.Init();
         NewSalesHeader_PT."Document Type" := NewSalesHeader_PT."Document Type"::Order;

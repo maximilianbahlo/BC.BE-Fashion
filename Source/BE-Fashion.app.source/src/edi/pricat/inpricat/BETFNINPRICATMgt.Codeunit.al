@@ -1494,7 +1494,8 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
         EDISetup_LT.Get();
         BETFNHelpersSetup.GetFashionSetup(FashionSetup_LT);
-        FashionSetup_LT.TestField("Retail Price Group");
+        if FashionSetup_LT."Retail Price Group" = '' then
+            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Retail Price Group"));
 
         if not INPRICATLine_PT."New Item Variant" then begin
             // Artikelvariante existiert bereits
@@ -1559,7 +1560,8 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                      INPRICATLine_PT.SystemId // BET FN Source ID
                      );
 
-            FashionSetup_LT.TestField("Retail Price Group");
+            if FashionSetup_LT."Retail Price Group" = '' then
+                BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Retail Price Group"));
             CreateSalesPriceForNewVariantV16(EDISetup_LT,
                                             INPRICATLine_PT."Item No. (internal)",
                                             INPRICATLine_PT."Variant Code (internal)",

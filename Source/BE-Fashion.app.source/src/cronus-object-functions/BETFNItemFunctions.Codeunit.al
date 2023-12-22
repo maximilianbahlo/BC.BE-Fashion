@@ -80,6 +80,7 @@ codeunit 5079410 "BET FN Item Functions"
         Vendor_LT: Record Vendor;
         CreateVariants_LC: Codeunit "BET FN Create Vrnts And More";
         NoSeriesManagement_LC: Codeunit NoSeriesManagement;
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         IsHandled: Boolean;
     begin
         OnBeforeCreateEANCards_FN(Item_PT, IsHandled);
@@ -91,7 +92,8 @@ codeunit 5079410 "BET FN Item Functions"
 
         ItemVariant_LT.SetRange("Item No.", Item_PT."No.");
         FashionSetup_LT.Get();
-        FashionSetup_LT.TestField("EAN Codes");
+        if FashionSetup_LT."EAN Codes" = '' then
+            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("EAN Codes"));
         if ItemVariant_LT.Find('-') then
             repeat
                 EAN2_LT.Reset();

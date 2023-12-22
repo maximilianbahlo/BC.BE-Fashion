@@ -1277,13 +1277,15 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
     var
         EDISetup_LT: Record "BET FN EDI Setup";
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         EDISetup_LT.Get();
         EDISetup_LT.TestField("Order Type Consignation");
         EDISetup_LT.TestField("Return Reason Consignation");
         if ReturnToVendor_P then begin
             FashionSetup_LT.Get();
-            FashionSetup_LT.TestField("Central Warehouse Whole Sale")
+            if FashionSetup_LT."Central Warehouse Whole Sale" = '' then
+                BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Central Warehouse Whole Sale"));
         end;
 
         ININVRPTHeader_PT.TestField("Location Code (internal)");

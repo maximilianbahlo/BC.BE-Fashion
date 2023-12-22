@@ -119,11 +119,13 @@ table 5079242 "BET FN Posted Grat Hdr"
     trigger OnInsert()
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
     begin
         if "No." = '' then begin
             FashionSetup_LT.Get();
-            FashionSetup_LT.TestField("Posted Gratifications");
+            if FashionSetup_LT."Posted Gratifications" = '' then
+                BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Posted Gratifications"));
             NoSeriesMgt_LC.InitSeries(FashionSetup_LT."Posted Gratifications", xRec."No. Series", 0D, "No.", "No. Series");
         end;
 

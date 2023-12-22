@@ -1151,10 +1151,12 @@ page 5138689 "BET FN Model List"
                     trigger OnAction()
                     var
                         FashionSetup_LT: Record "BET FN Fashion Setup";
+                        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
                         NoProductPlanDefinedErr: Label 'No Product Plan defined for Season %1.', Comment = '%1';
                     begin
                         FashionSetup_LT.Get();
-                        FashionSetup_LT.TestField("Current Purchase Season");
+                        if FashionSetup_LT."Current Purchase Season" = '' then
+                            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Current Purchase Season"));
                         if not ProdPlan_GT.PlanExistsForItem(Rec, ProdPlan_GT) then
                             Error(NoProductPlanDefinedErr, FashionSetup_LT."Current Purchase Season")
                         else

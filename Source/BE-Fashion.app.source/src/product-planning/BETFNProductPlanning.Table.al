@@ -302,10 +302,12 @@ table 5079305 "BET FN Product Planning"
     var
         ColourAssi_LT: Record "BET FN Colours Assigned";
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         Colours_L: Text[250];
     begin
         FashionSetup_LT.Get();
-        FashionSetup_LT.TestField("Current Purchase Season");
+        if FashionSetup_LT."Current Purchase Season" = '' then
+            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Current Purchase Season"));
 
         ColourAssi_LT.Reset();
         ColourAssi_LT.SetRange("Item No.", Item_PT."No.");

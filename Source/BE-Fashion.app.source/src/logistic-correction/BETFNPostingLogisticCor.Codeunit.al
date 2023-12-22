@@ -98,12 +98,14 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         NoSeriesManagement_LC: Codeunit NoSeriesManagement;
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         Clear(PostingNo_P);
         Clear(PostingNoSeries_P);
 
         FashionSetup_LT.Get();
-        FashionSetup_LT.TestField("Posted Logistic Corr. Nos.");
+        if FashionSetup_LT."Posted Logistic Corr. Nos." = '' then
+            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Posted Logistic Corr. Nos."));
 
         if FashionSetup_LT."Posted Logistic Corr. Nos." = LogisticCorrectionHeader_PT."No. Series" then begin
             PostingNoSeries_P := LogisticCorrectionHeader_PT."No. Series";

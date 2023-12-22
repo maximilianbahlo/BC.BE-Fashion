@@ -149,13 +149,16 @@ codeunit 5079203 "BET FN Advice Mgt"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         Item_LT: Record Item;
         PurchLine_LT: Record "Purchase Line";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         NextLineNo_L: Integer;
     begin
         NextLineNo_L := AdviceLine_PT."Line No.";
 
         FashionSetup_LT.Get();
-        FashionSetup_LT.TestField("Dif. AdviceGenB. Posting Group");
-        FashionSetup_LT.TestField("Dif. Advice Reason Code");
+        if FashionSetup_LT."Dif. AdviceGenB. Posting Group" = '' then
+            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Dif. AdviceGenB. Posting Group"));
+        if FashionSetup_LT."Dif. Advice Reason Code" = '' then
+            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Dif. Advice Reason Code"));
 
         AdviceLine_PT.Init();
         AdviceLine_PT."Document No." := AdviceHeader_PT."No.";
@@ -288,6 +291,7 @@ codeunit 5079203 "BET FN Advice Mgt"
         ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
         NoSeriesManagement_LC: Codeunit NoSeriesManagement;
         WhsePostReceipt_LC: Codeunit "Whse.-Post Receipt";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         FinishAdviceAfterTransfer_L: Boolean;
         CodeBuffer_L: Code[20];
         DateBuffer_L: Date;
@@ -301,7 +305,8 @@ codeunit 5079203 "BET FN Advice Mgt"
     begin
         // - Menge die auf Schwimmende Ware gebucht wurde MUSS auf Bestand sein sonst Fehler
         FashionSetup_LT.Get();
-        FashionSetup_LT.TestField("Posted Advice Nos.");
+        if FashionSetup_LT."Posted Advice Nos." = '' then
+            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Posted Advice Nos."));
 
         AdviceHeader_LT.Get(AdviceHeaderNo_P);
         AdviceHeader_LT.TestField("Target Location Code");
@@ -969,6 +974,7 @@ codeunit 5079203 "BET FN Advice Mgt"
         WhseRequest_LT: Record "Warehouse Request";
         FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
         NoSeriesManagement_LC: Codeunit NoSeriesManagement;
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         RecordRef_LRR: RecordRef;
         IsHandled: Boolean;
     begin
@@ -991,7 +997,8 @@ codeunit 5079203 "BET FN Advice Mgt"
 
         if AdviceHeader_PT."Shipping No." = '' then begin
             FashionSetup_LT.Get();
-            FashionSetup_LT.TestField("Posted Advice Nos.");
+            if FashionSetup_LT."Posted Advice Nos." = '' then
+                BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Posted Advice Nos."));
             AdviceHeader_PT."Shipping No. Series" := FashionSetup_LT."Posted Advice Nos.";
             AdviceHeader_PT."Shipping No." := NoSeriesManagement_LC.GetNextNo(AdviceHeader_PT."Shipping No. Series", WorkDate(), true);
         end;

@@ -430,10 +430,12 @@ table 5079211 "BET FN Lot Header"
         Item_LT: Record Item;
         CreateVariants_LC: Codeunit "BET FN Create Vrnts And More";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         Item_LT.Get(LotHead_PT."Item No.");
         FashionSetup_LT.Get();
-        FashionSetup_LT.TestField("EAN Codes");
+        if FashionSetup_LT."EAN Codes" = '' then
+            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("EAN Codes"));
         EAN2_LT.Reset();
         EAN2_LT.SetCurrentKey("Item No.");
         EAN2_LT.SetRange("Item No.", LotHead_PT."Item No.");

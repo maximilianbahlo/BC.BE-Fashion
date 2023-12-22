@@ -838,5 +838,40 @@ codeunit 5079260 "BET FN Helpers - Setup"
             Error(NoSetupFoundErr);
     end;
 
+    #region error handling
+    procedure TestFashionSetupFields(Type: Integer; FieldNo: Integer)
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        RecordRef: RecordRef;
+        FieldRef: FieldRef;
+        ErrorInfo: ErrorInfo;
+        FieldNotFilledErr: Label 'Missing setting in Fashion Setup.';
+        FieldNoValueErr: Label 'The Field "%1" on Table "%2" has no value. Please specify one.', Comment = '%1 Fieldcaption, %2 Tablecaption';
+        ActionCaptionErr: Label 'Open Fashion Setup';
+    begin
+        case Type of
+            Database::"BET FN Fashion Setup":
+                begin
+                    GetFashionSetup(BETFNFashionSetup);
+                    RecordRef.GetTable(BETFNFashionSetup);
+                    FieldRef := RecordRef.Field(FieldNo);
+
+                    ErrorInfo.DataClassification := ErrorInfo.DataClassification::CustomerContent;
+                    ErrorInfo.ErrorType := ErrorInfo.ErrorType::Client;
+                    ErrorInfo.Title := FieldNotFilledErr;
+                    ErrorInfo.Message := StrSubstNo(FieldNoValueErr, FieldRef.Caption(), RecordRef.Caption());
+                    ErrorInfo.AddAction(ActionCaptionErr, Codeunit::"BET FN Helpers - Setup", 'OpenFashionSetup');
+                    Error(ErrorInfo);
+                end;
+        end;
+    end;
+
+    procedure OpenFashionSetup(ReceivedErr: ErrorInfo)
+    var
+        BETFNFashionSetupPage: Page "BET FN Fashion Setup";
+    begin
+        BETFNFashionSetupPage.Run();
+    end;
+    #endregion
 }
 

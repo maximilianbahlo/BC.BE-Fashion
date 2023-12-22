@@ -357,10 +357,12 @@ table 5079493 "BET FN Freight Doc Hdr Arch"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         FreightDocumentHeaderArchive_LT: Record "BET FN Freight Doc Hdr Arch";
         NoSeriesManagement_LC: Codeunit NoSeriesManagement;
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FreightDocumentHeaderArchive_LT := Rec;
         FashionSetup_LT.Get();
-        FashionSetup_LT.TestField("Freight List Nos.");
+        if FashionSetup_LT."Freight List Nos." = '' then
+            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Freight List Nos."));
         if NoSeriesManagement_LC.SelectSeries(FashionSetup_LT."Freight List Nos.", OldFreightDocumentHeaderArchive_PT."No. Series",
            FreightDocumentHeaderArchive_LT."No. Series")
         then begin

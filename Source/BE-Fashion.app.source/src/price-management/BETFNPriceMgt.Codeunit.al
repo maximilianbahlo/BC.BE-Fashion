@@ -558,6 +558,7 @@ codeunit 5079252 "BET FN Price Mgt"
 #pragma warning disable AL0432
         PriceMgtLocation_LT: Record "BET FN Price Mgt Location";
 #pragma warning restore AL0432
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         Inventory_L: Decimal;
         TransferInventory_L: Decimal;
         IsHandled: Boolean;
@@ -570,7 +571,8 @@ codeunit 5079252 "BET FN Price Mgt"
             exit;
 
         FashionSetup_LT.Get();
-        FashionSetup_LT.TestField("Central Warehouse Retail");
+        if FashionSetup_LT."Central Warehouse Retail" = '' then
+            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Central Warehouse Retail"));
 
         Location_LT.Reset();
         Location_LT.SetRange("Use As In-Transit", false);
@@ -645,6 +647,7 @@ codeunit 5079252 "BET FN Price Mgt"
         Location_LT: Record Location;
         TransferRoute_LT: Record "Transfer Route";
         ValueEntry_LT: Record "Value Entry";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         IsHandled: Boolean;
         Inventory_L: Decimal;
         TransferInventory_L: Decimal;
@@ -663,7 +666,8 @@ codeunit 5079252 "BET FN Price Mgt"
             exit;
 
         FashionSetup_LT.Get();
-        FashionSetup_LT.TestField("Central Warehouse Retail");
+        if FashionSetup_LT."Central Warehouse Retail" = '' then
+            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Central Warehouse Retail"));
 
         Location_LT.Reset();
         Location_LT.SetRange("Use As In-Transit", false);

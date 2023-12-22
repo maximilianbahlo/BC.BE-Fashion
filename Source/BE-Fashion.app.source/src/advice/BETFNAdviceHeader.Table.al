@@ -369,13 +369,15 @@ table 5079418 "BET FN Advice Header"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         "Creation Date" := WorkDate();
         "Created by User" := BETFNHelpersGeneral.ReturnUserId();
 
         if "No." = '' then begin
             FashionSetup_LT.Get();
-            FashionSetup_LT.TestField(Advices);
+            if FashionSetup_LT."Advices" = '' then
+                BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Advices"));
             NoSeriesMgt_LC.InitSeries(FashionSetup_LT.Advices, xRec."No. Series", "Creation Date", "No.", "No. Series");
         end;
     end;
@@ -384,9 +386,11 @@ table 5079418 "BET FN Advice Header"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
-        FashionSetup_LT.TestField(Advices);
+        if FashionSetup_LT."Advices" = '' then
+            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Advices"));
         if NoSeriesMgt_LC.SelectSeries(FashionSetup_LT.Advices,
            OldQualityControlHeader_PT."No. Series", "No. Series")
         then begin

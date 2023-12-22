@@ -244,11 +244,13 @@ table 5407678 "BET FN Scan Check Header"
     trigger OnInsert()
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         NoSeriesManagement_LC: Codeunit NoSeriesManagement;
     begin
         if "Document No." = '' then begin
             FashionSetup_LT.Get();
-            FashionSetup_LT.TestField("Scan Check Nos.");
+            if FashionSetup_LT."Scan Check Nos." = '' then
+                BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Scan Check Nos."));
             "Document No." := NoSeriesManagement_LC.GetNextNo(FashionSetup_LT."Scan Check Nos.", WorkDate(), true);
         end;
 

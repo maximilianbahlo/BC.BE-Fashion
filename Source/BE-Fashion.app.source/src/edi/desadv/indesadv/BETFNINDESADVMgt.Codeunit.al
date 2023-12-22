@@ -1023,10 +1023,12 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
     procedure CreatePurchHeader(var INDESADVHeader_PT: Record "BET FN IN DESADV Header"; var INDESADVLine_PT: Record "BET FN IN DESADV Line"; var PurchaseHeader_PT: Record "Purchase Header")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         //Erstellung EK-Kopf aus IN DESADV
         FashionSetup_LT.Get();
-        FashionSetup_LT.TestField("Purch. Reorder Order Type");
+        if FashionSetup_LT."Purch. Reorder Order Type" = '' then
+            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Purch. Reorder Order Type"));
 
         PurchaseHeader_PT.Init();
         PurchaseHeader_PT."Document Type" := PurchaseHeader_PT."Document Type"::Order;

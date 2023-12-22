@@ -323,12 +323,14 @@ table 5232714 "BET FN Picking Proposal Header"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         "Creation Date" := WorkDate();
         "Created by User" := BETFNHelpersGeneral.ReturnUserId();
         FashionSetup_LT.Get();
         if "No." = '' then begin
-            FashionSetup_LT.TestField(Allocations);
+            if FashionSetup_LT."Allocations" = '' then
+                BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Allocations"));
             NoSeriesMgt_LC.InitSeries(FashionSetup_LT.Allocations, xRec."No. Series", "Creation Date", "No.", "No. Series");
         end;
     end;
@@ -337,9 +339,11 @@ table 5232714 "BET FN Picking Proposal Header"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         FashionSetup_LT.Get();
-        FashionSetup_LT.TestField(Allocations);
+        if FashionSetup_LT."Allocations" = '' then
+            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Allocations"));
         if NoSeriesMgt_LC.SelectSeries(FashionSetup_LT.Allocations,
            OldPickingProposalHeader_PT."No. Series", "No. Series") then begin
             NoSeriesMgt_LC.SetSeries("No.");

@@ -20,6 +20,7 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         ItemJnlBatch_LT: Record "Item Journal Batch";
         SalesLine_LT: Record "Sales Line";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         if ItemJnlBatch_LT.Get(ItemJnlLine_PT."Journal Template Name", ItemJnlLine_PT."Journal Batch Name") and
            not ItemJnlBatch_LT."BET FN Stockout Warning" then begin
@@ -42,7 +43,8 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
 
         FashionSetup_LT.Get();
         if FashionSetup_LT."Check Current Sales Season" then
-            FashionSetup_LT.TestField("Current Sales Season");  // BEDAV USC 22.09.15 Ticket 539
+            if FashionSetup_LT."Current Sales Season" = '' then
+                BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Current Sales Season"));
         SalesLine_LT."BET FN Order Type Variable" := FashionSetup_LT."Sales Reorder Order Type";
 
         SalesLine_LT."BET FN Colour" := ItemJnlLine_PT."BET FN Colour";

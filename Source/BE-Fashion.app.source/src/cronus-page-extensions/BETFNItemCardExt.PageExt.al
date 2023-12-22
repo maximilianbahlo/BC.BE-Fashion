@@ -867,10 +867,12 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
                 var
                     FashionSetup_LT: Record "BET FN Fashion Setup";
                     ProdPlan_LT: Record "BET FN Product Planning";
+                    BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
                     NoProductPlanDefinedErr: Label 'No Product Plan defined for Season %1.', Comment = '%1';
                 begin
                     FashionSetup_LT.Get();
-                    FashionSetup_LT.TestField(FashionSetup_LT."Current Purchase Season");
+                    if FashionSetup_LT."Current Purchase Season" = '' then
+                        BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Current Purchase Season"));
                     if not ProdPlan_LT.PlanExistsForItem(Rec, ProdPlan_LT) then
                         Error(NoProductPlanDefinedErr, FashionSetup_LT."Current Purchase Season")
                     else
