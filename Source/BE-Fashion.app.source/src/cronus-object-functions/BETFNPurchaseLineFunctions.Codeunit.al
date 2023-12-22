@@ -756,6 +756,8 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         GetVendorColourFields_FN(PurchaseLine_PT); // beterna DAN 15.11.17 Kreditorfarbe
 
         GetWeights_FN(PurchaseLine_PT);    // beterna MTH 27.07.18 #1158
+
+        OnAfterVerifyFashionAttributes_FN(PurchaseLine_PT, CalledByFieldNo_P);
     end;
 
     procedure CheckLotCode(PurchaseLine_PT: Record "Purchase Line"; CurrFieldNo_P: Integer)
@@ -1281,5 +1283,9 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterVerifyFashionAttributes_FN(var PurchaseLine: Record "Purchase Line"; CalledByFieldNo_P: Integer)
+    begin
+    end;
 }
 
