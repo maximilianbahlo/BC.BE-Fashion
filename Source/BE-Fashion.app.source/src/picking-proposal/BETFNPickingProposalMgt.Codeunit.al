@@ -36,6 +36,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         //Bedarf
         QuantityRequired_L := SalesLine_PT."Outstanding Quantity" - WhseShpmtLine_LT."Qty. Outstanding (Base)";
 
+        OnAfterQuantityRequired(SalesLine_PT, QuantityRequired_L);
         if QuantityRequired_L <= 0 then
             exit(0);
 
@@ -2373,6 +2374,11 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeStartWithQuerry(var BETFNPickingProposalHeader: Record "BET FN Picking Proposal Header"; var BETFNPickingPrpslPresFltr: Record "BET FN Picking Prpsl Pres Fltr"; var TempBETFNPickingPropQtyBuf: Record "BET FN Picking Prop Qty Buf" temporary; var NextLineNo: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterQuantityRequired(var SalesLine_PT: Record "Sales Line"; var QuantityRequired_L: Decimal)
     begin
     end;
 }
