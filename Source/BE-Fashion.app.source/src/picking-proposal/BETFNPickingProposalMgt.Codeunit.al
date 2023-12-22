@@ -21,6 +21,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         QuantityAvailable_L: Decimal;
         QuantityRequired_L: Decimal;
         ZoneFilter_L: Text[250];
+        IsHandled: Boolean;
     begin
         WhseShpmtLine_LT.Reset();
         WhseShpmtLine_LT.SetCurrentKey("Source No.");
@@ -29,6 +30,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         WhseShpmtLine_LT.SetRange("Source Subtype", SalesLine_PT."Document Type");
         WhseShpmtLine_LT.SetRange("Source No.", SalesLine_PT."Document No.");
         WhseShpmtLine_LT.SetRange("Source Line No.", SalesLine_PT."Line No.");
+        OnAfterFilterWhseShpmtLineSource(SalesLine_PT, WhseShpmtLine_LT);
         WhseShpmtLine_LT.CalcSums("Qty. Outstanding (Base)");
 
         //Bedarf
@@ -56,16 +58,19 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             ValueEntry_LT.SetRange("Location Code", SalesLine_PT."Location Code");
             ValueEntry_LT.SetRange("Item No.", SalesLine_PT."No.");
             ValueEntry_LT.SetRange("Variant Code", SalesLine_PT."Variant Code");
+            OnAfterFilterValueEntry(SalesLine_PT, ValueEntry_LT);
             ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
             InventoryQuantity_L := ValueEntry_LT."Item Ledger Entry Quantity";
             // Fashion WHS...
         end else begin
             Location_LT.TestField("BET FN Allocation Zone Group");
             ZoneFilter_L := ZoneGroup_LT.GetZoneFilter(Location_LT."BET FN Allocation Zone Group", '');
-            InventoryQuantity_L := InventoryQtyWhsEntry(SalesLine_PT."No.",
-                                                        ZoneFilter_L,
-                                                        SalesLine_PT."Location Code",
-                                                        SalesLine_PT."Variant Code");
+            OnBeforeGetZoneInventory(SalesLine_PT, ZoneFilter_L, InventoryQuantity_L, IsHandled);
+            IF Not IsHandled then
+                InventoryQuantity_L := InventoryQtyWhsEntry(SalesLine_PT."No.",
+                                                            ZoneFilter_L,
+                                                            SalesLine_PT."Location Code",
+                                                            SalesLine_PT."Variant Code");
 
         end;
         // ...Fashion WHS
@@ -77,6 +82,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         WhseShpmtLine_LT.SetRange("Location Code", SalesLine_PT."Location Code");
         WhseShpmtLine_LT.SetRange("Item No.", SalesLine_PT."No.");
         WhseShpmtLine_LT.SetRange("Variant Code", SalesLine_PT."Variant Code");
+        OnAfterFilterWhseShpmtLineVariants(SalesLine_PT, WhseShpmtLine_LT);
         WhseShpmtLine_LT.CalcSums("Qty. Outstanding (Base)");
 
         //bereits zugeteilt
@@ -87,7 +93,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalLine_LT.SetRange("Variant Code", SalesLine_PT."Variant Code");
         PickingProposalLine_LT.SetRange(Finished, false);
         PickingProposalLine_LT.SetRange("To Delete", false);
-
+        OnAfterFilterPickingProposalLine(SalesLine_PT, PickingProposalLine_LT);
         PickingProposalLine_LT.CalcSums(Quantity);
 
         //machbare Menge
@@ -284,7 +290,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     PickingProposalLine_LT."Item No. 2" := Item_LT."No. 2";
                     PickingProposalLine_LT."Item Category Code" := SalesLine_PT."Item Category Code";
                     PickingProposalLine_LT."Customer Block Reason Code" := CustomerBlockReasonCode_P; // BEDAV FD 26.01.17
-
+                    OnBeforeInsertPickingProposalLine(PickingProposalLine_LT, PickingProposalHeader_PT, SalesLine_PT, SalesHeader_LT);
                     if InsertLine_L then
                         PickingProposalLine_LT.Insert()
                     else
@@ -478,6 +484,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                 WhseShpmtLine_LT.SetRange("Source Subtype", SalesLine_LT."Document Type");
                 WhseShpmtLine_LT.SetRange("Source No.", SalesLine_LT."Document No.");
                 WhseShpmtLine_LT.SetRange("Source Line No.", SalesLine_LT."Line No.");
+                OnAfterFilterWhseShpmtLineSource(SalesLine_LT, WhseShpmtLine_LT);
                 WhseShpmtLine_LT.CalcSums("Qty. Outstanding (Base)");
 
                 QuantityToShip_L := PickingProposalLine_LT.Quantity;
@@ -519,6 +526,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                         //erhöhe Menge in WA Zeile
                         WhseShpmtLine_LT.Validate(Quantity, WhseShpmtLine_LT.Quantity + QuantityToShip_L);
                         WhseShpmtLine_LT."BET FN Allocation Document No" := PickingProposalLine_LT."Document No.";
+                        OnBeforeModifyWhseShpmtLine(WhseShpmtLine_LT, WhseShpmtHeader_LT, SalesLine_LT, PickingProposalLine_LT);
                         WhseShpmtLine_LT.Modify();
                     end else begin
                         // beterna SKe 11.02.2020 .. Bereinigung BC/AL, statt:
@@ -543,6 +551,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                         // .. beterna SKe 11.02.2020
 
                         WhseShpmtLine_LT."BET FN Allocation Document No" := PickingProposalLine_LT."Document No.";
+                        OnBeforeModifyWhseShpmtLine(WhseShpmtLine_LT, WhseShpmtHeader_LT, SalesLine_LT, PickingProposalLine_LT);
                         WhseShpmtLine_LT.Modify();
                     end;
 
@@ -748,6 +757,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         // ...beterna CLI 30.07.19
         if AssignToUser_P <> '' then
             WhseShpmtHeader_PT.Validate("Assigned User ID", AssignToUser_P);
+        OnBeforeModifyWhseShpmtHeader(WhseShpmtHeader_PT, SalesLine_PT);
         WhseShpmtHeader_PT.Modify();
     end;
 
@@ -816,7 +826,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         // BEDAV FD 26.01.17...
         WhseShpmtHeader_PT.SetRange("BET FN Customer Block Rsn Code", CustomerBlockReasonCode_P);
         // ...BEDAV FD 26.01.17
-
+        OnAfterFilterWhseShipmentHeader(WhseShpmtHeader_PT, SalesLine_PT, SalesHeader_LT);
         exit(WhseShpmtHeader_PT.FindFirst());
     end;
 
@@ -885,58 +895,19 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         end else
             if PickingProposalPresFilter_PT.GetFilter("Shipment Date") = '' then
                 Error(FilterIsEmptyErr, PickingProposalPresFilter_PT.FieldCaption("Shipment Date"));
-
-        PickProposalItemPreselect_LT.Reset();
-        PickProposalItemPreselect_LT.SetRange("Picking Proposal No.", PickingProposalHeader_PT."No.");
-        if not PickProposalItemPreselect_LT.FindSet(false) then begin
-            //ohne Artikelmengenvorauswahl
-            Clear(PickingProposal_LQ);
-            PickingProposal_LQ.SetFilter(Filter_ItemNo, PickingProposalPresFilter_PT.GetFilter("Item No."));
-            PickingProposal_LQ.SetFilter(Filter_ItemNo_2, PickingProposalPresFilter_PT.GetFilter("Item No. 2"));
-            PickingProposal_LQ.SetFilter(Filter_Colour, PickingProposalPresFilter_PT.GetFilter(Colour));
-            PickingProposal_LQ.SetFilter(Filter_SizeRun, PickingProposalPresFilter_PT.GetFilter("Size Run"));
-            PickingProposal_LQ.SetFilter(Filter_Size, PickingProposalPresFilter_PT.GetFilter(Size));
-            PickingProposal_LQ.SetFilter(Filter_Location_Code, PickingProposalPresFilter_PT.GetFilter("Location Code"));
-            PickingProposal_LQ.SetFilter(Filter_Shipment_Date, PickingProposalPresFilter_PT.GetFilter("Shipment Date"));
-            PickingProposal_LQ.SetFilter(Filter_DocumentNo, PickingProposalPresFilter_PT.GetFilter("Sales Document No."));
-            PickingProposal_LQ.SetFilter(Filter_Sell_to_Customer_No, PickingProposalPresFilter_PT.GetFilter("Sell-to Customer No."));
-            PickingProposal_LQ.SetFilter(Filter_Ship_to_Country_Region, PickingProposalPresFilter_PT.GetFilter("Ship-to Country/Region Code"));
-            PickingProposal_LQ.SetFilter(Filter_Order_Season, PickingProposalPresFilter_PT.GetFilter("Order Season"));
-            PickingProposal_LQ.SetFilter(Filter_Order_Type_variable, PickingProposalPresFilter_PT.GetFilter("Order Type (variable)"));
-            PickingProposal_LQ.SetFilter(Filter_Status, '%1|%2', Enum::"Sales Document Status"::Released, Enum::"Sales Document Status"::"Pending Prepayment");
-            PickingProposal_LQ.SetFilter(Filter_Shipment_Method_Code, PickingProposalPresFilter_PT.GetFilter("Shipment Method Code"));
-            PickingProposal_LQ.SetFilter(Filter_Shipping_Agent_Code, PickingProposalPresFilter_PT.GetFilter("Shipping Agent Code"));
-            PickingProposal_LQ.SetFilter(Filter_Currency_Code, PickingProposalPresFilter_PT.GetFilter("Currency Code"));
-            // beterna MTH 26.09.18 ...
-            PickingProposal_LQ.SetFilter(Filter_Customer_Group, PickingProposalPresFilter_PT.GetFilter("Customer Group"));
-            PickingProposal_LQ.SetFilter(Filter_Priority, PickingProposalPresFilter_PT.GetFilter(Priority));
-            PickingProposal_LQ.SetFilter(Filter_Salesperson_Code, PickingProposalPresFilter_PT.GetFilter("Salesperson Code"));
-            // ... beterna MTH 26.09.18
-            PickingProposal_LQ.SetFilter(BET_FN_Final_Customer_No_, PickingProposalPresFilter_PT.GetFilter("Final Customer No."));
-            PickingProposal_LQ.SetFilter(BET_FN_ICDS_Sales_Doc_No_, PickingProposalPresFilter_PT.GetFilter("Final Sales Order No."));
-            PickingProposal_LQ.Open();
-            while PickingProposal_LQ.Read() do begin
-                SalesLine_LT.Get(PickingProposal_LQ.Document_Type, PickingProposal_LQ.Document_No, PickingProposal_LQ.Line_No);
-                ExistsSourceNoInPickingProp_L := ExistsSourceNoInPickingProposal(SalesLine_LT."Document No.", SalesLine_LT."Line No.");//BEDAV SF 17.11.16
-                SalesLine_LT.CalcFields("BET FN Outstd Qty In Whse Base");
-                if (SalesLine_LT."Outstanding Qty. (Base)" - SalesLine_LT."BET FN Outstd Qty In Whse Base" > 0) and (not ExistsSourceNoInPickingProp_L) then begin //BEDAV SF 17.11.16 + ExistsSourceNoInPickingProp_L
-                    NextLineNo_L := NextLineNo_L + 1;
-                    CreatePreselectionDetail(PickingProposalHeader_PT, SalesLine_LT, NextLineNo_L, TempPickingPropQtyBuffer_LTT);
-                end;
-
-            end;
-            PickingProposal_LQ.Close();
-        end else
-            //Zuteilung nur der Artikel zuvor eingetragen wurden
-            repeat
+        OnBeforeStartWithQuerry(PickingProposalHeader_PT, PickingProposalPresFilter_PT, TempPickingPropQtyBuffer_LTT, NextLineNo_L, IsHandled);
+        IF Not IsHandled then begin
+            PickProposalItemPreselect_LT.Reset();
+            PickProposalItemPreselect_LT.SetRange("Picking Proposal No.", PickingProposalHeader_PT."No.");
+            if not PickProposalItemPreselect_LT.FindSet(false) then begin
+                //ohne Artikelmengenvorauswahl
                 Clear(PickingProposal_LQ);
-                PickingProposal_LQ.SetFilter(Filter_ItemNo, PickProposalItemPreselect_LT."Item No.");
-                PickingProposal_LQ.SetFilter(Filter_ItemNo_2, PickProposalItemPreselect_LT."Item No. 2");
-                PickingProposal_LQ.SetFilter(Filter_Colour, PickProposalItemPreselect_LT."Colour Code");
-                PickingProposal_LQ.SetFilter(Filter_SizeRun, PickProposalItemPreselect_LT."Size Run");
-                PickingProposal_LQ.SetFilter(Filter_Size, PickProposalItemPreselect_LT.Size);
-                PickingProposal_LQ.SetFilter(Filter_Location_Code, PickProposalItemPreselect_LT."Location Code");
-
+                PickingProposal_LQ.SetFilter(Filter_ItemNo, PickingProposalPresFilter_PT.GetFilter("Item No."));
+                PickingProposal_LQ.SetFilter(Filter_ItemNo_2, PickingProposalPresFilter_PT.GetFilter("Item No. 2"));
+                PickingProposal_LQ.SetFilter(Filter_Colour, PickingProposalPresFilter_PT.GetFilter(Colour));
+                PickingProposal_LQ.SetFilter(Filter_SizeRun, PickingProposalPresFilter_PT.GetFilter("Size Run"));
+                PickingProposal_LQ.SetFilter(Filter_Size, PickingProposalPresFilter_PT.GetFilter(Size));
+                PickingProposal_LQ.SetFilter(Filter_Location_Code, PickingProposalPresFilter_PT.GetFilter("Location Code"));
                 PickingProposal_LQ.SetFilter(Filter_Shipment_Date, PickingProposalPresFilter_PT.GetFilter("Shipment Date"));
                 PickingProposal_LQ.SetFilter(Filter_DocumentNo, PickingProposalPresFilter_PT.GetFilter("Sales Document No."));
                 PickingProposal_LQ.SetFilter(Filter_Sell_to_Customer_No, PickingProposalPresFilter_PT.GetFilter("Sell-to Customer No."));
@@ -954,23 +925,67 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                 // ... beterna MTH 26.09.18
                 PickingProposal_LQ.SetFilter(BET_FN_Final_Customer_No_, PickingProposalPresFilter_PT.GetFilter("Final Customer No."));
                 PickingProposal_LQ.SetFilter(BET_FN_ICDS_Sales_Doc_No_, PickingProposalPresFilter_PT.GetFilter("Final Sales Order No."));
+                OnAfterFilterQueryPickingProposal(PickingProposal_LQ, PickingProposalPresFilter_PT);
                 PickingProposal_LQ.Open();
                 while PickingProposal_LQ.Read() do begin
                     SalesLine_LT.Get(PickingProposal_LQ.Document_Type, PickingProposal_LQ.Document_No, PickingProposal_LQ.Line_No);
+                    ExistsSourceNoInPickingProp_L := ExistsSourceNoInPickingProposal(SalesLine_LT."Document No.", SalesLine_LT."Line No.");//BEDAV SF 17.11.16
                     SalesLine_LT.CalcFields("BET FN Outstd Qty In Whse Base");
-                    if SalesLine_LT."Outstanding Qty. (Base)" - SalesLine_LT."BET FN Outstd Qty In Whse Base" > 0 then begin
+                    if (SalesLine_LT."Outstanding Qty. (Base)" - SalesLine_LT."BET FN Outstd Qty In Whse Base" > 0) and (not ExistsSourceNoInPickingProp_L) then begin //BEDAV SF 17.11.16 + ExistsSourceNoInPickingProp_L
                         NextLineNo_L := NextLineNo_L + 1;
                         CreatePreselectionDetail(PickingProposalHeader_PT, SalesLine_LT, NextLineNo_L, TempPickingPropQtyBuffer_LTT);
                     end;
 
                 end;
                 PickingProposal_LQ.Close();
-            until PickProposalItemPreselect_LT.Next() = 0;
+            end else
+                //Zuteilung nur der Artikel zuvor eingetragen wurden
+                repeat
+                    Clear(PickingProposal_LQ);
+                    PickingProposal_LQ.SetFilter(Filter_ItemNo, PickProposalItemPreselect_LT."Item No.");
+                    PickingProposal_LQ.SetFilter(Filter_ItemNo_2, PickProposalItemPreselect_LT."Item No. 2");
+                    PickingProposal_LQ.SetFilter(Filter_Colour, PickProposalItemPreselect_LT."Colour Code");
+                    PickingProposal_LQ.SetFilter(Filter_SizeRun, PickProposalItemPreselect_LT."Size Run");
+                    PickingProposal_LQ.SetFilter(Filter_Size, PickProposalItemPreselect_LT.Size);
+                    PickingProposal_LQ.SetFilter(Filter_Location_Code, PickProposalItemPreselect_LT."Location Code");
 
-        PickingProposalHeader_PT."Selected Filter" := CopyStr(PickingProposal_LQ.GetFilters(), 1, MaxStrLen(PickingProposalHeader_PT."Selected Filter"));
-        PickingProposalHeader_PT.Status := PickingProposalHeader_PT.Status::"Preselection created";
-        PickingProposalHeader_PT.Modify();
+                    PickingProposal_LQ.SetFilter(Filter_Shipment_Date, PickingProposalPresFilter_PT.GetFilter("Shipment Date"));
+                    PickingProposal_LQ.SetFilter(Filter_DocumentNo, PickingProposalPresFilter_PT.GetFilter("Sales Document No."));
+                    PickingProposal_LQ.SetFilter(Filter_Sell_to_Customer_No, PickingProposalPresFilter_PT.GetFilter("Sell-to Customer No."));
+                    PickingProposal_LQ.SetFilter(Filter_Ship_to_Country_Region, PickingProposalPresFilter_PT.GetFilter("Ship-to Country/Region Code"));
+                    PickingProposal_LQ.SetFilter(Filter_Order_Season, PickingProposalPresFilter_PT.GetFilter("Order Season"));
+                    PickingProposal_LQ.SetFilter(Filter_Order_Type_variable, PickingProposalPresFilter_PT.GetFilter("Order Type (variable)"));
+                    PickingProposal_LQ.SetFilter(Filter_Status, '%1|%2', enum::"Sales Document Status"::Released, enum::"Sales Document Status"::"Pending Prepayment");
+                    PickingProposal_LQ.SetFilter(Filter_Shipment_Method_Code, PickingProposalPresFilter_PT.GetFilter("Shipment Method Code"));
+                    PickingProposal_LQ.SetFilter(Filter_Shipping_Agent_Code, PickingProposalPresFilter_PT.GetFilter("Shipping Agent Code"));
+                    PickingProposal_LQ.SetFilter(Filter_Currency_Code, PickingProposalPresFilter_PT.GetFilter("Currency Code"));
+                    // beterna MTH 26.09.18 ...
+                    PickingProposal_LQ.SetFilter(Filter_Customer_Group, PickingProposalPresFilter_PT.GetFilter("Customer Group"));
+                    PickingProposal_LQ.SetFilter(Filter_Priority, PickingProposalPresFilter_PT.GetFilter(Priority));
+                    PickingProposal_LQ.SetFilter(Filter_Salesperson_Code, PickingProposalPresFilter_PT.GetFilter("Salesperson Code"));
+                    // ... beterna MTH 26.09.18
+                    PickingProposal_LQ.SetFilter(BET_FN_Final_Customer_No_, PickingProposalPresFilter_PT.GetFilter("Final Customer No."));
+                    PickingProposal_LQ.SetFilter(BET_FN_ICDS_Sales_Doc_No_, PickingProposalPresFilter_PT.GetFilter("Final Sales Order No."));
+                    OnAfterFilterQueryPickingProposalItem(PickingProposal_LQ, PickingProposalPresFilter_PT, PickProposalItemPreselect_LT);
 
+                    PickingProposal_LQ.Open();
+                    while PickingProposal_LQ.Read() do begin
+                        SalesLine_LT.Get(PickingProposal_LQ.Document_Type, PickingProposal_LQ.Document_No, PickingProposal_LQ.Line_No);
+                        SalesLine_LT.CalcFields("BET FN Outstd Qty In Whse Base");
+                        if SalesLine_LT."Outstanding Qty. (Base)" - SalesLine_LT."BET FN Outstd Qty In Whse Base" > 0 then begin
+                            NextLineNo_L := NextLineNo_L + 1;
+                            CreatePreselectionDetail(PickingProposalHeader_PT, SalesLine_LT, NextLineNo_L, TempPickingPropQtyBuffer_LTT);
+                        end;
+
+                    end;
+                    PickingProposal_LQ.Close();
+                until PickProposalItemPreselect_LT.Next() = 0;
+
+
+            PickingProposalHeader_PT."Selected Filter" := CopyStr(PickingProposal_LQ.GetFilters(), 1, MaxStrLen(PickingProposalHeader_PT."Selected Filter"));
+            PickingProposalHeader_PT.Status := PickingProposalHeader_PT.Status::"Preselection created";
+            PickingProposalHeader_PT.Modify();
+        end;
         case PickingProposalHeader_PT."Allocation sequence" of
             PickingProposalHeader_PT."Allocation sequence"::"Customer and Order sorted by Max Shipment Amount":
                 CreatePreselectionCustOrder(PickingProposalHeader_PT);
@@ -1036,6 +1051,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         DecimalBuffer_L: Decimal;
         PrepaymentAmountLCY_L: Decimal;
         LineAlreadyExistingErr: Label 'Line already exists';
+        NewFunctionMaxQuantity: Boolean;
     begin
         PickingProposalPreselDet_LT.Reset();
         PickingProposalPreselDet_LT.SetCurrentKey("Source No.", "Source Line No.", "Source Type", "Source Subtype");
@@ -1099,8 +1115,13 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             PickingPropQtyBuffer_PTT."Location Code" := SalesLine_PT."Location Code";
             PickingPropQtyBuffer_PTT."Item No." := SalesLine_PT."No.";
             PickingPropQtyBuffer_PTT."Variant Code" := SalesLine_PT."Variant Code";
-            PickingPropQtyBuffer_PTT.Quantity :=
-                                      GetMaxQuantityToAllocate(SalesLine_PT."Location Code", SalesLine_PT."No.", SalesLine_PT."Variant Code");
+            SetNewFunctionMaxQuantity(NewFunctionMaxQuantity);
+            IF Not NewFunctionMaxQuantity then
+                PickingPropQtyBuffer_PTT.Quantity :=
+                                          GetMaxQuantityToAllocate(SalesLine_PT."Location Code", SalesLine_PT."No.", SalesLine_PT."Variant Code")
+            else
+                PickingPropQtyBuffer_PTT.Quantity :=
+                                          GetMaxQuantityToAllocate(SalesLine_PT);
             PickingPropQtyBuffer_PTT.Insert();
         end;
 
@@ -1115,7 +1136,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         Customer_LT.Get(SalesLine_PT."Sell-to Customer No.");
         PickingProposalPreselDet_LT."Customer Group" := Customer_LT."BET FN Customer Group";
         // ...beterna MTH 26.09.18
-
+        OnBeforeModifyPickingProposalPreselDet(PickingProposalPreselDet_LT, SalesLine_PT);
         PickingProposalPreselDet_LT.Modify();
     end;
 
@@ -1179,7 +1200,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
                     if ShippingAgent_LT.Get(PickingProposalPreselection_LT."Shipping Agent") then
                         PickingProposalPreselection_LT."Shipping Agent Name" := ShippingAgent_LT.Name;
                     PickingProposalPreselection_LT.Validate("Blocking Code", SalesHeader_LT."BET FN Customer Block Rsn Code"); // BEDAV FD 26.01.17
-
+                    OnBeforeInsertPickingProposalPreselection(PickingProposalPreselection_LT, SalesHeader_LT);
                     PickingProposalPreselection_LT.Insert(true);
                 end;
 
@@ -1194,7 +1215,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
                 PickingProposalPreselection_LT."Max. Shipment Quantity" := PickingProposalPreselection_LT."Max. Shipment Quantity" +
                                                                       PickingProposalPreselDet_LT."Shipment Quantity";
-
+                OnBeforeModifyPickingProposalPreselection(PickingProposalPreselection_LT, SalesHeader_LT);
                 PickingProposalPreselection_LT.Modify();
             until PickingProposalPreselDet_LT.Next() = 0;
             Dialog_L.Close();
@@ -2180,6 +2201,91 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalPresFilter_PT.SetFilter("Ship-to Country/Region Code", PickPropBatchSetup_PT."Ship-to Country Code Filter");
     end;
 
+    procedure GetMaxQuantityToAllocate(var SalesLine: Record "Sales Line"): Decimal
+    var
+        ValueEntry_LT: Record "Value Entry";
+        WhseShpmtLine_LT: Record "Warehouse Shipment Line";
+        PickingProposalLine_LT: Record "BET FN Picking Proposal Line";
+        Location_LT: Record Location;
+        ZoneGroup_LT: Record "BET FN Zone Group";
+        QuantityAvailable_L: Decimal;
+        InventoryQuantity_L: Decimal;
+        ZoneFilter_L: Text[250];
+        IsHandled: Boolean;
+    begin
+        //Menge die max. zuteilbar ist
+        Location_LT.Get(SalesLine."Location Code");
+        InventoryQuantity_L := 0;
+
+        // Fashion WHS...
+        /*
+        //Prüfung auskommentiert, da Lagerorte mit Stellplätzen und Zonen verwendet werden sollen
+        // ...Fashion WHS
+        
+        Location_LT.TestField("Directed Put-away and Pick",false);
+        
+        // Fashion WHS...
+        */
+        // ...Fashion WHS
+
+        InventoryQuantity_L := 0;
+
+        // Fashion WHS...
+        if not Location_LT."Bin Mandatory" then begin
+            // ...Fashion WHS
+
+            ValueEntry_LT.Reset();
+            ValueEntry_LT.SetCurrentKey("Item No.", "Variant Code", "BET FN Colour", "BET FN Size Run", "BET FN Size", "Item Ledger Entry Type", "Location Code",
+                                        "Entry Type", "BET FN Physical Inventory", "Drop Shipment", "BET FN Item Category Code", "Posting Date");
+            ValueEntry_LT.SetRange("Location Code", SalesLine."Location Code");
+            ValueEntry_LT.SetRange("Item No.", SalesLine."No.");
+            ValueEntry_LT.SetRange("Variant Code", SalesLine."Variant Code");
+            OnAfterFilterValueEntry(SalesLine, ValueEntry_LT);
+            ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
+            InventoryQuantity_L := ValueEntry_LT."Item Ledger Entry Quantity";
+
+            // Fashion WHS...
+        end else begin
+            Location_LT.TestField("BET FN Allocation Zone Group");
+            ZoneFilter_L := ZoneGroup_LT.GetZoneFilter(Location_LT."BET FN Allocation Zone Group", '');
+            OnBeforeGetZoneInventory(SalesLine, ZoneFilter_L, InventoryQuantity_L, IsHandled);
+            IF Not IsHandled then
+                InventoryQuantity_L := InventoryQtyWhsEntry(SalesLine."No.",
+                                                            ZoneFilter_L,
+                                                            SalesLine."Location Code",
+                                                            SalesLine."Variant Code");
+        end;
+        // ...Fashion WHS
+
+        WhseShpmtLine_LT.Reset();
+        WhseShpmtLine_LT.SetCurrentKey("Item No.", "Variant Code", "Location Code");
+
+        WhseShpmtLine_LT.SetRange("Location Code", SalesLine."Location Code");
+        WhseShpmtLine_LT.SetRange("Item No.", SalesLine."No.");
+        WhseShpmtLine_LT.SetRange("Variant Code", SalesLine."Variant Code");
+        OnAfterFilterWhseShpmtLineVariants(SalesLine, WhseShpmtLine_LT);
+        WhseShpmtLine_LT.CalcSums("Qty. Outstanding (Base)");
+
+        PickingProposalLine_LT.Reset();
+        PickingProposalLine_LT.SetCurrentKey("Item No.", "Variant Code", "Location Code", Finished, "To Delete");
+        PickingProposalLine_LT.SetRange("Location Code", SalesLine."Location Code");
+        PickingProposalLine_LT.SetRange("Item No.", SalesLine."No.");
+        PickingProposalLine_LT.SetRange("Variant Code", SalesLine."Variant Code");
+        PickingProposalLine_LT.SetRange(Finished, false);
+        PickingProposalLine_LT.SetRange("To Delete", false);
+        OnAfterFilterPickingProposalLine(SalesLine, PickingProposalLine_LT);
+        PickingProposalLine_LT.CalcSums(Quantity);
+
+        QuantityAvailable_L :=
+          InventoryQuantity_L - WhseShpmtLine_LT."Qty. Outstanding (Base)" - PickingProposalLine_LT.Quantity;
+
+        if QuantityAvailable_L <= 0 then
+            exit(0)
+        else
+            exit(QuantityAvailable_L);
+
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnCreatePreselectionOrderOnBeforePickingPropPreselectionInsert(var BETFNPickingProposalPresel: Record "BET FN Picking Proposal Presel"; var SalesHeader: Record "Sales Header")
     begin
@@ -2187,6 +2293,86 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePreselection(var PickingProposalPresFilter_PT: Record "BET FN Picking Prpsl Pres Fltr"; var PickingProposalHeader_PT: Record "BET FN Picking Proposal Header"; CalledFromSingleOrder_P: Boolean; OrdersWithItemNo_P: Code[200]; OrdersWithItemNo2_P: Code[200]; OrdersItemCat_P: Code[200]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterWhseShpmtLineSource(var SalesLine: Record "Sales Line"; var WarehouseShipmentLine: Record "Warehouse Shipment Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterValueEntry(var SalesLine: Record "Sales Line"; var ValueEntry: Record "Value Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetZoneInventory(var SalesLine: Record "Sales Line"; ZoneFilter: Text[250]; var InventoryQuantity: Decimal; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterWhseShpmtLineVariants(var SalesLine: Record "Sales Line"; var WarehouseShipmentLine: Record "Warehouse Shipment Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterPickingProposalLine(var SalesLine: Record "Sales Line"; var BETFNPickingProposalLine: Record "BET FN Picking Proposal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure SetNewFunctionMaxQuantity(var NewFunctionMaxQuantity: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterWhseShipmentHeader(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertPickingProposalLine(var BETFNPickingProposalLine: Record "BET FN Picking Proposal Line"; BETFNPickingProposalHeader: Record "BET FN Picking Proposal Header"; var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyWhseShpmtHeader(var WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyWhseShpmtLine(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; WarehouseShipmentHeader: Record "Warehouse Shipment Header"; var SalesLine: Record "Sales Line"; var PickingProposalLine: Record "BET FN Picking Proposal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterQueryPickingProposal(var BETFNPickingProposal: Query "BET FN Picking Proposal"; var BETFNPickingPrpslPresFltr: Record "BET FN Picking Prpsl Pres Fltr")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterQueryPickingProposalItem(var BETFNPickingProposal: Query "BET FN Picking Proposal"; var BETFNPickingPrpslPresFltr: Record "BET FN Picking Prpsl Pres Fltr"; var BETFNPickgPrpslItemPresel: Record "BET FN Pickg Prpsl Item Presel")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyPickingProposalPreselDet(var BETFNPickgPrpslPreselDtl: Record "BET FN Pickg Prpsl Presel Dtl"; var SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertPickingProposalPreselection(var BETFNPickingProposalPresel: Record "BET FN Picking Proposal Presel"; SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyPickingProposalPreselection(var BETFNPickingProposalPresel: Record "BET FN Picking Proposal Presel"; SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeStartWithQuerry(var BETFNPickingProposalHeader: Record "BET FN Picking Proposal Header"; var BETFNPickingPrpslPresFltr: Record "BET FN Picking Prpsl Pres Fltr"; var TempBETFNPickingPropQtyBuf: Record "BET FN Picking Prop Qty Buf" temporary; var NextLineNo: Integer; var IsHandled: Boolean)
     begin
     end;
 }

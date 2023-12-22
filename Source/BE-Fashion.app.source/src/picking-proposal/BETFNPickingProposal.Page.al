@@ -186,6 +186,7 @@ page 5232717 "BET FN Picking Proposal"
                         PickingProposalMgt_LC: Codeunit "BET FN Picking Proposal Mgt";
                         ConfirmManagement: Codeunit "Confirm Management";
                         NotFinishedDocsContinueQst: Label 'There exist not finished documents. Continue anyway?';
+                        IsHandled: Boolean;
                     begin
                         PickingProposalHeader_LT.Reset();
                         PickingProposalHeader_LT.SetFilter("No.", '<>%1', Rec."No.");
@@ -195,21 +196,22 @@ page 5232717 "BET FN Picking Proposal"
                                 exit;
 
                         Clear(PickingProposalPreselection_LR);
+                        OnBeforeStartPickingProposalPreselection(Rec, IsHandled);
+                        IF Not IsHandled then begin
+                            // beterna MTH 28.09.18...
+                            if Rec."Pick. Prop. Template Code" <> '' then begin
+                                PickingProposalBatchSetup_LT.Get(Rec."Pick. Prop. Template Code");
 
-                        // beterna MTH 28.09.18...
-                        if Rec."Pick. Prop. Template Code" <> '' then begin
-                            PickingProposalBatchSetup_LT.Get(Rec."Pick. Prop. Template Code");
+                                Clear(PickingProposalMgt_LC);
+                                PickingProposalMgt_LC.SetPreselectionFilterFromTemplate(PickingProposalPresFilter_LT, PickingProposalBatchSetup_LT);
 
-                            Clear(PickingProposalMgt_LC);
-                            PickingProposalMgt_LC.SetPreselectionFilterFromTemplate(PickingProposalPresFilter_LT, PickingProposalBatchSetup_LT);
+                                PickingProposalPreselection_LR.SetTableView(PickingProposalPresFilter_LT);
+                            end;
+                            // ...beterna MTH 28.09.18
 
-                            PickingProposalPreselection_LR.SetTableView(PickingProposalPresFilter_LT);
+                            PickingProposalPreselection_LR.SetPickPropHeader(Rec);
+                            PickingProposalPreselection_LR.RunModal();
                         end;
-                        // ...beterna MTH 28.09.18
-
-                        PickingProposalPreselection_LR.SetPickPropHeader(Rec);
-                        PickingProposalPreselection_LR.RunModal();
-
                         CurrPage.Update();
                     end;
                 }
@@ -310,6 +312,11 @@ page 5232717 "BET FN Picking Proposal"
                     OrderVisible_G := true;
                 end;
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeStartPickingProposalPreselection(var BETFNPickingProposalHeader: Record "BET FN Picking Proposal Header"; var IsHandled: Boolean)
+    begin
     end;
 }
 
