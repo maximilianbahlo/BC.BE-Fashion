@@ -303,20 +303,6 @@ table 5138690 "BET FN Admeasurement Scale Ln"
         // ...beterna FD 23.06.17
     end;
 
-    trigger OnModify()
-    var
-        AdScaleHeader_LT: Record "BET FN Admeasurement Scale";
-    begin
-        // beterna FD 21.06.17...
-        AdScaleHeader_LT.LockTable();
-        if AdScaleHeader_LT.Get("Document No.") then begin
-            AdScaleHeader_LT."Last Date/Time Modified" := CurrentDateTime();
-            AdScaleHeader_LT."Last Modified by User" := CopyStr(UserId(), 1, MaxStrLen(AdScaleHeader_LT."Last Modified by User"));
-            AdScaleHeader_LT.Modify();
-        end;
-        // ...beterna FD 21.06.17
-    end;
-
     var
         GT_Item: Record Item;
 

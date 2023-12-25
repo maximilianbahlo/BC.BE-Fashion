@@ -122,21 +122,33 @@ table 5138689 "BET FN Admeasurement Scale"
         {
             Caption = 'Last Date/Time Modified';
             Description = 'beterna FD 21.06.17';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(14; "Last Modified by User"; Code[50])
         {
             Caption = 'Last Modified by User';
             Description = 'beterna FD 21.06.17';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(15; "Creation Date/Time"; DateTime)
         {
             Caption = 'Creation Date/Time';
             Description = 'beterna FD 21.06.17';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(16; "Created by User"; Code[50])
         {
             Caption = 'Created by User';
             Description = 'beterna FD 21.06.17';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(17; Picture; Blob)
         {
@@ -213,18 +225,6 @@ table 5138689 "BET FN Admeasurement Scale"
             "Version No." := AdmeasScale_LT."Version No." + 1
         else
             "Version No." := 1;
-
-        "Creation Date/Time" := CurrentDateTime();
-        "Created by User" := CopyStr(UserId(), 1, 50);
-        // ...beterna FD 21.06.17
-    end;
-
-    trigger OnModify()
-    begin
-        // beterna FD 21.06.17...
-        "Last Date/Time Modified" := CurrentDateTime();
-        "Last Modified by User" := CopyStr(UserId(), 1, 50);
-        // ...beterna FD 21.06.17
     end;
 
     trigger OnRename()
@@ -325,8 +325,6 @@ table 5138689 "BET FN Admeasurement Scale"
         AdmeasurementHeader_LT.Init();
         AdmeasurementHeader_LT.TransferFields(OldAdmeasurementHeader_LT);
         AdmeasurementHeader_LT."No." := '';
-        AdmeasurementHeader_LT."Last Date/Time Modified" := 0DT;
-        AdmeasurementHeader_LT."Last Modified by User" := '';
         AdmeasurementHeader_LT.Insert(true);
 
         OldAdmeasurementLine_LT.Reset();

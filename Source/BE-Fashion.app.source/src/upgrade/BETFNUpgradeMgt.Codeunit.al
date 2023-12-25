@@ -120,6 +120,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             RemoveCreationDate();
             UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationDateTag());
         end;
+
+        //Remove Creation and Modified fields from Admeas
+        if not UpgradeTagMgt.HasUpgradeTag(GetRemoveCreationAndModifiedFieldsFromAdmeasTag()) then begin
+            RemoveCreationAndModifiedFieldsFromAdmeas();
+            UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationAndModifiedFieldsFromAdmeasTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -667,6 +673,52 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         exit('Be-Fashion-28618-RemoveArchiveFieldsFromPackageArchive-20231121');
     end;
     #endregion Package Archive
+
+    #region Admeas
+    local procedure RemoveCreationAndModifiedFieldsFromAdmeas()
+    var
+        BETFNAdmeasProdDvlpmt: Record "BET FN Admeas Prod Dvlpmt";
+        BETFNAdmeasProdRcdgHdr: Record "BET FN Admeas Prod Rcdg Hdr";
+        BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale";
+    begin
+        BETFNAdmeasProdDvlpmt.Reset();
+        if BETFNAdmeasProdDvlpmt.FindSet(true) then
+            repeat
+                BETFNAdmeasProdDvlpmt."Created by User" := '';
+                BETFNAdmeasProdDvlpmt."Creation Date/Time" := 0DT;
+                BETFNAdmeasProdDvlpmt."Last Modified by User" := '';
+                BETFNAdmeasProdDvlpmt."Last Date/Time Modified" := 0DT;
+                BETFNAdmeasProdDvlpmt.Modify();
+            until BETFNAdmeasProdDvlpmt.Next() = 0;
+
+        BETFNAdmeasProdRcdgHdr.Reset();
+        if BETFNAdmeasProdRcdgHdr.FindSet(true) then
+            repeat
+                BETFNAdmeasProdRcdgHdr."Created by User" := '';
+                BETFNAdmeasProdRcdgHdr."Creation Date/Time" := 0DT;
+                BETFNAdmeasProdRcdgHdr."Last Modified by User" := '';
+                BETFNAdmeasProdRcdgHdr."Last Date/Time Modified" := 0DT;
+                BETFNAdmeasProdRcdgHdr.Modify();
+            until BETFNAdmeasProdRcdgHdr.Next() = 0;
+
+        BETFNAdmeasurementScale.Reset();
+        if BETFNAdmeasurementScale.FindSet(true) then
+            repeat
+                BETFNAdmeasurementScale."Created by User" := '';
+                BETFNAdmeasurementScale."Creation Date/Time" := 0DT;
+                BETFNAdmeasurementScale."Last Modified by User" := '';
+                BETFNAdmeasurementScale."Last Date/Time Modified" := 0DT;
+                BETFNAdmeasurementScale.Modify();
+            until BETFNAdmeasurementScale.Next() = 0;
+    end;
+
+    local procedure GetRemoveCreationAndModifiedFieldsFromAdmeasTag(): Code[250]
+    begin
+        // #29179
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-29179-RemoveCreationAndModifiedFieldsFromAdmeas-20231225');
+    end;
+    #endregion Admeas
 
     #region Update Fashion Setup Check Identcard Existing
     local procedure UpdateFashionSetupCheckIdentcardExisting()

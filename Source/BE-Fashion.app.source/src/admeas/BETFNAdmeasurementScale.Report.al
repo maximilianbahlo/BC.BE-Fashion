@@ -302,7 +302,6 @@ report 5138645 "BET FN Admeasurement Scale"
     }
 
     var
-        Item_GT: Record Item;
         TempTenantMedia_GTT: Record "Tenant Media" temporary;
         TempBlob_GC: Codeunit "Temp Blob";
         HidePicture_G: Boolean;

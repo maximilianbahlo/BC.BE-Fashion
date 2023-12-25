@@ -159,21 +159,33 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         {
             Caption = 'Last Date/Time Modified';
             Description = 'beterna FD 21.06.17';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(14; "Last Modified by User"; Code[50])
         {
             Caption = 'Last Modified by User';
             Description = 'beterna FD 21.06.17';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(15; "Creation Date/Time"; DateTime)
         {
             Caption = 'Creation Date/Time';
             Description = 'beterna FD 21.06.17';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(16; "Created by User"; Code[50])
         {
             Caption = 'Created by User';
             Description = 'beterna FD 21.06.17';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(17; "No. of Recordings"; Integer)
         {
@@ -232,18 +244,9 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
         if "No." = '' then
             NoSeriesMgt_GC.InitSeries(GetNoSeriesCode(), xRec."No. Series", 0D, "No.", "No. Series");
 
-        "Creation Date/Time" := CurrentDateTime();
-        "Created by User" := CopyStr(UserId(), 1, 50);
         // ...beterna FD 21.06.17
     end;
 
-    trigger OnModify()
-    begin
-        // beterna FD 21.06.17...
-        "Last Date/Time Modified" := CurrentDateTime();
-        "Last Modified by User" := CopyStr(UserId(), 1, 50);
-        // ...beterna FD 21.06.17
-    end;
 
     trigger OnRename()
     var

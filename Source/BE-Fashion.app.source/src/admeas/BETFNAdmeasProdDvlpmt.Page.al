@@ -93,21 +93,41 @@ page 5138695 "BET FN Admeas Prod Dvlpmt"
                     {
                         ToolTip = 'Specifies the creation date and the creation time.';
                         Editable = false;
+                        Visible = false;
+                        Enabled = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                        ObsoleteTag = '23.1';
                     }
                     field("Created by User"; Rec."Created by User")
                     {
                         ToolTip = 'Specifies the creating user.';
                         Editable = false;
+                        Visible = false;
+                        Enabled = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                        ObsoleteTag = '23.1';
                     }
                     field("Last Date/Time Modified"; Rec."Last Date/Time Modified")
                     {
                         ToolTip = 'Specifies the timestamp of the last modification.';
                         Editable = false;
+                        Visible = false;
+                        Enabled = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                        ObsoleteTag = '23.1';
                     }
                     field("Last Modified by User"; Rec."Last Modified by User")
                     {
                         ToolTip = 'Specifies the modifying user.';
                         Editable = false;
+                        Visible = false;
+                        Enabled = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                        ObsoleteTag = '23.1';
                     }
                 }
             }

@@ -63,18 +63,30 @@ table 5407729 "BET FN Admeas Prod Rcdg Hdr"
         field(10; "Last Date/Time Modified"; DateTime)
         {
             Caption = 'Last Date/Time Modified';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(11; "Last Modified by User"; Code[50])
         {
             Caption = 'Last Modified by User';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(12; "Creation Date/Time"; DateTime)
         {
             Caption = 'Creation Date/Time';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(13; "Created by User"; Code[50])
         {
             Caption = 'Created by User';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
     }
 
@@ -108,17 +120,6 @@ table 5407729 "BET FN Admeas Prod Rcdg Hdr"
             AdmeasProdRecText_LT.DeleteAll();
     end;
 
-    trigger OnInsert()
-    begin
-        "Creation Date/Time" := CurrentDateTime();
-        "Created by User" := CopyStr(UserId(), 1, 50);
-    end;
-
-    trigger OnModify()
-    begin
-        "Last Date/Time Modified" := CurrentDateTime();
-        "Last Modified by User" := CopyStr(UserId(), 1, 50);
-    end;
 
     trigger OnRename()
     var

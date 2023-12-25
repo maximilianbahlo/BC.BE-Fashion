@@ -76,24 +76,44 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
                         Caption = 'Last Date/Time Modified';
                         ToolTip = 'Specifies the timestamp of the last modification.';
                         Editable = false;
+                        Visible = false;
+                        Enabled = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                        ObsoleteTag = '23.1';
                     }
                     field("Last Modified by User"; Rec."Last Modified by User")
                     {
                         Caption = 'Last Modified by User';
                         ToolTip = 'Specifies the modifying user.';
                         Editable = false;
+                        Visible = false;
+                        Enabled = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                        ObsoleteTag = '23.1';
                     }
                     field("Creation Date/Time"; Rec."Creation Date/Time")
                     {
                         Caption = 'Creation Date/Time';
                         ToolTip = 'Specifies the creation date and the creation time.';
                         Editable = false;
+                        Visible = false;
+                        Enabled = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                        ObsoleteTag = '23.1';
                     }
                     field("Created by User"; Rec."Created by User")
                     {
                         Caption = 'Created by User';
                         ToolTip = 'Specifies the creating user.';
                         Editable = false;
+                        Visible = false;
+                        Enabled = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                        ObsoleteTag = '23.1';
                     }
                 }
             }
