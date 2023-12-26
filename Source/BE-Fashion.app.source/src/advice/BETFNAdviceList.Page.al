@@ -71,10 +71,20 @@ page 5232559 "BET FN Advice List"
                 field("Creation Date"; Rec."Creation Date")
                 {
                     ToolTip = 'Specifies the Creation Date.';
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '23.1';
                 }
                 field("Created by User"; Rec."Created by User")
                 {
                     ToolTip = 'Specifies the creating user.';
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '23.1';
                 }
                 field("Expected Receipt Date"; Rec."Expected Receipt Date")
                 {

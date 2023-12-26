@@ -33,11 +33,17 @@ table 5079419 "BET FN Posted Advice Header"
         {
             Caption = 'Creation Date';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(4; "Created by User"; Code[50])
         {
             Caption = 'Created by User';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(5; "Location Code"; Code[10])
         {

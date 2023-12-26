@@ -85,8 +85,6 @@ codeunit 5079203 "BET FN Advice Mgt"
             BETFNAdviceHeader."No." := '';
             BETFNAdviceHeader.Insert(true);
 
-            BETFNAdviceHeader."Creation Date" := WorkDate();
-            BETFNAdviceHeader."Created by User" := BETFNHelpersGeneral.ReturnUserId();
             BETFNAdviceHeader."Location Code" := PostedWhseReceiptHeader."Location Code";
             BETFNAdviceHeader."Vendor Shipment No." := PostedWhseReceiptHeader."Vendor Shipment No.";
             BETFNAdviceHeader."Vendor Invoice No." := PostedWhseReceiptHeader."BET FN Vendor Invoice No";
@@ -921,8 +919,6 @@ codeunit 5079203 "BET FN Advice Mgt"
         BETFNPostedAdviceHeader.TestField("No.");
 
         BETFNPostedAdviceHeader."Source Advice No." := AdviceHeader."No.";
-        BETFNPostedAdviceHeader."Creation Date" := WorkDate();
-        BETFNPostedAdviceHeader."Created by User" := BETFNHelpersGeneral.ReturnUserId();
         BETFNPostedAdviceHeader.Insert();
 
         BETFNAdviceLine.Reset();

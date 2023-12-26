@@ -126,6 +126,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             RemoveCreationAndModifiedFieldsFromAdmeas();
             UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationAndModifiedFieldsFromAdmeasTag());
         end;
+
+        //Remove Creation fields from Advice
+        if not UpgradeTagMgt.HasUpgradeTag(GetRemoveCreationFieldsFromAdviceTag()) then begin
+            RemoveCreationFieldsFromAdvice();
+            UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationFieldsFromAdviceTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -720,6 +726,37 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     #endregion Admeas
 
+    #region Advice
+    local procedure RemoveCreationFieldsFromAdvice()
+    var
+        BETFNAdviceHeader: Record "BET FN Advice Header";
+        BETFNPostedAdviceHeader: Record "BET FN Posted Advice Header";
+    begin
+        BETFNAdviceHeader.Reset();
+        if BETFNAdviceHeader.FindSet(true) then
+            repeat
+                BETFNAdviceHeader."Created by User" := '';
+                BETFNAdviceHeader."Creation Date" := 0D;
+                BETFNAdviceHeader.Modify();
+            until BETFNAdviceHeader.Next() = 0;
+
+        BETFNPostedAdviceHeader.Reset();
+        if BETFNPostedAdviceHeader.FindSet(true) then
+            repeat
+                BETFNPostedAdviceHeader."Created by User" := '';
+                BETFNPostedAdviceHeader."Creation Date" := 0D;
+                BETFNPostedAdviceHeader.Modify();
+            until BETFNPostedAdviceHeader.Next() = 0;
+    end;
+
+    local procedure GetRemoveCreationFieldsFromAdviceTag(): Code[250]
+    begin
+        // #29179
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-29179-RemoveCreationFieldsFromAdvice-20231225');
+    end;
+    #endregion Advice
+
     #region Update Fashion Setup Check Identcard Existing
     local procedure UpdateFashionSetupCheckIdentcardExisting()
     var
@@ -762,6 +799,8 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetRemoveArchiveFieldsFromPackageArchiveTag());
         PerCompanyUpgradeTags.Add(GetUpdateFashionSetupCheckIdentcardExistingTag());
         PerCompanyUpgradeTags.Add(GetRemoveCreationDateTag());
+        PerCompanyUpgradeTags.Add(GetRemoveCreationAndModifiedFieldsFromAdmeasTag());
+        PerCompanyUpgradeTags.Add(GetRemoveCreationFieldsFromAdviceTag());
     end;
 
 }

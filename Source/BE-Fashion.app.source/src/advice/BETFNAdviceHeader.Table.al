@@ -36,11 +36,17 @@ table 5079418 "BET FN Advice Header"
         {
             Caption = 'Creation Date';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(4; "Created by User"; Code[50])
         {
             Caption = 'Created by User';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(5; "Location Code"; Code[10])
         {
@@ -349,9 +355,6 @@ table 5079418 "BET FN Advice Header"
         }
     }
 
-    var
-        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
-
     trigger OnDelete()
     var
         AdviceLine_LT: Record "BET FN Advice Line";
@@ -371,14 +374,11 @@ table 5079418 "BET FN Advice Header"
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-        "Creation Date" := WorkDate();
-        "Created by User" := BETFNHelpersGeneral.ReturnUserId();
-
         if "No." = '' then begin
             FashionSetup_LT.Get();
             if FashionSetup_LT."Advices" = '' then
                 BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Advices"));
-            NoSeriesMgt_LC.InitSeries(FashionSetup_LT.Advices, xRec."No. Series", "Creation Date", "No.", "No. Series");
+            NoSeriesMgt_LC.InitSeries(FashionSetup_LT.Advices, xRec."No. Series", WorkDate(), "No.", "No. Series");
         end;
     end;
 
