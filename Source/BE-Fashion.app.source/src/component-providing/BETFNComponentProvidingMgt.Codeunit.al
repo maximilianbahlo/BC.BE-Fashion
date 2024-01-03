@@ -167,7 +167,12 @@ codeunit 5407731 "BET FN Component Providing Mgt"
     var
         Inventory_L: Decimal;
         QtyToTransfer_L: Decimal;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeUpdateInventoryForOneLine(ComponentProvidingHeader_PT, ComponentProvidingLine_PT, CalcQuantity_P, IsHandled);
+        if IsHandled then
+            exit;
 
         ComponentProvidingLine_PT.TestField("Providing Registered", false);
         ComponentProvidingLine_PT.TestField("Component Location Code");
@@ -419,6 +424,11 @@ codeunit 5407731 "BET FN Component Providing Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterFilterPurchComponentLine(var BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line"; BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateInventoryForOneLine(BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr"; var BETFNComponentProvidingLn: Record "BET FN Component Providing Ln"; CalcQuantity: Boolean; var IsHandled: Boolean)
     begin
     end;
 }
