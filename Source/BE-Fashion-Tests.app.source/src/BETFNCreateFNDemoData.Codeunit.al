@@ -36,9 +36,6 @@ codeunit 92019 "BET FN Create FN Demo Data"
         // order types
         CreateOrderTypes();
 
-        // locations
-        CreateLocations();
-
         // general ledger setup
         CreateGeneralLedgerSetupSettings();
 
@@ -1715,64 +1712,6 @@ codeunit 92019 "BET FN Create FN Demo Data"
         BETFNFashionSetup."Use Order Type (Variable) Pur." := true;
         BETFNFashionSetup."Purch. Preorder Order Type" := 'PREORDER';
         BETFNFashionSetup."Purch. Reorder Order Type" := 'REORDER';
-        BETFNFashionSetup.Modify();
-    end;
-
-    local procedure CreateLocations()
-    var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
-        Location: Record Location;
-    begin
-        // beterna SKe 20.12.2019
-        // Create FN Locations
-
-        BETFNFashionSetup.Get();
-
-        // 01
-        BETFNLibraryInventory.CreateLocation(Location, '01', 'Zentrallager Großhandel', false, false, false, true, true); //WE/WA
-        Location.Address := 'Bornaer Str. 19';
-        Location.Validate("Post Code", '04229');
-        Location.Validate(City, 'Leipzig');
-        Location."Country/Region Code" := 'DE';
-        Location.Contact := 'Herr Mueller';
-        Location."Phone No." := '034297 6480';
-        Location."E-Mail" := 'info@be-terna.com';
-        // FN
-        Location."BET FN Type" := Location."BET FN Type"::"Whole Sale";
-        Location.Validate("BET FN Active", true);
-        Location.Validate("BET FN Location Price Group", 'RETAIL');
-        Location.Validate("BET FN Main Warehouse", true);
-        // Location."Advice Location" := '05';
-        // Location."Global Dimension 1 Code" := '2200';
-        // Location."Avail. Loc. Group Purchase" := 'V01EK';
-        // Location."Avail. Loc. Group Sales" := 'V01VK';
-        // Location."Avail. Loc. Group Inventory" := 'V01BS'
-        Location.Modify();
-        BETFNFashionSetup."Central Warehouse Whole Sale" := Location.Code;
-
-        // 02
-        Clear(Location);
-        BETFNLibraryInventory.CreateLocation(Location, '02', 'Zentralllager Einzelhandel', false, false, false, true, true); //WE/WA
-        Location.Address := 'Bornaer Str. 19';
-        Location.Validate("Post Code", '04229');
-        Location.Validate(City, 'Leipzig');
-        Location."Country/Region Code" := 'DE';
-        Location.Contact := 'Herr Mueller';
-        Location."Phone No." := '034297 6480';
-        Location."E-Mail" := 'info@be-terna.com';
-        // FN
-        Location."BET FN Type" := Location."BET FN Type"::Retail;
-        Location.Validate("BET FN Active", true);
-        // Location.Validate("Location Price Group", 'RETAIL');
-        Location.Validate("BET FN Main Warehouse", true);
-        // Location."Advice Location" := '05';
-        // Location."Global Dimension 1 Code" := '2200';
-        // Location."Avail. Loc. Group Purchase" := 'V01EK';
-        // Location."Avail. Loc. Group Sales" := 'V01VK';
-        // Location."Avail. Loc. Group Inventory" := 'V01BS'
-        Location.Modify();
-        BETFNFashionSetup."Central Warehouse Retail" := Location.Code;
-
         BETFNFashionSetup.Modify();
     end;
 

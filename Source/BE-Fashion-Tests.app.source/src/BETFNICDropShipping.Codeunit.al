@@ -170,7 +170,6 @@ codeunit 92041 "BET FN IC Drop Shipping"
     end;
 
     [Test]
-    [HandlerFunctions('GeneralConfirmHandler')]
     procedure CreateICDSDocumentAndPostShipment()
     var
         ICPartner: Record "IC Partner";
@@ -180,7 +179,9 @@ codeunit 92041 "BET FN IC Drop Shipping"
         SalesLine: Record "Sales Line";
         SalesLine2: Record "Sales Line";
         PurchaseLine: Record "Purchase Line";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         Location: Record Location;
+        Location2: Record Location;
         ICInboxTransaction: Record "IC Inbox Transaction";
         BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
         BETFNPickingProposalMgt: Codeunit "BET FN Picking Proposal Mgt";
@@ -195,6 +196,12 @@ codeunit 92041 "BET FN IC Drop Shipping"
         CreateICPartners(ICPartner, ICPartner2);
         InitializeICDS(ICPartner."Vendor No.", Location);
         BETFNLibraryIntercompany.UpdateICPartnerInICSetup(ICPartner.Code);
+
+        // Create central warehouse location that will be used for SalesHeader2
+        LibraryWarehouse.CreateLocationWMS(Location2, false, false, false, false, true);
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Central Warehouse Whole Sale" := Location2.Code;
+        BETFNFashionSetup.Modify();
 
         BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
         SetSalesPricesInSalesLines(SalesHeader);
@@ -336,10 +343,11 @@ codeunit 92041 "BET FN IC Drop Shipping"
 
     local procedure CreateInventory(SalesHeader: Record "Sales Header")
     var
-        SalesLine: Record "Sales Line";
-        ItemJournalTemplate: Record "Item Journal Template";
+        Bin: Record Bin;
         ItemJournalBatch: Record "Item Journal Batch";
         ItemJournalLine: Record "Item Journal Line";
+        ItemJournalTemplate: Record "Item Journal Template";
+        SalesLine: Record "Sales Line";
         ItemJournalTemplateType: Enum "Item Journal Template Type";
         ItemLedgerEntryType: Enum "Item Ledger Entry Type";
     begin
@@ -358,6 +366,7 @@ codeunit 92041 "BET FN IC Drop Shipping"
             ItemJournalLine.Validate("Variant Code", SalesLine."Variant Code");
             ItemJournalLine.Validate("Location Code", SalesLine."Location Code");
             ItemJournalLine.Validate("Unit Cost", 10);  // for example
+            ItemJournalLine.Validate("Bin Code", Bin.Code); // SKe
             ItemJournalLine.Modify();
         until SalesLine.Next() = 0;
         LibraryInventory.PostItemJournalBatch(ItemJournalBatch);

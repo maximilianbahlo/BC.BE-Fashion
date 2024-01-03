@@ -24,6 +24,7 @@ codeunit 92030 "BET FN Item Journal Line"
         Item: Record Item;
         ItemJournalLine: Record "Item Journal Line";
         ItemVariant: Record "Item Variant";
+        Location: Record Location;
         BETFNKeyDataCalculateMgt: Codeunit "BET FN Key Data Calculate Mgt";
         UnitCost: Decimal;
     begin
@@ -39,12 +40,17 @@ codeunit 92030 "BET FN Item Journal Line"
         // [GIVEN] Create item with variant
         BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
 
+        // [GIVEN] Create location
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
+
         // [WHEN] Create item journal line
         ItemJournalLine."Entry Type" := ItemJournalLine."Entry Type"::"Positive Adjmt.";
         ItemJournalLine."Item No." := Item."No.";
         ItemJournalLine."Variant Code" := ItemVariant."Code";
         ItemJournalLine."BET FN Vendor No" := Item."Vendor No.";
-        ItemJournalLine."Location Code" := '01';
+
+        ItemJournalLine."Location Code" := Location.Code;
+
         ItemJournalLine."Unit of Measure Code" := Item."Base Unit of Measure";
         ItemJournalLine."Posting Date" := WorkDate();
 
