@@ -166,7 +166,7 @@ codeunit 5079254 "BET FN IC Transfer Order"
 
         OnBeforeSetICSalesPrice(SalesHeader, SalesLine, TransferShipmentHeader, TransferShipmentLine, LineNo, IsHandled);
         if not IsHandled then
-            ICSalesPrice := BETFNPurchasePrCalcFuncs.GetPurchasePriceV16(Item."Vendor No.", Item."No.", ItemVariant.Code, SalesHeader."Bill-to Country/Region Code", SalesHeader."Posting Date", '', '');
+            ICSalesPrice := BETFNPurchasePrCalcFuncs.GetPurchasePriceV16(Item."Vendor No.", Item."No.", ItemVariant.Code, SalesHeader."Currency Code", SalesHeader."Posting Date", '', '');
 
         SalesLine.Validate(Type, SalesLine.Type::Item);
         SalesLine.Validate("No.", TransferShipmentLine."Item No.");
