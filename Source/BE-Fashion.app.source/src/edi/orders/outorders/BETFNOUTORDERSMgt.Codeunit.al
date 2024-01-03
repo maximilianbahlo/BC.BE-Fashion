@@ -30,6 +30,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         RecRef_LTR: RecordRef;
         IsHandled: Boolean;
         WriteStatus: Boolean;
@@ -53,7 +54,8 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
                 exit;
 
             EDISetup_LT.Get();
-            EDISetup_LT.TestField(Separator);
+            if EDISetup_LT.Separator = '' then
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo(Separator));
             ConstSeparator_L := EDISetup_LT.Separator;
             StartTime := Time();
 

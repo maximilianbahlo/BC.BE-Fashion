@@ -529,12 +529,14 @@ codeunit 5407670 "BET FN MDE Pick Whse Mgt"
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         WarehouseShipmentHeader: Record "Warehouse Shipment Header";
         BETFNGeneralScanMgt: Codeunit "BET FN General Scan Mgt";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         //Aktuell ist ShippingUnit am MDE nicht gefüllt, da nicht klar ist, wie es passieren kann (bzw. viele Wege dort hin führen können)
         WarehouseShipmentHeader.Get(WarehouseShipmentNo);
         if ShippingUnit = '' then begin
             BETFNBEWarehouseSetup.Get();
-            BETFNBEWarehouseSetup.TestField("MDE Default Shipping Unit"); //Im Versand kann diese geändert werden, oder es kommt beim Start der Kommissionierung eine Versandart mit
+            if BETFNBEWarehouseSetup."MDE Default Shipping Unit" = '' then
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BETFNBEWarehouseSetup.FieldNo("MDE Default Shipping Unit"));
             ShippingUnit := BETFNBEWarehouseSetup."MDE Default Shipping Unit";
         end;
 

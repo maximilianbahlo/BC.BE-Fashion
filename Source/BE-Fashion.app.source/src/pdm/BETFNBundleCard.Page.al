@@ -1443,7 +1443,7 @@ page 5079217 "BET FN Bundle Card"
                     begin
                         FashionSetup_LT.Get();
                         if FashionSetup_LT."Current Purchase Season" = '' then
-                            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Current Purchase Season"));
+                            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Current Purchase Season"));
                         if not ProdPlan_LT.PlanExistsForItem(Rec, ProdPlan_LT) then
                             Error(NoProductPlanDefinedErr, FashionSetup_LT."Current Purchase Season")
                         else
@@ -2011,7 +2011,7 @@ page 5079217 "BET FN Bundle Card"
     begin
         FashionSetup_LT.Get();
         if FashionSetup_LT."Bundle" = '' then
-            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Bundle"));
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Bundle"));
         if NoSeriesMgt.SelectSeries(FashionSetup_LT.Bundle, xRec."No. Series", Rec."No. Series") then begin
             NoSeriesMgt.SetSeries(Rec."No.");
             exit(true);

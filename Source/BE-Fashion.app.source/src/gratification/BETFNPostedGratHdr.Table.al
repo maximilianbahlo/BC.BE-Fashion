@@ -125,7 +125,7 @@ table 5079242 "BET FN Posted Grat Hdr"
         if "No." = '' then begin
             FashionSetup_LT.Get();
             if FashionSetup_LT."Posted Gratifications" = '' then
-                BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Posted Gratifications"));
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Posted Gratifications"));
             NoSeriesMgt_LC.InitSeries(FashionSetup_LT."Posted Gratifications", xRec."No. Series", 0D, "No.", "No. Series");
         end;
 

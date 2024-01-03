@@ -1323,6 +1323,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
     var
         EDISetup_LT: Record "BET FN EDI Setup";
         PurchaseHeader_LT: Record "Purchase Header";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         PurchaseHeader_PT.Reset();
         PurchaseHeader_PT.SetCurrentKey("Buy-from Vendor No.");
@@ -1336,7 +1337,8 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
             // Erstellt den EK-Reklamationskopf/EK-Bestellkopf
             EDISetup_LT.Get();
-            EDISetup_LT.TestField("Def. Order Type Purch. Diff");
+            if EDISetup_LT."Def. Order Type Purch. Diff" = '' then
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("Def. Order Type Purch. Diff"));
 
             PurchaseHeader_LT.Init();
             PurchaseHeader_LT."Document Type" := DocumentType_P;

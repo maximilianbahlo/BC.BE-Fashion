@@ -298,7 +298,7 @@ table 5079251 "BET FN Price Mgt Header"
         FashionSetup_LT.Get();
         if "No." = '' then begin
             if FashionSetup_LT."Retail Price Reductions" = '' then
-                BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Retail Price Reductions"));
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Retail Price Reductions"));
             NoSeriesMgmt_GC.InitSeries(FashionSetup_LT."Retail Price Reductions", xRec."No. Series", 0D, "No.", "No. Series");
         end;
 
@@ -334,7 +334,7 @@ table 5079251 "BET FN Price Mgt Header"
     begin
         FashionSetup_LT.Get();
         if FashionSetup_LT."Retail Price Reductions" = '' then
-            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Retail Price Reductions"));
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Retail Price Reductions"));
         if NoSeriesManagement_LC.SelectSeries(FashionSetup_LT."Retail Price Reductions",
                                               PriceManagement_PT."No. Series",
                                               "No. Series")

@@ -44,6 +44,7 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         ININVOICLine_LT: Record "BET FN IN INVOIC Line";
         DialogMgt_L: Codeunit "BET FN Dialog Mgt";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         LineIndex_L: Integer;
         NextLineNo_L: Integer;
         BETFNEDIStorage: Interface "BET FN EDI Storage";
@@ -63,7 +64,8 @@ codeunit 5079468 "BET FN IN INVOIC Mgt"
         Line_L: Text[1024];
     begin
         EDISetup_LT.Get();
-        EDISetup_LT.TestField(Separator);
+                    if EDISetup_LT.Separator = '' then
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo(Separator));
         ConstSeparator_L := EDISetup_LT.Separator;
         ConstKeyInformation_L := 'BTEINV';
         ConstKeyHeader_L := 'INVKOP';

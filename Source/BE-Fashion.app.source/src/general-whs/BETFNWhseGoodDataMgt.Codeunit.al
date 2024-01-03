@@ -498,6 +498,7 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
         WarehouseJournalTemplate_LT: Record "Warehouse Journal Template";
         WhseJnlRegisterBatch_LC: Codeunit "Whse. Jnl.-Register Batch";
         WhseJnlRegisterLine_LC: Codeunit "Whse. Jnl.-Register Line";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         // beterna THK 07.05.20
         if ItemJournalLine_PT."Bin Code" <> '' then
@@ -509,8 +510,10 @@ codeunit 5232650 "BET FN Whse Good Data Mgt"
                     IsHandled_P := true;
 
                     BEWarehouseSetup_LT.Get();
-                    BEWarehouseSetup_LT.TestField("Whse. Cor. J. Template");
-                    BEWarehouseSetup_LT.TestField("Whse. Cor. J. Batch Name");
+                    if BEWarehouseSetup_LT."Whse. Cor. J. Template" = '' then
+                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BEWarehouseSetup_LT.FieldNo("Whse. Cor. J. Template"));
+                    if BEWarehouseSetup_LT."Whse. Cor. J. Batch Name" = '' then
+                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BEWarehouseSetup_LT.FieldNo("Whse. Cor. J. Batch Name"));
                     WarehouseJournalTemplate_LT.Get(BEWarehouseSetup_LT."Whse. Cor. J. Template");
                     WarehouseJournalBatch_LT.Get(BEWarehouseSetup_LT."Whse. Cor. J. Template", BEWarehouseSetup_LT."Whse. Cor. J. Batch Name", WarehouseJournalLine_PT."Location Code");
 

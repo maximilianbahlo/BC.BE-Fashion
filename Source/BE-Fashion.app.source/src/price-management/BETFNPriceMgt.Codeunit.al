@@ -572,7 +572,7 @@ codeunit 5079252 "BET FN Price Mgt"
 
         FashionSetup_LT.Get();
         if FashionSetup_LT."Central Warehouse Retail" = '' then
-            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Central Warehouse Retail"));
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Central Warehouse Retail"));
 
         Location_LT.Reset();
         Location_LT.SetRange("Use As In-Transit", false);
@@ -667,7 +667,7 @@ codeunit 5079252 "BET FN Price Mgt"
 
         FashionSetup_LT.Get();
         if FashionSetup_LT."Central Warehouse Retail" = '' then
-            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Central Warehouse Retail"));
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Central Warehouse Retail"));
 
         Location_LT.Reset();
         Location_LT.SetRange("Use As In-Transit", false);

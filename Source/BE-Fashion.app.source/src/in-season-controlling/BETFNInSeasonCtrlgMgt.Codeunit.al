@@ -2383,7 +2383,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         FashionSetup_LT.Reset();
         FashionSetup_LT.Get();
         if FashionSetup_LT."Retail Price Group" = '' then
-            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Retail Price Group"));
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Retail Price Group"));
 
         ItemVariant_LT.Reset();
         ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");

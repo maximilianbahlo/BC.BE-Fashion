@@ -84,7 +84,7 @@ codeunit 5079393 "BET FN Substitute Order Mgt"
 
         FashionSetup_LT.Get();
         if FashionSetup_LT."Sales Reorder Order Type" = '' then
-            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Sales Reorder Order Type"));
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Sales Reorder Order Type"));
 
         NewSalesHeader_PT.Init();
         NewSalesHeader_PT."Document Type" := NewSalesHeader_PT."Document Type"::Order;

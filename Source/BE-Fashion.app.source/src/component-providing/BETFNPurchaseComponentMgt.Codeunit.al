@@ -585,10 +585,12 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         ProvidingSetup: Record "BET FN Providing Setup";
         PurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
         Vendor: Record Vendor;
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
 
         ProvidingSetup.Get();
-        ProvidingSetup.TestField("Prod. Component Location Code");
+        if ProvidingSetup."Prod. Component Location Code" = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Providing Setup", ProvidingSetup.FieldNo("Prod. Component Location Code"));
 
         if BETFNPurchaseComponentLine."Manual Created" then
             PurchaseLine.Get(BETFNPurchaseComponentLine."Document Type", BETFNPurchaseComponentLine."Document No.", BETFNPurchaseComponentLine."Document Line No."); //Line are exists

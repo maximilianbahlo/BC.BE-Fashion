@@ -224,7 +224,7 @@ table 5079396 "BET FN Replenishment Header"
         FashionSetup_LT.Get();
         if "No." = '' then begin
             if FashionSetup_LT."Replenishments" = '' then
-                BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Replenishments"));
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Replenishments"));
             NoSeriesMgt_LC.InitSeries(FashionSetup_LT.Replenishments, xRec."No. Series", 0D, "No.", "No. Series");
         end;
         "Create Date" := WorkDate();
@@ -250,13 +250,13 @@ table 5079396 "BET FN Replenishment Header"
         ReplenishmentHeader_GT := Rec;
         FashionSetup_LT.Get();
         if FashionSetup_LT."Replenishments" = '' then
-            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Replenishments"));
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Replenishments"));
         if NoSeriesMgt_LC.SelectSeries(FashionSetup_LT.Replenishments, ReplenishmentHeader_PT."No. Series",
            ReplenishmentHeader_GT."No. Series")
         then begin
             FashionSetup_LT.Get();
             if FashionSetup_LT."Replenishments" = '' then
-                BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Replenishments"));
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Replenishments"));
             NoSeriesMgt_LC.SetSeries(ReplenishmentHeader_GT."No.");
             Rec := ReplenishmentHeader_GT;
             exit(true);

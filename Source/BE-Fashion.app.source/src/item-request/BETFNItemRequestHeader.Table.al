@@ -413,10 +413,12 @@ table 5079283 "BET FN Item Request Header"
     var
         BETFNItemRequestSetup: Record "BET FN Item Request Setup";
         NoSeriesMgt: Codeunit NoSeriesManagement;
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         if "No." = '' then begin
             BETFNItemRequestSetup.Get();
-            BETFNItemRequestSetup.TestField("Item Request Nos.");
+            if BETFNItemRequestSetup."Item Request Nos." = '' then
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Item Request Setup", BETFNItemRequestSetup.FieldNo("Item Request Nos."));
             NoSeriesMgt.InitSeries(BETFNItemRequestSetup."Item Request Nos.", xRec."No. Series", WorkDate(), "No.", "No. Series");
         end;
         InitRecord();

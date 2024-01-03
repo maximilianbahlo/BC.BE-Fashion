@@ -96,10 +96,12 @@ table 5079487 "BET FN EDI Event Journal"
     var
         EDISetup_LT: Record "BET FN EDI Setup";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         if "Event No." = '' then begin
             EDISetup_LT.Get();
-            EDISetup_LT.TestField("Event Nos.");
+            if EDISetup_LT."Event Nos." = '' then
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("Event Nos."));
             NoSeriesMgt_LC.InitSeries(EDISetup_LT."Event Nos.", xRec."No. Series", WorkDate(), "Event No.", "No. Series");
         end;
     end;

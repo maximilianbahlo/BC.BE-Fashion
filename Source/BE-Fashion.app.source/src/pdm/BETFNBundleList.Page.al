@@ -1010,7 +1010,7 @@ page 5079318 "BET FN Bundle List"
                     begin
                         FashionSetup_LT.Get();
                         if FashionSetup_LT."Current Purchase Season" = '' then
-                            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Current Purchase Season"));
+                            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Current Purchase Season"));
                         if not ProdPlan_LT.PlanExistsForItem(Rec, ProdPlan_LT) then
                             Error(NoProductPlanDefinedErr, FashionSetup_LT."Current Purchase Season")
                         else

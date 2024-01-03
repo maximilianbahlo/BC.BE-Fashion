@@ -495,12 +495,15 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         WarehouseJournalLine_LT: Record "Warehouse Journal Line";
         NoSeriesManagement_LC: Codeunit NoSeriesManagement;
         WhseJnlRegisterBatch_LC: Codeunit "Whse. Jnl.-Register Batch";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         DocumentNo_L: Code[20];
     begin
         // beterna WO THK 17.05.19 - Verarbeitung aus Report 7390 kopiert
         BEWarehouseSetup_LT.Get();
-        BEWarehouseSetup_LT.TestField("Phys. Invt. W. T. Name");
-        BEWarehouseSetup_LT.TestField("Phys. Invt. W. B. Name");
+        if BEWarehouseSetup_LT."Phys. Invt. W. T. Name" = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BEWarehouseSetup_LT.FieldNo("Phys. Invt. W. T. Name"));
+        if BEWarehouseSetup_LT."Phys. Invt. W. B. Name" = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BEWarehouseSetup_LT.FieldNo("Phys. Invt. W. B. Name"));
         SourceCodeSetup_LT.Get();
         WarehouseJournalBatch_LT.Get(BEWarehouseSetup_LT."Phys. Invt. W. T. Name", BEWarehouseSetup_LT."Phys. Invt. W. B. Name", InventoryBuffer_PT."Location Code");
         if DocumentNo_P = '' then

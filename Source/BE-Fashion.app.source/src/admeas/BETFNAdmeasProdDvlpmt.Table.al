@@ -269,10 +269,13 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
     end;
 
     procedure TestNoSeries()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         // beterna FD 21.06.17
         PDMSetup_GT.Get();
-        PDMSetup_GT.TestField("Prod. Admeasurement Scale Nos.");
+        if PDMSetup_GT."Prod. Admeasurement Scale Nos." = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN PDM Setup", PDMSetup_GT.FieldNo("Prod. Admeasurement Scale Nos."));
     end;
 
     procedure GetNoSeriesCode(): Code[20]

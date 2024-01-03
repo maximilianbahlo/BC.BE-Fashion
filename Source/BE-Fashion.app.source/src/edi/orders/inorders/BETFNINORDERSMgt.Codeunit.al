@@ -50,6 +50,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         INORDERSLine_LT: Record "BET FN IN Orders Line";
         DialogMgt_L: Codeunit "BET FN Dialog Mgt";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         LineIndex_L: Integer;
         NextLineNo_L: Integer;
         BETFNEDIStorage: Interface "BET FN EDI Storage";
@@ -68,7 +69,8 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         Line_L: Text[1024];
     begin
         EDISetup_LT.Get();
-        EDISetup_LT.TestField(Separator);
+        if EDISetup_LT.Separator = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo(Separator));
         ConstSeparator_L := EDISetup_LT.Separator;
         ConstKeyInformation_L := 'BTEEDI';
         ConstKeyHeader_L := 'KOPORD';
@@ -832,6 +834,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         EDIPartner_LT: Record "BET FN EDI Partner";
         EDISetup_LT: Record "BET FN EDI Setup";
         SalesLine_LT: Record "Sales Line";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         NextLineNo_L: Integer;
     begin
         if INORDERSLine_PT."Ignore Line" then
@@ -863,7 +866,8 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         if INORDERSLine_PT."Not Available Quantity" <> 0 then begin
             SalesLine_LT.Validate("BET FN Canceled Quantity", INORDERSLine_PT."Not Available Quantity");
             EDISetup_LT.Get();
-            EDISetup_LT.TestField("Cancel Reason Not Avail. Qty."); //BEDAV BL 22.07.2016
+            if EDISetup_LT."Cancel Reason Not Avail. Qty." = '' then
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("Cancel Reason Not Avail. Qty."));
             SalesLine_LT."BET FN Cancel Reason Code" := EDISetup_LT."Cancel Reason Not Avail. Qty.";
         end;
 

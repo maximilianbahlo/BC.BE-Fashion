@@ -60,11 +60,14 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
         ProvidingSetup_LT: Record "BET FN Providing Setup";
         ItemJournalLine_LT: Record "Item Journal Line";
         ItemJnlPostLine_LC: Codeunit "Item Jnl.-Post Line";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
 
         ProvidingSetup_LT.Get();
-        ProvidingSetup_LT.TestField("Comp. neg.Adj. GenB.Post. Grp.");
-        ProvidingSetup_LT.TestField("Comp. neg.Adj. Reason Code");
+        if ProvidingSetup_LT."Comp. neg.Adj. GenB.Post. Grp." = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Providing Setup", ProvidingSetup_LT.FieldNo("Comp. neg.Adj. GenB.Post. Grp."));
+        if ProvidingSetup_LT."Comp. neg.Adj. Reason Code" = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Providing Setup", ProvidingSetup_LT.FieldNo("Comp. neg.Adj. Reason Code"));
 
         ItemJournalLine_LT.Init();
         ItemJournalLine_LT."Entry Type" := ItemJournalLine_LT."Entry Type"::"Negative Adjmt.";

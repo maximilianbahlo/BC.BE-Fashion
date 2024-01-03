@@ -441,7 +441,7 @@ codeunit 5079261 "BET FN Order Correction Mgt"
 
         FashionSetup_LT.Get();
         if FashionSetup_LT."Posted Sales Order Corrections" = '' then
-            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Posted Sales Order Corrections"));
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Posted Sales Order Corrections"));
 
         CorrectionEntry_LT.Reset();
         CorrectionEntry_LT.LockTable();

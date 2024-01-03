@@ -153,10 +153,12 @@ table 5079485 "BET FN OUT DESADV Header"
     var
         EDISetup_LT: Record "BET FN EDI Setup";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         if "No." = '' then begin
             EDISetup_LT.Get();
-            EDISetup_LT.TestField("OUT DESADV-Nos.");
+            if EDISetup_LT."OUT DESADV-Nos." = '' then
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("OUT DESADV-Nos."));
             NoSeriesMgt_LC.InitSeries(EDISetup_LT."OUT DESADV-Nos.", xRec."No. Series", WorkDate(), "No.", "No. Series");
         end;
     end;

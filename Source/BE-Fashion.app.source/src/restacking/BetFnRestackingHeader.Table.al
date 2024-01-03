@@ -417,7 +417,7 @@ table 5594111 "BET FN Restacking Header"
         FashionSetup_LT.Get();
         if "No." = '' then begin
             if FashionSetup_LT."Restacking Nos." = '' then
-                BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Restacking Nos."));
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Restacking Nos."));
             NoSeriesMgt_LC.InitSeries(FashionSetup_LT."Restacking Nos.", xRec."No. Series", WorkDate(), "No.", "No. Series");
         end;
 
@@ -460,7 +460,7 @@ table 5594111 "BET FN Restacking Header"
         FashionSetup_LT.Get();
         RestackingHeader_LT := Rec;
         if FashionSetup_LT."Restacking Nos." = '' then
-            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Restacking Nos."));
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Restacking Nos."));
         if NoSeriesMgt_LC.SelectSeries(FashionSetup_LT."Restacking Nos.", RestackingHeader_PT."No. Series", RestackingHeader_LT."No. Series")
         then begin
             NoSeriesMgt_LC.SetSeries(RestackingHeader_LT."No.");

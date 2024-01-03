@@ -2371,6 +2371,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         RefCubeSrc_LT: Record "BET FN Reference Value Cube";
         ConfirmManagement: Codeunit "Confirm Management";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         PlanDocNoNew_L: Code[20];
         Window_L: Dialog;
         LastNo_L: Integer;
@@ -2426,7 +2427,8 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
         //### Nummer aus Nummernserie vergeben
         PlanSetup_LT.Get();
-        PlanSetup_LT.TestField("No. Series");
+        if PlanSetup_LT."No. Series" = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Planning Setup", PlanSetup_LT.FieldNo("No. Series"));
         PlanDocNoNew_L := NoSeriesMgt_LC.GetNextNo(PlanSetup_LT."No. Series", 0D, true);
 
         //### Beleg selber erstellen:
@@ -2885,6 +2887,7 @@ codeunit 5138633 "BET FN Planning Document Mgt"
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         ConfirmManagement: Codeunit "Confirm Management";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         IsHandled: Boolean;
         PlanDocNoNew_L: Code[20];
         LastNo_L: Integer;
@@ -2946,7 +2949,8 @@ codeunit 5138633 "BET FN Planning Document Mgt"
 
         //### Nummer aus Nummernserie vergeben
         PlanSetup_LT.Get();
-        PlanSetup_LT.TestField("No. Series");
+        if PlanSetup_LT."No. Series" = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Planning Setup", PlanSetup_LT.FieldNo("No. Series"));
         PlanDocNoNew_L := NoSeriesMgt_LC.GetNextNo(PlanSetup_LT."No. Series", 0D, true);
 
         //### Beleg selber erstellen:

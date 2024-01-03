@@ -315,12 +315,15 @@ page 5407704 "BET FN Scnp Repack Multi Order"
         Information_G: Text[250];
 
     local procedure InitOpenPage()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         Information_G := InformationLbl;
         InitPackageFilter();
 
         BEWarehouseSetup_GT.Get();
-        BEWarehouseSetup_GT.TestField("Scan Code Weight");
+        if BEWarehouseSetup_GT."Scan Code Weight" = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BEWarehouseSetup_GT.FieldNo("Scan Code Weight"));
 
         MultiplierEditable_G := true;
         Multiplier_G := 1;

@@ -88,10 +88,10 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
                 if "BET FN Division" <> '' then begin
                     FashionSetup_LT.Get();
                     if not FashionSetup_LT."Division used" then
-                        BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Division used"));
+                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Division used"));
                     if "BET FN Main Waregroup" <> '' then begin
                         if not FashionSetup_LT."Main Waregroups used" then
-                            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Main Waregroups used"));
+                            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Main Waregroups used"));
                         MainWaregroup_LT.Get("BET FN Main Waregroup");
                         if MainWaregroup_LT.Division <> "BET FN Division" then
                             "BET FN Main Waregroup" := '';
@@ -114,7 +114,7 @@ tableextension 5407859 "BET FN Item Category Ext" extends "Item Category"
                 if "BET FN Main Waregroup" <> '' then begin
                     FashionSetup_LT.Get();
                     if not FashionSetup_LT."Main Waregroups used" then
-                        BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Main Waregroups used"));
+                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Main Waregroups used"));
                     MainWaregroup_LT.Get("BET FN Main Waregroup");
                     "BET FN Division" := MainWaregroup_LT.Division;
                 end;

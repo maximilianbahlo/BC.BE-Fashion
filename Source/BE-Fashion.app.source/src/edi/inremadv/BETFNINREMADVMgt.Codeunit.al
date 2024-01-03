@@ -21,6 +21,7 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
         TempINREMADVHeader_LTT: Record "BET FN IN REMADV Header" temporary;
         INREMADVLine_LT: Record "BET FN IN REMADV Line";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         Window_L: Dialog;
         LineIndex_L: Integer;
         NextLineNo_L: Integer;
@@ -40,7 +41,8 @@ codeunit 5138652 "BET FN IN REMADV Mgt"
         Line_L: Text[1024];
     begin
         EDISetup_LT.Get();
-        EDISetup_LT.TestField(Separator);
+        if EDISetup_LT.Separator = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo(Separator));
         ConstSeparator_L := EDISetup_LT.Separator;
         ConstKeyInformation_L := 'BTEREM';
         ConstKeyHeader_L := 'REMKOP';

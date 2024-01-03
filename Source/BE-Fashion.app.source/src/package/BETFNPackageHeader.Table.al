@@ -481,7 +481,7 @@ table 5079415 "BET FN Package Header"
         FashionSetup_LT.Get();
         if "No." = '' then begin
             if FashionSetup_LT."Packages" = '' then
-                BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Packages"));
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Packages"));
             NoSeriesMgt_LC.InitSeries(FashionSetup_LT.Packages, xRec."No. Series", WorkDate(), "No.", "No. Series");
         end;
 
@@ -516,7 +516,7 @@ table 5079415 "BET FN Package Header"
         PackageHeader_LT := Rec;
         FashionSetup_LT.Get();
         if FashionSetup_LT."Packages" = '' then
-            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Packages"));
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Packages"));
         if NoSeriesMgt_LC.SelectSeries(FashionSetup_LT.Packages, OldPackageHeader_PT."No. Series", PackageHeader_LT."No. Series")
         then begin
             NoSeriesMgt_LC.SetSeries(PackageHeader_LT."No.");

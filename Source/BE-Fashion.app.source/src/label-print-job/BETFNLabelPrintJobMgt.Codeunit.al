@@ -173,7 +173,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                 end else begin
                     FashionSetup_LT.Get();
                     if FashionSetup_LT."Retail Price Group" = '' then
-                        BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Retail Price Group"));
+                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Retail Price Group"));
                     GetSalesPrice(LabelPrintJobHeader_LT, LabelPrintJobLine_LT, WarehouseReceiptLine_LT."Item No.", WarehouseReceiptLine_LT."Variant Code", UnitPrice_L, LabelPrice_L,
                                   WarehouseReceiptLine_LT."Unit of Measure Code", 1, FashionSetup_LT."Retail Price Group", WarehouseReceiptHeader_PT."Posting Date", WarehouseReceiptHeader_PT."BET FN Currency Code");
                 end;
@@ -274,7 +274,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                 end else begin
                     FashionSetup_LT.Get();
                     if FashionSetup_LT."Retail Price Group" = '' then
-                        BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Retail Price Group"));
+                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Retail Price Group"));
                     GetSalesPrice(LabelPrintJobHeader_LT, LabelPrintJobLine_LT, PostedWhseReceiptLine_LT."Item No.", PostedWhseReceiptLine_LT."Variant Code", UnitPrice_L, LabelPrice_L,
                                   PostedWhseReceiptLine_LT."Unit of Measure Code", 1, FashionSetup_LT."Retail Price Group", PostedWhseReceiptHeader_PT."Posting Date", PostedWhseReceiptHeader_PT."BET FN Currency Code");
                 end;
@@ -482,7 +482,7 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
                 end else begin
                     FashionSetup_LT.Get();
                     if FashionSetup_LT."Retail Price Group" = '' then
-                        BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Retail Price Group"));
+                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Retail Price Group"));
                     GetSalesPrice(LabelPrintJobHeader_LT, LabelPrintJobLine_LT, WarehouseShipmentLine_LT."Item No.", WarehouseShipmentLine_LT."Variant Code", UnitPrice_L, LabelPrice_L,
                                   WarehouseShipmentLine_LT."Unit of Measure Code", 1, FashionSetup_LT."Retail Price Group", WarehouseShipmentHeader_PT."Posting Date", WarehouseShipmentHeader_PT."BET FN Currency Code");
                 end;

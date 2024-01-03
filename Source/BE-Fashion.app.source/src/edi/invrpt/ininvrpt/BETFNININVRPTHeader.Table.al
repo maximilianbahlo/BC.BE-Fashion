@@ -421,10 +421,12 @@ table 5079465 "BET FN IN INVRPT Header"
     var
         EDISetup_LT: Record "BET FN EDI Setup";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         if "No." = '' then begin
             EDISetup_LT.Get();
-            EDISetup_LT.TestField("IN INVRPT-Nos.");
+            if EDISetup_LT."IN INVRPT-Nos." = '' then
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("IN INVRPT-Nos."));
             NoSeriesMgt_LC.InitSeries(EDISetup_LT."IN INVRPT-Nos.", xRec."No. Series", WorkDate(), "No.", "No. Series");
         end;
     end;

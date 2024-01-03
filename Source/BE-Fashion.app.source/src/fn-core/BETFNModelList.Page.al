@@ -1156,7 +1156,7 @@ page 5138689 "BET FN Model List"
                     begin
                         FashionSetup_LT.Get();
                         if FashionSetup_LT."Current Purchase Season" = '' then
-                            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Current Purchase Season"));
+                            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Current Purchase Season"));
                         if not ProdPlan_GT.PlanExistsForItem(Rec, ProdPlan_GT) then
                             Error(NoProductPlanDefinedErr, FashionSetup_LT."Current Purchase Season")
                         else

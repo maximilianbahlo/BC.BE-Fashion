@@ -44,7 +44,7 @@ codeunit 5079447 "BET FN Item Jnl Line Funcs 2"
         FashionSetup_LT.Get();
         if FashionSetup_LT."Check Current Sales Season" then
             if FashionSetup_LT."Current Sales Season" = '' then
-                BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Current Sales Season"));
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Current Sales Season"));
         SalesLine_LT."BET FN Order Type Variable" := FashionSetup_LT."Sales Reorder Order Type";
 
         SalesLine_LT."BET FN Colour" := ItemJnlLine_PT."BET FN Colour";

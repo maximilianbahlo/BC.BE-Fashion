@@ -154,9 +154,9 @@ codeunit 5079203 "BET FN Advice Mgt"
 
         FashionSetup_LT.Get();
         if FashionSetup_LT."Dif. AdviceGenB. Posting Group" = '' then
-            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Dif. AdviceGenB. Posting Group"));
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Dif. AdviceGenB. Posting Group"));
         if FashionSetup_LT."Dif. Advice Reason Code" = '' then
-            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Dif. Advice Reason Code"));
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Dif. Advice Reason Code"));
 
         AdviceLine_PT.Init();
         AdviceLine_PT."Document No." := AdviceHeader_PT."No.";
@@ -304,7 +304,7 @@ codeunit 5079203 "BET FN Advice Mgt"
         // - Menge die auf Schwimmende Ware gebucht wurde MUSS auf Bestand sein sonst Fehler
         FashionSetup_LT.Get();
         if FashionSetup_LT."Posted Advice Nos." = '' then
-            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Posted Advice Nos."));
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Posted Advice Nos."));
 
         AdviceHeader_LT.Get(AdviceHeaderNo_P);
         AdviceHeader_LT.TestField("Target Location Code");
@@ -994,7 +994,7 @@ codeunit 5079203 "BET FN Advice Mgt"
         if AdviceHeader_PT."Shipping No." = '' then begin
             FashionSetup_LT.Get();
             if FashionSetup_LT."Posted Advice Nos." = '' then
-                BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Posted Advice Nos."));
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Posted Advice Nos."));
             AdviceHeader_PT."Shipping No. Series" := FashionSetup_LT."Posted Advice Nos.";
             AdviceHeader_PT."Shipping No." := NoSeriesManagement_LC.GetNextNo(AdviceHeader_PT."Shipping No. Series", WorkDate(), true);
         end;

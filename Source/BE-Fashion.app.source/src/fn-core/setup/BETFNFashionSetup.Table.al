@@ -1230,7 +1230,7 @@ table 5079200 "BET FN Fashion Setup"
 
         if ShowErrorIfDatabasIsNoTestDatabase_P then
             if not FashionSetup_LT."Test Database" then
-                BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Test Database"));
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Test Database"));
 
         exit(FashionSetup_LT."Test Database");
     end;

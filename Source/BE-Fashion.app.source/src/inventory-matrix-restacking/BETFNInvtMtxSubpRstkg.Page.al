@@ -2254,7 +2254,7 @@ page 5407803 "BET FN Invt Mtx Subp Rstkg"
 
         FashionSetup_LT.Get();
         if FashionSetup_LT."Reg. Inv. Restacking Nos." = '' then
-            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Reg. Inv. Restacking Nos."));
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Reg. Inv. Restacking Nos."));
         RegistrationNo_L := NoSeriesMgt_LC.GetNextNo(FashionSetup_LT."Reg. Inv. Restacking Nos.", WorkDate(), true);
 
         InvRestackingLines_LT.Reset();

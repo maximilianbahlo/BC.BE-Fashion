@@ -105,7 +105,7 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
 
         FashionSetup_LT.Get();
         if FashionSetup_LT."Posted Logistic Corr. Nos." = '' then
-            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Posted Logistic Corr. Nos."));
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Posted Logistic Corr. Nos."));
 
         if FashionSetup_LT."Posted Logistic Corr. Nos." = LogisticCorrectionHeader_PT."No. Series" then begin
             PostingNoSeries_P := LogisticCorrectionHeader_PT."No. Series";
@@ -121,6 +121,7 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
         BETFNShadowStockMgt: Codeunit "BET FN Shadow Stock Mgt.";
         BETFNLogisticCorrectionMgt: Codeunit "BET FN Logistic Correction Mgt";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         InvPostingGroupCode: Code[20];
         ValueMustNotBeEmptyErr: Label 'The value of the field "%1" of record "%2" must not be empty.', Comment = '%1 = FieldCaption, %2 = RecordId';
     begin
@@ -135,8 +136,10 @@ codeunit 5407654 "BET FN Posting Logistic Cor"
         end;
 
         BETFNBEWarehouseSetup.Get();
-        BETFNBEWarehouseSetup.TestField("Item Jnl. Batch Name");
-        BETFNBEWarehouseSetup.TestField("Item Jnl. Template Name");
+        if BETFNBEWarehouseSetup."Item Jnl. Batch Name" = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BETFNBEWarehouseSetup.FieldNo("Item Jnl. Batch Name"));
+        if BETFNBEWarehouseSetup."Item Jnl. Template Name" = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BETFNBEWarehouseSetup.FieldNo("Item Jnl. Template Name"));
 
         ItemJnlIne_PT."Journal Template Name" := BETFNBEWarehouseSetup."Item Jnl. Template Name";
         ItemJnlIne_PT."Journal Batch Name" := BETFNBEWarehouseSetup."Item Jnl. Batch Name";

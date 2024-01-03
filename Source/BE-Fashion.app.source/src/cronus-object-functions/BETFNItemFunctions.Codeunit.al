@@ -93,7 +93,7 @@ codeunit 5079410 "BET FN Item Functions"
         ItemVariant_LT.SetRange("Item No.", Item_PT."No.");
         FashionSetup_LT.Get();
         if FashionSetup_LT."EAN Codes" = '' then
-            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("EAN Codes"));
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("EAN Codes"));
         if ItemVariant_LT.Find('-') then
             repeat
                 EAN2_LT.Reset();

@@ -435,7 +435,7 @@ table 5079211 "BET FN Lot Header"
         Item_LT.Get(LotHead_PT."Item No.");
         FashionSetup_LT.Get();
         if FashionSetup_LT."EAN Codes" = '' then
-            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("EAN Codes"));
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("EAN Codes"));
         EAN2_LT.Reset();
         EAN2_LT.SetCurrentKey("Item No.");
         EAN2_LT.SetRange("Item No.", LotHead_PT."Item No.");

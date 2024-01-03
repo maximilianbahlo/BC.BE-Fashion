@@ -1686,10 +1686,12 @@ table 5138642 "BET FN Planning Document"
         PlanSetup_LT: Record "BET FN Planning Setup";
         PlanStat_LT: Record "BET FN Planning Statistic";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         //### Nummer aus Nummernserie vergeben
         PlanSetup_LT.FindFirst();
-        PlanSetup_LT.TestField("No. Series");
+        if PlanSetup_LT."No. Series" = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Planning Setup", PlanSetup_LT.FieldNo("No. Series"));
         "No." := NoSeriesMgt_LC.GetNextNo(PlanSetup_LT."No. Series", 0D, true);
         "Use Global Layout" := true;
         "Layout Template" := PlanSetup_LT."Default Layout Template";
@@ -1741,11 +1743,13 @@ table 5138642 "BET FN Planning Document"
         PlanSetup_LT: Record "BET FN Planning Setup";
         NoSeries_LT: Record "No. Series";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         NoSeriesDoesNotExistErr: Label 'No. series %1 does not exist.', Comment = '%1';
     begin
         PlanDoc_LT := Rec;
         PlanSetup_LT.Get();
-        PlanSetup_LT.TestField("No. Series");
+        if PlanSetup_LT."No. Series" = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Planning Setup", PlanSetup_LT.FieldNo("No. Series"));
 
         if not NoSeries_LT.Get(PlanSetup_LT."No. Series") then
             Error(NoSeriesDoesNotExistErr, PlanSetup_LT."No. Series");
@@ -1753,7 +1757,8 @@ table 5138642 "BET FN Planning Document"
         if NoSeriesMgt_LC.SelectSeries(PlanSetup_LT."No. Series", OldDoc_PT."No.", PlanDoc_LT."No.")
         then begin
             PlanSetup_LT.Get();
-            PlanSetup_LT.TestField("No. Series");
+            if PlanSetup_LT."No. Series" = '' then
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Planning Setup", PlanSetup_LT.FieldNo("No. Series"));
             NoSeriesMgt_LC.SetSeries(PlanDoc_LT."No.");
             Rec := PlanDoc_LT;
             exit(true);

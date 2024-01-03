@@ -622,9 +622,12 @@ page 5407509 "BET FN Scanpage Control Scng"
     }
 
     trigger OnOpenPage()
+    var
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         BETFNBEWarehouseSetup.Get();
-        BETFNBEWarehouseSetup.TestField("Scan Code Weight");
+        if BETFNBEWarehouseSetup."Scan Code Weight" = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN BE Warehouse Setup", BETFNBEWarehouseSetup.FieldNo("Scan Code Weight"));
 
         PlayScanConfirmSound := BETFNBEWarehouseSetup."Play Conf. Sound";
         PlayScanErrorSound := BETFNBEWarehouseSetup."Play Error Sound";

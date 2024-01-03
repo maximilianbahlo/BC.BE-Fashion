@@ -838,32 +838,171 @@ codeunit 5079260 "BET FN Helpers - Setup"
             Error(NoSetupFoundErr);
     end;
 
+    procedure GetEDISetup(var BETFNEDISetup: Record "BET FN EDI Setup")
+    var
+        NoSetupFoundErr: Label 'No setup found for BE-terna Fashion EDI. Please open Page "BE-terna Fashion EDI Setup" to configure BE-terna Fashion EDI.';
+    begin
+        if not BETFNEDISetup.Get() then
+            Error(NoSetupFoundErr);
+    end;
+
+    procedure GetPlanningSetup(var BETFNPlanningSetup: Record "BET FN Planning Setup")
+    var
+        NoSetupFoundErr: Label 'No setup found for Planning. Please open Page "Planning Setup" to configure Planning.';
+    begin
+        if not BETFNPlanningSetup.Get() then
+            Error(NoSetupFoundErr);
+    end;
+
+    procedure GetPDMSetup(var BETFNPDMSetup: Record "BET FN PDM Setup")
+    var
+        NoSetupFoundErr: Label 'No setup found for PDM. Please open Page "PDM Setup" to configure PDM.';
+    begin
+        if not BETFNPDMSetup.Get() then
+            Error(NoSetupFoundErr);
+    end;
+
+    procedure GetCommissionSetup(var BETFNCommissionSetup: Record "BET FN Commission Setup")
+    var
+        NoSetupFoundErr: Label 'No setup found for Commision. Please open Page "Commision Setup" to configure Commision.';
+    begin
+        if not BETFNCommissionSetup.Get() then
+            Error(NoSetupFoundErr);
+    end;
+
+    procedure GetIntercompanySetup(var BETFNIntercompanySetup: Record "BET FN Intercompany Setup")
+    var
+        NoSetupFoundErr: Label 'No setup found for Intercompany. Please open Page "BE-terna Fashion Intercompany Setup" to configure Intercompany.';
+    begin
+        if not BETFNIntercompanySetup.Get() then
+            Error(NoSetupFoundErr);
+    end;
+
+    procedure GetWarehouseSetup(var BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup")
+    var
+        NoSetupFoundErr: Label 'No setup found for Warehouse. Please open Page "BE-Warehouse Setup" to configure Warehouse.';
+    begin
+        if not BETFNBEWarehouseSetup.Get() then
+            Error(NoSetupFoundErr);
+    end;
+
+    procedure GetItemRequestSetup(var BETFNItemRequestSetup: Record "BET FN Item Request Setup")
+    var
+        NoSetupFoundErr: Label 'No setup found for Item Request. Please open Page "Item Request Setup" to configure Item Request.';
+    begin
+        if not BETFNItemRequestSetup.Get() then
+            Error(NoSetupFoundErr);
+    end;
+
+    procedure GetQualityCheckSetup(var BETFNQualityCheckSetup: Record "BET FN Quality Check Setup")
+    var
+        NoSetupFoundErr: Label 'No setup found for Quality Check. Please open Page "Quality Check Setup" to configure Quality Check.';
+    begin
+        if not BETFNQualityCheckSetup.Get() then
+            Error(NoSetupFoundErr);
+    end;
+
+    procedure GetProvidingSetup(var BETFNProvidingSetup: Record "BET FN Providing Setup")
+    var
+        NoSetupFoundErr: Label 'No setup found for Providing. Please open Page "Providing Setup" to configure Providing.';
+    begin
+        if not BETFNProvidingSetup.Get() then
+            Error(NoSetupFoundErr);
+    end;
+
     #region error handling
-    procedure TestFashionSetupFields(Type: Integer; FieldNo: Integer)
+    procedure TestSetupFields(Type: Integer; FieldNo: Integer)
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        BETFNPlanningSetup: Record "BET FN Planning Setup";
+        BETFNPDMSetup: Record "BET FN PDM Setup";
+        BETFNCommissionSetup: Record "BET FN Commission Setup";
+        BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
+        BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
+        BETFNItemRequestSetup: Record "BET FN Item Request Setup";
+        BETFNQualityCheckSetup: Record "BET FN Quality Check Setup";
+        BETFNProvidingSetup: Record "BET FN Providing Setup";
         RecordRef: RecordRef;
         FieldRef: FieldRef;
         ErrorInfo: ErrorInfo;
-        FieldNotFilledErr: Label 'Missing setting in Fashion Setup.';
+        FieldNotFilledErr: Label 'Missing setting in "%1".', Comment = '%1 Tablecaption';
         FieldNoValueErr: Label 'The Field "%1" on Table "%2" has no value. Please specify one.', Comment = '%1 Fieldcaption, %2 Tablecaption';
-        ActionCaptionErr: Label 'Open Fashion Setup';
+        ActionCaptionErr: Label 'Open %1', Comment = '%1 Tablecaption';
+        ActionName: Text;
+        ActionCaption: Text;
     begin
         case Type of
             Database::"BET FN Fashion Setup":
                 begin
                     GetFashionSetup(BETFNFashionSetup);
                     RecordRef.GetTable(BETFNFashionSetup);
-                    FieldRef := RecordRef.Field(FieldNo);
-
-                    ErrorInfo.DataClassification := ErrorInfo.DataClassification::CustomerContent;
-                    ErrorInfo.ErrorType := ErrorInfo.ErrorType::Client;
-                    ErrorInfo.Title := FieldNotFilledErr;
-                    ErrorInfo.Message := StrSubstNo(FieldNoValueErr, FieldRef.Caption(), RecordRef.Caption());
-                    ErrorInfo.AddAction(ActionCaptionErr, Codeunit::"BET FN Helpers - Setup", 'OpenFashionSetup');
-                    Error(ErrorInfo);
+                    ActionName := 'OpenFashionSetup';
+                end;
+            Database::"BET FN EDI Setup":
+                begin
+                    GetEDISetup(BETFNEDISetup);
+                    RecordRef.GetTable(BETFNEDISetup);
+                    ActionName := 'OpenEDISetup';
+                end;
+            Database::"BET FN Planning Setup":
+                begin
+                    GetPlanningSetup(BETFNPlanningSetup);
+                    RecordRef.GetTable(BETFNPlanningSetup);
+                    ActionName := 'OpenPlanningSetup';
+                end;
+            Database::"BET FN PDM Setup":
+                begin
+                    GetPDMSetup(BETFNPDMSetup);
+                    RecordRef.GetTable(BETFNPDMSetup);
+                    ActionName := 'OpenPDMSetup';
+                end;
+            Database::"BET FN Commission Setup":
+                begin
+                    GetCommissionSetup(BETFNCommissionSetup);
+                    RecordRef.GetTable(BETFNCommissionSetup);
+                    ActionName := 'OpenCommissionSetup';
+                end;
+            Database::"BET FN Intercompany Setup":
+                begin
+                    GetIntercompanySetup(BETFNIntercompanySetup);
+                    RecordRef.GetTable(BETFNIntercompanySetup);
+                    ActionName := 'OpenIntercompanySetup';
+                end;
+            Database::"BET FN BE Warehouse Setup":
+                begin
+                    GetWarehouseSetup(BETFNBEWarehouseSetup);
+                    RecordRef.GetTable(BETFNBEWarehouseSetup);
+                    ActionName := 'OpenWarehouseSetup';
+                end;
+            Database::"BET FN Item Request Setup":
+                begin
+                    GetItemRequestSetup(BETFNItemRequestSetup);
+                    RecordRef.GetTable(BETFNItemRequestSetup);
+                    ActionName := 'OpenItemRequestSetup';
+                end;
+            Database::"BET FN Quality Check Setup":
+                begin
+                    GetQualityCheckSetup(BETFNQualityCheckSetup);
+                    RecordRef.GetTable(BETFNQualityCheckSetup);
+                    ActionName := 'OpenQualityCheckSetup';
+                end;
+            Database::"BET FN Providing Setup":
+                begin
+                    GetProvidingSetup(BETFNProvidingSetup);
+                    RecordRef.GetTable(BETFNProvidingSetup);
+                    ActionName := 'OpenProvidingSetup';
                 end;
         end;
+
+        FieldRef := RecordRef.Field(FieldNo);
+        ErrorInfo.DataClassification := ErrorInfo.DataClassification::CustomerContent;
+        ErrorInfo.ErrorType := ErrorInfo.ErrorType::Client;
+        ErrorInfo.Title := StrSubstNo(FieldNotFilledErr, RecordRef.Caption());
+        ErrorInfo.Message := StrSubstNo(FieldNoValueErr, FieldRef.Caption(), RecordRef.Caption());
+        ActionCaption := StrSubstNo(ActionCaptionErr, RecordRef.Caption());
+        ErrorInfo.AddAction(ActionCaption, Codeunit::"BET FN Helpers - Setup", ActionName);
+        Error(ErrorInfo);
     end;
 
     procedure OpenFashionSetup(ReceivedErr: ErrorInfo)
@@ -871,6 +1010,62 @@ codeunit 5079260 "BET FN Helpers - Setup"
         BETFNFashionSetupPage: Page "BET FN Fashion Setup";
     begin
         BETFNFashionSetupPage.Run();
+    end;
+
+    procedure OpenEDISetup(ReceivedErr: ErrorInfo)
+    var
+        BETFNEDISetupPage: Page "BET FN EDI Setup";
+    begin
+        BETFNEDISetupPage.Run();
+    end;
+
+    procedure OpenPlanningSetup(ReceivedErr: ErrorInfo)
+    var
+        BETFNPlanningSetupPage: Page "BET FN Planning Setup";
+    begin
+        BETFNPlanningSetupPage.Run();
+    end;
+
+    procedure OpenCommissionSetup(ReceivedErr: ErrorInfo)
+    var
+        BETFNCommissionSetup: Page "BET FN Commission Setup";
+    begin
+        BETFNCommissionSetup.Run();
+    end;
+
+    procedure OpenIntercompanySetup(ReceivedErr: ErrorInfo)
+    var
+        BETFNIntercompanySetup: Page "BET FN Intercompany Setup FN";
+    begin
+        BETFNIntercompanySetup.Run();
+    end;
+
+    procedure OpenWarehouseSetup(ReceivedErr: ErrorInfo)
+    var
+        BETFNBEWarehouseSetup: Page "BET FN BE Warehouse Setup";
+    begin
+        BETFNBEWarehouseSetup.Run();
+    end;
+
+    procedure OpenItemRequestSetup(ReceivedErr: ErrorInfo)
+    var
+        BETFNItemRequestSetup: Page "BET FN Item Request Setup";
+    begin
+        BETFNItemRequestSetup.Run();
+    end;
+
+    procedure OpenQualityCheckSetup(ReceivedErr: ErrorInfo)
+    var
+        BETFNQualityCheckSetup: Page "BET FN Quality Check Setup";
+    begin
+        BETFNQualityCheckSetup.Run();
+    end;
+
+    procedure OpenProvidingSetup(ReceivedErr: ErrorInfo)
+    var
+        BETFNProvidingSetup: Page "BET FN Providing Setup";
+    begin
+        BETFNProvidingSetup.Run();
     end;
     #endregion
 }

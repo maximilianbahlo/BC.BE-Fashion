@@ -207,10 +207,12 @@ table 5232662 "BET FN OUT RECADV Header"
     var
         EDISetup_LT: Record "BET FN EDI Setup";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         if "No." = '' then begin
             EDISetup_LT.Get();
-            EDISetup_LT.TestField("OUT RECADV-Nos.");
+            if EDISetup_LT."OUT RECADV-Nos." = '' then
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("OUT RECADV-Nos."));
             NoSeriesMgt_LC.InitSeries(EDISetup_LT."OUT RECADV-Nos.", xRec."No. Series", WorkDate(), "No.", "No. Series");
         end;
     end;

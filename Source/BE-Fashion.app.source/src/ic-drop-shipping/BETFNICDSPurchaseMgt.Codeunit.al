@@ -68,10 +68,13 @@ codeunit 5079371 "BET FN ICDS Purchase Mgt."
     local procedure CreatePurchaseHeaderForICDropShipping(var PurchaseHeader: Record "Purchase Header"; SalesHeader: Record "Sales Header")
     var
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         BETFNIntercompanySetup.Get();
-        BETFNIntercompanySetup.TestField("Vendor No");
-        BETFNIntercompanySetup.TestField("Order Type Variable");
+        if BETFNIntercompanySetup."Vendor No" = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Intercompany Setup", BETFNIntercompanySetup.FieldNo("Vendor No"));
+        if BETFNIntercompanySetup."Order Type Variable" = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Intercompany Setup", BETFNIntercompanySetup.FieldNo("Order Type Variable"));
 
         PurchaseHeader.Init();
         case SalesHeader."Document Type" of

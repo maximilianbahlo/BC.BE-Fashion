@@ -1416,7 +1416,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
 
         FashionSetup_LT.Get();
         if FashionSetup_LT."Restacking Scan Nos." = '' then
-            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Restacking Scan Nos."));
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Restacking Scan Nos."));
 
         TransferQty_LT.Reset();
         TransferQty_LT.SetRange("Document No.", RestackingHeader_PT."No.");

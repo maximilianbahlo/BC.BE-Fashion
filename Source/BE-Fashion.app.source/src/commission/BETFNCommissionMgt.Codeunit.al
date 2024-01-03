@@ -1420,6 +1420,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         DialogManagement_LC: Codeunit "BET FN Dialog Mgt";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
         ReleaseSalesDoc_LC: Codeunit "Release Sales Document";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         SalesCreditMemo_LP: Page "Sales Credit Memo";
         NextNo_L: Integer;
         CommissionFromTxt: Label 'Commission from ';
@@ -1428,7 +1429,8 @@ codeunit 5079326 "BET FN Commission Mgt"
         CheckCommissionHeader(CommCalculationHeader_PT);
 
         CommissionSetup_LT.Get();
-        CommissionSetup_LT.TestField("Account Document Nos.");
+        if CommissionSetup_LT."Account Document Nos." = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Commission Setup", CommissionSetup_LT.FieldNo("Account Document Nos."));
 
         Agent_LT.Get(CommCalculationHeader_PT."Agent No.");
         Agent_LT.TestField("Accounting Type", Agent_LT."Accounting Type"::"Sales Credit Memo");
@@ -1509,6 +1511,7 @@ codeunit 5079326 "BET FN Commission Mgt"
         DialogManagement_LC: Codeunit "BET FN Dialog Mgt";
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
         ReleasePurchDoc_LC: Codeunit "Release Purchase Document";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         FashionPurchaseInvoice_LP: Page "Purchase Invoice";
         IsHandled: Boolean;
         NextNo_L: Integer;
@@ -1521,7 +1524,8 @@ codeunit 5079326 "BET FN Commission Mgt"
         Agent_LT.TestField("Accounting Type", Agent_LT."Accounting Type"::"Purchase Invoice");
 
         CommissionSetup_LT.Get();
-        CommissionSetup_LT.TestField("Account Document Nos.");
+        if CommissionSetup_LT."Account Document Nos." = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Commission Setup", CommissionSetup_LT.FieldNo("Account Document Nos."));
 
         CommissionLine_LT.Reset();
         CommissionLine_LT.SetCurrentKey("Document No.", Indentation);

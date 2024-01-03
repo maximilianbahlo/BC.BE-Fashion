@@ -153,9 +153,11 @@ table 5407832 "BET FN Component Providing Hdr"
     local procedure TestNoSeries(): Boolean
     var
         ProvidingSetup_LT: Record "BET FN Providing Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         ProvidingSetup_LT.Get();
-        ProvidingSetup_LT.TestField("Component Providing Nos.");
+        if ProvidingSetup_LT."Component Providing Nos." = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Providing Setup", ProvidingSetup_LT.FieldNo("Component Providing Nos."));
     end;
 
     local procedure GetNoSeriesCode(): Code[10]

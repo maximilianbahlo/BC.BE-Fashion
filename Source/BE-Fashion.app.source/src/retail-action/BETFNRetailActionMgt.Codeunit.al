@@ -106,7 +106,7 @@ codeunit 5407719 "BET FN Retail Action Mgt"
 
         FashionSetup_LT.Get();
         if FashionSetup_LT."Retail Price Group" = '' then
-            BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Retail Price Group"));
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Retail Price Group"));
         ItemVariant_LT.Reset();
         ItemVariant_LT.SetRange("Item No.", RetailActionAssigned_PT."Item No.");
         if ItemVariant_LT.FindFirst() then begin

@@ -339,13 +339,15 @@ table 5079327 "BET FN Commission Calcu Hdr"
     var
         CommissionSetup_LT: Record "BET FN Commission Setup";
         NoSeriesManagement_LC: Codeunit NoSeriesManagement;
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         "Creation Date" := WorkDate();
         "Created by User" := BETFNHelpersGeneral.ReturnUserId();
 
         if "No." = '' then begin
             CommissionSetup_LT.Get();
-            CommissionSetup_LT.TestField("Commission Nos.");
+            if CommissionSetup_LT."Commission Nos." = '' then
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Commission Setup", CommissionSetup_LT.FieldNo("Commission Nos."));
             NoSeriesManagement_LC.InitSeries(CommissionSetup_LT."Commission Nos.", xRec."No. Series", "Creation Date", "No.", "No. Series");
         end;
     end;
@@ -359,9 +361,11 @@ table 5079327 "BET FN Commission Calcu Hdr"
     var
         CommissionSetup_LT: Record "BET FN Commission Setup";
         NoSeriesManagement_LC: Codeunit NoSeriesManagement;
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         CommissionSetup_LT.Get();
-        CommissionSetup_LT.TestField("Commission Nos.");
+        if CommissionSetup_LT."Commission Nos." = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Commission Setup", CommissionSetup_LT.FieldNo("Commission Nos."));
         if NoSeriesManagement_LC.SelectSeries(CommissionSetup_LT."Commission Nos.",
                                               CommisionHeader_PT."No. Series",
                                               "No. Series") then begin

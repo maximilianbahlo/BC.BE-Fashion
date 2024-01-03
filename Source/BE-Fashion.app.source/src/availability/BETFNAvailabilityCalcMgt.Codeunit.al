@@ -2505,7 +2505,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
 
                                 if FashionSetup_LT."Check Current Sales Season" then
                                     if FashionSetup_LT."Current Sales Season" = '' then
-                                        BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Current Sales Season"));
+                                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Current Sales Season"));
                                 SalesLine_LT."BET FN Order Season" := FashionSetup_LT."Current Sales Season";
                                 SalesLine_LT."Shipment Date" := WorkDate();
 

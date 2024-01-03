@@ -101,7 +101,7 @@ table 5079261 "BET FN Order Correction Header"
                 if Type <> xRec.Type then begin
                     FashionSetup_LT.Get();
                     if FashionSetup_LT."Sales Preorder Order Type" = '' then
-                        BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Sales Preorder Order Type"));
+                        BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Sales Preorder Order Type"));
 
                     if (Type = Type::"New Shipment Date") and ("Order Type (variable)" <> FashionSetup_LT."Sales Preorder Order Type") then
                         if not ConfirmManagement.GetResponse(ModifySalesLineWithoutAvailabilityCheckQst, false) then

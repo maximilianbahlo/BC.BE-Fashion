@@ -23,6 +23,7 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         ININVRPTLine_LT: Record "BET FN IN INVRPT Line";
         DialogMgt_L: Codeunit "BET FN Dialog Mgt";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         LineIndex_L: Integer;
         NextLineNo_L: Integer;
         BETFNEDIStorage: Interface "BET FN EDI Storage";
@@ -40,7 +41,8 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         Line_L: Text[1024];
     begin
         EDISetup_LT.Get();
-        EDISetup_LT.TestField(Separator);
+                   if EDISetup_LT.Separator = '' then
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo(Separator));
         ConstSeparator_L := EDISetup_LT.Separator;
         ConstKeyInformation_L := 'BTEEDI';
         ConstKeyHeader_L := 'KOPINR';
@@ -1280,12 +1282,14 @@ codeunit 5079463 "BET FN IN INVRPT Mgt"
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         EDISetup_LT.Get();
-        EDISetup_LT.TestField("Order Type Consignation");
-        EDISetup_LT.TestField("Return Reason Consignation");
+        if EDISetup_LT."Order Type Consignation" = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("Order Type Consignation"));
+        if EDISetup_LT."Return Reason Consignation" = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("Return Reason Consignation"));
         if ReturnToVendor_P then begin
             FashionSetup_LT.Get();
             if FashionSetup_LT."Central Warehouse Whole Sale" = '' then
-                BETFNHelpersSetup.TestFashionSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Central Warehouse Whole Sale"));
+                BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Central Warehouse Whole Sale"));
         end;
 
         ININVRPTHeader_PT.TestField("Location Code (internal)");
