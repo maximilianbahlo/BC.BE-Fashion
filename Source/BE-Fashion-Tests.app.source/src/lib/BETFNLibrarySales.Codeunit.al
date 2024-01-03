@@ -1,3 +1,8 @@
+/// <summary>
+/// This codeunit provides a library for sales related functionality.
+/// 
+/// [FEATURE] [sales]
+/// </summary>
 codeunit 92000 "BET FN Library - Sales"
 {
     var
@@ -819,7 +824,7 @@ codeunit 92000 "BET FN Library - Sales"
     begin
         Location.Get(SalesHeader."Location Code");
         if not Location."Bin Mandatory" then
-            error('ToDo');
+            Error('ToDo');
 
         BETFNCrtPurchOrdFrmSales.Run(SalesHeader);
         CreatedPurchOrders := GetCreatedPurchOrders(SalesHeader);
@@ -847,7 +852,7 @@ codeunit 92000 "BET FN Library - Sales"
         SalesLine.FindSet(false);
 
         repeat
-            If (SalesLine."Special Order Purchase No." <> '') and
+            if (SalesLine."Special Order Purchase No." <> '') and
                 (not CreatedPurchOrders.Contains(SalesLine."Special Order Purchase No."))
             then
                 CreatedPurchOrders.Add(SalesLine."Special Order Purchase No.");
@@ -863,7 +868,7 @@ codeunit 92000 "BET FN Library - Sales"
         PurchOrderNo: Code[20];
     begin
 
-        foreach PurchOrderNo in CreatedPurchOrders Do begin
+        foreach PurchOrderNo in CreatedPurchOrders do begin
             PurchaseHeader.Get("Purchase Document Type"::Order, PurchOrderNo);
             LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
         end;
@@ -888,7 +893,5 @@ codeunit 92000 "BET FN Library - Sales"
         SalesReceivablesSetup.Modify(true);
     end;
 
-
     #endregion Helper
 }
-

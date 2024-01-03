@@ -1,4 +1,8 @@
-// [FEATURE] [Sales] [freight-costs]
+/// <summary>
+/// This codeunit provides a library for freight costs related functionality.
+/// 
+/// [FEATURE] [Sales] [freight-costs]
+/// </summary>
 codeunit 92027 "BET FN Library - Freight Costs"
 {
     var
@@ -6,13 +10,18 @@ codeunit 92027 "BET FN Library - Freight Costs"
         LibraryInventory: Codeunit "Library - Inventory";
         LibraryResource: Codeunit "Library - Resource";
 
-    trigger OnRun()
-    begin
-    end;
-
     /// <summary>
     /// Create shippig costs for shipping agent.
     /// </summary>
+    /// <param name="BETFNShippingCost"></param>
+    /// <param name="TypeOfCalc"></param>
+    /// <param name="ShipAgentCode"></param>
+    /// <param name="ShipAgentServiceCode"></param>
+    /// <param name="ShippingUnit"></param>
+    /// <param name="CountryCode"></param>
+    /// <param name="UpToValue"></param>
+    /// <param name="Costs"></param>
+    /// <param name="InlAbroad"></param>
     procedure CreateShippingCosts(var BETFNShippingCost: Record "BET FN Shipping Cost"; TypeOfCalc: Option; ShipAgentCode: Code[20]; ShipAgentServiceCode: Code[10]; ShippingUnit: Code[10]; CountryCode: Code[10]; UpToValue: Decimal; Costs: Decimal; InlAbroad: Option)
     begin
         BETFNShippingCost.Init();
@@ -28,8 +37,9 @@ codeunit 92027 "BET FN Library - Freight Costs"
     end;
 
     /// <summary>
-    /// Create Shipment Method
+    /// Create Shipment Method.
     /// </summary>
+    /// <param name="ShipmentMethod"></param>
     procedure CreateShipmentMethod(var ShipmentMethod: Record "Shipment Method")
     begin
         ShipmentMethod.Init();
@@ -39,8 +49,13 @@ codeunit 92027 "BET FN Library - Freight Costs"
     end;
 
     /// <summary>
-    /// Create warehouse additional cost for a warehouse shipment
+    /// Create warehouse additional cost for a warehouse shipment.
     /// </summary>
+    /// <param name="BETFNWarehouseAddCst"></param>
+    /// <param name="WhseShipmentNo"></param>
+    /// <param name="ResourceNo"></param>
+    /// <param name="Quantity"></param>
+    /// <param name="UnitPrice_P"></param>
     procedure CreateWhseAdditionalCost(var BETFNWarehouseAddCst: Record "BET FN Warehouse Add Cst"; WhseShipmentNo: Code[20]; ResourceNo: Code[20]; Quantity: Decimal; UnitPrice_P: Decimal)
     var
         ExistBETFNWarehouseAddCst: Record "BET FN Warehouse Add Cst";
@@ -92,4 +107,3 @@ codeunit 92027 "BET FN Library - Freight Costs"
     begin
     end;
 }
-

@@ -1,6 +1,10 @@
+/// <summary>
+/// This codeunit provides a library for transfer related functionality.
+/// 
+/// [FEATURE] [purchase]
+/// </summary>
 codeunit 92010 "BET FN Library - Transfer"
 {
-
     var
         LibraryInventory: Codeunit "Library - Inventory";
         LibraryWarehouse: Codeunit "Library - Warehouse";

@@ -1,3 +1,8 @@
+/// <summary>
+/// This codeunit provides a library for warehouse related functionality.
+/// 
+/// [FEATURE] [whs]
+/// </summary>
 codeunit 92057 "BET FN Library - Warehouse"
 {
     trigger OnRun()
@@ -9,7 +14,6 @@ codeunit 92057 "BET FN Library - Warehouse"
         LibraryWarehouse: Codeunit "Library - Warehouse";
         LibraryAssembly: Codeunit "Library - Assembly";
         LibraryInventory: Codeunit "Library - Inventory";
-        LibraryRandom: Codeunit "Library - Random";
 
     procedure UpdateInventoryOnLocationWithDirectedPutAwayAndPick(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; Quantity: Decimal; WithItemTracking: Boolean)
     var
@@ -182,7 +186,7 @@ codeunit 92057 "BET FN Library - Warehouse"
         Clear(CreatedWhseReceipts);
         LibraryWarehouse.CreateWarehouseEmployee(WarehouseEmployee, LocationCode, false);
 
-        foreach PurchOrderNo in CreatedPOs Do begin
+        foreach PurchOrderNo in CreatedPOs do begin
             PurchaseHeader.Get("Purchase Document Type"::Order, PurchOrderNo);
             WarehouseReceiptHeader := CreateWhseReceiptAndPrepareForPosting(PurchaseHeader);
             CreatedWhseReceipts.Add(WarehouseReceiptHeader."No.");

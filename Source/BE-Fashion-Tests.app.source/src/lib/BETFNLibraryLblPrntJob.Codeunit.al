@@ -1,3 +1,8 @@
+/// <summary>
+/// This codeunit provides a library for label print job related functionality.
+/// 
+/// [FEATURE] [label-print-job]
+/// </summary>
 codeunit 92024 "BET FN Library - Lbl Prnt Job"
 {
     var
@@ -27,7 +32,6 @@ codeunit 92024 "BET FN Library - Lbl Prnt Job"
         BETFNLabelType: Record "BET FN Label Type";
         Printer: Text[250];
     begin
-        // beterna THK 23.04.20
         CreateLabelType(BETFNLabelType);
         Printer := CopyStr(LibraryRandom.RandText(MaxStrLen(Printer)), 1, MaxStrLen(Printer));
 
@@ -43,20 +47,18 @@ codeunit 92024 "BET FN Library - Lbl Prnt Job"
 
     procedure CreateLabelPrintJobLine(var BETFNLabelPrintJobLine: Record "BET FN Label Print Job Line"; BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header"; ItemNo: Code[20]; VariantCode: Code[10]; Quantity: Decimal)
     var
-        RecRef: RecordRef;
+        RecordRef: RecordRef;
     begin
-        // beterna THK 23.04.20
         BETFNLabelPrintJobLine.Init();
         BETFNLabelPrintJobLine."Document No." := BETFNLabelPrintJobHeader."No.";
-        RecRef.GetTable(BETFNLabelPrintJobLine);
-        BETFNLabelPrintJobLine."Line No." := LibraryUtility.GetNewLineNo(RecRef, BETFNLabelPrintJobLine.FieldNo("Line No."));
+        RecordRef.GetTable(BETFNLabelPrintJobLine);
+        BETFNLabelPrintJobLine."Line No." := LibraryUtility.GetNewLineNo(RecordRef, BETFNLabelPrintJobLine.FieldNo("Line No."));
 
         BETFNLabelPrintJobLine.Validate("Item No.", ItemNo);
         BETFNLabelPrintJobLine.Validate("Variant Code", VariantCode);
         BETFNLabelPrintJobLine.Validate(Quantity, Quantity);
         BETFNLabelPrintJobLine.Insert();
     end;
-
 
     procedure ReleaseLabelPrintJob(var BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header")
     var
@@ -65,14 +67,12 @@ codeunit 92024 "BET FN Library - Lbl Prnt Job"
         BETFNLabelPrintJobMgt.Release(BETFNLabelPrintJobHeader, true);
     end;
 
-
     procedure ReOpenLabelPrintJob(var BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header")
     var
         BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
     begin
         BETFNLabelPrintJobMgt.ReOpen(BETFNLabelPrintJobHeader, true);
     end;
-
 
     procedure PrintLabelPrintJob(var BETFNLabelPrintJobHeader: Record "BET FN Label Print Job Header")
     var
@@ -83,7 +83,7 @@ codeunit 92024 "BET FN Library - Lbl Prnt Job"
     end;
 
     /// <summary>
-    /// Create Label Type
+    /// Create Label Type.
     /// </summary>
     /// <param name="BETFNLabelType"></param>
     procedure CreateLabelType(var BETFNLabelType: Record "BET FN Label Type")
@@ -95,4 +95,3 @@ codeunit 92024 "BET FN Library - Lbl Prnt Job"
         BETFNLabelType.Insert();
     end;
 }
-

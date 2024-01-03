@@ -1,3 +1,8 @@
+/// <summary>
+/// This codeunit provides a library for MDE related functionality.
+/// 
+/// [FEATURE] [mde]
+/// </summary>
 codeunit 92047 "BET FN Library MDE"
 {
     var
@@ -11,6 +16,7 @@ codeunit 92047 "BET FN Library MDE"
         ErrorText: Text;
         BinMandatoryMDELocationInitialized: Boolean;
         BinMandatoryMDELocation: Record Location;
+
     #region Setup Test Data 
 
     procedure GetBinMandatoryLocationForMDE(): Record Location

@@ -1,3 +1,8 @@
+/// <summary>
+/// This codeunit provides helper functions for posting groups.
+/// 
+/// [FEATURE] [posting]
+/// </summary>
 codeunit 92042 "BET FN Posting Group Helper"
 {
     procedure SetDefaultPostingGroupsToItem(var Item: Record Item)

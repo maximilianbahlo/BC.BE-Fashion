@@ -1,12 +1,12 @@
+/// <summary>
+/// This codeunit provides a library for package related functionality.
+/// 
+/// [FEATURE] [item-request]
+/// </summary>
 codeunit 92021 "BET FN Library - Package"
 {
-    trigger OnRun()
-    begin
-
-    end;
-
     /// <summary>
-    /// Propose quantities for manual package without confirm .
+    /// Propose quantities for manual package without confirm.
     /// </summary>
     /// <param name="WarehouseShipmentHeader"></param>
     procedure ProposeQuantitiesForManualPackage(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
@@ -17,7 +17,7 @@ codeunit 92021 "BET FN Library - Package"
     end;
 
     /// <summary>
-    /// Create Manual Package For Whse Shipment without confirm and Package Label
+    /// Create Manual Package For Whse Shipment without confirm and Package Label.
     /// </summary>
     /// <param name="WarehouseShipmentHeader"></param>
     procedure CreateManualPackageForWhseShipment(var WarehouseShipmentHeader: Record "Warehouse Shipment Header")
@@ -26,5 +26,4 @@ codeunit 92021 "BET FN Library - Package"
     begin
         BETFNGeneralScanMgt.CreateManualPackage(WarehouseShipmentHeader, false, false);
     end;
-
 }

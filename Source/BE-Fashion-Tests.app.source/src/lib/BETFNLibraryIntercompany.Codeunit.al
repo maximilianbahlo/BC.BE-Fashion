@@ -1,14 +1,14 @@
+/// <summary>
+/// This codeunit provides a library for intercompany related functionality.
+/// 
+/// [FEATURE] [intercompany]
+/// </summary>
 codeunit 92008 "BET FN Library - Intercompany"
 {
-
     var
         BETFNLibrarySales: Codeunit "BET FN Library - Sales";
         BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
         LibraryERM: Codeunit "Library - ERM";
-
-    trigger OnRun()
-    begin
-    end;
 
     procedure CreateCustomer(Blocked: Option; ICPartnerCode: Code[20]; LocationCode: Code[20]): Code[20]
     var
@@ -37,7 +37,6 @@ codeunit 92008 "BET FN Library - Intercompany"
         exit(Vendor."No.");
     end;
 
-
     procedure UpdateICPartnerInICSetup(ICPartnerCode: Code[20]) OldICPartnerCode: Code[20]
     var
         ICSetup: Record "IC Setup";
@@ -47,7 +46,6 @@ codeunit 92008 "BET FN Library - Intercompany"
         ICSetup.Validate("IC Partner Code", ICPartnerCode);
         ICSetup.Modify(true);
     end;
-
 
     procedure CreateICPartner(): Code[20]
     var
@@ -63,4 +61,3 @@ codeunit 92008 "BET FN Library - Intercompany"
         exit(ICPartner.Code);
     end;
 }
-

@@ -1,11 +1,12 @@
+/// <summary>
+/// This codeunit provides a library for EDI related functionality.
+/// 
+/// [FEATURE] [edi]
+/// </summary>
 codeunit 92012 "BET FN Library - EDI"
 {
     var
         LibraryUtility: Codeunit "Library - Utility";
-
-    trigger OnRun()
-    begin
-    end;
 
     /// <summary>
     /// Create EDI Partner
@@ -20,12 +21,12 @@ codeunit 92012 "BET FN Library - EDI"
     procedure CreateGLN(var BETFNGLN: Record "BET FN GLN")
     var
         LibraryRandom: Codeunit "Library - Random";
-        i: Integer;
+        I: Integer;
         String: Text[13];
     begin
         LibraryRandom.Init();
-        for i := 1 to 13 do
-            String[i] := LibraryRandom.RandIntInRange(48, 57);
+        for I := 1 to 13 do
+            String[I] := LibraryRandom.RandIntInRange(48, 57);
 
         BETFNGLN.Init();
         BETFNGLN.GLN := String;

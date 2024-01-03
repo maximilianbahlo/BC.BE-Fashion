@@ -1,16 +1,21 @@
+/// <summary>
+/// This codeunit provides a library for supplier portal related functionality.
+/// 
+/// [FEATURE] [purchase]
+/// </summary>
 codeunit 92038 "BET FN Library - S. Portal"
 {
     procedure SetVendorNoInUserSetup(Vendor: Record Vendor)
     var
         UserSetup: Record "User Setup";
     begin
-        if UserSetup.Get(UserId) then begin
+        if UserSetup.Get(UserId()) then begin
             UserSetup."BET FN Vendor No." := Vendor."No.";
             UserSetup.Modify();
         end
         else begin
             UserSetup.Init();
-            UserSetup.Validate("User ID", UserId);
+            UserSetup.Validate("User ID", UserId());
             UserSetup."BET FN Vendor No." := Vendor."No.";
             UserSetup.Insert(true);
         end;

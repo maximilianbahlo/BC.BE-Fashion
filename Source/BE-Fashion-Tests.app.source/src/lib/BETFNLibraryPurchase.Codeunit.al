@@ -1,3 +1,8 @@
+/// <summary>
+/// This codeunit provides a library for purchase related functionality.
+/// 
+/// [FEATURE] [purchase]
+/// </summary>
 codeunit 92006 "BET FN Library - Purchase"
 {
     var
@@ -5,16 +10,15 @@ codeunit 92006 "BET FN Library - Purchase"
         LibraryUtility: Codeunit "Library - Utility";
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         LibraryPurchase: Codeunit "Library - Purchase";
-        LibraryWarehouse: COdeunit "Library - Warehouse";
+        LibraryWarehouse: Codeunit "Library - Warehouse";
         LibraryERM: Codeunit "Library - ERM";
 
-    trigger OnRun()
-    begin
-    end;
-
     /// <summary>
-    /// Fashion Purchase Order
+    /// Fashion Purchase Order.
     /// </summary>
+    /// <param name="PurchaseHeader"></param>
+    /// <param name="LocationCode"></param>
+    /// <param name="VendorNo_P"></param>
     procedure CreatePurchaseOrder_FN(var PurchaseHeader: Record "Purchase Header"; LocationCode: Code[10]; VendorNo_P: Code[20])
     var
         Item: Record Item;
@@ -46,8 +50,11 @@ codeunit 92006 "BET FN Library - Purchase"
     end;
 
     /// <summary>
-    /// Fashion purchase return order
+    /// Fashion purchase return order.
     /// </summary>
+    /// <param name="PurchaseHeader"></param>
+    /// <param name="LocationCode"></param>
+    /// <param name="VendorNo_P"></param>
     procedure CreatePurchaseReturnOrder_FN(var PurchaseHeader: Record "Purchase Header"; LocationCode: Code[10]; VendorNo_P: Code[20])
     var
         Item: Record Item;
@@ -76,8 +83,15 @@ codeunit 92006 "BET FN Library - Purchase"
     end;
 
     /// <summary>
-    /// Fashion Purchase Order Line
+    /// Fashion Purchase Order Line.
     /// </summary>
+    /// <param name="PurchaseLine"></param>
+    /// <param name="PurchaseHeader"></param>
+    /// <param name="Type"></param>
+    /// <param name="No"></param>
+    /// <param name="VariantCode"></param>
+    /// <param name="Quantity"></param>
+    /// <param name="UnitCost"></param>
     procedure CreatePurchaseLine_FN(var PurchaseLine: Record "Purchase Line"; var PurchaseHeader: Record "Purchase Header"; Type: Option; No: Code[20]; VariantCode: Code[10]; Quantity: Decimal; UnitCost: Decimal)
     begin
         LibraryPurchase.CreatePurchaseLine(PurchaseLine, PurchaseHeader, Type, No, Quantity);
@@ -89,8 +103,10 @@ codeunit 92006 "BET FN Library - Purchase"
     end;
 
     /// <summary>
-    /// Auftragsart erstellen
+    /// Create order type.
     /// </summary>
+    /// <param name="BETFNOrderType"></param>
+    /// <param name="UpdateFashionSetup"></param>
     procedure CreateOrderType_FN(var BETFNOrderType: Record "BET FN Order Type"; UpdateFashionSetup: Boolean)
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -110,8 +126,11 @@ codeunit 92006 "BET FN Library - Purchase"
     end;
 
     /// <summary>
-    /// Create fashion purchase order with a single item purchase order  line. Item has Adv. Text Mgt lines (textbausteine).
+    /// Create fashion purchase order with a single item purchase order  line. Item has Adv. Text Mgt lines.
     /// </summary>
+    /// <param name="PurchaseHeader"></param>
+    /// <param name="LocationCode"></param>
+    /// <param name="VendorNo_P"></param>
     procedure CreatePurchaseOrderWithAdvTextItemLine_FN(var PurchaseHeader: Record "Purchase Header"; LocationCode: Code[10]; VendorNo_P: Code[20])
     var
         BETFNAdvancedTextMgtHdr: Record "BET FN Advanced Text Mgt Hdr";
@@ -139,8 +158,10 @@ codeunit 92006 "BET FN Library - Purchase"
     end;
 
     /// <summary>
-    /// Invoice received purchase order
+    /// Invoice received purchase order.
     /// </summary>
+    /// <param name="InvoicePurchaseHeader"></param>
+    /// <param name="PostedPurchaseHeader"></param>
     procedure InvoicePostedPurchaseOrder_FN(var InvoicePurchaseHeader: Record "Purchase Header"; PostedPurchaseHeader: Record "Purchase Header")
     var
         PurchRcptHeader: Record "Purch. Rcpt. Header";
@@ -164,8 +185,10 @@ codeunit 92006 "BET FN Library - Purchase"
     end;
 
     /// <summary>
-    /// Invoice shipped purchase return order
+    /// Invoice shipped purchase return order.
     /// </summary>
+    /// <param name="CrMemoPurchaseHeader"></param>
+    /// <param name="PostedPurchaseHeader"></param>
     procedure InvoicePostedPurchaseReturnOrder_FN(var CrMemoPurchaseHeader: Record "Purchase Header"; PostedPurchaseHeader: Record "Purchase Header")
     var
         ReturnShipmentHeader: Record "Return Shipment Header";
@@ -202,8 +225,11 @@ codeunit 92006 "BET FN Library - Purchase"
     end;
 
     /// <summary>
-    /// WE buchen mit FN Buchungsfunktion
+    /// Post warehouse shipment with fn posting function.
     /// </summary>
+    /// <param name="DocumentNo"></param>
+    /// <param name="LineNo_P"></param>
+    /// <param name="CreateInvoice_P"></param>
     procedure ReceiveWarehouseDocument_FN(DocumentNo: Code[20]; LineNo_P: Integer; CreateInvoice_P: Boolean)
     var
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
@@ -233,6 +259,9 @@ codeunit 92006 "BET FN Library - Purchase"
     /// <summary>
     /// Post whse shipment using cronus posting codeunit.
     /// </summary>
+    /// <param name="DocumentNo"></param>
+    /// <param name="LineNo"></param>
+    /// <param name="CreateInvoice"></param>
     procedure ReceiveWarehouseDocumentCronus(DocumentNo: Code[20]; LineNo: Integer; CreateInvoice: Boolean)
     var
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
@@ -249,12 +278,15 @@ codeunit 92006 "BET FN Library - Purchase"
     /// <summary>
     /// Get the first purchase line of the purchase order.
     /// </summary>
+    /// <param name="PurchaseLine"></param>
+    /// <param name="PurchaseHeader"></param>
+    /// <param name="Type"></param>
     procedure GetFirstPurchaseLine(var PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header"; Type: Enum "Purchase Line Type")
     begin
         PurchaseLine.Reset();
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
-        PurchaseLine.Setrange(Type, Type);
+        PurchaseLine.SetRange(Type, Type);
         PurchaseLine.FindFirst();
     end;
 
@@ -263,6 +295,9 @@ codeunit 92006 "BET FN Library - Purchase"
     /// <summary>
     /// Get the purchase order split line for a purchase line. 
     /// </summary>
+    /// <param name="BETFNPurchaseOrderSplitLn"></param>
+    /// <param name="PurchaseLine"></param>
+    /// <param name="LineType_P"></param>
     procedure GetPurchaseOrderSplitLine(var BETFNPurchaseOrderSplitLn: Record "BET FN Purchase Order Split Ln"; PurchaseLine: Record "Purchase Line"; LineType_P: Option "Quantity in Source Purchase Order","Remaining Quantity in Source Purchase Order","Quantity for Split Order","Separator")
     begin
         BETFNPurchaseOrderSplitLn.Reset();
@@ -277,6 +312,9 @@ codeunit 92006 "BET FN Library - Purchase"
     /// <summary>
     /// Get the latest split order document for a purchase order.
     /// </summary>
+    /// <param name="BETFNPurchaseOrderSptHdr"></param>
+    /// <param name="PurchaseHeader"></param>
+    /// <param name="isFinished"></param>
     procedure GetLatestSplitOrder(var BETFNPurchaseOrderSptHdr: Record "BET FN Purchase Order Spt Hdr"; PurchaseHeader: Record "Purchase Header"; isFinished: Boolean)
     begin
         BETFNPurchaseOrderSptHdr.Reset();
@@ -288,6 +326,8 @@ codeunit 92006 "BET FN Library - Purchase"
     /// <summary>
     /// Get the orrigin source purchase line for a splitted purchase line.
     /// </summary>
+    /// <param name="PurchaseLine"></param>
+    /// <param name="PurchaseLine2"></param>
     procedure GetAttachedPurchaseLines(var PurchaseLine: Record "Purchase Line"; PurchaseLine2: Record "Purchase Line")
     begin
         PurchaseLine.Reset();
@@ -299,8 +339,12 @@ codeunit 92006 "BET FN Library - Purchase"
     #endregion [OSP]
 
     /// <summary>
-    /// Get purchase comment lines
+    /// Get purchase comment lines.
     /// </summary>
+    /// <param name="PurchCommentLine"></param>
+    /// <param name="DocumentType"></param>
+    /// <param name="Number"></param>
+    /// <param name="DocumentLineNo"></param>
     procedure GetPurchCommentLines(var PurchCommentLine: Record "Purch. Comment Line"; DocumentType: Enum "Purchase Comment Document Type"; Number: Code[20]; DocumentLineNo: Integer)
     begin
         PurchCommentLine.SetRange("Document Type", DocumentType);
@@ -311,6 +355,9 @@ codeunit 92006 "BET FN Library - Purchase"
     /// <summary>
     /// Add shipping agent and shipping agent service code to a purchase order.
     /// </summary>
+    /// <param name="PurchaseHeader"></param>
+    /// <param name="ShippingAgent"></param>
+    /// <param name="ShippingAgentServices"></param>
     procedure AddShippingAgentToPurchaseOrder(var PurchaseHeader: Record "Purchase Header"; var ShippingAgent: Record "Shipping Agent"; var ShippingAgentServices: Record "Shipping Agent Services")
     var
         LibraryInventory: Codeunit "Library - Inventory";
@@ -324,11 +371,11 @@ codeunit 92006 "BET FN Library - Purchase"
     end;
 
     /// <summary>
-    /// Create Warehouse Receipt From Purch Order
+    /// Create Warehouse Receipt From Purch Order.
     /// </summary>
     /// <param name="WarehouseReceiptHeader"></param>
     /// <param name="PurchaseHeader"></param>
-    procedure CreateWarehouseReceiptFromPurchOrder(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var PurchaseHeader: Record "Purchase Header");
+    procedure CreateWarehouseReceiptFromPurchOrder(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var PurchaseHeader: Record "Purchase Header")
     var
         WwarehouseReceiptLine: Record "Warehouse Receipt Line";
         IsHandled: Boolean;
@@ -351,16 +398,15 @@ codeunit 92006 "BET FN Library - Purchase"
     end;
 
     /// <summary>
-    /// Register Warehouse Activity
+    /// Register Warehouse Activity.
     /// </summary>
     /// <param name="ActivityType"></param>
+    /// <param name="SourceType"></param>
     /// <param name="SourceDocument"></param>
-    /// <param name="WhseDocType"></param>
     /// <param name="SourceNo"></param>
-    /// <param name="WhseDocNo"></param>
+    /// <param name="QtyToHandle"></param>
     /// <param name="TakeBinCode"></param>
     /// <param name="PlaceBinCode"></param>
-    /// <param name="QtyToHandle"></param>
     procedure RegisterWhseActivity(ActivityType: Option ,"Put-away",Pick,Movement,"Invt. Put-away","Invt. Pick"; SourceType: Integer; SourceDocument: Enum "Warehouse Activity Source Document"; SourceNo: Code[20]; QtyToHandle: Decimal; TakeBinCode: Code[10]; PlaceBinCode: Code[10])
     var
         WarehouseActivityLine: Record "Warehouse Activity Line";
@@ -395,7 +441,7 @@ codeunit 92006 "BET FN Library - Purchase"
     end;
 
     /// <summary>
-    /// Create Movement Warehouse Journal Line
+    /// Create Movement Warehouse Journal Line.
     /// </summary>
     /// <param name="WarehouseJournalLine"></param>
     /// <param name="FromBin"></param>
@@ -418,7 +464,7 @@ codeunit 92006 "BET FN Library - Purchase"
     end;
 
     /// <summary>
-    /// Create Whse Journal Line
+    /// Create Whse Journal Line.
     /// </summary>
     /// <param name="WarehouseJournalLine"></param>
     /// <param name="EntryType"></param>
@@ -470,7 +516,7 @@ codeunit 92006 "BET FN Library - Purchase"
     end;
 
     /// <summary>
-    /// Fashion Purchase Credit Memo
+    /// Fashion Purchase Credit Memo.
     /// </summary>
     /// <param name="PurchaseHeader"></param>
     /// <param name="LocationCode"></param>

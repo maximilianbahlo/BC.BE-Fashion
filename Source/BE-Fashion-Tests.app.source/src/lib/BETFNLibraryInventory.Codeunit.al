@@ -1,3 +1,8 @@
+/// <summary>
+/// This codeunit provides a library for inventory related functionality.
+/// 
+/// [FEATURE]
+/// </summary>
 codeunit 92001 "BET FN Library - Inventory"
 {
     var
@@ -8,13 +13,11 @@ codeunit 92001 "BET FN Library - Inventory"
         LibraryPurchase: Codeunit "Library - Purchase";
         BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
 
-    trigger OnRun()
-    begin
-    end;
-
     /// <summary>
     /// Create Fashion item.
     /// </summary>
+    /// <param name="Item"></param>
+    /// <param name="ItemVariant"></param>
     procedure CreateItemFN(var Item: Record Item; var ItemVariant: Record "Item Variant")
     var
         BETFNBrand: Record "BET FN Brand";
@@ -23,7 +26,6 @@ codeunit 92001 "BET FN Library - Inventory"
         BETFNSeason: Record "BET FN Season";
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
-        Vendor: Record Vendor;
         BETFNPostingGroupHelper: Codeunit "BET FN Posting Group Helper";
         RandomRetailSalesPrice: Decimal;
         RandomWSSalesPrice: Decimal;
@@ -37,7 +39,7 @@ codeunit 92001 "BET FN Library - Inventory"
             Item.Description := CopyStr(LibraryRandom.RandText(MaxStrLen(Item.Description)), 1, MaxStrLen(Item.Description));
             Item."Description 2" := CopyStr(LibraryRandom.RandText(MaxStrLen(Item."Description 2")), 1, MaxStrLen(Item."Description 2"));
 
-            // Fashion AG Buchungsgruppen
+            // Fashion AG posting groups
             BETFNPostingGroupHelper.SetDefaultPostingGroupsToItem(Item);
 
             // LibraryERM.CreateVATPostingSetupWithAccounts(VATPostingSetup, VATPostingSetup."VAT Calculation Type"::"Normal VAT", 19);
@@ -96,8 +98,13 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create item variant
+    /// Create item variant.
     /// </summary>
+    /// <param name="ItemVariant"></param>
+    /// <param name="ItemNo"></param>
+    /// <param name="ColourCode"></param>
+    /// <param name="SizeRunCode"></param>
+    /// <param name="SizeCode"></param>
     procedure CreateItemVariantFN(var ItemVariant: Record "Item Variant"; ItemNo: Code[20]; ColourCode: Code[35]; SizeRunCode: Code[10]; SizeCode: Code[10])
     var
         BETFNCreateVrntsAndMore: Codeunit "BET FN Create Vrnts And More";
@@ -149,6 +156,7 @@ codeunit 92001 "BET FN Library - Inventory"
     /// </summary>
     /// <param name="Item"></param>
     /// <param name="ItemVariant"></param>
+    /// <param name="CountMax"></param>
     procedure CreateItemWithDifferentVariants(var Item: Record Item; var ItemVariant: Record "Item Variant"; CountMax: Integer)
     var
         BETFNColour: Record "BET FN Colour";
@@ -183,8 +191,9 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create Size
+    /// Create Size.
     /// </summary>
+    /// <param name="BETFNSizesTotal"></param>
     procedure CreateSize(var BETFNSizesTotal: Record "BET FN Sizes Total")
     begin
         BETFNSizesTotal.Init();
@@ -193,8 +202,9 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create Size Run
+    /// Create Size Run.
     /// </summary>
+    /// <param name="BETFNSizeRunsTotal"></param>
     procedure CreateSizeRun(var BETFNSizeRunsTotal: Record "BET FN Size Runs Total")
     begin
         BETFNSizeRunsTotal.Init();
@@ -205,12 +215,12 @@ codeunit 92001 "BET FN Library - Inventory"
     /// <summary>
     /// Create Size Run with Sizes.
     /// </summary>
+    /// <param name="BETFNSizesTotal"></param>
+    /// <param name="BETFNSizeRunsTotal"></param>
     procedure CreateFullSizeRun(var BETFNSizesTotal: Record "BET FN Sizes Total"; var BETFNSizeRunsTotal: Record "BET FN Size Runs Total")
     var
         BETFNSizesAssigned: Record "BET FN Sizes Assigned";
     begin
-        // beterna SKe 23.05.2019
-        // Create Size Run with Sizes
         // Size Run
         CreateSizeRun(BETFNSizeRunsTotal);
 
@@ -225,7 +235,7 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create Colour
+    /// Create Colour.
     /// </summary>
     /// <param name="BETFNColour"></param>
     procedure CreateColour(var BETFNColour: Record "BET FN Colour")
@@ -251,7 +261,7 @@ codeunit 92001 "BET FN Library - Inventory"
     /// </summary>
     /// <param name="BETFNColoursAssigned"></param>
     /// <param name="Item"></param>
-    /// <param name="Colour"></param>
+    /// <param name="BETFNColour"></param>
     procedure CreateAssignedColour(var BETFNColoursAssigned: Record "BET FN Colours Assigned"; Item: Record Item; BETFNColour: Record "BET FN Colour")
     begin
         BETFNColoursAssigned.Init();
@@ -272,7 +282,7 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create Season
+    /// Create Season.
     /// </summary>
     /// <param name="BETFNSeason"></param>
     procedure CreateSeason(var BETFNSeason: Record "BET FN Season")
@@ -283,8 +293,9 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Division
+    /// Create Division.
     /// </summary>
+    /// <param name="BETFNDivision"></param>
     procedure CreateDivision(var BETFNDivision: Record "BET FN Division")
     begin
         BETFNDivision.Init();
@@ -293,7 +304,7 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create Main Waregroup
+    /// Create Main Waregroup.
     /// </summary>
     /// <param name="BETFNMainWaregroup"></param>
     procedure CreateMainWaregroup(var BETFNMainWaregroup: Record "BET FN Main Waregroup")
@@ -308,8 +319,10 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create full item category setup with assigned main waregroup and division 
+    /// Create full item category setup with assigned main waregroup and division.
     /// </summary>
+    /// <param name="ItemCategory"></param>
+    /// <param name="Item"></param>
     procedure CreateFullItemCategoryForItem(var ItemCategory: Record "Item Category"; Item: Record Item)
     begin
         CreateItemCategory(ItemCategory);
@@ -321,8 +334,9 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create full item category setup with assigned main waregroup and division 
+    /// Create full item category setup with assigned main waregroup and division.
     /// </summary>
+    /// <param name="ItemCategory"></param>
     procedure CreateFullItemCategory(var ItemCategory: Record "Item Category")
     var
         BETFNPostingGroupHelper: Codeunit "BET FN Posting Group Helper";
@@ -338,8 +352,9 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create item category
+    /// Create item category.
     /// </summary>
+    /// <param name="ItemCategory"></param>
     procedure CreateItemCategory(var ItemCategory: Record "Item Category")
     var
         BETFNMainWaregroup: Record "BET FN Main Waregroup";
@@ -353,7 +368,7 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create Customer Price Group
+    /// Create Customer Price Group.
     /// </summary>
     /// <param name="CustomerPriceGroup"></param>
     /// <param name="Code"></param>
@@ -381,7 +396,7 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Deactivate unit cost check for location
+    /// Deactivate unit cost check for location.
     /// </summary>
     /// <param name="Location"></param>
     procedure DisableUnitCostRequired(var Location: Record Location)
@@ -391,11 +406,11 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create Advanced Text Mgt (Textbaustein)
+    /// Create Advanced Text Mgt.
     /// </summary>
     /// <param name="Item"></param>
     /// <param name="BETFNAdvancedTextMgtHdr"></param>
-    /// <param name="AdvancedTextMgtLine"></param>
+    /// <param name="BETFNAdvancedTextMgtLn"></param>
     procedure CreateAdvTextMgtForItem(var Item: Record Item; var BETFNAdvancedTextMgtHdr: Record "BET FN Advanced Text Mgt Hdr"; var BETFNAdvancedTextMgtLn: Record "BET FN Advanced Text Mgt Ln")
     var
         IsHandled: Boolean;
@@ -441,9 +456,11 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create internal "instore EAN" for item variant
+    /// Create internal "instore EAN" for item variant.
     /// https://de.wikipedia.org/wiki/European_Article_Number#Instore-Artikelnummern_(ehem._EAN-Codes)
     /// </summary>
+    /// <param name="ItemVariant"></param>
+    /// <param name="BETFNEAN"></param>
     procedure CreateEAN(ItemVariant: Record "Item Variant"; BETFNEAN: Record "BET FN EAN")
     var
         // EAN: Record "BET FN EAN";
@@ -594,8 +611,11 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create VAT Product Posting Group
+    /// Create VAT Product Posting Group.
     /// </summary>
+    /// <param name="VATProductPostingGroup"></param>
+    /// <param name="VATProdPostGrCode"></param>
+    /// <param name="Description"></param>
     procedure CreateVATProdPostingGroup(var VATProductPostingGroup: Record "VAT Product Posting Group"; VATProdPostGrCode: Code[20]; Description: Text[50])
     begin
         if not VATProductPostingGroup.Get(VATProdPostGrCode) then begin
@@ -609,6 +629,11 @@ codeunit 92001 "BET FN Library - Inventory"
     /// <summary>
     /// Create Gen. Product Posting Group.
     /// </summary>
+    /// <param name="GenProductPostingGroup"></param>
+    /// <param name="GenProdPostGroupCode"></param>
+    /// <param name="Description"></param>
+    /// <param name="DefVATPrPostGrCode"></param>
+    /// <param name="AutoInsertDefault"></param>
     procedure CreateGenProdPostingGroup(var GenProductPostingGroup: Record "Gen. Product Posting Group"; GenProdPostGroupCode: Code[20]; Description: Text[50]; DefVATPrPostGrCode: Code[10]; AutoInsertDefault: Boolean)
     begin
         if not GenProductPostingGroup.Get(GenProdPostGroupCode) then begin
@@ -622,8 +647,11 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create VAT Business Posting Group
+    /// Create VAT Business Posting Group.
     /// </summary>
+    /// <param name="VATBusinessPostingGroup"></param>
+    /// <param name="VATBusPostGrCode"></param>
+    /// <param name="Description"></param>
     procedure CreateVATBusinessPostingGroup(var VATBusinessPostingGroup: Record "VAT Business Posting Group"; VATBusPostGrCode: Code[20]; Description: Text[50])
     begin
         if not VATBusinessPostingGroup.Get(VATBusPostGrCode) then begin
@@ -635,8 +663,11 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create Inventory Posting Group
+    /// Create Inventory Posting Group.
     /// </summary>
+    /// <param name="InventoryPostingGroup"></param>
+    /// <param name="InvPostGroupCode"></param>
+    /// <param name="Description"></param>
     procedure CreateInventoryPostingGroup(var InventoryPostingGroup: Record "Inventory Posting Group"; InvPostGroupCode: Code[20]; Description: Text[50])
     begin
         if not InventoryPostingGroup.Get(InvPostGroupCode) then begin
@@ -648,8 +679,11 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create Currency
+    /// Create Currency.
     /// </summary>
+    /// <param name="Currency"></param>
+    /// <param name="CurrCode"></param>
+    /// <param name="Description"></param>
     procedure CreateCurrency(var Currency: Record Currency; CurrCode: Code[10]; Description: Text[30])
     begin
         if not Currency.Get(CurrCode) then begin
@@ -661,8 +695,15 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create No Series Code
+    /// Create No Series Code.
     /// </summary>
+    /// <param name="NoSeries"></param>
+    /// <param name="NoSeriesCode"></param>
+    /// <param name="Description"></param>
+    /// <param name="DefaultNos"></param>
+    /// <param name="ManualNos"></param>
+    /// <param name="StartingNo"></param>
+    /// <param name="EndingNo"></param>
     procedure CreateNoSeriesCode(var NoSeries: Record "No. Series"; NoSeriesCode: Code[20]; Description: Text[50]; DefaultNos: Boolean; ManualNos: Boolean; StartingNo: Code[20]; EndingNo: Code[20])
     var
         NoSeriesLine: Record "No. Series Line";
@@ -679,8 +720,13 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create VAT Posting Setup
+    /// Create VAT Posting Setup.
     /// </summary>
+    /// <param name="VATPostingSetup"></param>
+    /// <param name="VATBusPostGrCode"></param>
+    /// <param name="VATProdPostGrCode"></param>
+    /// <param name="VATPercent"></param>
+    /// <param name="VATIdentifier"></param>
     procedure CreateVATPostingSetup(var VATPostingSetup: Record "VAT Posting Setup"; VATBusPostGrCode: Code[20]; VATProdPostGrCode: Code[20]; VATPercent: Decimal; VATIdentifier: Code[20])
     begin
         if not VATPostingSetup.Get(VATBusPostGrCode, VATProdPostGrCode) then begin
@@ -694,8 +740,11 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create VAT Product Posting Group
+    /// Create VAT Product Posting Group.
     /// </summary>
+    /// <param name="VATProductPostingGroup"></param>
+    /// <param name="VATProdPostGroupCode"></param>
+    /// <param name="Description"></param>
     procedure CreateVATProductPostingGroup(var VATProductPostingGroup: Record "VAT Product Posting Group"; VATProdPostGroupCode: Code[20]; Description: Text[50])
     begin
         if not VATProductPostingGroup.Get(VATProdPostGroupCode) then begin
@@ -707,8 +756,12 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create Gen. Business Posting Group
+    /// Create Gen. Business Posting Group.
     /// </summary>
+    /// <param name="GenBusinessPostingGroup"></param>
+    /// <param name="GenBusPostGrCode"></param>
+    /// <param name="Description"></param>
+    /// <param name="DefVATBusPostGrCode"></param>
     procedure CreateGenBusPostingGroup(var GenBusinessPostingGroup: Record "Gen. Business Posting Group"; GenBusPostGrCode: Code[20]; Description: Text[50]; DefVATBusPostGrCode: Code[20])
     begin
         if not GenBusinessPostingGroup.Get(GenBusPostGrCode) then begin
@@ -722,15 +775,21 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create Order Type
+    /// Create Order Type.
     /// </summary>
-    procedure CreateOrderType(var BETFNOrderType: Record "BET FN Order Type"; OrderTypeType: Option Purchase,Sale; OrdTypeCode: Code[10]; Description: Text[30]; CheckAvail: Boolean; CheckSeasCol: Boolean)
+    /// <param name="BETFNOrderType"></param>
+    /// <param name="OrderType"></param>
+    /// <param name="OrdTypeCode"></param>
+    /// <param name="Description"></param>
+    /// <param name="CheckAvail"></param>
+    /// <param name="CheckSeasCol"></param>
+    procedure CreateOrderType(var BETFNOrderType: Record "BET FN Order Type"; OrderType: Option Purchase,Sale; OrdTypeCode: Code[10]; Description: Text[30]; CheckAvail: Boolean; CheckSeasCol: Boolean)
     begin
-        if not BETFNOrderType.Get(OrderTypeType, OrdTypeCode) then begin
+        if not BETFNOrderType.Get(OrderType, OrdTypeCode) then begin
             BETFNOrderType.Init();
             BETFNOrderType.Code := OrdTypeCode;
             BETFNOrderType.Description := Description;
-            BETFNOrderType.Type := OrderTypeType;
+            BETFNOrderType.Type := OrderType;
             BETFNOrderType."Check Availability" := CheckAvail;
             BETFNOrderType."Check Season Colours" := CheckSeasCol;
             BETFNOrderType.Insert();
@@ -738,8 +797,16 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create Location
+    /// Create Location.
     /// </summary>
+    /// <param name="Location"></param>
+    /// <param name="LocCode"></param>
+    /// <param name="Desc"></param>
+    /// <param name="BinMandatory"></param>
+    /// <param name="RequirePutAway"></param>
+    /// <param name="RequirePick"></param>
+    /// <param name="RequireReceive"></param>
+    /// <param name="RequireShipment"></param>
     procedure CreateLocation(var Location: Record Location; LocCode: Code[10]; Desc: Text[50]; BinMandatory: Boolean; RequirePutAway: Boolean; RequirePick: Boolean; RequireReceive: Boolean; RequireShipment: Boolean)
     begin
         if not Location.Get(LocCode) then begin
@@ -760,7 +827,7 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create Customer Posting Group
+    /// Create Customer Posting Group.
     /// </summary>
     /// <param name="CustomerPostingGroup"></param>
     /// <param name="CustPostGrCode"></param>
@@ -789,8 +856,11 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create General Posting Setup
+    /// Create General Posting Setup.
     /// </summary>
+    /// <param name="GeneralPostingSetup"></param>
+    /// <param name="GenBusPostingGroup"></param>
+    /// <param name="GenProdPostingGroup"></param>
     procedure CreateGeneralPostingSetup(var GeneralPostingSetup: Record "General Posting Setup"; GenBusPostingGroup: Code[20]; GenProdPostingGroup: Code[20])
     begin
         if not GeneralPostingSetup.Get(GenBusPostingGroup, GenProdPostingGroup) then begin
@@ -804,6 +874,7 @@ codeunit 92001 "BET FN Library - Inventory"
     /// <summary>
     /// Create zone group.
     /// </summary>
+    /// <param name="BETFNZoneGroup"></param>
     procedure CreateZoneGroup(var BETFNZoneGroup: Record "BET FN Zone Group")
     begin
         BETFNZoneGroup.Init();
@@ -829,7 +900,7 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Find a bin content for bin and item
+    /// Find a bin content for bin and item.
     /// </summary>
     /// <param name="BinContent"></param>
     /// <param name="Bin"></param>
@@ -843,7 +914,7 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create price list header with a single line for the given params
+    /// Create price list header with a single line for the given params.
     /// </summary>
     /// <param name="PriceListHeader"></param>
     /// <param name="PriceListLine"></param>
@@ -855,7 +926,7 @@ codeunit 92001 "BET FN Library - Inventory"
     /// <param name="PriceStatus"></param>
     /// <param name="UnitPrice"></param>
     /// <param name="SuggestedUnitPrice"></param>
-    procedure CreatePriceList(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; PriceType: Enum "Price Type"; SourceType: Enum "Price Source Type"; SourceNo: code[20]; PriceAssetType: Enum "Price Asset Type"; AssetNo: Code[20]; PriceStatus: Enum "Price Status"; UnitPrice: Decimal; SuggestedUnitPrice: Decimal)
+    procedure CreatePriceList(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; PriceType: Enum "Price Type"; SourceType: Enum "Price Source Type"; SourceNo: Code[20]; PriceAssetType: Enum "Price Asset Type"; AssetNo: Code[20]; PriceStatus: Enum "Price Status"; UnitPrice: Decimal; SuggestedUnitPrice: Decimal)
     begin
         LibraryPriceCalculation.CreatePriceHeader(
     PriceListHeader, PriceType, SourceType, SourceNo);
@@ -869,9 +940,21 @@ codeunit 92001 "BET FN Library - Inventory"
     end;
 
     /// <summary>
-    /// Create price list header with a single line for the given params
+    /// Create price list header with a single line for the given params.
     /// </summary>
-    procedure CreatePriceList(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; PriceType: Enum "Price Type"; SourceType: Enum "Price Source Type"; SourceNo: code[20]; PriceAssetType: Enum "Price Asset Type"; AssetNo: Code[20]; PriceStatus: Enum "Price Status"; UnitPrice: Decimal; SuggestedUnitPrice: Decimal; StartingDate: Date; EndingDate: Date)
+    /// <param name="PriceListHeader"></param>
+    /// <param name="PriceListLine"></param>
+    /// <param name="PriceType"></param>
+    /// <param name="SourceType"></param>
+    /// <param name="SourceNo"></param>
+    /// <param name="PriceAssetType"></param>
+    /// <param name="AssetNo"></param>
+    /// <param name="PriceStatus"></param>
+    /// <param name="UnitPrice"></param>
+    /// <param name="SuggestedUnitPrice"></param>
+    /// <param name="StartingDate"></param>
+    /// <param name="EndingDate"></param>
+    procedure CreatePriceList(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; PriceType: Enum "Price Type"; SourceType: Enum "Price Source Type"; SourceNo: Code[20]; PriceAssetType: Enum "Price Asset Type"; AssetNo: Code[20]; PriceStatus: Enum "Price Status"; UnitPrice: Decimal; SuggestedUnitPrice: Decimal; StartingDate: Date; EndingDate: Date)
     begin
         LibraryPriceCalculation.CreatePriceHeader(PriceListHeader, PriceType, SourceType, SourceNo);
         PriceListHeader.Validate("Starting Date", StartingDate);
@@ -899,7 +982,8 @@ codeunit 92001 "BET FN Library - Inventory"
     /// <param name="SourceNo"></param>
     /// <param name="ItemNo"></param>
     /// <param name="UnitPrice"></param>
-    procedure CreateSalesPriceListForItem(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; SourceType: Enum "Price Source Type"; SourceNo: code[20]; ItemNo: Code[20]; UnitPrice: Decimal; SuggestedUnitPrice: Decimal)
+    /// <param name="SuggestedUnitPrice"></param>
+    procedure CreateSalesPriceListForItem(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; SourceType: Enum "Price Source Type"; SourceNo: Code[20]; ItemNo: Code[20]; UnitPrice: Decimal; SuggestedUnitPrice: Decimal)
     begin
         CreatePriceList(PriceListHeader, PriceListLine, PriceListLine."Price Type"::Sale, SourceType, SourceNo, PriceListLine."Asset Type"::Item, ItemNo, PriceListLine.Status::Active, UnitPrice, SuggestedUnitPrice);
     end;
@@ -907,11 +991,26 @@ codeunit 92001 "BET FN Library - Inventory"
     /// <summary>
     /// Create an active sales price list for an item.
     /// </summary>
-    procedure CreateSalesPriceListForItem(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; SourceType: Enum "Price Source Type"; SourceNo: code[20]; ItemNo: Code[20]; UnitPrice: Decimal; SuggestedUnitPrice: Decimal; StartingDate: Date; EndingDate: Date)
+    /// <param name="PriceListHeader"></param>
+    /// <param name="PriceListLine"></param>
+    /// <param name="SourceType"></param>
+    /// <param name="SourceNo"></param>
+    /// <param name="ItemNo"></param>
+    /// <param name="UnitPrice"></param>
+    /// <param name="SuggestedUnitPrice"></param>
+    /// <param name="StartingDate"></param>
+    /// <param name="EndingDate"></param>
+    procedure CreateSalesPriceListForItem(var PriceListHeader: Record "Price List Header"; var PriceListLine: Record "Price List Line"; SourceType: Enum "Price Source Type"; SourceNo: Code[20]; ItemNo: Code[20]; UnitPrice: Decimal; SuggestedUnitPrice: Decimal; StartingDate: Date; EndingDate: Date)
     begin
         CreatePriceList(PriceListHeader, PriceListLine, PriceListLine."Price Type"::Sale, SourceType, SourceNo, PriceListLine."Asset Type"::Item, ItemNo, PriceListLine.Status::Active, UnitPrice, SuggestedUnitPrice, StartingDate, EndingDate);
     end;
 
+    /// <summary>
+    /// Create item category size run
+    /// </summary>
+    /// <param name="BETFNItemCategorySizeRun"></param>
+    /// <param name="ItemCategoryCode"></param>
+    /// <param name="SizeRunCode"></param>
     procedure CreateItemCategorySizeRun(var BETFNItemCategorySizeRun: Record "BET FN Item Category Size Run"; ItemCategoryCode: Code[20]; SizeRunCode: Code[10])
     begin
         BETFNItemCategorySizeRun.Init();
@@ -920,6 +1019,12 @@ codeunit 92001 "BET FN Library - Inventory"
         BETFNItemCategorySizeRun.Insert(true);
     end;
 
+    /// <summary>
+    /// Create brands assigned
+    /// </summary>
+    /// <param name="BETFNBrandsAssigned"></param>
+    /// <param name="VendorNo"></param>
+    /// <param name="BrandCode"></param>
     procedure CreateBrandsAssigned(var BETFNBrandsAssigned: Record "BET FN Brands Assigned"; VendorNo: Code[20]; BrandCode: Code[10])
     begin
         BETFNBrandsAssigned.Init();

@@ -1,3 +1,8 @@
+/// <summary>
+/// This codeunit provides a library for item request related functionality.
+/// 
+/// [FEATURE] [item-request]
+/// </summary>
 codeunit 92033 "BET FN Library - Item Request"
 {
     var
@@ -14,20 +19,21 @@ codeunit 92033 "BET FN Library - Item Request"
         ItemRequestSetupRead: Boolean;
         FashionSetupRead: Boolean;
 
-    //  #################### Create procedures ####################
+    #region Create procedues
+
     procedure CreateLocationGroup(var BETFNLocationGroup: Record "BET FN Location Group"; NoLocationAssigned: Integer)
     var
         Location: Record Location;
         BETFNLocationAssigned: Record "BET FN Location Assigned";
         LocationGroupCode: Code[10];
-        i: Integer;
+        I: Integer;
     begin
         BETFNLocationGroup.Init();
         LocationGroupCode := LibraryUtility.GenerateRandomCode(BETFNLocationGroup.FieldNo(Code), Database::"BET FN Location Group");
         BETFNLocationGroup.Code := LocationGroupCode;
         BETFNLocationGroup.Insert();
 
-        for i := 1 to NoLocationAssigned do begin
+        for I := 1 to NoLocationAssigned do begin
             Clear(Location);
             LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
             BETFNLocationAssigned.Init();
@@ -64,7 +70,7 @@ codeunit 92033 "BET FN Library - Item Request"
     local procedure CreateItemRequestHeader(var BETFNItemRequestHeader: Record "BET FN Item Request Header"; ContactNo: Code[20]; IsNewContact: Boolean)
     var
         Contact: Record Contact;
-        Salesperson: Record "Salesperson/Purchaser";
+        SalespersonPurchaser: Record "Salesperson/Purchaser";
         LibrarySales: Codeunit "Library - Sales";
         LibraryMarketing: Codeunit "Library - Marketing";
         IsHandled: Boolean;
@@ -79,8 +85,8 @@ codeunit 92033 "BET FN Library - Item Request"
             BETFNItemRequestHeader."No." := '';
             BETFNItemRequestHeader.Insert(true);
 
-            LibrarySales.CreateSalesperson(Salesperson);
-            BETFNItemRequestHeader."Salesperson Code" := Salesperson.Code;
+            LibrarySales.CreateSalesperson(SalespersonPurchaser);
+            BETFNItemRequestHeader."Salesperson Code" := SalespersonPurchaser.Code;
 
             // Contact fields
             if ContactNo = '' then
@@ -200,7 +206,10 @@ codeunit 92033 "BET FN Library - Item Request"
         JobQueueEntry.Insert();
     end;
 
-    // #################### delete procedures ####################
+    #endregion
+
+    #region Delete procedures
+
     procedure DeleteItemRequest(var BETFNItemRequestHeader: Record "BET FN Item Request Header"; var IsCreated: Boolean)
     begin
         if IsCreated = false then
@@ -209,7 +218,10 @@ codeunit 92033 "BET FN Library - Item Request"
         IsCreated := false;
     end;
 
-    // #################### verify procedures ####################
+    #endregion
+
+    #region verify procedures
+
     procedure VerifyItemRequestFields(var BETFNItemRequestHeader: Record "BET FN Item Request Header"; DocStatus: Enum "BET FN Item Request Status")
     var
         BETFNItemRequestLine: Record "BET FN Item Request Line";
@@ -248,9 +260,9 @@ codeunit 92033 "BET FN Library - Item Request"
             BETFNItemRequestHeader.TestField(City);
         if BETFNItemRequestSetup."Country/Region mandatory" then
             BETFNItemRequestHeader.TestField("Country/Region Code");
-        if BETFNItemRequestSetup."E-mail mandatory" then
+        if BETFNItemRequestSetup."E-Mail mandatory" then
             BETFNItemRequestHeader.TestField("E-Mail");
-        if BETFNItemRequestSetup."Phone no. mandatory" then
+        if BETFNItemRequestSetup."Phone No. mandatory" then
             BETFNItemRequestHeader.TestField("Phone No.");
 
     end;
@@ -353,12 +365,9 @@ codeunit 92033 "BET FN Library - Item Request"
     var
         TransferLine: Record "Transfer Line";
         BETFNItemRequestLine: Record "BET FN Item Request Line";
-        QuantityNotEqualErr: Label 'Quantity of item request %1 and transfer order %2 are not equal!',
-        Comment = '%1 = BETFNItemRequestHeaderNo, %2 = TransferHeaderNo';
-        ShippedQuantityNotEqualErr: Label 'Shipped quantity of item request %1 and transfer order %2 are not equal!',
-        Comment = '%1 = BETFNItemRequestHeaderNo, %2 = TransferHeaderNo';
-        ReceivedQuantityNotEqualErr: Label 'Received quantity of item request %1 and transfer order %2 are not equal!',
-        Comment = '%1 = BETFNItemRequestHeaderNo, %2 = TransferHeaderNo';
+        QuantityNotEqualErr: Label 'Quantity of item request %1 and transfer order %2 are not equal!', Comment = '%1 = BETFNItemRequestHeaderNo, %2 = TransferHeaderNo';
+        ShippedQuantityNotEqualErr: Label 'Shipped quantity of item request %1 and transfer order %2 are not equal!', Comment = '%1 = BETFNItemRequestHeaderNo, %2 = TransferHeaderNo';
+        ReceivedQuantityNotEqualErr: Label 'Received quantity of item request %1 and transfer order %2 are not equal!', Comment = '%1 = BETFNItemRequestHeaderNo, %2 = TransferHeaderNo';
     begin
         // Calc. Qty. of Item Request
         BETFNItemRequestLine.Reset();
@@ -426,7 +435,10 @@ codeunit 92033 "BET FN Library - Item Request"
         end;
     end;
 
-    // #################### process procedures ####################
+    #endregion
+
+    #region process procedures
+
     procedure ArchiveItemRequestWithButton(var BETFNItemRequestHeader: Record "BET FN Item Request Header")
     var
         BETFNItemRequestsPage: TestPage "BET FN Item Requests";
@@ -586,7 +598,10 @@ codeunit 92033 "BET FN Library - Item Request"
             until BETFNItemRequestLine.Next() = 0;
     end;
 
-    //  #################### Set & Get procedures ####################
+    #endregion
+
+    #region Set & Get procedures
+
     local procedure SetLocationGroupCode(LocationGroupCode: Code[10])
     begin
         LocationGroupCodeGlobal := LocationGroupCode;
@@ -619,8 +634,8 @@ codeunit 92033 "BET FN Library - Item Request"
         BETFNItemRequestSetup."Post-Code mandatory" := RandBool();
         BETFNItemRequestSetup."City mandatory" := RandBool();
         BETFNItemRequestSetup."Country/Region mandatory" := RandBool();
-        BETFNItemRequestSetup."E-mail mandatory" := RandBool();
-        BETFNItemRequestSetup."Phone no. mandatory" := RandBool();
+        BETFNItemRequestSetup."E-Mail mandatory" := RandBool();
+        BETFNItemRequestSetup."Phone No. mandatory" := RandBool();
         BETFNItemRequestSetup.Modify();
     end;
 
@@ -644,6 +659,8 @@ codeunit 92033 "BET FN Library - Item Request"
         BETFNFashionSetup.Get();
         FashionSetupRead := true;
     end;
+
+    #endregion
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateItemRequestHeaders(var BETFNItemRequestHeader: Record "BET FN Item Request Header"; var IsHandled: Boolean)
