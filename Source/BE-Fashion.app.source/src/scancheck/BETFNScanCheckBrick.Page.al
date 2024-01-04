@@ -735,8 +735,10 @@ page 5407685 "BET FN Scan Check Brick"
         // IsTabletClient := BETFNMobileStoremanagerMgt.CheckTabletClient()
     end;
 
-    var
+    protected var
         ScanCheckHeader_GT: Record "BET FN Scan Check Header";
+
+    var
         AddNewLineVis_G: Boolean;
         Cancel_G: Boolean;
         InfoField1Vis_G: Boolean;
