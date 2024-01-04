@@ -199,7 +199,11 @@ page 5594109 "BET FN Scan Pull B. and Rest."
                     Caption = 'Request Created Date';
                     Editable = false;
                     Enabled = false;
+                    Visible = false;
                     ToolTip = 'Specifies the Request Created Date.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#28857 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '23.1';
                 }
             }
         }

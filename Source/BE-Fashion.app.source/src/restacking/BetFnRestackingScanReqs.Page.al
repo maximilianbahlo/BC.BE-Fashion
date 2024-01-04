@@ -39,7 +39,11 @@ page 5594122 "BET FN Restacking Scan Reqs."
                 field(RequestCreatedUser; Rec."Request Created User")
                 {
                     Visible = false;
+                    Enabled = false;
                     ToolTip = 'Specifies the Request Created User.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#28857 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '23.1';
                 }
                 field("Shipped Quantity"; Rec."Shipped Quantity")
                 {
@@ -47,12 +51,21 @@ page 5594122 "BET FN Restacking Scan Reqs."
                 }
                 field(RequestCreatedDate; Rec."Request Created Date")
                 {
+                    Visible = false;
+                    Enabled = false;
                     ToolTip = 'Specifies the Request Created Date.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#28857 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '23.1';
                 }
                 field(RequestCreatedTime; Rec."Request Created Time")
                 {
                     Visible = false;
+                    Enabled = false;
                     ToolTip = 'Specifies the Request Created Time.';
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#28857 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '23.1';
                 }
                 field(RequestlistPrinted; Rec."Requestlist Printed")
                 {

@@ -121,10 +121,17 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationDateTag());
         end;
 
+
         //Remove Creation and Modified fields from Admeas
         if not UpgradeTagMgt.HasUpgradeTag(GetRemoveCreationAndModifiedFieldsFromAdmeasTag()) then begin
             RemoveCreationAndModifiedFieldsFromAdmeas();
             UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationAndModifiedFieldsFromAdmeasTag());
+        end;
+
+        // Remove Restacking Created User/Date/Time fields
+        if not UpgradeTagMgt.HasUpgradeTag(GetRemoveRestackingCreatedFieldsTag()) then begin
+            RemoveRestackingCreatedFields();
+            UpgradeTagMgt.SetUpgradeTag(GetRemoveRestackingCreatedFieldsTag());
         end;
 
         //Remove Creation fields from Advice
@@ -641,7 +648,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
 
     local procedure GetRemoveCreationDateTag(): Code[250]
     begin
-        // #27992
+        // #28899
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
         exit('Be-Fashion-28899-RemoveCreationDate-20231215');
     end;
@@ -776,6 +783,27 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     #endregion Update Fashion Setup Check Identcard Existing
 
+    #region Restacking
+    local procedure RemoveRestackingCreatedFields()
+    var
+        BETFNRestackingScanRequest: Record "BET FN Restacking Scan Request";
+    begin
+        BETFNRestackingScanRequest.LockTable();
+        if not BETFNRestackingScanRequest.IsEmpty() then begin
+            BETFNRestackingScanRequest.ModifyAll("Request Created User", '');
+            BETFNRestackingScanRequest.ModifyAll("Request Created Date", 0D);
+            BETFNRestackingScanRequest.ModifyAll("Request Created Time", 0T);
+        end;
+    end;
+
+    local procedure GetRemoveRestackingCreatedFieldsTag(): Code[250]
+    begin
+        // #28857
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-28857-RemoveRestackingCreatedFields-20231222');
+    end;
+    #endregion Restacking
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]]);
@@ -801,6 +829,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetRemoveCreationDateTag());
         PerCompanyUpgradeTags.Add(GetRemoveCreationAndModifiedFieldsFromAdmeasTag());
         PerCompanyUpgradeTags.Add(GetRemoveCreationFieldsFromAdviceTag());
+        PerCompanyUpgradeTags.Add(GetRemoveRestackingCreatedFieldsTag());
     end;
 
 }
