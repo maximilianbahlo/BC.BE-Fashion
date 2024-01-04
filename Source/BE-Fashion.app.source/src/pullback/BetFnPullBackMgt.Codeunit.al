@@ -688,8 +688,8 @@ codeunit 5594100 "BET FN Pull Back Mgt."
             SourceDocumentType_P::"Restacking Document":
                 begin
                     RestackingScanRequest_PT.Reset();
-                    RestackingScanRequest_PT.SetCurrentKey("Sub Document No.");
-                    RestackingScanRequest_PT.SetRange("Sub Document No.", SourceDocumentNo_P);
+                    RestackingScanRequest_PT.SetCurrentKey("Document No.");
+                    RestackingScanRequest_PT.SetRange("Document No.", SourceDocumentNo_P);
                     RestackingScanRequest_PT.SetRange("From Location Code", FromLocationCode_P);
                     if not RestackingScanRequest_PT.FindFirst() then
                         Clear(RestackingScanRequest_PT);
