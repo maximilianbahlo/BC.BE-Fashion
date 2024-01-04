@@ -15,6 +15,74 @@ codeunit 92057 "BET FN Library - Warehouse"
         LibraryAssembly: Codeunit "Library - Assembly";
         LibraryInventory: Codeunit "Library - Inventory";
 
+    /// <summary>
+    /// Create a location and define it as "Central Warehouse Retail" in the Fashion Setup.
+    /// </summary>
+    /// <param name="BinMandatory"></param>
+    /// <param name="RequirePutAway"></param>
+    /// <param name="RequirePick"></param>
+    /// <param name="RequireReceive"></param>
+    /// <param name="RequireShipment"></param>
+    procedure SetupCentralWarehouseRetail(BinMandatory: Boolean; RequirePutAway: Boolean; RequirePick: Boolean; RequireReceive: Boolean; RequireShipment: Boolean)
+    var
+        Location: Record Location;
+    begin
+        SetupCentralWarehouseRetail(Location, BinMandatory, RequirePutAway, RequirePick, RequireReceive, RequireShipment);
+    end;
+
+    /// <summary>
+    /// Create a location and define it as "Central Warehouse Retail" in the Fashion Setup.
+    /// </summary>
+    /// <param name="Location"></param>
+    /// <param name="BinMandatory"></param>
+    /// <param name="RequirePutAway"></param>
+    /// <param name="RequirePick"></param>
+    /// <param name="RequireReceive"></param>
+    /// <param name="RequireShipment"></param>
+    procedure SetupCentralWarehouseRetail(var Location: Record Location; BinMandatory: Boolean; RequirePutAway: Boolean; RequirePick: Boolean; RequireReceive: Boolean; RequireShipment: Boolean)
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        LibraryWarehouse.CreateLocationWMS(Location, BinMandatory, RequirePutAway, RequirePick, RequireReceive, RequireShipment);
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Central Warehouse Retail" := Location.Code;
+        BETFNFashionSetup.Modify();
+    end;
+
+    /// <summary>
+    /// Create a location and define it as "Central Warehouse Whole Sale" in the Fashion Setup.
+    /// </summary>
+    /// <param name="BinMandatory"></param>
+    /// <param name="RequirePutAway"></param>
+    /// <param name="RequirePick"></param>
+    /// <param name="RequireReceive"></param>
+    /// <param name="RequireShipment"></param>
+    procedure SetupCentralWarehouseWholeSale(BinMandatory: Boolean; RequirePutAway: Boolean; RequirePick: Boolean; RequireReceive: Boolean; RequireShipment: Boolean)
+    var
+        Location: Record Location;
+    begin
+        SetupCentralWarehouseWholeSale(Location, BinMandatory, RequirePutAway, RequirePick, RequireReceive, RequireShipment);
+    end;
+
+    /// <summary>
+    /// Create a location and define it as "Central Warehouse Whole Sale" in the Fashion Setup.
+    /// </summary>
+    /// <param name="Location"></param>
+    /// <param name="BinMandatory"></param>
+    /// <param name="RequirePutAway"></param>
+    /// <param name="RequirePick"></param>
+    /// <param name="RequireReceive"></param>
+    /// <param name="RequireShipment"></param>
+    procedure SetupCentralWarehouseWholeSale(var Location: Record Location; BinMandatory: Boolean; RequirePutAway: Boolean; RequirePick: Boolean; RequireReceive: Boolean; RequireShipment: Boolean)
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        LibraryWarehouse.CreateLocationWMS(Location, BinMandatory, RequirePutAway, RequirePick, RequireReceive, RequireShipment);
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Central Warehouse Whole Sale" := Location.Code;
+        BETFNFashionSetup.Modify();
+    end;
+
     procedure UpdateInventoryOnLocationWithDirectedPutAwayAndPick(ItemNo: Code[20]; VariantCode: Code[10]; LocationCode: Code[10]; Quantity: Decimal; WithItemTracking: Boolean)
     var
         Zone: Record Zone;

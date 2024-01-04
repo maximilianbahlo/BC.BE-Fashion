@@ -1039,10 +1039,11 @@ codeunit 92022 "BET FN Price Management"
     local procedure Initialize()
     var
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
-        LibraryERMCountryData: Codeunit "Library - ERM Country Data";
-        LibraryApplicationArea: Codeunit "Library - Application Area";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        BETFNLibraryWarehouse: Codeunit "BET FN Library - Warehouse";
+        LibraryApplicationArea: Codeunit "Library - Application Area";
+        LibraryERMCountryData: Codeunit "Library - ERM Country Data";
     begin
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
@@ -1061,6 +1062,9 @@ codeunit 92022 "BET FN Price Management"
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
         BETFNHelpersSetup.DeleteItemJournalLines();
+
+        BETFNLibraryWarehouse.SetupCentralWarehouseWholeSale(false, false, false, false, false);
+        BETFNLibraryWarehouse.SetupCentralWarehouseRetail(false, false, false, false, false);
 
         LibraryApplicationArea.EnableFoundationSetup();
         LibraryERMCountryData.CreateVATData();
