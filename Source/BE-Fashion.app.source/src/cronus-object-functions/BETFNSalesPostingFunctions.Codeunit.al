@@ -260,7 +260,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         ItemJournalLine."BET FN Main Waregroup" := PurchaseLine."BET FN Main Waregroup";
         ItemJournalLine."BET FN Campaign No" := PurchaseLine."BET FN Campaign No";
         ItemJournalLine."BET FN Label Type" := PurchaseLine."BET FN Label Type";
-        ItemJournalLine."BET FN Vendor Item No" := PurchaseLine."Vendor Item No.";
+        ItemJournalLine."BET FN Vendor Item No" := CopyStr(PurchaseLine."Vendor Item No.", 1, MaxStrLen(ItemJournalLine."BET FN Vendor Item No"));
         ItemJournalLine."BET FN Vendor No" := PurchaseLine."Buy-from Vendor No.";
         ItemJournalLine."BET FN Source Document No" := PurchaseLine."Document No.";
         ItemJournalLine."BET FN Source Purchaser Code" := PurchaseHeader."Purchaser Code";

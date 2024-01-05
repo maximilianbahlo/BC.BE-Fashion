@@ -19,7 +19,7 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
         WhseJnlLine_PT."BET FN Colour" := WarehouseActivityLine_PT."BET FN Colour";
         if Item_LT.Get(WhseJnlLine_PT."Item No.") then begin
             WhseJnlLine_PT."BET FN Item Category Code" := Item_LT."Item Category Code";
-            WhseJnlLine_PT."BET FN Vendor Item No" := Item_LT."Vendor Item No.";
+            WhseJnlLine_PT."BET FN Vendor Item No" := CopyStr(Item_LT."Vendor Item No.", 1, MaxStrLen(WhseJnlLine_PT."BET FN Vendor Item No"));
         end;
     end;
 

@@ -51,7 +51,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine_PT."BET FN Main Waregroup" := Item_LT."BET FN Main Waregroup";
         ItemJournalLine_PT."BET FN Label Type" := Item_LT."BET FN Label Type";
         ItemJournalLine_PT."BET FN Vendor No" := Item_LT."Vendor No.";
-        ItemJournalLine_PT."BET FN Vendor Item No" := Item_LT."Vendor Item No.";
+        ItemJournalLine_PT."BET FN Vendor Item No" := CopyStr(Item_LT."Vendor Item No.", 1, MaxStrLen(ItemJournalLine_PT."BET FN Vendor Item No"));
         ItemJournalLine_PT."BET FN Agent No" := SalesLine_PT."BET FN Agent No";
         ItemJournalLine_PT."BET FN Order Type Variable" := SalesLine_PT."BET FN Order Type Variable";
         ItemJournalLine_PT."BET FN VAT Bus Posting Gr Pr" := SalesLine_PT."VAT Bus. Posting Group";
@@ -123,7 +123,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine_PT."BET FN Main Waregroup" := PurchLine_PT."BET FN Main Waregroup";
         ItemJournalLine_PT."BET FN Campaign No" := PurchLine_PT."BET FN Campaign No";
         ItemJournalLine_PT."BET FN Label Type" := PurchLine_PT."BET FN Label Type";
-        ItemJournalLine_PT."BET FN Vendor Item No" := PurchLine_PT."Vendor Item No.";
+        ItemJournalLine_PT."BET FN Vendor Item No" := CopyStr(PurchLine_PT."Vendor Item No.", 1, MaxStrLen(ItemJournalLine_PT."BET FN Vendor Item No"));
         ItemJournalLine_PT."BET FN Vendor No" := PurchLine_PT."Buy-from Vendor No.";
         ItemJournalLine_PT."BET FN Source Document No" := PurchLine_PT."Document No.";
         ItemJournalLine_PT."BET FN Order Type Variable" := PurchLine_PT."BET FN Order Type Variable";
@@ -172,7 +172,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         if Item_LT.Get(ItemJnlLine_PT."Item No.") then begin
             ItemJnlLine_PT."BET FN Brand" := Item_LT."BET FN Brand";
             ItemJnlLine_PT."BET FN Identification Nos Type" := Item_LT."BET FN Identification Nos Type";
-            ItemJnlLine_PT."BET FN Vendor Item No" := Item_LT."Vendor Item No.";
+            ItemJnlLine_PT."BET FN Vendor Item No" := CopyStr(Item_LT."Vendor Item No.", 1, MaxStrLen(ItemJnlLine_PT."BET FN Vendor Item No"));
             ItemJnlLine_PT."BET FN Vendor No" := Item_LT."Vendor No.";
             ItemJnlLine_PT."BET FN Division" := Item_LT."BET FN Division";
             ItemJnlLine_PT."BET FN Main Waregroup" := Item_LT."BET FN Main Waregroup";
@@ -429,7 +429,7 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         ItemJournalLine."BET FN Valuation Price" := Item."Unit Price";
         ItemJournalLine."BET FN Label Price LCY" := Item."BET FN Label Price LCY";
         ItemJournalLine."BET FN Vendor No" := Item."Vendor No.";
-        ItemJournalLine."BET FN Vendor Item No" := Item."Vendor Item No.";
+        ItemJournalLine."BET FN Vendor Item No" := CopyStr(Item."Vendor Item No.", 1, MaxStrLen(ItemJournalLine."BET FN Vendor Item No"));
         ItemJournalLine."BET FN Purchase Type" := Item."BET FN Purchase Type";
         ItemJournalLine."BET FN FDim1" := Item."BET FN FDim1";
         ItemJournalLine."BET FN FDim2" := Item."BET FN FDim2";
