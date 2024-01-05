@@ -39,13 +39,15 @@ parameters:
   default: "23.0.*"
 
 pool:
-  name: BC.BE-Fashion
+  name: DEV.MMI.SC
   timeoutInMinutes: 180
   cancelTimeoutInMinutes: 30
 
 extends:
   template: "Pipeline/templates/CI-CD-R1.yml@BC-DevToolkit"
   parameters:
+    ArtifactBasePath: 'C:\bcartifacts.cache\'
+    BCContainerhelperPath: 'C:\bccontainerhelper\'
     AdditionalFastBuildParams: "-EnableAppSourceCop"
     AppSourceCountries: "de"
     ArtifactCountry: "de"
