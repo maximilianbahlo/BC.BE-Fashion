@@ -58,14 +58,29 @@ page 5594075 "BET FN Whse. Cockpit QM"
                 field(CreationDate; Rec."Creation Date")
                 {
                     ToolTip = 'Specifies the Creation Date.';
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '23.1';
                 }
                 field(CreationTime; Rec."Creation Time")
                 {
                     ToolTip = 'Specifies the Creation Time.';
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '23.1';
                 }
                 field(CreatedByUser; Rec."Created By User")
                 {
                     ToolTip = 'Specifies the Created By User.';
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '23.1';
                 }
                 field(Finished; Rec.Finished)
                 {

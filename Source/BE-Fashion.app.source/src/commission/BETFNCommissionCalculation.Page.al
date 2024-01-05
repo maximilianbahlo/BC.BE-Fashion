@@ -83,11 +83,21 @@ page 5079328 "BET FN Commission Calculation"
                 {
                     ToolTip = 'Specifies the Creation Date.';
                     Editable = false;
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '23.1';
                 }
                 field("Created by User"; Rec."Created by User")
                 {
                     ToolTip = 'Specifies the creating user.';
                     Editable = false;
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '23.1';
                 }
                 field("Calculation Period"; Rec."Calculation Period")
                 {

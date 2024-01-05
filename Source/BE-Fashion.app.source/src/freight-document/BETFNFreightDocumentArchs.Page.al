@@ -143,10 +143,20 @@ page 5407855 "BET FN Freight Document Archs"
                 field("Created Time"; Rec."Created Time")
                 {
                     ToolTip = 'Specifies the Creation Time.';
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '23.1';
                 }
                 field("Created by user"; Rec."Created by user")
                 {
                     ToolTip = 'Specifies the creating user.';
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '23.1';
                 }
                 field("Printed Date"; Rec."Printed Date")
                 {

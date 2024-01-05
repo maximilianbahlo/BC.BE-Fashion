@@ -61,14 +61,26 @@ page 5594078 "BET FN Whse. Cockpit Freight"
                 field(CreatedDate; Rec."Created Date")
                 {
                     ToolTip = 'Specifies the Created Date.';
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '23.1';
                 }
                 field(CreatedTime; Rec."Created Time")
                 {
                     ToolTip = 'Specifies the Created Time.';
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '23.1';
                 }
                 field(CreatedByUser; Rec."Created by user")
                 {
                     ToolTip = 'Specifies the Created by user.';
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '23.1';
                 }
                 field(PrintedDate; Rec."Printed Date")
                 {

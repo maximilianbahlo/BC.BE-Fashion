@@ -32,11 +32,17 @@ table 5079327 "BET FN Commission Calcu Hdr"
         {
             Caption = 'Creation Date';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(4; "Created by User"; Code[50])
         {
             Caption = 'Created by User';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(5; "Agent No."; Code[20])
         {
@@ -320,8 +326,6 @@ table 5079327 "BET FN Commission Calcu Hdr"
     fieldgroups
     {
     }
-    var
-        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
     trigger OnDelete()
     var
@@ -341,9 +345,6 @@ table 5079327 "BET FN Commission Calcu Hdr"
         NoSeriesManagement_LC: Codeunit NoSeriesManagement;
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-        "Creation Date" := WorkDate();
-        "Created by User" := BETFNHelpersGeneral.ReturnUserId();
-
         if "No." = '' then begin
             CommissionSetup_LT.Get();
             if CommissionSetup_LT."Commission Nos." = '' then

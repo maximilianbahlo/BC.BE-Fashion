@@ -1615,7 +1615,6 @@ codeunit 5079252 "BET FN Price Mgt"
         PriceManagement_LT.SetRange("Source Type", SourceType_P);
         PriceManagement_LT.SetRange("Source Subtype", SourceSubType_P);
         PriceManagement_LT.SetRange("Source No.", SourceNo_P);
-        PriceManagement_LT.SetRange("Created by User", UserId());
         PriceManagement_LT.SetFilter(Status, '%1|%2', PriceManagement_LT.Status::Open, PriceManagement_LT.Status::Processed);
 
         if (SourceParameter_G = Database::"BET FN IN PRICAT Header") and
@@ -1640,8 +1639,6 @@ codeunit 5079252 "BET FN Price Mgt"
                (ReductionDate_G > WorkDate())
             then
                 PriceManagement_LT."Reduction Date" := ReductionDate_G;
-
-            PriceManagement_LT."Created by User" := BETFNHelpersGeneral.ReturnUserId();
 
             PriceManagement_LT.Modify();
         end;

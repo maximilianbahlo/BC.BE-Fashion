@@ -30,16 +30,25 @@ table 5594100 "BET FN Pull Back Header"
         {
             Caption = 'Created Date';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(3; "Created Time"; Time)
         {
             Caption = 'Created Time';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(4; "Created by user"; Code[50])
         {
             Caption = 'Created by user';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(5; Description; Text[30])
         {
@@ -312,9 +321,6 @@ table 5594100 "BET FN Pull Back Header"
     {
     }
 
-    var
-        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
-
     trigger OnDelete()
     var
         PullBackLocations_LT: Record "BET FN Pull Back From Location";
@@ -352,10 +358,6 @@ table 5594100 "BET FN Pull Back Header"
                 BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Pull Back Nos."));
             NoSeriesMgt_LC.InitSeries(FashionSetup_LT."Pull Back Nos.", xRec."No. Series", WorkDate(), "No.", "No. Series");
         end;
-
-        "Created Date" := WorkDate();
-        "Created Time" := Time();
-        "Created by user" := BETFNHelpersGeneral.ReturnUserId();
 
         if not UserSetup_LT.Get(UserId()) then
             Clear(UserSetup_LT);

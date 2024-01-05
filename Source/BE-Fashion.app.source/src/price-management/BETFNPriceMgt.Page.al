@@ -61,11 +61,19 @@ page 5079252 "BET FN Price Mgt"
                 {
                     ToolTip = 'Specifies the creating user.';
                     Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '23.1';
                 }
                 field("Creation Date"; Rec."Creation Date")
                 {
                     ToolTip = 'Specifies the Creation Date.';
                     Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '23.1';
                 }
                 field(Barcode; Barcode_G)
                 {

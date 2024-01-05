@@ -30,16 +30,25 @@ table 5594111 "BET FN Restacking Header"
         {
             Caption = 'Created Date';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(3; "Created Time"; Time)
         {
             Caption = 'Created Time';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(4; "Created by user"; Code[50])
         {
             Caption = 'Created by user';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(5; Description; Text[30])
         {
@@ -429,10 +438,6 @@ table 5594111 "BET FN Restacking Header"
             "Starting Date Sales Rate" := CalcDate('<-1M>', WorkDate());
         if "Ending Date Sales Rate" = 0D then
             "Ending Date Sales Rate" := WorkDate();
-
-        "Created Date" := WorkDate();
-        "Created Time" := Time();
-        "Created by user" := BETFNHelpersGeneral.ReturnUserId();
 
         if not UserSetup_LT.Get(UserId()) then
             Clear(UserSetup_LT);

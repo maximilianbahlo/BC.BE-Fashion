@@ -25,17 +25,26 @@ table 5079423 "BET FN Package Header Archive"
         {
             Caption = 'Created Date';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(3; "Created Time"; Time)
         {
             Caption = 'Created Time';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(4; "Created by user"; Code[50])
         {
             Caption = 'Created by user';
             Description = 'BEDAV USC 05.04.13 Code 20 => Code50';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(10; "Shipment No."; Code[20])
         {
@@ -370,9 +379,6 @@ table 5079423 "BET FN Package Header Archive"
     fieldgroups
     {
     }
-
-    var
-        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
     trigger OnDelete()
     var

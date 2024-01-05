@@ -110,14 +110,27 @@ page 5232567 "BET FN Package Archive"
                     field("Created Date"; Rec."Created Date")
                     {
                         ToolTip = 'Specifies the creation date.';
+                        Editable = false;
+                        Enabled = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                        ObsoleteTag = '23.1';
                     }
                     field("Created Time"; Rec."Created Time")
                     {
                         ToolTip = 'Specifies the Creation Time.';
+                        Enabled = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                        ObsoleteTag = '23.1';
                     }
                     field("Created by user"; Rec."Created by user")
                     {
                         ToolTip = 'Specifies the creating user.';
+                        Enabled = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                        ObsoleteTag = '23.1';
                     }
                     field("Archived from user"; Rec."Archived from user")
                     {

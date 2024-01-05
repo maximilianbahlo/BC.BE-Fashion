@@ -139,6 +139,72 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             RemoveCreationFieldsFromAdvice();
             UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationFieldsFromAdviceTag());
         end;
+
+        //Remove Creation fields from Commission
+        if not UpgradeTagMgt.HasUpgradeTag(GetRemoveCreationFieldsFromCommissionTag()) then begin
+            RemoveCreationFieldsFromCommission();
+            UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationFieldsFromCommissionTag());
+        end;
+
+        //Remove Creation fields from Freight document
+        if not UpgradeTagMgt.HasUpgradeTag(GetRemoveCreationFieldsFromFreightTag()) then begin
+            RemoveCreationFieldsFromFreight();
+            UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationFieldsFromFreightTag());
+        end;
+
+        //Remove Creation fields from Logistic Correction
+        if not UpgradeTagMgt.HasUpgradeTag(GetRemoveCreationFieldsFromLogisticCorrectionTag()) then begin
+            RemoveCreationFieldsFromLogisticCorrection();
+            UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationFieldsFromLogisticCorrectionTag());
+        end;
+
+        //Remove Creation fields from Process Chain
+        if not UpgradeTagMgt.HasUpgradeTag(GetRemoveCreationFieldsFromProcessChainTag()) then begin
+            RemoveCreationFieldsFromProcessChain();
+            UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationFieldsFromProcessChainTag());
+        end;
+
+        //Remove Creation fields from Package
+        if not UpgradeTagMgt.HasUpgradeTag(GetRemoveCreationFieldsFromPackageTag()) then begin
+            RemoveCreationFieldsFromPackage();
+            UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationFieldsFromPackageTag());
+        end;
+
+        //Remove Creation fields from Package Scan
+        if not UpgradeTagMgt.HasUpgradeTag(GetRemoveCreationFieldsFromPackageScanTag()) then begin
+            RemoveCreationFieldsFromPackageScan();
+            UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationFieldsFromPackageScanTag());
+        end;
+
+        //Remove Creation fields from Picking Proposal
+        if not UpgradeTagMgt.HasUpgradeTag(GetRemoveCreationFieldsFromPickingProposalTag()) then begin
+            RemoveCreationFieldsFromPickingProposal();
+            UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationFieldsFromPickingProposalTag());
+        end;
+
+        //Remove Creation fields from Price Management
+        if not UpgradeTagMgt.HasUpgradeTag(GetRemoveCreationFieldsFromPriceManagementTag()) then begin
+            RemoveCreationFieldsFromPriceManagement();
+            UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationFieldsFromPriceManagementTag());
+        end;
+
+        //Remove Creation fields from Pullback
+        if not UpgradeTagMgt.HasUpgradeTag(GetRemoveCreationFieldsFromPullbackTag()) then begin
+            RemoveCreationFieldsFromPullback();
+            UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationFieldsFromPullbackTag());
+        end;
+
+        //Remove Creation fields from Quality Check
+        if not UpgradeTagMgt.HasUpgradeTag(GetRemoveCreationFieldsFromQualityCheckTag()) then begin
+            RemoveCreationFieldsFromQualityCheck();
+            UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationFieldsFromQualityCheckTag());
+        end;
+
+        //Remove Creation fields from Restacking
+        if not UpgradeTagMgt.HasUpgradeTag(GetRemoveCreationFieldsFromRestackingTag()) then begin
+            RemoveCreationFieldsFromRestacking();
+            UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationFieldsFromRestackingTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -764,6 +830,320 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     #endregion Advice
 
+    #region Commission
+    local procedure RemoveCreationFieldsFromCommission()
+    var
+        BETFNCommissionCalcuHdr: Record "BET FN Commission Calcu Hdr";
+    begin
+        BETFNCommissionCalcuHdr.Reset();
+        if BETFNCommissionCalcuHdr.FindSet(true) then
+            repeat
+                BETFNCommissionCalcuHdr."Created by User" := '';
+                BETFNCommissionCalcuHdr."Creation Date" := 0D;
+                BETFNCommissionCalcuHdr.Modify();
+            until BETFNCommissionCalcuHdr.Next() = 0;
+    end;
+
+    local procedure GetRemoveCreationFieldsFromCommissionTag(): Code[250]
+    begin
+        // #29179
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-29179-RemoveCreationFieldsFromCommission-20231229');
+    end;
+    #endregion Commission
+
+    #region Freight Document
+    local procedure RemoveCreationFieldsFromFreight()
+    var
+        BETFNFreightDocHdrArch: Record "BET FN Freight Doc Hdr Arch";
+        BETFNFreightDocumentHeader: Record "BET FN Freight Document Header";
+    begin
+        BETFNFreightDocHdrArch.Reset();
+        if BETFNFreightDocHdrArch.FindSet(true) then
+            repeat
+                BETFNFreightDocHdrArch."Created by User" := '';
+                BETFNFreightDocHdrArch."Created Time" := 0T;
+                BETFNFreightDocHdrArch.Modify();
+            until BETFNFreightDocHdrArch.Next() = 0;
+
+        BETFNFreightDocumentHeader.Reset();
+        if BETFNFreightDocumentHeader.FindSet(true) then
+            repeat
+                BETFNFreightDocumentHeader."Created by User" := '';
+                BETFNFreightDocumentHeader."Created Date" := 0D;
+                BETFNFreightDocumentHeader."Created Time" := 0T;
+                BETFNFreightDocumentHeader.Modify();
+            until BETFNFreightDocumentHeader.Next() = 0;
+    end;
+
+    local procedure GetRemoveCreationFieldsFromFreightTag(): Code[250]
+    begin
+        // #29179
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-29179-RemoveCreationFieldsFromFreight-20231229');
+    end;
+    #endregion Freight Document
+
+    #region Logistic Correction
+    local procedure RemoveCreationFieldsFromLogisticCorrection()
+    var
+        BETFNLogisticCorrectionHdr: Record "BET FN Logistic Correction Hdr";
+        BETFNPostedLogisticCorHdr: Record "BET FN Posted Logistic Cor Hdr";
+
+    begin
+        BETFNLogisticCorrectionHdr.Reset();
+        if BETFNLogisticCorrectionHdr.FindSet(true) then
+            repeat
+                BETFNLogisticCorrectionHdr."Created by User" := '';
+                BETFNLogisticCorrectionHdr."Creation Date" := 0D;
+                BETFNLogisticCorrectionHdr."Creation Time" := 0T;
+                BETFNLogisticCorrectionHdr.Modify();
+            until BETFNLogisticCorrectionHdr.Next() = 0;
+
+        BETFNPostedLogisticCorHdr.Reset();
+        if BETFNPostedLogisticCorHdr.FindSet(true) then
+            repeat
+                BETFNPostedLogisticCorHdr."Created by User" := '';
+                BETFNPostedLogisticCorHdr."Creation Date" := 0D;
+                BETFNPostedLogisticCorHdr."Creation Time" := 0T;
+                BETFNPostedLogisticCorHdr.Modify();
+            until BETFNPostedLogisticCorHdr.Next() = 0;
+    end;
+
+    local procedure GetRemoveCreationFieldsFromLogisticCorrectionTag(): Code[250]
+    begin
+        // #29179
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-29179-RemoveCreationFieldsFromLogisticCorrection-20231229');
+    end;
+    #endregion Logistic Correction
+
+    #region Process Chain
+    local procedure RemoveCreationFieldsFromProcessChain()
+    var
+        BETFNProcessChainHeader: Record "BET FN Process Chain Header";
+
+    begin
+        BETFNProcessChainHeader.Reset();
+        if BETFNProcessChainHeader.FindSet(true) then
+            repeat
+                BETFNProcessChainHeader."Created by User" := '';
+                BETFNProcessChainHeader."Creation Date" := 0D;
+                BETFNProcessChainHeader.Modify();
+            until BETFNProcessChainHeader.Next() = 0;
+    end;
+
+    local procedure GetRemoveCreationFieldsFromProcessChainTag(): Code[250]
+    begin
+        // #29179
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-29179-RemoveCreationFieldsFromProcessChain-20231229');
+    end;
+    #endregion Process Chain
+
+    #region Package 
+    local procedure RemoveCreationFieldsFromPackage()
+    var
+        BETFNPackageHeader: Record "BET FN Package Header";
+        BETFNPackageHeaderArchive: Record "BET FN Package Header Archive";
+
+
+    begin
+        BETFNPackageHeader.Reset();
+        if BETFNPackageHeader.FindSet(true) then
+            repeat
+                BETFNPackageHeader."Created by User" := '';
+                BETFNPackageHeader."Created Date" := 0D;
+                BETFNPackageHeader."Created Time" := 0T;
+                BETFNPackageHeader.Modify();
+            until BETFNPackageHeader.Next() = 0;
+        BETFNPackageHeader.Reset();
+
+        if BETFNPackageHeaderArchive.FindSet(true) then
+            repeat
+                BETFNPackageHeaderArchive."Created by User" := '';
+                BETFNPackageHeaderArchive."Created Date" := 0D;
+                BETFNPackageHeaderArchive."Created Time" := 0T;
+                BETFNPackageHeaderArchive.Modify();
+            until BETFNPackageHeaderArchive.Next() = 0;
+    end;
+
+    local procedure GetRemoveCreationFieldsFromPackageTag(): Code[250]
+    begin
+        // #29179
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-29179-RemoveCreationFieldsFromPackage-20231229');
+    end;
+    #endregion Package 
+
+    #region Package Scan
+    local procedure RemoveCreationFieldsFromPackageScan()
+    var
+        BETFNPackageScanHeader: Record "BET FN Package Scan Header";
+        BETFNPackageScanHdrArch: Record "BET FN Package Scan Hdr Arch";
+        BETFNPackageScanLine: Record "BET FN Package Scan Line";
+        BETFNPackageScanLineArch: Record "BET FN Package Scan Line Arch";
+
+
+    begin
+        BETFNPackageScanHeader.Reset();
+        if BETFNPackageScanHeader.FindSet(true) then
+            repeat
+                BETFNPackageScanHeader."Created by User" := '';
+                BETFNPackageScanHeader."Created Date" := 0D;
+                BETFNPackageScanHeader."Created Time" := 0T;
+                BETFNPackageScanHeader.Modify();
+            until BETFNPackageScanHeader.Next() = 0;
+        BETFNPackageScanHeader.Reset();
+
+        if BETFNPackageScanHdrArch.FindSet(true) then
+            repeat
+                BETFNPackageScanHdrArch."Created by User" := '';
+                BETFNPackageScanHdrArch."Created Date" := 0D;
+                BETFNPackageScanHdrArch."Created Time" := 0T;
+                BETFNPackageScanHdrArch.Modify();
+            until BETFNPackageScanHdrArch.Next() = 0;
+
+        if BETFNPackageScanLine.FindSet(true) then
+            repeat
+                BETFNPackageScanLine."Created by User" := '';
+                BETFNPackageScanLine."Created Date" := 0D;
+                BETFNPackageScanLine."Created Time" := 0T;
+                BETFNPackageScanLine.Modify();
+            until BETFNPackageScanLine.Next() = 0;
+
+        if BETFNPackageScanLineArch.FindSet(true) then
+            repeat
+                BETFNPackageScanLineArch."Created by User" := '';
+                BETFNPackageScanLineArch."Created Date" := 0D;
+                BETFNPackageScanLineArch."Created Time" := 0T;
+                BETFNPackageScanLineArch.Modify();
+            until BETFNPackageScanLineArch.Next() = 0;
+    end;
+
+    local procedure GetRemoveCreationFieldsFromPackageScanTag(): Code[250]
+    begin
+        // #29179
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-29179-RemoveCreationFieldsFromPackageScan-20231229');
+    end;
+    #endregion Package Scan
+
+    #region Picking Proposal
+    local procedure RemoveCreationFieldsFromPickingProposal()
+    var
+        BETFNPickingProposalHeader: Record "BET FN Picking Proposal Header";
+    begin
+        BETFNPickingProposalHeader.Reset();
+        if BETFNPickingProposalHeader.FindSet(true) then
+            repeat
+                BETFNPickingProposalHeader."Created by User" := '';
+                BETFNPickingProposalHeader."Creation Date" := 0D;
+                BETFNPickingProposalHeader.Modify();
+            until BETFNPickingProposalHeader.Next() = 0;
+    end;
+
+    local procedure GetRemoveCreationFieldsFromPickingProposalTag(): Code[250]
+    begin
+        // #29179
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-29179-RemoveCreationFieldsFromPickingProposal-20231229');
+    end;
+    #endregion Picking Proposal 
+
+    #region Price Management
+    local procedure RemoveCreationFieldsFromPriceManagement()
+    var
+        BETFNPriceMgtHeader: Record "BET FN Price Mgt Header";
+    begin
+        BETFNPriceMgtHeader.Reset();
+        if BETFNPriceMgtHeader.FindSet(true) then
+            repeat
+                BETFNPriceMgtHeader."Created by User" := '';
+                BETFNPriceMgtHeader."Creation Date" := 0D;
+                BETFNPriceMgtHeader.Modify();
+            until BETFNPriceMgtHeader.Next() = 0;
+    end;
+
+    local procedure GetRemoveCreationFieldsFromPriceManagementTag(): Code[250]
+    begin
+        // #29179
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-29179-RemoveCreationFieldsFromPriceManagement-20231229');
+    end;
+    #endregion Price Management 
+
+    #region Pullback
+    local procedure RemoveCreationFieldsFromPullback()
+    var
+        BETFNPullBackHeader: Record "BET FN Pull Back Header";
+    begin
+        BETFNPullBackHeader.Reset();
+        if BETFNPullBackHeader.FindSet(true) then
+            repeat
+                BETFNPullBackHeader."Created by User" := '';
+                BETFNPullBackHeader."Created Date" := 0D;
+                BETFNPullBackHeader."Created Time" := 0T;
+                BETFNPullBackHeader.Modify();
+            until BETFNPullBackHeader.Next() = 0;
+    end;
+
+    local procedure GetRemoveCreationFieldsFromPullbackTag(): Code[250]
+    begin
+        // #29179
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-29179-RemoveCreationFieldsFromPullback-20231229');
+    end;
+    #endregion Pullback
+
+    #region Quality Check
+    local procedure RemoveCreationFieldsFromQualityCheck()
+    var
+        BETFNQualityCheckHeader: Record "BET FN Quality Check Header";
+
+    begin
+        BETFNQualityCheckHeader.Reset();
+        if BETFNQualityCheckHeader.FindSet(true) then
+            repeat
+                BETFNQualityCheckHeader."Created by User" := '';
+                BETFNQualityCheckHeader."Creation Date" := 0D;
+                BETFNQualityCheckHeader."Creation Time" := 0T;
+                BETFNQualityCheckHeader.Modify();
+            until BETFNQualityCheckHeader.Next() = 0;
+    end;
+
+    local procedure GetRemoveCreationFieldsFromQualityCheckTag(): Code[250]
+    begin
+        // #29179
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-29179-RemoveCreationFieldsFromQualityCheck-20231229');
+    end;
+    #endregion Quality Check  
+
+    #region Restacking
+    local procedure RemoveCreationFieldsFromRestacking()
+    var
+        BETFNRestackingHeader: Record "BET FN Restacking Header";
+
+    begin
+        BETFNRestackingHeader.Reset();
+        if BETFNRestackingHeader.FindSet(true) then
+            repeat
+                BETFNRestackingHeader."Created by User" := '';
+                BETFNRestackingHeader."Created Date" := 0D;
+                BETFNRestackingHeader."Created Time" := 0T;
+                BETFNRestackingHeader.Modify();
+            until BETFNRestackingHeader.Next() = 0;
+    end;
+
+    local procedure GetRemoveCreationFieldsFromRestackingTag(): Code[250]
+    begin
+        // #29179
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-29179-RemoveCreationFieldsFromRestacking-20231229');
+    end;
+    #endregion Restacking
+
     #region Update Fashion Setup Check Identcard Existing
     local procedure UpdateFashionSetupCheckIdentcardExisting()
     var
@@ -830,6 +1210,17 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetRemoveCreationAndModifiedFieldsFromAdmeasTag());
         PerCompanyUpgradeTags.Add(GetRemoveCreationFieldsFromAdviceTag());
         PerCompanyUpgradeTags.Add(GetRemoveRestackingCreatedFieldsTag());
+        PerCompanyUpgradeTags.Add(GetRemoveCreationFieldsFromCommissionTag());
+        PerCompanyUpgradeTags.Add(GetRemoveCreationFieldsFromFreightTag());
+        PerCompanyUpgradeTags.Add(GetRemoveCreationFieldsFromLogisticCorrectionTag());
+        PerCompanyUpgradeTags.Add(GetRemoveCreationFieldsFromProcessChainTag());
+        PerCompanyUpgradeTags.Add(GetRemoveCreationFieldsFromPackageTag());
+        PerCompanyUpgradeTags.Add(GetRemoveCreationFieldsFromPackageScanTag());
+        PerCompanyUpgradeTags.Add(GetRemoveCreationFieldsFromPickingProposalTag());
+        PerCompanyUpgradeTags.Add(GetRemoveCreationFieldsFromPriceManagementTag());
+        PerCompanyUpgradeTags.Add(GetRemoveCreationFieldsFromPullbackTag());
+        PerCompanyUpgradeTags.Add(GetRemoveCreationFieldsFromQualityCheckTag());
+        PerCompanyUpgradeTags.Add(GetRemoveCreationFieldsFromRestackingTag());
     end;
 
 }

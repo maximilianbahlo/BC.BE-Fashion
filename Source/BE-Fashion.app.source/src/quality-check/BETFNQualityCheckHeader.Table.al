@@ -62,14 +62,24 @@ table 5407590 "BET FN Quality Check Header"
         field(4; "Creation Date"; Date)
         {
             Caption = 'Creation Date';
+            Enabled = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(5; "Creation Time"; Time)
         {
             Caption = 'Creation Time';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(6; "Created By User"; Code[50])
         {
             Caption = 'Created By User';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(7; Finished; Boolean)
         {
@@ -448,10 +458,6 @@ table 5407590 "BET FN Quality Check Header"
             NoSeriesMgt_GC.InitSeries(QualityCheckSetup_GT."Quality Check Document Nos.", xRec."No. Series", WorkDate(), "No.", "No. Series");
         end;
 
-        "Creation Date" := WorkDate();
-        "Creation Time" := Time();
-        "Created By User" := BETFNHelpersGeneral.ReturnUserId();
-
         GetFirstShipmentDate(Rec);
     end;
 
@@ -470,7 +476,6 @@ table 5407590 "BET FN Quality Check Header"
     var
         QualityCheckSetup_GT: Record "BET FN Quality Check Setup";
         NoSeriesMgt_GC: Codeunit NoSeriesManagement;
-        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
     procedure AssistEdit(): Boolean
     begin

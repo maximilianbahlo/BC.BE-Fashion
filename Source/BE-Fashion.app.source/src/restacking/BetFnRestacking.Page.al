@@ -164,14 +164,29 @@ page 5594111 "BET FN Restacking"
                 field(CreatedDate; Rec."Created Date")
                 {
                     ToolTip = 'Specifies the Created Date.';
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '23.1';
                 }
                 field(CreatedTime; Rec."Created Time")
                 {
                     ToolTip = 'Specifies the Created Time.';
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '23.1';
                 }
                 field(CreatedByUser; Rec."Created by user")
                 {
                     ToolTip = 'Specifies the Created by user.';
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '23.1';
                 }
                 field(FromLocationgroupFilter; Rec."From-Locationgroup Filter")
                 {

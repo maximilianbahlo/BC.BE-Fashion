@@ -116,10 +116,16 @@ table 5079251 "BET FN Price Mgt Header"
         field(15; "Created by User"; Code[50])
         {
             Caption = 'Created by User';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(16; "Creation Date"; Date)
         {
             Caption = 'Creation Date';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(17; "Default Reduction %"; Decimal)
         {
@@ -303,8 +309,6 @@ table 5079251 "BET FN Price Mgt Header"
         end;
 
         "Reduction Date" := WorkDate() + 1;
-        "Created by User" := BETFNHelpersGeneral.ReturnUserId();
-        "Creation Date" := WorkDate();
 
         if FashionSetup_LT."Retail Price Group" <> '' then
             "Customer Price Group" := FashionSetup_LT."Retail Price Group";
@@ -323,7 +327,6 @@ table 5079251 "BET FN Price Mgt Header"
     end;
 
     var
-        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
         NoSeriesMgmt_GC: Codeunit NoSeriesManagement;
 
     procedure AssistEdit(PriceManagement_PT: Record "BET FN Price Mgt Header"): Boolean

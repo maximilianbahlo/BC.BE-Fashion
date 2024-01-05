@@ -26,16 +26,25 @@ table 5079300 "BET FN Package Scan Line Arch"
         {
             Caption = 'Created Date';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(5; "Created Time"; Time)
         {
             Caption = 'Created Time';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(6; "Created by user"; Code[50])
         {
             Caption = 'Created by user';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(10; "Shipment No."; Code[20])
         {

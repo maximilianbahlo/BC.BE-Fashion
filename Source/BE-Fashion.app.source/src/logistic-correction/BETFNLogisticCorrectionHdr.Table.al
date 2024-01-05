@@ -88,14 +88,23 @@ table 5407653 "BET FN Logistic Correction Hdr"
         field(8; "Creation Date"; Date)
         {
             Caption = 'Creation Date';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(9; "Creation Time"; Time)
         {
             Caption = 'Creation Time';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(10; "Created by User"; Code[50])
         {
             Caption = 'Errichtet von';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(11; "Reason Code"; Code[10])
         {
@@ -226,9 +235,6 @@ table 5407653 "BET FN Logistic Correction Hdr"
 
         "Document Date" := WorkDate();
         "Posting Date" := WorkDate();
-        "Creation Date" := WorkDate();
-        "Creation Time" := Time();
-        "Created by User" := BETFNHelpersGeneral.ReturnUserId();
 
         //beterna MTH 15.08.18...
         FashionSetup_GT.TestField("Logistic Corr. Reason Code");
@@ -242,7 +248,6 @@ table 5407653 "BET FN Logistic Correction Hdr"
     var
         FashionSetup_GT: Record "BET FN Fashion Setup";
         LogisticCorrectionHeader_GT: Record "BET FN Logistic Correction Hdr";
-        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
     local procedure TestNoSeries()
     begin
@@ -293,8 +298,8 @@ table 5407653 "BET FN Logistic Correction Hdr"
                     LogisticCorrectionLine_LT.ModifyAll("Reason Code", "Reason Code");
                 FieldCaption("Entry Type"):
                     LogisticCorrectionLine_LT.ModifyAll("Entry Type", "Entry Type");
-                FieldCaption("Gen. Bus. Posting Group") :
-                    LogisticCorrectionLine_LT.ModifyAll("Gen. Bus. Posting Group","Gen. Bus. Posting Group");
+                FieldCaption("Gen. Bus. Posting Group"):
+                    LogisticCorrectionLine_LT.ModifyAll("Gen. Bus. Posting Group", "Gen. Bus. Posting Group");
             end;
         end;
     end;

@@ -158,18 +158,33 @@ page 5079332 "BET FN Freight Document"
                         ApplicationArea = All;
                         ToolTip = 'Specifies the creation date.';
                         QuickEntry = false;
+                        Visible = false;
+                        Enabled = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                        ObsoleteTag = '23.1';
                     }
                     field("Created Time"; Rec."Created Time")
                     {
                         ApplicationArea = All;
                         ToolTip = 'Specifies the Creation Time.';
                         QuickEntry = false;
+                        Visible = false;
+                        Enabled = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                        ObsoleteTag = '23.1';
                     }
                     field("Created by user"; Rec."Created by user")
                     {
                         ApplicationArea = All;
                         ToolTip = 'Specifies the creating user.';
                         QuickEntry = false;
+                        Visible = false;
+                        Enabled = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                        ObsoleteTag = '23.1';
                     }
                 }
                 group(Control5079223)

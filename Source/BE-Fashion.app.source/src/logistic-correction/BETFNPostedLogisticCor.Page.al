@@ -95,20 +95,39 @@ page 5407661 "BET FN Posted Logistic Cor"
                 group(Created)
                 {
                     Caption = 'Created';
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#29179 Pending removal - group will be removed in the future';
+                    ObsoleteTag = '23.1';
                     field("Created by User"; Rec."Created by User")
                     {
                         ToolTip = 'Specifies the creating User.';
                         Editable = false;
+                        Visible = false;
+                        Enabled = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                        ObsoleteTag = '23.1';
                     }
                     field("Creation Date"; Rec."Creation Date")
                     {
                         ToolTip = 'Specifies the Creation Date.';
                         Editable = false;
+                        Visible = false;
+                        Enabled = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                        ObsoleteTag = '23.1';
                     }
                     field("Creation Time"; Rec."Creation Time")
                     {
                         ToolTip = 'Specifies the Creation Time.';
                         Editable = false;
+                        Visible = false;
+                        Enabled = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                        ObsoleteTag = '23.1';
                     }
                 }
                 group(Posted)

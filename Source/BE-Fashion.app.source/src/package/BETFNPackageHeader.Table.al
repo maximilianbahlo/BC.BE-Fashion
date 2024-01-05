@@ -38,17 +38,26 @@ table 5079415 "BET FN Package Header"
         {
             Caption = 'Created Date';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(3; "Created Time"; Time)
         {
             Caption = 'Created Time';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(4; "Created by user"; Code[50])
         {
             Caption = 'Created by user';
             Description = 'BEDAV USC 05.04.13 Code 20 => Code50';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(10; "Shipment No."; Code[20])
         {
@@ -484,10 +493,6 @@ table 5079415 "BET FN Package Header"
                 BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Packages"));
             NoSeriesMgt_LC.InitSeries(FashionSetup_LT.Packages, xRec."No. Series", WorkDate(), "No.", "No. Series");
         end;
-
-        "Created Date" := WorkDate();
-        "Created Time" := Time();
-        "Created by user" := BETFNHelpersGeneral.ReturnUserId();
     end;
 
     trigger OnModify()

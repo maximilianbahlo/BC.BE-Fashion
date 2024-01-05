@@ -232,10 +232,16 @@ table 5138688 "BET FN Process Chain Header"
         field(10; "Creation Date"; Date)
         {
             Caption = 'Creation Date';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(11; "Created by User"; Code[50])
         {
             Caption = 'Created by User';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
     }
 
@@ -276,9 +282,6 @@ table 5138688 "BET FN Process Chain Header"
             FashionSetup_GT.TestField("Process Chain Nos.");
             NoSeriesMgt_GC.InitSeries(FashionSetup_GT."Process Chain Nos.", xRec."No. Series", 0D, "No.", "No. Series");
         end;
-
-        "Creation Date" := WorkDate();
-        "Created by User" := BETFNHelpersGeneral.ReturnUserId();
     end;
 
     trigger OnRename()
@@ -291,7 +294,6 @@ table 5138688 "BET FN Process Chain Header"
     var
         FashionSetup_GT: Record "BET FN Fashion Setup";
         NoSeriesMgt_GC: Codeunit NoSeriesManagement;
-        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
 
     procedure AssistEdit(): Boolean
     begin

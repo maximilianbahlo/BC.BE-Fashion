@@ -117,16 +117,28 @@ page 5594101 "BET FN Pull Back List"
                 {
                     Visible = false;
                     ToolTip = 'Specifies the Created by user.';
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '23.1';
                 }
                 field(CreatedDate; Rec."Created Date")
                 {
                     Visible = false;
                     ToolTip = 'Specifies the Created Date.';
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '23.1';
                 }
                 field(CreatedTime; Rec."Created Time")
                 {
                     Visible = false;
                     ToolTip = 'Specifies the Created Time.';
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+                    ObsoleteTag = '23.1';
                 }
             }
         }

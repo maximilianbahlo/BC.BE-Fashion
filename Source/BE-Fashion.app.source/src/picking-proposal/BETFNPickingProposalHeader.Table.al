@@ -30,11 +30,17 @@ table 5232714 "BET FN Picking Proposal Header"
         {
             Caption = 'Creation Date';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(4; "Created by User"; Code[50])
         {
             Caption = 'Created by User';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(6; Status; Option)
         {
@@ -308,10 +314,6 @@ table 5232714 "BET FN Picking Proposal Header"
     fieldgroups
     {
     }
-
-    var
-        BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
-
     trigger OnDelete()
     var
         PickingProposalMgt_LC: Codeunit "BET FN Picking Proposal Mgt";
@@ -325,8 +327,6 @@ table 5232714 "BET FN Picking Proposal Header"
         NoSeriesMgt_LC: Codeunit NoSeriesManagement;
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
-        "Creation Date" := WorkDate();
-        "Created by User" := BETFNHelpersGeneral.ReturnUserId();
         FashionSetup_LT.Get();
         if "No." = '' then begin
             if FashionSetup_LT."Allocations" = '' then

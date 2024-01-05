@@ -167,12 +167,18 @@ table 5079493 "BET FN Freight Doc Hdr Arch"
 
             Caption = 'Created Time';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(502; "Created by user"; Text[50])
         {
 
             Caption = 'Created by user';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29179 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.1';
         }
         field(600; "Printed Date"; Date)
         {
