@@ -32,19 +32,19 @@ table 5407716 "BET FN Customer Block Reason"
         }
         field(5; "Block Order"; Boolean)
         {
-            Caption = 'Block Order';
+            Caption = 'Sales Order blocked';
         }
         field(6; "Block Allocation"; Boolean)
         {
-            Caption = 'Block Allocation';
+            Caption = 'Allocation blocked';
         }
         field(7; "Block Shipment"; Boolean)
         {
-            Caption = 'Block Shipment';
+            Caption = 'Warehouse Shipment blocked';
         }
         field(99; "Customer Block"; Enum "Customer Blocked")
         {
-            Caption = 'Customer Blocked';
+            Caption = 'Customer blocked';
         }
         field(100; "No. of Customers"; Integer)
         {
