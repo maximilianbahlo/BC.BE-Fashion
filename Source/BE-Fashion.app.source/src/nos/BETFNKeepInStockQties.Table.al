@@ -179,6 +179,7 @@ table 5079395 "BET FN Keep In Stock Qties"
         BETFNKeepInStockQties.SetRange("Variant Code", Rec."Variant Code");
         BETFNKeepInStockQties.SetRange("Location Code", Rec."Location Code");
         BETFNKeepInStockQties.SetFilter("Starting Date", '<%1&<>%2', Rec."Starting Date", 0D);
+        BETFNKeepInStockQties.SetRange("Ending Date", 0D);
         if BETFNKeepInStockQties.IsEmpty() then
             exit;
 
