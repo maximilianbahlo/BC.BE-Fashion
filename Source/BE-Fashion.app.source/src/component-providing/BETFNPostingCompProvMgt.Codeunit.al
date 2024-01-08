@@ -105,6 +105,8 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
                 ItemJournalLine_LT."BET FN Warehouse Source Doc" := ItemJournalLine_LT."BET FN Warehouse Source Doc"::"P. Return Order";
         end;
 
+        OnBeforePostItemJnlLine(ItemJournalLine_LT, PurchRcptLine_PT, PurchaseComponentLine_PT);
+
         Clear(ItemJnlPostLine_LC);
         ItemJnlPostLine_LC.Run(ItemJournalLine_LT);
     end;
@@ -188,5 +190,10 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
         BETFNPostConsumptions."Has Error" := false;
         BETFNPostConsumptions."Error Text" := '';
         BETFNPostConsumptions.Modify();
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostItemJnlLine(var ItemJournalLine: Record "Item Journal Line"; PurchRcptLine: Record "Purch. Rcpt. Line"; PurchaseComponentLine: Record "BET FN Purchase Component Line")
+    begin
     end;
 }
