@@ -784,11 +784,11 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
                                                                   SalesLine_PT."Unit of Measure Code", SalesLine_PT."Sell-to Customer No."), 1, MaxStrLen(OUTPRICATLine_LT."Customer Item No."));
         OUTPRICATLine_LT."Size 1" := SalesLine_PT."BET FN Size Run";
         OUTPRICATLine_LT."Size 2" := SalesLine_PT."BET FN Size";
-        OUTPRICATLine_LT."Colour Description" := CopyStr(ColoursAssigned_LT."Colour Description", 1, MaxStrLen(ColoursAssigned_LT."Colour Description")); //BEDAV BL 02.01.2017 statt: ColoursAssigned_LT."Colour Description";
+        OUTPRICATLine_LT."Colour Description" := CopyStr(ColoursAssigned_LT."Colour Description", 1, MaxStrLen(OUTPRICATLine_LT."Colour Description")); //BEDAV BL 02.01.2017 statt: ColoursAssigned_LT."Colour Description";
         OUTPRICATLine_LT."Form-/Model Code" := '';
         OUTPRICATLine_LT."Tariff No." := Item_LT."Tariff No.";
         OUTPRICATLine_LT."Serial No." := '';
-        OUTPRICATLine_LT."Vendor Item Description" := Item_LT.Description;
+        OUTPRICATLine_LT."Vendor Item Description" := CopyStr(Item_LT.Description, 1, MaxStrLen(OUTPRICATLine_LT."Vendor Item Description"));
         OUTPRICATLine_LT."Origin Country Code" := EDIMgt_LC.GetEDICountry(Item_LT."Country/Region of Origin Code");
         OUTPRICATLine_LT."Starting Date Availability" := EDIMgt_LC.ConvertInternalDate(EAN_LT."First Possible Order Date");
         OUTPRICATLine_LT."Finish Date Availability" := EDIMgt_LC.ConvertInternalDate(EAN_LT."Last Possible Order Date");
