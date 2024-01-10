@@ -572,6 +572,7 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
         HideDialog_L: Boolean;
         ProcessINDESADVTxt: Label 'Process IN DESADV Documents: ';
     begin
+        INDESADVHeader_PT.SetRange("Document created", false);
         //Neue Funktion zur Stapelverarbeitung IN ORDRSP
         if INDESADVHeader_PT.FindSet(true) then begin
             if not HideDialog_G then begin
