@@ -906,32 +906,6 @@ codeunit 92025 "BET FN EDI"
         BETFNEDISetup.Modify();
     end;
 
-    local procedure EnableEDIDocumentProcessing()
-    var
-        BETFNEDISetup: Record "BET FN EDI Setup";
-    begin
-        BETFNEDISetup.Get();
-        BETFNEDISetup."Process IN DESADV" := true;
-        BETFNEDISetup."Process IN INVOIC" := true;
-        BETFNEDISetup."Process IN INVRPT" := true;
-        BETFNEDISetup."Process IN ORDERS" := true;
-        BETFNEDISetup."Process IN ORDRSP" := true;
-        BETFNEDISetup."Process IN PRICAT" := true;
-        BETFNEDISetup."Process IN REMADV" := true;
-        BETFNEDISetup."Process IN SLSRPT" := true;
-        BETFNEDISetup.Modify();
-    end;
-
-
-    local procedure SetEDICurrency()
-    var
-        BETFNEDISetup: Record "BET FN EDI Setup";
-    begin
-        BETFNEDISetup.Get();
-        BETFNEDISetup."LCY Code ISO" := 'EUR';
-        BETFNEDISetup.Modify();
-    end;
-
     local procedure Initialize()
     var
         PurchaseHeader: Record "Purchase Header";
@@ -954,8 +928,8 @@ codeunit 92025 "BET FN EDI"
 
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();
-        EnableEDIDocumentProcessing();
-        SetEDICurrency();
+        BETFNLibraryEDI.EnableEDIDocumentProcessing();
+        BETFNLibraryEDI.SetEDICurrency();
         BETFNHelpersSetup.SetBTEEDIMessageNames();
 
         // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit

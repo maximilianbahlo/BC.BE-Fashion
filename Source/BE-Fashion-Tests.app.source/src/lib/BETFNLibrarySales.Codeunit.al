@@ -893,5 +893,24 @@ codeunit 92000 "BET FN Library - Sales"
         SalesReceivablesSetup.Modify(true);
     end;
 
+    procedure ActivateSalesPriceFeature()
+    var
+        FeatureKey: Record "Feature Key";
+        FeatureDataUpdateStatus: Record "Feature Data Update Status";
+        PriceCalculationMgt: Codeunit "Price Calculation Mgt.";
+        FeatureManagementFacade: Codeunit "Feature Management Facade";
+    begin
+        if not PriceCalculationMgt.IsExtendedPriceCalculationEnabled() then begin
+            FeatureKey.Get(PriceCalculationMgt.GetFeatureKey());
+
+            FeatureKey.Enabled := FeatureKey.Enabled::"All Users";
+            FeatureKey.Modify();
+
+            FeatureDataUpdateStatus.Get(FeatureKey.ID, CompanyName());
+            if FeatureDataUpdateStatus."Data Update Required" then
+                FeatureManagementFacade.UpdateData(FeatureDataUpdateStatus);
+        end;
+    end;
+
     #endregion Helper
 }

@@ -164,6 +164,45 @@ codeunit 92012 "BET FN Library - EDI"
         BETFNEDIPartnerOrderType.Insert();
     end;
 
+    #region Initialize Functions
+
+    procedure SetEDICurrency()
+    var
+        BETFNEDISetup: Record "BET FN EDI Setup";
+    begin
+        BETFNEDISetup.Get();
+        BETFNEDISetup."LCY Code ISO" := 'EUR';
+        BETFNEDISetup.Modify();
+    end;
+
+    procedure EnableEDIDocumentProcessing()
+    var
+        BETFNEDISetup: Record "BET FN EDI Setup";
+    begin
+        BETFNEDISetup.Get();
+        BETFNEDISetup."Process IN DESADV" := true;
+        BETFNEDISetup."Process IN INVOIC" := true;
+        BETFNEDISetup."Process IN INVRPT" := true;
+        BETFNEDISetup."Process IN ORDERS" := true;
+        BETFNEDISetup."Process IN ORDRSP" := true;
+        BETFNEDISetup."Process IN PRICAT" := true;
+        BETFNEDISetup."Process IN REMADV" := true;
+        BETFNEDISetup."Process IN SLSRPT" := true;
+        BETFNEDISetup.Modify();
+    end;
+
+    procedure CreateOwnGLN()
+    var
+        BETFNGLN: Record "BET FN GLN";
+        BETFNGLNParticipants: Record "BET FN GLN Participants";
+    begin
+        CreateGLN(BETFNGLN);
+        CreateGLNParticipant(BETFNGLNParticipants, BETFNGLN.GLN, BETFNGLNParticipants."Source Type"::"Own ILN", '', '', '');
+        BETFNGLNParticipants."Attached to Company" := CopyStr(CompanyName(), 1, MaxStrLen(BETFNGLNParticipants."Attached to Company"));
+        BETFNGLNParticipants.Modify();
+    end;
+
+    #endregion Initialize Functions
 
 }
 

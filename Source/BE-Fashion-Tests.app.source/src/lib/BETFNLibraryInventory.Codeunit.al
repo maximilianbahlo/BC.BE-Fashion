@@ -26,7 +26,9 @@ codeunit 92001 "BET FN Library - Inventory"
         BETFNSeason: Record "BET FN Season";
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
+        UnitofMeasure: Record "Unit of Measure";
         BETFNPostingGroupHelper: Codeunit "BET FN Posting Group Helper";
+        BETFNEDISnglInstBuffer: Codeunit "BET FN EDI Sngl Inst Buffer";
         RandomRetailSalesPrice: Decimal;
         RandomWSSalesPrice: Decimal;
         IsHandled: Boolean;
@@ -94,6 +96,13 @@ codeunit 92001 "BET FN Library - Inventory"
             CreateSalesPriceListForItem(PriceListHeader, PriceListLine, PriceListHeader."Source Type"::"Customer Price Group", 'RETAIL', Item."No.", RandomRetailSalesPrice, RandomRetailSalesPrice);
             CustomerPriceGroup.Get('WS');
             CreateSalesPriceListForItem(PriceListHeader, PriceListLine, PriceListHeader."Source Type"::"Customer Price Group", 'WS', Item."No.", RandomWSSalesPrice, RandomWSSalesPrice);
+        end;
+
+        // EDI Unit Of Measure
+        if BETFNEDISnglInstBuffer.GetFillEDIUnitOfMeasure() then begin
+            UnitofMeasure.Get(Item."Base Unit of Measure");
+            UnitofMeasure."BET FN EDI Unit Of Meas Code" := BETFNEDISnglInstBuffer.GetEDIUnitOfMeasure();
+            UnitofMeasure.Modify();
         end;
     end;
 
@@ -264,9 +273,11 @@ codeunit 92001 "BET FN Library - Inventory"
     /// <param name="BETFNColour"></param>
     procedure CreateAssignedColour(var BETFNColoursAssigned: Record "BET FN Colours Assigned"; Item: Record Item; BETFNColour: Record "BET FN Colour")
     begin
+        LibraryRandom.Init();
         BETFNColoursAssigned.Init();
         BETFNColoursAssigned.Validate("Item No.", Item."No.");
         BETFNColoursAssigned.Validate("Colour Code", BETFNColour.Code);
+        BETFNColoursAssigned.Validate("Colour Description", LibraryRandom.RandText(MaxStrLen(BETFNColoursAssigned."Colour Description")));
         BETFNColoursAssigned.Insert(true);
     end;
 
