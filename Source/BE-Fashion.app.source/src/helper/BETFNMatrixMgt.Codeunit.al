@@ -501,7 +501,11 @@ codeunit 5079202 "BET FN Matrix Mgt"
 
         MatrixBuffer_PT."Quantity Total" := DecimalBufferColsTotal_L;
         MatrixBuffer_PT.Modify();
-        UpdateTotalLineAmount(MatrixBuffer_PT);
+
+        if MatrixBuffer_PT."Quantity Total" <> 0 then
+            UpdateTotalLineAmount(MatrixBuffer_PT)
+        else
+            MatrixBuffer_PT."Amount Total" := 0;
 
         FieldRef_LFR := RecRefTotal_PTR.Field(MatrixBuffer_PT.FieldNo("Amount Total"));
         if not Evaluate(DecimalBufferTotal_L, Format(FieldRef_LFR.Value())) then
