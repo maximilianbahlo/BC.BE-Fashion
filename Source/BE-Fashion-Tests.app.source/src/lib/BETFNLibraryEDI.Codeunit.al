@@ -163,7 +163,6 @@ codeunit 92012 "BET FN Library - EDI"
         BETFNEDIPartnerOrderType."Create OUT ORDER" := CreateOUTORDER;
         BETFNEDIPartnerOrderType.Insert();
     end;
-
     #region Initialize Functions
 
     procedure SetEDICurrency()
@@ -203,6 +202,5 @@ codeunit 92012 "BET FN Library - EDI"
     end;
 
     #endregion Initialize Functions
-
 }
 
