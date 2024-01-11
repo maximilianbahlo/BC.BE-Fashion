@@ -817,6 +817,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         TransferShipmentHeader."BET FN Transfer-from Company" := TransferHeader."BET FN Transfer-from Company";
         TransferShipmentHeader."BET FN Transfer-to Company" := TransferHeader."BET FN Transfer-to Company";
 
+        TransferShipmentHeader."BET FN Source Type2" := TransferHeader."BET FN Source Type2";
         TransferShipmentHeader."BET FN Source Type" := TransferHeader."BET FN Source Type";
         TransferShipmentHeader."BET FN Source Subtype" := TransferHeader."BET FN Source Subtype";
         TransferShipmentHeader."BET FN Source No" := TransferHeader."BET FN Source No";
@@ -987,6 +988,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         TransferReceiptHeader."BET FN Transfer-from Company" := TransferHeader."BET FN Transfer-from Company";
         TransferReceiptHeader."BET FN Transfer-to Company" := TransferHeader."BET FN Transfer-to Company";
 
+        TransferReceiptHeader."BET FN Source Type2" := TransferHeader."BET FN Source Type2";
         TransferReceiptHeader."BET FN Source Type" := TransferHeader."BET FN Source Type";
         TransferReceiptHeader."BET FN Source Subtype" := TransferHeader."BET FN Source Subtype";
         TransferReceiptHeader."BET FN Source No" := TransferHeader."BET FN Source No";
