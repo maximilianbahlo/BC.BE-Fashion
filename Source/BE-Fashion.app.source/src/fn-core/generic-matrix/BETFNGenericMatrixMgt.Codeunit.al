@@ -5,6 +5,7 @@
 codeunit 5079299 "BET FN Generic Matrix Mgt"
 {
     var
+        BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
         BETFNColourAssigned: Record "BET FN Colours Assigned";
         BETFNLocationGroup: Record "BET FN Location Group";
         BETFNSizeRunAssigned: Record "BET FN Size Runs Assigned";
@@ -13,6 +14,7 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
         LastSizeRun: Code[10];
         TransferToLocation: Code[10];
         DateFilter: Date;
+        GotFashionICSetup: Boolean;
         SizeLineNo: Integer; // refers to the last line with sizes 
         ColourNotFoundErr: Label 'Colour %1 not found for item %2 in %3.', Comment = '%1 = Colour code, %2 = Item code, %3 = Table caption';
         ItemNoisEmptyErr: Label 'Item number not found. Please specify a item.';
@@ -155,7 +157,7 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
                                             TempBETFNGenericMatrixCopy."Item No." := '';
                                             TempBETFNGenericMatrixCopy."Size Run" := '';
                                             TempBETFNGenericMatrixCopy.Colour := BETFNColourAssigned."Colour Code";
-                                            TempBETFNGenericMatrixCopy."Colour Description" := Format(BETFNColourAssigned."Colour Code") + ' (' + BETFNColourAssigned."Colour Description" + ')';
+                                            TempBETFNGenericMatrixCopy."Colour Description" := CopyStr(Format(BETFNColourAssigned."Colour Code") + ' (' + BETFNColourAssigned."Colour Description" + ')', 1, MaxStrLen(TempBETFNGenericMatrixCopy."Colour Description"));
                                             TempBETFNGenericMatrixCopy."Location Code" := Location.Code;
 
                                             // 4. Insert the Quantity for the specific case.
@@ -307,6 +309,7 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
     /// <returns>true if at leat one size has an inventory.</returns>
     procedure GetInventoryFields(var TempBETFNGenericMatrixCopy: Record "BET FN Generic Matrix") hasInventory: Boolean
     var
+        LocationInventory: Record Location;
         ItemVariant: Record "Item Variant";
         RecRef: RecordRef;
         FieldRef: FieldRef;
@@ -315,8 +318,10 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
         i: Integer;
         str: Text;
     begin
+        GetFashionICSetup();
         RecRef.GetTable(TempBETFNGenericMatrixCopy);
         hasInventory := false;
+        LocationInventory.Get(TempBETFNGenericMatrixCopy."Location Code"); // has to exist
 
         for i := 1001 to 1040 do
             if RecRef.FieldExist(i) then begin
@@ -326,8 +331,10 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
                 if str <> '' then begin
                     Quantity := 0;
                     if GetItemVariant(ItemVariant, TempBETFNGenericMatrixCopy."Item No.", TempBETFNGenericMatrixCopy."Size Run", FieldRef.Value, TempBETFNGenericMatrixCopy.Colour, false) then
-                        Quantity := GetInventory(ItemVariant, TempBETFNGenericMatrixCopy);
-
+                        if (LocationInventory."BET FN Attached To Company" <> '') and (BETFNIntercompanySetup."Use IC Transfer Order") and (BETFNIntercompanySetup."Use Fashion IC") then
+                            Quantity := GetInventory(ItemVariant.Code, TempBETFNGenericMatrixCopy, LocationInventory."BET FN Attached To Company")
+                        else
+                            Quantity := GetInventory(ItemVariant.Code, TempBETFNGenericMatrixCopy, CopyStr(CompanyName(), 1, 30));
                     FieldRef.Value(Quantity);
                     TotalQuantity := TotalQuantity + Quantity;
 
@@ -342,6 +349,7 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
         exit(hasInventory);
     end;
 
+    [Obsolete('#29392 replaced by GetInventory with ChangeCompany()', '23.1')]
     procedure GetInventory(ItemVariant: Record "Item Variant"; TempBETFNGenericMatrixCopy: Record "BET FN Generic Matrix") Quantity: Decimal
     var
         ItemLedgerEntry: Record "Item Ledger Entry";
@@ -356,6 +364,14 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
             ItemLedgerEntry.CalcSums(Quantity);
             Quantity := ItemLedgerEntry.Quantity;
         end;
+    end;
+
+    local procedure GetInventory(ItemVariantCode: Code[10]; TempBETFNGenericMatrixCopy: Record "BET FN Generic Matrix"; CompanyName: Text[30]) Quantity: Decimal
+    var
+        BETFNReplenishmentMgt: Codeunit "BET FN Replenishment Mgt";
+    begin
+        exit(BETFNReplenishmentMgt.GetInventoryQty(TempBETFNGenericMatrixCopy."Item No.", ItemVariantCode, TempBETFNGenericMatrixCopy."Location Code", CompanyName));
+
     end;
 
     /// <summary>
@@ -430,5 +446,13 @@ codeunit 5079299 "BET FN Generic Matrix Mgt"
                 exit(true)
             else
                 exit(false);
+    end;
+
+    local procedure GetFashionICSetup()
+    begin
+        if GotFashionICSetup then
+            exit;
+        BETFNIntercompanySetup.Get();
+        GotFashionICSetup := true;
     end;
 }
