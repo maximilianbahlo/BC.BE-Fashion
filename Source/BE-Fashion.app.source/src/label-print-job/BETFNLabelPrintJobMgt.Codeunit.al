@@ -1093,7 +1093,13 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
 
 
     procedure CreateLabelPrintJobHeader(var LabelPrintJobHeader_PT: Record "BET FN Label Print Job Header"; SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; LabelTypeCode_P: Code[10]; PrinterName_P: Text; LocationCode_P: Code[10]; CurrencyCode_P: Code[10]; SalesType_P: Option Customer,"Customer Price Group","All Customers",Campaign; SalesCode_P: Code[20]; SalesPriceDate_P: Date)
+    var
+        IsHandled: Boolean;
     begin
+        OnBeforeCreateLabelPrintJobHeader(LabelPrintJobHeader_PT, SourceType_P, SourceSubtype_P, SourceNo_P, LabelTypeCode_P, PrinterName_P, LocationCode_P, CurrencyCode_P, SalesType_P, SalesCode_P, SalesPriceDate_P, IsHandled);
+        if IsHandled then
+            exit;
+
         Clear(LabelPrintJobHeader_PT);
         LabelPrintJobHeader_PT.Init();
         LabelPrintJobHeader_PT."No." := '';
@@ -1872,6 +1878,11 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterPrintLabelPrintJob(var LabelPrintJobHeader_PT: Record "BET FN Label Print Job Header"; HideDialog_P: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateLabelPrintJobHeader(var LabelPrintJobHeader_PT: Record "BET FN Label Print Job Header"; SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; LabelTypeCode_P: Code[10]; PrinterName_P: Text; LocationCode_P: Code[10]; CurrencyCode_P: Code[10]; SalesType_P: Option Customer,"Customer Price Group","All Customers",Campaign; SalesCode_P: Code[20]; SalesPriceDate_P: Date; var IsHandled: Boolean)
     begin
     end;
 }
