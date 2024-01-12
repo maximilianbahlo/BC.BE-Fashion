@@ -100,6 +100,8 @@ codeunit 5079390 "BET FN Crt Purch Ord Frm Sales"
         PurchHeader_LT.Validate("Location Code", SalesLine_PT."Location Code");
         //beterna DAN
         //PurchHeader_LT.Insert(true);
+
+        OnCreateNewPurchHdrOnBeforeModifyPurchHdr(PurchHeader_LT, SalesLine_PT);
         PurchHeader_LT.Modify(true);
         //beterna
 
@@ -146,6 +148,11 @@ codeunit 5079390 "BET FN Crt Purch Ord Frm Sales"
         SalesLine_PT."Special Order Purchase No." := PurchLine_LT."Document No.";
         SalesLine_PT."Special Order Purch. Line No." := PurchLine_LT."Line No.";
         SalesLine_PT.Modify(true);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreateNewPurchHdrOnBeforeModifyPurchHdr(var PurchaseHeader: Record "Purchase Header"; var SalesLine: Record "Sales Line")
+    begin
     end;
 }
 
