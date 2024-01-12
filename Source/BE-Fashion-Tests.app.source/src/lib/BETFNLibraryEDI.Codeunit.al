@@ -34,9 +34,13 @@ codeunit 92012 "BET FN Library - EDI"
     end;
 
     procedure CreateGLNParticipant(var BETFNGLNParticipants: Record "BET FN GLN Participants"; GLN: Text[13]; SourceType: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN",,,"Bill-to Address"; SourceNo: Code[20]; SourceNo2: Code[20]; Parameter1: Code[10])
+    var
+        RecordRef: RecordRef;
     begin
         BETFNGLNParticipants.Init();
         BETFNGLNParticipants.GLN := GLN;
+        RecordRef.GetTable(BETFNGLNParticipants);
+        BETFNGLNParticipants."Line No." := LibraryUtility.GetNewLineNo(RecordRef, BETFNGLNParticipants.FieldNo("Line No."));
         BETFNGLNParticipants."Source Type" := SourceType;
         BETFNGLNParticipants.Validate("Source No.", SourceNo);
         if SourceNo2 <> '' then
