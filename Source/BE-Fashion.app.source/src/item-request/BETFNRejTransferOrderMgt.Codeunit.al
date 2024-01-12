@@ -419,6 +419,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
         TransferLine: Record "Transfer Line";
         ErrorInfo: ErrorInfo;
         ErrorTitelLbl: Label 'Rejection required!';
+        RejectLbl: Label 'Reject';
         ItemRequestErrorMsg: Label 'The Quantity on Transfer Lines differs from the quantity on Item Request Lines.\\Please Reject the Quantity first or modify the lines again.';
     begin
         case TransferHeader."BET FN Source Type2" of
@@ -437,7 +438,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
                                 ErrorInfo.Title := ErrorTitelLbl;
                                 ErrorInfo.Message := StrSubstNo(ItemRequestErrorMsg);
                                 ErrorInfo.SystemId := TransferHeader.SystemId;
-                                ErrorInfo.AddAction('Reject', Codeunit::"BET FN Rej. Transfer Order Mgt", 'RejectTransferOrderFromErrorHandling');
+                                ErrorInfo.AddAction(RejectLbl, Codeunit::"BET FN Rej. Transfer Order Mgt", 'RejectTransferOrderFromErrorHandling');
                                 Error(ErrorInfo);
                             end
                     until BETFNItemRequestLine.Next() = 0;
