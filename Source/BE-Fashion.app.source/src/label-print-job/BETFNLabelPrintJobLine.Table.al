@@ -64,56 +64,46 @@ table 5079321 "BET FN Label Print Job Line"
             TableRelation = "Item Variant".Code where("Item No." = field("Item No."));
 
             trigger OnValidate()
-            var
-                ColoursAssigned_LT: Record "BET FN Colours Assigned";
-                SizesAssigned_LT: Record "BET FN Sizes Assigned";
-                ItemVariant_LT: Record "Item Variant";
             begin
                 CheckItemTrackingLinesExist(Rec, FieldCaption("Variant Code"));
-                if "Variant Code" <> xRec."Variant Code" then
-                    if ItemVariant_LT.Get("Item No.", "Variant Code") then begin
-                        Colour := ItemVariant_LT."BET FN Colour";
-                        ColoursAssigned_LT.Get("Item No.", Colour);
-                        "Colour Description" := ColoursAssigned_LT."Colour Description";
-                        "Size Run" := ItemVariant_LT."BET FN Size Run";
-                        Size := ItemVariant_LT."BET FN Size";
-                        SizesAssigned_LT.Get("Size Run", Size);
-                        "Size Sequence" := SizesAssigned_LT.Sequence;
-                        if SizesAssigned_LT."Print Size" <> '' then
-                            "Print Size" := SizesAssigned_LT."Print Size"
-                        else
-                            "Print Size" := Size;
+                BETFNLabelPrintJobMgt.VerifyFashionAttributes(Rec, FieldNo("Variant Code"));
 
-                        if not CalledFromEANValidation_G then
-                            GetEAN(Rec);
-                        GetSalesPrice(Rec);
-                    end else begin
-                        Colour := '';
-                        "Colour Description" := '';
-                        "Size Run" := '';
-                        Size := '';
-                        "Size Sequence" := 0;
-                        "Print Size" := '';
-                        EAN := '';
-                        "Unit Price" := 0;
-                        "Label Price (LCY)" := 0;
-                    end;
+                if Rec."Variant Code" <> xRec."Variant Code" then
+                    Rec.EAN := '';
+
+                if Rec."Variant Code" <> '' then
+                    GetEAN(Rec);
             end;
         }
         field(10; Colour; Code[35])
         {
             Caption = 'Colour Code';
             TableRelation = "BET FN Colours Assigned"."Colour Code" where("Item No." = field("Item No."));
+
+            trigger OnValidate()
+            begin
+                BETFNLabelPrintJobMgt.VerifyFashionAttributes(Rec, FieldNo(Colour));
+            end;
         }
         field(11; "Size Run"; Code[10])
         {
             Caption = 'Size Run Code';
             TableRelation = "BET FN Size Runs Assigned"."Size Run" where("Item No." = field("Item No."));
+
+            trigger OnValidate()
+            begin
+                BETFNLabelPrintJobMgt.VerifyFashionAttributes(Rec, FieldNo("Size Run"));
+            end;
         }
         field(12; Size; Code[10])
         {
             Caption = 'Size Code';
             TableRelation = "BET FN Sizes Assigned".Size where("Size Run" = field("Size Run"));
+
+            trigger OnValidate()
+            begin
+                BETFNLabelPrintJobMgt.VerifyFashionAttributes(Rec, FieldNo(Size));
+            end;
         }
         field(13; "Print Size"; Code[10])
         {
@@ -193,19 +183,19 @@ table 5079321 "BET FN Label Print Job Line"
 
             trigger OnValidate()
             var
-                EAN_LT: Record "BET FN EAN";
+                EAN: Record "BET FN EAN";
+                FashionCheckMgt: Codeunit "BET FN Fashion Check Mgt";
             begin
-                CalledFromEANValidation_G := true;
-                if EAN <> xRec.EAN then
-                    if EAN = '' then
-                        Validate("Item No.", '')
+                if Rec.EAN <> xRec.EAN then
+                    if Rec.EAN = '' then
+                        Validate("Variant Code", '')
                     else begin
-                        EAN_LT.Get(EAN);
-                        Validate("Item No.", EAN_LT."Item No.");
-                        Validate("Variant Code", EAN_LT."Variant Code");
+                        FashionCheckMgt.CheckEANCode(Rec.EAN, true);
+                        EAN.Get(Rec.EAN);
+                        EAN.TestField("EAN Type", EAN."EAN Type"::"Item Variant");
+                        Validate("Item No.", EAN."Item No.");
+                        Validate("Variant Code", EAN."Variant Code");
                     end;
-
-                CalledFromEANValidation_G := false;
             end;
         }
         field(25; "Size Sequence"; Integer)
@@ -257,7 +247,7 @@ table 5079321 "BET FN Label Print Job Line"
     end;
 
     var
-        CalledFromEANValidation_G: Boolean;
+        BETFNLabelPrintJobMgt: Codeunit "BET FN Label Print Job Mgt";
 
     local procedure CheckItemTrackingLinesExist(LabelPrintJobLine_PT: Record "BET FN Label Print Job Line"; FieldCaption_P: Text)
     var

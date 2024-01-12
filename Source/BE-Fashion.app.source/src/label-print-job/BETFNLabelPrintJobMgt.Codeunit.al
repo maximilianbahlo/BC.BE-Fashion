@@ -1664,6 +1664,89 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         until BETFNLabelPrintJobLine.Next() = 0;
     end;
 
+    procedure VerifyFashionAttributes(var BETFNLabelPrintJobLine: Record "BET FN Label Print Job Line"; CalledByFieldNo: Integer)
+    var
+        ColoursAssigned: Record "BET FN Colours Assigned";
+        ItemVariant: Record "Item Variant";
+        ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        SizesAssigned: Record "BET FN Sizes Assigned";
+    begin
+        // Get() Size Run, Size, Colour, Item Variant for given attributes
+        if BETFNLabelPrintJobLine."Item No." = '' then
+            exit;
+
+        case true of
+            CalledByFieldNo in [BETFNLabelPrintJobLine.FieldNo("Variant Code"), BETFNLabelPrintJobLine.FieldNo(EAN)]:
+                if BETFNLabelPrintJobLine."Variant Code" <> '' then begin
+                    ItemVariant.Get(BETFNLabelPrintJobLine."Item No.", BETFNLabelPrintJobLine."Variant Code");
+                    BETFNLabelPrintJobLine."Size Run" := ItemVariant."BET FN Size Run";
+                    BETFNLabelPrintJobLine.Size := ItemVariant."BET FN Size";
+                    BETFNLabelPrintJobLine.Colour := ItemVariant."BET FN Colour";
+                    ColoursAssigned.Get(ItemVariant."Item No.", ItemVariant."BET FN Colour");
+                    BETFNLabelPrintJobLine."Colour Description" := ColoursAssigned_LT."Colour Description";
+                    SizesAssigned.Get(ItemVariant."BET FN Size Run", ItemVariant."BET FN Size");
+                    BETFNLabelPrintJobLine."Size Sequence" := SizesAssigned.Sequence;
+                    if SizesAssigned."Print Size" <> '' then
+                        BETFNLabelPrintJobLine."Print Size" := SizesAssigned."Print Size"
+                    else
+                        BETFNLabelPrintJobLine."Print Size" := BETFNLabelPrintJobLine.Size;
+                    GetSalesPriceForLabelPrintJobLine(BETFNLabelPrintJobLine);
+                end else begin
+                    BETFNLabelPrintJobLine."Size Run" := '';
+                    BETFNLabelPrintJobLine.Size := '';
+                    BETFNLabelPrintJobLine.Colour := '';
+                    BETFNLabelPrintJobLine."Colour Description" := '';
+                    BETFNLabelPrintJobLine."Size Sequence" := 0;
+                    BETFNLabelPrintJobLine."Print Size" := '';
+                    BETFNLabelPrintJobLine.EAN := '';
+                    BETFNLabelPrintJobLine."Unit Price" := 0;
+                    BETFNLabelPrintJobLine."Label Price (LCY)" := 0;
+                end;
+            (CalledByFieldNo = BETFNLabelPrintJobLine.FieldNo("Size Run")) or
+            (CalledByFieldNo = BETFNLabelPrintJobLine.FieldNo("Size")) or
+            (CalledByFieldNo = BETFNLabelPrintJobLine.FieldNo("Colour")):
+                begin
+                    if (BETFNLabelPrintJobLine."Size Run" <> '') and (BETFNLabelPrintJobLine.Size <> '') and (BETFNLabelPrintJobLine.Colour <> '') then begin
+                        GetItemVariant(ItemVariant, BETFNLabelPrintJobLine."Item No.", BETFNLabelPrintJobLine."Size Run", BETFNLabelPrintJobLine.Size, BETFNLabelPrintJobLine.Colour, true);
+                        if ItemVariant.Code <> BETFNLabelPrintJobLine."Variant Code" then
+                            BETFNLabelPrintJobLine.Validate("Variant Code", ItemVariant.Code);
+                    end else
+                        if BETFNLabelPrintJobLine."Variant Code" <> '' then
+                            BETFNLabelPrintJobLine.Validate("Variant Code", '');
+
+                    if CalledByFieldNo = BETFNLabelPrintJobLine.FieldNo(Colour) then
+                        if BETFNLabelPrintJobLine.Colour <> '' then begin
+                            ColoursAssigned.Get(BETFNLabelPrintJobLine."Item No.", BETFNLabelPrintJobLine.Colour);
+                            BETFNLabelPrintJobLine."Colour Description" := ColoursAssigned."Colour Description";
+                        end else
+                            BETFNLabelPrintJobLine."Colour Description" := '';
+                end;
+        end;
+    end;
+
+    local procedure GetItemVariant(var ItemVariant_PT: Record "Item Variant"; ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]; ThrowError_P: Boolean): Boolean
+    var
+        MultipleVariantsErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1, %2, %3, %4, %5, %6, %7, %8';
+    begin
+        ItemVariant_PT.Reset();
+        ItemVariant_PT.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
+        ItemVariant_PT.SetRange("Item No.", ItemNo_P);
+        ItemVariant_PT.SetRange("BET FN Size Run", SizeRunCode_P);
+        ItemVariant_PT.SetRange("BET FN Size", SizeCode_P);
+        ItemVariant_PT.SetRange("BET FN Colour", ColourCode_P);
+        if ThrowError_P then begin
+            ItemVariant_PT.FindFirst();
+            if ItemVariant_PT.Next() <> 0 then
+                Error(MultipleVariantsErr, ItemVariant_PT.FieldCaption("Item No."), ItemVariant_PT."Item No.",
+                  ItemVariant_PT.FieldCaption("BET FN Size Run"), ItemVariant_PT."BET FN Size Run",
+                  ItemVariant_PT.FieldCaption("BET FN Size"), ItemVariant_PT."BET FN Size",
+                  ItemVariant_PT.FieldCaption("BET FN Colour"), ItemVariant_PT."BET FN Colour");
+        end else
+            if ItemVariant_PT.FindFirst() and (ItemVariant_PT.Next() = 0) then
+                exit(true)
+            else
+                exit(false);
+    end;
 
     local procedure "#####Publisher Events#####"()
     begin

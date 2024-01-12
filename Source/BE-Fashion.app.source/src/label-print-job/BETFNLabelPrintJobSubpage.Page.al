@@ -38,7 +38,6 @@ page 5079322 "BET FN Label Print Job Subpage"
                 }
                 field(Colour; Rec.Colour)
                 {
-                    Editable = false;
                     ToolTip = 'Specifies the colour of the item on the line.';
                 }
                 field("Colour Description"; Rec."Colour Description")
@@ -48,12 +47,10 @@ page 5079322 "BET FN Label Print Job Subpage"
                 }
                 field("Size Run"; Rec."Size Run")
                 {
-                    Editable = false;
                     ToolTip = 'Specifies the size run of the item on the line.';
                 }
                 field(Size; Rec.Size)
                 {
-                    Editable = false;
                     ToolTip = 'Specifies the size of the item on the line.';
                 }
                 field("Print Size"; Rec."Print Size")
