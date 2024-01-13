@@ -134,7 +134,13 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
         PurchPurchRcptLine: Record "Purch. Rcpt. Line";
         PurchaseHeader: Record "Purchase Header";
         ConsQty_L: Decimal;
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforePostConsumptions(PurchaseOrderNo_P, PurchRcpHdrNo_P, IsHandled);
+        if IsHandled then
+            exit(false);
+
         //Call from NAS or from heare
         if PurchRcpHdrNo_P = '' then
             exit(false);
@@ -194,6 +200,11 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePostItemJnlLine(var ItemJournalLine: Record "Item Journal Line"; PurchRcptLine: Record "Purch. Rcpt. Line"; PurchaseComponentLine: Record "BET FN Purchase Component Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostConsumptions(PurchaseOrderNo: Code[20]; PurchRcpHdrNo: Code[20]; var IsHandled: Boolean)
     begin
     end;
 }
