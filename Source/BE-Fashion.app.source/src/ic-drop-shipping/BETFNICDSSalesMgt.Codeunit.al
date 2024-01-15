@@ -66,6 +66,8 @@ codeunit 5079373 "BET FN ICDS Sales Mgt."
 
                 SyncSalesCommentLines(SalesHeader);
                 ModifySalesHeader := true;
+
+                OnCopySalesHeaderFields(SalesHeader, SalesHeader2);
             end;
     end;
 
@@ -332,6 +334,11 @@ codeunit 5079373 "BET FN ICDS Sales Mgt."
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSetLocation(var SalesHeader: Record "Sales Header"; PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCopySalesHeaderFields(var SalesHeader: Record "Sales Header"; var SalesHeader2: Record "Sales Header")
     begin
     end;
 }

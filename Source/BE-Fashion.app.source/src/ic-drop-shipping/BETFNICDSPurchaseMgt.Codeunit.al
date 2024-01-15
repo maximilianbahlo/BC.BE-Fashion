@@ -100,6 +100,7 @@ codeunit 5079371 "BET FN ICDS Purchase Mgt."
         PurchaseHeader."BET FN Source Subtype" := SalesHeader."Document Type".AsInteger();
         PurchaseHeader."BET FN Source No" := SalesHeader."No.";
         PurchaseHeader."BET FN IC Drop Shipping" := true;
+        OnBeforeModifyNewPurchaseHeader(PurchaseHeader, SalesHeader);
         PurchaseHeader.Modify(true);
     end;
 
@@ -358,6 +359,11 @@ codeunit 5079371 "BET FN ICDS Purchase Mgt."
 
     [IntegrationEvent(false, false)]
     local procedure OnPriceCalcOptionOthers(var PurchaseLine: Record "Purchase Line"; SalesLine: Record "Sales Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyNewPurchaseHeader(var PurchaseHeader: Record "Purchase Header"; SalesHeader: Record "Sales Header")
     begin
     end;
 }
