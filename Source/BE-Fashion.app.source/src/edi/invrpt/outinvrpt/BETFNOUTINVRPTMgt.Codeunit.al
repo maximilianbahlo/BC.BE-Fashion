@@ -924,13 +924,14 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                                                             EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, EDISLSRPTExportLine_LT.FieldCaption(EAN));
                     end;
 
-                    // VK-Menge prüfen !!
-                    if EDISLSRPTExportLine_LT.Quantity = 0 then begin
-                        EDIExportHandler_PT."Has Error" := true;
-                        ErrorText_L := StrSubstNo(DocumentIsEmptyErr, EDISLSRPTExportLine_LT."Document No.", EDISLSRPTExportLine_LT."Line No.", EDISLSRPTExportLine_LT.FieldCaption(Quantity));
-                        EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
-                                                            EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, EDISLSRPTExportLine_LT.FieldCaption(Quantity));
-                    end;
+                // VK-Menge prüfen !!
+                // #29142 Commented out to include lines with recorded quantity = 0 
+                // if EDISLSRPTExportLine_LT.Quantity = 0 then begin
+                //     EDIExportHandler_PT."Has Error" := true;
+                //     ErrorText_L := StrSubstNo(DocumentIsEmptyErr, EDISLSRPTExportLine_LT."Document No.", EDISLSRPTExportLine_LT."Line No.", EDISLSRPTExportLine_LT.FieldCaption(Quantity));
+                //     EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
+                //                                         EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, EDISLSRPTExportLine_LT.FieldCaption(Quantity));
+                // end;
                 until EDISLSRPTExportLine_LT.Next() = 0;
         end else begin
             EDIExportHandler_PT."Has Error" := true;
