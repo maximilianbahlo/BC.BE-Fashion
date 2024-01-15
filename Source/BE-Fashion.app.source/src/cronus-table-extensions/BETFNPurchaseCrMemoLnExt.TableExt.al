@@ -527,7 +527,7 @@ tableextension 5232579 "BET FN Purchase Cr Memo Ln Ext" extends "Purch. Cr. Memo
         // {
         //     MaintainSIFTIndex = false;
         // }
-        key(Key1; "BET FN Colour", "BET FN Size Run", "BET FN Size")
+        key("BET FN Key1"; "BET FN Colour", "BET FN Size Run", "BET FN Size")
         {
             MaintainSiftIndex = false;
         }

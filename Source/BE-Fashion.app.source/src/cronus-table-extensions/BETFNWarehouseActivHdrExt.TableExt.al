@@ -346,7 +346,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
         // key(Key6; "Assigned User ID")
         // {
         // }
-        key(Key1; "BET FN MDE Sorting Sequence")
+        key("BET FN Key1"; "BET FN MDE Sorting Sequence")
         {
         }
     }

@@ -396,7 +396,7 @@ tableextension 5079439 "BET FN Warehouse Shpt Ln Ext" extends "Warehouse Shipmen
         //     MaintainSIFTIndex = false;
         //     SumIndexFields = "Amount (LCY)";
         // }
-        key(Key1; "BET FN Allocation Document No")
+        key("BET FN Key1"; "BET FN Allocation Document No")
         {
             // SumIndexFields = Quantity;
         }

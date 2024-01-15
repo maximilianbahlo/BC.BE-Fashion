@@ -137,7 +137,7 @@ tableextension 5079295 "BET FN Production BOM Hdr Ext" extends "Production BOM H
 
     keys
     {
-        key(Key1; "BET FN Is Template")
+        key("BET FN Key1"; "BET FN Is Template")
         {
             MaintainSiftIndex = false;
         }

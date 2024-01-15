@@ -365,12 +365,12 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
         // {
         // }
         #region [intercompany]
-        key(Key1; "BET FN Shipment No")
+        key("BET FN Key1"; "BET FN Shipment No")
         {
         }
         #endregion [intercompany]
         #region [multi-channel]
-        key(Key2; "BET FN Source Type", "BET FN Source Subtype", "BET FN Source No")
+        key("BET FN Key2"; "BET FN Source Type", "BET FN Source Subtype", "BET FN Source No")
         {
         }
         #endregion [multi-channel]

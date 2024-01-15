@@ -821,16 +821,16 @@ tableextension 5232570 "BET FN Purchase Header Ext" extends "Purchase Header"
         // {
         //     MaintainSIFTIndex = false;
         // }
-        key(Key1; "BET FN Attached To Order")
+        key("BET FN Key1"; "BET FN Attached To Order")
         {
         }
-        key(Key2; "BET FN Replenishment No")
+        key("BET FN Key2"; "BET FN Replenishment No")
         {
         }
-        key(Key3; "BET FN Order Proposal No")
+        key("BET FN Key3"; "BET FN Order Proposal No")
         {
         }
-        key(Key4; "BET FN Source No", "BET FN Source Type", "BET FN Source Subtype")
+        key("BET FN Key4"; "BET FN Source No", "BET FN Source Type", "BET FN Source Subtype")
         {
             MaintainSiftIndex = false;
         }

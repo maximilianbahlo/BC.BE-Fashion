@@ -656,19 +656,19 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         // key(Key8; "Shipment Date", "Document Status")
         // {
         // }
-        key(Key1; "BET FN Destination Type", "BET FN Destination No")
+        key("BET FN Key1"; "BET FN Destination Type", "BET FN Destination No")
         {
             MaintainSiftIndex = false;
         }
-        key(Key2; "BET FN Allocation Document No")
+        key("BET FN Key2"; "BET FN Allocation Document No")
         {
             MaintainSiftIndex = false;
         }
-        key(Key3; "BET FN Source Type", "BET FN Source Subtype", "BET FN Source No")
+        key("BET FN Key3"; "BET FN Source Type", "BET FN Source Subtype", "BET FN Source No")
         {
             MaintainSiftIndex = false;
         }
-        key(Key4; "BET FN MDE Sorting Sequence")
+        key("BET FN Key4"; "BET FN MDE Sorting Sequence")
         {
             ObsoleteState = Pending;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';

@@ -230,7 +230,7 @@ tableextension 5232578 "BET FN Purch Cr Memo Hdr Ext" extends "Purch. Cr. Memo H
         // {
         //     MaintainSIFTIndex = false;
         // }
-        key(Key1; "BET FN Source No", "BET FN Source Type", "BET FN Source Subtype")
+        key("BET FN Key1"; "BET FN Source No", "BET FN Source Type", "BET FN Source Subtype")
         {
             MaintainSiftIndex = false;
         }

@@ -616,7 +616,7 @@ tableextension 5232572 "BET FN Purchase Line Arch Ext" extends "Purchase Line Ar
         // }
         // Fashion Keys:  Last archieved version
         //                No.,Type
-        key(Key1; "BET FN Last Archived Version")
+        key("BET FN Key1"; "BET FN Last Archived Version")
         {
         }
     }
