@@ -69,6 +69,7 @@ codeunit 5079371 "BET FN ICDS Purchase Mgt."
     var
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        IsHandled: Boolean;
     begin
         BETFNIntercompanySetup.Get();
         if BETFNIntercompanySetup."Vendor No" = '' then
@@ -87,13 +88,16 @@ codeunit 5079371 "BET FN ICDS Purchase Mgt."
         PurchaseHeader."No." := '';
         PurchaseHeader.Insert(true);
 
-        PurchaseHeader.Validate("Buy-from Vendor No.", BETFNIntercompanySetup."Vendor No");
-        PurchaseHeader.Validate("BET FN Order Type Variable", BETFNIntercompanySetup."Order Type Variable");
-        PurchaseHeader.Validate("Location Code", SalesHeader."Location Code");
-        if SalesHeader."Document Type" = SalesHeader."Document Type"::Order then begin
-            PurchaseHeader.Validate("Expected Receipt Date", SalesHeader."Shipment Date");
-            PurchaseHeader.Validate("Sell-to Customer No.", SalesHeader."Sell-to Customer No.");
-            PurchaseHeader.Validate("Ship-to Code", '');
+        OnCreatePurchaseHeader(PurchaseHeader, SalesHeader, IsHandled);
+        if not IsHandled then begin
+            PurchaseHeader.Validate("Buy-from Vendor No.", BETFNIntercompanySetup."Vendor No");
+            PurchaseHeader.Validate("BET FN Order Type Variable", BETFNIntercompanySetup."Order Type Variable");
+            PurchaseHeader.Validate("Location Code", SalesHeader."Location Code");
+            if SalesHeader."Document Type" = SalesHeader."Document Type"::Order then begin
+                PurchaseHeader.Validate("Expected Receipt Date", SalesHeader."Shipment Date");
+                PurchaseHeader.Validate("Sell-to Customer No.", SalesHeader."Sell-to Customer No.");
+                PurchaseHeader.Validate("Ship-to Code", '');
+            end;
         end;
 
         PurchaseHeader."BET FN Source Type" := Database::"Sales Header";
@@ -364,6 +368,11 @@ codeunit 5079371 "BET FN ICDS Purchase Mgt."
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModifyNewPurchaseHeader(var PurchaseHeader: Record "Purchase Header"; SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCreatePurchaseHeader(var PurchaseHeader: Record "Purchase Header"; SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
     begin
     end;
 }
