@@ -299,6 +299,7 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         // Verkaufsprämienposten buchen
         InsertStockValueEntry(ValueEntry_PT, ItemJournalLine_PT, ItemLedgerEntry_PT);
 
+        OnAfterFillFNFieldsInInsertValueEntry(ValueEntry_PT, ItemJournalLine_PT, ItemLedgerEntry_PT);
     end;
 
     local procedure InsertStockValueEntry(var ValueEntry_PT: Record "Value Entry"; ItemJournalLine_PT: Record "Item Journal Line"; var ItemLedgerEntry_PT: Record "Item Ledger Entry")
@@ -459,6 +460,8 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         NewItemLedgEntry_PT."BET FN Is Innercompany Posting" := ItemJournalLine_PT."BET FN Is Innercompany Posting"; //FN BEDAV 08.02.17
 
         NewItemLedgEntry_PT."BET FN Ship-to Code" := ItemJournalLine_PT."BET FN Ship-to Code";
+
+        OnAfterFillFNFieldsInInitItemLedgEntry(NewItemLedgEntry_PT, ItemJournalLine_PT);
     end;
 
     /// <summary>
@@ -657,6 +660,16 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
             exit;
         if Location_LT."BET FN Attached To Company" <> '' then
             Location_LT.TestField("BET FN Attached To Company", CompanyName());
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFillFNFieldsInInsertValueEntry(var ValueEntry: Record "Value Entry"; ItemJournalLine: Record "Item Journal Line"; var ItemLedgerEntry: Record "Item Ledger Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFillFNFieldsInInitItemLedgEntry(var ItemLedgerEntry: Record "Item Ledger Entry"; ItemJournalLine: Record "Item Journal Line")
+    begin
     end;
 }
 
