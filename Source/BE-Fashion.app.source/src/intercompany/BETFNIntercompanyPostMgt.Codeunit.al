@@ -613,7 +613,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
             UpdateICDocsFromDestinationDoc(ICInboxTransaction_PT, SalesShipmentHeader);
             OnBeforeCreateWarehouseReceipt(ICInboxTransaction_PT, SalesShipmentHeader);
 
-            CreateWhseRcptHeader(SalesShipmentHeader, WarehouseReceiptHeader);
+            //CreateWhseRcptHeader(SalesShipmentHeader, WarehouseReceiptHeader);
+            CreateWhseRcptHeaderEx(ICInboxTransaction_PT, SalesShipmentHeader, WarehouseReceiptHeader);
             ICInboxTransaction.Get(ICInboxTransaction_PT."Transaction No.", ICInboxTransaction_PT."IC Partner Code",
               ICInboxTransaction_PT."Transaction Source", ICInboxTransaction_PT."Document Type");
             ICInboxTransaction."BET FN Warehouse Receipt No" := WarehouseReceiptHeader."No.";
