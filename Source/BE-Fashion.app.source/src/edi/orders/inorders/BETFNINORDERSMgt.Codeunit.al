@@ -735,9 +735,11 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
     var
         INORDERSLine_LT: Record "BET FN IN Orders Line";
         SalesHeader_LT: Record "Sales Header";
+        SalesLine_LT: Record "Sales Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         ReleaseSalesDocumentFN_LC: Codeunit "BET FN Release Sales Doc FN";
         CreatingDocumentTxt: Label 'Creating Document';
+        NextLineNo_L: Integer;
     begin
         CreateSalesHeaderFromINORDERS(SalesHeader_LT, INORDERSHeader_PT);
 
@@ -745,8 +747,17 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         INORDERSLine_LT.SetRange("Document No.", INORDERSHeader_PT."No.");
         if INORDERSLine_LT.FindSet(true) then begin
             DialogMgt_LC.OpenDialog(INORDERSLine_LT.Count(), CreatingDocumentTxt);
+            SalesLine_LT.Reset();
+            SalesLine_LT.SetCurrentKey("Document Type", "Document No.", "Line No.");
+            SalesLine_LT.SetRange("Document Type", SalesHeader_LT."Document Type");
+            SalesLine_LT.SetRange("Document No.", SalesHeader_LT."No.");
+            SalesLine_LT.LockTable();
+            if SalesLine_LT.FindLast() then
+                NextLineNo_L := SalesLine_LT."Line No." + 10000
+            else
+                NextLineNo_L := 10000;
             repeat
-                CreateSalesLineFromINORDERS(SalesHeader_LT, INORDERSLine_LT, INORDERSHeader_PT);
+                CreateSalesLineFromINORDERS(SalesHeader_LT, INORDERSLine_LT, INORDERSHeader_PT, NextLineNo_L);
                 DialogMgt_LC.UpdateDialog(0);
             until INORDERSLine_LT.Next() = 0;
         end;
@@ -829,32 +840,21 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         SalesHeader_PT.Modify();
     end;
 
-    local procedure CreateSalesLineFromINORDERS(SalesHeader_PT: Record "Sales Header"; INORDERSLine_PT: Record "BET FN IN Orders Line"; INORDERSHeader_PT: Record "BET FN IN ORDERS Header")
+    local procedure CreateSalesLineFromINORDERS(SalesHeader_PT: Record "Sales Header"; INORDERSLine_PT: Record "BET FN IN Orders Line"; INORDERSHeader_PT: Record "BET FN IN ORDERS Header"; var NextLineNo_P: Integer)
     var
         EDIPartner_LT: Record "BET FN EDI Partner";
         EDISetup_LT: Record "BET FN EDI Setup";
         SalesLine_LT: Record "Sales Line";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        NextLineNo_L: Integer;
     begin
         if INORDERSLine_PT."Ignore Line" then
             exit;
 
-        //Zeilennummer ermitteln
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetCurrentKey("Document Type", "Document No.", "Line No.");
-        SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
-        SalesLine_LT.SetRange("Document No.", SalesHeader_PT."No.");
-        SalesLine_LT.LockTable();
-        if SalesLine_LT.FindLast() then
-            NextLineNo_L := SalesLine_LT."Line No." + 10000
-        else
-            NextLineNo_L := 10000;
-
         SalesLine_LT.Init();
         SalesLine_LT."Document Type" := SalesHeader_PT."Document Type";
         SalesLine_LT."Document No." := SalesHeader_PT."No.";
-        SalesLine_LT."Line No." := NextLineNo_L;
+        SalesLine_LT."Line No." := NextLineNo_P;
+        NextLineNo_P += 10000;
         SalesLine_LT.SetHideValidationDialog(true); //BEDAV BL 13.07.2016
 
         SalesLine_LT.Validate(Type, SalesLine_LT.Type::Item);
