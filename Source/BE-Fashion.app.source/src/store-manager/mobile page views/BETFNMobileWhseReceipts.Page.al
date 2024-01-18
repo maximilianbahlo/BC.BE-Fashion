@@ -162,4 +162,39 @@ page 5407557 "BET FN Mobile Whse Receipts"
             }
         }
     }
+    views
+    {
+        view("Whse. Rcpts. All")
+        {
+            Caption = 'Receipts - All';
+            Filters = where("Location Code" = field("BET FN Location Filter"));
+            SharedLayout = true;
+        }
+        view("Whse. Rcpt. from Purch. Orders")
+        {
+            Caption = 'Receipts - Purchase Orders';
+            Filters = where("Location Code" = field("BET FN Location Filter"), "BET FN Source Type" = const(Database::"Purchase Line"));
+            SharedLayout = true;
+        }
+        view("Whse. Rcpt. from Trans. Orders")
+        {
+            Caption = 'Receipts - Transfer Orders';
+            Filters = where("Location Code" = field("BET FN Location Filter"), "BET FN Source Type" = const(Database::"Transfer Line"));
+            SharedLayout = true;
+        }
+        view("Whse. Rcpt. from Item Requests")
+        {
+            Caption = 'Receipts - Item Requests';
+            Filters = where("Location Code" = field("BET FN Location Filter"), "BET FN Source Type" = const(Database::"Transfer Line"), "BET FN TO Source Type2" = const("Item Request"));
+            SharedLayout = true;
+        }
+    }
+    var
+        BETFNMobileStoremanagerMgt: Codeunit "BET FN Mobile Storemanager Mgt";
+
+    trigger OnAfterGetRecord()
+    begin
+        Rec."BET FN Location Filter" := BETFNMobileStoremanagerMgt.GetStore(false);
+        Rec.Modify();
+    end;
 }

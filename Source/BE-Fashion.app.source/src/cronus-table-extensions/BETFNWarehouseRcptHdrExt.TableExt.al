@@ -355,6 +355,11 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
             TableRelation = "BET FN Whse. Rcpt. Freight H.";
         }
         #endregion [package-preacquisition]
+        field(5407752; "BET FN Location Filter"; Code[10])
+        {
+            Caption = 'Location Filter';
+            DataClassification = CustomerContent;
+        }
     }
 
     keys
