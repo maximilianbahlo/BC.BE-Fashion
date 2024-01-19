@@ -31,7 +31,7 @@ codeunit 92054 "BET FN EDI OUT ORDER"
 
         Initialize();
 
-        // [GIVEN] Create Vendor with full EDI Partner Setup (EDIPartnerOrderType - Purchase Order Release)
+        // [GIVEN] Vendor with full EDI Partner Setup (EDIPartnerOrderType - Purchase Order Release)
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
         BETFNEDIPartner."Create OUT ORDER" := true;
         BETFNEDIPartner.Modify();
@@ -47,7 +47,7 @@ codeunit 92054 "BET FN EDI OUT ORDER"
         Vendor."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
         Vendor.Modify();
 
-        // [GIVEN] Create Purchase Order and sets Order Type
+        // [GIVEN] Purchase Order with set Order Type
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, Vendor."No.");
         PurchaseHeader."BET FN Order Type Variable" := BETFNOrderType.Code;
         PurchaseHeader.Modify();
@@ -79,7 +79,7 @@ codeunit 92054 "BET FN EDI OUT ORDER"
 
         Initialize();
 
-        // [GIVEN] Create Vendor with full EDI Partner Setup (EDIPartnerOrderType - Manual)
+        // [GIVEN] Vendor with full EDI Partner Setup (EDIPartnerOrderType - Manual)
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
         BETFNEDIPartner."Create OUT ORDER" := true;
         BETFNEDIPartner.Modify();
@@ -95,7 +95,7 @@ codeunit 92054 "BET FN EDI OUT ORDER"
         Vendor."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
         Vendor.Modify();
 
-        // [GIVEN] Create Purchase Order and sets Order Type
+        // [GIVEN] Purchase Order with set Order Type
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, Vendor."No.");
         PurchaseHeader."BET FN Order Type Variable" := BETFNOrderType.Code;
         PurchaseHeader.Modify();
@@ -127,7 +127,7 @@ codeunit 92054 "BET FN EDI OUT ORDER"
 
         Initialize();
 
-        // [GIVEN] Create Vendor with full EDI Partner Setup (Different EDI Partner Order Type)
+        // [GIVEN] Vendor with full EDI Partner Setup (Different EDI Partner Order Type)
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
         BETFNEDIPartner."Create OUT ORDER" := true;
         BETFNEDIPartner.Modify();
@@ -143,7 +143,7 @@ codeunit 92054 "BET FN EDI OUT ORDER"
         Vendor."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
         Vendor.Modify();
 
-        // [GIVEN] Create Purchase Order and doesn't set Order Type
+        // [GIVEN] Purchase Order and not set Order Type
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, Vendor."No.");
 
         // [WHEN] Release Purchase Order
@@ -165,9 +165,7 @@ codeunit 92054 "BET FN EDI OUT ORDER"
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
         BETFNEDIPartner: Record "BET FN EDI Partner";
-        BETFNGLNParticipantsVendor: Record "BET FN GLN Participants";
-        BETFNGLNParticipantsLocation: Record "BET FN GLN Participants";
-        BETFNGLNParticipantsOwnILN: Record "BET FN GLN Participants";
+        BETFNGLNParticipants: Record "BET FN GLN Participants";
         BETFNGLNVendor: Record "BET FN GLN";
         BETFNGLNLocation: Record "BET FN GLN";
         BETFNGLNOwnILN: Record "BET FN GLN";
@@ -189,7 +187,7 @@ codeunit 92054 "BET FN EDI OUT ORDER"
         Initialize();
         BETFNEDISetup.Get();
 
-        // [GIVEN] Create Vendor with full EDI Partner Setup
+        // [GIVEN] Vendor with full EDI Partner Setup
         BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
         BETFNEDIPartner."Create OUT ORDER" := true;
         BETFNEDIPartner.Modify();
@@ -205,27 +203,27 @@ codeunit 92054 "BET FN EDI OUT ORDER"
         Vendor."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
         Vendor.Modify();
 
-        // [GIVEN] Create GLN for Vendor
+        // [GIVEN] GLN for Vendor
         Clear(BETFNGLNVendor);
-        BETFNLibraryEDI.CreateGLN(BETFNGLNVendor);
-        Clear(BETFNGLNParticipantsVendor);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipantsVendor, BETFNGLNVendor.GLN, BETFNGLNParticipantsVendor."Source Type"::Vendor, Vendor."No.", '', '');
+        BETFNLibraryEDI.CreateGLN(BETFNGLNVendor, '9520221362202');
+        Clear(BETFNGLNParticipants);
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNVendor.GLN, BETFNGLNParticipants."Source Type"::Vendor, Vendor."No.", '', '');
 
-        // [GIVEN] Create GLN for Location
+        // [GIVEN] GLN for Location
         Clear(BETFNGLNLocation);
-        BETFNLibraryEDI.CreateGLN(BETFNGLNLocation);
-        Clear(BETFNGLNParticipantsLocation);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipantsLocation, BETFNGLNLocation.GLN, BETFNGLNParticipantsLocation."Source Type"::Location, Location.Code, '', '');
+        BETFNLibraryEDI.CreateGLN(BETFNGLNLocation, '9520767058782');
+        Clear(BETFNGLNParticipants);
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNLocation.GLN, BETFNGLNParticipants."Source Type"::Location, Location.Code, '', '');
 
-        // [GIVEN] Create GLN for Own ILN
+        // [GIVEN] Own ILN
         Clear(BETFNGLNOwnILN);
-        BETFNLibraryEDI.CreateGLN(BETFNGLNOwnILN);
-        Clear(BETFNGLNParticipantsOwnILN);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipantsOwnILN, BETFNGLNOwnILN.GLN, BETFNGLNParticipantsOwnILN."Source Type"::"Own ILN", '', '', '');
-        BETFNGLNParticipantsOwnILN."Attached to Company" := Format(CompanyName);
-        BETFNGLNParticipantsOwnILN.Modify();
+        BETFNLibraryEDI.CreateGLN(BETFNGLNOwnILN, '9522628489445');
+        Clear(BETFNGLNParticipants);
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."Source Type"::"Own ILN", '', '', '');
+        BETFNGLNParticipants."Attached to Company" := Format(CompanyName);
+        BETFNGLNParticipants.Modify();
 
-        // [GIVEN] Create Purchase Order and sets Order Type
+        // [GIVEN] Purchase Order with set Order Type
         BETFNLibraryPurchase.CreatePurchaseOrder_FN(PurchaseHeader, Location.Code, Vendor."No.");
         PurchaseHeader."BET FN Order Type Variable" := BETFNOrderType.Code;
         PurchaseHeader.Modify();
@@ -253,8 +251,8 @@ codeunit 92054 "BET FN EDI OUT ORDER"
         Assert.RecordIsNotEmpty(BETFNOUTORDERSHeader);
 
         BETFNOUTORDERSHeader.FindFirst();
-        BETFNOUTORDERSHeader.TestField("ID Receiver", BETFNGLNParticipantsVendor.GLN);
-        BETFNOUTORDERSHeader.TestField("ID Sender", BETFNGLNParticipantsOwnILN.GLN);
+        BETFNOUTORDERSHeader.TestField("ID Receiver", BETFNGLNVendor.GLN);
+        BETFNOUTORDERSHeader.TestField("ID Sender", BETFNGLNOwnILN.GLN);
         BETFNOUTORDERSHeader.TestField("Creation Date", WorkDate());
         BETFNOUTORDERSHeader.TestField("Record Key", 'BTEEDI');
         BETFNOUTORDERSHeader.TestField("Message Name", BETFNEDISetup."ORDERS Message name");
@@ -281,11 +279,17 @@ codeunit 92054 "BET FN EDI OUT ORDER"
         BETFNOUTORDERSLine.TestField("Unit of Measure", BETFNEDIMgt.GetEDIUnitOfMeasure(PurchaseLine."Unit of Measure Code"));
         BETFNOUTORDERSLine.TestField("Net Price", BETFNEDIMgt.ConvertInternalPrice(PurchaseLine."Direct Unit Cost"));
         BETFNOUTORDERSLine.TestField("Suggested Retail Price", BETFNEDIMgt.ConvertInternalPrice(PurchaseLine."BET FN Gross Sales Price LCY"));
-        BETFNOUTORDERSLine.TestField("GLN Branch", BETFNGLNParticipantsLocation.GLN);
+        BETFNOUTORDERSLine.TestField("GLN Branch", BETFNGLNLocation.GLN);
         BETFNOUTORDERSLine.TestField("Source Type", Database::"Purchase Line");
         BETFNOUTORDERSLine.TestField("Source Subtype", PurchaseLine."Document Type");
         BETFNOUTORDERSLine.TestField("Source No.", PurchaseLine."Document No.");
         BETFNOUTORDERSLine.TestField("Source Line No.", PurchaseLine."Line No.");
+
+        //[TEARDOWN] Delete GLNs and Participants
+        Clear(BETFNGLNVendor);
+        BETFNGLNVendor.DeleteAll();
+        Clear(BETFNGLNParticipants);
+        BETFNGLNParticipants.DeleteAll();
     end;
 
     local procedure Initialize()

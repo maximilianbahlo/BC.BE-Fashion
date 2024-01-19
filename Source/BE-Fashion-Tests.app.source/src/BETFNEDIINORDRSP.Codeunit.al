@@ -32,9 +32,6 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         Location: Record Location;
         BETFNINORDRSPMgt: Codeunit "BET FN IN ORDRSP Mgt";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        VendorItemNo: Text[20];
-        VendorColourCode: Text[35];
-        VendorColourText: Text[35];
         CurrencyCode: Text[3];
         SalesPrice: Text[17];
     begin
@@ -59,16 +56,16 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         BETFNLibraryInventory.CreateLocation(Location, LibraryUtility.GenerateRandomCode(Location.FieldNo(Code), Database::Location), 'Location', false, false, false, true, false);
 
         // [GIVEN] GLN for Vendor
-        BETFNLibraryEDI.CreateGLN(BETFNGLNVendor);
+        BETFNLibraryEDI.CreateGLN(BETFNGLNVendor, '9520221362202');
         BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNVendor.GLN, BETFNGLNParticipants."Source Type"::Vendor, Vendor."No.", '', '');
 
         // [GIVEN] GLN for Location
-        BETFNLibraryEDI.CreateGLN(BETFNGLNLocation);
+        BETFNLibraryEDI.CreateGLN(BETFNGLNLocation, '9520767058782');
         Clear(BETFNGLNParticipants);
         BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNLocation.GLN, BETFNGLNParticipants."Source Type"::Location, Location.Code, '', '');
 
         // [GIVEN] Own ILN
-        BETFNLibraryEDI.CreateGLN(BETFNGLNOwnILN);
+        BETFNLibraryEDI.CreateGLN(BETFNGLNOwnILN, '9522628489445');
         Clear(BETFNGLNParticipants);
         BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."Source Type"::"Own ILN", '', '', '');
         BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
@@ -101,7 +98,7 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         CurrencyCode := CopyStr(GeneralLedgerSetup."LCY Code", 1, 3);
         SalesPrice := '2000';
 
-        // Create IN ORDRSP Line
+        // [GIVEN] IN ORDRSP Line
         BETFNINORDRSPLine.Init();
         BETFNINORDRSPLine."Document No." := BETFNINORDRSPHeader."No.";
         BETFNINORDRSPLine."Line No." := 10000;
@@ -115,11 +112,11 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         BETFNINORDRSPLine."Purchase Order No." := PurchaseHeader."No.";
         BETFNINORDRSPLine."Purchase Order Line No." := 10000;
         BETFNINORDRSPLine.EAN := Format(BETFNEAN.Code); // Mandatory
-        BETFNINORDRSPLine."Vendor Item No." := VendorItemNo; // Mandatory
+        BETFNINORDRSPLine."Vendor Item No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
         BETFNINORDRSPLine."Customer Item No." := '';
-        BETFNINORDRSPLine."Colour Description" := VendorColourText; // Mandatory
+        BETFNINORDRSPLine."Colour Description" := 'White'; // Mandatory
         BETFNINORDRSPLine."Suggested Retail Price" := SalesPrice; // Mandatory
-        BETFNINORDRSPLine.Colour := VendorColourCode; // Mandatory
+        BETFNINORDRSPLine.Colour := 'WHITE'; // Mandatory
         BETFNINORDRSPLine."Sales Campaign Code" := '';
         BETFNINORDRSPLine."Order Response No." := '';
         BETFNINORDRSPLine."Message Function Code" := '';
@@ -174,6 +171,10 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         PurchaseLine.TestField(Quantity, BETFNINORDRSPLine."Order Quantity (internal)");
         PurchaseLine.TestField("Buy-from Vendor No.", BETFNINORDRSPHeader."Buy-from Vendor No.");
         PurchaseLine.TestField("Location Code", BETFNINORDRSPLine."Location Code");
+
+        //[TEARDOWN] Delete GLNs and Participants
+        Clear(BETFNGLNVendor);
+        BETFNGLNVendor.DeleteAll();
     end;
 
     [Test]
@@ -221,16 +222,16 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         BETFNLibraryInventory.CreateLocation(Location, LibraryUtility.GenerateRandomCode(Location.FieldNo(Code), Database::Location), 'Location', false, false, false, true, false);
 
         // [GIVEN] GLN for Vendor
-        BETFNLibraryEDI.CreateGLN(BETFNGLNVendor);
+        BETFNLibraryEDI.CreateGLN(BETFNGLNVendor, '9520221362202');
         BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNVendor.GLN, BETFNGLNParticipants."Source Type"::Vendor, Vendor."No.", '', '');
 
         // [GIVEN] GLN for Location
-        BETFNLibraryEDI.CreateGLN(BETFNGLNLocation);
+        BETFNLibraryEDI.CreateGLN(BETFNGLNLocation, '9520767058782');
         Clear(BETFNGLNParticipants);
         BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNLocation.GLN, BETFNGLNParticipants."Source Type"::Location, Location.Code, '', '');
 
         // [GIVEN] Own ILN
-        BETFNLibraryEDI.CreateGLN(BETFNGLNOwnILN);
+        BETFNLibraryEDI.CreateGLN(BETFNGLNOwnILN, '9522628489445');
         Clear(BETFNGLNParticipants);
         BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."Source Type"::"Own ILN", '', '', '');
         BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
@@ -263,7 +264,7 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         CurrencyCode := CopyStr(GeneralLedgerSetup."LCY Code", 1, 3);
         SalesPrice := '2000';
 
-        // Create IN ORDRSP Line
+        //[GIVEN] IN ORDRSP Line
         BETFNINORDRSPLine.Init();
         BETFNINORDRSPLine."Document No." := BETFNINORDRSPHeader."No.";
         BETFNINORDRSPLine."Line No." := 10000;
@@ -315,6 +316,12 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         asserterror BETFNINORDRSPMgt.ProcessInORDRSP(BETFNINORDRSPHeader, false);
         BETFNINORDRSPHeader.TestField("Document created", false);
         BETFNINORDRSPHeader.TestField("Has Error", true);
+
+        //[TEARDOWN] Delete GLNs and Participants
+        Clear(BETFNGLNVendor);
+        BETFNGLNVendor.DeleteAll();
+        Clear(BETFNGLNParticipants);
+        BETFNGLNParticipants.DeleteAll();
     end;
 
     [Test]
@@ -367,7 +374,7 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         BETFNEAN.SetRange("Item No.", PurchaseLine."No.");
         BETFNEAN.FindFirst();
 
-        // [GIVEN] Create IN ORDRSP header
+        // [GIVEN] IN ORDRSP header
         BETFNINORDRSPHeader.Init();
         BETFNINORDRSPHeader."No." := '';
         BETFNINORDRSPHeader.Insert(true);
@@ -384,7 +391,7 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         CurrencyCode := CopyStr(GeneralLedgerSetup."LCY Code", 1, 3);
         SalesPrice := '2000';
 
-        // Create IN ORDRSP Line
+        // [GIVEN] IN ORDRSP Line
         BETFNINORDRSPLine.Init();
         BETFNINORDRSPLine."Document No." := BETFNINORDRSPHeader."No.";
         BETFNINORDRSPLine."Line No." := 10000;
@@ -482,16 +489,16 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         BETFNLibraryInventory.CreateLocation(Location, LibraryUtility.GenerateRandomCode(Location.FieldNo(Code), Database::Location), 'Location', false, false, false, true, false);
 
         // [GIVEN] GLN for Vendor
-        BETFNLibraryEDI.CreateGLN(BETFNGLNVendor);
+        BETFNLibraryEDI.CreateGLN(BETFNGLNVendor, '9520221362202');
         BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNVendor.GLN, BETFNGLNParticipants."Source Type"::Vendor, Vendor."No.", '', '');
 
         // [GIVEN] GLN for Location
-        BETFNLibraryEDI.CreateGLN(BETFNGLNLocation);
+        BETFNLibraryEDI.CreateGLN(BETFNGLNLocation, '9520767058782');
         Clear(BETFNGLNParticipants);
         BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNLocation.GLN, BETFNGLNParticipants."Source Type"::Location, Location.Code, '', '');
 
         // [GIVEN] Own ILN
-        BETFNLibraryEDI.CreateGLN(BETFNGLNOwnILN);
+        BETFNLibraryEDI.CreateGLN(BETFNGLNOwnILN, '9522628489445');
         Clear(BETFNGLNParticipants);
         BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."Source Type"::"Own ILN", '', '', '');
         BETFNGLNParticipants."Attached to Company" := Format(CompanyName());
@@ -507,7 +514,7 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         BETFNEAN.SetRange("Item No.", PurchaseLine."No.");
         BETFNEAN.FindFirst();
 
-        // [GIVEN] Create IN ORDRSP header
+        // [GIVEN] IN ORDRSP header
         BETFNINORDRSPHeader.Init();
         BETFNINORDRSPHeader."No." := '';
         BETFNINORDRSPHeader.Insert(true);
@@ -525,7 +532,7 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         CurrencyCode := CopyStr(GeneralLedgerSetup."LCY Code", 1, 3);
         SalesPrice := '2000';
 
-        // Create IN ORDRSP Line
+        // [GIVEN] IN ORDRSP Line
         BETFNINORDRSPLine.Init();
         BETFNINORDRSPLine."Document No." := BETFNINORDRSPHeader."No.";
         BETFNINORDRSPLine."Line No." := 10000;
@@ -577,6 +584,11 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         BETFNINORDRSPHeader.TestField("Document created", false);
         BETFNINORDRSPHeader.TestField("Has Error", false);
 
+        //[TEARDOWN] Delete GLNs and Participants
+        Clear(BETFNGLNVendor);
+        BETFNGLNVendor.DeleteAll();
+        Clear(BETFNGLNParticipants);
+        BETFNGLNParticipants.DeleteAll();
     end;
 
     local procedure Initialize()

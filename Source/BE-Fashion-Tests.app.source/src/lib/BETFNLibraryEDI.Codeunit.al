@@ -33,6 +33,13 @@ codeunit 92012 "BET FN Library - EDI"
         BETFNGLN.Insert(true);
     end;
 
+    procedure CreateGLN(var BETFNGLN: Record "BET FN GLN"; GLN: Text[13])
+    begin
+        BETFNGLN.Init();
+        BETFNGLN.GLN := GLN;
+        BETFNGLN.Insert(true);
+    end;
+
     procedure CreateGLNParticipant(var BETFNGLNParticipants: Record "BET FN GLN Participants"; GLN: Text[13]; SourceType: Option Vendor,Customer,Location,"Ship-to Address",,"Own ILN",,,"Bill-to Address"; SourceNo: Code[20]; SourceNo2: Code[20]; Parameter1: Code[10])
     var
         RecordRef: RecordRef;
