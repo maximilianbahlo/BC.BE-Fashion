@@ -69,6 +69,9 @@ codeunit 5407731 "BET FN Component Providing Mgt"
                     ComponentProvidingLine_LT.SetRange("Item No.", PurchaseComponentLine_LT."Item No.");
                     ComponentProvidingLine_LT.SetRange("Variant Code", PurchaseComponentLine_LT."Variant Code");
                     ComponentProvidingLine_LT.SetRange("Component Base Unit of Measure", PurchaseComponentLine_LT."Unit of Measure Code");
+
+                    OnAfterSetFiltersOnBeforeInsertLine(ComponentProvidingLine_LT, PurchaseComponentLine_LT);
+
                     if not ComponentProvidingLine_LT.FindFirst() then begin
                         ComponentProvidingLine_LT.Init();
                         ComponentProvidingLine_LT."Document No." := ComponentProvidingHeader_PT."No.";
@@ -79,6 +82,8 @@ codeunit 5407731 "BET FN Component Providing Mgt"
                         ComponentProvidingLine_LT.Validate("Variant Code", PurchaseComponentLine_LT."Variant Code");
                         ComponentProvidingLine_LT."Component Location Code" := PurchaseComponentLine_LT."Component Location Code";
                         ComponentProvidingLine_LT."Component Base Unit of Measure" := PurchaseComponentLine_LT."Unit of Measure Code";
+
+                        OnAfterInsertCompProvLine(ComponentProvidingLine_LT, PurchaseComponentLine_LT);
                     end;
 
                     ComponentProvidingLine_LT."Quantity Reqiured (Base)" += PurchaseComponentLine_LT."Outstanding Quantity (Base)";
@@ -102,6 +107,9 @@ codeunit 5407731 "BET FN Component Providing Mgt"
                     CompProvidingDetailLine_LT."Purch. Comp. Document Line No." := PurchaseComponentLine_LT."Document Line No.";
                     CompProvidingDetailLine_LT."Purch. Comp. Line No." := PurchaseComponentLine_LT."Line No.";
                     CompProvidingDetailLine_LT."Quantity Provided" := PurchaseComponentLine_LT."Outstanding Quantity";    //hier nicht mit Basis rechnen!
+
+                    OnBeforeInsertDetailLine(CompProvidingDetailLine_LT, ComponentProvidingLine_LT, PurchaseComponentLine_LT);
+
                     CompProvidingDetailLine_LT.Insert();
 
                     //damit eine Komponentenzeile nicht mehrfach in einem Beistellungsbeleg landen kann
@@ -116,6 +124,8 @@ codeunit 5407731 "BET FN Component Providing Mgt"
 
             DialogMgt_LC.CloseDialog();
         end;
+
+        OnAfterCreateCompProvLinesFromPurchaseOrder(ComponentProvidingHeader_PT);
 
         //### Berechnung der Bestände und Vorbelegung der Mengen
         UpdateInventory(ComponentProvidingHeader_PT, false, false);
@@ -344,7 +354,7 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         Clear(PurchaseHeader_LT);
 
         CompProvidingDetailLine_LT.Reset();
-        CompProvidingDetailLine_LT.SetCurrentKey("Purch. Comp. Document No.");
+        CompProvidingDetailLine_LT.SetCurrentKey("Purch. Comp. Document No.", "Purch. Comp. Document Type");
         CompProvidingDetailLine_LT.SetRange("Document No.", ComponentProvidingHeader_PT."No.");
         CompProvidingDetailLine_LT.SetRange("Purch. Comp. Document Type", CompProvidingDetailLine_LT."Purch. Comp. Document Type"::Order);
         CompProvidingDetailLine_LT.FindSet(false);
@@ -372,7 +382,13 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         SomethingToRegister_L: Boolean;
         CreateTransferOrderQst: Label 'Do You really want to create a transfer order for providing document "%1"?', Comment = '%1';
         NothingToRegistrateErr: Label 'There is nothing to registrate';
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCallRegistration(ComponentProvidingHeader_PT, AskConfirm_P, IsHandled);
+        if IsHandled then
+            exit;
+
         Clear(SomethingToRegister_L);
         ComponentProvidingLine_LT.SetRange("Document No.", ComponentProvidingHeader_PT."No.");
         if ComponentProvidingLine_LT.FindSet() then
@@ -429,6 +445,31 @@ codeunit 5407731 "BET FN Component Providing Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeUpdateInventoryForOneLine(BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr"; var BETFNComponentProvidingLn: Record "BET FN Component Providing Ln"; CalcQuantity: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetFiltersOnBeforeInsertLine(var BETFNComponentProvidingLn: Record "BET FN Component Providing Ln"; BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertCompProvLine(var BETFNComponentProvidingLn: Record "BET FN Component Providing Ln"; BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertDetailLine(var BETFNComponentProvDtlLn: Record "BET FN Component Prov Dtl Ln"; BETFNComponentProvidingLn: Record "BET FN Component Providing Ln"; BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateCompProvLinesFromPurchaseOrder(BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCallRegistration(BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr"; AskConfirm: Boolean; var IsHandled: Boolean)
     begin
     end;
 }

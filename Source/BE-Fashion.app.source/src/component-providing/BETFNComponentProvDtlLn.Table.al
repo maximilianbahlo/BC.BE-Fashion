@@ -59,6 +59,8 @@ table 5407834 "BET FN Component Prov Dtl Ln"
         {
             Clustered = true;
         }
+        key(Key2; "Purch. Comp. Document No.", "Purch. Comp. Document Type")
+        { }
     }
 
     fieldgroups
