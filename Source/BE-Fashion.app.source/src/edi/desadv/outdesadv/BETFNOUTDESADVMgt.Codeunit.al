@@ -740,8 +740,13 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
 
         OUTDESADVLine_LT."Source Type" := SourceType_P;
         OUTDESADVLine_LT."Source Subtype" := SourceSubtype_P;
-        OUTDESADVLine_LT."Source No." := SourceNo_P;
-        OUTDESADVLine_LT."Source Line No." := SourceLineNo_P;
+        if OUTDESADVLine_LT."Source Type" = Database::"Posted Whse. Shipment Line" then begin
+            OUTDESADVLine_LT."Source No." := SalesShipmentLine_PT."BET FN Posted Whse Shpt No";
+            OUTDESADVLine_LT."Source Line No." := SalesShipmentLine_PT."BET FN Posted Whse Shpt Ln No";
+        end else begin
+            OUTDESADVLine_LT."Source No." := SourceNo_P;
+            OUTDESADVLine_LT."Source Line No." := SourceLineNo_P;
+        end;
 
         Item_LT.Get(SalesShipmentLine_PT."No.");
         ColoursAssigned_LT.Get(SalesShipmentLine_PT."No.", SalesShipmentLine_PT."BET FN Colour");
