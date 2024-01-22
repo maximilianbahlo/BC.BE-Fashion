@@ -779,8 +779,10 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         OUTDESADVLine_LT."Vendor Item No." := SalesShipmentLine_PT."No.";
         OUTDESADVLine_LT.Size := EDIMgt_LC.CreateSizeString(SalesShipmentLine_PT."BET FN Size Run", SalesShipmentLine_PT."BET FN Size");
         OUTDESADVLine_LT.Colour := SalesShipmentLine_PT."BET FN Colour";
-        OUTDESADVLine_LT."Colour Description" := ColoursAssigned_LT."Colour Description";
-        OUTDESADVLine_LT."Item Description" := Item_LT.Description;
+        OUTDESADVLine_LT."Colour Description" := CopyStr(ColoursAssigned_LT."Colour Description", 1, MaxStrLen(OUTDESADVLine_LT."Colour Description"));
+
+        OUTDESADVLine_LT."Colour Descr." := ColoursAssigned_LT."Colour Description";
+        OUTDESADVLine_LT."Item Description" := CopyStr(Item_LT.Description, 1, MaxStrLen(OUTDESADVLine_LT."Item Description"));
         OUTDESADVLine_LT."Delivery Qty" := EDIMgt_LC.ConvertInternalQuantity(ShippingQty_P);
         OUTDESADVLine_LT."Measuring Unit" := EDIMgt_LC.GetEDIUnitOfMeasure(SalesShipmentLine_PT."Unit of Measure Code");
         OUTDESADVLine_LT."Order Response No." := '';

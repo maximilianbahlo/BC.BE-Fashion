@@ -113,6 +113,10 @@ table 5079486 "BET FN OUT DESADV Line"
         field(1017; "Colour Description"; Text[35])
         {
             Caption = 'Colour Description';
+            ObsoleteReason = '#29572 Deprecated because of field lenght';
+            ObsoleteState = Pending;
+            ObsoleteTag = '23.3';
+
         }
         field(1018; "Item Description"; Text[70])
         {
@@ -158,6 +162,12 @@ table 5079486 "BET FN OUT DESADV Line"
         {
             Caption = 'EPC';
             Description = 'BEDAV BL 02.01.2017';
+        }
+
+        field(1029; "Colour Descr."; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Colour Description';
         }
     }
 
