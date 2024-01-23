@@ -53,6 +53,9 @@ table 5079318 "BET FN Vendor Consgt Condition"
             trigger OnValidate()
             begin
                 CheckStatus();
+
+                if Rec."Margin  %" <> 0 then
+                    Rec.TestField("Calc Method Fixed Price", Rec."Calc Method Fixed Price"::" ");
             end;
         }
         field(6; "Margin incl. VAT"; Boolean)
@@ -80,6 +83,19 @@ table 5079318 "BET FN Vendor Consgt Condition"
             trigger OnValidate()
             begin
                 CheckStatus();
+            end;
+        }
+        field(9; "Calc Method Fixed Price"; Enum "BET FN Calc Method Fixed Price")
+        {
+            Caption = 'Calc Method Fixed Price';
+            DataClassification = CustomerContent;
+
+            trigger OnValidate()
+            begin
+                CheckStatus();
+
+                if Rec."Margin  %" <> 0 then
+                    Rec.TestField("Calc Method Fixed Price", Rec."Calc Method Fixed Price"::" ");
             end;
         }
     }

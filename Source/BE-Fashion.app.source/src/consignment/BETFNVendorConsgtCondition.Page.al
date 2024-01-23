@@ -27,6 +27,10 @@ page 5407549 "BET FN Vendor Consgt Condition"
                 {
                     ToolTip = 'Specifies the value of the Margin % field.';
                 }
+                field("Calc Method Fixed Price"; Rec."Calc Method Fixed Price")
+                {
+                    ToolTip = 'Specifies the value of the Calc Method Fixed Price field.';
+                }
                 field("Margin incl. VAT"; Rec."Margin incl. VAT")
                 {
                     ToolTip = 'Specifies the value of the Margin including VAT field.';

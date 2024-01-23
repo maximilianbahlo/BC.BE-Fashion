@@ -536,7 +536,11 @@ codeunit 5407705 "BET FN Consignment Mgt"
     procedure CalcPropertiesOutSlsrptEntry(var EDIExportEntry_PT: Record "BET FN EDI Export Entry")
     var
         ItemLedgerEntry: Record "Item Ledger Entry";
+        TempPurchaseLine: Record "Purchase Line" temporary;
+        ItemVariant: Record "Item Variant";
+        BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition";
         BETFNConsgtCalcMgtDef: Codeunit "BET FN Consgt Calc Mgt Def";
+        BETFNPurchasePrCalcFuncs: Codeunit "BET FN Purchase Pr Calc Funcs";
     begin
         // Berechnet div. Eigenschaften für OUT SLSRPT Entry
         ItemLedgerEntry.Get(EDIExportEntry_PT."Item Ledger Entry No.");
@@ -545,8 +549,25 @@ codeunit 5407705 "BET FN Consignment Mgt"
         if ItemLedgerEntry."BET FN Retail Consignment Type" = ItemLedgerEntry."BET FN Retail Consignment Type"::" " then
             exit;
 
-        EDIExportEntry_PT."Exp. Direct Unit Cost" := BETFNConsgtCalcMgtDef.CalcPurchasePriceFromSalesPriceInclVAT(EDIExportEntry_PT."Vendor No.", '', EDIExportEntry_PT."Posting Date", EDIExportEntry_PT."VAT Bus. Posting Gr. (Price)", EDIExportEntry_PT."VAT Prod. Posting Group",
-                                      ItemLedgerEntry."BET FN Gross Sales Price LCY", EDIExportEntry_PT."Realized Gross Sales Price");
+        BETFNConsgtCalcMgtDef.CalcVendorConsignmentCondition(EDIExportEntry_PT."Vendor No.", EDIExportEntry_PT."Item No.", EDIExportEntry_PT."Posting Date", BETFNVendorConsgtCondition);
+
+        case BETFNVendorConsgtCondition."Calc Method Fixed Price" of
+            BETFNVendorConsgtCondition."Calc Method Fixed Price"::" ": // For Margin > 0
+                EDIExportEntry_PT."Exp. Direct Unit Cost" := BETFNConsgtCalcMgtDef.CalcPurchasePriceFromSalesPriceInclVAT(EDIExportEntry_PT."Vendor No.", '', EDIExportEntry_PT."Posting Date", EDIExportEntry_PT."VAT Bus. Posting Gr. (Price)", EDIExportEntry_PT."VAT Prod. Posting Group",
+                    ItemLedgerEntry."BET FN Gross Sales Price LCY", EDIExportEntry_PT."Realized Gross Sales Price");
+
+            BETFNVendorConsgtCondition."Calc Method Fixed Price"::"Purchase Price on Purchase Date":
+                EDIExportEntry_PT."Exp. Direct Unit Cost" := 0; // no calc needed
+
+            BETFNVendorConsgtCondition."Calc Method Fixed Price"::"Purchase Price on Sales Date":
+                begin
+                    ItemVariant.Get(EDIExportEntry_PT."Variant Code"); // has to exist
+                    BETFNPurchasePrCalcFuncs.GetPurchPrice_FN(TempPurchaseLine, EDIExportEntry_PT."Vendor No.", EDIExportEntry_PT."Item No.", ItemVariant, '', EDIExportEntry_PT."Posting Date", '', '');
+                    EDIExportEntry_PT."Exp. Direct Unit Cost" := TempPurchaseLine."Direct Unit Cost";
+                end;
+            else
+                OnCalcExpDirectUnitCost(EDIExportEntry_PT, ItemLedgerEntry, BETFNVendorConsgtCondition);
+        end;
 
         UpdateCostAmountExpected(EDIExportEntry_PT);
 
@@ -1867,5 +1888,9 @@ codeunit 5407705 "BET FN Consignment Mgt"
     begin
     end;
 
+    [IntegrationEvent(false, false)]
+    local procedure OnCalcExpDirectUnitCost(var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; ItemLedgerEntry: Record "Item Ledger Entry"; BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition")
+    begin
+    end;
 }
 
