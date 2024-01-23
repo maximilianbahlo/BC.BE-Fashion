@@ -4,12 +4,15 @@
 /// </summary>
 codeunit 5138727 "BET FN Production Ord Ln Funcs"
 {
-
-
     procedure GetVariant_FN(var ProdLine_PT: Record "Prod. Order Line")
     var
         ItemVariant_LT: Record "Item Variant";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
+        BETFNFashionSetup.Get();
+        if not BETFNFashionSetup."Use FN Production Handling" then
+            exit;
+
         // beterna CLI 02.08.19 
         // aus TAB5406 Prod. Order Line
         if (ProdLine_PT."BET FN Identification Nos Type" <> ProdLine_PT."BET FN Identification Nos Type"::Default) then
@@ -36,7 +39,12 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
     procedure CheckChangeOK_FN(var ProdLine_PT: Record "Prod. Order Line"; xProdLine_PT: Record "Prod. Order Line")
     var
         AttributeChangeNotAllowedErr: Label 'Changing Attributes not allowed.';
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
+        BETFNFashionSetup.Get();
+        if not BETFNFashionSetup."Use FN Production Handling" then
+            exit;
+
         // beterna CLI 02.08.19
         // aus TAB5406 Prod. Order Line
         if (ProdLine_PT."Finished Quantity" <> 0) then
@@ -47,7 +55,12 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
     procedure GetEANValues_FN(EANNoCode_P: Code[20]; var ProdLine_PT: Record "Prod. Order Line")
     var
         EAN_LT: Record "BET FN EAN";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
+        BETFNFashionSetup.Get();
+        if not BETFNFashionSetup."Use FN Production Handling" then
+            exit;
+
         // beterna CLI 02.08.19 
         // aus TAB5406 Prod. Order Line
         if EAN_LT.Get(EANNoCode_P) then begin
@@ -66,7 +79,13 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
     end;
 
     procedure OnAfterValidateQuantity_FN(var ProdOrderLine_PT: Record "Prod. Order Line"; var xProdOrderLine_PT: Record "Prod. Order Line"; CurrFieldNo_P: Integer)
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
+        BETFNFashionSetup.Get();
+        if not BETFNFashionSetup."Use FN Production Handling" then
+            exit;
+
         // beterna KWE 16.08.2019
         // Übernommen aus TAB5406 Quantity - OnValidate().
         ProdOrderLine_PT.Validate(ProdOrderLine_PT."BET FN Quantity To Produce", ProdOrderLine_PT.Quantity);
@@ -75,7 +94,12 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
     procedure SetFNItemVariantAttributes(var ProdOrderLine_PT: Record "Prod. Order Line"; var xProdOrderLine_PT: Record "Prod. Order Line"; CurrFieldNo_P: Integer)
     var
         ItemVariant_LT: Record "Item Variant";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
+        BETFNFashionSetup.Get();
+        if not BETFNFashionSetup."Use FN Production Handling" then
+            exit;
+
         // beterna KWE 16.08.2019
         // Übernommen aus TAB5406 Variant Code - OnValidate().
         if ProdOrderLine_PT."Variant Code" <> '' then begin
@@ -91,7 +115,12 @@ codeunit 5138727 "BET FN Production Ord Ln Funcs"
         ColourAssi_LT: Record "BET FN Colours Assigned";
         SizeRunAssi_LT: Record "BET FN Size Runs Assigned";
         ProductionOrder_LT: Record "Production Order";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
+        BETFNFashionSetup.Get();
+        if not BETFNFashionSetup."Use FN Production Handling" then
+            exit;
+
         // beterna KWE 19.08.2019
         // Übernommen aus TAB5406 Item No. - OnValidate().
         ProductionOrder_LT.Get(ProdOrderLine_PT.Status, ProdOrderLine_PT."Prod. Order No.");

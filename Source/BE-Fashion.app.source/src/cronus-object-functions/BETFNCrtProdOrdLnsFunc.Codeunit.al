@@ -127,9 +127,15 @@ codeunit 5138713 "BET FN Crt Prod Ord Lns Func"
     end;
 
     procedure CopyLine(ProdOrder2: Record "Production Order"; Direction: Option Forward,Backward; VariantCode: Code[10]; LetDueDateDecrease: Boolean; var ErrorOccured: Boolean; var IsHandled: Boolean)
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         OnBeforeCopy(ProdOrder2, Direction, VariantCode, LetDueDateDecrease, ErrorOccured, IsHandled);
         if IsHandled then
+            exit;
+
+        BETFNFashionSetup.Get();
+        if not BETFNFashionSetup."Use FN Production Handling" then
             exit;
 
         MfgSetup.Get();

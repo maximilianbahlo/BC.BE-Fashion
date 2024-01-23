@@ -10,7 +10,12 @@ codeunit 5079474 "BET FN Production BOM Hd Funcs"
     var
         BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line";
         LinesExistsMsg: Label 'This BOM exists in purchase lines as purchase component line.';
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
+        BETFNFashionSetup.Get();
+        if not BETFNFashionSetup."Use FN Production Handling" then
+            exit;
+        
         //Change Status from Certified then Check
         if not ((Rec.Status <> Rec.Status::Certified) and (XRec.Status = XRec.Status::Certified)) then
             exit;

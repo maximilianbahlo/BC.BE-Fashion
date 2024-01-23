@@ -12,6 +12,7 @@ pageextension 5407868 "BET FN Production BOM Lns Ext" extends "Production BOM Li
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Item Category Code.';
+                Visible = UseFNProductionHandling;
             }
         }
 
@@ -21,6 +22,7 @@ pageextension 5407868 "BET FN Production BOM Lns Ext" extends "Production BOM Li
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the No. 2.';
+                Visible = UseFNProductionHandling;
             }
         }
 
@@ -30,32 +32,46 @@ pageextension 5407868 "BET FN Production BOM Lns Ext" extends "Production BOM Li
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Will Be Provided.';
+                Visible = UseFNProductionHandling;
             }
             field("BET FN Ingredient Vendor No"; Rec."BET FN Ingredient Vendor No")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Ingredient Vendor No.';
+                Visible = UseFNProductionHandling;
             }
             field("BET FN Ingredient Vend Item No"; Rec."BET FN Ingredient Vend Item No")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Ingredient Vendor Item No.';
+                Visible = UseFNProductionHandling;
             }
         }
     }
+
+    var
+        UseFNProductionHandling: Boolean;
+
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
-        Rec."BET FN Base BOM" := true;
+        if UseFNProductionHandling then
+            Rec."BET FN Base BOM" := true;
     end;
 
     trigger OnInsertRecord(BelowxRec: Boolean): Boolean
     begin
-        Rec."BET FN Base BOM" := true;
+        if UseFNProductionHandling then
+            Rec."BET FN Base BOM" := true;
     end;
 
     trigger OnOpenPage()
+    var
+        BETFNProdHelpers: Codeunit "BET FN Prod Helpers";
     begin
-        Rec.FilterGroup(6);
-        Rec.SetRange("BET FN Base BOM", true);
+        UseFNProductionHandling := BETFNProdHelpers.SetUseFNProductionHandling();
+        if UseFNProductionHandling then begin
+            Rec.FilterGroup(6);
+            Rec.SetRange("BET FN Base BOM", true);
+        end;
     end;
 }

@@ -12,7 +12,12 @@ codeunit 5232585 "BET FN Production BOM Ln Funcs"
         ProdBOMConsumption_LT: Record "BET FN Prod BOM Consump";
         ProdBOMSize_LT: Record "BET FN Prod BOM Size Mtx";
         ProdBOMLine_LT: Record "Production BOM Line";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
+        BETFNFashionSetup.Get();
+        if not BETFNFashionSetup."Use FN Production Handling" then
+            exit;
+            
         // beterna KWE 03.01.2020
         // Übernommen aus TAB99000772 "Production BOM Line" - OnDelete()).
         ProdBOMSize_LT.Reset();
@@ -48,7 +53,13 @@ codeunit 5232585 "BET FN Production BOM Ln Funcs"
     end;
 
     procedure CheckProductionBOMNo(var Rec: Record "Production BOM Line"; RunTrigger: Boolean)
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
+        BETFNFashionSetup.Get();
+        if not BETFNFashionSetup."Use FN Production Handling" then
+            exit;
+        
         // beterna KWE 03.01.2020
         // Übernommen aus TAB99000772 "Production BOM Line" - OnInsert().
         Rec.TestField(Rec."Production BOM No.");    // beterna MTH 25.07.18
@@ -57,10 +68,15 @@ codeunit 5232585 "BET FN Production BOM Ln Funcs"
     procedure OnAfterInsert_FN(var Rec: Record "Production BOM Line"; RunTrigger: Boolean)
     var
         ProdBOMHeader_LT: Record "Production BOM Header";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
         // beterna KWE 03.01.2020
         // Übernommen aus TAB 99000772 "Production BOM Line" - OnInsert().
         if not RunTrigger then
+            exit;
+
+        BETFNFashionSetup.Get();
+        if not BETFNFashionSetup."Use FN Production Handling" then
             exit;
 
         CopyExternalTextLines_FN(Rec);
@@ -75,11 +91,16 @@ codeunit 5232585 "BET FN Production BOM Ln Funcs"
 
     procedure OnBeforeValidateNo_FN(var Rec: Record "Production BOM Line")
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         ProductionBOMColourMatrix_LT: Record "BET FN Prod BOM Colour Mtx";
         ProductionBOMConsumption_LT: Record "BET FN Prod BOM Consump";
         ProductionBOMSizeMatrix_LT: Record "BET FN Prod BOM Size Mtx";
         UpdateNotAllowedErr: Label 'Update not allowed, colour-/size matrix already exists.';
     begin
+        BETFNFashionSetup.Get();
+        if not BETFNFashionSetup."Use FN Production Handling" then
+            exit;
+
         // beterna KWE 03.01.2020
         // Übernommen aus TAB99000772 "Production BOM Line" - No. - OnValidate().
         ProductionBOMColourMatrix_LT.Reset();
@@ -107,10 +128,13 @@ codeunit 5232585 "BET FN Production BOM Ln Funcs"
         FashionSetup_LT: Record "BET FN Fashion Setup";
         ItemCat_LT: Record "Item Category";
     begin
+        FashionSetup_LT.Get();
+        if not FashionSetup_LT."Use FN Production Handling" then
+            exit;
+
         // beterna KWE 03.01.2020
         // Übernommen aus TAB99000772 "Production BOM Line" - No. - OnValidate().
         // beterna CLI 08.07.2019...
-        FashionSetup_LT.Get();
         if FashionSetup_LT."Use Item Category" then
             ItemCat_LT.Get(Item."Item Category Code");
         // ...beterna CLI 08.07.2019
@@ -166,7 +190,13 @@ codeunit 5232585 "BET FN Production BOM Ln Funcs"
     end;
 
     procedure CalculateAmounts_FN(var Rec: Record "Production BOM Line")
+    var
+        FashionSetup_LT: Record "BET FN Fashion Setup";
     begin
+        FashionSetup_LT.Get();
+        if not FashionSetup_LT."Use FN Production Handling" then
+            exit;
+
         // beterna KWE 03.01.2020
         // Übernommen aus TAB99000772 "Production BOM Line"
         Rec."BET FN Amount" := Rec.Quantity * Rec."BET FN Factor" * Rec."BET FN Calculate Price";

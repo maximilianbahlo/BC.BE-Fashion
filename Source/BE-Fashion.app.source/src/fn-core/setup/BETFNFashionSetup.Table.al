@@ -1177,6 +1177,12 @@ table 5079200 "BET FN Fashion Setup"
             DataClassification = CustomerContent;
             InitValue = true;
         }
+        field(5594119; "Use FN Production Handling"; Boolean)
+        {
+            Caption = 'Use Fashion Production Handling';
+            DataClassification = CustomerContent;
+            InitValue = true;
+        }
     }
 
     keys

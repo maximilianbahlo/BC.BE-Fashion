@@ -12,11 +12,13 @@ pageextension 5407869 "BET FN Production BOM List Ext" extends "Production BOM L
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Model No.';
+                Visible = UseFNProductionHandling;
             }
             field("BET FN Model No 2"; Rec."BET FN Model No 2")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Model No. 2.';
+                Visible = UseFNProductionHandling;
             }
         }
 
@@ -26,6 +28,7 @@ pageextension 5407869 "BET FN Production BOM List Ext" extends "Production BOM L
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Season.';
+                Visible = UseFNProductionHandling;
             }
         }
 
@@ -40,14 +43,24 @@ pageextension 5407869 "BET FN Production BOM List Ext" extends "Production BOM L
             {
                 ApplicationArea = All;
                 SubPageLink = "Item No." = field("BET FN Model No");
-                Visible = true;
+                Visible = UseFNProductionHandling;
             }
             part("BET FN Model Variants FactB"; "BET FN Model Variants FactB")
             {
                 ApplicationArea = All;
                 SubPageLink = "No." = field("BET FN Model No");
-                Visible = true;
+                Visible = UseFNProductionHandling;
             }
         }
     }
+
+    var
+        UseFNProductionHandling: Boolean;
+
+    trigger OnOpenPage()
+    var
+        BETFNProdHelpers: Codeunit "BET FN Prod Helpers";
+    begin
+        UseFNProductionHandling := BETFNProdHelpers.SetUseFNProductionHandling();
+    end;
 }

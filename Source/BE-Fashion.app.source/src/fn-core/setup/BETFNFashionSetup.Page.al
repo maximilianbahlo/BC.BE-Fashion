@@ -71,6 +71,10 @@ page 5079200 "BET FN Fashion Setup"
                 {
                     ToolTip = 'Specifies if Assembly Order is used with Production Bom.';
                 }
+                field("Use FN Production Handling"; Rec."Use FN Production Handling")
+                {
+                    ToolTip = 'Specifies whether the Fashion Production Handling is used.';
+                }
                 field("Noti.LinkAddress Legal Details"; Rec."Noti.LinkAddress Legal Details")
                 {
                     ToolTip = 'Specifies the Notification Link-Address for Legal Details.';

@@ -205,6 +205,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             RemoveCreationFieldsFromRestacking();
             UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationFieldsFromRestackingTag());
         end;
+
+        // Set "Use FN Production Handling" flag
+        if not UpgradeTagMgt.HasUpgradeTag(GetUpdateUseFNProductionHandlingTag()) then begin
+            UpdateUseFNProductionHandling();
+            UpgradeTagMgt.SetUpgradeTag(GetUpdateUseFNProductionHandlingTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -1184,6 +1190,25 @@ codeunit 5079240 "BET FN Upgrade Mgt"
     end;
     #endregion Restacking
 
+    #region Update Use FN Production Handling
+    procedure UpdateUseFNProductionHandling()
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+    begin
+        if BETFNFashionSetup.Get() then begin
+            BETFNFashionSetup."Use FN Production Handling" := true;
+            BETFNFashionSetup.Modify();
+        end;
+    end;
+
+    local procedure GetUpdateUseFNProductionHandlingTag(): Code[250]
+    begin
+        // #29520
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-29520-UpdateUseFNProductionHandling-20240119');
+    end;
+    #endregion Update Use FN Production Handling
+
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]
     local procedure OnGetPerCompanyTags(var PerCompanyUpgradeTags: List of [Code[250]]);
@@ -1221,6 +1246,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetRemoveCreationFieldsFromPullbackTag());
         PerCompanyUpgradeTags.Add(GetRemoveCreationFieldsFromQualityCheckTag());
         PerCompanyUpgradeTags.Add(GetRemoveCreationFieldsFromRestackingTag());
+        PerCompanyUpgradeTags.Add(GetUpdateUseFNProductionHandlingTag());
     end;
 
 }

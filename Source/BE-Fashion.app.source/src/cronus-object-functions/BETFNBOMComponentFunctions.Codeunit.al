@@ -10,7 +10,12 @@ codeunit 5138710 "BET FN BOM Component Functions"
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         ItemVariant_LT: Record "Item Variant";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
+        BETFNFashionSetup.Get();
+        if not BETFNFashionSetup."Use FN Production Handling" then
+            exit;
+
         // beterna KWE 26.07.2019
         // Übernommen aus TAB90
         // Original BEDAV USC 27.07.15
@@ -114,7 +119,13 @@ codeunit 5138710 "BET FN BOM Component Functions"
     end;
 
     procedure SetBOMComponent_FN(var BOMComponent_PT: Record "BOM Component"; Item_PT: Record Item)
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
+        BETFNFashionSetup.Get();
+        if not BETFNFashionSetup."Use FN Production Handling" then
+            exit;
+
         // beterna KWE 08.08.2019
         // Übernommen aus TAB90 CopyFromItem().
         // Fashion BEDAV USC 27.07.15
