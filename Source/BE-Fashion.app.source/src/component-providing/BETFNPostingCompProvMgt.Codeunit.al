@@ -76,7 +76,7 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
         ItemJournalLine_LT.Validate(ItemJournalLine_LT."Unit of Measure Code", PurchaseComponentLine_PT."Unit of Measure Code");
 
         ItemJournalLine_LT."Posting Date" := PurchRcptLine_PT."Posting Date";
-        ItemJournalLine_LT."Reason Code" := ProvidingSetup_LT."Comp. neg.Adj. Reason Code";
+        ItemJournalLine_LT."Reason Code" := CopyStr(ProvidingSetup_LT."Comp. neg.Adj. Reason Code", 1, 10);
 
         ItemJournalLine_LT.Validate(ItemJournalLine_LT."Location Code", PurchaseComponentLine_PT."Vendor Component Location Code");
         ItemJournalLine_LT.Validate(ItemJournalLine_LT."Gen. Bus. Posting Group", ProvidingSetup_LT."Comp. neg.Adj. GenB.Post. Grp.");
@@ -174,6 +174,8 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
                 until BETFNPurchaseComponentLine.Next() = 0;
             until PurchPurchRcptLine.Next() = 0;
 
+        OnAfterPostConsumptions(PurchaseOrderNo_P);
+
         exit(true);
     end;
 
@@ -205,6 +207,11 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePostConsumptions(PurchaseOrderNo: Code[20]; PurchRcpHdrNo: Code[20]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterPostConsumptions(PurchaseOrderNo: Code[20])
     begin
     end;
 }
