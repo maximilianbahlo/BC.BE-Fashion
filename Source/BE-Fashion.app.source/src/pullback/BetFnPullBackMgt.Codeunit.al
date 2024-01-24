@@ -597,11 +597,19 @@ codeunit 5594100 "BET FN Pull Back Mgt."
                     PullBackScanRequest_LT.SetRange("Document No.", PullBackHeader_PT."No.");
                     PullBackScanRequest_LT.SetRange("Scan Started", true);
                     if not PullBackScanRequest_LT.IsEmpty() then
-                        Error(ActionNotAllowedErr);
+                        Error(ActionNotAllowedErr)
+                    else begin
+                        PullBackScanRequest_LT.Reset();
+                        PullBackScanRequest_LT.SetRange("Document No.", PullBackHeader_PT."No.");
+                        PullBackScanRequest_LT.SetRange("Scan Started", false);
+                        if not PullBackScanRequest_LT.IsEmpty() then
+                            PullBackScanRequest_LT.DeleteAll(true);
+                    end;
 
                     if not ConfirmManagement.GetResponse(DeleteExistingValues_Qst, false) then
                         Error('');
 
+                    PullBackScanRequest_LT.Reset();
                     PullBackScanRequest_LT.SetRange("Requestlist Printed");
                     PullBackScanRequest_LT.DeleteAll(true);
 
