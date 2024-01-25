@@ -41,9 +41,37 @@ page 5079440 "BET FN EDI Setup"
                 {
                     ToolTip = 'Specifies the Discount Charge Sign.';
                 }
+                field("INVRPT Transfer Document Type"; Rec."INVRPT Transfer Document Type")
+                {
+                    ToolTip = 'Specifies the INVRPT Transfer Document Type.';
+                }
+                field("INVRPT Inventory Document Type"; Rec."INVRPT Inventory Document Type")
+                {
+                    ToolTip = 'Specifies the INVRPT Inventory Document Type.';
+                }
+                field("Check BTE Key Sequence"; Rec."Check BTE Key Sequence")
+                {
+                    ToolTip = 'Specifies if the BTE Key Sequence will be checked.';
+                }
                 field("OUT DESADV Source Type"; Rec."OUT DESADV Source Type")
                 {
                     ToolTip = 'Specifies the OUT DESADV Source Type.';
+                }
+                field("Default EDI Order Type"; Rec."Default EDI Order Type")
+                {
+                    ToolTip = 'Specifies the Default EDI Order Type.';
+                }
+                field("Order Type Consignation"; Rec."Order Type Consignation")
+                {
+                    ToolTip = 'Specifies the Order Type for consignation documents.';
+                }
+                field("Return Reason Consignation"; Rec."Return Reason Consignation")
+                {
+                    ToolTip = 'Specifies the Return Reason for Consignation.';
+                }
+                field("DESADV Return Receipt Flag"; Rec."DESADV Return Receipt Flag")
+                {
+                    ToolTip = 'Specifies the DESADV Return Receipt Flag.';
                 }
                 field(Separator; Rec.Separator)
                 {
@@ -87,6 +115,10 @@ page 5079440 "BET FN EDI Setup"
                 {
                     ToolTip = 'Specifies the number of Tolerance Days for Delivery.';
                     Visible = false;
+                }
+                field("EDI external address"; Rec."EDI external address")
+                {
+                    ToolTip = 'Specifies the external EDI address.';
                 }
             }
             group("Directory Paths")
@@ -321,10 +353,6 @@ page 5079440 "BET FN EDI Setup"
                 {
                     ToolTip = 'Specifies the IN INVRPT number series.';
                 }
-                field("EDI external address"; Rec."EDI external address")
-                {
-                    ToolTip = 'Specifies the external EDI address.';
-                }
                 field("OUT PRICAT-Nos."; Rec."OUT PRICAT-Nos.")
                 {
                     ToolTip = 'Specifies the OUT PRICAT number series.';
@@ -401,37 +429,14 @@ page 5079440 "BET FN EDI Setup"
                 {
                     ToolTip = 'Specifies the INVRPT Message name.';
                 }
-                field("INVRPT Transfer Document Type"; Rec."INVRPT Transfer Document Type")
-                {
-                    ToolTip = 'Specifies the INVRPT Transfer Document Type.';
-                }
-                field("INVRPT Inventory Document Type"; Rec."INVRPT Inventory Document Type")
-                {
-                    ToolTip = 'Specifies the INVRPT Inventory Document Type.';
-                }
-                field("Check BTE Key Sequence"; Rec."Check BTE Key Sequence")
-                {
-                    ToolTip = 'Specifies if the BTE Key Sequence will be checked.';
-                }
                 field("<OUT DESADV Source Type_2>"; Rec."OUT DESADV Source Type")
                 {
                     ToolTip = 'Specifies the OUT DESADV Source Type.';
-                }
-                field("Default EDI Order Type"; Rec."Default EDI Order Type")
-                {
-                    ToolTip = 'Specifies the Default EDI Order Type.';
-                }
-                field("Order Type Consignation"; Rec."Order Type Consignation")
-                {
-                    ToolTip = 'Specifies the Order Type for consignation documents.';
-                }
-                field("Return Reason Consignation"; Rec."Return Reason Consignation")
-                {
-                    ToolTip = 'Specifies the Return Reason for Consignation.';
-                }
-                field("DESADV Return Receipt Flag"; Rec."DESADV Return Receipt Flag")
-                {
-                    ToolTip = 'Specifies the DESADV Return Receipt Flag.';
+                    Enabled = false;
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#29596 Pending removal - Duplicate field.';
+                    ObsoleteTag = '23.3';
                 }
                 field("REMADV Message Name"; Rec."REMADV Message Name")
                 {
