@@ -46,13 +46,11 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
     end;
 
     var
-        GLEntry_GT: Record "G/L Entry";
         InventoryPostingSetup_GT: Record "Inventory Posting Setup";
         InvtSetup_GT: Record "Inventory Setup";
         TempItemEntryRelation_GTT: Record "Item Entry Relation" temporary;
         ItemJnlLine_GT: Record "Item Journal Line";
         Location_GT: Record Location;
-        NoSeriesLine_GT: Record "No. Series Line";
         PostedWhseShptHeader_GT: Record "Posted Whse. Shipment Header";
         PostedWhseShptLine_GT: Record "Posted Whse. Shipment Line";
         TempHandlingSpecification_GT: Record "Tracking Specification" temporary;
@@ -180,14 +178,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
             end;
         end;
 
-        if TransHeader_GT.RecordLevelLocking() then begin
-            NoSeriesLine_GT.LockTable();
-            if NoSeriesLine_GT.Find('+') then;
-            if InvtSetup_GT."Automatic Cost Posting" then begin
-                GLEntry_GT.LockTable();
-                if GLEntry_GT.Find('+') then;
-            end;
-        end;
+        LockTables(InvtSetup_GT."Automatic Cost Posting");
 
         InsertTransShptHeader(TransHeader_GT);
 
@@ -1097,6 +1088,16 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
             TransShptLine_LT.TestField("Variant Code", TransferLine."Variant Code");
             CreateItemJnlLine(TransferLine, TransferShipmentHeader, TransShptLine_LT); // create dummy journal line
             PostWhseJnlLineForReceipt(ItemJnlLine_GT, OriginalQuantity_G, OriginalQuantityBase_G, TempWhseSplitSpecification_GT);
+        end;
+    end;
+
+    local procedure LockTables(AutoCostPosting: Boolean)
+    var
+        GLEntry: Record "G/L Entry";
+    begin
+        if AutoCostPosting then begin
+            GLEntry.LockTable();
+            if GLEntry.FindLast() then;
         end;
     end;
 
