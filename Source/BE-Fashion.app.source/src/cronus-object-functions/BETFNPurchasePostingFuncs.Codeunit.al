@@ -20,6 +20,11 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         PurchPost.Run(PurchaseHeader);
     end;
 
+    procedure SetSupressCommitPurchPost(var PurchPost: Codeunit "Purch.-Post")
+    begin
+        PurchPost.SetSuppressCommit(true);
+    end;
+
     procedure FilterEmptyPurchaseLines(var PurchaseLine_PT: Record "Purchase Line"; PurchaseHeader_PT: Record "Purchase Header")
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";

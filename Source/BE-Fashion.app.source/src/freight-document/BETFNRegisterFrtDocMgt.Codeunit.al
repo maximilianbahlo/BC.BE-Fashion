@@ -242,6 +242,8 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
     var
         PostedWhseShipmentHeader_LT: Record "Posted Whse. Shipment Header";
         WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt";
+        WhsePostShipment: Codeunit "Whse.-Post Shipment";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         WrongFunctionCallErr: Label '[intern] Incorrect function call.';
     begin
         //FreightDocumentLineArchive_PT gefilter auf WA wenn typ Paket, dann N Datensätze, bei Whse Shipment kommt ein DS rein
@@ -249,21 +251,43 @@ codeunit 5407717 "BET FN Register Frt Doc Mgt"
             Error(WrongFunctionCallErr);
 
         Commit();
-        if not WhsePostShipmentFN_LC.Run(WarehouseShipmentLine_PT) then begin
-            FreightDocumentLineArchive_PT.ModifyAll("Error by Posting", true);
-            FreightDocumentLineArchive_PT.ModifyAll("Error Text", CopyStr(GetLastErrorText(), 1, MaxStrLen(FreightDocumentLineArchive_PT."Error Text")));
-        end else begin
-            FreightDocumentLineArchive_PT.ModifyAll("Error by Posting", false);
-            FreightDocumentLineArchive_PT.ModifyAll("Error Text", '');
-            FreightDocumentLineArchive_PT.ModifyAll("Logistic Document posted", true);
 
-            PostedWhseShipmentHeader_LT.Reset();
-            PostedWhseShipmentHeader_LT.SetRange("Whse. Shipment No.", WarehouseShipmentLine_PT."No.");
-            PostedWhseShipmentHeader_LT.SetRange("Posting Date", WorkDate());
-            PostedWhseShipmentHeader_LT.FindLast();
+        if BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then begin
+            // Cronus Warehouse Shipment Posting
+            WhsePostShipment.SetSuppressCommit(true);
+            if not WhsePostShipment.Run(WarehouseShipmentLine_PT) then begin
+                FreightDocumentLineArchive_PT.ModifyAll("Error by Posting", true);
+                FreightDocumentLineArchive_PT.ModifyAll("Error Text", CopyStr(GetLastErrorText(), 1, MaxStrLen(FreightDocumentLineArchive_PT."Error Text")));
+            end else begin
+                FreightDocumentLineArchive_PT.ModifyAll("Error by Posting", false);
+                FreightDocumentLineArchive_PT.ModifyAll("Error Text", '');
+                FreightDocumentLineArchive_PT.ModifyAll("Logistic Document posted", true);
 
-            FreightDocumentLineArchive_PT.ModifyAll("Posted Logistic Document", PostedWhseShipmentHeader_LT."No.");
-        end;
+                PostedWhseShipmentHeader_LT.Reset();
+                PostedWhseShipmentHeader_LT.SetRange("Whse. Shipment No.", WarehouseShipmentLine_PT."No.");
+                PostedWhseShipmentHeader_LT.SetRange("Posting Date", WorkDate());
+                PostedWhseShipmentHeader_LT.FindLast();
+
+                FreightDocumentLineArchive_PT.ModifyAll("Posted Logistic Document", PostedWhseShipmentHeader_LT."No.");
+            end;
+        end else
+            // FN Warehouse Shipment Posting
+            if not WhsePostShipmentFN_LC.Run(WarehouseShipmentLine_PT) then begin
+                FreightDocumentLineArchive_PT.ModifyAll("Error by Posting", true);
+                FreightDocumentLineArchive_PT.ModifyAll("Error Text", CopyStr(GetLastErrorText(), 1, MaxStrLen(FreightDocumentLineArchive_PT."Error Text")));
+            end else begin
+                FreightDocumentLineArchive_PT.ModifyAll("Error by Posting", false);
+                FreightDocumentLineArchive_PT.ModifyAll("Error Text", '');
+                FreightDocumentLineArchive_PT.ModifyAll("Logistic Document posted", true);
+
+                PostedWhseShipmentHeader_LT.Reset();
+                PostedWhseShipmentHeader_LT.SetRange("Whse. Shipment No.", WarehouseShipmentLine_PT."No.");
+                PostedWhseShipmentHeader_LT.SetRange("Posting Date", WorkDate());
+                PostedWhseShipmentHeader_LT.FindLast();
+
+                FreightDocumentLineArchive_PT.ModifyAll("Posted Logistic Document", PostedWhseShipmentHeader_LT."No.");
+            end;
+
         Commit();
     end;
 

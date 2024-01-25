@@ -17,6 +17,11 @@ codeunit 5079340 "BET FN Trans Ord Post Shpt Fct"
         TransferOrderPostShipment.Run(TransferHeader);
     end;
 
+    procedure SetSupressCommitTransferShipment(var TransferOrderPostShipment: Codeunit "TransferOrder-Post Shipment")
+    begin
+        TransferOrderPostShipment.SetSuppressCommit(true);
+    end;
+
     /// <summary>
     /// [fn-core] Show error if cronus posting codeunit is used without suppress commit.
     /// </summary>

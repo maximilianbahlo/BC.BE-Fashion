@@ -28,6 +28,7 @@ codeunit 5079258 "BET FN Install"
         InsertCueSetup();
         SetupReports();
         // InsertJobQueues();  //hotfix 26759
+        AddFashionFeatureKeys()
     end;
 
     local procedure HandleFreshInstall();
@@ -203,5 +204,15 @@ codeunit 5079258 "BET FN Install"
             ReportSelections.Validate("Report ID", ReportID);
             ReportSelections.Insert(true);
         end;
+    end;
+
+    /// <summary>
+    /// Cronus warehouse shipment posting
+    /// </summary>
+    local procedure AddFashionFeatureKeys()
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+    begin
+        BETFNFeatureKeyMgt.CreateCronusWhseShipmentPostingFeatureKey();
     end;
 }

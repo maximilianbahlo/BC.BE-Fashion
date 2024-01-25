@@ -415,7 +415,6 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
             BETFNWarehouseJnlLnBuf.FashionWhsePostingForWhseShipment_FN(PostedWhseShipmentLine, TempTrackingSpecification, IsHandled);
     end;
 
-
     procedure ShowErrorForWrongPostingCodeunit()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";

@@ -90,4 +90,24 @@ codeunit 5407578 "BET FN Feature Mgt Facade"
     internal procedure OnShowTaskLog(BETFNFeatureDataUpdateSts: Record "BET FN Feature Data Update Sts")
     begin
     end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnInitializeFeatureDataUpdateStatus(var BETFNFeatureDataUpdateSts: Record "BET FN Feature Data Update Sts"; var InitializeHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnAfterFeatureEnableConfirmed(var BETFNFeatureKey: Record "BET FN Feature Key")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnAfterFeatureDisableConfirmed(BETFNFeatureKey: Record "BET FN Feature Key")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    internal procedure OnBeforeSetFeatureStatusForOtherCompanies(var BETFNFeatureDataUpdateSts: Record "BET FN Feature Data Update Sts"; var IsHandled: Boolean)
+    begin
+    end;
 }

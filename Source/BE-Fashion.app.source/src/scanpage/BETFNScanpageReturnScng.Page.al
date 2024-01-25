@@ -1147,6 +1147,8 @@ page 5407510 "BET FN Scanpage Return Scng"
         PackageHeader_LT: Record "BET FN Package Header";
         WhseShptLine_LT: Record "Warehouse Shipment Line";
         WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt";
+        WhsePostShipment: Codeunit "Whse.-Post Shipment";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         WhsShipmentAdInform_LP: Page "BET FN Warehouse Shpt Add Info";
         PackWithNoWeight_L: Integer;
         PacketsWithoutWeightTxt: Label 'There are %1 packets without weight.', Comment = '%1';
@@ -1176,12 +1178,23 @@ page 5407510 "BET FN Scanpage Return Scng"
             WhseShptLine_LT.SetRange("No.", WarehouseShipmentHeader_GT."No.");
             WhseShptLine_LT.FindSet();
 
-            Clear(WhsePostShipmentFN_LC);
-            WhsePostShipmentFN_LC.BETFNSetCreateInvoice(true);
-            WhsePostShipmentFN_LC.SetPostingSettings(true);
-            WhsePostShipmentFN_LC.SetPrint(false);
-            WhsePostShipmentFN_LC.Run(WhseShptLine_LT);
-            WhsePostShipmentFN_LC.GetResultMessage();
+            if not BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then begin
+                // FN Warehouse Shipment Posting
+                Clear(WhsePostShipmentFN_LC);
+                WhsePostShipmentFN_LC.BETFNSetCreateInvoice(true);
+                WhsePostShipmentFN_LC.SetPostingSettings(true);
+                WhsePostShipmentFN_LC.SetPrint(false);
+                WhsePostShipmentFN_LC.Run(WhseShptLine_LT);
+                WhsePostShipmentFN_LC.GetResultMessage();
+            end else begin
+                Clear(WhsePostShipment);
+                // BETFNWhsePostShipmentBuffer.BETFNSetCreateInvoice(true); // single instance #todowhs
+                WhsePostShipment.SetPostingSettings(true);
+                WhsePostShipment.SetPrint(false);
+                WhsePostShipment.SetSuppressCommit(true);
+                WhsePostShipment.Run(WhseShptLine_LT);
+                WhsePostShipment.GetResultMessage();
+            end;
 
             ClearValues(0);
         end else

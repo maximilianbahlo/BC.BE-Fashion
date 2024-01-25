@@ -28,6 +28,11 @@ codeunit 5079437 "BET FN Sales Posting Functions"
         SalesPost.Run(SalesHeader);
     end;
 
+    procedure SetSupressCommitSalesPost(var SalesPost: Codeunit "Sales-Post")
+    begin
+        SalesPost.SetSuppressCommit(true);
+    end;
+
     procedure FilterEmptySalesLines(var SalesLine: Record "Sales Line"; SalesHeader: Record "Sales Header")
     var
         FashionSetup: Record "BET FN Fashion Setup";

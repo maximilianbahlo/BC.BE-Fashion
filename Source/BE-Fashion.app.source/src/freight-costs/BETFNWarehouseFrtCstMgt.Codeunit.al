@@ -10,7 +10,13 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
     var
         PostedWhseAdditionalCosts_LT: Record "BET FN Posted Whse Add Cst";
         WhseAdditionalCosts_LT: Record "BET FN Warehouse Add Cst";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeCreatePostedWhseAdditionalCosts(WhseShipmentNo_P, PostedWhseShipmentNo_P, IsHandled);
+        if IsHandled then
+            exit;
+
         WhseAdditionalCosts_LT.Reset();
         WhseAdditionalCosts_LT.SetCurrentKey("Warehouse Shipment No.");
         WhseAdditionalCosts_LT.SetRange("Warehouse Shipment No.", WhseShipmentNo_P);
@@ -769,6 +775,11 @@ codeunit 5079204 "BET FN Warehouse Frt Cst Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeUpdateQtyInInvInPostedWhseAdditionalCostsChange(var SalesLine: Record "Sales Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreatePostedWhseAdditionalCosts(WhseShipmentNo: Code[20]; PostedWhseShipmentNo: Code[20]; var IsHandled: Boolean)
     begin
     end;
 

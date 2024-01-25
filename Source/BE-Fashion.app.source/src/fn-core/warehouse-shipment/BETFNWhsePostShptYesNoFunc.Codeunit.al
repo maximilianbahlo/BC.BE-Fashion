@@ -8,7 +8,9 @@ codeunit 5138660 "BET FN WhsePostShpt YesNo Func"
 
     procedure WhsePostShipmentYesNo_FN(var WhseShptLine_PT: Record "Warehouse Shipment Line"; var HideDialog_P: Boolean; var Invoice_P: Boolean; var IsPosted_P: Boolean)
     var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt";
+        WhsePostShipment: Codeunit "Whse.-Post Shipment";
         CreateInvoice_L: Boolean;
         Invoice_L: Boolean;
         Selection_L: Integer;
@@ -38,14 +40,24 @@ codeunit 5138660 "BET FN WhsePostShpt YesNo Func"
                 CreateInvoice_L := Selection_L in [3];
                 Invoice_L := (Selection_L = 2);
             end;
-        // FN Warenausgangsbuchung
-        WhsePostShipmentFN_LC.BETFNSetCreateInvoice(CreateInvoice_L);
-        WhsePostShipmentFN_LC.SetPostingSettings(Invoice_L);
-        WhsePostShipmentFN_LC.SetPrint(false);
-        WhsePostShipmentFN_LC.Run(WhseShptLine_PT);
-        WhsePostShipmentFN_LC.GetResultMessage();
-        Clear(WhsePostShipmentFN_LC);
 
+        if not BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then begin
+            // FN Warehouse Shipment Posting
+            WhsePostShipmentFN_LC.BETFNSetCreateInvoice(CreateInvoice_L);
+            WhsePostShipmentFN_LC.SetPostingSettings(Invoice_L);
+            WhsePostShipmentFN_LC.SetPrint(false);
+            WhsePostShipmentFN_LC.Run(WhseShptLine_PT);
+            WhsePostShipmentFN_LC.GetResultMessage();
+            Clear(WhsePostShipmentFN_LC);
+        end else begin
+            // BETFNWhsePostShipmentBuffer.BETFNSetCreateInvoice(CreateInvoice_L); // single instance #todowhs
+            WhsePostShipment.SetPostingSettings(Invoice_L);
+            WhsePostShipment.SetPrint(false);
+            WhsePostShipment.SetSuppressCommit(true);
+            WhsePostShipment.Run(WhseShptLine_PT);
+            WhsePostShipment.GetResultMessage();
+            Clear(WhsePostShipment);
+        end;
     end;
 
     procedure IfCombineShipment_FN(WarehouseShipmentLine_PT: Record "Warehouse Shipment Line"): Boolean

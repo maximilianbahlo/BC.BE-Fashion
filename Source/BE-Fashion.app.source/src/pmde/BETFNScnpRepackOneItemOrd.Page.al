@@ -1006,8 +1006,9 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         PackageHeader_LT: Record "BET FN Package Header";
         WhseShptLine_LT: Record "Warehouse Shipment Line";
         WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt";
+        WhsePostShipment: Codeunit "Whse.-Post Shipment";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         PackWithNoWeight_L: Integer;
-
     begin
         if WarehouseShipmentHeader_GT."No." <> '' then begin
             PackageHeader_LT.SetCurrentKey("Shipment No.");
@@ -1031,13 +1032,25 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
             WhseShptLine_LT.SetRange("No.", WarehouseShipmentHeader_GT."No.");
             WhseShptLine_LT.FindSet();
 
-            Clear(WhsePostShipmentFN_LC);
-            WhsePostShipmentFN_LC.BETFNSetCreateInvoice(true);
-            WhsePostShipmentFN_LC.SetPostingSettings(true);
-            WhsePostShipmentFN_LC.SetPrint(true);
-            OnDirectShipmentPostOnBeforeWhsePostShipmentRun(WhsePostShipmentFN_LC, Customer_GT, WarehouseShipmentHeader_GT);
-            WhsePostShipmentFN_LC.Run(WhseShptLine_LT);
-            WhsePostShipmentFN_LC.GetResultMessage();
+            if not BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then begin
+                // FN Warehouse Shipment Posting
+                Clear(WhsePostShipmentFN_LC);
+                WhsePostShipmentFN_LC.BETFNSetCreateInvoice(true);
+                WhsePostShipmentFN_LC.SetPostingSettings(true);
+                WhsePostShipmentFN_LC.SetPrint(true);
+                OnDirectShipmentPostOnBeforeWhsePostShipmentRun(WhsePostShipmentFN_LC, Customer_GT, WarehouseShipmentHeader_GT);
+                WhsePostShipmentFN_LC.Run(WhseShptLine_LT);
+                WhsePostShipmentFN_LC.GetResultMessage();
+            end else begin
+                Clear(WhsePostShipmentFN_LC);
+                // BETFNWhsePostShipmentBuffer.BETFNSetCreateInvoice(true); // single instance #todowhs
+                WhsePostShipment.SetPostingSettings(true);
+                WhsePostShipment.SetPrint(true);
+                OnDirectShipmentPostOnBeforeWhsePostShipmentRunCronus(WhsePostShipment, Customer_GT, WarehouseShipmentHeader_GT);
+                WhsePostShipment.SetSuppressCommit(true);
+                WhsePostShipment.Run(WhseShptLine_LT);
+                WhsePostShipment.GetResultMessage();
+            end;
 
             ClearValues(0);
         end else
@@ -1094,9 +1107,15 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         end;
     end;
 
+
     #region Event Publisher
     [IntegrationEvent(false, false)]
     local procedure OnDirectShipmentPostOnBeforeWhsePostShipmentRun(var BETFNWarehousePostShpt: Codeunit "BET FN Warehouse Post Shpt"; Customer: Record Customer; var WarehouseShipmentHeader: Record "Warehouse Shipment Header");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnDirectShipmentPostOnBeforeWhsePostShipmentRunCronus(var WhsePostShipment: Codeunit "Whse.-Post Shipment"; Customer: Record Customer; var WarehouseShipmentHeader: Record "Warehouse Shipment Header");
     begin
     end;
 

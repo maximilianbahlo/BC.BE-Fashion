@@ -121,6 +121,11 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationDateTag());
         end;
 
+        // Create Cronus Whse Posting feature
+        if not UpgradeTagMgt.HasUpgradeTag(GetCronusWhseShipmentPostingTag()) then begin
+            CreateCronusWhseShipmentPostingFeature();
+            UpgradeTagMgt.SetUpgradeTag(GetCronusWhseShipmentPostingTag());
+        end;
 
         //Remove Creation and Modified fields from Admeas
         if not UpgradeTagMgt.HasUpgradeTag(GetRemoveCreationAndModifiedFieldsFromAdmeasTag()) then begin
@@ -573,7 +578,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         //exit('Be-Fashion-25602-InsertEDIINInterfaceImplementations-20230825');
         exit('Be-Fashion-25603-InsertEDIINInterfaceImplementations-20230828');
     end;
-    #endregion edi interface
+    #endregion edi interface    
 
     #region azure blob storage keys
     local procedure MoveAzBlobStorageKeysToIsolatedStorage()
@@ -1208,6 +1213,24 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         exit('Be-Fashion-29520-UpdateUseFNProductionHandling-20240119');
     end;
     #endregion Update Use FN Production Handling
+
+    #region CronusWhseShipmentPosting
+    local procedure GetCronusWhseShipmentPostingTag(): Code[50]
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+    begin
+        // #20742
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit(BETFNFeatureKeyMgt.GetCronusWhseShipmentPostingFeatureKey());
+    end;
+
+    local procedure CreateCronusWhseShipmentPostingFeature()
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+    begin
+        BETFNFeatureKeyMgt.CreateCronusWhseShipmentPostingFeatureKey();
+    end;
+    #endregion CronusWhseShipmentPosting
 
     // Register the new upgrade tag for new companies when they are created.
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Upgrade Tag", OnGetPerCompanyUpgradeTags, '', false, false)]

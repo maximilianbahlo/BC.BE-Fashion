@@ -8,8 +8,10 @@ codeunit 5138661 "BET FN WhsePostShpt Print Func"
 
     procedure WhsePostShipmentPrint_FN(var WhseShptLine_PT: Record "Warehouse Shipment Line"; HideDialog_P: Boolean; Invoice_P: Boolean; var IsPosted_P: Boolean)
     var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt";
         WhsePostShipYesNoFun_LC: Codeunit "BET FN WhsePostShpt YesNo Func";
+        WhsePostShipment: Codeunit "Whse.-Post Shipment";
         CreateInvoice_L: Boolean;
         Invoice: Boolean;
         Selection: Integer;
@@ -39,14 +41,25 @@ codeunit 5138661 "BET FN WhsePostShpt Print Func"
                 CreateInvoice_L := Selection in [3];
                 Invoice := (Selection = 2);
             end;
-        // FN Warenausgangsbuchung
-        WhsePostShipmentFN_LC.BETFNSetCreateInvoice(CreateInvoice_L);
-        WhsePostShipmentFN_LC.SetPostingSettings(Invoice);
-        WhsePostShipmentFN_LC.SetPrint(true);
-        WhsePostShipmentFN_LC.Run(WhseShptLine_PT);
-        WhsePostShipmentFN_LC.GetResultMessage();
-        Clear(WhsePostShipmentFN_LC);
 
+        if not BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then begin
+            // FN Warehouse Shipment Posting
+            WhsePostShipmentFN_LC.BETFNSetCreateInvoice(CreateInvoice_L);
+            WhsePostShipmentFN_LC.SetPostingSettings(Invoice);
+            WhsePostShipmentFN_LC.SetPrint(true);
+            WhsePostShipmentFN_LC.Run(WhseShptLine_PT);
+            WhsePostShipmentFN_LC.GetResultMessage();
+            Clear(WhsePostShipmentFN_LC);
+        end else begin
+            // Cronus
+            // BETFNWhsePostShipmentBuffer.BETFNSetCreateInvoice(CreateInvoice_L); // single instance #todowhs
+            WhsePostShipment.SetPostingSettings(Invoice);
+            WhsePostShipment.SetPrint(true);
+            WhsePostShipment.SetSuppressCommit(true);
+            WhsePostShipment.Run(WhseShptLine_PT);
+            WhsePostShipment.GetResultMessage();
+            Clear(WhsePostShipment);
+        end;
     end;
 }
 

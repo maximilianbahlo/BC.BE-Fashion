@@ -9,7 +9,7 @@ codeunit 5407863 "BET FN C5765WhsePostShptPrtEH"
     var
         WhsePostShipPrintFunc_LC: Codeunit "BET FN WhsePostShpt Print Func";
     begin
-        // [cronus-object-functions] Warenausgang buchen und drucken mit SuppressCommit. Ersetzt codeunit 5765 "Whse.-Post Shipment + Print".
+        // [cronus-object-functions] Post Warehouse Shipment with SuooressCommit. Replaces codeunit 5765 "Whse.-Post Shipment + Print".
         WhsePostShipPrintFunc_LC.WhsePostShipmentPrint_FN(WhseShptLine, HideDialog, Invoice, IsPosted);
     end;
 }

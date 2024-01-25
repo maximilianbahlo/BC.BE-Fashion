@@ -55,21 +55,33 @@ page 5407578 "BET FN Feature Management"
                     begin
                         case Rec.Enabled of
                             Rec.Enabled::Disabled:
-                                if Rec."Is One Way" then
-                                    Error(OneWayAlreadyEnabledErr);
-                            else begin
-                                if Rec."Is One Way" then
-                                    Confirmed := ConfirmManagement.GetResponse(OneWayWarningMsg, false)
-                                else
-                                    Confirmed := true;
-                                if not Confirmed then
-                                    Error('');
+                                begin
+                                    if Rec."Is One Way" then
+                                        Error(OneWayAlreadyEnabledErr);
 
-                                if not BETFNFeatureMgtFacade.Update(BETFNFeatureDataUpdateSts) then
-                                    Error('');
-                            end;
+                                    // publisher for customer projects
+                                    BETFNFeatureMgtFacade.OnAfterFeatureDisableConfirmed(Rec);
+
+                                    // function that handles disabled fashion features
+                                    BETFNFeatureKeyMgt.HandleOnAfterFeatureDisableConfirmed(Rec);
+                                end;
+                            Rec.Enabled::Enabled:
+                                begin
+                                    if Rec."Is One Way" then
+                                        Confirmed := ConfirmManagement.GetResponse(OneWayWarningMsg, false)
+                                    else
+                                        Confirmed := true;
+                                    if not Confirmed then
+                                        Error('');
+
+                                    BETFNFeatureMgtFacade.OnAfterFeatureEnableConfirmed(Rec);
+
+                                    if not BETFNFeatureMgtFacade.Update(BETFNFeatureDataUpdateSts) then
+                                        Error('');
+                                end;
                         end;
                         UpdateStyle();
+                        BETFNFeatureMgtFacade.AfterValidateEnabled(Rec);
                         CurrPage.Update(true);
                     end;
                 }
@@ -193,6 +205,7 @@ page 5407578 "BET FN Feature Management"
     var
         BETFNFeatureDataUpdateSts: Record "BET FN Feature Data Update Sts";
         BETFNFeatureMgtFacade: Codeunit "BET FN Feature Mgt Facade";
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
         CanCancelScheduling: Boolean;
         CanSchedule: Boolean;
         CanShowLog: Boolean;
