@@ -561,7 +561,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
             BETFNVendorConsgtCondition."Calc Method Fixed Price"::"Purchase Price on Sales Date":
                 begin
-                    ItemVariant.Get(EDIExportEntry_PT."Variant Code"); // has to exist
+                    ItemVariant.Get(EDIExportEntry_PT."Item No.", EDIExportEntry_PT."Variant Code"); // has to exist
                     BETFNPurchasePrCalcFuncs.GetPurchPrice_FN(TempPurchaseLine, EDIExportEntry_PT."Vendor No.", EDIExportEntry_PT."Item No.", ItemVariant, '', EDIExportEntry_PT."Posting Date", '', '');
                     EDIExportEntry_PT."Exp. Direct Unit Cost" := TempPurchaseLine."Direct Unit Cost";
                 end;
