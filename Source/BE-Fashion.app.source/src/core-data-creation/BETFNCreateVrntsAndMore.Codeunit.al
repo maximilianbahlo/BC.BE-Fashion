@@ -36,8 +36,13 @@ codeunit 5079305 "BET FN Create Vrnts And More"
     procedure CreateNewEAN(LastEAN_P: Code[12]): Code[13]
     var
         PZ_L: Code[1];
-        EANString_L: Code[20];
+        EANString_L: Code[13];
+        IsHandled: Boolean;
     begin
+        OnBeforeCreateNewEAN(LastEAN_P, EANString_L, IsHandled);
+        if IsHandled then
+            exit(EANString_L);
+
         EANString_L := LastEAN_P;
         while StrLen(EANString_L) < 12 do EANString_L := '0' + EANString_L;
         PZ_L := Format(StrCheckSum(CopyStr(EANString_L, 1, 12), '131313131313'));
@@ -295,6 +300,11 @@ codeunit 5079305 "BET FN Create Vrnts And More"
 
     [IntegrationEvent(true, false)]
     local procedure OnBeforeInsertEANRecord(EAN_PT: Record "BET FN EAN"; ItemJournalLine_PT: Record "Item Journal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateNewEAN(LastEAN: Code[12]; var EANString: Code[13]; var IsHandled: Boolean)
     begin
     end;
 }

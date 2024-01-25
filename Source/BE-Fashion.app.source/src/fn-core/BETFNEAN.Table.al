@@ -33,14 +33,19 @@ table 5079220 "BET FN EAN"
             trigger OnValidate()
             var
                 LengthInvalidErr: Label 'You have to enter 12 figures. Check digit will be added.';
+                IsHandled: Boolean;
             begin
+                OnValidateEANCode(Rec, xRec, IsHandled);
+                if IsHandled then
+                    exit;
+
                 if Code = '' then begin
                     FashSetup_GT.Get();
                     FashSetup_GT.TestField(FashSetup_GT."EAN Codes");
                     NoSeriesMgmt_GC.InitSeries(FashSetup_GT."EAN Codes", xRec."Vendor Item No.", 0D, Code, "Vendor Item No.");
                 end;
 
-                if StrLen(Code) <> 12 then
+                if (StrLen(Code) <> 12) then
                     Error(LengthInvalidErr)
                 else
                     CreateNewEAN();
@@ -570,6 +575,11 @@ table 5079220 "BET FN EAN"
             exit(true);
 
         exit(false);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnValidateEANCode(var BETFNEAN: Record "BET FN EAN"; var xBETFNEAN: Record "BET FN EAN"; var IsHandled: Boolean)
+    begin
     end;
 }
 
