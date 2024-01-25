@@ -833,6 +833,8 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 PurchLine_LT.Modify();
             until PurchLine_LT.Next() = 0;
             DialogMgt_LC.CloseDialog();  //BEDAV LT 20.04.15
+
+            BETFNOnAfterCancelSelectedLines(PurchHeader_LT);
         end;
     end;
 
@@ -878,6 +880,11 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
 
     [IntegrationEvent(false, false)]
     local procedure BETFNOnCreateItemBeforeTestfields(var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure BETFNOnAfterCancelSelectedLines(PurchaseHeader: Record "Purchase Header")
     begin
     end;
 }
