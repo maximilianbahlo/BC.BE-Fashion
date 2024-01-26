@@ -163,7 +163,13 @@ codeunit 5407732 "BET FN Register Component Prov"
         PurchaseComponentLine_LT: Record "BET FN Purchase Component Line";
         QuantityRest_L: Decimal;
         QuantityToProvideTooLargeErr: Label 'Quantity to provide is too large for component "%1" (colour: %2, size: %3).', Comment = '%1 %2 %3';
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeUpdateComponentLines(ComponentProvidingLine_PT, IsHandled);
+        if IsHandled then
+            exit;
+
         QuantityRest_L := ComponentProvidingLine_PT."Quantity to Provide (Base)";   // beterna MTH 09.10.18
 
         CompProvidingDetailLine_LT.Reset();
@@ -193,6 +199,8 @@ codeunit 5407732 "BET FN Register Component Prov"
 
         if QuantityRest_L > 0 then
             Error(QuantityToProvideTooLargeErr, ComponentProvidingLine_PT."Item No. 2", ComponentProvidingLine_PT.Colour, ComponentProvidingLine_PT.Size);
+
+        OnAfterUpdateComponentLines(ComponentProvidingLine_PT);
     end;
 
     procedure UndoRegistration(ComponentProvidingHeader_PT: Record "BET FN Component Providing Hdr"; AskConfirm_P: Boolean)
@@ -293,6 +301,16 @@ codeunit 5407732 "BET FN Register Component Prov"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertTransferLine(var TransferLine: Record "Transfer Line"; BETFNComponentProvidingLn: Record "BET FN Component Providing Ln")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateComponentLines(BETFNComponentProvidingLn: Record "BET FN Component Providing Ln"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterUpdateComponentLines(BETFNComponentProvidingLn: Record "BET FN Component Providing Ln")
     begin
     end;
 }

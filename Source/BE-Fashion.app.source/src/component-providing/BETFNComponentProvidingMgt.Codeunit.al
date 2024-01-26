@@ -268,6 +268,8 @@ codeunit 5407731 "BET FN Component Providing Mgt"
             ComponentProvidingLine_PT."Balance to Transfer" := ComponentProvidingLine_PT."Quantity to Transfer";
             ComponentProvidingLine_PT."Balance to Transfer (Base)" := ComponentProvidingLine_PT."Quantity to Transfer (Base)";
         end;
+
+        OnAfterUpdateInventoryForOneLine(ComponentProvidingHeader_PT, ComponentProvidingLine_PT);
     end;
 
     local procedure CalculateInventory(ItemNo_P: Code[20]; VariantCode_P: Code[10]; LocationCode_P: Code[10]): Decimal
@@ -470,6 +472,11 @@ codeunit 5407731 "BET FN Component Providing Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCallRegistration(BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr"; AskConfirm: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterUpdateInventoryForOneLine(BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr"; var BETFNComponentProvidingLn: Record "BET FN Component Providing Ln")
     begin
     end;
 }
