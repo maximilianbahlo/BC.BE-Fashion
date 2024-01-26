@@ -98,8 +98,12 @@ codeunit 5079467 "BET FN IN DESADV Mgt"
                 RecordKey_L := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(RecordKey_L));
 
                 if (PreviousRecordKey_L <> '') and EDISetup_LT."Check BTE Key Sequence" then
-                    if not (((PreviousRecordKey_L = ConstKeyInformation_L) and (RecordKey_L = ConstKeyLine_L)) or
-                       ((PreviousRecordKey_L = ConstKeyLine_L) and (RecordKey_L = ConstKeyLine_L)))
+                    if not
+                    (((PreviousRecordKey_L = ConstKeyInformation_L) and (RecordKey_L = ConstKeyVerpac_L)) or //BTEDES VERPAC
+                       ((PreviousRecordKey_L = ConstKeyVerpac_L) and (RecordKey_L = ConstKeyVerpac_L)) or //VERPAC VERPAC
+                       ((PreviousRecordKey_L = ConstKeyVerpac_L) and (RecordKey_L = ConstKeyLine_L)) or //VERPAC DESADV
+                       ((PreviousRecordKey_L = ConstKeyLine_L) and (RecordKey_L = ConstKeyLine_L)) or // DESADV DESADV
+                       ((PreviousRecordKey_L = ConstKeyLine_L) and (RecordKey_L = ConstKeyVerpac_L))) //DESADV VERPAC
                     then begin
                         EDIMgt_LC.FinishEventJournalEntry(EDIEventJournal_LT, FileName_P, true, StrSubstNo(UnexpectedRecordKeyErr, LineIndex_L), Enum::"BET FN EDI Ev. Jnl. Doc. Type"::"IN DESADV");
                         EDIMgt_LC.RollbackImport(Database::"BET FN IN DESADV Header", EDIEventJournal_LT."Event No.");

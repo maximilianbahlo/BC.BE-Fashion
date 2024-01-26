@@ -175,6 +175,8 @@ codeunit 92052 "BET FN EDI IN ORDRSP"
         //[TEARDOWN] Delete GLNs and Participants
         Clear(BETFNGLNVendor);
         BETFNGLNVendor.DeleteAll();
+        Clear(BETFNGLNParticipants);
+        BETFNGLNParticipants.DeleteAll();
     end;
 
     [Test]

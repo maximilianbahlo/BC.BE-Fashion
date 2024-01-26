@@ -1086,6 +1086,24 @@ codeunit 92001 "BET FN Library - Inventory"
         PhysInvtRecordLine.Insert(true);
     end;
 
+    procedure CreateInvtPostingSetup(var InventoryPostingSetup: Record "Inventory Posting Setup"; LocationCode: Code[10]; InventoryPostingGroupCode: Code[20]; InventoryAcc: Code[20]; InventoryAccInterim: Code[20]; WIPAcc: Code[20]; MatVarAcc: Code[20]; CapVarAcc: Code[20]; SubVarAcc: Code[20]; CapOverVarAcc: Code[20]; MfgOverVarAcc: Code[20])
+    begin
+        if not InventoryPostingSetup.Get(LocationCode, InventoryPostingGroupCode) then begin
+            InventoryPostingSetup.Init();
+            InventoryPostingSetup."Location Code" := LocationCode;
+            InventoryPostingSetup."Invt. Posting Group Code" := InventoryPostingGroupCode;
+            InventoryPostingSetup.Validate("Inventory Account", InventoryAcc);
+            InventoryPostingSetup.Validate("Inventory Account (Interim)", InventoryAccInterim);
+            InventoryPostingSetup.Validate("WIP Account", WIPAcc);
+            InventoryPostingSetup.Validate("Material Variance Account", MatVarAcc);
+            InventoryPostingSetup.Validate("Capacity Variance Account", CapVarAcc);
+            InventoryPostingSetup.Validate("Subcontracted Variance Account", SubVarAcc);
+            InventoryPostingSetup.Validate("Cap. Overhead Variance Account", CapOverVarAcc);
+            InventoryPostingSetup.Validate("Mfg. Overhead Variance Account", MfgOverVarAcc);
+            InventoryPostingSetup.Insert();
+        end;
+    end;
+
     procedure CreateShippingUnit(var BETFNShippingUnit: Record "BET FN Shipping Unit")
     begin
         BETFNShippingUnit.Init();

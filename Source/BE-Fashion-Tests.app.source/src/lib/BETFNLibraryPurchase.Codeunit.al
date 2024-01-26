@@ -377,7 +377,7 @@ codeunit 92006 "BET FN Library - Purchase"
     /// <param name="PurchaseHeader"></param>
     procedure CreateWarehouseReceiptFromPurchOrder(var WarehouseReceiptHeader: Record "Warehouse Receipt Header"; var PurchaseHeader: Record "Purchase Header")
     var
-        WwarehouseReceiptLine: Record "Warehouse Receipt Line";
+        WarehouseReceiptLine: Record "Warehouse Receipt Line";
         IsHandled: Boolean;
     begin
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
@@ -387,11 +387,11 @@ codeunit 92006 "BET FN Library - Purchase"
         OnBeforeValidateWarehouseReceiptHeaders(WarehouseReceiptHeader, IsHandled);
         if not IsHandled then begin
 
-            WwarehouseReceiptLine.SetRange("Source Document", WwarehouseReceiptLine."Source Document"::"Purchase Order");
-            WwarehouseReceiptLine.SetRange("Source No.", PurchaseHeader."No.");
-            WwarehouseReceiptLine.FindFirst();
+            WarehouseReceiptLine.SetRange("Source Document", WarehouseReceiptLine."Source Document"::"Purchase Order");
+            WarehouseReceiptLine.SetRange("Source No.", PurchaseHeader."No.");
+            WarehouseReceiptLine.FindFirst();
 
-            WarehouseReceiptHeader.Get(WwarehouseReceiptLine."No.");
+            WarehouseReceiptHeader.Get(WarehouseReceiptLine."No.");
             WarehouseReceiptHeader."Vendor Shipment No." := 'BETFN';
             WarehouseReceiptHeader.Modify();
         end;
