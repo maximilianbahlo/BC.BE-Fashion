@@ -779,6 +779,9 @@ codeunit 5407705 "BET FN Consignment Mgt"
         TempEDIExportEntry_LTT: Record "BET FN EDI Export Entry" temporary;
         ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
         OUTSLSRPTEntryList_LP: Page "BET FN OUT SLSRPT Entry List";
+        FilterPageBuilder: FilterPageBuilder;
+        PageCaptionLbl: Label 'Posting Date Filter Page';
+        FilterPageCaptionLbl: Label 'Posting Date';
     begin
         // Startet die Berchnung der Temp. OUT SLSRPT Liste aus dem EK-Rechnungsbeleg/EK-Gutschriftsbeleg heraus
         Clear(ConsignmentMgt_LC);
@@ -787,6 +790,17 @@ codeunit 5407705 "BET FN Consignment Mgt"
         Clear(OUTSLSRPTEntryList_LP);
         OUTSLSRPTEntryList_LP.SetTempRecord(TempEDIExportEntry_LTT);
         OUTSLSRPTEntryList_LP.LookupMode(true);
+
+        Clear(FilterPageBuilder);
+        FilterPageBuilder.AddRecord(FilterPageCaptionLbl, TempEDIExportEntry_LTT);
+        FilterPageBuilder.AddField(FilterPageCaptionLbl, TempEDIExportEntry_LTT."Posting Date", '-CM..CM');
+        FilterPageBuilder.PageCaption := PageCaptionLbl;
+        if FilterPageBuilder.RunModal() then begin
+            TempEDIExportEntry_LTT.Reset();
+            TempEDIExportEntry_LTT.SetView(FilterPageBuilder.GetView(FilterPageCaptionLbl));
+            OUTSLSRPTEntryList_LP.SetTableView(TempEDIExportEntry_LTT);
+        end;
+
         if OUTSLSRPTEntryList_LP.RunModal() = Action::LookupOK then begin
             OUTSLSRPTEntryList_LP.GetFocusTempRec(TempEDIExportEntry_LTT);
             ConsignmentMgt_LC.StartCallFromPurchDocuments(PurchaseHeader_PT, TempEDIExportEntry_LTT, false, false);
