@@ -361,7 +361,7 @@ table 5079234 "BET FN Store Mgt Cue"
         field(95; "Whse. Rcpt. from Purch. Orders"; Integer)
         {
             CalcFormula = count("Warehouse Receipt Header" where("Location Code" = field("Location Filter"),
-                                                                "BET FN Source Type" = const(Database::"Purchase Line")));
+                                                                "BET FN Source Type" = filter('39|5079481'))); // Purchase Line & INDESADV Header
             Caption = 'Receipts - Purchase Orders';
             Editable = false;
             FieldClass = FlowField;
