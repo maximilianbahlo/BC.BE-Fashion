@@ -18,12 +18,15 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         DetailLineNo_L: Integer;
         LineNo_L: Integer;
         CreateMaterialResourcingTxt: Label 'Create Material Resourcing';
+        IsHandled: boolean;
     begin
 
-        ComponentProvidingHeader_PT.TestField("No.");
-        ComponentProvidingHeader_PT.TestField("Vendor No.");
-        ComponentProvidingHeader_PT.TestField("Providing Registered", false);
-
+        OnBeforeCheckCompProvHeader(ComponentProvidingHeader_PT, IsHandled);
+        IF not IsHandled then begin
+            ComponentProvidingHeader_PT.TestField("No.");
+            ComponentProvidingHeader_PT.TestField("Vendor No.");
+            ComponentProvidingHeader_PT.TestField("Providing Registered", false);
+        end;
         PurchaseComponentLine_LT.Reset();
         PurchaseComponentLine_LT.SetCurrentKey("Vendor Component Location Code", "In Providing Document");
         PurchaseComponentLine_LT.FilterGroup(2);
@@ -477,6 +480,11 @@ codeunit 5407731 "BET FN Component Providing Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterUpdateInventoryForOneLine(BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr"; var BETFNComponentProvidingLn: Record "BET FN Component Providing Ln")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckCompProvHeader(BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr"; var IsHandled: Boolean)
     begin
     end;
 }
