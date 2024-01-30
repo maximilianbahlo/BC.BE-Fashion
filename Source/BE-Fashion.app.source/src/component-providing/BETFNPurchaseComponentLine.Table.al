@@ -535,6 +535,8 @@ table 5407831 "BET FN Purchase Component Line"
     end;
 
     local procedure InitOutstandingQty()
+    var
+        IsHandled: Boolean;
     begin
         // beterna CLI 16.04.2019...
         // statt:
@@ -560,8 +562,12 @@ table 5407831 "BET FN Purchase Component Line"
 
         if "Purchase Outstanding Qty." = 0 then begin
             "Outstanding Quantity" := 0;
-            if (("Quantity Provided" <> 0) or ("Consumed Quantity" <> 0)) then
-                "Quantity Provided not Consumed" := 0;
+
+            IsHandled := false;
+            OnBeforeResetQtyProvNotConsumed(Rec, IsHandled);
+            if not IsHandled then
+                if (("Quantity Provided" <> 0) or ("Consumed Quantity" <> 0)) then
+                    "Quantity Provided not Consumed" := 0;
         end;
 
         "Component Quantity (Base)" := CalcBaseQty("Component Quantity");
@@ -673,6 +679,11 @@ table 5407831 "BET FN Purchase Component Line"
                 exit(true)
             else
                 exit(false);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeResetQtyProvNotConsumed(var BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line"; var IsHandled: Boolean)
+    begin
     end;
 }
 
