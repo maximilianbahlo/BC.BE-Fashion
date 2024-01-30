@@ -240,6 +240,7 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
         SalesLine: Record "Sales Line";
         Header: Variant;
         Line: Variant;
+        IsHandled: Boolean;
     begin
         // beterna SKe 19.07.2021
         if (CurrLineWithPrice.GetTableNo() = Database::"Sales Line") then begin
@@ -250,7 +251,9 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
                 SalesLine."Line Discount %" := SalesHeader."BET FN Whole Discount Pctg";
                 Line := SalesLine;
                 CurrLineWithPrice.SetLine(Enum::"Price Type"::Sale, Line);
-                exit(true);
+                OnBeforeSetWholeDiscountExit(TempPriceListLine, CurrLineWithPrice, SalesHeader, SalesLine, IsHandled);
+                IF Not IsHandled then
+                    exit(true);
             end;
         end;
         exit(false);
@@ -370,6 +373,11 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetSalesPriceV16(var SalesLine: Record "Sales Line"; CustomerCode: Code[20]; ItemNo: Code[20]; ItemVariant: Record "Item Variant"; CurrencyCode: Code[10]; Season: Code[10]; CustomerPriceGroupCode: Code[10]; PriceDate: Date; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetWholeDiscountExit(var TempPriceListLine: Record "Price List Line" temporary; var CurrLineWithPrice: Interface Microsoft.Pricing.PriceList."Line With Price"; SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     begin
     end;
 }
