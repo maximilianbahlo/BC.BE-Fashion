@@ -275,6 +275,8 @@ codeunit 5407732 "BET FN Register Component Prov"
                 PurchaseComponentLine_LT.TestField("Item No.", ComponentProvidingLine_LT."Item No.");
                 PurchaseComponentLine_LT.TestField("Variant Code", ComponentProvidingLine_LT."Variant Code");
 
+                OnBeforeCancelRegistrationSingleLine(PurchaseComponentLine_LT);
+
                 if PurchaseComponentLine_LT."Quantity Provided" <> 0 then begin
                     PurchaseComponentLine_LT.Validate("Quantity Provided", PurchaseComponentLine_LT."Quantity Provided" - CompProvidingDetailLine_LT."Quantity Provided");
                     if PurchaseComponentLine_LT."Quantity Provided" < 0 then
@@ -311,6 +313,11 @@ codeunit 5407732 "BET FN Register Component Prov"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterUpdateComponentLines(BETFNComponentProvidingLn: Record "BET FN Component Providing Ln")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCancelRegistrationSingleLine(var BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line")
     begin
     end;
 }
