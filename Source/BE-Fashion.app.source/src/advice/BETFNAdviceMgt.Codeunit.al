@@ -1064,8 +1064,13 @@ codeunit 5079203 "BET FN Advice Mgt"
         PurchaseLine_LT: Record "Purchase Line";
         ValueEntry_LT: Record "Value Entry";
         UnitCostLCY_L: Decimal;
+        IsHandled: Boolean;
         NoPurchaseLineFoundErr: Label 'No purchase line found for item %1, colour %2, size run %3, size %4 order %5 %6.', Comment = '%1: item, %2: colour, %3: size run, %4: size, %5: order, %6: order';
     begin
+        OnBeforeGetUnitCostLCY(Orderno_P, ItemNo_P, VariantCode_P, UnitCostLCY_L, IsHandled);
+        if IsHandled then
+            exit(UnitCostLCY_L);
+
         //BEDAV FD 15.03.16 Umstellung von Einzelattributen auf Variante
         ItemVariant_LT.Get(ItemNo_P, VariantCode_P); //BEDAV FD 15.03.16
 
@@ -1421,6 +1426,11 @@ codeunit 5079203 "BET FN Advice Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertReceiptDifferences(var ReceiptDifferences: Record "BET FN Receipt Difference"; ItemLedgerEntry: Record "Item Ledger Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetUnitCostLCY(OrderNo: Code[20]; ItemNo: Code[20]; VariantCode: Code[10]; var UnitCostLCY: Decimal; var IsHandled: Boolean)
     begin
     end;
 }
