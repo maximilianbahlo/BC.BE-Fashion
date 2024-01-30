@@ -18,7 +18,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
 
     local procedure "Code"(var TransferHeader: Record "Transfer Header")
     var
-        InTransitQtyExitsErr: Label 'Transfer Order %1 cannot be cancelled because there are quantites in transit!', Comment = '%1: Transfer order no';
+        InTransitQtyExitsErr: Label 'Transfer Order %1 cannot be cancelled because there are quantities in transit!', Comment = '%1: Transfer order no';
         NotRejectedErr: Label 'Transfer Order Type %1 cannot be cancelled.', Comment = '%1: Transfer order type';
     begin
         if CheckTransferOrderInTransitQtyExists(TransferHeader) then
@@ -37,7 +37,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
     end;
 
     /// <summary>
-    /// Will Reject an released and not posted Transfer Order created from the Item Request. Rejects the lines and quantity that are specified in the item request document but not foundable in the transfer order. If there is no diffrence, the whole transfer order will be rejected.
+    /// Will Reject an released and not posted Transfer Order created from the Item Request. Rejects the lines and quantity that are specified in the item request document but not findable in the transfer order. If there is no difference, the whole transfer order will be rejected.
     /// </summary>
     /// <param name="TransferHeader"></param>
     local procedure RejectItemRequest(var TransferHeader: Record "Transfer Header"; isCompleteReject: Boolean)
@@ -113,7 +113,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
         end;
         BETFNDialogMgt.CloseDialog();
 
-        // forwarding canceld qty if specified
+        // forwarding canceled qty if specified
         if CheckForwardingIsActiv() then
             ForwardingCanceledItemRequestQty(BETFNItemRequestHeader, TransferHeader);
 
@@ -161,7 +161,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
                     NewTransferFromLocationCode := BETFNItemRequestLine."Transfer-from Code";
                 end;
 
-                // buffer modified item request lines to create new transfer order(s) and forward the canceled qties
+                // buffer modified item request lines to create new transfer order(s) and forward the canceled quantities
                 if BETFNItemRequestLine.Quantity = BETFNItemRequestLine."Canceled Quantity" then begin
                     BETFNItemRequestLine.LockTable();
                     BETFNItemRequestLine."Transfer-from Code" := NewTransferFromLocationCode;
@@ -237,13 +237,20 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
                 TempBETFNItemRequestLineBuffer.SetRange("Transfer-from Code", TempLocationBuffer.Code);
                 BETFNItemRequestProcess.CreateTransferOrder(BETFNItemRequestHeader, TempBETFNItemRequestLineBuffer, true);
 
-                // Set Modfied Target-Fields from Buffer in real table
-                BETFNItemRequestLineNew.Get(TempBETFNItemRequestLineBuffer."Document No.", TempBETFNItemRequestLineBuffer."Line No.");
-                BETFNItemRequestLineNew."Target Type" := TempBETFNItemRequestLineBuffer."Target Type";
-                BETFNItemRequestLineNew."Target No." := TempBETFNItemRequestLineBuffer."Target No.";
-                BETFNItemRequestLineNew."Target Line No." := TempBETFNItemRequestLineBuffer."Target Line No.";
-                BETFNItemRequestLineNew.Modify();
-
+                // Set modified Target-Fields from Buffer in real table for any line
+                TempBETFNItemRequestLineBuffer.Reset();
+                TempBETFNItemRequestLineBuffer.SetRange("Document No.", TempBETFNItemRequestLineBuffer."Document No.");
+                if TempBETFNItemRequestLineBuffer.FindSet() then
+                    repeat
+                        BETFNItemRequestLineNew.Get(TempBETFNItemRequestLineBuffer."Document No.", TempBETFNItemRequestLineBuffer."Line No.");
+                        BETFNItemRequestLineNew."Outstanding Quantity" := BETFNItemRequestLineNew.Quantity
+                                                                        - BETFNItemRequestLineNew."Quantity Shipped"
+                                                                        - BETFNItemRequestLineNew."Quantity Received";
+                        BETFNItemRequestLineNew."Target Type" := TempBETFNItemRequestLineBuffer."Target Type";
+                        BETFNItemRequestLineNew."Target No." := TempBETFNItemRequestLineBuffer."Target No.";
+                        BETFNItemRequestLineNew."Target Line No." := TempBETFNItemRequestLineBuffer."Target Line No.";
+                        BETFNItemRequestLineNew.Modify();
+                    until TempBETFNItemRequestLineBuffer.Next() = 0;
             until TempLocationBuffer.Next() = 0;
     end;
 
@@ -267,113 +274,6 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
         BETFNTransOrderRejection."Source No." := TransferHeader."BET FN Source No";
         BETFNTransOrderRejection.Insert();
     end;
-
-    /// <summary>
-    /// Delete the Transfer Order if there is no Transit Qty and Cancel the Item Request Lines depending on it. 
-    /// </summary>
-    /// <param name="TransferHeader"></param>
-    /// <param name="IsForwarding">Specifies if the transfer order is deleted because it was forwarded or definitely rejected.</param>
-    // local procedure DeleteTransferOrderWithoutInTransitInventory(var TransferHeader: Record "Transfer Header"; IsForwarding: Boolean)
-    // var
-    //     BETFNItemRequestHeader: Record "BET FN Item Request Header";
-    //     BETFNItemRequestLine: Record "BET FN Item Request Line";
-    //     TransferLine: Record "Transfer Line";
-    // begin
-    //     if not IsForwarding then begin
-    //         // transfer order is deleted as a result of a rejection process
-    //         // rejection: qties must be cancelled
-    //         // forwarding: qties must not be cancelled because they are contained in a new transfer order
-    //         // Cancel remaining quantities on item request line
-    //         TransferLine.Reset();
-    //         TransferLine.SetRange("Document No.", TransferHeader."No.");
-    //         TransferLine.SetRange("Derived From Line No.", 0);
-    //         TransferLine.SetRange("Qty. in Transit", 0);
-    //         if TransferLine.FindSet() then
-    //             repeat
-    //                 CancelRemQtyOnSingleItemRequLine(TransferLine);
-    //             until TransferLine.Next() = 0;
-    //     end else begin
-    //         // Reset "Transfer-from-Code"
-    //         BETFNItemRequestLine.Reset();
-    //         BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
-    //         BETFNItemRequestLine.SetRange("Transfer-from Code", TransferHeader."Transfer-from Code");
-    //         BETFNItemRequestLine.LockTable();
-    //         BETFNItemRequestLine.ModifyAll("Transfer-from Code", '');
-    //     end;
-    //     TransferHeader.Delete(true);
-    // end;
-
-    // local procedure CancelRemainingQtiesOnShippedLinesAndDelAllOtherLines(var TransferHeader: Record "Transfer Header"; CancelQtyOnSourceLine: Boolean)
-    // var
-    //     TransferLine: Record "Transfer Line";
-    //     TransferLine2: Record "Transfer Line";
-    // begin
-    //     // Reduce quantity for all transfer lines currently in transit
-    //     TransferLine.Reset();
-    //     TransferLine.SetRange("Document No.", TransferHeader."No.");
-    //     TransferLine.SetRange("Derived From Line No.", 0);
-    //     TransferLine.SetFilter("Qty. in Transit", '>0');
-    //     if TransferLine.FindSet() then
-    //         repeat
-    //             TransferLine2.LockTable();
-    //             TransferLine2.Get(TransferLine."Document No.", TransferLine."Line No.");
-    //             if CancelQtyOnSourceLine then
-    //                 CancelRemQtyOnSingleItemRequLine(TransferLine2);
-    //             TransferLine2.Validate("Qty. to Ship", 0);
-    //             TransferLine2.Validate(Quantity, TransferLine2."Quantity Shipped");
-    //             TransferLine2.Modify();
-    //         until TransferLine.Next() = 0;
-
-
-    //     if TransferLine.FindSet() then
-    //         repeat
-    //             CancelRemQtyOnSingleItemRequLine(TransferLine);
-    //         until TransferLine.Next() = 0;
-
-    //     // Delete all transfer lines with no qty in transit
-    //     TransferLine.Reset();
-    //     TransferLine.SetRange("Document No.", TransferHeader."No.");
-    //     TransferLine.SetRange("Derived From Line No.", 0);
-    //     TransferLine.SetRange("Qty. in Transit", 0);
-    //     if TransferLine.FindSet() then
-    //         repeat
-    //             CancelRemQtyOnSingleItemRequLine(TransferLine);
-    //         until TransferLine.Next() = 0;
-    //     TransferLine.LockTable();
-    //     if not TransferLine.IsEmpty() then
-    //         TransferLine.DeleteAll(true);
-    // end;
-
-    // local procedure CancelRemQtyOnSingleItemRequLine(TransferLine: Record "Transfer Line")
-    // var
-    //     BETFNItemRequestLine: Record "BET FN Item Request Line";
-    // begin
-    //     BETFNItemRequestLine.LockTable();
-    //     if BETFNItemRequestLine.Get(TransferLine."BET FN Source No", TransferLine."BET FN Source Line No") then
-    //         if BETFNItemRequestLine."Outstanding Quantity" > 0 then begin
-    //             BETFNItemRequestLine."Canceled Quantity" := BETFNItemRequestLine."Canceled Quantity" + TransferLine."Outstanding Quantity";
-    //             BETFNItemRequestLine."Outstanding Quantity" := BETFNItemRequestLine."Outstanding Quantity" - BETFNItemRequestLine."Canceled Quantity";
-    //             BETFNItemRequestLine."Cancel Reason Code" := TransferLine."BET FN Cancel Reason Code";
-    //             BETFNItemRequestLine."Transfer-from Code" := '';
-    //             BETFNItemRequestLine.Validate(Canceled, true);
-    //             BETFNItemRequestLine.Modify();
-
-    //             SetCanceledOnItemRequestHeader(BETFNItemRequestLine."Document No.");
-    //         end;
-    // end;
-
-    // local procedure SetCanceledOnItemRequestHeader(DocumentNo: Code[20])
-    // var
-    //     BETFNItemRequestHeader: record "BET FN Item Request Header";
-    // begin
-    //     if ItemRequestHeaderRead then
-    //         exit;
-    //     BETFNItemRequestHeader.LockTable();
-    //     BETFNItemRequestHeader.Get(DocumentNo);
-    //     BETFNItemRequestHeader.Canceled := true;
-    //     BETFNItemRequestHeader.Modify();
-    //     ItemRequestHeaderRead := true;
-    // end;
 
     #region Checks
     local procedure CheckForwardingIsActiv(): Boolean
@@ -418,7 +318,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
         BETFNItemRequestLine: Record "BET FN Item Request Line";
         TransferLine: Record "Transfer Line";
         ErrorInfo: ErrorInfo;
-        ErrorTitelLbl: Label 'Rejection required!';
+        ErrorTitleLbl: Label 'Rejection required!';
         RejectLbl: Label 'Reject';
         ItemRequestErrorMsg: Label 'The Quantity on Transfer Lines differs from the quantity on Item Request Lines.\\Please Reject the Quantity first or modify the lines again.';
     begin
@@ -435,7 +335,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
                     repeat
                         if TransferLine.Get(BETFNItemRequestLine."Target No.", BETFNItemRequestLine."Target Line No.") then
                             if BETFNItemRequestLine.Quantity - BETFNItemRequestLine."Canceled Quantity" <> TransferLine.Quantity then begin
-                                ErrorInfo.Title := ErrorTitelLbl;
+                                ErrorInfo.Title := ErrorTitleLbl;
                                 ErrorInfo.Message := StrSubstNo(ItemRequestErrorMsg);
                                 ErrorInfo.SystemId := TransferHeader.SystemId;
                                 ErrorInfo.AddAction(RejectLbl, Codeunit::"BET FN Rej. Transfer Order Mgt", 'RejectTransferOrderFromErrorHandling');
@@ -473,7 +373,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
         if not TransferLine.IsEmpty() then
             exit(true);
 
-        // Check Outst. Qty
+        // Check Outstanding Qty
         TransferLine.Reset();
         TransferLine.SetRange("Document No.", TransferHeader."No.");
         TransferLine.SetFilter("Outstanding Quantity", '>0');

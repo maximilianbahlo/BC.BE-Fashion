@@ -83,7 +83,7 @@ codeunit 92032 "BET FN Item Request"
         BETFNLibraryItemRequest.CreateItemRequest(BETFNItemRequestHeader, '', false, IsCreated);
 
         // [WHEN] Archiv item Request is active 
-        GetSetup();
+        GetItemRequestSetup();
         BETFNItemRequestSetup."Archive Document" := true;
         BETFNItemRequestSetup.Modify();
 
@@ -107,7 +107,7 @@ codeunit 92032 "BET FN Item Request"
         BETFNLibraryItemRequest.CreateItemRequest(BETFNItemRequestHeader, '', false, IsCreated);
 
         // [WHEN] Archiv item Request is not active
-        GetSetup();
+        GetItemRequestSetup();
         BETFNItemRequestSetup."Archive Document" := false;
         BETFNItemRequestSetup.Modify();
 
@@ -132,7 +132,7 @@ codeunit 92032 "BET FN Item Request"
         BETFNLibraryItemRequest.CreateItemRequest(BETFNItemRequestHeader, '', false, IsCreated);
 
         // [WHEN] Archiv item Request is active
-        GetSetup();
+        GetItemRequestSetup();
         BETFNItemRequestSetup."Archive Document" := true;
         BETFNItemRequestSetup.Modify();
 
@@ -239,7 +239,7 @@ codeunit 92032 "BET FN Item Request"
         BETFNLibraryItemRequest.PostShipTransferOrder(BETFNItemRequestHeader, true);
 
         // [THEN] Quantity fields are updated in item request 
-        BETFNLibraryItemRequest.VerifytItemRequestQtyAfterTransOrdPost(BETFNItemRequestHeader, false);
+        BETFNLibraryItemRequest.VerifyItemRequestQtyAfterTransOrdPost(BETFNItemRequestHeader, false);
     end;
 
     [Test]
@@ -267,7 +267,7 @@ codeunit 92032 "BET FN Item Request"
         BETFNLibraryItemRequest.PostReceiveTransferOrder(BETFNItemRequestHeader, true);
 
         // [THEN] Quantity fields are updated in Item Request 
-        BETFNLibraryItemRequest.VerifytItemRequestQtyAfterTransOrdPost(BETFNItemRequestHeader, false);
+        BETFNLibraryItemRequest.VerifyItemRequestQtyAfterTransOrdPost(BETFNItemRequestHeader, false);
     end;
 
     [Test]
@@ -296,7 +296,7 @@ codeunit 92032 "BET FN Item Request"
         BETFNLibraryItemRequest.PostShipTransferOrder(BETFNItemRequestHeader, false);
 
         // [THEN] Quantity fields are updated in Item Request 
-        BETFNLibraryItemRequest.VerifytItemRequestQtyAfterTransOrdPost(BETFNItemRequestHeader, true);
+        BETFNLibraryItemRequest.VerifyItemRequestQtyAfterTransOrdPost(BETFNItemRequestHeader, true);
     end;
 
     [Test]
@@ -327,18 +327,23 @@ codeunit 92032 "BET FN Item Request"
         BETFNLibraryItemRequest.PostReceiveTransferOrder(BETFNItemRequestHeader, false);
 
         // [THEN] Quantity fields are updated in Item Request 
-        BETFNLibraryItemRequest.VerifytItemRequestQtyAfterTransOrdPost(BETFNItemRequestHeader, true);
+        BETFNLibraryItemRequest.VerifyItemRequestQtyAfterTransOrdPost(BETFNItemRequestHeader, true);
     end;
 
     [Test]
     [HandlerFunctions('StrMenuHandler,ConfirmHandler')]
-    procedure UpdateItemRequestOnTransferRejectionDefinitivelyAll()
+    procedure UpdateItemRequestOnTransferRejectionAll()
     var
         BETFNItemRequestHeader: Record "BET FN Item Request Header";
     begin
         // [FEATURE] [item-request]
         // [SCENARIO] Updates the item request when a transfer order is rejected with all qty.
         Initialize();
+
+        // [GIVEN] Unset Forwarding
+        GetItemRequestSetup();
+        BETFNItemRequestSetup."Forward Cancel Transfer Order" := false;
+        BETFNItemRequestSetup.Modify();
 
         // [GIVEN] Create Item Request.
         IsCreated := false;
@@ -349,14 +354,14 @@ codeunit 92032 "BET FN Item Request"
         BETFNLibraryItemRequest.CreateTransferOrdersFromItemRequest(BETFNItemRequestHeader);
 
         // [WHEN] Transfer Orders canceled (definitively with all qty).
-        BETFNLibraryItemRequest.RejectTransferOrder(BETFNItemRequestHeader, true, true);
+        BETFNLibraryItemRequest.RejectTransferOrder(BETFNItemRequestHeader, true);
 
         // [THEN] Quantity fields updated in Item Request.
-        BETFNLibraryItemRequest.VerifytItemRequestQtyAfterTransOrdRejection(BETFNItemRequestHeader, true);
+        BETFNLibraryItemRequest.VerifyItemRequestQtyAfterTransOrdRejection(BETFNItemRequestHeader, false);
     end;
 
     [Test]
-    [HandlerFunctions('StrMenuHandler')]
+    [HandlerFunctions('StrMenuHandler,ConfirmHandler')]
     procedure UpdateItemRequestOnTransferRejectionAndForwardAll()
     var
         BETFNItemRequestHeader: Record "BET FN Item Request Header";
@@ -366,6 +371,11 @@ codeunit 92032 "BET FN Item Request"
         // and forwarded to a new transfer-from-location with all qty.
         Initialize();
 
+        // [GIVEN] Set Forwarding
+        GetItemRequestSetup();
+        BETFNItemRequestSetup."Forward Cancel Transfer Order" := true;
+        BETFNItemRequestSetup.Modify();
+
         // [GIVEN] Create Item Request.
         IsCreated := false;
         BETFNLibraryItemRequest.CreateItemRequest(BETFNItemRequestHeader, '', false, IsCreated);
@@ -374,21 +384,24 @@ codeunit 92032 "BET FN Item Request"
         StrMenuHandlerChoice := 1;
         BETFNLibraryItemRequest.CreateTransferOrdersFromItemRequest(BETFNItemRequestHeader);
 
-        // [WHEN] Transfer Orders canceled (reject and forward qith all qty).
-        BETFNLibraryItemRequest.RejectTransferOrder(BETFNItemRequestHeader, false, true);
+        // [WHEN] Transfer Orders canceled (reject and forward with all qty).
+        BETFNLibraryItemRequest.RejectTransferOrder(BETFNItemRequestHeader, true);
 
         // [THEN] Quantity fields updated in Item Request.
-        BETFNLibraryItemRequest.VerifytItemRequestQtyAfterTransOrdRejection(BETFNItemRequestHeader, false);
+        BETFNLibraryItemRequest.VerifyItemRequestQtyAfterTransOrdRejection(BETFNItemRequestHeader, true);
+
+        // [THEN] New Transfer Order created
+        BETFNLibraryItemRequest.VerifyTransferOrder(BETFNItemRequestHeader);
     end;
 
     [Test]
     [HandlerFunctions('StrMenuHandler')]
-    procedure TransferRejectionFailsDefinitivelyWithShipQty()
+    procedure TransferRejectionFailsWithShipQty()
     var
         BETFNItemRequestHeader: Record "BET FN Item Request Header";
     begin
         // [FEATURE] [item-request]
-        // [SCENARIO] Updates the item request when transfer order rejects definitively
+        // [SCENARIO] Updates the item request when transfer order rejects 
         //  with shipped Qty. 
         Initialize();
 
@@ -405,11 +418,11 @@ codeunit 92032 "BET FN Item Request"
         BETFNLibraryItemRequest.PostShipTransferOrder(BETFNItemRequestHeader, false);
 
         // [THEN] Transfer Order can't get rejected (definitively)
-        asserterror BETFNLibraryItemRequest.RejectTransferOrder(BETFNItemRequestHeader, true, true);
+        asserterror BETFNLibraryItemRequest.RejectTransferOrder(BETFNItemRequestHeader, true);
     end;
 
     [Test]
-    [HandlerFunctions('StrMenuHandler')]
+    [HandlerFunctions('StrMenuHandler,ConfirmHandler')]
     procedure UpdateItemRequestOnTransferRejectionAndForwardWithShipQty()
     var
         BETFNItemRequestHeader: Record "BET FN Item Request Header";
@@ -419,6 +432,11 @@ codeunit 92032 "BET FN Item Request"
         // and forward order to another location with shipped Qty. 
         Initialize();
 
+        // [GIVEN] Set Forwarding
+        GetItemRequestSetup();
+        BETFNItemRequestSetup."Forward Cancel Transfer Order" := true;
+        BETFNItemRequestSetup.Modify();
+
         // [GIVEN] Create Item Request.
         IsCreated := false;
         BETFNLibraryItemRequest.CreateItemRequest(BETFNItemRequestHeader, '', false, IsCreated);
@@ -427,65 +445,37 @@ codeunit 92032 "BET FN Item Request"
         StrMenuHandlerChoice := 1;
         BETFNLibraryItemRequest.CreateTransferOrdersFromItemRequest(BETFNItemRequestHeader);
 
-        // [GIVEN] Transfer Orders are shipped.
+        // [WHEN] Update total quantity on Transfer Order 
+        BETFNLibraryItemRequest.UpdateTotalQtyOnTransferOrder(BETFNItemRequestHeader);
+
+        // [WHEN] Transfer Order get rejected (and forward)
+        BETFNLibraryItemRequest.RejectTransferOrder(BETFNItemRequestHeader, true);
+
+        // [WHEN] Transfer Orders are shipped.
         StrMenuHandlerChoice := 1;
         BETFNLibraryItemRequest.PostShipTransferOrder(BETFNItemRequestHeader, false);
 
-        // [WHEN] Transfer Order get rejected (and forward)
-        BETFNLibraryItemRequest.RejectTransferOrder(BETFNItemRequestHeader, false, true);
-
         // [THEN] Quantity fields updated in Item Request.
-        BETFNLibraryItemRequest.VerifytItemRequestQtyAfterTransOrdRejection(BETFNItemRequestHeader, false);
+        BETFNLibraryItemRequest.VerifyItemRequestQtyAfterTransOrdRejection(BETFNItemRequestHeader, true);
     end;
 
-    //TODO This test is removed for now because the Item Request logic has been completely changed. Will be redone in the future.
-    // [Test]
-    // [HandlerFunctions('StrMenuHandler,ConfirmHandler')]
-    // procedure UpdateItemRequestOnTransferRejectionDefinitivelyWithReceiveQty()
-    // var
-    //     BETFNItemRequestHeader: Record "BET FN Item Request Header";
-    // begin
-    //     // [FEATURE] [item-request]
-    //     // [SCENARIO] Updates the item request when transfer order rejects definitively
-    //     // with received Qty. 
-    //     Initialize();
-
-    //     // [GIVEN] Dont delete transfer order after posted subset.
-    //     BETFNLibraryItemRequest.SetCompleteTransferOrder(false);
-
-    //     // [GIVEN] Create Item Request.
-    //     IsCreated := false;
-    //     BETFNLibraryItemRequest.CreateItemRequest(BETFNItemRequestHeader, '', false, IsCreated);
-
-    //     // [GIVEN] Create Transfer Orders from Item Request.
-    //     StrMenuHandlerChoice := 1;
-    //     BETFNLibraryItemRequest.CreateTransferOrdersFromItemRequest(BETFNItemRequestHeader);
-
-    //     // [GIVEN] Transfer Orders are shipped and received.
-    //     StrMenuHandlerChoice := 1;
-    //     BETFNLibraryItemRequest.PostShipTransferOrder(BETFNItemRequestHeader, false);
-    //     StrMenuHandlerChoice := 2;
-    //     BETFNLibraryItemRequest.PostReceiveTransferOrder(BETFNItemRequestHeader, true);
-
-    //     // [WHEN] Transfer Order get rejected (definitively)
-    //     BETFNLibraryItemRequest.RejectTransferOrder(BETFNItemRequestHeader, true, true);
-
-    //     // [THEN] Quantity fields updated in Item Request.
-    //     BETFNLibraryItemRequest.VerifytItemRequestQtyAfterTransOrdRejection(BETFNItemRequestHeader, true);
-    // end;
-
     [Test]
-    [HandlerFunctions('StrMenuHandler')]
-    procedure UpdateItemRequestOnTransferRejectionAndForwardWithReceiveQty()
+    [HandlerFunctions('StrMenuHandler,ConfirmHandler')]
+    procedure UpdateItemRequestOnTransferRejectionWithReceiveQty()
     var
         BETFNItemRequestHeader: Record "BET FN Item Request Header";
     begin
         // [FEATURE] [item-request]
         // [SCENARIO] Updates the item request when transfer order rejects 
-        // and forward order to another location with shipped Qty. 
+        // with received Qty. 
         Initialize();
 
-        // [GIVEN] Dont delete transfer order after posted subset.
+        // [GIVEN] Unset Forwarding
+        GetItemRequestSetup();
+        BETFNItemRequestSetup."Forward Cancel Transfer Order" := false;
+        BETFNItemRequestSetup.Modify();
+
+        // [GIVEN] Do not delete transfer order after posted subset.
         BETFNLibraryItemRequest.SetCompleteTransferOrder(false);
 
         // [GIVEN] Create Item Request.
@@ -496,17 +486,63 @@ codeunit 92032 "BET FN Item Request"
         StrMenuHandlerChoice := 1;
         BETFNLibraryItemRequest.CreateTransferOrdersFromItemRequest(BETFNItemRequestHeader);
 
-        // [GIVEN] Transfer Orders are shipped and received.
+        // [WHEN] Update total quantity on Transfer Order 
+        BETFNLibraryItemRequest.UpdateTotalQtyOnTransferOrder(BETFNItemRequestHeader);
+
+        // [WHEN] Transfer Order get rejected
+        BETFNLibraryItemRequest.RejectTransferOrder(BETFNItemRequestHeader, true);
+
+        // [WHEN] Transfer Orders are shipped and received.
         StrMenuHandlerChoice := 1;
         BETFNLibraryItemRequest.PostShipTransferOrder(BETFNItemRequestHeader, false);
         StrMenuHandlerChoice := 2;
         BETFNLibraryItemRequest.PostReceiveTransferOrder(BETFNItemRequestHeader, true);
 
+        // [THEN] Quantity fields updated in Item Request.
+        BETFNLibraryItemRequest.VerifyItemRequestQtyAfterTransOrdRejection(BETFNItemRequestHeader, false);
+    end;
+
+    [Test]
+    [HandlerFunctions('StrMenuHandler,ConfirmHandler')]
+    procedure UpdateItemRequestOnTransferRejectionAndForwardWithReceiveQty()
+    var
+        BETFNItemRequestHeader: Record "BET FN Item Request Header";
+    begin
+        // [FEATURE] [item-request]
+        // [SCENARIO] Updates the item request when transfer order rejects 
+        // and forward order to another location with shipped Qty. 
+        Initialize();
+
+        // [GIVEN] Set Forwarding
+        GetItemRequestSetup();
+        BETFNItemRequestSetup."Forward Cancel Transfer Order" := true;
+        BETFNItemRequestSetup.Modify();
+
+        // [GIVEN] Do not delete transfer order after posted subset.
+        BETFNLibraryItemRequest.SetCompleteTransferOrder(false);
+
+        // [GIVEN] Create Item Request.
+        IsCreated := false;
+        BETFNLibraryItemRequest.CreateItemRequest(BETFNItemRequestHeader, '', false, IsCreated);
+
+        // [GIVEN] Create Transfer Orders from Item Request.
+        StrMenuHandlerChoice := 1;
+        BETFNLibraryItemRequest.CreateTransferOrdersFromItemRequest(BETFNItemRequestHeader);
+
+        // [WHEN] Update total quantity on Transfer Order 
+        BETFNLibraryItemRequest.UpdateTotalQtyOnTransferOrder(BETFNItemRequestHeader);
+
         // [WHEN] Transfer Order get rejected (and forward)
-        BETFNLibraryItemRequest.RejectTransferOrder(BETFNItemRequestHeader, false, true);
+        BETFNLibraryItemRequest.RejectTransferOrder(BETFNItemRequestHeader, true);
+
+        // [WHEN] Transfer Orders are shipped and received.
+        StrMenuHandlerChoice := 1;
+        BETFNLibraryItemRequest.PostShipTransferOrder(BETFNItemRequestHeader, false);
+        StrMenuHandlerChoice := 2;
+        BETFNLibraryItemRequest.PostReceiveTransferOrder(BETFNItemRequestHeader, true);
 
         // [THEN] Quantity fields updated in Item Request.
-        BETFNLibraryItemRequest.VerifytItemRequestQtyAfterTransOrdRejection(BETFNItemRequestHeader, false);
+        BETFNLibraryItemRequest.VerifyItemRequestQtyAfterTransOrdRejection(BETFNItemRequestHeader, true);
     end;
 
 
@@ -520,8 +556,13 @@ codeunit 92032 "BET FN Item Request"
         // [SCENARIO] Cancel transfer order without a required cancel reason given.
         Initialize();
 
+        // [GIVEN] Unset Forwarding
+        GetItemRequestSetup();
+        BETFNItemRequestSetup."Forward Cancel Transfer Order" := false;
+        BETFNItemRequestSetup.Modify();
+
         // [GIVEN] Set cancel reason is required.
-        GetSetup();
+        GetItemRequestSetup();
         BETFNItemRequestSetup."Cancel Reason necessary" := true;
         BETFNItemRequestSetup.Modify();
 
@@ -534,10 +575,10 @@ codeunit 92032 "BET FN Item Request"
         BETFNLibraryItemRequest.CreateTransferOrdersFromItemRequest(BETFNItemRequestHeader);
 
         // [WHEN] Transfer orders are canceled (completely).
-        BETFNLibraryItemRequest.RejectTransferOrder(BETFNItemRequestHeader, true, false);
+        BETFNLibraryItemRequest.RejectTransferOrder(BETFNItemRequestHeader, false);
 
         // [THEN] Quantity fields are updated in Item Request 
-        BETFNLibraryItemRequest.VerifytItemRequestQtyAfterTransOrdRejection(BETFNItemRequestHeader, true);
+        BETFNLibraryItemRequest.VerifyItemRequestQtyAfterTransOrdRejection(BETFNItemRequestHeader, false);
     end;
 
     [Test]
@@ -579,7 +620,7 @@ codeunit 92032 "BET FN Item Request"
         BETFNLibraryItemRequest.CreateTransferOrdersFromItemRequest(BETFNItemRequestHeader);
 
         // [THEN] New (second) transfer order created.
-        BETFNLibraryItemRequest.VerifytItemRequestQtyAfterTransOrdPost(BETFNItemRequestHeader, true);
+        BETFNLibraryItemRequest.VerifyItemRequestQtyAfterTransOrdPost(BETFNItemRequestHeader, true);
     end;
 
     [Test]
@@ -607,7 +648,7 @@ codeunit 92032 "BET FN Item Request"
         BETFNLibraryItemRequest.CreateTransferOrdersFromItemRequest(BETFNItemRequestHeader);
 
         // [GIVEN] Transfer orders canceled (completely).
-        BETFNLibraryItemRequest.RejectTransferOrder(BETFNItemRequestHeader, true, true);
+        BETFNLibraryItemRequest.RejectTransferOrder(BETFNItemRequestHeader, true);
 
         // [GIVEN] Contact is informed.
         BETFNLibraryItemRequest.SetContactInformed(BETFNItemRequestHeader);
@@ -667,7 +708,7 @@ codeunit 92032 "BET FN Item Request"
         Commit();
     end;
 
-    local procedure GetSetup()
+    local procedure GetItemRequestSetup()
     begin
         if ItemRequestSetupRead then
             exit;

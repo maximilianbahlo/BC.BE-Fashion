@@ -361,7 +361,7 @@ codeunit 92033 "BET FN Library - Item Request"
             until BETFNItemRequestLine.Next() = 0;
     end;
 
-    procedure VerifytItemRequestQtyAfterTransOrdPost(BETFNItemRequestHeader: Record "BET FN Item Request Header"; isSubset: Boolean)
+    procedure VerifyItemRequestQtyAfterTransOrdPost(BETFNItemRequestHeader: Record "BET FN Item Request Header"; isSubset: Boolean)
     var
         TransferLine: Record "Transfer Line";
         BETFNItemRequestLine: Record "BET FN Item Request Line";
@@ -401,7 +401,7 @@ codeunit 92033 "BET FN Library - Item Request"
         end;
     end;
 
-    procedure VerifytItemRequestQtyAfterTransOrdRejection(BETFNItemRequestHeader: Record "BET FN Item Request Header"; isDefinitively: Boolean)
+    procedure VerifyItemRequestQtyAfterTransOrdRejection(BETFNItemRequestHeader: Record "BET FN Item Request Header"; IsForwarding: Boolean)
     var
         TransferLine: Record "Transfer Line";
         BETFNItemRequestLine: Record "BET FN Item Request Line";
@@ -424,15 +424,15 @@ codeunit 92033 "BET FN Library - Item Request"
         then
             Error(InvalidQtyErr, BETFNItemRequestHeader."No.");
 
-        if isDefinitively then
-            BETFNItemRequestLine.TestField("Canceled Quantity")
-        else begin
+        if IsForwarding then begin
             if TransferLine.IsEmpty() then
                 Error(NoTransferOrderErr, BETFNItemRequestHeader."No.");
 
             BETFNItemRequestLine.TestField("Canceled Quantity", 0);
             BETFNItemRequestLine.TestField("Outstanding Quantity");
-        end;
+        end else
+            if BETFNItemRequestLine."Canceled Quantity" = 0 then
+                Error(InvalidQtyErr, BETFNItemRequestHeader."No.")
     end;
 
     #endregion
@@ -537,51 +537,48 @@ codeunit 92033 "BET FN Library - Item Request"
         until TransferHeader.Next() = 0;
     end;
 
-    procedure RejectTransferOrder(var BETFNItemRequestHeader: Record "BET FN Item Request Header"; isDefinitively: Boolean; CancelReasonNecessary: Boolean)
+    procedure UpdateTotalQtyOnTransferOrder(var BETFNItemRequestHeader: Record "BET FN Item Request Header")
     var
         TransferHeader: Record "Transfer Header";
         TransferLine: Record "Transfer Line";
-        BETFNItemRequestLine: Record "BET FN Item Request Line";
-        BETFNCancelReason: Record "BET FN Cancel Reason";
+    begin
+        TransferHeader.Reset();
+        TransferHeader.SetRange("BET FN Source Type2", TransferHeader."BET FN Source Type2"::"Item Request");
+        TransferHeader.SetRange("BET FN Source No", BETFNItemRequestHeader."No.");
+        TransferHeader.FindSet();
+        repeat
+            TransferLine.Reset();
+            TransferLine.SetRange("Document No.", TransferHeader."No.");
+            if TransferLine.FindSet() then
+                repeat
+                    TransferLine.Validate(Quantity, LibraryRandom.RandIntInRange(1, TransferLine."Outstanding Quantity" - 1));
+                    TransferLine.Modify();
+                until TransferLine.Next() = 0;
+        until TransferHeader.Next() = 0;
+    end;
+
+    procedure RejectTransferOrder(var BETFNItemRequestHeader: Record "BET FN Item Request Header"; CancelReasonNecessary: Boolean)
+    var
+        TransferHeader: Record "Transfer Header";
         TransferOrderPage: TestPage "Transfer Order";
         Count, i : Integer;
     begin
-        if CancelReasonNecessary then begin
-            BETFNCancelReason.Init();
-            BETFNCancelReason.Code := LibraryUtility.GenerateRandomCode(BETFNCancelReason.FieldNo(Code), Database::"BET FN Cancel Reason");
-            BETFNCancelReason.Description := 'Test Reason';
-            BETFNCancelReason.Insert();
-
-            BETFNItemRequestLine.Reset();
-            BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
-            if BETFNItemRequestLine.FindSet() then
-                repeat
-                    TransferLine.Reset();
-                    TransferLine.SetRange("BET FN Source No", BETFNItemRequestLine."Document No.");
-                    TransferLine.SetRange("BET FN Source Line No", BETFNItemRequestLine."Line No.");
-                    TransferLine.FindSet(true);
-                    repeat
-                        TransferLine.Validate("BET FN Cancel Reason Code", BETFNCancelReason.Code);
-                        TransferLine.Modify();
-                    until TransferLine.Next() = 0;
-                until BETFNItemRequestLine.Next() = 0;
-        end;
+        if CancelReasonNecessary then
+            AddCancelReasonOnLines(BETFNItemRequestHeader);
 
         TransferHeader.Reset();
         TransferHeader.SetRange("BET FN Source Type2", TransferHeader."BET FN Source Type2"::"Item Request");
         TransferHeader.SetRange("BET FN Source No", BETFNItemRequestHeader."No.");
         Count := TransferHeader.Count();
+
         TransferHeader.FindSet(true);
         repeat
             Clear(TransferOrderPage);
             TransferOrderPage.OpenEdit();
             TransferOrderPage.GoToRecord(TransferHeader);
-            if isDefinitively then
-                TransferOrderPage."BET FN Reject Item Request Def".Invoke()
-            else
-                TransferOrderPage."BET FN Reject Item Request".Invoke();
+            TransferOrderPage."BET FN Reject Item Request Def".Invoke();
             i += 1;
-            if i = Count then // needed because we create everytime a new TransferHeader which we would loop over
+            if i = Count then // needed because we create every time a new TransferHeader which we would loop over
                 break;
         until TransferHeader.Next() = 0;
     end;
@@ -658,6 +655,32 @@ codeunit 92033 "BET FN Library - Item Request"
             exit;
         BETFNFashionSetup.Get();
         FashionSetupRead := true;
+    end;
+
+    procedure AddCancelReasonOnLines(var BETFNItemRequestHeader: Record "BET FN Item Request Header")
+    var
+        TransferLine: Record "Transfer Line";
+        BETFNItemRequestLine: Record "BET FN Item Request Line";
+        BETFNCancelReason: Record "BET FN Cancel Reason";
+    begin
+        BETFNCancelReason.Init();
+        BETFNCancelReason.Code := LibraryUtility.GenerateRandomCode(BETFNCancelReason.FieldNo(Code), Database::"BET FN Cancel Reason");
+        BETFNCancelReason.Description := 'Test Reason';
+        BETFNCancelReason.Insert();
+
+        BETFNItemRequestLine.Reset();
+        BETFNItemRequestLine.SetRange("Document No.", BETFNItemRequestHeader."No.");
+        if BETFNItemRequestLine.FindSet() then
+            repeat
+                TransferLine.Reset();
+                TransferLine.SetRange("BET FN Source No", BETFNItemRequestLine."Document No.");
+                TransferLine.SetRange("BET FN Source Line No", BETFNItemRequestLine."Line No.");
+                TransferLine.FindSet(true);
+                repeat
+                    TransferLine.Validate("BET FN Cancel Reason Code", BETFNCancelReason.Code);
+                    TransferLine.Modify();
+                until TransferLine.Next() = 0;
+            until BETFNItemRequestLine.Next() = 0;
     end;
 
     #endregion

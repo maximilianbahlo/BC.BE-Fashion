@@ -342,12 +342,12 @@ page 5232591 "BET FN Item Request"
                             OpenMatrix := false;
 
                         Rec.Modify(true);
-                        Barcode := Value;
+                        Barcode := CopyStr(Value, 1, MaxStrLen(Barcode));
 
                         BETFNItemRequestMgt.SetOpenMatrix(OpenMatrix);
                         BETFNItemRequestMgt.CreateItemRequestFromScanfield(Barcode, Rec, Rec.Canceled);
 
-                        Barcode := Value;
+                        Barcode := CopyStr(Value, 1, MaxStrLen(Barcode));
 
                         BETFNItemRequestMgt.GetLastScanInformation(Rec, Barcode,
                                                   Rec."Item No.",
@@ -785,7 +785,7 @@ page 5232591 "BET FN Item Request"
     /// <summary>
     /// Manage the editability of the contact fields.
     /// </summary>
-    /// <param name="IsNewConact"></param>
+    /// <param name="IsNewContact"></param>
     local procedure ContactFieldsMgt();
     begin
         if Rec."Is New Contact" and (Rec.Status = Rec.Status::Open) then begin
@@ -834,10 +834,10 @@ page 5232591 "BET FN Item Request"
     var
         ErrorContextElement: Codeunit "Error Context Element";
         ErrorMessageHandler: Codeunit "Error Message Handler";
-        ErrorMessageMgt: Codeunit "Error Message Management";
+        ErrorMessageManagement: Codeunit "Error Message Management";
     begin
-        ErrorMessageMgt.Activate(ErrorMessageHandler);
-        ErrorMessageMgt.PushContext(ErrorContextElement, Rec.RecordId, 0, '');
+        ErrorMessageManagement.Activate(ErrorMessageHandler);
+        ErrorMessageManagement.PushContext(ErrorContextElement, Rec.RecordId, 0, '');
 
         Codeunit.Run(PostingCodeunitID, Rec);
     end;
