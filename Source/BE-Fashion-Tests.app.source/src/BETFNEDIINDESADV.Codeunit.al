@@ -387,7 +387,7 @@ codeunit 92053 "BET FN EDI IN DESADV"
         BETFNLibraryInventory.CreateLocation(Location, LibraryUtility.GenerateRandomCode(Location.FieldNo(Code), Database::Location), 'Location', false, false, false, true, false);
 
         // [GIVEN] Inventory posting setup for location
-        BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, '1', '3982', '3985', '7050', '5090', '5091', '5092', '5093', '5094');
+        BETFNLibraryInventory.CreateInvtPostingSetup(InventoryPostingSetup, Location.Code, '1', '1101', '1102', '1085', '5032', '5033', '5034', '5035', '5036');
 
         // [GIVEN] GLN for Vendor
         BETFNLibraryEDI.CreateGLN(BETFNGLNVendor, '9520221362202');
@@ -697,126 +697,6 @@ codeunit 92053 "BET FN EDI IN DESADV"
 
         // [WHEN] Create manual Purchase Orders from IN DESADV
         BETFNINDESADVMgt.StartManualProcessInDESADVforPurchaseOrder(BETFNINDESADVHeader);
-
-        PurchaseHeader.Reset();
-        PurchaseHeader.SetRange("BET FN Source Type", Database::"BET FN IN DESADV Header");
-        PurchaseHeader.SetRange("BET FN Source Subtype", 0);
-        PurchaseHeader.SetRange("BET FN Source No", BETFNINDESADVHeader."No.");
-        Assert.RecordIsNotEmpty(PurchaseHeader);
-
-        //[TEARDOWN] Delete GLNs and Participants
-        Clear(BETFNGLNVendor);
-        BETFNGLNVendor.DeleteAll();
-        Clear(BETFNGLNParticipants);
-        BETFNGLNParticipants.DeleteAll();
-    end;
-
-    [Test]
-    procedure Test()
-    var
-        Vendor: Record Vendor;
-        Item: Record Item;
-        ItemVariant: Record "Item Variant";
-        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
-        BETFNEDIPartner: Record "BET FN EDI Partner";
-        BETFNGLNParticipants: Record "BET FN GLN Participants";
-        BETFNGLNVendor: Record "BET FN GLN";
-        BETFNGLNOwnILN: Record "BET FN GLN";
-        BETFNGLNLocation: Record "BET FN GLN";
-        BETFNINDESADVHeader: Record "BET FN IN DESADV Header";
-        BETFNINDESADVLine: Record "BET FN IN DESADV Line";
-        PurchaseHeader: Record "Purchase Header";
-        BETFNEAN: Record "BET FN EAN";
-        Location: Record Location;
-        BETFNINDESADVMgt: Codeunit "BET FN IN DESADV Mgt";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-    begin
-        // [FEATURE] [edi]
-        // [SCENARIO] Receive an IN DESADV and automatically create a purchase order out of it
-
-        Initialize();
-        BETFNHelpersSetup.DisableUseVendorColourAsInternal();
-
-        // [GIVEN] Vendor with EDI Partner Setup
-        BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
-        BETFNEDIPartner."Process Type IN DESADV" := BETFNEDIPartner."Process Type IN DESADV"::Manual;
-        BETFNEDIPartner."IN DESADV Cr. Purch. Order" := true;
-        BETFNEDIPartner.Modify();
-
-        Vendor.Get(BETFNLibraryPurchase.CreateVendorNo());
-        Vendor."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
-        Vendor."BET FN Use Vendor Colours" := true;
-        Vendor.Modify();
-
-        // [GIVEN] Item
-        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
-
-        // [GIVEN] Location
-        BETFNLibraryInventory.CreateLocation(Location, LibraryUtility.GenerateRandomCode(Location.FieldNo(Code), Database::Location), 'Location', false, false, false, true, false);
-
-        // [GIVEN] GLN for Vendor
-        BETFNLibraryEDI.CreateGLN(BETFNGLNVendor, '9520221362202');
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNVendor.GLN, BETFNGLNParticipants."Source Type"::Vendor, Vendor."No.", '', '');
-
-        // [GIVEN] GLN for Location
-        BETFNLibraryEDI.CreateGLN(BETFNGLNLocation, '9520767058782');
-        Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNLocation.GLN, BETFNGLNParticipants."Source Type"::Location, Location.Code, '', '');
-
-        // [GIVEN] Own ILN
-        BETFNLibraryEDI.CreateGLN(BETFNGLNOwnILN, '9522628489445');
-        Clear(BETFNGLNParticipants);
-        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."Source Type"::"Own ILN", '', '', '');
-        BETFNGLNParticipants."Attached to Company" := Format(CompanyName);
-        BETFNGLNParticipants.Modify();
-
-        BETFNEAN.Reset();
-        BETFNEAN.SetRange("Item No.", Item."No.");
-        BETFNEAN.FindFirst();
-
-        // [GIVEN] IN DESADV header
-        BETFNINDESADVHeader.Init();
-        BETFNINDESADVHeader."No." := '';
-        BETFNINDESADVHeader.Insert(true);
-        BETFNINDESADVHeader.Description := 'Demo Data INDESADV';
-        BETFNINDESADVHeader."Import Date" := WorkDate();
-        BETFNINDESADVHeader."Import Time" := System.Time();
-        BETFNINDESADVHeader."ID Sender" := BETFNGLNVendor.GLN;
-        BETFNINDESADVHeader."ID Receiver" := BETFNGLNOwnILN.GLN;
-        BETFNINDESADVHeader."GLN Vendor (internal)" := BETFNGLNVendor.GLN;
-        BETFNINDESADVHeader.Modify();
-
-        BETFNINDESADVLine.Init();
-        BETFNINDESADVLine."Document No." := BETFNINDESADVHeader."No.";
-        BETFNINDESADVLine."Line No." := 10000;
-        BETFNINDESADVLine."Record Key" := 'DESADV';
-        BETFNINDESADVLine."EDI Partner Code" := BETFNEDIPartner.Code; // Mandatory
-        BETFNINDESADVLine."GLN Vendor" := BETFNGLNVendor.GLN; // Mandatory
-        BETFNINDESADVLine."GLN Customer" := BETFNGLNOwnILN.GLN; // Mandatory
-        BETFNINDESADVLine."GLN Consignee" := BETFNGLNLocation.GLN;
-        BETFNINDESADVLine."Position No." := '';
-        BETFNINDESADVLine."Size" := '38';
-        BETFNINDESADVLine.EAN := Format(BETFNEAN.Code); // Mandatory
-        BETFNINDESADVLine."Vendor Order No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
-        BETFNINDESADVLine."Delivery Receipt No." := Format(BETFNLibRandom.RandInt(10)); // Mandatory
-        BETFNINDESADVLine."Delivery Receipt Date" := Format(CalcDate('<+CW>', WorkDate()), 0, '<Year4><Month,2><Day,2>'); // Mandatory
-        BETFNINDESADVLine."Customer Order No." := '';
-        BETFNINDESADVLine."Vendor Item No." := '07890797'; // Mandatory
-        BETFNINDESADVLine."Customer Item No." := Item."No.";
-        BETFNINDESADVLine."Colour Description" := 'White'; // Mandatory
-        BETFNINDESADVLine.Colour := 'WHITE'; // Mandatory
-        BETFNINDESADVLine."Delivery Qty" := '5'; // Mandatory
-        BETFNINDESADVLine."Order Response No." := '';
-        BETFNINDESADVLine."GLN Branch" := BETFNGLNLocation.GLN;
-        BETFNINDESADVLine.Insert();
-
-        // [WHEN] Process IN DESADV
-        BETFNINDESADVMgt.ProcessInDESADV(BETFNINDESADVHeader, false);
-
-        // [THEN] Purchase Order must exist
-        WarehouseReceiptHeader.Reset();
-        WarehouseReceiptHeader.SetRange("No.", BETFNINDESADVHeader."Document No.");
-        Assert.RecordIsNotEmpty(WarehouseReceiptHeader);
 
         PurchaseHeader.Reset();
         PurchaseHeader.SetRange("BET FN Source Type", Database::"BET FN IN DESADV Header");

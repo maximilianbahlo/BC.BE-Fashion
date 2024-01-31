@@ -379,13 +379,13 @@ codeunit 92043 "BET FN Order Split"
 
     #endregion locals
 
-    #region handler
+    #region handlers
     [PageHandler]
     procedure OrderSplitPageHandler(var BETFNPurchaseOrderSptCrd: Page "BET FN Purchase Order Spt Crd")
     begin
     end;
 
-    #endregion handler
+    #endregion handlers
 
     local procedure Initialize()
     var

@@ -1153,7 +1153,7 @@ codeunit 92009 "BET FN Intercompany"
         LibraryPriceCalculation.SetupDefaultHandler(Enum::"Price Calculation Handler"::"Business Central (Version 16.0)");
     end;
 
-    #region handler
+    #region handlers
 
     [ReportHandler]
     procedure HandleReportSalesInvoice(var BETFNSalesInvoiceFashion: Report "BET FN Sales Invoice Fashion")
@@ -1162,7 +1162,7 @@ codeunit 92009 "BET FN Intercompany"
         // FN Verkaufsrechnung
     end;
 
-    #endregion handler
+    #endregion handlers
 
     #region helpers
 

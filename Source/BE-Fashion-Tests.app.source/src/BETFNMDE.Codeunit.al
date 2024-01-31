@@ -198,12 +198,12 @@ codeunit 92046 "BET FN MDE"
 
     #endregion Helper
 
-    #region Handler Functions
+    #region Handlers
     [MessageHandler]
     procedure PickSingleOrderMessHandler(Message: Text[1024])
     begin
         Assert.ExpectedMessage(LibraryVariableStorage.DequeueText(), Message);
     end;
 
-    #endregion Handler Functions
+    #endregion Handlers
 }

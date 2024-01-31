@@ -1618,7 +1618,7 @@ codeunit 92005 "BET FN Purchase Documents"
         until PurchaseLine.Next() = 0;
     end;
 
-    #region handler
+    #region handlers
 
     /// <summary>
     /// Handler Einkaufsrechnung
@@ -1630,7 +1630,7 @@ codeunit 92005 "BET FN Purchase Documents"
         PurchaseInvoices.Close();
     end;
 
-    #endregion handler
+    #endregion handlers
 
     #region helpers
 

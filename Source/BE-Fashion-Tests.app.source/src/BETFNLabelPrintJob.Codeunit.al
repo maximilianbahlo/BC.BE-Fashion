@@ -180,7 +180,7 @@ codeunit 92023 "BET FN Label Print Job"
             BETFNLabelPrintJobLine.TestField(Status, BETFNLabelPrintJobLine.Status::Printed);
     end;
 
-    #region handler
+    #region handlers
 
     [ReportHandler]
     procedure ItemLabelReportHandler(var BETFNItemLabel: Report "BET FN Item Label")
@@ -192,7 +192,7 @@ codeunit 92023 "BET FN Label Print Job"
     begin
     end;
 
-    #endregion handler
+    #endregion handlers
 
     procedure Initialize()
     var

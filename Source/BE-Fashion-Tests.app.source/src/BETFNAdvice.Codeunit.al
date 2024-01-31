@@ -790,7 +790,7 @@ codeunit 92014 "BET FN Advice"
     end;
 
 
-    #region handler
+    #region handlers
 
     [ConfirmHandler]
     procedure AdviceCardConfirmHandler(Question: Text[1024]; var Reply: Boolean)
@@ -809,7 +809,7 @@ codeunit 92014 "BET FN Advice"
     begin
     end;
 
-    #endregion handler
+    #endregion handlers
 
     #region helpers
 
