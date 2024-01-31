@@ -2410,7 +2410,7 @@ codeunit 5594111 "BET FN Restacking Mgt."
         BETFNRestackingScanRequest.TestField("Document No.");
         BETFNRestackingScanRequest.TestField("Sub Document No.");
 
-        BETFNPullBackMgt.CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType::"Restacking Document", BETFNRestackingScanRequest."Document No.", BETFNRestackingScanRequest."From Location Code", BETFNRestackingScanRequest."To Location Code", TransferHeader, false);
+        BETFNPullBackMgt.CreateTransferOrderToPullBackOrRestackingDocument(SourceDocumentType::"Restacking Document", BETFNRestackingScanRequest."Sub Document No.", BETFNRestackingScanRequest."From Location Code", BETFNRestackingScanRequest."To Location Code", TransferHeader, false);
 
         if TransferHeader."No." <> '' then
             BETFNScanCheckMgt.CreateScanDocument(TransferHeader, true)
@@ -2432,8 +2432,8 @@ codeunit 5594111 "BET FN Restacking Mgt."
         TransferHeader.TestField("BET FN Source No");
 
         BETFNRestackingScanRequest.Reset();
-        BETFNRestackingScanRequest.SetCurrentKey("Document No.");
-        BETFNRestackingScanRequest.SetRange("Document No.", TransferHeader."BET FN Source No");
+        BETFNRestackingScanRequest.SetCurrentKey("Sub Document No.");
+        BETFNRestackingScanRequest.SetRange("Sub Document No.", TransferHeader."BET FN Source No");
         BETFNRestackingScanRequest.LockTable();
         BETFNRestackingScanRequest.FindFirst(); // must exist
 

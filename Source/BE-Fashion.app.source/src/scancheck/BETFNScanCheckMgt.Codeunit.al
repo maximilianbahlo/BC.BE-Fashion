@@ -2304,7 +2304,11 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             Database::"BET FN Restacking Scan Request":
                 begin
                     BETFNRestackingScanRequest.LockTable();
-                    BETFNRestackingScanRequest.Get(BETFNScanCheckHeader."Origin Source No.", BETFNScanCheckHeader."Document Location Code", BETFNScanCheckHeader."New Document Location Code");
+                    BETFNRestackingScanRequest.Reset();
+                    BETFNRestackingScanRequest.SetRange("Sub Document No.", BETFNScanCheckHeader."Origin Source No.");
+                    BETFNRestackingScanRequest.SetRange("From Location Code", BETFNScanCheckHeader."Document Location Code");
+                    BETFNRestackingScanRequest.SetRange("To Location Code", BETFNScanCheckHeader."New Document Location Code");
+                    BETFNRestackingScanRequest.FindFirst();
                     BETFNRestackingScanRequest.Validate("Shipped Quantity", BETFNRestackingScanRequest."Shipped Quantity" + BETFNScanCheckHeader."Qty. Recorded");
                     BETFNRestackingScanRequest.Modify();
                 end;
