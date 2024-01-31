@@ -8,16 +8,12 @@ codeunit 5407527 "BET FN Prepayment Fashion Mgt"
 
     procedure CheckPrepaymentNecessary(var WhseShptHeader_PT: Record "Warehouse Shipment Header")
     var
-        MyNotification_L: Notification;
         WhseShipmentCannotBeReleasedErr: Label 'Warehouse Shipment %1 can not be released.\Prepayment was not advanced.', Comment = '%1';
     begin
         // Prüfung Vorauskasse notwendig
         if WhseShptHeader_PT."BET FN Prepayment Necessary" then
-            if not WhseShptHeader_PT."BET FN Advance Prepayments" then begin
-                MyNotification_L.Message := StrSubstNo(WhseShipmentCannotBeReleasedErr, WhseShptHeader_PT."No.");
-                MyNotification_L.Scope := NotificationScope::LocalScope;
-                MyNotification_L.Send();
-            end;
+            if not WhseShptHeader_PT."BET FN Advance Prepayments" then
+                Error(WhseShipmentCannotBeReleasedErr, WhseShptHeader_PT."No.");
     end;
 
     procedure CalculateandPostPrepaymentsSO(var WarehouseShipmentHeader_PT: Record "Warehouse Shipment Header"; AskQuestion_P: Boolean)
