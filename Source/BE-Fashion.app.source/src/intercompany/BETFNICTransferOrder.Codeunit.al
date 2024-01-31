@@ -322,7 +322,7 @@ codeunit 5079254 "BET FN IC Transfer Order"
         InventorySetup: Record "Inventory Setup";
     begin
         if not IsIntercompanyTransfer(TransferHeader) then
-            exit;
+            exit(false);
 
         if not TransferHeader."Direct Transfer" then
             exit(false);
@@ -530,7 +530,13 @@ codeunit 5079254 "BET FN IC Transfer Order"
     end;
 
     local procedure IsIntercompanyTransfer(TransferFromCode: Code[10]; TransferToCode: Code[10]; TransferFromCompanyName: Text[30]; TransferToCompanyName: Text[30]): Boolean
+    var
+        IsHandled, Result : Boolean;
     begin
+        OnBeforeIsIntercompanyTransfer(IsHandled, Result);
+        if IsHandled then
+            exit(Result);
+
         GetFashionICSetup();
         if not BETFNIntercompanySetup."Use IC Transfer Order" then
             exit(false);
@@ -672,6 +678,11 @@ codeunit 5079254 "BET FN IC Transfer Order"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckWarehouse(TransferLine: Record "Transfer Line"; Location: Record Location; Receive: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeIsIntercompanyTransfer(var IsHandled: Boolean; var Result: Boolean)
     begin
     end;
 }
