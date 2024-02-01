@@ -167,6 +167,9 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
                 repeat
                     BETFNPurchaseComponentLine.TestField("Qty. per Unit of Measure");
                     ConsQty_L := Round(PurchPurchRcptLine."Quantity (Base)" * BETFNPurchaseComponentLine."Component Quantity", 0.01);
+
+                    OnBeforePostComponentAdjustment(PurchaseHeader, BETFNPurchaseComponentLine, ConsQty_L);
+
                     if ConsQty_L <> 0 then
                         PostComponentAdjustment(PurchaseHeader, PurchPurchRcptLine, BETFNPurchaseComponentLine, ConsQty_L);
                     UpdateComponentLines(PurchPurchRcptLine, BETFNPurchaseComponentLine, ConsQty_L);
@@ -212,6 +215,11 @@ codeunit 5407733 "BET FN Posting Comp Prov Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterPostConsumptions(PurchaseOrderNo: Code[20])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostComponentAdjustment(PurchaseHeader: Record "Purchase Header"; BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line"; var ConsumptionQty: Decimal)
     begin
     end;
 }
