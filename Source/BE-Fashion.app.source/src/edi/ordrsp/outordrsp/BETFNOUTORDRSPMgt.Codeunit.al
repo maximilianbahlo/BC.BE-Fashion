@@ -467,8 +467,8 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         OUTORDRSPLine_LT."Customer Item No." := CopyStr(EDIMgt_LC.GetItemReferenceNo(SalesLine_PT."No.", SalesLine_PT."Variant Code", SalesLine_PT."Unit of Measure Code", SalesLine_PT."Sell-to Customer No."), 1, MaxStrLen(OUTORDRSPLine_LT."Customer Item No."));
         OUTORDRSPLine_LT.Size := EDIMgt_LC.CreateSizeString(SalesLine_PT."BET FN Size Run", SalesLine_PT."BET FN Size");
         OUTORDRSPLine_LT.Colour := SalesLine_PT."BET FN Colour";
-        OUTORDRSPLine_LT."Colour Description" := SalesLine_PT."BET FN Colour Description";
-        OUTORDRSPLine_LT."Item Description" := Item_LT.Description;
+        OUTORDRSPLine_LT."Colour Descr." := SalesLine_PT."BET FN Colour Description";
+        OUTORDRSPLine_LT."Item Descr." := Item_LT.Description;
         OUTORDRSPLine_LT."Order Quantity" := EDIMgt_LC.ConvertInternalQuantity(SalesLine_PT.Quantity);
         OUTORDRSPLine_LT."Unit of Measure" := EDIMgt_LC.GetEDIUnitOfMeasure(SalesLine_PT."Unit of Measure Code");
         OUTORDRSPLine_LT."Quantity Difference" := EDIMgt_LC.ConvertInternalQuantity(SalesLine_PT."BET FN Canceled Quantity");

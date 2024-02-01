@@ -222,6 +222,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             UpdateItemAndColourDescription();
             UpgradeTagMgt.SetUpgradeTag(GetUpdateItemAndColourDescriptionTag());
         end;
+
+        // Copy Colour and Item Description OUT ORDRSP
+        if not UpgradeTagMgt.HasUpgradeTag(GetUpdateColourAndItemDescriptionTag()) then begin
+            UpdateColourAndItemDescription();
+            UpgradeTagMgt.SetUpgradeTag(GetUpdateColourAndItemDescriptionTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -754,6 +760,26 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         // #29641
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
         exit('Be-Fashion-29641-UpdateItemAndColourDescription-20240130');
+    end;
+
+    procedure UpdateColourAndItemDescription()
+    var
+        BETFNOUTORDRSPLine: Record "BET FN OUT ORDRSP Line";
+    begin
+        BETFNOUTORDRSPLine.Reset();
+        if BETFNOUTORDRSPLine.FindSet(true) then
+            repeat
+                BETFNOUTORDRSPLine."Item Descr." := BETFNOUTORDRSPLine."Item Description";
+                BETFNOUTORDRSPLine."Colour Descr." := BETFNOUTORDRSPLine."Colour Description";
+                BETFNOUTORDRSPLine.Modify();
+            until BETFNOUTORDRSPLine.Next() = 0;
+    end;
+
+    local procedure GetUpdateColourAndItemDescriptionTag(): Code[250]
+    begin
+        // #29640
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-29640-UpdateColourAndItemDescription-20240131');
     end;
     #endregion edi
 
@@ -1297,6 +1323,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetRemoveCreationFieldsFromRestackingTag());
         PerCompanyUpgradeTags.Add(GetUpdateUseFNProductionHandlingTag());
         PerCompanyUpgradeTags.Add(GetUpdateItemAndColourDescriptionTag());
+        PerCompanyUpgradeTags.Add(GetUpdateColourAndItemDescriptionTag());
     end;
 
 }

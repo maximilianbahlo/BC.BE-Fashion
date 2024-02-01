@@ -127,10 +127,16 @@ table 5079474 "BET FN OUT ORDRSP Line"
         field(1026; "Colour Description"; Text[35])
         {
             Caption = 'Colour Description';
+            ObsoleteReason = '#29640 Deprecated because of field lenght';
+            ObsoleteState = Pending;
+            ObsoleteTag = '23.3';
         }
         field(1027; "Item Description"; Text[70])
         {
             Caption = 'Item Description';
+            ObsoleteReason = '#29640 Deprecated because of field lenght';
+            ObsoleteState = Pending;
+            ObsoleteTag = '23.3';
         }
         field(1028; "Order Quantity"; Text[15])
         {
@@ -175,6 +181,16 @@ table 5079474 "BET FN OUT ORDRSP Line"
         field(1038; "Price Base"; Text[6])
         {
             Caption = 'Price Base';
+        }
+        field(1039; "Colour Descr."; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Colour Description';
+        }
+        field(1040; "Item Descr."; Text[100])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Item Description';
         }
     }
 
