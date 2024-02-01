@@ -369,5 +369,14 @@ report 5594111 "BET FN Restacking Scan Req."
         end else
             exit(Format(RestackingInboundQuantity_PT.Quantity));
     end;
+
+    /// <summary>
+    /// Set PrintQty_G for no request page call.
+    /// </summary>
+    /// <param name="PrintQty"></param>
+    procedure SetPrintQty(PrintQty: Boolean)
+    begin
+        PrintQty_G := PrintQty;
+    end;
 }
 
