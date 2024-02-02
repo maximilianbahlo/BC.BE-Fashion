@@ -719,7 +719,12 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
     var
         EANCheckDigitErr: Label 'EAN check digit error.';
         EANMustBeThirteenDigitsErr: Label 'The EAN must be 13-digit.';
+        IsHandled, Result : Boolean;
     begin
+        OnBeforeCheckEANCode(IsHandled, Result, EANCode_P, ThrowError_P);
+        if IsHandled then
+            exit(Result);
+
         case true of
             StrLen(EANCode_P) <> 13:
                 begin
@@ -1466,6 +1471,11 @@ codeunit 5079310 "BET FN Fashion Check Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeGetMainWaregroupFieldVisibility(PageID: Integer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckEANCode(var IsHandled: Boolean; var Result: Boolean; EANCode_P: Code[20]; ThrowError_P: Boolean)
     begin
     end;
 }
