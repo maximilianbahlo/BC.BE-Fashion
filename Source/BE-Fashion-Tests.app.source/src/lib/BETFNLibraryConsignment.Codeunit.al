@@ -19,7 +19,7 @@ codeunit 92059 "BET FN Library - Consignment"
 
         Item.LockTable();
         Item.Validate("Unit Price", 50);
-        Item.Modify();
+        Item.Modify(true);
     end;
 
     procedure SetRetailConsignmentPostingGroupsToItemCategory(var ItemCategory: Record "Item Category")

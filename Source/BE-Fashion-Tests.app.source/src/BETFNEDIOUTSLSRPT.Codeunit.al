@@ -11,17 +11,19 @@ codeunit 92056 "BET FN EDI OUT SLSRPT"
         Assert: Codeunit Assert;
         LibraryWarehouse: Codeunit "Library - Warehouse";
         LibraryRandom: Codeunit "Library - Random";
+        LibraryUtility: Codeunit "Library - Utility";
         BETFNLibraryEDI: Codeunit "BET FN Library - EDI";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         BETFNLibrarySales: Codeunit "BET FN Library - Sales";
+        LibraryInventory: Codeunit "Library - Inventory";
         LibrarySales: Codeunit "Library - Sales";
         BETFNLibraryConsignment: Codeunit "BET FN Library - Consignment";
         isInitialized: Boolean;
 
     [Test]
-    procedure CheckIfEDIExportEntryExistAfterPostingSale()
+    procedure CheckIfEDIExportEntryExistsAfterPostingSalesInvoice()
     var
         Item: Record Item;
         ItemVariant: Record "Item Variant";
@@ -47,6 +49,11 @@ codeunit 92056 "BET FN EDI OUT SLSRPT"
         BETFNEDIPartner."Create OUT SLSRPT" := true;
         BETFNEDIPartner.Modify();
 
+        // [GIVEN] Location
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
+        Location."BET FN Allow SalesInv ItemShpt" := true;
+        Location.Modify();
+
         // [GIVEN] Consignment Item
         BETFNLibraryConsignment.CreateConsignmentItem(Item, ItemCategory, ItemVariant);
 
@@ -58,10 +65,130 @@ codeunit 92056 "BET FN EDI OUT SLSRPT"
         BETFNLibraryConsignment.CreateVendorConsgtCondition(BETFNVendorConsgtCondition, Vendor."No.", WorkDate(), CalcDate('<+CW>', WorkDate()), 0.3);
         BETFNConsignmentMgt.UpateItemsAssignedConsignment(Vendor, false);
 
+        // [GIVEN] Sales invoice
+        LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::Invoice, '');
+        SalesHeader.Validate("Location Code", Location.Code);
+        SalesHeader.Modify();
+        Customer.Get(SalesHeader."Sell-to Customer No.");
+        BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, Customer."VAT Bus. Posting Group", Item."VAT Prod. Posting Group", 0, '');
+        BETFNLibrarySales.CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandInt(100), Item."Unit Price");
+
+        // [WHEN] Post sales invoice
+        LibrarySales.PostSalesDocument(SalesHeader, true, true);
+
+        // [THEN] Check that OUT SLSRPT Entry is created in EDI Export List
+        BETFNEDIExportEntry.SetRange("EDI Export Entry Type", BETFNEDIExportEntry."EDI Export Entry Type"::"OUT SLSRPT");
+        BETFNEDIExportEntry.SetRange("Item No.", Item."No.");
+        Assert.RecordIsNotEmpty(BETFNEDIExportEntry);
+    end;
+
+    [Test]
+    procedure CheckIfEDIExportEntryExistsAfterPostingItemJorunalLine()
+    var
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        ItemCategory: Record "Item Category";
+        Vendor: Record Vendor;
+        Location: Record Location;
+        BETFNEDIPartner: Record "BET FN EDI Partner";
+        BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition";
+        BETFNEDIExportEntry: Record "BET FN EDI Export Entry";
+        ItemJournalLine: Record "Item Journal Line";
+        BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
+    begin
+        // [FEATURE] [edi]
+        // [SCENARIO] Check if EDI Export Entry exists after posting Item Journal Line
+
+        Initialize();
+
+        // [GIVEN] EDI Partner
+        BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
+        BETFNEDIPartner."Create OUT SLSRPT" := true;
+        BETFNEDIPartner.Modify();
+
+        // [GIVEN] Location
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
+
+        // [GIVEN] Consignment Item
+        BETFNLibraryConsignment.CreateConsignmentItem(Item, ItemCategory, ItemVariant);
+
+        // [GIVEN] Consignment Vendor with Consignment Condition
+        Vendor.Get(Item."Vendor No.");
+        Vendor."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
+        Vendor."BET FN Retail Consignment Type" := Vendor."BET FN Retail Consignment Type"::"Consignment (Inventory)";
+        Vendor.Modify();
+        BETFNLibraryConsignment.CreateVendorConsgtCondition(BETFNVendorConsgtCondition, Vendor."No.", WorkDate(), CalcDate('<+CW>', WorkDate()), 0.3);
+        BETFNConsignmentMgt.UpateItemsAssignedConsignment(Vendor, false);
+
+        // [GIVEN] Item Journal Line
+        LibraryInventory.CreateItemJournalLineInItemTemplate(ItemJournalLine, Item."No.", Location.Code, '', 1);
+        ItemJournalLine.Validate("Entry Type", ItemJournalLine."Entry Type"::"Sale");
+        ItemJournalLine.Validate("Variant Code", ItemVariant.Code);
+        ItemJournalLine.Modify();
+
+        //[WHEN] Post Item Journal Line
+        Codeunit.Run(Codeunit::"Item Jnl.-Post Batch", ItemJournalLine);
+
+        // [THEN] Check that OUT SLSRPT Entry is created in EDI Export List
+        BETFNEDIExportEntry.SetRange("EDI Export Entry Type", BETFNEDIExportEntry."EDI Export Entry Type"::"OUT SLSRPT");
+        BETFNEDIExportEntry.SetRange("Item No.", Item."No.");
+        Assert.RecordIsNotEmpty(BETFNEDIExportEntry);
+    end;
+
+    [Test]
+    procedure CheckIfEDIEXportHandlerExistsAfterExportingEDIExportEntry()
+    var
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        ItemCategory: Record "Item Category";
+        Vendor: Record Vendor;
+        Customer: Record Customer;
+        VATPostingSetup: Record "VAT Posting Setup";
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        BETFNEDIPartner: Record "BET FN EDI Partner";
+        BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition";
+        BETFNEDIExportEntry: Record "BET FN EDI Export Entry";
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        BETFNExportSchedule: Record "BET FN Export Schedule";
+        BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
+        BETFNEDIExportHeader: Record "BET FN EDI Export Header";
+        NoSeries: Record "No. Series";
+        BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
+        BETFNExportScheduleMgt: Codeunit "BET FN Export Schedule Mgt";
+    begin
+        // [FEATURE] [edi]
+        // [SCENARIO] Check if EDI Export Handler exists after exporting EDI Export Entry
+
+        Initialize();
+
+        // [GIVEN] EDI Setup
+        BETFNEDISetup.Get();
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'SLSRPTEX', 'EDI SLSRPT Export', true, true, 'SRE00010', 'SRE99990');
+        BETFNEDISetup."EDI Export Nos." := 'SLSRPTEX';
+        BETFNEDISetup.Modify();
+
+        // [GIVEN] EDI Partner
+        BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
+        BETFNEDIPartner."Create OUT SLSRPT" := true;
+        BETFNEDIPartner.Modify();
+
         // [GIVEN] Location
         LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
         Location."BET FN Allow SalesInv ItemShpt" := true;
         Location.Modify();
+
+        // [GIVEN] Consignment Item
+        BETFNLibraryConsignment.CreateConsignmentItem(Item, ItemCategory, ItemVariant);
+
+        // [GIVEN] Consignment Vendor with Consignment Condition
+        Vendor.Get(Item."Vendor No.");
+        Vendor."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
+        Vendor."BET FN Retail Consignment Type" := Vendor."BET FN Retail Consignment Type"::"Consignment (Inventory)";
+        Vendor.Modify();
+        BETFNLibraryConsignment.CreateVendorConsgtCondition(BETFNVendorConsgtCondition, Vendor."No.", WorkDate(), CalcDate('<+CW>', WorkDate()), 0.3);
+        BETFNConsignmentMgt.UpateItemsAssignedConsignment(Vendor, false);
 
         // [GIVEN] Sales invoice
         LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::Invoice, '');
@@ -71,13 +198,206 @@ codeunit 92056 "BET FN EDI OUT SLSRPT"
         BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, Customer."VAT Bus. Posting Group", Item."VAT Prod. Posting Group", 0, '');
         BETFNLibrarySales.CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandInt(100), Item."Unit Price");
 
-        // [GIVEN] Post sales order as ship and invoice.
+        // [GIVEN] Posted sales invoice
         LibrarySales.PostSalesDocument(SalesHeader, true, true);
 
-        // [THEN]  Check that OUT SLSRPT Entry is created in EDI Export List
+        // [GIVEN] OUT SLSRPT Entry is created in EDI Export List
         BETFNEDIExportEntry.SetRange("EDI Export Entry Type", BETFNEDIExportEntry."EDI Export Entry Type"::"OUT SLSRPT");
         BETFNEDIExportEntry.SetRange("Item No.", Item."No.");
         Assert.RecordIsNotEmpty(BETFNEDIExportEntry);
+
+        // [GIVEN] EDI Export Schedule
+        BETFNExportSchedule.Init();
+        BETFNExportSchedule.Code := LibraryUtility.GenerateRandomCode(BETFNExportSchedule.FieldNo(Code), Database::"BET FN Export Schedule");
+        BETFNExportSchedule."Earliest Export Date" := WorkDate();
+        BETFNExportSchedule."Use for OUT SLSRPT" := true;
+        BETFNExportSchedule.Insert();
+
+        BETFNEDIPartner."OUT SLSRPT Export Schedule" := BETFNExportSchedule.Code;
+        BETFNEDIPartner.Modify();
+
+        // [WHEN] Process Export Schedule
+        BETFNExportScheduleMgt.ProcessExportSchedule(BETFNExportSchedule);
+
+        // [THEN] EDI Export Handler and EDI Export Header have been created
+        BETFNEDIExportHeader.SetRange("Document Type", BETFNEDIExportHeader."Document Type"::"OUT SLSRPT");
+        BETFNEDIExportHeader.SetRange("Vendor No.", Vendor."No.");
+        Assert.RecordIsNotEmpty(BETFNEDIExportHeader);
+        BETFNEDIExportHeader.FindLast();
+
+        BETFNEDIExportHandler.Reset();
+        BETFNEDIExportHandler.SetRange("EDI Document Type", BETFNEDIExportHandler."EDI Document Type"::"OUT SLSRPT");
+        BETFNEDIExportHandler.SetRange("Source Type", Database::"BET FN EDI Export Header");
+        BETFNEDIExportHandler.SetRange("Source Subtype", 1);
+        BETFNEDIExportHandler.SetRange("Source No.", BETFNEDIExportHeader."No.");
+        Assert.RecordIsNotEmpty(BETFNEDIExportHandler);
+    end;
+
+    [Test]
+    procedure CheckIfOUTSLSRPTExistsAfterExportingEDIExportHandler()
+    var
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        Vendor: Record Vendor;
+        BETFNGLNParticipants: Record "BET FN GLN Participants";
+        BETFNGLNVendor: Record "BET FN GLN";
+        BETFNGLNOwnILN: Record "BET FN GLN";
+        BETFNGLNLocation: Record "BET FN GLN";
+        Location: Record Location;
+        NoSeries: Record "No. Series";
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        BETFNEDIPartner: Record "BET FN EDI Partner";
+        BETFNEDIExportEntry: Record "BET FN EDI Export Entry";
+        BETFNExportSchedule: Record "BET FN Export Schedule";
+        BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
+        BETFNEDIExportHeader: Record "BET FN EDI Export Header";
+        BETFNOUTSLSRPTHeader: Record "BET FN OUT SLSRPT Header";
+        BETFNOUTSLSRPTLine: Record "BET FN OUT SLSRPT Line";
+        ItemCategory: Record "Item Category";
+        Customer: Record Customer;
+        VATPostingSetup: Record "VAT Posting Setup";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        UnitofMeasure: Record "Unit of Measure";
+        BETFNVendorConsgtCondition: Record "BET FN Vendor Consgt Condition";
+        BETFNExportScheduleMgt: Codeunit "BET FN Export Schedule Mgt";
+        BETFNEDIExportMgt: Codeunit "BET FN EDI Export Mgt";
+        BETFNConsignmentMgt: Codeunit "BET FN Consignment Mgt";
+    begin
+        // [FEATURE] [edi]
+        // [SCENARIO] Check if OUT SLSRPT exists after exporting EDI Export Handler
+        Initialize();
+
+        // [GIVEN] EDI Setup
+        BETFNEDISetup.Get();
+        BETFNLibraryInventory.CreateNoSeriesCode(NoSeries, 'SLSRPTEX', 'EDI SLSRPT Export', true, true, 'SRE00010', 'SRE99990');
+        BETFNEDISetup."EDI Export Nos." := 'SLSRPTEX';
+        BETFNEDISetup.Modify();
+
+        // [GIVEN] EDI Partner
+        BETFNLibraryEDI.CreateEDIPartner(BETFNEDIPartner);
+        BETFNEDIPartner."Create OUT SLSRPT" := true;
+        BETFNEDIPartner.Modify();
+
+        // [GIVEN] Location
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
+        Location."BET FN Allow SalesInv ItemShpt" := true;
+        Location.Modify();
+
+        // [GIVEN] Consignment Item
+        BETFNLibraryConsignment.CreateConsignmentItem(Item, ItemCategory, ItemVariant);
+
+        // [GIVEN] Consignment Vendor with Consignment Condition
+        Vendor.Get(Item."Vendor No.");
+        Vendor."BET FN EDI Partner Code" := BETFNEDIPartner.Code;
+        Vendor."BET FN Retail Consignment Type" := Vendor."BET FN Retail Consignment Type"::"Consignment (Inventory)";
+        Vendor.Modify();
+        BETFNLibraryConsignment.CreateVendorConsgtCondition(BETFNVendorConsgtCondition, Vendor."No.", WorkDate(), CalcDate('<+CW>', WorkDate()), 0.3);
+        BETFNConsignmentMgt.UpateItemsAssignedConsignment(Vendor, false);
+
+        // [GIVEN] GLN for Vendor
+        Clear(BETFNGLNVendor);
+        BETFNLibraryEDI.CreateGLN(BETFNGLNVendor, '9520221362202');
+        Clear(BETFNGLNParticipants);
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNVendor.GLN, BETFNGLNParticipants."Source Type"::Vendor, Vendor."No.", '', '');
+
+        // [GIVEN] GLN for Location
+        Clear(BETFNGLNLocation);
+        BETFNLibraryEDI.CreateGLN(BETFNGLNLocation, '9520767058782');
+        Clear(BETFNGLNParticipants);
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNLocation.GLN, BETFNGLNParticipants."Source Type"::Location, Location.Code, '', '');
+
+        // [GIVEN] Own ILN
+        Clear(BETFNGLNOwnILN);
+        BETFNLibraryEDI.CreateGLN(BETFNGLNOwnILN, '9522628489445');
+        Clear(BETFNGLNParticipants);
+        BETFNLibraryEDI.CreateGLNParticipant(BETFNGLNParticipants, BETFNGLNOwnILN.GLN, BETFNGLNParticipants."Source Type"::"Own ILN", '', '', '');
+        BETFNGLNParticipants."Attached to Company" := Format(CompanyName);
+        BETFNGLNParticipants.Modify();
+
+        // [GIVEN] Sales invoice
+        LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::Invoice, '');
+        SalesHeader.Validate("Location Code", Location.Code);
+        SalesHeader.Modify();
+        Customer.Get(SalesHeader."Sell-to Customer No.");
+        BETFNLibraryInventory.CreateVATPostingSetup(VATPostingSetup, Customer."VAT Bus. Posting Group", Item."VAT Prod. Posting Group", 0, '');
+        BETFNLibrarySales.CreateSalesLine_FN(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", ItemVariant.Code, LibraryRandom.RandInt(100), Item."Unit Price");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
+        repeat
+            Item.Get(SalesLine."No.");
+            UnitofMeasure.Get(Item."Base Unit of Measure");
+            UnitofMeasure."BET FN EDI Unit Of Meas Code" := 'PCE';
+            UnitofMeasure.Modify(true);
+        until SalesLine.Next() = 0;
+
+        // [GIVEN] Posted sales invoice
+        LibrarySales.PostSalesDocument(SalesHeader, true, true);
+
+        // [GIVEN] OUT SLSRPT Entry is created in EDI Export List
+        BETFNEDIExportEntry.SetRange("EDI Export Entry Type", BETFNEDIExportEntry."EDI Export Entry Type"::"OUT SLSRPT");
+        BETFNEDIExportEntry.SetRange("Item No.", Item."No.");
+        Assert.RecordIsNotEmpty(BETFNEDIExportEntry);
+
+        // [GIVEN] EDI Export Schedule
+        BETFNExportSchedule.Init();
+        BETFNExportSchedule.Code := LibraryUtility.GenerateRandomCode(BETFNExportSchedule.FieldNo(Code), Database::"BET FN Export Schedule");
+        BETFNExportSchedule."Earliest Export Date" := WorkDate();
+        BETFNExportSchedule."Use for OUT SLSRPT" := true;
+        BETFNExportSchedule.Insert();
+
+        BETFNEDIPartner."OUT SLSRPT Export Schedule" := BETFNExportSchedule.Code;
+        BETFNEDIPartner.Modify();
+
+        // [WHEN] Process Export Schedule
+        BETFNExportScheduleMgt.ProcessExportSchedule(BETFNExportSchedule);
+
+        // [THEN] EDI Export Handler and EDI Export Header have been created
+        BETFNEDIExportHeader.SetRange("Document Type", BETFNEDIExportHeader."Document Type"::"OUT SLSRPT");
+        BETFNEDIExportHeader.SetRange("Vendor No.", Vendor."No.");
+        Assert.RecordIsNotEmpty(BETFNEDIExportHeader);
+        BETFNEDIExportHeader.FindLast();
+
+        BETFNEDIExportHandler.Reset();
+        BETFNEDIExportHandler.SetRange("EDI Document Type", BETFNEDIExportHandler."EDI Document Type"::"OUT SLSRPT");
+        BETFNEDIExportHandler.SetRange("Source Type", Database::"BET FN EDI Export Header");
+        BETFNEDIExportHandler.SetRange("Source Subtype", 1);
+        BETFNEDIExportHandler.SetRange("Source No.", BETFNEDIExportHeader."No.");
+        Assert.RecordIsNotEmpty(BETFNEDIExportHandler);
+        BETFNEDIExportHandler.FindFirst();
+
+        BETFNEDIExportMgt.StartCalcEntriesForCreate(BETFNEDIExportHandler);
+
+        BETFNOUTSLSRPTHeader.SetRange("Export Entry No.", BETFNEDIExportHandler."Entry No.");
+        Assert.RecordIsNotEmpty(BETFNOUTSLSRPTHeader);
+
+        BETFNOUTSLSRPTHeader.FindFirst();
+        BETFNOUTSLSRPTHeader.TestField("ID Receiver", BETFNGLNVendor.GLN);
+        BETFNOUTSLSRPTHeader.TestField("ID Sender", BETFNGLNOwnILN.GLN);
+        BETFNOUTSLSRPTHeader.TestField("Creation Date", WorkDate());
+        BETFNOUTSLSRPTHeader.TestField("Record Key", 'BTEEDI');
+        BETFNOUTSLSRPTHeader.TestField("Message Name", BETFNEDISetup."SLSRPT Message name");
+        BETFNOUTSLSRPTHeader.TestField("Message Version", 'D');
+        BETFNOUTSLSRPTHeader.TestField("Message Release", '96A');
+        BETFNOUTSLSRPTHeader.TestField("Record Key 2", 'KOPSLS');
+        BETFNOUTSLSRPTHeader.TestField("Source Type", Database::"BET FN EDI Export Header");
+        BETFNOUTSLSRPTHeader.TestField("Source Subtype", BETFNEDIExportHandler."Source Subtype");
+        BETFNOUTSLSRPTHeader.TestField("Source No.", BETFNEDIExportHeader."No.");
+        BETFNOUTSLSRPTHeader.TestField("Export Entry No.", BETFNEDIExportHandler."Entry No.");
+
+        BETFNOUTSLSRPTLine.SetRange("Document No.", BETFNOUTSLSRPTHeader."No.");
+        Assert.RecordIsNotEmpty(BETFNOUTSLSRPTLine);
+        BETFNOUTSLSRPTLine.FindFirst();
+        BETFNOUTSLSRPTLine.TestField("Record Key", 'ORTSLS');
+        BETFNEDIExportEntry.FindFirst();
+        BETFNOUTSLSRPTLine.TestField("EDI Export Entry No.", BETFNEDIExportEntry."Entry No.");
+
+        //[TEARDOWN] Delete GLNs and Participants
+        Clear(BETFNGLNVendor);
+        BETFNGLNVendor.DeleteAll();
+        Clear(BETFNGLNParticipants);
+        BETFNGLNParticipants.DeleteAll();
     end;
 
     local procedure Initialize()
