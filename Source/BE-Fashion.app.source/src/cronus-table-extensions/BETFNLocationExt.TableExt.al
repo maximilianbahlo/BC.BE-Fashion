@@ -655,6 +655,11 @@ tableextension 5407866 "BET FN Location Ext" extends Location
         {
             Caption = 'Prepayment per Warehouse Shipment';
             DataClassification = CustomerContent;
+            trigger OnValidate()
+            begin
+                if "BET FN Prepay. per Whse. Shpt." then
+                    Validate("Require Shipment", true);
+            end;
         }
         field(5079200; "BET FN Location Category Code"; Code[20])
         {

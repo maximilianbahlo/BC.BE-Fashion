@@ -6,7 +6,8 @@ codeunit 5079370 "BET FN IC Drop Shipping Mgt."
     begin
         if Location."BET FN IC Drop Shipping" then begin
             Location.TestField("Require Receive", false);
-            Location.TestField("Require Shipment", false);
+            if not Location."BET FN Prepay. per Whse. Shpt." then
+                Location.TestField("Require Shipment", false);
         end;
     end;
 
@@ -89,9 +90,14 @@ codeunit 5079370 "BET FN IC Drop Shipping Mgt."
     end;
 
     procedure CheckIgnoreInvoiceSequence(LocationCode: Code[10]; var IsHandled: Boolean)
+    var
+        BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
     begin
-        if IsFNICDropShipping(LocationCode) then
-            IsHandled := true;
+        if IsFNICDropShipping(LocationCode) then begin
+            BETFNIntercompanySetup.Get();
+            if BETFNIntercompanySetup."Ignore Invoicing Sequence" then
+                IsHandled := true;
+        end;
     end;
 
     procedure GetICDropShippingDocuments(var SalesHeader: Record "Sales Header"; var SalesHeader2: Record "Sales Header"; var PurchaseHeader: Record "Purchase Header"; SourceRecordVariant: Variant)

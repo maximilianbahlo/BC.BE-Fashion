@@ -1215,6 +1215,18 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             Caption = 'IC Destination Line No.';
             Editable = false;
         }
+        field(5232604; "BET FN Shipment No"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Shipment No.';
+            Editable = false;
+        }
+        field(5232605; "BET FN Shipment Line No"; Integer)
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Shipment Line No.';
+            Editable = false;
+        }
         field(5232606; "BET FN Posted Sales Doc No"; Code[20])
         {
             DataClassification = CustomerContent;

@@ -393,8 +393,10 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         PurchRcptLine_PT."BET FN Posted Whse Rcpt Ln No" := PostedWhseRcptLine."Line No.";
 
         // FN IC
-        PurchRcptLine_PT."BET FN Shipment No" := PostedWhseRcptLine."BET FN Shipment No";
-        PurchRcptLine_PT."BET FN Shipment Line No" := PostedWhseRcptLine."BET FN Shipment Line No";
+        if not PurchRcptHeader."BET FN IC Drop Shipping" then begin
+            PurchRcptLine_PT."BET FN Shipment No" := PostedWhseRcptLine."BET FN Shipment No";
+            PurchRcptLine_PT."BET FN Shipment Line No" := PostedWhseRcptLine."BET FN Shipment Line No";
+        end;
 
         PurchRcptLine_PT."BET FN Amount LCY" := CalcAmountLCYPurchReceiptLine_FN(PurchLine_PT, PurchRcptLine_PT);
 

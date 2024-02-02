@@ -420,6 +420,8 @@ codeunit 5079380 "BET FN ICDS FN IC Mgt."
                 PurchaseLine.Get(SalesShipmentLine."BET FN Intercompany Src Subt", SalesShipmentLine."BET FN Intercompany Source No", SalesShipmentLine."BET FN Intercompany Src Ln No");
                 PurchaseLine.Validate("Qty. to Receive", SalesShipmentLine.Quantity);
                 PurchaseLine.Validate("Qty. to Invoice", 0);
+                PurchaseLine."BET FN Shipment No" := SalesShipmentLine."Document No.";
+                PurchaseLine."BET FN Shipment Line No" := SalesShipmentLine."Line No.";
                 PurchaseLine.Modify();
 
                 PostPurchaseOrderDoc := true;
