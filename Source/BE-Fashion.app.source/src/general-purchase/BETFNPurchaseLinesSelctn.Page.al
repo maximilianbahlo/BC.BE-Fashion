@@ -604,8 +604,7 @@ page 5232542 "BET FN Purchase Lines Selctn"
         if IsCalledFromPurchaseOrder_G then begin
             Rec.SetRange("BET FN Size", '');
             Rec.SetRange("Document Type", Rec."Document Type"::Quote);
-        end else
-            Rec.SetRange("Document Type");
+        end;
         //...beterna MTH 20.11.17
         FilterText_G := Rec.GetFilters();
 
