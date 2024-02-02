@@ -15,7 +15,7 @@ codeunit 92054 "BET FN EDI OUT ORDER"
         isInitialized: Boolean;
 
     [Test]
-    procedure CheckIfEDIExportHandlerExistAfterReleasingPurchaseOrder_PurchaseOrderRelease()
+    procedure CheckIfEDIExportHandlerExistsAfterReleasingPurchaseOrder_PurchaseOrderRelease()
     var
         Vendor: Record Vendor;
         Location: Record Location;
@@ -63,7 +63,7 @@ codeunit 92054 "BET FN EDI OUT ORDER"
     end;
 
     [Test]
-    procedure CheckIfEDIExportHandlerDoesntExistAfterReleasingPurchaseOrder_Manual()
+    procedure CheckIfEDIExportHandlerDoesntExistsAfterReleasingPurchaseOrder_Manual()
     var
         Vendor: Record Vendor;
         Location: Record Location;
@@ -111,7 +111,7 @@ codeunit 92054 "BET FN EDI OUT ORDER"
     end;
 
     [Test]
-    procedure CheckIfEDIExportHandlerDoesntExistAfterReleasingPurchaseOrder_DifferentEDIPartnerOrderType()
+    procedure CheckIfEDIExportHandlerDoesntExistsAfterReleasingPurchaseOrder_DifferentEDIPartnerOrderType()
     var
         Vendor: Record Vendor;
         Location: Record Location;
@@ -157,7 +157,7 @@ codeunit 92054 "BET FN EDI OUT ORDER"
     end;
 
     [Test]
-    procedure CheckIfOUTORDERExistAfterExportingEDIExportHandler()
+    procedure CheckIfOUTORDERExistsAfterExportingEDIExportHandler()
     var
         Vendor: Record Vendor;
         Location: Record Location;

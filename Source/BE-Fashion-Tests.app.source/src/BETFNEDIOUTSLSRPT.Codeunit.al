@@ -14,7 +14,6 @@ codeunit 92056 "BET FN EDI OUT SLSRPT"
         BETFNLibraryEDI: Codeunit "BET FN Library - EDI";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
-        BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
         BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         BETFNLibrarySales: Codeunit "BET FN Library - Sales";
         LibrarySales: Codeunit "Library - Sales";

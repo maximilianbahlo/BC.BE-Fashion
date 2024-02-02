@@ -96,7 +96,6 @@ codeunit 92035 "BET FN Phys. Inventory"
         Choice := StrMenuHandlerChoice;
     end;
 
-
     #endregion handlers
 
     local procedure Initialize()
