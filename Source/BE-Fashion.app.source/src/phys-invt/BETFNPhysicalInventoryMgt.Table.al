@@ -573,11 +573,13 @@ table 5407531 "BET FN Physical Inventory Mgt"
     procedure ErrorIfUserIsNotWhseEmployee()
     var
         WhseEmployee: Record "Warehouse Employee";
+        WMSManagementFunctions_LC: Codeunit "BET FN WMS Mgt Functions";
         IsHandled_L: Boolean;
         YouMustSetupWHSEmployeeErr: Label 'You must first set up user %1 as a warehouse employee.', Comment = '%1';
     begin
         // beterna CLI 21.03.19...
         OnBeforeErrorIfUserIsNotWhseEmployee_FN(WhseEmployee, IsHandled_L);
+        WMSManagementFunctions_LC.CheckWhseEmployee_FN(IsHandled_L);
         if IsHandled_L then
             exit;
         // ...beterna CLI 21.03.19
