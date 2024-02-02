@@ -536,6 +536,11 @@ table 5079440 "BET FN EDI Setup"
             Description = 'BEDAV BL 11.04.2016 (aus huber)';
             TableRelation = "BET FN Cancel Reason";
         }
+        field(178; "Overwrite Purchase Prices"; Boolean)
+        {
+            Caption = 'Overwrite Purchase Prices';
+            InitValue = true;
+        }
         field(300; "Del. Date For. Error C. Arch."; DateFormula)
         {
             Caption = 'Delete Date Formular Error C. Archiv';

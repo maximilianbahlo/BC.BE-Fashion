@@ -120,6 +120,10 @@ page 5079440 "BET FN EDI Setup"
                 {
                     ToolTip = 'Specifies the external EDI address.';
                 }
+                field("Overwrite Purchase Prices"; rec."Overwrite Purchase Prices")
+                {
+                    ToolTip = 'Specifies if purchase prices are going to be overwritten after processing IN PRICAT.';
+                }
             }
             group("Directory Paths")
             {

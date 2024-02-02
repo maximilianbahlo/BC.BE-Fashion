@@ -60,8 +60,8 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         Line_L: Text[1024];
     begin
         EDISetup_LT.Get();
-                    if EDISetup_LT.Separator = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo(Separator));
+        if EDISetup_LT.Separator = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo(Separator));
         ConstSeparator_L := EDISetup_LT.Separator;
         ConstKeyInformation_L := 'BTEPRI';
         ConstKeyLine_L := 'PRICAT';
@@ -1587,11 +1587,14 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
     local procedure UpdatePurchasePriceV16(INPRICATLine_PT: Record "BET FN IN PRICAT Line")
     var
+        BETFNEDISetup: Record "BET FN EDI Setup";
         PriceListLine: Record "Price List Line";
+        PriceListHeader: Record "Price List Header";
         IsHandled: Boolean;
     begin
         IsHandled := false;
         OnBeforeUpdatePurchasePrice(INPRICATLine_PT, IsHandled);
+        BETFNEDISetup.Get();
         if not IsHandled then begin
             PriceListLine.Reset();
             PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Purchase);
@@ -1607,10 +1610,24 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                 // Falls EK-Preis unterschiedlich wird dieser aktualisiert...
                 if (PriceListLine."Direct Unit Cost" <> INPRICATLine_PT."Catalog Price Purchase (int.)") and
                 (INPRICATLine_PT."Catalog Price Purchase (int.)" > 0)
-                then begin
-                    PriceListLine."Direct Unit Cost" := INPRICATLine_PT."Catalog Price Purchase (int.)";
-                    PriceListLine.Modify();
-                end;
+                then
+                    if BETFNEDISetup."Overwrite Purchase Prices" then begin
+                        PriceListLine."Direct Unit Cost" := INPRICATLine_PT."Catalog Price Purchase (int.)";
+                        PriceListLine.Modify();
+                    end else
+                        if INPRICATLine_PT."Starting Date Price (int.)" = 0D then begin
+                            PriceListLine."Ending Date" := CalcDate('<-1D>', Today());
+                            PriceListLine.Modify();
+                            PriceListHeader.SetRange(Code, PriceListLine."Price List Code");
+                            if PriceListHeader.FindFirst() then
+                                CreatePurchasePriceListLine(PriceListHeader, BETFNEDISetup, PriceListLine."Asset No.", PriceListLine."Variant Code", PriceListLine."Unit of Measure Code", PriceListLine."Currency Code", PriceListLine."Variant Code", Today(), INPRICATLine_PT."Catalog Price Purchase (int.)", PriceListLine."BET FN Source Type", PriceListLine."BET FN Source No", PriceListLine."BET FN Source Line No", PriceListLine."BET FN Source ID");
+                        end else begin
+                            PriceListLine."Ending Date" := CalcDate('<-1D>', INPRICATLine_PT."Starting Date Price (int.)");
+                            PriceListLine.Modify();
+                            PriceListHeader.SetRange(Code, PriceListLine."Price List Code");
+                            if PriceListHeader.FindFirst() then
+                                CreatePurchasePriceListLine(PriceListHeader, BETFNEDISetup, PriceListLine."Asset No.", PriceListLine."Variant Code", PriceListLine."Unit of Measure Code", PriceListLine."Currency Code", PriceListLine."Variant Code", INPRICATLine_PT."Starting Date Price (int.)", INPRICATLine_PT."Catalog Price Purchase (int.)", PriceListLine."BET FN Source Type", PriceListLine."BET FN Source No", PriceListLine."BET FN Source Line No", PriceListLine."BET FN Source ID");
+                        end;
         end;
     end;
 
