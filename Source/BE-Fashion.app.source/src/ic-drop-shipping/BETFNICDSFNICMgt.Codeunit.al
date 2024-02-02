@@ -382,6 +382,7 @@ codeunit 5079380 "BET FN ICDS FN IC Mgt."
         BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
         PostPurchaseOrderDoc: Boolean;
         PurchaseLineQtyReset: Boolean;
+        IsHandled: Boolean;
     begin
         if (not BETFNIntercompanySetup.Get()) or (not BETFNIntercompanySetup."IC Drop Shipping") then
             exit(false);
@@ -399,6 +400,10 @@ codeunit 5079380 "BET FN ICDS FN IC Mgt."
         Location.TestField("BET FN IC Drop Shipping");
         Location.TestField("Require Receive", false);
         Location.TestField("Require Shipment", false);
+
+        OnBeforePostICDropPurchase(ICInboxTransaction, SalesShipmentHeader, PurchaseHeader, Location, ICPartner, IsHandled);
+        IF IsHandled then
+            exit;
 
         SalesShipmentLine.Reset();
         SalesShipmentLine.ChangeCompany(ICPartner."Inbox Details");
@@ -442,6 +447,11 @@ codeunit 5079380 "BET FN ICDS FN IC Mgt."
 
     [IntegrationEvent(false, false)]
     procedure OnBeforeModifySalesLine(var SalesLine: Record "Sales Line"; PurchaseLine: Record "Purchase Line"; ICInboxTransaction: Record "IC Inbox Transaction")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostICDropPurchase(ICInboxTransaction: Record "IC Inbox Transaction"; SalesShipmentHeader: Record "Sales Shipment Header"; PurchaseHeader: Record "Purchase Header"; Location: Record Location; ICPartner: Record "IC Partner"; var IsHandled: Boolean)
     begin
     end;
 }
