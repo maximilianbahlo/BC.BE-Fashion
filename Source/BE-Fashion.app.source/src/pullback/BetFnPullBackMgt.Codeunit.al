@@ -609,10 +609,6 @@ codeunit 5594100 "BET FN Pull Back Mgt."
                     if not ConfirmManagement.GetResponse(DeleteExistingValues_Qst, false) then
                         Error('');
 
-                    PullBackScanRequest_LT.Reset();
-                    PullBackScanRequest_LT.SetRange("Requestlist Printed");
-                    PullBackScanRequest_LT.DeleteAll(true);
-
                     PullBackHeader_PT.Validate(Status, PullBackHeader_PT.Status::"SKU per Location calculated");
                     PullBackHeader_PT.Modify();
                 end;
