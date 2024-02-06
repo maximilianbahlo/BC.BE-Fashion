@@ -72,9 +72,9 @@ extends:
       displayName: 'Get BC.BE AppSource Licensing to .alpackages\nuget'
       inputs:
         packageType: 'nuget'
-        feed: '/d2707e6d-06b4-4e05-b858-3bc168810bba'
-        view: 'd609b285-ce9c-4067-aad4-8eba2a3ef2b0'
-        definition: 'c3048d55-d2b0-488e-a44e-9737565e0861'
+        feed: '/0d66bf23-ec1e-4e69-8a52-47a8dd40c0a3'
+        view: 'BC23'
+        definition: '0a118d21-f7bf-4e49-a4b0-345060f5bae9'
         version: 'latest'
         downloadPath: '$(Agent.BuildDirectory)\work\.alpackages\nuget'
     - task: CopyFiles@2
