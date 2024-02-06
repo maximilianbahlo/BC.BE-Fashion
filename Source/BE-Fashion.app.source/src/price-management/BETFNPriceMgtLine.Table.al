@@ -349,8 +349,13 @@ table 5079252 "BET FN Price Mgt Line"
                     PriceMgtDetailLine_LT.Reset();
                     PriceMgtDetailLine_LT.SetCurrentKey("Item No.", "Variant Code");
                     PriceMgtDetailLine_LT.SetRange("Item No.", "Item No.");
+                    PriceMgtDetailLine_LT.SetFilter("Customer Price Group", '<>%1', Rec."Customer Price Group");    // different price groups are allowed
+
                     if FashionSetup."Default Reduction Level" = FashionSetup."Default Reduction Level"::"Item Colour" then //BEDAV FD 18.12.15
-                        PriceMgtDetailLine_LT.SetRange("Colour Code", "Colour Code");                                               //BEDAV FD 18.12.15
+                        PriceMgtDetailLine_LT.SetRange("Colour Code", "Colour Code");                                      //BEDAV FD 18.12.15
+
+                    OnBeforeFindPriceMgtDetailLineOnValidatePerformReduction(Rec, PriceMgtDetailLine_LT);
+
                     if PriceMgtDetailLine_LT.FindFirst() then begin
                         Notification_L.Message := StrSubstNo(ItemAlreadyRecordedMsg, "Item No.", PriceMgtDetailLine_LT."Document No.");
                         Notification_L.Scope := NotificationScope::LocalScope;
@@ -574,6 +579,11 @@ table 5079252 "BET FN Price Mgt Line"
         "Use Rounded Prices Table" := BETFNPriceMgtHeader."Use Rounded Prices";
         "Customer Price Group" := BETFNPriceMgtHeader."Customer Price Group";
         "Rounded Price Code" := BETFNPriceMgtHeader."Rounded Price Code";
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeFindPriceMgtDetailLineOnValidatePerformReduction(var BETFNPriceMgtLine: Record "BET FN Price Mgt Line"; var BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line")
+    begin
     end;
 }
 
