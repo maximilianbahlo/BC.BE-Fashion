@@ -121,6 +121,14 @@ table 5079201 "BET FN Identification Card"
         {
             Caption = 'Vendor Item No.';
             Description = 'Fashion Code20 -> Code35';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
+            ObsoleteTag = '23.1';
+        }
+        field(19; "Vendor Item No. 50"; Code[50])
+        {
+            Caption = 'Vendor Item No.';
+            Description = 'Fashion Code35 -> Code50';
         }
         field(20; "Main Ident No."; Code[20])
         {

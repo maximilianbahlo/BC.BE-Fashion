@@ -31,6 +31,15 @@ page 5407762 "BET FN EDI Item Information"
             {
                 ToolTip = 'Specifies the Vendor Item No.';
                 Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
+                ObsoleteTag = '23.1';
+            }
+            field("Vendor Item No. 50"; Rec."Vendor Item No. 50")
+            {
+                ToolTip = 'Specifies the Vendor Item No.';
+                Visible = false;
             }
             field("Item Category Code"; Item_GT."Item Category Code")
             {

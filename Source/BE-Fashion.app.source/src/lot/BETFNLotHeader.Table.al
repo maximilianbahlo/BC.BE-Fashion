@@ -462,7 +462,10 @@ table 5079211 "BET FN Lot Header"
             end;
             EAN_LT."Item No." := Item_LT."No.";
             EAN_LT."Vendor No." := Item_LT."Vendor No.";
-            EAN_LT."Vendor Item No." := Item_LT."Vendor Item No.";
+#pragma warning disable AL0432
+            EAN_LT."Vendor Item No." := CopyStr(Item_LT."Vendor Item No.", 1, 35);
+#pragma warning restore AL0432
+            EAN_LT."Vendor Item No. 50" := Item_LT."Vendor Item No.";
 
             EAN_LT.Description := Item_LT.Description;
             EAN_LT.Season := Item_LT."BET FN Season";

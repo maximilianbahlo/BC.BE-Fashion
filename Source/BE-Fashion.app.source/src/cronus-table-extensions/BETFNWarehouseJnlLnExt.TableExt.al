@@ -36,6 +36,14 @@ tableextension 5232683 "BET FN Warehouse Jnl Ln Ext" extends "Warehouse Journal 
             DataClassification = CustomerContent;
             Caption = 'Vendor Item No.';
             TableRelation = Item."Vendor Item No.";
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29271 Pending removal - field will be replaced with field BET FN Vendor Item No 50';
+            ObsoleteTag = '23.1';
+        }
+        field(5232655; "BET FN Vendor Item No 50"; Code[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Vendor Item No.';
         }
         field(5232651; "BET FN EAN"; Code[20])
         {

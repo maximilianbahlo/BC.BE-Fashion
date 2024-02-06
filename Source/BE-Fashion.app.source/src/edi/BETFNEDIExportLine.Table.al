@@ -31,6 +31,9 @@ table 5407712 "BET FN EDI Export Line"
         {
             Caption = 'Vendor Item No.';
             TableRelation = Item."No. 2" where("No." = field("Item No."));
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
+            ObsoleteTag = '23.1';
         }
         field(23; "Size Run"; Code[10])
         {
@@ -110,6 +113,11 @@ table 5407712 "BET FN EDI Export Line"
             Caption = 'Location Name';
             Editable = false;
             FieldClass = FlowField;
+        }
+        field(52; "Vendor Item No. 50"; Code[50])
+        {
+            Caption = 'Vendor Item No.';
+            TableRelation = Item."No. 2" where("No." = field("Item No."));
         }
         field(100; "Source Entry No."; Integer)
         {

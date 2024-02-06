@@ -95,7 +95,10 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
         PhysInvtLedgEntry_PT."BET FN Division" := ItemJournalLine_PT."BET FN Division";
         PhysInvtLedgEntry_PT."BET FN Main Waregroup" := ItemJournalLine_PT."BET FN Main Waregroup";
         PhysInvtLedgEntry_PT."BET FN Vendor No" := ItemJournalLine_PT."BET FN Vendor No";
+#pragma warning disable AL0432
         PhysInvtLedgEntry_PT."BET FN Vendor Item No" := ItemJournalLine_PT."BET FN Vendor Item No";
+#pragma warning restore AL0432
+        PhysInvtLedgEntry_PT."BET FN Vendor Item No 50" := ItemJournalLine_PT."BET FN Vendor Item No 50";
         PhysInvtLedgEntry_PT."BET FN Statistic Colour Code" := ItemJournalLine_PT."BET FN Statistic Colour Code";
         // BEDAV USC 16.10.15
         PhysInvtLedgEntry_PT."BET FN EAN Code" := ItemJournalLine_PT."BET FN EAN Code";
@@ -425,7 +428,10 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
 
 
         NewItemLedgEntry_PT."BET FN Item No. 2" := ItemJournalLine_PT."BET FN Item No 2";
+#pragma warning disable AL0432
         NewItemLedgEntry_PT."BET FN Vendor Item No." := ItemJournalLine_PT."BET FN Vendor Item No";
+#pragma warning restore AL0432
+        NewItemLedgEntry_PT."BET FN Vendor Item No." := ItemJournalLine_PT."BET FN Vendor Item No 50";
 
         NewItemLedgEntry_PT."BET FN Inventory Posting Group" := ItemJournalLine_PT."Inventory Posting Group";
         NewItemLedgEntry_PT."BET FN General Prod Post Gr" := ItemJournalLine_PT."Gen. Prod. Posting Group";

@@ -354,7 +354,10 @@ codeunit 92022 "BET FN Price Management"
             BETFNPriceMgtDetailLine.TestField(Season, Item."BET FN Season");
             BETFNPriceMgtDetailLine.TestField("Size Code", ItemVariant."BET FN Size");
             BETFNPriceMgtDetailLine.TestField("Size Run", ItemVariant."BET FN Size Run");
+            #pragma warning disable AL0432
             BETFNPriceMgtDetailLine.TestField("Vendor Item No.", Item."Vendor Item No.");
+            #pragma warning restore AL0432
+            BETFNPriceMgtDetailLine.TestField("Vendor Item No. 50", Item."Vendor Item No.");
             BETFNPriceMgtDetailLine.TestField("Vendor No.", Item."Vendor No.");
         until ItemVariant.Next() = 0;
 

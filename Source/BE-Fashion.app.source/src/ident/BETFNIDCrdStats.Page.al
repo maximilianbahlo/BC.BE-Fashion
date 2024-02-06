@@ -52,6 +52,16 @@ page 5079279 "BET FN ID Crd Stats"
                 {
                     ToolTip = 'Specifies the Vendor Item No.';
                     Editable = false;
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
+                    ObsoleteTag = '23.1';
+                }
+                field("Vendor Item No. 50"; Rec."Vendor Item No. 50")
+                {
+                    ToolTip = 'Specifies the Vendor Item No.';
+                    Editable = false;
                 }
                 field("Size Run"; Rec."Size Run")
                 {

@@ -24,7 +24,10 @@ codeunit 5138667 "BET FN Warehouse Entry Funcs"
         WarehouseEntry_PT."BET FN Item Ledger Entry No" := WarehouseJournalLine_PT."BET FN Item Ledger Entry No";
         WarehouseEntry_PT."BET FN Item No 2" := WarehouseJournalLine_PT."BET FN Item No 2";
         WarehouseEntry_PT.Description := WarehouseJournalLine_PT.Description;
+#pragma warning disable AL0432
         WarehouseEntry_PT."BET FN Vendor Item No" := WarehouseJournalLine_PT."BET FN Vendor Item No";
+#pragma warning restore AL0432
+        WarehouseEntry_PT."BET FN Vendor Item No 50" := WarehouseJournalLine_PT."BET FN Vendor Item No 50";
         WarehouseEntry_PT."BET FN Size Run" := WarehouseJournalLine_PT."BET FN Size Run";
         WarehouseEntry_PT."BET FN Size" := WarehouseJournalLine_PT."BET FN Size";
         WarehouseEntry_PT."BET FN Colour" := WarehouseJournalLine_PT."BET FN Colour";

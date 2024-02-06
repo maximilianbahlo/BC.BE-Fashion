@@ -154,6 +154,15 @@ table 5079330 "BET FN Purchase Line Matrix"
             Caption = 'Vendor Item No.';
             Description = 'Fashion Code20 -> Code35';
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
+            ObsoleteTag = '23.1';
+        }
+        field(14; "Vendor Item No. 50"; Code[50])
+        {
+            Caption = 'Vendor Item No.';
+            Description = 'Fashion Code35 -> Code50';
+            Editable = false;
         }
         field(15; Calculation; Decimal)
         {

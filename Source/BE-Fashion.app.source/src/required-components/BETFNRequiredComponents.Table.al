@@ -50,6 +50,9 @@ table 5138710 "BET FN Required Components"
         field(9; "Vendor Item No."; Code[35])
         {
             Caption = 'Vendor Item No.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
+            ObsoleteTag = '23.1';
         }
         field(10; "Variant Code"; Code[20])
         {
@@ -77,6 +80,10 @@ table 5138710 "BET FN Required Components"
             Caption = 'Item Category Code';
             Description = 'beterna USC 01.03.18 Code10 => Code20';
             TableRelation = "Item Category".Code;
+        }
+        field(15; "Vendor Item No. 50"; Code[50])
+        {
+            Caption = 'Vendor Item No.';
         }
         field(16; "Negative Total"; Boolean)
         {
@@ -610,7 +617,7 @@ table 5138710 "BET FN Required Components"
                             LP_Bestandsübersicht."Unit Price" := LT_Item."Unit Price";
                             LP_Bestandsübersicht."Last Direct Cost" := LT_Item."Last Direct Cost";
                             LP_Bestandsübersicht."Vendor No." := LT_Item."Vendor No.";
-                            LP_Bestandsübersicht."Vendor Item No." := LT_Item."Vendor Item No.";
+                            LP_Bestandsübersicht."Vendor Item No. 50" := LT_Item."Vendor Item No.";
                             LP_Bestandsübersicht."Item Category Code" := LT_Item."Item Category Code";
                             //LP_Bestandsübersicht."Product Group Code" := LT_Item."Product Group Code";  // beterna CLI 09.12.2018
                             LP_Bestandsübersicht.Insert();

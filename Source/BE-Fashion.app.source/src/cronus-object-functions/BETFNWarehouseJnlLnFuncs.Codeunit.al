@@ -19,7 +19,10 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
         WhseJnlLine_PT."BET FN Colour" := WarehouseActivityLine_PT."BET FN Colour";
         if Item_LT.Get(WhseJnlLine_PT."Item No.") then begin
             WhseJnlLine_PT."BET FN Item Category Code" := Item_LT."Item Category Code";
+#pragma warning disable AL0432
             WhseJnlLine_PT."BET FN Vendor Item No" := CopyStr(Item_LT."Vendor Item No.", 1, MaxStrLen(WhseJnlLine_PT."BET FN Vendor Item No"));
+#pragma warning restore AL0432
+            WhseJnlLine_PT."BET FN Vendor Item No 50" := Item_LT."Vendor Item No.";
         end;
     end;
 
@@ -28,7 +31,10 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
         // beterna CLI 20.03.19
         // Fashion WHS
         WarehouseJournalLine_PT."BET FN EAN" := ItemJnlLine_PT."BET FN EAN Code";
+#pragma warning disable AL0432
         WarehouseJournalLine_PT."BET FN Vendor Item No" := ItemJnlLine_PT."BET FN Vendor Item No";
+#pragma warning restore AL0432
+        WarehouseJournalLine_PT."BET FN Vendor Item No 50" := ItemJnlLine_PT."BET FN Vendor Item No 50";
         WarehouseJournalLine_PT."BET FN Size Run" := ItemJnlLine_PT."BET FN Size Run";
         WarehouseJournalLine_PT."BET FN Size" := ItemJnlLine_PT."BET FN Size";
         WarehouseJournalLine_PT."BET FN Colour" := ItemJnlLine_PT."BET FN Colour";
@@ -47,7 +53,10 @@ codeunit 5079412 "BET FN Warehouse Jnl Ln Funcs"
         Item_LT.Get(WarehouseJournalLine_PT."Item No.");
         WarehouseJournalLine_PT."BET FN Item No 2" := WarehouseActivityLine_PT."BET FN Item No 2";
         WarehouseJournalLine_PT.Description := WarehouseActivityLine_PT.Description;
-        WarehouseJournalLine_PT."BET FN Vendor Item No" := Item_LT."Vendor Item No.";
+#pragma warning disable AL0432
+        WarehouseJournalLine_PT."BET FN Vendor Item No" := CopyStr(Item_LT."Vendor Item No.", 1, 35);
+#pragma warning restore AL0432
+        WarehouseJournalLine_PT."BET FN Vendor Item No 50" := Item_LT."Vendor Item No.";
         WarehouseJournalLine_PT."BET FN Size Run" := WarehouseActivityLine_PT."BET FN Size Run";
         WarehouseJournalLine_PT."BET FN Size" := WarehouseActivityLine_PT."BET FN Size";
         WarehouseJournalLine_PT."BET FN Colour" := WarehouseActivityLine_PT."BET FN Colour";

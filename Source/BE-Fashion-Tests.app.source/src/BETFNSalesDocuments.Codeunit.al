@@ -2218,7 +2218,10 @@ codeunit 92003 "BET FN Sales Documents"
             WarehouseEntry.TestField("BET FN Colour", PostedWhseShipmentLine."BET FN Colour");
             WarehouseEntry.TestField("BET FN Item Category Code", PostedWhseShipmentLine."BET FN Item Category Code");
             Item.Get(PostedWhseShipmentLine."Item No.");
+#pragma warning disable AL0432
             WarehouseEntry.TestField("BET FN Vendor Item No", Item."Vendor Item No.");
+#pragma warning restore AL0432
+            WarehouseEntry.TestField("BET FN Vendor Item No 50", Item."Vendor Item No.");
             WarehouseEntry.TestField("BET FN Item No 2", Item."No. 2");
         until SalesLine.Next() = 0;
     end;
@@ -2271,7 +2274,9 @@ codeunit 92003 "BET FN Sales Documents"
             WarehouseEntry.TestField("BET FN Colour", PostedWhseShipmentLine."BET FN Colour");
             WarehouseEntry.TestField("BET FN Item Category Code", PostedWhseShipmentLine."BET FN Item Category Code");
             Item.Get(PostedWhseShipmentLine."Item No.");
-            WarehouseEntry.TestField("BET FN Vendor Item No", Item."Vendor Item No.");
+#pragma warning disable AL0432
+            WarehouseEntry.TestField("BET FN Vendor Item No 50", CopyStr(Item."Vendor Item No.", 1, 35));
+#pragma warning restore AL0432
             WarehouseEntry.TestField("BET FN Item No 2", Item."No. 2");
         until SalesLine.Next() = 0;
 

@@ -137,7 +137,13 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
         OUTRECADVLine_LT."Record Key" := ConstKeyLine_L;
         OUTRECADVLine_LT."Position No." := Format(NextLineNo_P);
         OUTRECADVLine_LT.EAN := PostedWhseReceiptLine_PT."BET FN EAN Code";
-        OUTRECADVLine_LT."Vendor Item No." := PostedWhseReceiptLine_PT."BET FN Vendor Item No";
+
+#pragma warning disable AL0432
+        if PostedWhseReceiptLine_PT."BET FN Vendor Item No 50" <> '' then
+            OUTRECADVLine_LT."Vendor Item No." := CopyStr(PostedWhseReceiptLine_PT."BET FN Vendor Item No 50", 1, 35)
+        else
+            OUTRECADVLine_LT."Vendor Item No." := PostedWhseReceiptLine_PT."BET FN Vendor Item No";
+#pragma warning restore AL0432
         OUTRECADVLine_LT."Customer Item No." := PostedWhseReceiptLine_PT."Item No.";
         OUTRECADVLine_LT.Size := EDIMgt_LC.CreateSizeString(PostedWhseReceiptLine_PT."BET FN Size Run", PostedWhseReceiptLine_PT."BET FN Size");
         OUTRECADVLine_LT.Colour := PostedWhseReceiptLine_PT."BET FN Colour";

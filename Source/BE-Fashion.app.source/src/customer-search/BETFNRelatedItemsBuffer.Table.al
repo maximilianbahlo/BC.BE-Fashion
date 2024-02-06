@@ -29,7 +29,10 @@ table 5407527 "BET FN Related Items Buffer"
                 if "Item No." <> '' then
                     if Item_LT.Get("Item No.") then begin
                         "Item No. 2" := Item_LT."No. 2";
-                        "Vendor Item No." := Item_LT."Vendor Item No.";
+#pragma warning disable AL0432
+                        "Vendor Item No." := CopyStr(Item_LT."Vendor Item No.", 1, 35);
+#pragma warning restore AL0432
+                        "Vendor Item No. 50" := Item_LT."Vendor Item No.";
                         Brand := Item_LT."BET FN Brand";
                         "Item Category Code" := Item_LT."Item Category Code";
                         "Vendor No." := Item_LT."Vendor No.";
@@ -51,6 +54,9 @@ table 5407527 "BET FN Related Items Buffer"
         field(5; "Vendor Item No."; Code[35])
         {
             Caption = 'Vendor Item No.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
+            ObsoleteTag = '23.1';
         }
         field(6; Brand; Text[30])
         {
@@ -94,6 +100,10 @@ table 5407527 "BET FN Related Items Buffer"
             Caption = 'No. of Order Lines';
             Editable = false;
             FieldClass = FlowField;
+        }
+        field(12; "Vendor Item No. 50"; Code[50])
+        {
+            Caption = 'Vendor Item No.';
         }
     }
 

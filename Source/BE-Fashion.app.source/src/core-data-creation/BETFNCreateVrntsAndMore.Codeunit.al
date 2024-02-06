@@ -160,7 +160,10 @@ codeunit 5079305 "BET FN Create Vrnts And More"
                         // ...BEDAV USC 15.10.15
                         EAN2_LT.Season := ItemJournalLine_PT."BET FN Season";
                         EAN2_LT.Description := ItemJournalLine_PT.Description;
+#pragma warning disable AL0432
                         EAN2_LT."Vendor Item No." := ItemJournalLine_PT."BET FN Vendor Item No";
+#pragma warning restore AL0432
+                        EAN2_LT."Vendor Item No. 50" := ItemJournalLine_PT."BET FN Vendor Item No 50";
                         EAN2_LT."Vendor No." := ItemJournalLine_PT."Source No.";
                         EAN2_LT."Unit Cost (LCY)" := ItemJournalLine_PT."Unit Cost";
                         EAN2_LT."Gross Sales Price (LCY)" := ItemJournalLine_PT."BET FN Gross Sales Price LCY";

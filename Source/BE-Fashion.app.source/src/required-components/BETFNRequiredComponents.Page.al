@@ -50,6 +50,16 @@ page 5079485 "BET FN Required Components"
                     {
                         ToolTip = 'Specifies the Vendor Item No.';
                         Editable = false;
+                        Visible = false;
+                        Enabled = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
+                        ObsoleteTag = '23.1';
+                    }
+                    field("Vendor Item No. 50"; Rec."Vendor Item No. 50")
+                    {
+                        ToolTip = 'Specifies the Vendor Item No.';
+                        Editable = false;
                     }
                 }
                 group(Control1117300246)

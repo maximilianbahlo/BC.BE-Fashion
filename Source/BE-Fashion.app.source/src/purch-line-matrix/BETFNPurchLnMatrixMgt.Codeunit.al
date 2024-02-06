@@ -103,7 +103,10 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
         BETFNPurchaseLineMatrix."Size Run" := MatrixLineSize."Size Run";
         BETFNPurchaseLineMatrix."Size Line Line No." := MatrixLineSize."Size Line Line No.";
         BETFNPurchaseLineMatrix."Buy-from Vendor No." := MatrixLineSize."Buy-from Vendor No.";
+#pragma warning disable AL0432
         BETFNPurchaseLineMatrix."Vendor Item No." := MatrixLineSize."Vendor Item No.";
+#pragma warning restore AL0432
+        BETFNPurchaseLineMatrix."Vendor Item No. 50" := MatrixLineSize."Vendor Item No. 50";
 
         BETFNPurchaseLineMatrix."Lot Quantity" := 1;
     end;
@@ -290,7 +293,10 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                             MatrixLine_LT."Item Category Code" := PurchLine_LT."Item Category Code";
                             MatrixLine_LT."Item No." := PurchLine_LT."No.";
                             MatrixLine_LT."Buy-from Vendor No." := PurchLine_LT."Buy-from Vendor No.";
+#pragma warning disable AL0432
                             MatrixLine_LT."Vendor Item No." := PurchLine_LT."Vendor Item No.";
+#pragma warning restore AL0432
+                            MatrixLine_LT."Vendor Item No. 50" := PurchLine_LT."Vendor Item No.";
                             MatrixLine_LT."Assigned Order Line No." := PurchLine_LT."Line No.";
                             MatrixLine_LT."Line Type" := MatrixLine_LT."Line Type"::Size;
                             MatrixLine_LT."Size Run" := SizeRunsAssigned_LT."Size Run";
@@ -322,7 +328,10 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                             MatrixLine_LT."Item Category Code" := PurchLine_LT."Item Category Code";
                             MatrixLine_LT."Buy-from Vendor No." := PurchLine_LT."Buy-from Vendor No.";
                             MatrixLine_LT."Item No." := PurchLine_LT."No.";
-                            MatrixLine_LT."Vendor Item No." := PurchLine_LT."Vendor Item No.";
+#pragma warning disable AL0432
+                            MatrixLine_LT."Vendor Item No." := CopyStr(PurchLine_LT."Vendor Item No.", 1, 35);
+#pragma warning restore AL0432
+                            MatrixLine_LT."Vendor Item No. 50" := PurchLine_LT."Vendor Item No.";
                             MatrixLine_LT."Assigned Order Line No." := PurchLine_LT."Line No.";
                             MatrixLine_LT."Line Type" := MatrixLine_LT."Line Type"::"Unit Cost";
                             MatrixLine_LT."Size Run" := SizeRunsAssigned_LT."Size Run";
@@ -337,7 +346,10 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                             MatrixLine_LT."Item Category Code" := PurchLine_LT."Item Category Code";
                             MatrixLine_LT."Item No." := PurchLine_LT."No.";
                             MatrixLine_LT."Buy-from Vendor No." := PurchLine_LT."Buy-from Vendor No.";
-                            MatrixLine_LT."Vendor Item No." := PurchLine_LT."Vendor Item No.";
+#pragma warning disable AL0432
+                            MatrixLine_LT."Vendor Item No." := CopyStr(PurchLine_LT."Vendor Item No.", 1, 35);
+#pragma warning restore AL0432
+                            MatrixLine_LT."Vendor Item No. 50" := PurchLine_LT."Vendor Item No.";
                             MatrixLine_LT."Assigned Order Line No." := PurchLine_LT."Line No.";
                             MatrixLine_LT."Line Type" := MatrixLine_LT."Line Type"::"Gross Sales Price";
                             MatrixLine_LT."Size Run" := SizeRunsAssigned_LT."Size Run";
@@ -352,7 +364,10 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                             MatrixLine_LT."Item Category Code" := PurchLine_LT."Item Category Code";
                             MatrixLine_LT."Item No." := PurchLine_LT."No.";
                             MatrixLine_LT."Buy-from Vendor No." := PurchLine_LT."Buy-from Vendor No.";
-                            MatrixLine_LT."Vendor Item No." := PurchLine_LT."Vendor Item No.";
+#pragma warning disable AL0432
+                            MatrixLine_LT."Vendor Item No." := CopyStr(PurchLine_LT."Vendor Item No.", 1, 35);
+#pragma warning restore AL0432
+                            MatrixLine_LT."Vendor Item No. 50" := PurchLine_LT."Vendor Item No.";
                             MatrixLine_LT."Assigned Order Line No." := PurchLine_LT."Line No.";
                             MatrixLine_LT."Line Type" := MatrixLine_LT."Line Type"::"Label Price";
                             MatrixLine_LT."Size Run" := SizeRunsAssigned_LT."Size Run";
@@ -367,7 +382,10 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                             MatrixLine_LT."Item Category Code" := PurchLine_LT."Item Category Code";
                             MatrixLine_LT."Item No." := PurchLine_LT."No.";
                             MatrixLine_LT."Buy-from Vendor No." := PurchLine_LT."Buy-from Vendor No.";
-                            MatrixLine_LT."Vendor Item No." := PurchLine_LT."Vendor Item No.";
+#pragma warning disable AL0432
+                            MatrixLine_LT."Vendor Item No." := CopyStr(PurchLine_LT."Vendor Item No.", 1, 35);
+#pragma warning restore AL0432
+                            MatrixLine_LT."Vendor Item No. 50" := PurchLine_LT."Vendor Item No.";
                             MatrixLine_LT."Assigned Order Line No." := PurchLine_LT."Line No.";
                             MatrixLine_LT."Line Type" := MatrixLine_LT."Line Type"::Total;
                             MatrixLine_LT."Size Run" := SizeRunsAssigned_LT."Size Run";
@@ -468,7 +486,10 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                     MatrixLine_LT."Lot Code" := PurchLine_PT."BET FN Lot Code";
                     MatrixLine_LT."Lot Quantity" := PurchLine_PT."BET FN Lot Quantity";
                     MatrixLine_LT."Buy-from Vendor No." := PurchLine_PT."Buy-from Vendor No.";
-                    MatrixLine_LT."Vendor Item No." := PurchLine_PT."Vendor Item No.";
+#pragma warning disable AL0432
+                    MatrixLine_LT."Vendor Item No." := CopyStr(PurchLine_PT."Vendor Item No.", 1, 35);
+#pragma warning restore AL0432
+                    MatrixLine_LT."Vendor Item No. 50" := PurchLine_PT."Vendor Item No.";
                     MatrixLine_LT."Statistic Colour Code" := PurchLine_PT."BET FN Statistic Colour Code";  // BEDAV USC 05.11.15
                     MatrixLine_LT."Colour Description" := PurchLine_PT."BET FN Colour Description";  // BEDAV USC 05.11.15
                     MatrixLine_LT."Vendor Colour Code" := PurchLine_PT."BET FN Vendor Colour Code";  // BEDAV USC 05.11.15
@@ -582,7 +603,10 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                         MatrixLine_LT."Lot Code" := PurchLine_PT."BET FN Lot Code";
                         MatrixLine_LT."Lot Quantity" := 1;
                         MatrixLine_LT."Buy-from Vendor No." := PurchLine_PT."Buy-from Vendor No.";
-                        MatrixLine_LT."Vendor Item No." := PurchLine_PT."Vendor Item No.";
+#pragma warning disable AL0432
+                        MatrixLine_LT."Vendor Item No." := CopyStr(PurchLine_PT."Vendor Item No.", 1, 35);
+#pragma warning restore AL0432
+                        MatrixLine_LT."Vendor Item No. 50" := PurchLine_PT."Vendor Item No.";
                         MatrixLine_LT."Statistic Colour Code" := ColoursAssigned_LT."Statistic Colour Code";  // BEDAV USC 15.10.15
                         MatrixLine_LT."Colour Description" := ColoursAssigned_LT."Colour Description";
                         MatrixLine_LT."Assigned Order Line No." := PurchLine_PT."Line No.";
@@ -621,6 +645,7 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
                         MatrixLine_LT."Lot Quantity" := 1;
                         MatrixLine_LT."Buy-from Vendor No." := PurchLine_PT."Buy-from Vendor No.";
                         MatrixLine_LT."Vendor Item No." := PurchLine_PT."Vendor Item No.";
+                        MatrixLine_LT."Vendor Item No. 50" := PurchLine_PT."Vendor Item No.";
                         MatrixLine_LT."Statistic Colour Code" := ColoursAssigned_LT."Statistic Colour Code";  // BEDAV USC 15.10.15
                         MatrixLine_LT."Colour Description" := ColoursAssigned_LT."Colour Description";
                         MatrixLine_LT."Assigned Order Line No." := PurchLine_PT."Line No.";
@@ -1469,6 +1494,7 @@ codeunit 5079282 "BET FN Purch Ln Matrix Mgt"
             BETFNPurchaseLineMatrix."Size Line Line No." := BETFNPurchaseLineMatrixSize."Size Line Line No.";
             BETFNPurchaseLineMatrix."Buy-from Vendor No." := BETFNPurchaseLineMatrixSize."Buy-from Vendor No.";
             BETFNPurchaseLineMatrix."Vendor Item No." := BETFNPurchaseLineMatrixSize."Vendor Item No.";
+            BETFNPurchaseLineMatrix."Vendor Item No. 50" := BETFNPurchaseLineMatrixSize."Vendor Item No. 50";
             BETFNPurchaseLineMatrix.Colour := ColourCode;
             BETFNPurchaseLineMatrix."Colour Description" := ColourDescription;
             BETFNPurchaseLineMatrix."Statistic Colour Code" := StatisticColour;

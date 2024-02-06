@@ -705,11 +705,13 @@ page 5232542 "BET FN Purchase Lines Selctn"
         SetValuesFromWhseReceipt(WhseReceiptHeader_LT);
 
         WhsRecLine_GT := WhseReceiptLine_PT;
-        if (WhseReceiptLine_PT."BET FN Vendor Item No" = '') or (WhseReceiptLine_PT."Source No." <> '') then
+#pragma warning disable AL0432
+        if (WhseReceiptLine_PT."BET FN Vendor Item No 50" = '') or (WhseReceiptLine_PT."BET FN Vendor Item No" = '') or (WhseReceiptLine_PT."Source No." <> '') then
             VendorItemNoFilter_G := ''
         else
-            VendorItemNoFilter_G := WhseReceiptLine_PT."BET FN Vendor Item No" + '*';
+            VendorItemNoFilter_G := WhseReceiptLine_PT."BET FN Vendor Item No 50" + '*';
     end;
+#pragma warning restore AL0432
 
     procedure SetValuesFromPurchaseOrder(PurchaseHeader_PT: Record "Purchase Header")
     begin

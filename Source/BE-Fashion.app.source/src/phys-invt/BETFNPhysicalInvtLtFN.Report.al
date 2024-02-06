@@ -80,7 +80,7 @@ report 5079376 "BET FN Physical Invt Lt FN"
                 column(Size_Run_________Size; "BET FN Size Run" + ' ' + "BET FN Size")
                 {
                 }
-                column(Item_Journal_Line__Vendor_Item_No__; "BET FN Vendor Item No")
+                column(Item_Journal_Line__Vendor_Item_No__; "BET FN Vendor Item No 50")
                 {
                 }
                 column(IdentCard_GT__Posting_Date_; PostingDate_G)
@@ -110,7 +110,7 @@ report 5079376 "BET FN Physical Invt Lt FN"
                 column(Size_Run__________Size; "BET FN Size Run" + ' ' + "BET FN Size")
                 {
                 }
-                column(Item_Journal_Line__Vendor_Item_No___Control1117300002; "BET FN Vendor Item No")
+                column(Item_Journal_Line__Vendor_Item_No___Control1117300002; "BET FN Vendor Item No 50")
                 {
                 }
                 column(IdentCard_GT__Posting_Date__Control1117300008; PostingDate_G)

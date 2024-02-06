@@ -112,7 +112,10 @@ codeunit 5079252 "BET FN Price Mgt"
         PriceMgtDetailLine_LT."Ident Numbers Type" := Item_LT."BET FN Identification Nos Type";
         PriceMgtDetailLine_LT."Vendor No." := Item_LT."Vendor No.";
         PriceMgtDetailLine_LT.Season := Item_LT."BET FN Season";
-        PriceMgtDetailLine_LT."Vendor Item No." := Item_LT."Vendor Item No.";
+#pragma warning disable AL0432
+        PriceMgtDetailLine_LT."Vendor Item No." := CopyStr(Item_LT."Vendor Item No.", 1, 35);
+#pragma warning restore AL0432
+        PriceMgtDetailLine_LT."Vendor Item No. 50" := Item_LT."Vendor Item No.";
 
         SalesPriceCalcFunctions_LC.GetSalesPrice_FN(TempSalesLine_LTT,
                                               '',

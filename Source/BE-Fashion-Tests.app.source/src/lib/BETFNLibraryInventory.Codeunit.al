@@ -76,6 +76,7 @@ codeunit 92001 "BET FN Library - Inventory"
             Item."Price Includes VAT" := true;
 
             Item.Validate("Vendor No.", BETFNLibraryPurchase.CreateVendorNo()); // uses fn VAT posting group. Should be replaced with LibraryPurchase.CreateVendor(Vendor); after refactoring to cronus posting groups
+            Item."Vendor Item No." := LibraryUtility.GenerateRandomCodeWithLength(Item.FieldNo("Vendor Item No."), Database::Item, MaxStrLen(Item."Vendor Item No."));
 
             OnCreateItemFNBeforeModifyItem(Item);
             Item.Modify(true);

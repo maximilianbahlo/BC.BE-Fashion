@@ -42,7 +42,7 @@ table 5079220 "BET FN EAN"
                 if Code = '' then begin
                     FashSetup_GT.Get();
                     FashSetup_GT.TestField(FashSetup_GT."EAN Codes");
-                    NoSeriesMgmt_GC.InitSeries(FashSetup_GT."EAN Codes", xRec."Vendor Item No.", 0D, Code, "Vendor Item No.");
+                    NoSeriesMgmt_GC.InitSeries(FashSetup_GT."EAN Codes", xRec."Vendor Item No. 50", 0D, Code, "Vendor Item No. 50");
                 end;
 
                 if (StrLen(Code) <> 12) then
@@ -62,7 +62,10 @@ table 5079220 "BET FN EAN"
 
                 "Item Category Code" := Item_GT."Item Category Code";
                 "Vendor No." := Item_GT."Vendor No.";
+#pragma warning disable AL0432
                 "Vendor Item No." := Item_GT."Vendor Item No.";
+#pragma warning restore AL0432
+                "Vendor Item No. 50" := Item_GT."Vendor Item No.";
                 Description := Item_GT.Description;
                 Season := Item_GT."BET FN Season";
                 "Unit Cost (LCY)" := Item_GT."Standard Cost";
@@ -186,6 +189,9 @@ table 5079220 "BET FN EAN"
         {
             Caption = 'Vendor Item No.';
             Description = 'Fashion Code20 -> Code35';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
+            ObsoleteTag = '23.1';
         }
         field(21; "Vendor No."; Code[20])
         {
@@ -231,6 +237,11 @@ table 5079220 "BET FN EAN"
         {
             Caption = 'Vendor Colour Desription';
             Description = 'USC 14.10.15 Text30 => Text50';
+        }
+        field(27; "Vendor Item No. 50"; Code[50])
+        {
+            Caption = 'Vendor Item No.';
+            Description = 'Fashion Code35 -> Code50';
         }
         field(30; "Unit Cost (LCY)"; Decimal)
         {
@@ -451,7 +462,12 @@ table 5079220 "BET FN EAN"
         key(Key3; "Item No.", "Vendor Colour", "Size Run", Size, "Vendor No.")
         {
         }
+#pragma warning disable AL0432
         key(Key4; "Vendor No.", "Vendor Item No.")
+        {
+        }
+#pragma warning restore AL0432
+        key(Key5; "Vendor No.", "Vendor Item No. 50")
         {
         }
     }
@@ -536,7 +552,7 @@ table 5079220 "BET FN EAN"
         EAN2_GT := Rec;
         FashSetup_GT.Get();
         FashSetup_GT.TestField("EAN Codes");
-        if NoSeriesMgmt_GC.SelectSeries(FashSetup_GT."EAN Codes", OldEAN_PT."Vendor Item No.", EAN2_GT."Vendor Item No.")
+        if NoSeriesMgmt_GC.SelectSeries(FashSetup_GT."EAN Codes", OldEAN_PT."Vendor Item No. 50", EAN2_GT."Vendor Item No. 50")
         then begin
             FashSetup_GT.Get();
             FashSetup_GT.TestField("EAN Codes");

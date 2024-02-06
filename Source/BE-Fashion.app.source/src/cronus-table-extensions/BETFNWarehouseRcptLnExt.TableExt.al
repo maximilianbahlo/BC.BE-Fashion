@@ -25,7 +25,6 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
     //                             - CheckQuantities_FN
     // beterna CLI 09.08.19 Fkt. AllowingOverShip_FN gelöscht
     // beterna KWE 27.08.2019 - Variant Code - OnValidate(), Item No. - OnValidate(), Qty. to Receive - OnValidate() in COD5232640 ausgelagert
-
     fields
     {
         field(5079202; "BET FN Purchase Ord Outstd Qty"; Decimal)
@@ -126,6 +125,9 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
         {
             DataClassification = CustomerContent;
             Caption = 'Vendor Item No.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29271 Pending removal - field will be replaced with field BET FN Vendor Item No 50';
+            ObsoleteTag = '23.1';
 
             trigger OnLookup()
             var
@@ -191,6 +193,75 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
                 end;
             end;
         }
+        field(5079310; "BET FN Vendor Item No 50"; Code[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Vendor Item No.';
+
+            trigger OnLookup()
+            var
+                Item_LT: Record Item;
+                WhsReceiptHeader_LT: Record "Warehouse Receipt Header";
+            begin
+                if "BET FN Vendor Item No 50" <> '' then begin
+                    WhsReceiptHeader_LT.Get("No.");
+                    if "BET FN Vendor No" = '' then
+                        "BET FN Vendor No" := WhsReceiptHeader_LT."BET FN Vendor No";
+                    Item_LT.SetCurrentKey("Vendor Item No.", Item_LT."Vendor No.");
+                    Item_LT.SetRange("Vendor Item No.", "BET FN Vendor Item No 50");
+                    Item_LT.SetRange("Vendor No.", "BET FN Vendor No");
+                    if Item_LT.Find('-') then
+                        if Page.RunModal(Page::"BET FN Fashion Items By Vendor", Item_LT) = Action::LookupOK then
+                            Validate("Item No.", Item_LT."No.");
+                end else begin
+                    WhsReceiptHeader_LT.Get("No.");
+                    if "BET FN Vendor No" = '' then
+                        "BET FN Vendor No" := WhsReceiptHeader_LT."BET FN Vendor No";
+                    Item_LT.SetCurrentKey("Vendor No.");
+                    Item_LT.SetRange("Vendor No.", "BET FN Vendor No");
+                    if Item_LT.Find('-') then
+                        if Page.RunModal(Page::"BET FN Fashion Items By Vendor", Item_LT) = Action::LookupOK then
+                            Validate("Item No.", Item_LT."No.");
+                end;
+            end;
+
+            trigger OnValidate()
+            var
+                Item_LT: Record Item;
+                WhsReceiptHeader_LT: Record "Warehouse Receipt Header";
+                VendorItemNoAlreadyInUseErr: Label 'Vendor Item No. is used by %1another Vendor.', Comment = '%1';
+                VendorItemNoInvalidErr: Label 'Vendor Item No. of Item No. %1 is %2,  not %3.', Comment = '%1, %2, %3';
+            begin
+                WhsReceiptHeader_LT.Get("No.");
+
+                if ("BET FN Vendor Item No 50" <> '') and (CurrFieldNo = FieldNo("BET FN Vendor Item No 50")) then begin
+                    if "Item No." <> '' then begin
+                        Item_LT.Get("Item No.");
+                        if "BET FN Vendor Item No 50" <> Item_LT."Vendor Item No." then
+                            Error(VendorItemNoInvalidErr, "Item No.", Item_LT."Vendor Item No.", "BET FN Vendor Item No 50");
+                    end;
+                    if "BET FN Vendor No" = '' then
+                        "BET FN Vendor No" := WhsReceiptHeader_LT."BET FN Vendor No";
+                    Item_LT.SetCurrentKey("Vendor Item No.");
+                    Item_LT.SetRange("Vendor Item No.", "BET FN Vendor Item No 50");
+                    Item_LT.SetRange("Vendor No.", "BET FN Vendor No");
+                    if Item_LT.Find('-') then begin
+                        if Item_LT.Next() = 0 then
+                            Validate("Item No.", Item_LT."No.")
+                        else begin
+                            Commit();
+                            if Page.RunModal(Page::"BET FN Fashion Items By Vendor", Item_LT) = Action::LookupOK then
+                                Validate("Item No.", Item_LT."No.");
+                        end;
+                    end else
+                        if CurrFieldNo = FieldNo("BET FN Vendor Item No 50") then begin
+                            Item_LT.SetRange("Vendor No.");
+                            if Item_LT.Find('-') then
+                                Message(VendorItemNoAlreadyInUseErr, Item_LT.Count());
+                        end;
+                end;
+            end;
+        }
         field(5079293; "BET FN Change Outstanding Qty"; Boolean)
         {
             DataClassification = CustomerContent;
@@ -247,6 +318,7 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
                 end;
             end;
         }
+
         field(5079294; "BET FN Colour Description"; Text[50])
         {
             DataClassification = CustomerContent;

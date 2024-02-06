@@ -392,7 +392,10 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         WhseJnlLine."BET FN Colour" := PostedWhseShptLine."BET FN Colour";
         WhseJnlLine."BET FN Item Category Code" := PostedWhseShptLine."BET FN Item Category Code";
         Item_LT.Get(PostedWhseShptLine."Item No.");
-        WhseJnlLine."BET FN Vendor Item No" := Item_LT."Vendor Item No.";
+#pragma warning disable AL0432
+        WhseJnlLine."BET FN Vendor Item No" := CopyStr(Item_LT."Vendor Item No.", 1, 35);
+#pragma warning restore AL0432
+        WhseJnlLine."BET FN Vendor Item No 50" := Item_LT."Vendor Item No.";
         WhseJnlLine."BET FN Item No 2" := Item_LT."No. 2";
     end;
 

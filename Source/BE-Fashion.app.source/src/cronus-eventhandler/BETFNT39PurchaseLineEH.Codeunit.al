@@ -398,13 +398,15 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
             PurchaseLineFunctions_LC.CalcQtyToOvership(PurchaseLine, CallingFieldNo);
     end;
 
+    [Obsolete('#29862 Pending removal - procedure will be removed in future updates.')]
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateEvent, 'Vendor Item No.', false, false)]
     local procedure OnAfterValidateVendorItemNo(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line")
     var
-        // [cronus-object-functions] Fill BET FN Vendor Item No.
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
     begin
-        PurchaseLineFunctions_LC.FillBETFNVendorItemNo(Rec);
+        // [cronus-object-functions] Fill BET FN Vendor Item No.
+        // #29862 disabled - wrong field id -> transferfields
+        // PurchaseLineFunctions_LC.FillBETFNVendorItemNo(Rec);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnValidateLineDiscountPercentOnAfterTestStatusOpen, '', false, false)]

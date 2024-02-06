@@ -77,7 +77,7 @@ report 5079375 "BET FN Physical Invt Diff Lt"
             column(IdentNo_G; IdentNo_G)
             {
             }
-            column(Item_Journal_Line__Vendor_Item_No__; "BET FN Vendor Item No")
+            column(Item_Journal_Line__Vendor_Item_No__; "BET FN Vendor Item No 50")
             {
             }
             column(Vendor_No___________Vendor_GT_Name; "BET FN Vendor No" + ' ' + Vendor_GT.Name)

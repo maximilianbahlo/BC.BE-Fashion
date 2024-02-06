@@ -5,7 +5,6 @@
 codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
 {
 
-
     procedure FillFNFieldsInSalesLine2ReceiptLine(var WhseReceiptLine_PT: Record "Warehouse Receipt Line"; SalesLine_PT: Record "Sales Line")
     begin
         // beterna CLI 24.07.19 aus COD5750 Fkt. SalesLine2ReceiptLine
@@ -77,7 +76,10 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
 
         if Item_LT.Get(WarehouseReceiptLine_PT."Item No.") then begin
             WarehouseReceiptLine_PT."BET FN Vendor No" := Item_LT."Vendor No.";
+#pragma warning disable AL0432
             WarehouseReceiptLine_PT."BET FN Vendor Item No" := Item_LT."Vendor Item No.";
+#pragma warning restore AL0432
+            WarehouseReceiptLine_PT."BET FN Vendor Item No 50" := Item_LT."Vendor Item No.";
             WarehouseReceiptLine_PT.Description := Item_LT.Description;
 
             WhseRcptHeader_LT.Get(WarehouseReceiptLine_PT."No.");
@@ -85,7 +87,10 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
             WarehouseReceiptLine_PT."Location Code" := WhseRcptHeader_LT."Location Code";
 
             if (CurrFieldNo_P = WarehouseReceiptLine_PT.FieldNo(WarehouseReceiptLine_PT."Item No."))
+#pragma warning disable AL0432
               or (CurrFieldNo_P = WarehouseReceiptLine_PT.FieldNo(WarehouseReceiptLine_PT."BET FN Vendor Item No"))
+#pragma warning restore AL0432
+              or (CurrFieldNo_P = WarehouseReceiptLine_PT.FieldNo(WarehouseReceiptLine_PT."BET FN Vendor Item No 50"))
             then
                 GetSingleFashionAttributes_FN(WarehouseReceiptLine_PT);
 

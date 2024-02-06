@@ -284,7 +284,10 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         EDIExportEntry_LT."Source Type" := Database::"Item Ledger Entry";
         EDIExportEntry_LT."Item Ledger Entry Type" := ItemLedgerEntry_PT."Entry Type";
         EDIExportEntry_LT."Item No." := ItemLedgerEntry_PT."Item No.";
-        EDIExportEntry_LT."Vendor Item No." := Item_LT."Vendor Item No.";
+#pragma warning disable AL0432
+        EDIExportEntry_LT."Vendor Item No." := CopyStr(Item_LT."Vendor Item No.", 1, 35);
+#pragma warning restore AL0432
+        EDIExportEntry_LT."Vendor Item No. 50" := Item_LT."Vendor Item No.";
         EDIExportEntry_LT."Variant Code" := ItemLedgerEntry_PT."Variant Code";
         EDIExportEntry_LT.EAN := ItemLedgerEntry_PT."BET FN EAN Code";
         EDIExportEntry_LT."Size Run" := ItemLedgerEntry_PT."BET FN Size Run";
@@ -408,7 +411,10 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         EDIExportEntry_LT."Value Entry No." := ValueEntry_PT."Entry No.";
         EDIExportEntry_LT."Item Ledger Entry Type" := ValueEntry_PT."Item Ledger Entry Type";
         EDIExportEntry_LT."Item No." := ValueEntry_PT."Item No.";
-        EDIExportEntry_LT."Vendor Item No." := Item_LT."Vendor Item No.";
+#pragma warning disable AL0432
+        EDIExportEntry_LT."Vendor Item No." := CopyStr(Item_LT."Vendor Item No.", 1, 35);
+#pragma warning restore AL0432
+        EDIExportEntry_LT."Vendor Item No. 50" := Item_LT."Vendor Item No.";
         EDIExportEntry_LT."Variant Code" := ValueEntry_PT."Variant Code";
         ItemLedgerEntry_LT.Get(ValueEntry_PT."Item Ledger Entry No.");
         EDIExportEntry_LT.EAN := ItemLedgerEntry_LT."BET FN EAN Code";

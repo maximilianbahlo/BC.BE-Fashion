@@ -877,7 +877,10 @@ codeunit 5079473 "BET FN Identification No Mgt"
         IdentCard_LT."Document No." := ItemJournalLine_PT."Document No.";
         IdentCard_LT."Posting Date" := WorkDate();
         IdentCard_LT."Vendor No." := ItemJournalLine_PT."BET FN Vendor No";
+#pragma warning disable AL0432
         IdentCard_LT."Vendor Item No." := ItemJournalLine_PT."BET FN Vendor Item No";
+#pragma warning restore AL0432
+        IdentCard_LT."Vendor Item No. 50" := ItemJournalLine_PT."BET FN Vendor Item No 50";
 
         IdentCard_LT."Unit Cost (LCY)" := ItemJournalLine_PT."Unit Cost";
         IdentCard_LT."Gross Sales Price (LCY)" := ItemJournalLine_PT."BET FN Gross Sales Price LCY";
@@ -987,7 +990,10 @@ codeunit 5079473 "BET FN Identification No Mgt"
         IdentCard_PT."Document No." := PurchaseLine_PT."Document No.";
         IdentCard_PT."Posting Date" := WorkDate();
         IdentCard_PT."Vendor No." := PurchaseLine_PT."Buy-from Vendor No.";
-        IdentCard_PT."Vendor Item No." := PurchaseLine_PT."Vendor Item No.";
+#pragma warning disable AL0432
+        IdentCard_PT."Vendor Item No." := CopyStr(PurchaseLine_PT."Vendor Item No.", 1, 35);
+#pragma warning restore AL0432
+        IdentCard_PT."Vendor Item No. 50" := PurchaseLine_PT."Vendor Item No.";
 
         IdentCard_PT."Unit Cost (LCY)" := PurchaseLine_PT."Unit Cost";
         IdentCard_PT."Gross Sales Price (LCY)" := PurchaseLine_PT."BET FN Gross Sales Price LCY";
@@ -1034,7 +1040,10 @@ codeunit 5079473 "BET FN Identification No Mgt"
         IdentCard_PT."Document No." := ItemJournalLine_PT."Document No.";
         IdentCard_PT."Posting Date" := WorkDate();
         IdentCard_PT."Vendor No." := ItemJournalLine_PT."BET FN Vendor No";
-        IdentCard_PT."Vendor Item No." := ItemJournalLine_PT."BET FN Vendor Item No";
+#pragma warning disable AL0432
+        IdentCard_PT."Vendor Item No." := CopyStr(ItemJournalLine_PT."BET FN Vendor Item No", 1, 35);
+#pragma warning restore AL0432
+        IdentCard_PT."Vendor Item No. 50" := ItemJournalLine_PT."BET FN Vendor Item No 50";
 
         IdentCard_PT."Unit Cost (LCY)" := ItemJournalLine_PT."Unit Cost";
         IdentCard_PT."Gross Sales Price (LCY)" := ItemJournalLine_PT."BET FN Gross Sales Price LCY";

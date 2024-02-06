@@ -105,6 +105,9 @@ table 5407709 "BET FN EDI Export Entry"
             //This property is currently not supported
             //TestTableRelation = false;
             ValidateTableRelation = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
+            ObsoleteTag = '23.1';
         }
         field(103; EAN; Code[20])
         {
@@ -143,6 +146,10 @@ table 5407709 "BET FN EDI Export Entry"
         field(118; Brand; Code[10])
         {
             Caption = 'Brand Code';
+        }
+        field(119; "Vendor Item No. 50"; Code[50])
+        {
+            Caption = 'Vendor Item No.';
         }
         field(498; "Source No."; Code[20])
         {

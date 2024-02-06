@@ -175,6 +175,9 @@ table 5079257 "BET FN Retail Action Assigned"
 
             Caption = 'Vendor Item No.';
             Description = 'beterna FD 05.09.18';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
+            ObsoleteTag = '23.1';
         }
         field(35; "Enter Sequence No."; Integer)
         {
@@ -217,6 +220,10 @@ table 5079257 "BET FN Retail Action Assigned"
             Caption = 'Reduction';
             DecimalPlaces = 1 : 1;
             Description = 'beterna FD 05.09.18';
+        }
+        field(41; "Vendor Item No. 50"; Code[50])
+        {
+            Caption = 'Vendor Item No.';
         }
     }
 

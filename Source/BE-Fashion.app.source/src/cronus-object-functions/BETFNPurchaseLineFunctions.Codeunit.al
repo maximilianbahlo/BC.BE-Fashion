@@ -1176,10 +1176,10 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             IsHandled := true;
     end;
 
+    [Obsolete('#29862 Pending removal - procedure will be removed in future updates.')]
     procedure FillBETFNVendorItemNo(var PurchaseLine: Record "Purchase Line")
-
     begin
-        if not PurchaseLine.IsTemporary then
+        if not PurchaseLine.IsTemporary() then
             PurchaseLine.Validate("BET FN Vendor Item No.", PurchaseLine."Vendor Item No.");
     end;
 

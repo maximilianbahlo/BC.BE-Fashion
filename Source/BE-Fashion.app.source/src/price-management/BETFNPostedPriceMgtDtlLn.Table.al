@@ -108,6 +108,9 @@ table 5079259 "BET FN Posted Price Mgt Dtl Ln"
             Description = 'Fashion Code20 -> Code35';
             //The property 'ValidateTableRelation' can only be set if the property 'TableRelation' is set
             //ValidateTableRelation = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29271 Pending removal - field will be replaced with field Vendor Item No 50';
+            ObsoleteTag = '23.1';
         }
         field(27; "Label Price (LCY)"; Decimal)
         {
@@ -151,6 +154,13 @@ table 5079259 "BET FN Posted Price Mgt Dtl Ln"
         field(37; "Use Rounded Prices Table"; Boolean)
         {
             Caption = 'Use Rounded Prices Table';
+        }
+        field(38; "Vendor Item No. 50"; Code[50])
+        {
+            Caption = 'Vendor Item No.';
+            Description = 'Fashion Code35 -> Code50';
+            //The property 'ValidateTableRelation' can only be set if the property 'TableRelation' is set
+            //ValidateTableRelation = false;
         }
         field(50; "Expected Quantity"; Decimal)
         {

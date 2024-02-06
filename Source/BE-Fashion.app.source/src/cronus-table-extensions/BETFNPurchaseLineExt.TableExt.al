@@ -1065,6 +1065,9 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
         {
             Caption = 'BET FN Vendor Item No.';
             DataClassification = CustomerContent;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#25694 Pending removal - field will be removed in future updates. Use field "Vendor Item No." instead.';
+            ObsoleteTag = '21.4';
 
             trigger OnValidate()
             var

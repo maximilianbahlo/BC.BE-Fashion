@@ -1,6 +1,8 @@
 codeunit 5079240 "BET FN Upgrade Mgt"
 {
     Subtype = Upgrade;
+    Permissions = tabledata "Phys. Inventory Ledger Entry" = m,
+                  tabledata "Warehouse Entry" = m;
 
     trigger OnUpgradePerCompany()
     var
@@ -215,6 +217,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         if not UpgradeTagMgt.HasUpgradeTag(GetUpdateUseFNProductionHandlingTag()) then begin
             UpdateUseFNProductionHandling();
             UpgradeTagMgt.SetUpgradeTag(GetUpdateUseFNProductionHandlingTag());
+        end;
+
+        //Update field Vendor Item No
+        if not UpgradeTagMgt.HasUpgradeTag(GetUpdateFieldVendorItemNoTag()) then begin
+            UpdateFieldVendorItemNo();
+            UpgradeTagMgt.SetUpgradeTag(GetUpdateFieldVendorItemNoTag());
         end;
 
         // Copy Item and Colour Description OUT DESADV
@@ -661,6 +669,209 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         exit('Be-Fashion-26370-UpdateVendorColourDescription-20230710');
     end;
     #endregion
+
+    #region VendorItemNo50
+    local procedure UpdateFieldVendorItemNo()
+    var
+        BETFNBundleLine: Record "BET FN Bundle Line";
+        BETFNEAN: Record "BET FN EAN";
+        BETFNEDIExportEntry: Record "BET FN EDI Export Entry";
+        BETFNEDIExportLine: Record "BET FN EDI Export Line";
+        BETFNIdentificationCard: Record "BET FN Identification Card";
+        BETFNLotLine: Record "BET FN Lot Line";
+        BETFNPostedPriceMgtDtlLn: Record "BET FN Posted Price Mgt Dtl Ln";
+        BETFNPriceMgtDetailLine: Record "BET FN Price Mgt Detail Line";
+        BETFNPurchaseLineMatrix: Record "BET FN Purchase Line Matrix";
+        BETFNRelatedItemsBuffer: Record "BET FN Related Items Buffer";
+        BETFNRequiredComponents: Record "BET FN Required Components";
+        BETFNRetailActionAssigned: Record "BET FN Retail Action Assigned";
+        BETFNSalesLineMatrix: Record "BET FN Sales Line Matrix";
+        ItemJournalLine: Record "Item Journal Line";
+        PhysInventoryLedgerEntry: Record "Phys. Inventory Ledger Entry";
+        PostedWhseReceiptLine: Record "Posted Whse. Receipt Line";
+        WarehouseEntry: Record "Warehouse Entry";
+        WarehouseJournalLine: Record "Warehouse Journal Line";
+        WarehouseReceiptLine: Record "Warehouse Receipt Line";
+    begin
+        ItemJournalLine.Reset();
+        ItemJournalLine.SetFilter("BET FN Vendor Item No", '<>%1', '');
+        if ItemJournalLine.FindSet(true) then
+            repeat
+                ItemJournalLine."BET FN Vendor Item No 50" := ItemJournalLine."BET FN Vendor Item No";
+                // ItemJournalLine."BET FN Vendor Item No" := '';
+                ItemJournalLine.Modify();
+            until ItemJournalLine.Next() = 0;
+
+        PhysInventoryLedgerEntry.Reset();
+        PhysInventoryLedgerEntry.SetFilter("BET FN Vendor Item No", '<>%1', '');
+        if PhysInventoryLedgerEntry.FindSet(true) then
+            repeat
+                PhysInventoryLedgerEntry."BET FN Vendor Item No 50" := PhysInventoryLedgerEntry."BET FN Vendor Item No";
+                // PhysInventoryLedgerEntry."BET FN Vendor Item No" := '';
+                PhysInventoryLedgerEntry.Modify();
+            until PhysInventoryLedgerEntry.Next() = 0;
+
+        PostedWhseReceiptLine.Reset();
+        PostedWhseReceiptLine.SetFilter("BET FN Vendor Item No", '<>%1', '');
+        if PostedWhseReceiptLine.FindSet(true) then
+            repeat
+                PostedWhseReceiptLine."BET FN Vendor Item No 50" := PostedWhseReceiptLine."BET FN Vendor Item No";
+                // PostedWhseReceiptLine."BET FN Vendor Item No" := '';
+                PostedWhseReceiptLine.Modify();
+            until PostedWhseReceiptLine.Next() = 0;
+
+        WarehouseEntry.Reset();
+        WarehouseEntry.SetFilter("BET FN Vendor Item No", '<>%1', '');
+        if WarehouseEntry.FindSet(true) then
+            repeat
+                WarehouseEntry."BET FN Vendor Item No 50" := WarehouseEntry."BET FN Vendor Item No";
+                // WarehouseEntry."BET FN Vendor Item No" := '';
+                WarehouseEntry.Modify();
+            until WarehouseEntry.Next() = 0;
+
+        WarehouseJournalLine.Reset();
+        WarehouseJournalLine.SetFilter("BET FN Vendor Item No", '<>%1', '');
+        if WarehouseJournalLine.FindSet(true) then
+            repeat
+                WarehouseJournalLine."BET FN Vendor Item No 50" := WarehouseJournalLine."BET FN Vendor Item No";
+                // WarehouseJournalLine."BET FN Vendor Item No" := '';
+                WarehouseJournalLine.Modify();
+            until WarehouseJournalLine.Next() = 0;
+
+        WarehouseReceiptLine.Reset();
+        WarehouseReceiptLine.SetFilter("BET FN Vendor Item No", '<>%1', '');
+        if WarehouseReceiptLine.FindSet(true) then
+            repeat
+                WarehouseReceiptLine."BET FN Vendor Item No 50" := WarehouseReceiptLine."BET FN Vendor Item No";
+                // WarehouseReceiptLine."BET FN Vendor Item No" := '';
+                WarehouseReceiptLine.Modify();
+            until WarehouseReceiptLine.Next() = 0;
+
+        BETFNRelatedItemsBuffer.Reset();
+        BETFNRelatedItemsBuffer.SetFilter("Vendor Item No.", '<>%1', '');
+        if BETFNRelatedItemsBuffer.FindSet(true) then
+            repeat
+                BETFNRelatedItemsBuffer."Vendor Item No. 50" := BETFNRelatedItemsBuffer."Vendor Item No.";
+                // BETFNRelatedItemsBuffer."Vendor Item No." := '';
+                BETFNRelatedItemsBuffer.Modify();
+            until BETFNRelatedItemsBuffer.Next() = 0;
+
+        BETFNEDIExportEntry.Reset();
+        BETFNEDIExportEntry.SetFilter("Vendor Item No.", '<>%1', '');
+        if BETFNEDIExportEntry.FindSet(true) then
+            repeat
+                BETFNEDIExportEntry."Vendor Item No. 50" := BETFNEDIExportEntry."Vendor Item No.";
+                // BETFNEDIExportEntry."Vendor Item No." := '';
+                BETFNEDIExportEntry.Modify();
+            until BETFNEDIExportEntry.Next() = 0;
+
+        BETFNEDIExportLine.Reset();
+        BETFNEDIExportLine.SetFilter("Vendor Item No.", '<>%1', '');
+        if BETFNEDIExportLine.FindSet(true) then
+            repeat
+                BETFNEDIExportLine."Vendor Item No. 50" := BETFNEDIExportLine."Vendor Item No.";
+                // BETFNEDIExportLine."Vendor Item No." := '';
+                BETFNEDIExportLine.Modify();
+            until BETFNEDIExportLine.Next() = 0;
+
+        BETFNEAN.Reset();
+        BETFNEAN.SetFilter("Vendor Item No.", '<>%1', '');
+        if BETFNEAN.FindSet(true) then
+            repeat
+                BETFNEAN."Vendor Item No. 50" := BETFNEAN."Vendor Item No.";
+                // BETFNEAN."Vendor Item No." := '';
+                BETFNEAN.Modify();
+            until BETFNEAN.Next() = 0;
+
+        BETFNSalesLineMatrix.Reset();
+        BETFNSalesLineMatrix.SetFilter("Vendor Item No.", '<>%1', '');
+        if BETFNSalesLineMatrix.FindSet(true) then
+            repeat
+                BETFNSalesLineMatrix."Vendor Item No. 50" := BETFNSalesLineMatrix."Vendor Item No.";
+                // BETFNSalesLineMatrix."Vendor Item No." := '';
+                BETFNSalesLineMatrix.Modify();
+            until BETFNSalesLineMatrix.Next() = 0;
+
+        BETFNIdentificationCard.Reset();
+        BETFNIdentificationCard.SetFilter("Vendor Item No.", '<>%1', '');
+        if BETFNIdentificationCard.FindSet(true) then
+            repeat
+                BETFNIdentificationCard."Vendor Item No. 50" := BETFNIdentificationCard."Vendor Item No.";
+                // BETFNIdentificationCard."Vendor Item No." := '';
+                BETFNIdentificationCard.Modify();
+            until BETFNIdentificationCard.Next() = 0;
+
+        BETFNLotLine.Reset();
+        BETFNLotLine.SetFilter("Vendor Item No.", '<>%1', '');
+        if BETFNLotLine.FindSet(true) then
+            repeat
+                BETFNLotLine."Vendor Item No. 50" := BETFNLotLine."Vendor Item No.";
+                // BETFNLotLine."Vendor Item No." := '';
+                BETFNLotLine.Modify();
+            until BETFNLotLine.Next() = 0;
+
+        BETFNBundleLine.Reset();
+        BETFNBundleLine.SetFilter("Vendor Item No.", '<>%1', '');
+        if BETFNBundleLine.FindSet(true) then
+            repeat
+                BETFNBundleLine."Vendor Item No. 50" := BETFNBundleLine."Vendor Item No.";
+                // BETFNBundleLine."Vendor Item No." := '';
+                BETFNBundleLine.Modify();
+            until BETFNBundleLine.Next() = 0;
+
+        BETFNPostedPriceMgtDtlLn.Reset();
+        BETFNPostedPriceMgtDtlLn.SetFilter("Vendor Item No.", '<>%1', '');
+        if BETFNPostedPriceMgtDtlLn.FindSet(true) then
+            repeat
+                BETFNPostedPriceMgtDtlLn."Vendor Item No. 50" := BETFNPostedPriceMgtDtlLn."Vendor Item No.";
+                // BETFNPostedPriceMgtDtlLn."Vendor Item No." := '';
+                BETFNPostedPriceMgtDtlLn.Modify();
+            until BETFNPostedPriceMgtDtlLn.Next() = 0;
+
+        BETFNPriceMgtDetailLine.Reset();
+        BETFNPriceMgtDetailLine.SetFilter("Vendor Item No.", '<>%1', '');
+        if BETFNPriceMgtDetailLine.FindSet(true) then
+            repeat
+                BETFNPriceMgtDetailLine."Vendor Item No. 50" := BETFNPriceMgtDetailLine."Vendor Item No.";
+                // BETFNPriceMgtDetailLine."Vendor Item No." := '';
+                BETFNPriceMgtDetailLine.Modify();
+            until BETFNPriceMgtDetailLine.Next() = 0;
+
+        BETFNPurchaseLineMatrix.Reset();
+        BETFNPurchaseLineMatrix.SetFilter("Vendor Item No.", '<>%1', '');
+        if BETFNPurchaseLineMatrix.FindSet(true) then
+            repeat
+                BETFNPurchaseLineMatrix."Vendor Item No. 50" := BETFNPurchaseLineMatrix."Vendor Item No.";
+                // BETFNPurchaseLineMatrix."Vendor Item No." := '';
+                BETFNPurchaseLineMatrix.Modify();
+            until BETFNPurchaseLineMatrix.Next() = 0;
+
+        BETFNRequiredComponents.Reset();
+        BETFNRequiredComponents.SetFilter("Vendor Item No.", '<>%1', '');
+        if BETFNRequiredComponents.FindSet(true) then
+            repeat
+                BETFNRequiredComponents."Vendor Item No. 50" := BETFNRequiredComponents."Vendor Item No.";
+                // BETFNRequiredComponents."Vendor Item No." := '';
+                BETFNRequiredComponents.Modify();
+            until BETFNRequiredComponents.Next() = 0;
+
+        BETFNRetailActionAssigned.Reset();
+        BETFNRetailActionAssigned.SetFilter("Vendor Item No.", '<>%1', '');
+        if BETFNRetailActionAssigned.FindSet(true) then
+            repeat
+                BETFNRetailActionAssigned."Vendor Item No. 50" := BETFNRetailActionAssigned."Vendor Item No.";
+                // BETFNRetailActionAssigned."Vendor Item No." := '';
+                BETFNRetailActionAssigned.Modify();
+            until BETFNRetailActionAssigned.Next() = 0;
+    end;
+
+    local procedure GetUpdateFieldVendorItemNoTag(): Code[250]
+    begin
+        // #29271
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-29271-UpdateFieldVendorItemNo-20240109');
+    end;
+    #endregion VendorItemNo50
 
     #region Property Text Description
     procedure UpdatePropertyTextDescription()
@@ -1324,6 +1535,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetUpdateUseFNProductionHandlingTag());
         PerCompanyUpgradeTags.Add(GetUpdateItemAndColourDescriptionTag());
         PerCompanyUpgradeTags.Add(GetUpdateColourAndItemDescriptionTag());
+        PerCompanyUpgradeTags.Add(GetUpdateFieldVendorItemNoTag());
     end;
 
 }

@@ -110,6 +110,12 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 ApplicationArea = All;
                 Caption = 'Vendor Item No.';
                 ToolTip = 'Specifies the Vendor Item No.';
+                ObsoleteState = Pending;
+                ObsoleteReason = '#29862 Pending removal - field will be removed in future updates. Use field "Vendor Item No." instead.';
+                ObsoleteTag = '23.3';
+                Visible = false;
+                Enabled = false;
+
                 trigger OnValidate()
                 begin
                     CurrPage.SaveRecord();

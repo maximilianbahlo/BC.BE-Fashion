@@ -342,8 +342,12 @@ codeunit 5079311 "BET FN Correction Mgt Item"
             ItemJnlLine_LT.SetRange("Item No.", Item_LT."No.");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor No.") then
                 ItemJnlLine_LT.ModifyAll("BET FN Vendor No", Item_LT."Vendor No.");
-            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor Item No.") then
-                ItemJnlLine_LT.ModifyAll("BET FN Vendor Item No", Item_LT."Vendor Item No.");
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor Item No.") then begin
+#pragma warning disable AL0432
+                ItemJnlLine_LT.ModifyAll("BET FN Vendor Item No", CopyStr(Item_LT."Vendor Item No.", 1, 35));
+#pragma warning restore AL0432
+                ItemJnlLine_LT.ModifyAll("BET FN Vendor Item No 50", Item_LT."Vendor Item No.");
+            end;
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Brand") then
                 ItemJnlLine_LT.ModifyAll("BET FN Brand", Item_LT."BET FN Brand");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
@@ -641,8 +645,12 @@ codeunit 5079311 "BET FN Correction Mgt Item"
             PhysInvLedger_LT.SetRange("Item No.", Item_LT."No.");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor No.") then
                 PhysInvLedger_LT.ModifyAll("BET FN Vendor No", Item_LT."Vendor No.");
-            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor Item No.") then
-                PhysInvLedger_LT.ModifyAll("BET FN Vendor Item No", Item_LT."Vendor Item No.");
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor Item No.") then begin
+#pragma warning disable AL0432
+                PhysInvLedger_LT.ModifyAll("BET FN Vendor Item No", CopyStr(Item_LT."Vendor Item No.", 1, 35));
+#pragma warning restore AL0432
+                PhysInvLedger_LT.ModifyAll("BET FN Vendor Item No 50", Item_LT."Vendor Item No.");
+            end;
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Brand") then
                 PhysInvLedger_LT.ModifyAll("BET FN Brand", Item_LT."BET FN Brand");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
@@ -897,8 +905,12 @@ codeunit 5079311 "BET FN Correction Mgt Item"
             EAN_LT.SetRange("Item No.", Item_LT."No.");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor No.") then
                 EAN_LT.ModifyAll("Vendor No.", Item_LT."Vendor No.");
-            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor Item No.") then
-                EAN_LT.ModifyAll("Vendor Item No.", Item_LT."Vendor Item No.");
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor Item No.") then begin
+#pragma warning disable AL0432
+                EAN_LT.ModifyAll("Vendor Item No.", CopyStr(Item_LT."Vendor Item No.", 1, 35));
+#pragma warning restore AL0432
+                EAN_LT.ModifyAll("Vendor Item No. 50", Item_LT."Vendor Item No.");
+            end;
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Brand") then
                 EAN_LT.ModifyAll(Brand, Item_LT."BET FN Brand");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
@@ -937,8 +949,12 @@ codeunit 5079311 "BET FN Correction Mgt Item"
             IdentCard_LT.SetRange("Item No.", Item_LT."No.");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor No.") then
                 IdentCard_LT.ModifyAll("Vendor No.", Item_LT."Vendor No.");
-            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor Item No.") then
-                IdentCard_LT.ModifyAll("Vendor Item No.", Item_LT."Vendor Item No.");
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor Item No.") then begin
+#pragma warning disable AL0432
+                IdentCard_LT.ModifyAll("Vendor Item No.", CopyStr(Item_LT."Vendor Item No.", 1, 35));
+#pragma warning restore AL0432
+                IdentCard_LT.ModifyAll("Vendor Item No. 50", Item_LT."Vendor Item No.");
+            end;
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("BET FN Brand") then
                 IdentCard_LT.ModifyAll(Brand, Item_LT."BET FN Brand");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Item Category Code") then
@@ -1075,8 +1091,12 @@ codeunit 5079311 "BET FN Correction Mgt Item"
             WhsRecLine_LT.SetRange("Item No.", Item_LT."No.");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor No.") then
                 WhsRecLine_LT.ModifyAll("BET FN Vendor No", Item_LT."Vendor No.");
-            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor Item No.") then
-                WhsRecLine_LT.ModifyAll("BET FN Vendor Item No", Item_LT."Vendor Item No.");
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor Item No.") then begin
+#pragma warning disable AL0432
+                WhsRecLine_LT.ModifyAll("BET FN Vendor Item No", CopyStr(Item_LT."Vendor Item No.", 1, 35));
+#pragma warning restore AL0432
+                WhsRecLine_LT.ModifyAll("BET FN Vendor Item No 50", Item_LT."Vendor Item No.");
+            end;
             OnAfterCorrectWhsRecLine(CorrectionEntry_PT, WhsRecLine_LT, Item_LT, ItemVariant);
         end;
 
@@ -1134,8 +1154,12 @@ codeunit 5079311 "BET FN Correction Mgt Item"
             PostedWhsRecLine_LT.SetRange("Item No.", Item_LT."No.");
             if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor No.") then
                 PostedWhsRecLine_LT.ModifyAll("BET FN Vendor No", Item_LT."Vendor No.");
-            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor Item No.") then
-                PostedWhsRecLine_LT.ModifyAll("BET FN Vendor Item No", Item_LT."Vendor Item No.");
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo("Vendor Item No.") then begin
+#pragma warning disable AL0432
+                PostedWhsRecLine_LT.ModifyAll("BET FN Vendor Item No", CopyStr(Item_LT."Vendor Item No.", 1, 35));
+#pragma warning restore AL0432
+                PostedWhsRecLine_LT.ModifyAll("BET FN Vendor Item No 50", Item_LT."Vendor Item No.");
+            end;
             OnAfterCorrectPostedWhsRecLine(CorrectionEntry_PT, PostedWhsRecLine_LT, Item_LT, ItemVariant);
         end;
 
@@ -1482,7 +1506,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
     local procedure OnAfterCorrectNonstockItem(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var NonstockItem: Record "Nonstock Item"; Item: Record Item; ItemVariant: Record "Item Variant");
     begin
     end;
-    
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCorrectTransferLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; TransferLine: Record "Transfer Line"; Item: Record Item; ItemVariant: Record "Item Variant"; var IsHandled: Boolean)
     begin

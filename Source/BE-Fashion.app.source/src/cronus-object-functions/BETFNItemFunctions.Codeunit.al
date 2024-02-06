@@ -107,7 +107,10 @@ codeunit 5079410 "BET FN Item Functions"
 
                     EAN_LT."Item No." := Item_PT."No.";
                     EAN_LT."Vendor No." := Item_PT."Vendor No.";
-                    EAN_LT."Vendor Item No." := Item_PT."Vendor Item No.";
+#pragma warning disable AL0432
+                    EAN_LT."Vendor Item No." := CopyStr(Item_PT."Vendor Item No.", 1, 35);
+#pragma warning restore AL0432
+                    EAN_LT."Vendor Item No. 50" := Item_PT."Vendor Item No.";
 
                     EAN_LT.Description := Item_PT.Description;
                     EAN_LT.Season := Item_PT."BET FN Season";
@@ -166,7 +169,10 @@ codeunit 5079410 "BET FN Item Functions"
 
                     EAN_LT."Item No." := Item_PT."No.";
                     EAN_LT."Vendor No." := Item_PT."Vendor No.";
-                    EAN_LT."Vendor Item No." := Item_PT."Vendor Item No.";
+#pragma warning disable AL0432
+                    EAN_LT."Vendor Item No." := CopyStr(Item_PT."Vendor Item No.", 1, 35);
+#pragma warning restore AL0432
+                    EAN_LT."Vendor Item No. 50" := Item_PT."Vendor Item No.";
 
                     EAN_LT.Description := Item_PT.Description;
                     EAN_LT.Season := Item_PT."BET FN Season";

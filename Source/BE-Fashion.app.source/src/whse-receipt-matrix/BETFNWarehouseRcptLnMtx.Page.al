@@ -42,6 +42,16 @@ page 5079280 "BET FN Warehouse Rcpt Ln Mtx"
                     {
                         ToolTip = 'Specifies the Vendor Item No.';
                         Editable = false;
+                        Visible = false;
+                        Enabled = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#29271 Pending removal - field will be replaced with field BET FN Vendor Item No 50';
+                        ObsoleteTag = '23.1';
+                    }
+                    field("Vendor Item No. 50"; Rec."BET FN Vendor Item No 50")
+                    {
+                        ToolTip = 'Specifies the Vendor Item No.';
+                        Editable = false;
                     }
                 }
                 group(Control1117300028)

@@ -3514,7 +3514,10 @@ codeunit 5079202 "BET FN Matrix Mgt"
         PurchaseLineMatrix_PT."Item Category Code" := PurchaseLineMatrix_LT."Item Category Code";
         PurchaseLineMatrix_PT."Item No." := PurchaseLineMatrix_LT."Item No.";
         PurchaseLineMatrix_PT."Buy-from Vendor No." := PurchaseLineMatrix_LT."Buy-from Vendor No.";
+#pragma warning disable AL0432
         PurchaseLineMatrix_PT."Vendor Item No." := PurchaseLineMatrix_LT."Vendor Item No.";
+#pragma warning restore AL0432
+        PurchaseLineMatrix_PT."Vendor Item No. 50" := PurchaseLineMatrix_LT."Vendor Item No. 50";
         PurchaseLineMatrix_PT."Assigned Order Line No." := PurchaseLineMatrix_LT."Assigned Order Line No.";
         PurchaseLineMatrix_PT."Line Type" := PurchaseLineMatrix_LT."Line Type"::"Reference Size";
         PurchaseLineMatrix_PT."Size Run" := PurchaseLineMatrix_LT."Size Run";

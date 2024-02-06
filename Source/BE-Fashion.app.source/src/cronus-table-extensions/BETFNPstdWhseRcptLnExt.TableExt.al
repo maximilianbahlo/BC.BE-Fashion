@@ -76,6 +76,14 @@ tableextension 5407876 "BET FN Pstd Whse Rcpt Ln Ext" extends "Posted Whse. Rece
         {
             DataClassification = CustomerContent;
             Caption = 'Vendor Item No.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#29271 Pending removal - field will be replaced with field BET FN Vendor Item No 50';
+            ObsoleteTag = '23.1';
+        }
+        field(5079310; "BET FN Vendor Item No 50"; Code[50])
+        {
+            DataClassification = CustomerContent;
+            Caption = 'Vendor Item No.';
         }
         field(5079293; "BET FN Change Outstanding Qty"; Boolean)
         {
