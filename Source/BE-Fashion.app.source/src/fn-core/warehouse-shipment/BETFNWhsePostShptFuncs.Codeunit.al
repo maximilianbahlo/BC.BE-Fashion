@@ -15,11 +15,14 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         WhseShipmentMustBeReleasedBeforePrintingErr: Label 'Warehouse Shipment ''%1'' must be released before posting.', Comment = '%1';
     begin
         // beterna SKe 10.05.2019
-        // FN-Prüfungen vor WA-Buchung
+        // Fashion checks before warehouse shipment posting
         WhseShptHeader_LT.Get(WarehouseShipmentLine_PT."No.");
         FashionSetup_LT.Get();
+
+        // unit test: CheckWhseShipmentStatus()
         if FashionSetup_LT."Check Whse. Ship. Status" and (WhseShptHeader_LT.Status = WhseShptHeader_LT.Status::Open) then
             Error(WhseShipmentMustBeReleasedBeforePrintingErr, WarehouseShipmentLine_PT."No.");
+
         if FashionSetup_LT."Check Whse. Ship Ship. Agent" then
             WhseShptHeader_LT.TestField("Shipping Agent Code");
 

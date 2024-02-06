@@ -115,7 +115,6 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
                 ObsoleteTag = '23.3';
                 Visible = false;
                 Enabled = false;
-
                 trigger OnValidate()
                 begin
                     CurrPage.SaveRecord();

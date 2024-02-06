@@ -365,7 +365,23 @@ codeunit 92000 "BET FN Library - Sales"
 
         WhseShipmentRelease.Release(WarehouseShipmentHeader);
 
-        WhsePostShipment.run(WarehouseShipmentLine);
+        WhsePostShipment.Run(WarehouseShipmentLine);
+    end;
+
+    /// <summary>
+    /// Post whse shipment using cronus posting codeunit.
+    /// </summary>
+    procedure ShipWarehouseDocumentCronusWithoutRelease(DocumentNo: Code[20]; LineNo_P: Integer; CreateInvoice_P: Boolean)
+    var
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        WhsePostShipment: Codeunit "Whse.-Post Shipment";
+    begin
+        WarehouseShipmentLine.SetRange("Source No.", DocumentNo);
+        if LineNo_P > 0 then
+            WarehouseShipmentLine.SetRange("Source Line No.", LineNo_P);
+        WarehouseShipmentLine.FindFirst();
+
+        WhsePostShipment.Run(WarehouseShipmentLine);
     end;
 
     /// <summary>

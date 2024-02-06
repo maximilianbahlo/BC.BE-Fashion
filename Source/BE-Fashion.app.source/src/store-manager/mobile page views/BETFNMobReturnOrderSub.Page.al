@@ -36,11 +36,11 @@ page 5407573 "BET FN Mob Return Order Sub"
                 field("BET FN Vendor Item No."; Rec."BET FN Vendor Item No.")
                 {
                     ToolTip = 'Specifies the Vendor Item No.';
+
                     ObsoleteState = Pending;
-                    ObsoleteReason = '#29862 Pending removal - field will be removed in future updates. Use field "Vendor Item No." instead.';
-                    ObsoleteTag = '23.3';
+                    ObsoleteReason = '#25694 Pending removal - field will be removed in future updates. Use field "Vendor Item No." instead.';
+                    ObsoleteTag = '21.4';
                     Visible = false;
-                    Enabled = false;
                 }
                 field("BET FN No 2"; Rec."BET FN No 2")
                 {
