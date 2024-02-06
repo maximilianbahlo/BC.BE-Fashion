@@ -68,23 +68,6 @@ extends:
         vstsFeedPackage: '762494eb-e1f7-44a9-85ce-32259c264b9c'
         vstsPackageVersion: '*'
     downloadUniversalPackages:
-    - task: DownloadPackage@1
-      displayName: 'Get BC.BE AppSource Licensing to .alpackages\nuget'
-      inputs:
-        packageType: 'nuget'
-        feed: '/0d66bf23-ec1e-4e69-8a52-47a8dd40c0a3'
-        view: 'BC23'
-        definition: '0a118d21-f7bf-4e49-a4b0-345060f5bae9'
-        version: 'latest'
-        downloadPath: '$(Agent.BuildDirectory)\work\.alpackages\nuget'
-    - task: CopyFiles@2
-      displayName: 'Copy \nuget apps to .alpackages'
-      inputs:
-        SourceFolder: '$(Agent.BuildDirectory)\work\.alpackages\nuget'
-        Contents: |
-          **\BE-terna_*.app
-        TargetFolder: '$(Agent.BuildDirectory)\work\.alpackages'
-        flattenFolders: true
     - task: UniversalPackages@0
       displayName: 'Download Shipping-Labels to .alpackages'
       inputs:
