@@ -1496,6 +1496,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         PriceManagementMgt_LC: Codeunit "BET FN Price Mgt";
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
         Date_L: Date;
+        IsHandled: Boolean;
     begin
         // Create or update prices
 
@@ -1570,21 +1571,25 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
             if FashionSetup_LT."Retail Price Group" = '' then
                 BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Retail Price Group"));
-            CreateSalesPriceForNewVariantV16(EDISetup_LT,
-                                            INPRICATLine_PT."Item No. (internal)",
-                                            INPRICATLine_PT."Variant Code (internal)",
-                                            '',
-                                            INPRICATLine_PT."Currency Code (Sale)",
-                                            Enum::"Price Source Type"::"Customer Price Group",
-                                            FashionSetup_LT."Retail Price Group",
-                                            INPRICATLine_PT."Starting Date Price (int.)",
-                                            INPRICATLine_PT."Suggested Retail Price (int.)",
-                                            INPRICATLine_PT."Label Price (LCY) (internal)",
-                                            Enum::"BET FN Price List Source Type"::"IN PRICAT", // BET FN Source Type
-                                            INPRICATLine_PT."Document No.", // BET FN Source No
-                                            INPRICATLine_PT."Line No.", // BET FN Source Line No
-                                            INPRICATLine_PT.SystemId // BET FN Source ID
-                                            );
+
+            IsHandled := false;
+            OnBeforeCreateSalesPriceForNewVariantV16(INPRICATLine_PT, IsHandled);
+            if not IsHandled then
+                CreateSalesPriceForNewVariantV16(EDISetup_LT,
+                                                INPRICATLine_PT."Item No. (internal)",
+                                                INPRICATLine_PT."Variant Code (internal)",
+                                                '',
+                                                INPRICATLine_PT."Currency Code (Sale)",
+                                                Enum::"Price Source Type"::"Customer Price Group",
+                                                FashionSetup_LT."Retail Price Group",
+                                                INPRICATLine_PT."Starting Date Price (int.)",
+                                                INPRICATLine_PT."Suggested Retail Price (int.)",
+                                                INPRICATLine_PT."Label Price (LCY) (internal)",
+                                                Enum::"BET FN Price List Source Type"::"IN PRICAT", // BET FN Source Type
+                                                INPRICATLine_PT."Document No.", // BET FN Source No
+                                                INPRICATLine_PT."Line No.", // BET FN Source Line No
+                                                INPRICATLine_PT.SystemId // BET FN Source ID
+                                                );
         end;
     end;
 
@@ -1768,10 +1773,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         PriceListHeader.Modify();
     end;
 
-    procedure CreateSalesPriceForNewVariantV16(BETFNEDISetup: Record "BET FN EDI Setup"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
-                                                                                                                                                                                                  StartingDate: Date;
-                                                                                                                                                                                                  GrSalesPrice: Decimal;
-                                                                                                                                                                                                  SuggestedRetailPrice: Decimal; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
+    procedure CreateSalesPriceForNewVariantV16(BETFNEDISetup: Record "BET FN EDI Setup"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20]; StartingDate: Date; GrSalesPrice: Decimal; SuggestedRetailPrice: Decimal; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
     var
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
@@ -1866,8 +1868,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         OnAfterCreateSalesPriceListHeader(PriceListHeader, BETFNEDISetup, CurrencyCode, PriceSourceType, SourceNo, StartingDate);
     end;
 
-    local procedure CreateSalesPriceListLine(PriceListHeader: Record "Price List Header"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
-                                             StartingDate: Date; GrSalesPrice: Decimal; SuggestedRetailPrice: Decimal; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
+    local procedure CreateSalesPriceListLine(PriceListHeader: Record "Price List Header"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20]; StartingDate: Date; GrSalesPrice: Decimal; SuggestedRetailPrice: Decimal; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
     var
         CustomerPriceGroup: Record "Customer Price Group";
         PriceListLine: Record "Price List Line";
@@ -2012,29 +2013,22 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; var Description: Text[250]; BETFNEDISetup: Record "BET FN EDI Setup"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
-                                                                                                                                                                                                                           StartingDate: Date);
+    local procedure OnBeforeCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; var Description: Text[250]; BETFNEDISetup: Record "BET FN EDI Setup"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20]; StartingDate: Date);
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnCreateSalesPriceListHeaderPriceListType(var PriceListHeader: Record "Price List Header"; Description: Text[250]; BETFNEDISetup: Record "BET FN EDI Setup"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
-                                                                                                                                                                                                                              StartingDate: Date);
+    local procedure OnCreateSalesPriceListHeaderPriceListType(var PriceListHeader: Record "Price List Header"; Description: Text[250]; BETFNEDISetup: Record "BET FN EDI Setup"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20]; StartingDate: Date);
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnAfterCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; BETFNEDISetup: Record "BET FN EDI Setup"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
-                                                                                                                                                                                              StartingDate: Date);
+    local procedure OnAfterCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; BETFNEDISetup: Record "BET FN EDI Setup"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20]; StartingDate: Date);
     begin
     end;
 
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreateSalesPriceListLine(PriceListHeader: Record "Price List Header"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
-                                                                                                                                                                                                           StartingDate: Date;
-                                                                                                                                                                                                           GrSalesPrice: Decimal;
-                                                                                                                                                                                                           SuggestedRetailPrice: Decimal;
-                                                                                                                                                                                                           var IsHandled: Boolean);
+    local procedure OnBeforeCreateSalesPriceListLine(PriceListHeader: Record "Price List Header"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20]; StartingDate: Date; GrSalesPrice: Decimal; SuggestedRetailPrice: Decimal; var IsHandled: Boolean);
     begin
     end;
 
@@ -2075,6 +2069,11 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateColourFromINPRICATLine(var INPRICATLine: Record "BET FN IN PRICAT Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateSalesPriceForNewVariantV16(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; var IsHandled: Boolean)
     begin
     end;
 }
