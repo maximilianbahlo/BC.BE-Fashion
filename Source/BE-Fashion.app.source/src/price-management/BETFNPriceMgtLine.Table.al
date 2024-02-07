@@ -349,7 +349,7 @@ table 5079252 "BET FN Price Mgt Line"
                     PriceMgtDetailLine_LT.Reset();
                     PriceMgtDetailLine_LT.SetCurrentKey("Item No.", "Variant Code");
                     PriceMgtDetailLine_LT.SetRange("Item No.", "Item No.");
-                    PriceMgtDetailLine_LT.SetFilter("Customer Price Group", '<>%1', Rec."Customer Price Group");    // different price groups are allowed
+                    PriceMgtDetailLine_LT.SetRange("Customer Price Group", Rec."Customer Price Group");    // different price groups are allowed
 
                     if FashionSetup."Default Reduction Level" = FashionSetup."Default Reduction Level"::"Item Colour" then //BEDAV FD 18.12.15
                         PriceMgtDetailLine_LT.SetRange("Colour Code", "Colour Code");                                      //BEDAV FD 18.12.15
