@@ -953,6 +953,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                         //BEDAV SF 14.06.16...
                         if FashionSetup_LT."Availability with Trans.Order" then begin
                             SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, NegAdjTransferLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                            OnBeforeNegAdjTransferLineCalcSums(NegAdjTransferLine_LT);
                             NegAdjTransferLine_LT.CalcSums("Outstanding Qty. (Base)");
                             SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                         end;
@@ -1043,6 +1044,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                                     //BEDAV SF 14.06.16...
                                     if FashionSetup_LT."Availability with Trans.Order" then begin
                                         SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, NegAdjTransferLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                                        OnBeforeNegAdjTransferLineCalcSums(NegAdjTransferLine_LT);
                                         NegAdjTransferLine_LT.CalcSums("Outstanding Qty. (Base)");
                                         SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                                     end;
@@ -1163,6 +1165,7 @@ codeunit 5079201 "BET FN Availability Calc Mgt"
                         //BEDAV SF 14.06.16...
                         if FashionSetup_LT."Availability with Trans.Order" then begin
                             SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, NegAdjTransferLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
+                            OnBeforeNegAdjTransferLineCalcSums(NegAdjTransferLine_LT);
                             NegAdjTransferLine_LT.CalcSums("Outstanding Qty. (Base)");
                             SetLocationFilter(ValueEntry_LT, PurchLine_LT, SalesLine_LT, SalesLocationFilter_L, AdviceLine_LT, AssemblyHeader_LT, AssemblyLine_LT, ProdOrderLine_LT, ProdOrderComponent_LT, NegAdjTransferLine_LT, PosAdjTransferLine_LT);
                         end;
