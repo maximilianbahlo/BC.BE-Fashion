@@ -7,7 +7,13 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
 
 
     procedure GetSalesPrice_FN(var SalesLine: Record "Sales Line"; CustomerCode: Code[20]; ItemNo: Code[20]; ItemVariant: Record "Item Variant"; UOM: Code[10]; CurrencyCode: Code[10]; SeasonCode: Code[10]; CustomerPriceGroup: Code[10]; PriceDate: Date)
+    var
+        IsHandled: Boolean;
     begin
+        OnBeforeGetSalesPrice_FN(SalesLine, CustomerCode, ItemNo, ItemVariant, UOM, CurrencyCode, SeasonCode, CustomerPriceGroup, PriceDate, IsHandled);
+        if IsHandled then
+            exit;
+
         GetSalesPriceV16(SalesLine, CustomerCode, ItemNo, ItemVariant, UOM, CurrencyCode, SeasonCode, CustomerPriceGroup, PriceDate)
     end;
 
@@ -380,5 +386,9 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     local procedure OnBeforeSetWholeDiscountExit(var TempPriceListLine: Record "Price List Line" temporary; var CurrLineWithPrice: Interface Microsoft.Pricing.PriceList."Line With Price"; SalesHeader: Record "Sales Header"; SalesLine: Record "Sales Line"; var IsHandled: Boolean)
     begin
     end;
-}
 
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeGetSalesPrice_FN(var SalesLine: Record "Sales Line"; CustomerCode: Code[20]; ItemNo: Code[20]; ItemVariant: Record "Item Variant"; UOM: Code[10]; CurrencyCode: Code[10]; SeasonCode: Code[10]; CustomerPriceGroup: Code[10]; PriceDate: Date; var IsHandled: Boolean)
+    begin
+    end;
+}
