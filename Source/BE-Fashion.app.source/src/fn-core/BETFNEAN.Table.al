@@ -488,7 +488,13 @@ table 5079220 "BET FN EAN"
     end;
 
     trigger OnInsert()
+    var
+        IsHandled: Boolean;
     begin
+        OnInsertEAN(Rec, xRec, IsHandled);
+        if IsHandled then
+            exit;
+
         if (Code = '') or (StrLen(Code) < 13) then
             CreateNewEAN();
     end;
@@ -597,5 +603,9 @@ table 5079220 "BET FN EAN"
     local procedure OnValidateEANCode(var BETFNEAN: Record "BET FN EAN"; var xBETFNEAN: Record "BET FN EAN"; var IsHandled: Boolean)
     begin
     end;
-}
 
+    [IntegrationEvent(false, false)]
+    local procedure OnInsertEAN(var BETFNEAN: Record "BET FN EAN"; var xBETFNEAN: Record "BET FN EAN"; var IsHandled: Boolean)
+    begin
+    end;
+}
