@@ -133,7 +133,17 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
         // [freight-costs] posted warehouse shipment handle additional costs.
         BETFNWarehouseFrtCstMgt.CreatePostedWhseAdditionalCosts(WarehouseShipmentHeader."No.", WarehouseShipmentHeader."Shipping No.");
 
-        // BETFNCreateAndPostSalesInvoice() todo
+        // Create Sales Invoice
+        BETFNWhsePostShptFuncs.CreateSalesInvoice(WarehouseShipmentHeader."Shipping No.");
+
+        // Warehouse Journal Bin Posting
+        BETFNWhsePostShptFuncs.RegisterWhseJnlLines();
+
+        // Print Posted Warehouse Shipment
+        BETFNWhsePostShptFuncs.PrintDocuments(WarehouseShipmentHeader."Shipping No."); // #TODO not done for invoice
+
+        // Post Sales Invoice
+        BETFNWhsePostShptFuncs.PostSalesInvoice();
 
         // [cronus-object-functions] fashion functionality after warehouse shipment posting.
         BETFNWhsePostShptFuncs.AfterPostWhseShipment_FN(WarehouseShipmentHeader);

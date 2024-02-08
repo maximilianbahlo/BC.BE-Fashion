@@ -5,6 +5,8 @@
 codeunit 5079445 "BET FN Whse Post Shpt Funcs"
 {
 
+    var
+        BETFNWhsePostShptFlags: Codeunit "BET FN Whse Post Shpt Flags";
 
     procedure CheckBeforePosting(var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line")
     var
@@ -209,12 +211,12 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         // FN-Funktionalität nach WA-Buchung
 
         // [intercompany]
-        if WarehouseShipmentHeader_PT."BET FN Source Type" = Database::"Sales Line" then begin // BEDAV CLI 05.10.15 Ticket #544
+        if WarehouseShipmentHeader_PT."BET FN Source Type" = Database::"Sales Line" then // BEDAV CLI 05.10.15 Ticket #544
             if WarehouseShipmentHeader_PT."Shipping No." <> '' then
                 ICPostingMgt_LC.CallCreateSalesShpmtTrans(WarehouseShipmentHeader_PT."Shipping No.", false)
             else
                 ICPostingMgt_LC.CallCreateSalesShpmtTrans(WarehouseShipmentHeader_PT."Last Shipping No.", false);
-        end;
+
         if WarehouseShipmentHeader_PT."Last Shipping No." <> '' then
             PostedWhseShpmtHeader_LT.Get(WarehouseShipmentHeader_PT."Last Shipping No.")
         else
@@ -432,6 +434,175 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         if BETFNFashionSetup."Use FN Whse. Posting CODs" then
             Error(WrongCodeunitErr);
     end;
+
+    /// <summary>
+    /// Warehouse Journal Bin Posting: register Whse Jnl Line.
+    /// </summary>
+    procedure RegisterWhseJnlLines()
+    var
+        TempWarehouseJournalLine: Record "Warehouse Journal Line" temporary;
+        BETFNWarehouseJnlLnBuf: Codeunit "BET FN Warehouse Jnl Ln Buf";
+        WhseJnlRegisterLine: Codeunit "Whse. Jnl.-Register Line";
+    begin
+        BETFNWarehouseJnlLnBuf.GetWhseJnlLinesFromBuffer_FN(TempWarehouseJournalLine);
+        TempWarehouseJournalLine.Reset();
+        if TempWarehouseJournalLine.FindSet() then begin
+            repeat
+                Clear(WhseJnlRegisterLine);
+                WhseJnlRegisterLine.RegisterWhseJnlLine(TempWarehouseJournalLine);
+            until TempWarehouseJournalLine.Next() = 0;
+            BETFNWarehouseJnlLnBuf.ClearBuffer();
+        end;
+    end;
+
+    /// <summary>
+    /// Create and post sales invoices.
+    /// </summary>
+    /// <param name="ShippingNo"></param>
+    procedure CreateSalesInvoice(ShippingNo: Code[20])
+    var
+        PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
+        SalesHeader: Record "Sales Header";
+    begin
+        PostedWhseShipmentHeader.Get(ShippingNo);
+        if PostedWhseShipmentHeader."BET FN Source Subtype" <> SalesHeader."Document Type"::Order.AsInteger() then
+            exit;
+        SalesHeader.Get(PostedWhseShipmentHeader."BET FN Source Subtype", PostedWhseShipmentHeader."BET FN Source No");
+        // [transfer-customer] A sales invoice from whse shipment is never created for transfer customers.
+        if BETFNWhsePostShptFlags.GetCreateInvoice() and (not SalesHeader."BET FN Transfer Customer") then
+            CreateInvoiceFromPstdWhseSh(PostedWhseShipmentHeader."No.");
+    end;
+
+    local procedure CreateInvoiceFromPstdWhseSh(PostedWhseShipmentHeaderNo: Code[20])
+    var
+        SalesHeader: Record "Sales Header";
+        TempSalesHeaderCreated: Record "Sales Header" temporary;
+        SalesShipmentHeader: Record "Sales Shipment Header";
+        SalesShipmentLine: Record "Sales Shipment Line";
+        BETFNSalesGetShptFuncs: Codeunit "BET FN Sales Get Shpt Funcs";
+        SalesGetShipment: Codeunit "Sales-Get Shipment";
+        GetPostedSourceDocument: Query "BET FN Get Posted Source Doc";
+        HeaderInserted: Boolean;
+    begin
+        // BEDAV SF 23.02.16
+        // Change function for creating sales invoices so that this is consistent with codeunit 64 for collective invoices
+        Clear(GetPostedSourceDocument);
+        GetPostedSourceDocument.SetRange(NoFilter, PostedWhseShipmentHeaderNo);
+        GetPostedSourceDocument.SetRange(Destination_TypeFilter, Enum::"Warehouse Destination Type"::Customer);
+        GetPostedSourceDocument.SetRange(Posted_Source_DocumentFilter, Enum::"Warehouse Shipment Posted Source Document"::"Posted Shipment");
+        if GetPostedSourceDocument.Open() then
+            while GetPostedSourceDocument.Read() do begin
+                SalesShipmentHeader.Get(GetPostedSourceDocument.Posted_Source_No);
+                Clear(BETFNSalesGetShptFuncs);
+                if not BETFNSalesGetShptFuncs.CheckSalesHeaderInFieldsWithSalesShpHeader_FN(0,
+                                                                                      SalesHeader,  //wird für Typ 0 nicht verwendet
+                                                                                      SalesShipmentHeader,
+                                                                                      TempSalesHeaderCreated)
+                then begin
+                    Clear(SalesHeader);
+                    SalesHeader.Init();
+                    SalesHeader."Document Type" := SalesHeader."Document Type"::Invoice;
+                    SalesHeader.Insert(true);
+
+                    SalesHeader."Document Date" := WorkDate();
+                    SalesHeader."Posting Date" := WorkDate();
+                    SalesHeader.Validate("Sell-to Customer No.", SalesShipmentHeader."Sell-to Customer No.");
+
+                    if SalesHeader."Bill-to Customer No." <> SalesShipmentHeader."Bill-to Customer No." then
+                        SalesHeader.Validate("Bill-to Customer No.", SalesShipmentHeader."Bill-to Customer No.");
+
+                    SalesHeader.Modify();
+                    BETFNSalesGetShptFuncs.FillSalesHeaderInvFieldsFromSaleShpHeader_FN(SalesHeader, SalesShipmentHeader);
+
+                    HeaderInserted := true;
+                    TempSalesHeaderCreated.Init();
+                    TempSalesHeaderCreated.TransferFields(SalesHeader);
+                    TempSalesHeaderCreated.Insert();
+                end else
+                    SalesHeader.Get(TempSalesHeaderCreated."Document Type", TempSalesHeaderCreated."No.");
+
+                SalesShipmentLine.Reset();
+                SalesShipmentLine.SetRange("Document No.", SalesShipmentHeader."No.");
+                SalesShipmentLine.SetRange("Bill-to Customer No.", SalesHeader."Bill-to Customer No.");
+                SalesShipmentLine.SetRange("BET FN Complete In Invoice", false);
+                SalesShipmentLine.SetRange("Currency Code", SalesHeader."Currency Code");
+                if SalesShipmentLine.FindFirst() then begin
+                    if not HeaderInserted then begin
+                        SalesHeader.Insert(true);
+                        SalesHeader.Validate("Document Date");
+                        SalesHeader.Modify();
+                        HeaderInserted := true;
+                    end;
+                    SalesGetShipment.SetSalesHeader(SalesHeader);
+                    SalesGetShipment.CreateInvLines(SalesShipmentLine);
+                end;
+            end;
+
+        if HeaderInserted then
+            BETFNWhsePostShptFlags.SetSalesInvoiceToPost(TempSalesHeaderCreated);
+    end;
+
+    procedure PostSalesInvoice()
+    var
+        TempSalesHeaderInvoice: Record "Sales Header" temporary;
+        SalesHeader: Record "Sales Header";
+        SalesHeaderToPost: Record "Sales Header";
+        SalesHeaderFunctions: Codeunit "BET FN Sales Header Functions";
+    begin
+        BETFNWhsePostShptFlags.GetSalesInvoiceToPost(TempSalesHeaderInvoice);
+        // Posting sales invoice
+        TempSalesHeaderInvoice.Reset();
+        if TempSalesHeaderInvoice.FindSet() then begin
+            Commit();  // Commit is necessary before posting the invoice, as the delivery note (sales shipment) has already been printed (delivery note should also be printed beforehand!)
+            repeat
+                SalesHeader.Get(TempSalesHeaderInvoice."Document Type", TempSalesHeaderInvoice."No.");
+                if not SalesHeader."BET FN Need Freight Cost Check" then begin  // If freight costs need to be checked, then don't post!
+
+                    Clear(SalesHeaderToPost);
+                    SalesHeaderToPost.SetRange("Document Type", SalesHeader."Document Type");
+                    SalesHeaderToPost.SetRange("No.", SalesHeader."No.");
+
+                    SalesHeaderFunctions.PostMarkedDocuments_FN(SalesHeaderToPost,
+                                                                true,                   //Print
+                                                                false                  //askConfirm
+                                                                );
+                end;
+            until TempSalesHeaderInvoice.Next() = 0;
+        end;
+    end;
+
+    /// <summary>
+    /// Print posted whse shipment and posted sales invoice.
+    /// </summary>
+    /// <param name="ShippingNo"></param>
+    procedure PrintDocuments(ShippingNo: Code[20])
+    var
+        TempSalesHeaderInvoice: Record "Sales Header" temporary;
+        PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
+        BETFNWarehousePstdShptFN: Report "BET FN Warehouse Pstd Shpt FN";
+    begin
+
+        if BETFNWhsePostShptFlags.GetPrintDocuments() then begin
+            Commit();
+
+            if PostedWhseShipmentHeader.Get(ShippingNo) then begin
+                PostedWhseShipmentHeader.SetRecFilter();
+
+                BETFNWarehousePstdShptFN.SetTableView(PostedWhseShipmentHeader);
+                BETFNWarehousePstdShptFN.UseRequestPage(false);
+                BETFNWarehousePstdShptFN.RunModal();
+            end;
+            BETFNWhsePostShptFlags.GetSalesInvoiceToPost(TempSalesHeaderInvoice);
+            if TempSalesHeaderInvoice.Find('-') then
+                repeat
+                // #TODO
+                // SalesInvHeader."No." := TempSalesHeaderInvoice."No.";
+                // SalesInvHeader.SetRecFilter();
+                // SalesInvHeader.PrintRecords(false);
+                until TempSalesHeaderInvoice.Next() = 0;
+        end;
+    end;
+
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckPackageQuantityIsQtyToShip(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var IsHandled: Boolean)

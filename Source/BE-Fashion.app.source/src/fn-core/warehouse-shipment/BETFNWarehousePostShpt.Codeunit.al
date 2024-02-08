@@ -170,7 +170,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
 
         // BE-terna Fashion ...
         BETFNCreatePostedWhseAdditionalCosts(WhseShptHeader); // done -> OnAfterPostWhseShipment
-        BETFNCreateAndPostSalesInvoice(WhseShptHeader."Shipping No."); // todo -> OnAfterPostWhseShipment + single instance codeunit for CreateInvoice_G
+        BETFNCreateAndPostSalesInvoice(WhseShptHeader."Shipping No."); // done -> OnAfterPostWhseShipment
         // ... BE-terna Fashion
 
         OnAfterPostWhseShipment(WhseShptHeader);
@@ -184,11 +184,11 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         // BE-terna Fashion ...
         BETFNOnAfterPostWhseShipment(WhseShptHeader); // done -> OnAfterPostWhseShipment
         // Warehouse Journal Bin Posting
-        BETFNRegisterWhseJnlLines(); // todo -> move to own codeunit
+        BETFNRegisterWhseJnlLines(); // done -> OnAfterPostWhseShipment
         // Print Posted Warehouse Shipment
         BETFNPrintDocuments(WhseShptHeader."Shipping No."); // todo -> move to OnAfterPostWhseShipment() and own codeunit and refactor to single instance
         // Post Sales Invoice
-        BETFNPostSalesInvoice(TempSalesInvoicesToPost_GTT); // todo -> move to OnAfterPostWhseShipment() own codeunit and refactor to single instance
+        BETFNPostSalesInvoice(TempSalesInvoicesToPost_GTT); // done -> move to OnAfterPostWhseShipment()
         // ... BE-terna Fashion
 
         Clear(WMSMgt);

@@ -1149,6 +1149,7 @@ page 5407510 "BET FN Scanpage Return Scng"
         WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt";
         WhsePostShipment: Codeunit "Whse.-Post Shipment";
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNWhsePostShptFlags: Codeunit "BET FN Whse Post Shpt Flags";
         WhsShipmentAdInform_LP: Page "BET FN Warehouse Shpt Add Info";
         PackWithNoWeight_L: Integer;
         PacketsWithoutWeightTxt: Label 'There are %1 packets without weight.', Comment = '%1';
@@ -1188,11 +1189,12 @@ page 5407510 "BET FN Scanpage Return Scng"
                 WhsePostShipmentFN_LC.GetResultMessage();
             end else begin
                 Clear(WhsePostShipment);
-                // BETFNWhsePostShipmentBuffer.BETFNSetCreateInvoice(true); // single instance #todowhs
+                BETFNWhsePostShptFlags.SetCreateInvoice(true);
                 WhsePostShipment.SetPostingSettings(true);
-                WhsePostShipment.SetPrint(false);
+                BETFNWhsePostShptFlags.SetPrintDocuments(false);
                 WhsePostShipment.SetSuppressCommit(true);
                 WhsePostShipment.Run(WhseShptLine_LT);
+                BETFNWhsePostShptFlags.ClearBufferAndFlags();
                 WhsePostShipment.GetResultMessage();
             end;
 

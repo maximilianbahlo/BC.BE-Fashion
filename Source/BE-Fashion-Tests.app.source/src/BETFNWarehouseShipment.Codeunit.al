@@ -57,6 +57,78 @@ codeunit 92060 "BET FN Warehouse Shipment"
         asserterror BETFNLibrarySales.ShipWarehouseDocumentCronusWithoutRelease(SalesHeader."No.", 0, true);
     end;
 
+    [Test]
+    procedure CheckIfInvoiceWasCreatedAfterPostingWhseShipment()
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesInvoiceHeader: Record "Sales Invoice Header";
+    begin
+        // beterna KCv 07.02.2024
+        // [FEATURE] [Sales]
+        // [SCENARIO] Post warehouse shipment and check if sales invoice was posted as well
+
+        // [GIVEN] Setup FN demonstration data
+        Initialize();
+        LibrarySales.SetStockoutWarning(false);
+
+        // [GIVEN] Create warehouse shipment
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true); // Location with Shipment
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
+
+        // [GIVEN] Activate test database check in fashion setup
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Test Database" := true; // feature will only be available in test databases for now
+        BETFNFashionSetup.Modify();
+
+        // [WHEN] Post warehouse document and check create/post invoice
+        BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        BETFNLibrarySales.ShipWarehouseDocumentCronus(SalesHeader."No.", 0, true);
+
+        // [THEN] Sales invoice has been posted as well
+        SalesInvoiceHeader.SetRange("Order No.", SalesHeader."No.");
+        Assert.RecordIsNotEmpty(SalesInvoiceHeader);
+    end;
+
+    [Test]
+    procedure CheckIfInvoiceWasNotCreatedAfterPostingWhseShipment()
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesInvoiceHeader: Record "Sales Invoice Header";
+    begin
+        // beterna KCv 07.02.2024
+        // [FEATURE] [Sales]
+        // [SCENARIO] Post warehouse shipment and check if sales invoice was not posted
+
+        // [GIVEN] Setup FN demonstration data
+        Initialize();
+        LibrarySales.SetStockoutWarning(false);
+
+        // [GIVEN] Create warehouse shipment
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true); // Location with Shipment
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
+
+        // [GIVEN] Activate test database check in fashion setup
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Test Database" := true; // feature will only be available in test databases for now
+        BETFNFashionSetup.Modify();
+
+        // [WHEN] Post warehouse document and don't create/post invoice
+        BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        BETFNLibrarySales.ShipWarehouseDocumentCronus(SalesHeader."No.", 0, false);
+
+        // [THEN] Sales invoice has not been posted
+        SalesInvoiceHeader.SetRange("Order No.", SalesHeader."No.");
+        Assert.RecordIsEmpty(SalesInvoiceHeader);
+    end;
+
     local procedure Initialize()
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";

@@ -28,7 +28,7 @@ codeunit 5079258 "BET FN Install"
         InsertCueSetup();
         SetupReports();
         // InsertJobQueues();  //hotfix 26759
-        AddFashionFeatureKeys()
+        AddFashionFeatureKeys();
     end;
 
     local procedure HandleFreshInstall();

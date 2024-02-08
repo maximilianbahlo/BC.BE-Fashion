@@ -349,6 +349,7 @@ codeunit 92000 "BET FN Library - Sales"
         WarehouseShipmentLine: Record "Warehouse Shipment Line";
         WhsePostShipment: Codeunit "Whse.-Post Shipment";
         WhseShipmentRelease: Codeunit "Whse.-Shipment Release";
+        BETFNWhsePostShptFlags: Codeunit "BET FN Whse Post Shpt Flags";
     begin
         WarehouseShipmentLine.SetRange("Source No.", DocumentNo);
         if LineNo_P > 0 then
@@ -365,7 +366,11 @@ codeunit 92000 "BET FN Library - Sales"
 
         WhseShipmentRelease.Release(WarehouseShipmentHeader);
 
+        BETFNWhsePostShptFlags.SetCreateInvoice(CreateInvoice_P);
+        BETFNWhsePostShptFlags.SetPrintDocuments(false);
+        WhsePostShipment.SetPostingSettings(CreateInvoice_P);
         WhsePostShipment.Run(WarehouseShipmentLine);
+        BETFNWhsePostShptFlags.ClearBufferAndFlags();
     end;
 
     /// <summary>

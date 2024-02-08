@@ -1008,6 +1008,7 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
         WhsePostShipmentFN_LC: Codeunit "BET FN Warehouse Post Shpt";
         WhsePostShipment: Codeunit "Whse.-Post Shipment";
         BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNWhsePostShptFlags: Codeunit "BET FN Whse Post Shpt Flags";
         PackWithNoWeight_L: Integer;
     begin
         if WarehouseShipmentHeader_GT."No." <> '' then begin
@@ -1043,12 +1044,13 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                 WhsePostShipmentFN_LC.GetResultMessage();
             end else begin
                 Clear(WhsePostShipmentFN_LC);
-                // BETFNWhsePostShipmentBuffer.BETFNSetCreateInvoice(true); // single instance #todowhs
+                BETFNWhsePostShptFlags.SetCreateInvoice(true);
                 WhsePostShipment.SetPostingSettings(true);
-                WhsePostShipment.SetPrint(true);
+                BETFNWhsePostShptFlags.SetPrintDocuments(true);
                 OnDirectShipmentPostOnBeforeWhsePostShipmentRunCronus(WhsePostShipment, Customer_GT, WarehouseShipmentHeader_GT);
                 WhsePostShipment.SetSuppressCommit(true);
                 WhsePostShipment.Run(WhseShptLine_LT);
+                BETFNWhsePostShptFlags.ClearBufferAndFlags();
                 WhsePostShipment.GetResultMessage();
             end;
 
