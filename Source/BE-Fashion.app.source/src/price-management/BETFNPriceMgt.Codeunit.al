@@ -85,6 +85,8 @@ codeunit 5079252 "BET FN Price Mgt"
         PriceMgtDetailLine_LT.SetCurrentKey("Item No.", "Variant Code");
         PriceMgtDetailLine_LT.SetRange("Item No.", ItemVariant_PT."Item No.");
         PriceMgtDetailLine_LT.SetRange("Variant Code", ItemVariant_PT.Code);
+        PriceMgtDetailLine_LT.SetRange("Customer Price Group", PriceManagementLine_PT."Customer Price Group");
+
         if PriceMgtDetailLine_LT.FindFirst() then
             if not HideDialog_L then begin
                 Notification_L.Message := StrSubstNo(ItemVariantAlreadyIncludedInOtherDocumentErr, ItemVariant_PT."Item No.", ItemVariant_PT.Code, PriceMgtDetailLine_LT."Document No.", PriceMgtDetailLine_LT."Line No.");
