@@ -407,6 +407,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         Parameter_L: Code[10];
         xLocationCode_L: Code[10];
         PurchaseOrderStatusErr: Label 'Puchase Order %1 status is not %2.', Comment = '%1 %2';
+        PurchaseLinesNotFoundErr: Label 'Purchase Lines could not be found';
         ErrorText_L: Text;
     begin
         // Prüft den Export Entry auf Fehler
@@ -459,7 +460,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
                 then begin
 
                     // Prüfen, ob eine GLN für ID des Senders ermittelt werden kann.... (an Hand des EDI Partner Codes ermitteln...)
-                    EDIMgt_LC.GetGLN(0, '', '', Parameter_L, ErrorText_L);
+                    EDIMgt_LC.GetGLN(5, '', '', Parameter_L, ErrorText_L);
                     if ErrorText_L <> '' then begin
                         EDIExportHandler_PT."Has Error" := true;
                         EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
@@ -487,6 +488,11 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
 
                 end;
             until PurchaseLine_LT.Next() = 0;
+        end else begin
+            EDIExportHandler_PT."Has Error" := true;
+            ErrorText_L := PurchaseLinesNotFoundErr;
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.", EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
+
         end;
 
         EDIExportHandler_PT.Modify();
