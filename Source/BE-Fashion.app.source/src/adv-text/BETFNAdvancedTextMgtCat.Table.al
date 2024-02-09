@@ -37,12 +37,12 @@ table 5232603 "BET FN Advanced Text Mgt Cat"
 
     trigger OnDelete()
     var
-        AdvTextMgtTableCatAss_LT: Record "BET FN Adv Txt Mgt Tab Cat";
+        BETFNAdvTxtMgtTabCat: Record "BET FN Adv Txt Mgt Tab Cat";
     begin
-        AdvTextMgtTableCatAss_LT.Reset();
-        AdvTextMgtTableCatAss_LT.SetRange("Category Code", Code);
-        if not AdvTextMgtTableCatAss_LT.IsEmpty() then
-            AdvTextMgtTableCatAss_LT.DeleteAll(true);
+        BETFNAdvTxtMgtTabCat.Reset();
+        BETFNAdvTxtMgtTabCat.SetRange("Category Code", Code);
+        if not BETFNAdvTxtMgtTabCat.IsEmpty() then
+            BETFNAdvTxtMgtTabCat.DeleteAll(true);
     end;
 }
 

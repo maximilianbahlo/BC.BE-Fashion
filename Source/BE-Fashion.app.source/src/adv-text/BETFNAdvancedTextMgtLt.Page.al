@@ -156,14 +156,14 @@ page 5232637 "BET FN Advanced Text Mgt Lt"
 
     trigger OnAfterGetRecord()
     var
-        Object_LT: Record AllObjWithCaption;
+        AllObjWithCaption: Record AllObjWithCaption;
     begin
         if Rec."Source Table" <> 0 then begin
-            Object_LT.Reset();
-            Object_LT.SetRange("Object Type", Object_LT."Object Type"::Table);
-            Object_LT.SetRange("Object ID", Rec."Source Table");
-            if Object_LT.FindFirst() then
-                SourceTableCaption_G := Object_LT."Object Caption";
+            AllObjWithCaption.Reset();
+            AllObjWithCaption.SetRange("Object Type", AllObjWithCaption."Object Type"::Table);
+            AllObjWithCaption.SetRange("Object ID", Rec."Source Table");
+            if AllObjWithCaption.FindFirst() then
+                SourceTableCaption_G := AllObjWithCaption."Object Caption";
         end;
     end;
 
@@ -171,6 +171,9 @@ page 5232637 "BET FN Advanced Text Mgt Lt"
         Caption_G: array[4] of Text[250];
         SourceTableCaption_G: Text[250];
 
+    /// <summary>
+    /// Show Caption.
+    /// </summary>
     procedure ShowCaption()
     var
         i: Integer;
@@ -191,12 +194,17 @@ page 5232637 "BET FN Advanced Text Mgt Lt"
             end;
     end;
 
-    procedure GetCaptionClassValue(FieldNo_P: Integer): Text[30]
+    /// <summary>
+    /// Get Caption Class Value.
+    /// </summary>
+    /// <param name="FieldNoParam">Integer.</param>
+    /// <returns>Return value of type Text[30].</returns>
+    procedure GetCaptionClassValue(FieldNoParam: Integer): Text[30]
     begin
-        if Caption_G[FieldNo_P] = '' then
+        if Caption_G[FieldNoParam] = '' then
             exit(' ')
         else
-            exit(Caption_G[FieldNo_P]);
+            exit(Caption_G[FieldNoParam]);
     end;
 }
 

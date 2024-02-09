@@ -76,18 +76,18 @@ page 5232640 "BET FN Advanced Text Mgt Tabs"
 
                 trigger OnAction()
                 var
-                    AdvTextMgtTableCatAss_LT: Record "BET FN Adv Txt Mgt Tab Cat";
-                    AdvTextMgtTablesCatAss_LP: Page "BET FN Adv Txt Mgt Tabs Assgd";
+                    BETFNAdvTxtMgtTabCat: Record "BET FN Adv Txt Mgt Tab Cat";
+                    BETFNAdvTxtMgtTabsAssgd: Page "BET FN Adv Txt Mgt Tabs Assgd";
                 begin
                     if Rec."Table No." = 0 then
                         exit;
 
-                    AdvTextMgtTableCatAss_LT.Reset();
-                    AdvTextMgtTableCatAss_LT.SetRange("Source Table", Rec."Table No.");
-                    AdvTextMgtTablesCatAss_LP.SetSourceTable(Rec."Table No.");
-                    AdvTextMgtTablesCatAss_LP.ManageColumns();
-                    AdvTextMgtTablesCatAss_LP.SetTableView(AdvTextMgtTableCatAss_LT);
-                    AdvTextMgtTablesCatAss_LP.RunModal();
+                    BETFNAdvTxtMgtTabCat.Reset();
+                    BETFNAdvTxtMgtTabCat.SetRange("Source Table", Rec."Table No.");
+                    BETFNAdvTxtMgtTabsAssgd.SetSourceTable(Rec."Table No.");
+                    BETFNAdvTxtMgtTabsAssgd.ManageColumns();
+                    BETFNAdvTxtMgtTabsAssgd.SetTableView(BETFNAdvTxtMgtTabCat);
+                    BETFNAdvTxtMgtTabsAssgd.RunModal();
                 end;
             }
         }
@@ -115,16 +115,19 @@ page 5232640 "BET FN Advanced Text Mgt Tabs"
     var
         TableCaption_G: Text[250];
 
+    /// <summary>
+    /// Get Table Caption.
+    /// </summary>
     procedure GetTableCaption()
     var
-        Object_LT: Record AllObjWithCaption;
+        AllObjWithCaption: Record AllObjWithCaption;
     begin
         Clear(TableCaption_G);
-        Object_LT.Reset();
-        Object_LT.SetRange("Object Type", Object_LT."Object Type"::Table);
-        Object_LT.SetRange("Object ID", Rec."Table No.");
-        if Object_LT.FindFirst() then
-            TableCaption_G := Object_LT."Object Caption";
+        AllObjWithCaption.Reset();
+        AllObjWithCaption.SetRange("Object Type", AllObjWithCaption."Object Type"::Table);
+        AllObjWithCaption.SetRange("Object ID", Rec."Table No.");
+        if AllObjWithCaption.FindFirst() then
+            TableCaption_G := AllObjWithCaption."Object Caption";
     end;
 }
 

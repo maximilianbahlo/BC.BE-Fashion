@@ -138,18 +138,18 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
 
             trigger OnLookup()
             var
-                AdvTextMgtTableCatAss_LT: Record "BET FN Adv Txt Mgt Tab Cat";
+                BETFNAdvTxtMgtTabCat: Record "BET FN Adv Txt Mgt Tab Cat";
             begin
                 if "Source Table" = 0 then
                     exit;
 
-                AdvTextMgtTableCatAss_LT.Reset();
-                AdvTextMgtTableCatAss_LT.SetRange("Source Table", "Source Table");
-                if Page.RunModal(0, AdvTextMgtTableCatAss_LT) <> Action::LookupOK then
+                BETFNAdvTxtMgtTabCat.Reset();
+                BETFNAdvTxtMgtTabCat.SetRange("Source Table", "Source Table");
+                if Page.RunModal(0, BETFNAdvTxtMgtTabCat) <> Action::LookupOK then
                     exit;
 
-                "Text Category Code" := AdvTextMgtTableCatAss_LT."Category Code";
-                ValidateTextCategoryCode("Source Table", "Text Category Code", AdvTextMgtTableCatAss_LT."Section Type");
+                "Text Category Code" := BETFNAdvTxtMgtTabCat."Category Code";
+                ValidateTextCategoryCode("Source Table", "Text Category Code", BETFNAdvTxtMgtTabCat."Section Type");
             end;
 
             trigger OnValidate()
@@ -334,22 +334,22 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
 
     trigger OnDelete()
     var
-        AdvancedTextMgtLine_LT: Record "BET FN Advanced Text Mgt Ln";
+        BETFNAdvancedTextMgtLn: Record "BET FN Advanced Text Mgt Ln";
     begin
-        AdvancedTextMgtLine_LT.Reset();
-        AdvancedTextMgtLine_LT.SetRange("Advanced Text Mgt. No.", "Entry No.");
-        if not AdvancedTextMgtLine_LT.IsEmpty() then
-            AdvancedTextMgtLine_LT.DeleteAll(true);
+        BETFNAdvancedTextMgtLn.Reset();
+        BETFNAdvancedTextMgtLn.SetRange("Advanced Text Mgt. No.", "Entry No.");
+        if not BETFNAdvancedTextMgtLn.IsEmpty() then
+            BETFNAdvancedTextMgtLn.DeleteAll(true);
     end;
 
     trigger OnInsert()
     var
-        AdvancedTextMgtHeader_LT: Record "BET FN Advanced Text Mgt Hdr";
+        BETFNAdvancedTextMgtHdr: Record "BET FN Advanced Text Mgt Hdr";
     begin
         if "Entry No." = 0 then begin
-            AdvancedTextMgtHeader_LT.Reset();
-            if AdvancedTextMgtHeader_LT.FindLast() then
-                "Entry No." := AdvancedTextMgtHeader_LT."Entry No." + 1
+            BETFNAdvancedTextMgtHdr.Reset();
+            if BETFNAdvancedTextMgtHdr.FindLast() then
+                "Entry No." := BETFNAdvancedTextMgtHdr."Entry No." + 1
             else
                 "Entry No." := 1;
         end else
@@ -375,121 +375,135 @@ table 5232600 "BET FN Advanced Text Mgt Hdr"
             Error(YouCannotPurchaseResourcesErr);
     end;
 
+    /// <summary>
+    /// Edit Text Lines.
+    /// </summary>
     procedure EditTextLines()
     var
-        AdvancedTextMgtLine_LT: Record "BET FN Advanced Text Mgt Ln";
-        TempCommentLine_LTT: Record "Comment Line" temporary;
-        BigTextDialog_LP: Page "BET FN BigText Dialog";
-        LineDistance_L: Integer;
+        BETFNAdvancedTextMgtLn: Record "BET FN Advanced Text Mgt Ln";
+        TempCommentLine: Record "Comment Line" temporary;
+        BETFNBigTextDialog: Page "BET FN BigText Dialog";
+        LineDistance: Integer;
     begin
-        LineDistance_L := 10000;
+        LineDistance := 10000;
 
-        TempCommentLine_LTT.Reset();
-        TempCommentLine_LTT.DeleteAll();
+        TempCommentLine.Reset();
+        TempCommentLine.DeleteAll();
 
-        AdvancedTextMgtLine_LT.Reset();
-        AdvancedTextMgtLine_LT.SetRange("Advanced Text Mgt. No.", "Entry No.");
-        if AdvancedTextMgtLine_LT.FindSet(false) then
+        BETFNAdvancedTextMgtLn.Reset();
+        BETFNAdvancedTextMgtLn.SetRange("Advanced Text Mgt. No.", "Entry No.");
+        if BETFNAdvancedTextMgtLn.FindSet(false) then
             repeat
-                TempCommentLine_LTT."Line No." := TempCommentLine_LTT."Line No." + 1;
-                TempCommentLine_LTT.Comment := AdvancedTextMgtLine_LT.Text;
-                TempCommentLine_LTT.Insert();
-            until AdvancedTextMgtLine_LT.Next() = 0;
+                TempCommentLine."Line No." := TempCommentLine."Line No." + 1;
+                TempCommentLine.Comment := CopyStr(BETFNAdvancedTextMgtLn.Text, 1, 80);
+                TempCommentLine.Insert();
+            until BETFNAdvancedTextMgtLn.Next() = 0;
 
         // TODO beterna KWE 11.07.19 - Derzeit eingeschränkter Funktionsumfang bis AL-Konvertierung
-        BigTextDialog_LP.AddBigTextLines(TempCommentLine_LTT);
-        if BigTextDialog_LP.RunModal() = Action::OK then begin
-            BigTextDialog_LP.GetBigTextLines(TempCommentLine_LTT);
-            if not AdvancedTextMgtLine_LT.IsEmpty() then
-                AdvancedTextMgtLine_LT.DeleteAll();
-            if TempCommentLine_LTT.Find('-') then
+        BETFNBigTextDialog.AddBigTextLines(TempCommentLine);
+        if BETFNBigTextDialog.RunModal() = Action::OK then begin
+            BETFNBigTextDialog.GetBigTextLines(TempCommentLine);
+            if not BETFNAdvancedTextMgtLn.IsEmpty() then
+                BETFNAdvancedTextMgtLn.DeleteAll();
+            if TempCommentLine.Find('-') then
                 repeat
-                    AdvancedTextMgtLine_LT.Init();
-                    AdvancedTextMgtLine_LT."Advanced Text Mgt. No." := "Entry No.";
-                    AdvancedTextMgtLine_LT."Line No." := AdvancedTextMgtLine_LT."Line No." + LineDistance_L;
-                    AdvancedTextMgtLine_LT.Text := TempCommentLine_LTT.Comment;
-                    AdvancedTextMgtLine_LT.Insert(true);
-                until TempCommentLine_LTT.Next() = 0;
+                    BETFNAdvancedTextMgtLn.Init();
+                    BETFNAdvancedTextMgtLn."Advanced Text Mgt. No." := "Entry No.";
+                    BETFNAdvancedTextMgtLn."Line No." := BETFNAdvancedTextMgtLn."Line No." + LineDistance;
+                    BETFNAdvancedTextMgtLn.Text := TempCommentLine.Comment;
+                    BETFNAdvancedTextMgtLn.Insert(true);
+                until TempCommentLine.Next() = 0;
         end;
     end;
 
-    procedure SetSource(SourceArray_P: array[4, 3] of Text; TableNo_P: Integer)
+    /// <summary>
+    /// Set Source.
+    /// </summary>
+    /// <param name="SourceArrayParam">array[4, 3] of Text.</param>
+    /// <param name="TableNoParam">Integer.</param>
+    procedure SetSource(SourceArrayParam: array[4, 3] of Text; TableNoParam: Integer)
     var
         i: Integer;
     begin
-        for i := 1 to ArrayLen(SourceArray_P) do
+        for i := 1 to ArrayLen(SourceArrayParam) do
             case i of
                 1:
                     begin
-                        "Source Field 1 Name" := SourceArray_P[i] [1];
-                        "Source Field 1 Caption" := SourceArray_P[i] [2];
-                        "Source Field 1" := SourceArray_P[i] [3];
+                        "Source Field 1 Name" := SourceArrayParam[i] [1];
+                        "Source Field 1 Caption" := SourceArrayParam[i] [2];
+                        "Source Field 1" := SourceArrayParam[i] [3];
                     end;
                 2:
                     begin
-                        "Source Field 2 Name" := SourceArray_P[i] [1];
-                        "Source Field 2 Caption" := SourceArray_P[i] [2];
-                        "Source Field 2" := SourceArray_P[i] [3];
+                        "Source Field 2 Name" := SourceArrayParam[i] [1];
+                        "Source Field 2 Caption" := SourceArrayParam[i] [2];
+                        "Source Field 2" := SourceArrayParam[i] [3];
                     end;
                 3:
                     begin
-                        "Source Field 3 Name" := SourceArray_P[i] [1];
-                        "Source Field 3 Caption" := SourceArray_P[i] [2];
-                        "Source Field 3" := SourceArray_P[i] [3];
+                        "Source Field 3 Name" := SourceArrayParam[i] [1];
+                        "Source Field 3 Caption" := SourceArrayParam[i] [2];
+                        "Source Field 3" := SourceArrayParam[i] [3];
                     end;
                 4:
                     begin
-                        "Source Field 4 Name" := SourceArray_P[i] [1];
-                        "Source Field 4 Caption" := SourceArray_P[i] [2];
-                        "Source Field 4" := SourceArray_P[i] [3];
+                        "Source Field 4 Name" := SourceArrayParam[i] [1];
+                        "Source Field 4 Caption" := SourceArrayParam[i] [2];
+                        "Source Field 4" := SourceArrayParam[i] [3];
                     end;
             end;
 
-        "Source Table" := TableNo_P;
+        "Source Table" := TableNoParam;
     end;
 
-    procedure ValidateTextCategoryCode(SourceTableNo_P: Integer; TextCategoryCode_P: Code[10]; SectionType_P: Integer)
+    /// <summary>
+    /// Validate Text Category Code
+    /// </summary>
+    /// <param name="SourceTableNoParam"></param>
+    /// <param name="TextCategoryCodeParam"></param>
+    /// <param name="SectionTypeParam"></param>
+    procedure ValidateTextCategoryCode(SourceTableNoParam: Integer; TextCategoryCodeParam: Code[10]; SectionTypeParam: Integer)
     var
-        AdvTextMgtTableCatAss_LT: Record "BET FN Adv Txt Mgt Tab Cat";
+        BETFNAdvTxtMgtTabCat: Record "BET FN Adv Txt Mgt Tab Cat";
     begin
-        AdvTextMgtTableCatAss_LT.Reset();
-        AdvTextMgtTableCatAss_LT.SetRange("Source Table", SourceTableNo_P);
-        AdvTextMgtTableCatAss_LT.SetRange("Category Code", TextCategoryCode_P);
-        if SectionType_P >= 0 then
-            AdvTextMgtTableCatAss_LT.SetRange("Section Type", SectionType_P);
+        BETFNAdvTxtMgtTabCat.Reset();
+        BETFNAdvTxtMgtTabCat.SetRange("Source Table", SourceTableNoParam);
+        BETFNAdvTxtMgtTabCat.SetRange("Category Code", TextCategoryCodeParam);
+        if SectionTypeParam >= 0 then
+            BETFNAdvTxtMgtTabCat.SetRange("Section Type", SectionTypeParam);
 
-        if AdvTextMgtTableCatAss_LT.FindFirst() then begin
+        if BETFNAdvTxtMgtTabCat.FindFirst() then begin
             //Verkauf
-            "Sales Quote" := AdvTextMgtTableCatAss_LT."Sales Quote";
-            "Sales Invoice" := AdvTextMgtTableCatAss_LT."Sales Invoice";
-            "Sales Order" := AdvTextMgtTableCatAss_LT."Sales Order";
-            "Sales Credit Memo" := AdvTextMgtTableCatAss_LT."Sales Credit Memo";
-            "Sales Blanket Order" := AdvTextMgtTableCatAss_LT."Sales Blanket Order";
-            "Sales Return Order" := AdvTextMgtTableCatAss_LT."Sales Return Order";
-            "Prepmt. Sales Invoice" := AdvTextMgtTableCatAss_LT."Prepmt. Sales Invoice";
-            "Prepmt. Sales Credit Memo" := AdvTextMgtTableCatAss_LT."Prepmt. Sales Credit Memo";
+            "Sales Quote" := BETFNAdvTxtMgtTabCat."Sales Quote";
+            "Sales Invoice" := BETFNAdvTxtMgtTabCat."Sales Invoice";
+            "Sales Order" := BETFNAdvTxtMgtTabCat."Sales Order";
+            "Sales Credit Memo" := BETFNAdvTxtMgtTabCat."Sales Credit Memo";
+            "Sales Blanket Order" := BETFNAdvTxtMgtTabCat."Sales Blanket Order";
+            "Sales Return Order" := BETFNAdvTxtMgtTabCat."Sales Return Order";
+            "Prepmt. Sales Invoice" := BETFNAdvTxtMgtTabCat."Prepmt. Sales Invoice";
+            "Prepmt. Sales Credit Memo" := BETFNAdvTxtMgtTabCat."Prepmt. Sales Credit Memo";
 
             //Einkauf
-            "Purchase Quote" := AdvTextMgtTableCatAss_LT."Purchase Quote";
-            "Purchase Invoice" := AdvTextMgtTableCatAss_LT."Purchase Invoice";
-            "Purchase Order" := AdvTextMgtTableCatAss_LT."Purchase Order";
-            "Purchase Credit Memo" := AdvTextMgtTableCatAss_LT."Purchase Credit Memo";
-            "Purchase Blanket Order" := AdvTextMgtTableCatAss_LT."Purchase Blanket Order";
-            "Purchase Return Order" := AdvTextMgtTableCatAss_LT."Purchase Return Order";
-            "Prepmt. Purchase Invoice" := AdvTextMgtTableCatAss_LT."Prepmt. Purchase Invoice";
-            "Prepmt. Purchase Credit Memo" := AdvTextMgtTableCatAss_LT."Prepmt. Purchase Credit Memo";
+            "Purchase Quote" := BETFNAdvTxtMgtTabCat."Purchase Quote";
+            "Purchase Invoice" := BETFNAdvTxtMgtTabCat."Purchase Invoice";
+            "Purchase Order" := BETFNAdvTxtMgtTabCat."Purchase Order";
+            "Purchase Credit Memo" := BETFNAdvTxtMgtTabCat."Purchase Credit Memo";
+            "Purchase Blanket Order" := BETFNAdvTxtMgtTabCat."Purchase Blanket Order";
+            "Purchase Return Order" := BETFNAdvTxtMgtTabCat."Purchase Return Order";
+            "Prepmt. Purchase Invoice" := BETFNAdvTxtMgtTabCat."Prepmt. Purchase Invoice";
+            "Prepmt. Purchase Credit Memo" := BETFNAdvTxtMgtTabCat."Prepmt. Purchase Credit Memo";
 
             //Service
-            Reminder := AdvTextMgtTableCatAss_LT.Reminder;
-            "Delivery Reminder" := AdvTextMgtTableCatAss_LT."Delivery Reminder";
-            "Finance Charge Memo" := AdvTextMgtTableCatAss_LT."Finance Charge Memo";
-            "Service Order" := AdvTextMgtTableCatAss_LT."Service Order";
-            "Service Quote" := AdvTextMgtTableCatAss_LT."Service Quote";
-            "Service Invoice" := AdvTextMgtTableCatAss_LT."Service Invoice";
-            "Service Credit Memo" := AdvTextMgtTableCatAss_LT."Service Credit Memo";
+            Reminder := BETFNAdvTxtMgtTabCat.Reminder;
+            "Delivery Reminder" := BETFNAdvTxtMgtTabCat."Delivery Reminder";
+            "Finance Charge Memo" := BETFNAdvTxtMgtTabCat."Finance Charge Memo";
+            "Service Order" := BETFNAdvTxtMgtTabCat."Service Order";
+            "Service Quote" := BETFNAdvTxtMgtTabCat."Service Quote";
+            "Service Invoice" := BETFNAdvTxtMgtTabCat."Service Invoice";
+            "Service Credit Memo" := BETFNAdvTxtMgtTabCat."Service Credit Memo";
 
-            "Section Type" := AdvTextMgtTableCatAss_LT."Section Type";
-            "Opt. Description" := AdvTextMgtTableCatAss_LT.Description;
+            "Section Type" := BETFNAdvTxtMgtTabCat."Section Type";
+            "Opt. Description" := BETFNAdvTxtMgtTabCat.Description;
         end;
     end;
 }

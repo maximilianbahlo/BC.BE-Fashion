@@ -169,21 +169,28 @@ page 5232642 "BET FN Adv Txt Mgt Tabs Assgd"
         Service_G: Boolean;
         SourceTable_G: Integer;
 
+    /// <summary>
+    /// Manage Columns.
+    /// </summary>
     procedure ManageColumns()
     var
-        AdvancedTextMgtTable_LT: Record "BET FN Advanced Text Mgt Tab";
+        BETFNAdvancedTextMgtTab: Record "BET FN Advanced Text Mgt Tab";
     begin
-        if not AdvancedTextMgtTable_LT.Get(SourceTable_G) then
+        if not BETFNAdvancedTextMgtTab.Get(SourceTable_G) then
             exit;
 
-        Sale_G := AdvancedTextMgtTable_LT.Sale;
-        Purchase_G := AdvancedTextMgtTable_LT.Purchase;
-        Service_G := AdvancedTextMgtTable_LT.Service;
+        Sale_G := BETFNAdvancedTextMgtTab.Sale;
+        Purchase_G := BETFNAdvancedTextMgtTab.Purchase;
+        Service_G := BETFNAdvancedTextMgtTab.Service;
     end;
 
-    procedure SetSourceTable(SourceTable_P: Integer)
+    /// <summary>
+    /// Set Source Table.
+    /// </summary>
+    /// <param name="SourceTable">Integer.</param>
+    procedure SetSourceTable(SourceTable: Integer)
     begin
-        SourceTable_G := SourceTable_P;
+        SourceTable_G := SourceTable;
     end;
 }
 

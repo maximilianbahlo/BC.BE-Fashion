@@ -25,7 +25,7 @@ table 5232602 "BET FN Advanced Text Mgt Tab"
             trigger OnValidate()
             begin
                 if not Sale then
-                    AdvancedTextMgt_GC.CheckSelectedFields("Table No.", FieldNo(Sale));
+                    BETNAdvancedTextMgt_GC.CheckSelectedFields("Table No.", FieldNo(Sale));
             end;
         }
         field(3; Purchase; Boolean)
@@ -35,7 +35,7 @@ table 5232602 "BET FN Advanced Text Mgt Tab"
             trigger OnValidate()
             begin
                 if not Purchase then
-                    AdvancedTextMgt_GC.CheckSelectedFields("Table No.", FieldNo(Purchase));
+                    BETNAdvancedTextMgt_GC.CheckSelectedFields("Table No.", FieldNo(Purchase));
             end;
         }
         field(4; Service; Boolean)
@@ -45,7 +45,7 @@ table 5232602 "BET FN Advanced Text Mgt Tab"
             trigger OnValidate()
             begin
                 if not Service then
-                    AdvancedTextMgt_GC.CheckSelectedFields("Table No.", FieldNo(Service));
+                    BETNAdvancedTextMgt_GC.CheckSelectedFields("Table No.", FieldNo(Service));
             end;
         }
     }
@@ -64,15 +64,15 @@ table 5232602 "BET FN Advanced Text Mgt Tab"
 
     trigger OnDelete()
     var
-        AdvTextMgtTableCatAss_LT: Record "BET FN Adv Txt Mgt Tab Cat";
+        BETFNAdvTxtMgtTabCat: Record "BET FN Adv Txt Mgt Tab Cat";
     begin
-        AdvTextMgtTableCatAss_LT.Reset();
-        AdvTextMgtTableCatAss_LT.SetRange("Source Table", "Table No.");
-        if not AdvTextMgtTableCatAss_LT.IsEmpty() then
-            AdvTextMgtTableCatAss_LT.DeleteAll(true);
+        BETFNAdvTxtMgtTabCat.Reset();
+        BETFNAdvTxtMgtTabCat.SetRange("Source Table", "Table No.");
+        if not BETFNAdvTxtMgtTabCat.IsEmpty() then
+            BETFNAdvTxtMgtTabCat.DeleteAll(true);
     end;
 
     var
-        AdvancedTextMgt_GC: Codeunit "BET FN Advanced Text Mgt";
+        BETNAdvancedTextMgt_GC: Codeunit "BET FN Advanced Text Mgt";
 }
 

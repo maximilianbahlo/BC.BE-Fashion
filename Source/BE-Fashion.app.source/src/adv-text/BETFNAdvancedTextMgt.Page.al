@@ -280,18 +280,22 @@ page 5232638 "BET FN Advanced Text Mgt"
         // exit(UntitledLbl);
     end;
 
-    procedure EditFashionExtendedText(RecRef_PRR: RecordRef)
+    /// <summary>
+    /// Edit Fashion Extended Text.
+    /// </summary>
+    /// <param name="RecordRef">RecordRef.</param>
+    procedure EditFashionExtendedText(RecordRef: RecordRef)
     var
-        AdvancedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
+        BETFNAdvancedTextMgt: Codeunit "BET FN Advanced Text Mgt";
         i: Integer;
     begin
-        AdvancedTextMgt_LC.FillAdvancedTextArray(RecRef_PRR, SourceArray_G, OptionValueCaption_G);
+        BETFNAdvancedTextMgt.FillAdvancedTextArray(RecordRef, SourceArray_G, OptionValueCaption_G);
 
-        TableNo_G := RecRef_PRR.Number();
-        // Object_GT.Get(Object_GT.Type::Table, '', RecRef_PRR.Number());
+        TableNo_G := RecordRef.Number();
+        // Object_GT.Get(Object_GT.Type::Table, '', RecordRef.Number());
         // Object_GT.CalcFields(Caption);
         // TableCaption_G := Object_GT.Caption;
-        TableCaption_G := RecRef_PRR.Name();
+        TableCaption_G := RecordRef.Name();
 
         Rec.SetRange("Source Table", TableNo_G);
         for i := 1 to ArrayLen(SourceArray_G) do
@@ -310,6 +314,9 @@ page 5232638 "BET FN Advanced Text Mgt"
         SetVisibility();
     end;
 
+    /// <summary>
+    /// Set Visibility.
+    /// </summary>
     procedure SetVisibility()
     var
         i: Integer;
@@ -327,18 +334,26 @@ page 5232638 "BET FN Advanced Text Mgt"
             end;
     end;
 
+    /// <summary>
+    /// Set Parameters.
+    /// </summary>
+    /// <param name="DocumentColumnsVisible_P">Boolean.</param>
     procedure SetParameters(DocumentColumnsVisible_P: Boolean)
     begin
         DocumentColumnsVisible_G := DocumentColumnsVisible_P;
     end;
 
-    procedure ManageColumns(RecRef_PRR: RecordRef)
+    /// <summary>
+    /// Manage Columns.
+    /// </summary>
+    /// <param name="RecordRef">RecordRef.</param>
+    procedure ManageColumns(RecordRef: RecordRef)
     var
         AdvancedTextMgtTable_LT: Record "BET FN Advanced Text Mgt Tab";
         TableNotAllowedErr: Label 'Table %1 is not allowed for text recording.', Comment = '%1';
     begin
-        if not AdvancedTextMgtTable_LT.Get(RecRef_PRR.Number()) then
-            Error(TableNotAllowedErr, RecRef_PRR.Number());
+        if not AdvancedTextMgtTable_LT.Get(RecordRef.Number()) then
+            Error(TableNotAllowedErr, RecordRef.Number());
 
         Sale_G := AdvancedTextMgtTable_LT.Sale and DocumentColumnsVisible_G;
         Purchase_G := AdvancedTextMgtTable_LT.Purchase and DocumentColumnsVisible_G;
