@@ -439,11 +439,11 @@ table 5079282 "BET FN Advanced Inventory Info"
 
             trigger OnLookup()
             var
-                Item_LT: Record Item;
+                Item: Record Item;
             begin
-                Item_LT.Reset();
-                Item_LT.Get("Item No.");
-                if Page.RunModal(0, Item_LT) = Action::LookupOK then;
+                Item.Reset();
+                Item.Get("Item No.");
+                if Page.RunModal(0, Item) = Action::LookupOK then;
             end;
         }
         field(303; "Line Type 2"; Option)

@@ -7,1736 +7,1984 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
 
 
     var
-        TempAdvancedInventoryInformation_GTT: Record "BET FN Advanced Inventory Info" temporary;
-        ColourFilter_G: Text[1024];
-        ItemNo2Filter_G: Text[1024];
-        ItemNoFilter_G: Text[1024];
-        LocationFilter_G: Text[1024];
-        SizeFilter_G: Text[1024];
+        TempBETFNAdvancedInventoryInfoGlobal: Record "BET FN Advanced Inventory Info" temporary;
+        ColourFilterGlobal: Text[100];
+        ItemNo2FilterGlobal: Text[100];
+        ItemNoFilterGlobal: Text[100];
+        LocationFilterGlobal: Text[100];
+        SizeFilterGlobal: Text[100];
 
-    procedure SetTextIndentation(Indentation_P: Integer): Text
+    /// <summary>
+    /// Set text indentation.
+    /// </summary>
+    /// <param name="Indentation">Integer.</param>
+    /// <returns>Return value of type Text.</returns>
+    procedure SetTextIndentation(Indentation: Integer): Text
     var
         i: Integer;
-        Spaces_L: Text;
+        Spaces: Text;
     begin
-        if Indentation_P = 0 then
+        if Indentation = 0 then
             exit('');
 
-        for i := 1 to Indentation_P * 3 do
-            if Spaces_L <> '' then
-                Spaces_L := Spaces_L + ' '
+        for i := 1 to Indentation * 3 do
+            if Spaces <> '' then
+                Spaces := Spaces + ' '
             else
-                Spaces_L := ' ';
+                Spaces := ' ';
 
-        exit(Spaces_L);
+        exit(Spaces);
     end;
 
-    procedure SetLocationFilter(var Location_R: Text)
+    /// <summary>
+    /// Set Location filter.
+    /// </summary>
+    /// <param name="Location">VAR Text.</param>
+    procedure SetLocationFilter(var Location: Text)
     var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
     begin
-        FashionSetup_LT.Get();
-        Location_R := FashionSetup_LT."Central Warehouse Whole Sale";
+        BETFNFashionSetup.Get();
+        Location := BETFNFashionSetup."Central Warehouse Whole Sale";
     end;
 
-    procedure SetGlobalFilters(ItemNoFilter_P: Text[1024]; ColourFilter_P: Text[1024]; LocationFilter_P: Text[1024]; SizeFilter_P: Text[1024]; ItemNo2Filter_P: Text[1024])
+    /// <summary>
+    /// Set global filters.
+    /// </summary>
+    /// <param name="ItemNoFilter">Text[1024].</param>
+    /// <param name="ColourFilter">Text[1024].</param>
+    /// <param name="LocationFilter">Text[1024].</param>
+    /// <param name="SizeFilter">Text[1024].</param>
+    /// <param name="ItemNo2Filter">Text[1024].</param>
+    procedure SetGlobalFilters(ItemNoFilter: Text[100]; ColourFilter: Text[100]; LocationFilter: Text[100]; SizeFilter: Text[100]; ItemNo2Filter: Text[100])
     begin
-        ItemNoFilter_G := ItemNoFilter_P;
-        ColourFilter_G := ColourFilter_P;
-        LocationFilter_G := LocationFilter_P;
-        SizeFilter_G := SizeFilter_P;
-        ItemNo2Filter_G := ItemNo2Filter_P;
+        ItemNoFilterGlobal := ItemNoFilter;
+        ColourFilterGlobal := ColourFilter;
+        LocationFilterGlobal := LocationFilter;
+        SizeFilterGlobal := SizeFilter;
+        ItemNo2FilterGlobal := ItemNo2Filter;
     end;
 
+    /// <summary>
+    /// Check global filters empty.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     procedure CheckGlobalFiltersEmpty(): Boolean
     begin
-        if (ItemNoFilter_G = '') and
-          (ColourFilter_G = '') and
-          (LocationFilter_G = '') and
-          (SizeFilter_G = '') and
-          (ItemNo2Filter_G = '') then
+        if (ItemNoFilterGlobal = '') and
+          (ColourFilterGlobal = '') and
+          (LocationFilterGlobal = '') and
+          (SizeFilterGlobal = '') and
+          (ItemNo2FilterGlobal = '') then
             exit(true);
     end;
 
-    procedure CheckIfVariantExist(ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; var ItemVariant_RTT: Record "Item Variant" temporary): Boolean
+    /// <summary>
+    /// Check if Variant exist.
+    /// </summary>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="Colour">Code[35].</param>
+    /// <param name="SizeRun">Code[10].</param>
+    /// <param name="TempItemVariant">Temporary VAR Record "Item Variant".</param>
+    /// <returns>Return value of type Boolean.</returns>
+    procedure CheckIfVariantExist(ItemNo: Code[20]; Colour: Code[35]; SizeRun: Code[10]; var TempItemVariant: Record "Item Variant" temporary): Boolean
     var
-        ItemVariant_LT: Record "Item Variant";
+        ItemVariant: Record "Item Variant";
     begin
-        ItemVariant_RTT.Reset();
-        if not ItemVariant_RTT.IsEmpty() then
-            ItemVariant_RTT.DeleteAll();
+        TempItemVariant.Reset();
+        if not TempItemVariant.IsEmpty() then
+            TempItemVariant.DeleteAll();
 
-        ItemVariant_LT.Reset();
-        ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
-        ItemVariant_LT.SetRange("Item No.", ItemNo_P);
-        ItemVariant_LT.SetRange("BET FN Colour", Colour_P);
-        ItemVariant_LT.SetRange("BET FN Size Run", SizeRun_P);
-        ItemVariant_LT.SetFilter("BET FN Size", SizeFilter_G);
-        if ItemVariant_LT.IsEmpty() then
+        ItemVariant.Reset();
+        ItemVariant.SetCurrentKey("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
+        ItemVariant.SetRange("Item No.", ItemNo);
+        ItemVariant.SetRange("BET FN Colour", Colour);
+        ItemVariant.SetRange("BET FN Size Run", SizeRun);
+        ItemVariant.SetFilter("BET FN Size", SizeFilterGlobal);
+        if ItemVariant.IsEmpty() then
             exit(false);
 
-        ItemVariant_LT.Find('-');
+        ItemVariant.Find('-');
         repeat
-            if not ItemVariant_RTT.Get(ItemVariant_LT."Item No.", ItemVariant_LT.Code) then begin
-                ItemVariant_RTT.Init();
-                ItemVariant_RTT := ItemVariant_LT;
-                ItemVariant_RTT.Insert();
+            if not TempItemVariant.Get(ItemVariant."Item No.", ItemVariant.Code) then begin
+                TempItemVariant.Init();
+                TempItemVariant := ItemVariant;
+                TempItemVariant.Insert();
             end;
-        until ItemVariant_LT.Next() = 0;
+        until ItemVariant.Next() = 0;
 
-        exit(not ItemVariant_RTT.IsEmpty());
+        exit(not TempItemVariant.IsEmpty());
     end;
 
-    procedure CheckIfInventoryForLocationExist(LocationFilter_P: Text[100]; var ItemVariant_PTT: Record "Item Variant" temporary): Boolean
+    /// <summary>
+    /// Check if inventory for Location exist.
+    /// </summary>
+    /// <param name="LocationFilter">Text[100].</param>
+    /// <param name="TempItemVariant">Temporary VAR Record "Item Variant".</param>
+    /// <returns>Return value of type Boolean.</returns>
+    procedure CheckIfInventoryForLocationExist(LocationFilter: Text[100]; var TempItemVariant: Record "Item Variant" temporary): Boolean
     var
-        ItemLedgerEntry_LT: Record "Item Ledger Entry";
+        ItemLedgerEntry: Record "Item Ledger Entry";
     begin
 
 
-        ItemVariant_PTT.Reset();
-        ItemVariant_PTT.SetCurrentKey("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
-        if ItemVariant_PTT.FindSet() then begin
+        TempItemVariant.Reset();
+        TempItemVariant.SetCurrentKey("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
+        if TempItemVariant.FindSet() then begin
 
-            ItemLedgerEntry_LT.Reset();
-            ItemLedgerEntry_LT.SetCurrentKey("Item No.", "Entry Type", "Variant Code", "Drop Shipment", "Location Code", "Posting Date");
-            if LocationFilter_P <> '' then
-                ItemLedgerEntry_LT.SetFilter("Location Code", LocationFilter_P);
+            ItemLedgerEntry.Reset();
+            ItemLedgerEntry.SetCurrentKey("Item No.", "Entry Type", "Variant Code", "Drop Shipment", "Location Code", "Posting Date");
+            if LocationFilter <> '' then
+                ItemLedgerEntry.SetFilter("Location Code", LocationFilter);
 
-            ItemLedgerEntry_LT.SetRange("Item No.", ItemVariant_PTT."Item No.");
-            ItemLedgerEntry_LT.CalcSums(Quantity);
-            if ItemLedgerEntry_LT.Quantity = 0 then
+            ItemLedgerEntry.SetRange("Item No.", TempItemVariant."Item No.");
+            ItemLedgerEntry.CalcSums(Quantity);
+            if ItemLedgerEntry.Quantity = 0 then
                 exit(false);
 
             repeat
-                ItemLedgerEntry_LT.SetRange("Variant Code", ItemVariant_PTT.Code);
-                ItemLedgerEntry_LT.CalcSums(Quantity);
-                if ItemLedgerEntry_LT.Quantity <> 0 then
+                ItemLedgerEntry.SetRange("Variant Code", TempItemVariant.Code);
+                ItemLedgerEntry.CalcSums(Quantity);
+                if ItemLedgerEntry.Quantity <> 0 then
                     exit(true);
-            until ItemVariant_PTT.Next() = 0;
+            until TempItemVariant.Next() = 0;
         end;
 
         exit(false);
     end;
 
-    procedure CheckIfSalesQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]): Boolean
+    /// <summary>
+    /// Check if Sales Quantity exist.
+    /// </summary>
+    /// <param name="LocationFilter">Text[100].</param>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="Colour">Code[35].</param>
+    /// <param name="SizeRun">Code[10].</param>
+    /// <returns>Return value of type Boolean.</returns>
+    procedure CheckIfSalesQuantityExist(LocationFilter: Text[100]; ItemNo: Code[20]; Colour: Code[35]; SizeRun: Code[10]): Boolean
     var
-        AdvancedInvInformationSO_LQ: Query "BET FN Advanced Invt Info SO";
+        BETFNAdvancedInvtInfoSO: Query "BET FN Advanced Invt Info SO";
     begin
-        if LocationFilter_P <> '' then
-            AdvancedInvInformationSO_LQ.SetFilter(Location_Code_Filter, LocationFilter_P);
-        AdvancedInvInformationSO_LQ.SetRange(No_Filter, ItemNo_P);
-        AdvancedInvInformationSO_LQ.SetRange(Colour_Filter, Colour_P);
-        AdvancedInvInformationSO_LQ.SetRange(Size_Run_Filter, SizeRun_P);
-        AdvancedInvInformationSO_LQ.SetFilter(OutstQtyBase_Filter, '>0');
-        AdvancedInvInformationSO_LQ.TopNumberOfRows(1);
-        AdvancedInvInformationSO_LQ.Open();
-        exit(AdvancedInvInformationSO_LQ.Read());
+        if LocationFilter <> '' then
+            BETFNAdvancedInvtInfoSO.SetFilter(Location_Code_Filter, LocationFilter);
+        BETFNAdvancedInvtInfoSO.SetRange(No_Filter, ItemNo);
+        BETFNAdvancedInvtInfoSO.SetRange(Colour_Filter, Colour);
+        BETFNAdvancedInvtInfoSO.SetRange(Size_Run_Filter, SizeRun);
+        BETFNAdvancedInvtInfoSO.SetFilter(OutstQtyBase_Filter, '>0');
+        BETFNAdvancedInvtInfoSO.TopNumberOfRows(1);
+        BETFNAdvancedInvtInfoSO.Open();
+        exit(BETFNAdvancedInvtInfoSO.Read());
     end;
 
-    procedure CheckIfPurchaseQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]): Boolean
+    /// <summary>
+    /// Check if Purchase Quantity exist.
+    /// </summary>
+    /// <param name="LocationFilter">Text[100].</param>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="Colour">Code[35].</param>
+    /// <param name="SizeRun">Code[10].</param>
+    /// <returns>Return value of type Boolean.</returns>
+    procedure CheckIfPurchaseQuantityExist(LocationFilter: Text[100]; ItemNo: Code[20]; Colour: Code[35]; SizeRun: Code[10]): Boolean
     var
-        AdvancedInvInformationPO_LQ: Query "BET FN Advanced Invt Info PO";
+        BETFNAdvancedInvtInfoPO: Query "BET FN Advanced Invt Info PO";
     begin
-        Clear(AdvancedInvInformationPO_LQ);
-        if LocationFilter_P <> '' then
-            AdvancedInvInformationPO_LQ.SetFilter(Location_Code_Filter, LocationFilter_P);
-        AdvancedInvInformationPO_LQ.SetRange(No_Filter, ItemNo_P);
-        AdvancedInvInformationPO_LQ.SetRange(Colour_Filter, Colour_P);
-        AdvancedInvInformationPO_LQ.SetRange(Size_Run_Filter, SizeRun_P);
-        AdvancedInvInformationPO_LQ.SetFilter(OutstQtyBase_Filter, '>0');
-        AdvancedInvInformationPO_LQ.SetFilter(Variant_Code, '<>%1', '');
-        AdvancedInvInformationPO_LQ.TopNumberOfRows(1);
-        AdvancedInvInformationPO_LQ.Open();
-        exit(AdvancedInvInformationPO_LQ.Read());
+        Clear(BETFNAdvancedInvtInfoPO);
+        if LocationFilter <> '' then
+            BETFNAdvancedInvtInfoPO.SetFilter(Location_Code_Filter, LocationFilter);
+        BETFNAdvancedInvtInfoPO.SetRange(No_Filter, ItemNo);
+        BETFNAdvancedInvtInfoPO.SetRange(Colour_Filter, Colour);
+        BETFNAdvancedInvtInfoPO.SetRange(Size_Run_Filter, SizeRun);
+        BETFNAdvancedInvtInfoPO.SetFilter(OutstQtyBase_Filter, '>0');
+        BETFNAdvancedInvtInfoPO.SetFilter(Variant_Code, '<>%1', '');
+        BETFNAdvancedInvtInfoPO.TopNumberOfRows(1);
+        BETFNAdvancedInvtInfoPO.Open();
+        exit(BETFNAdvancedInvtInfoPO.Read());
     end;
 
-    local procedure CheckIfAssemblyConsumptionQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]): Boolean
+    local procedure CheckIfAssemblyConsumptionQuantityExist(LocationFilter: Text[100]; ItemNo: Code[20]; Colour: Code[35]; SizeRun: Code[10]): Boolean
     var
-        AdvancedInvInformationAC_LQ: Query "BET FN Advanced Invt Info AC";
+        BETFNAdvancedInvtInfoAC: Query "BET FN Advanced Invt Info AC";
     begin
 
-        Clear(AdvancedInvInformationAC_LQ);
-        if LocationFilter_P <> '' then
-            AdvancedInvInformationAC_LQ.SetFilter(Location_Code_Filter, LocationFilter_P);
-        AdvancedInvInformationAC_LQ.SetRange(No_Filter, ItemNo_P);
-        AdvancedInvInformationAC_LQ.SetRange(Colour_Filter, Colour_P);
-        AdvancedInvInformationAC_LQ.SetRange(Size_Run_Filter, SizeRun_P);
-        AdvancedInvInformationAC_LQ.SetFilter(Remaining_Quantity_Filter, '>0');
-        AdvancedInvInformationAC_LQ.TopNumberOfRows(1);
-        AdvancedInvInformationAC_LQ.Open();
-        exit(AdvancedInvInformationAC_LQ.Read());
+        Clear(BETFNAdvancedInvtInfoAC);
+        if LocationFilter <> '' then
+            BETFNAdvancedInvtInfoAC.SetFilter(Location_Code_Filter, LocationFilter);
+        BETFNAdvancedInvtInfoAC.SetRange(No_Filter, ItemNo);
+        BETFNAdvancedInvtInfoAC.SetRange(Colour_Filter, Colour);
+        BETFNAdvancedInvtInfoAC.SetRange(Size_Run_Filter, SizeRun);
+        BETFNAdvancedInvtInfoAC.SetFilter(Remaining_Quantity_Filter, '>0');
+        BETFNAdvancedInvtInfoAC.TopNumberOfRows(1);
+        BETFNAdvancedInvtInfoAC.Open();
+        exit(BETFNAdvancedInvtInfoAC.Read());
     end;
 
-    local procedure CheckIfAssemblyOutputQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]): Boolean
+    local procedure CheckIfAssemblyOutputQuantityExist(LocationFilter: Text[100]; ItemNo: Code[20]; Colour: Code[35]; SizeRun: Code[10]): Boolean
     var
-        AdvancedInvInformationAO_LQ: Query "BET FN Advanced Invt Info AO";
+        BETFNAdvancedInvtInfoAO: Query "BET FN Advanced Invt Info AO";
     begin
         //Verbrauch von Material (Artikel) für Montage
-        Clear(AdvancedInvInformationAO_LQ);
-        if LocationFilter_P <> '' then
-            AdvancedInvInformationAO_LQ.SetFilter(Location_Code_Filter, LocationFilter_P);
-        AdvancedInvInformationAO_LQ.SetRange(ItemNo_Filter, ItemNo_P);
-        AdvancedInvInformationAO_LQ.SetRange(Colour_Filter, Colour_P);
-        AdvancedInvInformationAO_LQ.SetRange(Size_Run_Filter, SizeRun_P);
-        AdvancedInvInformationAO_LQ.SetFilter(Remaining_Quantity_Filter, '>0');
-        AdvancedInvInformationAO_LQ.TopNumberOfRows(1);
-        AdvancedInvInformationAO_LQ.Open();
-        exit(AdvancedInvInformationAO_LQ.Read());
+        Clear(BETFNAdvancedInvtInfoAO);
+        if LocationFilter <> '' then
+            BETFNAdvancedInvtInfoAO.SetFilter(Location_Code_Filter, LocationFilter);
+        BETFNAdvancedInvtInfoAO.SetRange(ItemNo_Filter, ItemNo);
+        BETFNAdvancedInvtInfoAO.SetRange(Colour_Filter, Colour);
+        BETFNAdvancedInvtInfoAO.SetRange(Size_Run_Filter, SizeRun);
+        BETFNAdvancedInvtInfoAO.SetFilter(Remaining_Quantity_Filter, '>0');
+        BETFNAdvancedInvtInfoAO.TopNumberOfRows(1);
+        BETFNAdvancedInvtInfoAO.Open();
+        exit(BETFNAdvancedInvtInfoAO.Read());
     end;
 
-    local procedure CheckIfTransferShipmentQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]): Boolean
+    local procedure CheckIfTransferShipmentQuantityExist(LocationFilter: Text[100]; ItemNo: Code[20]; Colour: Code[35]; SizeRun: Code[10]): Boolean
     var
-        AdvancedInvInformationTS_LQ: Query "BET FN Advanced Invt Info TR";
+        BETFNAdvancedInvtInfoTR: Query "BET FN Advanced Invt Info TR";
     begin
         //Umlagerungsausgang
-        Clear(AdvancedInvInformationTS_LQ);
-        if LocationFilter_P <> '' then
-            AdvancedInvInformationTS_LQ.SetFilter(From_Location_Filter, LocationFilter_P);
-        AdvancedInvInformationTS_LQ.SetRange(ItemNo_Filter, ItemNo_P);
-        AdvancedInvInformationTS_LQ.SetRange(Colour_Filter, Colour_P);
-        AdvancedInvInformationTS_LQ.SetRange(Size_Run_Filter, SizeRun_P);
-        AdvancedInvInformationTS_LQ.SetFilter(Outstanding_Quantity_Filter, '>0');
-        AdvancedInvInformationTS_LQ.TopNumberOfRows(1);
-        AdvancedInvInformationTS_LQ.Open();
-        exit(AdvancedInvInformationTS_LQ.Read());
+        Clear(BETFNAdvancedInvtInfoTR);
+        if LocationFilter <> '' then
+            BETFNAdvancedInvtInfoTR.SetFilter(From_Location_Filter, LocationFilter);
+        BETFNAdvancedInvtInfoTR.SetRange(ItemNo_Filter, ItemNo);
+        BETFNAdvancedInvtInfoTR.SetRange(Colour_Filter, Colour);
+        BETFNAdvancedInvtInfoTR.SetRange(Size_Run_Filter, SizeRun);
+        BETFNAdvancedInvtInfoTR.SetFilter(Outstanding_Quantity_Filter, '>0');
+        BETFNAdvancedInvtInfoTR.TopNumberOfRows(1);
+        BETFNAdvancedInvtInfoTR.Open();
+        exit(BETFNAdvancedInvtInfoTR.Read());
     end;
 
-    local procedure CheckIfTransferReceiptQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]): Boolean
+    local procedure CheckIfTransferReceiptQuantityExist(LocationFilter: Text[100]; ItemNo: Code[20]; Colour: Code[35]; SizeRun: Code[10]): Boolean
     var
-        AdvancedInvInformationTR_LQ: Query "BET FN Advanced Invt Info TR";
-        QutstQtyFound_L: Boolean;
-        TransferQtyFound_L: Boolean;
+        BETFNAdvancedInvtInfoTR: Query "BET FN Advanced Invt Info TR";
+        QutstQtyFound: Boolean;
+        TransferQtyFound: Boolean;
     begin
         //Umlagerungseingang
-        QutstQtyFound_L := false;
-        TransferQtyFound_L := false;
+        QutstQtyFound := false;
+        TransferQtyFound := false;
 
         //### Restmenge prüfen:
-        Clear(AdvancedInvInformationTR_LQ);
-        if LocationFilter_P <> '' then
-            AdvancedInvInformationTR_LQ.SetFilter(To_Location_Filter, LocationFilter_P);
-        AdvancedInvInformationTR_LQ.SetRange(ItemNo_Filter, ItemNo_P);
-        AdvancedInvInformationTR_LQ.SetRange(Colour_Filter, Colour_P);
-        AdvancedInvInformationTR_LQ.SetRange(Size_Run_Filter, SizeRun_P);
-        AdvancedInvInformationTR_LQ.SetFilter(Outstanding_Quantity_Filter, '>0');
-        AdvancedInvInformationTR_LQ.TopNumberOfRows(1);
-        AdvancedInvInformationTR_LQ.Open();
-        QutstQtyFound_L := AdvancedInvInformationTR_LQ.Read();
+        Clear(BETFNAdvancedInvtInfoTR);
+        if LocationFilter <> '' then
+            BETFNAdvancedInvtInfoTR.SetFilter(To_Location_Filter, LocationFilter);
+        BETFNAdvancedInvtInfoTR.SetRange(ItemNo_Filter, ItemNo);
+        BETFNAdvancedInvtInfoTR.SetRange(Colour_Filter, Colour);
+        BETFNAdvancedInvtInfoTR.SetRange(Size_Run_Filter, SizeRun);
+        BETFNAdvancedInvtInfoTR.SetFilter(Outstanding_Quantity_Filter, '>0');
+        BETFNAdvancedInvtInfoTR.TopNumberOfRows(1);
+        BETFNAdvancedInvtInfoTR.Open();
+        QutstQtyFound := BETFNAdvancedInvtInfoTR.Read();
 
         //### jetzt auf Menge in Transit prüfen:
-        Clear(AdvancedInvInformationTR_LQ);
-        if LocationFilter_P <> '' then
-            AdvancedInvInformationTR_LQ.SetFilter(To_Location_Filter, LocationFilter_P);
-        AdvancedInvInformationTR_LQ.SetRange(ItemNo_Filter, ItemNo_P);
-        AdvancedInvInformationTR_LQ.SetRange(Colour_Filter, Colour_P);
-        AdvancedInvInformationTR_LQ.SetRange(Size_Run_Filter, SizeRun_P);
-        AdvancedInvInformationTR_LQ.SetFilter(Qty_in_Transit_Filter, '>0');
-        AdvancedInvInformationTR_LQ.TopNumberOfRows(1);
-        AdvancedInvInformationTR_LQ.Open();
-        TransferQtyFound_L := AdvancedInvInformationTR_LQ.Read();
+        Clear(BETFNAdvancedInvtInfoTR);
+        if LocationFilter <> '' then
+            BETFNAdvancedInvtInfoTR.SetFilter(To_Location_Filter, LocationFilter);
+        BETFNAdvancedInvtInfoTR.SetRange(ItemNo_Filter, ItemNo);
+        BETFNAdvancedInvtInfoTR.SetRange(Colour_Filter, Colour);
+        BETFNAdvancedInvtInfoTR.SetRange(Size_Run_Filter, SizeRun);
+        BETFNAdvancedInvtInfoTR.SetFilter(Qty_in_Transit_Filter, '>0');
+        BETFNAdvancedInvtInfoTR.TopNumberOfRows(1);
+        BETFNAdvancedInvtInfoTR.Open();
+        TransferQtyFound := BETFNAdvancedInvtInfoTR.Read();
 
-        exit(QutstQtyFound_L or TransferQtyFound_L);
+        exit(QutstQtyFound or TransferQtyFound);
     end;
 
-    procedure CheckIfAdviceQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]): Boolean
+    /// <summary>
+    /// Check if Advice Quantity exist.
+    /// </summary>
+    /// <param name="LocationFilter">Text[100].</param>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="Colour">Code[35].</param>
+    /// <param name="SizeRun">Code[10].</param>
+    /// <returns>Return value of type Boolean.</returns>
+    procedure CheckIfAdviceQuantityExist(LocationFilter: Text[100]; ItemNo: Code[20]; Colour: Code[35]; SizeRun: Code[10]): Boolean
     var
-        AdvancedInvInformationAD_LQ: Query "BET FN Advanced Invt Info AD";
+        BETFNAdvancedInvtInfoAD: Query "BET FN Advanced Invt Info AD";
     begin
-        Clear(AdvancedInvInformationAD_LQ);
-        if LocationFilter_P <> '' then
-            AdvancedInvInformationAD_LQ.SetFilter(Target_Location_Code_Filter, LocationFilter_P);
-        AdvancedInvInformationAD_LQ.SetRange(ItemNo_Filter, ItemNo_P);
-        AdvancedInvInformationAD_LQ.SetRange(Colour_Filter, Colour_P);
-        AdvancedInvInformationAD_LQ.SetRange(Size_Run_Filter, SizeRun_P);
-        AdvancedInvInformationAD_LQ.SetFilter(OutstQtyBase_Filter, '>0');
-        AdvancedInvInformationAD_LQ.SetFilter(Variant_Code, '<>%1', '');
-        AdvancedInvInformationAD_LQ.TopNumberOfRows(1);
-        AdvancedInvInformationAD_LQ.Open();
-        exit(AdvancedInvInformationAD_LQ.Read());
+        Clear(BETFNAdvancedInvtInfoAD);
+        if LocationFilter <> '' then
+            BETFNAdvancedInvtInfoAD.SetFilter(Target_Location_Code_Filter, LocationFilter);
+        BETFNAdvancedInvtInfoAD.SetRange(ItemNo_Filter, ItemNo);
+        BETFNAdvancedInvtInfoAD.SetRange(Colour_Filter, Colour);
+        BETFNAdvancedInvtInfoAD.SetRange(Size_Run_Filter, SizeRun);
+        BETFNAdvancedInvtInfoAD.SetFilter(OutstQtyBase_Filter, '>0');
+        BETFNAdvancedInvtInfoAD.SetFilter(Variant_Code, '<>%1', '');
+        BETFNAdvancedInvtInfoAD.TopNumberOfRows(1);
+        BETFNAdvancedInvtInfoAD.Open();
+        exit(BETFNAdvancedInvtInfoAD.Read());
     end;
 
-    procedure CheckIfProductionOutputQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]): Boolean
+    /// <summary>
+    /// Check if Production Output Quantity exist.
+    /// </summary>
+    /// <param name="LocationFilter">Text[100].</param>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="Colour">Code[35].</param>
+    /// <param name="SizeRun">Code[10].</param>
+    /// <returns>Return value of type Boolean.</returns>
+    procedure CheckIfProductionOutputQuantityExist(LocationFilter: Text[100]; ItemNo: Code[20]; Colour: Code[35]; SizeRun: Code[10]): Boolean
     var
-        AdvancedInvInformationPRO_LQ: Query "BET FN Advanced Invt Info PRO";
+        BETFNAdvancedInvtInfoPRO: Query "BET FN Advanced Invt Info PRO";
     begin
-        Clear(AdvancedInvInformationPRO_LQ);
-        if LocationFilter_P <> '' then
-            AdvancedInvInformationPRO_LQ.SetFilter(Location_Code_Filter, LocationFilter_P);
-        AdvancedInvInformationPRO_LQ.SetRange(ItemNo_Filter, ItemNo_P);
-        AdvancedInvInformationPRO_LQ.SetRange(Colour_Filter, Colour_P);
-        AdvancedInvInformationPRO_LQ.SetRange(Size_Run_Filter, SizeRun_P);
-        AdvancedInvInformationPRO_LQ.SetFilter(RemainingQtyBase_Filter, '>0');
-        AdvancedInvInformationPRO_LQ.SetFilter(Variant_Code, '<>%1', '');
-        AdvancedInvInformationPRO_LQ.TopNumberOfRows(1);
-        AdvancedInvInformationPRO_LQ.Open();
-        exit(AdvancedInvInformationPRO_LQ.Read());
+        Clear(BETFNAdvancedInvtInfoPRO);
+        if LocationFilter <> '' then
+            BETFNAdvancedInvtInfoPRO.SetFilter(Location_Code_Filter, LocationFilter);
+        BETFNAdvancedInvtInfoPRO.SetRange(ItemNo_Filter, ItemNo);
+        BETFNAdvancedInvtInfoPRO.SetRange(Colour_Filter, Colour);
+        BETFNAdvancedInvtInfoPRO.SetRange(Size_Run_Filter, SizeRun);
+        BETFNAdvancedInvtInfoPRO.SetFilter(RemainingQtyBase_Filter, '>0');
+        BETFNAdvancedInvtInfoPRO.SetFilter(Variant_Code, '<>%1', '');
+        BETFNAdvancedInvtInfoPRO.TopNumberOfRows(1);
+        BETFNAdvancedInvtInfoPRO.Open();
+        exit(BETFNAdvancedInvtInfoPRO.Read());
     end;
 
-    procedure CheckIfProductionConsumptionQuantityExist(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]): Boolean
+    /// <summary>
+    /// Check if Production Consumption Quantity exist.
+    /// </summary>
+    /// <param name="LocationFilter">Text[100].</param>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="Colour">Code[35].</param>
+    /// <param name="SizeRun">Code[10].</param>
+    /// <returns>Return value of type Boolean.</returns>
+    procedure CheckIfProductionConsumptionQuantityExist(LocationFilter: Text[100]; ItemNo: Code[20]; Colour: Code[35]; SizeRun: Code[10]): Boolean
     var
-        AdvancedInvInformationPRL_LQ: Query "BET FN Advanced Invt Info PRL";
+        BETFNAdvancedInvtInfoPRL: Query "BET FN Advanced Invt Info PRL";
     begin
-        Clear(AdvancedInvInformationPRL_LQ);
-        if LocationFilter_P <> '' then
-            AdvancedInvInformationPRL_LQ.SetFilter(Location_Code_Filter, LocationFilter_P);
-        AdvancedInvInformationPRL_LQ.SetRange(ItemNo_Filter, ItemNo_P);
-        AdvancedInvInformationPRL_LQ.SetRange(Colour_Filter, Colour_P);
-        AdvancedInvInformationPRL_LQ.SetRange(Size_Run_Filter, SizeRun_P);
-        AdvancedInvInformationPRL_LQ.SetFilter(RemainingQtyBase_Filter, '>0');
-        AdvancedInvInformationPRL_LQ.SetFilter(Variant_Code, '<>%1', '');
-        AdvancedInvInformationPRL_LQ.TopNumberOfRows(1);
-        AdvancedInvInformationPRL_LQ.Open();
-        exit(AdvancedInvInformationPRL_LQ.Read());
+        Clear(BETFNAdvancedInvtInfoPRL);
+        if LocationFilter <> '' then
+            BETFNAdvancedInvtInfoPRL.SetFilter(Location_Code_Filter, LocationFilter);
+        BETFNAdvancedInvtInfoPRL.SetRange(ItemNo_Filter, ItemNo);
+        BETFNAdvancedInvtInfoPRL.SetRange(Colour_Filter, Colour);
+        BETFNAdvancedInvtInfoPRL.SetRange(Size_Run_Filter, SizeRun);
+        BETFNAdvancedInvtInfoPRL.SetFilter(RemainingQtyBase_Filter, '>0');
+        BETFNAdvancedInvtInfoPRL.SetFilter(Variant_Code, '<>%1', '');
+        BETFNAdvancedInvtInfoPRL.TopNumberOfRows(1);
+        BETFNAdvancedInvtInfoPRL.Open();
+        exit(BETFNAdvancedInvtInfoPRL.Read());
     end;
 
-    procedure GetCustomerName(Customer_P: Code[20]): Text
+    /// <summary>
+    /// Get Customer Name.
+    /// </summary>
+    /// <param name="CustomerParam">Code[20].</param>
+    /// <returns>Return value of type Text.</returns>
+    procedure GetCustomerName(CustomerParam: Code[20]): Text
     var
-        Customer_LT: Record Customer;
+        Customer: Record Customer;
     begin
-        if Customer_LT.Get(Customer_P) then
-            exit(Customer_LT.Name);
+        if Customer.Get(CustomerParam) then
+            exit(Customer.Name);
     end;
 
-    procedure GetVendorName(Vendor_P: Code[20]): Text
+    /// <summary>
+    /// Get Vendor Name.
+    /// </summary>
+    /// <param name="VendorParam">Code[20].</param>
+    /// <returns>Return value of type Text.</returns>
+    procedure GetVendorName(VendorParam: Code[20]): Text
     var
-        Vendor_LT: Record Vendor;
+        Vendor: Record Vendor;
     begin
-        if Vendor_LT.Get(Vendor_P) then
-            exit(Vendor_LT.Name);
+        if Vendor.Get(VendorParam) then
+            exit(Vendor.Name);
     end;
 
-    procedure GetItemDescription(var AdvancedInventoryInformation_PTT: Record "BET FN Advanced Inventory Info" temporary): Text
+    /// <summary>
+    /// Get Item Description.
+    /// </summary>
+    /// <param name="tempBETFNAdvancedInventoryInfo">Temporary VAR Record "BET FN Advanced Inventory Info".</param>
+    /// <returns>Return value of type Text.</returns>
+    procedure GetItemDescription(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary): Text
     var
-        Item_LT: Record Item;
+        Item: Record Item;
     begin
-        if Item_LT.Get(AdvancedInventoryInformation_PTT."Item No.") then
-            exit(Item_LT.Description);
+        if Item.Get(tempBETFNAdvancedInventoryInfo."Item No.") then
+            exit(Item.Description);
     end;
 
-    procedure GetColourText(var AdvancedInventoryInformation_PTT: Record "BET FN Advanced Inventory Info" temporary): Text
+    /// <summary>
+    /// Get Colour Text.
+    /// </summary>
+    /// <param name="tempBETFNAdvancedInventoryInfo">Temporary VAR Record "BET FN Advanced Inventory Info".</param>
+    /// <returns>Return value of type Text.</returns>
+    procedure GetColourText(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary): Text
     var
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
     begin
-        if ColoursAssigned_LT.Get(AdvancedInventoryInformation_PTT."Item No.", AdvancedInventoryInformation_PTT.Colour) then
-            exit(ColoursAssigned_LT."Colour Description");
+        if BETFNColoursAssigned.Get(tempBETFNAdvancedInventoryInfo."Item No.", tempBETFNAdvancedInventoryInfo.Colour) then
+            exit(BETFNColoursAssigned."Colour Description");
     end;
 
-    procedure CopyMainInventoryLineInformations(var AdvancedInventoryInformation_PTT: Record "BET FN Advanced Inventory Info" temporary)
+    /// <summary>
+    /// Copy Main Inventory Line Informations.
+    /// </summary>
+    /// <param name="tempBETFNAdvancedInventoryInfo">Temporary VAR Record "BET FN Advanced Inventory Info".</param>
+    procedure CopyMainInventoryLineInformations(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary)
     begin
-        TempAdvancedInventoryInformation_GTT := AdvancedInventoryInformation_PTT;
+        TempBETFNAdvancedInventoryInfoGlobal := tempBETFNAdvancedInventoryInfo;
     end;
 
-    procedure CreateAdvancedInventoryMatrix(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; GroupLocations_P: Boolean)
+    /// <summary>
+    /// Create Advanced Inventory Matrix.
+    /// </summary>
+    /// <param name="tempBETFNAdvancedInventoryInfo">Temporary VAR Record "BET FN Advanced Inventory Info".</param>
+    /// <param name="GroupLocations">Boolean.</param>
+    procedure CreateAdvancedInventoryMatrix(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; GroupLocations: Boolean)
     var
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        SizeRunsAssigned_LT: Record "BET FN Size Runs Assigned";
-        Item_LT: Record Item;
-        TempItemVariant_LTT: Record "Item Variant" temporary;
-        DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
-        CountArray_L: array[5] of Integer;
-        NextEntryNo_L: Integer;
+        BETFNColoursAssigned: Record "BET FN Colours Assigned";
+        BETFNCSizeRunsAssigned: Record "BET FN Size Runs Assigned";
+        Item: Record Item;
+        TempItemVariant: Record "Item Variant" temporary;
+        BETFNDialogMgt: Codeunit "BET FN Dialog Mgt";
+        CountArray: array[5] of Integer;
+        NextEntryNo: Integer;
         CreateMatrixTxt: Label 'Create Matrix';
-        TextArray_L: array[5] of Text[100];
+        TextArray: array[5] of Text[100];
     begin
-        AdvancedInventoryInformation_RTT.Reset();
-        if not AdvancedInventoryInformation_RTT.IsEmpty() then
-            AdvancedInventoryInformation_RTT.DeleteAll();
+        tempBETFNAdvancedInventoryInfo.Reset();
+        if not tempBETFNAdvancedInventoryInfo.IsEmpty() then
+            tempBETFNAdvancedInventoryInfo.DeleteAll();
 
         if CheckGlobalFiltersEmpty() then
             exit;
 
-        TextArray_L[1] := Item_LT.TableCaption();
-        TextArray_L[2] := ColoursAssigned_LT.TableCaption();
+        TextArray[1] := CopyStr(Item.TableCaption(), 1, 100);
+        TextArray[2] := CopyStr(BETFNColoursAssigned.TableCaption(), 1, 100);
 
-        NextEntryNo_L := 1;
+        NextEntryNo := 1;
 
         //### Artikel
-        Item_LT.Reset();
-        if ItemNoFilter_G <> '' then
-            Item_LT.SetFilter("No.", ItemNoFilter_G);
+        Item.Reset();
+        if ItemNoFilterGlobal <> '' then
+            Item.SetFilter("No.", ItemNoFilterGlobal);
 
-        if ItemNo2Filter_G <> '' then
-            Item_LT.SetFilter("No. 2", ItemNo2Filter_G);
+        if ItemNo2FilterGlobal <> '' then
+            Item.SetFilter("No. 2", ItemNo2FilterGlobal);
 
-        if Item_LT.FindSet() then begin
-            CountArray_L[1] := Item_LT.Count();
-            DialogMgt_LC.OpenDialogMultiLine(2, TextArray_L, CreateMatrixTxt);
-            DialogMgt_LC.SetCountArray(2, CountArray_L);
-            DialogMgt_LC.UpdateCountArray(1, Item_LT.Count(), false);
+        if Item.FindSet() then begin
+            CountArray[1] := Item.Count();
+            BETFNDialogMgt.OpenDialogMultiLine(2, TextArray, CreateMatrixTxt);
+            BETFNDialogMgt.SetCountArray(2, CountArray);
+            BETFNDialogMgt.UpdateCountArray(1, Item.Count(), false);
             repeat
-                DialogMgt_LC.UpdateDialogMultiLine(1, 10);
+                BETFNDialogMgt.UpdateDialogMultiLine(1, 10);
 
                 //### Artikelfarben
-                ColoursAssigned_LT.Reset();
-                ColoursAssigned_LT.SetRange("Item No.", Item_LT."No.");
-                if ColourFilter_G <> '' then
-                    ColoursAssigned_LT.SetFilter("Colour Code", ColourFilter_G);
-                if ColoursAssigned_LT.FindSet() then begin
-                    CountArray_L[2] := ColoursAssigned_LT.Count();
-                    DialogMgt_LC.UpdateCountArray(2, ColoursAssigned_LT.Count(), false);
+                BETFNColoursAssigned.Reset();
+                BETFNColoursAssigned.SetRange("Item No.", Item."No.");
+                if ColourFilterGlobal <> '' then
+                    BETFNColoursAssigned.SetFilter("Colour Code", ColourFilterGlobal);
+                if BETFNColoursAssigned.FindSet() then begin
+                    CountArray[2] := BETFNColoursAssigned.Count();
+                    BETFNDialogMgt.UpdateCountArray(2, BETFNColoursAssigned.Count(), false);
                     repeat
-                        DialogMgt_LC.UpdateDialogMultiLine(2, 0);
+                        BETFNDialogMgt.UpdateDialogMultiLine(2, 0);
 
                         //### Größengänge
-                        SizeRunsAssigned_LT.Reset();
-                        SizeRunsAssigned_LT.SetCurrentKey("Item No.", "Size Run");
-                        SizeRunsAssigned_LT.SetRange("Item No.", Item_LT."No.");
-                        if SizeRunsAssigned_LT.FindSet() then
+                        BETFNCSizeRunsAssigned.Reset();
+                        BETFNCSizeRunsAssigned.SetCurrentKey("Item No.", "Size Run");
+                        BETFNCSizeRunsAssigned.SetRange("Item No.", Item."No.");
+                        if BETFNCSizeRunsAssigned.FindSet() then
                             repeat
 
                                 //### Prüfe ob Artikel/Farbe/GG überhaupt Variante besitzt
-                                if CheckIfVariantExist(Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run", TempItemVariant_LTT) and
-                                  (CheckIfInventoryForLocationExist(LocationFilter_G, TempItemVariant_LTT) or
-                                   CheckIfSalesQuantityExist(LocationFilter_G, Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run") or
-                                   CheckIfPurchaseQuantityExist(LocationFilter_G, Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run") or
-                                   CheckIfAssemblyOutputQuantityExist(LocationFilter_G, Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run") or
-                                   CheckIfAssemblyConsumptionQuantityExist(LocationFilter_G, Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run") or
-                                   CheckIfTransferShipmentQuantityExist(LocationFilter_G, Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run") or
-                                   CheckIfTransferReceiptQuantityExist(LocationFilter_G, Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run")
-                                   or CheckIfAdviceQuantityExist(LocationFilter_G, Item_LT."No.", ColoursAssigned_LT."Colour Code", SizeRunsAssigned_LT."Size Run")
+                                if CheckIfVariantExist(Item."No.", BETFNColoursAssigned."Colour Code", BETFNCSizeRunsAssigned."Size Run", TempItemVariant) and
+                                  (CheckIfInventoryForLocationExist(LocationFilterGlobal, TempItemVariant) or
+                                   CheckIfSalesQuantityExist(LocationFilterGlobal, Item."No.", BETFNColoursAssigned."Colour Code", BETFNCSizeRunsAssigned."Size Run") or
+                                   CheckIfPurchaseQuantityExist(LocationFilterGlobal, Item."No.", BETFNColoursAssigned."Colour Code", BETFNCSizeRunsAssigned."Size Run") or
+                                   CheckIfAssemblyOutputQuantityExist(LocationFilterGlobal, Item."No.", BETFNColoursAssigned."Colour Code", BETFNCSizeRunsAssigned."Size Run") or
+                                   CheckIfAssemblyConsumptionQuantityExist(LocationFilterGlobal, Item."No.", BETFNColoursAssigned."Colour Code", BETFNCSizeRunsAssigned."Size Run") or
+                                   CheckIfTransferShipmentQuantityExist(LocationFilterGlobal, Item."No.", BETFNColoursAssigned."Colour Code", BETFNCSizeRunsAssigned."Size Run") or
+                                   CheckIfTransferReceiptQuantityExist(LocationFilterGlobal, Item."No.", BETFNColoursAssigned."Colour Code", BETFNCSizeRunsAssigned."Size Run")
+                                   or CheckIfAdviceQuantityExist(LocationFilterGlobal, Item."No.", BETFNColoursAssigned."Colour Code", BETFNCSizeRunsAssigned."Size Run")
                                    )
                                    then begin
 
                                     //### Bestandszeile
-                                    InsertItemInventoryLine(AdvancedInventoryInformation_RTT,
-                                                            Item_LT."No.",
-                                                            ColoursAssigned_LT."Colour Code",
-                                                            SizeRunsAssigned_LT."Size Run",
-                                                            NextEntryNo_L,
-                                                            TempItemVariant_LTT,
-                                                            Item_LT);
+                                    InsertItemInventoryLine(tempBETFNAdvancedInventoryInfo,
+                                                            Item."No.",
+                                                            BETFNColoursAssigned."Colour Code",
+                                                            BETFNCSizeRunsAssigned."Size Run",
+                                                            NextEntryNo,
+                                                            TempItemVariant,
+                                                            Item);
 
                                     //### Bestandszeilen pro Lagerort
-                                    InsertLocationInventoryLines(AdvancedInventoryInformation_RTT, NextEntryNo_L, TempItemVariant_LTT, Item_LT);
+                                    InsertLocationInventoryLines(tempBETFNAdvancedInventoryInfo, NextEntryNo, TempItemVariant, Item);
 
                                     //### VK-Aufträge
-                                    InsertSalesOrderLines(AdvancedInventoryInformation_RTT, NextEntryNo_L, Item_LT, GroupLocations_P);
+                                    InsertSalesOrderLines(tempBETFNAdvancedInventoryInfo, NextEntryNo, Item, GroupLocations);
 
                                     //### Bestellungen
-                                    InsertPurchaseOrderLines(AdvancedInventoryInformation_RTT, NextEntryNo_L, Item_LT, GroupLocations_P);
+                                    InsertPurchaseOrderLines(tempBETFNAdvancedInventoryInfo, NextEntryNo, Item, GroupLocations);
 
                                     //### Avise
-                                    InsertAdviceLines(AdvancedInventoryInformation_RTT, NextEntryNo_L, Item_LT, GroupLocations_P);
+                                    InsertAdviceLines(tempBETFNAdvancedInventoryInfo, NextEntryNo, Item, GroupLocations);
 
                                     //### Montage Verbrauch
-                                    InsertAssemblyConsumptionLines(AdvancedInventoryInformation_RTT, NextEntryNo_L, Item_LT, GroupLocations_P);
+                                    InsertAssemblyConsumptionLines(tempBETFNAdvancedInventoryInfo, NextEntryNo, Item, GroupLocations);
 
                                     //### Montage Zugang:
-                                    InsertAssemblyOutputLines(AdvancedInventoryInformation_RTT, NextEntryNo_L, Item_LT, GroupLocations_P);
+                                    InsertAssemblyOutputLines(tempBETFNAdvancedInventoryInfo, NextEntryNo, Item, GroupLocations);
 
                                     //### Umlagerungsausgang:
-                                    InsertTransferShipmentLines(AdvancedInventoryInformation_RTT, NextEntryNo_L, Item_LT, GroupLocations_P);
+                                    InsertTransferShipmentLines(tempBETFNAdvancedInventoryInfo, NextEntryNo, Item, GroupLocations);
 
                                     //### Umlagerungseingang:
-                                    InsertTransferReceiptLines(AdvancedInventoryInformation_RTT, NextEntryNo_L, Item_LT, GroupLocations_P);
+                                    InsertTransferReceiptLines(tempBETFNAdvancedInventoryInfo, NextEntryNo, Item, GroupLocations);
 
                                     //### Produktion Zugang
-                                    InsertProductionOutput(AdvancedInventoryInformation_RTT, NextEntryNo_L, Item_LT, GroupLocations_P);
+                                    InsertProductionOutput(tempBETFNAdvancedInventoryInfo, NextEntryNo, Item, GroupLocations);
 
                                     //### Produktion Verbrauch
-                                    InsertProductionConsumption(AdvancedInventoryInformation_RTT, NextEntryNo_L, Item_LT, GroupLocations_P);
+                                    InsertProductionConsumption(tempBETFNAdvancedInventoryInfo, NextEntryNo, Item, GroupLocations);
                                 end;
 
-                            until SizeRunsAssigned_LT.Next() = 0;
-                    until ColoursAssigned_LT.Next() = 0;
+                            until BETFNCSizeRunsAssigned.Next() = 0;
+                    until BETFNColoursAssigned.Next() = 0;
                 end;
 
-            until Item_LT.Next() = 0;
-            DialogMgt_LC.CloseDialog();
+            until Item.Next() = 0;
+            BETFNDialogMgt.CloseDialog();
         end;
 
-        AdvancedInventoryInformation_RTT.Reset();
-        if AdvancedInventoryInformation_RTT.FindFirst() then;
+        tempBETFNAdvancedInventoryInfo.Reset();
+        if tempBETFNAdvancedInventoryInfo.FindFirst() then;
 
-        ConvertToDate2Friday(AdvancedInventoryInformation_RTT);
+        ConvertToDate2Friday(tempBETFNAdvancedInventoryInfo);
 
         //### 2. Durchlauf: Umsortieren und Einfügen von Leerzeilen, Summenzeilen, theoret. Beständen, etc.
-        ResortTempTable(AdvancedInventoryInformation_RTT, GroupLocations_P);
+        ResortTempTable(tempBETFNAdvancedInventoryInfo, GroupLocations);
     end;
 
-    procedure CalculateInventory(LocationFilter_P: Text[100]; ItemNo_P: Code[20]; Variant_P: Code[10]; var Quantity_R: Decimal)
+    /// <summary>
+    /// Calculate Inventory.
+    /// </summary>
+    /// <param name="LocationFilter">Text[100].</param>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="Variant">Code[10].</param>
+    /// <param name="Quantity">VAR Decimal.</param>
+    procedure CalculateInventory(LocationFilter: Text[100]; ItemNo: Code[20]; Variant: Code[10]; var Quantity: Decimal)
     var
-        Item_LT: Record Item;
-        InventoryPerLocation_LQ: Query "BET FN Inventory Per Location";
+        Item: Record Item;
+        BETFNInventoryPerLocation: Query "BET FN Inventory Per Location";
     begin
-        Clear(Quantity_R);
-        Clear(InventoryPerLocation_LQ);
+        Clear(Quantity);
+        Clear(BETFNInventoryPerLocation);
         // beterna CLI 20.05.20 #1238...
         // statt:
-        // InventoryPerLocation_LQ.SetRange(ItemNo_Filter,ItemNo_P);
-        // InventoryPerLocation_LQ.SetRange(Variant_Filter,Variant_P);
-        // InventoryPerLocation_LQ.SetFilter(Location_Filter,LocationFilter_P);
-        InventoryPerLocation_LQ.SetRange(ItemNo, ItemNo_P);
-        InventoryPerLocation_LQ.SetRange(VariantCode, Variant_P);
-        InventoryPerLocation_LQ.SetFilter(LocationCode, LocationFilter_P);
-        InventoryPerLocation_LQ.SetRange(Type, Item_LT.Type::Inventory);
+        // InventoryPerLocation_LQ.SetRange(ItemNo_Filter,ItemNo);
+        // InventoryPerLocation_LQ.SetRange(Variant_Filter,Variant);
+        // InventoryPerLocation_LQ.SetFilter(Location_Filter,LocationFilter);
+        BETFNInventoryPerLocation.SetRange(ItemNo, ItemNo);
+        BETFNInventoryPerLocation.SetRange(VariantCode, Variant);
+        BETFNInventoryPerLocation.SetFilter(LocationCode, LocationFilter);
+        BETFNInventoryPerLocation.SetRange(Type, Item.Type::Inventory);
         // ...beterna CLI 20.05.20
-        InventoryPerLocation_LQ.Open();
-        while InventoryPerLocation_LQ.Read() do
-            Quantity_R += InventoryPerLocation_LQ.InventoryQty_Sum;
+        BETFNInventoryPerLocation.Open();
+        while BETFNInventoryPerLocation.Read() do
+            Quantity += BETFNInventoryPerLocation.InventoryQty_Sum;
 
         //STATT:
-        // Clear(Quantity_R);
+        // Clear(Quantity);
         //
         // FashionStat_LT.Reset();
         //
-        // if LocationFilter_P <> '' then
-        //  FashionStat_LT.SetFilter(LocFT, LocationFilter_P);
+        // if LocationFilter <> '' then
+        //  FashionStat_LT.SetFilter(LocFT, LocationFilter);
         //
-        // if ItemNo_P <> '' then
-        //  FashionStat_LT.SetRange(ItemFT, ItemNo_P);
+        // if ItemNo <> '' then
+        //  FashionStat_LT.SetRange(ItemFT, ItemNo);
         //
-        // if ItemVariant_LT.Get(ItemNo_P, Variant_P) then  BEGIN
+        // if ItemVariant_LT.Get(ItemNo, Variant) then  BEGIN
         //  FashionStat_LT.SetRange(SizeRunFT, ItemVariant_LT."Size Run");
         //  FashionStat_LT.SetRange(SizeFT, ItemVariant_LT.Size);
         //  FashionStat_LT.SetRange(ColourFT, ItemVariant_LT.Colour);
         //  FashionStat_LT.CalcFields("Inventory Quantity");
-        //  Quantity_R := FashionStat_LT."Inventory Quantity";
+        //  Quantity := FashionStat_LT."Inventory Quantity";
         // end else begin
-        //  Quantity_R := 0;
+        //  Quantity := 0;
         // end;
     end;
 
-    procedure CalculateSalesQuantity(Location_P: Code[10]; DocumentNo_P: Code[20]; ItemNo_P: Code[20]; Variant_P: Code[10]; StartDate_P: Date; EndDate_P: Date; var Quantity_R: Decimal)
+    /// <summary>
+    /// Calculate Sales Quantity.
+    /// </summary>
+    /// <param name="Location">Code[10].</param>
+    /// <param name="DocumentNo">Code[20].</param>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="Variant">Code[10].</param>
+    /// <param name="StartDate">Date.</param>
+    /// <param name="EndDate">Date.</param>
+    /// <param name="Quantity">VAR Decimal.</param>
+    procedure CalculateSalesQuantity(Location: Code[10]; DocumentNo: Code[20]; ItemNo: Code[20]; Variant: Code[10]; StartDate: Date; EndDate: Date; var Quantity: Decimal)
     var
-        AdvancedInvInformationSO_LQ: Query "BET FN Advanced Invt Info SO";
+        BETFNAdvancedInvtInfoSO: Query "BET FN Advanced Invt Info SO";
     begin
-        Clear(Quantity_R);
-        Clear(AdvancedInvInformationSO_LQ);
+        Clear(Quantity);
+        Clear(BETFNAdvancedInvtInfoSO);
 
-        if Location_P <> '' then
-            AdvancedInvInformationSO_LQ.SetRange(Location_Code_Filter, Location_P);
+        if Location <> '' then
+            BETFNAdvancedInvtInfoSO.SetRange(Location_Code_Filter, Location);
 
-        if DocumentNo_P <> '' then
-            AdvancedInvInformationSO_LQ.SetRange(Document_No_Filter, DocumentNo_P);
+        if DocumentNo <> '' then
+            BETFNAdvancedInvtInfoSO.SetRange(Document_No_Filter, DocumentNo);
 
-        if ItemNo_P <> '' then
-            AdvancedInvInformationSO_LQ.SetRange(No_Filter, ItemNo_P);
+        if ItemNo <> '' then
+            BETFNAdvancedInvtInfoSO.SetRange(No_Filter, ItemNo);
 
-        if Variant_P <> '' then
-            AdvancedInvInformationSO_LQ.SetRange(Variant_Code_Filter, Variant_P);
+        if Variant <> '' then
+            BETFNAdvancedInvtInfoSO.SetRange(Variant_Code_Filter, Variant);
 
-        if EndDate_P <> 0D then
-            AdvancedInvInformationSO_LQ.SetRange(Shipment_Date, StartDate_P, EndDate_P)
+        if EndDate <> 0D then
+            BETFNAdvancedInvtInfoSO.SetRange(Shipment_Date, StartDate, EndDate)
         else
-            if StartDate_P <> 0D then
-                AdvancedInvInformationSO_LQ.SetFilter(Shipment_Date, '>=%1', StartDate_P);
-        AdvancedInvInformationSO_LQ.SetFilter(OutstQtyBase_Filter, '>0');
+            if StartDate <> 0D then
+                BETFNAdvancedInvtInfoSO.SetFilter(Shipment_Date, '>=%1', StartDate);
+        BETFNAdvancedInvtInfoSO.SetFilter(OutstQtyBase_Filter, '>0');
 
-        AdvancedInvInformationSO_LQ.Open();
-        while AdvancedInvInformationSO_LQ.Read() do
-            Quantity_R += AdvancedInvInformationSO_LQ.Outstanding_Quantity_Base;
-        AdvancedInvInformationSO_LQ.Close();
+        BETFNAdvancedInvtInfoSO.Open();
+        while BETFNAdvancedInvtInfoSO.Read() do
+            Quantity += BETFNAdvancedInvtInfoSO.Outstanding_Quantity_Base;
+        BETFNAdvancedInvtInfoSO.Close();
     end;
 
-    procedure CalculatePurchaseQuantity(Location_P: Code[10]; DocumentNo_P: Code[20]; ItemNo_P: Code[20]; Variant_P: Code[10]; StartDate_P: Date; EndDate_P: Date; var Quantity_R: Decimal)
+    /// <summary>
+    /// Calculate Purchase Quantity.
+    /// </summary>
+    /// <param name="Location">Code[10].</param>
+    /// <param name="DocumentNo">Code[20].</param>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="Variant">Code[10].</param>
+    /// <param name="StartDate">Date.</param>
+    /// <param name="EndDate">Date.</param>
+    /// <param name="Quantity">VAR Decimal.</param>
+    procedure CalculatePurchaseQuantity(Location: Code[10]; DocumentNo: Code[20]; ItemNo: Code[20]; Variant: Code[10]; StartDate: Date; EndDate: Date; var Quantity: Decimal)
     var
-        AdvancedInvInformationPO_LQ: Query "BET FN Advanced Invt Info PO";
+        BETFNAdvancedInvtInfoPO: Query "BET FN Advanced Invt Info PO";
     begin
-        Clear(Quantity_R);
+        Clear(Quantity);
 
-        if Location_P <> '' then
-            AdvancedInvInformationPO_LQ.SetRange(Location_Code_Filter, Location_P);
+        if Location <> '' then
+            BETFNAdvancedInvtInfoPO.SetRange(Location_Code_Filter, Location);
 
-        if DocumentNo_P <> '' then
-            AdvancedInvInformationPO_LQ.SetRange(Document_No_Filter, DocumentNo_P);
+        if DocumentNo <> '' then
+            BETFNAdvancedInvtInfoPO.SetRange(Document_No_Filter, DocumentNo);
 
-        if ItemNo_P <> '' then
-            AdvancedInvInformationPO_LQ.SetRange(No_Filter, ItemNo_P);
+        if ItemNo <> '' then
+            BETFNAdvancedInvtInfoPO.SetRange(No_Filter, ItemNo);
 
-        if Variant_P <> '' then
-            AdvancedInvInformationPO_LQ.SetRange(Variant_Code_Filter, Variant_P);
+        if Variant <> '' then
+            BETFNAdvancedInvtInfoPO.SetRange(Variant_Code_Filter, Variant);
 
-        if EndDate_P <> 0D then
-            AdvancedInvInformationPO_LQ.SetRange(Expected_Receipt_Date, StartDate_P, EndDate_P)
+        if EndDate <> 0D then
+            BETFNAdvancedInvtInfoPO.SetRange(Expected_Receipt_Date, StartDate, EndDate)
         else
-            if StartDate_P <> 0D then
-                AdvancedInvInformationPO_LQ.SetFilter(Expected_Receipt_Date, '>=%1', StartDate_P);
-        AdvancedInvInformationPO_LQ.SetFilter(OutstQtyBase_Filter, '>0');
+            if StartDate <> 0D then
+                BETFNAdvancedInvtInfoPO.SetFilter(Expected_Receipt_Date, '>=%1', StartDate);
+        BETFNAdvancedInvtInfoPO.SetFilter(OutstQtyBase_Filter, '>0');
 
-        AdvancedInvInformationPO_LQ.Open();
-        while AdvancedInvInformationPO_LQ.Read() do
-            Quantity_R += AdvancedInvInformationPO_LQ.Outstanding_Quantity_Base;
-        AdvancedInvInformationPO_LQ.Close();
+        BETFNAdvancedInvtInfoPO.Open();
+        while BETFNAdvancedInvtInfoPO.Read() do
+            Quantity += BETFNAdvancedInvtInfoPO.Outstanding_Quantity_Base;
+        BETFNAdvancedInvtInfoPO.Close();
     end;
 
-    procedure CalculateAdviceQuantity(Location_P: Code[10]; DocumentNo_P: Code[20]; ItemNo_P: Code[20]; Variant_P: Code[10]; StartDate_P: Date; EndDate_P: Date; var Quantity_R: Decimal)
+    /// <summary>
+    /// Calculate Advice Quantity.
+    /// </summary>
+    /// <param name="Location">Code[10].</param>
+    /// <param name="DocumentNo">Code[20].</param>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="Variant">Code[10].</param>
+    /// <param name="StartDate">Date.</param>
+    /// <param name="EndDate">Date.</param>
+    /// <param name="Quantity">VAR Decimal.</param>
+    procedure CalculateAdviceQuantity(Location: Code[10]; DocumentNo: Code[20]; ItemNo: Code[20]; Variant: Code[10]; StartDate: Date; EndDate: Date; var Quantity: Decimal)
     var
-        AdvancedInvInformationAD_LQ: Query "BET FN Advanced Invt Info AD";
+        BETFNAdvancedInvtInfoAD: Query "BET FN Advanced Invt Info AD";
     begin
-        Clear(Quantity_R);
+        Clear(Quantity);
 
-        if Location_P <> '' then
-            AdvancedInvInformationAD_LQ.SetRange(Target_Location_Code_Filter, Location_P);
+        if Location <> '' then
+            BETFNAdvancedInvtInfoAD.SetRange(Target_Location_Code_Filter, Location);
 
-        if DocumentNo_P <> '' then
-            AdvancedInvInformationAD_LQ.SetRange(Document_No_Filter, DocumentNo_P);
+        if DocumentNo <> '' then
+            BETFNAdvancedInvtInfoAD.SetRange(Document_No_Filter, DocumentNo);
 
-        if ItemNo_P <> '' then
-            AdvancedInvInformationAD_LQ.SetRange(ItemNo_Filter, ItemNo_P);
+        if ItemNo <> '' then
+            BETFNAdvancedInvtInfoAD.SetRange(ItemNo_Filter, ItemNo);
 
-        if Variant_P <> '' then
-            AdvancedInvInformationAD_LQ.SetRange(Variant_Code_Filter, Variant_P);
+        if Variant <> '' then
+            BETFNAdvancedInvtInfoAD.SetRange(Variant_Code_Filter, Variant);
 
-        if EndDate_P <> 0D then
-            AdvancedInvInformationAD_LQ.SetRange(Expected_Receipt_Date, StartDate_P, EndDate_P)
+        if EndDate <> 0D then
+            BETFNAdvancedInvtInfoAD.SetRange(Expected_Receipt_Date, StartDate, EndDate)
         else
-            if StartDate_P <> 0D then
-                AdvancedInvInformationAD_LQ.SetFilter(Expected_Receipt_Date, '>=%1', StartDate_P);
-        AdvancedInvInformationAD_LQ.SetFilter(OutstQtyBase_Filter, '>0');
+            if StartDate <> 0D then
+                BETFNAdvancedInvtInfoAD.SetFilter(Expected_Receipt_Date, '>=%1', StartDate);
+        BETFNAdvancedInvtInfoAD.SetFilter(OutstQtyBase_Filter, '>0');
 
-        AdvancedInvInformationAD_LQ.Open();
-        while AdvancedInvInformationAD_LQ.Read() do
-            Quantity_R += AdvancedInvInformationAD_LQ.Outstanding_Quantity_Base;
-        AdvancedInvInformationAD_LQ.Close();
+        BETFNAdvancedInvtInfoAD.Open();
+        while BETFNAdvancedInvtInfoAD.Read() do
+            Quantity += BETFNAdvancedInvtInfoAD.Outstanding_Quantity_Base;
+        BETFNAdvancedInvtInfoAD.Close();
     end;
 
-    procedure CalculateProductionOutputQuantity(Location_P: Code[10]; DocumentNo_P: Code[20]; ItemNo_P: Code[20]; Variant_P: Code[10]; StartDate_P: Date; EndDate_P: Date; var Quantity_R: Decimal)
+    /// <summary>
+    /// Calculate Production Output Quantity.
+    /// </summary>
+    /// <param name="Location">Code[10].</param>
+    /// <param name="DocumentNo">Code[20].</param>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="Variant">Code[10].</param>
+    /// <param name="StartDate">Date.</param>
+    /// <param name="EndDate">Date.</param>
+    /// <param name="Quantity">VAR Decimal.</param>
+    procedure CalculateProductionOutputQuantity(Location: Code[10]; DocumentNo: Code[20]; ItemNo: Code[20]; Variant: Code[10]; StartDate: Date; EndDate: Date; var Quantity: Decimal)
     var
-        AdvancedInvInformationPRO_LQ: Query "BET FN Advanced Invt Info PRO";
+        BETFNAdvancedInvtInfoPRO: Query "BET FN Advanced Invt Info PRO";
     begin
-        Clear(Quantity_R);
+        Clear(Quantity);
 
-        if Location_P <> '' then
-            AdvancedInvInformationPRO_LQ.SetRange(Location_Code_Filter, Location_P);
+        if Location <> '' then
+            BETFNAdvancedInvtInfoPRO.SetRange(Location_Code_Filter, Location);
 
-        if DocumentNo_P <> '' then
-            AdvancedInvInformationPRO_LQ.SetRange(ProdOrderNo_Filter, DocumentNo_P);
+        if DocumentNo <> '' then
+            BETFNAdvancedInvtInfoPRO.SetRange(ProdOrderNo_Filter, DocumentNo);
 
-        if ItemNo_P <> '' then
-            AdvancedInvInformationPRO_LQ.SetRange(ItemNo_Filter, ItemNo_P);
+        if ItemNo <> '' then
+            BETFNAdvancedInvtInfoPRO.SetRange(ItemNo_Filter, ItemNo);
 
-        if Variant_P <> '' then
-            AdvancedInvInformationPRO_LQ.SetRange(Variant_Code_Filter, Variant_P);
+        if Variant <> '' then
+            BETFNAdvancedInvtInfoPRO.SetRange(Variant_Code_Filter, Variant);
 
-        if EndDate_P <> 0D then
-            AdvancedInvInformationPRO_LQ.SetRange(Due_Date, StartDate_P, EndDate_P)
+        if EndDate <> 0D then
+            BETFNAdvancedInvtInfoPRO.SetRange(Due_Date, StartDate, EndDate)
         else
-            if StartDate_P <> 0D then
-                AdvancedInvInformationPRO_LQ.SetFilter(Due_Date, '>=%1', StartDate_P);
-        AdvancedInvInformationPRO_LQ.SetFilter(RemainingQtyBase_Filter, '>0');
+            if StartDate <> 0D then
+                BETFNAdvancedInvtInfoPRO.SetFilter(Due_Date, '>=%1', StartDate);
+        BETFNAdvancedInvtInfoPRO.SetFilter(RemainingQtyBase_Filter, '>0');
 
-        AdvancedInvInformationPRO_LQ.Open();
-        while AdvancedInvInformationPRO_LQ.Read() do
-            Quantity_R += AdvancedInvInformationPRO_LQ.RemainingQtyBase;
-        AdvancedInvInformationPRO_LQ.Close();
+        BETFNAdvancedInvtInfoPRO.Open();
+        while BETFNAdvancedInvtInfoPRO.Read() do
+            Quantity += BETFNAdvancedInvtInfoPRO.RemainingQtyBase;
+        BETFNAdvancedInvtInfoPRO.Close();
     end;
 
-    procedure CalculateProductionConsumptionQuantity(Location_P: Code[10]; DocumentNo_P: Code[20]; ItemNo_P: Code[20]; Variant_P: Code[10]; StartDate_P: Date; EndDate_P: Date; var Quantity_R: Decimal)
+    /// <summary>
+    /// Calculate Production Consumption Quantity.
+    /// </summary>
+    /// <param name="Location">Code[10].</param>
+    /// <param name="DocumentNo">Code[20].</param>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="Variant">Code[10].</param>
+    /// <param name="StartDate">Date.</param>
+    /// <param name="EndDate">Date.</param>
+    /// <param name="Quantity">VAR Decimal.</param>
+    procedure CalculateProductionConsumptionQuantity(Location: Code[10]; DocumentNo: Code[20]; ItemNo: Code[20]; Variant: Code[10]; StartDate: Date; EndDate: Date; var Quantity: Decimal)
     var
-        AdvancedInvInformationPRL_LQ: Query "BET FN Advanced Invt Info PRL";
+        BETFNAdvancedInvtInfoPRL: Query "BET FN Advanced Invt Info PRL";
     begin
-        Clear(Quantity_R);
+        Clear(Quantity);
 
-        if Location_P <> '' then
-            AdvancedInvInformationPRL_LQ.SetRange(Location_Code_Filter, Location_P);
+        if Location <> '' then
+            BETFNAdvancedInvtInfoPRL.SetRange(Location_Code_Filter, Location);
 
-        if DocumentNo_P <> '' then
-            AdvancedInvInformationPRL_LQ.SetRange(Prod_Order_No_Filter, DocumentNo_P);
+        if DocumentNo <> '' then
+            BETFNAdvancedInvtInfoPRL.SetRange(Prod_Order_No_Filter, DocumentNo);
 
-        if ItemNo_P <> '' then
-            AdvancedInvInformationPRL_LQ.SetRange(ItemNo_Filter, ItemNo_P);
+        if ItemNo <> '' then
+            BETFNAdvancedInvtInfoPRL.SetRange(ItemNo_Filter, ItemNo);
 
-        if Variant_P <> '' then
-            AdvancedInvInformationPRL_LQ.SetRange(Variant_Code_Filter, Variant_P);
+        if Variant <> '' then
+            BETFNAdvancedInvtInfoPRL.SetRange(Variant_Code_Filter, Variant);
 
-        if EndDate_P <> 0D then
-            AdvancedInvInformationPRL_LQ.SetRange(Due_Date, StartDate_P, EndDate_P)
+        if EndDate <> 0D then
+            BETFNAdvancedInvtInfoPRL.SetRange(Due_Date, StartDate, EndDate)
         else
-            if StartDate_P <> 0D then
-                AdvancedInvInformationPRL_LQ.SetFilter(Due_Date, '>=%1', StartDate_P);
-        AdvancedInvInformationPRL_LQ.SetFilter(RemainingQtyBase_Filter, '>0');
+            if StartDate <> 0D then
+                BETFNAdvancedInvtInfoPRL.SetFilter(Due_Date, '>=%1', StartDate);
+        BETFNAdvancedInvtInfoPRL.SetFilter(RemainingQtyBase_Filter, '>0');
 
-        AdvancedInvInformationPRL_LQ.Open();
-        while AdvancedInvInformationPRL_LQ.Read() do
-            Quantity_R += AdvancedInvInformationPRL_LQ.Remaining_Qty_Base;
-        AdvancedInvInformationPRL_LQ.Close();
+        BETFNAdvancedInvtInfoPRL.Open();
+        while BETFNAdvancedInvtInfoPRL.Read() do
+            Quantity += BETFNAdvancedInvtInfoPRL.Remaining_Qty_Base;
+        BETFNAdvancedInvtInfoPRL.Close();
     end;
 
-    procedure InsertItemInventoryLine(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; ItemNo_P: Code[20]; Colour_P: Code[35]; SizeRun_P: Code[10]; var NextEntryNo_P: Integer; var ItemVariant_PTT: Record "Item Variant"; Item_PT: Record Item)
+    /// <summary>
+    /// Insert Item Inventory Line.
+    /// </summary>
+    /// <param name="tempBETFNAdvancedInventoryInfo">Temporary VAR Record "BET FN Advanced Inventory Info".</param>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="Colour">Code[35].</param>
+    /// <param name="SizeRun">Code[10].</param>
+    /// <param name="NextEntryNo">VAR Integer.</param>
+    /// <param name="ItemVariant">VAR Record "Item Variant".</param>
+    /// <param name="Item">Record Item.</param>
+    procedure InsertItemInventoryLine(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; ItemNo: Code[20]; Colour: Code[35]; SizeRun: Code[10]; var NextEntryNo: Integer; var ItemVariant: Record "Item Variant"; Item: Record Item)
     var
         InventoryForColourTxt: Label 'Inventory for colour %1 %2', Comment = '%1, %2';
     begin
-        AdvancedInventoryInformation_RTT.Init();
-        AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_P;
-        NextEntryNo_P += 1;
-        AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::Inventory;
-        AdvancedInventoryInformation_RTT.Indentation := 0;
-        AdvancedInventoryInformation_RTT."Item No." := ItemNo_P;
-        AdvancedInventoryInformation_RTT."Vendor No." := Item_PT."Vendor No."; //BEDAV SCH BL 15.01.2016
-        AdvancedInventoryInformation_RTT."Item Description" := GetItemDescription(AdvancedInventoryInformation_RTT);
-        AdvancedInventoryInformation_RTT.Colour := Colour_P;
-        AdvancedInventoryInformation_RTT."Colour Text" := GetColourText(AdvancedInventoryInformation_RTT);
-        AdvancedInventoryInformation_RTT."Size Run" := SizeRun_P;
-        AdvancedInventoryInformation_RTT.Text :=
-          SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation)
-          + StrSubstNo(InventoryForColourTxt, AdvancedInventoryInformation_RTT.Colour, AdvancedInventoryInformation_RTT."Colour Text");
+        tempBETFNAdvancedInventoryInfo.Init();
+        tempBETFNAdvancedInventoryInfo."Entry No." := NextEntryNo;
+        NextEntryNo += 1;
+        tempBETFNAdvancedInventoryInfo."Line Type" := tempBETFNAdvancedInventoryInfo."Line Type"::Inventory;
+        tempBETFNAdvancedInventoryInfo.Indentation := 0;
+        tempBETFNAdvancedInventoryInfo."Item No." := ItemNo;
+        tempBETFNAdvancedInventoryInfo."Vendor No." := Item."Vendor No."; //BEDAV SCH BL 15.01.2016
+        tempBETFNAdvancedInventoryInfo."Item Description" := CopyStr(GetItemDescription(tempBETFNAdvancedInventoryInfo), 1, 100);
+        tempBETFNAdvancedInventoryInfo.Colour := Colour;
+        tempBETFNAdvancedInventoryInfo."Colour Text" := CopyStr(GetColourText(tempBETFNAdvancedInventoryInfo), 1, 50);
+        tempBETFNAdvancedInventoryInfo."Size Run" := SizeRun;
+        tempBETFNAdvancedInventoryInfo.Text :=
+          SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation)
+          + StrSubstNo(InventoryForColourTxt, tempBETFNAdvancedInventoryInfo.Colour, tempBETFNAdvancedInventoryInfo."Colour Text");
 
-        InsertDateInformation(AdvancedInventoryInformation_RTT, WorkDate());
+        InsertDateInformation(tempBETFNAdvancedInventoryInfo, WorkDate());
 
-        InsertVariants(AdvancedInventoryInformation_RTT, ItemVariant_PTT);
+        InsertVariants(tempBETFNAdvancedInventoryInfo, ItemVariant);
 
         //### Hauptzeile merken u.a. wegen Varianten RecRef
-        CopyMainInventoryLineInformations(AdvancedInventoryInformation_RTT);
+        CopyMainInventoryLineInformations(tempBETFNAdvancedInventoryInfo);
 
-        InsertQuantityInformation(AdvancedInventoryInformation_RTT);
-        AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::Inventory;
-        AdvancedInventoryInformation_RTT.Insert();
+        InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
+        tempBETFNAdvancedInventoryInfo."Line Type 2" := tempBETFNAdvancedInventoryInfo."Line Type 2"::Inventory;
+        tempBETFNAdvancedInventoryInfo.Insert();
     end;
 
-    procedure InsertLocationInventoryLines(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; var ItemVariant_PTT: Record "Item Variant" temporary; Item_PT: Record Item): Boolean
+    /// <summary>
+    /// Insert Location Inventory Lines.
+    /// </summary>
+    /// <param name="tempBETFNAdvancedInventoryInfo">Temporary VAR Record "BET FN Advanced Inventory Info".</param>
+    /// <param name="NextEntryNo">VAR Integer.</param>
+    /// <param name="tempItemVariant">Temporary VAR Record "Item Variant".</param>
+    /// <param name="Item">Record Item.</param>
+    /// <returns>Return value of type Boolean.</returns>
+    procedure InsertLocationInventoryLines(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; var tempItemVariant: Record "Item Variant" temporary; Item: Record Item): Boolean
     var
-        Location_LT: Record Location;
+        Location: Record Location;
         LineCreated_L: Boolean;
         InventoryForLocationTxt: Label 'Inventory for location %1 %2', Comment = '%1, %2';
     begin
         LineCreated_L := false;
-        Location_LT.Reset();
-        Location_LT.SetRange("BET FN Advice Location", false);
-        if LocationFilter_G <> '' then
-            Location_LT.SetFilter(Code, LocationFilter_G);
-        if Location_LT.FindSet() then
+        Location.Reset();
+        Location.SetRange("BET FN Advice Location", false);
+        if LocationFilterGlobal <> '' then
+            Location.SetFilter(Code, LocationFilterGlobal);
+        if Location.FindSet() then
             repeat
-                if CheckIfInventoryForLocationExist(Location_LT.Code, ItemVariant_PTT) then begin
-                    AdvancedInventoryInformation_RTT.Init();
-                    AdvancedInventoryInformation_RTT := TempAdvancedInventoryInformation_GTT;
-                    AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
-                    NextEntryNo_R += 1;
-                    AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::Location;
-                    AdvancedInventoryInformation_RTT.Indentation := 1;
-                    AdvancedInventoryInformation_RTT."Item No." := ItemVariant_PTT."Item No.";
-                    AdvancedInventoryInformation_RTT."Vendor No." := Item_PT."Vendor No.";
-                    AdvancedInventoryInformation_RTT."Location Code" := Location_LT.Code;
-                    AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation)
-                                                             + StrSubstNo(InventoryForLocationTxt, Location_LT.Code, Location_LT.Name);
-                    InsertDateInformation(AdvancedInventoryInformation_RTT, WorkDate());
-                    InsertQuantityInformation(AdvancedInventoryInformation_RTT);
-                    AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::Location;
-                    AdvancedInventoryInformation_RTT.Insert();
+                if CheckIfInventoryForLocationExist(Location.Code, tempItemVariant) then begin
+                    tempBETFNAdvancedInventoryInfo.Init();
+                    tempBETFNAdvancedInventoryInfo := TempBETFNAdvancedInventoryInfoGlobal;
+                    tempBETFNAdvancedInventoryInfo."Entry No." := NextEntryNo;
+                    NextEntryNo += 1;
+                    tempBETFNAdvancedInventoryInfo."Line Type" := tempBETFNAdvancedInventoryInfo."Line Type"::Location;
+                    tempBETFNAdvancedInventoryInfo.Indentation := 1;
+                    tempBETFNAdvancedInventoryInfo."Item No." := tempItemVariant."Item No.";
+                    tempBETFNAdvancedInventoryInfo."Vendor No." := Item."Vendor No.";
+                    tempBETFNAdvancedInventoryInfo."Location Code" := Location.Code;
+                    tempBETFNAdvancedInventoryInfo.Text := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation)
+                                                             + StrSubstNo(InventoryForLocationTxt, Location.Code, Location.Name);
+                    InsertDateInformation(tempBETFNAdvancedInventoryInfo, WorkDate());
+                    InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
+                    tempBETFNAdvancedInventoryInfo."Line Type 2" := tempBETFNAdvancedInventoryInfo."Line Type 2"::Location;
+                    tempBETFNAdvancedInventoryInfo.Insert();
                     if not LineCreated_L then
                         LineCreated_L := true;
                 end;
-            until Location_LT.Next() = 0;
+            until Location.Next() = 0;
 
         exit(LineCreated_L);
     end;
 
-    procedure InsertSalesOrderLines(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; GroupLocations_P: Boolean): Boolean
+    /// <summary>
+    /// Insert Sales Order Lines.
+    /// </summary>
+    /// <param name="tempBETFNAdvancedInventoryInfo">Temporary VAR Record "BET FN Advanced Inventory Info".</param>
+    /// <param name="NextEntryNo">VAR Integer.</param>
+    /// <param name="Item">Record Item.</param>
+    /// <param name="GroupLocations">Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
+    procedure InsertSalesOrderLines(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; GroupLocations: Boolean): Boolean
     var
-        Location_LT: Record Location;
+        Location: Record Location;
     begin
-        if GroupLocations_P then begin
+        if GroupLocations then begin
 
             //### mit Lagerortgruppierung: je Lagerort einen separaten Block bilden
-            Location_LT.Reset();
-            if LocationFilter_G <> '' then
-                Location_LT.SetFilter(Code, LocationFilter_G);
+            Location.Reset();
+            if LocationFilterGlobal <> '' then
+                Location.SetFilter(Code, LocationFilterGlobal);
 
-            if Location_LT.FindSet() then
+            if Location.FindSet() then
                 repeat
-                    InsertSalesOrderLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, Location_LT.Code);
-                until Location_LT.Next() = 0;
+                    InsertSalesOrderLinesDetail(tempBETFNAdvancedInventoryInfo, NextEntryNo, Item, Location.Code);
+                until Location.Next() = 0;
         end else
             //### ohne Lagerortgruppierung:
-            InsertSalesOrderLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, LocationFilter_G);
+            InsertSalesOrderLinesDetail(tempBETFNAdvancedInventoryInfo, NextEntryNo, Item, LocationFilterGlobal);
     end;
 
-    local procedure InsertSalesOrderLinesDetail(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; LocationFilter_P: Text[100])
+    local procedure InsertSalesOrderLinesDetail(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; LocationFilter: Text[100])
     var
-        AdvancedInvInformationSO_LQ: Query "BET FN Advanced Invt Info SO";
-        xDocumentNo_L: Code[20];
-        xDate_L: Date;
+        BETFNAdvancedInvtInfoSO: Query "BET FN Advanced Invt Info SO";
+        xDocumentNo: Code[20];
+        xDate: Date;
         SalesOrderTxt: Label '%1 - Sales Order %2 - %3', Comment = '%1, %2, %3';
     begin
-        if CheckIfSalesQuantityExist(LocationFilter_P,
-                                     TempAdvancedInventoryInformation_GTT."Item No.",
-                                     TempAdvancedInventoryInformation_GTT.Colour,
-                                     TempAdvancedInventoryInformation_GTT."Size Run") then begin
-            AdvancedInvInformationSO_LQ.SetFilter(Location_Code_Filter, LocationFilter_P);
-            AdvancedInvInformationSO_LQ.SetRange(No_Filter, TempAdvancedInventoryInformation_GTT."Item No.");
-            AdvancedInvInformationSO_LQ.SetRange(Colour_Filter, TempAdvancedInventoryInformation_GTT.Colour);
-            AdvancedInvInformationSO_LQ.SetRange(Size_Run_Filter, TempAdvancedInventoryInformation_GTT."Size Run");
-            AdvancedInvInformationSO_LQ.SetFilter(OutstQtyBase_Filter, '>0');
-            AdvancedInvInformationSO_LQ.Open();
+        if CheckIfSalesQuantityExist(LocationFilter,
+                                     TempBETFNAdvancedInventoryInfoGlobal."Item No.",
+                                     TempBETFNAdvancedInventoryInfoGlobal.Colour,
+                                     TempBETFNAdvancedInventoryInfoGlobal."Size Run") then begin
+            BETFNAdvancedInvtInfoSO.SetFilter(Location_Code_Filter, LocationFilter);
+            BETFNAdvancedInvtInfoSO.SetRange(No_Filter, TempBETFNAdvancedInventoryInfoGlobal."Item No.");
+            BETFNAdvancedInvtInfoSO.SetRange(Colour_Filter, TempBETFNAdvancedInventoryInfoGlobal.Colour);
+            BETFNAdvancedInvtInfoSO.SetRange(Size_Run_Filter, TempBETFNAdvancedInventoryInfoGlobal."Size Run");
+            BETFNAdvancedInvtInfoSO.SetFilter(OutstQtyBase_Filter, '>0');
+            BETFNAdvancedInvtInfoSO.Open();
 
-            while AdvancedInvInformationSO_LQ.Read() do
+            while BETFNAdvancedInvtInfoSO.Read() do
 
-                if (xDocumentNo_L <> AdvancedInvInformationSO_LQ.Document_No)
-                  or (xDate_L <> AdvancedInvInformationSO_LQ.Shipment_Date) then begin
-                    xDocumentNo_L := AdvancedInvInformationSO_LQ.Document_No;
-                    xDate_L := AdvancedInvInformationSO_LQ.Shipment_Date;
+                if (xDocumentNo <> BETFNAdvancedInvtInfoSO.Document_No)
+                  or (xDate <> BETFNAdvancedInvtInfoSO.Shipment_Date) then begin
+                    xDocumentNo := BETFNAdvancedInvtInfoSO.Document_No;
+                    xDate := BETFNAdvancedInvtInfoSO.Shipment_Date;
 
                     //### Auftragsdetails:
-                    AdvancedInventoryInformation_RTT.Init();
-                    AdvancedInventoryInformation_RTT := TempAdvancedInventoryInformation_GTT;
-                    AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
-                    NextEntryNo_R += 1;
-                    AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::"Sales Order Detail";
-                    AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::Detail;
-                    AdvancedInventoryInformation_RTT.Indentation := GetIndentationDetailLines();
-                    AdvancedInventoryInformation_RTT."Item No." := Item_PT."No.";
-                    AdvancedInventoryInformation_RTT."Vendor No." := Item_PT."Vendor No.";
-                    AdvancedInventoryInformation_RTT."Item No. 2" := Item_PT."No. 2";
-                    AdvancedInventoryInformation_RTT."Location Code" := AdvancedInvInformationSO_LQ.Location_Code;
-                    AdvancedInventoryInformation_RTT."Document No." := AdvancedInvInformationSO_LQ.Document_No;
-                    AdvancedInventoryInformation_RTT."Order Type (variable)" := AdvancedInvInformationSO_LQ.Order_Type_variable;
-                    AdvancedInventoryInformation_RTT."Activity Date" := AdvancedInvInformationSO_LQ.Shipment_Date;
-                    AdvancedInventoryInformation_RTT."Option Order" := AdvancedInvInformationSO_LQ.Option_Order;
-                    AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + StrSubstNo(SalesOrderTxt,
-                                                                                                                   AdvancedInvInformationSO_LQ.Order_Type_variable,
-                                                                                                                   AdvancedInvInformationSO_LQ.Document_No,
-                                                                                                                   GetCustomerName(AdvancedInvInformationSO_LQ.Sell_to_Customer_No));
-                    InsertDateInformation(AdvancedInventoryInformation_RTT, AdvancedInvInformationSO_LQ.Shipment_Date);
-                    InsertQuantityInformation(AdvancedInventoryInformation_RTT);
-                    AdvancedInventoryInformation_RTT.Insert();
+                    tempBETFNAdvancedInventoryInfo.Init();
+                    tempBETFNAdvancedInventoryInfo := TempBETFNAdvancedInventoryInfoGlobal;
+                    tempBETFNAdvancedInventoryInfo."Entry No." := NextEntryNo;
+                    NextEntryNo += 1;
+                    tempBETFNAdvancedInventoryInfo."Line Type" := tempBETFNAdvancedInventoryInfo."Line Type"::"Sales Order Detail";
+                    tempBETFNAdvancedInventoryInfo."Line Type 2" := tempBETFNAdvancedInventoryInfo."Line Type 2"::Detail;
+                    tempBETFNAdvancedInventoryInfo.Indentation := GetIndentationDetailLines();
+                    tempBETFNAdvancedInventoryInfo."Item No." := Item."No.";
+                    tempBETFNAdvancedInventoryInfo."Vendor No." := Item."Vendor No.";
+                    tempBETFNAdvancedInventoryInfo."Item No. 2" := Item."No. 2";
+                    tempBETFNAdvancedInventoryInfo."Location Code" := BETFNAdvancedInvtInfoSO.Location_Code;
+                    tempBETFNAdvancedInventoryInfo."Document No." := BETFNAdvancedInvtInfoSO.Document_No;
+                    tempBETFNAdvancedInventoryInfo."Order Type (variable)" := BETFNAdvancedInvtInfoSO.Order_Type_variable;
+                    tempBETFNAdvancedInventoryInfo."Activity Date" := BETFNAdvancedInvtInfoSO.Shipment_Date;
+                    tempBETFNAdvancedInventoryInfo."Option Order" := BETFNAdvancedInvtInfoSO.Option_Order;
+                    tempBETFNAdvancedInventoryInfo.Text := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation) + StrSubstNo(SalesOrderTxt,
+                                                                                                                   BETFNAdvancedInvtInfoSO.Order_Type_variable,
+                                                                                                                   BETFNAdvancedInvtInfoSO.Document_No,
+                                                                                                                   GetCustomerName(BETFNAdvancedInvtInfoSO.Sell_to_Customer_No));
+                    InsertDateInformation(tempBETFNAdvancedInventoryInfo, BETFNAdvancedInvtInfoSO.Shipment_Date);
+                    InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
+                    tempBETFNAdvancedInventoryInfo.Insert();
                 end;
         end;
     end;
 
-    procedure InsertPurchaseOrderLines(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; GroupLocations_P: Boolean): Boolean
+    /// <summary>
+    /// Insert Purchase Order Lines.
+    /// </summary>
+    /// <param name="tempBETFNAdvancedInventoryInfo">Temporary VAR Record "BET FN Advanced Inventory Info".</param>
+    /// <param name="NextEntryNo">VAR Integer.</param>
+    /// <param name="Item">Record Item.</param>
+    /// <param name="GroupLocations">Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
+    procedure InsertPurchaseOrderLines(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; GroupLocations: Boolean): Boolean
     var
-        Location_LT: Record Location;
+        Location: Record Location;
     begin
-        if GroupLocations_P then begin
+        if GroupLocations then begin
 
             //### mit Lagerortgruppierung: je Lagerort einen separaten Block bilden
-            Location_LT.Reset();
-            if LocationFilter_G <> '' then
-                Location_LT.SetFilter(Code, LocationFilter_G);
+            Location.Reset();
+            if LocationFilterGlobal <> '' then
+                Location.SetFilter(Code, LocationFilterGlobal);
 
-            if Location_LT.FindSet() then
+            if Location.FindSet() then
                 repeat
-                    InsertPurchaseOrderLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, Location_LT.Code);
-                until Location_LT.Next() = 0;
+                    InsertPurchaseOrderLinesDetail(tempBETFNAdvancedInventoryInfo, NextEntryNo, Item, Location.Code);
+                until Location.Next() = 0;
         end else
             //### ohne Lagerortgruppierung:
-            InsertPurchaseOrderLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, LocationFilter_G);
+            InsertPurchaseOrderLinesDetail(tempBETFNAdvancedInventoryInfo, NextEntryNo, Item, LocationFilterGlobal);
     end;
 
-    local procedure InsertPurchaseOrderLinesDetail(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; LocationFilter_P: Text[100])
+    local procedure InsertPurchaseOrderLinesDetail(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; LocationFilter: Text[100])
     var
-        AdvancedInvInformationPO_LQ: Query "BET FN Advanced Invt Info PO";
-        xDocumentNo_L: Code[20];
-        xDate_L: Date;
+        BETFNAdvancedInvtInfoPO: Query "BET FN Advanced Invt Info PO";
+        xDocumentNo: Code[20];
+        xDate: Date;
         PurchaseOrderTxt: Label '%1 - Purchase Order %2 - %3 - %4', Comment = '%1, %2, %3, %4';
     begin
         //### Detailzeilen EK-Bestellungen:
 
-        if CheckIfPurchaseQuantityExist(LocationFilter_P,
-                                        TempAdvancedInventoryInformation_GTT."Item No.",
-                                        TempAdvancedInventoryInformation_GTT.Colour,
-                                        TempAdvancedInventoryInformation_GTT."Size Run") then begin
-            AdvancedInvInformationPO_LQ.SetFilter(Location_Code_Filter, LocationFilter_P);
-            AdvancedInvInformationPO_LQ.SetRange(No_Filter, TempAdvancedInventoryInformation_GTT."Item No.");
-            AdvancedInvInformationPO_LQ.SetRange(Colour_Filter, TempAdvancedInventoryInformation_GTT.Colour);
-            AdvancedInvInformationPO_LQ.SetRange(Size_Run_Filter, TempAdvancedInventoryInformation_GTT."Size Run");
-            AdvancedInvInformationPO_LQ.SetFilter(OutstQtyBase_Filter, '>0');
-            AdvancedInvInformationPO_LQ.Open();
+        if CheckIfPurchaseQuantityExist(LocationFilter,
+                                        TempBETFNAdvancedInventoryInfoGlobal."Item No.",
+                                        TempBETFNAdvancedInventoryInfoGlobal.Colour,
+                                        TempBETFNAdvancedInventoryInfoGlobal."Size Run") then begin
+            BETFNAdvancedInvtInfoPO.SetFilter(Location_Code_Filter, LocationFilter);
+            BETFNAdvancedInvtInfoPO.SetRange(No_Filter, TempBETFNAdvancedInventoryInfoGlobal."Item No.");
+            BETFNAdvancedInvtInfoPO.SetRange(Colour_Filter, TempBETFNAdvancedInventoryInfoGlobal.Colour);
+            BETFNAdvancedInvtInfoPO.SetRange(Size_Run_Filter, TempBETFNAdvancedInventoryInfoGlobal."Size Run");
+            BETFNAdvancedInvtInfoPO.SetFilter(OutstQtyBase_Filter, '>0');
+            BETFNAdvancedInvtInfoPO.Open();
 
-            while AdvancedInvInformationPO_LQ.Read() do
-                if (xDocumentNo_L <> AdvancedInvInformationPO_LQ.Document_No)
-                  or (xDate_L <> AdvancedInvInformationPO_LQ.Expected_Receipt_Date) then begin
-                    xDocumentNo_L := AdvancedInvInformationPO_LQ.Document_No;
-                    xDate_L := AdvancedInvInformationPO_LQ.Expected_Receipt_Date;
+            while BETFNAdvancedInvtInfoPO.Read() do
+                if (xDocumentNo <> BETFNAdvancedInvtInfoPO.Document_No)
+                  or (xDate <> BETFNAdvancedInvtInfoPO.Expected_Receipt_Date) then begin
+                    xDocumentNo := BETFNAdvancedInvtInfoPO.Document_No;
+                    xDate := BETFNAdvancedInvtInfoPO.Expected_Receipt_Date;
 
-                    AdvancedInventoryInformation_RTT.Init();
-                    AdvancedInventoryInformation_RTT := TempAdvancedInventoryInformation_GTT;
-                    AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
-                    NextEntryNo_R += 1;
-                    AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::"Purchase Order Detail";
-                    AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::Detail;
-                    AdvancedInventoryInformation_RTT.Indentation := GetIndentationDetailLines();
-                    AdvancedInventoryInformation_RTT."Item No." := Item_PT."No.";
-                    AdvancedInventoryInformation_RTT."Vendor No." := Item_PT."Vendor No.";
-                    AdvancedInventoryInformation_RTT."Item No. 2" := Item_PT."No. 2";
-                    AdvancedInventoryInformation_RTT."Location Code" := AdvancedInvInformationPO_LQ.Location_Code;
-                    AdvancedInventoryInformation_RTT."Document No." := AdvancedInvInformationPO_LQ.Document_No;
-                    AdvancedInventoryInformation_RTT."Order Type (variable)" := AdvancedInvInformationPO_LQ.Order_Type_variable;
-                    AdvancedInventoryInformation_RTT."Activity Date" := AdvancedInvInformationPO_LQ.Expected_Receipt_Date;
-                    AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + StrSubstNo(PurchaseOrderTxt,
-                                                                                                                         AdvancedInvInformationPO_LQ.Order_Type_variable,
-                                                                                                                         AdvancedInvInformationPO_LQ.Document_No,
-                                                                                                                         AdvancedInvInformationPO_LQ.Buy_from_Vendor_No,
-                                                                                                                         GetVendorName(AdvancedInvInformationPO_LQ.Buy_from_Vendor_No));
+                    tempBETFNAdvancedInventoryInfo.Init();
+                    tempBETFNAdvancedInventoryInfo := TempBETFNAdvancedInventoryInfoGlobal;
+                    tempBETFNAdvancedInventoryInfo."Entry No." := NextEntryNo;
+                    NextEntryNo += 1;
+                    tempBETFNAdvancedInventoryInfo."Line Type" := tempBETFNAdvancedInventoryInfo."Line Type"::"Purchase Order Detail";
+                    tempBETFNAdvancedInventoryInfo."Line Type 2" := tempBETFNAdvancedInventoryInfo."Line Type 2"::Detail;
+                    tempBETFNAdvancedInventoryInfo.Indentation := GetIndentationDetailLines();
+                    tempBETFNAdvancedInventoryInfo."Item No." := Item."No.";
+                    tempBETFNAdvancedInventoryInfo."Vendor No." := Item."Vendor No.";
+                    tempBETFNAdvancedInventoryInfo."Item No. 2" := Item."No. 2";
+                    tempBETFNAdvancedInventoryInfo."Location Code" := BETFNAdvancedInvtInfoPO.Location_Code;
+                    tempBETFNAdvancedInventoryInfo."Document No." := BETFNAdvancedInvtInfoPO.Document_No;
+                    tempBETFNAdvancedInventoryInfo."Order Type (variable)" := BETFNAdvancedInvtInfoPO.Order_Type_variable;
+                    tempBETFNAdvancedInventoryInfo."Activity Date" := BETFNAdvancedInvtInfoPO.Expected_Receipt_Date;
+                    tempBETFNAdvancedInventoryInfo.Text := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation) + StrSubstNo(PurchaseOrderTxt,
+                                                                                                                         BETFNAdvancedInvtInfoPO.Order_Type_variable,
+                                                                                                                         BETFNAdvancedInvtInfoPO.Document_No,
+                                                                                                                         BETFNAdvancedInvtInfoPO.Buy_from_Vendor_No,
+                                                                                                                         GetVendorName(BETFNAdvancedInvtInfoPO.Buy_from_Vendor_No));
 
-                    InsertDateInformation(AdvancedInventoryInformation_RTT, AdvancedInvInformationPO_LQ.Expected_Receipt_Date);
-                    InsertQuantityInformation(AdvancedInventoryInformation_RTT);
-                    AdvancedInventoryInformation_RTT.Insert();
+                    InsertDateInformation(tempBETFNAdvancedInventoryInfo, BETFNAdvancedInvtInfoPO.Expected_Receipt_Date);
+                    InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
+                    tempBETFNAdvancedInventoryInfo.Insert();
                 end;
         end;
     end;
 
-    procedure InsertAdviceLines(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; GroupLocations_P: Boolean): Boolean
+    /// <summary>
+    /// Insert Advice Lines.
+    /// </summary>
+    /// <param name="tempBETFNAdvancedInventoryInfo">Temporary VAR Record "BET FN Advanced Inventory Info".</param>
+    /// <param name="NextEntryNo">VAR Integer.</param>
+    /// <param name="Item">Record Item.</param>
+    /// <param name="GroupLocations">Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
+    procedure InsertAdviceLines(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; GroupLocations: Boolean): Boolean
     var
-        Location_LT: Record Location;
+        Location: Record Location;
     begin
-        if GroupLocations_P then begin
+        if GroupLocations then begin
 
             //### mit Lagerortgruppierung: je Lagerort einen separaten Block bilden
-            Location_LT.Reset();
-            if LocationFilter_G <> '' then
-                Location_LT.SetFilter(Code, LocationFilter_G);
+            Location.Reset();
+            if LocationFilterGlobal <> '' then
+                Location.SetFilter(Code, LocationFilterGlobal);
 
-            if Location_LT.FindSet() then
+            if Location.FindSet() then
                 repeat
-                    InsertAdviceLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, Location_LT.Code);
-                until Location_LT.Next() = 0;
+                    InsertAdviceLinesDetail(tempBETFNAdvancedInventoryInfo, NextEntryNo, Item, Location.Code);
+                until Location.Next() = 0;
         end else
             //### ohne Lagerortgruppierung:
-            InsertAdviceLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, LocationFilter_G);
+            InsertAdviceLinesDetail(tempBETFNAdvancedInventoryInfo, NextEntryNo, Item, LocationFilterGlobal);
     end;
 
-    local procedure InsertAdviceLinesDetail(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; LocationFilter_P: Text[100])
+    local procedure InsertAdviceLinesDetail(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; LocationFilter: Text[100])
     var
-        AdvancedInvInformationAD_LQ: Query "BET FN Advanced Invt Info AD";
-        xDocumentNo_L: Code[20];
-        xDate_L: Date;
+        BETFNAdvancedInvtInfoAD: Query "BET FN Advanced Invt Info AD";
+        xDocumentNo: Code[20];
+        xDate: Date;
         AdviceTxt: Label '%1 - Advice %2 - %3 - %4', Comment = '%1, %2, %3, %4';
     begin
         //### Detailzeilen EK-Bestellungen:
-        if CheckIfAdviceQuantityExist(LocationFilter_P,
-                                      TempAdvancedInventoryInformation_GTT."Item No.",
-                                      TempAdvancedInventoryInformation_GTT.Colour,
-                                      TempAdvancedInventoryInformation_GTT."Size Run") then begin
-            AdvancedInvInformationAD_LQ.SetFilter(Target_Location_Code_Filter, LocationFilter_P);
-            AdvancedInvInformationAD_LQ.SetRange(ItemNo_Filter, TempAdvancedInventoryInformation_GTT."Item No.");
-            AdvancedInvInformationAD_LQ.SetRange(Colour_Filter, TempAdvancedInventoryInformation_GTT.Colour);
-            AdvancedInvInformationAD_LQ.SetRange(Size_Run_Filter, TempAdvancedInventoryInformation_GTT."Size Run");
-            AdvancedInvInformationAD_LQ.SetFilter(OutstQtyBase_Filter, '>0');
-            AdvancedInvInformationAD_LQ.Open();
+        if CheckIfAdviceQuantityExist(LocationFilter,
+                                      TempBETFNAdvancedInventoryInfoGlobal."Item No.",
+                                      TempBETFNAdvancedInventoryInfoGlobal.Colour,
+                                      TempBETFNAdvancedInventoryInfoGlobal."Size Run") then begin
+            BETFNAdvancedInvtInfoAD.SetFilter(Target_Location_Code_Filter, LocationFilter);
+            BETFNAdvancedInvtInfoAD.SetRange(ItemNo_Filter, TempBETFNAdvancedInventoryInfoGlobal."Item No.");
+            BETFNAdvancedInvtInfoAD.SetRange(Colour_Filter, TempBETFNAdvancedInventoryInfoGlobal.Colour);
+            BETFNAdvancedInvtInfoAD.SetRange(Size_Run_Filter, TempBETFNAdvancedInventoryInfoGlobal."Size Run");
+            BETFNAdvancedInvtInfoAD.SetFilter(OutstQtyBase_Filter, '>0');
+            BETFNAdvancedInvtInfoAD.Open();
 
-            while AdvancedInvInformationAD_LQ.Read() do
-                if (xDocumentNo_L <> AdvancedInvInformationAD_LQ.Document_No)
-                  or (xDate_L <> AdvancedInvInformationAD_LQ.Expected_Receipt_Date) then begin
-                    xDocumentNo_L := AdvancedInvInformationAD_LQ.Document_No;
-                    xDate_L := AdvancedInvInformationAD_LQ.Expected_Receipt_Date;
+            while BETFNAdvancedInvtInfoAD.Read() do
+                if (xDocumentNo <> BETFNAdvancedInvtInfoAD.Document_No)
+                  or (xDate <> BETFNAdvancedInvtInfoAD.Expected_Receipt_Date) then begin
+                    xDocumentNo := BETFNAdvancedInvtInfoAD.Document_No;
+                    xDate := BETFNAdvancedInvtInfoAD.Expected_Receipt_Date;
 
-                    AdvancedInventoryInformation_RTT.Init();
-                    AdvancedInventoryInformation_RTT := TempAdvancedInventoryInformation_GTT;
-                    AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
-                    NextEntryNo_R += 1;
-                    AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::"Advice Order Detail";
-                    AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::Detail;
-                    AdvancedInventoryInformation_RTT.Indentation := GetIndentationDetailLines();
-                    AdvancedInventoryInformation_RTT."Item No." := Item_PT."No.";
-                    AdvancedInventoryInformation_RTT."Vendor No." := Item_PT."Vendor No.";
-                    AdvancedInventoryInformation_RTT."Item No. 2" := Item_PT."No. 2";
-                    AdvancedInventoryInformation_RTT."Location Code" := AdvancedInvInformationAD_LQ.Target_Location_Code;
-                    AdvancedInventoryInformation_RTT."Document No." := AdvancedInvInformationAD_LQ.Document_No;
-                    AdvancedInventoryInformation_RTT."Activity Date" := AdvancedInvInformationAD_LQ.Expected_Receipt_Date;
-                    AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + StrSubstNo(AdviceTxt,
-                                                                                                                         AdvancedInvInformationAD_LQ.Order_Type_variable,
-                                                                                                                         AdvancedInvInformationAD_LQ.Document_No,
-                                                                                                                         AdvancedInvInformationAD_LQ.Buy_from_Vendor_No,
-                                                                                                                         GetVendorName(AdvancedInvInformationAD_LQ.Buy_from_Vendor_No));
+                    tempBETFNAdvancedInventoryInfo.Init();
+                    tempBETFNAdvancedInventoryInfo := TempBETFNAdvancedInventoryInfoGlobal;
+                    tempBETFNAdvancedInventoryInfo."Entry No." := NextEntryNo;
+                    NextEntryNo += 1;
+                    tempBETFNAdvancedInventoryInfo."Line Type" := tempBETFNAdvancedInventoryInfo."Line Type"::"Advice Order Detail";
+                    tempBETFNAdvancedInventoryInfo."Line Type 2" := tempBETFNAdvancedInventoryInfo."Line Type 2"::Detail;
+                    tempBETFNAdvancedInventoryInfo.Indentation := GetIndentationDetailLines();
+                    tempBETFNAdvancedInventoryInfo."Item No." := Item."No.";
+                    tempBETFNAdvancedInventoryInfo."Vendor No." := Item."Vendor No.";
+                    tempBETFNAdvancedInventoryInfo."Item No. 2" := Item."No. 2";
+                    tempBETFNAdvancedInventoryInfo."Location Code" := BETFNAdvancedInvtInfoAD.Target_Location_Code;
+                    tempBETFNAdvancedInventoryInfo."Document No." := BETFNAdvancedInvtInfoAD.Document_No;
+                    tempBETFNAdvancedInventoryInfo."Activity Date" := BETFNAdvancedInvtInfoAD.Expected_Receipt_Date;
+                    tempBETFNAdvancedInventoryInfo.Text := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation) + StrSubstNo(AdviceTxt,
+                                                                                                                         BETFNAdvancedInvtInfoAD.Order_Type_variable,
+                                                                                                                         BETFNAdvancedInvtInfoAD.Document_No,
+                                                                                                                         BETFNAdvancedInvtInfoAD.Buy_from_Vendor_No,
+                                                                                                                         GetVendorName(BETFNAdvancedInvtInfoAD.Buy_from_Vendor_No));
 
-                    InsertDateInformation(AdvancedInventoryInformation_RTT, AdvancedInvInformationAD_LQ.Expected_Receipt_Date);
-                    InsertQuantityInformation(AdvancedInventoryInformation_RTT);
-                    AdvancedInventoryInformation_RTT.Insert();
+                    InsertDateInformation(tempBETFNAdvancedInventoryInfo, BETFNAdvancedInvtInfoAD.Expected_Receipt_Date);
+                    InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
+                    tempBETFNAdvancedInventoryInfo.Insert();
                 end;
         end;
     end;
 
-    procedure InsertProductionOutput(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; GroupLocations_P: Boolean): Boolean
+    /// <summary>
+    /// Insert Production Output.
+    /// </summary>
+    /// <param name="tempBETFNAdvancedInventoryInfo">Temporary VAR Record "BET FN Advanced Inventory Info".</param>
+    /// <param name="NextEntryNo">VAR Integer.</param>
+    /// <param name="Item">Record Item.</param>
+    /// <param name="GroupLocations">Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
+    procedure InsertProductionOutput(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; GroupLocations: Boolean): Boolean
     var
-        Location_LT: Record Location;
+        Location: Record Location;
     begin
-        if GroupLocations_P then begin
+        if GroupLocations then begin
 
             //### mit Lagerortgruppierung: je Lagerort einen separaten Block bilden
-            Location_LT.Reset();
-            if LocationFilter_G <> '' then
-                Location_LT.SetFilter(Code, LocationFilter_G);
+            Location.Reset();
+            if LocationFilterGlobal <> '' then
+                Location.SetFilter(Code, LocationFilterGlobal);
 
-            if Location_LT.FindSet() then
+            if Location.FindSet() then
                 repeat
-                    InsertProductionOutputDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, Location_LT.Code);
-                until Location_LT.Next() = 0;
+                    InsertProductionOutputDetail(tempBETFNAdvancedInventoryInfo, NextEntryNo, Item, Location.Code);
+                until Location.Next() = 0;
         end else
             //### ohne Lagerortgruppierung:
-            InsertProductionOutputDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, LocationFilter_G);
+            InsertProductionOutputDetail(tempBETFNAdvancedInventoryInfo, NextEntryNo, Item, LocationFilterGlobal);
     end;
 
-    local procedure InsertProductionOutputDetail(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; LocationFilter_P: Text[100])
+    local procedure InsertProductionOutputDetail(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; LocationFilter: Text[100])
     var
-        AdvancedInvInformationPRO_LQ: Query "BET FN Advanced Invt Info PRO";
-        xDocumentNo_L: Code[20];
-        xDate_L: Date;
+        BETFNAdvancedInvtInfoPRO: Query "BET FN Advanced Invt Info PRO";
+        xDocumentNo: Code[20];
+        xDate: Date;
         ProdOutputTxt: Label '%1 - Prod.Output %2 - %3 - %4', Comment = '%1, %2, %3, %4';
     begin
         //### Detailzeilen FA Zugang:
-        if CheckIfProductionOutputQuantityExist(LocationFilter_P,
-                                                TempAdvancedInventoryInformation_GTT."Item No.",
-                                                TempAdvancedInventoryInformation_GTT.Colour,
-                                                TempAdvancedInventoryInformation_GTT."Size Run") then begin
-            AdvancedInvInformationPRO_LQ.SetFilter(Location_Code_Filter, LocationFilter_P);
-            AdvancedInvInformationPRO_LQ.SetRange(ItemNo_Filter, TempAdvancedInventoryInformation_GTT."Item No.");
-            AdvancedInvInformationPRO_LQ.SetRange(Colour_Filter, TempAdvancedInventoryInformation_GTT.Colour);
-            AdvancedInvInformationPRO_LQ.SetRange(Size_Run_Filter, TempAdvancedInventoryInformation_GTT."Size Run");
-            AdvancedInvInformationPRO_LQ.SetFilter(RemainingQtyBase_Filter, '>0');
-            AdvancedInvInformationPRO_LQ.Open();
+        if CheckIfProductionOutputQuantityExist(LocationFilter,
+                                                TempBETFNAdvancedInventoryInfoGlobal."Item No.",
+                                                TempBETFNAdvancedInventoryInfoGlobal.Colour,
+                                                TempBETFNAdvancedInventoryInfoGlobal."Size Run") then begin
+            BETFNAdvancedInvtInfoPRO.SetFilter(Location_Code_Filter, LocationFilter);
+            BETFNAdvancedInvtInfoPRO.SetRange(ItemNo_Filter, TempBETFNAdvancedInventoryInfoGlobal."Item No.");
+            BETFNAdvancedInvtInfoPRO.SetRange(Colour_Filter, TempBETFNAdvancedInventoryInfoGlobal.Colour);
+            BETFNAdvancedInvtInfoPRO.SetRange(Size_Run_Filter, TempBETFNAdvancedInventoryInfoGlobal."Size Run");
+            BETFNAdvancedInvtInfoPRO.SetFilter(RemainingQtyBase_Filter, '>0');
+            BETFNAdvancedInvtInfoPRO.Open();
 
-            while AdvancedInvInformationPRO_LQ.Read() do
-                if (xDocumentNo_L <> AdvancedInvInformationPRO_LQ.Prod_Order_No)
-                  or (xDate_L <> AdvancedInvInformationPRO_LQ.Due_Date) then begin
-                    xDocumentNo_L := AdvancedInvInformationPRO_LQ.Prod_Order_No;
-                    xDate_L := AdvancedInvInformationPRO_LQ.Due_Date;
+            while BETFNAdvancedInvtInfoPRO.Read() do
+                if (xDocumentNo <> BETFNAdvancedInvtInfoPRO.Prod_Order_No)
+                  or (xDate <> BETFNAdvancedInvtInfoPRO.Due_Date) then begin
+                    xDocumentNo := BETFNAdvancedInvtInfoPRO.Prod_Order_No;
+                    xDate := BETFNAdvancedInvtInfoPRO.Due_Date;
 
-                    AdvancedInventoryInformation_RTT.Init();
-                    AdvancedInventoryInformation_RTT := TempAdvancedInventoryInformation_GTT;
-                    AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
-                    NextEntryNo_R += 1;
-                    AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::"Production Output Detail";
-                    AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::Detail;
-                    AdvancedInventoryInformation_RTT.Indentation := GetIndentationDetailLines();
-                    AdvancedInventoryInformation_RTT."Item No." := Item_PT."No.";
-                    AdvancedInventoryInformation_RTT."Vendor No." := Item_PT."Vendor No.";
-                    AdvancedInventoryInformation_RTT."Item No. 2" := Item_PT."No. 2";
-                    AdvancedInventoryInformation_RTT."Location Code" := AdvancedInvInformationPRO_LQ.Location_Code;
-                    AdvancedInventoryInformation_RTT."Document No." := AdvancedInvInformationPRO_LQ.Prod_Order_No;
-                    AdvancedInventoryInformation_RTT."Activity Date" := AdvancedInvInformationPRO_LQ.Due_Date;
-                    AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + StrSubstNo(ProdOutputTxt,
+                    tempBETFNAdvancedInventoryInfo.Init();
+                    tempBETFNAdvancedInventoryInfo := TempBETFNAdvancedInventoryInfoGlobal;
+                    tempBETFNAdvancedInventoryInfo."Entry No." := NextEntryNo;
+                    NextEntryNo += 1;
+                    tempBETFNAdvancedInventoryInfo."Line Type" := tempBETFNAdvancedInventoryInfo."Line Type"::"Production Output Detail";
+                    tempBETFNAdvancedInventoryInfo."Line Type 2" := tempBETFNAdvancedInventoryInfo."Line Type 2"::Detail;
+                    tempBETFNAdvancedInventoryInfo.Indentation := GetIndentationDetailLines();
+                    tempBETFNAdvancedInventoryInfo."Item No." := Item."No.";
+                    tempBETFNAdvancedInventoryInfo."Vendor No." := Item."Vendor No.";
+                    tempBETFNAdvancedInventoryInfo."Item No. 2" := Item."No. 2";
+                    tempBETFNAdvancedInventoryInfo."Location Code" := BETFNAdvancedInvtInfoPRO.Location_Code;
+                    tempBETFNAdvancedInventoryInfo."Document No." := BETFNAdvancedInvtInfoPRO.Prod_Order_No;
+                    tempBETFNAdvancedInventoryInfo."Activity Date" := BETFNAdvancedInvtInfoPRO.Due_Date;
+                    tempBETFNAdvancedInventoryInfo.Text := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation) + StrSubstNo(ProdOutputTxt,
                                                                                                                          '',
-                                                                                                                         AdvancedInvInformationPRO_LQ.Prod_Order_No,
+                                                                                                                         BETFNAdvancedInvtInfoPRO.Prod_Order_No,
                                                                                                                          '',
                                                                                                                          GetVendorName(''));
 
-                    InsertDateInformation(AdvancedInventoryInformation_RTT, AdvancedInvInformationPRO_LQ.Due_Date);
-                    InsertQuantityInformation(AdvancedInventoryInformation_RTT);
-                    AdvancedInventoryInformation_RTT.Insert();
+                    InsertDateInformation(tempBETFNAdvancedInventoryInfo, BETFNAdvancedInvtInfoPRO.Due_Date);
+                    InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
+                    tempBETFNAdvancedInventoryInfo.Insert();
                 end;
         end;
     end;
 
-    procedure InsertProductionConsumption(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; GroupLocations_P: Boolean): Boolean
+    /// <summary>
+    /// Insert Production Consumption.
+    /// </summary>
+    /// <param name="tempBETFNAdvancedInventoryInfo">Temporary VAR Record "BET FN Advanced Inventory Info".</param>
+    /// <param name="NextEntryNo">VAR Integer.</param>
+    /// <param name="Item">Record Item.</param>
+    /// <param name="GroupLocations">Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
+    procedure InsertProductionConsumption(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; GroupLocations: Boolean): Boolean
     var
-        Location_LT: Record Location;
+        Location: Record Location;
     begin
-        if GroupLocations_P then begin
+        if GroupLocations then begin
 
             //### mit Lagerortgruppierung: je Lagerort einen separaten Block bilden
-            Location_LT.Reset();
-            if LocationFilter_G <> '' then
-                Location_LT.SetFilter(Code, LocationFilter_G);
+            Location.Reset();
+            if LocationFilterGlobal <> '' then
+                Location.SetFilter(Code, LocationFilterGlobal);
 
-            if Location_LT.FindSet() then
+            if Location.FindSet() then
                 repeat
-                    InsertProductionConsumptionDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, Location_LT.Code);
-                until Location_LT.Next() = 0;
+                    InsertProductionConsumptionDetail(tempBETFNAdvancedInventoryInfo, NextEntryNo, Item, Location.Code);
+                until Location.Next() = 0;
         end else
             //### ohne Lagerortgruppierung:
-            InsertProductionConsumptionDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, LocationFilter_G);
+            InsertProductionConsumptionDetail(tempBETFNAdvancedInventoryInfo, NextEntryNo, Item, LocationFilterGlobal);
     end;
 
-    local procedure InsertProductionConsumptionDetail(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; LocationFilter_P: Text[100])
+    local procedure InsertProductionConsumptionDetail(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; LocationFilter: Text[100])
     var
-        AdvancedInvInformationPRL_LQ: Query "BET FN Advanced Invt Info PRL";
-        xDocumentNo_L: Code[20];
-        xDate_L: Date;
+        BETFNAdvancedInvtInfoPRL: Query "BET FN Advanced Invt Info PRL";
+        xDocumentNo: Code[20];
+        xDate: Date;
         ProdOutputTxt: Label '%1 - Prod.Output %2 - %3 - %4', Comment = '%1, %2, %3, %4';
     begin
         //### Detailzeilen FA Verbrauch:
-        if CheckIfProductionConsumptionQuantityExist(LocationFilter_P,
-                                                      TempAdvancedInventoryInformation_GTT."Item No.",
-                                                      TempAdvancedInventoryInformation_GTT.Colour,
-                                                      TempAdvancedInventoryInformation_GTT."Size Run") then begin
-            AdvancedInvInformationPRL_LQ.SetFilter(Location_Code_Filter, LocationFilter_P);
-            AdvancedInvInformationPRL_LQ.SetRange(ItemNo_Filter, TempAdvancedInventoryInformation_GTT."Item No.");
-            AdvancedInvInformationPRL_LQ.SetRange(Colour_Filter, TempAdvancedInventoryInformation_GTT.Colour);
-            AdvancedInvInformationPRL_LQ.SetRange(Size_Run_Filter, TempAdvancedInventoryInformation_GTT."Size Run");
-            AdvancedInvInformationPRL_LQ.SetFilter(RemainingQtyBase_Filter, '>0');
-            AdvancedInvInformationPRL_LQ.Open();
+        if CheckIfProductionConsumptionQuantityExist(LocationFilter,
+                                                      TempBETFNAdvancedInventoryInfoGlobal."Item No.",
+                                                      TempBETFNAdvancedInventoryInfoGlobal.Colour,
+                                                      TempBETFNAdvancedInventoryInfoGlobal."Size Run") then begin
+            BETFNAdvancedInvtInfoPRL.SetFilter(Location_Code_Filter, LocationFilter);
+            BETFNAdvancedInvtInfoPRL.SetRange(ItemNo_Filter, TempBETFNAdvancedInventoryInfoGlobal."Item No.");
+            BETFNAdvancedInvtInfoPRL.SetRange(Colour_Filter, TempBETFNAdvancedInventoryInfoGlobal.Colour);
+            BETFNAdvancedInvtInfoPRL.SetRange(Size_Run_Filter, TempBETFNAdvancedInventoryInfoGlobal."Size Run");
+            BETFNAdvancedInvtInfoPRL.SetFilter(RemainingQtyBase_Filter, '>0');
+            BETFNAdvancedInvtInfoPRL.Open();
 
-            while AdvancedInvInformationPRL_LQ.Read() do
-                if (xDocumentNo_L <> AdvancedInvInformationPRL_LQ.Prod_Order_No)
-                  or (xDate_L <> AdvancedInvInformationPRL_LQ.Due_Date) then begin
-                    xDocumentNo_L := AdvancedInvInformationPRL_LQ.Prod_Order_No;
-                    xDate_L := AdvancedInvInformationPRL_LQ.Due_Date;
+            while BETFNAdvancedInvtInfoPRL.Read() do
+                if (xDocumentNo <> BETFNAdvancedInvtInfoPRL.Prod_Order_No)
+                  or (xDate <> BETFNAdvancedInvtInfoPRL.Due_Date) then begin
+                    xDocumentNo := BETFNAdvancedInvtInfoPRL.Prod_Order_No;
+                    xDate := BETFNAdvancedInvtInfoPRL.Due_Date;
 
-                    AdvancedInventoryInformation_RTT.Init();
-                    AdvancedInventoryInformation_RTT := TempAdvancedInventoryInformation_GTT;
-                    AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
-                    NextEntryNo_R += 1;
-                    AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::"Production Consumption Detail";
-                    AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::Detail;
-                    AdvancedInventoryInformation_RTT.Indentation := GetIndentationDetailLines();
-                    AdvancedInventoryInformation_RTT."Item No." := Item_PT."No.";
-                    AdvancedInventoryInformation_RTT."Vendor No." := Item_PT."Vendor No.";
-                    AdvancedInventoryInformation_RTT."Item No. 2" := Item_PT."No. 2";
-                    AdvancedInventoryInformation_RTT."Location Code" := AdvancedInvInformationPRL_LQ.Location_Code;
-                    AdvancedInventoryInformation_RTT."Document No." := AdvancedInvInformationPRL_LQ.Prod_Order_No;
-                    AdvancedInventoryInformation_RTT."Activity Date" := AdvancedInvInformationPRL_LQ.Due_Date;
-                    AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + StrSubstNo(ProdOutputTxt,
+                    tempBETFNAdvancedInventoryInfo.Init();
+                    tempBETFNAdvancedInventoryInfo := TempBETFNAdvancedInventoryInfoGlobal;
+                    tempBETFNAdvancedInventoryInfo."Entry No." := NextEntryNo;
+                    NextEntryNo += 1;
+                    tempBETFNAdvancedInventoryInfo."Line Type" := tempBETFNAdvancedInventoryInfo."Line Type"::"Production Consumption Detail";
+                    tempBETFNAdvancedInventoryInfo."Line Type 2" := tempBETFNAdvancedInventoryInfo."Line Type 2"::Detail;
+                    tempBETFNAdvancedInventoryInfo.Indentation := GetIndentationDetailLines();
+                    tempBETFNAdvancedInventoryInfo."Item No." := Item."No.";
+                    tempBETFNAdvancedInventoryInfo."Vendor No." := Item."Vendor No.";
+                    tempBETFNAdvancedInventoryInfo."Item No. 2" := Item."No. 2";
+                    tempBETFNAdvancedInventoryInfo."Location Code" := BETFNAdvancedInvtInfoPRL.Location_Code;
+                    tempBETFNAdvancedInventoryInfo."Document No." := BETFNAdvancedInvtInfoPRL.Prod_Order_No;
+                    tempBETFNAdvancedInventoryInfo."Activity Date" := BETFNAdvancedInvtInfoPRL.Due_Date;
+                    tempBETFNAdvancedInventoryInfo.Text := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation) + StrSubstNo(ProdOutputTxt,
                                                                                                                          '',
-                                                                                                                         AdvancedInvInformationPRL_LQ.Prod_Order_No,
+                                                                                                                         BETFNAdvancedInvtInfoPRL.Prod_Order_No,
                                                                                                                          '',
                                                                                                                          GetVendorName(''));
 
-                    InsertDateInformation(AdvancedInventoryInformation_RTT, AdvancedInvInformationPRL_LQ.Due_Date);
-                    InsertQuantityInformation(AdvancedInventoryInformation_RTT);
-                    AdvancedInventoryInformation_RTT.Insert();
+                    InsertDateInformation(tempBETFNAdvancedInventoryInfo, BETFNAdvancedInvtInfoPRL.Due_Date);
+                    InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
+                    tempBETFNAdvancedInventoryInfo.Insert();
                 end;
         end;
     end;
 
-    local procedure InsertAssemblyConsumptionLines(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; GroupLocations_P: Boolean): Boolean
+    local procedure InsertAssemblyConsumptionLines(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; GroupLocations: Boolean): Boolean
     var
-        Location_LT: Record Location;
+        Location: Record Location;
     begin
         //Assembly Lines
-        if GroupLocations_P then begin
+        if GroupLocations then begin
             //### mit Lagerortgruppierung: je Lagerort einen separaten Block bilden
-            Location_LT.Reset();
-            if LocationFilter_G <> '' then
-                Location_LT.SetFilter(Code, LocationFilter_G);
+            Location.Reset();
+            if LocationFilterGlobal <> '' then
+                Location.SetFilter(Code, LocationFilterGlobal);
 
-            if Location_LT.FindSet() then
+            if Location.FindSet() then
                 repeat
-                    InsertAssemblyConsumptionLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, Location_LT.Code);
-                until Location_LT.Next() = 0;
+                    InsertAssemblyConsumptionLinesDetail(tempBETFNAdvancedInventoryInfo, NextEntryNo, Item, Location.Code);
+                until Location.Next() = 0;
         end else
             //### ohne Lagerortgruppierung:
-            InsertAssemblyConsumptionLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, LocationFilter_G);
+            InsertAssemblyConsumptionLinesDetail(tempBETFNAdvancedInventoryInfo, NextEntryNo, Item, LocationFilterGlobal);
     end;
 
-    local procedure InsertAssemblyConsumptionLinesDetail(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; LocationFilter_P: Text[100])
+    local procedure InsertAssemblyConsumptionLinesDetail(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; LocationFilter: Text[100])
     var
-        AdvancedInvInformationAC_LQ: Query "BET FN Advanced Invt Info AC";
-        xDocumentNo_L: Code[20];
+        BETFNAdvancedInvtInfoAC: Query "BET FN Advanced Invt Info AC";
+        xDocumentNo: Code[20];
         AssemblyConsumptionTxt: Label '%1 - Assembly comsumption', Comment = '%1';
     begin
         //### Montageverbrauch Detailzeilen
 
-        if CheckIfAssemblyConsumptionQuantityExist(LocationFilter_P,
-                                                  TempAdvancedInventoryInformation_GTT."Item No.",
-                                                  TempAdvancedInventoryInformation_GTT.Colour,
-                                                  TempAdvancedInventoryInformation_GTT."Size Run") then begin
-            AdvancedInvInformationAC_LQ.SetFilter(Location_Code_Filter, LocationFilter_P);
-            AdvancedInvInformationAC_LQ.SetRange(No_Filter, TempAdvancedInventoryInformation_GTT."Item No.");
-            AdvancedInvInformationAC_LQ.SetRange(Colour_Filter, TempAdvancedInventoryInformation_GTT.Colour);
-            AdvancedInvInformationAC_LQ.SetRange(Size_Run_Filter, TempAdvancedInventoryInformation_GTT."Size Run");
-            AdvancedInvInformationAC_LQ.SetFilter(Remaining_Quantity_Filter, '>0');
-            AdvancedInvInformationAC_LQ.Open();
-            while AdvancedInvInformationAC_LQ.Read() do
-                if (xDocumentNo_L <> AdvancedInvInformationAC_LQ.Document_No) then begin
-                    xDocumentNo_L := AdvancedInvInformationAC_LQ.Document_No;
+        if CheckIfAssemblyConsumptionQuantityExist(LocationFilter,
+                                                  TempBETFNAdvancedInventoryInfoGlobal."Item No.",
+                                                  TempBETFNAdvancedInventoryInfoGlobal.Colour,
+                                                  TempBETFNAdvancedInventoryInfoGlobal."Size Run") then begin
+            BETFNAdvancedInvtInfoAC.SetFilter(Location_Code_Filter, LocationFilter);
+            BETFNAdvancedInvtInfoAC.SetRange(No_Filter, TempBETFNAdvancedInventoryInfoGlobal."Item No.");
+            BETFNAdvancedInvtInfoAC.SetRange(Colour_Filter, TempBETFNAdvancedInventoryInfoGlobal.Colour);
+            BETFNAdvancedInvtInfoAC.SetRange(Size_Run_Filter, TempBETFNAdvancedInventoryInfoGlobal."Size Run");
+            BETFNAdvancedInvtInfoAC.SetFilter(Remaining_Quantity_Filter, '>0');
+            BETFNAdvancedInvtInfoAC.Open();
+            while BETFNAdvancedInvtInfoAC.Read() do
+                if (xDocumentNo <> BETFNAdvancedInvtInfoAC.Document_No) then begin
+                    xDocumentNo := BETFNAdvancedInvtInfoAC.Document_No;
 
                     //### Montagedetails
-                    AdvancedInventoryInformation_RTT.Init();
-                    AdvancedInventoryInformation_RTT := TempAdvancedInventoryInformation_GTT;
-                    AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
-                    NextEntryNo_R += 1;
-                    AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::"Assembly Cons. Detail";
-                    AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::Detail;
-                    AdvancedInventoryInformation_RTT.Indentation := GetIndentationDetailLines();
-                    AdvancedInventoryInformation_RTT."Item No." := Item_PT."No.";
-                    AdvancedInventoryInformation_RTT."Vendor No." := Item_PT."Vendor No.";
-                    AdvancedInventoryInformation_RTT."Item No. 2" := Item_PT."No. 2";
-                    AdvancedInventoryInformation_RTT."Location Code" := AdvancedInvInformationAC_LQ.Location_Code;
-                    AdvancedInventoryInformation_RTT."Document No." := AdvancedInvInformationAC_LQ.Document_No;
+                    tempBETFNAdvancedInventoryInfo.Init();
+                    tempBETFNAdvancedInventoryInfo := TempBETFNAdvancedInventoryInfoGlobal;
+                    tempBETFNAdvancedInventoryInfo."Entry No." := NextEntryNo;
+                    NextEntryNo += 1;
+                    tempBETFNAdvancedInventoryInfo."Line Type" := tempBETFNAdvancedInventoryInfo."Line Type"::"Assembly Cons. Detail";
+                    tempBETFNAdvancedInventoryInfo."Line Type 2" := tempBETFNAdvancedInventoryInfo."Line Type 2"::Detail;
+                    tempBETFNAdvancedInventoryInfo.Indentation := GetIndentationDetailLines();
+                    tempBETFNAdvancedInventoryInfo."Item No." := Item."No.";
+                    tempBETFNAdvancedInventoryInfo."Vendor No." := Item."Vendor No.";
+                    tempBETFNAdvancedInventoryInfo."Item No. 2" := Item."No. 2";
+                    tempBETFNAdvancedInventoryInfo."Location Code" := BETFNAdvancedInvtInfoAC.Location_Code;
+                    tempBETFNAdvancedInventoryInfo."Document No." := BETFNAdvancedInvtInfoAC.Document_No;
 
-                    AdvancedInventoryInformation_RTT."Activity Date" := AdvancedInvInformationAC_LQ.Due_Date;
-                    AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation)
-                                                               + StrSubstNo(AssemblyConsumptionTxt, AdvancedInvInformationAC_LQ.Document_No);
+                    tempBETFNAdvancedInventoryInfo."Activity Date" := BETFNAdvancedInvtInfoAC.Due_Date;
+                    tempBETFNAdvancedInventoryInfo.Text := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation)
+                                                               + StrSubstNo(AssemblyConsumptionTxt, BETFNAdvancedInvtInfoAC.Document_No);
 
-                    InsertDateInformation(AdvancedInventoryInformation_RTT, AdvancedInvInformationAC_LQ.Due_Date);
+                    InsertDateInformation(tempBETFNAdvancedInventoryInfo, BETFNAdvancedInvtInfoAC.Due_Date);
 
-                    InsertQuantityInformation(AdvancedInventoryInformation_RTT);
-                    AdvancedInventoryInformation_RTT.Insert();
+                    InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
+                    tempBETFNAdvancedInventoryInfo.Insert();
                 end;
         end;
     end;
 
-    procedure InsertAssemblyOutputLines(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; GroupLocations_P: Boolean): Boolean
+    /// <summary>
+    /// Insert Assembly Output Lines.
+    /// </summary>
+    /// <param name="tempBETFNAdvancedInventoryInfo">Temporary VAR Record "BET FN Advanced Inventory Info".</param>
+    /// <param name="NextEntryNo">VAR Integer.</param>
+    /// <param name="Item">Record Item.</param>
+    /// <param name="GroupLocations">Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
+    procedure InsertAssemblyOutputLines(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; GroupLocations: Boolean): Boolean
     var
-        Location_LT: Record Location;
+        Location: Record Location;
     begin
         //Assembly Header
 
-        if GroupLocations_P then begin
+        if GroupLocations then begin
 
             //### mit Lagerortgruppierung: je Lagerort einen separaten Block bilden
-            Location_LT.Reset();
-            if LocationFilter_G <> '' then
-                Location_LT.SetFilter(Code, LocationFilter_G);
+            Location.Reset();
+            if LocationFilterGlobal <> '' then
+                Location.SetFilter(Code, LocationFilterGlobal);
 
-            if Location_LT.FindSet() then
+            if Location.FindSet() then
                 repeat
-                    InsertAssemblyOutputLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, Location_LT.Code);
-                until Location_LT.Next() = 0;
+                    InsertAssemblyOutputLinesDetail(tempBETFNAdvancedInventoryInfo, NextEntryNo, Item, Location.Code);
+                until Location.Next() = 0;
         end else
             //### ohne Lagerortgruppierung:
-            InsertAssemblyOutputLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, LocationFilter_G);
+            InsertAssemblyOutputLinesDetail(tempBETFNAdvancedInventoryInfo, NextEntryNo, Item, LocationFilterGlobal);
     end;
 
-    local procedure InsertAssemblyOutputLinesDetail(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; LocationFilter_P: Text[100])
+    local procedure InsertAssemblyOutputLinesDetail(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; LocationFilter: Text[100])
     var
-        AdvancedInvInformationAO_LQ: Query "BET FN Advanced Invt Info AO";
-        xDocumentNo_L: Code[20];
-        xDate_L: Date;
+        BETFNAdvancedInvtInfoAO: Query "BET FN Advanced Invt Info AO";
+        xDocumentNo: Code[20];
+        xDate: Date;
         AssemblyOutputTxt: Label '%1 - Assembly Output', Comment = '%1';
     begin
         //### Montagezugänge
 
-        if CheckIfAssemblyOutputQuantityExist(LocationFilter_P,
-                                              TempAdvancedInventoryInformation_GTT."Item No.",
-                                              TempAdvancedInventoryInformation_GTT.Colour,
-                                              TempAdvancedInventoryInformation_GTT."Size Run") then begin
-            AdvancedInvInformationAO_LQ.SetFilter(Location_Code_Filter, LocationFilter_P);
-            AdvancedInvInformationAO_LQ.SetRange(ItemNo_Filter, TempAdvancedInventoryInformation_GTT."Item No.");
-            AdvancedInvInformationAO_LQ.SetRange(Colour_Filter, TempAdvancedInventoryInformation_GTT.Colour);
-            AdvancedInvInformationAO_LQ.SetRange(Size_Run_Filter, TempAdvancedInventoryInformation_GTT."Size Run");
-            AdvancedInvInformationAO_LQ.SetFilter(Remaining_Quantity_Filter, '>0');
-            AdvancedInvInformationAO_LQ.Open();
+        if CheckIfAssemblyOutputQuantityExist(LocationFilter,
+                                              TempBETFNAdvancedInventoryInfoGlobal."Item No.",
+                                              TempBETFNAdvancedInventoryInfoGlobal.Colour,
+                                              TempBETFNAdvancedInventoryInfoGlobal."Size Run") then begin
+            BETFNAdvancedInvtInfoAO.SetFilter(Location_Code_Filter, LocationFilter);
+            BETFNAdvancedInvtInfoAO.SetRange(ItemNo_Filter, TempBETFNAdvancedInventoryInfoGlobal."Item No.");
+            BETFNAdvancedInvtInfoAO.SetRange(Colour_Filter, TempBETFNAdvancedInventoryInfoGlobal.Colour);
+            BETFNAdvancedInvtInfoAO.SetRange(Size_Run_Filter, TempBETFNAdvancedInventoryInfoGlobal."Size Run");
+            BETFNAdvancedInvtInfoAO.SetFilter(Remaining_Quantity_Filter, '>0');
+            BETFNAdvancedInvtInfoAO.Open();
 
-            while AdvancedInvInformationAO_LQ.Read() do
+            while BETFNAdvancedInvtInfoAO.Read() do
 
-                if (xDocumentNo_L <> AdvancedInvInformationAO_LQ.Document_No)
-                  or (xDate_L <> AdvancedInvInformationAO_LQ.Due_Date) then begin
-                    xDocumentNo_L := AdvancedInvInformationAO_LQ.Document_No;
-                    xDate_L := AdvancedInvInformationAO_LQ.Due_Date;
+                if (xDocumentNo <> BETFNAdvancedInvtInfoAO.Document_No)
+                  or (xDate <> BETFNAdvancedInvtInfoAO.Due_Date) then begin
+                    xDocumentNo := BETFNAdvancedInvtInfoAO.Document_No;
+                    xDate := BETFNAdvancedInvtInfoAO.Due_Date;
 
-                    AdvancedInventoryInformation_RTT.Init();
-                    AdvancedInventoryInformation_RTT := TempAdvancedInventoryInformation_GTT;
-                    AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
-                    NextEntryNo_R += 1;
-                    AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::"Assembly Output Detail";
-                    AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::Detail;
-                    AdvancedInventoryInformation_RTT.Indentation := GetIndentationDetailLines();
-                    AdvancedInventoryInformation_RTT."Item No." := Item_PT."No.";
-                    AdvancedInventoryInformation_RTT."Vendor No." := Item_PT."Vendor No."; //BEDAV SCH BL 15.01.2016
-                    AdvancedInventoryInformation_RTT."Item No. 2" := Item_PT."No. 2";
-                    AdvancedInventoryInformation_RTT."Location Code" := AdvancedInvInformationAO_LQ.Location_Code;
-                    AdvancedInventoryInformation_RTT."Document No." := AdvancedInvInformationAO_LQ.Document_No;
-                    AdvancedInventoryInformation_RTT."Activity Date" := AdvancedInvInformationAO_LQ.Due_Date;
-                    AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation)
-                                                               + StrSubstNo(AssemblyOutputTxt, AdvancedInvInformationAO_LQ.Document_No);
+                    tempBETFNAdvancedInventoryInfo.Init();
+                    tempBETFNAdvancedInventoryInfo := TempBETFNAdvancedInventoryInfoGlobal;
+                    tempBETFNAdvancedInventoryInfo."Entry No." := NextEntryNo;
+                    NextEntryNo += 1;
+                    tempBETFNAdvancedInventoryInfo."Line Type" := tempBETFNAdvancedInventoryInfo."Line Type"::"Assembly Output Detail";
+                    tempBETFNAdvancedInventoryInfo."Line Type 2" := tempBETFNAdvancedInventoryInfo."Line Type 2"::Detail;
+                    tempBETFNAdvancedInventoryInfo.Indentation := GetIndentationDetailLines();
+                    tempBETFNAdvancedInventoryInfo."Item No." := Item."No.";
+                    tempBETFNAdvancedInventoryInfo."Vendor No." := Item."Vendor No."; //BEDAV SCH BL 15.01.2016
+                    tempBETFNAdvancedInventoryInfo."Item No. 2" := Item."No. 2";
+                    tempBETFNAdvancedInventoryInfo."Location Code" := BETFNAdvancedInvtInfoAO.Location_Code;
+                    tempBETFNAdvancedInventoryInfo."Document No." := BETFNAdvancedInvtInfoAO.Document_No;
+                    tempBETFNAdvancedInventoryInfo."Activity Date" := BETFNAdvancedInvtInfoAO.Due_Date;
+                    tempBETFNAdvancedInventoryInfo.Text := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation)
+                                                               + StrSubstNo(AssemblyOutputTxt, BETFNAdvancedInvtInfoAO.Document_No);
 
-                    InsertDateInformation(AdvancedInventoryInformation_RTT, AdvancedInvInformationAO_LQ.Due_Date);
-                    InsertQuantityInformation(AdvancedInventoryInformation_RTT);
-                    AdvancedInventoryInformation_RTT.Insert();
+                    InsertDateInformation(tempBETFNAdvancedInventoryInfo, BETFNAdvancedInvtInfoAO.Due_Date);
+                    InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
+                    tempBETFNAdvancedInventoryInfo.Insert();
                 end;
         end;
     end;
 
-    local procedure InsertTransferShipmentLines(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; GroupLocations_P: Boolean): Boolean
+    local procedure InsertTransferShipmentLines(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; GroupLocations: Boolean): Boolean
     var
-        Location_LT: Record Location;
+        Location: Record Location;
     begin
         //Umlagerungsausgänge
 
-        if GroupLocations_P then begin
+        if GroupLocations then begin
 
             //### mit Lagerortgruppierung: je Lagerort einen separaten Block bilden
-            Location_LT.Reset();
-            if LocationFilter_G <> '' then
-                Location_LT.SetFilter(Code, LocationFilter_G);
+            Location.Reset();
+            if LocationFilterGlobal <> '' then
+                Location.SetFilter(Code, LocationFilterGlobal);
 
-            if Location_LT.FindSet() then
+            if Location.FindSet() then
                 repeat
-                    InsertTransferShipmentLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, Location_LT.Code);
-                until Location_LT.Next() = 0;
+                    InsertTransferShipmentLinesDetail(tempBETFNAdvancedInventoryInfo, NextEntryNo, Item, Location.Code);
+                until Location.Next() = 0;
         end else
             //### ohne Lagerortgruppierung:
-            InsertTransferShipmentLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, LocationFilter_G);
+            InsertTransferShipmentLinesDetail(tempBETFNAdvancedInventoryInfo, NextEntryNo, Item, LocationFilterGlobal);
     end;
 
-    local procedure InsertTransferShipmentLinesDetail(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; LocationFilter_P: Text[100])
+    local procedure InsertTransferShipmentLinesDetail(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; LocationFilter: Text[100])
     var
-        AdvancedInvInformationTR_LQ: Query "BET FN Advanced Invt Info TR";
-        xDocumentNo_L: Code[20];
-        xDate_L: Date;
+        BETFNAdvancedInvtInfoTR: Query "BET FN Advanced Invt Info TR";
+        xDocumentNo: Code[20];
+        xDate: Date;
         TransferShipmentTxt: Label '%1 - Transfer Shipment', Comment = '%1';
     begin
         //### Funktion erstellt nur Detailzeilen (mit KW und Belegnummern); die Summenzeilen werden erst später eingefügt
-        if CheckIfTransferShipmentQuantityExist(LocationFilter_P,
-                                                TempAdvancedInventoryInformation_GTT."Item No.",
-                                                TempAdvancedInventoryInformation_GTT.Colour,
-                                                TempAdvancedInventoryInformation_GTT."Size Run") then begin
-            AdvancedInvInformationTR_LQ.SetFilter(From_Location_Filter, LocationFilter_P);
-            AdvancedInvInformationTR_LQ.SetRange(ItemNo_Filter, TempAdvancedInventoryInformation_GTT."Item No.");
-            AdvancedInvInformationTR_LQ.SetRange(Colour_Filter, TempAdvancedInventoryInformation_GTT.Colour);
-            AdvancedInvInformationTR_LQ.SetRange(Size_Run_Filter, TempAdvancedInventoryInformation_GTT."Size Run");
-            AdvancedInvInformationTR_LQ.SetFilter(Outstanding_Quantity_Filter, '>0');
-            AdvancedInvInformationTR_LQ.Open();
+        if CheckIfTransferShipmentQuantityExist(LocationFilter,
+                                                TempBETFNAdvancedInventoryInfoGlobal."Item No.",
+                                                TempBETFNAdvancedInventoryInfoGlobal.Colour,
+                                                TempBETFNAdvancedInventoryInfoGlobal."Size Run") then begin
+            BETFNAdvancedInvtInfoTR.SetFilter(From_Location_Filter, LocationFilter);
+            BETFNAdvancedInvtInfoTR.SetRange(ItemNo_Filter, TempBETFNAdvancedInventoryInfoGlobal."Item No.");
+            BETFNAdvancedInvtInfoTR.SetRange(Colour_Filter, TempBETFNAdvancedInventoryInfoGlobal.Colour);
+            BETFNAdvancedInvtInfoTR.SetRange(Size_Run_Filter, TempBETFNAdvancedInventoryInfoGlobal."Size Run");
+            BETFNAdvancedInvtInfoTR.SetFilter(Outstanding_Quantity_Filter, '>0');
+            BETFNAdvancedInvtInfoTR.Open();
 
-            while AdvancedInvInformationTR_LQ.Read() do
+            while BETFNAdvancedInvtInfoTR.Read() do
 
-                if (xDocumentNo_L <> AdvancedInvInformationTR_LQ.Document_No)
-                  or (xDate_L <> AdvancedInvInformationTR_LQ.Shipment_Date) then begin
-                    xDocumentNo_L := AdvancedInvInformationTR_LQ.Document_No;
-                    xDate_L := AdvancedInvInformationTR_LQ.Shipment_Date;
+                if (xDocumentNo <> BETFNAdvancedInvtInfoTR.Document_No)
+                  or (xDate <> BETFNAdvancedInvtInfoTR.Shipment_Date) then begin
+                    xDocumentNo := BETFNAdvancedInvtInfoTR.Document_No;
+                    xDate := BETFNAdvancedInvtInfoTR.Shipment_Date;
 
                     //### Detailzeilen (Belege):
-                    AdvancedInventoryInformation_RTT.Init();
-                    AdvancedInventoryInformation_RTT := TempAdvancedInventoryInformation_GTT;
-                    AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
-                    NextEntryNo_R += 1;
-                    AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::"Transfer Shipment Detail";
-                    AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::Detail;
-                    AdvancedInventoryInformation_RTT.Indentation := GetIndentationDetailLines();
-                    AdvancedInventoryInformation_RTT."Item No." := Item_PT."No.";
-                    AdvancedInventoryInformation_RTT."Vendor No." := Item_PT."Vendor No."; //BEDAV SCH BL 15.01.2016
-                    AdvancedInventoryInformation_RTT."Item No. 2" := Item_PT."No. 2";
-                    AdvancedInventoryInformation_RTT."Location Code" := AdvancedInvInformationTR_LQ.Transfer_from_Code;
-                    AdvancedInventoryInformation_RTT."Document No." := AdvancedInvInformationTR_LQ.Document_No;
-                    AdvancedInventoryInformation_RTT."Activity Date" := AdvancedInvInformationTR_LQ.Shipment_Date;
-                    AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation)
-                                                             + StrSubstNo(TransferShipmentTxt, AdvancedInvInformationTR_LQ.Document_No);
-                    InsertDateInformation(AdvancedInventoryInformation_RTT, AdvancedInvInformationTR_LQ.Shipment_Date);
-                    InsertQuantityInformation(AdvancedInventoryInformation_RTT);
-                    AdvancedInventoryInformation_RTT.Insert();
+                    tempBETFNAdvancedInventoryInfo.Init();
+                    tempBETFNAdvancedInventoryInfo := TempBETFNAdvancedInventoryInfoGlobal;
+                    tempBETFNAdvancedInventoryInfo."Entry No." := NextEntryNo;
+                    NextEntryNo += 1;
+                    tempBETFNAdvancedInventoryInfo."Line Type" := tempBETFNAdvancedInventoryInfo."Line Type"::"Transfer Shipment Detail";
+                    tempBETFNAdvancedInventoryInfo."Line Type 2" := tempBETFNAdvancedInventoryInfo."Line Type 2"::Detail;
+                    tempBETFNAdvancedInventoryInfo.Indentation := GetIndentationDetailLines();
+                    tempBETFNAdvancedInventoryInfo."Item No." := Item."No.";
+                    tempBETFNAdvancedInventoryInfo."Vendor No." := Item."Vendor No."; //BEDAV SCH BL 15.01.2016
+                    tempBETFNAdvancedInventoryInfo."Item No. 2" := Item."No. 2";
+                    tempBETFNAdvancedInventoryInfo."Location Code" := BETFNAdvancedInvtInfoTR.Transfer_from_Code;
+                    tempBETFNAdvancedInventoryInfo."Document No." := BETFNAdvancedInvtInfoTR.Document_No;
+                    tempBETFNAdvancedInventoryInfo."Activity Date" := BETFNAdvancedInvtInfoTR.Shipment_Date;
+                    tempBETFNAdvancedInventoryInfo.Text := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation)
+                                                             + StrSubstNo(TransferShipmentTxt, BETFNAdvancedInvtInfoTR.Document_No);
+                    InsertDateInformation(tempBETFNAdvancedInventoryInfo, BETFNAdvancedInvtInfoTR.Shipment_Date);
+                    InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
+                    tempBETFNAdvancedInventoryInfo.Insert();
                 end;
         end;
     end;
 
-    local procedure InsertTransferReceiptLines(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; GroupLocations_P: Boolean): Boolean
+    local procedure InsertTransferReceiptLines(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; GroupLocations: Boolean): Boolean
     var
-        Location_LT: Record Location;
+        Location: Record Location;
     begin
         //Umlagerungseingänge
 
-        if GroupLocations_P then begin
+        if GroupLocations then begin
 
             //### mit Lagerortgruppierung: je Lagerort einen separaten Block bilden
-            Location_LT.Reset();
-            if LocationFilter_G <> '' then
-                Location_LT.SetFilter(Code, LocationFilter_G);
+            Location.Reset();
+            if LocationFilterGlobal <> '' then
+                Location.SetFilter(Code, LocationFilterGlobal);
 
-            if Location_LT.FindSet() then
+            if Location.FindSet() then
                 repeat
-                    InsertTransferReceiptLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, Location_LT.Code);
-                until Location_LT.Next() = 0;
+                    InsertTransferReceiptLinesDetail(tempBETFNAdvancedInventoryInfo, NextEntryNo, Item, Location.Code);
+                until Location.Next() = 0;
         end else
             //### ohne Lagerortgruppierung:
-            InsertTransferReceiptLinesDetail(AdvancedInventoryInformation_RTT, NextEntryNo_R, Item_PT, LocationFilter_G);
+            InsertTransferReceiptLinesDetail(tempBETFNAdvancedInventoryInfo, NextEntryNo, Item, LocationFilterGlobal);
     end;
 
-    local procedure InsertTransferReceiptLinesDetail(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Item_PT: Record Item; LocationFilter_P: Text[100])
+    local procedure InsertTransferReceiptLinesDetail(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; LocationFilter: Text[100])
     var
-        AdvancedInvInformationTR_LQ: Query "BET FN Advanced Invt Info TR";
-        xDocumentNo_L: Code[20];
-        xDate_L: Date;
+        BETFNAdvancedInvtInfoTR: Query "BET FN Advanced Invt Info TR";
+        xDocumentNo: Code[20];
+        xDate: Date;
         TransferReceiptTxt: Label '%1 - Transfer Receipt', Comment = '%1';
     begin
         //### Funktion erstellt nur Detailzeilen (mit KW und Belegnummern);
-        if CheckIfTransferReceiptQuantityExist(LocationFilter_P,
-                                               TempAdvancedInventoryInformation_GTT."Item No.",
-                                               TempAdvancedInventoryInformation_GTT.Colour,
-                                               TempAdvancedInventoryInformation_GTT."Size Run") then begin
-            AdvancedInvInformationTR_LQ.SetFilter(To_Location_Filter, LocationFilter_P);
-            AdvancedInvInformationTR_LQ.SetRange(ItemNo_Filter, TempAdvancedInventoryInformation_GTT."Item No.");
-            AdvancedInvInformationTR_LQ.SetRange(Colour_Filter, TempAdvancedInventoryInformation_GTT.Colour);
-            AdvancedInvInformationTR_LQ.SetRange(Size_Run_Filter, TempAdvancedInventoryInformation_GTT."Size Run");
-            AdvancedInvInformationTR_LQ.SetFilter(Outstanding_Quantity_Filter, '>0');
-            AdvancedInvInformationTR_LQ.Open();
+        if CheckIfTransferReceiptQuantityExist(LocationFilter,
+                                               TempBETFNAdvancedInventoryInfoGlobal."Item No.",
+                                               TempBETFNAdvancedInventoryInfoGlobal.Colour,
+                                               TempBETFNAdvancedInventoryInfoGlobal."Size Run") then begin
+            BETFNAdvancedInvtInfoTR.SetFilter(To_Location_Filter, LocationFilter);
+            BETFNAdvancedInvtInfoTR.SetRange(ItemNo_Filter, TempBETFNAdvancedInventoryInfoGlobal."Item No.");
+            BETFNAdvancedInvtInfoTR.SetRange(Colour_Filter, TempBETFNAdvancedInventoryInfoGlobal.Colour);
+            BETFNAdvancedInvtInfoTR.SetRange(Size_Run_Filter, TempBETFNAdvancedInventoryInfoGlobal."Size Run");
+            BETFNAdvancedInvtInfoTR.SetFilter(Outstanding_Quantity_Filter, '>0');
+            BETFNAdvancedInvtInfoTR.Open();
 
-            while AdvancedInvInformationTR_LQ.Read() do
+            while BETFNAdvancedInvtInfoTR.Read() do
 
-                if (xDocumentNo_L <> AdvancedInvInformationTR_LQ.Document_No)
-                  or (xDate_L <> AdvancedInvInformationTR_LQ.Shipment_Date) then begin //### BEDAV SCH ASH 160413
+                if (xDocumentNo <> BETFNAdvancedInvtInfoTR.Document_No)
+                  or (xDate <> BETFNAdvancedInvtInfoTR.Shipment_Date) then begin //### BEDAV SCH ASH 160413
 
-                    xDocumentNo_L := AdvancedInvInformationTR_LQ.Document_No;
-                    xDate_L := AdvancedInvInformationTR_LQ.Shipment_Date;                 //### BEDAV SCH ASH 160413
+                    xDocumentNo := BETFNAdvancedInvtInfoTR.Document_No;
+                    xDate := BETFNAdvancedInvtInfoTR.Shipment_Date;                 //### BEDAV SCH ASH 160413
 
                     //### Detailzeilen (Belege):
-                    AdvancedInventoryInformation_RTT.Init();
-                    AdvancedInventoryInformation_RTT := TempAdvancedInventoryInformation_GTT;
-                    AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
-                    NextEntryNo_R += 1;
-                    AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::"Transfer Receipt Detail";
-                    AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::Detail;
-                    AdvancedInventoryInformation_RTT.Indentation := GetIndentationDetailLines();
-                    AdvancedInventoryInformation_RTT."Item No." := Item_PT."No.";
-                    AdvancedInventoryInformation_RTT."Vendor No." := Item_PT."Vendor No."; //BEDAV SCH BL 15.01.2016
-                    AdvancedInventoryInformation_RTT."Item No. 2" := Item_PT."No. 2";
-                    AdvancedInventoryInformation_RTT."Location Code" := AdvancedInvInformationTR_LQ.Transfer_to_Code;
-                    AdvancedInventoryInformation_RTT."Document No." := AdvancedInvInformationTR_LQ.Document_No;
-                    AdvancedInventoryInformation_RTT."Activity Date" := AdvancedInvInformationTR_LQ.Shipment_Date;
-                    AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation)
-                                                             + StrSubstNo(TransferReceiptTxt, AdvancedInvInformationTR_LQ.Document_No);
-                    InsertDateInformation(AdvancedInventoryInformation_RTT, AdvancedInvInformationTR_LQ.Shipment_Date);
-                    InsertQuantityInformation(AdvancedInventoryInformation_RTT);
-                    AdvancedInventoryInformation_RTT.Insert();
+                    tempBETFNAdvancedInventoryInfo.Init();
+                    tempBETFNAdvancedInventoryInfo := TempBETFNAdvancedInventoryInfoGlobal;
+                    tempBETFNAdvancedInventoryInfo."Entry No." := NextEntryNo;
+                    NextEntryNo += 1;
+                    tempBETFNAdvancedInventoryInfo."Line Type" := tempBETFNAdvancedInventoryInfo."Line Type"::"Transfer Receipt Detail";
+                    tempBETFNAdvancedInventoryInfo."Line Type 2" := tempBETFNAdvancedInventoryInfo."Line Type 2"::Detail;
+                    tempBETFNAdvancedInventoryInfo.Indentation := GetIndentationDetailLines();
+                    tempBETFNAdvancedInventoryInfo."Item No." := Item."No.";
+                    tempBETFNAdvancedInventoryInfo."Vendor No." := Item."Vendor No."; //BEDAV SCH BL 15.01.2016
+                    tempBETFNAdvancedInventoryInfo."Item No. 2" := Item."No. 2";
+                    tempBETFNAdvancedInventoryInfo."Location Code" := BETFNAdvancedInvtInfoTR.Transfer_to_Code;
+                    tempBETFNAdvancedInventoryInfo."Document No." := BETFNAdvancedInvtInfoTR.Document_No;
+                    tempBETFNAdvancedInventoryInfo."Activity Date" := BETFNAdvancedInvtInfoTR.Shipment_Date;
+                    tempBETFNAdvancedInventoryInfo.Text := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation)
+                                                             + StrSubstNo(TransferReceiptTxt, BETFNAdvancedInvtInfoTR.Document_No);
+                    InsertDateInformation(tempBETFNAdvancedInventoryInfo, BETFNAdvancedInvtInfoTR.Shipment_Date);
+                    InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
+                    tempBETFNAdvancedInventoryInfo.Insert();
                 end;
         end;
     end;
 
-    procedure InsertEmptyLine(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; Indented_P: Boolean)
+    /// <summary>
+    /// Insert Empty Line.
+    /// </summary>
+    /// <param name="tempBETFNAdvancedInventoryInfo">Temporary VAR Record "BET FN Advanced Inventory Info".</param>
+    /// <param name="NextEntryNo">VAR Integer.</param>
+    /// <param name="Indented_P">Boolean.</param>
+    [Obsolete('#30027 procedure will be removed in future updates', '23.4.')]
+    procedure InsertEmptyLine(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Indented_P: Boolean)
     // var
     // Hyphen1Txt: Label '----------';
     // Hyphen2Txt: Label '------------------------';
     begin
         exit;   //### BEDAV SCH ASH 151210 : deaktiviert
 
-        // AdvancedInventoryInformation_RTT.Init();
-        // AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
-        // NextEntryNo_R += 1;
-        // AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::Separator;
-        // AdvancedInventoryInformation_RTT."Item No." := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Item Description" := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT.Colour := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Colour Text" := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Size Run" := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Item Layout" := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo.Init();
+        // tempBETFNAdvancedInventoryInfo."Entry No." := NextEntryNo;
+        // NextEntryNo += 1;
+        // tempBETFNAdvancedInventoryInfo."Line Type" := tempBETFNAdvancedInventoryInfo."Line Type"::Separator;
+        // tempBETFNAdvancedInventoryInfo."Item No." := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation) + Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Item Description" := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation) + Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo.Colour := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation) + Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Colour Text" := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation) + Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Size Run" := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation) + Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Item Layout" := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation) + Hyphen1Txt;
 
-        // AdvancedInventoryInformation_RTT."Document No." := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Location Code" := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Document No." := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation) + Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Location Code" := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation) + Hyphen1Txt;
 
         // if Indented_P then begin
-        //     AdvancedInventoryInformation_RTT.Indentation := 1;
+        //     tempBETFNAdvancedInventoryInfo.Indentation := 1;
         // end;
-        // AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + Hyphen2Txt;
-        // AdvancedInventoryInformation_RTT."Total Quantity" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 1" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 2" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 3" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 4" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 5" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 6" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 7" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 8" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 9" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 10" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 11" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 12" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 13" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 14" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 15" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 16" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 17" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 18" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 19" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 20" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo.Text := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation) + Hyphen2Txt;
+        // tempBETFNAdvancedInventoryInfo."Total Quantity" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 1" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 2" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 3" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 4" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 5" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 6" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 7" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 8" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 9" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 10" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 11" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 12" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 13" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 14" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 15" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 16" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 17" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 18" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 19" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 20" := Hyphen1Txt;
 
         // //FN ROP 13.06.18...
-        // AdvancedInventoryInformation_RTT."Value 21" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 22" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 23" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 24" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 25" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 26" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 27" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 28" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 29" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 30" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 31" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 32" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 33" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 34" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 35" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 36" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 37" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 38" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 39" := Hyphen1Txt;
-        // AdvancedInventoryInformation_RTT."Value 40" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 21" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 22" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 23" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 24" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 25" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 26" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 27" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 28" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 29" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 30" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 31" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 32" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 33" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 34" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 35" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 36" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 37" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 38" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 39" := Hyphen1Txt;
+        // tempBETFNAdvancedInventoryInfo."Value 40" := Hyphen1Txt;
         // // ...FN ROP 13.06.18
 
-        // AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::Separator;
+        // tempBETFNAdvancedInventoryInfo."Line Type 2" := tempBETFNAdvancedInventoryInfo."Line Type 2"::Separator;
 
-        // AdvancedInventoryInformation_RTT.Insert();
+        // tempBETFNAdvancedInventoryInfo.Insert();
     end;
 
-    procedure InsertVariants(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var ItemVariant_PTT: Record "Item Variant")
+    /// <summary>
+    /// InsertVariants.
+    /// </summary>
+    /// <param name="tempBETFNAdvancedInventoryInfo">Temporary VAR Record "BET FN Advanced Inventory Info".</param>
+    /// <param name="ItemVariant">VAR Record "Item Variant".</param>
+    procedure InsertVariants(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; var ItemVariant: Record "Item Variant")
     var
-        RecordRef_LRR: RecordRef;
-        FieldRef_LFR: FieldRef;
-        FieldCounter_L: Integer;
+        RecordRef: RecordRef;
+        FieldRef: FieldRef;
+        FieldCounter: Integer;
     begin
-        ItemVariant_PTT.Reset();
-        ItemVariant_PTT.SetCurrentKey("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
-        if ItemVariant_PTT.FindSet() then begin
-            RecordRef_LRR.GetTable(AdvancedInventoryInformation_RTT);
-            FieldCounter_L := 1;
+        ItemVariant.Reset();
+        ItemVariant.SetCurrentKey("Item No.", "BET FN Colour", "BET FN Size Run", "BET FN Sequence Size");
+        if ItemVariant.FindSet() then begin
+            RecordRef.GetTable(tempBETFNAdvancedInventoryInfo);
+            FieldCounter := 1;
             repeat
 
                 //FN ROP 13.06.18...
-                FieldRef_LFR := RecordRef_LRR.Field((TempAdvancedInventoryInformation_GTT.FieldNo("Variant 1") - 1) + FieldCounter_L);
-                //statt:FieldRef_LFR := RecordRef_LRR.Field(100 + FieldCounter_L);
+                FieldRef := RecordRef.Field((TempBETFNAdvancedInventoryInfoGlobal.FieldNo("Variant 1") - 1) + FieldCounter);
+                //statt:FieldRef := RecordRef.Field(100 + FieldCounter);
                 // ...FN ROP 13.06.18
 
-                FieldRef_LFR.Value(ItemVariant_PTT.Code);
-                FieldCounter_L := FieldCounter_L + 1;
+                FieldRef.Value(ItemVariant.Code);
+                FieldCounter := FieldCounter + 1;
 
             //FN ROP 13.06.18...
-            until (ItemVariant_PTT.Next() = 0) or (FieldCounter_L > 40);
-            //statt:until (ItemVariant_PTT.Next() = 0) OR (FieldCounter_L = 20);//An dieser Stelle wäre =21 oder >20 richtig
+            until (ItemVariant.Next() = 0) or (FieldCounter > 40);
+            //statt:until (ItemVariantTT.Next() = 0) OR (FieldCounter = 20);//An dieser Stelle wäre =21 oder >20 richtig
             // ...FN ROP 13.06.18
 
-            RecordRef_LRR.SetTable(AdvancedInventoryInformation_RTT);
+            RecordRef.SetTable(tempBETFNAdvancedInventoryInfo);
         end;
     end;
 
-    procedure InsertDateInformation(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; Date_P: Date)
+    /// <summary>
+    /// Insert Date Information.
+    /// </summary>
+    /// <param name="tempBETFNAdvancedInventoryInfo">Temporary VAR Record "BET FN Advanced Inventory Info".</param>
+    /// <param name="Date">Date.</param>
+    procedure InsertDateInformation(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; Date: Date)
     var
-        NewDate_L: Date;
+        NewDate: Date;
     begin
-        if Date_P <> 0D then begin
-            AdvancedInventoryInformation_RTT."From Date" := CalcDate('<-CW>', Date_P);
-            AdvancedInventoryInformation_RTT."To Date" := CalcDate('<CW>', Date_P);
-            AdvancedInventoryInformation_RTT."Calendar Week" := Date2DWY(Date_P, 2);
-            AdvancedInventoryInformation_RTT."Calendar Year" := Date2DWY(Date_P, 3);
+        if Date <> 0D then begin
+            tempBETFNAdvancedInventoryInfo."From Date" := CalcDate('<-CW>', Date);
+            tempBETFNAdvancedInventoryInfo."To Date" := CalcDate('<CW>', Date);
+            tempBETFNAdvancedInventoryInfo."Calendar Week" := Date2DWY(Date, 2);
+            tempBETFNAdvancedInventoryInfo."Calendar Year" := Date2DWY(Date, 3);
 
             //### KW-Gruppierung für Sortierung (alte Belege müssen in kommender KW angezeigt werden):
-            if WorkDate() <= Date_P then begin
+            if WorkDate() <= Date then begin
                 //### Belegdatum liegt in Zukunft: normale Einsortierung in die KW:
-                AdvancedInventoryInformation_RTT."Calendar Week Sorting" := AdvancedInventoryInformation_RTT."Calendar Week";
-                AdvancedInventoryInformation_RTT."Calendar Year Sorting" := AdvancedInventoryInformation_RTT."Calendar Year";
+                tempBETFNAdvancedInventoryInfo."Calendar Week Sorting" := tempBETFNAdvancedInventoryInfo."Calendar Week";
+                tempBETFNAdvancedInventoryInfo."Calendar Year Sorting" := tempBETFNAdvancedInventoryInfo."Calendar Year";
             end else begin
                 //### Belegdatum liegt in Vergangenheit: Einsortierung kommende KW (Basis: WORKDATE):
-                NewDate_L := CalcDate('<+CW>', WorkDate());
-                AdvancedInventoryInformation_RTT."Calendar Week Sorting" := Date2DWY(NewDate_L, 2);
-                AdvancedInventoryInformation_RTT."Calendar Year Sorting" := Date2DWY(NewDate_L, 3);
+                NewDate := CalcDate('<+CW>', WorkDate());
+                tempBETFNAdvancedInventoryInfo."Calendar Week Sorting" := Date2DWY(NewDate, 2);
+                tempBETFNAdvancedInventoryInfo."Calendar Year Sorting" := Date2DWY(NewDate, 3);
 
                 //### Summenzeilen für alte Belege : alles bis Ende der akt. KW:
-                AdvancedInventoryInformation_RTT."From Date" := 0D;
-                AdvancedInventoryInformation_RTT."To Date" := NewDate_L;
+                tempBETFNAdvancedInventoryInfo."From Date" := 0D;
+                tempBETFNAdvancedInventoryInfo."To Date" := NewDate;
             end;
         end else begin
-            AdvancedInventoryInformation_RTT."From Date" := Date_P;
-            AdvancedInventoryInformation_RTT."To Date" := Date_P;
-            AdvancedInventoryInformation_RTT."Calendar Week" := 0;
-            AdvancedInventoryInformation_RTT."Calendar Year" := 0;
+            tempBETFNAdvancedInventoryInfo."From Date" := Date;
+            tempBETFNAdvancedInventoryInfo."To Date" := Date;
+            tempBETFNAdvancedInventoryInfo."Calendar Week" := 0;
+            tempBETFNAdvancedInventoryInfo."Calendar Year" := 0;
         end;
     end;
 
-    procedure InsertQuantityInformation(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary)
+    /// <summary>
+    /// Insert Quantity Information.
+    /// </summary>
+    /// <param name="tempBETFNAdvancedInventoryInfo">Temporary VAR Record "BET FN Advanced Inventory Info".</param>
+    procedure InsertQuantityInformation(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary)
     var
-        RecordRef_LRR: RecordRef;
-        FieldRef_LFR: FieldRef;
-        Quantity_L: Decimal;
-        TotalQuantity_L: Decimal;
-        FieldCounter_L: Integer;
-        TextVar_L: Text;
+        RecordRef: RecordRef;
+        FieldRef: FieldRef;
+        Quantity: Decimal;
+        TotalQuantity: Decimal;
+        FieldCounter: Integer;
+        TextVar: Text;
     begin
-        RecordRef_LRR.GetTable(AdvancedInventoryInformation_RTT);
-        FieldCounter_L := 1;
+        RecordRef.GetTable(tempBETFNAdvancedInventoryInfo);
+        FieldCounter := 1;
         repeat
 
             //FN ROP 13.06.18...
-            FieldRef_LFR := RecordRef_LRR.Field((AdvancedInventoryInformation_RTT.FieldNo("Variant 1") - 1) + FieldCounter_L);
-            //statt:FieldRef_LFR := RecordRef_LRR.Field(100 + FieldCounter_L);
+            FieldRef := RecordRef.Field((tempBETFNAdvancedInventoryInfo.FieldNo("Variant 1") - 1) + FieldCounter);
+            //statt:FieldRef := RecordRef.Field(100 + FieldCounter);
             // ...FN ROP 13.06.18
 
-            if Format(FieldRef_LFR.Value()) <> '' then begin
+            if Format(FieldRef.Value()) <> '' then begin
 
-                TextVar_L := Format(FieldRef_LFR.Value());
+                TextVar := Format(FieldRef.Value());
 
-                case AdvancedInventoryInformation_RTT."Line Type" of
-                    AdvancedInventoryInformation_RTT."Line Type"::Inventory:
+                case tempBETFNAdvancedInventoryInfo."Line Type" of
+                    tempBETFNAdvancedInventoryInfo."Line Type"::Inventory:
 
-                        CalculateInventory(LocationFilter_G,
-                                            AdvancedInventoryInformation_RTT."Item No.",
-                                            Format(FieldRef_LFR.Value()),
-                                            Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::Location:
+                        CalculateInventory(LocationFilterGlobal,
+                                            tempBETFNAdvancedInventoryInfo."Item No.",
+                                            Format(FieldRef.Value()),
+                                            Quantity);
+                    tempBETFNAdvancedInventoryInfo."Line Type"::Location:
 
-                        CalculateInventory(AdvancedInventoryInformation_RTT."Location Code",
-                                            AdvancedInventoryInformation_RTT."Item No.",
-                                            Format(FieldRef_LFR.Value()),
-                                            Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Sales Order":
+                        CalculateInventory(tempBETFNAdvancedInventoryInfo."Location Code",
+                                            tempBETFNAdvancedInventoryInfo."Item No.",
+                                            Format(FieldRef.Value()),
+                                            Quantity);
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Sales Order":
 
-                        CalculateSalesQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                        CalculateSalesQuantity(tempBETFNAdvancedInventoryInfo."Location Code",
                                                 '',
-                                                AdvancedInventoryInformation_RTT."Item No.",
-                                                Format(FieldRef_LFR.Value()),
-                                                AdvancedInventoryInformation_RTT."From Date",
-                                                AdvancedInventoryInformation_RTT."To Date",
-                                                Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Sales Order Detail":
+                                                tempBETFNAdvancedInventoryInfo."Item No.",
+                                                Format(FieldRef.Value()),
+                                                tempBETFNAdvancedInventoryInfo."From Date",
+                                                tempBETFNAdvancedInventoryInfo."To Date",
+                                                Quantity);
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Sales Order Detail":
 
-                        CalculateSalesQuantity(AdvancedInventoryInformation_RTT."Location Code",
-                                                AdvancedInventoryInformation_RTT."Document No.",
-                                                AdvancedInventoryInformation_RTT."Item No.",
-                                                Format(FieldRef_LFR.Value()),
-                                                AdvancedInventoryInformation_RTT."From Date",
-                                                AdvancedInventoryInformation_RTT."To Date",
-                                                Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Purchase Order":
+                        CalculateSalesQuantity(tempBETFNAdvancedInventoryInfo."Location Code",
+                                                tempBETFNAdvancedInventoryInfo."Document No.",
+                                                tempBETFNAdvancedInventoryInfo."Item No.",
+                                                Format(FieldRef.Value()),
+                                                tempBETFNAdvancedInventoryInfo."From Date",
+                                                tempBETFNAdvancedInventoryInfo."To Date",
+                                                Quantity);
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Purchase Order":
 
-                        CalculatePurchaseQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                        CalculatePurchaseQuantity(tempBETFNAdvancedInventoryInfo."Location Code",
                                                     '',
-                                                    AdvancedInventoryInformation_RTT."Item No.",
-                                                    Format(FieldRef_LFR.Value()),
-                                                    AdvancedInventoryInformation_RTT."From Date",
-                                                    AdvancedInventoryInformation_RTT."To Date",
-                                                    Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Purchase Order Detail":
+                                                    tempBETFNAdvancedInventoryInfo."Item No.",
+                                                    Format(FieldRef.Value()),
+                                                    tempBETFNAdvancedInventoryInfo."From Date",
+                                                    tempBETFNAdvancedInventoryInfo."To Date",
+                                                    Quantity);
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Purchase Order Detail":
 
-                        CalculatePurchaseQuantity(AdvancedInventoryInformation_RTT."Location Code",
-                                                    AdvancedInventoryInformation_RTT."Document No.",
-                                                    AdvancedInventoryInformation_RTT."Item No.",
-                                                    Format(FieldRef_LFR.Value()),
-                                                    AdvancedInventoryInformation_RTT."From Date",
-                                                    AdvancedInventoryInformation_RTT."To Date",
-                                                    Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Assembly Output":
+                        CalculatePurchaseQuantity(tempBETFNAdvancedInventoryInfo."Location Code",
+                                                    tempBETFNAdvancedInventoryInfo."Document No.",
+                                                    tempBETFNAdvancedInventoryInfo."Item No.",
+                                                    Format(FieldRef.Value()),
+                                                    tempBETFNAdvancedInventoryInfo."From Date",
+                                                    tempBETFNAdvancedInventoryInfo."To Date",
+                                                    Quantity);
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Assembly Output":
 
-                        CalculateAssemblyOutputQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                        CalculateAssemblyOutputQuantity(tempBETFNAdvancedInventoryInfo."Location Code",
                                                         '',
-                                                        AdvancedInventoryInformation_RTT."Item No.",
-                                                        Format(FieldRef_LFR.Value()),
-                                                        AdvancedInventoryInformation_RTT."From Date",
-                                                        AdvancedInventoryInformation_RTT."To Date",
-                                                        Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Assembly Output Detail":
+                                                        tempBETFNAdvancedInventoryInfo."Item No.",
+                                                        Format(FieldRef.Value()),
+                                                        tempBETFNAdvancedInventoryInfo."From Date",
+                                                        tempBETFNAdvancedInventoryInfo."To Date",
+                                                        Quantity);
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Assembly Output Detail":
 
-                        CalculateAssemblyOutputQuantity(AdvancedInventoryInformation_RTT."Location Code",
-                                                        AdvancedInventoryInformation_RTT."Document No.",
-                                                        AdvancedInventoryInformation_RTT."Item No.",
-                                                        Format(FieldRef_LFR.Value()),
-                                                        AdvancedInventoryInformation_RTT."From Date",
-                                                        AdvancedInventoryInformation_RTT."To Date",
-                                                        Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Transfer Shipment":
+                        CalculateAssemblyOutputQuantity(tempBETFNAdvancedInventoryInfo."Location Code",
+                                                        tempBETFNAdvancedInventoryInfo."Document No.",
+                                                        tempBETFNAdvancedInventoryInfo."Item No.",
+                                                        Format(FieldRef.Value()),
+                                                        tempBETFNAdvancedInventoryInfo."From Date",
+                                                        tempBETFNAdvancedInventoryInfo."To Date",
+                                                        Quantity);
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Transfer Shipment":
 
-                        CalculateTransferShipmentQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                        CalculateTransferShipmentQuantity(tempBETFNAdvancedInventoryInfo."Location Code",
                                                             '',
-                                                            AdvancedInventoryInformation_RTT."Item No.",
-                                                            Format(FieldRef_LFR.Value()),
-                                                            AdvancedInventoryInformation_RTT."From Date",
-                                                            AdvancedInventoryInformation_RTT."To Date",
-                                                            Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Transfer Shipment Detail":
+                                                            tempBETFNAdvancedInventoryInfo."Item No.",
+                                                            Format(FieldRef.Value()),
+                                                            tempBETFNAdvancedInventoryInfo."From Date",
+                                                            tempBETFNAdvancedInventoryInfo."To Date",
+                                                            Quantity);
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Transfer Shipment Detail":
 
-                        CalculateTransferShipmentQuantity(AdvancedInventoryInformation_RTT."Location Code",
-                                                            AdvancedInventoryInformation_RTT."Document No.",
-                                                            AdvancedInventoryInformation_RTT."Item No.",
-                                                            Format(FieldRef_LFR.Value()),
-                                                            AdvancedInventoryInformation_RTT."From Date",
-                                                            AdvancedInventoryInformation_RTT."To Date",
-                                                            Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Transfer Receipt":
+                        CalculateTransferShipmentQuantity(tempBETFNAdvancedInventoryInfo."Location Code",
+                                                            tempBETFNAdvancedInventoryInfo."Document No.",
+                                                            tempBETFNAdvancedInventoryInfo."Item No.",
+                                                            Format(FieldRef.Value()),
+                                                            tempBETFNAdvancedInventoryInfo."From Date",
+                                                            tempBETFNAdvancedInventoryInfo."To Date",
+                                                            Quantity);
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Transfer Receipt":
 
-                        CalculateTransferReceiptQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                        CalculateTransferReceiptQuantity(tempBETFNAdvancedInventoryInfo."Location Code",
                                                             '',
-                                                            AdvancedInventoryInformation_RTT."Item No.",
-                                                            Format(FieldRef_LFR.Value()),
-                                                            AdvancedInventoryInformation_RTT."From Date",
-                                                            AdvancedInventoryInformation_RTT."To Date",
-                                                            Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Transfer Receipt Detail":
+                                                            tempBETFNAdvancedInventoryInfo."Item No.",
+                                                            Format(FieldRef.Value()),
+                                                            tempBETFNAdvancedInventoryInfo."From Date",
+                                                            tempBETFNAdvancedInventoryInfo."To Date",
+                                                            Quantity);
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Transfer Receipt Detail":
 
-                        CalculateTransferReceiptQuantity(AdvancedInventoryInformation_RTT."Location Code",
-                                                            AdvancedInventoryInformation_RTT."Document No.",
-                                                            AdvancedInventoryInformation_RTT."Item No.",
-                                                            Format(FieldRef_LFR.Value()),
-                                                            AdvancedInventoryInformation_RTT."From Date",
-                                                            AdvancedInventoryInformation_RTT."To Date",
-                                                            Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Assembly Cons.":
+                        CalculateTransferReceiptQuantity(tempBETFNAdvancedInventoryInfo."Location Code",
+                                                            tempBETFNAdvancedInventoryInfo."Document No.",
+                                                            tempBETFNAdvancedInventoryInfo."Item No.",
+                                                            Format(FieldRef.Value()),
+                                                            tempBETFNAdvancedInventoryInfo."From Date",
+                                                            tempBETFNAdvancedInventoryInfo."To Date",
+                                                            Quantity);
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Assembly Cons.":
 
-                        CalculateAssemblyConsumptionQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                        CalculateAssemblyConsumptionQuantity(tempBETFNAdvancedInventoryInfo."Location Code",
                                                                         '',
-                                                                        AdvancedInventoryInformation_RTT."Item No.",
-                                                                        Format(FieldRef_LFR.Value()),
-                                                                        AdvancedInventoryInformation_RTT."From Date",
-                                                                        AdvancedInventoryInformation_RTT."To Date",
-                                                                        Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Assembly Cons. Detail":
+                                                                        tempBETFNAdvancedInventoryInfo."Item No.",
+                                                                        Format(FieldRef.Value()),
+                                                                        tempBETFNAdvancedInventoryInfo."From Date",
+                                                                        tempBETFNAdvancedInventoryInfo."To Date",
+                                                                        Quantity);
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Assembly Cons. Detail":
 
-                        CalculateAssemblyConsumptionQuantity(AdvancedInventoryInformation_RTT."Location Code",
-                                                                        AdvancedInventoryInformation_RTT."Document No.",
-                                                                        AdvancedInventoryInformation_RTT."Item No.",
-                                                                        Format(FieldRef_LFR.Value()),
-                                                                        AdvancedInventoryInformation_RTT."From Date",
-                                                                        AdvancedInventoryInformation_RTT."To Date",
-                                                                        Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Advice Order":
+                        CalculateAssemblyConsumptionQuantity(tempBETFNAdvancedInventoryInfo."Location Code",
+                                                                        tempBETFNAdvancedInventoryInfo."Document No.",
+                                                                        tempBETFNAdvancedInventoryInfo."Item No.",
+                                                                        Format(FieldRef.Value()),
+                                                                        tempBETFNAdvancedInventoryInfo."From Date",
+                                                                        tempBETFNAdvancedInventoryInfo."To Date",
+                                                                        Quantity);
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Advice Order":
 
-                        CalculateAdviceQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                        CalculateAdviceQuantity(tempBETFNAdvancedInventoryInfo."Location Code",
                                                 '',
-                                                AdvancedInventoryInformation_RTT."Item No.",
-                                                Format(FieldRef_LFR.Value()),
-                                                AdvancedInventoryInformation_RTT."From Date",
-                                                AdvancedInventoryInformation_RTT."To Date",
-                                                Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Advice Order Detail":
+                                                tempBETFNAdvancedInventoryInfo."Item No.",
+                                                Format(FieldRef.Value()),
+                                                tempBETFNAdvancedInventoryInfo."From Date",
+                                                tempBETFNAdvancedInventoryInfo."To Date",
+                                                Quantity);
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Advice Order Detail":
 
-                        CalculateAdviceQuantity(AdvancedInventoryInformation_RTT."Location Code",
-                                                AdvancedInventoryInformation_RTT."Document No.",
-                                                AdvancedInventoryInformation_RTT."Item No.",
-                                                Format(FieldRef_LFR.Value()),
-                                                AdvancedInventoryInformation_RTT."From Date",
-                                                AdvancedInventoryInformation_RTT."To Date",
-                                                Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Production Output":
+                        CalculateAdviceQuantity(tempBETFNAdvancedInventoryInfo."Location Code",
+                                                tempBETFNAdvancedInventoryInfo."Document No.",
+                                                tempBETFNAdvancedInventoryInfo."Item No.",
+                                                Format(FieldRef.Value()),
+                                                tempBETFNAdvancedInventoryInfo."From Date",
+                                                tempBETFNAdvancedInventoryInfo."To Date",
+                                                Quantity);
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Production Output":
 
-                        CalculateProductionOutputQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                        CalculateProductionOutputQuantity(tempBETFNAdvancedInventoryInfo."Location Code",
                                                             '',
-                                                            AdvancedInventoryInformation_RTT."Item No.",
-                                                            Format(FieldRef_LFR.Value()),
-                                                            AdvancedInventoryInformation_RTT."From Date",
-                                                            AdvancedInventoryInformation_RTT."To Date",
-                                                            Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Production Output Detail":
+                                                            tempBETFNAdvancedInventoryInfo."Item No.",
+                                                            Format(FieldRef.Value()),
+                                                            tempBETFNAdvancedInventoryInfo."From Date",
+                                                            tempBETFNAdvancedInventoryInfo."To Date",
+                                                            Quantity);
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Production Output Detail":
 
-                        CalculateProductionOutputQuantity(AdvancedInventoryInformation_RTT."Location Code",
-                                                            AdvancedInventoryInformation_RTT."Document No.",
-                                                            AdvancedInventoryInformation_RTT."Item No.",
-                                                            Format(FieldRef_LFR.Value()),
-                                                            AdvancedInventoryInformation_RTT."From Date",
-                                                            AdvancedInventoryInformation_RTT."To Date",
-                                                            Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Production Consumption":
+                        CalculateProductionOutputQuantity(tempBETFNAdvancedInventoryInfo."Location Code",
+                                                            tempBETFNAdvancedInventoryInfo."Document No.",
+                                                            tempBETFNAdvancedInventoryInfo."Item No.",
+                                                            Format(FieldRef.Value()),
+                                                            tempBETFNAdvancedInventoryInfo."From Date",
+                                                            tempBETFNAdvancedInventoryInfo."To Date",
+                                                            Quantity);
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Production Consumption":
 
-                        CalculateProductionConsumptionQuantity(AdvancedInventoryInformation_RTT."Location Code",
+                        CalculateProductionConsumptionQuantity(tempBETFNAdvancedInventoryInfo."Location Code",
                                                                 '',
-                                                                AdvancedInventoryInformation_RTT."Item No.",
-                                                                Format(FieldRef_LFR.Value()),
-                                                                AdvancedInventoryInformation_RTT."From Date",
-                                                                AdvancedInventoryInformation_RTT."To Date",
-                                                                Quantity_L);
-                    AdvancedInventoryInformation_RTT."Line Type"::"Production Consumption Detail":
+                                                                tempBETFNAdvancedInventoryInfo."Item No.",
+                                                                Format(FieldRef.Value()),
+                                                                tempBETFNAdvancedInventoryInfo."From Date",
+                                                                tempBETFNAdvancedInventoryInfo."To Date",
+                                                                Quantity);
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Production Consumption Detail":
 
-                        CalculateProductionConsumptionQuantity(AdvancedInventoryInformation_RTT."Location Code",
-                                                                AdvancedInventoryInformation_RTT."Document No.",
-                                                                AdvancedInventoryInformation_RTT."Item No.",
-                                                                Format(FieldRef_LFR.Value()),
-                                                                AdvancedInventoryInformation_RTT."From Date",
-                                                                AdvancedInventoryInformation_RTT."To Date",
-                                                                Quantity_L);
+                        CalculateProductionConsumptionQuantity(tempBETFNAdvancedInventoryInfo."Location Code",
+                                                                tempBETFNAdvancedInventoryInfo."Document No.",
+                                                                tempBETFNAdvancedInventoryInfo."Item No.",
+                                                                Format(FieldRef.Value()),
+                                                                tempBETFNAdvancedInventoryInfo."From Date",
+                                                                tempBETFNAdvancedInventoryInfo."To Date",
+                                                                Quantity);
                 end;
 
                 //bei abgehenden Mengen '-' davorsetzen
-                case AdvancedInventoryInformation_RTT."Line Type" of
-                    AdvancedInventoryInformation_RTT."Line Type"::"Sales Order",
-                    AdvancedInventoryInformation_RTT."Line Type"::"Sales Order Detail",
-                    AdvancedInventoryInformation_RTT."Line Type"::"Transfer Shipment",
-                    AdvancedInventoryInformation_RTT."Line Type"::"Transfer Shipment Detail",
-                    AdvancedInventoryInformation_RTT."Line Type"::"Assembly Cons.",
-                    AdvancedInventoryInformation_RTT."Line Type"::"Assembly Cons. Detail",
-                    AdvancedInventoryInformation_RTT."Line Type"::"Production Consumption",
-                    AdvancedInventoryInformation_RTT."Line Type"::"Production Consumption Detail":
+                case tempBETFNAdvancedInventoryInfo."Line Type" of
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Sales Order",
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Sales Order Detail",
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Transfer Shipment",
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Transfer Shipment Detail",
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Assembly Cons.",
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Assembly Cons. Detail",
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Production Consumption",
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Production Consumption Detail":
 
-                        Quantity_L := -Quantity_L;
+                        Quantity := -Quantity;
                 end;
 
-                FieldRef_LFR := RecordRef_LRR.Field(200 + FieldCounter_L);
-                if Quantity_L <> 0 then
-                    FieldRef_LFR.Value(Quantity_L)
+                FieldRef := RecordRef.Field(200 + FieldCounter);
+                if Quantity <> 0 then
+                    FieldRef.Value(Quantity)
                 else
-                    FieldRef_LFR.Value('');
+                    FieldRef.Value('');
 
-                TotalQuantity_L := TotalQuantity_L + Quantity_L;
+                TotalQuantity := TotalQuantity + Quantity;
             end;
 
-            FieldCounter_L := FieldCounter_L + 1;
+            FieldCounter := FieldCounter + 1;
         //FN ROP 13.06.18...
-        until FieldCounter_L > 40;
-        //statt:until FieldCounter_L = 20; //Hier wäre >20 order = 20 richtig
+        until FieldCounter > 40;
+        //statt:until FieldCounter = 20; //Hier wäre >20 order = 20 richtig
         // ...FN ROP 13.06.18
 
-        RecordRef_LRR.SetTable(AdvancedInventoryInformation_RTT);
+        RecordRef.SetTable(tempBETFNAdvancedInventoryInfo);
 
-        if TotalQuantity_L <> 0 then
-            AdvancedInventoryInformation_RTT."Total Quantity" := Format(TotalQuantity_L)
+        if TotalQuantity <> 0 then
+            tempBETFNAdvancedInventoryInfo."Total Quantity" := Format(TotalQuantity)
         else
-            AdvancedInventoryInformation_RTT."Total Quantity" := '';
+            tempBETFNAdvancedInventoryInfo."Total Quantity" := '';
     end;
 
-    local procedure InsertTotalLine(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer; LocationCode_P: Code[10]; var AdvancedInventoryInformationDetail_PTT: Record "BET FN Advanced Inventory Info" temporary)
+    local procedure InsertTotalLine(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; LocationCode_P: Code[10]; var AdvancedInventoryInformationDetail_PTT: Record "BET FN Advanced Inventory Info" temporary)
     var
         AssemblyConsumptionCWTxt: Label 'Assembly comsumption CW %1 %2', Comment = '%1, %2';
         AssemblyOutputCWTxt: Label 'Assembly Output CW %1 %2', Comment = '%1, %2';
@@ -1751,455 +1999,463 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
     begin
         //### Funktion erstellt nur Kopfzeile (mit KW und Zeilenart) zu bereits vorhandenen Detailzeilen
 
-        AdvancedInventoryInformation_RTT.Init();
-        AdvancedInventoryInformation_RTT := TempAdvancedInventoryInformation_GTT;
+        tempBETFNAdvancedInventoryInfo.Init();
+        tempBETFNAdvancedInventoryInfo := TempBETFNAdvancedInventoryInfoGlobal;
 
         //### anhand der übergebenen Detailzeile die entsprechende Zeilenart der Summenzeile auswählen:
         case AdvancedInventoryInformationDetail_PTT."Line Type" of
             AdvancedInventoryInformationDetail_PTT."Line Type"::"Sales Order Detail":
-                AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformationDetail_PTT."Line Type"::"Sales Order";
+                tempBETFNAdvancedInventoryInfo."Line Type" := AdvancedInventoryInformationDetail_PTT."Line Type"::"Sales Order";
             AdvancedInventoryInformationDetail_PTT."Line Type"::"Purchase Order Detail":
-                AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformationDetail_PTT."Line Type"::"Purchase Order";
+                tempBETFNAdvancedInventoryInfo."Line Type" := AdvancedInventoryInformationDetail_PTT."Line Type"::"Purchase Order";
             AdvancedInventoryInformationDetail_PTT."Line Type"::"Assembly Output Detail":
-                AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformationDetail_PTT."Line Type"::"Assembly Output";
+                tempBETFNAdvancedInventoryInfo."Line Type" := AdvancedInventoryInformationDetail_PTT."Line Type"::"Assembly Output";
             AdvancedInventoryInformationDetail_PTT."Line Type"::"Transfer Shipment Detail":
-                AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformationDetail_PTT."Line Type"::"Transfer Shipment";
+                tempBETFNAdvancedInventoryInfo."Line Type" := AdvancedInventoryInformationDetail_PTT."Line Type"::"Transfer Shipment";
             AdvancedInventoryInformationDetail_PTT."Line Type"::"Transfer Receipt Detail":
-                AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformationDetail_PTT."Line Type"::"Transfer Receipt";
+                tempBETFNAdvancedInventoryInfo."Line Type" := AdvancedInventoryInformationDetail_PTT."Line Type"::"Transfer Receipt";
             AdvancedInventoryInformationDetail_PTT."Line Type"::"Assembly Cons. Detail":
-                AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformationDetail_PTT."Line Type"::"Assembly Cons.";
+                tempBETFNAdvancedInventoryInfo."Line Type" := AdvancedInventoryInformationDetail_PTT."Line Type"::"Assembly Cons.";
             AdvancedInventoryInformationDetail_PTT."Line Type"::"Advice Order Detail":
-                AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformationDetail_PTT."Line Type"::"Advice Order";
+                tempBETFNAdvancedInventoryInfo."Line Type" := AdvancedInventoryInformationDetail_PTT."Line Type"::"Advice Order";
             AdvancedInventoryInformationDetail_PTT."Line Type"::"Production Output Detail":
-                AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformationDetail_PTT."Line Type"::"Production Output";
+                tempBETFNAdvancedInventoryInfo."Line Type" := AdvancedInventoryInformationDetail_PTT."Line Type"::"Production Output";
             AdvancedInventoryInformationDetail_PTT."Line Type"::"Production Consumption Detail":
-                AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformationDetail_PTT."Line Type"::"Production Consumption";
+                tempBETFNAdvancedInventoryInfo."Line Type" := AdvancedInventoryInformationDetail_PTT."Line Type"::"Production Consumption";
 
             else
                 exit;   //### Abbruch wenn andere Zeile (Separator, Bestand, etc.)
         end;
 
-        AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
-        NextEntryNo_R += 1;
+        tempBETFNAdvancedInventoryInfo."Entry No." := NextEntryNo;
+        NextEntryNo += 1;
 
-        AdvancedInventoryInformation_RTT.Indentation := GetIndentationTotalLines();
-        AdvancedInventoryInformation_RTT."Item No." := AdvancedInventoryInformationDetail_PTT."Item No.";
-        AdvancedInventoryInformation_RTT."Vendor No." := AdvancedInventoryInformationDetail_PTT."Vendor No."; //BEDAV SCH BL 15.01.2016
-        AdvancedInventoryInformation_RTT."Item No. 2" := AdvancedInventoryInformationDetail_PTT."Item No. 2";
-        AdvancedInventoryInformation_RTT."Location Code" := LocationCode_P;       //### leer oder Lagerort (bei Lagerortgruppierung)
-        AdvancedInventoryInformation_RTT."Size Run" := AdvancedInventoryInformationDetail_PTT."Size Run";
-        AdvancedInventoryInformation_RTT.Colour := AdvancedInventoryInformationDetail_PTT.Colour;
-        AdvancedInventoryInformation_RTT."Variant 1" := AdvancedInventoryInformationDetail_PTT."Variant 1";
-        AdvancedInventoryInformation_RTT."Variant 2" := AdvancedInventoryInformationDetail_PTT."Variant 2";
-        AdvancedInventoryInformation_RTT."Variant 3" := AdvancedInventoryInformationDetail_PTT."Variant 3";
-        AdvancedInventoryInformation_RTT."Variant 4" := AdvancedInventoryInformationDetail_PTT."Variant 4";
-        AdvancedInventoryInformation_RTT."Variant 5" := AdvancedInventoryInformationDetail_PTT."Variant 5";
-        AdvancedInventoryInformation_RTT."Variant 6" := AdvancedInventoryInformationDetail_PTT."Variant 6";
-        AdvancedInventoryInformation_RTT."Variant 7" := AdvancedInventoryInformationDetail_PTT."Variant 7";
-        AdvancedInventoryInformation_RTT."Variant 8" := AdvancedInventoryInformationDetail_PTT."Variant 8";
-        AdvancedInventoryInformation_RTT."Variant 9" := AdvancedInventoryInformationDetail_PTT."Variant 9";
-        AdvancedInventoryInformation_RTT."Variant 10" := AdvancedInventoryInformationDetail_PTT."Variant 10";
-        AdvancedInventoryInformation_RTT."Variant 11" := AdvancedInventoryInformationDetail_PTT."Variant 11";
-        AdvancedInventoryInformation_RTT."Variant 12" := AdvancedInventoryInformationDetail_PTT."Variant 12";
-        AdvancedInventoryInformation_RTT."Variant 13" := AdvancedInventoryInformationDetail_PTT."Variant 13";
-        AdvancedInventoryInformation_RTT."Variant 14" := AdvancedInventoryInformationDetail_PTT."Variant 14";
-        AdvancedInventoryInformation_RTT."Variant 15" := AdvancedInventoryInformationDetail_PTT."Variant 15";
-        AdvancedInventoryInformation_RTT."Variant 16" := AdvancedInventoryInformationDetail_PTT."Variant 16";
-        AdvancedInventoryInformation_RTT."Variant 17" := AdvancedInventoryInformationDetail_PTT."Variant 17";
-        AdvancedInventoryInformation_RTT."Variant 18" := AdvancedInventoryInformationDetail_PTT."Variant 18";
-        AdvancedInventoryInformation_RTT."Variant 19" := AdvancedInventoryInformationDetail_PTT."Variant 19";
-        AdvancedInventoryInformation_RTT."Variant 20" := AdvancedInventoryInformationDetail_PTT."Variant 20";
+        tempBETFNAdvancedInventoryInfo.Indentation := GetIndentationTotalLines();
+        tempBETFNAdvancedInventoryInfo."Item No." := AdvancedInventoryInformationDetail_PTT."Item No.";
+        tempBETFNAdvancedInventoryInfo."Vendor No." := AdvancedInventoryInformationDetail_PTT."Vendor No."; //BEDAV SCH BL 15.01.2016
+        tempBETFNAdvancedInventoryInfo."Item No. 2" := AdvancedInventoryInformationDetail_PTT."Item No. 2";
+        tempBETFNAdvancedInventoryInfo."Location Code" := LocationCode_P;       //### leer oder Lagerort (bei Lagerortgruppierung)
+        tempBETFNAdvancedInventoryInfo."Size Run" := AdvancedInventoryInformationDetail_PTT."Size Run";
+        tempBETFNAdvancedInventoryInfo.Colour := AdvancedInventoryInformationDetail_PTT.Colour;
+        tempBETFNAdvancedInventoryInfo."Variant 1" := AdvancedInventoryInformationDetail_PTT."Variant 1";
+        tempBETFNAdvancedInventoryInfo."Variant 2" := AdvancedInventoryInformationDetail_PTT."Variant 2";
+        tempBETFNAdvancedInventoryInfo."Variant 3" := AdvancedInventoryInformationDetail_PTT."Variant 3";
+        tempBETFNAdvancedInventoryInfo."Variant 4" := AdvancedInventoryInformationDetail_PTT."Variant 4";
+        tempBETFNAdvancedInventoryInfo."Variant 5" := AdvancedInventoryInformationDetail_PTT."Variant 5";
+        tempBETFNAdvancedInventoryInfo."Variant 6" := AdvancedInventoryInformationDetail_PTT."Variant 6";
+        tempBETFNAdvancedInventoryInfo."Variant 7" := AdvancedInventoryInformationDetail_PTT."Variant 7";
+        tempBETFNAdvancedInventoryInfo."Variant 8" := AdvancedInventoryInformationDetail_PTT."Variant 8";
+        tempBETFNAdvancedInventoryInfo."Variant 9" := AdvancedInventoryInformationDetail_PTT."Variant 9";
+        tempBETFNAdvancedInventoryInfo."Variant 10" := AdvancedInventoryInformationDetail_PTT."Variant 10";
+        tempBETFNAdvancedInventoryInfo."Variant 11" := AdvancedInventoryInformationDetail_PTT."Variant 11";
+        tempBETFNAdvancedInventoryInfo."Variant 12" := AdvancedInventoryInformationDetail_PTT."Variant 12";
+        tempBETFNAdvancedInventoryInfo."Variant 13" := AdvancedInventoryInformationDetail_PTT."Variant 13";
+        tempBETFNAdvancedInventoryInfo."Variant 14" := AdvancedInventoryInformationDetail_PTT."Variant 14";
+        tempBETFNAdvancedInventoryInfo."Variant 15" := AdvancedInventoryInformationDetail_PTT."Variant 15";
+        tempBETFNAdvancedInventoryInfo."Variant 16" := AdvancedInventoryInformationDetail_PTT."Variant 16";
+        tempBETFNAdvancedInventoryInfo."Variant 17" := AdvancedInventoryInformationDetail_PTT."Variant 17";
+        tempBETFNAdvancedInventoryInfo."Variant 18" := AdvancedInventoryInformationDetail_PTT."Variant 18";
+        tempBETFNAdvancedInventoryInfo."Variant 19" := AdvancedInventoryInformationDetail_PTT."Variant 19";
+        tempBETFNAdvancedInventoryInfo."Variant 20" := AdvancedInventoryInformationDetail_PTT."Variant 20";
 
         //FN ROP 13.06.18...
-        AdvancedInventoryInformation_RTT."Variant 21" := AdvancedInventoryInformationDetail_PTT."Variant 21";
-        AdvancedInventoryInformation_RTT."Variant 22" := AdvancedInventoryInformationDetail_PTT."Variant 22";
-        AdvancedInventoryInformation_RTT."Variant 23" := AdvancedInventoryInformationDetail_PTT."Variant 23";
-        AdvancedInventoryInformation_RTT."Variant 24" := AdvancedInventoryInformationDetail_PTT."Variant 24";
-        AdvancedInventoryInformation_RTT."Variant 25" := AdvancedInventoryInformationDetail_PTT."Variant 25";
-        AdvancedInventoryInformation_RTT."Variant 26" := AdvancedInventoryInformationDetail_PTT."Variant 26";
-        AdvancedInventoryInformation_RTT."Variant 27" := AdvancedInventoryInformationDetail_PTT."Variant 27";
-        AdvancedInventoryInformation_RTT."Variant 28" := AdvancedInventoryInformationDetail_PTT."Variant 28";
-        AdvancedInventoryInformation_RTT."Variant 29" := AdvancedInventoryInformationDetail_PTT."Variant 29";
-        AdvancedInventoryInformation_RTT."Variant 30" := AdvancedInventoryInformationDetail_PTT."Variant 30";
-        AdvancedInventoryInformation_RTT."Variant 31" := AdvancedInventoryInformationDetail_PTT."Variant 31";
-        AdvancedInventoryInformation_RTT."Variant 32" := AdvancedInventoryInformationDetail_PTT."Variant 32";
-        AdvancedInventoryInformation_RTT."Variant 33" := AdvancedInventoryInformationDetail_PTT."Variant 33";
-        AdvancedInventoryInformation_RTT."Variant 34" := AdvancedInventoryInformationDetail_PTT."Variant 34";
-        AdvancedInventoryInformation_RTT."Variant 35" := AdvancedInventoryInformationDetail_PTT."Variant 35";
-        AdvancedInventoryInformation_RTT."Variant 36" := AdvancedInventoryInformationDetail_PTT."Variant 36";
-        AdvancedInventoryInformation_RTT."Variant 37" := AdvancedInventoryInformationDetail_PTT."Variant 37";
-        AdvancedInventoryInformation_RTT."Variant 38" := AdvancedInventoryInformationDetail_PTT."Variant 38";
-        AdvancedInventoryInformation_RTT."Variant 39" := AdvancedInventoryInformationDetail_PTT."Variant 39";
-        AdvancedInventoryInformation_RTT."Variant 40" := AdvancedInventoryInformationDetail_PTT."Variant 40";
+        tempBETFNAdvancedInventoryInfo."Variant 21" := AdvancedInventoryInformationDetail_PTT."Variant 21";
+        tempBETFNAdvancedInventoryInfo."Variant 22" := AdvancedInventoryInformationDetail_PTT."Variant 22";
+        tempBETFNAdvancedInventoryInfo."Variant 23" := AdvancedInventoryInformationDetail_PTT."Variant 23";
+        tempBETFNAdvancedInventoryInfo."Variant 24" := AdvancedInventoryInformationDetail_PTT."Variant 24";
+        tempBETFNAdvancedInventoryInfo."Variant 25" := AdvancedInventoryInformationDetail_PTT."Variant 25";
+        tempBETFNAdvancedInventoryInfo."Variant 26" := AdvancedInventoryInformationDetail_PTT."Variant 26";
+        tempBETFNAdvancedInventoryInfo."Variant 27" := AdvancedInventoryInformationDetail_PTT."Variant 27";
+        tempBETFNAdvancedInventoryInfo."Variant 28" := AdvancedInventoryInformationDetail_PTT."Variant 28";
+        tempBETFNAdvancedInventoryInfo."Variant 29" := AdvancedInventoryInformationDetail_PTT."Variant 29";
+        tempBETFNAdvancedInventoryInfo."Variant 30" := AdvancedInventoryInformationDetail_PTT."Variant 30";
+        tempBETFNAdvancedInventoryInfo."Variant 31" := AdvancedInventoryInformationDetail_PTT."Variant 31";
+        tempBETFNAdvancedInventoryInfo."Variant 32" := AdvancedInventoryInformationDetail_PTT."Variant 32";
+        tempBETFNAdvancedInventoryInfo."Variant 33" := AdvancedInventoryInformationDetail_PTT."Variant 33";
+        tempBETFNAdvancedInventoryInfo."Variant 34" := AdvancedInventoryInformationDetail_PTT."Variant 34";
+        tempBETFNAdvancedInventoryInfo."Variant 35" := AdvancedInventoryInformationDetail_PTT."Variant 35";
+        tempBETFNAdvancedInventoryInfo."Variant 36" := AdvancedInventoryInformationDetail_PTT."Variant 36";
+        tempBETFNAdvancedInventoryInfo."Variant 37" := AdvancedInventoryInformationDetail_PTT."Variant 37";
+        tempBETFNAdvancedInventoryInfo."Variant 38" := AdvancedInventoryInformationDetail_PTT."Variant 38";
+        tempBETFNAdvancedInventoryInfo."Variant 39" := AdvancedInventoryInformationDetail_PTT."Variant 39";
+        tempBETFNAdvancedInventoryInfo."Variant 40" := AdvancedInventoryInformationDetail_PTT."Variant 40";
         // ...FN ROP 13.06.18
 
-        InsertDateInformation(AdvancedInventoryInformation_RTT, AdvancedInventoryInformationDetail_PTT."Activity Date");
+        InsertDateInformation(tempBETFNAdvancedInventoryInfo, AdvancedInventoryInformationDetail_PTT."Activity Date");
 
         //### dyn. Beschreibung:
-        case AdvancedInventoryInformation_RTT."Line Type" of
-            AdvancedInventoryInformation_RTT."Line Type"::"Transfer Shipment":
-                Text_L := StrSubstNo(TransferShipmentCWTxt, AdvancedInventoryInformation_RTT."Calendar Week Sorting", AdvancedInventoryInformation_RTT."Calendar Year Sorting");
-            AdvancedInventoryInformation_RTT."Line Type"::"Transfer Receipt":
-                Text_L := StrSubstNo(TransferReceiptCWTxt, AdvancedInventoryInformation_RTT."Calendar Week Sorting", AdvancedInventoryInformation_RTT."Calendar Year Sorting");
-            AdvancedInventoryInformation_RTT."Line Type"::"Assembly Output":
-                Text_L := StrSubstNo(AssemblyOutputCWTxt, AdvancedInventoryInformation_RTT."Calendar Week Sorting", AdvancedInventoryInformation_RTT."Calendar Year Sorting");
-            AdvancedInventoryInformation_RTT."Line Type"::"Assembly Cons.":
-                Text_L := StrSubstNo(AssemblyConsumptionCWTxt, AdvancedInventoryInformation_RTT."Calendar Week Sorting", AdvancedInventoryInformation_RTT."Calendar Year Sorting");
-            AdvancedInventoryInformation_RTT."Line Type"::"Purchase Order":
-                Text_L := StrSubstNo(PurchaseOrdersCWTxt, AdvancedInventoryInformation_RTT."Calendar Week Sorting", AdvancedInventoryInformation_RTT."Calendar Year Sorting");
-            AdvancedInventoryInformation_RTT."Line Type"::"Sales Order":
-                Text_L := StrSubstNo(SalesOrdersCWTxt, AdvancedInventoryInformation_RTT."Calendar Week Sorting", AdvancedInventoryInformation_RTT."Calendar Year Sorting");
-            AdvancedInventoryInformation_RTT."Line Type"::"Advice Order":
-                Text_L := StrSubstNo(AvisKWTxt, AdvancedInventoryInformation_RTT."Calendar Week Sorting", AdvancedInventoryInformation_RTT."Calendar Year Sorting");
-            AdvancedInventoryInformation_RTT."Line Type"::"Production Output":
-                Text_L := StrSubstNo(ProdGainKWTxt, AdvancedInventoryInformation_RTT."Calendar Week Sorting", AdvancedInventoryInformation_RTT."Calendar Year Sorting");
-            AdvancedInventoryInformation_RTT."Line Type"::"Production Consumption":
-                Text_L := StrSubstNo(ProdConsumptionKWTxt, AdvancedInventoryInformation_RTT."Calendar Week Sorting", AdvancedInventoryInformation_RTT."Calendar Year Sorting");
+        case tempBETFNAdvancedInventoryInfo."Line Type" of
+            tempBETFNAdvancedInventoryInfo."Line Type"::"Transfer Shipment":
+                Text_L := StrSubstNo(TransferShipmentCWTxt, tempBETFNAdvancedInventoryInfo."Calendar Week Sorting", tempBETFNAdvancedInventoryInfo."Calendar Year Sorting");
+            tempBETFNAdvancedInventoryInfo."Line Type"::"Transfer Receipt":
+                Text_L := StrSubstNo(TransferReceiptCWTxt, tempBETFNAdvancedInventoryInfo."Calendar Week Sorting", tempBETFNAdvancedInventoryInfo."Calendar Year Sorting");
+            tempBETFNAdvancedInventoryInfo."Line Type"::"Assembly Output":
+                Text_L := StrSubstNo(AssemblyOutputCWTxt, tempBETFNAdvancedInventoryInfo."Calendar Week Sorting", tempBETFNAdvancedInventoryInfo."Calendar Year Sorting");
+            tempBETFNAdvancedInventoryInfo."Line Type"::"Assembly Cons.":
+                Text_L := StrSubstNo(AssemblyConsumptionCWTxt, tempBETFNAdvancedInventoryInfo."Calendar Week Sorting", tempBETFNAdvancedInventoryInfo."Calendar Year Sorting");
+            tempBETFNAdvancedInventoryInfo."Line Type"::"Purchase Order":
+                Text_L := StrSubstNo(PurchaseOrdersCWTxt, tempBETFNAdvancedInventoryInfo."Calendar Week Sorting", tempBETFNAdvancedInventoryInfo."Calendar Year Sorting");
+            tempBETFNAdvancedInventoryInfo."Line Type"::"Sales Order":
+                Text_L := StrSubstNo(SalesOrdersCWTxt, tempBETFNAdvancedInventoryInfo."Calendar Week Sorting", tempBETFNAdvancedInventoryInfo."Calendar Year Sorting");
+            tempBETFNAdvancedInventoryInfo."Line Type"::"Advice Order":
+                Text_L := StrSubstNo(AvisKWTxt, tempBETFNAdvancedInventoryInfo."Calendar Week Sorting", tempBETFNAdvancedInventoryInfo."Calendar Year Sorting");
+            tempBETFNAdvancedInventoryInfo."Line Type"::"Production Output":
+                Text_L := StrSubstNo(ProdGainKWTxt, tempBETFNAdvancedInventoryInfo."Calendar Week Sorting", tempBETFNAdvancedInventoryInfo."Calendar Year Sorting");
+            tempBETFNAdvancedInventoryInfo."Line Type"::"Production Consumption":
+                Text_L := StrSubstNo(ProdConsumptionKWTxt, tempBETFNAdvancedInventoryInfo."Calendar Week Sorting", tempBETFNAdvancedInventoryInfo."Calendar Year Sorting");
 
         end;
 
         //### KW und Jahr aus Sortierfeldern übernehmen (wichtig für alte Belege --> kommen in Folgewoche der aktuellen KW):
-        AdvancedInventoryInformation_RTT."Calendar Week" := AdvancedInventoryInformation_RTT."Calendar Week Sorting";
-        AdvancedInventoryInformation_RTT."Calendar Year" := AdvancedInventoryInformation_RTT."Calendar Year Sorting";
+        tempBETFNAdvancedInventoryInfo."Calendar Week" := tempBETFNAdvancedInventoryInfo."Calendar Week Sorting";
+        tempBETFNAdvancedInventoryInfo."Calendar Year" := tempBETFNAdvancedInventoryInfo."Calendar Year Sorting";
 
-        AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + Text_L;
+        tempBETFNAdvancedInventoryInfo.Text := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation) + Text_L;
 
-        InsertQuantityInformation(AdvancedInventoryInformation_RTT);
-        AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::Total;
-        AdvancedInventoryInformation_RTT.Insert();
+        InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
+        tempBETFNAdvancedInventoryInfo."Line Type 2" := tempBETFNAdvancedInventoryInfo."Line Type 2"::Total;
+        tempBETFNAdvancedInventoryInfo.Insert();
     end;
 
-    local procedure CalculateAssemblyConsumptionQuantity(Location_P: Code[10]; DocumentNo_P: Code[20]; ItemNo_P: Code[20]; Variant_P: Code[10]; StartDate_P: Date; EndDate_P: Date; var Quantity_R: Decimal)
+    local procedure CalculateAssemblyConsumptionQuantity(Location: Code[10]; DocumentNo: Code[20]; ItemNo: Code[20]; Variant: Code[10]; StartDate: Date; EndDate: Date; var Quantity: Decimal)
     var
-        AdvancedInvInformationAC_LQ: Query "BET FN Advanced Invt Info AC";
+        BETFNAdvancedInvtInfoAC: Query "BET FN Advanced Invt Info AC";
     begin
         //Mengen Montageverbrauch
-        Clear(Quantity_R);
-        Clear(AdvancedInvInformationAC_LQ);
+        Clear(Quantity);
+        Clear(BETFNAdvancedInvtInfoAC);
 
-        if Location_P <> '' then
-            AdvancedInvInformationAC_LQ.SetRange(Location_Code_Filter, Location_P);
+        if Location <> '' then
+            BETFNAdvancedInvtInfoAC.SetRange(Location_Code_Filter, Location);
 
-        if DocumentNo_P <> '' then
-            AdvancedInvInformationAC_LQ.SetRange(Document_No_Filter, DocumentNo_P);
+        if DocumentNo <> '' then
+            BETFNAdvancedInvtInfoAC.SetRange(Document_No_Filter, DocumentNo);
 
-        if ItemNo_P <> '' then
-            AdvancedInvInformationAC_LQ.SetRange(No_Filter, ItemNo_P);
+        if ItemNo <> '' then
+            BETFNAdvancedInvtInfoAC.SetRange(No_Filter, ItemNo);
 
-        if Variant_P <> '' then
-            AdvancedInvInformationAC_LQ.SetRange(Variant_Code_Filter, Variant_P);
+        if Variant <> '' then
+            BETFNAdvancedInvtInfoAC.SetRange(Variant_Code_Filter, Variant);
 
-        if EndDate_P <> 0D then
-            AdvancedInvInformationAC_LQ.SetRange(Due_Date, StartDate_P, EndDate_P)
+        if EndDate <> 0D then
+            BETFNAdvancedInvtInfoAC.SetRange(Due_Date, StartDate, EndDate)
         else
-            if StartDate_P <> 0D then
-                AdvancedInvInformationAC_LQ.SetFilter(Due_Date, '>=%1', StartDate_P);
+            if StartDate <> 0D then
+                BETFNAdvancedInvtInfoAC.SetFilter(Due_Date, '>=%1', StartDate);
 
-        AdvancedInvInformationAC_LQ.SetFilter(Remaining_Quantity_Filter, '>0');
+        BETFNAdvancedInvtInfoAC.SetFilter(Remaining_Quantity_Filter, '>0');
 
-        AdvancedInvInformationAC_LQ.Open();
-        while AdvancedInvInformationAC_LQ.Read() do
-            Quantity_R += AdvancedInvInformationAC_LQ.Remaining_Quantity;
-        AdvancedInvInformationAC_LQ.Close();
+        BETFNAdvancedInvtInfoAC.Open();
+        while BETFNAdvancedInvtInfoAC.Read() do
+            Quantity += BETFNAdvancedInvtInfoAC.Remaining_Quantity;
+        BETFNAdvancedInvtInfoAC.Close();
     end;
 
-    local procedure CalculateAssemblyOutputQuantity(Location_P: Code[10]; DocumentNo_P: Code[20]; ItemNo_P: Code[20]; Variant_P: Code[10]; StartDate_P: Date; EndDate_P: Date; var Quantity_R: Decimal)
+    local procedure CalculateAssemblyOutputQuantity(Location: Code[10]; DocumentNo: Code[20]; ItemNo: Code[20]; Variant: Code[10]; StartDate: Date; EndDate: Date; var Quantity: Decimal)
     var
-        AdvancedInvInformationAO_LQ: Query "BET FN Advanced Invt Info AO";
+        BETFNAdvancedInvtInfoAO: Query "BET FN Advanced Invt Info AO";
     begin
-        Clear(Quantity_R);
-        Clear(AdvancedInvInformationAO_LQ);
+        Clear(Quantity);
+        Clear(BETFNAdvancedInvtInfoAO);
 
-        if Location_P <> '' then
-            AdvancedInvInformationAO_LQ.SetFilter(Location_Code_Filter, Location_P);
+        if Location <> '' then
+            BETFNAdvancedInvtInfoAO.SetFilter(Location_Code_Filter, Location);
 
-        if DocumentNo_P <> '' then
-            AdvancedInvInformationAO_LQ.SetRange(Document_No_Filter, DocumentNo_P);
+        if DocumentNo <> '' then
+            BETFNAdvancedInvtInfoAO.SetRange(Document_No_Filter, DocumentNo);
 
-        if ItemNo_P <> '' then
-            AdvancedInvInformationAO_LQ.SetRange(ItemNo_Filter, ItemNo_P);
+        if ItemNo <> '' then
+            BETFNAdvancedInvtInfoAO.SetRange(ItemNo_Filter, ItemNo);
 
-        if Variant_P <> '' then
-            AdvancedInvInformationAO_LQ.SetRange(Variant_Code_Filter, Variant_P);
+        if Variant <> '' then
+            BETFNAdvancedInvtInfoAO.SetRange(Variant_Code_Filter, Variant);
 
-        if EndDate_P <> 0D then
-            AdvancedInvInformationAO_LQ.SetRange(Due_Date, StartDate_P, EndDate_P)
+        if EndDate <> 0D then
+            BETFNAdvancedInvtInfoAO.SetRange(Due_Date, StartDate, EndDate)
         else
-            if StartDate_P <> 0D then
-                AdvancedInvInformationAO_LQ.SetFilter(Due_Date, '>=%1', StartDate_P);
-        AdvancedInvInformationAO_LQ.SetFilter(Remaining_Quantity_Filter, '>0');
+            if StartDate <> 0D then
+                BETFNAdvancedInvtInfoAO.SetFilter(Due_Date, '>=%1', StartDate);
+        BETFNAdvancedInvtInfoAO.SetFilter(Remaining_Quantity_Filter, '>0');
 
-        AdvancedInvInformationAO_LQ.Open();
-        while AdvancedInvInformationAO_LQ.Read() do
-            Quantity_R += AdvancedInvInformationAO_LQ.Remaining_Quantity;
-        AdvancedInvInformationAO_LQ.Close();
+        BETFNAdvancedInvtInfoAO.Open();
+        while BETFNAdvancedInvtInfoAO.Read() do
+            Quantity += BETFNAdvancedInvtInfoAO.Remaining_Quantity;
+        BETFNAdvancedInvtInfoAO.Close();
     end;
 
-    local procedure CalculateTransferShipmentQuantity(Location_P: Code[10]; DocumentNo_P: Code[20]; ItemNo_P: Code[20]; Variant_P: Code[10]; StartDate_P: Date; EndDate_P: Date; var Quantity_R: Decimal)
+    local procedure CalculateTransferShipmentQuantity(Location: Code[10]; DocumentNo: Code[20]; ItemNo: Code[20]; Variant: Code[10]; StartDate: Date; EndDate: Date; var Quantity: Decimal)
     var
-        AdvancedInvInformationTR_LQ: Query "BET FN Advanced Invt Info TR";
+        BETFNAdvancedInvtInfoTR: Query "BET FN Advanced Invt Info TR";
     begin
-        Clear(Quantity_R);
-        Clear(AdvancedInvInformationTR_LQ);
+        Clear(Quantity);
+        Clear(BETFNAdvancedInvtInfoTR);
 
-        if Location_P <> '' then
-            AdvancedInvInformationTR_LQ.SetRange(From_Location_Filter, Location_P);
+        if Location <> '' then
+            BETFNAdvancedInvtInfoTR.SetRange(From_Location_Filter, Location);
 
-        if DocumentNo_P <> '' then
-            AdvancedInvInformationTR_LQ.SetRange(Document_No_Filter, DocumentNo_P);
+        if DocumentNo <> '' then
+            BETFNAdvancedInvtInfoTR.SetRange(Document_No_Filter, DocumentNo);
 
-        if ItemNo_P <> '' then
-            AdvancedInvInformationTR_LQ.SetRange(ItemNo_Filter, ItemNo_P);
+        if ItemNo <> '' then
+            BETFNAdvancedInvtInfoTR.SetRange(ItemNo_Filter, ItemNo);
 
-        if Variant_P <> '' then
-            AdvancedInvInformationTR_LQ.SetRange(Variant_Code_Filter, Variant_P);
+        if Variant <> '' then
+            BETFNAdvancedInvtInfoTR.SetRange(Variant_Code_Filter, Variant);
 
-        if EndDate_P <> 0D then
-            AdvancedInvInformationTR_LQ.SetRange(Shipment_Date, StartDate_P, EndDate_P)
+        if EndDate <> 0D then
+            BETFNAdvancedInvtInfoTR.SetRange(Shipment_Date, StartDate, EndDate)
         else
-            if StartDate_P <> 0D then
-                AdvancedInvInformationTR_LQ.SetFilter(Shipment_Date, '>=%1', StartDate_P);
-        AdvancedInvInformationTR_LQ.SetFilter(Outstanding_Quantity_Filter, '>0');
+            if StartDate <> 0D then
+                BETFNAdvancedInvtInfoTR.SetFilter(Shipment_Date, '>=%1', StartDate);
+        BETFNAdvancedInvtInfoTR.SetFilter(Outstanding_Quantity_Filter, '>0');
 
-        AdvancedInvInformationTR_LQ.Open();
-        while AdvancedInvInformationTR_LQ.Read() do
-            Quantity_R += AdvancedInvInformationTR_LQ.Outstanding_Quantity;
-        AdvancedInvInformationTR_LQ.Close();
+        BETFNAdvancedInvtInfoTR.Open();
+        while BETFNAdvancedInvtInfoTR.Read() do
+            Quantity += BETFNAdvancedInvtInfoTR.Outstanding_Quantity;
+        BETFNAdvancedInvtInfoTR.Close();
     end;
 
-    local procedure CalculateTransferReceiptQuantity(Location_P: Code[10]; DocumentNo_P: Code[20]; ItemNo_P: Code[20]; Variant_P: Code[10]; StartDate_P: Date; EndDate_P: Date; var Quantity_R: Decimal)
+    local procedure CalculateTransferReceiptQuantity(Location: Code[10]; DocumentNo: Code[20]; ItemNo: Code[20]; Variant: Code[10]; StartDate: Date; EndDate: Date; var Quantity: Decimal)
     var
-        AdvancedInvInformationTR_LQ: Query "BET FN Advanced Invt Info TR";
+        BETFNAdvancedInvtInfoTR: Query "BET FN Advanced Invt Info TR";
     begin
-        Clear(Quantity_R);
-        Clear(AdvancedInvInformationTR_LQ);
+        Clear(Quantity);
+        Clear(BETFNAdvancedInvtInfoTR);
 
-        if Location_P <> '' then
-            AdvancedInvInformationTR_LQ.SetRange(To_Location_Filter, Location_P);
+        if Location <> '' then
+            BETFNAdvancedInvtInfoTR.SetRange(To_Location_Filter, Location);
 
-        if DocumentNo_P <> '' then
-            AdvancedInvInformationTR_LQ.SetRange(Document_No_Filter, DocumentNo_P);
+        if DocumentNo <> '' then
+            BETFNAdvancedInvtInfoTR.SetRange(Document_No_Filter, DocumentNo);
 
-        if ItemNo_P <> '' then
-            AdvancedInvInformationTR_LQ.SetRange(ItemNo_Filter, ItemNo_P);
+        if ItemNo <> '' then
+            BETFNAdvancedInvtInfoTR.SetRange(ItemNo_Filter, ItemNo);
 
-        if Variant_P <> '' then
-            AdvancedInvInformationTR_LQ.SetRange(Variant_Code_Filter, Variant_P);
+        if Variant <> '' then
+            BETFNAdvancedInvtInfoTR.SetRange(Variant_Code_Filter, Variant);
 
-        if EndDate_P <> 0D then
-            AdvancedInvInformationTR_LQ.SetRange(Shipment_Date, StartDate_P, EndDate_P)
+        if EndDate <> 0D then
+            BETFNAdvancedInvtInfoTR.SetRange(Shipment_Date, StartDate, EndDate)
         else
-            if StartDate_P <> 0D then
-                AdvancedInvInformationTR_LQ.SetFilter(Shipment_Date, '>=%1', StartDate_P);
+            if StartDate <> 0D then
+                BETFNAdvancedInvtInfoTR.SetFilter(Shipment_Date, '>=%1', StartDate);
 
-        AdvancedInvInformationTR_LQ.Open();
-        while AdvancedInvInformationTR_LQ.Read() do
-            Quantity_R += (AdvancedInvInformationTR_LQ.Outstanding_Quantity + AdvancedInvInformationTR_LQ.Qty_in_Transit);
+        BETFNAdvancedInvtInfoTR.Open();
+        while BETFNAdvancedInvtInfoTR.Read() do
+            Quantity += (BETFNAdvancedInvtInfoTR.Outstanding_Quantity + BETFNAdvancedInvtInfoTR.Qty_in_Transit);
 
-        AdvancedInvInformationTR_LQ.Close();
+        BETFNAdvancedInvtInfoTR.Close();
     end;
 
-    procedure OpenDocument(var AdvancedInventoryInformation_PTT: Record "BET FN Advanced Inventory Info" temporary)
+    /// <summary>
+    /// Open Document.
+    /// </summary>
+    /// <param name="tempBETFNAdvancedInventoryInfo">Temporary VAR Record "BET FN Advanced Inventory Info".</param>
+    procedure OpenDocument(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary)
     var
-        AssemblyHeader_LT: Record "Assembly Header";
-        AdviceHeader_LT: Record "BET FN Advice Header";
-        ProductionOrder_LT: Record "Production Order";
-        PurchaseHeader_LT: Record "Purchase Header";
-        SalesHeader_LT: Record "Sales Header";
-        TransferHeader_LT: Record "Transfer Header";
+        AssemblyHeader: Record "Assembly Header";
+        BETFNAdviceHeader: Record "BET FN Advice Header";
+        ProductionOrder: Record "Production Order";
+        PurchaseHeader: Record "Purchase Header";
+        SalesHeader: Record "Sales Header";
+        TransferHeader: Record "Transfer Header";
     begin
-        if AdvancedInventoryInformation_PTT."Document No." = '' then
+        if tempBETFNAdvancedInventoryInfo."Document No." = '' then
             exit;
 
-        case AdvancedInventoryInformation_PTT."Line Type" of
+        case tempBETFNAdvancedInventoryInfo."Line Type" of
             //### Montagezugang,
-            AdvancedInventoryInformation_PTT."Line Type"::"Assembly Output Detail",
-            AdvancedInventoryInformation_PTT."Line Type"::"Assembly Cons. Detail":
-                // AdvancedInventoryInformation_PTT."Line Type"::"16":
+            tempBETFNAdvancedInventoryInfo."Line Type"::"Assembly Output Detail",
+            tempBETFNAdvancedInventoryInfo."Line Type"::"Assembly Cons. Detail":
+                // tempBETFNAdvancedInventoryInfo."Line Type"::"16":
                 begin
-                    AssemblyHeader_LT.Reset();
-                    AssemblyHeader_LT.Get(AssemblyHeader_LT."Document Type"::Order, AdvancedInventoryInformation_PTT."Document No.");
-                    AssemblyHeader_LT.SetRecFilter();
-                    Page.Run(Page::"Assembly Order", AssemblyHeader_LT);
+                    AssemblyHeader.Reset();
+                    AssemblyHeader.Get(AssemblyHeader."Document Type"::Order, tempBETFNAdvancedInventoryInfo."Document No.");
+                    AssemblyHeader.SetRecFilter();
+                    Page.Run(Page::"Assembly Order", AssemblyHeader);
                 end;
 
             //### VK-Auftrag:
-            AdvancedInventoryInformation_PTT."Line Type"::"Sales Order Detail":
+            tempBETFNAdvancedInventoryInfo."Line Type"::"Sales Order Detail":
                 begin
-                    SalesHeader_LT.Reset();
-                    SalesHeader_LT.Get(SalesHeader_LT."Document Type"::Order, AdvancedInventoryInformation_PTT."Document No.");
-                    SalesHeader_LT.SetRecFilter();
-                    Page.Run(Page::"Sales Order", SalesHeader_LT);
+                    SalesHeader.Reset();
+                    SalesHeader.Get(SalesHeader."Document Type"::Order, tempBETFNAdvancedInventoryInfo."Document No.");
+                    SalesHeader.SetRecFilter();
+                    Page.Run(Page::"Sales Order", SalesHeader);
                 end;
 
             //### EK-Bestellung:
-            AdvancedInventoryInformation_PTT."Line Type"::"Purchase Order Detail":
+            tempBETFNAdvancedInventoryInfo."Line Type"::"Purchase Order Detail":
                 begin
-                    PurchaseHeader_LT.Reset();
-                    PurchaseHeader_LT.Get(PurchaseHeader_LT."Document Type"::Order, AdvancedInventoryInformation_PTT."Document No.");
-                    PurchaseHeader_LT.SetRecFilter();
-                    Page.Run(Page::"Purchase Order", PurchaseHeader_LT);
+                    PurchaseHeader.Reset();
+                    PurchaseHeader.Get(PurchaseHeader."Document Type"::Order, tempBETFNAdvancedInventoryInfo."Document No.");
+                    PurchaseHeader.SetRecFilter();
+                    Page.Run(Page::"Purchase Order", PurchaseHeader);
                 end;
 
             //### Montageverbrauch:
-            // AdvancedInventoryInformation_PTT."Line Type"::"Assembly Cons. Detail":
+            // tempBETFNAdvancedInventoryInfo."Line Type"::"Assembly Cons. Detail":
             // begin
             //         //### BEDAV SCH ASH 151126 : PA statt MA:
-            //         //      AssemblyHeader_LT.Reset();
-            //         //      AssemblyHeader_LT.Get(AssemblyHeader_LT."Document Type"::Order, AdvancedInventoryInformation_PTT."Document No.");
-            //         //      AssemblyHeader_LT.SetRecFilter();
-            //         //      Page.Run(Page::"Assembly Order", AssemblyHeader_LT);
+            //         //      AssemblyHeader.Reset();
+            //         //      AssemblyHeader.Get(AssemblyHeader."Document Type"::Order, tempBETFNAdvancedInventoryInfo."Document No.");
+            //         //      AssemblyHeader.SetRecFilter();
+            //         //      Page.Run(Page::"Assembly Order", AssemblyHeader);
             //         //### ...BEDAV SCH ASH 151126
             //     end;
 
             //### Umlagerung (Eingang + Ausgang):
-            AdvancedInventoryInformation_PTT."Line Type"::"Transfer Shipment Detail",
-            AdvancedInventoryInformation_PTT."Line Type"::"Transfer Receipt Detail":
+            tempBETFNAdvancedInventoryInfo."Line Type"::"Transfer Shipment Detail",
+            tempBETFNAdvancedInventoryInfo."Line Type"::"Transfer Receipt Detail":
                 begin
-                    TransferHeader_LT.Reset();
-                    TransferHeader_LT.Get(AdvancedInventoryInformation_PTT."Document No.");
-                    TransferHeader_LT.SetRecFilter();
-                    Page.Run(Page::"Transfer Order", TransferHeader_LT);
+                    TransferHeader.Reset();
+                    TransferHeader.Get(tempBETFNAdvancedInventoryInfo."Document No.");
+                    TransferHeader.SetRecFilter();
+                    Page.Run(Page::"Transfer Order", TransferHeader);
                 end;
 
             //### Produktion:
-            AdvancedInventoryInformation_PTT."Line Type"::"Production Consumption",
-            AdvancedInventoryInformation_PTT."Line Type"::"Production Consumption Detail",
-            AdvancedInventoryInformation_PTT."Line Type"::"Production Output",
-            AdvancedInventoryInformation_PTT."Line Type"::"Production Output Detail":
+            tempBETFNAdvancedInventoryInfo."Line Type"::"Production Consumption",
+            tempBETFNAdvancedInventoryInfo."Line Type"::"Production Consumption Detail",
+            tempBETFNAdvancedInventoryInfo."Line Type"::"Production Output",
+            tempBETFNAdvancedInventoryInfo."Line Type"::"Production Output Detail":
                 begin
-                    ProductionOrder_LT.Reset();
-                    ProductionOrder_LT.SetRange("No.", AdvancedInventoryInformation_PTT."Document No.");
-                    ProductionOrder_LT.FindFirst();
-                    Page.Run(Page::"Firm Planned Prod. Order", ProductionOrder_LT);
+                    ProductionOrder.Reset();
+                    ProductionOrder.SetRange("No.", tempBETFNAdvancedInventoryInfo."Document No.");
+                    ProductionOrder.FindFirst();
+                    Page.Run(Page::"Firm Planned Prod. Order", ProductionOrder);
                 end;
 
             //### Avise
-            AdvancedInventoryInformation_PTT."Line Type"::"Advice Order Detail":
+            tempBETFNAdvancedInventoryInfo."Line Type"::"Advice Order Detail":
                 begin
-                    AdviceHeader_LT.Reset();
-                    AdviceHeader_LT.Get(AdvancedInventoryInformation_PTT."Document No.");
-                    AdviceHeader_LT.SetRecFilter();
-                    Page.Run(Page::"BET FN Advice", AdviceHeader_LT);
+                    BETFNAdviceHeader.Reset();
+                    BETFNAdviceHeader.Get(tempBETFNAdvancedInventoryInfo."Document No.");
+                    BETFNAdviceHeader.SetRecFilter();
+                    Page.Run(Page::"BET FN Advice", BETFNAdviceHeader);
                 end;
         end;
     end;
 
-    procedure CallFromOrderProposalLine(OrderProposalLine_PT: Record "BET FN Order Proposal Line")
+    /// <summary>
+    /// Call From Order Proposal Line.
+    /// </summary>
+    /// <param name="BETFNOrderProposalLine">Record "BET FN Order Proposal Line".</param>
+    procedure CallFromOrderProposalLine(BETFNOrderProposalLine: Record "BET FN Order Proposal Line")
     var
         AdvancedInventoryInformation_LP: Page "BET FN Advanced Inventory Info";
     begin
         Clear(AdvancedInventoryInformation_LP);
-        AdvancedInventoryInformation_LP.SetItemFilter(OrderProposalLine_PT."Item No.");
-        AdvancedInventoryInformation_LP.SetColourFilter(OrderProposalLine_PT.Colour);
+        AdvancedInventoryInformation_LP.SetItemFilter(BETFNOrderProposalLine."Item No.");
+        AdvancedInventoryInformation_LP.SetColourFilter(BETFNOrderProposalLine.Colour);
         AdvancedInventoryInformation_LP.Run();
     end;
 
-    local procedure ResortTempTable(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; GroupLocations_P: Boolean)
+    local procedure ResortTempTable(var tempBETFNAdvancedInventoryInfoParam: Record "BET FN Advanced Inventory Info" temporary; GroupLocations: Boolean)
     var
-        TempAdvancedInvInfo_LTT: Record "BET FN Advanced Inventory Info" temporary;
-        TempLastLine_LTT: Record "BET FN Advanced Inventory Info" temporary;
-        TempTheoreticalInventory_LTT: Record "BET FN Advanced Inventory Info" temporary;
-        Location_LT: Record Location;
-        NewEntryNo_L: Integer;
+        tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary;
+        tempBETFNAdvancedInventoryInfoLastLine: Record "BET FN Advanced Inventory Info" temporary;
+        tempBETFNAdvancedInventoryInfoTheoretical: Record "BET FN Advanced Inventory Info" temporary;
+        Location: Record Location;
+        NewEntryNo: Integer;
     begin
-        TempAdvancedInvInfo_LTT.Reset();
-        TempAdvancedInvInfo_LTT.DeleteAll();
+        tempBETFNAdvancedInventoryInfo.Reset();
+        tempBETFNAdvancedInventoryInfo.DeleteAll();
 
         //### temp. Arbeitstabelle erstellen:
-        AdvancedInventoryInformation_RTT.Reset();
-        if AdvancedInventoryInformation_RTT.FindSet() then
+        tempBETFNAdvancedInventoryInfoParam.Reset();
+        if tempBETFNAdvancedInventoryInfoParam.FindSet() then
             repeat
-                TempAdvancedInvInfo_LTT.Init();
-                TempAdvancedInvInfo_LTT.TransferFields(AdvancedInventoryInformation_RTT);
+                tempBETFNAdvancedInventoryInfo.Init();
+                tempBETFNAdvancedInventoryInfo.TransferFields(tempBETFNAdvancedInventoryInfoParam);
 
                 //fehlerhafte Lagerorte rausschmeißen:
-                if Location_LT.Get(AdvancedInventoryInformation_RTT."Location Code") or
-                  (AdvancedInventoryInformation_RTT."Line Type 2" in
-                    [AdvancedInventoryInformation_RTT."Line Type 2"::Inventory, AdvancedInventoryInformation_RTT."Line Type 2"::Location])
+                if Location.Get(tempBETFNAdvancedInventoryInfoParam."Location Code") or
+                  (tempBETFNAdvancedInventoryInfoParam."Line Type 2" in
+                    [tempBETFNAdvancedInventoryInfoParam."Line Type 2"::Inventory, tempBETFNAdvancedInventoryInfoParam."Line Type 2"::Location])
                 then
-                    TempAdvancedInvInfo_LTT.Insert();
+                    tempBETFNAdvancedInventoryInfo.Insert();
 
-            until AdvancedInventoryInformation_RTT.Next() = 0;
+            until tempBETFNAdvancedInventoryInfoParam.Next() = 0;
 
         //### Zieltabelle leeren:
-        AdvancedInventoryInformation_RTT.Reset();
-        AdvancedInventoryInformation_RTT.DeleteAll();
+        tempBETFNAdvancedInventoryInfoParam.Reset();
+        tempBETFNAdvancedInventoryInfoParam.DeleteAll();
 
 
         //### Zieltabelle wieder füllen mit neuer Sortierung/Gruppierung/etc. :
-        TempAdvancedInvInfo_LTT.Reset();
+        tempBETFNAdvancedInventoryInfo.Reset();
 
-        NewEntryNo_L := 0;
+        NewEntryNo := 0;
 
 
         //### getrennte Verarbeitung für Ansicht mit und ohne Lagerortgruppierung:
-        if GroupLocations_P then begin
+        if GroupLocations then begin
 
             //################################
             //### mit Lagerortgruppierung: ###
             //################################
-            TempAdvancedInvInfo_LTT.SetCurrentKey("Item No.", Colour, "Size Run", "Location Code", "Calendar Year Sorting", "Calendar Week Sorting", "Line Type", "Calendar Year", "Calendar Week");
+            tempBETFNAdvancedInventoryInfo.SetCurrentKey("Item No.", Colour, "Size Run", "Location Code", "Calendar Year Sorting", "Calendar Week Sorting", "Line Type", "Calendar Year", "Calendar Week");
 
-            if TempAdvancedInvInfo_LTT.FindSet() then begin
+            if tempBETFNAdvancedInventoryInfo.FindSet() then begin
                 repeat
-                    NewEntryNo_L += 1;
+                    NewEntryNo += 1;
 
                     //### th. Bestand:
                     //### wenn KW-Wechsel :
                     //### - wenn letzte Zeile eine Detailzeile war, dann theor. Bestand einfügen
                     //### - sonst: theor. Bestand zurücksetzen
-                    if (TempAdvancedInvInfo_LTT."Calendar Week Sorting" <> TempLastLine_LTT."Calendar Week Sorting") or
-                        (TempAdvancedInvInfo_LTT."Calendar Year Sorting" <> TempLastLine_LTT."Calendar Year Sorting") or
-                        (TempAdvancedInvInfo_LTT."Line Type" = TempAdvancedInvInfo_LTT."Line Type"::Inventory)
+                    if (tempBETFNAdvancedInventoryInfo."Calendar Week Sorting" <> tempBETFNAdvancedInventoryInfoLastLine."Calendar Week Sorting") or
+                        (tempBETFNAdvancedInventoryInfo."Calendar Year Sorting" <> tempBETFNAdvancedInventoryInfoLastLine."Calendar Year Sorting") or
+                        (tempBETFNAdvancedInventoryInfo."Line Type" = tempBETFNAdvancedInventoryInfo."Line Type"::Inventory)
                     then
-                        if (TempLastLine_LTT."Line Type 2" = TempLastLine_LTT."Line Type 2"::Detail) then
-                            InsertTheoreticalInventoryLine(AdvancedInventoryInformation_RTT, TempTheoreticalInventory_LTT, TempLastLine_LTT, NewEntryNo_L);
+                        if (tempBETFNAdvancedInventoryInfoLastLine."Line Type 2" = tempBETFNAdvancedInventoryInfoLastLine."Line Type 2"::Detail) then
+                            InsertTheoreticalInventoryLine(tempBETFNAdvancedInventoryInfoParam, tempBETFNAdvancedInventoryInfoTheoretical, tempBETFNAdvancedInventoryInfoLastLine, NewEntryNo);
 
                     //### theoret. Bestand bei Artikel-/Farb-/GG-Wechsel zurücksetzen (bei Lagerortgruppierung auf bei Lagerortwechsel):
-                    if (TempAdvancedInvInfo_LTT."Item No." <> TempLastLine_LTT."Item No.") or
-                        (TempAdvancedInvInfo_LTT.Colour <> TempLastLine_LTT.Colour) or
-                        (TempAdvancedInvInfo_LTT."Size Run" <> TempLastLine_LTT."Size Run")
+                    if (tempBETFNAdvancedInventoryInfo."Item No." <> tempBETFNAdvancedInventoryInfoLastLine."Item No.") or
+                        (tempBETFNAdvancedInventoryInfo.Colour <> tempBETFNAdvancedInventoryInfoLastLine.Colour) or
+                        (tempBETFNAdvancedInventoryInfo."Size Run" <> tempBETFNAdvancedInventoryInfoLastLine."Size Run")
                     then
-                        InitTheoreticalInventoryLine(TempTheoreticalInventory_LTT, TempAdvancedInvInfo_LTT);
+                        InitTheoreticalInventoryLine(tempBETFNAdvancedInventoryInfoTheoretical, tempBETFNAdvancedInventoryInfo);
 
                     //### bei Lagerortwechsel :
-                    if (TempLastLine_LTT."Location Code" <> TempAdvancedInvInfo_LTT."Location Code") then begin
+                    if (tempBETFNAdvancedInventoryInfoLastLine."Location Code" <> tempBETFNAdvancedInventoryInfo."Location Code") then
 
                         //### Zeile für theor. Bestand initialisieren:
-                        InitTheoreticalInventoryLine(TempTheoreticalInventory_LTT, TempAdvancedInvInfo_LTT);
+                        InitTheoreticalInventoryLine(tempBETFNAdvancedInventoryInfoTheoretical, tempBETFNAdvancedInventoryInfo);
 
-                        //### Leerzeile nach Bestandszeilen:
-                        if (TempLastLine_LTT."Location Code" <> '') then
-                            InsertEmptyLine(AdvancedInventoryInformation_RTT, NewEntryNo_L, true);
-                    end;
+                    //### Leerzeile nach Bestandszeilen:
+                    // if (TempLastLine_LTT."Location Code" <> '') then
+                    //     InsertEmptyLine(tempBETFNAdvancedInventoryInfo, NewEntryNo_L, true);
+
 
                     //### Summenzeilen einfügen:
-                    if (TempAdvancedInvInfo_LTT."Line Type" <> TempLastLine_LTT."Line Type") or
-                        (TempAdvancedInvInfo_LTT."Calendar Week Sorting" <> TempLastLine_LTT."Calendar Week Sorting") or
-                        (TempAdvancedInvInfo_LTT."Calendar Year Sorting" <> TempLastLine_LTT."Calendar Year Sorting")
+                    if (tempBETFNAdvancedInventoryInfo."Line Type" <> tempBETFNAdvancedInventoryInfoLastLine."Line Type") or
+                        (tempBETFNAdvancedInventoryInfo."Calendar Week Sorting" <> tempBETFNAdvancedInventoryInfoLastLine."Calendar Week Sorting") or
+                        (tempBETFNAdvancedInventoryInfo."Calendar Year Sorting" <> tempBETFNAdvancedInventoryInfoLastLine."Calendar Year Sorting")
                     then
-                        InsertTotalLine(AdvancedInventoryInformation_RTT,
-                                        NewEntryNo_L,
-                                        TempAdvancedInvInfo_LTT."Location Code",
-                                        TempAdvancedInvInfo_LTT);
+                        InsertTotalLine(tempBETFNAdvancedInventoryInfoParam,
+                                        NewEntryNo,
+                                        tempBETFNAdvancedInventoryInfo."Location Code",
+                                        tempBETFNAdvancedInventoryInfo);
 
-                    AdvancedInventoryInformation_RTT.Init();
-                    AdvancedInventoryInformation_RTT.TransferFields(TempAdvancedInvInfo_LTT);
-                    AdvancedInventoryInformation_RTT."Entry No." := NewEntryNo_L;
-                    AdvancedInventoryInformation_RTT.Insert();
+                    tempBETFNAdvancedInventoryInfoParam.Init();
+                    tempBETFNAdvancedInventoryInfoParam.TransferFields(tempBETFNAdvancedInventoryInfo);
+                    tempBETFNAdvancedInventoryInfoParam."Entry No." := NewEntryNo;
+                    tempBETFNAdvancedInventoryInfoParam.Insert();
 
                     //### theoretischen Bestand hochrechnen:
-                    if TempAdvancedInvInfo_LTT."Line Type 2" in [TempAdvancedInvInfo_LTT."Line Type 2"::Location, TempAdvancedInvInfo_LTT."Line Type 2"::Detail] then
-                        UpdateTheorecitalInventory(TempTheoreticalInventory_LTT, TempAdvancedInvInfo_LTT);
+                    if tempBETFNAdvancedInventoryInfo."Line Type 2" in [tempBETFNAdvancedInventoryInfo."Line Type 2"::Location, tempBETFNAdvancedInventoryInfo."Line Type 2"::Detail] then
+                        UpdateTheorecitalInventory(tempBETFNAdvancedInventoryInfoTheoretical, tempBETFNAdvancedInventoryInfo);
 
                     //### letzte Zeile merken für Leerzeilen etc.:
-                    TempLastLine_LTT := TempAdvancedInvInfo_LTT;
-                until TempAdvancedInvInfo_LTT.Next() = 0;
+                    tempBETFNAdvancedInventoryInfoLastLine := tempBETFNAdvancedInventoryInfo;
+                until tempBETFNAdvancedInventoryInfo.Next() = 0;
 
                 //### nochmal theor. Bestand:
-                NewEntryNo_L += 1;
-                InsertTheoreticalInventoryLine(AdvancedInventoryInformation_RTT, TempTheoreticalInventory_LTT, TempLastLine_LTT, NewEntryNo_L);
+                NewEntryNo += 1;
+                InsertTheoreticalInventoryLine(tempBETFNAdvancedInventoryInfoParam, tempBETFNAdvancedInventoryInfoTheoretical, tempBETFNAdvancedInventoryInfoLastLine, NewEntryNo);
             end;
 
 
@@ -2209,60 +2465,60 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             //### ohne Lagerortgruppierung: ###
             //#################################
 
-            TempAdvancedInvInfo_LTT.SetCurrentKey("Item No.", Colour, "Size Run", "Calendar Year Sorting", "Calendar Week Sorting", "Line Type", "Calendar Year", "Calendar Week");
+            tempBETFNAdvancedInventoryInfo.SetCurrentKey("Item No.", Colour, "Size Run", "Calendar Year Sorting", "Calendar Week Sorting", "Line Type", "Calendar Year", "Calendar Week");
 
-            if TempAdvancedInvInfo_LTT.FindSet() then
+            if tempBETFNAdvancedInventoryInfo.FindSet() then
                 repeat
-                    NewEntryNo_L += 1;
+                    NewEntryNo += 1;
 
                     //### th. Bestand:
                     //### wenn KW-Wechsel :
                     //### - wenn letzte Zeile eine Detailzeile war, dann theor. Bestand einfügen
                     //### - sonst: theor. Bestand zurücksetzen
-                    if (TempAdvancedInvInfo_LTT."Calendar Week Sorting" <> TempLastLine_LTT."Calendar Week Sorting") or
-                        (TempAdvancedInvInfo_LTT."Calendar Year Sorting" <> TempLastLine_LTT."Calendar Year Sorting") or
-                        (TempAdvancedInvInfo_LTT."Line Type" = TempAdvancedInvInfo_LTT."Line Type"::Inventory)
+                    if (tempBETFNAdvancedInventoryInfo."Calendar Week Sorting" <> tempBETFNAdvancedInventoryInfoLastLine."Calendar Week Sorting") or
+                        (tempBETFNAdvancedInventoryInfo."Calendar Year Sorting" <> tempBETFNAdvancedInventoryInfoLastLine."Calendar Year Sorting") or
+                        (tempBETFNAdvancedInventoryInfo."Line Type" = tempBETFNAdvancedInventoryInfo."Line Type"::Inventory)
                     then
-                        if (TempLastLine_LTT."Line Type 2" = TempLastLine_LTT."Line Type 2"::Detail) then
-                            InsertTheoreticalInventoryLine(AdvancedInventoryInformation_RTT, TempTheoreticalInventory_LTT, TempLastLine_LTT, NewEntryNo_L);
+                        if (tempBETFNAdvancedInventoryInfoLastLine."Line Type 2" = tempBETFNAdvancedInventoryInfoLastLine."Line Type 2"::Detail) then
+                            InsertTheoreticalInventoryLine(tempBETFNAdvancedInventoryInfoParam, tempBETFNAdvancedInventoryInfoTheoretical, tempBETFNAdvancedInventoryInfoLastLine, NewEntryNo);
 
                     //### theoret. Bestand bei Artikel-/Farb-/GG-Wechsel zurücksetzen (bei Lagerortgruppierung auf bei Lagerortwechsel):
-                    if (TempAdvancedInvInfo_LTT."Item No." <> TempLastLine_LTT."Item No.") or
-                        (TempAdvancedInvInfo_LTT.Colour <> TempLastLine_LTT.Colour) or
-                        (TempAdvancedInvInfo_LTT."Size Run" <> TempLastLine_LTT."Size Run")
+                    if (tempBETFNAdvancedInventoryInfo."Item No." <> tempBETFNAdvancedInventoryInfoLastLine."Item No.") or
+                        (tempBETFNAdvancedInventoryInfo.Colour <> tempBETFNAdvancedInventoryInfoLastLine.Colour) or
+                        (tempBETFNAdvancedInventoryInfo."Size Run" <> tempBETFNAdvancedInventoryInfoLastLine."Size Run")
                     then
-                        InitTheoreticalInventoryLine(TempTheoreticalInventory_LTT, TempAdvancedInvInfo_LTT);
+                        InitTheoreticalInventoryLine(tempBETFNAdvancedInventoryInfoTheoretical, tempBETFNAdvancedInventoryInfo);
 
                     //### Leerzeile vor Bestandszeilen:
-                    if (TempAdvancedInvInfo_LTT."Line Type" = TempAdvancedInvInfo_LTT."Line Type"::Inventory) then
-                        InsertEmptyLine(AdvancedInventoryInformation_RTT, NewEntryNo_L, true);
+                    // if (TempAdvancedInvInfo_LTT."Line Type" = TempAdvancedInvInfo_LTT."Line Type"::Inventory) then
+                    //     InsertEmptyLine(tempBETFNAdvancedInventoryInfo, NewEntryNo_L, true);
 
                     //### Summenzeilen einfügen:
-                    if (TempAdvancedInvInfo_LTT."Line Type" <> TempLastLine_LTT."Line Type") or
-                        (TempAdvancedInvInfo_LTT."Calendar Week Sorting" <> TempLastLine_LTT."Calendar Week Sorting") or
-                        (TempAdvancedInvInfo_LTT."Calendar Year Sorting" <> TempLastLine_LTT."Calendar Year Sorting")
+                    if (tempBETFNAdvancedInventoryInfo."Line Type" <> tempBETFNAdvancedInventoryInfoLastLine."Line Type") or
+                        (tempBETFNAdvancedInventoryInfo."Calendar Week Sorting" <> tempBETFNAdvancedInventoryInfoLastLine."Calendar Week Sorting") or
+                        (tempBETFNAdvancedInventoryInfo."Calendar Year Sorting" <> tempBETFNAdvancedInventoryInfoLastLine."Calendar Year Sorting")
                     then
-                        InsertTotalLine(AdvancedInventoryInformation_RTT,
-                                        NewEntryNo_L,
+                        InsertTotalLine(tempBETFNAdvancedInventoryInfoParam,
+                                        NewEntryNo,
                                         '',
-                                        TempAdvancedInvInfo_LTT);
+                                        tempBETFNAdvancedInventoryInfo);
 
-                    AdvancedInventoryInformation_RTT.Init();
-                    AdvancedInventoryInformation_RTT.TransferFields(TempAdvancedInvInfo_LTT);
-                    AdvancedInventoryInformation_RTT."Entry No." := NewEntryNo_L;
-                    AdvancedInventoryInformation_RTT.Insert();
+                    tempBETFNAdvancedInventoryInfoParam.Init();
+                    tempBETFNAdvancedInventoryInfoParam.TransferFields(tempBETFNAdvancedInventoryInfo);
+                    tempBETFNAdvancedInventoryInfoParam."Entry No." := NewEntryNo;
+                    tempBETFNAdvancedInventoryInfoParam.Insert();
 
                     //### theoretischen Bestand hochrechnen:
-                    if TempAdvancedInvInfo_LTT."Line Type 2" in [TempAdvancedInvInfo_LTT."Line Type 2"::Location, TempAdvancedInvInfo_LTT."Line Type 2"::Detail] then
-                        UpdateTheorecitalInventory(TempTheoreticalInventory_LTT, TempAdvancedInvInfo_LTT);
+                    if tempBETFNAdvancedInventoryInfo."Line Type 2" in [tempBETFNAdvancedInventoryInfo."Line Type 2"::Location, tempBETFNAdvancedInventoryInfo."Line Type 2"::Detail] then
+                        UpdateTheorecitalInventory(tempBETFNAdvancedInventoryInfoTheoretical, tempBETFNAdvancedInventoryInfo);
 
                     //### letzte Zeile merken für Leerzeilen etc.:
-                    TempLastLine_LTT := TempAdvancedInvInfo_LTT;
-                until TempAdvancedInvInfo_LTT.Next() = 0;
+                    tempBETFNAdvancedInventoryInfoLastLine := tempBETFNAdvancedInventoryInfo;
+                until tempBETFNAdvancedInventoryInfo.Next() = 0;
 
             //### nochmal theor. Bestand:
-            NewEntryNo_L += 1;
-            InsertTheoreticalInventoryLine(AdvancedInventoryInformation_RTT, TempTheoreticalInventory_LTT, TempLastLine_LTT, NewEntryNo_L);
+            NewEntryNo += 1;
+            InsertTheoreticalInventoryLine(tempBETFNAdvancedInventoryInfoParam, tempBETFNAdvancedInventoryInfoTheoretical, tempBETFNAdvancedInventoryInfoLastLine, NewEntryNo);
         end;
         //### ...BEDAV SCH ASH 151124
     end;
@@ -2277,181 +2533,182 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         exit(2);
     end;
 
-    local procedure InitTheoreticalInventoryLine(var TheoreticalInventoryLine_RTT: Record "BET FN Advanced Inventory Info" temporary; var AdvancedInventoryInformation_PTT: Record "BET FN Advanced Inventory Info" temporary)
+    local procedure InitTheoreticalInventoryLine(var tempBETFNAdvancedInventoryInfoR: Record "BET FN Advanced Inventory Info" temporary; var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary)
     begin
         //### Zeile für theoretischen Bestand initialisieren:
-        TheoreticalInventoryLine_RTT.Init();
-        TheoreticalInventoryLine_RTT."Item No." := AdvancedInventoryInformation_PTT."Item No.";
-        TheoreticalInventoryLine_RTT."Vendor No." := AdvancedInventoryInformation_PTT."Vendor No."; //BEDAV SCH BL 15.01.2016
-        TheoreticalInventoryLine_RTT."Item No. 2" := AdvancedInventoryInformation_PTT."Item No. 2";
-        TheoreticalInventoryLine_RTT."Item Description" := AdvancedInventoryInformation_PTT."Item Description";
-        TheoreticalInventoryLine_RTT.Colour := AdvancedInventoryInformation_PTT.Colour;
-        TheoreticalInventoryLine_RTT."Colour Text" := AdvancedInventoryInformation_PTT."Colour Text";
-        TheoreticalInventoryLine_RTT."Size Run" := AdvancedInventoryInformation_PTT."Size Run";
-        TheoreticalInventoryLine_RTT."Location Code" := AdvancedInventoryInformation_PTT."Location Code";
+        tempBETFNAdvancedInventoryInfoR.Init();
+        tempBETFNAdvancedInventoryInfoR."Item No." := tempBETFNAdvancedInventoryInfo."Item No.";
+        tempBETFNAdvancedInventoryInfoR."Vendor No." := tempBETFNAdvancedInventoryInfo."Vendor No."; //BEDAV SCH BL 15.01.2016
+        tempBETFNAdvancedInventoryInfoR."Item No. 2" := tempBETFNAdvancedInventoryInfo."Item No. 2";
+        tempBETFNAdvancedInventoryInfoR."Item Description" := tempBETFNAdvancedInventoryInfo."Item Description";
+        tempBETFNAdvancedInventoryInfoR.Colour := tempBETFNAdvancedInventoryInfo.Colour;
+        tempBETFNAdvancedInventoryInfoR."Colour Text" := tempBETFNAdvancedInventoryInfo."Colour Text";
+        tempBETFNAdvancedInventoryInfoR."Size Run" := tempBETFNAdvancedInventoryInfo."Size Run";
+        tempBETFNAdvancedInventoryInfoR."Location Code" := tempBETFNAdvancedInventoryInfo."Location Code";
     end;
 
-    local procedure UpdateTheorecitalInventory(var TheoreticalInventoryLine_RTT: Record "BET FN Advanced Inventory Info" temporary; var AdvancedInventoryInformation_PTT: Record "BET FN Advanced Inventory Info" temporary)
+
+    local procedure UpdateTheorecitalInventory(var tempBETFNAdvancedInventoryInfoR: Record "BET FN Advanced Inventory Info" temporary; var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary)
     var
-        DestRecRef_LRR: RecordRef;
-        SrcRecRef_LRR: RecordRef;
-        DestFieldRef_LFR: FieldRef;
-        SrcFieldRef_LFR: FieldRef;
-        DestQty_L: Decimal;
-        SrcQty_L: Decimal;
-        TotalQuantity_L: Decimal;
-        FieldCounter_L: Integer;
+        DestRecordRef: RecordRef;
+        SrcRecordRef: RecordRef;
+        DestFieldRef: FieldRef;
+        SrcFieldRef: FieldRef;
+        DestQty: Decimal;
+        SrcQty: Decimal;
+        TotalQuantity: Decimal;
+        FieldCounter: Integer;
     begin
         //### Berechnung des theoretischen Bestandes:
-        SrcRecRef_LRR.GetTable(AdvancedInventoryInformation_PTT);
-        DestRecRef_LRR.GetTable(TheoreticalInventoryLine_RTT);
-        FieldCounter_L := 1;
-        TotalQuantity_L := 0;
+        SrcRecordRef.GetTable(tempBETFNAdvancedInventoryInfo);
+        DestRecordRef.GetTable(tempBETFNAdvancedInventoryInfoR);
+        FieldCounter := 1;
+        TotalQuantity := 0;
         repeat
-            SrcFieldRef_LFR := SrcRecRef_LRR.Field(200 + FieldCounter_L);
-            DestFieldRef_LFR := DestRecRef_LRR.Field(200 + FieldCounter_L);
+            SrcFieldRef := SrcRecordRef.Field(200 + FieldCounter);
+            DestFieldRef := DestRecordRef.Field(200 + FieldCounter);
 
-            if not Evaluate(SrcQty_L, Format(SrcFieldRef_LFR.Value())) then
-                SrcQty_L := 0;
-            if not Evaluate(DestQty_L, Format(DestFieldRef_LFR.Value())) then
-                DestQty_L := 0;
+            if not Evaluate(SrcQty, Format(SrcFieldRef.Value())) then
+                SrcQty := 0;
+            if not Evaluate(DestQty, Format(DestFieldRef.Value())) then
+                DestQty := 0;
 
             //### Wert addieren/subtrahieren:
-            if SrcQty_L <> 0 then
-                case AdvancedInventoryInformation_PTT."Line Type" of
+            if SrcQty <> 0 then
+                case tempBETFNAdvancedInventoryInfo."Line Type" of
 
                     //### Zugänge:
-                    AdvancedInventoryInformation_PTT."Line Type"::Location,
-                    AdvancedInventoryInformation_PTT."Line Type"::"Purchase Order Detail",
-                    AdvancedInventoryInformation_PTT."Line Type"::"Assembly Output Detail",
-                    AdvancedInventoryInformation_PTT."Line Type"::"Transfer Receipt Detail",
-                    AdvancedInventoryInformation_PTT."Line Type"::"Production Output Detail",
-                    AdvancedInventoryInformation_PTT."Line Type"::"Advice Order Detail":
+                    tempBETFNAdvancedInventoryInfo."Line Type"::Location,
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Purchase Order Detail",
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Assembly Output Detail",
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Transfer Receipt Detail",
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Production Output Detail",
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Advice Order Detail":
 
-                        DestQty_L := DestQty_L + SrcQty_L;
+                        DestQty := DestQty + SrcQty;
                     //### Abgänge:
-                    AdvancedInventoryInformation_PTT."Line Type"::"Sales Order Detail",
-                    AdvancedInventoryInformation_PTT."Line Type"::"Transfer Shipment Detail",
-                    AdvancedInventoryInformation_PTT."Line Type"::"Assembly Cons. Detail",
-                    AdvancedInventoryInformation_PTT."Line Type"::"Production Consumption Detail":
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Sales Order Detail",
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Transfer Shipment Detail",
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Assembly Cons. Detail",
+                    tempBETFNAdvancedInventoryInfo."Line Type"::"Production Consumption Detail":
 
                         //Abgänge sind jetzt negativ hinterlegt, daher jetzt addieren
-                        DestQty_L := DestQty_L + SrcQty_L;
+                        DestQty := DestQty + SrcQty;
                     else
                         exit;
                 end;
 
             //### Menge zurückschreiben:
-            DestFieldRef_LFR := DestRecRef_LRR.Field(200 + FieldCounter_L);
-            if DestQty_L <> 0 then
-                DestFieldRef_LFR.Value(DestQty_L)
+            DestFieldRef := DestRecordRef.Field(200 + FieldCounter);
+            if DestQty <> 0 then
+                DestFieldRef.Value(DestQty)
             else
-                DestFieldRef_LFR.Value('');
+                DestFieldRef.Value('');
 
-            TotalQuantity_L := TotalQuantity_L + DestQty_L;
+            TotalQuantity := TotalQuantity + DestQty;
 
-            FieldCounter_L += 1;
-        until FieldCounter_L = 20;
-        DestRecRef_LRR.SetTable(TheoreticalInventoryLine_RTT);
+            FieldCounter += 1;
+        until FieldCounter = 20;
+        DestRecordRef.SetTable(tempBETFNAdvancedInventoryInfoR);
 
         //### Summe:
-        if TotalQuantity_L <> 0 then
-            TheoreticalInventoryLine_RTT."Total Quantity" := Format(TotalQuantity_L)
+        if TotalQuantity <> 0 then
+            tempBETFNAdvancedInventoryInfoR."Total Quantity" := Format(TotalQuantity)
         else
-            TheoreticalInventoryLine_RTT."Total Quantity" := '';
+            tempBETFNAdvancedInventoryInfoR."Total Quantity" := '';
     end;
 
-    local procedure InsertTheoreticalInventoryLine(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary; var TheoreticalInventoryLine_PTT: Record "BET FN Advanced Inventory Info" temporary; var LastLine_PTT: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo_R: Integer)
+    local procedure InsertTheoreticalInventoryLine(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; var tempBETFNAdvancedInventoryInfoP: Record "BET FN Advanced Inventory Info" temporary; var tempBETFNAdvancedInventoryInfoLastLine: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer)
     var
         TheoreticalInventoryTxt: Label 'Theoretical Inventory';
     begin
         //### Zeile mit theoretischem Bestand einfügen:
 
-        AdvancedInventoryInformation_RTT.Init();
-        AdvancedInventoryInformation_RTT := TheoreticalInventoryLine_PTT;     //### Summen aus kumulierter Zeile übernehmen
-        AdvancedInventoryInformation_RTT."Entry No." := NextEntryNo_R;
-        NextEntryNo_R += 1;
+        tempBETFNAdvancedInventoryInfo.Init();
+        tempBETFNAdvancedInventoryInfo := tempBETFNAdvancedInventoryInfoP;     //### Summen aus kumulierter Zeile übernehmen
+        tempBETFNAdvancedInventoryInfo."Entry No." := NextEntryNo;
+        NextEntryNo += 1;
 
-        AdvancedInventoryInformation_RTT."Line Type" := AdvancedInventoryInformation_RTT."Line Type"::TheoreticalInv;
-        AdvancedInventoryInformation_RTT."Line Type 2" := AdvancedInventoryInformation_RTT."Line Type 2"::TheoreticalInv;
-        AdvancedInventoryInformation_RTT.Indentation := GetIndentationTotalLines();
-        AdvancedInventoryInformation_RTT.Text := SetTextIndentation(AdvancedInventoryInformation_RTT.Indentation) + TheoreticalInventoryTxt;
+        tempBETFNAdvancedInventoryInfo."Line Type" := tempBETFNAdvancedInventoryInfo."Line Type"::TheoreticalInv;
+        tempBETFNAdvancedInventoryInfo."Line Type 2" := tempBETFNAdvancedInventoryInfo."Line Type 2"::TheoreticalInv;
+        tempBETFNAdvancedInventoryInfo.Indentation := GetIndentationTotalLines();
+        tempBETFNAdvancedInventoryInfo.Text := SetTextIndentation(tempBETFNAdvancedInventoryInfo.Indentation) + TheoreticalInventoryTxt;
 
-        AdvancedInventoryInformation_RTT."Calendar Week" := LastLine_PTT."Calendar Week Sorting";
-        AdvancedInventoryInformation_RTT."Calendar Year" := LastLine_PTT."Calendar Year Sorting";
-        AdvancedInventoryInformation_RTT."Calendar Week Sorting" := LastLine_PTT."Calendar Week Sorting";
-        AdvancedInventoryInformation_RTT."Calendar Year Sorting" := LastLine_PTT."Calendar Year Sorting";
-        AdvancedInventoryInformation_RTT."Item No." := LastLine_PTT."Item No.";
-        AdvancedInventoryInformation_RTT.Colour := LastLine_PTT.Colour;
-        AdvancedInventoryInformation_RTT."Variant 1" := LastLine_PTT."Variant 1";
-        AdvancedInventoryInformation_RTT."Variant 2" := LastLine_PTT."Variant 2";
-        AdvancedInventoryInformation_RTT."Variant 3" := LastLine_PTT."Variant 3";
-        AdvancedInventoryInformation_RTT."Variant 4" := LastLine_PTT."Variant 4";
-        AdvancedInventoryInformation_RTT."Variant 5" := LastLine_PTT."Variant 5";
-        AdvancedInventoryInformation_RTT."Variant 6" := LastLine_PTT."Variant 6";
-        AdvancedInventoryInformation_RTT."Variant 7" := LastLine_PTT."Variant 7";
-        AdvancedInventoryInformation_RTT."Variant 8" := LastLine_PTT."Variant 8";
-        AdvancedInventoryInformation_RTT."Variant 9" := LastLine_PTT."Variant 9";
-        AdvancedInventoryInformation_RTT."Variant 10" := LastLine_PTT."Variant 10";
-        AdvancedInventoryInformation_RTT."Variant 11" := LastLine_PTT."Variant 11";
-        AdvancedInventoryInformation_RTT."Variant 12" := LastLine_PTT."Variant 12";
-        AdvancedInventoryInformation_RTT."Variant 13" := LastLine_PTT."Variant 13";
-        AdvancedInventoryInformation_RTT."Variant 14" := LastLine_PTT."Variant 14";
-        AdvancedInventoryInformation_RTT."Variant 15" := LastLine_PTT."Variant 15";
-        AdvancedInventoryInformation_RTT."Variant 16" := LastLine_PTT."Variant 16";
-        AdvancedInventoryInformation_RTT."Variant 17" := LastLine_PTT."Variant 17";
-        AdvancedInventoryInformation_RTT."Variant 18" := LastLine_PTT."Variant 18";
-        AdvancedInventoryInformation_RTT."Variant 19" := LastLine_PTT."Variant 19";
-        AdvancedInventoryInformation_RTT."Variant 20" := LastLine_PTT."Variant 20";
+        tempBETFNAdvancedInventoryInfo."Calendar Week" := tempBETFNAdvancedInventoryInfoLastLine."Calendar Week Sorting";
+        tempBETFNAdvancedInventoryInfo."Calendar Year" := tempBETFNAdvancedInventoryInfoLastLine."Calendar Year Sorting";
+        tempBETFNAdvancedInventoryInfo."Calendar Week Sorting" := tempBETFNAdvancedInventoryInfoLastLine."Calendar Week Sorting";
+        tempBETFNAdvancedInventoryInfo."Calendar Year Sorting" := tempBETFNAdvancedInventoryInfoLastLine."Calendar Year Sorting";
+        tempBETFNAdvancedInventoryInfo."Item No." := tempBETFNAdvancedInventoryInfoLastLine."Item No.";
+        tempBETFNAdvancedInventoryInfo.Colour := tempBETFNAdvancedInventoryInfoLastLine.Colour;
+        tempBETFNAdvancedInventoryInfo."Variant 1" := tempBETFNAdvancedInventoryInfoLastLine."Variant 1";
+        tempBETFNAdvancedInventoryInfo."Variant 2" := tempBETFNAdvancedInventoryInfoLastLine."Variant 2";
+        tempBETFNAdvancedInventoryInfo."Variant 3" := tempBETFNAdvancedInventoryInfoLastLine."Variant 3";
+        tempBETFNAdvancedInventoryInfo."Variant 4" := tempBETFNAdvancedInventoryInfoLastLine."Variant 4";
+        tempBETFNAdvancedInventoryInfo."Variant 5" := tempBETFNAdvancedInventoryInfoLastLine."Variant 5";
+        tempBETFNAdvancedInventoryInfo."Variant 6" := tempBETFNAdvancedInventoryInfoLastLine."Variant 6";
+        tempBETFNAdvancedInventoryInfo."Variant 7" := tempBETFNAdvancedInventoryInfoLastLine."Variant 7";
+        tempBETFNAdvancedInventoryInfo."Variant 8" := tempBETFNAdvancedInventoryInfoLastLine."Variant 8";
+        tempBETFNAdvancedInventoryInfo."Variant 9" := tempBETFNAdvancedInventoryInfoLastLine."Variant 9";
+        tempBETFNAdvancedInventoryInfo."Variant 10" := tempBETFNAdvancedInventoryInfoLastLine."Variant 10";
+        tempBETFNAdvancedInventoryInfo."Variant 11" := tempBETFNAdvancedInventoryInfoLastLine."Variant 11";
+        tempBETFNAdvancedInventoryInfo."Variant 12" := tempBETFNAdvancedInventoryInfoLastLine."Variant 12";
+        tempBETFNAdvancedInventoryInfo."Variant 13" := tempBETFNAdvancedInventoryInfoLastLine."Variant 13";
+        tempBETFNAdvancedInventoryInfo."Variant 14" := tempBETFNAdvancedInventoryInfoLastLine."Variant 14";
+        tempBETFNAdvancedInventoryInfo."Variant 15" := tempBETFNAdvancedInventoryInfoLastLine."Variant 15";
+        tempBETFNAdvancedInventoryInfo."Variant 16" := tempBETFNAdvancedInventoryInfoLastLine."Variant 16";
+        tempBETFNAdvancedInventoryInfo."Variant 17" := tempBETFNAdvancedInventoryInfoLastLine."Variant 17";
+        tempBETFNAdvancedInventoryInfo."Variant 18" := tempBETFNAdvancedInventoryInfoLastLine."Variant 18";
+        tempBETFNAdvancedInventoryInfo."Variant 19" := tempBETFNAdvancedInventoryInfoLastLine."Variant 19";
+        tempBETFNAdvancedInventoryInfo."Variant 20" := tempBETFNAdvancedInventoryInfoLastLine."Variant 20";
 
         //FN ROP 13.06.18...
-        AdvancedInventoryInformation_RTT."Variant 21" := LastLine_PTT."Variant 21";
-        AdvancedInventoryInformation_RTT."Variant 22" := LastLine_PTT."Variant 22";
-        AdvancedInventoryInformation_RTT."Variant 23" := LastLine_PTT."Variant 23";
-        AdvancedInventoryInformation_RTT."Variant 24" := LastLine_PTT."Variant 24";
-        AdvancedInventoryInformation_RTT."Variant 25" := LastLine_PTT."Variant 25";
-        AdvancedInventoryInformation_RTT."Variant 26" := LastLine_PTT."Variant 26";
-        AdvancedInventoryInformation_RTT."Variant 27" := LastLine_PTT."Variant 27";
-        AdvancedInventoryInformation_RTT."Variant 28" := LastLine_PTT."Variant 28";
-        AdvancedInventoryInformation_RTT."Variant 29" := LastLine_PTT."Variant 29";
-        AdvancedInventoryInformation_RTT."Variant 30" := LastLine_PTT."Variant 30";
-        AdvancedInventoryInformation_RTT."Variant 31" := LastLine_PTT."Variant 31";
-        AdvancedInventoryInformation_RTT."Variant 32" := LastLine_PTT."Variant 32";
-        AdvancedInventoryInformation_RTT."Variant 33" := LastLine_PTT."Variant 33";
-        AdvancedInventoryInformation_RTT."Variant 34" := LastLine_PTT."Variant 34";
-        AdvancedInventoryInformation_RTT."Variant 35" := LastLine_PTT."Variant 35";
-        AdvancedInventoryInformation_RTT."Variant 36" := LastLine_PTT."Variant 36";
-        AdvancedInventoryInformation_RTT."Variant 37" := LastLine_PTT."Variant 37";
-        AdvancedInventoryInformation_RTT."Variant 38" := LastLine_PTT."Variant 38";
-        AdvancedInventoryInformation_RTT."Variant 39" := LastLine_PTT."Variant 39";
-        AdvancedInventoryInformation_RTT."Variant 40" := LastLine_PTT."Variant 40";
+        tempBETFNAdvancedInventoryInfo."Variant 21" := tempBETFNAdvancedInventoryInfoLastLine."Variant 21";
+        tempBETFNAdvancedInventoryInfo."Variant 22" := tempBETFNAdvancedInventoryInfoLastLine."Variant 22";
+        tempBETFNAdvancedInventoryInfo."Variant 23" := tempBETFNAdvancedInventoryInfoLastLine."Variant 23";
+        tempBETFNAdvancedInventoryInfo."Variant 24" := tempBETFNAdvancedInventoryInfoLastLine."Variant 24";
+        tempBETFNAdvancedInventoryInfo."Variant 25" := tempBETFNAdvancedInventoryInfoLastLine."Variant 25";
+        tempBETFNAdvancedInventoryInfo."Variant 26" := tempBETFNAdvancedInventoryInfoLastLine."Variant 26";
+        tempBETFNAdvancedInventoryInfo."Variant 27" := tempBETFNAdvancedInventoryInfoLastLine."Variant 27";
+        tempBETFNAdvancedInventoryInfo."Variant 28" := tempBETFNAdvancedInventoryInfoLastLine."Variant 28";
+        tempBETFNAdvancedInventoryInfo."Variant 29" := tempBETFNAdvancedInventoryInfoLastLine."Variant 29";
+        tempBETFNAdvancedInventoryInfo."Variant 30" := tempBETFNAdvancedInventoryInfoLastLine."Variant 30";
+        tempBETFNAdvancedInventoryInfo."Variant 31" := tempBETFNAdvancedInventoryInfoLastLine."Variant 31";
+        tempBETFNAdvancedInventoryInfo."Variant 32" := tempBETFNAdvancedInventoryInfoLastLine."Variant 32";
+        tempBETFNAdvancedInventoryInfo."Variant 33" := tempBETFNAdvancedInventoryInfoLastLine."Variant 33";
+        tempBETFNAdvancedInventoryInfo."Variant 34" := tempBETFNAdvancedInventoryInfoLastLine."Variant 34";
+        tempBETFNAdvancedInventoryInfo."Variant 35" := tempBETFNAdvancedInventoryInfoLastLine."Variant 35";
+        tempBETFNAdvancedInventoryInfo."Variant 36" := tempBETFNAdvancedInventoryInfoLastLine."Variant 36";
+        tempBETFNAdvancedInventoryInfo."Variant 37" := tempBETFNAdvancedInventoryInfoLastLine."Variant 37";
+        tempBETFNAdvancedInventoryInfo."Variant 38" := tempBETFNAdvancedInventoryInfoLastLine."Variant 38";
+        tempBETFNAdvancedInventoryInfo."Variant 39" := tempBETFNAdvancedInventoryInfoLastLine."Variant 39";
+        tempBETFNAdvancedInventoryInfo."Variant 40" := tempBETFNAdvancedInventoryInfoLastLine."Variant 40";
         // ...FN ROP 13.06.18
 
-        AdvancedInventoryInformation_RTT.Insert();
+        tempBETFNAdvancedInventoryInfo.Insert();
     end;
 
-    local procedure ConvertToDate2Friday(var AdvancedInventoryInformation_RTT: Record "BET FN Advanced Inventory Info" temporary)
+    local procedure ConvertToDate2Friday(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary)
     var
         DayNumber_L: Integer;
     begin
 
-        AdvancedInventoryInformation_RTT.Reset();
-        AdvancedInventoryInformation_RTT.SetFilter("To Date", '<>%1', 0D);
-        if AdvancedInventoryInformation_RTT.FindSet() then
+        tempBETFNAdvancedInventoryInfo.Reset();
+        tempBETFNAdvancedInventoryInfo.SetFilter("To Date", '<>%1', 0D);
+        if tempBETFNAdvancedInventoryInfo.FindSet() then
             repeat
-                DayNumber_L := Date2DWY(AdvancedInventoryInformation_RTT."To Date", 1);
+                DayNumber_L := Date2DWY(tempBETFNAdvancedInventoryInfo."To Date", 1);
                 case DayNumber_L of
                     6:
                         begin
-                            AdvancedInventoryInformation_RTT."To Date" := CalcDate('<-1D>', AdvancedInventoryInformation_RTT."To Date");
-                            AdvancedInventoryInformation_RTT.Modify();
+                            tempBETFNAdvancedInventoryInfo."To Date" := CalcDate('<-1D>', tempBETFNAdvancedInventoryInfo."To Date");
+                            tempBETFNAdvancedInventoryInfo.Modify();
                         end;
                     7:
                         begin
-                            AdvancedInventoryInformation_RTT."To Date" := CalcDate('<-2D>', AdvancedInventoryInformation_RTT."To Date");
-                            AdvancedInventoryInformation_RTT.Modify();
+                            tempBETFNAdvancedInventoryInfo."To Date" := CalcDate('<-2D>', tempBETFNAdvancedInventoryInfo."To Date");
+                            tempBETFNAdvancedInventoryInfo.Modify();
                         end;
                 end;
-            until AdvancedInventoryInformation_RTT.Next() = 0;
+            until tempBETFNAdvancedInventoryInfo.Next() = 0;
     end;
 }
