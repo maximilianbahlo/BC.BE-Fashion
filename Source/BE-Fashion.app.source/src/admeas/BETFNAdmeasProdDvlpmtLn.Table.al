@@ -20,8 +20,8 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
 
             trigger OnValidate()
             begin
-                if GT_Item.Get("Item No.") then
-                    Description := GT_Item.Description;
+                if Item.Get("Item No.") then
+                    Description := Item.Description;
             end;
         }
         field(2; "Size Run"; Code[10])
@@ -532,50 +532,60 @@ table 5138693 "BET FN Admeas Prod Dvlpmt Ln"
     }
 
     var
-        GT_Item: Record Item;
+        Item: Record Item;
 
+    /// <summary>
+    /// Format Field.
+    /// </summary>
+    /// <param name="FieldNo">Integer.</param>
     procedure FormatField(FieldNo: Integer)
     var
-        AdmProdDevLine_LT: Record "BET FN Admeas Prod Dvlpmt Ln";
-        RecRef: RecordRef;
-        Fieldref: FieldRef;
+        BETFNAdmeasProdDvlpmtLn: Record "BET FN Admeas Prod Dvlpmt Ln";
+        RecordRef: RecordRef;
+        FieldRef: FieldRef;
         Tmp: Code[10];
         tmp1: Decimal;
     begin
-        Clear(RecRef);
+        Clear(RecordRef);
         Clear(Tmp);
-        AdmProdDevLine_LT := Rec;
-        AdmProdDevLine_LT.SetRecFilter();
-        RecRef.GetTable(AdmProdDevLine_LT);
-        Fieldref := RecRef.Field(FieldNo);
+        BETFNAdmeasProdDvlpmtLn := Rec;
+        BETFNAdmeasProdDvlpmtLn.SetRecFilter();
+        RecordRef.GetTable(BETFNAdmeasProdDvlpmtLn);
+        FieldRef := RecordRef.Field(FieldNo);
 
-        Tmp := Fieldref.Value();
+        Tmp := FieldRef.Value();
         if not Evaluate(tmp1, Tmp) then
             exit;
 
         if tmp1 mod 1 = 0 then
-            Fieldref.Value := Format(tmp1, 0, '<Precision,1:1><Standard Format,0>');
-        RecRef.Modify();
+            FieldRef.Value := Format(tmp1, 0, '<Precision,1:1><Standard Format,0>');
+        RecordRef.Modify();
         Get("Document No.", "Line Type", "Line No.");  // beterna FD 21.06.17
     end;
 
-    procedure CalculateDifference(var AdmeasureLine_P: Record "BET FN Admeas Prod Dvlpmt Ln"; CurrFieldNo_P: Integer; Value_P: Code[20])
+    /// <summary>
+    /// Calculate Difference.
+    /// </summary>
+    /// <param name="BETFNAdmeasProdDvlpmtLn">VAR Record "BET FN Admeas Prod Dvlpmt Ln".</param>
+    /// <param name="CurrFieldNoParam">Integer.</param>
+    /// <param name="ValueParam">Code[20].</param>
+    procedure CalculateDifference(var BETFNAdmeasProdDvlpmtLn: Record "BET FN Admeas Prod Dvlpmt Ln"; CurrFieldNoParam: Integer; ValueParam: Code[20])
     var
-        RecRef_L: RecordRef;
-        FieldRef_L: FieldRef;
-        Value_L: Decimal;
+        RecordRef: RecordRef;
+        FieldRef: FieldRef;
+        Value: Decimal;
     begin
-        Clear(RecRef_L);
-        RecRef_L.GetTable(AdmeasureLine_P);
-        FieldRef_L := RecRef_L.Field(CurrFieldNo_P + 100);
-        if Evaluate(Value_L, Value_P) then
-            FieldRef_L.Value := Round(AdmeasureLine_P."Default Value" - Value_L, 0.00001)
+        Clear(RecordRef);
+        RecordRef.GetTable(BETFNAdmeasProdDvlpmtLn);
+        FieldRef := RecordRef.Field(CurrFieldNoParam + 100);
+        if Evaluate(Value, ValueParam) then
+            FieldRef.Value := Round(BETFNAdmeasProdDvlpmtLn."Default Value" - Value, 0.00001)
         else begin
             //BEDAV LT 06.11.14...
             //FieldRef_L.Value := '';
-            FieldRef_L.Value := 0;
+            FieldRef.Value := 0;
             //...BEDAV bg LT 06.11.14
-            RecRef_L.SetTable(AdmeasureLine_P);
+            RecordRef.SetTable(BETFNAdmeasProdDvlpmtLn);
         end;
     end;
 }

@@ -29,10 +29,10 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
 
             trigger OnValidate()
             var
-                Item_LT: Record Item;
+                Item: Record Item;
             begin
-                if Item_LT.Get("Item No.") then
-                    Description := Item_LT.Description;
+                if Item.Get("Item No.") then
+                    Description := Item.Description;
             end;
         }
         field(2; "Size Run"; Code[10])
@@ -112,7 +112,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
             begin
                 // beterna FD 21.06.17...
                 if "No." <> xRec."No." then begin
-                    NoSeriesMgt_GC.TestManual(GetNoSeriesCode());
+                    NoSeriesManagement.TestManual(GetNoSeriesCode());
                     "No. Series" := '';
                 end;
                 // ...beterna FD 21.06.17
@@ -133,8 +133,8 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
 
             trigger OnValidate()
             var
-                AdmScale_LT: Record "BET FN Admeasurement Scale";
-                AdmTempl_LT: Record "BET FN Admeasurement Template";
+                BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale";
+                BETFNAdmeasurementTemplate: Record "BET FN Admeasurement Template";
                 // AdmTemplColumnHead_LT: Record "Admeas. Column Template";
                 AlreadyLinkedErr: Label '%1 %2 is already linked with %3.\Please create a new %4.', Comment = '%1: TableCaption(), %2: "No.", %3: xRec."Admeasurement Scale No.", %4: TableCaption()';
             begin
@@ -144,14 +144,14 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
                 then
                     Error(AlreadyLinkedErr, TableCaption(), "No.", xRec."Admeasurement Scale No.", TableCaption());
 
-                AdmScale_LT.Get("Admeasurement Scale No.");
-                AdmScale_LT.TestField("Template Name");
-                AdmTempl_LT.Get(AdmScale_LT."Template Name");
+                BETFNAdmeasurementScale.Get("Admeasurement Scale No.");
+                BETFNAdmeasurementScale.TestField("Template Name");
+                BETFNAdmeasurementTemplate.Get(BETFNAdmeasurementScale."Template Name");
                 //AdmTempl_LT.TestField(AdmTempl_LT."Template Column Header");  // beterna FD 25.07.17
                 //AdmTemplColumnHead_LT.Get(AdmTempl_LT."Template Column Header");  // beterna FD 25.07.17
-                "Gradin Reference Size" := AdmTempl_LT."Gradin Reference Size";
-                Validate("Template Column Header", AdmTempl_LT."Template Column Header");
-                Validate("Template Name", AdmScale_LT."Template Name");
+                "Gradin Reference Size" := BETFNAdmeasurementTemplate."Gradin Reference Size";
+                Validate("Template Column Header", BETFNAdmeasurementTemplate."Template Column Header");
+                Validate("Template Name", BETFNAdmeasurementScale."Template Name");
                 // ...beterna FD 21.06.17
             end;
         }
@@ -216,25 +216,25 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
 
     trigger OnDelete()
     var
-        AdmScaleProdDevLine_LT: Record "BET FN Admeas Prod Dvlpmt Ln";
-        AdmScaleProdText_LT: Record "BET FN Admeas Prod Dvlpmt Txt";
-        AdmScaleProdRecHeader_LT: Record "BET FN Admeas Prod Rcdg Hdr";
+        BETFNAdmeasProdDvlpmtLn: Record "BET FN Admeas Prod Dvlpmt Ln";
+        BETFNAdmeasProdDvlpmtTxt: Record "BET FN Admeas Prod Dvlpmt Txt";
+        BETFNAdmeasProdRcdgHdr: Record "BET FN Admeas Prod Rcdg Hdr";
     begin
-        AdmScaleProdDevLine_LT.Reset();
-        AdmScaleProdDevLine_LT.SetRange("Document No.", "No.");  // beterna FD 21.06.17
-        if not AdmScaleProdDevLine_LT.IsEmpty() then  // beterna FD 21.06.17
-            AdmScaleProdDevLine_LT.DeleteAll();
+        BETFNAdmeasProdDvlpmtLn.Reset();
+        BETFNAdmeasProdDvlpmtLn.SetRange("Document No.", "No.");  // beterna FD 21.06.17
+        if not BETFNAdmeasProdDvlpmtLn.IsEmpty() then  // beterna FD 21.06.17
+            BETFNAdmeasProdDvlpmtLn.DeleteAll();
 
-        AdmScaleProdText_LT.Reset();
-        AdmScaleProdText_LT.SetRange("Document No.", "No.");  // beterna FD 21.06.17
-        if not AdmScaleProdText_LT.IsEmpty() then  // beterna FD 21.06.17
-            AdmScaleProdText_LT.DeleteAll();
+        BETFNAdmeasProdDvlpmtTxt.Reset();
+        BETFNAdmeasProdDvlpmtTxt.SetRange("Document No.", "No.");  // beterna FD 21.06.17
+        if not BETFNAdmeasProdDvlpmtTxt.IsEmpty() then  // beterna FD 21.06.17
+            BETFNAdmeasProdDvlpmtTxt.DeleteAll();
 
         // beterna FD 21.06.17...
-        AdmScaleProdRecHeader_LT.Reset();
-        AdmScaleProdRecHeader_LT.SetRange("Admeas. Prod. Dev. Doc. No.", "No.");
-        if not AdmScaleProdRecHeader_LT.IsEmpty() then
-            AdmScaleProdRecHeader_LT.DeleteAll(true);
+        BETFNAdmeasProdRcdgHdr.Reset();
+        BETFNAdmeasProdRcdgHdr.SetRange("Admeas. Prod. Dev. Doc. No.", "No.");
+        if not BETFNAdmeasProdRcdgHdr.IsEmpty() then
+            BETFNAdmeasProdRcdgHdr.DeleteAll(true);
         // ...beterna FD 21.06.17
     end;
 
@@ -242,7 +242,7 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
     begin
         // beterna FD 21.06.17...
         if "No." = '' then
-            NoSeriesMgt_GC.InitSeries(GetNoSeriesCode(), xRec."No. Series", 0D, "No.", "No. Series");
+            NoSeriesManagement.InitSeries(GetNoSeriesCode(), xRec."No. Series", 0D, "No.", "No. Series");
 
         // ...beterna FD 21.06.17
     end;
@@ -256,411 +256,460 @@ table 5138692 "BET FN Admeas Prod Dvlpmt"
     end;
 
     var
-        PDMSetup_GT: Record "BET FN PDM Setup";
-        NoSeriesMgt_GC: Codeunit NoSeriesManagement;
+        BETFNPDMSetup: Record "BET FN PDM Setup";
+        NoSeriesManagement: Codeunit NoSeriesManagement;
 
+    /// <summary>
+    /// Assist Edit.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     procedure AssistEdit(): Boolean
     begin
         // beterna FD 21.06.17
-        if NoSeriesMgt_GC.SelectSeries(GetNoSeriesCode(), xRec."No. Series", "No. Series") then begin
-            NoSeriesMgt_GC.SetSeries("No.");
+        if NoSeriesManagement.SelectSeries(GetNoSeriesCode(), xRec."No. Series", "No. Series") then begin
+            NoSeriesManagement.SetSeries("No.");
             exit(true);
         end;
     end;
 
+    /// <summary>
+    /// Test No Series.
+    /// </summary>
     procedure TestNoSeries()
     var
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         // beterna FD 21.06.17
-        PDMSetup_GT.Get();
-        if PDMSetup_GT."Prod. Admeasurement Scale Nos." = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN PDM Setup", PDMSetup_GT.FieldNo("Prod. Admeasurement Scale Nos."));
+        BETFNPDMSetup.Get();
+        if BETFNPDMSetup."Prod. Admeasurement Scale Nos." = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN PDM Setup", BETFNPDMSetup.FieldNo("Prod. Admeasurement Scale Nos."));
     end;
 
+    /// <summary>
+    /// Get No Series Code.
+    /// </summary>
+    /// <returns>Return value of type Code[20].</returns>
     procedure GetNoSeriesCode(): Code[20]
     begin
         // beterna FD 21.06.17
         TestNoSeries();
-        exit(PDMSetup_GT."Prod. Admeasurement Scale Nos.");
+        exit(BETFNPDMSetup."Prod. Admeasurement Scale Nos.");
     end;
 
-    procedure CreateAdmeasurement(Item_LP: Record Item)
+    /// <summary>
+    /// Create Admeasurement.
+    /// </summary>
+    /// <param name="Item">Record Item.</param>
+    procedure CreateAdmeasurement(Item: Record Item)
     var
-        AdmeasProdDev_LT: Record "BET FN Admeas Prod Dvlpmt";
-        AdmScale_LT: Record "BET FN Admeasurement Scale";
-        AdmTempl_LT: Record "BET FN Admeasurement Template";
-        SizeRunsAssi_LT: Record "BET FN Size Runs Assigned";
+        BETFNAdmeasProdDvlpmt: Record "BET FN Admeas Prod Dvlpmt";
+        BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale";
+        BETFNAdmeasurementTemplate: Record "BET FN Admeasurement Template";
+        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
     // AdmTemplColumnHead_LT: Record "Admeas. Column Template";
     begin
-        Item_LP.TestField("No.");
-        SizeRunsAssi_LT.Reset();
-        SizeRunsAssi_LT.SetRange("Item No.", Item_LP."No.");
-        if SizeRunsAssi_LT.Find('-') then
+        Item.TestField("No.");
+        BETFNSizeRunsAssigned.Reset();
+        BETFNSizeRunsAssigned.SetRange("Item No.", Item."No.");
+        if BETFNSizeRunsAssigned.Find('-') then
             repeat
-                AdmeasProdDev_LT.Reset();
-                AdmeasProdDev_LT.SetCurrentKey("Item No.", "Size Run");
-                AdmeasProdDev_LT.SetRange("Item No.", SizeRunsAssi_LT."Item No.");
-                AdmeasProdDev_LT.SetRange("Size Run", SizeRunsAssi_LT."Size Run");
-                if not AdmeasProdDev_LT.FindSet(true) then begin  // beterna FD 21.06.17
-                    AdmeasProdDev_LT.Reset();
-                    AdmeasProdDev_LT.Init();  // beterna FD 21.08.17
-                    AdmeasProdDev_LT."No." := '';  // beterna FD 21.06.17
-                    AdmeasProdDev_LT.Validate("Item No.", SizeRunsAssi_LT."Item No.");
-                    AdmeasProdDev_LT.Validate("Size Run", SizeRunsAssi_LT."Size Run");
+                BETFNAdmeasProdDvlpmt.Reset();
+                BETFNAdmeasProdDvlpmt.SetCurrentKey("Item No.", "Size Run");
+                BETFNAdmeasProdDvlpmt.SetRange("Item No.", BETFNSizeRunsAssigned."Item No.");
+                BETFNAdmeasProdDvlpmt.SetRange("Size Run", BETFNSizeRunsAssigned."Size Run");
+                if not BETFNAdmeasProdDvlpmt.FindSet(true) then begin  // beterna FD 21.06.17
+                    BETFNAdmeasProdDvlpmt.Reset();
+                    BETFNAdmeasProdDvlpmt.Init();  // beterna FD 21.08.17
+                    BETFNAdmeasProdDvlpmt."No." := '';  // beterna FD 21.06.17
+                    BETFNAdmeasProdDvlpmt.Validate("Item No.", BETFNSizeRunsAssigned."Item No.");
+                    BETFNAdmeasProdDvlpmt.Validate("Size Run", BETFNSizeRunsAssigned."Size Run");
                     // Holen der Spaltenvorlage aus dem Template...
                     // beterna FD 21.06.17...
-                    AdmScale_LT.Reset();
-                    AdmScale_LT.SetCurrentKey("Item No.", "Size Run");
-                    AdmScale_LT.SetRange("Item No.", SizeRunsAssi_LT."Item No.");
-                    AdmScale_LT.SetRange("Size Run", SizeRunsAssi_LT."Size Run");
-                    AdmScale_LT.SetRange("Active Version", true);
-                    if AdmScale_LT.FindFirst() then begin  // beterna FD 21.08.17
-                        AdmeasProdDev_LT."Admeasurement Scale No." := AdmScale_LT."No.";
+                    BETFNAdmeasurementScale.Reset();
+                    BETFNAdmeasurementScale.SetCurrentKey("Item No.", "Size Run");
+                    BETFNAdmeasurementScale.SetRange("Item No.", BETFNSizeRunsAssigned."Item No.");
+                    BETFNAdmeasurementScale.SetRange("Size Run", BETFNSizeRunsAssigned."Size Run");
+                    BETFNAdmeasurementScale.SetRange("Active Version", true);
+                    if BETFNAdmeasurementScale.FindFirst() then begin  // beterna FD 21.08.17
+                        BETFNAdmeasProdDvlpmt."Admeasurement Scale No." := BETFNAdmeasurementScale."No.";
                         // ...beterna FD 21.06.17
-                        AdmScale_LT.TestField(AdmScale_LT."Template Name");
-                        AdmTempl_LT.Get(AdmScale_LT."Template Name");
+                        BETFNAdmeasurementScale.TestField(BETFNAdmeasurementScale."Template Name");
+                        BETFNAdmeasurementTemplate.Get(BETFNAdmeasurementScale."Template Name");
                         //AdmTempl_LT.TestField(AdmTempl_LT."Template Column Header");  // beterna FD 25.07.17
-                        AdmeasProdDev_LT."Gradin Reference Size" := AdmTempl_LT."Gradin Reference Size";  // beterna FD 21.06.17
-                        AdmeasProdDev_LT.Insert(true);  // beterna FD 21.06.17
-                                                        //AdmTemplColumnHead_LT.Get(AdmTempl_LT."Template Column Header");  // beterna FD 25.07.17
-                                                        //AdmeasProdDev_LT.Validate("Template Column Header",AdmTempl_LT."Template Column Header");  // beterna FD 25.07.17
-                        AdmeasProdDev_LT.Validate("Template Name", AdmScale_LT."Template Name");
-                        AdmeasProdDev_LT.Modify();
+                        BETFNAdmeasProdDvlpmt."Gradin Reference Size" := BETFNAdmeasurementTemplate."Gradin Reference Size";  // beterna FD 21.06.17
+                        BETFNAdmeasProdDvlpmt.Insert(true);  // beterna FD 21.06.17
+                                                             //AdmTemplColumnHead_LT.Get(AdmTempl_LT."Template Column Header");  // beterna FD 25.07.17
+                                                             //AdmeasProdDev_LT.Validate("Template Column Header",AdmTempl_LT."Template Column Header");  // beterna FD 25.07.17
+                        BETFNAdmeasProdDvlpmt.Validate("Template Name", BETFNAdmeasurementScale."Template Name");
+                        BETFNAdmeasProdDvlpmt.Modify();
                     end;  // beterna FD 21.08.17
                 end;
-            until SizeRunsAssi_LT.Next() = 0;
+            until BETFNSizeRunsAssigned.Next() = 0;
     end;
 
-    procedure CreateNewAdmeasurement(ItemNo_P: Code[20]; SizeRun_P: Code[10]): Code[20]
+    /// <summary>
+    /// Create new Admeasurement.
+    /// </summary>
+    /// <param name="ItemNo">Code[20].</param>
+    /// <param name="SizeRun">Code[10].</param>
+    /// <returns>Return value of type Code[20].</returns>
+    procedure CreateNewAdmeasurement(ItemNo: Code[20]; SizeRun: Code[10]): Code[20]
     var
-        AdmeasProdDev_LT: Record "BET FN Admeas Prod Dvlpmt";
+        BETFNAdmeasProdDvlpmt: Record "BET FN Admeas Prod Dvlpmt";
     begin
         // beterna FD 21.06.17
-        if (ItemNo_P = '') or
-           (SizeRun_P = '')
+        if (ItemNo = '') or
+           (SizeRun = '')
         then
             exit;
 
-        AdmeasProdDev_LT.Init();
-        AdmeasProdDev_LT."No." := '';
-        AdmeasProdDev_LT.Validate("Item No.", ItemNo_P);
-        AdmeasProdDev_LT.Validate("Size Run", SizeRun_P);
-        AdmeasProdDev_LT.Insert(true);
+        BETFNAdmeasProdDvlpmt.Init();
+        BETFNAdmeasProdDvlpmt."No." := '';
+        BETFNAdmeasProdDvlpmt.Validate("Item No.", ItemNo);
+        BETFNAdmeasProdDvlpmt.Validate("Size Run", SizeRun);
+        BETFNAdmeasProdDvlpmt.Insert(true);
 
-        exit(AdmeasProdDev_LT."No.");
+        exit(BETFNAdmeasProdDvlpmt."No.");
     end;
 
-    procedure CreateNewRecording(AdmeasProdDev_PT: Record "BET FN Admeas Prod Dvlpmt"; Confirm_P: Boolean)
+    /// <summary>
+    /// Create New Recording.
+    /// </summary>
+    /// <param name="BETFNAdmeasProdDvlpmt">Record "BET FN Admeas Prod Dvlpmt".</param>
+    /// <param name="Confirm">Boolean.</param>
+    procedure CreateNewRecording(BETFNAdmeasProdDvlpmt: Record "BET FN Admeas Prod Dvlpmt"; Confirm: Boolean)
     var
-        AdmeasProdRecordingHeader_LT: Record "BET FN Admeas Prod Rcdg Hdr";
+        BETFNAdmeasProdRcdgHdr: Record "BET FN Admeas Prod Rcdg Hdr";
     begin
         // beterna FD 22.06.17
-        if AdmeasProdRecordingHeader_LT.CreateNewRecording(AdmeasProdDev_PT, AdmeasProdRecordingHeader_LT, Confirm_P) then
-            if Confirm_P then begin
-                AdmeasProdRecordingHeader_LT.SetRecFilter();
-                Page.Run(Page::"BET FN Admeasurement Prod Rcdg", AdmeasProdRecordingHeader_LT);
+        if BETFNAdmeasProdRcdgHdr.CreateNewRecording(BETFNAdmeasProdDvlpmt, BETFNAdmeasProdRcdgHdr, Confirm) then
+            if Confirm then begin
+                BETFNAdmeasProdRcdgHdr.SetRecFilter();
+                Page.Run(Page::"BET FN Admeasurement Prod Rcdg", BETFNAdmeasProdRcdgHdr);
             end;
     end;
 
-    procedure TransferTemplate(var AdmeasProdDev_PT: Record "BET FN Admeas Prod Dvlpmt")
+    /// <summary>
+    /// Transfer Template.
+    /// </summary>
+    /// <param name="BETFNAdmeasProdDvlpmt">VAR Record "BET FN Admeas Prod Dvlpmt".</param>
+    procedure TransferTemplate(var BETFNAdmeasProdDvlpmt: Record "BET FN Admeas Prod Dvlpmt")
     var
-        AdmeasProdDevLine_LT: Record "BET FN Admeas Prod Dvlpmt Ln";
-        AdmeasScaleLine_LT: Record "BET FN Admeasurement Scale Ln";
-        RecordRef_L: RecordRef;
-        FieldRef_L: FieldRef;
-        value_l: Code[20];
-        ColumNo_L: Integer;
+        BETFNAdmeasProdDvlpmtLn: Record "BET FN Admeas Prod Dvlpmt Ln";
+        BETFNAdmeasurementScaleLn: Record "BET FN Admeasurement Scale Ln";
+        RecordRef: RecordRef;
+        FieldRef: FieldRef;
+        Value: Code[20];
+        ColumNo: Integer;
         i: Integer;
-        L_NextCounter: Integer;
+        NextCounter: Integer;
     begin
-        AdmeasProdDev_PT.TestField("Admeasurement Scale No.");  // beterna FD 21.06.17
+        BETFNAdmeasProdDvlpmt.TestField("Admeasurement Scale No.");  // beterna FD 21.06.17
 
-        ColumNo_L := 0;
-        AdmeasScaleLine_LT.Reset();
-        AdmeasScaleLine_LT.SetRange("Document No.", AdmeasProdDev_PT."Admeasurement Scale No.");  // beterna FD 21.06.17
-        AdmeasScaleLine_LT.SetRange("Item No.", AdmeasProdDev_PT."Item No.");
-        AdmeasScaleLine_LT.SetRange("Size Run", AdmeasProdDev_PT."Size Run");
-        AdmeasScaleLine_LT.SetRange("Line Type", AdmeasScaleLine_LT."Line Type"::Size);
-        if AdmeasScaleLine_LT.Find('-') then begin
-            Clear(RecordRef_L);
-            RecordRef_L.GetTable(AdmeasScaleLine_LT);
-            for i := AdmeasScaleLine_LT.FieldNo("1") to AdmeasScaleLine_LT.FieldNo("20") do begin
-                FieldRef_L := RecordRef_L.Field(i);
-                value_l := FieldRef_L.Value();
-                if UpperCase(value_l) = UpperCase(AdmeasProdDev_PT."Gradin Reference Size") then begin
-                    ColumNo_L := i;
-                    i := AdmeasScaleLine_LT.FieldNo("20")
+        ColumNo := 0;
+        BETFNAdmeasurementScaleLn.Reset();
+        BETFNAdmeasurementScaleLn.SetRange("Document No.", BETFNAdmeasProdDvlpmt."Admeasurement Scale No.");  // beterna FD 21.06.17
+        BETFNAdmeasurementScaleLn.SetRange("Item No.", BETFNAdmeasProdDvlpmt."Item No.");
+        BETFNAdmeasurementScaleLn.SetRange("Size Run", BETFNAdmeasProdDvlpmt."Size Run");
+        BETFNAdmeasurementScaleLn.SetRange("Line Type", BETFNAdmeasurementScaleLn."Line Type"::Size);
+        if BETFNAdmeasurementScaleLn.Find('-') then begin
+            Clear(RecordRef);
+            RecordRef.GetTable(BETFNAdmeasurementScaleLn);
+            for i := BETFNAdmeasurementScaleLn.FieldNo("1") to BETFNAdmeasurementScaleLn.FieldNo("20") do begin
+                FieldRef := RecordRef.Field(i);
+                Value := FieldRef.Value();
+                if UpperCase(Value) = UpperCase(BETFNAdmeasProdDvlpmt."Gradin Reference Size") then begin
+                    ColumNo := i;
+                    i := BETFNAdmeasurementScaleLn.FieldNo("20")
                 end;
             end;
         end;
 
         // beterna FD 22.06.17...
-        AdmeasScaleLine_LT.SetRange("Line Type", AdmeasScaleLine_LT."Line Type"::Admeasurement);
-        if not AdmeasScaleLine_LT.Find('-')
-          or (ColumNo_L = 0)  // beterna FD 21.08.17
+        BETFNAdmeasurementScaleLn.SetRange("Line Type", BETFNAdmeasurementScaleLn."Line Type"::Admeasurement);
+        if not BETFNAdmeasurementScaleLn.Find('-')
+          or (ColumNo = 0)  // beterna FD 21.08.17
         then
             exit;
 
-        AdmeasProdDevLine_LT.Reset();
-        AdmeasProdDevLine_LT.SetRange("Document No.", AdmeasProdDev_PT."No.");
-        AdmeasProdDevLine_LT.SetRange("Item No.", AdmeasProdDev_PT."Item No.");
-        AdmeasProdDevLine_LT.SetRange("Size Run", AdmeasProdDev_PT."Size Run");
-        AdmeasProdDevLine_LT.SetRange("Line Type", AdmeasProdDevLine_LT."Line Type"::Admeasurement);
-        AdmeasProdDevLine_LT.DeleteAll();
+        BETFNAdmeasProdDvlpmtLn.Reset();
+        BETFNAdmeasProdDvlpmtLn.SetRange("Document No.", BETFNAdmeasProdDvlpmt."No.");
+        BETFNAdmeasProdDvlpmtLn.SetRange("Item No.", BETFNAdmeasProdDvlpmt."Item No.");
+        BETFNAdmeasProdDvlpmtLn.SetRange("Size Run", BETFNAdmeasProdDvlpmt."Size Run");
+        BETFNAdmeasProdDvlpmtLn.SetRange("Line Type", BETFNAdmeasProdDvlpmtLn."Line Type"::Admeasurement);
+        BETFNAdmeasProdDvlpmtLn.DeleteAll();
 
-        L_NextCounter := 10000;
+        NextCounter := 10000;
 
         repeat
-            AdmeasProdDevLine_LT.Init();
-            AdmeasProdDevLine_LT."Document No." := AdmeasProdDev_PT."No.";
-            AdmeasProdDevLine_LT.Validate("Item No.", AdmeasProdDev_PT."Item No.");
-            AdmeasProdDevLine_LT.Validate("Size Run", AdmeasProdDev_PT."Size Run");
-            AdmeasProdDevLine_LT.Validate("Line Type", AdmeasProdDevLine_LT."Line Type"::Admeasurement);
-            AdmeasProdDevLine_LT."Line No." := L_NextCounter;
-            L_NextCounter += 10000;
-            AdmeasProdDevLine_LT."Admeasurement Code" := AdmeasScaleLine_LT."Admeasurement Code";
-            AdmeasProdDevLine_LT.Description := AdmeasScaleLine_LT.Description;
-            AdmeasProdDevLine_LT."Template Name" := AdmeasScaleLine_LT."Template Name";
-            AdmeasProdDevLine_LT."Template Line No." := AdmeasScaleLine_LT."Template Line No.";
-            AdmeasProdDevLine_LT.Tolerance := AdmeasScaleLine_LT.Tolerance;  // beterna FD 25.07.17
+            BETFNAdmeasProdDvlpmtLn.Init();
+            BETFNAdmeasProdDvlpmtLn."Document No." := BETFNAdmeasProdDvlpmt."No.";
+            BETFNAdmeasProdDvlpmtLn.Validate("Item No.", BETFNAdmeasProdDvlpmt."Item No.");
+            BETFNAdmeasProdDvlpmtLn.Validate("Size Run", BETFNAdmeasProdDvlpmt."Size Run");
+            BETFNAdmeasProdDvlpmtLn.Validate("Line Type", BETFNAdmeasProdDvlpmtLn."Line Type"::Admeasurement);
+            BETFNAdmeasProdDvlpmtLn."Line No." := NextCounter;
+            NextCounter += 10000;
+            BETFNAdmeasProdDvlpmtLn."Admeasurement Code" := BETFNAdmeasurementScaleLn."Admeasurement Code";
+            BETFNAdmeasProdDvlpmtLn.Description := BETFNAdmeasurementScaleLn.Description;
+            BETFNAdmeasProdDvlpmtLn."Template Name" := BETFNAdmeasurementScaleLn."Template Name";
+            BETFNAdmeasProdDvlpmtLn."Template Line No." := BETFNAdmeasurementScaleLn."Template Line No.";
+            BETFNAdmeasProdDvlpmtLn.Tolerance := BETFNAdmeasurementScaleLn.Tolerance;  // beterna FD 25.07.17
 
-            Clear(RecordRef_L);
-            RecordRef_L.GetTable(AdmeasScaleLine_LT);
-            FieldRef_L := RecordRef_L.Field(ColumNo_L);
-            value_l := FieldRef_L.Value();
-            if Evaluate(AdmeasProdDevLine_LT."Default Value", value_l) then;
+            Clear(RecordRef);
+            RecordRef.GetTable(BETFNAdmeasurementScaleLn);
+            FieldRef := RecordRef.Field(ColumNo);
+            Value := FieldRef.Value();
+            if Evaluate(BETFNAdmeasProdDvlpmtLn."Default Value", Value) then;
 
-            AdmeasProdDevLine_LT."Admeas. Scale No." := AdmeasScaleLine_LT."Document No.";
-            AdmeasProdDevLine_LT."Admeas. Scale Line No." := AdmeasScaleLine_LT."Line No.";
-            AdmeasProdDevLine_LT.Insert();
-        until AdmeasScaleLine_LT.Next() = 0;
+            BETFNAdmeasProdDvlpmtLn."Admeas. Scale No." := BETFNAdmeasurementScaleLn."Document No.";
+            BETFNAdmeasProdDvlpmtLn."Admeas. Scale Line No." := BETFNAdmeasurementScaleLn."Line No.";
+            BETFNAdmeasProdDvlpmtLn.Insert();
+        until BETFNAdmeasurementScaleLn.Next() = 0;
         // ...beterna FD 22.06.17
     end;
 
-    procedure SetTemplateColumn(var AdmeasProdDev_PT: Record "BET FN Admeas Prod Dvlpmt")
+    /// <summary>
+    /// Set Template Column.
+    /// </summary>
+    /// <param name="BETFNAdmeasProdDvlpmt">VAR Record "BET FN Admeas Prod Dvlpmt".</param>
+    procedure SetTemplateColumn(var BETFNAdmeasProdDvlpmt: Record "BET FN Admeas Prod Dvlpmt")
     var
-        AdmeasProdDevLine_LT: Record "BET FN Admeas Prod Dvlpmt Ln";
-        AdmeasProdRecordingHeader_LT: Record "BET FN Admeas Prod Rcdg Hdr";
-        LT_RecRef: RecordRef;
-        LT_FieldRef: FieldRef;
+        BETFNAdmeasProdDvlpmtLn: Record "BET FN Admeas Prod Dvlpmt Ln";
+        BETFNAdmeasProdRcdgHdr: Record "BET FN Admeas Prod Rcdg Hdr";
+        RecordRef: RecordRef;
+        FieldRef: FieldRef;
         i: Integer;
     begin
-        if AdmeasProdDevLine_LT.Get(AdmeasProdDev_PT."No.", AdmeasProdDevLine_LT."Line Type"::Size, 10000) then
+        if BETFNAdmeasProdDvlpmtLn.Get(BETFNAdmeasProdDvlpmt."No.", BETFNAdmeasProdDvlpmtLn."Line Type"::Size, 10000) then
             // beterna FD 21.06.17
-            AdmeasProdDevLine_LT.Delete();
+            BETFNAdmeasProdDvlpmtLn.Delete();
         // beterna FD 22.06.17...
-        AdmeasProdRecordingHeader_LT.Reset();
-        AdmeasProdRecordingHeader_LT.SetRange("Admeas. Prod. Dev. Doc. No.", AdmeasProdDev_PT."No.");
-        AdmeasProdRecordingHeader_LT.SetRange(Status, AdmeasProdRecordingHeader_LT.Status::Finished);
+        BETFNAdmeasProdRcdgHdr.Reset();
+        BETFNAdmeasProdRcdgHdr.SetRange("Admeas. Prod. Dev. Doc. No.", BETFNAdmeasProdDvlpmt."No.");
+        BETFNAdmeasProdRcdgHdr.SetRange(Status, BETFNAdmeasProdRcdgHdr.Status::Finished);
         // beterna FD 26.06.17
-        if not AdmeasProdRecordingHeader_LT.Find('-') then
+        if not BETFNAdmeasProdRcdgHdr.Find('-') then
             exit;
 
-        AdmeasProdDevLine_LT.Reset();
-        AdmeasProdDevLine_LT."Document No." := AdmeasProdDev_PT."No.";
-        AdmeasProdDevLine_LT.Validate("Item No.", AdmeasProdDev_PT."Item No.");
-        AdmeasProdDevLine_LT.Validate("Size Run", AdmeasProdDev_PT."Size Run");
-        AdmeasProdDevLine_LT."Line Type" := AdmeasProdDevLine_LT."Line Type"::Size;
-        AdmeasProdDevLine_LT."Line No." := 10000;
-        AdmeasProdDevLine_LT.Insert(true);
+        BETFNAdmeasProdDvlpmtLn.Reset();
+        BETFNAdmeasProdDvlpmtLn."Document No." := BETFNAdmeasProdDvlpmt."No.";
+        BETFNAdmeasProdDvlpmtLn.Validate("Item No.", BETFNAdmeasProdDvlpmt."Item No.");
+        BETFNAdmeasProdDvlpmtLn.Validate("Size Run", BETFNAdmeasProdDvlpmt."Size Run");
+        BETFNAdmeasProdDvlpmtLn."Line Type" := BETFNAdmeasProdDvlpmtLn."Line Type"::Size;
+        BETFNAdmeasProdDvlpmtLn."Line No." := 10000;
+        BETFNAdmeasProdDvlpmtLn.Insert(true);
 
-        Clear(LT_RecRef);
-        AdmeasProdDevLine_LT.SetRecFilter();
-        LT_RecRef.GetTable(AdmeasProdDevLine_LT);
+        Clear(RecordRef);
+        BETFNAdmeasProdDvlpmtLn.SetRecFilter();
+        RecordRef.GetTable(BETFNAdmeasProdDvlpmtLn);
         i := 100;
 
         repeat
             i += 1;
-            LT_FieldRef := LT_RecRef.Field(i);
-            LT_FieldRef.Value := Format(AdmeasProdRecordingHeader_LT."Recording No.");
-        until (AdmeasProdRecordingHeader_LT.Next() = 0) or (i > 221);
+            FieldRef := RecordRef.Field(i);
+            FieldRef.Value := Format(BETFNAdmeasProdRcdgHdr."Recording No.");
+        until (BETFNAdmeasProdRcdgHdr.Next() = 0) or (i > 221);
 
-        LT_RecRef.Modify();
+        RecordRef.Modify();
 
     end;
 
-    procedure SetStatus(var LP_AdmeasurementScale: Record "BET FN Admeas Prod Dvlpmt"; P_Status: Option Open,Released)
+    /// <summary>
+    /// Set Status.
+    /// </summary>
+    /// <param name="BETFNAdmeasProdDvlpmt">VAR Record "BET FN Admeas Prod Dvlpmt".</param>
+    /// <param name="StatusParam">Option Open,Released.</param>
+    procedure SetStatus(var BETFNAdmeasProdDvlpmt: Record "BET FN Admeas Prod Dvlpmt"; StatusParam: Option Open,Released)
     var
         CannotBeReleasedErr: Label '%1 %2 cannot be released, because of existing open recordings.', Comment = '%1, %2';
     begin
         // beterna FD 22.06.17...
-        if P_Status = P_Status::Released then
-            if not CheckOpenRecordings(LP_AdmeasurementScale) then
-                Error(CannotBeReleasedErr, TableCaption(), LP_AdmeasurementScale."No.");
+        if StatusParam = StatusParam::Released then
+            if not CheckOpenRecordings(BETFNAdmeasProdDvlpmt) then
+                Error(CannotBeReleasedErr, TableCaption(), BETFNAdmeasProdDvlpmt."No.");
         // ...beterna FD 22.06.17
 
-        LP_AdmeasurementScale.Validate(Status, P_Status);
+        BETFNAdmeasProdDvlpmt.Validate(Status, StatusParam);
     end;
 
-    procedure CopyValuesOnSameRecord(AdmeasProdDevelop_LP: Record "BET FN Admeas Prod Dvlpmt")
+    /// <summary>
+    /// Copy values on same record.
+    /// </summary>
+    /// <param name="BETFNAdmeasProdDvlpmt">Record "BET FN Admeas Prod Dvlpmt".</param>
+    procedure CopyValuesOnSameRecord(BETFNAdmeasProdDvlpmt: Record "BET FN Admeas Prod Dvlpmt")
     var
-        AdmeasScaleProdDevLine2_LT: Record "BET FN Admeas Prod Dvlpmt Ln";
-        AdmeasScaleProdDevLine_LT: Record "BET FN Admeas Prod Dvlpmt Ln";
-        CopyValues_LP: Page "BET FN Copy Values";
-        RecRef_L: RecordRef;
-        FieldRef_L: FieldRef;
-        FromColumn_L: Code[20];
-        ToColumn_L: Code[20];
-        Value_L: Code[20];
+        BETFNAdmeasProdDvlpmtLn2: Record "BET FN Admeas Prod Dvlpmt Ln";
+        BETFNAdmeasProdDvlpmtLn: Record "BET FN Admeas Prod Dvlpmt Ln";
+        CopyValues: Page "BET FN Copy Values";
+        RecordRef: RecordRef;
+        FieldRef: FieldRef;
+        FromColumn: Code[20];
+        ToColumn: Code[20];
+        Value: Code[20];
         i: Integer;
         j: Integer;
         k: Integer;
     begin
-        if AdmeasProdDevelop_LP."Template Column Header" = '' then
+        if BETFNAdmeasProdDvlpmt."Template Column Header" = '' then
             exit;
 
-        Clear(CopyValues_LP);
-        CopyValues_LP.LookupMode(true);
-        CopyValues_LP.TransferTemplateColumnHeader(AdmeasProdDevelop_LP."Template Column Header");
-        if CopyValues_LP.RunModal() = Action::LookupOK then begin
-            CopyValues_LP.GetTemplateColumnLines(FromColumn_L, ToColumn_L);
-            if (FromColumn_L = '') or (ToColumn_L = '') then
+        Clear(CopyValues);
+        CopyValues.LookupMode(true);
+        CopyValues.TransferTemplateColumnHeader(BETFNAdmeasProdDvlpmt."Template Column Header");
+        if CopyValues.RunModal() = Action::LookupOK then begin
+            CopyValues.GetTemplateColumnLines(FromColumn, ToColumn);
+            if (FromColumn = '') or (ToColumn = '') then
                 exit;
         end else
             exit;
 
-        if not AdmeasScaleProdDevLine_LT.Get(AdmeasProdDevelop_LP."No.", AdmeasScaleProdDevLine_LT."Line Type"::Size, 10000) then
+        if not BETFNAdmeasProdDvlpmtLn.Get(BETFNAdmeasProdDvlpmt."No.", BETFNAdmeasProdDvlpmtLn."Line Type"::Size, 10000) then
             // beterna FD 21.06.17
             exit;
 
         j := 0;
         k := 0;
-        Clear(RecRef_L);
-        RecRef_L.GetTable(AdmeasScaleProdDevLine_LT);
+        Clear(RecordRef);
+        RecordRef.GetTable(BETFNAdmeasProdDvlpmtLn);
         for i := 101 to 120 do begin
-            FieldRef_L := RecRef_L.Field(i);
-            Value_L := FieldRef_L.Value();
-            if Value_L = FromColumn_L then
+            FieldRef := RecordRef.Field(i);
+            Value := FieldRef.Value();
+            if Value = FromColumn then
                 j := i;
-            if Value_L = ToColumn_L then
+            if Value = ToColumn then
                 k := i;
         end;
 
         if (j = 0) or (k = 0) then
             exit;
 
-        AdmeasScaleProdDevLine2_LT.Reset();
-        AdmeasScaleProdDevLine2_LT.SetRange("Document No.", AdmeasProdDevelop_LP."No.");
+        BETFNAdmeasProdDvlpmtLn2.Reset();
+        BETFNAdmeasProdDvlpmtLn2.SetRange("Document No.", BETFNAdmeasProdDvlpmt."No.");
         // beterna FD 21.06.17
-        AdmeasScaleProdDevLine2_LT.SetRange("Line Type", AdmeasScaleProdDevLine2_LT."Line Type"::Admeasurement);
-        if AdmeasScaleProdDevLine2_LT.Find('-') then
+        BETFNAdmeasProdDvlpmtLn2.SetRange("Line Type", BETFNAdmeasProdDvlpmtLn2."Line Type"::Admeasurement);
+        if BETFNAdmeasProdDvlpmtLn2.Find('-') then
             repeat
-                Clear(RecRef_L);
-                RecRef_L.GetTable(AdmeasScaleProdDevLine2_LT);
-                FieldRef_L := RecRef_L.Field(j);
-                Value_L := FieldRef_L.Value();
+                Clear(RecordRef);
+                RecordRef.GetTable(BETFNAdmeasProdDvlpmtLn2);
+                FieldRef := RecordRef.Field(j);
+                Value := FieldRef.Value();
 
-                FieldRef_L := RecRef_L.Field(k);
-                FieldRef_L.Validate(Value_L);
+                FieldRef := RecordRef.Field(k);
+                FieldRef.Validate(Value);
 
-                RecRef_L.Modify();
-            until AdmeasScaleProdDevLine2_LT.Next() = 0;
+                RecordRef.Modify();
+            until BETFNAdmeasProdDvlpmtLn2.Next() = 0;
 
     end;
 
-    local procedure CheckOpenRecordings(AdmeasProdDevelopment_PT: Record "BET FN Admeas Prod Dvlpmt"): Boolean
+    local procedure CheckOpenRecordings(BETFNAdmeasProdDvlpmt: Record "BET FN Admeas Prod Dvlpmt"): Boolean
     var
-        AdmeasProdRecordingHeader_LT: Record "BET FN Admeas Prod Rcdg Hdr";
+        BETFNAdmeasProdRcdgHdr: Record "BET FN Admeas Prod Rcdg Hdr";
     begin
-        AdmeasProdRecordingHeader_LT.Reset();
-        AdmeasProdRecordingHeader_LT.SetRange("Admeas. Prod. Dev. Doc. No.", AdmeasProdDevelopment_PT."No.");
-        AdmeasProdRecordingHeader_LT.SetRange(Status, AdmeasProdRecordingHeader_LT.Status::Open);
-        if not AdmeasProdRecordingHeader_LT.IsEmpty() then
+        BETFNAdmeasProdRcdgHdr.Reset();
+        BETFNAdmeasProdRcdgHdr.SetRange("Admeas. Prod. Dev. Doc. No.", BETFNAdmeasProdDvlpmt."No.");
+        BETFNAdmeasProdRcdgHdr.SetRange(Status, BETFNAdmeasProdRcdgHdr.Status::Open);
+        if not BETFNAdmeasProdRcdgHdr.IsEmpty() then
             exit(false);
 
         exit(true);
     end;
 
-    procedure UpdateOverwatch(var AdmeasProdDevelopment_PT: Record "BET FN Admeas Prod Dvlpmt")
+    /// <summary>
+    /// Update Overwatch.
+    /// </summary>
+    /// <param name="BETFNAdmeasProdDvlpmt">VAR Record "BET FN Admeas Prod Dvlpmt".</param>
+    procedure UpdateOverwatch(var BETFNAdmeasProdDvlpmt: Record "BET FN Admeas Prod Dvlpmt")
     begin
         // beterna FD 22.06.17
-        TransferTemplate(AdmeasProdDevelopment_PT);
-        SetTemplateColumn(AdmeasProdDevelopment_PT);
-        GetValues(AdmeasProdDevelopment_PT);
+        TransferTemplate(BETFNAdmeasProdDvlpmt);
+        SetTemplateColumn(BETFNAdmeasProdDvlpmt);
+        GetValues(BETFNAdmeasProdDvlpmt);
     end;
 
-    local procedure GetValues(var AdmeasProdDevelopment_PT: Record "BET FN Admeas Prod Dvlpmt")
+
+
+    local procedure GetValues(var BETFNAdmeasProdDvlpmt: Record "BET FN Admeas Prod Dvlpmt")
     var
-        MeasureLine_LT: Record "BET FN Admeas Prod Dvlpmt Ln";
-        SizeLine_LT: Record "BET FN Admeas Prod Dvlpmt Ln";
-        AdmeasProdRecordingLine_LT: Record "BET FN Admeas Prod Rcdg Ln";
-        RecRefMeasure_LRR: RecordRef;
-        RecRefRecValue_LRR: RecordRef;
-        RecRefSize_LRR: RecordRef;
-        FieldRef_LFR: FieldRef;
-        DecBuffer_L: Decimal;
-        ColumnNo_L: Integer;
-        FieldNo_L: Integer;
-        IntBuffer_L: Integer;
-        SizeIndex_L: Integer;
+        BETFNAdmeasProdDvlpmtLnMeasuereLine: Record "BET FN Admeas Prod Dvlpmt Ln";
+        BETFNAdmeasProdDvlpmtLnSizeLine: Record "BET FN Admeas Prod Dvlpmt Ln";
+        BETFNAdmeasProdRcdgLn: Record "BET FN Admeas Prod Rcdg Ln";
+        RecordRefMeasure: RecordRef;
+        RecordRefValue: RecordRef;
+        RecordRefSize: RecordRef;
+        FieldRef: FieldRef;
+        DecBuffer: Decimal;
+        ColumnNo: Integer;
+        FieldNo: Integer;
+        IntBuffer: Integer;
+        SizeIndex: Integer;
     begin
         // beterna FD 22.06.17
-        AdmeasProdDevelopment_PT.TestField("Gradin Reference Size");
+        BETFNAdmeasProdDvlpmt.TestField("Gradin Reference Size");
 
-        SizeLine_LT.Reset();
-        SizeLine_LT.SetRange("Document No.", AdmeasProdDevelopment_PT."No.");
-        SizeLine_LT.SetRange("Line Type", SizeLine_LT."Line Type"::Size);
-        if not SizeLine_LT.FindFirst() then
+        BETFNAdmeasProdDvlpmtLnSizeLine.Reset();
+        BETFNAdmeasProdDvlpmtLnSizeLine.SetRange("Document No.", BETFNAdmeasProdDvlpmt."No.");
+        BETFNAdmeasProdDvlpmtLnSizeLine.SetRange("Line Type", BETFNAdmeasProdDvlpmtLnSizeLine."Line Type"::Size);
+        if not BETFNAdmeasProdDvlpmtLnSizeLine.FindFirst() then
             exit;
 
-        RecRefSize_LRR.GetTable(SizeLine_LT);
+        RecordRefSize.GetTable(BETFNAdmeasProdDvlpmtLnSizeLine);
 
-        MeasureLine_LT.Reset();
-        MeasureLine_LT.SetRange("Document No.", AdmeasProdDevelopment_PT."No.");
-        MeasureLine_LT.SetRange("Line Type", MeasureLine_LT."Line Type"::Admeasurement);
-        if MeasureLine_LT.FindSet(true) then
+        BETFNAdmeasProdDvlpmtLnMeasuereLine.Reset();
+        BETFNAdmeasProdDvlpmtLnMeasuereLine.SetRange("Document No.", BETFNAdmeasProdDvlpmt."No.");
+        BETFNAdmeasProdDvlpmtLnMeasuereLine.SetRange("Line Type", BETFNAdmeasProdDvlpmtLnMeasuereLine."Line Type"::Admeasurement);
+        if BETFNAdmeasProdDvlpmtLnMeasuereLine.FindSet(true) then
             repeat
-                RecRefMeasure_LRR.GetTable(MeasureLine_LT);
-                Clear(FieldNo_L);
-                for FieldNo_L := MeasureLine_LT.FieldNo("1") to MeasureLine_LT.FieldNo("20") do begin
-                    Clear(IntBuffer_L);
-                    if not Evaluate(IntBuffer_L, Format(RecRefSize_LRR.Field(FieldNo_L))) then
-                        IntBuffer_L := 0;
+                RecordRefMeasure.GetTable(BETFNAdmeasProdDvlpmtLnMeasuereLine);
+                Clear(FieldNo);
+                for FieldNo := BETFNAdmeasProdDvlpmtLnMeasuereLine.FieldNo("1") to BETFNAdmeasProdDvlpmtLnMeasuereLine.FieldNo("20") do begin
+                    Clear(IntBuffer);
+                    if not Evaluate(IntBuffer, Format(RecordRefSize.Field(FieldNo))) then
+                        IntBuffer := 0;
 
-                    Clear(ColumnNo_L);
-                    AdmeasProdRecordingLine_LT.Reset();
-                    AdmeasProdRecordingLine_LT.SetRange("Admeas. Prod. Dev. Doc. No.", AdmeasProdDevelopment_PT."No.");
-                    AdmeasProdRecordingLine_LT.SetRange("Recording No.", IntBuffer_L);
-                    AdmeasProdRecordingLine_LT.SetRange("Line Type", AdmeasProdRecordingLine_LT."Line Type"::Size);
-                    if AdmeasProdRecordingLine_LT.FindFirst() then begin
-                        Clear(RecRefRecValue_LRR);
-                        RecRefRecValue_LRR.GetTable(AdmeasProdRecordingLine_LT);
-                        Clear(SizeIndex_L);
-                        for SizeIndex_L := AdmeasProdRecordingLine_LT.FieldNo("Size 1") to AdmeasProdRecordingLine_LT.FieldNo("Size 20") do
-                            if Format(RecRefRecValue_LRR.Field(SizeIndex_L)) = AdmeasProdDevelopment_PT."Gradin Reference Size" then begin
-                                ColumnNo_L := SizeIndex_L;
-                                SizeIndex_L := AdmeasProdRecordingLine_LT.FieldNo("Size 20")
+                    Clear(ColumnNo);
+                    BETFNAdmeasProdRcdgLn.Reset();
+                    BETFNAdmeasProdRcdgLn.SetRange("Admeas. Prod. Dev. Doc. No.", BETFNAdmeasProdDvlpmt."No.");
+                    BETFNAdmeasProdRcdgLn.SetRange("Recording No.", IntBuffer);
+                    BETFNAdmeasProdRcdgLn.SetRange("Line Type", BETFNAdmeasProdRcdgLn."Line Type"::Size);
+                    if BETFNAdmeasProdRcdgLn.FindFirst() then begin
+                        Clear(RecordRefValue);
+                        RecordRefValue.GetTable(BETFNAdmeasProdRcdgLn);
+                        Clear(SizeIndex);
+                        for SizeIndex := BETFNAdmeasProdRcdgLn.FieldNo("Size 1") to BETFNAdmeasProdRcdgLn.FieldNo("Size 20") do
+                            if Format(RecordRefValue.Field(SizeIndex)) = BETFNAdmeasProdDvlpmt."Gradin Reference Size" then begin
+                                ColumnNo := SizeIndex;
+                                SizeIndex := BETFNAdmeasProdRcdgLn.FieldNo("Size 20")
                             end;
                     end;
 
-                    if ColumnNo_L <> 0 then begin
-                        AdmeasProdRecordingLine_LT.Reset();
-                        AdmeasProdRecordingLine_LT.SetRange("Admeas. Prod. Dev. Doc. No.", AdmeasProdDevelopment_PT."No.");
-                        AdmeasProdRecordingLine_LT.SetRange("Recording No.", IntBuffer_L);
-                        AdmeasProdRecordingLine_LT.SetRange("Line Type", AdmeasProdRecordingLine_LT."Line Type"::Admeasurement);
-                        AdmeasProdRecordingLine_LT.SetRange("Admeas. Scale No.", MeasureLine_LT."Admeas. Scale No.");
-                        AdmeasProdRecordingLine_LT.SetRange("Admeas. Scale Line No.", MeasureLine_LT."Admeas. Scale Line No.");
-                        if AdmeasProdRecordingLine_LT.FindFirst() then begin
-                            Clear(RecRefRecValue_LRR);
-                            RecRefRecValue_LRR.GetTable(AdmeasProdRecordingLine_LT);
+                    if ColumnNo <> 0 then begin
+                        BETFNAdmeasProdRcdgLn.Reset();
+                        BETFNAdmeasProdRcdgLn.SetRange("Admeas. Prod. Dev. Doc. No.", BETFNAdmeasProdDvlpmt."No.");
+                        BETFNAdmeasProdRcdgLn.SetRange("Recording No.", IntBuffer);
+                        BETFNAdmeasProdRcdgLn.SetRange("Line Type", BETFNAdmeasProdRcdgLn."Line Type"::Admeasurement);
+                        BETFNAdmeasProdRcdgLn.SetRange("Admeas. Scale No.", BETFNAdmeasProdDvlpmtLnMeasuereLine."Admeas. Scale No.");
+                        BETFNAdmeasProdRcdgLn.SetRange("Admeas. Scale Line No.", BETFNAdmeasProdDvlpmtLnMeasuereLine."Admeas. Scale Line No.");
+                        if BETFNAdmeasProdRcdgLn.FindFirst() then begin
+                            Clear(RecordRefValue);
+                            RecordRefValue.GetTable(BETFNAdmeasProdRcdgLn);
 
                             //Gemessener Wert
-                            FieldRef_LFR := RecRefMeasure_LRR.Field(FieldNo_L);
-                            FieldRef_LFR.Value := Format(RecRefRecValue_LRR.Field(ColumnNo_L));
+                            FieldRef := RecordRefMeasure.Field(FieldNo);
+                            FieldRef.Value := Format(RecordRefValue.Field(ColumnNo));
 
                             //Differenz
-                            FieldRef_LFR := RecRefMeasure_LRR.Field(FieldNo_L + 100);
-                            if not Evaluate(DecBuffer_L, Format(RecRefRecValue_LRR.Field(ColumnNo_L + 100))) then
-                                DecBuffer_L := 0;
-                            FieldRef_LFR.Value := DecBuffer_L;
+                            FieldRef := RecordRefMeasure.Field(FieldNo + 100);
+                            if not Evaluate(DecBuffer, Format(RecordRefValue.Field(ColumnNo + 100))) then
+                                DecBuffer := 0;
+                            FieldRef.Value := DecBuffer;
                         end;
                     end;
                 end;
 
-                RecRefMeasure_LRR.SetTable(MeasureLine_LT);
-                MeasureLine_LT.Modify();
-            until MeasureLine_LT.Next() = 0;
+                RecordRefMeasure.SetTable(BETFNAdmeasProdDvlpmtLnMeasuereLine);
+                BETFNAdmeasProdDvlpmtLnMeasuereLine.Modify();
+            until BETFNAdmeasProdDvlpmtLnMeasuereLine.Next() = 0;
     end;
 }
 

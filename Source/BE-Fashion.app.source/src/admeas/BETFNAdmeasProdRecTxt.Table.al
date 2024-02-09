@@ -40,47 +40,50 @@ table 5407731 "BET FN Admeas Prod Rec Txt"
     {
     }
 
+    /// <summary>
+    /// Edit text lines.
+    /// </summary>
     procedure EditTextLines()
     var
-        AdmeasurementScaleText_LT: Record "BET FN Admeas Prod Rec Txt";
-        TempCommentLine_LTT: Record "Comment Line" temporary;
-        BigtextDialog_LP: Page "BET FN BigText Dialog";
-        IntBuffer_L: Integer;
-        LineDistance_L: Integer;
+        BETFNAdmeasProdRecTxt: Record "BET FN Admeas Prod Rec Txt";
+        TempCommentLine: Record "Comment Line" temporary;
+        BETFNBigTextDialog: Page "BET FN BigText Dialog";
+        IntBuffer: Integer;
+        LineDistance: Integer;
     begin
-        LineDistance_L := 10000;
+        LineDistance := 10000;
 
-        TempCommentLine_LTT.Reset();
-        TempCommentLine_LTT.DeleteAll();
+        TempCommentLine.Reset();
+        TempCommentLine.DeleteAll();
 
-        AdmeasurementScaleText_LT.Reset();
-        AdmeasurementScaleText_LT.SetRange("Admeas. Prod. Dev. Doc. No.", GetFilter("Admeas. Prod. Dev. Doc. No."));
-        if not Evaluate(IntBuffer_L, GetFilter("Recording No.")) then
+        BETFNAdmeasProdRecTxt.Reset();
+        BETFNAdmeasProdRecTxt.SetRange("Admeas. Prod. Dev. Doc. No.", GetFilter("Admeas. Prod. Dev. Doc. No."));
+        if not Evaluate(IntBuffer, GetFilter("Recording No.")) then
             exit;
 
-        AdmeasurementScaleText_LT.SetRange("Recording No.", IntBuffer_L);
-        if AdmeasurementScaleText_LT.FindSet(false) then
+        BETFNAdmeasProdRecTxt.SetRange("Recording No.", IntBuffer);
+        if BETFNAdmeasProdRecTxt.FindSet(false) then
             repeat
-                TempCommentLine_LTT."Line No." := TempCommentLine_LTT."Line No." + 1;
-                TempCommentLine_LTT.Comment := AdmeasurementScaleText_LT.Description;
-                TempCommentLine_LTT.Insert();
-            until AdmeasurementScaleText_LT.Next() = 0;
+                TempCommentLine."Line No." := TempCommentLine."Line No." + 1;
+                TempCommentLine.Comment := BETFNAdmeasProdRecTxt.Description;
+                TempCommentLine.Insert();
+            until BETFNAdmeasProdRecTxt.Next() = 0;
 
         // TODO beterna KWE 11.07.19 - Derzeit eingeschränkter Funktionsumfang bis AL-Konvertierung
-        BigtextDialog_LP.AddBigTextLines(TempCommentLine_LTT);
-        if BigtextDialog_LP.RunModal() = Action::OK then begin
-            BigtextDialog_LP.GetBigTextLines(TempCommentLine_LTT);
-            if not AdmeasurementScaleText_LT.IsEmpty() then
-                AdmeasurementScaleText_LT.DeleteAll();
-            if TempCommentLine_LTT.Find('-') then
+        BETFNBigTextDialog.AddBigTextLines(TempCommentLine);
+        if BETFNBigTextDialog.RunModal() = Action::OK then begin
+            BETFNBigTextDialog.GetBigTextLines(TempCommentLine);
+            if not BETFNAdmeasProdRecTxt.IsEmpty() then
+                BETFNAdmeasProdRecTxt.DeleteAll();
+            if TempCommentLine.Find('-') then
                 repeat
-                    AdmeasurementScaleText_LT.Init();
-                    AdmeasurementScaleText_LT."Admeas. Prod. Dev. Doc. No." := GetFilter("Admeas. Prod. Dev. Doc. No.");
-                    AdmeasurementScaleText_LT."Recording No." := IntBuffer_L;
-                    AdmeasurementScaleText_LT."Line No." := AdmeasurementScaleText_LT."Line No." + LineDistance_L;
-                    AdmeasurementScaleText_LT.Description := TempCommentLine_LTT.Comment;
-                    AdmeasurementScaleText_LT.Insert(true);
-                until TempCommentLine_LTT.Next() = 0;
+                    BETFNAdmeasProdRecTxt.Init();
+                    BETFNAdmeasProdRecTxt."Admeas. Prod. Dev. Doc. No." := GetFilter("Admeas. Prod. Dev. Doc. No.");
+                    BETFNAdmeasProdRecTxt."Recording No." := IntBuffer;
+                    BETFNAdmeasProdRecTxt."Line No." := BETFNAdmeasProdRecTxt."Line No." + LineDistance;
+                    BETFNAdmeasProdRecTxt.Description := TempCommentLine.Comment;
+                    BETFNAdmeasProdRecTxt.Insert(true);
+                until TempCommentLine.Next() = 0;
         end;
     end;
 }

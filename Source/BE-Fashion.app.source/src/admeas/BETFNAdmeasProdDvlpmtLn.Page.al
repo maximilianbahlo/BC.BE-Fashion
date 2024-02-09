@@ -62,7 +62,7 @@ page 5138696 "BET FN Admeas Prod Dvlpmt Ln"
                 {
                     ToolTip = 'Specifies the Difference 1.';
                     Editable = false;
-                    StyleExpr = DiffSize01Style_G;
+                    StyleExpr = DiffSize01Style;
                     Width = 4;
                 }
                 field("2"; Rec."2")
@@ -77,7 +77,7 @@ page 5138696 "BET FN Admeas Prod Dvlpmt Ln"
                 {
                     ToolTip = 'Specifies the Difference 2.';
                     Editable = false;
-                    StyleExpr = DiffSize02Style_G;
+                    StyleExpr = DiffSize02Style;
                     Width = 4;
                 }
                 field("3"; Rec."3")
@@ -92,7 +92,7 @@ page 5138696 "BET FN Admeas Prod Dvlpmt Ln"
                 {
                     ToolTip = 'Specifies the Difference 3.';
                     Editable = false;
-                    StyleExpr = DiffSize03Style_G;
+                    StyleExpr = DiffSize03Style;
                     Width = 4;
                 }
                 field("4"; Rec."4")
@@ -107,7 +107,7 @@ page 5138696 "BET FN Admeas Prod Dvlpmt Ln"
                 {
                     ToolTip = 'Specifies the Difference 4.';
                     Editable = false;
-                    StyleExpr = DiffSize04Style_G;
+                    StyleExpr = DiffSize04Style;
                     Width = 4;
                 }
                 field("5"; Rec."5")
@@ -122,7 +122,7 @@ page 5138696 "BET FN Admeas Prod Dvlpmt Ln"
                 {
                     ToolTip = 'Specifies the Difference 5.';
                     Editable = false;
-                    StyleExpr = DiffSize05Style_G;
+                    StyleExpr = DiffSize05Style;
                     Width = 4;
                 }
                 field("6"; Rec."6")
@@ -137,7 +137,7 @@ page 5138696 "BET FN Admeas Prod Dvlpmt Ln"
                 {
                     ToolTip = 'Specifies the Difference 6.';
                     Editable = false;
-                    StyleExpr = DiffSize06Style_G;
+                    StyleExpr = DiffSize06Style;
                     Width = 4;
                 }
                 field("7"; Rec."7")
@@ -152,7 +152,7 @@ page 5138696 "BET FN Admeas Prod Dvlpmt Ln"
                 {
                     ToolTip = 'Specifies the Difference 7.';
                     Editable = false;
-                    StyleExpr = DiffSize07Style_G;
+                    StyleExpr = DiffSize07Style;
                     Width = 4;
                 }
                 field("8"; Rec."8")
@@ -167,7 +167,7 @@ page 5138696 "BET FN Admeas Prod Dvlpmt Ln"
                 {
                     ToolTip = 'Specifies the Difference 8.';
                     Editable = false;
-                    StyleExpr = DiffSize08Style_G;
+                    StyleExpr = DiffSize08Style;
                     Width = 4;
                 }
                 field("9"; Rec."9")
@@ -182,7 +182,7 @@ page 5138696 "BET FN Admeas Prod Dvlpmt Ln"
                 {
                     ToolTip = 'Specifies the Difference 9.';
                     Editable = false;
-                    StyleExpr = DiffSize09Style_G;
+                    StyleExpr = DiffSize09Style;
                     Width = 4;
                 }
                 field("10"; Rec."10")
@@ -197,7 +197,7 @@ page 5138696 "BET FN Admeas Prod Dvlpmt Ln"
                 {
                     ToolTip = 'Specifies the Difference 10.';
                     Editable = false;
-                    StyleExpr = DiffSize10Style_G;
+                    StyleExpr = DiffSize10Style;
                     Width = 4;
                 }
             }
@@ -211,13 +211,13 @@ page 5138696 "BET FN Admeas Prod Dvlpmt Ln"
     trigger OnAfterGetCurrRecord()
     begin
         // beterna FD 22.06.17...
-        AdmeasScaleProdDevLine_LT.Reset();
-        AdmeasScaleProdDevLine_LT.SetRange("Document No.", Rec."Document No.");
-        AdmeasScaleProdDevLine_LT.SetRange("Item No.", Rec."Item No.");
-        AdmeasScaleProdDevLine_LT.SetRange("Size Run", Rec."Size Run");
-        AdmeasScaleProdDevLine_LT.SetRange("Line Type", AdmeasScaleProdDevLine_LT."Line Type"::Size);
-        if AdmeasScaleProdDevLine_LT.Find('-') then
-            ShowSize(AdmeasScaleProdDevLine_LT);
+        BETFNAdmeasProdDvlpmtLn.Reset();
+        BETFNAdmeasProdDvlpmtLn.SetRange("Document No.", Rec."Document No.");
+        BETFNAdmeasProdDvlpmtLn.SetRange("Item No.", Rec."Item No.");
+        BETFNAdmeasProdDvlpmtLn.SetRange("Size Run", Rec."Size Run");
+        BETFNAdmeasProdDvlpmtLn.SetRange("Line Type", BETFNAdmeasProdDvlpmtLn."Line Type"::Size);
+        if BETFNAdmeasProdDvlpmtLn.Find('-') then
+            ShowSize(BETFNAdmeasProdDvlpmtLn);
         // ...beterna FD 22.06.17
     end;
 
@@ -227,154 +227,158 @@ page 5138696 "BET FN Admeas Prod Dvlpmt Ln"
     end;
 
     var
-        AdmeasScaleProdDevLine_LT: Record "BET FN Admeas Prod Dvlpmt Ln";
-        DiffSize01Style_G: Text;
-        DiffSize02Style_G: Text;
-        DiffSize03Style_G: Text;
-        DiffSize04Style_G: Text;
-        DiffSize05Style_G: Text;
-        DiffSize06Style_G: Text;
-        DiffSize07Style_G: Text;
-        DiffSize08Style_G: Text;
-        DiffSize09Style_G: Text;
-        DiffSize10Style_G: Text;
+        BETFNAdmeasProdDvlpmtLn: Record "BET FN Admeas Prod Dvlpmt Ln";
+        DiffSize01Style: Text;
+        DiffSize02Style: Text;
+        DiffSize03Style: Text;
+        DiffSize04Style: Text;
+        DiffSize05Style: Text;
+        DiffSize06Style: Text;
+        DiffSize07Style: Text;
+        DiffSize08Style: Text;
+        DiffSize09Style: Text;
+        DiffSize10Style: Text;
         SizeCaption: array[30] of Text[80];
 
-    procedure ShowSize(SizeRunLineLoc: Record "BET FN Admeas Prod Dvlpmt Ln")
+    /// <summary>
+    /// Show Size.
+    /// </summary>
+    /// <param name="BETFNAdmeasProdDvlpmtLnSizeLine">Record "BET FN Admeas Prod Dvlpmt Ln".</param>
+    procedure ShowSize(BETFNAdmeasProdDvlpmtLnSizeLine: Record "BET FN Admeas Prod Dvlpmt Ln")
     var
-        AdmeasProdRecordingHeader_LT: Record "BET FN Admeas Prod Rcdg Hdr";
-        SizeLine_LRR: RecordRef;
-        SizeLine_LFR: FieldRef;
-        Code_L: Code[20];
+        BETFNAdmeasProdRcdgHdr: Record "BET FN Admeas Prod Rcdg Hdr";
+        RecordRef: RecordRef;
+        FieldRef: FieldRef;
+        Code: Code[20];
         i: Integer;
         k: Integer;
-        Text_L: Text[50];
+        Text: Text[50];
     begin
         Clear(SizeCaption);
-        SizeLine_LRR.GetTable(SizeRunLineLoc);
+        RecordRef.GetTable(BETFNAdmeasProdDvlpmtLnSizeLine);
         k := 0;
-        for i := SizeRunLineLoc.FieldNo(SizeRunLineLoc."1") to SizeRunLineLoc.FieldNo(SizeRunLineLoc."20") do begin
+        for i := BETFNAdmeasProdDvlpmtLnSizeLine.FieldNo(BETFNAdmeasProdDvlpmtLnSizeLine."1") to BETFNAdmeasProdDvlpmtLnSizeLine.FieldNo(BETFNAdmeasProdDvlpmtLnSizeLine."20") do begin
             k := k + 1;
-            SizeLine_LFR := SizeLine_LRR.Field(i);
-            Code_L := Format(SizeLine_LFR.Value());
-            if Code_L <> '' then begin
-                Text_L := '';
-                if AdmeasProdRecordingHeader_LT.Get(SizeRunLineLoc."Document No.", Code_L) then
-                    Text_L := AdmeasProdRecordingHeader_LT.Description
+            FieldRef := RecordRef.Field(i);
+            Code := Format(FieldRef.Value());
+            if Code <> '' then begin
+                Text := '';
+                if BETFNAdmeasProdRcdgHdr.Get(BETFNAdmeasProdDvlpmtLnSizeLine."Document No.", Code) then
+                    Text := BETFNAdmeasProdRcdgHdr.Description
                 else
-                    Text_L := DelChr(Code_L, '>', ' ');
-                SizeCaption[k] := '11,' + SizeRunLineLoc."Size Run" + ',' + Format(k) + ',' + Text_L;
+                    Text := DelChr(Code, '>', ' ');
+                SizeCaption[k] := '11,' + BETFNAdmeasProdDvlpmtLnSizeLine."Size Run" + ',' + Format(k) + ',' + Text;
             end;
         end;
     end;
 
-    local procedure FieldEmphasis(AdmeasProdDevelopmentLine_PT: Record "BET FN Admeas Prod Dvlpmt Ln")
+    local procedure FieldEmphasis(BETFNAdmeasProdDvlpmtLnParam: Record "BET FN Admeas Prod Dvlpmt Ln")
     var
-        AdmeasProdDevelopment_LT: Record "BET FN Admeas Prod Dvlpmt";
-        SizeLine_LT: Record "BET FN Admeas Prod Dvlpmt Ln";
-        AdmeasProdRecordingLine_LT: Record "BET FN Admeas Prod Rcdg Ln";
-        RecRefRecValue_LRR: RecordRef;
-        RecRefSize_LRR: RecordRef;
-        DiffValue_L: Code[20];
-        nRefValue_L: Code[20];
-        RefValue_L: Code[20];
-        xRefValue_L: Code[20];
-        ColumnNo_L: Integer;
-        FieldNo_L: Integer;
+        BETFNAdmeasProdDvlpmt: Record "BET FN Admeas Prod Dvlpmt";
+        BETFNAdmeasProdDvlpmtLnSalesLine: Record "BET FN Admeas Prod Dvlpmt Ln";
+        BETFNAdmeasProdRcdgLn: Record "BET FN Admeas Prod Rcdg Ln";
+        RecordRefValue: RecordRef;
+        RecordRefSize: RecordRef;
+        DiffValue: Code[20];
+        nRefValue: Code[20];
+        RefValue: Code[20];
+        xRefValue: Code[20];
+        ColumnNo: Integer;
+        FieldNo: Integer;
         i: Integer;
-        IntBuffer_L: Integer;
-        SizeIndex_L: Integer;
+        IntBuffer: Integer;
+        SizeIndex: Integer;
     begin
         // beterna FD 25.07.17
-        Clear(DiffSize01Style_G);
-        Clear(DiffSize02Style_G);
-        Clear(DiffSize03Style_G);
-        Clear(DiffSize04Style_G);
-        Clear(DiffSize05Style_G);
-        Clear(DiffSize06Style_G);
-        Clear(DiffSize07Style_G);
-        Clear(DiffSize08Style_G);
-        Clear(DiffSize09Style_G);
-        Clear(DiffSize10Style_G);
+        Clear(DiffSize01Style);
+        Clear(DiffSize02Style);
+        Clear(DiffSize03Style);
+        Clear(DiffSize04Style);
+        Clear(DiffSize05Style);
+        Clear(DiffSize06Style);
+        Clear(DiffSize07Style);
+        Clear(DiffSize08Style);
+        Clear(DiffSize09Style);
+        Clear(DiffSize10Style);
 
-        AdmeasProdDevelopment_LT.Get(AdmeasProdDevelopmentLine_PT."Document No.");
+        BETFNAdmeasProdDvlpmt.Get(BETFNAdmeasProdDvlpmtLnParam."Document No.");
 
-        SizeLine_LT.Reset();
-        SizeLine_LT.SetRange("Document No.", AdmeasProdDevelopmentLine_PT."Document No.");
-        SizeLine_LT.SetRange("Line Type", SizeLine_LT."Line Type"::Size);
-        if not SizeLine_LT.FindFirst() then
+        BETFNAdmeasProdDvlpmtLnSalesLine.Reset();
+        BETFNAdmeasProdDvlpmtLnSalesLine.SetRange("Document No.", BETFNAdmeasProdDvlpmtLnParam."Document No.");
+        BETFNAdmeasProdDvlpmtLnSalesLine.SetRange("Line Type", BETFNAdmeasProdDvlpmtLnSalesLine."Line Type"::Size);
+        if not BETFNAdmeasProdDvlpmtLnSalesLine.FindFirst() then
             exit;
 
-        RecRefSize_LRR.GetTable(SizeLine_LT);
+        RecordRefSize.GetTable(BETFNAdmeasProdDvlpmtLnSalesLine);
         Clear(i);
-        Clear(FieldNo_L);
-        for FieldNo_L := AdmeasProdDevelopmentLine_PT.FieldNo("1") to AdmeasProdDevelopmentLine_PT.FieldNo("20") do begin
+        Clear(FieldNo);
+        for FieldNo := BETFNAdmeasProdDvlpmtLnParam.FieldNo("1") to BETFNAdmeasProdDvlpmtLnParam.FieldNo("20") do begin
             i += 1;
-            Clear(IntBuffer_L);
-            if not Evaluate(IntBuffer_L, Format(RecRefSize_LRR.Field(FieldNo_L))) then
-                IntBuffer_L := 0;
+            Clear(IntBuffer);
+            if not Evaluate(IntBuffer, Format(RecordRefSize.Field(FieldNo))) then
+                IntBuffer := 0;
 
-            Clear(ColumnNo_L);
-            AdmeasProdRecordingLine_LT.Reset();
-            AdmeasProdRecordingLine_LT.SetRange("Admeas. Prod. Dev. Doc. No.", AdmeasProdDevelopment_LT."No.");
-            AdmeasProdRecordingLine_LT.SetRange("Recording No.", IntBuffer_L);
-            AdmeasProdRecordingLine_LT.SetRange("Line Type", AdmeasProdRecordingLine_LT."Line Type"::Size);
-            if AdmeasProdRecordingLine_LT.FindFirst() then begin
-                Clear(RecRefRecValue_LRR);
-                RecRefRecValue_LRR.GetTable(AdmeasProdRecordingLine_LT);
-                Clear(SizeIndex_L);
-                for SizeIndex_L := AdmeasProdRecordingLine_LT.FieldNo("Size 1") to AdmeasProdRecordingLine_LT.FieldNo("Size 20") do
-                    if Format(RecRefRecValue_LRR.Field(SizeIndex_L)) = AdmeasProdDevelopment_LT."Gradin Reference Size" then begin
-                        ColumnNo_L := SizeIndex_L;
-                        SizeIndex_L := AdmeasProdRecordingLine_LT.FieldNo("Size 20")
+            Clear(ColumnNo);
+            BETFNAdmeasProdRcdgLn.Reset();
+            BETFNAdmeasProdRcdgLn.SetRange("Admeas. Prod. Dev. Doc. No.", BETFNAdmeasProdDvlpmt."No.");
+            BETFNAdmeasProdRcdgLn.SetRange("Recording No.", IntBuffer);
+            BETFNAdmeasProdRcdgLn.SetRange("Line Type", BETFNAdmeasProdRcdgLn."Line Type"::Size);
+            if BETFNAdmeasProdRcdgLn.FindFirst() then begin
+                Clear(RecordRefValue);
+                RecordRefValue.GetTable(BETFNAdmeasProdRcdgLn);
+                Clear(SizeIndex);
+                for SizeIndex := BETFNAdmeasProdRcdgLn.FieldNo("Size 1") to BETFNAdmeasProdRcdgLn.FieldNo("Size 20") do
+                    if Format(RecordRefValue.Field(SizeIndex)) = BETFNAdmeasProdDvlpmt."Gradin Reference Size" then begin
+                        ColumnNo := SizeIndex;
+                        SizeIndex := BETFNAdmeasProdRcdgLn.FieldNo("Size 20")
                     end;
             end;
 
-            if ColumnNo_L <> 0 then begin
-                AdmeasProdRecordingLine_LT.Reset();
-                AdmeasProdRecordingLine_LT.SetRange("Admeas. Prod. Dev. Doc. No.", AdmeasProdDevelopment_LT."No.");
-                AdmeasProdRecordingLine_LT.SetRange("Recording No.", IntBuffer_L);
-                AdmeasProdRecordingLine_LT.SetRange("Line Type", AdmeasProdRecordingLine_LT."Line Type"::Admeasurement);
-                AdmeasProdRecordingLine_LT.SetRange("Admeas. Scale No.", AdmeasProdDevelopmentLine_PT."Admeas. Scale No.");
-                AdmeasProdRecordingLine_LT.SetRange("Admeas. Scale Line No.", AdmeasProdDevelopmentLine_PT."Admeas. Scale Line No.");
-                if AdmeasProdRecordingLine_LT.FindFirst() then begin
-                    Clear(RecRefRecValue_LRR);
-                    RecRefRecValue_LRR.GetTable(AdmeasProdRecordingLine_LT);
+            if ColumnNo <> 0 then begin
+                BETFNAdmeasProdRcdgLn.Reset();
+                BETFNAdmeasProdRcdgLn.SetRange("Admeas. Prod. Dev. Doc. No.", BETFNAdmeasProdDvlpmt."No.");
+                BETFNAdmeasProdRcdgLn.SetRange("Recording No.", IntBuffer);
+                BETFNAdmeasProdRcdgLn.SetRange("Line Type", BETFNAdmeasProdRcdgLn."Line Type"::Admeasurement);
+                BETFNAdmeasProdRcdgLn.SetRange("Admeas. Scale No.", BETFNAdmeasProdDvlpmtLnParam."Admeas. Scale No.");
+                BETFNAdmeasProdRcdgLn.SetRange("Admeas. Scale Line No.", BETFNAdmeasProdDvlpmtLnParam."Admeas. Scale Line No.");
+                if BETFNAdmeasProdRcdgLn.FindFirst() then begin
+                    Clear(RecordRefValue);
+                    RecordRefValue.GetTable(BETFNAdmeasProdRcdgLn);
 
-                    if ColumnNo_L > AdmeasProdRecordingLine_LT.FieldNo("Size 1") then
-                        xRefValue_L := Format(RecRefRecValue_LRR.Field(ColumnNo_L + 199))
+                    if ColumnNo > BETFNAdmeasProdRcdgLn.FieldNo("Size 1") then
+                        xRefValue := Format(RecordRefValue.Field(ColumnNo + 199))
                     else
-                        xRefValue_L := '0';
-                    RefValue_L := Format(RecRefRecValue_LRR.Field(ColumnNo_L + 200));
-                    if ColumnNo_L < AdmeasProdRecordingLine_LT.FieldNo("Size 20") then
-                        nRefValue_L := Format(RecRefRecValue_LRR.Field(ColumnNo_L + 201))
+                        xRefValue := '0';
+                    RefValue := Format(RecordRefValue.Field(ColumnNo + 200));
+                    if ColumnNo < BETFNAdmeasProdRcdgLn.FieldNo("Size 20") then
+                        nRefValue := Format(RecordRefValue.Field(ColumnNo + 201))
                     else
-                        nRefValue_L := '0';
+                        nRefValue := '0';
 
                     //Differenz
-                    DiffValue_L := Format(RecRefRecValue_LRR.Field(ColumnNo_L + 100));
+                    DiffValue := Format(RecordRefValue.Field(ColumnNo + 100));
 
                     case i of
                         1:
-                            AdmeasProdRecordingLine_LT.CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize01Style_G);
+                            BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, xRefValue, RefValue, nRefValue, DiffValue, DiffSize01Style);
                         2:
-                            AdmeasProdRecordingLine_LT.CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize02Style_G);
+                            BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, xRefValue, RefValue, nRefValue, DiffValue, DiffSize02Style);
                         3:
-                            AdmeasProdRecordingLine_LT.CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize03Style_G);
+                            BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, xRefValue, RefValue, nRefValue, DiffValue, DiffSize03Style);
                         4:
-                            AdmeasProdRecordingLine_LT.CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize04Style_G);
+                            BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, xRefValue, RefValue, nRefValue, DiffValue, DiffSize04Style);
                         5:
-                            AdmeasProdRecordingLine_LT.CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize05Style_G);
+                            BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, xRefValue, RefValue, nRefValue, DiffValue, DiffSize05Style);
                         6:
-                            AdmeasProdRecordingLine_LT.CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize06Style_G);
+                            BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, xRefValue, RefValue, nRefValue, DiffValue, DiffSize06Style);
                         7:
-                            AdmeasProdRecordingLine_LT.CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize07Style_G);
+                            BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, xRefValue, RefValue, nRefValue, DiffValue, DiffSize07Style);
                         8:
-                            AdmeasProdRecordingLine_LT.CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize08Style_G);
+                            BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, xRefValue, RefValue, nRefValue, DiffValue, DiffSize08Style);
                         9:
-                            AdmeasProdRecordingLine_LT.CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize09Style_G);
+                            BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, xRefValue, RefValue, nRefValue, DiffValue, DiffSize09Style);
                         10:
-                            AdmeasProdRecordingLine_LT.CalcStyleEmphasis(AdmeasProdRecordingLine_LT, xRefValue_L, RefValue_L, nRefValue_L, DiffValue_L, DiffSize10Style_G);
+                            BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, xRefValue, RefValue, nRefValue, DiffValue, DiffSize10Style);
                     end;
                 end;
             end;

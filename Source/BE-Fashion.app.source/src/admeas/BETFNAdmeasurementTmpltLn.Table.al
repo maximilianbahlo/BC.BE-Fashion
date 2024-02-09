@@ -282,32 +282,36 @@ table 5138698 "BET FN Admeasurement Tmplt Ln"
 
     trigger OnInsert()
     var
-        AdmeasurementTemplateHeader_LT: Record "BET FN Admeasurement Template";
+        BETFNAdmeasurementTemplate: Record "BET FN Admeasurement Template";
     begin
-        AdmeasurementTemplateHeader_LT.Get("Template Name");
-        AdmeasurementTemplateHeader_LT.TestField("Gradin Size Run");
-        AdmeasurementTemplateHeader_LT.TestField("Gradin Reference Size");
-        "Gradin Size Run" := AdmeasurementTemplateHeader_LT."Gradin Size Run";
-        "Gradin Reference Size" := AdmeasurementTemplateHeader_LT."Gradin Reference Size";
+        BETFNAdmeasurementTemplate.Get("Template Name");
+        BETFNAdmeasurementTemplate.TestField("Gradin Size Run");
+        BETFNAdmeasurementTemplate.TestField("Gradin Reference Size");
+        "Gradin Size Run" := BETFNAdmeasurementTemplate."Gradin Size Run";
+        "Gradin Reference Size" := BETFNAdmeasurementTemplate."Gradin Reference Size";
     end;
 
-    procedure FormatValue(FieldNo_P: Integer)
+    /// <summary>
+    /// Format Value.
+    /// </summary>
+    /// <param name="FieldNo">Integer.</param>
+    procedure FormatValue(FieldNo: Integer)
     var
-        RecRef_LRR: RecordRef;
-        FieldRef_LFR: FieldRef;
-        CodeBuffer_L: Code[10];
-        DecBuffer_L: Decimal;
+        RecordRef: RecordRef;
+        FieldRef: FieldRef;
+        CodeBuffer: Code[10];
+        DecBuffer: Decimal;
     begin
         // beterna FD 23.06.17
-        RecRef_LRR.GetTable(Rec);
-        FieldRef_LFR := RecRef_LRR.Field(FieldNo_P);
+        RecordRef.GetTable(Rec);
+        FieldRef := RecordRef.Field(FieldNo);
 
-        CodeBuffer_L := FieldRef_LFR.Value();
-        if not Evaluate(DecBuffer_L, CodeBuffer_L) then
+        CodeBuffer := FieldRef.Value();
+        if not Evaluate(DecBuffer, CodeBuffer) then
             exit;
 
         if "Line Type" = "Line Type"::Admeasurement then  // beterna FD 21.08.17
-            FieldRef_LFR.Value := Format(DecBuffer_L, 0, '<Precision,1:1><Standard Format,0>');
-        RecRef_LRR.SetTable(Rec);
+            FieldRef.Value := Format(DecBuffer, 0, '<Precision,1:1><Standard Format,0>');
+        RecordRef.SetTable(Rec);
     end;
 }

@@ -54,7 +54,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                     ToolTip = 'Specifies the Difference 1.';
                     CaptionClass = GetCaptionClassValue(1, DiffTxt);
                     Editable = false;
-                    StyleExpr = DiffSize01Style_G;
+                    StyleExpr = DiffSize01Style;
                 }
                 field("Reference 2"; Rec."Reference 2")
                 {
@@ -78,7 +78,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                     ToolTip = 'Specifies the Difference 2.';
                     CaptionClass = GetCaptionClassValue(2, DiffTxt);
                     Editable = false;
-                    StyleExpr = DiffSize02Style_G;
+                    StyleExpr = DiffSize02Style;
                 }
                 field("Reference 3"; Rec."Reference 3")
                 {
@@ -102,7 +102,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                     ToolTip = 'Specifies the Difference 3.';
                     CaptionClass = GetCaptionClassValue(3, DiffTxt);
                     Editable = false;
-                    StyleExpr = DiffSize03Style_G;
+                    StyleExpr = DiffSize03Style;
                 }
                 field("Reference 4"; Rec."Reference 4")
                 {
@@ -126,7 +126,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                     ToolTip = 'Specifies the Difference 4.';
                     CaptionClass = GetCaptionClassValue(4, DiffTxt);
                     Editable = false;
-                    StyleExpr = DiffSize04Style_G;
+                    StyleExpr = DiffSize04Style;
                 }
                 field("Reference 5"; Rec."Reference 5")
                 {
@@ -150,7 +150,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                     ToolTip = 'Specifies the Difference 5.';
                     CaptionClass = GetCaptionClassValue(5, DiffTxt);
                     Editable = false;
-                    StyleExpr = DiffSize05Style_G;
+                    StyleExpr = DiffSize05Style;
                 }
                 field("Reference 6"; Rec."Reference 6")
                 {
@@ -174,7 +174,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                     ToolTip = 'Specifies the Difference 6.';
                     CaptionClass = GetCaptionClassValue(6, DiffTxt);
                     Editable = false;
-                    StyleExpr = DiffSize06Style_G;
+                    StyleExpr = DiffSize06Style;
                 }
                 field("Reference 7"; Rec."Reference 7")
                 {
@@ -198,7 +198,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                     ToolTip = 'Specifies the Difference 7.';
                     CaptionClass = GetCaptionClassValue(7, DiffTxt);
                     Editable = false;
-                    StyleExpr = DiffSize07Style_G;
+                    StyleExpr = DiffSize07Style;
                 }
                 field("Reference 8"; Rec."Reference 8")
                 {
@@ -222,7 +222,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                     ToolTip = 'Specifies the Difference 8.';
                     CaptionClass = GetCaptionClassValue(8, DiffTxt);
                     Editable = false;
-                    StyleExpr = DiffSize08Style_G;
+                    StyleExpr = DiffSize08Style;
                 }
                 field("Reference 9"; Rec."Reference 9")
                 {
@@ -246,7 +246,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                     ToolTip = 'Specifies the Difference 9.';
                     CaptionClass = GetCaptionClassValue(9, DiffTxt);
                     Editable = false;
-                    StyleExpr = DiffSize09Style_G;
+                    StyleExpr = DiffSize09Style;
                 }
                 field("Reference 10"; Rec."Reference 10")
                 {
@@ -270,7 +270,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                     ToolTip = 'Specifies the Difference 10.';
                     CaptionClass = GetCaptionClassValue(10, DiffTxt);
                     Editable = false;
-                    StyleExpr = DiffSize10Style_G;
+                    StyleExpr = DiffSize10Style;
                 }
                 field("Reference 11"; Rec."Reference 11")
                 {
@@ -294,7 +294,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                     ToolTip = 'Specifies the Difference 11.';
                     CaptionClass = GetCaptionClassValue(11, DiffTxt);
                     Editable = false;
-                    StyleExpr = DiffSize11Style_G;
+                    StyleExpr = DiffSize11Style;
                 }
                 field("Reference 12"; Rec."Reference 12")
                 {
@@ -318,7 +318,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                     ToolTip = 'Specifies the Difference 12.';
                     CaptionClass = GetCaptionClassValue(12, DiffTxt);
                     Editable = false;
-                    StyleExpr = DiffSize12Style_G;
+                    StyleExpr = DiffSize12Style;
                 }
                 field("Reference 13"; Rec."Reference 13")
                 {
@@ -342,7 +342,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                     ToolTip = 'Specifies the Difference 13.';
                     CaptionClass = GetCaptionClassValue(13, DiffTxt);
                     Editable = false;
-                    StyleExpr = DiffSize13Style_G;
+                    StyleExpr = DiffSize13Style;
                 }
                 field("Reference 14"; Rec."Reference 14")
                 {
@@ -366,7 +366,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                     ToolTip = 'Specifies the Difference 14.';
                     CaptionClass = GetCaptionClassValue(14, DiffTxt);
                     Editable = false;
-                    StyleExpr = DiffSize14Style_G;
+                    StyleExpr = DiffSize14Style;
                 }
                 field("Reference 15"; Rec."Reference 15")
                 {
@@ -390,7 +390,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                     ToolTip = 'Specifies the Difference 15.';
                     CaptionClass = GetCaptionClassValue(15, DiffTxt);
                     Editable = false;
-                    StyleExpr = DiffSize15Style_G;
+                    StyleExpr = DiffSize15Style;
                 }
                 field("Reference 16"; Rec."Reference 16")
                 {
@@ -414,7 +414,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                     ToolTip = 'Specifies the Difference 16.';
                     CaptionClass = GetCaptionClassValue(16, DiffTxt);
                     Editable = false;
-                    StyleExpr = DiffSize16Style_G;
+                    StyleExpr = DiffSize16Style;
                 }
                 field("Reference 17"; Rec."Reference 17")
                 {
@@ -438,7 +438,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                     ToolTip = 'Specifies the Difference 17.';
                     CaptionClass = GetCaptionClassValue(17, DiffTxt);
                     Editable = false;
-                    StyleExpr = DiffSize17Style_G;
+                    StyleExpr = DiffSize17Style;
                 }
                 field("Reference 18"; Rec."Reference 18")
                 {
@@ -462,7 +462,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                     ToolTip = 'Specifies the Difference 18.';
                     CaptionClass = GetCaptionClassValue(18, DiffTxt);
                     Editable = false;
-                    StyleExpr = DiffSize18Style_G;
+                    StyleExpr = DiffSize18Style;
                 }
                 field("Reference 19"; Rec."Reference 19")
                 {
@@ -486,7 +486,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                     ToolTip = 'Specifies the Difference 19.';
                     CaptionClass = GetCaptionClassValue(19, DiffTxt);
                     Editable = false;
-                    StyleExpr = DiffSize19Style_G;
+                    StyleExpr = DiffSize19Style;
                 }
                 field("Reference 20"; Rec."Reference 20")
                 {
@@ -510,7 +510,7 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
                     ToolTip = 'Specifies the Difference 20.';
                     CaptionClass = GetCaptionClassValue(20, DiffTxt);
                     Editable = false;
-                    StyleExpr = DiffSize20Style_G;
+                    StyleExpr = DiffSize20Style;
                 }
             }
         }
@@ -533,114 +533,118 @@ page 5407796 "BET FN Admeas Prod Rcdg Ln"
 
     var
         ShowRefTxt: Boolean;
-        SizeCaption_G: array[20] of Code[10];
+        SizeCaption: array[20] of Code[10];
         DiffTxt: Label 'Diff.';
         RefTxt: Label 'Ref.';
-        DiffSize01Style_G: Text;
-        DiffSize02Style_G: Text;
-        DiffSize03Style_G: Text;
-        DiffSize04Style_G: Text;
-        DiffSize05Style_G: Text;
-        DiffSize06Style_G: Text;
-        DiffSize07Style_G: Text;
-        DiffSize08Style_G: Text;
-        DiffSize09Style_G: Text;
-        DiffSize10Style_G: Text;
-        DiffSize11Style_G: Text;
-        DiffSize12Style_G: Text;
-        DiffSize13Style_G: Text;
-        DiffSize14Style_G: Text;
-        DiffSize15Style_G: Text;
-        DiffSize16Style_G: Text;
-        DiffSize17Style_G: Text;
-        DiffSize18Style_G: Text;
-        DiffSize19Style_G: Text;
-        DiffSize20Style_G: Text;
+        DiffSize01Style: Text;
+        DiffSize02Style: Text;
+        DiffSize03Style: Text;
+        DiffSize04Style: Text;
+        DiffSize05Style: Text;
+        DiffSize06Style: Text;
+        DiffSize07Style: Text;
+        DiffSize08Style: Text;
+        DiffSize09Style: Text;
+        DiffSize10Style: Text;
+        DiffSize11Style: Text;
+        DiffSize12Style: Text;
+        DiffSize13Style: Text;
+        DiffSize14Style: Text;
+        DiffSize15Style: Text;
+        DiffSize16Style: Text;
+        DiffSize17Style: Text;
+        DiffSize18Style: Text;
+        DiffSize19Style: Text;
+        DiffSize20Style: Text;
 
-    local procedure ShowSize(AdmeasProdRecordingLine_PT: Record "BET FN Admeas Prod Rcdg Ln")
+    local procedure ShowSize(BETFNAdmeasProdRcdgLnParam: Record "BET FN Admeas Prod Rcdg Ln")
     var
-        AdmeasProdRecordingLine_LT: Record "BET FN Admeas Prod Rcdg Ln";
-        RecRef_LRR: RecordRef;
-        FieldNo_L: Integer;
+        BETFNAdmeasProdRcdgLn: Record "BET FN Admeas Prod Rcdg Ln";
+        RecordRef: RecordRef;
+        FieldNo: Integer;
         i: Integer;
     begin
-        Clear(SizeCaption_G);
+        Clear(SizeCaption);
 
-        AdmeasProdRecordingLine_LT.Reset();
-        AdmeasProdRecordingLine_LT.SetRange("Admeas. Prod. Dev. Doc. No.", AdmeasProdRecordingLine_PT."Admeas. Prod. Dev. Doc. No.");
-        AdmeasProdRecordingLine_LT.SetRange("Recording No.", AdmeasProdRecordingLine_PT."Recording No.");
-        AdmeasProdRecordingLine_LT.SetRange("Line Type", AdmeasProdRecordingLine_LT."Line Type"::Size);
-        if AdmeasProdRecordingLine_LT.FindFirst() then begin
-            RecRef_LRR.GetTable(AdmeasProdRecordingLine_LT);
+        BETFNAdmeasProdRcdgLn.Reset();
+        BETFNAdmeasProdRcdgLn.SetRange("Admeas. Prod. Dev. Doc. No.", BETFNAdmeasProdRcdgLnParam."Admeas. Prod. Dev. Doc. No.");
+        BETFNAdmeasProdRcdgLn.SetRange("Recording No.", BETFNAdmeasProdRcdgLnParam."Recording No.");
+        BETFNAdmeasProdRcdgLn.SetRange("Line Type", BETFNAdmeasProdRcdgLn."Line Type"::Size);
+        if BETFNAdmeasProdRcdgLn.FindFirst() then begin
+            RecordRef.GetTable(BETFNAdmeasProdRcdgLn);
             i := 1;
-            for FieldNo_L := AdmeasProdRecordingLine_LT.FieldNo("Size 1") to AdmeasProdRecordingLine_LT.FieldNo("Size 20") do begin
-                SizeCaption_G[i] := Format(RecRef_LRR.Field(FieldNo_L));
+            for FieldNo := BETFNAdmeasProdRcdgLn.FieldNo("Size 1") to BETFNAdmeasProdRcdgLn.FieldNo("Size 20") do begin
+                SizeCaption[i] := Format(RecordRef.Field(FieldNo));
                 i += 1;
             end;
         end;
     end;
 
-    local procedure GetCaptionClassValue(FieldNo_P: Integer; PreFix_P: Text): Text
+    local procedure GetCaptionClassValue(FieldNo: Integer; PreFix: Text): Text
     begin
-        if (SizeCaption_G[FieldNo_P] = Format(FieldNo_P)) or (SizeCaption_G[FieldNo_P] = '') then
+        if (SizeCaption[FieldNo] = Format(FieldNo)) or (SizeCaption[FieldNo] = '') then
             exit(' ');
 
-        if PreFix_P <> '' then
-            exit(PreFix_P + ' ' + SizeCaption_G[FieldNo_P])
+        if PreFix <> '' then
+            exit(PreFix + ' ' + SizeCaption[FieldNo])
         else
-            exit(SizeCaption_G[FieldNo_P]);
+            exit(SizeCaption[FieldNo]);
     end;
 
-    procedure SetShowReferences(Set_P: Boolean)
+    /// <summary>
+    /// Set Show References.
+    /// </summary>
+    /// <param name="Set">Boolean.</param>
+    procedure SetShowReferences(Set: Boolean)
     begin
-        ShowRefTxt := Set_P;
+        ShowRefTxt := Set;
         CurrPage.Update(false);
     end;
 
-    local procedure FieldEmphasis(AdmeasProdRecordingLine_PT: Record "BET FN Admeas Prod Rcdg Ln")
+    local procedure FieldEmphasis(BETFNAdmeasProdRcdgLn: Record "BET FN Admeas Prod Rcdg Ln")
     begin
         // beterna FD 25.07.17
-        Clear(DiffSize01Style_G);
-        Clear(DiffSize02Style_G);
-        Clear(DiffSize03Style_G);
-        Clear(DiffSize04Style_G);
-        Clear(DiffSize05Style_G);
-        Clear(DiffSize06Style_G);
-        Clear(DiffSize07Style_G);
-        Clear(DiffSize08Style_G);
-        Clear(DiffSize09Style_G);
-        Clear(DiffSize10Style_G);
-        Clear(DiffSize11Style_G);
-        Clear(DiffSize12Style_G);
-        Clear(DiffSize13Style_G);
-        Clear(DiffSize14Style_G);
-        Clear(DiffSize15Style_G);
-        Clear(DiffSize16Style_G);
-        Clear(DiffSize17Style_G);
-        Clear(DiffSize18Style_G);
-        Clear(DiffSize19Style_G);
-        Clear(DiffSize20Style_G);
+        Clear(DiffSize01Style);
+        Clear(DiffSize02Style);
+        Clear(DiffSize03Style);
+        Clear(DiffSize04Style);
+        Clear(DiffSize05Style);
+        Clear(DiffSize06Style);
+        Clear(DiffSize07Style);
+        Clear(DiffSize08Style);
+        Clear(DiffSize09Style);
+        Clear(DiffSize10Style);
+        Clear(DiffSize11Style);
+        Clear(DiffSize12Style);
+        Clear(DiffSize13Style);
+        Clear(DiffSize14Style);
+        Clear(DiffSize15Style);
+        Clear(DiffSize16Style);
+        Clear(DiffSize17Style);
+        Clear(DiffSize18Style);
+        Clear(DiffSize19Style);
+        Clear(DiffSize20Style);
 
-        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, '0', AdmeasProdRecordingLine_PT."Reference 1", AdmeasProdRecordingLine_PT."Reference 2", AdmeasProdRecordingLine_PT."Difference 1", DiffSize01Style_G);
-        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 1", AdmeasProdRecordingLine_PT."Reference 2", AdmeasProdRecordingLine_PT."Reference 3", AdmeasProdRecordingLine_PT."Difference 2", DiffSize02Style_G);
-        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 2", AdmeasProdRecordingLine_PT."Reference 3", AdmeasProdRecordingLine_PT."Reference 4", AdmeasProdRecordingLine_PT."Difference 3", DiffSize03Style_G);
-        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 3", AdmeasProdRecordingLine_PT."Reference 4", AdmeasProdRecordingLine_PT."Reference 5", AdmeasProdRecordingLine_PT."Difference 4", DiffSize04Style_G);
-        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 4", AdmeasProdRecordingLine_PT."Reference 5", AdmeasProdRecordingLine_PT."Reference 6", AdmeasProdRecordingLine_PT."Difference 5", DiffSize05Style_G);
-        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 5", AdmeasProdRecordingLine_PT."Reference 6", AdmeasProdRecordingLine_PT."Reference 7", AdmeasProdRecordingLine_PT."Difference 6", DiffSize06Style_G);
-        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 6", AdmeasProdRecordingLine_PT."Reference 7", AdmeasProdRecordingLine_PT."Reference 8", AdmeasProdRecordingLine_PT."Difference 7", DiffSize07Style_G);
-        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 7", AdmeasProdRecordingLine_PT."Reference 8", AdmeasProdRecordingLine_PT."Reference 9", AdmeasProdRecordingLine_PT."Difference 8", DiffSize08Style_G);
-        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 8", AdmeasProdRecordingLine_PT."Reference 9", AdmeasProdRecordingLine_PT."Reference 10", AdmeasProdRecordingLine_PT."Difference 9", DiffSize09Style_G);
-        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 9", AdmeasProdRecordingLine_PT."Reference 10", AdmeasProdRecordingLine_PT."Reference 11", AdmeasProdRecordingLine_PT."Difference 10", DiffSize10Style_G);
-        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 10", AdmeasProdRecordingLine_PT."Reference 11", AdmeasProdRecordingLine_PT."Reference 12", AdmeasProdRecordingLine_PT."Difference 11", DiffSize11Style_G);
-        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 11", AdmeasProdRecordingLine_PT."Reference 12", AdmeasProdRecordingLine_PT."Reference 13", AdmeasProdRecordingLine_PT."Difference 12", DiffSize12Style_G);
-        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 12", AdmeasProdRecordingLine_PT."Reference 13", AdmeasProdRecordingLine_PT."Reference 14", AdmeasProdRecordingLine_PT."Difference 13", DiffSize13Style_G);
-        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 13", AdmeasProdRecordingLine_PT."Reference 14", AdmeasProdRecordingLine_PT."Reference 15", AdmeasProdRecordingLine_PT."Difference 14", DiffSize14Style_G);
-        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 14", AdmeasProdRecordingLine_PT."Reference 15", AdmeasProdRecordingLine_PT."Reference 16", AdmeasProdRecordingLine_PT."Difference 15", DiffSize15Style_G);
-        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 15", AdmeasProdRecordingLine_PT."Reference 16", AdmeasProdRecordingLine_PT."Reference 17", AdmeasProdRecordingLine_PT."Difference 16", DiffSize16Style_G);
-        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 16", AdmeasProdRecordingLine_PT."Reference 17", AdmeasProdRecordingLine_PT."Reference 18", AdmeasProdRecordingLine_PT."Difference 17", DiffSize17Style_G);
-        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 17", AdmeasProdRecordingLine_PT."Reference 18", AdmeasProdRecordingLine_PT."Reference 19", AdmeasProdRecordingLine_PT."Difference 18", DiffSize18Style_G);
-        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 18", AdmeasProdRecordingLine_PT."Reference 19", AdmeasProdRecordingLine_PT."Reference 20", AdmeasProdRecordingLine_PT."Difference 19", DiffSize19Style_G);
-        AdmeasProdRecordingLine_PT.CalcStyleEmphasis(AdmeasProdRecordingLine_PT, AdmeasProdRecordingLine_PT."Reference 19", AdmeasProdRecordingLine_PT."Reference 20", '0', AdmeasProdRecordingLine_PT."Difference 20", DiffSize20Style_G);
+        BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, '0', BETFNAdmeasProdRcdgLn."Reference 1", BETFNAdmeasProdRcdgLn."Reference 2", BETFNAdmeasProdRcdgLn."Difference 1", DiffSize01Style);
+        BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, BETFNAdmeasProdRcdgLn."Reference 1", BETFNAdmeasProdRcdgLn."Reference 2", BETFNAdmeasProdRcdgLn."Reference 3", BETFNAdmeasProdRcdgLn."Difference 2", DiffSize02Style);
+        BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, BETFNAdmeasProdRcdgLn."Reference 2", BETFNAdmeasProdRcdgLn."Reference 3", BETFNAdmeasProdRcdgLn."Reference 4", BETFNAdmeasProdRcdgLn."Difference 3", DiffSize03Style);
+        BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, BETFNAdmeasProdRcdgLn."Reference 3", BETFNAdmeasProdRcdgLn."Reference 4", BETFNAdmeasProdRcdgLn."Reference 5", BETFNAdmeasProdRcdgLn."Difference 4", DiffSize04Style);
+        BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, BETFNAdmeasProdRcdgLn."Reference 4", BETFNAdmeasProdRcdgLn."Reference 5", BETFNAdmeasProdRcdgLn."Reference 6", BETFNAdmeasProdRcdgLn."Difference 5", DiffSize05Style);
+        BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, BETFNAdmeasProdRcdgLn."Reference 5", BETFNAdmeasProdRcdgLn."Reference 6", BETFNAdmeasProdRcdgLn."Reference 7", BETFNAdmeasProdRcdgLn."Difference 6", DiffSize06Style);
+        BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, BETFNAdmeasProdRcdgLn."Reference 6", BETFNAdmeasProdRcdgLn."Reference 7", BETFNAdmeasProdRcdgLn."Reference 8", BETFNAdmeasProdRcdgLn."Difference 7", DiffSize07Style);
+        BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, BETFNAdmeasProdRcdgLn."Reference 7", BETFNAdmeasProdRcdgLn."Reference 8", BETFNAdmeasProdRcdgLn."Reference 9", BETFNAdmeasProdRcdgLn."Difference 8", DiffSize08Style);
+        BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, BETFNAdmeasProdRcdgLn."Reference 8", BETFNAdmeasProdRcdgLn."Reference 9", BETFNAdmeasProdRcdgLn."Reference 10", BETFNAdmeasProdRcdgLn."Difference 9", DiffSize09Style);
+        BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, BETFNAdmeasProdRcdgLn."Reference 9", BETFNAdmeasProdRcdgLn."Reference 10", BETFNAdmeasProdRcdgLn."Reference 11", BETFNAdmeasProdRcdgLn."Difference 10", DiffSize10Style);
+        BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, BETFNAdmeasProdRcdgLn."Reference 10", BETFNAdmeasProdRcdgLn."Reference 11", BETFNAdmeasProdRcdgLn."Reference 12", BETFNAdmeasProdRcdgLn."Difference 11", DiffSize11Style);
+        BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, BETFNAdmeasProdRcdgLn."Reference 11", BETFNAdmeasProdRcdgLn."Reference 12", BETFNAdmeasProdRcdgLn."Reference 13", BETFNAdmeasProdRcdgLn."Difference 12", DiffSize12Style);
+        BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, BETFNAdmeasProdRcdgLn."Reference 12", BETFNAdmeasProdRcdgLn."Reference 13", BETFNAdmeasProdRcdgLn."Reference 14", BETFNAdmeasProdRcdgLn."Difference 13", DiffSize13Style);
+        BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, BETFNAdmeasProdRcdgLn."Reference 13", BETFNAdmeasProdRcdgLn."Reference 14", BETFNAdmeasProdRcdgLn."Reference 15", BETFNAdmeasProdRcdgLn."Difference 14", DiffSize14Style);
+        BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, BETFNAdmeasProdRcdgLn."Reference 14", BETFNAdmeasProdRcdgLn."Reference 15", BETFNAdmeasProdRcdgLn."Reference 16", BETFNAdmeasProdRcdgLn."Difference 15", DiffSize15Style);
+        BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, BETFNAdmeasProdRcdgLn."Reference 15", BETFNAdmeasProdRcdgLn."Reference 16", BETFNAdmeasProdRcdgLn."Reference 17", BETFNAdmeasProdRcdgLn."Difference 16", DiffSize16Style);
+        BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, BETFNAdmeasProdRcdgLn."Reference 16", BETFNAdmeasProdRcdgLn."Reference 17", BETFNAdmeasProdRcdgLn."Reference 18", BETFNAdmeasProdRcdgLn."Difference 17", DiffSize17Style);
+        BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, BETFNAdmeasProdRcdgLn."Reference 17", BETFNAdmeasProdRcdgLn."Reference 18", BETFNAdmeasProdRcdgLn."Reference 19", BETFNAdmeasProdRcdgLn."Difference 18", DiffSize18Style);
+        BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, BETFNAdmeasProdRcdgLn."Reference 18", BETFNAdmeasProdRcdgLn."Reference 19", BETFNAdmeasProdRcdgLn."Reference 20", BETFNAdmeasProdRcdgLn."Difference 19", DiffSize19Style);
+        BETFNAdmeasProdRcdgLn.CalcStyleEmphasis(BETFNAdmeasProdRcdgLn, BETFNAdmeasProdRcdgLn."Reference 19", BETFNAdmeasProdRcdgLn."Reference 20", '0', BETFNAdmeasProdRcdgLn."Difference 20", DiffSize20Style);
 
     end;
 }

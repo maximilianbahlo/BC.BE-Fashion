@@ -27,8 +27,8 @@ table 5138689 "BET FN Admeasurement Scale"
 
             trigger OnValidate()
             begin
-                if Item_GT.Get("Item No.") then
-                    Description := Item_GT.Description;
+                if ItemGlobal.Get("Item No.") then
+                    Description := ItemGlobal.Description;
             end;
         }
         field(2; "Size Run"; Code[10])
@@ -94,7 +94,7 @@ table 5138689 "BET FN Admeasurement Scale"
             begin
                 // beterna FD 21.06.17...
                 if "No." <> xRec."No." then begin
-                    NoSeriesMgt_GC.TestManual(GetNoSeriesCode());
+                    NoSeriesManagementGlobal.TestManual(GetNoSeriesCode());
                     "No. Series" := '';
                 end;
                 // ...beterna FD 21.06.17
@@ -175,35 +175,35 @@ table 5138689 "BET FN Admeasurement Scale"
 
     trigger OnDelete()
     var
-        AdmeasScale_LT: Record "BET FN Admeasurement Scale";
-        FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
-        RecRef_LRR: RecordRef;
+        BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale";
+        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+        RecordRef: RecordRef;
     begin
         TestStatusOpen();
-        AdmScaleLine_GT.Reset();
-        AdmScaleLine_GT.SetRange("Document No.", "No.");  // beterna FD 21.06.17
-        if AdmScaleLine_GT.Find('-') then
-            AdmScaleLine_GT.DeleteAll();
+        BETFNAdmeasurementScaleLnGlobal.Reset();
+        BETFNAdmeasurementScaleLnGlobal.SetRange("Document No.", "No.");  // beterna FD 21.06.17
+        if BETFNAdmeasurementScaleLnGlobal.Find('-') then
+            BETFNAdmeasurementScaleLnGlobal.DeleteAll();
 
-        AdmScaleText_GT.Reset();
-        AdmScaleText_GT.SetRange("Document No.", "No.");  // beterna FD 21.06.17
-        if AdmScaleText_GT.Find('-') then
-            AdmScaleText_GT.DeleteAll();
+        BETFNAdmeasurementScaleTxtGlobal.Reset();
+        BETFNAdmeasurementScaleTxtGlobal.SetRange("Document No.", "No.");  // beterna FD 21.06.17
+        if BETFNAdmeasurementScaleTxtGlobal.Find('-') then
+            BETFNAdmeasurementScaleTxtGlobal.DeleteAll();
 
-        RecRef_LRR.GetTable(Rec);
-        FashionDocumentMgt_LC.RemoveDocumentsEx(RecRef_LRR, false);
+        RecordRef.GetTable(Rec);
+        BETFNFashionDocumentMgt.RemoveDocumentsEx(RecordRef, false);
 
         // beterna FD 23.06.17...
         if "Active Version" then begin
-            AdmeasScale_LT.Reset();
-            AdmeasScale_LT.SetCurrentKey("Item No.", "Size Run", "Version No.");
-            AdmeasScale_LT.SetRange("Item No.", "Item No.");
-            AdmeasScale_LT.SetRange("Size Run", "Size Run");
-            AdmeasScale_LT.SetFilter("No.", '<>%1', "No.");
-            AdmeasScale_LT.LockTable();
-            if AdmeasScale_LT.FindLast() then begin
-                AdmeasScale_LT."Active Version" := true;
-                AdmeasScale_LT.Modify();
+            BETFNAdmeasurementScale.Reset();
+            BETFNAdmeasurementScale.SetCurrentKey("Item No.", "Size Run", "Version No.");
+            BETFNAdmeasurementScale.SetRange("Item No.", "Item No.");
+            BETFNAdmeasurementScale.SetRange("Size Run", "Size Run");
+            BETFNAdmeasurementScale.SetFilter("No.", '<>%1', "No.");
+            BETFNAdmeasurementScale.LockTable();
+            if BETFNAdmeasurementScale.FindLast() then begin
+                BETFNAdmeasurementScale."Active Version" := true;
+                BETFNAdmeasurementScale.Modify();
             end;
         end;
         // ...beterna FD 23.06.17
@@ -211,18 +211,18 @@ table 5138689 "BET FN Admeasurement Scale"
 
     trigger OnInsert()
     var
-        AdmeasScale_LT: Record "BET FN Admeasurement Scale";
+        BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale";
     begin
         // beterna FD 21.06.17...
         if "No." = '' then
-            NoSeriesMgt_GC.InitSeries(GetNoSeriesCode(), xRec."No. Series", 0D, "No.", "No. Series");
+            NoSeriesManagementGlobal.InitSeries(GetNoSeriesCode(), xRec."No. Series", 0D, "No.", "No. Series");
 
-        AdmeasScale_LT.Reset();
-        AdmeasScale_LT.SetCurrentKey("Item No.", "Size Run", "Version No.");
-        AdmeasScale_LT.SetRange("Item No.", "Item No.");
-        AdmeasScale_LT.SetRange("Size Run", "Size Run");
-        if AdmeasScale_LT.FindLast() then
-            "Version No." := AdmeasScale_LT."Version No." + 1
+        BETFNAdmeasurementScale.Reset();
+        BETFNAdmeasurementScale.SetCurrentKey("Item No.", "Size Run", "Version No.");
+        BETFNAdmeasurementScale.SetRange("Item No.", "Item No.");
+        BETFNAdmeasurementScale.SetRange("Size Run", "Size Run");
+        if BETFNAdmeasurementScale.FindLast() then
+            "Version No." := BETFNAdmeasurementScale."Version No." + 1
         else
             "Version No." := 1;
     end;
@@ -235,22 +235,29 @@ table 5138689 "BET FN Admeasurement Scale"
     end;
 
     var
-        AdmScaleLine_GT: Record "BET FN Admeasurement Scale Ln";
-        AdmScaleText_GT: Record "BET FN Admeasurement Scale Txt";
-        PDMSetup_GT: Record "BET FN PDM Setup";
-        Item_GT: Record Item;
-        NoSeriesMgt_GC: Codeunit NoSeriesManagement;
+        BETFNAdmeasurementScaleLnGlobal: Record "BET FN Admeasurement Scale Ln";
+        BETFNAdmeasurementScaleTxtGlobal: Record "BET FN Admeasurement Scale Txt";
+        BETFNPDMSetupGlobal: Record "BET FN PDM Setup";
+        ItemGlobal: Record Item;
+        NoSeriesManagementGlobal: Codeunit NoSeriesManagement;
         StatusCheckSuspended: Boolean;
 
+    /// <summary>
+    /// Assist Edit.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     procedure AssistEdit(): Boolean
     begin
         // beterna FD 21.06.17
-        if NoSeriesMgt_GC.SelectSeries(GetNoSeriesCode(), xRec."No. Series", "No. Series") then begin
-            NoSeriesMgt_GC.SetSeries("No.");
+        if NoSeriesManagementGlobal.SelectSeries(GetNoSeriesCode(), xRec."No. Series", "No. Series") then begin
+            NoSeriesManagementGlobal.SetSeries("No.");
             exit(true);
         end;
     end;
 
+    /// <summary>
+    /// Test Status Open.
+    /// </summary>
     procedure TestStatusOpen()
     begin
         OnBeforeTestStatusOpen(Rec, xRec, CurrFieldNo);
@@ -263,228 +270,260 @@ table 5138689 "BET FN Admeasurement Scale"
         OnAfterTestStatusOpen(Rec);
     end;
 
+    /// <summary>
+    /// Test No Series.
+    /// </summary>
     procedure TestNoSeries()
     var
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         // beterna FD 21.06.17
-        PDMSetup_GT.Get();
-        if PDMSetup_GT."Admeasurement Scale Nos." = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN PDM Setup", PDMSetup_GT.FieldNo("Admeasurement Scale Nos."));
+        BETFNPDMSetupGlobal.Get();
+        if BETFNPDMSetupGlobal."Admeasurement Scale Nos." = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN PDM Setup", BETFNPDMSetupGlobal.FieldNo("Admeasurement Scale Nos."));
     end;
 
+    /// <summary>
+    /// Get No Series Code.
+    /// </summary>
+    /// <returns>Return value of type Code[20].</returns>
     procedure GetNoSeriesCode(): Code[20]
     begin
         // beterna FD 21.06.17
         TestNoSeries();
-        exit(PDMSetup_GT."Admeasurement Scale Nos.");
+        exit(BETFNPDMSetupGlobal."Admeasurement Scale Nos.");
     end;
 
-    procedure CreateAdmeasurement(Item_PT: Record Item)
+    /// <summary>
+    /// Create Admeasurement.
+    /// </summary>
+    /// <param name="Item">Record Item.</param>
+    procedure CreateAdmeasurement(Item: Record Item)
     var
-        AdmeasurementHeader_LT: Record "BET FN Admeasurement Scale";
-        SizeRunsAss_LT: Record "BET FN Size Runs Assigned";
+        BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale";
+        BETFNSizeRunsAssigned: Record "BET FN Size Runs Assigned";
     begin
-        Item_PT.TestField("No.");
-        SizeRunsAss_LT.Reset();
-        SizeRunsAss_LT.SetRange("Item No.", Item_PT."No.");
-        if SizeRunsAss_LT.Find('-') then
+        Item.TestField("No.");
+        BETFNSizeRunsAssigned.Reset();
+        BETFNSizeRunsAssigned.SetRange("Item No.", Item."No.");
+        if BETFNSizeRunsAssigned.Find('-') then
             repeat
                 // beterna FD 21.06.17...
-                AdmeasurementHeader_LT.Reset();
-                AdmeasurementHeader_LT.SetCurrentKey("Item No.", "Size Run");
-                AdmeasurementHeader_LT.SetRange("Item No.", SizeRunsAss_LT."Item No.");
-                AdmeasurementHeader_LT.SetRange("Size Run", SizeRunsAss_LT."Size Run");
-                if not AdmeasurementHeader_LT.FindSet(true) then begin
-                    AdmeasurementHeader_LT.Reset();
-                    AdmeasurementHeader_LT.Init();
-                    AdmeasurementHeader_LT."No." := '';
-                    AdmeasurementHeader_LT.Validate("Item No.", SizeRunsAss_LT."Item No.");
-                    AdmeasurementHeader_LT.Validate("Size Run", SizeRunsAss_LT."Size Run");
-                    AdmeasurementHeader_LT."Active Version" := true;
-                    AdmeasurementHeader_LT.Insert(true);
+                BETFNAdmeasurementScale.Reset();
+                BETFNAdmeasurementScale.SetCurrentKey("Item No.", "Size Run");
+                BETFNAdmeasurementScale.SetRange("Item No.", BETFNSizeRunsAssigned."Item No.");
+                BETFNAdmeasurementScale.SetRange("Size Run", BETFNSizeRunsAssigned."Size Run");
+                if not BETFNAdmeasurementScale.FindSet(true) then begin
+                    BETFNAdmeasurementScale.Reset();
+                    BETFNAdmeasurementScale.Init();
+                    BETFNAdmeasurementScale."No." := '';
+                    BETFNAdmeasurementScale.Validate("Item No.", BETFNSizeRunsAssigned."Item No.");
+                    BETFNAdmeasurementScale.Validate("Size Run", BETFNSizeRunsAssigned."Size Run");
+                    BETFNAdmeasurementScale."Active Version" := true;
+                    BETFNAdmeasurementScale.Insert(true);
                 end;
             // ...beterna FD 21.06.17
-            until SizeRunsAss_LT.Next() = 0;
+            until BETFNSizeRunsAssigned.Next() = 0;
     end;
 
-    procedure CreateNewVersion(var OldAdmeasurementHeader_LT: Record "BET FN Admeasurement Scale")
+    /// <summary>
+    /// Create New Version.
+    /// </summary>
+    /// <param name="BETFNAdmeasurementScaleOld">VAR Record "BET FN Admeasurement Scale".</param>
+    procedure CreateNewVersion(var BETFNAdmeasurementScaleOld: Record "BET FN Admeasurement Scale")
     var
-        AdmeasurementHeader_LT: Record "BET FN Admeasurement Scale";
-        AdmeasurementLine_LT: Record "BET FN Admeasurement Scale Ln";
-        OldAdmeasurementLine_LT: Record "BET FN Admeasurement Scale Ln";
-        AdmeasurementScaleText_LT: Record "BET FN Admeasurement Scale Txt";
-        OldAdmeasurementScaleText_LT: Record "BET FN Admeasurement Scale Txt";
+        BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale";
+        BETFNAdmeasurementScaleLn: Record "BET FN Admeasurement Scale Ln";
+        BETFNAdmeasurementScaleLnOld: Record "BET FN Admeasurement Scale Ln";
+        BETFNAdmeasurementScaleTxt: Record "BET FN Admeasurement Scale Txt";
+        BETFNAdmeasurementScaleTxtOld: Record "BET FN Admeasurement Scale Txt";
         ConfirmManagement: Codeunit "Confirm Management";
         DoYouWantToCreateNewActiveVersionQst: Label 'Do you really want to create a new active version of %1 %2 %3?', Comment = '%1, %2, %3';
         VersionIsCurrentlyActiveVersionMsg: Label 'Version %1 of %2 %3 %4 ist the currently the active version.', Comment = '%1, %2, %3, %4';
     begin
         // beterna FD 21.06.17
-        OldAdmeasurementHeader_LT.TestField("Active Version", true);  // beterna FD 23.06.17
+        BETFNAdmeasurementScaleOld.TestField("Active Version", true);  // beterna FD 23.06.17
 
-        if not ConfirmManagement.GetResponse(StrSubstNo(DoYouWantToCreateNewActiveVersionQst, OldAdmeasurementHeader_LT.TableCaption(), OldAdmeasurementHeader_LT."Item No.", OldAdmeasurementHeader_LT."Size Run"), false) then
+        if not ConfirmManagement.GetResponse(StrSubstNo(DoYouWantToCreateNewActiveVersionQst, BETFNAdmeasurementScaleOld.TableCaption(), BETFNAdmeasurementScaleOld."Item No.", BETFNAdmeasurementScaleOld."Size Run"), false) then
             exit;
 
-        AdmeasurementHeader_LT.Init();
-        AdmeasurementHeader_LT.TransferFields(OldAdmeasurementHeader_LT);
-        AdmeasurementHeader_LT."No." := '';
-        AdmeasurementHeader_LT.Insert(true);
+        BETFNAdmeasurementScale.Init();
+        BETFNAdmeasurementScale.TransferFields(BETFNAdmeasurementScaleOld);
+        BETFNAdmeasurementScale."No." := '';
+        BETFNAdmeasurementScale.Insert(true);
 
-        OldAdmeasurementLine_LT.Reset();
-        OldAdmeasurementLine_LT.SetRange("Document No.", OldAdmeasurementHeader_LT."No.");
-        if OldAdmeasurementLine_LT.Find('-') then
+        BETFNAdmeasurementScaleLnOld.Reset();
+        BETFNAdmeasurementScaleLnOld.SetRange("Document No.", BETFNAdmeasurementScaleOld."No.");
+        if BETFNAdmeasurementScaleLnOld.Find('-') then
             repeat
-                AdmeasurementLine_LT.Init();
-                AdmeasurementLine_LT.TransferFields(OldAdmeasurementLine_LT);
-                AdmeasurementLine_LT."Document No." := AdmeasurementHeader_LT."No.";
-                AdmeasurementLine_LT.Insert();
-            until OldAdmeasurementLine_LT.Next() = 0;
+                BETFNAdmeasurementScaleLn.Init();
+                BETFNAdmeasurementScaleLn.TransferFields(BETFNAdmeasurementScaleLnOld);
+                BETFNAdmeasurementScaleLn."Document No." := BETFNAdmeasurementScale."No.";
+                BETFNAdmeasurementScaleLn.Insert();
+            until BETFNAdmeasurementScaleLnOld.Next() = 0;
 
-        OldAdmeasurementScaleText_LT.Reset();
-        OldAdmeasurementScaleText_LT.SetRange("Document No.", OldAdmeasurementHeader_LT."No.");
-        if OldAdmeasurementScaleText_LT.Find('-') then
+        BETFNAdmeasurementScaleTxtOld.Reset();
+        BETFNAdmeasurementScaleTxtOld.SetRange("Document No.", BETFNAdmeasurementScaleOld."No.");
+        if BETFNAdmeasurementScaleTxtOld.Find('-') then
             repeat
-                AdmeasurementScaleText_LT.Init();
-                AdmeasurementScaleText_LT.TransferFields(OldAdmeasurementScaleText_LT);
-                AdmeasurementScaleText_LT."Document No." := AdmeasurementHeader_LT."No.";
-                AdmeasurementScaleText_LT.Insert();
-            until OldAdmeasurementScaleText_LT.Next() = 0;
+                BETFNAdmeasurementScaleTxt.Init();
+                BETFNAdmeasurementScaleTxt.TransferFields(BETFNAdmeasurementScaleTxtOld);
+                BETFNAdmeasurementScaleTxt."Document No." := BETFNAdmeasurementScale."No.";
+                BETFNAdmeasurementScaleTxt.Insert();
+            until BETFNAdmeasurementScaleTxtOld.Next() = 0;
 
-        OldAdmeasurementHeader_LT."Active Version" := false;
-        OldAdmeasurementHeader_LT.Modify();
+        BETFNAdmeasurementScaleOld."Active Version" := false;
+        BETFNAdmeasurementScaleOld.Modify();
 
-        OldAdmeasurementHeader_LT.Get(AdmeasurementHeader_LT."No."); //Neuen Datensatz auf Karte anzeigen
-        Message(VersionIsCurrentlyActiveVersionMsg, AdmeasurementHeader_LT."Version No.", OldAdmeasurementHeader_LT.TableCaption(), OldAdmeasurementHeader_LT."Item No.", OldAdmeasurementHeader_LT."Size Run");
+        BETFNAdmeasurementScaleOld.Get(BETFNAdmeasurementScale."No."); //Neuen Datensatz auf Karte anzeigen
+        Message(VersionIsCurrentlyActiveVersionMsg, BETFNAdmeasurementScale."Version No.", BETFNAdmeasurementScaleOld.TableCaption(), BETFNAdmeasurementScaleOld."Item No.", BETFNAdmeasurementScaleOld."Size Run");
     end;
 
-    procedure TransferTemplate(var AdmeasureHeader_PT: Record "BET FN Admeasurement Scale")
+    /// <summary>
+    /// Transfer Template.
+    /// </summary>
+    /// <param name="BETFNAdmeasurementScale">VAR Record "BET FN Admeasurement Scale".</param>
+    procedure TransferTemplate(var BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale")
     var
-        AdmeasureLine_LT: Record "BET FN Admeasurement Scale Ln";
-        AdmeasurementTemplate_LT: Record "BET FN Admeasurement Template";
-        AdmeasureTemplateLine_LT: Record "BET FN Admeasurement Tmplt Ln";
-        AdmeasureTemplateLineSize_LT: Record "BET FN Admeasurement Tmplt Ln";
-        ItemVariant_LT: Record "Item Variant";
+        BETFNAdmeasurementScaleLn: Record "BET FN Admeasurement Scale Ln";
+        BETFNAdmeasurementTemplate: Record "BET FN Admeasurement Template";
+        BETFNAdmeasurementTmpltLn: Record "BET FN Admeasurement Tmplt Ln";
+        BETFNAdmeasurementTmpltLnSize: Record "BET FN Admeasurement Tmplt Ln";
+        ItemVariant: Record "Item Variant";
         ConfirmManagement: Codeunit "Confirm Management";
-        RecRef_LRR: RecordRef;
-        RecRefSize_LRR: RecordRef;
-        RecRefTemplate_LRR: RecordRef;
-        FieldRef_LFR: FieldRef;
-        CodeBuffer_L: Code[10];
-        FieldIndex_L: Integer;
+        RecordRef: RecordRef;
+        RecordRefSize: RecordRef;
+        RecordRefTemplate: RecordRef;
+        FieldRef: FieldRef;
+        CodeBuffer: Code[10];
+        FieldIndex: Integer;
         i: Integer;
-        NextCounter_L: Integer;
+        NextCounter: Integer;
         DeleteAndReplaceLinesQst: Label 'Admeasurement Scale Lines already exist. Do you want to delete and replace them by the template?';
         TemplateNotSuitableErr: Label 'Template is not suitable. %1 %2 for item %3 does not exist.', Comment = '%1, %2, %3';
     begin
-        if AdmeasureHeader_PT."Template Name" = '' then
+        if BETFNAdmeasurementScale."Template Name" = '' then
             exit;
 
         // beterna FD 26.06.17...
-        AdmeasurementTemplate_LT.Get(AdmeasureHeader_PT."Template Name");
-        AdmeasurementTemplate_LT.TestField("Gradin Size Run");
-        AdmeasurementTemplate_LT.TestField("Gradin Reference Size");
+        BETFNAdmeasurementTemplate.Get(BETFNAdmeasurementScale."Template Name");
+        BETFNAdmeasurementTemplate.TestField("Gradin Size Run");
+        BETFNAdmeasurementTemplate.TestField("Gradin Reference Size");
 
-        ItemVariant_LT.Reset();
-        ItemVariant_LT.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
-        ItemVariant_LT.SetRange("Item No.", AdmeasureHeader_PT."Item No.");
-        ItemVariant_LT.SetRange("BET FN Size Run", AdmeasurementTemplate_LT."Gradin Size Run");
-        ItemVariant_LT.SetRange("BET FN Size", AdmeasurementTemplate_LT."Gradin Reference Size");
-        if ItemVariant_LT.IsEmpty() then
-            Error(TemplateNotSuitableErr, AdmeasurementTemplate_LT.FieldCaption("Gradin Reference Size"), AdmeasurementTemplate_LT."Gradin Reference Size", AdmeasureHeader_PT."Item No.");
+        ItemVariant.Reset();
+        ItemVariant.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
+        ItemVariant.SetRange("Item No.", BETFNAdmeasurementScale."Item No.");
+        ItemVariant.SetRange("BET FN Size Run", BETFNAdmeasurementTemplate."Gradin Size Run");
+        ItemVariant.SetRange("BET FN Size", BETFNAdmeasurementTemplate."Gradin Reference Size");
+        if ItemVariant.IsEmpty() then
+            Error(TemplateNotSuitableErr, BETFNAdmeasurementTemplate.FieldCaption("Gradin Reference Size"), BETFNAdmeasurementTemplate."Gradin Reference Size", BETFNAdmeasurementScale."Item No.");
         // ...beterna FD 26.06.17
 
-        AdmeasureTemplateLine_LT.Reset();
-        AdmeasureTemplateLine_LT.SetRange("Template Name", AdmeasureHeader_PT."Template Name");
-        if not AdmeasureTemplateLine_LT.Find('-') then begin
+        BETFNAdmeasurementTmpltLn.Reset();
+        BETFNAdmeasurementTmpltLn.SetRange("Template Name", BETFNAdmeasurementScale."Template Name");
+        if not BETFNAdmeasurementTmpltLn.Find('-') then begin
             if ConfirmManagement.GetResponse(DeleteAndReplaceLinesQst, false) then begin
-                AdmeasureLine_LT.Reset();
-                AdmeasureLine_LT.SetRange("Document No.", AdmeasureHeader_PT."No.");
-                AdmeasureLine_LT.DeleteAll();
+                BETFNAdmeasurementScaleLn.Reset();
+                BETFNAdmeasurementScaleLn.SetRange("Document No.", BETFNAdmeasurementScale."No.");
+                BETFNAdmeasurementScaleLn.DeleteAll();
             end;
             exit;
         end;
 
         // ...beterna FD 23.06.17
-        AdmeasureTemplateLineSize_LT.Reset();
-        AdmeasureTemplateLineSize_LT.SetRange("Template Name", AdmeasureHeader_PT."Template Name");
-        AdmeasureTemplateLineSize_LT.SetRange("Line Type", AdmeasureTemplateLineSize_LT."Line Type"::Size);
-        if not AdmeasureTemplateLineSize_LT.FindFirst() then begin
+        BETFNAdmeasurementTmpltLnSize.Reset();
+        BETFNAdmeasurementTmpltLnSize.SetRange("Template Name", BETFNAdmeasurementScale."Template Name");
+        BETFNAdmeasurementTmpltLnSize.SetRange("Line Type", BETFNAdmeasurementTmpltLnSize."Line Type"::Size);
+        if not BETFNAdmeasurementTmpltLnSize.FindFirst() then begin
             if ConfirmManagement.GetResponse(DeleteAndReplaceLinesQst, false) then begin
-                AdmeasureLine_LT.Reset();
-                AdmeasureLine_LT.SetRange("Document No.", AdmeasureHeader_PT."No.");
-                AdmeasureLine_LT.DeleteAll();
+                BETFNAdmeasurementScaleLn.Reset();
+                BETFNAdmeasurementScaleLn.SetRange("Document No.", BETFNAdmeasurementScale."No.");
+                BETFNAdmeasurementScaleLn.DeleteAll();
             end;
             exit;
         end;
 
-        RecRefSize_LRR.GetTable(AdmeasureTemplateLineSize_LT);
+        RecordRefSize.GetTable(BETFNAdmeasurementTmpltLnSize);
         // ...beterna FD 23.06.17
 
-        AdmeasureLine_LT.Reset();
-        AdmeasureLine_LT.SetRange("Document No.", AdmeasureHeader_PT."No.");  // beterna FD 21.06.17
-        AdmeasureLine_LT.SetRange("Line Type", AdmeasureLine_LT."Line Type"::Admeasurement);
-        if not AdmeasureLine_LT.IsEmpty() then
+        BETFNAdmeasurementScaleLn.Reset();
+        BETFNAdmeasurementScaleLn.SetRange("Document No.", BETFNAdmeasurementScale."No.");  // beterna FD 21.06.17
+        BETFNAdmeasurementScaleLn.SetRange("Line Type", BETFNAdmeasurementScaleLn."Line Type"::Admeasurement);
+        if not BETFNAdmeasurementScaleLn.IsEmpty() then
             if ConfirmManagement.GetResponse(DeleteAndReplaceLinesQst, false) then begin
-                AdmeasureLine_LT.SetRange("Line Type");  // beterna FD 23.06.17
-                AdmeasureLine_LT.DeleteAll();
+                BETFNAdmeasurementScaleLn.SetRange("Line Type");  // beterna FD 23.06.17
+                BETFNAdmeasurementScaleLn.DeleteAll();
             end else
                 exit;
 
-        NextCounter_L := 10000;
+        NextCounter := 10000;
 
         repeat
-            Clear(AdmeasureLine_LT);
-            AdmeasureLine_LT.Reset();
-            AdmeasureLine_LT."Document No." := AdmeasureHeader_PT."No.";  // beterna FD 21.06.17
-            AdmeasureLine_LT.Validate("Item No.", AdmeasureHeader_PT."Item No.");
-            AdmeasureLine_LT.Validate("Size Run", AdmeasureHeader_PT."Size Run");
-            AdmeasureLine_LT.Validate("Line Type", AdmeasureTemplateLine_LT."Line Type");  // beterna FD 23.06.17
-            AdmeasureLine_LT."Line No." := NextCounter_L;
-            NextCounter_L := NextCounter_L + 10000;
-            AdmeasureLine_LT."Admeasurement Code" := AdmeasureTemplateLine_LT."Admeasurement Code";
-            AdmeasureLine_LT.Description := AdmeasureTemplateLine_LT."Admeasurement Description";
-            AdmeasureLine_LT."Template Name" := AdmeasureTemplateLine_LT."Template Name";
-            AdmeasureLine_LT."Template Line No." := AdmeasureTemplateLine_LT."Line No.";
-            AdmeasureLine_LT.Tolerance := AdmeasureTemplateLine_LT.Tolerance;  // beterna FD 25.07.17
-            AdmeasureLine_LT.Insert();
+            Clear(BETFNAdmeasurementScaleLn);
+            BETFNAdmeasurementScaleLn.Reset();
+            BETFNAdmeasurementScaleLn."Document No." := BETFNAdmeasurementScale."No.";  // beterna FD 21.06.17
+            BETFNAdmeasurementScaleLn.Validate("Item No.", BETFNAdmeasurementScale."Item No.");
+            BETFNAdmeasurementScaleLn.Validate("Size Run", BETFNAdmeasurementScale."Size Run");
+            BETFNAdmeasurementScaleLn.Validate("Line Type", BETFNAdmeasurementTmpltLn."Line Type");  // beterna FD 23.06.17
+            BETFNAdmeasurementScaleLn."Line No." := NextCounter;
+            NextCounter := NextCounter + 10000;
+            BETFNAdmeasurementScaleLn."Admeasurement Code" := BETFNAdmeasurementTmpltLn."Admeasurement Code";
+            BETFNAdmeasurementScaleLn.Description := BETFNAdmeasurementTmpltLn."Admeasurement Description";
+            BETFNAdmeasurementScaleLn."Template Name" := BETFNAdmeasurementTmpltLn."Template Name";
+            BETFNAdmeasurementScaleLn."Template Line No." := BETFNAdmeasurementTmpltLn."Line No.";
+            BETFNAdmeasurementScaleLn.Tolerance := BETFNAdmeasurementTmpltLn.Tolerance;  // beterna FD 25.07.17
+            BETFNAdmeasurementScaleLn.Insert();
 
             // beterna FD 23.06.17...
-            RecRefTemplate_LRR.GetTable(AdmeasureTemplateLine_LT);
-            RecRef_LRR.GetTable(AdmeasureLine_LT);
-            i := AdmeasureLine_LT.FieldNo("1");
-            Clear(FieldIndex_L);
-            for FieldIndex_L := AdmeasureTemplateLine_LT.FieldNo("Gradin Size 1") to AdmeasureTemplateLine_LT.FieldNo("Gradin Size 20") do begin
-                CodeBuffer_L := Format(RecRefSize_LRR.Field(FieldIndex_L));
-                if CodeBuffer_L <> '' then begin
-                    ItemVariant_LT.Reset();
-                    ItemVariant_LT.SetRange("Item No.", AdmeasureHeader_PT."Item No.");
-                    ItemVariant_LT.SetRange("BET FN Size Run", AdmeasureHeader_PT."Size Run");
-                    ItemVariant_LT.SetRange("BET FN Size", CodeBuffer_L);
-                    if not ItemVariant_LT.IsEmpty() then
-                        if RecRef_LRR.FieldExist(i) then begin
-                            FieldRef_LFR := RecRef_LRR.Field(i);
-                            FieldRef_LFR.Validate(Format(RecRefTemplate_LRR.Field(FieldIndex_L)));
+            RecordRefTemplate.GetTable(BETFNAdmeasurementTmpltLn);
+            RecordRef.GetTable(BETFNAdmeasurementScaleLn);
+            i := BETFNAdmeasurementScaleLn.FieldNo("1");
+            Clear(FieldIndex);
+            for FieldIndex := BETFNAdmeasurementTmpltLn.FieldNo("Gradin Size 1") to BETFNAdmeasurementTmpltLn.FieldNo("Gradin Size 20") do begin
+                CodeBuffer := Format(RecordRefSize.Field(FieldIndex));
+                if CodeBuffer <> '' then begin
+                    ItemVariant.Reset();
+                    ItemVariant.SetRange("Item No.", BETFNAdmeasurementScale."Item No.");
+                    ItemVariant.SetRange("BET FN Size Run", BETFNAdmeasurementScale."Size Run");
+                    ItemVariant.SetRange("BET FN Size", CodeBuffer);
+                    if not ItemVariant.IsEmpty() then
+                        if RecordRef.FieldExist(i) then begin
+                            FieldRef := RecordRef.Field(i);
+                            FieldRef.Validate(Format(RecordRefTemplate.Field(FieldIndex)));
                             i += 1;
                         end;
                 end;
             end;
-            RecRef_LRR.SetTable(AdmeasureLine_LT);
+            RecordRef.SetTable(BETFNAdmeasurementScaleLn);
             // ...beterna FD 23.06.17
 
-            AdmeasureLine_LT.Modify();
-        until AdmeasureTemplateLine_LT.Next() = 0;
+            BETFNAdmeasurementScaleLn.Modify();
+        until BETFNAdmeasurementTmpltLn.Next() = 0;
     end;
 
-    procedure SetStatus(var AdmeasurementScale_PT: Record "BET FN Admeasurement Scale"; Status_P: Option Open,Released)
+    /// <summary>
+    /// Set Status.
+    /// </summary>
+    /// <param name="BETFNAdmeasurementScale">VAR Record "BET FN Admeasurement Scale".</param>
+    /// <param name="StatusParam">Option Open,Released.</param>
+    procedure SetStatus(var BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale"; StatusParam: Option Open,Released)
     begin
-        AdmeasurementScale_PT.Validate(Status, Status_P);
+        BETFNAdmeasurementScale.Validate(Status, StatusParam);
     end;
 
+    /// <summary>
+    /// Get Suspended Status Check.
+    /// </summary>
+    /// <returns>Return value of type Boolean.</returns>
     procedure GetSuspendedStatusCheck(): Boolean
     begin
         exit(StatusCheckSuspended);
     end;
 
+    /// <summary>
+    /// Suspend Status Check.
+    /// </summary>
+    /// <param name="Suspend">Boolean.</param>
     procedure SuspendStatusCheck(Suspend: Boolean)
     begin
         StatusCheckSuspended := Suspend;

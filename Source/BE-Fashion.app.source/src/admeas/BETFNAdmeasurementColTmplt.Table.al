@@ -36,11 +36,11 @@ table 5138695 "BET FN Admeasurement Col Tmplt"
 
     trigger OnDelete()
     var
-        "Admeas.TemplateColumnLine_LT": Record "BET FN Admeas Col Tmplt Ln";
+        BETFNAdmeasColTmpltLn: Record "BET FN Admeas Col Tmplt Ln";
     begin
-        "Admeas.TemplateColumnLine_LT".Reset();
-        "Admeas.TemplateColumnLine_LT".SetRange("Admeas. Template Column Header", Code);
-        "Admeas.TemplateColumnLine_LT".DeleteAll(true);
+        BETFNAdmeasColTmpltLn.Reset();
+        BETFNAdmeasColTmpltLn.SetRange("Admeas. Template Column Header", Code);
+        BETFNAdmeasColTmpltLn.DeleteAll(true);
     end;
 
     trigger OnRename()

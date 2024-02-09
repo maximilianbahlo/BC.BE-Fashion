@@ -16,42 +16,42 @@ page 5138704 "BET FN Copy Values"
             group(General)
             {
                 Caption = 'General';
-                field("From Column"; FromColumn)
+                field("From Column"; FromColumnGlobal)
                 {
                     ToolTip = 'Specifies the From Column.';
                     Caption = 'From Column';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
-                        AdmeasColumnTemplateLine_LT: Record "BET FN Admeas Col Tmplt Ln";
+                        BETFNAdmeasurementTmpltLn: Record "BET FN Admeas Col Tmplt Ln";
                     begin
-                        AdmeasColumnTemplateLine_LT.Reset();
-                        AdmeasColumnTemplateLine_LT.FilterGroup(2);
-                        AdmeasColumnTemplateLine_LT.SetRange("Admeas. Template Column Header", TemplateColumnHeader_G);
-                        AdmeasColumnTemplateLine_LT.FilterGroup(0);
-                        if Page.RunModal(0, AdmeasColumnTemplateLine_LT) = Action::LookupOK then
-                            FromColumn := AdmeasColumnTemplateLine_LT.Caption
+                        BETFNAdmeasurementTmpltLn.Reset();
+                        BETFNAdmeasurementTmpltLn.FilterGroup(2);
+                        BETFNAdmeasurementTmpltLn.SetRange("Admeas. Template Column Header", TemplateColumnHeaderGlobal);
+                        BETFNAdmeasurementTmpltLn.FilterGroup(0);
+                        if Page.RunModal(0, BETFNAdmeasurementTmpltLn) = Action::LookupOK then
+                            FromColumnGlobal := BETFNAdmeasurementTmpltLn.Caption
                         else
-                            FromColumn := '';
+                            FromColumnGlobal := '';
                     end;
                 }
-                field("To Column"; ToColumn)
+                field("To Column"; ToColumnGlobal)
                 {
                     ToolTip = 'Specifies the To Column.';
                     Caption = 'To Column';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var
-                        AdmeasColumnTemplateLine_LT: Record "BET FN Admeas Col Tmplt Ln";
+                        BETFNAdmeasurementTmpltLn: Record "BET FN Admeas Col Tmplt Ln";
                     begin
-                        AdmeasColumnTemplateLine_LT.Reset();
-                        AdmeasColumnTemplateLine_LT.FilterGroup(2);
-                        AdmeasColumnTemplateLine_LT.SetRange("Admeas. Template Column Header", TemplateColumnHeader_G);
-                        AdmeasColumnTemplateLine_LT.FilterGroup(0);
-                        if Page.RunModal(0, AdmeasColumnTemplateLine_LT) = Action::LookupOK then
-                            ToColumn := AdmeasColumnTemplateLine_LT.Caption
+                        BETFNAdmeasurementTmpltLn.Reset();
+                        BETFNAdmeasurementTmpltLn.FilterGroup(2);
+                        BETFNAdmeasurementTmpltLn.SetRange("Admeas. Template Column Header", TemplateColumnHeaderGlobal);
+                        BETFNAdmeasurementTmpltLn.FilterGroup(0);
+                        if Page.RunModal(0, BETFNAdmeasurementTmpltLn) = Action::LookupOK then
+                            ToColumnGlobal := BETFNAdmeasurementTmpltLn.Caption
                         else
-                            ToColumn := '';
+                            ToColumnGlobal := '';
                     end;
                 }
             }
@@ -63,18 +63,27 @@ page 5138704 "BET FN Copy Values"
     }
 
     var
-        FromColumn: Code[20];
-        TemplateColumnHeader_G: Code[20];
-        ToColumn: Code[20];
+        FromColumnGlobal: Code[20];
+        TemplateColumnHeaderGlobal: Code[20];
+        ToColumnGlobal: Code[20];
 
-    procedure TransferTemplateColumnHeader(TemplateColumnHeader_P: Code[20])
+    /// <summary>
+    /// Transfer Template Column Header.
+    /// </summary>
+    /// <param name="TemplateColumnHeader">Code[20].</param>
+    procedure TransferTemplateColumnHeader(TemplateColumnHeader: Code[20])
     begin
-        TemplateColumnHeader_G := TemplateColumnHeader_P;
+        TemplateColumnHeaderGlobal := TemplateColumnHeader;
     end;
 
-    procedure GetTemplateColumnLines(var FromColumn_P: Code[20]; var ToColumn_P: Code[20])
+    /// <summary>
+    /// Get Template Column Lines.
+    /// </summary>
+    /// <param name="FromColumn">VAR Code[20].</param>
+    /// <param name="ToColumn">VAR Code[20].</param>
+    procedure GetTemplateColumnLines(var FromColumn: Code[20]; var ToColumn: Code[20])
     begin
-        FromColumn_P := FromColumn;
-        ToColumn_P := ToColumn;
+        FromColumn := FromColumnGlobal;
+        ToColumn := ToColumnGlobal;
     end;
 }

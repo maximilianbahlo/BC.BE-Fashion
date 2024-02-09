@@ -255,59 +255,69 @@ page 5138703 "BET FN Admeasurement Tmplt Ln"
         "Gradin Size 20Editable": Boolean;
         Name: array[20] of Text[30];
 
-    procedure ShowCaption(BETFNAdmeasurementTmpltLn_PT: Record "BET FN Admeasurement Tmplt Ln")
+    /// <summary>
+    /// Show Caption.
+    /// </summary>
+    /// <param name="BETFNAdmeasurementTmpltLnParam">Record "BET FN Admeasurement Tmplt Ln".</param>
+    procedure ShowCaption(BETFNAdmeasurementTmpltLnParam: Record "BET FN Admeasurement Tmplt Ln")
     var
-        AdmeasurementTemplateLineSize_LT: Record "BET FN Admeasurement Tmplt Ln";
-        RecReference: RecordRef;
+        BETFNAdmeasurementTmpltLn: Record "BET FN Admeasurement Tmplt Ln";
+        RecordRef: RecordRef;
         Counter: Integer;
         FieldReference: Integer;
     begin
         Clear(Name);
-        if (BETFNAdmeasurementTmpltLn_PT."Gradin Size Run" = '') then
+        if (BETFNAdmeasurementTmpltLnParam."Gradin Size Run" = '') then
             exit;
         Counter := 0;
 
         // beterna FD 26.06.17...
-        AdmeasurementTemplateLineSize_LT.Reset();
-        AdmeasurementTemplateLineSize_LT.SetRange("Template Name", BETFNAdmeasurementTmpltLn_PT."Template Name");
-        AdmeasurementTemplateLineSize_LT.SetRange("Line Type", AdmeasurementTemplateLineSize_LT."Line Type"::Size);
-        if not AdmeasurementTemplateLineSize_LT.FindFirst() then
+        BETFNAdmeasurementTmpltLn.Reset();
+        BETFNAdmeasurementTmpltLn.SetRange("Template Name", BETFNAdmeasurementTmpltLnParam."Template Name");
+        BETFNAdmeasurementTmpltLn.SetRange("Line Type", BETFNAdmeasurementTmpltLn."Line Type"::Size);
+        if not BETFNAdmeasurementTmpltLn.FindFirst() then
             exit;
 
-        RecReference.GetTable(AdmeasurementTemplateLineSize_LT);
-        for FieldReference := AdmeasurementTemplateLineSize_LT.FieldNo("Gradin Size 1") to AdmeasurementTemplateLineSize_LT.FieldNo("Gradin Size 20") do begin
+        RecordRef.GetTable(BETFNAdmeasurementTmpltLn);
+        for FieldReference := BETFNAdmeasurementTmpltLn.FieldNo("Gradin Size 1") to BETFNAdmeasurementTmpltLn.FieldNo("Gradin Size 20") do begin
             Counter += 1;
-            if Format(RecReference.Field(FieldReference)) <> '' then
-                Name[Counter] := '11,' + ConvertStr(AdmeasurementTemplateLineSize_LT."Gradin Size Run", ',', '.') + ',' + Format(Counter) + ',' + Format(RecReference.Field(FieldReference))
+            if Format(RecordRef.Field(FieldReference)) <> '' then
+                Name[Counter] := '11,' + ConvertStr(BETFNAdmeasurementTmpltLn."Gradin Size Run", ',', '.') + ',' + Format(Counter) + ',' + Format(RecordRef.Field(FieldReference))
             else
                 Name[Counter] := ' ';
         end;
         // ...beterna FD 26.06.17
     end;
 
-    procedure FieldEditable(BETFNAdmeasurementTmpltLn_PT: Record "BET FN Admeasurement Tmplt Ln"; CurrFieldNo_P: Integer): Boolean
+    /// <summary>
+    /// Field Editable.
+    /// </summary>
+    /// <param name="BETFNAdmeasurementTmpltLnParam">Record "BET FN Admeasurement Tmplt Ln".</param>
+    /// <param name="CurrFieldNoParam">Integer.</param>
+    /// <returns>Return value of type Boolean.</returns>
+    procedure FieldEditable(BETFNAdmeasurementTmpltLnParam: Record "BET FN Admeasurement Tmplt Ln"; CurrFieldNoParam: Integer): Boolean
     var
-        AdmeasurementTemplateLineSize_LT: Record "BET FN Admeasurement Tmplt Ln";
-        RecReference: RecordRef;
+        BETFNAdmeasurementTmpltLn: Record "BET FN Admeasurement Tmplt Ln";
+        RecordRef: RecordRef;
         FieldReference: FieldRef;
         AdmeasurementTmpltLnSize: Code[10];
         GradinReferenceSize: Code[10];
     begin
-        BETFNAdmeasurementTmpltLn_PT.SetRecFilter();
-        Clear(RecReference);
-        RecReference.GetTable(BETFNAdmeasurementTmpltLn_PT);
-        FieldReference := RecReference.Field(301);
+        BETFNAdmeasurementTmpltLnParam.SetRecFilter();
+        Clear(RecordRef);
+        RecordRef.GetTable(BETFNAdmeasurementTmpltLnParam);
+        FieldReference := RecordRef.Field(301);
         GradinReferenceSize := FieldReference.Value();
 
-        AdmeasurementTemplateLineSize_LT.Reset();
-        AdmeasurementTemplateLineSize_LT.SetRange("Template Name", BETFNAdmeasurementTmpltLn_PT."Template Name");
-        AdmeasurementTemplateLineSize_LT.SetRange("Line Type", AdmeasurementTemplateLineSize_LT."Line Type"::Size);
-        if not AdmeasurementTemplateLineSize_LT.FindFirst() then
+        BETFNAdmeasurementTmpltLn.Reset();
+        BETFNAdmeasurementTmpltLn.SetRange("Template Name", BETFNAdmeasurementTmpltLnParam."Template Name");
+        BETFNAdmeasurementTmpltLn.SetRange("Line Type", BETFNAdmeasurementTmpltLn."Line Type"::Size);
+        if not BETFNAdmeasurementTmpltLn.FindFirst() then
             exit(false);
 
-        Clear(RecReference);
-        RecReference.GetTable(AdmeasurementTemplateLineSize_LT);
-        FieldReference := RecReference.Field(CurrFieldNo_P);
+        Clear(RecordRef);
+        RecordRef.GetTable(BETFNAdmeasurementTmpltLn);
+        FieldReference := RecordRef.Field(CurrFieldNoParam);
         AdmeasurementTmpltLnSize := FieldReference.Value();
         if AdmeasurementTmpltLnSize <> '' then
             if GradinReferenceSize = AdmeasurementTmpltLnSize then

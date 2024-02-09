@@ -663,117 +663,136 @@ table 5407730 "BET FN Admeas Prod Rcdg Ln"
     }
 
     var
-        PDMSetup_GT: Record "BET FN PDM Setup";
-        PDMSetupRead_G: Boolean;
+        BETFNPDMSetup: Record "BET FN PDM Setup";
+        PDMSetupRead: Boolean;
 
-    procedure FormatField(FieldNo_P: Integer)
+    /// <summary>
+    /// Format Field.
+    /// </summary>
+    /// <param name="FieldNo">Integer.</param>
+    procedure FormatField(FieldNo: Integer)
     var
-        AdmProdDevRecLine_LT: Record "BET FN Admeas Prod Rcdg Ln";
-        RecRef_LRR: RecordRef;
-        Fieldref_LFR: FieldRef;
-        CodeBuffer_L: Code[10];
-        DecBuffer_L: Decimal;
+        BETFNAdmeasProdRcdgLn: Record "BET FN Admeas Prod Rcdg Ln";
+        RecordRef: RecordRef;
+        FieldRef: FieldRef;
+        CodeBuffer: Code[10];
+        DecBuffer: Decimal;
     begin
-        Clear(RecRef_LRR);
-        Clear(CodeBuffer_L);
-        AdmProdDevRecLine_LT := Rec;
-        AdmProdDevRecLine_LT.SetRecFilter();
-        RecRef_LRR.GetTable(AdmProdDevRecLine_LT);
-        Fieldref_LFR := RecRef_LRR.Field(FieldNo_P);
+        Clear(RecordRef);
+        Clear(CodeBuffer);
+        BETFNAdmeasProdRcdgLn := Rec;
+        BETFNAdmeasProdRcdgLn.SetRecFilter();
+        RecordRef.GetTable(BETFNAdmeasProdRcdgLn);
+        FieldRef := RecordRef.Field(FieldNo);
 
-        CodeBuffer_L := Fieldref_LFR.Value();
-        if not Evaluate(DecBuffer_L, CodeBuffer_L) then
+        CodeBuffer := FieldRef.Value();
+        if not Evaluate(DecBuffer, CodeBuffer) then
             exit;
 
-        if DecBuffer_L mod 1 = 0 then
-            Fieldref_LFR.Value := Format(DecBuffer_L, 0, '<Precision,1:1><Standard Format,0>');
-        RecRef_LRR.Modify();
+        if DecBuffer mod 1 = 0 then
+            FieldRef.Value := Format(DecBuffer, 0, '<Precision,1:1><Standard Format,0>');
+        RecordRef.Modify();
         Get("Admeas. Prod. Dev. Doc. No.", "Recording No.", "Line No.");
     end;
 
-    procedure CalculateDifference(var AdmeasureLine_PT: Record "BET FN Admeas Prod Rcdg Ln"; CurrFieldNo_P: Integer; Value_P: Code[20])
+    /// <summary>
+    /// Calculate Difference.
+    /// </summary>
+    /// <param name="BETFNAdmeasProdRcdgLn">VAR Record "BET FN Admeas Prod Rcdg Ln".</param>
+    /// <param name="CurrFieldNoParam">Integer.</param>
+    /// <param name="Value">Code[20].</param>
+    procedure CalculateDifference(var BETFNAdmeasProdRcdgLn: Record "BET FN Admeas Prod Rcdg Ln"; CurrFieldNoParam: Integer; Value: Code[20])
     var
-        RecRef_LRR: RecordRef;
-        FieldRef_LFR: FieldRef;
-        DecBuffer_L: Decimal;
-        RefValue_L: Decimal;
+        RecordRef: RecordRef;
+        FieldRef: FieldRef;
+        DecBuffer: Decimal;
+        RefValue: Decimal;
     begin
-        Clear(RecRef_LRR);
-        RecRef_LRR.GetTable(AdmeasureLine_PT);
-        FieldRef_LFR := RecRef_LRR.Field(CurrFieldNo_P + 200);
-        if Evaluate(RefValue_L, Format(FieldRef_LFR.Value())) then;
-        FieldRef_LFR := RecRef_LRR.Field(CurrFieldNo_P + 100);
-        Clear(DecBuffer_L);
-        if Evaluate(DecBuffer_L, Value_P) then
-            FieldRef_LFR.Value := Format(Round(DecBuffer_L - RefValue_L, 0.00001), 0, '<Precision,1:1><Standard Format,0>')
+        Clear(RecordRef);
+        RecordRef.GetTable(BETFNAdmeasProdRcdgLn);
+        FieldRef := RecordRef.Field(CurrFieldNoParam + 200);
+        if Evaluate(RefValue, Format(FieldRef.Value())) then;
+        FieldRef := RecordRef.Field(CurrFieldNoParam + 100);
+        Clear(DecBuffer);
+        if Evaluate(DecBuffer, Value) then
+            FieldRef.Value := Format(Round(DecBuffer - RefValue, 0.00001), 0, '<Precision,1:1><Standard Format,0>')
         else
-            FieldRef_LFR.Value := Format(DecBuffer_L, 0, '<Precision,1:1><Standard Format,0>');
-        RecRef_LRR.SetTable(AdmeasureLine_PT);
+            FieldRef.Value := Format(DecBuffer, 0, '<Precision,1:1><Standard Format,0>');
+        RecordRef.SetTable(BETFNAdmeasProdRcdgLn);
     end;
 
-    procedure CalcStyleEmphasis(AdmeasProdRecordingLine_PT: Record "BET FN Admeas Prod Rcdg Ln"; xRefValue_P: Code[20]; RefValue_P: Code[20]; nRefValue_P: Code[20]; Diff_P: Code[20]; var Style_P: Text)
+    /// <summary>
+    /// Calc Style Emphasis.
+    /// </summary>
+    /// <param name="BETFNAdmeasProdRcdgLn">Record "BET FN Admeas Prod Rcdg Ln".</param>
+    /// <param name="xRefValue">Code[20].</param>
+    /// <param name="RefValue">Code[20].</param>
+    /// <param name="nRefValue">Code[20].</param>
+    /// <param name="Diff">Code[20].</param>
+    /// <param name="Style">VAR Text.</param>
+    procedure CalcStyleEmphasis(BETFNAdmeasProdRcdgLn: Record "BET FN Admeas Prod Rcdg Ln"; xRefValue: Code[20]; RefValue: Code[20]; nRefValue: Code[20]; Diff: Code[20]; var Style: Text)
     var
-        Diff_L: Decimal;
-        nDiff_L: Decimal;
-        nRefValue_L: Decimal;
-        RefDiff_L: Decimal;
-        RefValue_L: Decimal;
-        Tolerance_L: Decimal;
-        xDiff_L: Decimal;
-        xRefValue_L: Decimal;
+        DiffL: Decimal;
+        nDiffL: Decimal;
+        nRefValueL: Decimal;
+        RefDiffL: Decimal;
+        RefValueL: Decimal;
+        ToleranceL: Decimal;
+        xDiffL: Decimal;
+        xRefValueL: Decimal;
     begin
         // beterna FD 25.07.17
         GetPDMSetup();
-        if not Evaluate(Diff_L, Diff_P) then
-            Diff_L := 0;
+        if not Evaluate(DiffL, Diff) then
+            DiffL := 0;
 
-        if AdmeasProdRecordingLine_PT.Tolerance > 0 then
-            Tolerance_L := AdmeasProdRecordingLine_PT.Tolerance
+        if BETFNAdmeasProdRcdgLn.Tolerance > 0 then
+            ToleranceL := BETFNAdmeasProdRcdgLn.Tolerance
         else begin
-            if not Evaluate(xRefValue_L, xRefValue_P) then
-                xRefValue_L := 0;
-            if not Evaluate(RefValue_L, RefValue_P) then
-                RefValue_L := 0;
-            if not Evaluate(nRefValue_L, nRefValue_P) then
-                nRefValue_L := 0;
+            if not Evaluate(xRefValueL, xRefValue) then
+                xRefValueL := 0;
+            if not Evaluate(RefValueL, RefValue) then
+                RefValueL := 0;
+            if not Evaluate(nRefValueL, nRefValue) then
+                nRefValueL := 0;
 
-            if (xRefValue_L = RefValue_L) and (RefValue_L = nRefValue_L) and (RefValue_L = 0) then
+            if (xRefValueL = RefValueL) and (RefValueL = nRefValueL) and (RefValueL = 0) then
                 exit;
 
-            if xRefValue_L > 0 then
-                xDiff_L := Abs(xRefValue_L - RefValue_L);
+            if xRefValueL > 0 then
+                xDiffL := Abs(xRefValueL - RefValueL);
 
-            if nRefValue_L > 0 then
-                nDiff_L := Abs(nRefValue_L - RefValue_L);
+            if nRefValueL > 0 then
+                nDiffL := Abs(nRefValueL - RefValueL);
 
-            if (xDiff_L <> 0) and (nDiff_L <> 0) then
-                RefDiff_L := (xDiff_L + nDiff_L) / 2
+            if (xDiffL <> 0) and (nDiffL <> 0) then
+                RefDiffL := (xDiffL + nDiffL) / 2
             else begin
-                if xDiff_L = 0 then
-                    RefDiff_L := nDiff_L;
-                if nDiff_L = 0 then
-                    RefDiff_L := xDiff_L;
+                if xDiffL = 0 then
+                    RefDiffL := nDiffL;
+                if nDiffL = 0 then
+                    RefDiffL := xDiffL;
             end;
 
-            Tolerance_L := RefDiff_L * PDMSetup_GT."Admeas. Scale Tolerance Factor";
+            ToleranceL := RefDiffL * BETFNPDMSetup."Admeas. Scale Tolerance Factor";
         end;
 
-        if ((Abs(Diff_L) >= Tolerance_L) and (Tolerance_L > 0))
-          or ((Tolerance_L = 0) and (Abs(Diff_L) > 0))
+        if ((Abs(DiffL) >= ToleranceL) and (ToleranceL > 0))
+          or ((ToleranceL = 0) and (Abs(DiffL) > 0))
         then
-            Style_P := 'Unfavorable'
+            Style := 'Unfavorable'
         else
-            if Abs(Diff_L) > 0 then
-                Style_P := 'Strong'
+            if Abs(DiffL) > 0 then
+                Style := 'Strong'
             else
-                Style_P := 'Standard';
+                Style := 'Standard';
     end;
 
     local procedure GetPDMSetup()
     begin
         // beterna FD 25.07.17
-        if not PDMSetupRead_G then
-            PDMSetup_GT.Get();
-        PDMSetupRead_G := true;
+        if not PDMSetupRead then
+            BETFNPDMSetup.Get();
+        PDMSetupRead := true;
     end;
 }

@@ -78,11 +78,11 @@ page 5138702 "BET FN Admeasurement Template"
 
                 trigger OnAction()
                 var
-                    FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
-                    RecordRef_LRR: RecordRef;
+                    BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+                    RecordRef: RecordRef;
                 begin
-                    RecordRef_LRR.GetTable(Rec);
-                    FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
+                    RecordRef.GetTable(Rec);
+                    BETFNFashionDocumentMgt.EditDocuments(RecordRef);
                 end;
             }
         }

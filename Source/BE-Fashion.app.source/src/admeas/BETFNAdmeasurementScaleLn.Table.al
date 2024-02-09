@@ -22,8 +22,8 @@ table 5138690 "BET FN Admeasurement Scale Ln"
 
             trigger OnValidate()
             begin
-                if GT_Item.Get("Item No.") then
-                    Description := GT_Item.Description;
+                if ItemGlobal.Get("Item No.") then
+                    Description := ItemGlobal.Description;
             end;
         }
         field(2; "Size Run"; Code[10])
@@ -292,98 +292,109 @@ table 5138690 "BET FN Admeasurement Scale Ln"
 
     trigger OnInsert()
     var
-        AdScaleHeader_LT: Record "BET FN Admeasurement Scale";
+        BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale";
     begin
         // beterna FD 23.06.17...
-        AdScaleHeader_LT.LockTable();
-        if AdScaleHeader_LT.Get("Document No.") then begin
-            "Item No." := AdScaleHeader_LT."Item No.";
-            "Size Run" := AdScaleHeader_LT."Size Run";
+        BETFNAdmeasurementScale.LockTable();
+        if BETFNAdmeasurementScale.Get("Document No.") then begin
+            "Item No." := BETFNAdmeasurementScale."Item No.";
+            "Size Run" := BETFNAdmeasurementScale."Size Run";
         end;
         // ...beterna FD 23.06.17
     end;
 
     var
-        GT_Item: Record Item;
+        ItemGlobal: Record Item;
 
+    /// <summary>
+    /// Formatieren.
+    /// </summary>
+    /// <param name="FieldNo">Integer.</param>
     procedure Formatieren(FieldNo: Integer)
     var
-        _rec: Record "BET FN Admeasurement Scale Ln";
-        RecRef: RecordRef;
+        BETFNAdmeasurementScaleLn: Record "BET FN Admeasurement Scale Ln";
+        RecordRef: RecordRef;
         Fieldref: FieldRef;
         Tmp: Code[10];
-        tmp1: Decimal;
+        Tmp1: Decimal;
     begin
-        Clear(RecRef);
+        Clear(RecordRef);
         Clear(Tmp);
-        _rec := Rec;
-        _rec.SetRecFilter();
-        RecRef.GetTable(_rec);
-        Fieldref := RecRef.Field(FieldNo);
+        BETFNAdmeasurementScaleLn := Rec;
+        BETFNAdmeasurementScaleLn.SetRecFilter();
+        RecordRef.GetTable(BETFNAdmeasurementScaleLn);
+        Fieldref := RecordRef.Field(FieldNo);
 
         Tmp := Fieldref.Value();
-        if not Evaluate(tmp1, Tmp) then
+        if not Evaluate(Tmp1, Tmp) then
             exit;
 
-        if (tmp1 mod 1 = 0)
+        if (Tmp1 mod 1 = 0)
           and ("Line Type" = "Line Type"::Admeasurement)  // beterna FD 21.08.17
         then
-            Fieldref.Value := Format(tmp1, 0, '<Precision,1:1><Standard Format,0>');
-        RecRef.Modify();
+            Fieldref.Value := Format(Tmp1, 0, '<Precision,1:1><Standard Format,0>');
+        RecordRef.Modify();
 
         Get("Document No.", "Line Type", "Line No.");  // beterna FD 21.06.17
     end;
 
-    procedure TrasferGradierValueLine(var LP_AdmeasureLine: Record "BET FN Admeasurement Scale Ln"; LP_CurrFieldNo: Integer; LP_Value: Code[20]; xValue_P: Code[20])
+    /// <summary>
+    /// Trasfer Gradier Value Line.
+    /// </summary>
+    /// <param name="BETFNAdmeasurementScaleLnParam">VAR Record "BET FN Admeasurement Scale Ln".</param>
+    /// <param name="CurrFieldNoParam">Integer.</param>
+    /// <param name="Value">Code[20].</param>
+    /// <param name="xValue">Code[20].</param>
+    procedure TrasferGradierValueLine(var BETFNAdmeasurementScaleLnParam: Record "BET FN Admeasurement Scale Ln"; CurrFieldNoParam: Integer; Value: Code[20]; xValue: Code[20])
     var
-        LT_AdmeasureHeader: Record "BET FN Admeasurement Scale";
-        LT_AdmeasureLine: Record "BET FN Admeasurement Scale Ln";
-        LT_AdmeasureLineSize: Record "BET FN Admeasurement Scale Ln";
-        L_RecRef: RecordRef;
-        L_RecRef2: RecordRef;
-        L_FieldRef: FieldRef;
-        L_Value: Code[10];
-        RefValue_L: Decimal;
-        SizeValue_L: Decimal;
-        xRefValue_L: Decimal;
-        xSizeValue_L: Decimal;
+        BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale";
+        BETFNAdmeasurementScaleLn: Record "BET FN Admeasurement Scale Ln";
+        BETFNAdmeasurementScaleLnSize: Record "BET FN Admeasurement Scale Ln";
+        RecordRef: RecordRef;
+        RecordRef2: RecordRef;
+        FieldRef: FieldRef;
+        ValueL: Code[10];
+        RefValue: Decimal;
+        SizeValue: Decimal;
+        xRefValue: Decimal;
+        xSizeValue: Decimal;
         i: Integer;
     begin
-        LT_AdmeasureHeader.Get(LP_AdmeasureLine."Document No.");  // beterna FD 21.06.17
-        LT_AdmeasureHeader.CalcFields("Gradin Reference Size");
-        if LT_AdmeasureHeader."Gradin Reference Size" = '' then
+        BETFNAdmeasurementScale.Get(BETFNAdmeasurementScaleLnParam."Document No.");  // beterna FD 21.06.17
+        BETFNAdmeasurementScale.CalcFields("Gradin Reference Size");
+        if BETFNAdmeasurementScale."Gradin Reference Size" = '' then
             exit;
-        if not Evaluate(RefValue_L, LP_Value) then
-            RefValue_L := 0;
-        LT_AdmeasureLineSize.Get(LP_AdmeasureLine."Document No.", LP_AdmeasureLine."Line Type"::Size, 10000);  // beterna FD 21.06.17
-        LT_AdmeasureLineSize.SetRecFilter();
-        Clear(L_RecRef);
-        L_RecRef.GetTable(LT_AdmeasureLineSize);
-        L_FieldRef := L_RecRef.Field(LP_CurrFieldNo);
-        L_Value := L_FieldRef.Value();
+        if not Evaluate(RefValue, Value) then
+            RefValue := 0;
+        BETFNAdmeasurementScaleLnSize.Get(BETFNAdmeasurementScaleLnParam."Document No.", BETFNAdmeasurementScaleLnParam."Line Type"::Size, 10000);  // beterna FD 21.06.17
+        BETFNAdmeasurementScaleLnSize.SetRecFilter();
+        Clear(RecordRef);
+        RecordRef.GetTable(BETFNAdmeasurementScaleLnSize);
+        FieldRef := RecordRef.Field(CurrFieldNoParam);
+        ValueL := FieldRef.Value();
 
-        if UpperCase(L_Value) <> UpperCase(LT_AdmeasureHeader."Gradin Reference Size") then
+        if UpperCase(ValueL) <> UpperCase(BETFNAdmeasurementScale."Gradin Reference Size") then
             exit;
 
         // beterna FD 23.06.17...
-        if not Evaluate(xRefValue_L, xValue_P) then
-            xRefValue_L := 0;
+        if not Evaluate(xRefValue, xValue) then
+            xRefValue := 0;
 
-        L_RecRef2.GetTable(LP_AdmeasureLine);
-        for i := LT_AdmeasureLine.FieldNo("1") to LT_AdmeasureLine.FieldNo("20") do begin
-            L_Value := Format(L_RecRef.Field(i));
-            if (UpperCase(L_Value) <> UpperCase(LT_AdmeasureHeader."Gradin Reference Size")) and (L_Value <> '') then begin
-                L_FieldRef := L_RecRef2.Field(i);
-                if not Evaluate(xSizeValue_L, Format(L_RecRef2.Field(i))) then
-                    xSizeValue_L := 0;
+        RecordRef2.GetTable(BETFNAdmeasurementScaleLnParam);
+        for i := BETFNAdmeasurementScaleLn.FieldNo("1") to BETFNAdmeasurementScaleLn.FieldNo("20") do begin
+            ValueL := Format(RecordRef.Field(i));
+            if (UpperCase(ValueL) <> UpperCase(BETFNAdmeasurementScale."Gradin Reference Size")) and (ValueL <> '') then begin
+                FieldRef := RecordRef2.Field(i);
+                if not Evaluate(xSizeValue, Format(RecordRef2.Field(i))) then
+                    xSizeValue := 0;
 
-                SizeValue_L := RefValue_L - xRefValue_L + xSizeValue_L;
-                L_FieldRef.Value := Format(SizeValue_L, 0, '<Precision,1:1><Standard Format,0>');
+                SizeValue := RefValue - xRefValue + xSizeValue;
+                FieldRef.Value := Format(SizeValue, 0, '<Precision,1:1><Standard Format,0>');
             end;
         end;
-        L_RecRef2.Modify();
+        RecordRef2.Modify();
         // ...beterna FD 23.06.17
 
-        LP_AdmeasureLine.Get(LP_AdmeasureLine."Document No.", LP_AdmeasureLine."Line Type", LP_AdmeasureLine."Line No.");
+        BETFNAdmeasurementScaleLnParam.Get(BETFNAdmeasurementScaleLnParam."Document No.", BETFNAdmeasurementScaleLnParam."Line Type", BETFNAdmeasurementScaleLnParam."Line No.");
     end;
 }

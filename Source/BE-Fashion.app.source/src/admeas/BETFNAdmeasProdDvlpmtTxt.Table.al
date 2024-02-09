@@ -20,8 +20,8 @@ table 5138694 "BET FN Admeas Prod Dvlpmt Txt"
 
             trigger OnValidate()
             begin
-                if Item_GT.Get("Item No.") then
-                    Description := Item_GT.Description;
+                if Item.Get("Item No.") then
+                    Description := Item.Description;
             end;
         }
         field(2; "Size Run"; Code[10])
@@ -62,44 +62,47 @@ table 5138694 "BET FN Admeas Prod Dvlpmt Txt"
     }
 
     var
-        Item_GT: Record Item;
+        Item: Record Item;
 
+    /// <summary>
+    /// Edit Text Lines.
+    /// </summary>
     procedure EditTextLines()
     var
-        AdmeasurementScaleText_LT: Record "BET FN Admeas Prod Dvlpmt Txt";
-        TempCommentLine_LTT: Record "Comment Line" temporary;
-        BigTextDialog_LP: Page "BET FN BigText Dialog";
-        LineDistance_L: Integer;
+        BETFNAdmeasProdDvlpmtTxt: Record "BET FN Admeas Prod Dvlpmt Txt";
+        TempCommentLine: Record "Comment Line" temporary;
+        BETFNBigTextDialog: Page "BET FN BigText Dialog";
+        LineDistance: Integer;
     begin
         // beterna FD 21.06.17
-        LineDistance_L := 10000;
+        LineDistance := 10000;
 
-        TempCommentLine_LTT.Reset();
-        TempCommentLine_LTT.DeleteAll();
+        TempCommentLine.Reset();
+        TempCommentLine.DeleteAll();
 
-        AdmeasurementScaleText_LT.Reset();
-        AdmeasurementScaleText_LT.SetRange("Document No.", GetFilter("Document No."));
-        if AdmeasurementScaleText_LT.FindSet(false) then
+        BETFNAdmeasProdDvlpmtTxt.Reset();
+        BETFNAdmeasProdDvlpmtTxt.SetRange("Document No.", GetFilter("Document No."));
+        if BETFNAdmeasProdDvlpmtTxt.FindSet(false) then
             repeat
-                TempCommentLine_LTT."Line No." := TempCommentLine_LTT."Line No." + 1;
-                TempCommentLine_LTT.Comment := CopyStr(AdmeasurementScaleText_LT.Description, 1, 80);
-                TempCommentLine_LTT.Insert();
-            until AdmeasurementScaleText_LT.Next() = 0;
+                TempCommentLine."Line No." := TempCommentLine."Line No." + 1;
+                TempCommentLine.Comment := CopyStr(BETFNAdmeasProdDvlpmtTxt.Description, 1, 80);
+                TempCommentLine.Insert();
+            until BETFNAdmeasProdDvlpmtTxt.Next() = 0;
 
         // TODO beterna KWE 11.07.19 - Derzeit eingeschränkter Funktionsumfang bis AL-Konvertierung
-        BigTextDialog_LP.AddBigTextLines(TempCommentLine_LTT);
-        if BigTextDialog_LP.RunModal() = Action::OK then begin
-            BigTextDialog_LP.GetBigTextLines(TempCommentLine_LTT);
-            if not AdmeasurementScaleText_LT.IsEmpty() then
-                AdmeasurementScaleText_LT.DeleteAll();
-            if TempCommentLine_LTT.Find('-') then
+        BETFNBigTextDialog.AddBigTextLines(TempCommentLine);
+        if BETFNBigTextDialog.RunModal() = Action::OK then begin
+            BETFNBigTextDialog.GetBigTextLines(TempCommentLine);
+            if not BETFNAdmeasProdDvlpmtTxt.IsEmpty() then
+                BETFNAdmeasProdDvlpmtTxt.DeleteAll();
+            if TempCommentLine.Find('-') then
                 repeat
-                    AdmeasurementScaleText_LT.Init();
-                    AdmeasurementScaleText_LT."Document No." := GetFilter("Document No.");
-                    AdmeasurementScaleText_LT."Line No." := AdmeasurementScaleText_LT."Line No." + LineDistance_L;
-                    AdmeasurementScaleText_LT.Description := TempCommentLine_LTT.Comment;
-                    AdmeasurementScaleText_LT.Insert(true);
-                until TempCommentLine_LTT.Next() = 0;
+                    BETFNAdmeasProdDvlpmtTxt.Init();
+                    BETFNAdmeasProdDvlpmtTxt."Document No." := GetFilter("Document No.");
+                    BETFNAdmeasProdDvlpmtTxt."Line No." := BETFNAdmeasProdDvlpmtTxt."Line No." + LineDistance;
+                    BETFNAdmeasProdDvlpmtTxt.Description := TempCommentLine.Comment;
+                    BETFNAdmeasProdDvlpmtTxt.Insert(true);
+                until TempCommentLine.Next() = 0;
         end;
     end;
 }

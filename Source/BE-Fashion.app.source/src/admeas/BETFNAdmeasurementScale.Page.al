@@ -25,7 +25,7 @@ page 5138691 "BET FN Admeasurement Scale"
             group(General)
             {
                 Caption = 'General';
-                Editable = PageEditable_G;
+                Editable = PageEditable;
                 group(Control5079203)
                 {
                     ShowCaption = false;
@@ -140,7 +140,7 @@ page 5138691 "BET FN Admeasurement Scale"
             }
             part(SubForm; "BET FN Admeasurement Scale Ln")
             {
-                Editable = PageEditable_G;
+                Editable = PageEditable;
                 SubPageLink = "Document No." = field("No."),
                               "Line Type" = const(Admeasurement);
             }
@@ -187,11 +187,11 @@ page 5138691 "BET FN Admeasurement Scale"
 
                     trigger OnAction()
                     var
-                        FashionDocumentMgt_LC: Codeunit "BET FN Fashion Document Mgt";
-                        RecordRef_LRR: RecordRef;
+                        BETFNFashionDocumentMgt: Codeunit "BET FN Fashion Document Mgt";
+                        RecordRef: RecordRef;
                     begin
-                        RecordRef_LRR.GetTable(Rec);
-                        FashionDocumentMgt_LC.EditDocuments(RecordRef_LRR);
+                        RecordRef.GetTable(Rec);
+                        BETFNFashionDocumentMgt.EditDocuments(RecordRef);
                     end;
                 }
             }
@@ -288,16 +288,16 @@ page 5138691 "BET FN Admeasurement Scale"
 
     trigger OnAfterGetRecord()
     begin
-        PageEditable_G := (Rec.Status = Rec.Status::Open) and Rec."Active Version";  // beterna FD 21.06.17
+        PageEditable := (Rec.Status = Rec.Status::Open) and Rec."Active Version";  // beterna FD 21.06.17
     end;
 
     trigger OnOpenPage()
     begin
-        PageEditable_G := true;  // USC 15.07.11
+        PageEditable := true;  // USC 15.07.11
     end;
 
     var
-        PageEditable_G: Boolean;
+        PageEditable: Boolean;
 
     local procedure TemplateNameOnAfterValidate()
     begin

@@ -20,8 +20,8 @@ table 5138691 "BET FN Admeasurement Scale Txt"
 
             trigger OnValidate()
             begin
-                if GT_Item.Get("Item No.") then
-                    Description := GT_Item.Description;
+                if ItemGlobal.Get("Item No.") then
+                    Description := ItemGlobal.Description;
             end;
         }
         field(2; "Size Run"; Code[10])
@@ -63,44 +63,47 @@ table 5138691 "BET FN Admeasurement Scale Txt"
     }
 
     var
-        GT_Item: Record Item;
+        ItemGlobal: Record Item;
 
+    /// <summary>
+    /// Edit Text Lines.
+    /// </summary>
     procedure EditTextLines()
     var
-        AdmeasurementScaleText_LT: Record "BET FN Admeasurement Scale Txt";
-        TempCommentLine_LTT: Record "Comment Line" temporary;
-        BigtextDialog_LP: Page "BET FN BigText Dialog";
-        LineDistance_L: Integer;
+        BETFNAdmeasurementScaleTxt: Record "BET FN Admeasurement Scale Txt";
+        TempCommentLine: Record "Comment Line" temporary;
+        BETFNBigtextDialog: Page "BET FN BigText Dialog";
+        LineDistance: Integer;
     begin
         // beterna FD 21.06.17
-        LineDistance_L := 10000;
+        LineDistance := 10000;
 
-        TempCommentLine_LTT.Reset();
-        TempCommentLine_LTT.DeleteAll();
+        TempCommentLine.Reset();
+        TempCommentLine.DeleteAll();
 
-        AdmeasurementScaleText_LT.Reset();
-        AdmeasurementScaleText_LT.SetRange("Document No.", GetFilter("Document No."));
-        if AdmeasurementScaleText_LT.FindSet(false) then
+        BETFNAdmeasurementScaleTxt.Reset();
+        BETFNAdmeasurementScaleTxt.SetRange("Document No.", GetFilter("Document No."));
+        if BETFNAdmeasurementScaleTxt.FindSet(false) then
             repeat
-                TempCommentLine_LTT."Line No." := TempCommentLine_LTT."Line No." + 1;
-                TempCommentLine_LTT.Comment := CopyStr(AdmeasurementScaleText_LT.Description, 1, MaxStrLen(TempCommentLine_LTT.Comment));
-                TempCommentLine_LTT.Insert();
-            until AdmeasurementScaleText_LT.Next() = 0;
+                TempCommentLine."Line No." := TempCommentLine."Line No." + 1;
+                TempCommentLine.Comment := CopyStr(BETFNAdmeasurementScaleTxt.Description, 1, MaxStrLen(TempCommentLine.Comment));
+                TempCommentLine.Insert();
+            until BETFNAdmeasurementScaleTxt.Next() = 0;
 
         // TODO beterna KWE 11.07.19 - Derzeit eingeschränkter Funktionsumfang bis AL-Konvertierung
-        BigtextDialog_LP.AddBigTextLines(TempCommentLine_LTT);
-        if BigtextDialog_LP.RunModal() = Action::OK then begin
-            BigtextDialog_LP.GetBigTextLines(TempCommentLine_LTT);
-            if not AdmeasurementScaleText_LT.IsEmpty() then
-                AdmeasurementScaleText_LT.DeleteAll();
-            if TempCommentLine_LTT.Find('-') then
+        BETFNBigtextDialog.AddBigTextLines(TempCommentLine);
+        if BETFNBigtextDialog.RunModal() = Action::OK then begin
+            BETFNBigtextDialog.GetBigTextLines(TempCommentLine);
+            if not BETFNAdmeasurementScaleTxt.IsEmpty() then
+                BETFNAdmeasurementScaleTxt.DeleteAll();
+            if TempCommentLine.Find('-') then
                 repeat
-                    AdmeasurementScaleText_LT.Init();
-                    AdmeasurementScaleText_LT."Document No." := GetFilter("Document No.");
-                    AdmeasurementScaleText_LT."Line No." := AdmeasurementScaleText_LT."Line No." + LineDistance_L;
-                    AdmeasurementScaleText_LT.Description := TempCommentLine_LTT.Comment;
-                    AdmeasurementScaleText_LT.Insert(true);
-                until TempCommentLine_LTT.Next() = 0;
+                    BETFNAdmeasurementScaleTxt.Init();
+                    BETFNAdmeasurementScaleTxt."Document No." := GetFilter("Document No.");
+                    BETFNAdmeasurementScaleTxt."Line No." := BETFNAdmeasurementScaleTxt."Line No." + LineDistance;
+                    BETFNAdmeasurementScaleTxt.Description := TempCommentLine.Comment;
+                    BETFNAdmeasurementScaleTxt.Insert(true);
+                until TempCommentLine.Next() = 0;
         end;
     end;
 }

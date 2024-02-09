@@ -29,10 +29,10 @@ table 5138696 "BET FN Admeas Col Tmplt Ln"
 
             trigger OnValidate()
             var
-                SampleType_LT: Record "BET FN Sample Type";
+                BETFNSampleType: Record "BET FN Sample Type";
             begin
-                if SampleType_LT.Get(Caption) then
-                    Description := SampleType_LT.Description;
+                if BETFNSampleType.Get(Caption) then
+                    Description := BETFNSampleType.Description;
             end;
         }
         field(3; Description; Text[30])

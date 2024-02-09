@@ -210,14 +210,14 @@ page 5138692 "BET FN Admeasurement Scale Ln"
 
     trigger OnAfterGetRecord()
     var
-        AdmScaleLine_LT: Record "BET FN Admeasurement Scale Ln";
+        BETFNAdmeasurementScaleLn: Record "BET FN Admeasurement Scale Ln";
     begin
         Clear(SizeCaption);
-        AdmScaleLine_LT.Reset();
-        AdmScaleLine_LT.SetRange("Document No.", Rec."Document No.");  // beterna FD 21.06.17
-        AdmScaleLine_LT.SetRange("Line Type", AdmScaleLine_LT."Line Type"::Size);
-        if AdmScaleLine_LT.Find('-') then
-            ShowSize(AdmScaleLine_LT)
+        BETFNAdmeasurementScaleLn.Reset();
+        BETFNAdmeasurementScaleLn.SetRange("Document No.", Rec."Document No.");  // beterna FD 21.06.17
+        BETFNAdmeasurementScaleLn.SetRange("Line Type", BETFNAdmeasurementScaleLn."Line Type"::Size);
+        if BETFNAdmeasurementScaleLn.Find('-') then
+            ShowSize(BETFNAdmeasurementScaleLn)
     end;
 
     trigger OnOpenPage()
@@ -228,36 +228,45 @@ page 5138692 "BET FN Admeasurement Scale Ln"
     var
         SizeCaption: array[30] of Text;
 
-    procedure ShowSize(SizeRunLineLoc: Record "BET FN Admeasurement Scale Ln")
+    /// <summary>
+    /// Show Size.
+    /// </summary>
+    /// <param name="BETFNAdmeasurementScaleLn">Record "BET FN Admeasurement Scale Ln".</param>
+    procedure ShowSize(BETFNAdmeasurementScaleLn: Record "BET FN Admeasurement Scale Ln")
     begin
-        SizeCaption[1] := SizeRunLineLoc."1";
-        SizeCaption[2] := SizeRunLineLoc."2";
-        SizeCaption[3] := SizeRunLineLoc."3";
-        SizeCaption[4] := SizeRunLineLoc."4";
-        SizeCaption[5] := SizeRunLineLoc."5";
-        SizeCaption[6] := SizeRunLineLoc."6";
-        SizeCaption[7] := SizeRunLineLoc."7";
-        SizeCaption[8] := SizeRunLineLoc."8";
-        SizeCaption[9] := SizeRunLineLoc."9";
-        SizeCaption[10] := SizeRunLineLoc."10";
-        SizeCaption[11] := SizeRunLineLoc."11";
-        SizeCaption[12] := SizeRunLineLoc."12";
-        SizeCaption[13] := SizeRunLineLoc."13";
-        SizeCaption[14] := SizeRunLineLoc."14";
-        SizeCaption[15] := SizeRunLineLoc."15";
-        SizeCaption[16] := SizeRunLineLoc."16";
-        SizeCaption[17] := SizeRunLineLoc."17";
-        SizeCaption[18] := SizeRunLineLoc."18";
-        SizeCaption[19] := SizeRunLineLoc."19";
-        SizeCaption[20] := SizeRunLineLoc."20";
+        SizeCaption[1] := BETFNAdmeasurementScaleLn."1";
+        SizeCaption[2] := BETFNAdmeasurementScaleLn."2";
+        SizeCaption[3] := BETFNAdmeasurementScaleLn."3";
+        SizeCaption[4] := BETFNAdmeasurementScaleLn."4";
+        SizeCaption[5] := BETFNAdmeasurementScaleLn."5";
+        SizeCaption[6] := BETFNAdmeasurementScaleLn."6";
+        SizeCaption[7] := BETFNAdmeasurementScaleLn."7";
+        SizeCaption[8] := BETFNAdmeasurementScaleLn."8";
+        SizeCaption[9] := BETFNAdmeasurementScaleLn."9";
+        SizeCaption[10] := BETFNAdmeasurementScaleLn."10";
+        SizeCaption[11] := BETFNAdmeasurementScaleLn."11";
+        SizeCaption[12] := BETFNAdmeasurementScaleLn."12";
+        SizeCaption[13] := BETFNAdmeasurementScaleLn."13";
+        SizeCaption[14] := BETFNAdmeasurementScaleLn."14";
+        SizeCaption[15] := BETFNAdmeasurementScaleLn."15";
+        SizeCaption[16] := BETFNAdmeasurementScaleLn."16";
+        SizeCaption[17] := BETFNAdmeasurementScaleLn."17";
+        SizeCaption[18] := BETFNAdmeasurementScaleLn."18";
+        SizeCaption[19] := BETFNAdmeasurementScaleLn."19";
+        SizeCaption[20] := BETFNAdmeasurementScaleLn."20";
     end;
 
-    procedure GetCaptionClassValue(FieldNo_P: Integer): Text
+    /// <summary>
+    /// Get Caption Class Value.
+    /// </summary>
+    /// <param name="FieldNo">Integer.</param>
+    /// <returns>Return value of type Text.</returns>
+    procedure GetCaptionClassValue(FieldNo: Integer): Text
     begin
         // BEDAV USC 13.02.13..
         // statt: if SizeCaption[FieldNo_P] = '' then
-        if SizeCaption[FieldNo_P] = '' then
+        if SizeCaption[FieldNo] = '' then
             exit(' ');
-        exit(SizeCaption[FieldNo_P]);
+        exit(SizeCaption[FieldNo]);
     end;
 }

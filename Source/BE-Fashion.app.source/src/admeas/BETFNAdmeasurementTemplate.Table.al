@@ -75,11 +75,11 @@ table 5138697 "BET FN Admeasurement Template"
 
     trigger OnDelete()
     var
-        LT_AdmeasurementLine: Record "BET FN Admeasurement Tmplt Ln";
+        BETFNAdmeasurementTmpltLn: Record "BET FN Admeasurement Tmplt Ln";
     begin
-        LT_AdmeasurementLine.Reset();
-        LT_AdmeasurementLine.SetRange("Template Name", "Template Name");
-        LT_AdmeasurementLine.DeleteAll(true);
+        BETFNAdmeasurementTmpltLn.Reset();
+        BETFNAdmeasurementTmpltLn.SetRange("Template Name", "Template Name");
+        BETFNAdmeasurementTmpltLn.DeleteAll(true);
     end;
 
     trigger OnRename()
@@ -89,99 +89,107 @@ table 5138697 "BET FN Admeasurement Template"
         Error(RenameNotAllowedErr);
     end;
 
-    procedure ClearLines(LP_AdmeasurementTemplateHeader: Record "BET FN Admeasurement Template")
+    /// <summary>
+    /// Clear Lines.
+    /// </summary>
+    /// <param name="BETFNAdmeasurementTemplate">Record "BET FN Admeasurement Template".</param>
+    procedure ClearLines(BETFNAdmeasurementTemplate: Record "BET FN Admeasurement Template")
     var
-        LT_AdmeasurementTemplateLine: Record "BET FN Admeasurement Tmplt Ln";
+        BETFNAdmeasurementTmpltLn: Record "BET FN Admeasurement Tmplt Ln";
         ConfirmManagement: Codeunit "Confirm Management";
-        L_RecRef: RecordRef;
-        L_FieldRef: FieldRef;
+        RecordRef: RecordRef;
+        FieldRef: FieldRef;
         i: Integer;
         CancelledByUserRequestErr: Label 'Canceled by user request.';
         RemoveAllValuesQst: Label 'There are lines. All values will be removed. Do you want to continue?';
     begin
-        if LP_AdmeasurementTemplateHeader."Template Name" = '' then
+        if BETFNAdmeasurementTemplate."Template Name" = '' then
             exit;
-        LT_AdmeasurementTemplateLine.Reset();
-        LT_AdmeasurementTemplateLine.SetRange("Template Name", LP_AdmeasurementTemplateHeader."Template Name");
-        LT_AdmeasurementTemplateLine.SetRange("Line Type", LT_AdmeasurementTemplateLine."Line Type"::Admeasurement);  // beterna FD 23.06.17
-        if LT_AdmeasurementTemplateLine.Find('-') then begin
+        BETFNAdmeasurementTmpltLn.Reset();
+        BETFNAdmeasurementTmpltLn.SetRange("Template Name", BETFNAdmeasurementTemplate."Template Name");
+        BETFNAdmeasurementTmpltLn.SetRange("Line Type", BETFNAdmeasurementTmpltLn."Line Type"::Admeasurement);  // beterna FD 23.06.17
+        if BETFNAdmeasurementTmpltLn.Find('-') then begin
             if not ConfirmManagement.GetResponse(RemoveAllValuesQst, false) then
                 Error(CancelledByUserRequestErr);
 
-            Clear(L_RecRef);
+            Clear(RecordRef);
             repeat
-                L_RecRef.GetTable(LT_AdmeasurementTemplateLine);
+                RecordRef.GetTable(BETFNAdmeasurementTmpltLn);
                 for i := 100 to 119 do begin
-                    L_FieldRef := L_RecRef.Field(i);
-                    L_FieldRef.Value('');
+                    FieldRef := RecordRef.Field(i);
+                    FieldRef.Value('');
                 end;
 
-                L_FieldRef := L_RecRef.Field(300);
-                L_FieldRef.Value(LP_AdmeasurementTemplateHeader."Gradin Size Run");
-                L_FieldRef := L_RecRef.Field(301);
-                L_FieldRef.Value(LP_AdmeasurementTemplateHeader."Gradin Reference Size");
-                L_RecRef.Modify();
+                FieldRef := RecordRef.Field(300);
+                FieldRef.Value(BETFNAdmeasurementTemplate."Gradin Size Run");
+                FieldRef := RecordRef.Field(301);
+                FieldRef.Value(BETFNAdmeasurementTemplate."Gradin Reference Size");
+                RecordRef.Modify();
 
-            until LT_AdmeasurementTemplateLine.Next() = 0;
+            until BETFNAdmeasurementTmpltLn.Next() = 0;
         end;
     end;
 
-    local procedure CreateSizeLine(AdmeasurementTemplateHeader_PT: Record "BET FN Admeasurement Template")
+    local procedure CreateSizeLine(BETFNAdmeasurementTemplate: Record "BET FN Admeasurement Template")
     var
-        AdmeasurementTemplateLine_LT: Record "BET FN Admeasurement Tmplt Ln";
-        SizesAssigned_LT: Record "BET FN Sizes Assigned";
-        RecRef_LRR: RecordRef;
-        FieldRef_LFR: FieldRef;
+        BETFNAdmeasurementTmpltLn: Record "BET FN Admeasurement Tmplt Ln";
+        BETFNSizesAssigned: Record "BET FN Sizes Assigned";
+        RecordRef: RecordRef;
+        FieldRef: FieldRef;
         i: Integer;
         NextLineNo: Integer;
     begin
         // beterna FD 23.06.17
-        AdmeasurementTemplateHeader_PT.TestField("Gradin Size Run");
+        BETFNAdmeasurementTemplate.TestField("Gradin Size Run");
 
-        AdmeasurementTemplateLine_LT.Reset();
-        AdmeasurementTemplateLine_LT.SetRange("Template Name", AdmeasurementTemplateHeader_PT."Template Name");
-        AdmeasurementTemplateLine_LT.SetRange("Line Type", AdmeasurementTemplateLine_LT."Line Type"::Size);
-        if AdmeasurementTemplateLine_LT.FindFirst() then
-            NextLineNo := AdmeasurementTemplateLine_LT."Line No.";
+        BETFNAdmeasurementTmpltLn.Reset();
+        BETFNAdmeasurementTmpltLn.SetRange("Template Name", BETFNAdmeasurementTemplate."Template Name");
+        BETFNAdmeasurementTmpltLn.SetRange("Line Type", BETFNAdmeasurementTmpltLn."Line Type"::Size);
+        if BETFNAdmeasurementTmpltLn.FindFirst() then
+            NextLineNo := BETFNAdmeasurementTmpltLn."Line No.";
 
-        if not AdmeasurementTemplateLine_LT.IsEmpty() then
-            AdmeasurementTemplateLine_LT.DeleteAll();
+        if not BETFNAdmeasurementTmpltLn.IsEmpty() then
+            BETFNAdmeasurementTmpltLn.DeleteAll();
 
-        AdmeasurementTemplateLine_LT.Init();
-        AdmeasurementTemplateLine_LT."Template Name" := AdmeasurementTemplateHeader_PT."Template Name";
-        AdmeasurementTemplateLine_LT."Line No." := NextLineNo;
-        AdmeasurementTemplateLine_LT."Line Type" := AdmeasurementTemplateLine_LT."Line Type"::Size;
-        AdmeasurementTemplateLine_LT."Gradin Size Run" := AdmeasurementTemplateHeader_PT."Gradin Size Run";
-        AdmeasurementTemplateLine_LT."Gradin Reference Size" := AdmeasurementTemplateHeader_PT."Gradin Reference Size";
-        AdmeasurementTemplateLine_LT.Insert();
+        BETFNAdmeasurementTmpltLn.Init();
+        BETFNAdmeasurementTmpltLn."Template Name" := BETFNAdmeasurementTemplate."Template Name";
+        BETFNAdmeasurementTmpltLn."Line No." := NextLineNo;
+        BETFNAdmeasurementTmpltLn."Line Type" := BETFNAdmeasurementTmpltLn."Line Type"::Size;
+        BETFNAdmeasurementTmpltLn."Gradin Size Run" := BETFNAdmeasurementTemplate."Gradin Size Run";
+        BETFNAdmeasurementTmpltLn."Gradin Reference Size" := BETFNAdmeasurementTemplate."Gradin Reference Size";
+        BETFNAdmeasurementTmpltLn.Insert();
 
-        SizesAssigned_LT.Reset();
-        SizesAssigned_LT.SetCurrentKey("Size Run", Sequence, Size);
-        SizesAssigned_LT.SetRange("Size Run", AdmeasurementTemplateHeader_PT."Gradin Size Run");
-        if not SizesAssigned_LT.Find('-') then
+        BETFNSizesAssigned.Reset();
+        BETFNSizesAssigned.SetCurrentKey("Size Run", Sequence, Size);
+        BETFNSizesAssigned.SetRange("Size Run", BETFNAdmeasurementTemplate."Gradin Size Run");
+        if not BETFNSizesAssigned.Find('-') then
             exit;
 
-        RecRef_LRR.GetTable(AdmeasurementTemplateLine_LT);
-        i := AdmeasurementTemplateLine_LT.FieldNo("Gradin Size 1") - 1;
+        RecordRef.GetTable(BETFNAdmeasurementTmpltLn);
+        i := BETFNAdmeasurementTmpltLn.FieldNo("Gradin Size 1") - 1;
 
         repeat
             i += 1;
-            FieldRef_LFR := RecRef_LRR.Field(i);
-            FieldRef_LFR.Value(SizesAssigned_LT.Size);
-        until (SizesAssigned_LT.Next() = 0) or (i = AdmeasurementTemplateLine_LT.FieldNo("Gradin Size 20"));
+            FieldRef := RecordRef.Field(i);
+            FieldRef.Value(BETFNSizesAssigned.Size);
+        until (BETFNSizesAssigned.Next() = 0) or (i = BETFNAdmeasurementTmpltLn.FieldNo("Gradin Size 20"));
 
-        RecRef_LRR.SetTable(AdmeasurementTemplateLine_LT);
-        AdmeasurementTemplateLine_LT.Modify();
+        RecordRef.SetTable(BETFNAdmeasurementTmpltLn);
+        BETFNAdmeasurementTmpltLn.Modify();
     end;
 
+    /// <summary>
+    /// Check Gradin Reference Size.
+    /// </summary>
+    /// <param name="BETFNAdmeasurementTemplate">VAR Record "BET FN Admeasurement Template".</param>
     procedure CheckGradinReferenceSize(var BETFNAdmeasurementTemplate: Record "BET FN Admeasurement Template")
     var
-        SizesAssigned_LT: Record "BET FN Sizes Assigned";
+        BETFNSizesAssigned: Record "BET FN Sizes Assigned";
     begin
-        SizesAssigned_LT.Reset();
-        SizesAssigned_LT.SetRange("Size Run", BETFNAdmeasurementTemplate."Gradin Size Run");
-        SizesAssigned_LT.SetRange(Size, BETFNAdmeasurementTemplate."Gradin Reference Size");
-        if SizesAssigned_LT.IsEmpty() then
+        BETFNSizesAssigned.Reset();
+        BETFNSizesAssigned.SetRange("Size Run", BETFNAdmeasurementTemplate."Gradin Size Run");
+        BETFNSizesAssigned.SetRange(Size, BETFNAdmeasurementTemplate."Gradin Reference Size");
+        if BETFNSizesAssigned.IsEmpty() then
             BETFNAdmeasurementTemplate."Gradin Reference Size" := '';
     end;
 }

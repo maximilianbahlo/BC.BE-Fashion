@@ -189,17 +189,17 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
 
                     trigger OnAction()
                     var
-                        AdmeasProdDevelopment_LT: Record "BET FN Admeas Prod Dvlpmt";
+                        BETFNAdmeasProdDvlpmt: Record "BET FN Admeas Prod Dvlpmt";
                         ConfirmManagement: Codeunit "Confirm Management";
                         CreateNewRecordingQst: Label 'Do you really want to create a new recording for %1 %2?', Comment = '%1, %2';
                     begin
                         Rec.TestField(Rec."Admeas. Prod. Dev. Doc. No.");
-                        AdmeasProdDevelopment_LT.Get(Rec."Admeas. Prod. Dev. Doc. No.");
+                        BETFNAdmeasProdDvlpmt.Get(Rec."Admeas. Prod. Dev. Doc. No.");
 
-                        if not ConfirmManagement.GetResponse(StrSubstNo(CreateNewRecordingQst, AdmeasProdDevelopment_LT.TableCaption(), AdmeasProdDevelopment_LT."No."), false) then
+                        if not ConfirmManagement.GetResponse(StrSubstNo(CreateNewRecordingQst, BETFNAdmeasProdDvlpmt.TableCaption(), BETFNAdmeasProdDvlpmt."No."), false) then
                             exit;
 
-                        Rec.CreateNewRecording(AdmeasProdDevelopment_LT, Rec, false);
+                        Rec.CreateNewRecording(BETFNAdmeasProdDvlpmt, Rec, false);
                         CurrPage.Update(false);
                     end;
                 }
@@ -266,15 +266,15 @@ page 5407795 "BET FN Admeasurement Prod Rcdg"
 
     local procedure ToggleShowRef()
     var
-        ShowRef_L: Boolean;
+        ShowRef: Boolean;
     begin
-        ShowRef_L := false;
-        if not ShowRef_L then
-            ShowRef_L := true
+        ShowRef := false;
+        if not ShowRef then
+            ShowRef := true
         else
-            ShowRef_L := false;
+            ShowRef := false;
 
-        CurrPage.Lines_Ctrl.Page.SetShowReferences(ShowRef_L);
+        CurrPage.Lines_Ctrl.Page.SetShowReferences(ShowRef);
     end;
 }
 

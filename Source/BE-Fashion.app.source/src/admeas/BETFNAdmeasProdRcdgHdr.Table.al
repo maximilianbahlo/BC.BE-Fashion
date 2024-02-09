@@ -28,10 +28,10 @@ table 5407729 "BET FN Admeas Prod Rcdg Hdr"
 
             trigger OnValidate()
             var
-                SampleType_LT: Record "BET FN Sample Type";
+                BETFNSampleType: Record "BET FN Sample Type";
             begin
-                if SampleType_LT.Get("Sample Type") then
-                    Description := SampleType_LT.Description;
+                if BETFNSampleType.Get("Sample Type") then
+                    Description := BETFNSampleType.Description;
             end;
         }
         field(4; Description; Text[50])
@@ -104,20 +104,20 @@ table 5407729 "BET FN Admeas Prod Rcdg Hdr"
 
     trigger OnDelete()
     var
-        AdmeasProdRecordingLine_LT: Record "BET FN Admeas Prod Rcdg Ln";
-        AdmeasProdRecText_LT: Record "BET FN Admeas Prod Rec Txt";
+        BETFNAdmeasProdRcdgLn: Record "BET FN Admeas Prod Rcdg Ln";
+        BETFNAdmeasProdRecTxt: Record "BET FN Admeas Prod Rec Txt";
     begin
-        AdmeasProdRecordingLine_LT.Reset();
-        AdmeasProdRecordingLine_LT.SetRange("Admeas. Prod. Dev. Doc. No.", "Admeas. Prod. Dev. Doc. No.");
-        AdmeasProdRecordingLine_LT.SetRange("Recording No.", "Recording No.");
-        if not AdmeasProdRecordingLine_LT.IsEmpty() then
-            AdmeasProdRecordingLine_LT.DeleteAll();
+        BETFNAdmeasProdRcdgLn.Reset();
+        BETFNAdmeasProdRcdgLn.SetRange("Admeas. Prod. Dev. Doc. No.", "Admeas. Prod. Dev. Doc. No.");
+        BETFNAdmeasProdRcdgLn.SetRange("Recording No.", "Recording No.");
+        if not BETFNAdmeasProdRcdgLn.IsEmpty() then
+            BETFNAdmeasProdRcdgLn.DeleteAll();
 
-        AdmeasProdRecText_LT.Reset();
-        AdmeasProdRecText_LT.SetRange("Admeas. Prod. Dev. Doc. No.", "Admeas. Prod. Dev. Doc. No.");
-        AdmeasProdRecText_LT.SetRange("Recording No.", "Recording No.");
-        if not AdmeasProdRecText_LT.IsEmpty() then
-            AdmeasProdRecText_LT.DeleteAll();
+        BETFNAdmeasProdRecTxt.Reset();
+        BETFNAdmeasProdRecTxt.SetRange("Admeas. Prod. Dev. Doc. No.", "Admeas. Prod. Dev. Doc. No.");
+        BETFNAdmeasProdRecTxt.SetRange("Recording No.", "Recording No.");
+        if not BETFNAdmeasProdRecTxt.IsEmpty() then
+            BETFNAdmeasProdRecTxt.DeleteAll();
     end;
 
 
@@ -129,122 +129,134 @@ table 5407729 "BET FN Admeas Prod Rcdg Hdr"
     end;
 
 
-    procedure CreateNewRecording(AdmeasProdDevelopment_PT: Record "BET FN Admeas Prod Dvlpmt"; var AdmeasProdRecordingHeader_PT: Record "BET FN Admeas Prod Rcdg Hdr"; Confirm_P: Boolean): Boolean
+    /// <summary>
+    /// Create new recording.
+    /// </summary>
+    /// <param name="BETFNAdmeasProdDvlpmt">Record "BET FN Admeas Prod Dvlpmt".</param>
+    /// <param name="BETFNAdmeasProdRcdgHdr">VAR Record "BET FN Admeas Prod Rcdg Hdr".</param>
+    /// <param name="Confirm">Boolean.</param>
+    /// <returns>Return value of type Boolean.</returns>
+    procedure CreateNewRecording(BETFNAdmeasProdDvlpmt: Record "BET FN Admeas Prod Dvlpmt"; var BETFNAdmeasProdRcdgHdr: Record "BET FN Admeas Prod Rcdg Hdr"; Confirm: Boolean): Boolean
     var
         ConfirmManagement: Codeunit "Confirm Management";
-        NextRecordingNo_L: Integer;
-        CreateNewRecordingQst: Label 'Do you really want to create a new recording for %1 %2?', Comment = '%1: AdmeasProdDevelopment_PT.TableCaption(), %2: AdmeasProdDevelopment_PT."No."';
+        NextRecordingNo: Integer;
+        CreateNewRecordingQst: Label 'Do you really want to create a new recording for %1 %2?', Comment = '%1: AdmeasProdDevelopment.TableCaption(), %2: AdmeasProdDevelopment."No."';
     begin
-        if Confirm_P then
-            if not ConfirmManagement.GetResponse(StrSubstNo(CreateNewRecordingQst, AdmeasProdDevelopment_PT.TableCaption(), AdmeasProdDevelopment_PT."No."), false) then
+        if Confirm then
+            if not ConfirmManagement.GetResponse(StrSubstNo(CreateNewRecordingQst, BETFNAdmeasProdDvlpmt.TableCaption(), BETFNAdmeasProdDvlpmt."No."), false) then
                 exit(false);
 
-        AdmeasProdDevelopment_PT.TestField("Item No.");
-        AdmeasProdDevelopment_PT.TestField("Size Run");
-        AdmeasProdDevelopment_PT.TestField("Admeasurement Scale No.");
+        BETFNAdmeasProdDvlpmt.TestField("Item No.");
+        BETFNAdmeasProdDvlpmt.TestField("Size Run");
+        BETFNAdmeasProdDvlpmt.TestField("Admeasurement Scale No.");
 
-        AdmeasProdRecordingHeader_PT.Reset();
-        AdmeasProdRecordingHeader_PT.SetRange("Admeas. Prod. Dev. Doc. No.", AdmeasProdDevelopment_PT."No.");
-        if AdmeasProdRecordingHeader_PT.FindLast() then
-            NextRecordingNo_L := AdmeasProdRecordingHeader_PT."Recording No." + 1
+        BETFNAdmeasProdRcdgHdr.Reset();
+        BETFNAdmeasProdRcdgHdr.SetRange("Admeas. Prod. Dev. Doc. No.", BETFNAdmeasProdDvlpmt."No.");
+        if BETFNAdmeasProdRcdgHdr.FindLast() then
+            NextRecordingNo := BETFNAdmeasProdRcdgHdr."Recording No." + 1
         else
-            NextRecordingNo_L := 1;
+            NextRecordingNo := 1;
 
-        AdmeasProdRecordingHeader_PT.Init();
-        AdmeasProdRecordingHeader_PT."Admeas. Prod. Dev. Doc. No." := AdmeasProdDevelopment_PT."No.";
-        AdmeasProdRecordingHeader_PT."Recording No." := NextRecordingNo_L;
-        AdmeasProdRecordingHeader_PT."Item No." := AdmeasProdDevelopment_PT."Item No.";
-        AdmeasProdRecordingHeader_PT."Size Run" := AdmeasProdDevelopment_PT."Size Run";
-        AdmeasProdRecordingHeader_PT."Admeasurement Scale No." := AdmeasProdDevelopment_PT."Admeasurement Scale No.";
-        AdmeasProdRecordingHeader_PT.Insert(true);
+        BETFNAdmeasProdRcdgHdr.Init();
+        BETFNAdmeasProdRcdgHdr."Admeas. Prod. Dev. Doc. No." := BETFNAdmeasProdDvlpmt."No.";
+        BETFNAdmeasProdRcdgHdr."Recording No." := NextRecordingNo;
+        BETFNAdmeasProdRcdgHdr."Item No." := BETFNAdmeasProdDvlpmt."Item No.";
+        BETFNAdmeasProdRcdgHdr."Size Run" := BETFNAdmeasProdDvlpmt."Size Run";
+        BETFNAdmeasProdRcdgHdr."Admeasurement Scale No." := BETFNAdmeasProdDvlpmt."Admeasurement Scale No.";
+        BETFNAdmeasProdRcdgHdr.Insert(true);
 
-        TransferAdmeasScale(AdmeasProdRecordingHeader_PT);
+        TransferAdmeasScale(BETFNAdmeasProdRcdgHdr);
 
 
         exit(true);
     end;
 
-    local procedure TransferAdmeasScale(var AdmeasProdRecordingHeader_PT: Record "BET FN Admeas Prod Rcdg Hdr")
+    local procedure TransferAdmeasScale(var BETFNAdmeasProdRcdgHdr: Record "BET FN Admeas Prod Rcdg Hdr")
     var
-        AdmeasProdRecordingLine_LT: Record "BET FN Admeas Prod Rcdg Ln";
-        AdmeasScale_LT: Record "BET FN Admeasurement Scale";
-        AdmeasScaleLine_LT: Record "BET FN Admeasurement Scale Ln";
+        BETFNAdmeasProdRcdgLn: Record "BET FN Admeas Prod Rcdg Ln";
+        BETFNAdmeasurementScale: Record "BET FN Admeasurement Scale";
+        BETFNAdmeasurementScaleLn: Record "BET FN Admeasurement Scale Ln";
         ConfirmManagement: Codeunit "Confirm Management";
-        RecordRefDest_LRR: RecordRef;
-        RecordRefSource_LRR: RecordRef;
-        FieldRefDest_LFR: FieldRef;
-        FieldRefSource_LFR: FieldRef;
-        CodeBuffer_L: Code[20];
+        RecordRefDest: RecordRef;
+        RecordRefSource: RecordRef;
+        FieldRefDest: FieldRef;
+        FieldRefSource: FieldRef;
+        CodeBuffer: Code[20];
         i: Integer;
-        NextLineNo_L: Integer;
+        NextLineNo: Integer;
         LinesAlreadyExistErr: Label 'Admeasurement Scale Lines already exist. Do you want to delete and replace them by the template?';
     begin
-        AdmeasProdRecordingHeader_PT.TestField("Admeasurement Scale No.");
-        AdmeasScale_LT.Get(AdmeasProdRecordingHeader_PT."Admeasurement Scale No.");
+        BETFNAdmeasProdRcdgHdr.TestField("Admeasurement Scale No.");
+        BETFNAdmeasurementScale.Get(BETFNAdmeasProdRcdgHdr."Admeasurement Scale No.");
 
-        AdmeasScaleLine_LT.Reset();
-        AdmeasScaleLine_LT.SetRange("Document No.", AdmeasScale_LT."No.");
-        if AdmeasScaleLine_LT.Find('-') then begin
-            AdmeasProdRecordingLine_LT.Reset();
-            AdmeasProdRecordingLine_LT.SetRange("Admeas. Prod. Dev. Doc. No.", AdmeasProdRecordingHeader_PT."Admeas. Prod. Dev. Doc. No.");
-            AdmeasProdRecordingLine_LT.SetRange("Recording No.", AdmeasProdRecordingHeader_PT."Recording No.");
-            AdmeasProdRecordingLine_LT.SetRange("Line Type", AdmeasProdRecordingLine_LT."Line Type"::Admeasurement);
-            if not AdmeasProdRecordingLine_LT.IsEmpty() then
+        BETFNAdmeasurementScaleLn.Reset();
+        BETFNAdmeasurementScaleLn.SetRange("Document No.", BETFNAdmeasurementScale."No.");
+        if BETFNAdmeasurementScaleLn.Find('-') then begin
+            BETFNAdmeasProdRcdgLn.Reset();
+            BETFNAdmeasProdRcdgLn.SetRange("Admeas. Prod. Dev. Doc. No.", BETFNAdmeasProdRcdgHdr."Admeas. Prod. Dev. Doc. No.");
+            BETFNAdmeasProdRcdgLn.SetRange("Recording No.", BETFNAdmeasProdRcdgHdr."Recording No.");
+            BETFNAdmeasProdRcdgLn.SetRange("Line Type", BETFNAdmeasProdRcdgLn."Line Type"::Admeasurement);
+            if not BETFNAdmeasProdRcdgLn.IsEmpty() then
                 if ConfirmManagement.GetResponse(LinesAlreadyExistErr, false) then
-                    AdmeasProdRecordingLine_LT.DeleteAll()
+                    BETFNAdmeasProdRcdgLn.DeleteAll()
                 else
                     exit;
 
-            NextLineNo_L := 10000;
+            NextLineNo := 10000;
 
             repeat
-                AdmeasProdRecordingLine_LT.Init();
-                AdmeasProdRecordingLine_LT."Admeas. Prod. Dev. Doc. No." := AdmeasProdRecordingHeader_PT."Admeas. Prod. Dev. Doc. No.";
-                AdmeasProdRecordingLine_LT."Recording No." := AdmeasProdRecordingHeader_PT."Recording No.";
-                AdmeasProdRecordingLine_LT.Validate("Item No.", AdmeasScaleLine_LT."Item No.");
-                AdmeasProdRecordingLine_LT.Validate("Size Run", AdmeasScaleLine_LT."Size Run");
-                AdmeasProdRecordingLine_LT.Validate("Line Type", AdmeasScaleLine_LT."Line Type");
-                AdmeasProdRecordingLine_LT."Line No." := NextLineNo_L;
-                NextLineNo_L += 10000;
-                AdmeasProdRecordingLine_LT."Admeasurement Code" := AdmeasScaleLine_LT."Admeasurement Code";
-                AdmeasProdRecordingLine_LT.Description := CopyStr(AdmeasScaleLine_LT.Description, 1, MaxStrLen(AdmeasProdRecordingLine_LT.Description));
+                BETFNAdmeasProdRcdgLn.Init();
+                BETFNAdmeasProdRcdgLn."Admeas. Prod. Dev. Doc. No." := BETFNAdmeasProdRcdgHdr."Admeas. Prod. Dev. Doc. No.";
+                BETFNAdmeasProdRcdgLn."Recording No." := BETFNAdmeasProdRcdgHdr."Recording No.";
+                BETFNAdmeasProdRcdgLn.Validate("Item No.", BETFNAdmeasurementScaleLn."Item No.");
+                BETFNAdmeasProdRcdgLn.Validate("Size Run", BETFNAdmeasurementScaleLn."Size Run");
+                BETFNAdmeasProdRcdgLn.Validate("Line Type", BETFNAdmeasurementScaleLn."Line Type");
+                BETFNAdmeasProdRcdgLn."Line No." := NextLineNo;
+                NextLineNo += 10000;
+                BETFNAdmeasProdRcdgLn."Admeasurement Code" := BETFNAdmeasurementScaleLn."Admeasurement Code";
+                BETFNAdmeasProdRcdgLn.Description := CopyStr(BETFNAdmeasurementScaleLn.Description, 1, MaxStrLen(BETFNAdmeasProdRcdgLn.Description));
 
-                Clear(RecordRefSource_LRR);
-                Clear(RecordRefDest_LRR);
-                RecordRefSource_LRR.GetTable(AdmeasScaleLine_LT);
-                RecordRefDest_LRR.GetTable(AdmeasProdRecordingLine_LT);
+                Clear(RecordRefSource);
+                Clear(RecordRefDest);
+                RecordRefSource.GetTable(BETFNAdmeasurementScaleLn);
+                RecordRefDest.GetTable(BETFNAdmeasProdRcdgLn);
 
-                for i := AdmeasScaleLine_LT.FieldNo("1") to AdmeasScaleLine_LT.FieldNo("20") do begin
-                    FieldRefSource_LFR := RecordRefSource_LRR.Field(i);
-                    CodeBuffer_L := FieldRefSource_LFR.Value();
-                    case AdmeasScaleLine_LT."Line Type" of
-                        AdmeasScaleLine_LT."Line Type"::Admeasurement:
+                for i := BETFNAdmeasurementScaleLn.FieldNo("1") to BETFNAdmeasurementScaleLn.FieldNo("20") do begin
+                    FieldRefSource := RecordRefSource.Field(i);
+                    CodeBuffer := FieldRefSource.Value();
+                    case BETFNAdmeasurementScaleLn."Line Type" of
+                        BETFNAdmeasurementScaleLn."Line Type"::Admeasurement:
                             begin
-                                FieldRefDest_LFR := RecordRefDest_LRR.Field(i + 200);
-                                FieldRefDest_LFR.Value := CodeBuffer_L;
+                                FieldRefDest := RecordRefDest.Field(i + 200);
+                                FieldRefDest.Value := CodeBuffer;
                             end;
-                        AdmeasScaleLine_LT."Line Type"::Size:
+                        BETFNAdmeasurementScaleLn."Line Type"::Size:
                             begin
-                                FieldRefDest_LFR := RecordRefDest_LRR.Field(i);
-                                FieldRefDest_LFR.Value := CodeBuffer_L;
-                                FieldRefDest_LFR := RecordRefDest_LRR.Field(i + 200);
-                                FieldRefDest_LFR.Value := CodeBuffer_L;
+                                FieldRefDest := RecordRefDest.Field(i);
+                                FieldRefDest.Value := CodeBuffer;
+                                FieldRefDest := RecordRefDest.Field(i + 200);
+                                FieldRefDest.Value := CodeBuffer;
                             end;
                     end;
                 end;
 
-                RecordRefDest_LRR.SetTable(AdmeasProdRecordingLine_LT);
-                AdmeasProdRecordingLine_LT."Admeas. Scale No." := AdmeasScaleLine_LT."Document No.";
-                AdmeasProdRecordingLine_LT."Admeas. Scale Line No." := AdmeasScaleLine_LT."Line No.";
-                AdmeasProdRecordingLine_LT.Tolerance := AdmeasScaleLine_LT.Tolerance;  // beterna FD 25.07.17
-                AdmeasProdRecordingLine_LT.Insert();
-            until AdmeasScaleLine_LT.Next() = 0;
+                RecordRefDest.SetTable(BETFNAdmeasProdRcdgLn);
+                BETFNAdmeasProdRcdgLn."Admeas. Scale No." := BETFNAdmeasurementScaleLn."Document No.";
+                BETFNAdmeasProdRcdgLn."Admeas. Scale Line No." := BETFNAdmeasurementScaleLn."Line No.";
+                BETFNAdmeasProdRcdgLn.Tolerance := BETFNAdmeasurementScaleLn.Tolerance;  // beterna FD 25.07.17
+                BETFNAdmeasProdRcdgLn.Insert();
+            until BETFNAdmeasurementScaleLn.Next() = 0;
         end;
     end;
 
-    procedure SetStatus(var AdmeasProdRecordingHeader_PT: Record "BET FN Admeas Prod Rcdg Hdr"; Status_P: Option Open,Finished)
+    /// <summary>
+    /// Set Status.
+    /// </summary>
+    /// <param name="BETFNAdmeasProdRcdgHdr">VAR Record "BET FN Admeas Prod Rcdg Hdr".</param>
+    /// <param name="StatusParam">Option Open,Finished.</param>
+    procedure SetStatus(var BETFNAdmeasProdRcdgHdr: Record "BET FN Admeas Prod Rcdg Hdr"; StatusParam: Option Open,Finished)
     begin
-        AdmeasProdRecordingHeader_PT.Validate(Status, Status_P);
-        AdmeasProdRecordingHeader_PT.Modify();
+        BETFNAdmeasProdRcdgHdr.Validate(Status, StatusParam);
+        BETFNAdmeasProdRcdgHdr.Modify();
     end;
 }
