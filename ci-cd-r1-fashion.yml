@@ -8,11 +8,6 @@ resources:
     name: BC.DevToolkit/BC.DevToolkit
     ref: master
   pipelines:
-  - pipeline: controladdins-release-23-0
-    project: BC.Controladdins
-    source: Release-23.0-CI-CD-R0
-    branch: releases/23-0
-    trigger: true
   - pipeline: be-code-release-23-0
     project: BC.BE-Code
     source: Release-23.0-CI-CD-R0
@@ -86,15 +81,23 @@ extends:
         vstsFeed: '5cee59a4-fcc1-408a-80a7-8558555dceac'
         vstsFeedPackage: '9a78c8aa-8287-4a62-b8a6-d301e4ef2b87'
         vstsPackageVersion: '${{ parameters.BecodeVersion }}'
-    - task: UniversalPackages@0
-      displayName: 'Download BC.Controladdins to .alpackages'
+    - task: DownloadPackage@1
+      displayName: Download BC.Controladdins to .alpackages\nuget'
       inputs:
-        command: 'download'
-        downloadDirectory: '$(Agent.BuildDirectory)\work\.alpackages'
-        feedsToUse: 'internal'
-        vstsFeed: '379f5218-d3c7-4a35-84c6-592c077713ae'
-        vstsFeedPackage: '0ee898ac-6820-4840-82c1-ce58b9ed15d3'
-        vstsPackageVersion: '${{ parameters.ControladdinsVersion }}'
+        packageType: 'nuget'
+        feed: '/d2707e6d-06b4-4e05-b858-3bc168810bba'
+        view: 'd609b285-ce9c-4067-aad4-8eba2a3ef2b0'
+        definition: '90f09e30-4454-4f34-a873-95daa19ef4a9'
+        version: 'latest'
+        downloadPath: '$(Agent.BuildDirectory)\work\.alpackages\nuget'
+    - task: CopyFiles@2
+      displayName: 'Copy \nuget apps to .alpackages'
+      inputs:
+        SourceFolder: '$(Agent.BuildDirectory)\work\.alpackages\nuget'
+        Contents: |
+          **\BE-terna_*.app
+        TargetFolder: '$(Agent.BuildDirectory)\work\.alpackages'
+        flattenFolders: true
     downloadAppSourceApps:
     - task: UniversalPackages@0
       displayName: 'Get previous apps'
