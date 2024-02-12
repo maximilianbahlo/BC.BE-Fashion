@@ -380,6 +380,7 @@ codeunit 5079380 "BET FN ICDS FN IC Mgt."
         SalesShipmentLine: Record "Sales Shipment Line";
         BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
         BETFNPurchasePostingFuncs: Codeunit "BET FN Purchase Posting Funcs";
+        BETFNICDropShippingMgt: Codeunit "BET FN IC Drop Shipping Mgt.";
         PostPurchaseOrderDoc: Boolean;
         PurchaseLineQtyReset: Boolean;
         IsHandled: Boolean;
@@ -398,8 +399,7 @@ codeunit 5079380 "BET FN ICDS FN IC Mgt."
         PurchaseHeader.Get(SalesShipmentHeader."BET FN Intercompany Src Subt", SalesShipmentHeader."BET FN Intercompany Source No");
         Location.Get(PurchaseHeader."Location Code");
         Location.TestField("BET FN IC Drop Shipping");
-        Location.TestField("Require Receive", false);
-        Location.TestField("Require Shipment", false);
+        BETFNICDropShippingMgt.CheckWarehouseSetupForLocation(Location);
 
         OnBeforePostICDropPurchase(ICInboxTransaction, SalesShipmentHeader, PurchaseHeader, Location, ICPartner, IsHandled);
         IF IsHandled then
