@@ -273,6 +273,7 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
                                                                                                                     ItemJnlLine_LT."Item No.",
                                                                                                                     ItemJnlLine_LT."Variant Code",
                                                                                                                     ItemJnlLine_LT."New Location Code",
+                                                                                                                    ItemJnlLine_LT."Unit of Measure Code",
                                                                                                                     ItemJnlLine_LT."Posting Date");
                 ItemJnlLine_LT."BET FN New Valuation Price" := ItemJnlLine_LT."BET FN New Gross Sales Pr LCY";
             end;

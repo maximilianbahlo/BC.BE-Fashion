@@ -90,6 +90,15 @@ codeunit 5407850 "BET FN T83ItemJournalLineEH"
             ItemJournalLineFunctions_LC.CalcUnitCostConsignment(Rec);
     end;
 
+    [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, 'Unit Of Measure Code', false, false)]
+    local procedure OnAfterValidateUnitOfMeasureCode(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
+    var
+        ItemJournalLineFunctions_LC: Codeunit "BET FN Item Jnl Line Funcs";
+    begin
+        // [cronus-object-functions] Get Gross Sales Price for Unit Of Measure Code.
+        ItemJournalLineFunctions_LC.CalcGrossSalesPricesForUnitOfMeasureCode(Rec, xRec);
+    end;
+
     [EventSubscriber(ObjectType::Table, Database::"Item Journal Line", OnAfterValidateEvent, 'Location Code', false, false)]
     local procedure OnAfterValidateLocationCode(var Rec: Record "Item Journal Line"; var xRec: Record "Item Journal Line"; CurrFieldNo: Integer)
     var

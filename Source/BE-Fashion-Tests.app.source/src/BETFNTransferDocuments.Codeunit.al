@@ -19,6 +19,8 @@ codeunit 92011 "BET FN Transfer Documents"
         LibraryUtility: Codeunit "Library - Utility";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibraryWarehouse: Codeunit "Library - Warehouse";
+        LibraryPriceCalculation: Codeunit "Library - Price Calculation";
+        BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         IsInitialized_G: Boolean;
 
     [Test]
@@ -36,7 +38,7 @@ codeunit 92011 "BET FN Transfer Documents"
         // [SCENARIO] Umlagerungsauftrag anlegen
 
         // [GIVEN] FN Test Setup.
-        Initialize_FN();
+        Initialize();
 
         // [WHEN] Create Transfer Order
         LibraryWarehouse.CreateTransferLocations(FromLocation, ToLocation, InTransitLocation);
@@ -72,7 +74,7 @@ codeunit 92011 "BET FN Transfer Documents"
         // [SCENARIO] Umlagerungsauftrag anlegen und freigeben
 
         // [GIVEN] FN Test Setup.
-        Initialize_FN();
+        Initialize();
 
         // [GIVEN] Create and Release Transfer Order
         LibraryWarehouse.CreateTransferLocations(FromLocation, ToLocation, InTransitLocation);
@@ -103,7 +105,7 @@ codeunit 92011 "BET FN Transfer Documents"
         // [SCENARIO] Umlagerungsauftragsausgang buchen
 
         // [GIVEN] FN Test Setup.
-        Initialize_FN();
+        Initialize();
         LibrarySales.SetStockoutWarning(false);
 
         // [GIVEN] UA erstellen
@@ -180,7 +182,7 @@ codeunit 92011 "BET FN Transfer Documents"
         // [SCENARIO] Umlagerungsauftragseingang buchen
 
         // [GIVEN] FN Test Setup.
-        Initialize_FN();
+        Initialize();
         LibrarySales.SetStockoutWarning(false);
 
         // [GIVEN] UA erstellen
@@ -233,7 +235,7 @@ codeunit 92011 "BET FN Transfer Documents"
         // [SCENARIO] Umlagerungsauftrag anlegen und als Einkauf-/Verkauf buchen
 
         // [GIVEN] FN Test Setup.
-        Initialize_FN();
+        Initialize();
 
         // [GIVEN] Erstelle zwei Lagerorte mit unterschiedlichem Länder-/Regionscode. Setze auf dem ersten "Umlagerung mit Rechnung/Gutschrift" sowie einen Kreditor/Debitor.
         LibraryWarehouse.CreateTransferLocations(FromLocation, ToLocation, InTransitLocation);
@@ -290,7 +292,7 @@ codeunit 92011 "BET FN Transfer Documents"
         // [SCENARIO] Umlagerungsauftrag anlegen und Geshcäftsbuchungsgruppe ändern. Prüfen, ob Zeilen aktualisiert worden sind.
 
         // [GIVEN] FN Test Setup.
-        Initialize_FN();
+        Initialize();
 
         // [GIVEN] Create Transfer Order
         LibraryWarehouse.CreateTransferLocations(FromLocation, ToLocation, InTransitLocation);
@@ -334,7 +336,7 @@ codeunit 92011 "BET FN Transfer Documents"
         // [FEATURE] [Transfer]
         // [SCENARIO] Post transfer order without transit location. Use bins in both locations.
 
-        Initialize_FN();
+        Initialize();
         LibrarySales.SetStockoutWarning(false);
 
         // [GIVEN] Create from-location with bins mandatory
@@ -456,7 +458,7 @@ codeunit 92011 "BET FN Transfer Documents"
         // [FEATURE] [Transfer]
         // [SCENARIO] Post transfer order without transit location. Use bins in transfer-from location.
 
-        Initialize_FN();
+        Initialize();
         LibrarySales.SetStockoutWarning(false);
 
         // [GIVEN] Create from-location with bins mandatory
@@ -576,7 +578,7 @@ codeunit 92011 "BET FN Transfer Documents"
         // [FEATURE] [Transfer]
         // [SCENARIO] Post transfer order without transit location. Use bins in transfer-to location.
 
-        Initialize_FN();
+        Initialize();
         LibrarySales.SetStockoutWarning(false);
 
         // [GIVEN] Create from-location
@@ -676,30 +678,30 @@ codeunit 92011 "BET FN Transfer Documents"
     [Test]
     procedure PostTransferOrderWithoutTransferWithIncomingBinsAndPartlyQty()
     var
+        Bin: Record Bin;
+        ItemJournalLine: Record "Item Journal Line";
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        FromLocation: Record Location;
+        InTransitLocation: Record Location;
+        ToLocation: Record Location;
         TransferHeader: Record "Transfer Header";
         TransferLine: Record "Transfer Line";
-        InTransitLocation: Record Location;
-        FromLocation: Record Location;
-        ToLocation: Record Location;
-        ItemJournalLine: Record "Item Journal Line";
         TransferReceiptHeader: Record "Transfer Receipt Header";
         TransferReceiptLine: Record "Transfer Receipt Line";
         TransferShipmentHeader: Record "Transfer Shipment Header";
         TransferShipmentLine: Record "Transfer Shipment Line";
-        Bin: Record Bin;
-        ItemLedgerEntry: Record "Item Ledger Entry";
         WarehouseEntry: Record "Warehouse Entry";
-        ILECountBeforePosting: Integer;
-        WhseEntryCountBeforePosting: Integer;
         ILECountAfterPosting: Integer;
+        ILECountBeforePosting: Integer;
         WhseEntryCountAfterPosting: Integer;
+        WhseEntryCountBeforePosting: Integer;
     begin
         // beterna SKe 04.06.2020
         // [FEATURE] [Transfer]
         // [SCENARIO] Post transfer order without transit location. Use bins in transfer-to location. Ship only the first line.
         // [SCENARIO] Bug #15253
 
-        Initialize_FN();
+        Initialize();
         LibrarySales.SetStockoutWarning(false);
 
         // [GIVEN] Create from-location
@@ -831,6 +833,190 @@ codeunit 92011 "BET FN Transfer Documents"
             Error('Anzahl Posten abweichend');
     end;
 
+    [Test]
+    procedure CreateSalesOrderCheckGrossSalesPriceLCYUpdate()
+    var
+        CustomerPriceGroup: Record "Customer Price Group";
+        Item: Record Item;
+        ItemJournalLine: Record "Item Journal Line";
+        ItemUnitOfMeasureQty3: Record "Item Unit of Measure";
+        ItemVariant: Record "Item Variant";
+        FromLocation: Record Location;
+        InTransitLocation: Record Location;
+        ToLocation: Record Location;
+        PriceListHeader: Record "Price List Header";
+        PriceListLine: Record "Price List Line";
+        TransferHeader: Record "Transfer Header";
+        TransferLine: Record "Transfer Line";
+        TransferLine2: Record "Transfer Line";
+        TransferShipmentLine: Record "Transfer Shipment Line";
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
+        NullGuid: Guid;
+        NextLineNo: Integer;
+    begin
+        // SKe 12.02.2024
+        // [FEATURE] [price-calculation]
+        // [SCENARIO] #29558 Create a sales order. Update the unit of measure code. Check if "BET FN Gross Sales Price LCY" has been updated.
+
+        Initialize();
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
+
+        // [GIVEN] Create item and add unit of measure in addition to base unit of measure.
+        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
+        LibraryInventory.CreateItemUnitOfMeasureCode(ItemUnitOfMeasureQty3, Item."No.", 3);
+
+        // [GIVEN] Create locations and add customer price groups
+        LibraryWarehouse.CreateTransferLocations(FromLocation, ToLocation, InTransitLocation);
+        LibrarySales.CreateCustomerPriceGroup(CustomerPriceGroup);
+        CustomerPriceGroup.Validate("Price Includes VAT", true);
+        CustomerPriceGroup.Modify();
+        FromLocation."BET FN Location Price Group" := CustomerPriceGroup.Code;
+        FromLocation.Modify();
+        ToLocation."BET FN Location Price Group" := CustomerPriceGroup.Code;
+        ToLocation.Modify();
+        InTransitLocation."BET FN Location Price Group" := CustomerPriceGroup.Code;
+        InTransitLocation.Modify();
+
+        // [GIVEN] Add stock to transfer-from location
+        BETFNLibraryTransfer.CreateAndPostItemJrnlWithLocationAndCost_FN(ItemJournalLine."Entry Type"::"Positive Adjmt.", Item."No.", 10, 10, FromLocation.Code, ItemVariant.Code);
+
+        // [GIVEN] Create sales prices within the customer price group for base unit of measure and the additional UoM with quantity = 3
+        BETFNHelpersPriceCalc.CreatePriceListHeader(PriceListHeader,
+                                        '', // Description
+                                        PriceListHeader."Source Group"::Customer, // SourceGroup
+                                        PriceListHeader."Source Type"::"Customer Price Group", // SourceType
+                                        CustomerPriceGroup.Code, // SourceNo
+                                        PriceListHeader."Price Type"::Sale, // PriceType
+                                        CustomerPriceGroup."BET FN Currency Code", // CurrencyCode
+                                        WorkDate(), // StartingDate
+                                        WorkDate(), // EndingDate
+                                        PriceListHeader.Status::Active, // PriceStatus
+                                        PriceListHeader."Amount Type"::Price, //PriceAmountType
+                                        false,
+                                        Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+                                        '', // BET FN Source No
+                                        0, // BET FN Source Line No
+                                        NullGuid, // BET FN Source ID
+                                        false);
+        PriceListHeader."Price Includes VAT" := true;
+        PriceListHeader.Modify();
+
+        // create price list line for base unit of measure.
+        // unit price: 49.95
+        // Suggested Retail Price: 49.95
+        NextLineNo := 0;
+        BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine, // PriceListLine
+        NextLineNo, // LineNo
+        PriceListHeader.Code, // PriceListCode
+        PriceListHeader."Price Type", // PriceType
+        PriceListHeader."Source Type", // SourceType
+        PriceListHeader."Parent Source No.", // ParentSourceNo
+        PriceListHeader."Source No.", // SourceNo
+        PriceListHeader."Amount Type", // AmountType
+        PriceListLine."Asset Type"::Item, // AssetType
+        Item."No.", // AssetNo
+        ItemVariant.Code, // VariantCode
+        PriceListHeader."Starting Date", // StartingDate
+        PriceListHeader."Ending Date", // EndingDate 
+        49.95, // LineValue (Unit Price)
+        0,  // DiscountValue (Line Discount)
+        PriceListHeader.Status,
+        '', // Currency Code
+        Item."Base Unit of Measure", // Unit of Measure Code
+        49.95, // Suggested Retail Price
+        CustomerPriceGroup."Price Includes VAT",
+        Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+        '', // BET FN Source No
+        0, // BET FN Source Line No
+        NullGuid // BET FN Source ID
+        );
+
+        // create price list line for base unit of measure.
+        // unit price: 129.95
+        // Suggested Retail Price: 129.95
+        BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine, // PriceListLine
+        NextLineNo, // LineNo
+        PriceListHeader.Code, // PriceListCode
+        PriceListHeader."Price Type", // PriceType
+        PriceListHeader."Source Type", // SourceType
+        PriceListHeader."Parent Source No.", // ParentSourceNo
+        PriceListHeader."Source No.", // SourceNo
+        PriceListHeader."Amount Type", // AmountType
+        PriceListLine."Asset Type"::Item, // AssetType
+        Item."No.", // AssetNo
+        ItemVariant.Code, // VariantCode
+        PriceListHeader."Starting Date", // StartingDate
+        PriceListHeader."Ending Date", // EndingDate 
+        129.95, // LineValue (Unit Price)
+        0,  // DiscountValue (Line Discount)
+        PriceListHeader.Status,
+        '', // Currency Code
+        ItemUnitOfMeasureQty3.Code, // Unit of Measure Code
+        129.95, // Suggested Retail Price
+        CustomerPriceGroup."Price Includes VAT",
+        Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+        '', // BET FN Source No
+        0, // BET FN Source Line No
+        NullGuid // BET FN Source ID
+        );
+
+        // [GIVEN] Create transfer order for given item and location. One transfer line for each unit of measure (base and qty = 3)
+        LibraryWarehouse.CreateTransferHeader(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code);
+
+        // [GIVEN] Create transfer line with base unit of measure.
+        BETFNLibraryTransfer.CreateTransferLines_FN(TransferLine, TransferHeader, Item."No.", '1', 1);
+        TransferLine.TestField("Unit of Measure Code", Item."Base Unit of Measure");
+        TransferLine.TestField("BET FN New Gross Sales Pr LCY", 49.95); // Transfer-to Location
+        TransferLine.TestField("BET FN Transit Gs Sales Pr LCY", 49.95); // In-Transit Location
+
+        // [GIVEN] Create transfer line with additional unit of measure qty = 3.
+        BETFNLibraryTransfer.CreateTransferLines_FN(TransferLine2, TransferHeader, Item."No.", '1', 1);
+        TransferLine2.Validate("Unit of Measure Code", ItemUnitOfMeasureQty3.Code);
+        TransferLine2.Modify();
+        TransferLine2.TestField("BET FN New Gross Sales Pr LCY", 129.95); // Transfer-to Location
+        TransferLine2.TestField("BET FN Transit Gs Sales Pr LCY", 129.95); // In-Transit Location
+
+        // [WHEN] Ship & receive
+        LibraryWarehouse.ReleaseTransferOrder(TransferHeader);
+        LibraryWarehouse.PostTransferOrder(TransferHeader, true, true);
+
+        // [THEN] Check if "BET FN Gross Sales Price LCY" has been updated
+        // first transfer line
+        TransferShipmentLine.Reset();
+        TransferShipmentLine.SetRange("Transfer Order No.", TransferLine."Document No.");
+        TransferShipmentLine.SetRange("Trans. Order Line No.", TransferLine."Line No.");
+        TransferShipmentLine.SetFilter(Quantity, '>%1', 0);
+        TransferShipmentLine.FindFirst();
+
+        // Check ILE
+        ItemLedgerEntry.Reset();
+        ItemLedgerEntry.SetRange("Document No.", TransferShipmentLine."Document No.");
+        ItemLedgerEntry.SetRange("Document Line No.", TransferShipmentLine."Line No.");
+        ItemLedgerEntry.SetRange("Location Code", TransferShipmentLine."In-Transit Code");
+        ItemLedgerEntry.FindFirst();
+        Assert.AreEqual(49.95, ItemLedgerEntry."BET FN Gross Sales Price LCY", 'Gross Sales Price LCY not equal');
+
+        // second transfer line
+        TransferShipmentLine.Reset();
+        TransferShipmentLine.SetRange("Transfer Order No.", TransferLine."Document No.");
+        TransferShipmentLine.SetRange("Trans. Order Line No.", TransferLine2."Line No.");
+        TransferShipmentLine.SetFilter(Quantity, '>%1', 0);
+        TransferShipmentLine.FindFirst();
+        // Check ILE
+        ItemLedgerEntry.Reset();
+        ItemLedgerEntry.SetRange("Document No.", TransferShipmentLine."Document No.");
+        ItemLedgerEntry.SetRange("Document Line No.", TransferShipmentLine."Line No.");
+        ItemLedgerEntry.SetRange("Location Code", TransferShipmentLine."In-Transit Code");
+        ItemLedgerEntry.FindFirst();
+        Assert.AreEqual(129.95, ItemLedgerEntry."BET FN Gross Sales Price LCY", 'Gross Sales Price LCY not equal');
+
+        // teardown
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
+    end;
+
     #region helpers
 
     procedure PostTransferOrderWithoutTransfer(var TransferHeader: Record "Transfer Header")
@@ -858,7 +1044,7 @@ codeunit 92011 "BET FN Transfer Documents"
 
     #endregion handlers
 
-    local procedure Initialize_FN()
+    local procedure Initialize()
     var
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";

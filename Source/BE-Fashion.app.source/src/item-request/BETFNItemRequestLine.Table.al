@@ -539,7 +539,7 @@ table 5079284 "BET FN Item Request Line"
         if (CalledByFieldNo <> CurrFieldNo) and (CurrFieldNo <> 0) then
             exit;
         //Specifies the Sales Price over Customer Price Group to departure location and with order date
-        "Unit Price" := BETFNSalesPriceCalcMgt.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, "Item No.", "Variant Code", "Location Code", "Order Date");
+        "Unit Price" := BETFNSalesPriceCalcMgt.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, "Item No.", "Variant Code", "Location Code", '', "Order Date");
 
         GeneralLedgerSetup.Get();
         GeneralLedgerSetup.TestField("Amount Rounding Precision");

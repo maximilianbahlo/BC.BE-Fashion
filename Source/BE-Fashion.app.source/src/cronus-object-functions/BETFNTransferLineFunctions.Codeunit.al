@@ -71,6 +71,13 @@ codeunit 5079406 "BET FN Transfer Line Functions"
 
     end;
 
+    procedure CalcGrossSalesPriceForUnitOfMeasureCode(var TransferLine: Record "Transfer Line"; var xTransferLine: Record "Transfer Line")
+    begin
+        // #todo all other calls of CalcGrossSalesPrices_FN should be refactored to own functions as well
+        if (xTransferLine."Unit of Measure Code" <> TransferLine."Unit of Measure Code") then
+            CalcGrossSalesPrices_FN(TransferLine);
+    end;
+
     procedure OnAfterValidateVariantCode_FN(var Rec: Record "Transfer Line"; var xRec: Record "Transfer Line")
     var
         ItemVariant_LT: Record "Item Variant";
@@ -419,11 +426,10 @@ codeunit 5079406 "BET FN Transfer Line Functions"
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
     begin
         // beterna CLI 02.08.19 aus TAB5741 Transfer Line
-        TransferLine_PT.Validate(TransferLine_PT."BET FN New Gross Sales Pr LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, TransferLine_PT."Item No.", TransferLine_PT."Variant Code", TransferLine_PT."Transfer-to Code", TransferLine_PT."Shipment Date"));
+        TransferLine_PT.Validate(TransferLine_PT."BET FN New Gross Sales Pr LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, TransferLine_PT."Item No.", TransferLine_PT."Variant Code", TransferLine_PT."Transfer-to Code", TransferLine_PT."Unit of Measure Code", TransferLine_PT."Shipment Date"));
 
         if TransferLine_PT."In-Transit Code" <> '' then
-            TransferLine_PT.Validate(TransferLine_PT."BET FN Transit Gs Sales Pr LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, TransferLine_PT."Item No.", TransferLine_PT."Variant Code", TransferLine_PT."In-Transit Code", TransferLine_PT."Shipment Date"));
-
+            TransferLine_PT.Validate(TransferLine_PT."BET FN Transit Gs Sales Pr LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, TransferLine_PT."Item No.", TransferLine_PT."Variant Code", TransferLine_PT."In-Transit Code", TransferLine_PT."Unit of Measure Code", TransferLine_PT."Shipment Date"));
     end;
 
     procedure ShowReclasDimensions_FN(var TransferLine_PT: Record "Transfer Line")

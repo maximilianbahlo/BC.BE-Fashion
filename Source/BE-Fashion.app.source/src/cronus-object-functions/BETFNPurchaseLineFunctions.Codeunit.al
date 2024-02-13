@@ -105,6 +105,12 @@ codeunit 5079403 "BET FN Purchase Line Functions"
             exit(false);
     end;
 
+    procedure CalcGrossSalesPriceForUnitofMeasureCode(var PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line"; CurrFieldNo: Integer)
+    begin
+        if (xPurchaseLine."Unit of Measure Code" <> PurchaseLine."Unit of Measure Code") and (PurchaseLine.Type = PurchaseLine.Type::Item) then
+            CalcGrossSalesPrice_FN(PurchaseLine);
+    end;
+
     procedure CalcGrossSalesPriceForDirectUnitCost(var PurchaseLine_PT: Record "Purchase Line"; CurrFieldNo: Integer)
     begin
         // beterna SKe 16.01.2020
@@ -118,7 +124,8 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
     begin
         // Calc Gross Sales Price
-        PurchaseLine_PT.Validate(PurchaseLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(PurchaseLine_PT.Type, PurchaseLine_PT."No.", PurchaseLine_PT."Variant Code", PurchaseLine_PT."Location Code", PurchaseLine_PT."Expected Receipt Date"));
+        if xPurchaseLine_PT."Variant Code" <> PurchaseLine_PT."Variant Code" then
+            PurchaseLine_PT.Validate(PurchaseLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(PurchaseLine_PT.Type, PurchaseLine_PT."No.", PurchaseLine_PT."Variant Code", PurchaseLine_PT."Location Code", PurchaseLine_PT."Unit of Measure Code", PurchaseLine_PT."Expected Receipt Date"));
     end;
 
     procedure CalcGrossSalesPrice_FN(var PurchaseLine_PT: Record "Purchase Line")
@@ -132,6 +139,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                                                                                                                        PurchaseLine_PT."No.",
                                                                                                                        PurchaseLine_PT."Variant Code",
                                                                                                                        PurchaseLine_PT."Location Code",
+                                                                                                                       PurchaseLine_PT."Unit of Measure Code",
                                                                                                                        PurchaseLine_PT."Expected Receipt Date"));
     end;
 
@@ -838,7 +846,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         // beterna SKe 17.01.2020
         // Get() Gross Sales Price for Expected Receipt Date
         if xPurchaseLine_PT."Expected Receipt Date" <> PurchaseLine_PT."Expected Receipt Date" then
-            PurchaseLine_PT.Validate(PurchaseLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(PurchaseLine_PT.Type, PurchaseLine_PT."No.", PurchaseLine_PT."Variant Code", PurchaseLine_PT."Location Code", PurchaseLine_PT."Expected Receipt Date"));
+            PurchaseLine_PT.Validate(PurchaseLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(PurchaseLine_PT.Type, PurchaseLine_PT."No.", PurchaseLine_PT."Variant Code", PurchaseLine_PT."Location Code", PurchaseLine_PT."Unit of Measure Code", PurchaseLine_PT."Expected Receipt Date"));
     end;
 
     procedure CalcGrossSalesPrice(var PurchaseLine_PT: Record "Purchase Line"; xPurchaseLine_PT: Record "Purchase Line")
@@ -847,7 +855,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     begin
         // beterna SKe 17.01.2020
         // Get() Gross Sales Price
-        PurchaseLine_PT.Validate(PurchaseLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(PurchaseLine_PT.Type, PurchaseLine_PT."No.", PurchaseLine_PT."Variant Code", PurchaseLine_PT."Location Code", PurchaseLine_PT."Expected Receipt Date"));
+        PurchaseLine_PT.Validate(PurchaseLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(PurchaseLine_PT.Type, PurchaseLine_PT."No.", PurchaseLine_PT."Variant Code", PurchaseLine_PT."Location Code", PurchaseLine_PT."Unit of Measure Code", PurchaseLine_PT."Expected Receipt Date"));
     end;
 
     procedure CalcGrossSalesPriceForLocationCode(var PurchaseLine_PT: Record "Purchase Line"; xPurchaseLine_PT: Record "Purchase Line")
@@ -858,7 +866,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         // Get() Gross Sales Price for Location
         //
         if xPurchaseLine_PT."Location Code" <> PurchaseLine_PT."Location Code" then
-            PurchaseLine_PT.Validate(PurchaseLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(PurchaseLine_PT.Type, PurchaseLine_PT."No.", PurchaseLine_PT."Variant Code", PurchaseLine_PT."Location Code", PurchaseLine_PT."Expected Receipt Date"));
+            PurchaseLine_PT.Validate(PurchaseLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN(PurchaseLine_PT.Type, PurchaseLine_PT."No.", PurchaseLine_PT."Variant Code", PurchaseLine_PT."Location Code", PurchaseLine_PT."Unit of Measure Code", PurchaseLine_PT."Expected Receipt Date"));
     end;
 
     procedure CopyFromItem_FN(var PurchLine: Record "Purchase Line"; Item: Record Item)
@@ -1181,7 +1189,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     procedure FillBETFNVendorItemNo(var PurchaseLine: Record "Purchase Line")
     begin
         if not PurchaseLine.IsTemporary() then
-          PurchaseLine.Validate("BET FN Vendor Item No.", PurchaseLine."Vendor Item No.");
+            PurchaseLine.Validate("BET FN Vendor Item No.", PurchaseLine."Vendor Item No.");
     end;
 
     local procedure GetPurchHeader(var PurchaseLine_PT: Record "Purchase Line"; var PurchHeader_PT: Record "Purchase Header")

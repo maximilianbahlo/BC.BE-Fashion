@@ -257,15 +257,20 @@ codeunit 5407826 "BET FN T37SalesLineEH"
             SalesLineFunctions_LC.CalcUnitCostConsignment(Rec);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnAfterValidateEvent, 'Unit of Measure', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnAfterValidateEvent, 'Unit of Measure Code', false, false)]
     local procedure OnAfterValidateUnitOfMeasureCode_FN(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
     var
-        ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
+        BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
+        BETFNSalesPriceCalcFuncs: Codeunit "BET FN Sales Price Calc Funcs";
     begin
         if not Rec.IsTemporary() then
             // [intercompany] Check if action is allowed for linked IC document
-            ICPostingMgt_LC.SalesLineCheckChange(Rec, CurrFieldNo);
+            BETFNIntercompanyPostMgt.SalesLineCheckChange(Rec, CurrFieldNo);
+
+        // [price-calculation] Calc. Gross Sale Price.
+        BETFNSalesPriceCalcFuncs.CalcGrossSalesPriceForUnitOfMeasureCode(Rec, xRec);
     end;
+
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnAfterUpdateAmounts, '', false, false)]
     local procedure OnAfterUpdateAmounts_FN(var SalesLine: Record "Sales Line"; var xSalesLine: Record "Sales Line"; CurrentFieldNo: Integer)

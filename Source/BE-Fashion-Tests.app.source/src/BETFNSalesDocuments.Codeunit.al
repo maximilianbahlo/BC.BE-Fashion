@@ -2641,6 +2641,336 @@ codeunit 92003 "BET FN Sales Documents"
         LibraryPriceCalculation.DisableExtendedPriceCalculation();
     end;
 
+    [Test]
+    procedure GrossSalesPriceLCYWithDifferentUnitOfMeasures()
+    var
+        BETFNOrderType: Record "BET FN Order Type";
+        Customer: Record Customer;
+        CustomerPriceGroup: Record "Customer Price Group";
+        Item: Record Item;
+        ItemUnitOfMeasureQty3: Record "Item Unit of Measure";
+        ItemVariant: Record "Item Variant";
+        Location: Record Location;
+        PriceListHeader: Record "Price List Header";
+        PriceListLine: Record "Price List Line";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        ValueEntry: Record "Value Entry";
+        BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
+        PostedSaleInvoiceNo: Code[20];
+        NullGuid: Guid;
+        NextLineNo: Integer;
+        OrderTypeCodeRandom: Code[10];
+    begin
+        // SKe 12.02.2024
+        // [FEATURE] [price-calculation]
+        // [SCENARIO] #29558 Post two sales with different unit of measures. Check if Gross Sales Price LCY has been posted correctly to value entries.
+
+        Initialize();
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
+
+        // [GIVEN] Create item and add unit of measure in addition to base unit of measure.
+        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
+        LibraryInventory.CreateItemUnitOfMeasureCode(ItemUnitOfMeasureQty3, Item."No.", 3);
+
+        // [GIVEN] Create location and add customer price group
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
+        LibrarySales.CreateCustomerPriceGroup(CustomerPriceGroup);
+        CustomerPriceGroup.Validate("Price Includes VAT", true);
+        CustomerPriceGroup.Modify();
+        Location."BET FN Location Price Group" := CustomerPriceGroup.Code;
+        Location.Modify();
+
+        // [GIVEN] Create sales prices within the customer price group for base unit of measure and the additional UoM with quantity = 3
+        BETFNHelpersPriceCalc.CreatePriceListHeader(PriceListHeader,
+                                        '', // Description
+                                        PriceListHeader."Source Group"::Customer, // SourceGroup
+                                        PriceListHeader."Source Type"::"Customer Price Group", // SourceType
+                                        CustomerPriceGroup.Code, // SourceNo
+                                        PriceListHeader."Price Type"::Sale, // PriceType
+                                        CustomerPriceGroup."BET FN Currency Code", // CurrencyCode
+                                        WorkDate(), // StartingDate
+                                        WorkDate(), // EndingDate
+                                        PriceListHeader.Status::Active, // PriceStatus
+                                        PriceListHeader."Amount Type"::Price, //PriceAmountType
+                                        false,
+                                        Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+                                        '', // BET FN Source No
+                                        0, // BET FN Source Line No
+                                        NullGuid, // BET FN Source ID
+                                        false);
+        PriceListHeader."Price Includes VAT" := true;
+        PriceListHeader.Modify();
+
+        // create price list line for base unit of measure.
+        // unit price: 49.95
+        // Suggested Retail Price: 49.95
+        NextLineNo := 0;
+        BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine, // PriceListLine
+        NextLineNo, // LineNo
+        PriceListHeader.Code, // PriceListCode
+        PriceListHeader."Price Type", // PriceType
+        PriceListHeader."Source Type", // SourceType
+        PriceListHeader."Parent Source No.", // ParentSourceNo
+        PriceListHeader."Source No.", // SourceNo
+        PriceListHeader."Amount Type", // AmountType
+        PriceListLine."Asset Type"::Item, // AssetType
+        Item."No.", // AssetNo
+        ItemVariant.Code, // VariantCode
+        PriceListHeader."Starting Date", // StartingDate
+        PriceListHeader."Ending Date", // EndingDate 
+        49.95, // LineValue (Unit Price)
+        0,  // DiscountValue (Line Discount)
+        PriceListHeader.Status,
+        '', // Currency Code
+        Item."Base Unit of Measure", // Unit of Measure Code
+        49.95, // Suggested Retail Price
+        CustomerPriceGroup."Price Includes VAT",
+        Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+        '', // BET FN Source No
+        0, // BET FN Source Line No
+        NullGuid // BET FN Source ID
+        );
+
+        // create price list line for base unit of measure.
+        // unit price: 129.95
+        // Suggested Retail Price: 129.95
+        BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine, // PriceListLine
+        NextLineNo, // LineNo
+        PriceListHeader.Code, // PriceListCode
+        PriceListHeader."Price Type", // PriceType
+        PriceListHeader."Source Type", // SourceType
+        PriceListHeader."Parent Source No.", // ParentSourceNo
+        PriceListHeader."Source No.", // SourceNo
+        PriceListHeader."Amount Type", // AmountType
+        PriceListLine."Asset Type"::Item, // AssetType
+        Item."No.", // AssetNo
+        ItemVariant.Code, // VariantCode
+        PriceListHeader."Starting Date", // StartingDate
+        PriceListHeader."Ending Date", // EndingDate 
+        129.95, // LineValue (Unit Price)
+        0,  // DiscountValue (Line Discount)
+        PriceListHeader.Status,
+        '', // Currency Code
+        ItemUnitOfMeasureQty3.Code, // Unit of Measure Code
+        129.95, // Suggested Retail Price
+        CustomerPriceGroup."Price Includes VAT",
+        Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+        '', // BET FN Source No
+        0, // BET FN Source Line No
+        NullGuid // BET FN Source ID
+        );
+
+        // [GIVEN] Create a new customer for given customer price group
+        Customer.Get(BETFNLibrarySales.CreateCustomerNo());
+        Customer.Validate("Customer Price Group", CustomerPriceGroup.Code);
+        Customer.validate("Customer Posting Group", 'INLAND');
+        // Customer."Prices Including VAT" := true;
+        Customer.Modify();
+
+        // [GIVEN] Create sales order for given item and location. One sales line for each unit of measure (base and qty = 3)
+        OrderTypeCodeRandom := LibraryUtility.GenerateRandomCode(BETFNOrderType.FieldNo("Code"), Database::"BET FN Order Type");
+        BETFNLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, OrderTypeCodeRandom, '', false, false);
+        SalesHeader.SetHideValidationDialog(true);
+        LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::Order, Customer."No.");
+        SalesHeader.Validate("BET FN Order Type Variable", BETFNOrderType.Code);
+        SalesHeader.Validate("Location Code", Location.Code);
+        SalesHeader.Modify();
+
+        // [GIVEN] Create Sales Line with base unit of measure.
+        LibrarySales.CreateSalesLine(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", 1);
+        SalesLine.Validate("Variant Code", '1');
+        SalesLine.Modify();
+        SalesLine.TestField("Unit of Measure Code", Item."Base Unit of Measure");
+        SalesLine.TestField("Unit Price", 49.95);
+        SalesLine.TestField("BET FN Gross Sales Price LCY", 49.95);
+
+        // [GIVEN] Create Sales Line with additional unit of measure qty = 3.
+        Clear(SalesLine);
+        LibrarySales.CreateSalesLine(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", 1);
+        SalesLine.Validate("Variant Code", '1');
+        SalesLine.Validate("Unit of Measure Code", ItemUnitOfMeasureQty3.Code);
+        SalesLine.Modify();
+        SalesLine.TestField("Unit Price", 129.95);
+        SalesLine.TestField("BET FN Gross Sales Price LCY", 129.95);
+
+        // [WHEN] Ship & invoice
+        PostedSaleInvoiceNo := LibrarySales.PostSalesDocument(SalesHeader, true, true);
+
+        // [THEN] 
+        ValueEntry.Reset();
+        ValueEntry.SetRange("Document No.", PostedSaleInvoiceNo);
+        ValueEntry.SetRange("Document Line No.", 10000); // first sales order line
+        ValueEntry.FindFirst();
+        Assert.AreEqual(49.95, ValueEntry."BET FN Gross Sales Price LCY", 'Gross Sales Price LCY not equal');
+
+        ValueEntry.Reset();
+        ValueEntry.SetRange("Document No.", PostedSaleInvoiceNo);
+        ValueEntry.SetRange("Document Line No.", 20000); // second sales order line
+        ValueEntry.FindFirst();
+        Assert.AreEqual(129.95, ValueEntry."BET FN Gross Sales Price LCY", 'Gross Sales Price LCY not equal');
+
+        // teardown
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
+    end;
+
+    [Test]
+    procedure CreateSalesOrderCheckGrossSalesPriceLCYUpdate()
+    var
+        BETFNOrderType: Record "BET FN Order Type";
+        Customer: Record Customer;
+        CustomerPriceGroup: Record "Customer Price Group";
+        Item: Record Item;
+        ItemUnitOfMeasureQty3: Record "Item Unit of Measure";
+        ItemVariant: Record "Item Variant";
+        Location: Record Location;
+        PriceListHeader: Record "Price List Header";
+        PriceListLine: Record "Price List Line";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
+        OrderTypeCodeRandom: Code[10];
+        NullGuid: Guid;
+        NextLineNo: Integer;
+    begin
+        // SKe 12.02.2024
+        // [FEATURE] [price-calculation]
+        // [SCENARIO] #29558 Create a sales order. Update the unit of measure code. Check if "BET FN Gross Sales Price LCY" has been updated.
+
+        Initialize();
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
+
+        // [GIVEN] Create item and add unit of measure in addition to base unit of measure.
+        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
+        LibraryInventory.CreateItemUnitOfMeasureCode(ItemUnitOfMeasureQty3, Item."No.", 3);
+
+        // [GIVEN] Create location and add customer price group
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
+        LibrarySales.CreateCustomerPriceGroup(CustomerPriceGroup);
+        CustomerPriceGroup.Validate("Price Includes VAT", true);
+        CustomerPriceGroup.Modify();
+        Location."BET FN Location Price Group" := CustomerPriceGroup.Code;
+        Location.Modify();
+
+        // [GIVEN] Create sales prices within the customer price group for base unit of measure and the additional UoM with quantity = 3
+        BETFNHelpersPriceCalc.CreatePriceListHeader(PriceListHeader,
+                                        '', // Description
+                                        PriceListHeader."Source Group"::Customer, // SourceGroup
+                                        PriceListHeader."Source Type"::"Customer Price Group", // SourceType
+                                        CustomerPriceGroup.Code, // SourceNo
+                                        PriceListHeader."Price Type"::Sale, // PriceType
+                                        CustomerPriceGroup."BET FN Currency Code", // CurrencyCode
+                                        WorkDate(), // StartingDate
+                                        WorkDate(), // EndingDate
+                                        PriceListHeader.Status::Active, // PriceStatus
+                                        PriceListHeader."Amount Type"::Price, //PriceAmountType
+                                        false,
+                                        Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+                                        '', // BET FN Source No
+                                        0, // BET FN Source Line No
+                                        NullGuid, // BET FN Source ID
+                                        false);
+        PriceListHeader."Price Includes VAT" := true;
+        PriceListHeader.Modify();
+
+        // create price list line for base unit of measure.
+        // unit price: 49.95
+        // Suggested Retail Price: 49.95
+        NextLineNo := 0;
+        BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine, // PriceListLine
+        NextLineNo, // LineNo
+        PriceListHeader.Code, // PriceListCode
+        PriceListHeader."Price Type", // PriceType
+        PriceListHeader."Source Type", // SourceType
+        PriceListHeader."Parent Source No.", // ParentSourceNo
+        PriceListHeader."Source No.", // SourceNo
+        PriceListHeader."Amount Type", // AmountType
+        PriceListLine."Asset Type"::Item, // AssetType
+        Item."No.", // AssetNo
+        ItemVariant.Code, // VariantCode
+        PriceListHeader."Starting Date", // StartingDate
+        PriceListHeader."Ending Date", // EndingDate 
+        49.95, // LineValue (Unit Price)
+        0,  // DiscountValue (Line Discount)
+        PriceListHeader.Status,
+        '', // Currency Code
+        Item."Base Unit of Measure", // Unit of Measure Code
+        49.95, // Suggested Retail Price
+        CustomerPriceGroup."Price Includes VAT",
+        Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+        '', // BET FN Source No
+        0, // BET FN Source Line No
+        NullGuid // BET FN Source ID
+        );
+
+        // create price list line for base unit of measure.
+        // unit price: 129.95
+        // Suggested Retail Price: 129.95
+        BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine, // PriceListLine
+        NextLineNo, // LineNo
+        PriceListHeader.Code, // PriceListCode
+        PriceListHeader."Price Type", // PriceType
+        PriceListHeader."Source Type", // SourceType
+        PriceListHeader."Parent Source No.", // ParentSourceNo
+        PriceListHeader."Source No.", // SourceNo
+        PriceListHeader."Amount Type", // AmountType
+        PriceListLine."Asset Type"::Item, // AssetType
+        Item."No.", // AssetNo
+        ItemVariant.Code, // VariantCode
+        PriceListHeader."Starting Date", // StartingDate
+        PriceListHeader."Ending Date", // EndingDate 
+        129.95, // LineValue (Unit Price)
+        0,  // DiscountValue (Line Discount)
+        PriceListHeader.Status,
+        '', // Currency Code
+        ItemUnitOfMeasureQty3.Code, // Unit of Measure Code
+        129.95, // Suggested Retail Price
+        CustomerPriceGroup."Price Includes VAT",
+        Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
+        '', // BET FN Source No
+        0, // BET FN Source Line No
+        NullGuid // BET FN Source ID
+        );
+
+        // [GIVEN] Create a new customer for given customer price group
+        Customer.Get(BETFNLibrarySales.CreateCustomerNo());
+        Customer.Validate("Customer Price Group", CustomerPriceGroup.Code);
+        Customer.validate("Customer Posting Group", 'INLAND');
+        // Customer."Prices Including VAT" := true;
+        Customer.Modify();
+
+        // [GIVEN] Create sales order for given item and location. One sales line for each unit of measure (base and qty = 3)
+        OrderTypeCodeRandom := LibraryUtility.GenerateRandomCode(BETFNOrderType.FieldNo("Code"), Database::"BET FN Order Type");
+        BETFNLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, OrderTypeCodeRandom, '', false, false);
+        SalesHeader.SetHideValidationDialog(true);
+        LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::Order, Customer."No.");
+        SalesHeader.Validate("BET FN Order Type Variable", BETFNOrderType.Code);
+        SalesHeader.Validate("Location Code", Location.Code);
+        SalesHeader.Modify();
+
+        // [GIVEN] Create Sales Line with base unit of measure.
+        LibrarySales.CreateSalesLine(SalesLine, SalesHeader, SalesLine.Type::Item, Item."No.", 1);
+        SalesLine.Validate("Variant Code", '1');
+        SalesLine.Modify();
+        SalesLine.TestField("Unit of Measure Code", Item."Base Unit of Measure");
+        SalesLine.TestField("Unit Price", 49.95);
+        SalesLine.TestField("BET FN Gross Sales Price LCY", 49.95);
+
+        // [WHEN] Update unit of measure
+        SalesLine.Validate("Unit of Measure Code", ItemUnitOfMeasureQty3.Code);
+        SalesLine.Modify();
+
+        // [THEN] Check if "BET FN Gross Sales Price LCY" has been updated
+        Assert.AreEqual(129.95, SalesLine."BET FN Gross Sales Price LCY", 'Gross Sales Price LCY not equal');
+
+        // teardown
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
+    end;
+
     #region helpers
 
     local procedure ReleaseWarehouseDocument(DocumentNo: Code[20]): Code[20]

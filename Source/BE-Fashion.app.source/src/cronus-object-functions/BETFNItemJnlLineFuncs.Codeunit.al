@@ -375,10 +375,10 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         if ItemJournalLine_PT."Item No." = '' then
             exit;
         // ... beterna BL 30.07.2018
-        ItemJournalLine_PT.Validate(ItemJournalLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, ItemJournalLine_PT."Item No.", ItemJournalLine_PT."Variant Code", ItemJournalLine_PT."Location Code", ItemJournalLine_PT."Posting Date"));
+        ItemJournalLine_PT.Validate(ItemJournalLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, ItemJournalLine_PT."Item No.", ItemJournalLine_PT."Variant Code", ItemJournalLine_PT."Location Code", ItemJournalLine_PT."Unit of Measure Code", ItemJournalLine_PT."Posting Date"));
 
         if ItemJournalLine_PT."Entry Type" = ItemJournalLine_PT."Entry Type"::Transfer then
-            ItemJournalLine_PT.Validate(ItemJournalLine_PT."BET FN New Gross Sales Pr LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, ItemJournalLine_PT."Item No.", ItemJournalLine_PT."Variant Code", ItemJournalLine_PT."New Location Code", ItemJournalLine_PT."Posting Date"));
+            ItemJournalLine_PT.Validate(ItemJournalLine_PT."BET FN New Gross Sales Pr LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, ItemJournalLine_PT."Item No.", ItemJournalLine_PT."Variant Code", ItemJournalLine_PT."New Location Code", ItemJournalLine_PT."Unit of Measure Code", ItemJournalLine_PT."Posting Date"));
     end;
 
     [Obsolete('#27354 Pending removal - procedure will be deleted in future updates', '22.5')]
@@ -543,6 +543,12 @@ codeunit 5079407 "BET FN Item Jnl Line Funcs"
         // beterna SKe 28.01.2020
         if xItemJnlLine_PT."New Location Code" <> ItemJnlLine_PT."New Location Code" then
             CalcGrossSalesPrices_FN(ItemJnlLine_PT);
+    end;
+
+    procedure CalcGrossSalesPricesForUnitOfMeasureCode(var ItemJournalLine: Record "Item Journal Line"; var xItemJournalLine: Record "Item Journal Line");
+    begin
+        if xItemJournalLine."Unit Of Measure Code" <> ItemJournalLine."Unit Of Measure Code" then
+            CalcGrossSalesPrices_FN(ItemJournalLine);
     end;
 
     procedure CalcUnitCostConsignment(var ItemJnlLine: Record "Item Journal Line"; var IsHandled: Boolean)

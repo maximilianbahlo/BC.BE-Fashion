@@ -173,11 +173,13 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     /// <param name="SourceNo"></param>
     /// <param name="ItemVariantCode"></param>
     /// <param name="LocationCode"></param>
+    /// <param name="UnitOfMeasureCode"></param>
     /// <param name="PriceDate"></param>
     /// <returns></returns>
     procedure GetGrossSalesPriceForLocation_FN(SalesLineType: Enum "Sales Line Type"; SourceNo: Code[20];
                                                                  ItemVariantCode: Code[10];
                                                                  LocationCode: Code[10];
+                                                                 UnitOfMeasureCode: Code[10];
                                                                  PriceDate: Date): Decimal
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
@@ -224,10 +226,29 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
                     CustomerPriceGroup.TestField("BET FN Currency Code", '');
 
                     Clear(SalesLine);
-                    BETFNSalesPriceCalcFuncs.GetSalesPrice_FN(SalesLine, '', SourceNo, ItemVariant, '', CustomerPriceGroup."BET FN Currency Code", '', CustomerPriceGroup.Code, PriceDate);
+                    BETFNSalesPriceCalcFuncs.GetSalesPrice_FN(SalesLine, '', SourceNo, ItemVariant, UnitOfMeasureCode, CustomerPriceGroup."BET FN Currency Code", '', CustomerPriceGroup.Code, PriceDate);
                     exit(SalesLine."Unit Price");
                 end;
         end;
+    end;
+
+    /// <summary>
+    /// Brutto VK-Preis (MW) Ermittlung für übergebene Parameter.
+    /// Aus COD7000 "Sales Price Calc. Mgt."
+    /// </summary>
+    /// <param name="SalesLineType"></param>
+    /// <param name="SourceNo"></param>
+    /// <param name="ItemVariantCode"></param>
+    /// <param name="LocationCode"></param>
+    /// <param name="PriceDate"></param>
+    /// <returns></returns>
+    [Obsolete('#29558 replaced by GetGrossSalesPriceForLocation_FN with additional parameter UnitOfMeasure', '23.4.')]
+    procedure GetGrossSalesPriceForLocation_FN(SalesLineType: Enum "Sales Line Type"; SourceNo: Code[20];
+                                                                 ItemVariantCode: Code[10];
+                                                                 LocationCode: Code[10];
+                                                                 PriceDate: Date): Decimal
+    begin
+        exit(GetGrossSalesPriceForLocation_FN(SalesLineType, SourceNo, ItemVariantCode, LocationCode, '', PriceDate));
     end;
 
     #endregion v16
@@ -275,7 +296,7 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     procedure CalcGrossSalesPriceForLocationCode(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line")
     begin
         if xSalesLine."Location Code" <> SalesLine."Location Code" then
-            SalesLine.Validate(SalesLine."BET FN Gross Sales Price LCY", GetGrossSalesPriceForLocation_FN(SalesLine.Type, SalesLine."No.", SalesLine."Variant Code", SalesLine."Location Code", SalesLine."Shipment Date"));
+            SalesLine.Validate(SalesLine."BET FN Gross Sales Price LCY", GetGrossSalesPriceForLocation_FN(SalesLine.Type, SalesLine."No.", SalesLine."Variant Code", SalesLine."Location Code", SalesLine."Unit of Measure Code", SalesLine."Shipment Date"));
     end;
 
     /// <summary>
@@ -285,7 +306,7 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     begin
         // beterna SKe 10.09.2019
         if xSalesLine."Shipment Date" <> SalesLine."Shipment Date" then
-            SalesLine.Validate(SalesLine."BET FN Gross Sales Price LCY", GetGrossSalesPriceForLocation_FN(SalesLine.Type, SalesLine."No.", SalesLine."Variant Code", SalesLine."Location Code", SalesLine."Shipment Date"));
+            SalesLine.Validate(SalesLine."BET FN Gross Sales Price LCY", GetGrossSalesPriceForLocation_FN(SalesLine.Type, SalesLine."No.", SalesLine."Variant Code", SalesLine."Location Code", SalesLine."Unit of Measure Code", SalesLine."Shipment Date"));
     end;
 
     /// <summary>
@@ -294,7 +315,8 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     procedure CalcGrossSalesPriceForVariantCode(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line")
     begin
         // beterna SKe 10.09.2019
-        SalesLine.Validate(SalesLine."BET FN Gross Sales Price LCY", GetGrossSalesPriceForLocation_FN(SalesLine.Type, SalesLine."No.", SalesLine."Variant Code", SalesLine."Location Code", SalesLine."Shipment Date"));
+        if xSalesLine."Variant Code" <> SalesLine."Variant Code" then
+            SalesLine.Validate(SalesLine."BET FN Gross Sales Price LCY", GetGrossSalesPriceForLocation_FN(SalesLine.Type, SalesLine."No.", SalesLine."Variant Code", SalesLine."Location Code", SalesLine."Unit of Measure Code", SalesLine."Shipment Date"));
     end;
 
     /// <summary>
@@ -303,7 +325,18 @@ codeunit 5138715 "BET FN Sales Price Calc Funcs"
     procedure CalcGrossSalesPriceForItemNo(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line")
     begin
         // beterna SKe 10.09.2019
-        SalesLine.Validate(SalesLine."BET FN Gross Sales Price LCY", GetGrossSalesPriceForLocation_FN(SalesLine.Type, SalesLine."No.", SalesLine."Variant Code", SalesLine."Location Code", SalesLine."Shipment Date"))
+        if (xSalesLine."No." <> SalesLine."No.") and (SalesLine.Type = SalesLine.Type::Item) then
+            SalesLine.Validate(SalesLine."BET FN Gross Sales Price LCY", GetGrossSalesPriceForLocation_FN(SalesLine.Type, SalesLine."No.", SalesLine."Variant Code", SalesLine."Location Code", SalesLine."Unit of Measure Code", SalesLine."Shipment Date"))
+    end;
+
+    /// <summary>
+    /// Get Gross Sales Price for standard items without variants.
+    /// </summary>
+    procedure CalcGrossSalesPriceForUnitOfMeasureCode(var SalesLine: Record "Sales Line"; xSalesLine: Record "Sales Line")
+    begin
+        // beterna SKe 10.09.2019
+        if xSalesLine."Unit of Measure Code" <> SalesLine."Unit of Measure Code" then
+            SalesLine.Validate(SalesLine."BET FN Gross Sales Price LCY", GetGrossSalesPriceForLocation_FN(SalesLine.Type, SalesLine."No.", SalesLine."Variant Code", SalesLine."Location Code", SalesLine."Unit of Measure Code", SalesLine."Shipment Date"))
     end;
 
     /// <summary>

@@ -401,6 +401,7 @@ codeunit 5594080 "BET FN Inventory Val. Mgt."
                                                                          InventoryValLine_PT."Item No.",
                                                                          InventoryValLine_PT."Variant Code",
                                                                          InventoryValLine_PT.Location,
+                                                                         '',
                                                                          InventoryValuation_PT."Reference Date"));
     end;
 

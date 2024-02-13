@@ -104,6 +104,18 @@ codeunit 5407872 "BET FN T5741TransferLineEH"
         TransferLineFunctions_LC.OnAfterValidateTransferToBinCode_FN(Rec, xRec);
     end;
 
+    [EventSubscriber(ObjectType::Table, Database::"Transfer Line", OnAfterValidateEvent, 'Unit Of Measure Code', false, false)]
+    local procedure OnAfterValidateUnitOfMeasureCode(var Rec: Record "Transfer Line"; var xRec: Record "Transfer Line")
+    var
+        TransferLineFunctions_LC: Codeunit "BET FN Transfer Line Functions";
+    begin
+        // [cronus-object-functions]
+        TransferLineFunctions_LC.OnAfterValidateVariantCode_FN(Rec, xRec);
+
+        // // [cronus-object-functions] Get Gross Sales Price for Location. - currently in Variant Code OnValidate()
+        // TransferLineFunctions_LC.CalcGrossSalesPriceForUnitOfMeasureCode(Rec, xRec);
+    end;
+
     [EventSubscriber(ObjectType::Table, Database::"Transfer Line", 'OnBeforeCheckWarehouse', '', false, false)]
     local procedure OnOnBeforeCheckWarehouse(TransferLine: Record "Transfer Line"; Location: Record Location; Receive: Boolean; var IsHandled: Boolean)
     var
@@ -127,5 +139,7 @@ codeunit 5407872 "BET FN T5741TransferLineEH"
         // [intercompany] Update Qty. to Receive = 0 only if not Direct Transfer
         BETFNICTransferOrder.UpdateWithWarehouseShipReceive(TransferLine, IsHandled);
     end;
+
+
 }
 

@@ -1112,6 +1112,23 @@ codeunit 92001 "BET FN Library - Inventory"
         BETFNShippingUnit.Insert(true);
     end;
 
+    /// <summary>
+    /// Returns Item UoM for given Qty. per Unit of Measure.
+    /// </summary>
+    /// <param name="ItemNo"></param>
+    /// <param name="QtyPerUoM"></param>
+    /// <returns>Item Unit Of Measure Code</returns>
+    procedure GetUOM(ItemNo: Code[20]; QtyPerUoM: Decimal): Code[10]
+    var
+        ItemUnitOfMeasure: Record "Item Unit of Measure";
+    begin
+        ItemUnitOfMeasure.Reset();
+        ItemUnitOfMeasure.SetRange("Item No.", ItemNo);
+        ItemUnitOfMeasure.SetRange("Qty. per Unit of Measure", QtyPerUoM);
+        ItemUnitOfMeasure.FindFirst();
+        exit(ItemUnitOfMeasure.Code);
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateFashionProperties(var Item: Record Item; var IsHandled: Boolean)
     begin

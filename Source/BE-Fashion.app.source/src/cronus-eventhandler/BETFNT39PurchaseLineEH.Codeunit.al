@@ -236,10 +236,14 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
     local procedure OnBeforeValidateUnitOfMeasureCode_FN(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
     var
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
+        BETFNPurchaseLineFunctions: Codeunit "BET FN Purchase Line Functions";
     begin
         if not Rec.IsTemporary() then
             // [intercompany] Check if action is allowed for linked IC document.
             ICPostingMgt_LC.PurchLineCheckChange(Rec, Rec.FieldNo(Rec."Unit of Measure Code"));
+
+        // [cronus-object-functions] Get Gross Sales Price for Location.
+        BETFNPurchaseLineFunctions.CalcGrossSalesPriceForUnitofMeasureCode(Rec, xRec, CurrFieldNo);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnBeforeValidateEvent, 'Location Code', false, false)]
