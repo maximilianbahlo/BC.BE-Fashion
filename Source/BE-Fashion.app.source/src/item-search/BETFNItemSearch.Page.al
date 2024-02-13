@@ -598,20 +598,25 @@ page 5407520 "BET FN Item Search"
         DivisionVisible := BETFNFashionCheckMgt.GetDivisionFieldVisibility(Page::"BET FN Item Search");
     end;
 
-    var
+    protected var
         ItemSearch_GT: Record "BET FN Item Search";
+        SearchOption_G: Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen";
+        ParaTallSmall_G: Code[10];
+        MaxNoOfEntries_G: Integer;
+        OnlyWithInventory_G: Boolean;
+        NoOfItems_G: Integer;
+
+    var
         BETFNItemSearchMgt: Codeunit "BET FN Item Search Mgt.";
         CalcAvailability_G: Boolean;
         CalcInventory_G: Boolean;
         DivisionVisible: Boolean;
         MainWaregroupVisible: Boolean;
-        OnlyWithInventory_G: Boolean;
+
         RespectTallSmall_G: Boolean;
-        ParaTallSmall_G: Code[10];
-        MaxNoOfEntries_G: Integer;
-        NoOfItems_G: Integer;
+
         ItemSearchLbl: Label 'Item Search';
-        SearchOption_G: Option "Nur ganzes Feld suchen","Am Beginn des Feldes","Teil des Feldinhaltes suchen";
+
 
     local procedure CopyFiltersFromPage()
     begin

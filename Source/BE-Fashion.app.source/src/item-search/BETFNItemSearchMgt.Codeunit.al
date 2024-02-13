@@ -350,6 +350,7 @@ codeunit 5079232 "BET FN Item Search Mgt."
             SearchTable_PT."Division Code" := Item_PT."BET FN Division";
             SearchTable_PT."Season Code" := Item_PT."BET FN Season";
             SearchTable_PT."Collection No." := Item_PT."BET FN Collection";
+            OnBeforeInsertItemSearch(SearchTable_PT, Item_PT);
             SearchTable_PT.Insert();
         end;
 
@@ -447,6 +448,8 @@ codeunit 5079232 "BET FN Item Search Mgt."
 
         if SearchTable_PT.GetFilter("Item Description Filter") <> '' then
             Item_LT.SetFilter(Description, GetFilterString(SearchTable_PT.GetFilter("Item Description Filter")));
+
+        OnAfterItemFilter(SearchTable_PT, Item_LT, SearchOption_G);
 
         Window_G.Update(4, FilteringItemsLbl);
         if Item_LT.FindSet() then begin
@@ -608,6 +611,17 @@ codeunit 5079232 "BET FN Item Search Mgt."
     begin
         MyNotification.Message := StrSubstNo(DocCreatedMsg, BETFNLabelPrintJobHeader.TableCaption(), DocumentNo);
         MyNotification.Send();
+    end;
+
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterItemFilter(var BETFNItemSearch: Record "BET FN Item Search"; var Item: Record Item; SearchOption: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertItemSearch(var BETFNItemSearch: Record "BET FN Item Search"; Item: Record Item)
+    begin
     end;
 
 }
