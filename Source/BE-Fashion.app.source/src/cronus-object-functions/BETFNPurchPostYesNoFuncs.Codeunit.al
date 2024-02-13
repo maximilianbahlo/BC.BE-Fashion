@@ -58,16 +58,21 @@ codeunit 5079451 "BET FN Purch Post Yes No Funcs"
     var
         ConfirmManagement: Codeunit "Confirm Management";
         Selection: Integer;
+        DefaultOption: Integer;
         PostConfirmQst: Label 'Do you want to post the %1?', Comment = '%1 = Document Type';
         ReceiveInvoiceQst: Label '&Receive,&Invoice,Receive &and Invoice';
         ShipInvoiceQst: Label '&Ship,&Invoice,Ship &and Invoice';
     begin
         // beterna CLI 13.05.19
         // analog CU 91 ConfirmPost().
+        DefaultOption := 3;
+
+        OnBeforeConfirmPost_FN(PurchaseHeader, DefaultOption);
+
         case PurchaseHeader."Document Type" of
             PurchaseHeader."Document Type"::Order:
                 begin
-                    Selection := StrMenu(ReceiveInvoiceQst, 3);
+                    Selection := StrMenu(ReceiveInvoiceQst, DefaultOption);
                     if Selection = 0 then
                         exit(false);
                     PurchaseHeader.Receive := Selection in [1, 3];
@@ -75,7 +80,7 @@ codeunit 5079451 "BET FN Purch Post Yes No Funcs"
                 end;
             PurchaseHeader."Document Type"::"Return Order":
                 begin
-                    Selection := StrMenu(ShipInvoiceQst, 3);
+                    Selection := StrMenu(ShipInvoiceQst, DefaultOption);
                     if Selection = 0 then
                         exit(false);
                     PurchaseHeader.Ship := Selection in [1, 3];
@@ -125,6 +130,11 @@ codeunit 5079451 "BET FN Purch Post Yes No Funcs"
         PurchPost.SetSuppressCommit(true);
         Result := PurchPost.Run(PurchaseHeader);
         IsHandled := true;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeConfirmPost_FN(var PurchaseHeader: Record "Purchase Header"; var DefaultOption: Integer)
+    begin
     end;
 }
 
