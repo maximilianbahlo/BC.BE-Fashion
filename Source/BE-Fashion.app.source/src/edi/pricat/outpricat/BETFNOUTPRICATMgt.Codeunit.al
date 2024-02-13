@@ -403,6 +403,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
                                               EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, OUTPRICATHeader_LT.FieldCaption("ID Receiver"));
         end;
+        OnAfterCheckEDIInfoInSalesHeader(EDIExportHandler_PT, SalesHeader_PT, EDIMgt_PC);
     end;
 
     local procedure CheckEDIInfoInSalesLine(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesLine_PT: Record "Sales Line"; SalesHeader_PT: Record "Sales Header"; EDIMgt_PC: Codeunit "BET FN EDI Mgt")
@@ -583,6 +584,7 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
             EDIMgt_PC.CreateAssignedErrorCode(Database::"BET FN EDI Export Handler", '', EDIExportHandler_PT."Entry No.",
                                               EDIErrorCodesSetup_LT."Error in Lines", ErrorText_L, OUTPRICATLine_LT.FieldCaption(Season));
         end;
+        OnAfterCheckEDIInfoInSalesLine(EDIExportHandler_PT, SalesLine_PT, SalesHeader_PT, EDIMgt_PC, EDIPartner_LT);
     end;
 
     procedure CreatePRICATFromSalesQuoteOrOrder(SalesHeader_PT: Record "Sales Header"; var EDIExportHandler_PT: Record "BET FN EDI Export Handler")
@@ -1070,6 +1072,16 @@ codeunit 5079456 "BET FN OUT PRICAT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnCreatePRICATLineSlsLnBeforePRICATModify(BETFNOUTPRICATHeader: Record "BET FN OUT PRICAT Header"; var BETFNOUTPRICATLine: Record "BET FN OUT PRICAT Line"; SalesLine: Record "Sales Line");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckEDIInfoInSalesLine(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesLine_PT: Record "Sales Line"; SalesHeader_PT: Record "Sales Header"; var EDIMgt_PC: Codeunit "BET FN EDI Mgt"; var EDIPartner_LT: Record "BET FN EDI Partner");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckEDIInfoInSalesHeader(var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; SalesHeader_PT: Record "Sales Header"; var EDIMgt_PC: Codeunit "BET FN EDI Mgt");
     begin
     end;
 }
