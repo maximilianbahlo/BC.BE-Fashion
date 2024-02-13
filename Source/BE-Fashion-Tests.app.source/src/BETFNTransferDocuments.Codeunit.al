@@ -834,7 +834,8 @@ codeunit 92011 "BET FN Transfer Documents"
     end;
 
     [Test]
-    procedure CreateSalesOrderCheckGrossSalesPriceLCYUpdate()
+    [HandlerFunctions('ConfirmHandler')]
+    procedure CheckGrossSalesPriceLCYUpdateInSalesOrder2()
     var
         CustomerPriceGroup: Record "Customer Price Group";
         Item: Record Item;
@@ -892,7 +893,7 @@ codeunit 92011 "BET FN Transfer Documents"
                                         CustomerPriceGroup."BET FN Currency Code", // CurrencyCode
                                         WorkDate(), // StartingDate
                                         WorkDate(), // EndingDate
-                                        PriceListHeader.Status::Active, // PriceStatus
+                                        PriceListHeader.Status::Draft, // PriceStatus
                                         PriceListHeader."Amount Type"::Price, //PriceAmountType
                                         false,
                                         Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
@@ -936,6 +937,7 @@ codeunit 92011 "BET FN Transfer Documents"
         // create price list line for base unit of measure.
         // unit price: 129.95
         // Suggested Retail Price: 129.95
+        Clear(PriceListLine);
         BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine, // PriceListLine
         NextLineNo, // LineNo
         PriceListHeader.Code, // PriceListCode
@@ -961,6 +963,9 @@ codeunit 92011 "BET FN Transfer Documents"
         0, // BET FN Source Line No
         NullGuid // BET FN Source ID
         );
+
+        PriceListHeader.Validate(Status, PriceListHeader.Status::Active);
+        PriceListHeader.Modify();
 
         // [GIVEN] Create transfer order for given item and location. One transfer line for each unit of measure (base and qty = 3)
         LibraryWarehouse.CreateTransferHeader(TransferHeader, FromLocation.Code, ToLocation.Code, InTransitLocation.Code);

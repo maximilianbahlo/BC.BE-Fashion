@@ -151,6 +151,7 @@ codeunit 92030 "BET FN Item Journal Line"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure CheckGrossSalesPriceLCYUpdateInItemJournalLine()
     var
         ItemJournalLine: Record "Item Journal Line";
@@ -196,7 +197,7 @@ codeunit 92030 "BET FN Item Journal Line"
                                         CustomerPriceGroup."BET FN Currency Code", // CurrencyCode
                                         WorkDate(), // StartingDate
                                         WorkDate(), // EndingDate
-                                        PriceListHeader.Status::Active, // PriceStatus
+                                        PriceListHeader.Status::Draft, // PriceStatus
                                         PriceListHeader."Amount Type"::Price, //PriceAmountType
                                         false,
                                         Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
@@ -240,6 +241,7 @@ codeunit 92030 "BET FN Item Journal Line"
         // create price list line for base unit of measure.
         // unit price: 129.95
         // Suggested Retail Price: 129.95
+        Clear(PriceListLine);
         BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine, // PriceListLine
         NextLineNo, // LineNo
         PriceListHeader.Code, // PriceListCode
@@ -265,6 +267,9 @@ codeunit 92030 "BET FN Item Journal Line"
         0, // BET FN Source Line No
         NullGuid // BET FN Source ID
         );
+
+        PriceListHeader.Validate(Status, PriceListHeader.Status::Active);
+        PriceListHeader.Modify();
 
         // [GIVEN] Create item journal line for given item and location. One item journal line each unit of measure (base and qty = 3)
         BETFNLibraryTransfer.CreateItemJrnl_FN(ItemJournalLine, ItemJournalLine."Entry Type"::Sale, Item."No.", 1);
@@ -295,6 +300,7 @@ codeunit 92030 "BET FN Item Journal Line"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure CheckGrossSalesPriceLCYUpdateInItemJournalLineTransfer()
     var
         ItemJournalLine: Record "Item Journal Line";
@@ -344,7 +350,7 @@ codeunit 92030 "BET FN Item Journal Line"
                                         CustomerPriceGroup."BET FN Currency Code", // CurrencyCode
                                         WorkDate(), // StartingDate
                                         WorkDate(), // EndingDate
-                                        PriceListHeader.Status::Active, // PriceStatus
+                                        PriceListHeader.Status::Draft, // PriceStatus
                                         PriceListHeader."Amount Type"::Price, //PriceAmountType
                                         false,
                                         Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
@@ -388,6 +394,7 @@ codeunit 92030 "BET FN Item Journal Line"
         // create price list line for base unit of measure.
         // unit price: 129.95
         // Suggested Retail Price: 129.95
+        Clear(PriceListLine);
         BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine, // PriceListLine
         NextLineNo, // LineNo
         PriceListHeader.Code, // PriceListCode
@@ -413,6 +420,9 @@ codeunit 92030 "BET FN Item Journal Line"
         0, // BET FN Source Line No
         NullGuid // BET FN Source ID
         );
+
+        PriceListHeader.Validate(Status, PriceListHeader.Status::Active);
+        PriceListHeader.Modify();
 
         // [GIVEN] Add stock to transfer-from location
         BETFNLibraryTransfer.CreateAndPostItemJrnlWithLocationAndCost_FN(ItemJournalLine."Entry Type"::"Positive Adjmt.", Item."No.", 10, 10, Location.Code, ItemVariant.Code);

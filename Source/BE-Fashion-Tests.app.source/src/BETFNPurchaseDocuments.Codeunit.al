@@ -1628,6 +1628,7 @@ codeunit 92005 "BET FN Purchase Documents"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure CheckGrossSalesPriceLCYUpdateInPurchaseOrder()
     var
         BETFNOrderType: Record "BET FN Order Type";
@@ -1678,7 +1679,7 @@ codeunit 92005 "BET FN Purchase Documents"
                                         CustomerPriceGroup."BET FN Currency Code", // CurrencyCode
                                         WorkDate(), // StartingDate
                                         WorkDate(), // EndingDate
-                                        PriceListHeader.Status::Active, // PriceStatus
+                                        PriceListHeader.Status::Draft, // PriceStatus
                                         PriceListHeader."Amount Type"::Price, //PriceAmountType
                                         false,
                                         Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
@@ -1722,6 +1723,7 @@ codeunit 92005 "BET FN Purchase Documents"
         // create price list line for base unit of measure.
         // unit price: 129.95
         // Suggested Retail Price: 129.95
+        Clear(PriceListLine);
         BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine, // PriceListLine
         NextLineNo, // LineNo
         PriceListHeader.Code, // PriceListCode
@@ -1747,6 +1749,9 @@ codeunit 92005 "BET FN Purchase Documents"
         0, // BET FN Source Line No
         NullGuid // BET FN Source ID
         );
+
+        PriceListHeader.Validate(Status, PriceListHeader.Status::Active);
+        PriceListHeader.Modify();
 
         // [GIVEN] Create a new vendor
         Vendor.Get(BETFNLibraryPurchase.CreateVendorNo());
@@ -1811,6 +1816,12 @@ codeunit 92005 "BET FN Purchase Documents"
     procedure PurchInvoicesPageHandler(var PurchaseInvoices: TestPage "Purchase Invoices")
     begin
         PurchaseInvoices.Close();
+    end;
+
+    [ConfirmHandler]
+    procedure ConfirmHandler(Question: Text[1024]; var Reply: Boolean)
+    begin
+        Reply := true;
     end;
 
     #endregion handlers

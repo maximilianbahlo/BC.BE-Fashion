@@ -2642,6 +2642,7 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
+    [HandlerFunctions('ConfirmHandler')]
     procedure GrossSalesPriceLCYWithDifferentUnitOfMeasures()
     var
         BETFNOrderType: Record "BET FN Order Type";
@@ -2692,7 +2693,7 @@ codeunit 92003 "BET FN Sales Documents"
                                         CustomerPriceGroup."BET FN Currency Code", // CurrencyCode
                                         WorkDate(), // StartingDate
                                         WorkDate(), // EndingDate
-                                        PriceListHeader.Status::Active, // PriceStatus
+                                        PriceListHeader.Status::Draft, // PriceStatus
                                         PriceListHeader."Amount Type"::Price, //PriceAmountType
                                         false,
                                         Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
@@ -2736,6 +2737,7 @@ codeunit 92003 "BET FN Sales Documents"
         // create price list line for base unit of measure.
         // unit price: 129.95
         // Suggested Retail Price: 129.95
+        Clear(PriceListLine);
         BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine, // PriceListLine
         NextLineNo, // LineNo
         PriceListHeader.Code, // PriceListCode
@@ -2761,6 +2763,9 @@ codeunit 92003 "BET FN Sales Documents"
         0, // BET FN Source Line No
         NullGuid // BET FN Source ID
         );
+
+        PriceListHeader.Validate(Status, PriceListHeader.Status::Active);
+        PriceListHeader.Modify();
 
         // [GIVEN] Create a new customer for given customer price group
         Customer.Get(BETFNLibrarySales.CreateCustomerNo());
@@ -2817,7 +2822,8 @@ codeunit 92003 "BET FN Sales Documents"
     end;
 
     [Test]
-    procedure CreateSalesOrderCheckGrossSalesPriceLCYUpdate()
+    [HandlerFunctions('ConfirmHandler')]
+    procedure CheckGrossSalesPriceLCYUpdateInSalesOrder()
     var
         BETFNOrderType: Record "BET FN Order Type";
         Customer: Record Customer;
@@ -2865,7 +2871,7 @@ codeunit 92003 "BET FN Sales Documents"
                                         CustomerPriceGroup."BET FN Currency Code", // CurrencyCode
                                         WorkDate(), // StartingDate
                                         WorkDate(), // EndingDate
-                                        PriceListHeader.Status::Active, // PriceStatus
+                                        PriceListHeader.Status::Draft, // PriceStatus
                                         PriceListHeader."Amount Type"::Price, //PriceAmountType
                                         false,
                                         Enum::"BET FN Price List Source Type"::" ", // BET FN Source Type
@@ -2909,6 +2915,7 @@ codeunit 92003 "BET FN Sales Documents"
         // create price list line for base unit of measure.
         // unit price: 129.95
         // Suggested Retail Price: 129.95
+        Clear(PriceListLine);
         BETFNHelpersPriceCalc.CreatePriceListLine(PriceListLine, // PriceListLine
         NextLineNo, // LineNo
         PriceListHeader.Code, // PriceListCode
@@ -2934,6 +2941,9 @@ codeunit 92003 "BET FN Sales Documents"
         0, // BET FN Source Line No
         NullGuid // BET FN Source ID
         );
+
+        PriceListHeader.Validate(Status, PriceListHeader.Status::Active);
+        PriceListHeader.Modify();
 
         // [GIVEN] Create a new customer for given customer price group
         Customer.Get(BETFNLibrarySales.CreateCustomerNo());
@@ -3089,6 +3099,12 @@ codeunit 92003 "BET FN Sales Documents"
     #endregion helpers
 
     #region handlers
+
+    [ConfirmHandler]
+    procedure ConfirmHandler(Question: Text[1024]; var Reply: Boolean)
+    begin
+        Reply := true;
+    end;
 
     [MessageHandler]
     procedure MessageHandler(Message: Text[1024])
