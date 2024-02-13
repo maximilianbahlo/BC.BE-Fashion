@@ -836,6 +836,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             EDIColourConversion_LT."Vendor Colour Text" := INPRICATLine_PT."Colour Description";
             EDIColourConversion_LT."Creation Date" := WorkDate();
             EDIColourConversion_LT."EDI Partner Code" := Vendor_LT."BET FN EDI Partner Code";
+            OnBeforeInsertEDIConversion(EDIColourConversion_LT, INPRICATLine_PT);
             EDIColourConversion_LT.Insert();
 
             // Ansatzpunkt, dass Kreditorenfarbe = int. Farbcode ist
@@ -2074,6 +2075,11 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateSalesPriceForNewVariantV16(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertEDIConversion(var EDIColourConversion_LT: Record "BET FN EDI Colour Conversion"; var INPRICATLine_PT: Record "BET FN IN PRICAT Line")
     begin
     end;
 }
