@@ -128,10 +128,14 @@ page 5594122 "BET FN Restacking Scan Reqs."
                 trigger OnAction()
                 var
                     RestackingScanRequest_LT: Record "BET FN Restacking Scan Request";
+                    BETFNRestackingScanReq: Report "BET FN Restacking Scan Req.";
                 begin
                     Clear(RestackingScanRequest_LT);
                     CurrPage.SetSelectionFilter(RestackingScanRequest_LT);
-                    Report.RunModal(Report::"BET FN Restacking Scan Req.", false, false, RestackingScanRequest_LT);
+                    BETFNRestackingScanReq.SetTableView(RestackingScanRequest_LT);
+                    BETFNRestackingScanReq.SetPrintQty(true);
+                    BETFNRestackingScanReq.UseRequestPage(false);
+                    BETFNRestackingScanReq.RunModal();
                 end;
             }
 

@@ -129,6 +129,8 @@ page 5594112 "BET FN Restacking List"
                     Clear(RestackingPrintScanRequest_LR);
                     RestackingScanRequest_LT.SetRange("Document No.", Rec."No.");
                     RestackingPrintScanRequest_LR.SetTableView(RestackingScanRequest_LT);
+                    RestackingPrintScanRequest_LR.SetPrintQty(true);
+                    RestackingPrintScanRequest_LR.UseRequestPage(false);
                     RestackingPrintScanRequest_LR.RunModal();
                 end;
             }
