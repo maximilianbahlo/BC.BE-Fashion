@@ -56,7 +56,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
     /// <param name="LocationFilter">Text[1024].</param>
     /// <param name="SizeFilter">Text[1024].</param>
     /// <param name="ItemNo2Filter">Text[1024].</param>
-    procedure SetGlobalFilters(ItemNoFilter: Text[100]; ColourFilter: Text[100]; LocationFilter: Text[100]; SizeFilter: Text[100]; ItemNo2Filter: Text[100])
+    procedure SetGlobalFilters(ItemNoFilter: Text[1024]; ColourFilter: Text[1024]; LocationFilter: Text[1024]; SizeFilter: Text[1024]; ItemNo2Filter: Text[1024])
     begin
         ItemNoFilterGlobal := ItemNoFilter;
         ColourFilterGlobal := ColourFilter;
