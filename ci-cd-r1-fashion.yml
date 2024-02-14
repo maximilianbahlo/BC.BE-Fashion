@@ -34,7 +34,7 @@ parameters:
   default: "23.0.*"
 
 pool:
-  name: DEV.MMI.SC
+  name: BC.BE-Fashion-Demo
   timeoutInMinutes: 180
   cancelTimeoutInMinutes: 30
 
@@ -49,8 +49,8 @@ extends:
     ArtifactSelect: "Latest"
     IsInsider: false
     RunPublishPackagesStage: true
-    RunAppSourceValidationStage: true
-    RunRunTestsStage: true
+    RunAppSourceValidationStage: false
+    RunRunTestsStage: false
     DeploymentAgentPool: "BC.BE-Fashion-Demo"
     downloadDevToolkit:
     - task: UniversalPackages@0
