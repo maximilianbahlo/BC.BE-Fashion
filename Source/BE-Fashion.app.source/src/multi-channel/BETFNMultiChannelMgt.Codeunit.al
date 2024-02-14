@@ -512,7 +512,7 @@ codeunit 5079343 "BET FN Multi-Channel Mgt."
                         NotAvailable := true;
                         QuantityForRequest := SalesLine."Outstanding Quantity" - AvailableQty;
 
-                        if not BETFNItemRequestMgt.ItemRequestLineExists(Database::"Sales Line", SalesLine."Document Type", SalesLine."Document No.", SalesLine."Line No.") then begin
+                        if not BETFNItemRequestMgt.ItemRequestLineExists(Database::"Sales Line", SalesLine."Document Type".AsInteger(), SalesLine."Document No.", SalesLine."Line No.") then begin
                             BETFNItemRequestMgt.CreateItemRequestLineFromSalesLine(SalesHeader, SalesLine, QuantityForRequest, BETFNItemRequestLine);
 
                             SalesLine."BET FN Quantity in Request" := QuantityForRequest;

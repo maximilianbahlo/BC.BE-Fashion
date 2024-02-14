@@ -491,7 +491,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
             BETFNItemRequestHeader."Location Code" := SalesLine."Location Code";
             BETFNItemRequestHeader.Validate("Contact No.", SalesHeader."Sell-to Contact No.");
             BETFNItemRequestHeader."Source Type" := Database::"Sales Line";
-            BETFNItemRequestHeader."Source Subtype" := SalesLine."Document Type";
+            BETFNItemRequestHeader."Source Subtype" := SalesLine."Document Type".AsInteger();
             BETFNItemRequestHeader."Source No." := SalesLine."Document No.";
             BETFNItemRequestHeader.Modify(false);
         end;
@@ -514,7 +514,7 @@ codeunit 5079295 "BET FN Item Request Mgt"
         BETFNItemRequestLine.Validate(Quantity, 1);
 
         BETFNItemRequestLine."Source Type" := Database::"Sales Line";
-        BETFNItemRequestLine."Source Subtype" := SalesLine."Document Type";
+        BETFNItemRequestLine."Source Subtype" := SalesLine."Document Type".AsInteger();
         BETFNItemRequestLine."Source No." := SalesLine."Document No.";
         BETFNItemRequestLine."Source Line No." := SalesLine."Line No.";
 
