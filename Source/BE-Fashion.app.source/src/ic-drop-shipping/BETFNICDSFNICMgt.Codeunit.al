@@ -403,7 +403,7 @@ codeunit 5079380 "BET FN ICDS FN IC Mgt."
 
         OnBeforePostICDropPurchase(ICInboxTransaction, SalesShipmentHeader, PurchaseHeader, Location, ICPartner, IsHandled);
         IF IsHandled then
-            exit;
+            exit(true);
 
         SalesShipmentLine.Reset();
         SalesShipmentLine.ChangeCompany(ICPartner."Inbox Details");
