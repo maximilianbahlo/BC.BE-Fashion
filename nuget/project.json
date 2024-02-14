@@ -1,0 +1,10 @@
+{
+    "dependencies": {
+        "AL-Go-b7410277-5d42-4ef0-84a6-d7094455e1aa": "23.*"     
+    },
+    "frameworks": {
+        "netcore50": {}
+    },
+    "runtimes": {},
+    "supports": {}
+}

@@ -34,7 +34,7 @@ parameters:
   default: "23.0.*"
 
 pool:
-  name: BC.BE-Fashion-Demo
+  name: DEV.MMI.SC
   timeoutInMinutes: 180
   cancelTimeoutInMinutes: 30
 
@@ -83,6 +83,7 @@ extends:
         vstsPackageVersion: '${{ parameters.BecodeVersion }}'
     - task: DownloadPackage@1
       displayName: Download BC.Controladdins to .alpackages\nuget'
+      enabled: false
       inputs:
         packageType: 'nuget'
         feed: '/d2707e6d-06b4-4e05-b858-3bc168810bba'
@@ -90,6 +91,18 @@ extends:
         definition: '90f09e30-4454-4f34-a873-95daa19ef4a9'
         version: 'latest'
         downloadPath: '$(Agent.BuildDirectory)\work\.alpackages\nuget'
+    - task: NuGetToolInstaller@1
+      inputs:
+        versionSpec: '3.5.*'
+    - task: NuGetCommand@2
+      displayName: 'download latest nuget'
+      inputs:
+        command: 'restore'
+        restoreSolution: 'nuget/project.json'
+        feedsToUse: 'select'
+        vstsFeed: 'GitHub'
+        includeNuGetOrg: false
+        restoreDirectory: '$(Agent.BuildDirectory)\work\.alpackages\nuget'
     - task: CopyFiles@2
       displayName: 'Copy \nuget apps to .alpackages'
       inputs:
