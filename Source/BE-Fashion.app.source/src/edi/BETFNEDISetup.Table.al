@@ -83,6 +83,11 @@ table 5079440 "BET FN EDI Setup"
             Caption = 'IN INVRPT-Nos.';
             TableRelation = "No. Series";
         }
+        field(36; "OUT INVRPT Full Export-Nos."; Code[20])
+        {
+            Caption = 'OUT INVRPT Full Export-Nos.';
+            TableRelation = "No. Series";
+        }
         #region ABS productive
         field(40; "ABS Shared Key"; Text[100])
         {

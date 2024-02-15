@@ -401,6 +401,10 @@ page 5079440 "BET FN EDI Setup"
                 {
                     ToolTip = 'Specifies the Export Planning number series.';
                 }
+                field("OUT INVRPT Full Export-Nos."; Rec."OUT INVRPT Full Export-Nos.")
+                {
+                    ToolTip = 'Specifies the OUT INVRPT Full Export number series.';
+                }
             }
             group("Message Names")
             {

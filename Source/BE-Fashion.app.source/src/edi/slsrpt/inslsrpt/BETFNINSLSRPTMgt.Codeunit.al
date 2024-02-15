@@ -41,8 +41,8 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         Line_L: Text[1024];
     begin
         EDISetup_LT.Get();
-            if EDISetup_LT.Separator = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo(Separator));
+        if EDISetup_LT.Separator = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo(Separator));
         ConstSeparator_L := EDISetup_LT.Separator;
         ConstKeyInformation_L := 'BTEEDI';
         ConstKeyHeader_L := 'KOPSLS';
@@ -779,7 +779,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         TempSalesLine_LTT: Record "Sales Line" temporary;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
-        CannotCalculateRealizedGrossSalesPriceErr: Label 'not able to calculate Relaized Gross Sales Price';
+        CannotCalculateRealizedGrossSalesPriceErr: Label 'Not able to calculate Realized Gross Sales Price';
         UnitPriceNotFoundErr: Label 'Unit Price not found';
         ErrorText_L: Text;
     begin

@@ -967,6 +967,10 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         BETFNEDIExportEntry: Record "BET FN EDI Export Entry";
         ItemVariant: Record "Item Variant";
         Location: Record Location;
+        BETFNEDISetup: Record "BET FN EDI Setup";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        NoSeriesManagement: Codeunit NoSeriesManagement;
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         BETFNOUTINVRPTCalcInv: Query "BET FN OUT INVRPT Calc. Inv.";
         IsHandled: Boolean;
         EntryNo: Integer;
@@ -984,6 +988,8 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
 
         if not BETFNEDIPartner."Create OUT INVRPT Inventory" or not BETFNEDIPartner."OUT INVRPT Full Export" then
             exit;
+
+        BETFNEDISetup.Get();
 
         Clear(BETFNOUTINVRPTCalcInv);
         BETFNOUTINVRPTCalcInv.SetRange(VendorNo, VendorNo);
@@ -1010,12 +1016,16 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
                 BETFNEAN.SetCurrentKey("Item No.", "Variant Code");
                 BETFNEAN.SetRange("Item No.", BETFNOUTINVRPTCalcInv.ItemNo);
                 BETFNEAN.SetRange("Variant Code", BETFNOUTINVRPTCalcInv.VariantCode);
-                BETFNEAN.SetFilter(Code, '<>2*');    // keine internen EANs nutzen
+                BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+                if not BETFNFashionSetup."Test Database" then
+                    BETFNEAN.SetFilter(Code, '<>2*');    // do not use internal EANs
 
                 if BETFNEAN.FindFirst() then;
 
                 Clear(BETFNEDIExportEntry);
                 BETFNEDIExportEntry."Entry No." := EntryNo;
+                if BETFNEDISetup."OUT INVRPT Full Export-Nos." <> '' then
+                    BETFNEDIExportEntry."Document No." := NoSeriesManagement.GetNextNo(BETFNEDISetup."OUT INVRPT Full Export-Nos.", WorkDate(), true);
                 BETFNEDIExportEntry."EDI Export Entry Type" := BETFNEDIExportEntry."EDI Export Entry Type"::"OUT INVRPT";
                 BETFNEDIExportEntry."OUT INVRPT Type" := BETFNEDIExportEntry."OUT INVRPT Type"::Inventory;
                 BETFNEDIExportEntry."OUT INVRPT Document Type" := BETFNEDIPartner."OUT INVRPT Phy. Inv. Doc Type";
