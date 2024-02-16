@@ -60,8 +60,10 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
         NewPurchLine_LT: Record "Purchase Line";
         PurchRcptLineFunctions_LC: Codeunit "BET FN Purchase Rcpt Ln Funcs";
         Language_LC: Codeunit Language;
-        ReceiptNoDELbl: Label 'Wareneingangsnr. %1 (%2):', Comment = '%1 %2';
-        ReceiptNoLbl: Label 'Receipt No. %1 (%2):', Comment = '%1 %2';
+        PostedWhseReceiptNoDELbl: Label 'Geb. Wareneingang %1 (%2):', Comment = '%1 %2';
+        PostedWhseReceiptNoLbl: Label 'Posted Whse. Receipt %1 (%2):', Comment = '%1 %2';
+        PurchRcptNoDELbl: Label 'Einkaufslieferung %1 (%2):', Comment = '%1 %2';
+        PurchRcptNoLbl: Label 'Purchase Receipt %1 (%2):', Comment = '%1 %2';
     begin
         // beterna SKe 02.01.2020
         // insert description line with order no. and warehouse receipt no.
@@ -81,9 +83,9 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
                 NewPurchLine_LT."Document No." := PurchLine."Document No.";
 
                 if Language_LC.GetLanguageIdOrDefault(PurchInvHeader."Language Code") = 1031 then
-                    NewPurchLine_LT.Description := StrSubstNo(ReceiptNoDELbl, PostedWhseRcptLine_LT."No.", PostedWhseRcptLine_LT."Posting Date")
+                    NewPurchLine_LT.Description := StrSubstNo(PostedWhseReceiptNoDELbl, PostedWhseRcptLine_LT."No.", PostedWhseRcptLine_LT."Posting Date")
                 else
-                    NewPurchLine_LT.Description := StrSubstNo(ReceiptNoLbl, PostedWhseRcptLine_LT."No.", PostedWhseRcptLine_LT."Posting Date");
+                    NewPurchLine_LT.Description := StrSubstNo(PostedWhseReceiptNoLbl, PostedWhseRcptLine_LT."No.", PostedWhseRcptLine_LT."Posting Date");
 
                 NewPurchLine_LT.Insert();
                 NextLineNo := NextLineNo + 10000;
@@ -98,9 +100,9 @@ codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
             NewPurchLine_LT."Document No." := PurchLine."Document No.";
 
             if Language_LC.GetLanguageIdOrDefault(PurchInvHeader."Language Code") = 1031 then
-                NewPurchLine_LT.Description := StrSubstNo(ReceiptNoDELbl, PurchRcptLine."Document No.", PurchRcptLine."Posting Date")
+                NewPurchLine_LT.Description := StrSubstNo(PurchRcptNoDELbl, PurchRcptLine."Document No.", PurchRcptLine."Posting Date")
             else
-                NewPurchLine_LT.Description := StrSubstNo(ReceiptNoLbl, PurchRcptLine."Document No.", PurchRcptLine."Posting Date");
+                NewPurchLine_LT.Description := StrSubstNo(PurchRcptNoLbl, PurchRcptLine."Document No.", PurchRcptLine."Posting Date");
 
             NewPurchLine_LT.Insert();
             NextLineNo := NextLineNo + 10000;
