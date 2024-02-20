@@ -1019,6 +1019,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         OUTDESADVLine_LT."GLN Carrier" := '';
         OUTDESADVLine_LT."Purchasing Dept. Code" := '';
         OUTDESADVLine_LT.EPC := ''; //BEDAV BL 02.01.2017
+        OnBeforeModifyOUTDESADVLineOnCreateDESADVLineFromRetShptLine(OUTDESADVLine_LT, OUTDESADVHeader_PT, NextLineNo_P, ReturnShipmentLine_PT, ReturnShipmentHeader_PT, ShippingQty_P, SourceType_P, SourceSubtype_P, SourceNo_P, SourceLineNo_P);
         OUTDESADVLine_LT.Modify();
     end;
 
@@ -1034,6 +1035,11 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnCreateDESADVLineFromShipBeforeModify(OUTDESADVHeader: Record "BET FN OUT DESADV Header"; var BETFNOUTDESADVLine: Record "BET FN OUT DESADV Line"; SalesShipmentLine: Record "Sales Shipment Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyOUTDESADVLineOnCreateDESADVLineFromRetShptLine(var BETFNOUTDESADVLine: Record "BET FN OUT DESADV Line"; OUTDESADVHeader_PT: Record "BET FN OUT DESADV Header"; NextLineNo_P: Integer; ReturnShipmentLine_PT: Record "Return Shipment Line"; var ReturnShipmentHeader_PT: Record "Return Shipment Header"; ShippingQty_P: Decimal; SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; SourceLineNo_P: Integer)
     begin
     end;
 }
