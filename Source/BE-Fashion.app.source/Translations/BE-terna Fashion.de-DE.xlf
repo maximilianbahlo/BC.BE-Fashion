@@ -18345,6 +18345,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field OUT INVOIC-Nos. - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2988888992 - Field 117913041 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>OUT INVRPT Full Export-Nos.</source>
+          <target state="translated">OUT INVRPT Full Export Nummernserie </target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field OUT INVRPT Full Export-Nos. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 2988888992 - Field 1270272003 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>OUT INVRPT Immediately Export</source>
           <target state="translated">OUT INVRPT sofortiger Export</target>
@@ -100024,8 +100030,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN SLSRPT Mgt - Method BatchProcessInSLSRPT - NamedType ProcessINSLSRPTTxt</note>
         </trans-unit>
         <trans-unit id="Codeunit 1193015460 - Method 2270413785 - NamedType 2101965729" size-unit="char" translate="yes" xml:space="preserve">
-          <source>not able to calculate Relaized Gross Sales Price</source>
-          <target state="translated">Realisierter Brutto VK Preis kann nicht ermittelt werden</target>
+          <source>Realized Gross Sales Price cannot be calculated.</source>
+          <target state="translated">Erzielter Brutto-VK kann nicht berechnet werden.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN IN SLSRPT Mgt - Method CalculateUnitPrice - NamedType CannotCalculateRealizedGrossSalesPriceErr</note>
         </trans-unit>
@@ -104931,17 +104937,29 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Posting Funcs - Method ShowNoSuppressCommitError - NamedType NoSuppressCommitErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 209639422 - Method 3636095647 - NamedType 896922346" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Wareneingangsnr. %1 (%2):</source>
-          <target state="translated">Wareneingangsnr. %1 (%2):</target>
+        <trans-unit id="Codeunit 209639422 - Method 3636095647 - NamedType 2573052554" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Geb. Wareneingang %1 (%2):</source>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Rcpt Ln Funcs - Method InsertDescLineForSourceDocs - NamedType ReceiptNoDELbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Rcpt Ln Funcs - Method InsertDescLineForSourceDocs - NamedType PostedWhseReceiptNoDELbl</note>
         </trans-unit>
-        <trans-unit id="Codeunit 209639422 - Method 3636095647 - NamedType 2448900585" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Receipt No. %1 (%2):</source>
-          <target state="translated">Receipt No. %1 (%2):</target>
+        <trans-unit id="Codeunit 209639422 - Method 3636095647 - NamedType 786339337" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Posted Whse. Receipt %1 (%2):</source>
+          <target state="needs-translation"/>
           <note from="Developer" annotates="general" priority="2">%1 %2</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Rcpt Ln Funcs - Method InsertDescLineForSourceDocs - NamedType ReceiptNoLbl</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Rcpt Ln Funcs - Method InsertDescLineForSourceDocs - NamedType PostedWhseReceiptNoLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 209639422 - Method 3636095647 - NamedType 2872649741" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Einkaufslieferung %1 (%2):</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Rcpt Ln Funcs - Method InsertDescLineForSourceDocs - NamedType PurchRcptNoDELbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 209639422 - Method 3636095647 - NamedType 531011582" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase Receipt %1 (%2):</source>
+          <target state="needs-translation"/>
+          <note from="Developer" annotates="general" priority="2">%1 %2</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Purchase Rcpt Ln Funcs - Method InsertDescLineForSourceDocs - NamedType PurchRcptNoLbl</note>
         </trans-unit>
         <trans-unit id="Codeunit 2819209871 - Method 1892278176 - NamedType 3226873279" size-unit="char" translate="yes" xml:space="preserve">
           <source>Calculate reference values\@1@@@@@@@@@@@@@@@@@@@@@@@</source>
@@ -139982,6 +140000,12 @@
           <target state="translated">Gibt die Out INVIC Nummernserie an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control OUT INVOIC-Nos. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2988888992 - Control 117913041 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the OUT INVRPT Full Export number series.</source>
+          <target state="translated">Gibt die OUT INVRPT Full Export Nummernserie an.</target>
+          <note from="Developer" annotates="general" priority="2"/>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control OUT INVRPT Full Export-Nos. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2988888992 - Control 96359636 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the OUT INVRPT number series.</source>
