@@ -779,7 +779,7 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         TempSalesLine_LTT: Record "Sales Line" temporary;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
-        CannotCalculateRealizedGrossSalesPriceErr: Label 'Not able to calculate Realized Gross Sales Price';
+        CannotCalculateRealizedGrossSalesPriceErr: Label 'Realized Gross Sales Price cannot be calculated.';
         UnitPriceNotFoundErr: Label 'Unit Price not found';
         ErrorText_L: Text;
     begin
