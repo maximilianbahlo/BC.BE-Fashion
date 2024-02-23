@@ -513,6 +513,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
                 end;
             until ReturnShipmentLine_LT.Next() = 0;
         end;
+        OnAfterCheckEdiInformationForReturnShipmentOnBeforeModify(EDIExportHandler_PT, ReturnShipmentHeader_PT);
 
         EDIExportHandler_PT.Modify();
         exit(not EDIExportHandler_PT."Has Error");
@@ -1046,6 +1047,11 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCreateDESADVFromReturnShipment(var ReturnShipmentHeader: Record "Return Shipment Header"; var BETFNEDIExportHandler: Record "BET FN EDI Export Handler"; ReturnShipmentLine: Record "Return Shipment Line"; BETFNOUTDESADVHeader: Record "BET FN OUT DESADV Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckEdiInformationForReturnShipmentOnBeforeModify(var BETFNEDIExportHandler: Record "BET FN EDI Export Handler"; ReturnShipmentHeader: Record "Return Shipment Header")
     begin
     end;
 }
