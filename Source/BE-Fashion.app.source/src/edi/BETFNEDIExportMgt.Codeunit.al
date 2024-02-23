@@ -156,6 +156,7 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
         OUTPRICATMgt_LT: Codeunit "BET FN OUT PRICAT Mgt";
         RecRef_L: RecordRef;
+        IsHandled, Result : Boolean;
         EDIPartnerCode_L: Code[10];
         DoesNotExist2Err: Label '%1 does not exist.', Comment = '%1';
         DoesNotExistErr: Label '%1 %2 does not exist.', Comment = '%1 %2';
@@ -555,6 +556,11 @@ codeunit 5407707 "BET FN EDI Export Mgt"
                                 ErrorText_P := StrSubstNo(TableIsEmptyErr, EDIPartner_LT.TableCaption(), EDIPartner_LT.FieldCaption("Create OUT DESADV"), EDIPartnerCode_L);
                                 exit(false);
                             end;
+
+                            IsHandled := false;
+                            OnAfterCheckCreateOUTDESADVForReturnShipment(EDIPartner_LT, ReturnShipmentHeader_LT, Result, IsHandled);
+                            if IsHandled then
+                                exit(Result);
 
                             exit(true);
                         end;
@@ -975,7 +981,13 @@ codeunit 5407707 "BET FN EDI Export Mgt"
     var
         EDIExportHandler_LT: Record "BET FN EDI Export Handler";
         EDIExportMgt_LC: Codeunit "BET FN EDI Export Mgt";
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeEDIExportReturnShipment(PurchaseHeader_PT, RetShptHdrNo_P, EDIExportHandler_LT, IsHandled);
+        if IsHandled then
+            exit;
+
         // EDI Export OUT DESADV
         if (RetShptHdrNo_P <> '') and
            not PurchaseHeader_PT.Invoice
@@ -1657,6 +1669,17 @@ codeunit 5407707 "BET FN EDI Export Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSendSalesHeaderAsEDI(SalesHeader: Record "Sales Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCheckCreateOUTDESADVForReturnShipment(var BETFNEDIPartner: Record "BET FN EDI Partner"; var ReturnShipmentHeader: Record "Return Shipment Header"; var Result: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeEDIExportReturnShipment(PurchaseHeader: Record "Purchase Header"; var RetShptHdrNo: Code[20]; var BETFNEDIExportHandler: Record "BET FN EDI Export Handler"; var IsHandled: Boolean);
     begin
     end;
 }
