@@ -7,6 +7,7 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
 
     var
         BETFNHelpersGeneral: Codeunit "BET FN Helpers General";
+        SkipCheckReleaseRestrictions: Boolean;
 
     procedure SetDefaultCustomerBlockReasonOnCustomer(var Rec: Record Customer; RunTrigger: Boolean)
     begin
@@ -187,20 +188,25 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
 
     local procedure CheckCustomerBlockOnSalesHeader(var SalesHeader_PT: Record "Sales Header"; Event_P: Option " ",OnRelease,OnPosting)
     var
-        CustBlockReason_LT: Record "BET FN Customer Block Reason";
+        BETFNCustomerBlockReason: Record "BET FN Customer Block Reason";
         CustomerBlockedForOrderProcessErr: Label 'Customer %1 %2 blocked for order process.\Processing not possible.', Comment = '%1 %2';
         CustomerBlockedForShipmentErr: Label 'Customer %1 %2 blocked for shipment.\Processing not possible.', Comment = '%1 %2';
+        IsHandled: Boolean;
     begin
-        if CustBlockReason_LT.Get(SalesHeader_PT."BET FN Customer Block Rsn Code") then
+        OnCheckCustomerBlockOnSalesHeader(SalesHeader_PT, IsHandled, SkipCheckReleaseRestrictions);
+        if IsHandled then
+            exit;
+
+        if BETFNCustomerBlockReason.Get(SalesHeader_PT."BET FN Customer Block Rsn Code") then
             case SalesHeader_PT."Document Type" of
                 SalesHeader_PT."Document Type"::Order:
                     begin
-                        if CustBlockReason_LT."Block Order" then
+                        if BETFNCustomerBlockReason."Block Order" then
                             Error(CustomerBlockedForOrderProcessErr, SalesHeader_PT."Sell-to Customer No.", SalesHeader_PT."Sell-to Customer Name");
 
                         if (Event_P = Event_P::OnPosting)
                           and SalesHeader_PT.Ship
-                          and CustBlockReason_LT."Block Shipment"
+                          and BETFNCustomerBlockReason."Block Shipment"
                         then
                             Error(CustomerBlockedForShipmentErr, SalesHeader_PT."Sell-to Customer No.", SalesHeader_PT."Sell-to Customer Name");
                     end;
@@ -266,9 +272,19 @@ codeunit 5138653 "BET FN Customer Block Rsn Mgt"
         CustBlockChangelogEntry_LT.Insert(true);
     end;
 
+    procedure SetSkipCheckReleaseRestrictions(SkipCheckReleaseRestrictionsParam: Boolean)
+    begin
+        SkipCheckReleaseRestrictions := SkipCheckReleaseRestrictionsParam;
+    end;
+
     #region Events
     [IntegrationEvent(false, false)]
     local procedure OnBeforeSetBlockReasonFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckCustomerBlockOnSalesHeader(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean; SkipCheckReleaseRestrictions: Boolean)
     begin
     end;
     #endregion Events

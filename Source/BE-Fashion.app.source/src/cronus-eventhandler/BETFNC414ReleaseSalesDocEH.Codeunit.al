@@ -14,14 +14,18 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
         SalesPostFunctions_LC: Codeunit "BET FN Sales Posting Functions";
     begin
         OnBeforeOnBeforeReleaseSalesDoc(SalesHeader, PreviewMode, SkipCheckReleaseRestrictions);
+        OnBeforeOnBeforeReleaseSalesDoc2(SalesHeader, PreviewMode, SkipCheckReleaseRestrictions);
 
         // [cronus-object-functions] Allgemeine FN Prüfungen.
+        ReleaseSalesDocumentFcts_LC.SetSkipCheckReleaseRestrictions(SkipCheckReleaseRestrictions);
         ReleaseSalesDocumentFcts_LC.GeneralFNChecks(SalesHeader);
 
         // [customer-block] Prüfen, ob Debitor für Aufträge gesperrt ist.
+        CustomerBlockReasonMgt_LC.SetSkipCheckReleaseRestrictions(SkipCheckReleaseRestrictions);
         CustomerBlockReasonMgt_LC.CheckCustomerBlockedOnBeforeReleaseSalesDoc(SalesHeader, PreviewMode);
 
         // [cronus-object-functions] Prüfung auf nicht aufgelöste Kombiartikel.
+        ReleaseSalesDocumentFcts_LC.SetSkipCheckReleaseRestrictions(SkipCheckReleaseRestrictions);
         ReleaseSalesDocumentFcts_LC.CheckExistsNotExplodeCombiItems_FN(SalesHeader);
 
         // [cronus-object-functions] Prüfen ob alle Verkaufszeilen einen Verkaufspreis enthalten.
@@ -164,6 +168,7 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
         BETFNICDSSalesMgt.CheckAllowRelease(SalesLine, SalesHeader, IsHandled);
     end;
 
+    [Obsolete('#30338 use OnBeforeOnBeforeReleaseSalesDoc2 instead, procedure will be removed in future updates', '23.0')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeOnBeforeReleaseSalesDoc(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; SkipCheckReleaseRestrictions: Boolean)
     begin
@@ -176,6 +181,11 @@ codeunit 5407804 "BET FN C414ReleaseSalesDocEH"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterOnBeforeReleaseSalesDoc(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; var LinesWereModified: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeOnBeforeReleaseSalesDoc2(var SalesHeader: Record "Sales Header"; PreviewMode: Boolean; var SkipCheckReleaseRestrictions: Boolean)
     begin
     end;
 
