@@ -909,6 +909,7 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
                                                Database::"Return Shipment Line", 0, ReturnShipmentLine_LT."Document No.", ReturnShipmentLine_LT."Line No.");
             until ReturnShipmentLine_LT.Next() = 0;
         end;
+        OnAfterCreateDESADVFromReturnShipment(ReturnShipmentHeader_PT, EDIExportHandler_PT, ReturnShipmentLine_LT, OUTDESADVHeader_LT);
     end;
 
     procedure CreateDESADVHeaderRetShpt(var OUTDESADVHeader_PT: Record "BET FN OUT DESADV Header"; var EDIExportHandler_PT: Record "BET FN EDI Export Handler"; var ReturnShipmentHeader_PT: Record "Return Shipment Header"; SourceType_P: Integer; SourceNo_P: Code[20])
@@ -1040,6 +1041,11 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModifyOUTDESADVLineOnCreateDESADVLineFromRetShptLine(var BETFNOUTDESADVLine: Record "BET FN OUT DESADV Line"; OUTDESADVHeader_PT: Record "BET FN OUT DESADV Header"; NextLineNo_P: Integer; ReturnShipmentLine_PT: Record "Return Shipment Line"; var ReturnShipmentHeader_PT: Record "Return Shipment Header"; ShippingQty_P: Decimal; SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; SourceLineNo_P: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateDESADVFromReturnShipment(var ReturnShipmentHeader: Record "Return Shipment Header"; var BETFNEDIExportHandler: Record "BET FN EDI Export Handler"; ReturnShipmentLine: Record "Return Shipment Line"; BETFNOUTDESADVHeader: Record "BET FN OUT DESADV Header")
     begin
     end;
 }
