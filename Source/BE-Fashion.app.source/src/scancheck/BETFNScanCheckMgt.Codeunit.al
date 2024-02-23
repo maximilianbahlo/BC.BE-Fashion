@@ -1453,7 +1453,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             if not TransferLine.FindFirst() then
                 if BETFNScanCheckHeader."Add new Lines allowed" and (BETFNScanCheckHeader."Scan Check Process Type" = BETFNScanCheckHeader."Scan Check Process Type"::Shipment) then begin
                     Clear(TransferLine);
-                    NewLineNo := AddNewSourcDocLineFromPostScanCheck(BETFNScanCheckHeader, BETFNScanCheckLine, QtyToAssign);
+                    NewLineNo := AddNewSourceDocLineFromPostScanCheck(BETFNScanCheckHeader, BETFNScanCheckLine, QtyToAssign);
                     TransferLine.Get(BETFNScanCheckLine."Source ID", NewLineNo);
                 end;
 
@@ -1605,7 +1605,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
         DialogMgt: Codeunit "BET FN Dialog Mgt";
         BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex";
-        Assignable, QtyToAssign : Decimal;
+        Assignable, AssignableOnLine, QtyToAssign : Decimal;
         NewLineNo: Integer;
         NoLineFoundErr: Label 'No line found for item %1 variant %2. Please change warehouse receipt manually.', Comment = '%1 %2';
         NotScannedErr: Label 'Please Scan Items first!';
@@ -1640,38 +1640,53 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             WarehouseReceiptLine.SetRange("Item No.", BETFNScanCheckLine."Item No.");
             WarehouseReceiptLine.SetRange("Variant Code", BETFNScanCheckLine."Variant Code");
             WarehouseReceiptLine.DeleteQtyToReceive(WarehouseReceiptLine);
-            if not WarehouseReceiptLine.FindFirst() then // "Over-Receipt Quantity".Validate(): TestField("Source Document", "Source Document"::"Purchase Order"); 
-                if BETFNScanCheckHeader."Add new Lines allowed" then begin
-                    Clear(WarehouseReceiptLine);
-                    NewLineNo := AddNewSourcDocLineFromPostScanCheck(BETFNScanCheckHeader, BETFNScanCheckLine, QtyToAssign);
-                    WarehouseReceiptLine.Get(BETFNScanCheckLine."Source ID", NewLineNo);
-                end;
-            //Prüfen, ob ggf. bereits zugewiesene Mengen
-            Assignable := WarehouseReceiptLine.Quantity - WarehouseReceiptLine."Qty. to Receive";
 
-            if (Assignable >= QtyToAssign) and (Assignable > 0) then begin
-                WarehouseReceiptLine.Validate("Qty. to Receive", WarehouseReceiptLine."Qty. to Receive" + QtyToAssign);
-                QtyToAssign := 0;
-            end else begin
-                WarehouseReceiptLine.Validate("Qty. to Receive", WarehouseReceiptLine.Quantity);
-                QtyToAssign := QtyToAssign - Assignable;
-            end;
-            OnBeforeModifyWarehouseReceiptLine(WarehouseReceiptHeader, WarehouseReceiptLine, BETFNScanCheckHeader, BETFNScanCheckLine, Assignable, QtyToAssign);
-            WarehouseReceiptLine.Modify();
+            // Try add new line for unknown SKU
+            if (WarehouseReceiptLine.IsEmpty()) and (BETFNScanCheckHeader."Add new Lines allowed") then begin
+                Clear(WarehouseReceiptLine);
+                NewLineNo := AddNewSourceDocLineFromPostScanCheck(BETFNScanCheckHeader, BETFNScanCheckLine, QtyToAssign);
+                WarehouseReceiptLine.Get(BETFNScanCheckLine."Source ID", NewLineNo);
+            end else
+                // For each SKU (with different source Nos.) in WarehouseReceiptLine
+                if not WarehouseReceiptLine.IsEmpty() then begin
+                    WarehouseReceiptLine.CalcSums(Quantity);
+                    WarehouseReceiptLine.CalcSums("Qty. Received");
 
-            //Erhöhe Menge auf der letzen Zeile
-            if QtyToAssign > 0 then begin
-                WarehouseReceiptHeader.Get(WarehouseReceiptLine."No.");
-                WarehouseReceiptHeader."BET FN Allowance Overship" := true;
-                WarehouseReceiptHeader.Modify();
-                WarehouseReceiptLine.Validate("Qty. to Receive", WarehouseReceiptLine."Qty. to Receive" + QtyToAssign);
-                WarehouseReceiptLine.Modify();
-                QtyToAssign := 0;
-            end;
+                    //Prüfen, ob ggf. bereits zugewiesene Mengen
+                    Assignable := WarehouseReceiptLine.Quantity - WarehouseReceiptLine."Qty. Received";
+                    // Same SKU different Source
+                    if WarehouseReceiptLine.FindSet(true) then
+                        repeat
+                            AssignableOnLine := WarehouseReceiptLine.Quantity - WarehouseReceiptLine."Qty. Received";
+
+                            if QtyToAssign <= AssignableOnLine then begin
+                                WarehouseReceiptLine.Validate("Qty. to Receive", QtyToAssign);
+                                QtyToAssign := 0;
+                            end else begin
+                                WarehouseReceiptLine.Validate("Qty. to Receive", AssignableOnLine);
+                                QtyToAssign := QtyToAssign - AssignableOnLine;
+                            end;
+
+                            OnBeforeModifyWarehouseReceiptLine(WarehouseReceiptHeader, WarehouseReceiptLine, BETFNScanCheckHeader, BETFNScanCheckLine, Assignable, QtyToAssign);
+                            WarehouseReceiptLine.Modify();
+                        until (WarehouseReceiptLine.Next() = 0) or (QtyToAssign = 0);
+                    QtyToAssign := 0;
+                end else
+                    Error('');
+
+            // //Erhöhe Menge auf der letzten Zeile
+            // if QtyToAssign > 0 then begin
+            //     WarehouseReceiptHeader.Get(WarehouseReceiptLine."No.");
+            //     WarehouseReceiptHeader."BET FN Allowance Overship" := true;
+            //     WarehouseReceiptHeader.Modify();
+            //     WarehouseReceiptLine.Validate("Qty. to Receive", WarehouseReceiptLine."Qty. to Receive" + QtyToAssign);
+            //     WarehouseReceiptLine.Modify();
+            //     QtyToAssign := 0;
+            // end;
 
             //TODO - Neue Zeile einfügen - kann über R5079411 gemacht werden, wenn Preise bekannt sind
-            if QtyToAssign > 0 then
-                Error(NoLineFoundErr, BETFNScanCheckLine."Item No.", BETFNScanCheckLine."Variant Code");
+            // if QtyToAssign > 0 then
+            //     Error(NoLineFoundErr, BETFNScanCheckLine."Item No.", BETFNScanCheckLine."Variant Code");
 
             BETFNScanCheckLine2.Get(BETFNScanCheckLine."Document No.", BETFNScanCheckLine."Line No.");
             BETFNScanCheckLine2."Line processed" := true;
@@ -1683,7 +1698,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         OnAfterModifyQtyOnBeforePostWarehouseReceipt(BETFNScanCheckHeader, WarehouseReceiptHeader);
 
-        WarehouseReceiptLine.Reset();
         WarehouseReceiptLine.SetRange("No.", BETFNScanCheckLine."Source ID");
         BETFNWarehousePostRcptEx.Run(WarehouseReceiptLine);
 
@@ -1830,7 +1844,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             if not PurchaseLine.FindFirst() then
                 if BETFNScanCheckHeader."Add new Lines allowed" and (BETFNScanCheckHeader."Scan Check Process Type" = BETFNScanCheckHeader."Scan Check Process Type"::Shipment) then begin
                     PurchaseLine.Reset();
-                    NewLineNo := AddNewSourcDocLineFromPostScanCheck(BETFNScanCheckHeader, BETFNScanCheckLine, QtyToAssign);
+                    NewLineNo := AddNewSourceDocLineFromPostScanCheck(BETFNScanCheckHeader, BETFNScanCheckLine, QtyToAssign);
                     PurchaseLine.Get(GetPurchaseHeaderTypeFromSourceSubType(BETFNScanCheckHeader), BETFNScanCheckLine."Source ID", NewLineNo);
                 end;
 
@@ -1996,7 +2010,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     #region Create new source document lines 
 
-    local procedure AddNewSourcDocLineFromPostScanCheck(var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; var BETFNScanCheckLine: Record "BET FN Scan Check Line"; QtyToAssign: Decimal): Integer
+    local procedure AddNewSourceDocLineFromPostScanCheck(var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; var BETFNScanCheckLine: Record "BET FN Scan Check Line"; QtyToAssign: Decimal): Integer
     begin
         case BETFNScanCheckHeader."Source Type" of
             Database::"Transfer Header":
