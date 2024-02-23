@@ -165,6 +165,10 @@ codeunit 5407707 "BET FN EDI Export Mgt"
         ValueMustBeErr: Label 'Value for %1 is %2 (%3 %4). The value must be %5.', Comment = '%1 %2 %3 %4 %5';
         DoesNotExist3Err: Label '%1 does not exist for %2.', Comment = '%1 %2';
     begin
+        OnBeforeCheckSendEdiDocument(SourceType_P, SourceSubtype_P, SourceNo_P, EDIDocumentType_P, IsManualCall_P, CalledBy_P, ErrorText_P, IsHandled);
+        if IsHandled then
+            exit;
+
         if not EDISetup_LT.Get() then begin
             ErrorText_P := StrSubstNo(DoesNotExist2Err, EDISetup_LT.TableCaption());
             exit(false);
@@ -1672,7 +1676,6 @@ codeunit 5407707 "BET FN EDI Export Mgt"
     begin
     end;
 
-
     [IntegrationEvent(false, false)]
     local procedure OnAfterCheckCreateOUTDESADVForReturnShipment(var BETFNEDIPartner: Record "BET FN EDI Partner"; var ReturnShipmentHeader: Record "Return Shipment Header"; var Result: Boolean; var IsHandled: Boolean)
     begin
@@ -1680,6 +1683,11 @@ codeunit 5407707 "BET FN EDI Export Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeEDIExportReturnShipment(PurchaseHeader: Record "Purchase Header"; var RetShptHdrNo: Code[20]; var BETFNEDIExportHandler: Record "BET FN EDI Export Handler"; var IsHandled: Boolean);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckSendEdiDocument(SourceType: Integer; SourceSubtype: Integer; SourceNo: Code[20]; EDIDocumentType: Integer; IsManualCall: Boolean; CalledBy: Option; var ErrorText: Text; var IsHandled: Boolean)
     begin
     end;
 }
