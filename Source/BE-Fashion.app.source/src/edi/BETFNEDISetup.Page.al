@@ -73,10 +73,6 @@ page 5079440 "BET FN EDI Setup"
                 {
                     ToolTip = 'Specifies the DESADV Return Receipt Flag.';
                 }
-                field(Separator; Rec.Separator)
-                {
-                    ToolTip = 'Specifies the separator in csv-files.';
-                }
                 field("Freight Item Charge"; Rec."Freight Item Charge")
                 {
                     ToolTip = 'Specifies the Freight Item Charge.';
@@ -286,6 +282,10 @@ page 5079440 "BET FN EDI Setup"
                     field("Export File Add BOM"; Rec."Export File Add BOM")
                     {
                         ToolTip = 'Specifies if a byte order mark is added to the export file. This requires utf8-encoding';
+                    }
+                    field(Separator; Rec.Separator)
+                    {
+                        ToolTip = 'Specifies the separator in csv-files.';
                     }
                 }
             }
@@ -541,7 +541,7 @@ page 5079440 "BET FN EDI Setup"
                     field(CalcDateArchiv_EDIErrorCodes; Rec.CalcDateArchiv_EDIErrorCodes())
                     {
                         ToolTip = 'Specifies the Date Formula to delete data (starting from today)';
-                        Caption = 'Detele Data to (from Today())';
+                        Caption = 'Delete Data to (from Today())';
                         Editable = false;
                     }
                 }
@@ -560,7 +560,7 @@ page 5079440 "BET FN EDI Setup"
                     field(CalcDateArchiv_INPRICAT; Rec.CalcDateArchiv_INPRICAT())
                     {
                         ToolTip = 'Specifies the Deletion Date.';
-                        Caption = 'Detele Data to (from Today())';
+                        Caption = 'Delete Data to (from Today())';
                         Editable = false;
                     }
                 }
@@ -579,7 +579,7 @@ page 5079440 "BET FN EDI Setup"
                     field(CalcDateArchiv_INORDRSP; Rec.CalcDateArchiv_INORDRSP())
                     {
                         ToolTip = 'Specifies the Deletion Date.';
-                        Caption = 'Detele Data to (from Today())';
+                        Caption = 'Delete Data to (from Today())';
                         Editable = false;
                     }
                 }
@@ -598,7 +598,7 @@ page 5079440 "BET FN EDI Setup"
                     field(CalcDateArchiv_INDESADV; Rec.CalcDateArchiv_INDESADV())
                     {
                         ToolTip = 'Specifies the Deletion Date.';
-                        Caption = 'Detele Data to (from Today())';
+                        Caption = 'Delete Data to (from Today())';
                         Editable = false;
                     }
                 }
@@ -617,7 +617,7 @@ page 5079440 "BET FN EDI Setup"
                     field(CalcDateArchiv_INREMADV; Rec.CalcDateArchiv_INREMADV())
                     {
                         ToolTip = 'Specifies the Deletion Date.';
-                        Caption = 'Detele Data to (from Today())';
+                        Caption = 'Delete Data to (from Today())';
                         Editable = false;
                     }
                 }
@@ -636,7 +636,7 @@ page 5079440 "BET FN EDI Setup"
                     field(CalcDateArchiv_INSLSRPT; Rec.CalcDateArchiv_INSLSRPT())
                     {
                         ToolTip = 'Specifies the Deletion Date.';
-                        Caption = 'Detele Data to (from Today())';
+                        Caption = 'Delete Data to (from Today())';
                         Editable = false;
                     }
                 }
@@ -655,7 +655,7 @@ page 5079440 "BET FN EDI Setup"
                     field(CalcDateArchiv_ININVOICE; Rec.CalcDateArchiv_ININVOICE())
                     {
                         ToolTip = 'Specifies the Deletion Date.';
-                        Caption = 'Detele Data to (from Today())';
+                        Caption = 'Delete Data to (from Today())';
                         Editable = false;
                     }
                 }
@@ -674,7 +674,7 @@ page 5079440 "BET FN EDI Setup"
                     field(CalcDateArchiv_INSINVRPT; Rec.CalcDateArchiv_INSINVRPT())
                     {
                         ToolTip = 'Specifies the Deletion Date.';
-                        Caption = 'Detele Data to (from Today())';
+                        Caption = 'Delete Data to (from Today())';
                         Editable = false;
                     }
                 }
@@ -693,7 +693,7 @@ page 5079440 "BET FN EDI Setup"
                     field(CalcDateArchiv_INORDERS; Rec.CalcDateArchiv_INORDERS())
                     {
                         ToolTip = 'Specifies the Deletion Date';
-                        Caption = 'Detele Data to (from Today())';
+                        Caption = 'Delete Data to (from Today())';
                         Editable = false;
                     }
                 }
@@ -752,8 +752,10 @@ page 5079440 "BET FN EDI Setup"
                 trigger OnAction()
                 var
                     TempEDIErrorCodes_LTT: Record "BET FN EDI Error Codes" temporary;
+                    InitializationSuccessfulMsg: Label 'The initialization was successful.';
                 begin
                     TempEDIErrorCodes_LTT.CreateEdiErrorCodes();
+                    Message(InitializationSuccessfulMsg);
                 end;
             }
             action("Delete History Data")

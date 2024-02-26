@@ -553,42 +553,42 @@ table 5079440 "BET FN EDI Setup"
         }
         field(301; "Del. Date For. IN PRICAT Arch."; DateFormula)
         {
-            Caption = 'Delete Date Formular IN PRICAT Archiv';
+            Caption = 'Delete Date Formular';
             Description = 'BEDAV FL 09.02.17 - Löschen Archiv Daten';
         }
         field(302; "Del. Date For. IN ORDRSP Arch."; DateFormula)
         {
-            Caption = 'Delete Date Formular IN ORDRSP Archiv';
+            Caption = 'Delete Date Formular';
             Description = 'BEDAV FL 09.02.17 - Löschen Archiv Daten';
         }
         field(303; "Del. Date For. IN DESADV Arch."; DateFormula)
         {
-            Caption = 'Delete Date Formular IN DESADV Archiv';
+            Caption = 'Delete Date Formular';
             Description = 'BEDAV FL 09.02.17 - Löschen Archiv Daten';
         }
         field(304; "Del. Date For. IN REMADV Arch."; DateFormula)
         {
-            Caption = 'Delete Date Formular IN REMADV Archiv';
+            Caption = 'Delete Date Formular';
             Description = 'BEDAV FL 09.02.17 - Löschen Archiv Daten';
         }
         field(305; "Del. Date For. IN SLSRPT Arch."; DateFormula)
         {
-            Caption = 'Delete Date Formular IN SLSRPT Archiv';
+            Caption = 'Delete Date Formular';
             Description = 'BEDAV FL 09.02.17 - Löschen Archiv Daten';
         }
         field(306; "Del. Date For. IN INVOICE Arch"; DateFormula)
         {
-            Caption = 'Delete Date Formular IN INVOIC Archiv';
+            Caption = 'Delete Date Formular';
             Description = 'BEDAV FL 09.02.17 - Löschen Archiv Daten';
         }
         field(307; "Del. Date For. IN INVRPT Arch."; DateFormula)
         {
-            Caption = 'Delete Date Formular IN INVRPT Archiv';
+            Caption = 'Delete Date Formular';
             Description = 'BEDAV FL 09.02.17 - Löschen Archiv Daten';
         }
         field(308; "Del. Date For. IN ORDERS Arch."; DateFormula)
         {
-            Caption = 'Delete Date Formular IN ORDERS Archiv';
+            Caption = 'Delete Date Formular';
             Description = 'beterna BL 16.03.2017';
         }
         field(309; "Storage Provider"; Enum "BET FN EDI Storage Provider")
