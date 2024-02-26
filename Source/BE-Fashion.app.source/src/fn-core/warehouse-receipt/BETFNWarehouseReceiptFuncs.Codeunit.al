@@ -44,6 +44,7 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
     procedure ValidatePurchOrderNo(var WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; var WarehouseRequest_PT: Record "Warehouse Request"; var PurchOrder_P: Code[20])
     var
         IsHandled: Boolean;
+        RequestErr: Label 'No warehouse request was found.';
     begin
         OnBeforeValidatePurchOrderNo(WarehouseReceiptHeader_PT, WarehouseRequest_PT, PurchOrder_P, IsHandled);
         if IsHandled then
@@ -66,7 +67,7 @@ codeunit 5138690 "BET FN Warehouse Receipt Funcs"
             WarehouseRequest_PT.SetRange("BET FN Currency Code", WarehouseReceiptHeader_PT."BET FN Currency Code");
             WarehouseRequest_PT.SetRange("Completely Handled", false);
             if not WarehouseRequest_PT.FindFirst() then
-                Error('Text001_L');
+                Error(RequestErr);
         end;
     end;
 
