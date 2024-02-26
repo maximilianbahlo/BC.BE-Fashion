@@ -432,8 +432,124 @@ codeunit 5079380 "BET FN ICDS FN IC Mgt."
             PurchaseHeader.Invoice := false;
             Clear(BETFNPurchasePostingFuncs);
             BETFNPurchasePostingFuncs.CallPurchPostWithSupressedCommit(PurchaseHeader);
+            CheckInvoicesToUnpark(PurchaseHeader, SalesShipmentHeader, ICInboxTransaction."Transaction No.");
         end;
 
+        exit(true);
+    end;
+
+    local procedure CheckInvoicesToUnpark(PurchaseHeader: Record "Purchase Header"; SalesShipmentHeader: Record "Sales Shipment Header"; ICTransactionNo: Integer)
+    var
+        SalesInvoiceLine: Record "Sales Invoice Line";
+        ICPartner: Record "IC Partner";
+        TempSalesInvoiceHeaderT: Record "Sales Invoice Header" temporary;
+        SalesInvoiceHeader: Record "Sales Invoice Header";
+        ICInboxTransaction: Record "IC Inbox Transaction";
+        ICInboxTransaction2: Record "IC Inbox Transaction";
+    begin
+        ICPartner.Get(PurchaseHeader."Buy-from IC Partner Code");
+
+        SalesInvoiceLine.Reset();
+        SalesInvoiceLine.ChangeCompany(ICPartner."Inbox Details");
+        SalesInvoiceLine.SetCurrentKey("Shipment No.", "Shipment Line No.");
+        SalesInvoiceLine.SetRange("Shipment No.", SalesShipmentHeader."No.");
+        if SalesInvoiceLine.Find('-') then
+            repeat
+                if not TempSalesInvoiceHeaderT.Get(SalesInvoiceLine."Document No.") then begin
+                    SalesInvoiceHeader.ChangeCompany(ICPartner."Inbox Details");
+                    SalesInvoiceHeader.Get(SalesInvoiceLine."Document No.");
+
+                    TempSalesInvoiceHeaderT.Init();
+                    TempSalesInvoiceHeaderT.TransferFields(SalesInvoiceHeader);
+                    TempSalesInvoiceHeaderT.Insert();
+                end;
+            until SalesInvoiceLine.Next() = 0;
+
+        TempSalesInvoiceHeaderT.Reset();
+        if TempSalesInvoiceHeaderT.Find('-') then
+            repeat
+                if CheckIfAllICShpmtsPosted(TempSalesInvoiceHeaderT, CopyStr(ICPartner."Inbox Details", 1, 30), ICTransactionNo) then begin
+                    ICInboxTransaction.Reset();
+                    ICInboxTransaction.SetRange("IC Partner Code", ICPartner.Code);
+                    ICInboxTransaction.SetRange("Transaction Source", ICInboxTransaction."Transaction Source"::"Created by Partner");
+                    ICInboxTransaction.SetRange("Document Type", ICInboxTransaction."Document Type"::Invoice);
+                    ICInboxTransaction.SetRange("Source Type", ICInboxTransaction."Source Type"::"Purchase Document");
+                    ICInboxTransaction.SetRange("Document No.", TempSalesInvoiceHeaderT."No.");
+                    ICInboxTransaction.SetRange("BET FN Park", true);
+                    if ICInboxTransaction.FindSet(true) then
+                        repeat
+                            ICInboxTransaction2 := ICInboxTransaction;
+                            ICInboxTransaction2."BET FN Park" := false;
+                            ICInboxTransaction2.Modify();
+                        until ICInboxTransaction.Next() = 0;
+                end;
+            until TempSalesInvoiceHeaderT.Next() = 0;
+    end;
+
+    local procedure CheckIfAllICShpmtsPosted(SalesInvoiceHeader: Record "Sales Invoice Header"; CompanyName: Text[30]; ICTransactionNo: Integer): Boolean
+    var
+        SalesInvoiceLine: Record "Sales Invoice Line";
+        TempSalesShipmentHeaderT: Record "Sales Shipment Header" temporary;
+        Customer: Record Customer;
+        ICPartner: Record "IC Partner";
+        ICInboxTransaction: Record "IC Inbox Transaction";
+        SalesShipmentHeader: Record "Sales Shipment Header";
+        ICSetup: Record "IC Setup";
+    begin
+        SalesInvoiceLine.Reset();
+
+        if CompanyName <> '' then
+            SalesInvoiceLine.ChangeCompany(CompanyName);
+
+        SalesInvoiceLine.SetRange("Document No.", SalesInvoiceHeader."No.");
+        SalesInvoiceLine.SetFilter("Shipment No.", '<>%1', '');
+        SalesInvoiceLine.LockTable();
+        if SalesInvoiceLine.Find('-') then
+            repeat
+                if not TempSalesShipmentHeaderT.Get(SalesInvoiceLine."Shipment No.") then begin
+
+                    Clear(SalesShipmentHeader);
+                    if CompanyName <> '' then
+                        SalesShipmentHeader.ChangeCompany(CompanyName);
+                    SalesShipmentHeader.Get(SalesInvoiceLine."Shipment No.");
+                    if SalesShipmentHeader."Order No." <> '' then begin
+                        TempSalesShipmentHeaderT.Init();
+                        TempSalesShipmentHeaderT."No." := SalesInvoiceLine."Shipment No.";
+                        TempSalesShipmentHeaderT.Insert();
+                    end;
+                end;
+            until SalesInvoiceLine.Next() = 0;
+
+        if CompanyName = '' then begin
+            Customer.Get(SalesInvoiceHeader."Sell-to Customer No.");
+            ICPartner.Get(Customer."IC Partner Code")
+        end;
+
+        if CompanyName <> '' then
+            ICSetup.ChangeCompany(CompanyName);
+
+        ICSetup.Get();
+
+        TempSalesShipmentHeaderT.Reset();
+        if TempSalesShipmentHeaderT.Find('-') then
+            repeat
+                ICInboxTransaction.Reset();
+                ICInboxTransaction.SetCurrentKey("Document No.", "Document Type", "IC Partner Code");
+
+                if CompanyName = '' then
+                    ICInboxTransaction.ChangeCompany(ICPartner."Inbox Details");
+
+                ICInboxTransaction.SetRange("IC Partner Code", ICSetup."IC Partner Code");
+                ICInboxTransaction.SetRange("Transaction Source", ICInboxTransaction."Transaction Source"::"Created by Partner");
+                ICInboxTransaction.SetRange("Document Type", ICInboxTransaction."Document Type"::"BET FN Posted Shipment/Receipt");
+                ICInboxTransaction.SetRange("Source Type", ICInboxTransaction."Source Type"::"Purchase Document");
+                ICInboxTransaction.SetRange("Document No.", TempSalesShipmentHeaderT."No.");
+                ICInboxTransaction.SetFilter("Transaction No.", '<>%1', ICTransactionNo);
+                ICInboxTransaction.LockTable();
+                if not ICInboxTransaction.IsEmpty() then
+                    exit(false);
+
+            until TempSalesShipmentHeaderT.Next() = 0;
         exit(true);
     end;
 
