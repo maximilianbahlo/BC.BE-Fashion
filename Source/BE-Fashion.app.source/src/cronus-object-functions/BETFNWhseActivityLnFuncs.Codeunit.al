@@ -241,11 +241,30 @@ codeunit 5079413 "BET FN Whse Activity Ln Funcs"
     end;
 
     #region [pmde]
+    [Obsolete('#30397 replaced by OnBeforeWhseActivHeaderInsert2() due to another parameter', '23.4.')]
     procedure OnBeforeWhseActivHeaderInsert(FirstWhseDocNo: Code[20]; LastWhseDocNo: Code[20])
     var
         WarehouseActivityHeader_LT: Record "Warehouse Activity Header";
         NoPickingDocumentErr: Label 'No picking document found. Please check internal.';
     begin
+        //beterna SFI 14.04.20
+        WarehouseActivityHeader_LT.Reset();
+        WarehouseActivityHeader_LT.SetRange(Type, WarehouseActivityHeader_LT.Type::Pick);
+        WarehouseActivityHeader_LT.SetRange("No.", FirstWhseDocNo, LastWhseDocNo);
+        if not WarehouseActivityHeader_LT.FindSet(true) then
+            Error(NoPickingDocumentErr);
+
+        SetValuesFromLineOnHeaders(WarehouseActivityHeader_LT);
+    end;
+
+    procedure OnBeforeWhseActivHeaderInsert2(FirstWhseDocNo: Code[20]; LastWhseDocNo: Code[20]; CreatePickParameters: Record "Create Pick Parameters" temporary)
+    var
+        WarehouseActivityHeader_LT: Record "Warehouse Activity Header";
+        NoPickingDocumentErr: Label 'No picking document found. Please check internal.';
+    begin
+        if CreatePickParameters."Whse. Document Type" <> CreatePickParameters."Whse. Document Type"::Pick then
+            exit;
+
         //beterna SFI 14.04.20
         WarehouseActivityHeader_LT.Reset();
         WarehouseActivityHeader_LT.SetRange(Type, WarehouseActivityHeader_LT.Type::Pick);
