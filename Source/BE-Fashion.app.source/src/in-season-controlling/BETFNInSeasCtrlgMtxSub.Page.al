@@ -408,7 +408,7 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
 
                             if CreateReduction_L then begin
                                 TempControllingMatrix2_LTT.SetFilter("Price Group Filter", Rec."Price Group Filter");  // beterna FD 04.09.18
-                                ControllingMatrixMgt_LC.CallCreateReduction(TempControllingMatrix2_LTT, Rec."Compression Type", true);
+                                ControllingMatrixMgt_LC.CallCreateReduction(TempControllingMatrix2_LTT, BETFNInSeasonCtrlgMtx_GT."Compression Type", true);
                             end else
                                 if UpdateReduction_L then begin
                                     ControllingMatrixMgt_LC.UpdateGrSalesPriceRedLine(TempControllingMatrix2_LTT, GrossSalesPriceRedLine_LT, true);
@@ -434,6 +434,18 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
         }
     }
 
+    trigger OnOpenPage()
+    var
+        FashionSetup_LT: Record "BET FN Fashion Setup";
+    begin
+        FashionSetup_LT.Get();
+        Clear(ControllingMatrixMgt_GC);
+        BETFNInSeasonCtrlgMtx_GT."Compression Type" := FashionSetup_LT."Default Reduction Level";
+        BETFNInSeasonCtrlgMtx_GT."Company Filter" := CompanyName();
+        BETFNInSeasonCtrlgMtx_GT."Season Filter" := ControllingMatrixMgt_GC.GetCurrentSeason();
+        BETFNInSeasonCtrlgMtx_GT."Price Group Filter" := FashionSetup_LT."Retail Price Group";
+    end;
+
     trigger OnAfterGetRecord()
     begin
         if Rec."No. of Branches with Inventory" <> 0 then
@@ -448,6 +460,7 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
     end;
 
     var
+        BETFNInSeasonCtrlgMtx_GT: Record "BET FN In Season Ctrlg Mtx";
         ControllingMatrixMgt_GC: Codeunit "BET FN In Season Ctrlg Mgt";
         CalcNoOfBranches_G: Boolean;
         ColourCodeVisible_G: Boolean;
