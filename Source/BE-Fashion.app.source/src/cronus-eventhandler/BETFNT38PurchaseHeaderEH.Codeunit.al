@@ -235,6 +235,13 @@ codeunit 5407811 "BET FN T38PurchaseHeaderEH"
         DocCommissionLineBuffer_LC.ClearBuffer();
     end;
 
-
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnBeforeGetNextArchiveDocOccurrenceNo, '', false, false)]
+    local procedure OnBeforeGetNextArchiveDocOccurrenceNo(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    begin
+        if IsHandled then
+            exit;
+        // Don't lock temporary Purchase Header Archive, Doc. Occurence No. is not needed anyway
+        IsHandled := PurchaseHeader.IsTemporary();
+    end;
 }
 
