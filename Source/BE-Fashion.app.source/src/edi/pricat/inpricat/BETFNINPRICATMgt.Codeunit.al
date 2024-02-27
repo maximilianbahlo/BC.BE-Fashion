@@ -845,6 +845,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                 if not Colour_LT.Get(INPRICATLine_PT.Colour) then begin
                     Colour_LT.Init();
                     Colour_LT.Code := INPRICATLine_PT.Colour;
+                    Colour_LT.Description := INPRICATLine_PT."Colour Description";
                     Colour_LT.Insert(true);
                 end;
 
@@ -889,6 +890,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                 if not Colour_LT.Get(INPRICATLine_PT.Colour) then begin
                     Colour_LT.Init();
                     Colour_LT.Code := INPRICATLine_PT.Colour;
+                    Colour_LT.Description := INPRICATLine_PT."Colour Description";
                     Colour_LT.Insert(true);
                 end;
                 EDIColourConversion_LT."Colour (internal)" := INPRICATLine_PT.Colour;
