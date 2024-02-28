@@ -1,6 +1,7 @@
 {
     "dependencies": {
-        "AL-Go-b7410277-5d42-4ef0-84a6-d7094455e1aa": "23.*"     
+        "AL-Go-b7410277-5d42-4ef0-84a6-d7094455e1aa": "23.*",
+        "AL-Go-8b77d0e0-3090-4f5b-82e6-38f958f9074e": "23.*"
     },
     "frameworks": {
         "netcore50": {}
