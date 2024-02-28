@@ -37,7 +37,7 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
     PageType = ListPlus;
     ShowFilter = true;
     SourceTable = "BET FN In Season Ctrlg Mtx";
-    UsageCategory = ReportsAndAnalysis;
+    UsageCategory = Tasks;
     SourceTableTemporary = true;
     DataCaptionExpression = '';
 
