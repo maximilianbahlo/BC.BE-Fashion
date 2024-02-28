@@ -189,6 +189,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         ValueEntry_LT: Record "Value Entry";
         WhsRecLine_LT: Record "Warehouse Receipt Line";
         WhsShipmLine_LT: Record "Warehouse Shipment Line";
+        PriceListLine: Record "Price List Line";
         IsHandled: Boolean;
     begin
         // FN FL 18.04.16...
@@ -1176,6 +1177,18 @@ codeunit 5079311 "BET FN Correction Mgt Item"
             OnAfterCorrectStockkeepingUnit(CorrectionEntry_PT, StockkeepingUnit_LT, Item_LT, ItemVariant);
         end;
 
+        IsHandled := false;
+        OnBeforeCorrectPriceListLine(CorrectionEntry_PT, PriceListLine, Item_LT, ItemVariant, IsHandled);
+        if not IsHandled then begin
+            PriceListLine.Reset();
+            PriceListLine.SetCurrentKey("Asset Type", "Asset No.", "Source Type", "Source No.", "Starting Date", "Currency Code", "Variant Code", "Unit of Measure Code", "Minimum Quantity");
+            PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
+            PriceListLine.SetRange("Asset No.", Item_LT."No.");
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo(Description) then
+                PriceListLine.ModifyAll(Description, Item_LT.Description);
+            OnAfterCorrectPriceListLine(CorrectionEntry_PT, PriceListLine, Item_LT, ItemVariant);
+        end;
+
         // FN FL 18.04.16...
         exit(true);
         // ... FN FL 18.04.16
@@ -1604,6 +1617,16 @@ codeunit 5079311 "BET FN Correction Mgt Item"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCorrectStockkeepingUnit(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var StockkeepingUnit: Record "Stockkeeping Unit"; Item: Record Item; ItemVariant: Record "Item Variant");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCorrectPriceListLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; PriceListLine: Record "Price List Line"; Item: Record Item; ItemVariant: Record "Item Variant"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCorrectPriceListLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var PriceListLine: Record "Price List Line"; Item: Record Item; ItemVariant: Record "Item Variant");
     begin
     end;
 }

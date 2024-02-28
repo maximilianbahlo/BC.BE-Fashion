@@ -10,10 +10,13 @@ codeunit 92029 "BET FN Item Correction"
     var
         Assert: Codeunit Assert;
         BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
+        LibrarySales: Codeunit "Library - Sales";
         LibraryRandom: Codeunit "Library - Random";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibraryWarehouse: Codeunit "Library - Warehouse";
+        LibraryPriceCalculation: Codeunit "Library - Price Calculation";
+        BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
         isInitialized: Boolean;
 
     [Test]
@@ -59,6 +62,57 @@ codeunit 92029 "BET FN Item Correction"
         Assert.IsFalse(Item."BET FN To Correct", 'Item To Correct flag error');
     end;
 
+    [Test]
+    procedure PriceListLineItemDescriptionChanged()
+    var
+        Item: Record Item;
+        ItemVariant: Record "Item Variant";
+        PriceListLine: Record "Price List Line";
+        CustomerPriceGroup: Record "Customer Price Group";
+        PriceListHeader: Record "Price List Header";
+        CurrentSalesPrice: Decimal;
+    begin
+        // [FEATURE] [item-correction]
+        // [SCENARIO] Create price list for item. Change item description. Process correction entry and check if price list line has been updated.
+
+        Initialize();
+        LibraryPriceCalculation.EnableExtendedPriceCalculation();
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"BET FN BE-Fashion");
+
+        // [GIVEN] Create item.
+        BETFNLibraryInventory.CreateItemWithVariant(Item, ItemVariant);
+
+        // [GIVEN] Create Customer price group
+        LibrarySales.CreateCustomerPriceGroup(CustomerPriceGroup);
+
+        // [GIVEN] Create new Price List for Item
+        CurrentSalesPrice := 10;
+        BETFNLibraryInventory.CreateSalesPriceListForItem(PriceListHeader, PriceListLine, PriceListHeader."Source Type"::"Customer Price Group", CustomerPriceGroup.Code, Item."No.", CurrentSalesPrice, CurrentSalesPrice);
+
+        // Double check origin description
+        Assert.AreEqual(PriceListLine.Description, Item.Description, 'Description not copied from item.');
+
+        // [GIVEN] Change Item Description
+        Item.Validate(Description, CopyStr(LibraryRandom.RandText(MaxStrLen(Item.Description)), 1, MaxStrLen(Item.Description)));
+        Item.Modify();
+
+        // [WHEN] Process entry
+        Assert.IsTrue(Item."BET FN To Correct", 'Item To Correct flag not being set');
+        ProcessEntry(Item."No.");
+
+        // [THEN] Price List Line description must be updated
+        PriceListLine.Reset();
+        PriceListLine.SetRange("Price List Code", PriceListHeader.Code);
+        PriceListLine.SetRange("Asset Type", PriceListLine."Asset Type"::Item);
+        PriceListLine.SetRange("Asset No.", Item."No.");
+        PriceListLine.FindFirst();
+        Assert.AreEqual(PriceListLine.Description, Item.Description, 'Description not updated.');
+
+        // teardown
+        LibraryPriceCalculation.SetupDefaultHandler("Price Calculation Handler"::"Business Central (Version 16.0)");
+        LibraryPriceCalculation.DisableExtendedPriceCalculation();
+    end;
+
     local procedure ProcessEntry(ItemNoFilter: Text)
     var
         BETFNCorrectionMgtItem: Codeunit "BET FN Correction Mgt Item";
@@ -72,6 +126,7 @@ codeunit 92029 "BET FN Item Correction"
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     begin
         LibraryVariableStorage.Clear();
         LibrarySetupStorage.Restore();
@@ -84,6 +139,12 @@ codeunit 92029 "BET FN Item Correction"
 
         // Enable fashion default setup
         BETFNFashionInitialize.EnableDefaultFNChecks();
+
+        // No sales price check for posted pos. adjustments
+        BETFNHelpersSetup.EnableNonGrossSalesPricenecess();
+
+        // Artikel-Buchblätter leeren. FN-Tests buchen mit dem 1. Buchblatt und buchen evtl. erfasste Zeilen mit
+        BETFNHelpersSetup.DeleteItemJournalLines();
 
         LibraryApplicationArea.EnableFoundationSetup();
         LibraryERMCountryData.CreateVATData();
