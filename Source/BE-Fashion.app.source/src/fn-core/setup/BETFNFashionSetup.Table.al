@@ -92,7 +92,7 @@ table 5079200 "BET FN Fashion Setup"
         }
         field(7; "Create EAN card automaticly"; Boolean)
         {
-            Caption = 'Create EAN card automaticly';
+            Caption = 'Create EAN card automatically';
             InitValue = true;
         }
         field(8; "Tracking Code Group Ident"; Code[10])
@@ -1180,6 +1180,11 @@ table 5079200 "BET FN Fashion Setup"
         field(5594119; "Use FN Production Handling"; Boolean)
         {
             Caption = 'Use Fashion Production Handling';
+            DataClassification = CustomerContent;
+        }
+        field(5594120; "Overwrite ExtDocNo on SlsHdr"; Boolean)
+        {
+            Caption = 'Overwrite External Document No. on Sales Order';
             DataClassification = CustomerContent;
             InitValue = true;
         }

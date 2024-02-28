@@ -303,6 +303,10 @@ page 5079200 "BET FN Fashion Setup"
                 {
                     ToolTip = 'Specifies if returns will be considered in "Sales Entries to Replenish".';
                 }
+                field("Overwrite ExtDocNo on SlsHdr"; Rec."Overwrite ExtDocNo on SlsHdr")
+                {
+                    ToolTip = 'Specifies if Warehouse Shipment posting will overwrite External Document No. on Sales Order.';
+                }
                 group("Mandatory Fields")
                 {
                     Caption = 'Mandatory Fields';

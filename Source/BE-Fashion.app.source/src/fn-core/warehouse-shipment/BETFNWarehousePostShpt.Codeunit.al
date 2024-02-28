@@ -272,6 +272,8 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         // BE-terna Fashion ...
         ReRelease_L: Boolean;
         ValidatePostingDate: Boolean;
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
     // ... BE-terna Fashion
     begin
         OnBeforeInitSourceDocumentHeader(WarehouseShipmentLineGlobal);
@@ -311,12 +313,14 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
                     //     ModifyHeader := true;
                     // end;
                     // ... BE-terna Fashion
-                    if (WhseShptHeader."External Document No." <> '') and
-                        (WhseShptHeader."External Document No." <> SalesHeader."External Document No.")
-                    then begin
-                        SalesHeader."External Document No." := WhseShptHeader."External Document No.";
-                        ModifyHeader := true;
-                    end;
+                    BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+                    if BETFNFashionSetup."Overwrite ExtDocNo on SlsHdr" then
+                        if (WhseShptHeader."External Document No." <> '') and
+                            (WhseShptHeader."External Document No." <> SalesHeader."External Document No.")
+                        then begin
+                            SalesHeader."External Document No." := WhseShptHeader."External Document No.";
+                            ModifyHeader := true;
+                        end;
                     if (WhseShptHeader."Shipping Agent Code" <> '') and
                         (WhseShptHeader."Shipping Agent Code" <> SalesHeader."Shipping Agent Code")
                     then begin
