@@ -1474,6 +1474,7 @@ codeunit 5079252 "BET FN Price Mgt"
         FieldRef_L: FieldRef;
         IsHandled: Boolean;
         FieldNo_L: Integer;
+        PercentageValue: Decimal;
         ItemVariantNotFoundErr: Label 'The Item Variant for Item %1 in %2 %3, %4 %5 and %6 %7 could not be found.', Comment = '%1 %2 %3 %4 %5 %6 %7';
     begin
 
@@ -1508,7 +1509,12 @@ codeunit 5079252 "BET FN Price Mgt"
                             PriceMgtDetailLine_LT.SetRange("Colour Code", MatrixBuffer_PTT.Colour);
                             if PriceMgtDetailLine_LT.FindSet() then begin
                                 PriceMgtDetailLine2_LT.Get(PriceMgtDetailLine_LT."Document No.", PriceMgtDetailLine_LT."Line No.", PriceMgtDetailLine_LT."Entry No.");
-                                Evaluate(PriceMgtDetailLine2_LT.Value, Format(FieldRef_L));
+                                if PriceMgtLine_PT."Reduction Method" <> PriceMgtLine_PT."Reduction Method"::"Reduction %" then
+                                    Evaluate(PriceMgtDetailLine2_LT.Value, Format(FieldRef_L))
+                                else begin
+                                    Evaluate(PercentageValue, Format(FieldRef_L));
+                                    PriceMgtDetailLine2_LT.Value := (PriceMgtLine_PT."Curr. Gross Sales Price (LCY)" - PercentageValue) / PercentageValue * 100;
+                                end;
                                 RecalcDetailLine(PriceMgtDetailLine2_LT, PriceMgtLine_PT);
 
                                 OnBeforeModifyDetailLine(PriceMgtLine_PT, PriceMgtDetailLine2_LT);
