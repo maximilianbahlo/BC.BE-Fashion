@@ -1067,6 +1067,10 @@ codeunit 5407671 "BET FN MDE Post Documents"
                 Error(InternalErr);
         end;
 
+        OnRegisterBinMovementBeforeGetAvailBinContent(BETFNMDEProcess, Location, FromBin, ToBin, IsHandled);
+        if IsHandled then
+            exit;
+
         BinContent.Reset();
         BinContent.SetRange("Location Code", Location.Code);
         BinContent.SetRange("Bin Code", FromBin.Code);
@@ -1943,6 +1947,11 @@ codeunit 5407671 "BET FN MDE Post Documents"
 
     [IntegrationEvent(false, false)]
     local procedure OnRegisterBinMovementAfterGetAvailBinContent(InventoryBuffer: Decimal; MDEProcess: Record "BET FN MDE Process"; BinContent: Record "Bin Content"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnRegisterBinMovementBeforeGetAvailBinContent(var BETFNMDEProcess: Record "BET FN MDE Process"; var Location: Record Location; var FromBin: Record Bin; var ToBin: Record Bin; var IsHandled: Boolean)
     begin
     end;
     #endregion Events
