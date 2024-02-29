@@ -15,16 +15,25 @@ tableextension 5232576 "BET FN Transfer Rcpt Hdr Ext" extends "Transfer Receipt 
         {
             DataClassification = CustomerContent;
             Caption = 'Create From User';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#30564 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.4';
         }
         field(5232652; "BET FN Creation Date"; Date)
         {
             DataClassification = CustomerContent;
             Caption = 'Creation Date';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#30564 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.4';
         }
         field(5232653; "BET FN Creation Time"; Time)
         {
             DataClassification = CustomerContent;
             Caption = 'Creation Time';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#30564 Pending removal - field will be replaced with System field';
+            ObsoleteTag = '23.4';
         }
         field(5232663; "BET FN Transfer From Zone Code"; Code[10])
         {

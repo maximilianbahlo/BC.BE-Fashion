@@ -813,18 +813,12 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         TransferShipmentHeader."BET FN Source Subtype" := TransferHeader."BET FN Source Subtype";
         TransferShipmentHeader."BET FN Source No" := TransferHeader."BET FN Source No";
 
-        TransferShipmentHeader."BET FN Creation Date" := TransferHeader."BET FN Creation Date";
-        TransferShipmentHeader."BET FN Creation Time" := TransferHeader."BET FN Creation Time";
-
         if (TransferHeader."BET FN Shipping No" <> '') then
             TransferShipmentHeader."No." := TransferHeader."BET FN Shipping No"
         else
             TransferShipmentHeader."No." :=
             NoSeriesMgt_LC.GetNextNo(
               InvtSetup_GT."Posted Transfer Shpt. Nos.", TransferHeader."Posting Date", true);
-
-        TransferShipmentHeader."BET FN Creation From User" := TransferHeader."BET FN Creation From User";
-        TransferShipmentHeader."BET FN Creation Date" := TransferHeader."BET FN Creation Date";
 
         TransferShipmentHeader."BET FN Transfer From Zone Code" := TransferHeader."BET FN Transfer From Zone Code";
         TransferShipmentHeader."BET FN Transfer To Zone Code" := TransferHeader."BET FN Transfer To Zone Code";
@@ -990,10 +984,6 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
             TransferReceiptHeader."No." :=
             NoSeriesManagement.GetNextNo(
               InvtSetup_GT."Posted Transfer Rcpt. Nos.", TransferHeader."Posting Date", true);
-
-        TransferReceiptHeader."BET FN Creation From User" := TransferHeader."BET FN Creation From User";
-        TransferReceiptHeader."BET FN Creation Date" := TransferHeader."BET FN Creation Date";
-        TransferReceiptHeader."BET FN Creation Time" := TransferHeader."BET FN Creation Time";
 
         TransferReceiptHeader."BET FN Transfer From Zone Code" := TransferHeader."BET FN Transfer From Zone Code";
         TransferReceiptHeader."BET FN Transfer To Zone Code" := TransferHeader."BET FN Transfer To Zone Code";
