@@ -116,9 +116,13 @@ codeunit 5407731 "BET FN Component Providing Mgt"
                     CompProvidingDetailLine_LT.Insert();
 
                     //damit eine Komponentenzeile nicht mehrfach in einem Beistellungsbeleg landen kann
-                    MODPurchaseComponentLine_LT.Get(PurchaseComponentLine_LT."Document Type", PurchaseComponentLine_LT."Document No.", PurchaseComponentLine_LT."Document Line No.", PurchaseComponentLine_LT."Line No.");
-                    MODPurchaseComponentLine_LT."In Providing Document" := true;
-                    MODPurchaseComponentLine_LT.Modify();
+                    IsHandled := false;
+                    OnBeforeSetPurchCompLineInProvidingDoc(PurchaseComponentLine_LT, ComponentProvidingHeader_PT, IsHandled);
+                    if not IsHandled then begin
+                        MODPurchaseComponentLine_LT.Get(PurchaseComponentLine_LT."Document Type", PurchaseComponentLine_LT."Document No.", PurchaseComponentLine_LT."Document Line No.", PurchaseComponentLine_LT."Line No.");
+                        MODPurchaseComponentLine_LT."In Providing Document" := true;
+                        MODPurchaseComponentLine_LT.Modify();
+                    end;
                 end;
 
                 DialogMgt_LC.UpdateDialog(0);
@@ -485,6 +489,11 @@ codeunit 5407731 "BET FN Component Providing Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckCompProvHeader(BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetPurchCompLineInProvidingDoc(BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line"; BETFNComponentProvidingHdr: Record "BET FN Component Providing Hdr"; var IsHandled: Boolean)
     begin
     end;
 }
