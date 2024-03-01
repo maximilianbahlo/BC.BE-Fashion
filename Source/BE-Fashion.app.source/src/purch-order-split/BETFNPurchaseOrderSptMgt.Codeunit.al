@@ -172,10 +172,15 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
                             DstPurchaseHeader_LT.SetHideValidationDialog(true);
                             DstPurchaseHeader_LT.Init();
                             DstPurchaseHeader_LT := SrcPurchaseHeader_LT;
-                            if BETFNFashionSetup."Split Order Nos." = '' then
-                                DstPurchaseHeader_LT."No." := SrcPurchaseHeader_LT."No." + '+' + Format(SplitNo_L)
-                            else
-                                DstPurchaseHeader_LT."No." := NoSeriesManagement.GetNextNo(BETFNFashionSetup."Split Order Nos.", WorkDate(), true);
+
+                            IsHandled := false;
+                            OnBeforeSetSplitOrderDocumentNo(DstPurchaseHeader_LT, SrcPurchaseHeader_LT, IsHandled);
+                            if not IsHandled then
+                                if BETFNFashionSetup."Split Order Nos." = '' then
+                                    DstPurchaseHeader_LT."No." := SrcPurchaseHeader_LT."No." + '+' + Format(SplitNo_L)
+                                else
+                                    DstPurchaseHeader_LT."No." := NoSeriesManagement.GetNextNo(BETFNFashionSetup."Split Order Nos.", WorkDate(), true);
+
                             DstPurchaseHeader_LT."Buy-from Vendor No." := '';
                             DstPurchaseHeader_LT.Insert();
 
@@ -768,6 +773,11 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeValidateBuyFromVendorNo(var DestPurchaseHeader: Record "Purchase Header"; SrcPurchaseHeader: Record "Purchase Header"; BETFNPurchaseOrderSptHdr: Record "BET FN Purchase Order Spt Hdr"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeSetSplitOrderDocumentNo(var DstPurchaseHeader: Record "Purchase Header"; SrcPurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
     begin
     end;
 }
