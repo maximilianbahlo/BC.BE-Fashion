@@ -5,7 +5,7 @@
 codeunit 5232586 "BET FN Purchase Rcpt Ln Funcs"
 {
 
-
+    [Obsolete('#30470', '23.4')]
     procedure SetVendorItemNoToUppercase(var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; var xPurchRcptLine_PT: Record "Purch. Rcpt. Line"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 09.09.2019

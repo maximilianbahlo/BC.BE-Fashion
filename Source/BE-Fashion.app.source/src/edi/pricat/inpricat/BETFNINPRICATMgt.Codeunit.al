@@ -1289,19 +1289,19 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
             Item_LT.Reset();
             Item_LT.SetCurrentKey("Vendor Item No.", "Vendor No.");
-            Item_LT.SetRange("Vendor Item No.", INPRICATLine_PT."Vendor Item No.");
+            Item_LT.SetFilter("Vendor Item No.", '%1', '@' + INPRICATLine_PT."Vendor Item No. (internal)"); // #30470
             Item_LT.SetRange("Vendor No.", INPRICATLine_PT."Vendor No.");
 
             if Item_LT.FindFirst() then begin
                 if Item_LT.Next() <> 0 then
                     Error(MultipleItemsErr, INPRICATLine_PT.FieldCaption("Vendor No."), INPRICATLine_PT."Vendor No.",
-                      INPRICATLine_PT.FieldCaption("Vendor Item No."), INPRICATLine_PT."Vendor Item No.")
+                      INPRICATLine_PT.FieldCaption("Vendor Item No. (internal)"), INPRICATLine_PT."Vendor Item No. (internal)")
             end else begin
                 TempPurchaseLine_LTT.Init();
                 TempPurchaseLine_LTT.Type := TempPurchaseLine_LTT.Type::Item;
                 TempPurchaseLine_LTT."Document Type" := TempPurchaseLine_LTT."Document Type"::Order;
 
-                TempPurchaseLine_LTT."Vendor Item No." := INPRICATLine_PT."Vendor Item No.";
+                TempPurchaseLine_LTT."Vendor Item No." := INPRICATLine_PT."Vendor Item No. (internal)";
                 TempPurchaseLine_LTT.Description := CopyStr(INPRICATLine_PT."Vendor Item Description", 1, 100);
                 TempPurchaseLine_LTT."Buy-from Vendor No." := INPRICATLine_PT."Vendor No.";
 
@@ -1387,9 +1387,9 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         EAN_LT."Colour Code" := INPRICATLine_PT."Colour (internal)";
         EAN_LT."Vendor Colour" := INPRICATLine_PT."Vendor Colour (int.)";
 #pragma warning disable AL0432
-        EAN_LT."Vendor Item No." := INPRICATLine_PT."Vendor Item No.";
+        EAN_LT."Vendor Item No." := INPRICATLine_PT."Vendor Item No. (internal)";
 #pragma warning restore AL0432
-        EAN_LT."Vendor Item No. 50" := INPRICATLine_PT."Vendor Item No.";
+        EAN_LT."Vendor Item No. 50" := INPRICATLine_PT."Vendor Item No. (internal)";
         EAN_LT.Description := CopyStr(INPRICATLine_PT."Vendor Item Description", 1, 30);
         EAN_LT."Vendor Size Run" := INPRICATLine_PT."Size 1";
         EAN_LT."Vendor Size" := INPRICATLine_PT."Size 2";

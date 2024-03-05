@@ -5,7 +5,7 @@
 codeunit 5232588 "BET FN Return Shpt Ln Funcs"
 {
 
-
+    [Obsolete('#30470', '23.4')]
     procedure SetVendorItemNoToUppercase(var ReturnShipmentLine_PT: Record "Return Shipment Line"; var xReturnShipmentLine_PT: Record "Return Shipment Line"; CurrFieldNo_P: Integer)
     begin
         // beterna 02.09.2019

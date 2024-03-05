@@ -100,6 +100,7 @@ codeunit 5138707 "BET FN Requisition Line Funcs"
             RequisitionLine_PT.Validate("BET FN Colour", ColoursAssigned_LT."Colour Code");
     end;
 
+    [Obsolete('#30470', '23.4')]
     procedure SetVendorItemNoToUppercase(var RequisitionLine_PT: Record "Requisition Line")
     begin
         // beterna KWE 08.08.2019

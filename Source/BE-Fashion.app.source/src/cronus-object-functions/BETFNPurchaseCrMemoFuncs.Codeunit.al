@@ -23,6 +23,7 @@ codeunit 5138689 "BET FN Purchase Cr Memo Funcs"
         GetPurchReturnShipments_LP.Run();
     end;
 
+    [Obsolete('#30470', '23.4')]
     procedure SetVendorItemNoToUppercase(var PurchCrMemoLine_PT: Record "Purch. Cr. Memo Line"; var xPurchCrMemoLine_PT: Record "Purch. Cr. Memo Line"; CurrFieldNo_P: Integer)
     begin
         // beterna KWE 16.08.2019

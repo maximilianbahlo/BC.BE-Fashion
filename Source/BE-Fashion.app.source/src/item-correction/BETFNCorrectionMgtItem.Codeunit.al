@@ -1255,7 +1255,6 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         // Übernommen aus TAB27 Vendor Item No. - OnValidate().
 
         // Fashion Correction..
-        Item_PT."Vendor Item No." := UpperCase(Item_PT."Vendor Item No.");
         if CurrFieldNo_P <> 0 then
             if Item_PT."Vendor Item No." <> xItem_PT."Vendor Item No." then
                 CreateEntryLine(Item_PT, Item_PT.FieldNo("Vendor Item No."), xItem_PT."Vendor Item No.", Item_PT."Vendor Item No.")

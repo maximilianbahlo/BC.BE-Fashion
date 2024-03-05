@@ -4,13 +4,8 @@
 /// </summary>
 codeunit 5407651 "BET FN T125PurchCrMemoLineEH"
 {
-    [EventSubscriber(ObjectType::Table, Database::"Purch. Cr. Memo Line", OnBeforeValidateEvent, 'Vendor Item No.', false, false)]
-    local procedure OnBeforeValidateVendorItemNo(var Rec: Record "Purch. Cr. Memo Line"; var xRec: Record "Purch. Cr. Memo Line"; CurrFieldNo: Integer)
-    var
-        PurchaseCreditMemoFunctions_LC: Codeunit "BET FN Purchase Cr Memo Funcs";
-    begin
-        // [cronus-object-functions]
-        PurchaseCreditMemoFunctions_LC.SetVendorItemNoToUppercase(Rec, xRec, CurrFieldNo);
-    end;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#30470';
+    ObsoleteTag = '23.4';
 }
 

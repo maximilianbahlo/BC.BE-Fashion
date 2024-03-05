@@ -1090,9 +1090,6 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
                 if FNValidate_L then begin
                     // ..BEDAV DAN 21.10.16
 
-                    "BET FN Vendor Item No." := UpperCase("BET FN Vendor Item No.");
-
-
                     PurchHeader_LT.Get("Document Type", "Document No.");
 
 

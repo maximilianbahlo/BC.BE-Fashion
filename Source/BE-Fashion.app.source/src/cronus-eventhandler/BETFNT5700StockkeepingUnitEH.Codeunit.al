@@ -4,13 +4,8 @@
 /// </summary>
 codeunit 5232647 "BET FN T5700StockkeepingUnitEH"
 {
-    [EventSubscriber(ObjectType::Table, Database::"Stockkeeping Unit", OnAfterValidateEvent, 'Vendor Item No.', false, false)]
-    local procedure OnAfterValidateVendorItemNo(var Rec: Record "Stockkeeping Unit"; var xRec: Record "Stockkeeping Unit"; CurrFieldNo: Integer)
-    var
-        StockkeepingUnitFunctions_LC: Codeunit "BET FN SK Unit Functions";
-    begin
-        // [cronus-object-functions]
-        StockkeepingUnitFunctions_LC.SetVendorItemNoToUppercase(Rec, xRec, CurrFieldNo);
-    end;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#30470';
+    ObsoleteTag = '23.4';
 }
 

@@ -23,15 +23,6 @@ codeunit 5407646 "BET FN T6651ReturnShipmentLnEH"
         BETFNInvoicedQtyMgt.CheckIfInvoiceLineShouldBeInserted(PurchLine, PurchOrderLine, ReturnShipmentLine, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Return Shipment Line", OnBeforeValidateEvent, 'Vendor Item No.', false, false)]
-    local procedure OnBeforeValidateVendorItemNo(var Rec: Record "Return Shipment Line"; var xRec: Record "Return Shipment Line"; CurrFieldNo: Integer)
-    var
-        ReturnShipmentLineFunctions_LC: Codeunit "BET FN Return Shpt Ln Funcs";
-    begin
-        // [cronus-object-functions]
-        ReturnShipmentLineFunctions_LC.SetVendorItemNoToUppercase(Rec, xRec, CurrFieldNo);
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Return Shipment Line", OnInsertInvLineFromRetShptLineOnBeforeValidatePurchaseLine, '', false, false)]
     local procedure OnInsertInvLineFromRetShptLineOnBeforeValidatePurchaseLine(var ReturnShipmentLine: Record "Return Shipment Line"; var PurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     var
