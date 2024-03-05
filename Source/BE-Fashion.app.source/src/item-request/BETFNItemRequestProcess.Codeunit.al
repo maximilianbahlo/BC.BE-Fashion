@@ -85,7 +85,12 @@ codeunit 5079298 "BET FN Item Request Process"
         BETFNItemRequestHeader: Record "BET FN Item Request Header";
         BETFNItemRequestLine: Record "BET FN Item Request Line";
         TransferHeader: Record "Transfer Header";
+        IsHandled: Boolean;
     begin
+        OnBeforeUpdateItemRequestOnTransferReceipt(TransferLine, IsHandled);
+        if IsHandled then
+            exit;
+
         if TransferLine."BET FN Source Type" <> Database::"BET FN Item Request Line" then
             exit;
 
@@ -109,7 +114,12 @@ codeunit 5079298 "BET FN Item Request Process"
     procedure UpdateItemRequestOnTransferShipment(var TransferLine: Record "Transfer Line")
     var
         BETFNItemRequestLine: Record "BET FN Item Request Line";
+        IsHandled: Boolean;
     begin
+        OnBeforeUpdateItemRequestOnTransferShipment(TransferLine, IsHandled);
+        if IsHandled then
+            exit;
+
         if TransferLine."BET FN Source Type" <> Database::"BET FN Item Request Line" then
             exit;
 
@@ -320,5 +330,15 @@ codeunit 5079298 "BET FN Item Request Process"
         if not GotItemRequestSetup then
             BETFNItemRequestSetup.Get();
         GotItemRequestSetup := true;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateItemRequestOnTransferShipment(var TransferLine: Record "Transfer Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateItemRequestOnTransferReceipt(var TransferLine: Record "Transfer Line"; var IsHandled: Boolean)
+    begin
     end;
 }
