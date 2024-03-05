@@ -18006,56 +18006,48 @@
         <trans-unit id="Table 2988888992 - Field 862988350 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delete Date Formular</source>
           <target state="translated">Datumsformel löschen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field Del. Date For. IN DESADV Arch. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2988888992 - Field 470804704 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delete Date Formular</source>
           <target state="translated">Datumsformel löschen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field Del. Date For. IN INVOICE Arch - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2988888992 - Field 3156945768 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delete Date Formular</source>
           <target state="translated">Datumsformel löschen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field Del. Date For. IN INVRPT Arch. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2988888992 - Field 3812340178 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delete Date Formular</source>
           <target state="translated">Datumsformel löschen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field Del. Date For. IN ORDERS Arch. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2988888992 - Field 1599107013 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delete Date Formular</source>
           <target state="translated">Datumsformel löschen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field Del. Date For. IN ORDRSP Arch. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2988888992 - Field 408942570 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delete Date Formular</source>
           <target state="translated">Datumsformel löschen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field Del. Date For. IN PRICAT Arch. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2988888992 - Field 1259236134 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delete Date Formular</source>
           <target state="translated">Datumsformel löschen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field Del. Date For. IN REMADV Arch. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2988888992 - Field 3926546659 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delete Date Formular</source>
           <target state="translated">Datumsformel löschen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field Del. Date For. IN SLSRPT Arch. - Property Caption</note>
         </trans-unit>
@@ -20966,7 +20958,6 @@
         <trans-unit id="Table 3778302012 - Field 1796997310 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create EAN card automatically</source>
           <target state="translated">EAN-Karte automatisch erstellen</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Create EAN card automaticly - Property Caption</note>
         </trans-unit>
@@ -103128,6 +103119,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Phys Invt Ord Ln Func - Method CheckChangeOK_FN - NamedType AttributeChangeNotAllowedErr</note>
         </trans-unit>
+        <trans-unit id="Codeunit 3597848643 - Method 4277898608 - NamedType 3119582619" size-unit="char" translate="yes" xml:space="preserve">
+          <source>There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.</source>
+          <target state="translated">Es sind mehrere Varianten für %1 %2, %3 %4, %5 %6, %7 %8 vorhanden.</target>
+          <note from="Developer" annotates="general" priority="2">%1, %2, %3, %4, %5, %6, %7, %8</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit BET FN Phys Invt Ord Ln Func - Method GetItemVariant - NamedType MultipleVariantsErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 3597848643 - Method 3493391861 - NamedType 1678344615" size-unit="char" translate="yes" xml:space="preserve">
           <source>The value of the field "%1" in "%2" must not be empty.</source>
           <target state="translated">Der Wert von Feld "%1" in "%2" darf nicht leer sein.</target>
@@ -139227,7 +139224,6 @@
         <trans-unit id="Page 2988888992 - Control 3082627121 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delete Data to (from Today())</source>
           <target state="translated">Belege löschen bis (ab heute)</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control CalcDateArchiv_EDIErrorCodes - Property Caption</note>
         </trans-unit>
@@ -139252,7 +139248,6 @@
         <trans-unit id="Page 2988888992 - Control 988144049 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delete Data to (from Today())</source>
           <target state="translated">Belege löschen bis (ab heute)</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control CalcDateArchiv_INDESADV - Property Caption</note>
         </trans-unit>
@@ -139277,7 +139272,6 @@
         <trans-unit id="Page 2988888992 - Control 3662966593 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delete Data to (from Today())</source>
           <target state="translated">Belege löschen bis (ab heute)</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control CalcDateArchiv_ININVOICE - Property Caption</note>
         </trans-unit>
@@ -139302,7 +139296,6 @@
         <trans-unit id="Page 2988888992 - Control 188123110 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delete Data to (from Today())</source>
           <target state="translated">Belege löschen bis (ab heute)</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control CalcDateArchiv_INSINVRPT - Property Caption</note>
         </trans-unit>
@@ -139327,7 +139320,6 @@
         <trans-unit id="Page 2988888992 - Control 3754470845 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delete Data to (from Today())</source>
           <target state="translated">Belege löschen bis (ab heute)</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control CalcDateArchiv_INORDERS - Property Caption</note>
         </trans-unit>
@@ -139352,7 +139344,6 @@
         <trans-unit id="Page 2988888992 - Control 3832582506 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delete Data to (from Today())</source>
           <target state="translated">Belege löschen bis (ab heute)</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control CalcDateArchiv_INORDRSP - Property Caption</note>
         </trans-unit>
@@ -139377,7 +139368,6 @@
         <trans-unit id="Page 2988888992 - Control 1034173477 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delete Data to (from Today())</source>
           <target state="translated">Belege löschen bis (ab heute)</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control CalcDateArchiv_INPRICAT - Property Caption</note>
         </trans-unit>
@@ -139402,7 +139392,6 @@
         <trans-unit id="Page 2988888992 - Control 3599502761 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delete Data to (from Today())</source>
           <target state="translated">Belege löschen bis (ab heute)</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control CalcDateArchiv_INREMADV - Property Caption</note>
         </trans-unit>
@@ -139427,7 +139416,6 @@
         <trans-unit id="Page 2988888992 - Control 4081498776 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Delete Data to (from Today())</source>
           <target state="translated">Belege löschen bis (ab heute)</target>
-          <note from="XLIFF Sync" annotates="general" priority="1">Source text has changed. Please review the translation.</note>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Setup - Control CalcDateArchiv_INSLSRPT - Property Caption</note>
         </trans-unit>
