@@ -126,19 +126,11 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
     procedure OnAfterValidateVariantCode(var PhysInvtOrderLine_PT: Record "Phys. Invt. Order Line")
     var
         Item_LT: Record Item;
-        ItemVariant_LT: Record "Item Variant";
         PhysInvtOrderHeader_LT: Record "Phys. Invt. Order Header";
         SalesPriceCalcFunctions_LC: Codeunit "BET FN Sales Price Calc Funcs";
     begin
-        // beterna CLI 19.08.19 aus TAB5876 "Phys Invt.Order Line" Variant Code - OnValidate
         if PhysInvtOrderLine_PT."BET FN Identification Nos Type" <> PhysInvtOrderLine_PT."BET FN Identification Nos Type"::Default then
-            if PhysInvtOrderLine_PT."Variant Code" <> '' then begin
-                ItemVariant_LT.Get(PhysInvtOrderLine_PT."Item No.", PhysInvtOrderLine_PT."Variant Code");
-                PhysInvtOrderHeader_LT.Get(PhysInvtOrderLine_PT."Document No.");
-                PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Colour", ItemVariant_LT."BET FN Colour");
-                PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Size Run", ItemVariant_LT."BET FN Size Run");
-                PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Size", ItemVariant_LT."BET FN Size");
-            end;
+            VerifyFashionAttributes(PhysInvtOrderLine_PT, PhysInvtOrderLine_PT.FieldNo("Variant Code"));
 
         PhysInvtOrderLine_PT.Validate(PhysInvtOrderLine_PT."BET FN Gross Sales Price LCY", SalesPriceCalcFunctions_LC.GetGrossSalesPriceForLocation_FN("Sales Line Type"::Item, PhysInvtOrderLine_PT."Item No.", PhysInvtOrderLine_PT."Variant Code", PhysInvtOrderLine_PT."Location Code", '', PhysInvtOrderHeader_LT."Order Date"));
         //--> für Standardartikel
@@ -236,6 +228,61 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
                 BETFNDialogMgt.CloseDialog();
             end
         end;
+    end;
+
+    procedure VerifyFashionAttributes(var PhysInvtOrderLine: Record "Phys. Invt. Order Line"; CalledByFieldNo: Integer)
+    var
+        ItemVariant: Record "Item Variant";
+    begin
+        // Get() Size Run, Size, Colour, Item Variant for given attributes
+        if PhysInvtOrderLine."Item No." = '' then
+            exit;
+
+        case true of
+            CalledByFieldNo = PhysInvtOrderLine.FieldNo("Variant Code"):
+                if PhysInvtOrderLine."Variant Code" = '' then begin
+                    PhysInvtOrderLine."BET FN Size Run" := '';
+                    PhysInvtOrderLine."BET FN Size" := '';
+                    PhysInvtOrderLine."BET FN Colour" := '';
+                end;
+            (CalledByFieldNo = PhysInvtOrderLine.FieldNo("BET FN Size Run")) or
+            (CalledByFieldNo = PhysInvtOrderLine.FieldNo("BET FN Size")) or
+            (CalledByFieldNo = PhysInvtOrderLine.FieldNo("BET FN Colour")):
+                if (PhysInvtOrderLine."BET FN Size Run" <> '') and (PhysInvtOrderLine."BET FN Size" <> '') and (PhysInvtOrderLine."BET FN Colour" <> '') then begin
+                    GetItemVariant(ItemVariant, PhysInvtOrderLine."Item No.", PhysInvtOrderLine."BET FN Size Run", PhysInvtOrderLine."BET FN Size", PhysInvtOrderLine."BET FN Colour", true);
+                    if ItemVariant.Code <> PhysInvtOrderLine."Variant Code" then
+                        PhysInvtOrderLine.Validate("Variant Code", ItemVariant.Code);
+                end
+                else
+                    if PhysInvtOrderLine."Variant Code" <> '' then begin
+                        PhysInvtOrderLine."Variant Code" := '';
+                        PhysInvtOrderLine."BET FN EAN Code" := '';
+                    end;
+        end;
+    end;
+
+    local procedure GetItemVariant(var ItemVariant_PT: Record "Item Variant"; ItemNo_P: Code[20]; SizeRunCode_P: Code[10]; SizeCode_P: Code[10]; ColourCode_P: Code[35]; ThrowError_P: Boolean): Boolean
+    var
+        MultipleVariantsErr: Label 'There are multiple variants for %1 %2, %3 %4, %5 %6, %7 %8.', Comment = '%1, %2, %3, %4, %5, %6, %7, %8';
+    begin
+        ItemVariant_PT.Reset();
+        ItemVariant_PT.SetCurrentKey("Item No.", "BET FN Size Run", "BET FN Size", "BET FN Colour");
+        ItemVariant_PT.SetRange("Item No.", ItemNo_P);
+        ItemVariant_PT.SetRange("BET FN Size Run", SizeRunCode_P);
+        ItemVariant_PT.SetRange("BET FN Size", SizeCode_P);
+        ItemVariant_PT.SetRange("BET FN Colour", ColourCode_P);
+        if ThrowError_P then begin
+            ItemVariant_PT.FindFirst();
+            if ItemVariant_PT.Next() <> 0 then
+                Error(MultipleVariantsErr, ItemVariant_PT.FieldCaption("Item No."), ItemVariant_PT."Item No.",
+                  ItemVariant_PT.FieldCaption("BET FN Size Run"), ItemVariant_PT."BET FN Size Run",
+                  ItemVariant_PT.FieldCaption("BET FN Size"), ItemVariant_PT."BET FN Size",
+                  ItemVariant_PT.FieldCaption("BET FN Colour"), ItemVariant_PT."BET FN Colour");
+        end else
+            if ItemVariant_PT.FindFirst() and (ItemVariant_PT.Next() = 0) then
+                exit(true)
+            else
+                exit(false);
     end;
 }
 

@@ -68,16 +68,13 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
                 SizesAssi_LT: Record "BET FN Sizes Assigned";
                 PhysInvtOrderLineFunct_LC: Codeunit "BET FN Phys Invt Ord Ln Func";
             begin
-                if (CurrFieldNo = FieldNo("BET FN Size Run")) and ("BET FN Size Run" <> xRec."BET FN Size Run") then
-                    TestField("BET FN EAN Code", '');
-
                 if "BET FN Size Run" <> '' then begin
                     SizesAssi_LT.Reset();
                     SizesAssi_LT.SetRange("Size Run", "BET FN Size Run");
                     if SizesAssi_LT.Find('-') and (SizesAssi_LT.Next() = 0) then
                         Validate("BET FN Size", SizesAssi_LT.Size);
                 end;
-                PhysInvtOrderLineFunct_LC.GetVariant_FN(Rec);
+                PhysInvtOrderLineFunct_LC.VerifyFashionAttributes(Rec, FieldNo("BET FN Size Run"));
                 PhysInvtOrderLineFunct_LC.CheckChangeOK_FN(Rec, xRec);
             end;
         }
@@ -91,10 +88,7 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
             var
                 PhysInvtOrderLineFunct_LC: Codeunit "BET FN Phys Invt Ord Ln Func";
             begin
-                if (CurrFieldNo = FieldNo("BET FN Size")) and ("BET FN Size" <> xRec."BET FN Size") then
-                    TestField("BET FN EAN Code", '');
-
-                PhysInvtOrderLineFunct_LC.GetVariant_FN(Rec);
+                PhysInvtOrderLineFunct_LC.VerifyFashionAttributes(Rec, FieldNo("BET FN Size"));
                 PhysInvtOrderLineFunct_LC.CheckChangeOK_FN(Rec, xRec);
             end;
         }
@@ -119,10 +113,7 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
             var
                 PhysInvtOrderLineFunct_LC: Codeunit "BET FN Phys Invt Ord Ln Func";
             begin
-                if (CurrFieldNo = FieldNo("BET FN Colour")) and ("BET FN Colour" <> xRec."BET FN Colour") then
-                    TestField("BET FN EAN Code", '');
-
-                PhysInvtOrderLineFunct_LC.GetVariant_FN(Rec);
+                PhysInvtOrderLineFunct_LC.VerifyFashionAttributes(Rec, FieldNo("BET FN Colour"));
                 PhysInvtOrderLineFunct_LC.CheckChangeOK_FN(Rec, xRec);
             end;
         }
@@ -147,7 +138,9 @@ tableextension 5407870 "BET FN Phys Invt Order Ln Ext" extends "Phys. Invt. Orde
                 PhysInvtOrderLineFunct_LC: Codeunit "BET FN Phys Invt Ord Ln Func";
             begin
                 if "BET FN EAN Code" <> '' then
-                    PhysInvtOrderLineFunct_LC.GetEANValues_FN("BET FN EAN Code", Rec);
+                    PhysInvtOrderLineFunct_LC.GetEANValues_FN("BET FN EAN Code", Rec)
+                else
+                    Validate("Variant Code", '');
             end;
         }
         field(5079230; "BET FN Season"; Code[10])

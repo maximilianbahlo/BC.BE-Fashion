@@ -18,6 +18,8 @@ codeunit 5232613 "BET FN T5876PhysInvtOrderLnEH"
     var
         PhysInvtOrderLineFunct_LC: Codeunit "BET FN Phys Invt Ord Ln Func";
     begin
+        if Rec."Variant Code" <> xRec."Variant Code" then
+            Rec."BET FN EAN Code" := '';
         // [cronus-object-functions]
         PhysInvtOrderLineFunct_LC.OnAfterValidateVariantCode(Rec);
     end;
