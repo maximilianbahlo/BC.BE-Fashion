@@ -134,7 +134,7 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
 
         // BE-terna Fashion ... 
         // Collect Headers to print
-        BETFNDeleteGlobalBuffers(); // (todo -> can be refactored to single instance buffer codeunit)
+        BETFNDeleteGlobalBuffers(); // done
         // ... BE-terna Fashion
 
         repeat
@@ -186,9 +186,9 @@ codeunit 5138662 "BET FN Warehouse Post Shpt"
         // Warehouse Journal Bin Posting
         BETFNRegisterWhseJnlLines(); // done -> OnAfterPostWhseShipment
         // Print Posted Warehouse Shipment
-        BETFNPrintDocuments(WhseShptHeader."Shipping No."); // todo -> move to OnAfterPostWhseShipment() and own codeunit and refactor to single instance
+        BETFNPrintDocuments(WhseShptHeader."Shipping No."); // done -> OnAfterPostWhseShipment()
         // Post Sales Invoice
-        BETFNPostSalesInvoice(TempSalesInvoicesToPost_GTT); // done -> move to OnAfterPostWhseShipment()
+        BETFNPostSalesInvoice(TempSalesInvoicesToPost_GTT); // done -> OnAfterPostWhseShipment()
         // ... BE-terna Fashion
 
         Clear(WMSMgt);

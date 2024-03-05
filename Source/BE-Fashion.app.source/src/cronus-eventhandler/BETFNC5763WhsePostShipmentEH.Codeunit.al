@@ -139,14 +139,14 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
         // Warehouse Journal Bin Posting
         BETFNWhsePostShptFuncs.RegisterWhseJnlLines();
 
-        // Print Posted Warehouse Shipment
-        BETFNWhsePostShptFuncs.PrintDocuments(WarehouseShipmentHeader."Shipping No."); // #TODO not done for invoice
-
         // Post Sales Invoice
         BETFNWhsePostShptFuncs.PostSalesInvoice();
 
         // [cronus-object-functions] fashion functionality after warehouse shipment posting.
         BETFNWhsePostShptFuncs.AfterPostWhseShipment_FN(WarehouseShipmentHeader);
+
+        // Print Posted Warehouse Shipment and Posted Sales Invoice - contains commit
+        BETFNWhsePostShptFuncs.PrintDocuments(WarehouseShipmentHeader."Shipping No.");
 
         IsHandled := true; // skip PrintDocuments();
     end;
@@ -189,6 +189,44 @@ codeunit 5407868 "BET FN C5763WhsePostShipmentEH"
 
         BETFNWhsePostShptFuncs.BETFNShowErrorForWhseSetup();
         BETFNPurchasePostingFuncs.SetSupressCommitPurchPost(PurchPost);
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment", OnAfterSetCurrentKeyForWhseShptLine, '', false, false)]
+    local procedure OnAfterSetCurrentKeyForWhseShptLine(var WarehouseShipmentLine: Record "Warehouse Shipment Line");
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNWhsePostShptFlags: Codeunit "BET FN Whse Post Shpt Flags";
+    begin
+        if not BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then
+            exit;
+
+        BETFNWhsePostShptFlags.DeletePostedBuffers();
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment", OnPostSourceDocumentOnBeforePrintSalesShipment, '', false, false)]
+    local procedure OnPostSourceDocumentOnBeforePrintSalesShipment(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean; var SalesShptHeader: Record "Sales Shipment Header"; WhseShptHeader: Record "Warehouse Shipment Header");
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNWhsePostShptFlags: Codeunit "BET FN Whse Post Shpt Flags";
+    begin
+        if not BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then
+            exit;
+
+        BETFNWhsePostShptFlags.SetPostedWhseShipmentHeader(WhseShptHeader."Shipping No.");
+        IsHandled := true;
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment", OnPostSourceDocumentOnBeforePrintSalesInvoice, '', false, false)]
+    local procedure OnPostSourceDocumentOnBeforePrintSalesInvoice(var SalesHeader: Record "Sales Header"; var IsHandled: Boolean; var WhseShptLine: Record "Warehouse Shipment Line");
+    var
+        BETFNFeatureKeyMgt: Codeunit "BET FN Feature Key Mgt";
+        BETFNWhsePostShptFlags: Codeunit "BET FN Whse Post Shpt Flags";
+    begin
+        if not BETFNFeatureKeyMgt.IsCronusWhseShipmentPostingEnabled() then
+            exit;
+
+        BETFNWhsePostShptFlags.SetSalesInvoiceHeader(SalesHeader."Last Shipping No.");
+        IsHandled := true;
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Whse.-Post Shipment", OnBeforePostSourcePurchDocument, '', false, false)]

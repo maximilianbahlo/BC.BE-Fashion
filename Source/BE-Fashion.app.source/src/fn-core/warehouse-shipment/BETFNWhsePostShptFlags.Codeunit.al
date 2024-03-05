@@ -14,6 +14,14 @@ codeunit 5079398 "BET FN Whse Post Shpt Flags"
         TempSalesHeaderInvoice.DeleteAll();
     end;
 
+    procedure DeletePostedBuffers()
+    begin
+        TempPostedWhseShipmentHeader.Reset();
+        TempPostedWhseShipmentHeader.DeleteAll();
+        TempSalesInvoiceHeader.Reset();
+        TempSalesInvoiceHeader.DeleteAll();
+    end;
+
     procedure SetCreateInvoice(CreateInvoice_P: Boolean)
     begin
         CreateInvoice := CreateInvoice_P;
@@ -24,6 +32,11 @@ codeunit 5079398 "BET FN Whse Post Shpt Flags"
         exit(CreateInvoice);
     end;
 
+    /// <summary>
+    /// Use this function to print the warehouse shipment and sale invoices in batch, after all database transactions
+    /// Cronus is printing in between the posting process.
+    /// </summary>
+    /// <param name="PrintDocuments_P"></param>
     procedure SetPrintDocuments(PrintDocuments_P: Boolean)
     begin
         PrintDocuments := PrintDocuments_P;
@@ -60,8 +73,26 @@ codeunit 5079398 "BET FN Whse Post Shpt Flags"
             until TempSalesHeaderInvoice.Next() = 0;
     end;
 
+    procedure SetPostedWhseShipmentHeader(ShippingNo: Code[20])
+    begin
+        if not TempPostedWhseShipmentHeader.Get(ShippingNo) then begin
+            TempPostedWhseShipmentHeader."No." := ShippingNo;
+            TempPostedWhseShipmentHeader.Insert();
+        end;
+    end;
+
+    procedure SetSalesInvoiceHeader(LastPostingNo: Code[20])
+    begin
+        if not TempSalesInvoiceHeader.Get(LastPostingNo) then begin
+            TempSalesInvoiceHeader."No." := LastPostingNo;
+            TempSalesInvoiceHeader.Insert();
+        end;
+    end;
+
     var
         TempSalesHeaderInvoice: Record "Sales Header" temporary;
+        TempPostedWhseShipmentHeader: Record "Posted Whse. Shipment Header" temporary;
+        TempSalesInvoiceHeader: Record "Sales Invoice Header" temporary;
         CreateInvoice: Boolean;
         PrintDocuments: Boolean;
 }

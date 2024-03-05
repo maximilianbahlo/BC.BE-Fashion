@@ -578,27 +578,25 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
     procedure PrintDocuments(ShippingNo: Code[20])
     var
         TempSalesHeaderInvoice: Record "Sales Header" temporary;
+        SalesInvoiceHeader: Record "Sales Invoice Header";
         PostedWhseShipmentHeader: Record "Posted Whse. Shipment Header";
         BETFNWarehousePstdShptFN: Report "BET FN Warehouse Pstd Shpt FN";
     begin
-
         if BETFNWhsePostShptFlags.GetPrintDocuments() then begin
             Commit();
 
             if PostedWhseShipmentHeader.Get(ShippingNo) then begin
                 PostedWhseShipmentHeader.SetRecFilter();
-
                 BETFNWarehousePstdShptFN.SetTableView(PostedWhseShipmentHeader);
                 BETFNWarehousePstdShptFN.UseRequestPage(false);
                 BETFNWarehousePstdShptFN.RunModal();
             end;
             BETFNWhsePostShptFlags.GetSalesInvoiceToPost(TempSalesHeaderInvoice);
-            if TempSalesHeaderInvoice.Find('-') then
+            if TempSalesHeaderInvoice.FindSet() then
                 repeat
-                // #TODO
-                // SalesInvHeader."No." := TempSalesHeaderInvoice."No.";
-                // SalesInvHeader.SetRecFilter();
-                // SalesInvHeader.PrintRecords(false);
+                    SalesInvoiceHeader."No." := TempSalesHeaderInvoice."No.";
+                    SalesInvoiceHeader.SetRecFilter();
+                    SalesInvoiceHeader.PrintRecords(false);
                 until TempSalesHeaderInvoice.Next() = 0;
         end;
     end;
