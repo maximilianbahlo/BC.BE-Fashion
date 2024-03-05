@@ -598,9 +598,11 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
         exit(SaveRecords());  // beterna FD 04.09.18
     end;
 
+    protected var
+        InSeasonControllingMatrix_GT: Record "BET FN In Season Ctrlg Mtx";
+
     var
         BETFNFashionSetup: Record "BET FN Fashion Setup";
-        InSeasonControllingMatrix_GT: Record "BET FN In Season Ctrlg Mtx";
         Season_GT: Record "BET FN Season";
         Company_GT: Record Company;
         CustomerPriceGroup_GT: Record "Customer Price Group";
