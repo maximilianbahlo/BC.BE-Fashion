@@ -26,7 +26,7 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
                         ItemVariant_LT.SetRange("BET FN Size Run", PhysInvOrderLine_PT."BET FN Size Run");
                         ItemVariant_LT.SetRange("BET FN Size", PhysInvOrderLine_PT."BET FN Size");
                         ItemVariant_LT.FindFirst();
-                        PhysInvOrderLine_PT."Variant Code" := ItemVariant_LT.Code;
+                        PhysInvOrderLine_PT.Validate("Variant Code", ItemVariant_LT.Code);
                     end;
     end;
 
