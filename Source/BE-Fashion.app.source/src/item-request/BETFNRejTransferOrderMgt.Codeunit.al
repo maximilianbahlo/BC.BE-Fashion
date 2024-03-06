@@ -94,7 +94,7 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
                         if (BETFNItemRequestLine.Quantity - BETFNItemRequestLine."Canceled Quantity" > TransferLine."Outstanding Quantity") then begin
                             BETFNItemRequestLine."Cancel Reason Code" := TransferLine."BET FN Cancel Reason Code";
                             BETFNItemRequestLine."Canceled Quantity" := BETFNItemRequestLine.Quantity - TransferLine."Outstanding Quantity";
-                            BETFNItemRequestLine."Outstanding Quantity" := 0; // after rejection no outstanding quantity needed
+                            BETFNItemRequestLine."Outstanding Quantity" := BETFNItemRequestLine.Quantity - BETFNItemRequestLine."Canceled Quantity";
                             BETFNItemRequestLine."Canceled By Location" := BETFNItemRequestLine."Transfer-from Code";
                             BETFNItemRequestLine.Canceled := true;
                             BETFNItemRequestLine.Modify();
