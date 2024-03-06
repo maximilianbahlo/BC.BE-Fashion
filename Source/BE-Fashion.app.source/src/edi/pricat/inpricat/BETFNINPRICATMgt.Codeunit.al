@@ -1646,7 +1646,12 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     var
         PriceListHeader: Record "Price List Header";
         PriceListLine: Record "Price List Line";
+        IsHandled: Boolean;
     begin
+        OnBeforeCreateDirectUnitCostForNewVariantV16(BETFNEDISetup, ItemNo, VariantCode, UOM, CurrencyCode, VendorNo, StartingDate, PurchPrice, BETFNSourceType, BETFNSourceNo, BETFNSourceLineNo, BETFNSourceId, IsHandled);
+        if IsHandled then
+            exit;
+
         PriceListLine.Reset();
         PriceListLine.SetRange("Price Type", PriceListLine."Price Type"::Purchase);
         PriceListLine.SetRange("Source Type", PriceListLine."Source Type"::Vendor);
@@ -2082,6 +2087,11 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertEDIConversion(var EDIColourConversion_LT: Record "BET FN EDI Colour Conversion"; var INPRICATLine_PT: Record "BET FN IN PRICAT Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateDirectUnitCostForNewVariantV16(BETFNEDISetup: Record "BET FN EDI Setup"; ItemNo: Code[20]; VariantCode: Code[10]; UOM: Code[10]; CurrencyCode: Code[10]; VendorNo: Code[10]; StartingDate: Date; PurchPrice: Decimal; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid; var IsHandled: Boolean)
     begin
     end;
 }
