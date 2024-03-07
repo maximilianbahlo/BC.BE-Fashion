@@ -4,10 +4,9 @@
 /// </summary>
 codeunit 5079208 "BET FN Advanced Invt Info Mgt"
 {
-
-
     var
         TempBETFNAdvancedInventoryInfoGlobal: Record "BET FN Advanced Inventory Info" temporary;
+        TempBETFNAdvancedInventoryInfoGlobal2: Record "BET FN Advanced Inventory Info" temporary;
         ColourFilterGlobal: Text[100];
         ItemNo2FilterGlobal: Text[100];
         ItemNoFilterGlobal: Text[100];
@@ -70,12 +69,18 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
     /// </summary>
     /// <returns>Return value of type Boolean.</returns>
     procedure CheckGlobalFiltersEmpty(): Boolean
+    var
+        Result: Boolean;
     begin
+        Result := true;
+        OnBeforeCheckGlobalFiltersEmpty(TempBETFNAdvancedInventoryInfoGlobal2, Result);
         if (ItemNoFilterGlobal = '') and
           (ColourFilterGlobal = '') and
           (LocationFilterGlobal = '') and
           (SizeFilterGlobal = '') and
-          (ItemNo2FilterGlobal = '') then
+          (ItemNo2FilterGlobal = '') and
+          Result
+          then
             exit(true);
     end;
 
@@ -442,10 +447,10 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         CreateMatrixTxt: Label 'Create Matrix';
         TextArray: array[5] of Text[100];
     begin
+        TempBETFNAdvancedInventoryInfoGlobal2.CopyFilters(tempBETFNAdvancedInventoryInfo);
         tempBETFNAdvancedInventoryInfo.Reset();
         if not tempBETFNAdvancedInventoryInfo.IsEmpty() then
             tempBETFNAdvancedInventoryInfo.DeleteAll();
-
         if CheckGlobalFiltersEmpty() then
             exit;
 
@@ -458,10 +463,10 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         Item.Reset();
         if ItemNoFilterGlobal <> '' then
             Item.SetFilter("No.", ItemNoFilterGlobal);
-
         if ItemNo2FilterGlobal <> '' then
             Item.SetFilter("No. 2", ItemNo2FilterGlobal);
 
+        OnAfterItemFilter(TempBETFNAdvancedInventoryInfoGlobal2, Item);
         if Item.FindSet() then begin
             CountArray[1] := Item.Count();
             BETFNDialogMgt.OpenDialogMultiLine(2, TextArray, CreateMatrixTxt);
@@ -490,25 +495,25 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
 
                                 //### Prüfe ob Artikel/Farbe/GG überhaupt Variante besitzt
                                 if CheckIfVariantExist(Item."No.", BETFNColoursAssigned."Colour Code", BETFNCSizeRunsAssigned."Size Run", TempItemVariant) and
-                                  (CheckIfInventoryForLocationExist(LocationFilterGlobal, TempItemVariant) or
-                                   CheckIfSalesQuantityExist(LocationFilterGlobal, Item."No.", BETFNColoursAssigned."Colour Code", BETFNCSizeRunsAssigned."Size Run") or
-                                   CheckIfPurchaseQuantityExist(LocationFilterGlobal, Item."No.", BETFNColoursAssigned."Colour Code", BETFNCSizeRunsAssigned."Size Run") or
-                                   CheckIfAssemblyOutputQuantityExist(LocationFilterGlobal, Item."No.", BETFNColoursAssigned."Colour Code", BETFNCSizeRunsAssigned."Size Run") or
-                                   CheckIfAssemblyConsumptionQuantityExist(LocationFilterGlobal, Item."No.", BETFNColoursAssigned."Colour Code", BETFNCSizeRunsAssigned."Size Run") or
-                                   CheckIfTransferShipmentQuantityExist(LocationFilterGlobal, Item."No.", BETFNColoursAssigned."Colour Code", BETFNCSizeRunsAssigned."Size Run") or
-                                   CheckIfTransferReceiptQuantityExist(LocationFilterGlobal, Item."No.", BETFNColoursAssigned."Colour Code", BETFNCSizeRunsAssigned."Size Run")
-                                   or CheckIfAdviceQuantityExist(LocationFilterGlobal, Item."No.", BETFNColoursAssigned."Colour Code", BETFNCSizeRunsAssigned."Size Run")
-                                   )
-                                   then begin
+                                      (CheckIfInventoryForLocationExist(LocationFilterGlobal, TempItemVariant) or
+                                       CheckIfSalesQuantityExist(LocationFilterGlobal, Item."No.", BETFNColoursAssigned."Colour Code", BETFNCSizeRunsAssigned."Size Run") or
+                                       CheckIfPurchaseQuantityExist(LocationFilterGlobal, Item."No.", BETFNColoursAssigned."Colour Code", BETFNCSizeRunsAssigned."Size Run") or
+                                       CheckIfAssemblyOutputQuantityExist(LocationFilterGlobal, Item."No.", BETFNColoursAssigned."Colour Code", BETFNCSizeRunsAssigned."Size Run") or
+                                       CheckIfAssemblyConsumptionQuantityExist(LocationFilterGlobal, Item."No.", BETFNColoursAssigned."Colour Code", BETFNCSizeRunsAssigned."Size Run") or
+                                       CheckIfTransferShipmentQuantityExist(LocationFilterGlobal, Item."No.", BETFNColoursAssigned."Colour Code", BETFNCSizeRunsAssigned."Size Run") or
+                                       CheckIfTransferReceiptQuantityExist(LocationFilterGlobal, Item."No.", BETFNColoursAssigned."Colour Code", BETFNCSizeRunsAssigned."Size Run")
+                                       or CheckIfAdviceQuantityExist(LocationFilterGlobal, Item."No.", BETFNColoursAssigned."Colour Code", BETFNCSizeRunsAssigned."Size Run")
+                                       )
+                                       then begin
 
                                     //### Bestandszeile
                                     InsertItemInventoryLine(tempBETFNAdvancedInventoryInfo,
-                                                            Item."No.",
-                                                            BETFNColoursAssigned."Colour Code",
-                                                            BETFNCSizeRunsAssigned."Size Run",
-                                                            NextEntryNo,
-                                                            TempItemVariant,
-                                                            Item);
+                                                                Item."No.",
+                                                                BETFNColoursAssigned."Colour Code",
+                                                                BETFNCSizeRunsAssigned."Size Run",
+                                                                NextEntryNo,
+                                                                TempItemVariant,
+                                                                Item);
 
                                     //### Bestandszeilen pro Lagerort
                                     InsertLocationInventoryLines(tempBETFNAdvancedInventoryInfo, NextEntryNo, TempItemVariant, Item);
@@ -2710,5 +2715,15 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                         end;
                 end;
             until tempBETFNAdvancedInventoryInfo.Next() = 0;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckGlobalFiltersEmpty(var BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info"; var Result: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterItemFilter(var BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info"; var Item: Record Item)
+    begin
     end;
 }
