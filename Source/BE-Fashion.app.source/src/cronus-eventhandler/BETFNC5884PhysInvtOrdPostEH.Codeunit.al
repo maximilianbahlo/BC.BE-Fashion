@@ -64,7 +64,8 @@ codeunit 5407900 "BET FN C5884PhysInvtOrdPostEH"
         PhysInvtOrderPostFunct_LC: Codeunit "BET FN Phys Invt Ord Post Func";
     begin
         // [fn-core] Show error if cronus posting codeunit is used without commit.
-        PhysInvtOrderPostFunct_LC.ShowNoSuppressCommitError(SuppressCommit);
+        // #30574 commented out: breaks preview posting. PreviewMode-Flag currently not available in event publishers.
+        // PhysInvtOrderPostFunct_LC.ShowNoSuppressCommitError(SuppressCommit);
 
         // [consignment] post pos. adjustments as purchase receipt
         BETFNConsPhysInvMgt.ClearBuffer();
