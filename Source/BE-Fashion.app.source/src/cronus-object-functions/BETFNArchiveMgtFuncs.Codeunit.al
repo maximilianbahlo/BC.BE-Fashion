@@ -15,9 +15,9 @@ codeunit 5138683 "BET FN Archive Mgt Funcs"
     procedure UpdateSalesLineQuantities(var SalesLineArchive_PT: Record "Sales Line Archive"; SalesLine_PT: Record "Sales Line")
     begin
         if (SalesLine_PT.Quantity <> 0) and (SalesLine_PT."Qty. to Ship" <> 0) then begin
-            SalesLineArchive_PT."Quantity Shipped" := SalesLine_PT."Quantity Shipped" + SalesLine_PT."Qty. to Ship";
+            SalesLineArchive_PT."Quantity Shipped" := SalesLine_PT."Quantity Shipped";
             SalesLineArchive_PT."Qty. Shipped (Base)" := SalesLine_PT."Qty. Shipped (Base)" + SalesLine_PT."Qty. to Ship (Base)";
-            SalesLineArchive_PT."Quantity Invoiced" := SalesLine_PT."Quantity Invoiced" + SalesLine_PT."Qty. to Invoice";
+            SalesLineArchive_PT."Quantity Invoiced" := SalesLine_PT."Quantity Invoiced";
             SalesLineArchive_PT."Qty. Invoiced (Base)" := SalesLine_PT."Qty. Invoiced (Base)" + SalesLine_PT."Qty. to Invoice (Base)";
             // Init Outstanding;
             if SalesLineArchive_PT."Document Type" in [SalesLineArchive_PT."Document Type"::"Return Order", SalesLineArchive_PT."Document Type"::"Credit Memo"] then begin
