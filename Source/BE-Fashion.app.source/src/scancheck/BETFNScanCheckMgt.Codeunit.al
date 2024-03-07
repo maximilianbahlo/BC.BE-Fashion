@@ -1669,12 +1669,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
                             OnBeforeModifyWarehouseReceiptLine(WarehouseReceiptHeader, WarehouseReceiptLine, BETFNScanCheckHeader, BETFNScanCheckLine, Assignable, QtyToAssign);
                             WarehouseReceiptLine.Modify();
-
-                            OnAfterModifyQtyOnBeforePostWarehouseReceipt(BETFNScanCheckHeader, WarehouseReceiptHeader);
-
-                            WarehouseReceiptLine.SetRange("No.", BETFNScanCheckLine."Source ID");
-                            BETFNWarehousePostRcptEx.Run(WarehouseReceiptLine);
-
                         until (WarehouseReceiptLine.Next() = 0) or (QtyToAssign = 0);
                     QtyToAssign := 0;
                 end else
@@ -1701,6 +1695,11 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             DialogMgt.UpdateDialog(0);
 
         until BETFNScanCheckLine.Next() = 0;
+
+        OnAfterModifyQtyOnBeforePostWarehouseReceipt(BETFNScanCheckHeader, WarehouseReceiptHeader);
+
+        WarehouseReceiptLine.SetRange("No.", BETFNScanCheckLine."Source ID");
+        BETFNWarehousePostRcptEx.Run(WarehouseReceiptLine);
 
         DialogMgt.CloseDialog();
     end;
