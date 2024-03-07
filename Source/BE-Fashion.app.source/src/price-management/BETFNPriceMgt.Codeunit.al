@@ -991,8 +991,7 @@ codeunit 5079252 "BET FN Price Mgt"
         OnAfterCreateSalesPriceListLine(PriceListHeader, PriceListLine);
     end;
 
-    local procedure CreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
-                                                                                                                                                                                       StartingDate: Date; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
+    local procedure CreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20]; StartingDate: Date; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid)
     var
         SalesReceivablesSetup: Record "Sales & Receivables Setup";
         BETFNHelpersPriceCalc: Codeunit "BET FN Helpers - Price Calc";
@@ -1000,8 +999,12 @@ codeunit 5079252 "BET FN Price Mgt"
         DefaultPriceListCode: Code[20];
         PriceListMissingErr: Label 'Price List %1 does not exist. Please update the default code in %2.', Comment = '%1 price list no., %2 setup table name.';
         Description: Text[250];
+        IsHandled: Boolean;
     begin
         OnBeforeCreateSalesPriceListHeader(PriceListHeader, Description, PriceMgtSalesPriceList, CurrencyCode, PriceSourceType, SourceNo, StartingDate);
+        OnBeforeCreateSalesPriceListHeaderEx(PriceListHeader, PriceMgtSalesPriceList, CurrencyCode, PriceSourceType, SourceNo, StartingDate, BETFNSourceType, BETFNSourceNo, BETFNSourceLineNo, BETFNSourceId, IsHandled);
+        if IsHandled then
+            exit;
 
         case PriceMgtSalesPriceList of
             PriceMgtSalesPriceList::"Default Price List":
@@ -2109,11 +2112,14 @@ codeunit 5079252 "BET FN Price Mgt"
     begin
     end;
 
+    [Obsolete('OnBeforeCreateSalesPriceListHeader will be replaced with OnBeforeCreateSalesPriceListHeaderExy', '23.4')]
     [IntegrationEvent(false, false)]
-    local procedure OnBeforeCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; var Description: Text[250]; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CurrencyCode: Code[10];
-                                                                                                                                                                PriceSourceType: Enum "Price Source Type";
-                                                                                                                                                                SourceNo: Code[20];
-                                                                                                                                                                StartingDate: Date);
+    local procedure OnBeforeCreateSalesPriceListHeader(var PriceListHeader: Record "Price List Header"; var Description: Text[250]; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20]; StartingDate: Date);
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateSalesPriceListHeaderEx(var PriceListHeader: Record "Price List Header"; PriceMgtSalesPriceList: Enum "BET FN Item Creation Pr Lt Typ"; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20]; StartingDate: Date; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid; var IsHandled: Boolean);
     begin
     end;
 
