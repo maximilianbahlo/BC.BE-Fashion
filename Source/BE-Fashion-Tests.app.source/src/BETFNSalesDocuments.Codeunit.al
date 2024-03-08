@@ -3141,6 +3141,125 @@ codeunit 92003 "BET FN Sales Documents"
         BETFNHelpersSetup.DisableFNWhseEntryPosting();
     end;
 
+    [Test]
+    procedure SalesOrderArchiveCheckQuanitites_PostSalesOrderDirectly()
+    var
+        SalesLineArchive: Record "Sales Line Archive";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        Location: Record Location;
+        SalesReceivablesSetup: Record "Sales & Receivables Setup";
+    begin
+        // [FEATURE] [Sales]
+        // [SCENARIO] Create Fashion sales order with fashion items, post it and check quantities in sales order archive
+
+        // [GIVEN] Setup FN demonstration data
+        Initialize();
+
+        // [GIVEN] Activate "Archive Orders" in Sales & Receivables Setup
+        SalesReceivablesSetup.Get();
+        SalesReceivablesSetup."Archive Orders" := true;
+        SalesReceivablesSetup.Modify();
+
+        // [GIVEN] Create Location
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
+
+        // [GIVEN] Create Sales Order
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
+
+        // [WHEN] Post Sales Order
+        LibrarySales.PostSalesDocument(SalesHeader, true, true);
+
+        // [THEN] Verify that archived sales order has correct quantities
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
+        repeat
+            SalesLineArchive.Reset();
+            SalesLineArchive.SetRange("Document Type", SalesHeader."Document Type");
+            SalesLineArchive.SetRange("Document No.", SalesHeader."No.");
+            SalesLineArchive.SetRange("Line No.", SalesLine."Line No.");
+            SalesLineArchive.SetRange("Doc. No. Occurrence", SalesHeader."Doc. No. Occurrence");
+            SalesLineArchive.SetRange("Version No.", 1);
+            SalesLineArchive.FindFirst();
+            SalesLineArchive.TestField("Qty. to Ship", SalesLine."Quantity Shipped");
+            SalesLineArchive.TestField("Qty. to Invoice", SalesLine."Quantity Invoiced");
+        until SalesLine.Next() = 0;
+    end;
+
+    [Test]
+    procedure SalesOrderArchiveCheckQuanitites_PostWhseShipment()
+    var
+        SalesLineArchive: Record "Sales Line Archive";
+        SalesInvoice: Record "Sales Header";
+        SalesInvoiceLine: Record "Sales Line";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        Location: Record Location;
+        PostedWhseShipmentLine: Record "Posted Whse. Shipment Line";
+        SalesReceivablesSetup: Record "Sales & Receivables Setup";
+    begin
+        // [FEATURE] [Sales]
+        // [SCENARIO] Create Fashion sales order with fashion items, create whse shipment and post it, create invoice and post it and check quantities in sales order archive
+
+        // [GIVEN] Setup FN demonstration data
+        Initialize();
+        LibrarySales.SetStockoutWarning(false);
+
+        // [GIVEN] Activate "Archive Orders" in Sales & Receivables Setup
+        SalesReceivablesSetup.Get();
+        SalesReceivablesSetup."Archive Orders" := true;
+        SalesReceivablesSetup.Modify();
+
+        // [GIVEN] Create Location
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, true);
+
+        // [GIVEN] Create Sales Order
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, false, '');
+
+        // [GIVEN] Release sales order
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+
+        // [WHEN] Post Sales Order (Whse Shipment + Invoice)
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
+
+        // Post warehouse document as ship and create invoice
+        BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, true);
+
+        // Get invoice line
+        PostedWhseShipmentLine.Reset();
+        PostedWhseShipmentLine.SetRange("Source Type", Database::"Sales Line");
+        PostedWhseShipmentLine.SetRange("Source No.", SalesHeader."No.");
+        PostedWhseShipmentLine.FindFirst();
+        SalesInvoiceLine.Reset();
+        SalesInvoiceLine.SetRange("BET FN Posted Whse Shpt No", PostedWhseShipmentLine."No.");
+        SalesInvoiceLine.SetRange("BET FN Posted Whse Shpt Ln No", PostedWhseShipmentLine."Line No.");
+        SalesInvoiceLine.FindFirst();
+
+        // Post invoice
+        SalesInvoice.Get(SalesInvoiceLine."Document Type", SalesInvoiceLine."Document No.");
+        LibrarySales.PostSalesDocument(SalesInvoice, true, true);
+
+        // [THEN] Verify that archived sales order has correct quantities
+        SalesLine.Reset();
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type");
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.FindSet();
+        repeat
+            SalesLineArchive.Reset();
+            SalesLineArchive.SetRange("Document Type", SalesHeader."Document Type");
+            SalesLineArchive.SetRange("Document No.", SalesHeader."No.");
+            SalesLineArchive.SetRange("Line No.", SalesLine."Line No.");
+            SalesLineArchive.SetRange("Doc. No. Occurrence", SalesHeader."Doc. No. Occurrence");
+            SalesLineArchive.SetRange("Version No.", 1);
+            SalesLineArchive.FindFirst();
+            SalesLineArchive.TestField("Qty. to Ship", SalesLine."Quantity Shipped");
+            SalesLineArchive.TestField("Qty. to Invoice", SalesLine."Quantity Invoiced");
+        until SalesLine.Next() = 0;
+    end;
+
     #region helpers
 
     local procedure ReleaseWarehouseDocument(DocumentNo: Code[20]): Code[20]
