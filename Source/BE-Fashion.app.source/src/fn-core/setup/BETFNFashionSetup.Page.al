@@ -853,6 +853,14 @@ page 5079200 "BET FN Fashion Setup"
                         ToolTip = 'Specifies consignment invoicing.';
                     }
                 }
+                group("Advanced Inventory Information")
+                {
+                    Caption = 'Advanced Inventory Information';
+                    field("Advanced Invt Inf with Lots"; Rec."Advanced Invt Inf with Lots")
+                    {
+                        ToolTip = 'Specifies if Lot Nos. will be shown in the Advanced Inventory Information.';
+                    }
+                }
             }
             group("Delete Old Data")
             {

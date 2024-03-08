@@ -163,6 +163,11 @@ page 5232691 "BET FN Advanced Inventory Info"
                     HideValue = HideValueGlobal;
                     StyleExpr = StyleGlobal;
                 }
+                field("Lot No."; Rec."Lot No.")
+                {
+                    ToolTip = 'Specifies the Lot No. of the Item.';
+                    Visible = LotNosVisible;
+                }
                 field("Calendar Week"; Rec."Calendar Week")
                 {
                     ToolTip = 'Specifies the Calendar Week.';
@@ -529,6 +534,8 @@ page 5232691 "BET FN Advanced Inventory Info"
 
     trigger OnOpenPage()
     begin
+        BETFNFashionSetup.Get();
+        LotNosVisible := BETFNFashionSetup."Advanced Invt Inf with Lots";
         if FilterSetGlobal then
             CallCreation()
         else
@@ -537,7 +544,9 @@ page 5232691 "BET FN Advanced Inventory Info"
     end;
 
     var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNAdvancedInvtInfoMgtGlobal: Codeunit "BET FN Advanced Invt Info Mgt";
+        LotNosVisible: Boolean;
         FilterSetGlobal: Boolean;
         GroupLocationsGlobal: Boolean;
         HideValueGlobal: Boolean;

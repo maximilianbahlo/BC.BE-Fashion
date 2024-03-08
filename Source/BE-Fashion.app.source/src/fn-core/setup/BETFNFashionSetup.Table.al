@@ -1188,6 +1188,11 @@ table 5079200 "BET FN Fashion Setup"
             DataClassification = CustomerContent;
             InitValue = true;
         }
+        field(37; "Advanced Invt Inf with Lots"; Boolean)
+        {
+            Caption = 'Advanced Inventory Information with Lots';
+            DataClassification = CustomerContent;
+        }
     }
 
     keys

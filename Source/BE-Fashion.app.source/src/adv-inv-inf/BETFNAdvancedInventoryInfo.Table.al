@@ -464,10 +464,21 @@ table 5079282 "BET FN Advanced Inventory Info"
         }
         field(311; "Vendor Name"; Text[100])
         {
-
             CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No.")));
             Caption = 'Vendor Name';
             FieldClass = FlowField;
+        }
+        field(3; "Lot No."; Code[50])
+        {
+            Caption = 'Lot No.';
+        }
+        field(22; "Lot Line"; Boolean)
+        {
+            Caption = 'Lot Line';
+        }
+        field(23; "Lot Group"; Boolean)
+        {
+            Caption = 'Lot Group';
         }
     }
 

@@ -15,7 +15,7 @@ query 5407634 "BET FN Advanced Invt Info TR"
     {
         dataitem(TransferLine; "Transfer Line")
         {
-            DataItemTableFilter = "Derived From Line No." = filter(<> 0);
+            DataItemTableFilter = "Derived From Line No." = filter(= 0);
             filter(Document_No_Filter; "Document No.")
             {
             }

@@ -7,6 +7,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
     var
         TempBETFNAdvancedInventoryInfoGlobal: Record "BET FN Advanced Inventory Info" temporary;
         TempBETFNAdvancedInventoryInfoGlobal2: Record "BET FN Advanced Inventory Info" temporary;
+        BETFNAdvInvInfoLotNos: Codeunit "BET FN Adv Inv Info Lot Nos";
         ColourFilterGlobal: Text[100];
         ItemNo2FilterGlobal: Text[100];
         ItemNoFilterGlobal: Text[100];
@@ -897,6 +898,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
                     tempBETFNAdvancedInventoryInfo."Line Type 2" := tempBETFNAdvancedInventoryInfo."Line Type 2"::Location;
                     tempBETFNAdvancedInventoryInfo.Insert();
+                    BETFNAdvInvInfoLotNos.ShowLotNos(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
                     if not LineCreated_L then
                         LineCreated_L := true;
                 end;
@@ -981,6 +983,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertDateInformation(tempBETFNAdvancedInventoryInfo, BETFNAdvancedInvtInfoSO.Shipment_Date);
                     InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
                     tempBETFNAdvancedInventoryInfo.Insert();
+                    BETFNAdvInvInfoLotNos.ShowLotNos(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
                 end;
         end;
     end;
@@ -1062,6 +1065,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertDateInformation(tempBETFNAdvancedInventoryInfo, BETFNAdvancedInvtInfoPO.Expected_Receipt_Date);
                     InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
                     tempBETFNAdvancedInventoryInfo.Insert();
+                    BETFNAdvInvInfoLotNos.ShowLotNos(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
                 end;
         end;
     end;
@@ -1141,6 +1145,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertDateInformation(tempBETFNAdvancedInventoryInfo, BETFNAdvancedInvtInfoAD.Expected_Receipt_Date);
                     InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
                     tempBETFNAdvancedInventoryInfo.Insert();
+                    BETFNAdvInvInfoLotNos.ShowLotNos(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
                 end;
         end;
     end;
@@ -1220,6 +1225,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertDateInformation(tempBETFNAdvancedInventoryInfo, BETFNAdvancedInvtInfoPRO.Due_Date);
                     InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
                     tempBETFNAdvancedInventoryInfo.Insert();
+                    BETFNAdvInvInfoLotNos.ShowLotNos(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
                 end;
         end;
     end;
@@ -1299,6 +1305,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertDateInformation(tempBETFNAdvancedInventoryInfo, BETFNAdvancedInvtInfoPRL.Due_Date);
                     InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
                     tempBETFNAdvancedInventoryInfo.Insert();
+                    BETFNAdvInvInfoLotNos.ShowLotNos(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
                 end;
         end;
     end;
@@ -1367,6 +1374,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
 
                     InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
                     tempBETFNAdvancedInventoryInfo.Insert();
+                    BETFNAdvInvInfoLotNos.ShowLotNos(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
                 end;
         end;
     end;
@@ -1447,6 +1455,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertDateInformation(tempBETFNAdvancedInventoryInfo, BETFNAdvancedInvtInfoAO.Due_Date);
                     InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
                     tempBETFNAdvancedInventoryInfo.Insert();
+                    BETFNAdvInvInfoLotNos.ShowLotNos(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
                 end;
         end;
     end;
@@ -1518,6 +1527,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertDateInformation(tempBETFNAdvancedInventoryInfo, BETFNAdvancedInvtInfoTR.Shipment_Date);
                     InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
                     tempBETFNAdvancedInventoryInfo.Insert();
+                    BETFNAdvInvInfoLotNos.ShowLotNos(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
                 end;
         end;
     end;
@@ -1590,6 +1600,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertDateInformation(tempBETFNAdvancedInventoryInfo, BETFNAdvancedInvtInfoTR.Shipment_Date);
                     InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
                     tempBETFNAdvancedInventoryInfo.Insert();
+                    BETFNAdvInvInfoLotNos.ShowLotNos(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
                 end;
         end;
     end;
@@ -2564,6 +2575,8 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
         TotalQuantity: Decimal;
         FieldCounter: Integer;
     begin
+        if tempBETFNAdvancedInventoryInfo."Lot Line" or tempBETFNAdvancedInventoryInfo."Lot Group" then
+            exit;
         //### Berechnung des theoretischen Bestandes:
         SrcRecordRef.GetTable(tempBETFNAdvancedInventoryInfo);
         DestRecordRef.GetTable(tempBETFNAdvancedInventoryInfoR);
@@ -2613,7 +2626,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
             TotalQuantity := TotalQuantity + DestQty;
 
             FieldCounter += 1;
-        until FieldCounter = 20;
+        until FieldCounter = 40;
         DestRecordRef.SetTable(tempBETFNAdvancedInventoryInfoR);
 
         //### Summe:
