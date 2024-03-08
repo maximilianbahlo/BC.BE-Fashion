@@ -778,12 +778,22 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         ConfirmManagement: Codeunit "Confirm Management";
         IncludeNOS_L: Boolean;
         IncludeReturn_L: Boolean;
+        IsHandled: Boolean;
+        Result: Boolean;
         CancelledMsg: Label 'Canceled';
         ItemHasFollowingPropertiesQst: Label 'Item %1 has the following properties relevant for depreciation:\\%2: %3\%4: %5\\Continue anyway?', Comment = '%1 %2 %3 %4 %5';
         NoTranscriptPossibleErr: Label 'Depreciation is not possible for compression type %1.', Comment = '%1';
         ReduceCompleteItemQst: Label 'Do you really want to depreciate the complete item %1?', Comment = '%1';
         ReduceItemInColourQst: Label 'Do you really want to depreciate item %1, colour %2?', Comment = '%1 %2';
     begin
+        IsHandled := false;
+        Result := false;
+
+        OnBeforeCallCreateReduction(ControllingMatrix_PT, CompressionType_P, HideValidationDialog_P, IsHandled, Result);
+
+        if IsHandled then
+            exit(Result);
+
         if CompressionType_P in [CompressionType_P::Item, CompressionType_P::"Item Colour"] then
             if ControllingMatrix_PT.NOS or (ControllingMatrix_PT."Item Status" = ControllingMatrix_PT."Item Status"::Retoure) then begin
                 if not HideValidationDialog_P then
@@ -1126,10 +1136,17 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         ConfirmManagement: Codeunit "Confirm Management";
         Confirmed_L: Boolean;
+        IsHandled: Boolean;
         ChangePriceQst: Label 'Do you want to change the current depreciation price of %1 to %2?', Comment = '%1 %2';
         DeleteItemQst: Label 'Do you want to delete Item %1, colour %2 from the Gross Sales Price Reduction Document?', Comment = '%1 %2';
         SelectedItemDoesNotExistErr: Label 'The selected Item does not exist. The price was not updated.';
     begin
+        IsHandled := false;
+        OnBeforeUpdateGrSalesPriceRedLine(ControllingMatrix_PTT, GrossSalesPriceRedLine_PT, HideDialog_P, IsHandled);
+
+        if IsHandled then
+            exit;
+
         Clear(DialogMgt_LC);
 
         if GrossSalesPriceRedLine_PT.Get(ControllingMatrix_PTT."Gr. Sales Price Red Doc. No.", ControllingMatrix_PTT."Gr. Sales Price Red Line No.") then
@@ -2843,6 +2860,16 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
             exit(InSeasonItemTracking_LT."From Date")
         else
             exit(0D);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCallCreateReduction(var BETFNInSeasonCtrlgMtx: Record "BET FN In Season Ctrlg Mtx"; CompressionType: Option "Item Category",Item,"Item Colour",SKU; HideValidationDialog: Boolean; var IsHandled: Boolean; var Result: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateGrSalesPriceRedLine(var TempBETFNInSeasonCtrlgMtx: Record "BET FN In Season Ctrlg Mtx" temporary; var BETFNPriceMgtLine: Record "BET FN Price Mgt Line"; HideDialog: Boolean; var IsHandled: Boolean)
+    begin
     end;
 }
 
