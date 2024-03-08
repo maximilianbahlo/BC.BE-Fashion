@@ -782,6 +782,9 @@ codeunit 5407705 "BET FN Consignment Mgt"
         FilterPageBuilder: FilterPageBuilder;
         PageCaptionLbl: Label 'Posting Date Filter Page';
         FilterPageCaptionLbl: Label 'Posting Date';
+        FromDate: Date;
+        ToDate: Date;
+        FilterString: Text;
     begin
         // Startet die Berchnung der Temp. OUT SLSRPT Liste aus dem EK-Rechnungsbeleg/EK-Gutschriftsbeleg heraus
         Clear(ConsignmentMgt_LC);
@@ -793,7 +796,10 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
         Clear(FilterPageBuilder);
         FilterPageBuilder.AddRecord(FilterPageCaptionLbl, TempEDIExportEntry_LTT);
-        FilterPageBuilder.AddField(FilterPageCaptionLbl, TempEDIExportEntry_LTT."Posting Date", '-CM..CM');
+        FromDate := CalcDate('<-CM>', WorkDate());
+        ToDate := CalcDate('<CM>', WorkDate());
+        FilterString := Format(FromDate) + '..' + Format(ToDate);
+        FilterPageBuilder.AddField(FilterPageCaptionLbl, TempEDIExportEntry_LTT."Posting Date", FilterString);
         FilterPageBuilder.PageCaption := PageCaptionLbl;
         if FilterPageBuilder.RunModal() then begin
             TempEDIExportEntry_LTT.Reset();
