@@ -1639,6 +1639,7 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             WarehouseReceiptLine.SetRange("No.", BETFNScanCheckLine."Source ID");
             WarehouseReceiptLine.SetRange("Item No.", BETFNScanCheckLine."Item No.");
             WarehouseReceiptLine.SetRange("Variant Code", BETFNScanCheckLine."Variant Code");
+            OnAfterFilterWarehouseReceiptLineOnPostScanDocWarehouseReceipt(BETFNScanCheckHeader, WarehouseReceiptLine);
             WarehouseReceiptLine.DeleteQtyToReceive(WarehouseReceiptLine);
 
             // Try add new line for unknown SKU
@@ -1698,7 +1699,9 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
         OnAfterModifyQtyOnBeforePostWarehouseReceipt(BETFNScanCheckHeader, WarehouseReceiptHeader);
 
+        WarehouseReceiptLine.Reset();
         WarehouseReceiptLine.SetRange("No.", BETFNScanCheckLine."Source ID");
+        WarehouseReceiptLine.SetFilter("Qty. to Receive", '<>%1', 0);
         BETFNWarehousePostRcptEx.Run(WarehouseReceiptLine);
 
         DialogMgt.CloseDialog();
@@ -2759,6 +2762,11 @@ codeunit 5407673 "BET FN Scan Check Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterModifyQtyOnBeforePostWarehouseReceipt(var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; WarehouseReceiptHeader: Record "Warehouse Receipt Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterWarehouseReceiptLineOnPostScanDocWarehouseReceipt(var BETFNScanCheckHeader: Record "BET FN Scan Check Header"; var WarehouseReceiptLine: Record "Warehouse Receipt Line")
     begin
     end;
 
