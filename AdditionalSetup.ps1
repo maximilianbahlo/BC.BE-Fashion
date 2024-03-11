@@ -18,7 +18,6 @@ Write-Host ""
 
 # modify pathing to data/dynamics/Source/ if necessary
 $sourcePath = Join-Path -Path "$PSScriptRoot" -ChildPath "..\"
-$deploymentPath = Join-Path -Path "$sourcePath" -ChildPath "..\..\deployment\"
 
 $containerConfig = (Get-Content -Path (Join-Path -Path "$sourcePath" -ChildPath "..\PSScript\config.json") -Encoding UTF8) | ConvertFrom-Json
 
@@ -61,7 +60,7 @@ az extension add --name azure-devops
 az upgrade
 
 Write-Host "Get latest BE-Fashion apps..." -ForegroundColor Magenta
-az artifacts universal download --organization "https://dev.azure.com/BE-terna-Development/" --project="BC.BE-Fashion" --scope project --feed "BC.BE-Fashion" --name "bc.be-fashion-main" --version "23.5.*" --path "$deploymentPath"
+az artifacts universal download --organization "https://dev.azure.com/BE-terna-Development/" --project="BC.BE-Fashion" --scope project --feed "BC.BE-Fashion" --name "bc.be-fashion-main" --version "23.5.*" --path "$sourcePath"
 
 # modify array with additional apps if necessary 
 $apps = @(
@@ -76,13 +75,16 @@ $apps = @(
 )
           
 # Keep only latest app versions
-$source = Join-Path -Path "$deploymentPath" -ChildPath "*"
+$source = Join-Path -Path "$sourcePath" -ChildPath "*"
 foreach ($app in $apps) {
     $parts = Get-ChildItem -Path "$source" -Include "$app" | Select-Object -First 1 | ForEach-Object { $_.BaseName -Split "_" }
     if ($parts) {
         $latestVersion = Get-ChildItem -Path "$source" -Include "$app" | ForEach-Object { new-object System.Version (($_).BaseName -Split "_")[2] } | Sort-Object -Descending | Select-Object -First 1
         $filename = $parts[0] + "_" + $parts[1] + "_" + $latestVersion + ".app"
-        Remove-Item -Path "$source" -Include "$app" -Exclude "$($filename)" -Force -Recurse
+        $appsToDelete = Get-ChildItem -Path $source -File | Where-Object { $_.Name -like "$($app)" -and $_.Name -ne $filename }
+        foreach ($appToDelete in $appsToDelete) {
+            Remove-Item $appToDelete.FullName -Force
+        }
     }
 }
 
