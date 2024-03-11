@@ -427,11 +427,12 @@ codeunit 5079443 "BET FN Item Jnl Post Ln Funcs"
             ItemJournalLine_PT.TestField(ItemJournalLine_PT."Inventory Posting Group");
 
 
-        NewItemLedgEntry_PT."BET FN Item No. 2" := ItemJournalLine_PT."BET FN Item No 2";
 #pragma warning disable AL0432
+        // #30811 fields obsoleted
+        NewItemLedgEntry_PT."BET FN Item No. 2" := ItemJournalLine_PT."BET FN Item No 2";
         NewItemLedgEntry_PT."BET FN Vendor Item No." := ItemJournalLine_PT."BET FN Vendor Item No";
-#pragma warning restore AL0432
         NewItemLedgEntry_PT."BET FN Vendor Item No." := ItemJournalLine_PT."BET FN Vendor Item No 50";
+#pragma warning restore AL0432
 
         NewItemLedgEntry_PT."BET FN Inventory Posting Group" := ItemJournalLine_PT."Inventory Posting Group";
         NewItemLedgEntry_PT."BET FN General Prod Post Gr" := ItemJournalLine_PT."Gen. Prod. Posting Group";
