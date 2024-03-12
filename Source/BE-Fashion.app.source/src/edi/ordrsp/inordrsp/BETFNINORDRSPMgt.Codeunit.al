@@ -84,7 +84,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
 
             repeat
                 LineIndex_L := LineIndex_L + 1;
-                Line_L := ImportFileList.Get(LineIndex_L);
+                Line_L := CopyStr(ImportFileList.Get(LineIndex_L), 1, MaxStrLen(Line_L));
 
                 if LineIndex_L = 1 then
                     EDIMgt_LC.RemoveBOM(Line_L);
@@ -261,7 +261,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         EDIPartner_LT: Record "BET FN EDI Partner";
         INORDRSPLine_LT: Record "BET FN IN ORDRSP Line";
-        GLSetup_LT: Record "General Ledger Setup";
+        GeneralLedgerSetup: Record "General Ledger Setup";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
         EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
@@ -358,8 +358,8 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
             // Prüfung Währungscode
             CodeBuffer_L := EDIMgt_LC.GetCurrency(INORDRSPLine_LT."Currency Code");
             if CodeBuffer_L <> '' then begin
-                GLSetup_LT.Get();
-                if CodeBuffer_L <> GLSetup_LT."LCY Code" then
+                GeneralLedgerSetup.Get();
+                if CodeBuffer_L <> GeneralLedgerSetup."LCY Code" then
                     INORDRSPHeader_PT."Currency Code (internal)" := CodeBuffer_L
                 else
                     INORDRSPHeader_PT."Currency Code (internal)" := '';
@@ -476,7 +476,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
                                                 EDIErrorCodesSetup_LT."No Internal Participant", ErrorText_L, INORDRSPLine_PT.FieldCaption("GLN Branch"));
         end;
 
-        INORDRSPLine_PT."Location Code" := InternalParticipantNo_L;
+        INORDRSPLine_PT."Location Code" := CopyStr(InternalParticipantNo_L, 1, MaxStrLen(INORDRSPLine_PT."Location Code"));
 
         //"Lieferdatum von" berechnen....
         DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INORDRSPLine_PT."Shipment Date from");
@@ -764,7 +764,6 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
         PurchaseLine_LT: Record "Purchase Line";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         ReleasePurchaseDocument_LT: Codeunit "Release Purchase Document";
-        PurchaseLineFind_L: Boolean;
         NextLineNo_L: Integer;
         CreatingDocumentTxt: Label 'Creating Document';
     begin
@@ -786,10 +785,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
             DialogMgt_LC.OpenDialog(INORDRSPLine_PT.Count(), CreatingDocumentTxt);
 
             repeat
-
                 DialogMgt_LC.UpdateDialog(50);
-
-                PurchaseLineFind_L := false;
 
                 PurchaseLine_LT.Reset();
                 PurchaseLine_LT.SetRange("Document Type", TempPurchaseHeader_LTT."Document Type");
@@ -890,24 +886,20 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         FashionSetup_LT: Record "BET FN Fashion Setup";
-        InboxTransaction_LT: Record "IC Inbox Transaction";
+        ICInboxTransaction: Record "IC Inbox Transaction";
         ICPartner_LT: Record "IC Partner";
         ICSetup: Record "IC Setup";
         PurchaseHeader_LT: Record "Purchase Header";
         TempPurchaseHeader_LTT: Record "Purchase Header" temporary;
         ArchiveManagement_LT: Codeunit ArchiveManagement;
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-        ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
-        CreateNew_L: Boolean;
-        Delete_L: Boolean;
+        BETFNIntercompanyPostMgt: Codeunit "BET FN Intercompany Post Mgt";
         OrderType_L: Code[10];
         IntCustomerOrderNo_L: Code[35];
         i: Integer;
         MaxI_L: Integer;
         NoAutomatedPurchaseOrderCreationTxt: Label 'No automat. Creation of Purchase Orders. Please confirm process.';
     begin
-        CreateNew_L := false;
-        Delete_L := false;
         OrderType_L := '';
 
         EDIPartner_GT.Get(INORDRSPHeader_PT."EDI Partner Code");
@@ -938,28 +930,28 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
             ICSetup.Get();
 
             //Falls im Reihengeschäft eine ORDRSP eine Bestellung aktualisiert, soll hier gewartet werden, bis die Transaktion im Reihengeschäftsmandanten durchgelaufen ist...
-            Clear(ICPostingMgt_LC);
+            Clear(BETFNIntercompanyPostMgt);
 
             if TempPurchaseHeader_LTT."Buy-from IC Partner Code" <> '' then begin
                 MaxI_L := 500;
                 for i := 1 to MaxI_L do begin
 
-                    InboxTransaction_LT.Reset();
-                    InboxTransaction_LT.SetCurrentKey("Document No.", "Document Type", "IC Partner Code");
+                    ICInboxTransaction.Reset();
+                    ICInboxTransaction.SetCurrentKey("Document No.", "Document Type", "IC Partner Code");
 
-                    ICPostingMgt_LC.GetICPartner(TempPurchaseHeader_LTT."Buy-from IC Partner Code", ICPartner_LT);
-                    InboxTransaction_LT.ChangeCompany(ICPartner_LT."Inbox Details");
+                    BETFNIntercompanyPostMgt.GetICPartner(TempPurchaseHeader_LTT."Buy-from IC Partner Code", ICPartner_LT);
+                    ICInboxTransaction.ChangeCompany(ICPartner_LT."Inbox Details");
 
-                    InboxTransaction_LT.SetRange("IC Partner Code", ICSetup."IC Partner Code");
+                    ICInboxTransaction.SetRange("IC Partner Code", ICSetup."IC Partner Code");
 
                     case TempPurchaseHeader_LTT."Document Type" of
                         TempPurchaseHeader_LTT."Document Type"::Order:
-                            InboxTransaction_LT.SetRange("Document Type", InboxTransaction_LT."Document Type"::Order);
+                            ICInboxTransaction.SetRange("Document Type", ICInboxTransaction."Document Type"::Order);
                     end;
 
-                    InboxTransaction_LT.SetRange("Document No.", TempPurchaseHeader_LTT."No.");
-                    InboxTransaction_LT.LockTable();
-                    if not InboxTransaction_LT.IsEmpty() then begin
+                    ICInboxTransaction.SetRange("Document No.", TempPurchaseHeader_LTT."No.");
+                    ICInboxTransaction.LockTable();
+                    if not ICInboxTransaction.IsEmpty() then begin
                         Commit();
                         Sleep(50)
                     end else begin
@@ -990,7 +982,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
 
         PurchaseHeader_LT.Init();
         PurchaseHeader_LT."Document Type" := PurchaseHeader_LT."Document Type"::Order;
-        PurchaseHeader_LT."No." := IntCustomerOrderNo_L;
+        PurchaseHeader_LT."No." := CopyStr(IntCustomerOrderNo_L, 1, MaxStrLen(PurchaseHeader_LT."No."));
         PurchaseHeader_LT.Insert(true);
 
         PurchaseHeader_LT.Validate("Buy-from Vendor No.", INORDRSPHeader_PT."Buy-from Vendor No.");
@@ -1028,7 +1020,7 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
 
         //Keine Konditionen gewähren, EK-Bestellung so anlegen, wie von Lieferant gesendet...
         PurchaseHeader_LT.Validate("BET FN Supplier Condition", '');
-
+        OnBeforeModifyPurchaseHeaderOnCreatePurchOrder(PurchaseHeader_LT, TempPurchaseHeader_LTT);
         PurchaseHeader_LT.Modify();
 
         if not PurchaseHeader_PTT.Get(PurchaseHeader_LT."Document Type", PurchaseHeader_LT."No.") then begin
@@ -1140,5 +1132,10 @@ codeunit 5079466 "BET FN IN ORDRSP Mgt"
             INORDRSPLine_PT.EAN := EAN_LT.Code;
             INORDRSPLine_PT.Modify();
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyPurchaseHeaderOnCreatePurchOrder(var PurchaseHeader: Record "Purchase Header"; var TempPurchaseHeader: Record "Purchase Header")
+    begin
     end;
 }
