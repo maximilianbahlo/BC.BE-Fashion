@@ -93,6 +93,29 @@ codeunit 5232655 "BET FN Key Data Calculate Mgt"
         exit(true);
     end;
 
+
+    procedure GetAverageUnitCostFromExternal(ItemNo_P: Code[20]; VariantCode_P: Code[10]; Location_P: Code[10]; DateFilter_P: Text[50]; LastUnitCost_P: Boolean; var UnitCost_P: Decimal): Boolean
+    begin
+
+        if ItemNo_P = '' then
+            exit(false);
+
+        if VariantCode_P = '' then
+            exit(false);
+
+        if Location_P = '' then
+            exit(false);
+
+        UnitCost_P := CalculateAvarageUnitCost(ItemNo_P,
+                                               VariantCode_P,
+                                               Location_P,
+                                               DateFilter_P,
+                                               true); //Last positiv Unit Cost
+
+
+        exit(true)
+    end;
+
     local procedure CalculateAvarageUnitCost(ItemNo_P: Code[20]; VariantCode_P: Code[10]; Location_P: Code[10]; DateFilter_P: Text[50]; LastUnitCost_P: Boolean): Decimal
     var
         LocationGroup_LT: Record "BET FN Location Group";
