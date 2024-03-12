@@ -85,7 +85,11 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
                     trigger OnLookup(var Text: Text): Boolean
                     var
                         ReturnReason_LT: Record "Return Reason";
+                        IsHandled: Boolean;
                     begin
+                        BETFNOnBeforeLookUpReturnReason(ReturnReason_G, ReturnReasonText_G, IsHandled);
+                        if IsHandled then
+                            exit;
                         ReturnReason_G := '';
                         ReturnReasonText_G := '';
                         ReturnReason_LT.Reset();
@@ -336,5 +340,10 @@ pageextension 5407882 "BET FN Purchase Return Ord Ext" extends "Purchase Return 
     begin
         // [licensing]
         BETFNLicenseCheckMgt.CheckLicense();
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure BETFNOnBeforeLookUpReturnReason(var ReturnReasonCode: Code[10]; var ReturnReasonText: Text[100]; var IsHandled: Boolean)
+    begin
     end;
 }
