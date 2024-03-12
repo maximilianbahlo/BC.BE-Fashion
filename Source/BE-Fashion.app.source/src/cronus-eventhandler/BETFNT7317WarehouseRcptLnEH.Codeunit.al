@@ -39,5 +39,14 @@ codeunit 5232640 "BET FN T7317WarehouseRcptLnEH"
         // [cronus-object-functions] 
         WhseRcptLineFunctions_LC.OnAfterValidateQtytoReceive_FN(Rec, xRec, CurrFieldNo);
     end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Warehouse Receipt Line", OnBeforeOverReceiptProcessing, '', false, false)]
+    local procedure OnBeforeOverReceiptProcessing(var WarehouseReceiptLine: Record "Warehouse Receipt Line"; var Result: Boolean; var IsHandled: Boolean; xWarehouseReceiptLine: Record "Warehouse Receipt Line");
+    begin
+        // don't use BC OverReceipt error message
+        Result := false;
+        IsHandled := true;
+    end;
+
 }
 
