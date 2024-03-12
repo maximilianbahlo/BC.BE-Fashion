@@ -5,6 +5,19 @@
 codeunit 5407731 "BET FN Component Providing Mgt"
 {
 
+    var
+        TEMPPurchaseComponentLine_GTT: Record "BET FN Purchase Component Line" temporary;
+        SkipDefaultProcessing_G: Boolean;
+
+    procedure SetSkipDefaultProcessing(SkipDefaultProcessing_P: Boolean)
+    begin
+        SkipDefaultProcessing_G := SkipDefaultProcessing_P;
+    end;
+
+    procedure SetTempPurchaseComponentLine(var TEMPPurchaseComponentLine_PTT: Record "BET FN Purchase Component Line" temporary)
+    begin
+        TEMPPurchaseComponentLine_GTT.Copy(TEMPPurchaseComponentLine_PTT, true);
+    end;
 
     procedure CreateComponentProvidingLinesFromPurchaseOrder(ComponentProvidingHeader_PT: Record "BET FN Component Providing Hdr")
     var
@@ -21,31 +34,38 @@ codeunit 5407731 "BET FN Component Providing Mgt"
         IsHandled: boolean;
     begin
 
-        OnBeforeCheckCompProvHeader(ComponentProvidingHeader_PT, IsHandled);
-        IF not IsHandled then begin
-            ComponentProvidingHeader_PT.TestField("No.");
-            ComponentProvidingHeader_PT.TestField("Vendor No.");
-            ComponentProvidingHeader_PT.TestField("Providing Registered", false);
+        if SkipDefaultProcessing_G then begin
+            TEMPPurchaseComponentLine_LTT.Reset();
+            TEMPPurchaseComponentLine_LTT.DeleteAll();
+            TEMPPurchaseComponentLine_LTT.Copy(TEMPPurchaseComponentLine_GTT, true);
+        end else begin
+
+            OnBeforeCheckCompProvHeader(ComponentProvidingHeader_PT, IsHandled);
+            IF not IsHandled then begin
+                ComponentProvidingHeader_PT.TestField("No.");
+                ComponentProvidingHeader_PT.TestField("Vendor No.");
+                ComponentProvidingHeader_PT.TestField("Providing Registered", false);
+            end;
+            PurchaseComponentLine_LT.Reset();
+            PurchaseComponentLine_LT.SetCurrentKey("Vendor Component Location Code", "In Providing Document");
+            PurchaseComponentLine_LT.FilterGroup(2);
+            PurchaseComponentLine_LT.SetRange("Vendor Component Location Code", ComponentProvidingHeader_PT."Vendor Component Location Code");
+            PurchaseComponentLine_LT.SetRange("In Providing Document", false);
+            PurchaseComponentLine_LT.SetFilter("Outstanding Quantity (Base)", '<>%1', 0);
+            OnAfterFilterPurchComponentLine(PurchaseComponentLine_LT, ComponentProvidingHeader_PT);
+            PurchaseComponentLine_LT.FilterGroup(0);
+
+            Clear(GetPurchaseComponentLines_LP);
+            GetPurchaseComponentLines_LP.SetTableView(PurchaseComponentLine_LT);
+            GetPurchaseComponentLines_LP.LookupMode(true);
+            if GetPurchaseComponentLines_LP.RunModal() <> Action::LookupOK then
+                exit;
+
+            TEMPPurchaseComponentLine_LTT.Reset();
+            TEMPPurchaseComponentLine_LTT.DeleteAll();
+
+            GetPurchaseComponentLines_LP.GetTemporayTable(TEMPPurchaseComponentLine_LTT);
         end;
-        PurchaseComponentLine_LT.Reset();
-        PurchaseComponentLine_LT.SetCurrentKey("Vendor Component Location Code", "In Providing Document");
-        PurchaseComponentLine_LT.FilterGroup(2);
-        PurchaseComponentLine_LT.SetRange("Vendor Component Location Code", ComponentProvidingHeader_PT."Vendor Component Location Code");
-        PurchaseComponentLine_LT.SetRange("In Providing Document", false);
-        PurchaseComponentLine_LT.SetFilter("Outstanding Quantity (Base)", '<>%1', 0);
-        OnAfterFilterPurchComponentLine(PurchaseComponentLine_LT, ComponentProvidingHeader_PT);
-        PurchaseComponentLine_LT.FilterGroup(0);
-
-        Clear(GetPurchaseComponentLines_LP);
-        GetPurchaseComponentLines_LP.SetTableView(PurchaseComponentLine_LT);
-        GetPurchaseComponentLines_LP.LookupMode(true);
-        if GetPurchaseComponentLines_LP.RunModal() <> Action::LookupOK then
-            exit;
-
-        TEMPPurchaseComponentLine_LTT.Reset();
-        TEMPPurchaseComponentLine_LTT.DeleteAll();
-
-        GetPurchaseComponentLines_LP.GetTemporayTable(TEMPPurchaseComponentLine_LTT);
 
         TEMPPurchaseComponentLine_LTT.Reset();
         TEMPPurchaseComponentLine_LTT.SetCurrentKey("Item No.", "Variant Code");
