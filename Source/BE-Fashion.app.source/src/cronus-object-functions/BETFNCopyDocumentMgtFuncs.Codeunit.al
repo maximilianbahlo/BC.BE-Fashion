@@ -228,6 +228,8 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         // [commission]
         PurchHeader_PT."BET FN Component Prov Doc No" := '';    // beterna MTH 25.07.18
         PurchHeader_PT."BET FN Created From Commission" := false;
+
+        PurchHeader_PT."BET FN IC Drop Shipping" := false;
     end;
 
     procedure ClearSalesHeadFashionFields_FN(var SalesHeader_PT: Record "Sales Header")
@@ -241,6 +243,12 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         SalesHeader_PT."BET FN From Return Order No" := '';
 
         SalesHeader_PT."BET FN Deleted Manually" := false;
+
+        if SalesHeader_PT."BET FN Intercompany Source No" <> '' then
+            SalesHeader_PT."BET FN IC Drop Shipping" := false;
+        SalesHeader_PT."BET FN ICDS Company Name" := '';
+        SalesHeader_PT."BET FN ICDS Sales Doc. No." := '';
+        SalesHeader_PT."BET FN Final Customer No." := '';
 
         // [intercompany]
         SalesHeader_PT."BET FN Intercompany Source Co" := '';
@@ -304,6 +312,10 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
         SalesLine_PT."BET FN Intercompany Source No" := '';
         SalesLine_PT."BET FN Intercompany Src Ln No" := 0;
         // ...[intercompany]
+
+        SalesLine_PT."BET FN ICDS Company Name" := '';
+        SalesLine_PT."BET FN ICDS Sales Doc. No." := '';
+        SalesLine_PT."BET FN ICDS Sales Doc. L. No." := 0;
     end;
 
     procedure CopyTransferDocument_FN(FromDocNo: Code[20]; DocType_P: Option "Transfer Order","Transfer Shpt","Transfer Rcpt."; var ToTransferHeader_PT: Record "Transfer Header"; LinesWithoutQuantity_P: Boolean)
