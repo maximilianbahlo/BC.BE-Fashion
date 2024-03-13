@@ -846,8 +846,16 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         GrossSalesPriceReduction_LT: Record "BET FN Price Mgt Header";
         GrossSalesPriceRedLine_LT: Record "BET FN Price Mgt Line";
         CreateRedLines_LR: Report "BET FN Create Price Mgt Lns";
+        IsHandled: Boolean;
         ItemIsAlreadyInDepreciationMsg: Label 'Item %1 is already in a depreciation.', Comment = '%1';
     begin
+        IsHandled := false;
+
+        OnBeforeCollectReductions(ControllingMatrix_PT, Item_PT, IncludeNOS_P, IncludeReturn_P, HideValidationDialog_P, IsHandled);
+
+        if IsHandled then
+            exit;
+
         // beterna FD 05.09.18
         GrossSalesPriceRedLine_LT.Reset();
         GrossSalesPriceRedLine_LT.SetCurrentKey("Item No.", "Colour Code");
@@ -2869,6 +2877,11 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeUpdateGrSalesPriceRedLine(var TempBETFNInSeasonCtrlgMtx: Record "BET FN In Season Ctrlg Mtx" temporary; var BETFNPriceMgtLine: Record "BET FN Price Mgt Line"; HideDialog: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCollectReductions(var BETFNInSeasonCtrlgMtx: Record "BET FN In Season Ctrlg Mtx"; var Item: Record Item; IncludeNOS: Boolean; IncludeReturn: Boolean; HideValidationDialog: Boolean; var IsHandled: Boolean)
     begin
     end;
 }
