@@ -13,7 +13,7 @@ page 5407785 "BET FN IN ORDERS Archive Subp"
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = ListPart;
-    SourceTable = "BET FN IN ORDERS Line Archive";
+    SourceTable = "BET FN IN ORDERS Line Archive2";
     ApplicationArea = All;
 
     layout

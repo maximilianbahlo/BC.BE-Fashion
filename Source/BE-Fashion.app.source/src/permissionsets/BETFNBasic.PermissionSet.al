@@ -151,6 +151,7 @@ permissionset 5079201 "BET FN Basic"
                 tabledata "BET FN IN ORDERS Header Arch" = RIMD,
                 tabledata "BET FN IN Orders Line" = RIMD,
                 tabledata "BET FN IN ORDERS Line Archive" = RIMD,
+                tabledata "BET FN IN ORDERS Line Archive2" = RIMD,
                 tabledata "BET FN OUT ORDERS Header" = RIMD,
                 tabledata "BET FN OUT ORDERS Line" = RIMD,
                 tabledata "BET FN IN ORDRSP Hdr Archive" = RIMD,

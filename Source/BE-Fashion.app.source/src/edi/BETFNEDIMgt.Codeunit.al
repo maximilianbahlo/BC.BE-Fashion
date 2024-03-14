@@ -1696,7 +1696,7 @@ codeunit 5079459 "BET FN EDI Mgt"
         INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
         INORDERSHeaderArchive_LT: Record "BET FN IN ORDERS Header Arch";
         INORDERSLine_LT: Record "BET FN IN Orders Line";
-        INORDERSLineArchive_LT: Record "BET FN IN ORDERS Line Archive";
+        INORDERSLineArchive2_LT: Record "BET FN IN ORDERS Line Archive2";
         INORDRSPHeaderArchive_LT: Record "BET FN IN ORDRSP Hdr Archive";
         INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
         INORDRSPLine_LT: Record "BET FN IN ORDRSP Line";
@@ -1890,19 +1890,19 @@ codeunit 5079459 "BET FN EDI Mgt"
                     FieldRef2_LFR := RecRefToMove_PTR.Field(INORDERSLine_LT.FieldNo("Line No."));
                     INORDERSLine_LT.Get(FieldRef1_LFR.Value(), FieldRef2_LFR.Value());
 
-                    INORDERSLineArchive_LT.Reset();
-                    INORDERSLineArchive_LT.SetRange("Document No.", INORDERSLine_LT."Document No.");
-                    INORDERSLineArchive_LT.SetRange("Line No.", INORDERSLine_LT."Line No.");
-                    IntegerBuffer_L := INORDERSLineArchive_LT.Count();
-                    INORDERSLineArchive_LT.Reset();
+                    INORDERSLineArchive2_LT.Reset();
+                    INORDERSLineArchive2_LT.SetRange("Document No.", INORDERSLine_LT."Document No.");
+                    INORDERSLineArchive2_LT.SetRange("Line No.", INORDERSLine_LT."Line No.");
+                    IntegerBuffer_L := INORDERSLineArchive2_LT.Count();
+                    INORDERSLineArchive2_LT.Reset();
 
-                    INORDERSLineArchive_LT.Init();
-                    INORDERSLineArchive_LT.TransferFields(INORDERSLine_LT);
-                    INORDERSLineArchive_LT."Time Archived" := Time();
-                    INORDERSLineArchive_LT."Date Archived" := WorkDate();
-                    INORDERSLineArchive_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
-                    INORDERSLineArchive_LT."Version No." := IntegerBuffer_L + 1;
-                    INORDERSLineArchive_LT.Insert();
+                    INORDERSLineArchive2_LT.Init();
+                    INORDERSLineArchive2_LT.TransferFields(INORDERSLine_LT);
+                    INORDERSLineArchive2_LT."Time Archived" := Time();
+                    INORDERSLineArchive2_LT."Date Archived" := WorkDate();
+                    INORDERSLineArchive2_LT."Archived By" := BETFNHelpersGeneral.ReturnUserId();
+                    INORDERSLineArchive2_LT."Version No." := IntegerBuffer_L + 1;
+                    INORDERSLineArchive2_LT.Insert();
                 end;
             INSLSRPTHeader_LT.TableName():
                 begin

@@ -236,6 +236,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             UpdateColourAndItemDescription();
             UpgradeTagMgt.SetUpgradeTag(GetUpdateColourAndItemDescriptionTag());
         end;
+
+        // Transfer IN ORDERS Line Archive
+        if not UpgradeTagMgt.HasUpgradeTag(GetTransferINORDERSLineArchiveTag()) then begin
+            TransferINORDERSLineArchive();
+            UpgradeTagMgt.SetUpgradeTag(GetTransferINORDERSLineArchiveTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -992,6 +998,31 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
         exit('Be-Fashion-29640-UpdateColourAndItemDescription-20240131');
     end;
+
+    procedure TransferINORDERSLineArchive()
+    var
+        BETFNINORDERSLineArchive: Record "BET FN IN ORDERS Line Archive";
+        BETFNINORDERSLineArchive2: Record "BET FN IN ORDERS Line Archive2";
+    begin
+        BETFNINORDERSLineArchive.Reset();
+        if BETFNINORDERSLineArchive.FindSet(true) then
+            repeat
+                if not BETFNINORDERSLineArchive2.Get(BETFNINORDERSLineArchive."Document No.", BETFNINORDERSLineArchive."Line No.", BETFNINORDERSLineArchive."Version No.") then begin
+                    BETFNINORDERSLineArchive.CalcFields("Error Text");
+                    BETFNINORDERSLineArchive2.Init();
+                    BETFNINORDERSLineArchive2.TransferFields(BETFNINORDERSLineArchive);
+                    BETFNINORDERSLineArchive2.SystemId := BETFNINORDERSLineArchive.SystemId;
+                    BETFNINORDERSLineArchive2.Insert(false, true);
+                end;
+            until BETFNINORDERSLineArchive.Next() = 0;
+    end;
+
+    local procedure GetTransferINORDERSLineArchiveTag(): Code[250]
+    begin
+        // #30818
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-30818-TransferINORDERSLineArchive-20240313');
+    end;
     #endregion edi
 
     #region Package Archive
@@ -1536,6 +1567,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetUpdateItemAndColourDescriptionTag());
         PerCompanyUpgradeTags.Add(GetUpdateColourAndItemDescriptionTag());
         PerCompanyUpgradeTags.Add(GetUpdateFieldVendorItemNoTag());
+        PerCompanyUpgradeTags.Add(GetTransferINORDERSLineArchiveTag());
     end;
 
 }

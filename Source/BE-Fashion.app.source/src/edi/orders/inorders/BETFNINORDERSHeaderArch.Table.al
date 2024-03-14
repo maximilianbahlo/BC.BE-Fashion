@@ -340,15 +340,15 @@ table 5407722 "BET FN IN ORDERS Header Arch"
 
     trigger OnDelete()
     var
-        INORDERSLineArchive_LT: Record "BET FN IN ORDERS Line Archive";
+        INORDERSLineArchive2_LT: Record "BET FN IN ORDERS Line Archive2";
         EDIMgt_LC: Codeunit "BET FN EDI Mgt";
     begin
         // beterna BL 16.03.2017 ...
-        INORDERSLineArchive_LT.Reset();
-        INORDERSLineArchive_LT.SetRange("Document No.", "No.");
-        INORDERSLineArchive_LT.SetRange("Version No.", "Version No.");
-        if not INORDERSLineArchive_LT.IsEmpty() then
-            INORDERSLineArchive_LT.DeleteAll(true);
+        INORDERSLineArchive2_LT.Reset();
+        INORDERSLineArchive2_LT.SetRange("Document No.", "No.");
+        INORDERSLineArchive2_LT.SetRange("Version No.", "Version No.");
+        if not INORDERSLineArchive2_LT.IsEmpty() then
+            INORDERSLineArchive2_LT.DeleteAll(true);
 
         EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN ORDERS Header", "No.", 0);
 
