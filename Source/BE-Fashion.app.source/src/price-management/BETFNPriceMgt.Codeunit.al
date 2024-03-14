@@ -956,6 +956,7 @@ codeunit 5079252 "BET FN Price Mgt"
     begin
         IsHandled := false;
         OnBeforeCreateSalesPriceListLine(PriceListHeader, ItemNo, VariantCode, UOMCode, CurrencyCode, PriceSourceType, SourceNo, StartingDate, GrSalesPrice, SuggestedRetailPrice, IsHandled, PriceIncludesVAT, BETFNSourceType, BETFNSourceNo, BETFNSourceLineNo, BETFNSourceId);
+        OnBeforeCreateSalesPriceListLineEx(PriceListHeader, ItemNo, VariantCode, UOMCode, CurrencyCode, PriceSourceType, SourceNo, StartingDate, GrSalesPrice, SuggestedRetailPrice, IsHandled, PriceIncludesVAT, BETFNSourceType, BETFNSourceNo, BETFNSourceLineNo, BETFNSourceId);
         if IsHandled then
             exit;
 
@@ -2080,8 +2081,19 @@ codeunit 5079252 "BET FN Price Mgt"
     begin
     end;
 
+    [Obsolete('OnBeforeCreateSalesPriceListHeader will be replaced with OnBeforeCreateSalesPriceListHeaderExy', '23.4')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateSalesPriceListLine(PriceListHeader: Record "Price List Header"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
+                                                                                                                                                                                                           StartingDate: Date;
+                                                                                                                                                                                                           GrSalesPrice: Decimal;
+                                                                                                                                                                                                           SuggestedRetailPrice: Decimal; var IsHandled: Boolean;
+                                                                                                                                                                                                           PriceIncludesVAT: Boolean; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid
+                                                                                                                                                                                                           );
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateSalesPriceListLineEx(var PriceListHeader: Record "Price List Header"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
                                                                                                                                                                                                            StartingDate: Date;
                                                                                                                                                                                                            GrSalesPrice: Decimal;
                                                                                                                                                                                                            SuggestedRetailPrice: Decimal; var IsHandled: Boolean;
