@@ -20855,13 +20855,13 @@
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 1242813944 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Check Exp. Receipt Date in Purchase Order</source>
-          <target state="translated">Erw. Wareneingangsdatum prüfen in Einkausbestellung</target>
+          <target state="translated">Erw. Wareneingangsdatum prüfen in Einkaufsbestellung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Check PO Exp. Rec. Date - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 907604365 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Check Order Date in Purchase Order</source>
-          <target state="translated">Bestelldatum prüfen in Einkausbestellung</target>
+          <target state="translated">Bestelldatum prüfen in Einkaufsbestellung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Check PO Order Date - Property Caption</note>
         </trans-unit>
@@ -148901,7 +148901,7 @@
         </trans-unit>
         <trans-unit id="Page 1325618869 - Control 1242813944 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Check Exp. Receipt Date in Purchase Order</source>
-          <target state="translated">Erw. Wareneingangsdatum prüfen in Einkausbestellung</target>
+          <target state="translated">Erw. Wareneingangsdatum prüfen in Einkaufsbestellung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Check PO Exp. Rec. Date - Property Caption</note>
         </trans-unit>
@@ -148913,7 +148913,7 @@
         </trans-unit>
         <trans-unit id="Page 1325618869 - Control 907604365 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Check Order Date in Purchase Order</source>
-          <target state="translated">Bestelldatum prüfen in Einkausbestellung</target>
+          <target state="translated">Bestelldatum prüfen in Einkaufsbestellung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup Wizard - Control Check PO Order Date - Property Caption</note>
         </trans-unit>
