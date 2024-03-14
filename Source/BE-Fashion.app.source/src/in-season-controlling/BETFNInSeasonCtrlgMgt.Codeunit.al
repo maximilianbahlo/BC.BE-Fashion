@@ -1113,7 +1113,16 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
     procedure CheckIfRedExist(var ControllingMatrix_PTT: Record "BET FN In Season Ctrlg Mtx" temporary; var DocNo_P: Code[20]; var LineNo_P: Integer; var ReductionGrossSalesPrice_P: Decimal): Boolean
     var
         GrossSalesPriceRedLine_LT: Record "BET FN Price Mgt Line";
+        IsHandled, Result : Boolean;
     begin
+        Result := false;
+        IsHandled := false;
+
+        OnBeforeCheckIfRedExist(ControllingMatrix_PTT, DocNo_P, LineNo_P, ReductionGrossSalesPrice_P, IsHandled, Result);
+
+        if IsHandled then
+            exit(Result);
+
         GrossSalesPriceRedLine_LT.Reset();
         GrossSalesPriceRedLine_LT.SetCurrentKey("Item No.", "Colour Code");
         GrossSalesPriceRedLine_LT.SetRange("Item No.", ControllingMatrix_PTT."Item No.");
@@ -2882,6 +2891,11 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCollectReductions(var BETFNInSeasonCtrlgMtx: Record "BET FN In Season Ctrlg Mtx"; var Item: Record Item; IncludeNOS: Boolean; IncludeReturn: Boolean; HideValidationDialog: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckIfRedExist(var TempBETFNInSeasonCtrlgMtx: Record "BET FN In Season Ctrlg Mtx" temporary; var DocumentNo: Code[20]; var LineNo: Integer; var ReductionGrossSalesPrice: Decimal; var IsHandled: Boolean; var Result: Boolean)
     begin
     end;
 }
