@@ -18449,13 +18449,13 @@
         </trans-unit>
         <trans-unit id="Table 2988888992 - Field 2995341071 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process IN DESADV</source>
-          <target state="translated">Verwende IN DESDAV</target>
+          <target state="translated">Verarbeite IN DESDAV</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field Process IN DESADV - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2988888992 - Field 3691910516 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process IN INVOIC</source>
-          <target state="translated">Verwende IN INVOIC</target>
+          <target state="translated">Verarbeite IN INVOIC</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field Process IN INVOIC - Property Caption</note>
         </trans-unit>
@@ -18467,31 +18467,31 @@
         </trans-unit>
         <trans-unit id="Table 2988888992 - Field 2581509019 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process IN ORDERS</source>
-          <target state="translated">Verwende IN ORDERS</target>
+          <target state="translated">Verarbeite IN ORDERS</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field Process IN ORDERS - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2988888992 - Field 2603142888 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process IN ORDRSP</source>
-          <target state="translated">Verwende IN ORDRSP</target>
+          <target state="translated">Verarbeite IN ORDRSP</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field Process IN ORDRSP - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2988888992 - Field 2939000771 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process IN PRICAT</source>
-          <target state="translated">Verwende IN PRICAT</target>
+          <target state="translated">Verarbeite IN PRICAT</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field Process IN PRICAT - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2988888992 - Field 1738277127 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process IN REMADV</source>
-          <target state="translated">Verwende IN REMADV</target>
+          <target state="translated">Verarbeite IN REMADV</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field Process IN REMADV - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2988888992 - Field 4271736602 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process IN SLSRPT</source>
-          <target state="translated">Verwende IN SLSRPT</target>
+          <target state="translated">Verarbeite IN SLSRPT</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN EDI Setup - Field Process IN SLSRPT - Property Caption</note>
         </trans-unit>
@@ -154691,7 +154691,7 @@
         </trans-unit>
         <trans-unit id="Page 3854949863 - Action 2995341071 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process IN DESADV</source>
-          <target state="translated">Verwende IN DESDAV</target>
+          <target state="translated">Verarbeite IN DESDAV</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN DESADV - Action Process IN DESADV - Property Caption</note>
         </trans-unit>
@@ -156935,7 +156935,7 @@
         </trans-unit>
         <trans-unit id="Page 3926923820 - Action 3936098986 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process IN INVOIC</source>
-          <target state="translated">Verwende IN INVOIC</target>
+          <target state="translated">Verarbeite IN INVOIC</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN IN INVOIC - Action &amp;Process IN INVOIC - Property ToolTip</note>
         </trans-unit>
