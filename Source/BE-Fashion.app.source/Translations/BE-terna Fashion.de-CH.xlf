@@ -136463,7 +136463,7 @@
         </trans-unit>
         <trans-unit id="Page 164279275 - Control 2564358943 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies whether purchase orders should be automatically created from IN DESADV documents.</source>
-          <target state="translated">Gibt an, ob Einkaufsbestellungen automatisch aus IN DESADVs erstell werden sollen.</target>
+          <target state="translated">Gibt an, ob Einkaufsbestellungen automatisch aus IN DESADVs erstellt werden sollen.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Control IN DESADV Cr. Purch. Order - Property ToolTip</note>
         </trans-unit>
