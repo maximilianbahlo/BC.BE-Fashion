@@ -239,10 +239,13 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
     procedure BatchCheckINORDERS(var INORDERSHeader_PT: Record "BET FN IN ORDERS Header")
     var
+        INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         HideDialog_L: Boolean;
         CheckDocumentsTxt: Label 'Check Documents: ';
     begin
+        INORDERSHeader_LT.SetView(INORDERSHeader_PT.GetView());
+        INORDERSHeader_PT.SetCurrentKey("No.");
         if INORDERSHeader_PT.FindSet(true) then begin
 
             Clear(DialogMgt_LC);
@@ -265,6 +268,8 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
                 DialogMgt_LC.CloseDialog();
 
         end;
+
+        INORDERSHeader_PT.SetView(INORDERSHeader_LT.GetView());
     end;
 
     procedure CheckINORDERS(var INORDERSHeader_PT: Record "BET FN IN ORDERS Header"): Boolean
@@ -701,7 +706,8 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
     begin
         //Verarbeitung einer IN ORDERS
         if not CheckINORDERS(INORDERSHeader_PT) then begin
-            if GuiAllowed() and not HideDialog_G then
+            OnBeforeProcessINORDERSOnAfterCheck(INORDERSHeader_PT, FileImport_P);
+            if GuiAllowed() and not HideDialog_G and INORDERSHeader_PT.Get(INORDERSHeader_PT."No.") then
                 Message(StrSubstNo(NoProcessOnFileImportErr, INORDERSHeader_PT."No."));
 
             exit(false);
@@ -779,6 +785,7 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
         if not INORDERSHeader_PT."No Sales Order Relase" then begin
             Clear(ReleaseSalesDocumentFN_LC);
+            SalesHeader_LT.Get(SalesHeader_LT."Document Type", SalesHeader_LT."No.");
             if not ReleaseSalesDocumentFN_LC.Run(SalesHeader_LT) then begin
                 INORDERSHeader_PT."Has Error" := true;
                 INORDERSHeader_PT."Error Text" := CopyStr(GetLastErrorText(), 1, MaxStrLen(INORDERSHeader_PT."Error Text"));
@@ -858,10 +865,17 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
         SalesLine_LT.SetHideValidationDialog(true); //BEDAV BL 13.07.2016
 
         SalesLine_LT.Validate(Type, SalesLine_LT.Type::Item);
+        OnBeforeValidateSalesLineQtyINORDERS(SalesLine_LT, INORDERSLine_PT, INORDERSHeader_PT);
         SalesLine_LT.Validate("BET FN EAN Code", INORDERSLine_PT.EAN);
 
         SalesLine_LT.Validate(Quantity, INORDERSLine_PT."Available Quantity" + INORDERSLine_PT."Not Available Quantity");
         SalesLine_LT.Validate("Shipment Date", INORDERSLine_PT."Delivery Date (internal)");
+
+        EDIPartner_LT.Get(INORDERSHeader_PT."EDI Partner Code");
+        if EDIPartner_LT."Use IN ORDERS Prices" then
+            SalesLine_LT.Validate("Unit Price", INORDERSLine_PT."Net Price (internal)");
+
+        SalesLine_LT.Insert(true);
 
         if INORDERSLine_PT."Not Available Quantity" <> 0 then begin
             SalesLine_LT.Validate("BET FN Canceled Quantity", INORDERSLine_PT."Not Available Quantity");
@@ -869,13 +883,8 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
             if EDISetup_LT."Cancel Reason Not Avail. Qty." = '' then
                 BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo("Cancel Reason Not Avail. Qty."));
             SalesLine_LT."BET FN Cancel Reason Code" := EDISetup_LT."Cancel Reason Not Avail. Qty.";
+            SalesLine_LT.Modify(true);
         end;
-
-        EDIPartner_LT.Get(INORDERSHeader_PT."EDI Partner Code");
-        if EDIPartner_LT."Use IN ORDERS Prices" then
-            SalesLine_LT.Validate("Unit Price", INORDERSLine_PT."Net Price (internal)");
-
-        SalesLine_LT.Insert(true);
     end;
 
     /// <summary>
@@ -1029,6 +1038,16 @@ codeunit 5079458 "BET FN IN ORDERS Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnCrtSlsHdrFromINORDEROnBeforeSalesHeaderModify(var SalesHeader: Record "Sales Header"; BETFNINORDERSHeader: Record "BET FN IN ORDERS Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeValidateSalesLineQtyINORDERS(SalesLine: Record "Sales Line"; INORDERSLine: Record "BET FN IN Orders Line"; INORDERSHeader: Record "BET FN IN ORDERS Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeProcessINORDERSOnAfterCheck(INORDERSHeader: Record "BET FN IN ORDERS Header"; FileImport: Boolean)
     begin
     end;
 }
