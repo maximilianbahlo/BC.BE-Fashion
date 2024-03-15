@@ -10061,13 +10061,13 @@
         </trans-unit>
         <trans-unit id="Table 851454226 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Consignment Invoice Entry</source>
-          <target state="translated">Kommissionsrechnungsposten</target>
+          <target state="translated">Konsignationsrechnungsposten</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Consignment Invoice Ent - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 851454226 - Field 138585881 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Consigm. Invoice Qty.</source>
-          <target state="translated">Fakt. Kommissionsmenge</target>
+          <target state="translated">Fakt. Konsignationsmenge</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Consignment Invoice Ent - Field Consigm. Invoice Qty. - Property Caption</note>
         </trans-unit>
@@ -20933,21 +20933,39 @@
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 642514110 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Consignment Calculation</source>
-          <target state="translated">Kommissionsrechnungsberechnung</target>
+          <target state="translated">Konsignationsrechnungsberechnung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Consignment Calculation - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 1233520139 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Consignment Invoices</source>
-          <target state="translated">Kommissionsrechnungen</target>
+          <target state="translated">Konsignationsrechnungen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Consignment Invoices - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 1169464865 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Consignment Invoicing</source>
-          <target state="translated">Konsignationsfakturierung</target>
+          <target state="translated">Konsignationsabrechnung</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Consignment Invoicing - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3778302012 - Field 3627555504 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Advanced Inventory Information with Lots</source>
+          <target state="translated">Erweiterte Bestandsauskunft mit Chargen</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table BET FN Fashion Setup - Field Advanced Invt Inf with Lots - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3778302012 - Control 3230949580 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Advanced Inventory Information</source>
+          <target state="translated">Erweiterte Bestandsauskunft</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Advanced Inventory Information - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3778302012 - Control 3627555504 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies if Lot Nos. will be shown in the Advanced Inventory Information.</source>
+          <target state="translated">Gibt an, ob Chargennummern in den erweiterten Bestandsinformationen angezeigt werden.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Advanced Invt Inf with Lots - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 3778302012 - Field 2835022618 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Create Barcodes with BE-Code</source>
@@ -33713,7 +33731,7 @@
         </trans-unit>
         <trans-unit id="Table 2934187585 - Field 3545702213 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Consignment</source>
-          <target state="translated">Kommission</target>
+          <target state="translated">Konsignation</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN PRICAT Line - Field Consignment - Property Caption</note>
         </trans-unit>
@@ -34559,7 +34577,7 @@
         </trans-unit>
         <trans-unit id="Table 2329267311 - Field 3545702213 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Consignment</source>
-          <target state="translated">Kommission</target>
+          <target state="translated">Konsignation</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN IN PRICAT Line Archive - Field Consignment - Property Caption</note>
         </trans-unit>
@@ -53939,7 +53957,7 @@
         </trans-unit>
         <trans-unit id="Table 4158794146 - Field 3545702213 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Consignment</source>
-          <target state="translated">Kommission</target>
+          <target state="translated">Konsignation</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Table BET FN OUT PRICAT Line - Field Consignment - Property Caption</note>
         </trans-unit>
@@ -147491,7 +147509,7 @@
         </trans-unit>
         <trans-unit id="Page 3778302012 - Control 3545702213 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Consignment</source>
-          <target state="translated">Kommission</target>
+          <target state="translated">Konsignation</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Consignment - Property Caption</note>
         </trans-unit>
@@ -147503,13 +147521,13 @@
         </trans-unit>
         <trans-unit id="Page 3778302012 - Control 642514110 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies consignment calculation.</source>
-          <target state="translated">Gibt die Kommissionsrechnungsberechnung an.</target>
+          <target state="translated">Gibt die Konsignationsrechnungsberechnung an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Consignment Calculation - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3778302012 - Control 1169464865 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies consignment invoicing.</source>
-          <target state="translated">Gibt Konsignationsfakturierung an.</target>
+          <target state="translated">Gibt Konsignationsabrechnung an.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Fashion Setup - Control Consignment Invoicing - Property ToolTip</note>
         </trans-unit>
@@ -298853,7 +298871,7 @@
         </trans-unit>
         <trans-unit id="PageExtension 2379263765 - Control 1519135212 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 964092419">
           <source>Consignment</source>
-          <target state="translated">Kommission</target>
+          <target state="translated">Konsignation</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">PageExtension BET FN Item Category Card Ext - Control BET FN Consignment - Property Caption</note>
         </trans-unit>
@@ -314699,7 +314717,7 @@
         </trans-unit>
         <trans-unit id="TableExtension 692919770 - Field 2409758804 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Table 4089294192">
           <source>Consignment Done</source>
-          <target state="translated">Kommission abgerechnet</target>
+          <target state="translated">Konsignation abgerechnet</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">TableExtension BET FN Item Ledger Entry Ext - Field BET FN Consignment Done - Property Caption</note>
         </trans-unit>
