@@ -278,6 +278,8 @@ page 5232646 "BET FN Item Request Subpage"
             }
             group(Cancel)
             {
+                Caption = 'Cancel';
+
                 action("Cancel Outst. Quantities")
                 {
                     Caption = 'Cancel Outst. Quantities';

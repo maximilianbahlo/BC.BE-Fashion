@@ -184569,6 +184569,12 @@
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Request Subpage - Control VariantCode - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 1639095492 - Action 788258546 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel</source>
+          <source>Storno</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page BET FN Item Request Subpage - Action Cancel - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1639095492 - Action 2386860688 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Cancel Outst. Quantities</source>
           <target state="translated">Storno Restmenge</target>
