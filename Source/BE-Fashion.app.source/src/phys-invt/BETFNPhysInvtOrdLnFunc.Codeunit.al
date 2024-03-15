@@ -244,6 +244,12 @@ codeunit 5138723 "BET FN Phys Invt Ord Ln Func"
                     PhysInvtOrderLine."BET FN Size Run" := '';
                     PhysInvtOrderLine."BET FN Size" := '';
                     PhysInvtOrderLine."BET FN Colour" := '';
+                end
+                else begin
+                    ItemVariant.Get(PhysInvtOrderLine."Item No.", PhysInvtOrderLine."Variant Code");
+                    PhysInvtOrderLine."BET FN Size Run" := ItemVariant."BET FN Size Run";
+                    PhysInvtOrderLine."BET FN Size" := ItemVariant."BET FN Size";
+                    PhysInvtOrderLine."BET FN Colour" := ItemVariant."BET FN Colour";
                 end;
             (CalledByFieldNo = PhysInvtOrderLine.FieldNo("BET FN Size Run")) or
             (CalledByFieldNo = PhysInvtOrderLine.FieldNo("BET FN Size")) or
