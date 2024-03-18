@@ -38,9 +38,15 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
         Location_LT: Record Location;
         PurchHeader_LT: Record "Purchase Header";
         NextQCLineNo_L: Integer;
+        IsHandled: Boolean;
     begin
         QualityCheckSetup_LT.Get();
         if not QualityCheckSetup_LT."Create QS Document by Whs.Rece" then
+            exit;
+
+        IsHandled := false;
+        OnBeforeCreateQualityCheckDocument(PostedWhseReceiptLine_PT, IsHandled);
+        if IsHandled then
             exit;
 
         Location_LT.Get(PostedWhseReceiptLine_PT."Location Code");
@@ -75,6 +81,11 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
 
             QualityCheckHeader_LT.Insert(true);
         end;
+
+        IsHandled := false;
+        OnAfterCreateQualityCheckHeader(QualityCheckHeader_LT, PostedWhseReceiptLine_PT, IsHandled);
+        if IsHandled then
+            exit;
 
         if PostedWhseReceiptLine_PT."BET FN Quantity To Rc Part QM" > 0 then begin
             QualityCheckLine_LT.Reset();
@@ -409,6 +420,16 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
 
         end else
             Message(NothingToTransferErr);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateQualityCheckDocument(var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateQualityCheckHeader(BETFNQualityCheckHeader: Record "BET FN Quality Check Header"; var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; var IsHandled: Boolean)
+    begin
     end;
 }
 
