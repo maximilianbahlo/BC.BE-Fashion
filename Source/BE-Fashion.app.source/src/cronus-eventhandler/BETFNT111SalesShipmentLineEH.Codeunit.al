@@ -61,6 +61,9 @@ codeunit 5407831 "BET FN T111SalesShipmentLineEH"
 
         // [cronus-object-functions] Insert Description line with Ship-to infos.
         SalesShipmentLineFunctions_LC.InsertDescriptionLineWithShipToAddr(SalesShipmentLine, SalesLine, TempSalesLine, SalesInvHeader, NextLineNo);
+
+        // [cronus-object-functions] Insert Description Line With Order No. to invoice.
+        SalesShipmentLineFunctions_LC.InsertDescriptionLineWithOrderNo(SalesShipmentLine, SalesLine, TempSalesLine, SalesInvHeader, NextLineNo);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Shipment Line", OnInsertInvLineFromShptLineOnBeforeValidateQuantity, '', false, false)]

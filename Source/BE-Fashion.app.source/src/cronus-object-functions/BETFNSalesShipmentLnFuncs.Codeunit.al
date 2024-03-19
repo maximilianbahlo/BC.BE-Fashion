@@ -137,6 +137,33 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
         // ...BEDAV SF 20.04.15
     end;
 
+    procedure InsertDescriptionLineWithOrderNo(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; TempSalesLine: Record "Sales Line"; var SalesInvHeader: Record "Sales Header"; var NextLineNo: Integer)
+    var
+        SalesHeaderOrder_LT: Record "Sales Header";
+        TranslationHelper: Codeunit "Translation Helper";
+        OrderTxt: Label 'Order No. %1 (%2):', Comment = '%1 %2';
+        IsHandled: Boolean;
+    begin
+        // beterna TK 03.01.2020
+        // Insert Description line With Order No. from Sales Order
+        OnInsertInvLineFromWhseShptLineOnBeforeInsertDescriptionLineWithOrderNo_FN(SalesShipmentLine, SalesLine, SalesInvHeader, NextLineNo, IsHandled);
+        if IsHandled then
+            exit;
+
+        if SalesHeaderOrder_LT.Get(SalesHeaderOrder_LT."Document Type"::Order, SalesShipmentLine."Order No.") then begin
+            SalesLine.Init();
+            SalesLine."Line No." := NextLineNo;
+            SalesLine."Document Type" := TempSalesLine."Document Type";
+            SalesLine."Document No." := TempSalesLine."Document No.";
+            TranslationHelper.SetGlobalLanguageByCode(SalesInvHeader."Language Code");
+            SalesLine.Description := CopyStr(StrSubstNo(OrderTxt, SalesHeaderOrder_LT."No.", SalesHeaderOrder_LT."Order Date"), 1, MaxStrLen(SalesLine.Description));
+            TranslationHelper.RestoreGlobalLanguage();
+            SalesLine.Insert();
+            NextLineNo := NextLineNo + 10000;
+        end;
+        // ...BEDAV SF 20.04.15
+    end;
+
     procedure InsertDescriptionLineWithShipToAddr(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; TempSalesLine: Record "Sales Line"; var SalesInvHeader: Record "Sales Header"; var NextLineNo: Integer)
     var
         SalesShpmtHeader_LT: Record "Sales Shipment Header";
@@ -201,6 +228,11 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
 
     [IntegrationEvent(false, false)]
     local procedure OnInsertInvLineFromWhseShptLineOnBeforeInsertDescriptionLine_FN(var SalesLine: Record "Sales Line"; PostedWhseShipmentLine: Record "Posted Whse. Shipment Line"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInsertInvLineFromWhseShptLineOnBeforeInsertDescriptionLineWithOrderNo_FN(SalesShipmentLine: Record "Sales Shipment Line"; var SalesLine: Record "Sales Line"; var SalesInvHeader: Record "Sales Header"; var NextLineNo: Integer; var IsHandled: Boolean)
     begin
     end;
 }
