@@ -231,8 +231,15 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
     procedure TransOrderPostWithoutTransPreparePosting(var TransferHeader_PT: Record "Transfer Header")
     var
         ConfirmManagement: Codeunit "Confirm Management";
+        IsHandled: Boolean;
         ChangePostingDateQst: Label 'Should the Posting Date be changed to Workdate?';
     begin
+        IsHandled := false;
+        OnBeforeTransOrderPostWithoutTransPreparePosting(TransferHeader_PT, IsHandled);
+
+        if IsHandled then
+            exit;
+
         // BEDAV USC 04.12.14 ...
         if GuiAllowed() then
             if TransferHeader_PT."Posting Date" <> WorkDate() then
@@ -409,6 +416,11 @@ codeunit 5232651 "BET FN Whse Posting Mgt"
             // ...beterna FD 16.07.2021
             until TempItem_LTT.Next() = 0;
         Window_L.Close();
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeTransOrderPostWithoutTransPreparePosting(var TransferHeader: Record "Transfer Header"; var IsHandled: Boolean)
+    begin
     end;
 }
 

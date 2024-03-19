@@ -798,6 +798,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         GeneralLedgerSetup: Record "General Ledger Setup";
         BETFNICOutboxExportFunctions: Codeunit "BET FN IC Outbx Expt Funcs";
         TransactionNo: Integer;
+        IsHandled: Boolean;
     begin
         if SalesInvoiceHeader."BET FN Intercompany Source Co" = '' then
             exit;
@@ -822,7 +823,12 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICOutboxTransaction."Transaction Source" := ICOutboxTransaction."Transaction Source"::"Created by Current Company";
         ICOutboxTransaction."Line Action" := ICOutboxTransaction."Line Action"::"Send to IC Partner";
 
-        ICOutboxTransaction."BET FN Park" := not CheckIfAllICShpmtsPosted(SalesInvoiceHeader, '', '');
+        IsHandled := false;
+        OnBeforeCreateSalesInvoiceTransSetICTransactionPark(SalesInvoiceHeader, ICOutboxTransaction, IsHandled);
+
+        if not IsHandled then
+            ICOutboxTransaction."BET FN Park" := not CheckIfAllICShpmtsPosted(SalesInvoiceHeader, '', '');
+
         ICOutboxTransaction.Insert();
 
         SetICTransactionNoInItemCharge(1, 2, SalesInvoiceHeader."Pre-Assigned No.", ICOutboxTransaction."Transaction No."); // BEDAV THK 28.02.17
@@ -3062,6 +3068,11 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterPostSalesReturnOrder(var SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCreateSalesInvoiceTransSetICTransactionPark(SalesInvoiceHeader: Record "Sales Invoice Header"; var ICOutboxTransaction: Record "IC Outbox Transaction"; var IsHandled: Boolean)
     begin
     end;
     #endregion
