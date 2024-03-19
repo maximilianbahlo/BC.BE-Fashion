@@ -13,8 +13,11 @@ page 5407785 "BET FN IN ORDERS Archive Subp"
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = ListPart;
-    SourceTable = "BET FN IN ORDERS Line Archive2";
+    SourceTable = "BET FN IN ORDERS Line Archive";
     ApplicationArea = All;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#30818 Pending removal - change in primary key.';
+    ObsoleteTag = '23.5';
 
     layout
     {

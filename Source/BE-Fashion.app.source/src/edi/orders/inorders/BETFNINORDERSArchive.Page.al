@@ -129,6 +129,16 @@ page 5407784 "BET FN IN ORDERS Archive"
             {
                 SubPageLink = "Document No." = field("No."), "Version No." = field("Version No.");
                 SubPageView = sorting("Document No.", "Line No.");
+                Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#30818 Pending removal - change in primary key.';
+                ObsoleteTag = '23.5';
+            }
+            part(Control60; "BET FN IN ORDERS Archive Sub")
+            {
+                SubPageLink = "Document No." = field("No."), "Version No." = field("Version No.");
+                SubPageView = sorting("Document No.", "Line No.");
             }
             group("Header Data")
             {
