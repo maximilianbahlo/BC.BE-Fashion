@@ -36,6 +36,11 @@ page 5079215 "BET FN Colours"
                     ToolTip = 'Specifies the Statistic Colour Code.';
                     Visible = false;
                 }
+                field("Statistic Colour Description"; Rec."Statistic Colour Description")
+                {
+                    ToolTip = 'Specifies the Statistic Colour Description.';
+                    Visible = false;
+                }
                 field(Picture; Rec.Picture)
                 {
                     ToolTip = 'Specifies the Picture.';

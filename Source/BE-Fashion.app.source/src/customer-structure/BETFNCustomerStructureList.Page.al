@@ -10,7 +10,7 @@ page 5407529 "BET FN Customer Structure List"
     Editable = true;
     InsertAllowed = false;
     ModifyAllowed = false;
-    PageType = Worksheet;
+    PageType = List;
     SourceTable = "BET FN Customer Structure Buf";
     UsageCategory = Documents;
     SourceTableTemporary = true;
@@ -117,6 +117,7 @@ page 5407529 "BET FN Customer Structure List"
                 Editable = false;
                 IndentationColumn = Rec."Indentation Level";
                 ShowAsTree = true;
+
                 field("Line Type"; Rec."Line Type")
                 {
                     ToolTip = 'Specifies the Line Type.';

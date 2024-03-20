@@ -16,7 +16,7 @@ page 5079242 "BET FN Item Category Tree List"
     DeleteAllowed = false;
     InsertAllowed = false;
     ModifyAllowed = false;
-    PageType = Worksheet;
+    PageType = List;
     RefreshOnActivate = true;
     SourceTable = "Item Category";
     SourceTableTemporary = true;

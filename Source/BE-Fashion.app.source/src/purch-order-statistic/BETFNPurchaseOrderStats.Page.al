@@ -13,6 +13,10 @@ page 5232539 "BET FN Purchase Order Stats"
     ModifyAllowed = false;
     PageType = Worksheet;
     SourceTable = "BET FN Purchase Order Stats";
+    ObsoleteState = Pending;
+    ObsoleteReason = '#19040 pending removal - Page will be removed in future updates.';
+    ObsoleteTag = '23.5';
+
 
     layout
     {

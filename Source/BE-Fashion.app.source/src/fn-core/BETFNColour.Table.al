@@ -46,6 +46,14 @@ table 5079215 "BET FN Colour"
             Caption = 'Dummy';
             Description = 'Fashion EKM';
         }
+        field(6; "Statistic Colour Description"; text[50])
+        {
+            AccessByPermission = TableData "BET FN Statistic Colour" = R;
+            CalcFormula = lookup("BET FN Statistic Colour".Description where(Code = field("Statistic Colour Code")));
+            Caption = 'Statistic Colour Description';
+            Editable = false;
+            FieldClass = FlowField;
+        }
         field(5138670; "RGB Value"; Integer)
         {
             Caption = 'RGB Value';

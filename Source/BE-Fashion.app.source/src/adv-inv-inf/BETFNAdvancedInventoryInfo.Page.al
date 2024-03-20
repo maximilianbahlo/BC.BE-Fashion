@@ -15,7 +15,7 @@ page 5232691 "BET FN Advanced Inventory Info"
     InsertAllowed = false;
     LinksAllowed = false;
     ModifyAllowed = false;
-    PageType = Worksheet;
+    PageType = List;
     PopulateAllFields = true;
     SourceTable = "BET FN Advanced Inventory Info";
     SourceTableTemporary = true;
