@@ -2008,7 +2008,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
-        // [GIVEN] Set "Qty. to Ship" to "1" on warehouse shipment line (partial delivery).
+        // [GIVEN] Set "Qty. to Ship" to "Quantity - 1" on warehouse shipment line (partial delivery).
         WarehouseShipmentHeader.Reset();
         WarehouseShipmentHeader.FindLast();
 
@@ -2016,7 +2016,7 @@ codeunit 92003 "BET FN Sales Documents"
         WarehouseShipmentLine.SetRange("No.", WarehouseShipmentHeader."No.");
         WarehouseShipmentLine.FindSet();
         repeat
-            WarehouseShipmentLine.Validate("Qty. to Ship", 1);
+            WarehouseShipmentLine.Validate("Qty. to Ship", WarehouseShipmentLine.Quantity - 1);
             WarehouseShipmentLine.Modify();
         until WarehouseShipmentLine.Next() = 0;
 

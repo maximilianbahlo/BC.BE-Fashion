@@ -39,6 +39,9 @@ codeunit 5079242 "BET FN Whse Post Rcpt Funcs"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
     begin
+        if DeleteWhseRcptLine_P then
+            exit;
+
         FashionSetup_LT.Get();
         if FashionSetup_LT."Complete Whse. Receipts" then
             DeleteWhseRcptLine_P := true;

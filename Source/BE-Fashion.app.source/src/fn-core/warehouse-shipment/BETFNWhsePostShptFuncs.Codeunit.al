@@ -352,8 +352,12 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
     var
         FashionSetup_LT: Record "BET FN Fashion Setup";
     begin
+        if DeleteWhseShptLine_P then
+            exit;
+
         FashionSetup_LT.Get();
-        DeleteWhseShptLine_P := (WhseShptLine_PT."Qty. Outstanding" = WhseShptLine_PT."Qty. to Ship") or (FashionSetup_LT."Complete Whse. Shipment");
+        if FashionSetup_LT."Complete Whse. Shipment" then
+            DeleteWhseShptLine_P := true;
     end;
 
     procedure FillWhseShpmtLineFields(var WarehouseShipmentLine_PT: Record "Warehouse Shipment Line")

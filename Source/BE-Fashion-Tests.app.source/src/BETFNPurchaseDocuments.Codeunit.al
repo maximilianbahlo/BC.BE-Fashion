@@ -1442,7 +1442,7 @@ codeunit 92005 "BET FN Purchase Documents"
         // [WHEN] Post warehouse receipt
         BETFNLibraryPurchase.ReceiveWarehouseDocument_FN(PurchaseHeader."No.", 0, false);
 
-        // [THEN] Warehouse shipment must be deleted
+        // [THEN] Warehouse receipt must be deleted
         PurchaseLine.Reset();
         PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
         PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
@@ -1488,7 +1488,7 @@ codeunit 92005 "BET FN Purchase Documents"
         LibraryPurchase.ReleasePurchaseDocument(PurchaseHeader);
         LibraryWarehouse.CreateWhseReceiptFromPO(PurchaseHeader);
 
-        // [GIVEN] Set "Qty. to Receive" to "1" on warehouse receipt line (partial delivery).
+        // [GIVEN] Set "Qty. to Receive" to "Quantity - 1" on warehouse receipt line (partial delivery).
         WarehouseReceiptHeader.Reset();
         WarehouseReceiptHeader.FindLast();
 
@@ -1496,7 +1496,7 @@ codeunit 92005 "BET FN Purchase Documents"
         WarehouseReceiptLine.SetRange("No.", WarehouseReceiptHeader."No.");
         WarehouseReceiptLine.FindSet();
         repeat
-            WarehouseReceiptLine.Validate("Qty. to Receive", 1);
+            WarehouseReceiptLine.Validate("Qty. to Receive", WarehouseReceiptLine.Quantity - 1);
             WarehouseReceiptLine.Modify();
         until WarehouseReceiptLine.Next() = 0;
 
