@@ -1025,6 +1025,21 @@ codeunit 5079460 "BET FN OUT DESADV Mgt"
         OUTDESADVLine_LT.Modify();
     end;
 
+    procedure ReExportToFile(var BETFNOUTDESADVHeader: Record "BET FN OUT DESADV Header")
+    var
+        BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
+    begin
+        BETFNOUTDESADVHeader."File created" := false;
+        BETFNOUTDESADVHeader."File Creation Date" := 0D;
+        BETFNOUTDESADVHeader."File Creation Time" := 0T;
+        BETFNOUTDESADVHeader."File Name" := '';
+        BETFNOUTDESADVHeader.Modify();
+        BETFNEDIExportHandler.LockTable();
+        BETFNEDIExportHandler.Get(BETFNOUTDESADVHeader."Export Entry No.");
+        BETFNEDIExportHandler.Status := BETFNEDIExportHandler.Status::Export;
+        BETFNEDIExportHandler.Modify();
+    end;
+
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         HideDialog_G := HideDialog_P;

@@ -755,6 +755,21 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
 
     end;
 
+    procedure ReExportToFile(var BETFNOUTSLSRPTHeader: Record "BET FN OUT SLSRPT Header")
+    var
+        BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
+    begin
+        BETFNOUTSLSRPTHeader."File created" := false;
+        BETFNOUTSLSRPTHeader."File Creation Date" := 0D;
+        BETFNOUTSLSRPTHeader."File Creation Time" := 0T;
+        BETFNOUTSLSRPTHeader."File Name" := '';
+        BETFNOUTSLSRPTHeader.Modify();
+        BETFNEDIExportHandler.LockTable();
+        BETFNEDIExportHandler.Get(BETFNOUTSLSRPTHeader."Export Entry No.");
+        BETFNEDIExportHandler.Status := BETFNEDIExportHandler.Status::Export;
+        BETFNEDIExportHandler.Modify();
+    end;
+
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         HideDialog_G := HideDialog_P;

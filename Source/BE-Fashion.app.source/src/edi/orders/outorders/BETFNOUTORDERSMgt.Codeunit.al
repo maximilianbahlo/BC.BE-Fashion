@@ -504,6 +504,21 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         HideDialog_G := HideDialog_P;
     end;
 
+    procedure ReExportToFile(var BETFNOUTORDERSHeader: Record "BET FN OUT ORDERS Header")
+    var
+        BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
+    begin
+        BETFNOUTORDERSHeader."File created" := false;
+        BETFNOUTORDERSHeader."File Creation Date" := 0D;
+        BETFNOUTORDERSHeader."File Creation Time" := 0T;
+        BETFNOUTORDERSHeader."File Name" := '';
+        BETFNOUTORDERSHeader.Modify();
+        BETFNEDIExportHandler.LockTable();
+        BETFNEDIExportHandler.Get(BETFNOUTORDERSHeader."Export Entry No.");
+        BETFNEDIExportHandler.Status := BETFNEDIExportHandler.Status::Export;
+        BETFNEDIExportHandler.Modify();
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterCreateOUTORDERSHeader(var OUTORDERSHeader: Record "BET FN OUT ORDERS Header"; var PurchaseHeader: Record "Purchase Header");
     begin

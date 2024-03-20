@@ -148,6 +148,22 @@ page 5079453 "BET FN OUT PRICAT"
                     BETFNEDIMgt.DownloadExportFile(Rec."File Name", Rec."ID Receiver");
                 end;
             }
+            action("Reexport to file")
+            {
+                Caption = 'Re-export to file';
+                ToolTip = 'This action will reset the File Created flag re-enabling export to file.';
+                Image = Export;
+
+                trigger OnAction()
+                var
+                    BETFNOUTPRICATMgt: Codeunit "BET FN OUT PRICAT Mgt";
+                    ConfirmManagement: Codeunit "Confirm Management";
+                    ReExportToFileQst: Label 'This action will reset the File Created flag.\Re-exporting might cause problems.\Do you want to re-enable export to file?';
+                begin
+                    if ConfirmManagement.GetResponse(ReExportToFileQst, false) then
+                        BETFNOUTPRICATMgt.ReExportToFile(Rec);
+                end;
+            }
         }
         area(Promoted)
         {
@@ -159,6 +175,9 @@ page 5079453 "BET FN OUT PRICAT"
                 {
                 }
                 actionref(DownloadFile_Promoted; DownloadFile)
+                {
+                }
+                actionref(ReexportToFile_Promoted; "Reexport to file")
                 {
                 }
             }

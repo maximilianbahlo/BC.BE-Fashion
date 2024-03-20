@@ -487,6 +487,21 @@ codeunit 5079457 "BET FN OUT ORDRSP Mgt"
         OUTORDRSPLine_LT.Modify();
     end;
 
+    procedure ReExportToFile(var BETFNOUTORDRSPHeader: Record "BET FN OUT ORDRSP Header")
+    var
+        BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
+    begin
+        BETFNOUTORDRSPHeader."File created" := false;
+        BETFNOUTORDRSPHeader."File Creation Date" := 0D;
+        BETFNOUTORDRSPHeader."File Creation Time" := 0T;
+        BETFNOUTORDRSPHeader."File Name" := '';
+        BETFNOUTORDRSPHeader.Modify();
+        BETFNEDIExportHandler.LockTable();
+        BETFNEDIExportHandler.Get(BETFNOUTORDRSPHeader."Export Entry No.");
+        BETFNEDIExportHandler.Status := BETFNEDIExportHandler.Status::Export;
+        BETFNEDIExportHandler.Modify();
+    end;
+
     procedure SetHideDialog(HideDialog_P: Boolean)
     begin
         HideDialog_G := HideDialog_P;

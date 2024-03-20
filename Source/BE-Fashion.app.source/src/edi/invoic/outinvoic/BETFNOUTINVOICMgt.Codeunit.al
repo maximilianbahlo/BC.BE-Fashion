@@ -59,8 +59,8 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
             exit;
 
         EDISetup_LT.Get();
-                    if EDISetup_LT.Separator = '' then
-                BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo(Separator));
+        if EDISetup_LT.Separator = '' then
+            BETFNHelpersSetup.TestSetupFields(Database::"BET FN EDI Setup", EDISetup_LT.FieldNo(Separator));
         ConstSeparator_L := EDISetup_LT.Separator;
         StartTime := Time();
 
@@ -1978,5 +1978,20 @@ codeunit 5079461 "BET FN OUT INVOIC Mgt"
             exit(Date1_P - Date2_P)
         else
             exit(0);
+    end;
+
+    procedure ReExportToFile(var BETFNOUTINVOICHeader: Record "BET FN OUT INVOIC Header")
+    var
+        BETFNEDIExportHandler: Record "BET FN EDI Export Handler";
+    begin
+        BETFNOUTINVOICHeader."File created" := false;
+        BETFNOUTINVOICHeader."File Creation Date" := 0D;
+        BETFNOUTINVOICHeader."File Creation Time" := 0T;
+        BETFNOUTINVOICHeader."File Name" := '';
+        BETFNOUTINVOICHeader.Modify();
+        BETFNEDIExportHandler.LockTable();
+        BETFNEDIExportHandler.Get(BETFNOUTINVOICHeader."Export Entry No.");
+        BETFNEDIExportHandler.Status := BETFNEDIExportHandler.Status::Export;
+        BETFNEDIExportHandler.Modify();
     end;
 }

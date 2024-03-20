@@ -411,6 +411,22 @@ page 5079421 "BET FN OUT INVOIC"
                     BETFNEDIMgt.DownloadExportFile(Rec."File Name", Rec."ID Receiver");
                 end;
             }
+            action("Reexport to file")
+            {
+                Caption = 'Re-export to file';
+                ToolTip = 'This action will reset the File Created flag re-enabling export to file.';
+                Image = Export;
+
+                trigger OnAction()
+                var
+                    BETFNOUTINVOICMgt: Codeunit "BET FN OUT INVOIC Mgt";
+                    ConfirmManagement: Codeunit "Confirm Management";
+                    ReExportToFileQst: Label 'This action will reset the File Created flag.\Re-exporting might cause problems.\Do you want to re-enable export to file?';
+                begin
+                    if ConfirmManagement.GetResponse(ReExportToFileQst, false) then
+                        BETFNOUTINVOICMgt.ReExportToFile(Rec);
+                end;
+            }
         }
         area(Promoted)
         {
@@ -422,6 +438,9 @@ page 5079421 "BET FN OUT INVOIC"
                 {
                 }
                 actionref(DownloadFile_Promoted; DownloadFile)
+                {
+                }
+                actionref(ReexportToFile_Promoted; "Reexport to file")
                 {
                 }
             }

@@ -181,6 +181,22 @@ page 5079424 "BET FN OUT SLSRPT"
                     BETFNEDIMgt.DownloadExportFile(Rec."File Name", Rec."ID Receiver");
                 end;
             }
+            action("Reexport to file")
+            {
+                Caption = 'Re-export to file';
+                ToolTip = 'This action will reset the File Created flag re-enabling export to file.';
+                Image = Export;
+
+                trigger OnAction()
+                var
+                    OUTSLSRPTMgt: Codeunit "BET FN OUT SLSRPT Mgt";
+                    ConfirmManagement: Codeunit "Confirm Management";
+                    ReExportToFileQst: Label 'This action will reset the File Created flag.\Re-exporting might cause problems.\Do you want to re-enable export to file?';
+                begin
+                    if ConfirmManagement.GetResponse(ReExportToFileQst, false) then
+                        OUTSLSRPTMgt.ReExportToFile(Rec);
+                end;
+            }
         }
         area(Promoted)
         {
@@ -192,6 +208,9 @@ page 5079424 "BET FN OUT SLSRPT"
                 {
                 }
                 actionref(DownloadFile_Promoted; DownloadFile)
+                {
+                }
+                actionref(ReexportToFile_Promoted; "Reexport to file")
                 {
                 }
             }

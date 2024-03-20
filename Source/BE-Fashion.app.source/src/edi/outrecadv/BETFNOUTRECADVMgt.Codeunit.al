@@ -378,4 +378,13 @@ codeunit 5232661 "BET FN OUT RECADV Mgt"
         */
 
     end;
+
+    procedure ReExportToFile(var BETFNOUTRECADVHeader: Record "BET FN OUT RECADV Header")
+    begin
+        BETFNOUTRECADVHeader."File created" := false;
+        BETFNOUTRECADVHeader."File Creation Date" := 0D;
+        BETFNOUTRECADVHeader."File Creation Time" := 0T;
+        BETFNOUTRECADVHeader."File Name" := '';
+        BETFNOUTRECADVHeader.Modify();
+    end;
 }
