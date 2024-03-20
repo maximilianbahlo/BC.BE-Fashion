@@ -81,7 +81,7 @@ tableextension 5079209 "BET FN Price List Line Ext" extends "Price List Line"
     }
     keys
     {
-        key(Key5079200; "BET FN Source Type", "BET FN Source No", "BET FN Source Line No")
+        key(BETFNKey5079200; "BET FN Source Type", "BET FN Source No", "BET FN Source Line No")
         {
 
         }
