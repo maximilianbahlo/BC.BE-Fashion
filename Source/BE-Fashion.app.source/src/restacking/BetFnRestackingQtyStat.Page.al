@@ -219,8 +219,8 @@ page 5594121 "BET FN Restacking Qty. Stat."
         Loc1_L: Code[10];
         Loc2_L: Code[10];
         ItemNo: Code[20];
-        Col_L: Code[21];
-        Cod_L: array[4] of Code[50];
+        Col_L: Code[56];
+        Cod_L: array[4] of Code[80];
         Inv_L: array[4] of Decimal;
         TransQty_L: Decimal;
         Colour_Lbl: Label 'Colour';
@@ -407,7 +407,17 @@ page 5594121 "BET FN Restacking Qty. Stat."
         end;
     end;
 
-    local procedure InsEntryEx(Grouping_P: Enum "BET FN Rest. Stat. Grouping"; InQty_PT: Record "BET FN Restacking Inbound"; Code_P: Code[50]; Description_P: Text; Loc1_P: Code[10]; Loc2_P: Code[10]; Col_P: Code[21]; Inv_P: Decimal; TransQty_P: Decimal; FromLoc_P: Boolean; SizeRun_P: Code[10]; Size_P: Code[10])
+    local procedure InsEntryEx(Grouping_P: Enum "BET FN Rest. Stat. Grouping"; InQty_PT: Record "BET FN Restacking Inbound";
+                                               Code_P: Code[80];
+                                               Description_P: Text;
+                                               Loc1_P: Code[10];
+                                               Loc2_P: Code[10];
+                                               Col_P: Code[56];
+                                               Inv_P: Decimal;
+                                               TransQty_P: Decimal;
+                                               FromLoc_P: Boolean;
+                                               SizeRun_P: Code[10];
+                                               Size_P: Code[10])
     var
         LocCount_L: Integer;
     begin
@@ -417,9 +427,9 @@ page 5594121 "BET FN Restacking Qty. Stat."
             Rec."Document No." := InQty_PT."Document No.";
             Rec."Location Code 1" := Loc1_P;
             Rec."Location Code 2" := Loc2_P;
-            Rec."Item Colour" := Col_P;
-            Rec.Code := Code_P;
-            Rec.Description := Description_P;
+            Rec."Item Colour" := CopyStr(Col_P, 0, MaxStrLen(Rec."Item Colour"));
+            Rec.Code := CopyStr(Code_P, 0, MaxStrLen(Rec.Code));
+            Rec.Description := CopyStr(Description_P, 0, MaxStrLen(Rec.Description));
             Rec."From-Location Code" := InQty_PT."From-Location Code";
             Rec."To-Location Code" := InQty_PT."To-Location Code";
             Rec."Item No." := InQty_PT."Item No.";
