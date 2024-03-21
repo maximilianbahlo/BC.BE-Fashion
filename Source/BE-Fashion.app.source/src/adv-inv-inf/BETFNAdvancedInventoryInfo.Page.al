@@ -8,7 +8,7 @@ page 5232691 "BET FN Advanced Inventory Info"
     // beterna ROP 13.06.18 - #1141 "Value 21".."Value 40"
 
     ApplicationArea = All;
-    UsageCategory = Tasks;
+    UsageCategory = None;
     Caption = 'Advanced Inventory Information';
     DataCaptionExpression = AdvancedInventoryInformationLbl;
     DeleteAllowed = false;
@@ -19,6 +19,9 @@ page 5232691 "BET FN Advanced Inventory Info"
     PopulateAllFields = true;
     SourceTable = "BET FN Advanced Inventory Info";
     SourceTableTemporary = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#31008 Pending removal - page will be replaced with Page BET FN Advanced Invt Info';
+    ObsoleteTag = '23.5';
 
     layout
     {

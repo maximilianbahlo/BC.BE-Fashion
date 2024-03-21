@@ -12,8 +12,11 @@ page 5407529 "BET FN Customer Structure List"
     ModifyAllowed = false;
     PageType = Worksheet;
     SourceTable = "BET FN Customer Structure Buf";
-    UsageCategory = Documents;
+    UsageCategory = None;
     SourceTableTemporary = true;
+    ObsoleteState = Pending;
+    ObsoleteReason = '#31008 Pending removal - page will be replaced with Page BET FN Customer Struct List';
+    ObsoleteTag = '23.5';
 
     layout
     {

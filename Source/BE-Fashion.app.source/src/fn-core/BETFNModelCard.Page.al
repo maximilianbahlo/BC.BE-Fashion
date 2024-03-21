@@ -1031,7 +1031,7 @@ page 5138671 "BET FN Model Card"
 
                         trigger OnAction()
                         var
-                            BETFNAdvancedInventoryInfo: Page "BET FN Advanced Inventory Info";
+                            BETFNAdvancedInventoryInfo: Page "BET FN Advanced Invt Info";
                         begin
                             Clear(BETFNAdvancedInventoryInfo);
                             BETFNAdvancedInventoryInfo.SetItemFilter(Rec."No.");

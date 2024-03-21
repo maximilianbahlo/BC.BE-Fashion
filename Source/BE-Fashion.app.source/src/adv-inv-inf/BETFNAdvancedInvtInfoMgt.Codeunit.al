@@ -2359,7 +2359,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
     /// <param name="BETFNOrderProposalLine">Record "BET FN Order Proposal Line".</param>
     procedure CallFromOrderProposalLine(BETFNOrderProposalLine: Record "BET FN Order Proposal Line")
     var
-        AdvancedInventoryInformation_LP: Page "BET FN Advanced Inventory Info";
+        AdvancedInventoryInformation_LP: Page "BET FN Advanced Invt Info";
     begin
         Clear(AdvancedInventoryInformation_LP);
         AdvancedInventoryInformation_LP.SetItemFilter(BETFNOrderProposalLine."Item No.");

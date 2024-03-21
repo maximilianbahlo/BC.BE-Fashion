@@ -111,7 +111,7 @@ page 5232602 "BET FN Purchaser Role Center"
                     ApplicationArea = All;
                     Caption = 'Advanced Inventory Information';
                     Image = ItemTracing;
-                    RunObject = page "BET FN Advanced Inventory Info";
+                    RunObject = page "BET FN Advanced Invt Info";
                     ToolTip = 'Advanced Inventory Information';
                 }
                 action("Item Availibilitymatrix")

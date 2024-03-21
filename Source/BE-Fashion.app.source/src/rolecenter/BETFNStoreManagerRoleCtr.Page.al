@@ -131,7 +131,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
                     ApplicationArea = All;
                     Caption = 'Advanced Inventory Information';
                     Image = ItemTracing;
-                    RunObject = page "BET FN Advanced Inventory Info";
+                    RunObject = page "BET FN Advanced Invt Info";
                     ToolTip = 'Advanced Inventory Information';
                 }
                 action("Item Availibilitymatrix")

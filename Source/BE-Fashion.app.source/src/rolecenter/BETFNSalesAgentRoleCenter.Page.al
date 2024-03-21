@@ -130,7 +130,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                     ApplicationArea = All;
                     Caption = 'Advanced Inventory Information';
                     Image = ItemTracing;
-                    RunObject = page "BET FN Advanced Inventory Info";
+                    RunObject = page "BET FN Advanced Invt Info";
                     ToolTip = 'Advanced Inventory Information';
                 }
                 action("Item Availibilitymatrix")
@@ -178,7 +178,7 @@ page 5232601 "BET FN Sales Agent Role Center"
                     ApplicationArea = All;
                     Caption = 'Customer Structure List';
                     Image = Hierarchy;
-                    RunObject = page "BET FN Customer Structure List";
+                    RunObject = page "BET FN Customer Struct List";
                     ToolTip = 'Customer Structure List';
                 }
                 action("Item Search")

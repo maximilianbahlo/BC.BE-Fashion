@@ -74,7 +74,7 @@ page 5079243 "BET FN Division"
 
                     trigger OnAction()
                     var
-                        ItemCategoryTreeList_LP: Page "BET FN Item Category Tree List";
+                        ItemCategoryTreeList_LP: Page "BET FN Item CategoryTree List2";
                     begin
                         ItemCategoryTreeList_LP.SetExtRecord(Rec);
                         ItemCategoryTreeList_LP.Run();
@@ -109,7 +109,7 @@ page 5079243 "BET FN Division"
 
                     trigger OnAction()
                     var
-                        ItemCategoryTreeList_LP: Page "BET FN Item Category Tree List";
+                        ItemCategoryTreeList_LP: Page "BET FN Item CategoryTree List2";
                     begin
                         ItemCategoryTreeList_LP.SetExtRecord(Rec);
                         ItemCategoryTreeList_LP.Run();

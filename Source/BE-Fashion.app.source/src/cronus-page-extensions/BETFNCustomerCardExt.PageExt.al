@@ -317,7 +317,7 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 Caption = 'Customer Structure List';
                 ToolTip = 'Customer Structure List';
                 Image = Hierarchy;
-                RunObject = page "BET FN Customer Structure List";
+                RunObject = page "BET FN Customer Struct List";
             }
             action("BET FN Combine Documents Planning")
             {

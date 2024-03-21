@@ -11,7 +11,7 @@ page 5079242 "BET FN Item Category Tree List"
     //   - Darstellung erfolgt nur über eine globale Variable Description_G
 
     ApplicationArea = All;
-    UsageCategory = Lists;
+    UsageCategory = None;
     Caption = 'Goods Hierarchy';
     DeleteAllowed = false;
     InsertAllowed = false;
@@ -21,6 +21,9 @@ page 5079242 "BET FN Item Category Tree List"
     SourceTable = "Item Category";
     SourceTableTemporary = true;
     SourceTableView = sorting("Presentation Order");
+    ObsoleteState = Pending;
+    ObsoleteReason = '#31008 Pending removal - page will be replaced with Page BET FN Item CategoryTree List2';
+    ObsoleteTag = '23.5';
 
     layout
     {

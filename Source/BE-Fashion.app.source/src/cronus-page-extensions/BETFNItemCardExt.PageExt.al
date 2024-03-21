@@ -565,7 +565,7 @@ pageextension 5079203 "BET FN Item Card Ext" extends "Item Card"
 
                 trigger OnAction()
                 var
-                    AdvancedInventoryInformation_LP: Page "BET FN Advanced Inventory Info";
+                    AdvancedInventoryInformation_LP: Page "BET FN Advanced Invt Info";
                 begin
                     Clear(AdvancedInventoryInformation_LP);
                     AdvancedInventoryInformation_LP.SetItemFilter(Rec."No.");

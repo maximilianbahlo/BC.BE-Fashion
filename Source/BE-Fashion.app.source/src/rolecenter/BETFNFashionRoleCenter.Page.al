@@ -154,7 +154,7 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Customer Structure List';
                     ToolTip = 'Customer Structure List';
                     Image = Hierarchy;
-                    RunObject = page "BET FN Customer Structure List";
+                    RunObject = page "BET FN Customer Struct List";
                 }
                 action("IC Setup")
                 {
@@ -258,7 +258,7 @@ page 5232620 "BET FN Fashion Role Center"
                     Caption = 'Advanced Inventory Information';
                     ToolTip = 'Advanced Inventory Information';
                     Image = ItemTracing;
-                    RunObject = page "BET FN Advanced Inventory Info";
+                    RunObject = page "BET FN Advanced Invt Info";
                 }
                 action("Controll Line Company Setup")
                 {

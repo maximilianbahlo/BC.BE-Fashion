@@ -770,7 +770,7 @@ page 5138672 "BET FN Ingredient Card"
 
                         trigger OnAction()
                         var
-                            AdvancedInventoryInformation_LP: Page "BET FN Advanced Inventory Info";
+                            AdvancedInventoryInformation_LP: Page "BET FN Advanced Invt Info";
                         begin
                             Clear(AdvancedInventoryInformation_LP);
                             AdvancedInventoryInformation_LP.SetItemFilter(Rec."No.");
