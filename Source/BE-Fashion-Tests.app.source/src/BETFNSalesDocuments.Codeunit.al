@@ -18,6 +18,8 @@ codeunit 92003 "BET FN Sales Documents"
         LibraryWarehouse: Codeunit "Library - Warehouse";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         LibraryPriceCalculation: Codeunit "Library - Price Calculation";
+        BETFNLibraryWhseShipment: Codeunit "BET FN Library - Whse Shipment";
+        BETFNLibraryWarehouse: Codeunit "BET FN Library - Warehouse";
         isInitialized: Boolean;
         AmountErr: Label '%1 must be %2 in %3.', Comment = '%1 = field, %2 = value, %3  = table';
         FieldErr: Label 'Number of Lines for %1 and %2  must be Equal.', Comment = '%1,%2 = table name';
@@ -230,7 +232,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // Post warehouse document as ship.
         BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
-        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, false);
+        BETFNLibraryWhseShipment.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [THEN] Verify posted quantity in shipment document. Compare posted whse shipment line and sales line.
         SalesShipmentLine.SetRange("Document No.", PostedSaleShipmentNo);
@@ -282,7 +284,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // Post warehouse document as ship.
         BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
-        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, true);
+        BETFNLibraryWhseShipment.ShipWarehouseDocument(SalesHeader."No.", 0, true);
 
         // [THEN] Verify "Quantity Posted" in shipment document.
         SalesShipmentLine.SetRange("Document No.", PostedSaleShipmentNo);
@@ -529,7 +531,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // Post Warehouse Document as Ship.
         BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
-        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, false);
+        BETFNLibraryWhseShipment.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [THEN] Verify Sales Shipment Line Count with Sales Line Count.
         SalesShipmentHeader.Get(PostedSaleShipmentNo);
@@ -565,6 +567,100 @@ codeunit 92003 "BET FN Sales Documents"
         until SalesShipmentLine.Next() = 0;
 
         // [THEN] Die globalen Buffer der Single Instance Buffer CODs müssen korrekt geleert werden. Es dürfen daher nicht mehr Posten gebucht werden als es Belegzeilen gibt.
+        ItemLedgerEntry.Reset();
+        Assert.AreEqual(ILECountBeforePosting + SalesLineCount, ItemLedgerEntry.Count(), 'Abweichung in Posten');
+
+        WarehouseEntry.Reset();
+        Assert.AreEqual(WhseEntryCountBeforePosting + SalesLineCount, WarehouseEntry.Count(), 'Abweichung in Posten');
+
+        // Tear Down: Cleanup of Setup Done.
+        LibrarySales.SetStockoutWarning(true);
+        BETFNHelpersSetup.DisableFNWhseEntryPosting();
+    end;
+
+    [Test]
+    procedure SalesOrderWarehouseShipmentCronusWithFNWhsePosting()
+    var
+        ItemLedgerEntry: Record "Item Ledger Entry";
+        Location: Record Location;
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesShipmentHeader: Record "Sales Shipment Header";
+        SalesShipmentLine: Record "Sales Shipment Line";
+        WarehouseEntry: Record "Warehouse Entry";
+        NoSeriesManagement: Codeunit NoSeriesManagement;
+        PostedSaleShipmentNo: Code[20];
+        ILECountBeforePosting: Integer;
+        SalesLineCount: Integer;
+        WhseEntryCountBeforePosting: Integer;
+    begin
+        // beterna SKe 20.03.2024
+        // [FEATURE] [Sales] [FN WHS]
+        // [SCENARIO] Ship Sales Order using a Warehouse Shipment. Use bin entry posting made subsequently.
+        // Post warehouse journal lines after item journal lines have been posted, instead of in between (cronus).
+        // Clone of SalesOrderWarehouseShipmentWithFNWhsePosting_FN() but with cronus posting codeunit
+
+        // [GIVEN] Setup FN demonstration data
+        Initialize();
+        BETFNHelpersSetup.EnableFNWhseEntryPosting();
+
+        // [GIVEN] Create location with bins
+        LibraryWarehouse.CreateLocationWMS(Location, true, false, false, false, true); // Simple Location w Shipment; Bin Mandatory
+
+        // [GIVEN] Create sales order
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, true, ''); // Use Bins
+        SalesLine.Reset();
+        SalesLine.SetRange("Document No.", SalesHeader."No.");
+        SalesLine.SetRange("Document Type", SalesHeader."Document Type"::Order);
+        SalesLineCount := SalesLine.Count();
+
+        WhseEntryCountBeforePosting := WarehouseEntry.Count();
+        ILECountBeforePosting := ItemLedgerEntry.Count();
+
+        // [WHEN] Post Sales Order with Warehouse Shipment.
+        PostedSaleShipmentNo := NoSeriesManagement.GetNextNo(SalesHeader."Shipping No. Series", WorkDate(), false);
+
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
+
+        // Post Warehouse Document as Ship.
+        BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
+        BETFNLibraryWhseShipment.ShipWarehouseDocument(SalesHeader."No.", 0, false);
+
+        // [THEN] Verify Sales Shipment Line Count with Sales Line Count.
+        SalesShipmentHeader.Get(PostedSaleShipmentNo);
+        SalesShipmentLine.SetRange("Document No.", SalesShipmentHeader."No.");
+        Assert.AreEqual(SalesLineCount, SalesShipmentLine.Count(), StrSubstNo(FieldErr, SalesLine.TableCaption(),
+            SalesShipmentLine.TableCaption()));
+
+        SalesShipmentLine.Reset();
+        SalesShipmentLine.SetRange("Document No.", SalesShipmentHeader."No.");
+        SalesShipmentLine.FindSet();
+        repeat
+            // [THEN] Check Item Ledger Entries
+            ItemLedgerEntry.Reset();
+            ItemLedgerEntry.SetRange("Entry Type", ItemLedgerEntry."Entry Type"::Sale);
+            ItemLedgerEntry.SetRange("Document No.", SalesShipmentLine."Document No.");
+            ItemLedgerEntry.SetRange("Document Line No.", SalesShipmentLine."Line No.");
+            ItemLedgerEntry.SetRange("Item No.", SalesShipmentLine."No.");
+            ItemLedgerEntry.SetRange("Variant Code", SalesShipmentLine."Variant Code");
+            ItemLedgerEntry.SetRange(Quantity, SalesShipmentLine.Quantity * (-1)); // Sale is negative
+            ItemLedgerEntry.FindFirst();
+
+            // [THEN] Check Warehouse Entries
+            WarehouseEntry.Reset();
+            WarehouseEntry.SetRange("Reference No.", SalesShipmentLine."Document No.");
+            WarehouseEntry.SetRange("Source Document", WarehouseEntry."Source Document"::"S. Order");
+            WarehouseEntry.SetRange("Source No.", SalesShipmentLine."Order No.");
+            WarehouseEntry.SetRange("Source Line No.", SalesShipmentLine."Order Line No.");
+            WarehouseEntry.SetRange("Bin Code", SalesShipmentLine."Bin Code");
+            WarehouseEntry.SetRange("Item No.", SalesShipmentLine."No.");
+            WarehouseEntry.SetRange("Variant Code", SalesShipmentLine."Variant Code");
+            WarehouseEntry.SetRange(Quantity, SalesShipmentLine.Quantity * (-1)); // Sale is negative
+            WarehouseEntry.FindFirst();
+        until SalesShipmentLine.Next() = 0;
+
+        // [THEN] Global Buffers of the Single Instance Buffer codeunits must be empty. The system cannot post more entries then document lines.
         ItemLedgerEntry.Reset();
         Assert.AreEqual(ILECountBeforePosting + SalesLineCount, ItemLedgerEntry.Count(), 'Abweichung in Posten');
 
@@ -791,7 +887,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [WHEN] WA freigeben/buchen
         BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
-        asserterror BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, false);
+        asserterror BETFNLibraryWhseShipment.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [THEN] Fehlermeldung verhindert Freigabe
         if System.GlobalLanguage() = 1031 then begin // support de-de error message
@@ -1965,7 +2061,7 @@ codeunit 92003 "BET FN Sales Documents"
         until WarehouseShipmentLine.Next() = 0;
 
         // [WHEN] Post warehouse shipment
-        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, false);
+        BETFNLibraryWhseShipment.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [THEN] Warehouse shipment must be deleted
         SalesLine.Reset();
@@ -2021,7 +2117,7 @@ codeunit 92003 "BET FN Sales Documents"
         until WarehouseShipmentLine.Next() = 0;
 
         // [WHEN] Post warehouse shipment
-        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, false);
+        BETFNLibraryWhseShipment.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [THEN] Warehouse shipment must not be deleted
         SalesLine.Reset();
@@ -2075,7 +2171,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // [WHEN] Post warehouse shipment
         BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
-        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, false);
+        BETFNLibraryWhseShipment.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [THEN] FN fields on posted warehouse shipment lines must be filled
         SalesLine.Reset();
@@ -2125,7 +2221,7 @@ codeunit 92003 "BET FN Sales Documents"
         WarehouseShipmentHeader.FindLast();
 
         BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
-        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, false);
+        BETFNLibraryWhseShipment.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [THEN] FN fields on posted warehouse shipment header must be filled
         PostedWhseShipmentHeader.Reset();
@@ -2195,7 +2291,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
         BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
-        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, false);
+        BETFNLibraryWhseShipment.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [THEN] Check warehouse entries
         SalesLine.Reset();
@@ -2251,7 +2347,7 @@ codeunit 92003 "BET FN Sales Documents"
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
         BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
-        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, false);
+        BETFNLibraryWhseShipment.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [THEN] Check Warehouse Entries
         SalesLine.Reset();
@@ -2411,7 +2507,7 @@ codeunit 92003 "BET FN Sales Documents"
         // BETFNHelpersSetup.EnableInitQtyToShipInWhseShipment(); // init with zero
         BETFNLibrarySales.ClearQtyToShipInWarehouseDocument(SalesHeader."No."); // init with zero
         BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 10000); //ship only first line
-        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 10000, false);
+        BETFNLibraryWhseShipment.ShipWarehouseDocument(SalesHeader."No.", 10000, false);
 
         // get first posted warehouse shipment no.
         PostedWhseShipmentLine.Reset();
@@ -2426,7 +2522,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // Post warehouse document as ship.
         BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0); //ship all other lines
-        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, false);
+        BETFNLibraryWhseShipment.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // get 2nd posted warehouse shipment no.
         PostedWhseShipmentLine2.Reset();
@@ -3141,6 +3237,7 @@ codeunit 92003 "BET FN Sales Documents"
         BETFNHelpersSetup.DisableFNWhseEntryPosting();
     end;
 
+
     [Test]
     procedure SalesOrderArchiveCheckQuanitites_PostSalesOrderDirectly()
     var
@@ -3226,7 +3323,7 @@ codeunit 92003 "BET FN Sales Documents"
 
         // Post warehouse document as ship and create invoice
         BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
-        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, true);
+        BETFNLibraryWhseShipment.ShipWarehouseDocument(SalesHeader."No.", 0, true);
 
         // Get invoice line
         PostedWhseShipmentLine.Reset();
@@ -3413,7 +3510,6 @@ codeunit 92003 "BET FN Sales Documents"
         SalesHeader: Record "Sales Header";
         BETFNCreateFNDemoData: Codeunit "BET FN Create FN Demo Data";
         BETFNFashionInitialize: Codeunit "BET FN Fashion Initialize";
-        BETFNLibraryWarehouse: Codeunit "BET FN Library - Warehouse";
         LibraryApplicationArea: Codeunit "Library - Application Area";
         LibraryERMCountryData: Codeunit "Library - ERM Country Data";
     begin

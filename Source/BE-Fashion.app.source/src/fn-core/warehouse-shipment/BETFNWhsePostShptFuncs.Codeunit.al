@@ -605,6 +605,24 @@ codeunit 5079445 "BET FN Whse Post Shpt Funcs"
         end;
     end;
 
+    procedure OverwriteExternalDocNo(var SalesHeader: Record "Sales Header")
+    var
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+    begin
+        BETFNHelpersSetup.GetFashionSetup(BETFNFashionSetup);
+        if not BETFNFashionSetup."Overwrite ExtDocNo on SlsHdr" then
+            SalesHeader."External Document No." := BETFNWhsePostShptFlags.GetExternalDocumentNo();
+    end;
+
+    procedure CheckNumberOfWhseShipmentLines(var WarehouseShipmentLine: Record "Warehouse Shipment Line")
+    var
+        SalesLine: Record "Sales Line";
+        MoreThanOneXForOneYFoundErr: Label 'More than one %1 for one %2 found.', Comment = '%1 %2';
+    begin
+        if WarehouseShipmentLine.Find('-') and (WarehouseShipmentLine.Next() = 1) then
+            Error(MoreThanOneXForOneYFoundErr, WarehouseShipmentLine.TableCaption(), SalesLine.TableCaption());
+    end;
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCheckPackageQuantityIsQtyToShip(var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var IsHandled: Boolean)

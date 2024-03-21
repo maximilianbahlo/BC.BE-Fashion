@@ -5,22 +5,15 @@ codeunit 92060 "BET FN Warehouse Shipment"
     TestPermissions = Disabled;
 
     var
-        BETFNWarehouseShipment: Codeunit "BET FN Warehouse Shipment";
         Assert: Codeunit Assert;
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        BETFNLibraryInventory: Codeunit "BET FN Library - Inventory";
-        BETFNLibraryWarehouse: Codeunit "BET FN Library - Warehouse";
-        LibraryInventory: Codeunit "Library - Inventory";
+        BETFNLibrarySales: Codeunit "BET FN Library - Sales";
+        BETFNLibraryWhseShipment: Codeunit "BET FN Library - Whse Shipment";
+        LibraryPriceCalculation: Codeunit "Library - Price Calculation";
+        LibrarySales: Codeunit "Library - Sales";
         LibrarySetupStorage: Codeunit "Library - Setup Storage";
-        LibraryUtility: Codeunit "Library - Utility";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibraryWarehouse: Codeunit "Library - Warehouse";
-        LibrarySales: Codeunit "Library - Sales";
-        BETFNLibrarySales: Codeunit "BET FN Library - Sales";
-        LibraryPurchase: Codeunit "Library - Purchase";
-        BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
-        LibraryPriceCalculation: Codeunit "Library - Price Calculation";
-        BETFNLibraryWhseShipment: Codeunit "BET FN Library - Whse Shipment";
         isInitialized: Boolean;
 
     [Test]
@@ -47,20 +40,18 @@ codeunit 92060 "BET FN Warehouse Shipment"
         // [GIVEN] Activate Status = Release check in fashion setup
         BETFNFashionSetup.Get();
         BETFNFashionSetup."Check Whse. Ship. Status" := true;
-        BETFNFashionSetup."Test Database" := true; // feature will only be available in test databases for now
         BETFNFashionSetup.Modify();
 
         // [WHEN] Post warehouse document
         BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
 
         // [THEN] Expect error because posting of non-release warehouse shipments is not allowed
-        asserterror BETFNLibrarySales.ShipWarehouseDocumentCronusWithoutRelease(SalesHeader."No.", 0, true);
+        asserterror BETFNLibraryWhseShipment.ShipWarehouseDocumentCronusWithoutRelease(SalesHeader."No.", 0, true);
     end;
 
     [Test]
     procedure CheckIfInvoiceWasCreatedAfterPostingWhseShipment()
     var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
         Location: Record Location;
         SalesHeader: Record "Sales Header";
         SalesInvoiceHeader: Record "Sales Invoice Header";
@@ -79,14 +70,9 @@ codeunit 92060 "BET FN Warehouse Shipment"
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
-        // [GIVEN] Activate test database check in fashion setup
-        BETFNFashionSetup.Get();
-        BETFNFashionSetup."Test Database" := true; // feature will only be available in test databases for now
-        BETFNFashionSetup.Modify();
-
         // [WHEN] Post warehouse document and check create/post invoice
         BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
-        BETFNLibrarySales.ShipWarehouseDocumentCronus(SalesHeader."No.", 0, true);
+        BETFNLibraryWhseShipment.ShipWarehouseDocumentCronus(SalesHeader."No.", 0, true);
 
         // [THEN] Sales invoice has been posted as well
         SalesInvoiceHeader.SetRange("Order No.", SalesHeader."No.");
@@ -96,7 +82,6 @@ codeunit 92060 "BET FN Warehouse Shipment"
     [Test]
     procedure CheckIfInvoiceWasNotCreatedAfterPostingWhseShipment()
     var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
         Location: Record Location;
         SalesHeader: Record "Sales Header";
         SalesInvoiceHeader: Record "Sales Invoice Header";
@@ -115,18 +100,180 @@ codeunit 92060 "BET FN Warehouse Shipment"
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
 
-        // [GIVEN] Activate test database check in fashion setup
-        BETFNFashionSetup.Get();
-        BETFNFashionSetup."Test Database" := true; // feature will only be available in test databases for now
-        BETFNFashionSetup.Modify();
-
         // [WHEN] Post warehouse document and don't create/post invoice
         BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
-        BETFNLibrarySales.ShipWarehouseDocumentCronus(SalesHeader."No.", 0, false);
+        BETFNLibraryWhseShipment.ShipWarehouseDocumentCronus(SalesHeader."No.", 0, false);
 
         // [THEN] Sales invoice has not been posted
         SalesInvoiceHeader.SetRange("Order No.", SalesHeader."No.");
         Assert.RecordIsEmpty(SalesInvoiceHeader);
+    end;
+
+    [Test]
+    procedure CheckOverwriteExtDocNo_Cronus()
+    var
+        Location: Record Location;
+        Customer: Record Customer;
+        SalesHeader: Record "Sales Header";
+        SalesHeader2: Record "Sales Header";
+        BinContent: Record "Bin Content";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        WarehouseSourceFilter: Record "Warehouse Source Filter";
+    begin
+        // [FEATURE] [Sales] [FN WHS]
+        // [SCENARIO] Post warehouse shipment and check if external doc. no was overwritten on sales orders
+
+        Initialize();
+
+        // [GIVEN] Fashion Setup Overwrite External Document No.
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Overwrite ExtDocNo on SlsHdr" := true;
+        BETFNFashionSetup."Check Sales Doc. Unit Price" := false;
+        BETFNFashionSetup.Modify();
+
+        // [GIVEN] Location
+        LibraryWarehouse.CreateLocationWMS(Location, true, false, false, false, true);
+
+        // [GIVEN] Customer
+        Customer.Get(BETFNLibrarySales.CreateCustomerNo());
+
+        // [GIVEN] Sales Orders for the same Customer on same location with different external document nos.
+        SalesHeader.SetHideValidationDialog(true);
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, true, Customer."No.");
+        SalesHeader."External Document No." := '12345';
+        SalesHeader.Modify();
+        SalesHeader2.SetHideValidationDialog(true);
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader2, Location.Code, true, Customer."No.");
+        SalesHeader2."External Document No." := '54321';
+        SalesHeader2.Modify();
+
+        // [WHEN] Create and Post Warehouse Shipment for multiple Sales Orders with different External Document No.
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibrarySales.ReleaseSalesDocument(SalesHeader2);
+        BETFNLibrarySales.CreateWarehouseShipmentHeader_FN(WarehouseShipmentHeader, SalesHeader."Location Code");
+        WarehouseShipmentHeader."External Document No." := '56789';
+        WarehouseShipmentHeader.Modify();
+        LibraryWarehouse.CreateWarehouseSourceFilter(WarehouseSourceFilter, WarehouseSourceFilter.Type::Outbound);
+        WarehouseSourceFilter.Validate("Source No. Filter", SalesHeader."No." + '|' + SalesHeader2."No.");
+        WarehouseSourceFilter.Modify();
+        LibraryWarehouse.GetSourceDocumentsShipment(WarehouseShipmentHeader, WarehouseSourceFilter, SalesHeader."Location Code");
+
+        // Set Bin to first Bin Content
+        WarehouseShipmentLine.Reset();
+        WarehouseShipmentLine.SetRange("No.", WarehouseShipmentHeader."No.");
+        WarehouseShipmentLine.FindSet();
+        repeat
+            BinContent.Reset();
+            BinContent.SetRange("Location Code", WarehouseShipmentLine."Location Code");
+            BinContent.SetRange("Item No.", WarehouseShipmentLine."Item No.");
+            BinContent.SetRange("Variant Code", WarehouseShipmentLine."Variant Code");
+            BinContent.FindFirst();
+            WarehouseShipmentLine.Validate("Bin Code", BinContent."Bin Code");
+            WarehouseShipmentLine.Modify();
+        until WarehouseShipmentLine.Next() = 0;
+
+        // Post Shipment
+        BETFNLibraryWhseShipment.PostWarehouseShipment(WarehouseShipmentHeader."No.", false);
+
+        // [THEN] External Document No. on Sales Orders has been overwritten
+        SalesHeader.Get(SalesHeader."Document Type"::Order, SalesHeader."No.");
+        SalesHeader.TestField("External Document No.", WarehouseShipmentHeader."External Document No.");
+        SalesHeader2.Get(SalesHeader2."Document Type"::Order, SalesHeader2."No.");
+        SalesHeader2.TestField("External Document No.", WarehouseShipmentHeader."External Document No.");
+
+        // [TEARDOWN]
+        LibrarySales.SetStockoutWarning(true);
+        BETFNHelpersSetup.DisableFNWhseEntryPosting();
+    end;
+
+    [Test]
+    procedure CheckDontOverwriteExtDocNo_Cronus()
+    var
+        Location: Record Location;
+        Customer: Record Customer;
+        SalesHeader: Record "Sales Header";
+        SalesHeader2: Record "Sales Header";
+        BinContent: Record "Bin Content";
+        WarehouseShipmentLine: Record "Warehouse Shipment Line";
+        WarehouseShipmentHeader: Record "Warehouse Shipment Header";
+        BETFNFashionSetup: Record "BET FN Fashion Setup";
+        WarehouseSourceFilter: Record "Warehouse Source Filter";
+    begin
+        // [FEATURE] [Sales] [FN WHS]
+        // [SCENARIO] Post warehouse shipment and check if external doc. no was not overwritten on sales orders
+
+        Initialize();
+
+        // [GIVEN] Fashion Setup don't Overwrite External Document No.
+        BETFNFashionSetup.Get();
+        BETFNFashionSetup."Overwrite ExtDocNo on SlsHdr" := false;
+        BETFNFashionSetup."Check Sales Doc. Unit Price" := false;
+        BETFNFashionSetup.Modify();
+
+        // [GIVEN] Location
+        LibraryWarehouse.CreateLocationWMS(Location, true, false, false, false, true);
+
+        // [GIVEN] Customer
+        Customer.Get(BETFNLibrarySales.CreateCustomerNo());
+
+        // [GIVEN] Sales Orders for the same Customer on same location with different external document nos.
+        SalesHeader.SetHideValidationDialog(true);
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader, Location.Code, true, Customer."No.");
+        SalesHeader."External Document No." := '12345';
+        SalesHeader.Modify();
+        SalesHeader2.SetHideValidationDialog(true);
+        BETFNLibrarySales.CreateSalesOrder_FN(SalesHeader2, Location.Code, true, Customer."No.");
+        SalesHeader2."External Document No." := '54321';
+        SalesHeader2.Modify();
+
+        // [WHEN] Create and Post Warehouse Shipment for multiple Sales Orders with different External Document No.
+        LibrarySales.ReleaseSalesDocument(SalesHeader);
+        LibrarySales.ReleaseSalesDocument(SalesHeader2);
+        BETFNLibrarySales.CreateWarehouseShipmentHeader_FN(WarehouseShipmentHeader, SalesHeader."Location Code");
+        WarehouseShipmentHeader."External Document No." := '56789';
+        WarehouseShipmentHeader.Modify();
+        LibraryWarehouse.CreateWarehouseSourceFilter(WarehouseSourceFilter, WarehouseSourceFilter.Type::Outbound);
+        WarehouseSourceFilter.Validate("Source No. Filter", SalesHeader."No." + '|' + SalesHeader2."No.");
+        WarehouseSourceFilter.Modify();
+        LibraryWarehouse.GetSourceDocumentsShipment(WarehouseShipmentHeader, WarehouseSourceFilter, SalesHeader."Location Code");
+
+        // Set Bin to first Bin Content
+        WarehouseShipmentLine.Reset();
+        WarehouseShipmentLine.SetRange("No.", WarehouseShipmentHeader."No.");
+        WarehouseShipmentLine.FindSet();
+        repeat
+            BinContent.Reset();
+            BinContent.SetRange("Location Code", WarehouseShipmentLine."Location Code");
+            BinContent.SetRange("Item No.", WarehouseShipmentLine."Item No.");
+            BinContent.SetRange("Variant Code", WarehouseShipmentLine."Variant Code");
+            BinContent.FindFirst();
+            WarehouseShipmentLine.Validate("Bin Code", BinContent."Bin Code");
+            WarehouseShipmentLine.Modify();
+        until WarehouseShipmentLine.Next() = 0;
+
+        // Post Shipment
+        BETFNLibraryWhseShipment.PostWarehouseShipment(WarehouseShipmentHeader."No.", false);
+
+        // [THEN] External Document No. on Sales Order has not been overwritten
+        SalesHeader.Get(SalesHeader."Document Type"::Order, SalesHeader."No.");
+        SalesHeader.TestField("External Document No.", '12345');
+        SalesHeader2.Get(SalesHeader2."Document Type"::Order, SalesHeader2."No.");
+        SalesHeader2.TestField("External Document No.", '54321');
+
+        // [TEARDOWN]
+        LibrarySales.SetStockoutWarning(true);
+        BETFNHelpersSetup.DisableFNWhseEntryPosting();
+    end;
+
+    /// <summary>
+    /// Returns true for confirm
+    /// </summary>
+    [ConfirmHandler]
+    procedure ConfirmHandlerTrue(Question: Text; var Reply: Boolean)
+    begin
+        Reply := true;
     end;
 
     local procedure Initialize()

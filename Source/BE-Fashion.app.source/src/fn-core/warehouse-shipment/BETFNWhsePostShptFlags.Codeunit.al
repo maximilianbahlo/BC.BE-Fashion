@@ -47,6 +47,16 @@ codeunit 5079398 "BET FN Whse Post Shpt Flags"
         exit(PrintDocuments);
     end;
 
+    procedure SetExternalDocumentNo(ExternalDocumentNo_P: Code[35])
+    begin
+        ExternalDocumentNo := ExternalDocumentNo_P;
+    end;
+
+    procedure GetExternalDocumentNo(): Code[35]
+    begin
+        exit(ExternalDocumentNo);
+    end;
+
     procedure SetSalesInvoiceToPost(TempSalesHeaderCreated: Record "Sales Header" temporary)
     var
         BETFNDocumentSendingMgt: Codeunit "BET FN Document Sending Mgt";
@@ -93,6 +103,7 @@ codeunit 5079398 "BET FN Whse Post Shpt Flags"
         TempSalesHeaderInvoice: Record "Sales Header" temporary;
         TempPostedWhseShipmentHeader: Record "Posted Whse. Shipment Header" temporary;
         TempSalesInvoiceHeader: Record "Sales Invoice Header" temporary;
+        ExternalDocumentNo: Code[35];
         CreateInvoice: Boolean;
         PrintDocuments: Boolean;
 }

@@ -13,6 +13,7 @@ codeunit 92062 "BET FN EDI OUT DESADV"
         BETFNLibraryPurchase: Codeunit "BET FN Library - Purchase";
         LibraryPurchase: Codeunit "Library - Purchase";
         LibrarySales: Codeunit "Library - Sales";
+        BETFNLibraryWhseShipment: Codeunit "BET FN Library - Whse Shipment";
         isInitialized: Boolean;
 
     [Test]
@@ -404,7 +405,7 @@ codeunit 92062 "BET FN EDI OUT DESADV"
         LibrarySales.ReleaseSalesDocument(SalesHeader);
         LibraryWarehouse.CreateWhseShipmentFromSO(SalesHeader);
         BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
-        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, false);
+        BETFNLibraryWhseShipment.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [GIVEN] EDI Export Handler created from Posted Warehouse Shipment
         PostedWhseShipmentHeader.Reset();

@@ -107,7 +107,7 @@ codeunit 92018 "BET FN Package"
         BETFNLibraryPackage.CreateManualPackageForWhseShipment(WarehouseShipmentHeader);
 
         // [WHEN] Post warehouse shipment
-        BETFNLibrarySales.ShipWarehouseDocument(SalesHeader."No.", 0, false);
+        BETFNLibraryWhseShipment.ShipWarehouseDocument(SalesHeader."No.", 0, false);
 
         // [THEN] Package archive must exist
         BETFNPackageHeaderArchive.Reset();
@@ -185,6 +185,7 @@ codeunit 92018 "BET FN Package"
         BETFNLibrarySales: Codeunit "BET FN Library - Sales";
         BETFNLibraryPackage: Codeunit "BET FN Library - Package";
         LibraryPriceCalculation: Codeunit "Library - Price Calculation";
+        BETFNLibraryWhseShipment: Codeunit "BET FN Library - Whse Shipment";
         isInitialized: Boolean;
 
 }

@@ -14,6 +14,7 @@ codeunit 92017 "BET FN Warehouse"
         LibraryUtility: Codeunit "Library - Utility";
         LibraryVariableStorage: Codeunit "Library - Variable Storage";
         LibraryWarehouse: Codeunit "Library - Warehouse";
+        BETFNLibraryWhseShipment: Codeunit "BET FN Library - Whse Shipment";
         LibrarySales: Codeunit "Library - Sales";
         BETFNLibrarySales: Codeunit "BET FN Library - Sales";
         LibraryPurchase: Codeunit "Library - Purchase";
@@ -304,7 +305,7 @@ codeunit 92017 "BET FN Warehouse"
         // [WHEN] Post warehouse shipment.
         // [THEN] Throw error because codeunit is not allowed.
         BETFNLibrarySales.FillQtyToShipInWarehouseDocument(SalesHeader."No.", 0);
-        asserterror BETFNLibrarySales.ShipWarehouseDocumentCronus(SalesHeader."No.", 0, false);
+        asserterror BETFNLibraryWhseShipment.ShipWarehouseDocumentCronus(SalesHeader."No.", 0, false);
 
         // teardown
         LibraryPriceCalculation.DisableExtendedPriceCalculation();

@@ -14,20 +14,9 @@ codeunit 5079386 "BET FN Feature Key Mgt"
 
     internal procedure CreateCronusWhseShipmentPostingFeatureKey()
     var
-        BETFNFashionSetup: Record "BET FN Fashion Setup";
         BETFNFeatureKey: Record "BET FN Feature Key";
-        EnvironmentInformation: Codeunit "Environment Information";
         FeatureKeyLbl: Text[50];
     begin
-        // #dev.. enable feature in testsystems only
-        //if EnvironmentInformation.IsProduction() then
-        //    exit;
-
-        // if BETFNFashionSetup.Get() then
-        //     if not BETFNFashionSetup."Test Database" then
-        //         exit;
-        // .. #dev
-
         FeatureKeyLbl := GetCronusWhseShipmentPostingFeatureKey();
         if BETFNFeatureKey.Get(FeatureKeyLbl) then
             exit;
@@ -35,7 +24,7 @@ codeunit 5079386 "BET FN Feature Key Mgt"
         BETFNFeatureKey.Init();
         BETFNFeatureKey.ID := FeatureKeyLbl;
         BETFNFeatureKey.Enabled := Enum::"BET FN Feature Key Status"::Disabled;
-        BETFNFeatureKey.Description := '[BETA-Test] Use cronus codeunit 5763 "Whse.-Post Shipment" to post warehouse shipments';
+        BETFNFeatureKey.Description := '[BETA] Use cronus codeunit 5763 "Whse.-Post Shipment" to post warehouse shipments';
         BETFNFeatureKey."Learn More Link" := 'https://dev.azure.com/BE-terna-Development/BC.BE-Fashion/_workitems/edit/20742';
         BETFNFeatureKey."Is One Way" := false;
         BETFNFeatureKey."Data Update Required" := false;
