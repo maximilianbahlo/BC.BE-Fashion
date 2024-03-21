@@ -148,7 +148,7 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         if Location_GT."Bin Mandatory" and not (WhseShip_G or InvtPickPutaway_G) then
             WhsePosting_G := true;
 
-        if GuiAllowed then begin
+        if GuiAllowed() then begin
             Window_G.Open(
               '#1#################################\\' +
               PostingTransferLinesLbl);
@@ -202,7 +202,9 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         if TransferLine_PT.Find('-') then
             repeat
                 LineCount_L := LineCount_L + 1;
-                Window_G.Update(2, LineCount_L);
+
+                if GuiAllowed() then
+                    Window_G.Update(2, LineCount_L);
 
                 if TransferLine_PT."Item No." <> '' then begin
                     Item_LT.Get(TransferLine_PT."Item No.");
@@ -292,7 +294,8 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         Clear(WhsePostShpt_GC);
         Clear(InvtAdjmt_GC);
 
-        Window_G.Close();
+        if GuiAllowed() then
+            Window_G.Close();
 
         UpdateAnalysisView_LC.UpdateAll(0, true);
         UpdateItemAnalysisView_LC.UpdateAll(0, true);
@@ -329,7 +332,8 @@ codeunit 5079345 "BET FN TransfOrd Without Trans"
         if TransferLine_PT.Find('-') then
             repeat
                 LineCount_L := LineCount_L + 1;
-                Window_G.Update(2, LineCount_L);
+                if GuiAllowed() then
+                    Window_G.Update(2, LineCount_L);
 
                 if TransferLine_PT."Qty. to Receive" > 0 then begin
                     OriginalQuantity_G := TransferLine_PT."Qty. to Receive";
