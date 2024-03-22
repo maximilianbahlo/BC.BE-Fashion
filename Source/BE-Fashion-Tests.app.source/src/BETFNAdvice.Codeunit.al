@@ -100,7 +100,7 @@ codeunit 92014 "BET FN Advice"
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
         WarehouseRequest: Record "Warehouse Request";
         BETFNGetSourceAdvices: Report "BET FN Get Source Advices";
-        BETFNWarehousePostRcpt: Codeunit "BET FN Warehouse Post Rcpt";
+        BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex";
     begin
         // beterna SKe 24.07.2019
         // [FEATURE] [Purchase] [ADVICE]
@@ -185,7 +185,7 @@ codeunit 92014 "BET FN Advice"
         until WarehouseReceiptLine.Next() = 0;
 
         // Post 2nd Whse Receipt 
-        BETFNWarehousePostRcpt.Run(WarehouseReceiptLine);
+        BETFNWarehousePostRcptEx.Run(WarehouseReceiptLine);
 
         // [THEN] Gebuchter WE muss existieren
         PostedWhseReceiptHeader.SetRange("Whse. Receipt No.", WarehouseReceiptLine."No.");
@@ -239,7 +239,7 @@ codeunit 92014 "BET FN Advice"
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
         WarehouseRequest: Record "Warehouse Request";
         BETFNGetSourceAdvices: Report "BET FN Get Source Advices";
-        BETFNWarehousePostRcpt: Codeunit "BET FN Warehouse Post Rcpt";
+        BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex";
         NoOfILE: Integer;
         NoOfWE: Integer;
     begin
@@ -326,7 +326,7 @@ codeunit 92014 "BET FN Advice"
             WarehouseReceiptLine.Modify();
         until WarehouseReceiptLine.Next() = 0;
 
-        BETFNWarehousePostRcpt.Run(WarehouseReceiptLine);
+        BETFNWarehousePostRcptEx.Run(WarehouseReceiptLine);
 
         // [THEN] Die Artikel müssen vom Avislagerort an Ziellagerort umgelagert sein
         BETFNPostedAdviceHeader.Reset();
@@ -403,7 +403,7 @@ codeunit 92014 "BET FN Advice"
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
         WarehouseRequest: Record "Warehouse Request";
         BETFNGetSourceAdvices: Report "BET FN Get Source Advices";
-        BETFNWarehousePostRcpt: Codeunit "BET FN Warehouse Post Rcpt";
+        BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex";
         NoOfILE: Integer;
         NoOfWE: Integer;
     begin
@@ -491,7 +491,7 @@ codeunit 92014 "BET FN Advice"
             WarehouseReceiptLine.Modify();
         until WarehouseReceiptLine.Next() = 0;
 
-        BETFNWarehousePostRcpt.Run(WarehouseReceiptLine);
+        BETFNWarehousePostRcptEx.Run(WarehouseReceiptLine);
 
         // [THEN] Die Artikel m´Š¢ssen vom Avislagerort an Ziellagerort umgelagert sein
         BETFNPostedAdviceHeader.Reset();
@@ -666,7 +666,7 @@ codeunit 92014 "BET FN Advice"
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
         WarehouseRequest: Record "Warehouse Request";
         BETFNGetSourceAdvices: Report "BET FN Get Source Advices";
-        BETFNWarehousePostRcpt: Codeunit "BET FN Warehouse Post Rcpt";
+        BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex";
     begin
         // beterna SKe 24.07.2019
         // [FEATURE] [Purchase] [ADVICE]
@@ -760,7 +760,7 @@ codeunit 92014 "BET FN Advice"
         until WarehouseReceiptLine.Next() = 0;
 
         // Post 2nd Whse Receipt 
-        BETFNWarehousePostRcpt.Run(WarehouseReceiptLine);
+        BETFNWarehousePostRcptEx.Run(WarehouseReceiptLine);
 
         // [THEN] Die Artikel müssen vom Avislagerort an Ziellagerort umgelagert sein. Die Base Unit Of Measure der Purchase Line muss verwendet werden.
         PurchaseLine.Reset();

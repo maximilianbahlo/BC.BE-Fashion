@@ -1035,15 +1035,15 @@ codeunit 92020 "BET FN Transfer Customer"
     local procedure ReceiveWarehouseDocument(DocumentNo: Code[20]; LineNo_P: Integer; CreateInvoice_P: Boolean)
     var
         WarehouseReceiptLine: Record "Warehouse Receipt Line";
-        BETFNWarehousePostRcpt: Codeunit "BET FN Warehouse Post Rcpt";
+        BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex";
     begin
         WarehouseReceiptLine.SetRange("Source No.", DocumentNo);
         if LineNo_P > 0 then
             WarehouseReceiptLine.SetRange("Source Line No.", LineNo_P);
         WarehouseReceiptLine.FindFirst();
 
-        BETFNWarehousePostRcpt.SetCreateInvoice_FN(CreateInvoice_P);
-        BETFNWarehousePostRcpt.Run(WarehouseReceiptLine);
+        BETFNWarehousePostRcptEx.SetCreateInvoice_FN(CreateInvoice_P);
+        BETFNWarehousePostRcptEx.Run(WarehouseReceiptLine);
     end;
 
     local procedure TestIfBufferIsEmpty()
