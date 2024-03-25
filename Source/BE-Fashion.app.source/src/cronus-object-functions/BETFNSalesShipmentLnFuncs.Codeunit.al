@@ -146,6 +146,7 @@ codeunit 5232561 "BET FN Sales Shipment Ln Funcs"
     begin
         // beterna TK 03.01.2020
         // Insert Description line With Order No. from Sales Order
+        IsHandled := false;
         OnInsertInvLineFromWhseShptLineOnBeforeInsertDescriptionLineWithOrderNo_FN(SalesShipmentLine, SalesLine, SalesInvHeader, NextLineNo, IsHandled);
         if IsHandled then
             exit;
