@@ -49,19 +49,17 @@ codeunit 5079302 "BET FN Rej. Transfer Order Mgt"
         ConfirmManagement: Codeunit "Confirm Management";
         ReleaseTransferDocument: Codeunit "Release Transfer Document";
         QtyTooHighErr: Label 'The quantity (%1) of the Transfer Line %2 is higher than the quantity (%3) on the Item Request Line %4. That is not allowed!', Comment = '%1; %2; %3; %4';
-        RejectTransferOrderCompletelyQst: Label 'Are you sure you want to reject the transfer %1 order completely?', Comment = '%1';
+        RejectTransferOrderCompletelyQst: Label 'Are you sure you want to reject the transfer %1 order completely?', Comment = '%1 = transfer order no';
         RejectTransferOrderMsg: Label 'Rejection of the transfer order is in process.';
-        RejectTransferOrderPartlyQst: Label 'Are you sure you want to reject the transfer order %1 partly?', Comment = '%1';
+        RejectTransferOrderPartlyQst: Label 'Are you sure you want to reject the transfer order %1 partly?', Comment = '%1 = transfer order no';
     begin
-
-
         if GuiAllowed() then begin
             if isCompleteReject then
                 if not ConfirmManagement.GetResponse(StrSubstNo(RejectTransferOrderCompletelyQst, TransferHeader."No."), false) then
-                    exit;
+                    Error('');
             if not isCompleteReject then
                 if not ConfirmManagement.GetResponse(StrSubstNo(RejectTransferOrderPartlyQst, TransferHeader."No."), false) then
-                    exit;
+                    Error('');
         end;
 
         if not CheckCancelReasonCode(TransferHeader, GuiAllowed()) then
