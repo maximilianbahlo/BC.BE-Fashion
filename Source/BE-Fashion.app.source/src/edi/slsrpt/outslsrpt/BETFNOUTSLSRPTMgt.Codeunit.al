@@ -589,6 +589,8 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
         OUTSLSRPTHeader_PT."Source No." := EDIExportHandler_PT."Source No.";
         OUTSLSRPTHeader_PT."Export Entry No." := EDIExportHeader_PT."EDI Export Handler Entry No.";
 
+        OnBeforeModifyOUTSLSRPTHeader(EDIExportHandler_PT, EDIExportHeader_PT, OUTSLSRPTHeader_PT);
+
         OUTSLSRPTHeader_PT.Modify();
     end;
 
@@ -792,6 +794,11 @@ codeunit 5079469 "BET FN OUT SLSRPT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertEDIExportEntryFromItemLedgerEntryForSLSRPT(ItemLedgerEntry: Record "Item Ledger Entry"; var BETFNEDIExportEntry: Record "BET FN EDI Export Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyOUTSLSRPTHeader(BETFNEDIExportHandler: Record "BET FN EDI Export Handler"; BETFNEDIExportHeader: Record "BET FN EDI Export Header"; var BETFNOUTSLSRPTHeader: Record "BET FN OUT SLSRPT Header")
     begin
     end;
 }

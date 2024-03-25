@@ -763,6 +763,8 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
         OUTINVRPTHeader_PT."Source No." := EDIExportHandler_PT."Source No.";
         OUTINVRPTHeader_PT."Export Entry No." := EDIExportHandler_PT."Entry No.";
 
+        OnBeforeModifyOUTINVRPTHeader(EDIExportHandler_PT, EDIExportHeader_PT, OUTINVRPTHeader_PT);
+
         OUTINVRPTHeader_PT.Modify();
     end;
 
@@ -800,6 +802,8 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
             EDIExportEntry_LT."OUT Document Creation Date" := WorkDate();
             EDIExportEntry_LT.Modify();
         end;
+
+        OnBeforeInsertOUTINVRPTLine(EDIExportHeader_PT, EDIExportLine_PT, OUTINVRPTHeader_PT, OUTINVRPTLine_LT);
 
         OUTINVRPTLine_LT.Insert();
     end;
@@ -1107,6 +1111,16 @@ codeunit 5079470 "BET FN OUT INVRPT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeInsertEDIExportEntry(var BETFNEDIExportEntry: Record "BET FN EDI Export Entry")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyOUTINVRPTHeader(BETFNEDIExportHandler: Record "BET FN EDI Export Handler"; BETFNEDIExportHeader: Record "BET FN EDI Export Header"; var BETFNOUTINVRPTHeader: Record "BET FN OUT INVRPT Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertOUTINVRPTLine(BETFNEDIExportHeader: Record "BET FN EDI Export Header"; BETFNEDIExportLine: Record "BET FN EDI Export Line"; BETFNOUTINVRPTHeader: Record "BET FN OUT INVRPT Header"; var BETFNOUTINVRPTLine: Record "BET FN OUT INVRPT Line")
     begin
     end;
 }
