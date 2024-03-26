@@ -95,10 +95,42 @@ page 5079321 "BET FN Label Print Job"
                 {
                     Caption = 'Scan Field';
                     ToolTip = 'Specifies the ability of a quick insert of an item, e. g. by scanning an EAN barcode.';
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by field "BET ADD ScanField"';
+                    ObsoleteTag = '23.5';
 
                     trigger OnValidate()
                     begin
                         ScanBarcode(Rec, ScanField_G);
+                    end;
+                }
+                usercontrol(BETFNScanField; "BET ADD ScanField")
+                {
+                    ApplicationArea = All;
+
+                    trigger OnReady()
+                    var
+                        BarcodeScanCapLbl: Label 'Scan';
+                    begin
+                        CurrPage.BETFNScanField.Caption(BarcodeScanCapLbl);
+                        CurrPage.BETFNScanField.Focus();
+                        CurrPage.BETFNScanField.Create();
+                    end;
+
+                    trigger OnValidate(Value: Text)
+                    var
+                        Barcode: Text;
+                    begin
+                        if Value = '' then
+                            exit;
+
+                        Rec.Modify(true);
+                        Barcode := CopyStr(Value, 1, 20);
+                        ScanBarcode(Rec, Barcode);
+                        CurrPage.Update(false);
+                        CurrPage.BETFNScanField.Focus();
                     end;
                 }
             }

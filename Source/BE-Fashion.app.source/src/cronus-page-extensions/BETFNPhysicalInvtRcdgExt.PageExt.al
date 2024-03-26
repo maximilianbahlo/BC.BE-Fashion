@@ -120,6 +120,11 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Scanfield.';
                     Caption = 'Scanfield';
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Replaced by field "BET ADD ScanField"';
+                    ObsoleteTag = '23.5';
 
                     trigger OnValidate()
                     var
@@ -156,6 +161,60 @@ pageextension 5407723 "BET FN Physical Invt Rcdg Ext" extends "Phys. Inventory R
 
                         Rec.Modify();
                         CurrPage.Update(false);
+                    end;
+                }
+                usercontrol(BETFNScanField; "BET ADD ScanField")
+                {
+                    ApplicationArea = All;
+
+                    trigger OnReady()
+                    var
+                        BarcodeScanCapLbl: Label 'Scan';
+                    begin
+                        CurrPage.BETFNScanField.Caption(BarcodeScanCapLbl);
+                        CurrPage.BETFNScanField.Focus();
+                        CurrPage.BETFNScanField.Create();
+                    end;
+
+                    trigger OnValidate(Value: Text)
+                    var
+                        BarcodeScanMgt_LC: Codeunit "BET FN Barcode Scan Mgt";
+                        PhysInvtRecordHeaderFunc_LC: Codeunit "BET FN Phys Invt Rec Hdr Func";
+                        Barcode_L: Code[20];
+                    begin
+                        if Value = '' then
+                            exit;
+
+                        Clear(LastScanItemNo_G);
+                        Clear(LastScanItemDescription_G);
+                        Clear(LastScanSize_G);
+                        Clear(LastScanColour_G);
+                        Clear(LastScanColourText_G);
+                        Clear(LastEAN_G);
+
+                        //EAN_LT.Get(Barcode_G);  //beterna DAN 07.11.17
+
+                        Rec.Modify(true);
+
+                        Barcode_L := CopyStr(Value, 1, 20);// Fashion beterna SFI 06.07.18
+                        BarcodeScanMgt_LC.InsertEANFromBarcodeToINVRecording(Barcode_L, Rec, Cancel_G, '', Factor_G);
+                        Barcode_G := Barcode_L;// Fashion beterna SFI 06.07.18
+                        PhysInvtRecordHeaderFunc_LC.GetLastScannInformation_FN(Rec, Barcode_G,  //beterna CLI 01.08.19
+                                                LastScanItemNo_G,
+                                                LastScanItemDescription_G,
+                                                LastScanSize_G,
+                                                LastScanColour_G,
+                                                LastScanColourText_G,
+                                                LastEAN_G,
+                                                QtyScannedLastSKU_G,
+                                                QtyTotalScanned_G);
+
+                        Clear(Barcode_G);
+                        Cancel_G := false;
+
+                        Rec.Modify();
+                        CurrPage.Update(false);
+                        CurrPage.BETFNScanField.Focus();
                     end;
                 }
                 field("BET FN Cancel"; Cancel_G)
