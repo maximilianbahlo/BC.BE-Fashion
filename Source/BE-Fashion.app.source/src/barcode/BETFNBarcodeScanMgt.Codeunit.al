@@ -21,15 +21,20 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
         SourceTable_L: Integer;
         CancellationNotPossibleErr: Label 'Cancelation not possible.';
         NoMasterDataFoundErr: Label 'No master data found for barcode %1.', Comment = '%1';
+        IsHandled: Boolean;
     begin
         SalesHeader_PT.TestStatusOpen();
 
-        // beterna DAN 27.09.17..
-        SourceTable_L := CheckBarcode(Barcode_P, ItemNo_L, VariantCode_L);
-        if SourceTable_L = 0 then
-            Error(NoMasterDataFoundErr, Barcode_P);
-        //EAN_LT.Get(Barcode_P);
-        // ..beterna DAN 27.09.17
+        OnBeforeCheckBarcode(Barcode_P, ItemNo_L, VariantCode_L, IsHandled);
+        IF not IsHandled then begin
+            // beterna DAN 27.09.17..
+            SourceTable_L := CheckBarcode(Barcode_P, ItemNo_L, VariantCode_L);
+            if SourceTable_L = 0 then
+                Error(NoMasterDataFoundErr, Barcode_P);
+
+            //EAN_LT.Get(Barcode_P);
+            // ..beterna DAN 27.09.17
+        end;
 
         SalesLine_LT.Reset();
         SalesLine_LT.SetRange("Document Type", SalesHeader_PT."Document Type");
@@ -54,7 +59,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
                     SalesLine_LT.SetRange("Return Receipt Line No.", 0);
                 end;
         end;
-
+        OnAfterFilterSalesLine(SalesLine_LT, SalesHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, ReturnReason_P);
         SalesLine_LT.LockTable();
         if SalesLine_LT.Find('-') then begin
             if not IsCancel_P then begin
@@ -82,6 +87,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
                 if SlsLineMatrix_LP.SetSalesLine(SalesLine_LT, false, true) then
                     SlsLineMatrix_LP.RunModal();
             end;
+            OnAfterUpdatedSalesLine(SalesLine_LT, SalesHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, ReturnReason_P);
         end else begin
             if IsCancel_P then
                 Error(CancellationNotPossibleErr);
@@ -114,7 +120,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
             if ReturnReason_P <> '' then
                 SalesLine_LT.Validate("Return Reason Code", ReturnReason_P);
             SalesLine_LT.Insert(true);
-
+            OnAfterInsertedSalesLine(SalesLine_LT, SalesHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, ReturnReason_P);
             if OpenMatrix_G then begin
                 Commit();
                 if SlsLineMatrix_LP.SetSalesLine(SalesLine_LT, false, true) then
@@ -129,7 +135,7 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
                 IdentNoMgt_LC.InsertReservationEntry(SalesLine_LT, IdentCard_LT, 1);
             end;
         // ..beterna DAN 27.09.17
-
+        OnAfterEANFromBarcodeToSalesLine(SalesLine_LT, SalesHeader_PT, Barcode_P, ItemNo_L, VariantCode_L, ReturnReason_P);
         Barcode_P := '';
     end;
 
@@ -661,6 +667,31 @@ codeunit 5079472 "BET FN Barcode Scan Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterInsertEANFromBarcodeToTransLine(TransferHeader: Record "Transfer Header"; var TransferLine: Record "Transfer Line"; IsCancel: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckBarcode(var Barcode: Code[20]; var ItemNo: Code[20]; var VariantCode: Code[10]; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterFilterSalesLine(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header"; var Barcode: Code[20]; var ItemNo: Code[20]; VariantCode: Code[10]; var ReturnReason: Code[10])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterUpdatedSalesLine(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header"; var Barcode: Code[20]; var ItemNo: Code[20]; var VariantCode: Code[10]; var ReturnReason: Code[10])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertedSalesLine(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header"; var Barcode: Code[20]; var ItemNo: Code[20]; var VariantCode: Code[10]; var ReturnReason: Code[10])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterEANFromBarcodeToSalesLine(var SalesLine: Record "Sales Line"; var SalesHeader: Record "Sales Header"; var Barcode: Code[20]; var ItemNo: Code[20]; var VariantCode: Code[10]; var ReturnReason: Code[10])
     begin
     end;
 
