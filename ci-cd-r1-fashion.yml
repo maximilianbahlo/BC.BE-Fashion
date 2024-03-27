@@ -38,6 +38,7 @@ extends:
     RunAppSourceValidationStage: true
     RunRunTestsStage: true
     DeploymentAgentPool: "BC.BE-Fashion-Demo"
+    NuGetToken: $(NuGetToken)
     downloadDevToolkit:
     - task: UniversalPackages@0
       displayName: Get DevToolkit
@@ -48,27 +49,6 @@ extends:
         vstsFeed: '3a5cfb4b-4d48-4724-bbdd-38fcef11af38/dcadc06e-1f1a-4e09-9be9-ef0ded33b47c'
         vstsFeedPackage: '762494eb-e1f7-44a9-85ce-32259c264b9c'
         vstsPackageVersion: '*'
-    downloadUniversalPackages:
-    - task: NuGetToolInstaller@1
-      inputs:
-        versionSpec: '3.5.*'
-    - task: NuGetCommand@2
-      displayName: 'download nuget packages'
-      inputs:
-        command: 'restore'
-        restoreSolution: 'nuget/project.json'
-        feedsToUse: 'select'
-        vstsFeed: 'GitHub'
-        includeNuGetOrg: false
-        restoreDirectory: '$(Agent.BuildDirectory)\work\.alpackages\nuget'
-    - task: CopyFiles@2
-      displayName: 'Copy \nuget apps to .alpackages'
-      inputs:
-        SourceFolder: '$(Agent.BuildDirectory)\work\.alpackages\nuget'
-        Contents: |
-          **\BE-terna_*.app
-        TargetFolder: '$(Agent.BuildDirectory)\work\.alpackages'
-        flattenFolders: true
     downloadAppSourceApps:
     - task: UniversalPackages@0
       displayName: 'Get previous apps'
