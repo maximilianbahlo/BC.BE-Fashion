@@ -344,16 +344,17 @@ page 5407674 "BET FN MDE Scan Whse Receipt"
             Sleep(50); // Sound vollständig abspielen
         end;
 
-        case ErrorOption_G of
-            ErrorOption_G::"Ungültiger Wert":
-                Message_P := ScanValueIsNotValidErr;
-            ErrorOption_G::Lagerort:
-                Message_P := ChooseLocationErr;
-            ErrorOption_G::"Fehler in CU":
-                Message_P := GetLastErrorText;
-            ErrorOption_G::Wareneingang:
-                Message_P := ChooseWhseReceiptErr;
-        end;
+        if (BETFNAudioType <> BETFNAudioType::Success) then
+            case ErrorOption_G of
+                ErrorOption_G::"Ungültiger Wert":
+                    Message_P := ScanValueIsNotValidErr;
+                ErrorOption_G::Lagerort:
+                    Message_P := ChooseLocationErr;
+                ErrorOption_G::"Fehler in CU":
+                    Message_P := GetLastErrorText;
+                ErrorOption_G::Wareneingang:
+                    Message_P := ChooseWhseReceiptErr;
+            end;
 
         if Message_P <> '' then begin
             DeactivateScan_G := true;
