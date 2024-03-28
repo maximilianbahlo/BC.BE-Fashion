@@ -22,6 +22,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         QuantityRequired_L: Decimal;
         ZoneFilter_L: Text[250];
         IsHandled: Boolean;
+        ResultQuantity: Decimal;
     begin
         WhseShpmtLine_LT.Reset();
         WhseShpmtLine_LT.SetCurrentKey("Source No.");
@@ -39,6 +40,11 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         OnAfterQuantityRequired(SalesLine_PT, QuantityRequired_L);
         if QuantityRequired_L <= 0 then
             exit(0);
+
+        clear(IsHandled);
+        OnBeforeCalcAvailability(SalesLine_PT, WhseShpmtLine_LT, QuantityRequired_L, IsHandled, ResultQuantity);
+        IF IsHandled then
+            exit(ResultQuantity);
 
         //Lagerbestand
         Location_LT.Get(SalesLine_PT."Location Code");
@@ -96,6 +102,12 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalLine_LT.SetRange("To Delete", false);
         OnAfterFilterPickingProposalLine(SalesLine_PT, PickingProposalLine_LT);
         PickingProposalLine_LT.CalcSums(Quantity);
+
+        clear(IsHandled);
+        clear(ResultQuantity);
+        OnBeforeCalcGetQuantity(SalesLine_PT, WhseShpmtLine_LT, PickingProposalLine_LT, InventoryQuantity_L, QuantityRequired_L, IsHandled, ResultQuantity);
+        IF IsHandled then
+            exit(ResultQuantity);
 
         //machbare Menge
         QuantityAvailable_L :=
@@ -2380,6 +2392,17 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
     [IntegrationEvent(false, false)]
     local procedure OnAfterQuantityRequired(var SalesLine_PT: Record "Sales Line"; var QuantityRequired_L: Decimal)
     begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcAvailability(var SalesLine_PT: Record "Sales Line"; var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var QuantityRequired_L: Decimal; var IsHandled: Boolean; var ResultQuantity: Decimal)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCalcGetQuantity(var SalesLine_PT: Record "Sales Line"; var WarehouseShipmentLine: Record "Warehouse Shipment Line"; var PickingProposalLine: Record "BET FN Picking Proposal Line"; var InventoryQuantity: Decimal; var QuantityRequired: Decimal; var IsHandled: Boolean; var ResultQuantity: Decimal)
+    begin
+
     end;
 }
 
