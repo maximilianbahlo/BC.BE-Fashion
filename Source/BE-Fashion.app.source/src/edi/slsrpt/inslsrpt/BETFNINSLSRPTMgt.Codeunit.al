@@ -182,15 +182,15 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         BatchProcessInSLSRPT(TempINSLSRPTHeader_LTT, true);
     end;
 
-    procedure BatchCheckINSLSRPT(var INSLSPRTHeader_PT: Record "BET FN IN SLSRPT Header")
+    procedure BatchCheckINSLSRPT(var INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header")
     var
         DialogMgt_LC: Codeunit "BET FN Dialog Mgt";
         HideDialog_L: Boolean;
         CheckTxt: Label 'Check: ';
     begin
-        if INSLSPRTHeader_PT.FindSet(true) then begin
+        if INSLSRPTHeader_PT.FindSet(true) then begin
             if not HideDialog_G then
-                DialogMgt_LC.OpenDialog(INSLSPRTHeader_PT.Count(), CheckTxt);
+                DialogMgt_LC.OpenDialog(INSLSRPTHeader_PT.Count(), CheckTxt);
 
             HideDialog_L := HideDialog_G;
 
@@ -200,18 +200,18 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
                 SetHideDialog(true);
 
-                CheckINSLSRPT(INSLSPRTHeader_PT);
+                CheckINSLSRPT(INSLSRPTHeader_PT);
 
                 SetHideDialog(HideDialog_L);
 
-            until INSLSPRTHeader_PT.Next() = 0;
+            until INSLSRPTHeader_PT.Next() = 0;
 
             if not HideDialog_G then
                 DialogMgt_LC.CloseDialog();
         end;
     end;
 
-    procedure CheckINSLSRPT(var INSLSPRTHeader_PT: Record "BET FN IN SLSRPT Header"): Boolean
+    procedure CheckINSLSRPT(var INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"): Boolean
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         INSLSRPTLine_LT: Record "BET FN IN SLSRPT Line";
@@ -225,29 +225,29 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         ErrorText_L: Text;
     begin
 
-        INSLSPRTHeader_PT."Has Error" := false;
+        INSLSRPTHeader_PT."Has Error" := false;
         EDIErrorCodesSetup_LT.Get();
 
-        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN SLSRPT Header", INSLSPRTHeader_PT."No.", 0);
+        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN SLSRPT Header", INSLSRPTHeader_PT."No.", 0);
 
-        if INSLSPRTHeader_PT."Document created" then begin
-            INSLSPRTHeader_PT.Modify();
+        if INSLSRPTHeader_PT."Document created" then begin
+            INSLSRPTHeader_PT.Modify();
             exit(true);
         end;
 
 
-        CheckINSLSRPTHeader(INSLSPRTHeader_PT);
+        CheckINSLSRPTHeader(INSLSRPTHeader_PT);
 
         //Prüfen, ob SLSRPT im akt. Mandant verarbeitet werden darf
         if not EDIMgt_LC.CheckProcess(ErrorText_L, Database::"BET FN IN SLSRPT Header") then begin
-            INSLSPRTHeader_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSPRTHeader_PT."No.", 0,
+            INSLSRPTHeader_PT."Has Error" := true;
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSRPTHeader_PT."No.", 0,
                                                 EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, '');
         end;
 
         //Prüfung der Zeilen....
         INSLSRPTLine_LT.Reset();
-        INSLSRPTLine_LT.SetRange("Document No.", INSLSPRTHeader_PT."No.");
+        INSLSRPTLine_LT.SetRange("Document No.", INSLSRPTHeader_PT."No.");
         INSLSRPTLine_LT.SetRange("Ignore Line", false);
         if INSLSRPTLine_LT.FindSet(true) then begin
             Clear(DialogMgt_LC);
@@ -261,11 +261,11 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
                 if not HideDialog_G then
                     DialogMgt_LC.UpdateDialog(0);
 
-                if not CheckINSLSRPTLine(INSLSPRTHeader_PT, INSLSRPTLine_LT, TempCheckedCustomer_LTT) and
+                if not CheckINSLSRPTLine(INSLSRPTHeader_PT, INSLSRPTLine_LT, TempCheckedCustomer_LTT) and
                    not HasAtLeastOneError_L
                 then begin
-                    INSLSPRTHeader_PT."Has Error" := true;
-                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSPRTHeader_PT."No.", 0,
+                    INSLSRPTHeader_PT."Has Error" := true;
+                    EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSRPTHeader_PT."No.", 0,
                                                       EDIErrorCodesSetup_LT."Error in Lines", StrSubstNo(ErrorInLineErr, INSLSRPTLine_LT."Line No."), '');
                     HasAtLeastOneError_L := true;
                 end;
@@ -274,16 +274,16 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
             if not HideDialog_G then
                 DialogMgt_LC.CloseDialog();
         end else begin
-            INSLSPRTHeader_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSPRTHeader_PT."No.", 0,
+            INSLSRPTHeader_PT."Has Error" := true;
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSRPTHeader_PT."No.", 0,
                                               EDIErrorCodesSetup_LT."Default Error Code", NoLinesFoundErr, '');
         end;
 
-        INSLSPRTHeader_PT.Modify();
-        exit(not INSLSPRTHeader_PT."Has Error");
+        INSLSRPTHeader_PT.Modify();
+        exit(not INSLSRPTHeader_PT."Has Error");
     end;
 
-    procedure CheckINSLSRPTHeader(var INSLSPRTHeader_PT: Record "BET FN IN SLSRPT Header"): Boolean
+    procedure CheckINSLSRPTHeader(var INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"): Boolean
     var
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
         EDISetup_LT: Record "BET FN EDI Setup";
@@ -300,107 +300,107 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
     begin
         EDISetup_LT.Get();
 
-        INSLSPRTHeader_PT."Has Error" := false;
+        INSLSRPTHeader_PT."Has Error" := false;
 
-        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN SLSRPT Header", INSLSPRTHeader_PT."No.", 0);
+        EDIMgt_LC.ClearAssignedErrorCodes(Database::"BET FN IN SLSRPT Header", INSLSRPTHeader_PT."No.", 0);
         EDIErrorCodesSetup_LT.Get();
 
-        INSLSPRTHeader_PT."Bill-to Customer No." := '';
-        INSLSPRTHeader_PT."Bill-to Address Code" := '';
-        INSLSPRTHeader_PT."EDI Partner Code" := '';
-        INSLSPRTHeader_PT."SLSRPT Proccesing Type" := INSLSPRTHeader_PT."SLSRPT Proccesing Type"::" ";
-        INSLSPRTHeader_PT."SLSRPT Invoice Posting Date" := INSLSPRTHeader_PT."SLSRPT Invoice Posting Date"::" "; //HB AxS 06.06.14
-        INSLSPRTHeader_PT."Has Error" := false;
-        INSLSPRTHeader_PT."Error Text" := '';
+        INSLSRPTHeader_PT."Bill-to Customer No." := '';
+        INSLSRPTHeader_PT."Bill-to Address Code" := '';
+        INSLSRPTHeader_PT."EDI Partner Code" := '';
+        INSLSRPTHeader_PT."SLSRPT Proccesing Type" := INSLSRPTHeader_PT."SLSRPT Proccesing Type"::" ";
+        INSLSRPTHeader_PT."SLSRPT Invoice Posting Date" := INSLSRPTHeader_PT."SLSRPT Invoice Posting Date"::" "; //HB AxS 06.06.14
+        INSLSRPTHeader_PT."Has Error" := false;
+        INSLSRPTHeader_PT."Error Text" := '';
 
 
         if EDIMgt_LC.GetGLN(5, '', '', '', ErrorText_L) = '' then begin
-            INSLSPRTHeader_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSPRTHeader_PT."No.", 0,
-                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSPRTHeader_PT.FieldCaption("ID Receiver"));
+            INSLSRPTHeader_PT."Has Error" := true;
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSRPTHeader_PT."No.", 0,
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSRPTHeader_PT.FieldCaption("ID Receiver"));
         end;
 
-        if INSLSPRTHeader_PT."ID Receiver" <> EDIMgt_LC.GetGLN(5, '', '', '', ErrorText_L) then begin
-            INSLSPRTHeader_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(IDReceiverDoesNotMatchErr, INSLSPRTHeader_PT."ID Receiver", EDIMgt_LC.GetGLN(5, '', '', '', TextText_L));
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSPRTHeader_PT."No.", 0,
-                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSPRTHeader_PT.FieldCaption("ID Receiver"));
+        if INSLSRPTHeader_PT."ID Receiver" <> EDIMgt_LC.GetGLN(5, '', '', '', ErrorText_L) then begin
+            INSLSRPTHeader_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(IDReceiverDoesNotMatchErr, INSLSRPTHeader_PT."ID Receiver", EDIMgt_LC.GetGLN(5, '', '', '', TextText_L));
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSRPTHeader_PT."No.", 0,
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSRPTHeader_PT.FieldCaption("ID Receiver"));
         end;
 
-        DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INSLSPRTHeader_PT."Document Date");
-        if StrLen(INSLSPRTHeader_PT."Document Date") = 8 then
-            INSLSPRTHeader_PT."Document Date (internal)" := DateBuffer_L
+        DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INSLSRPTHeader_PT."Document Date");
+        if StrLen(INSLSRPTHeader_PT."Document Date") = 8 then
+            INSLSRPTHeader_PT."Document Date (internal)" := DateBuffer_L
         else begin
-            INSLSPRTHeader_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(IsNotValidErr, INSLSPRTHeader_PT."Document Date", INSLSPRTHeader_PT.FieldCaption("Document Date"));
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSPRTHeader_PT."No.", 0,
-                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSPRTHeader_PT.FieldCaption("Document Date"));
+            INSLSRPTHeader_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(IsNotValidErr, INSLSRPTHeader_PT."Document Date", INSLSRPTHeader_PT.FieldCaption("Document Date"));
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSRPTHeader_PT."No.", 0,
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSRPTHeader_PT.FieldCaption("Document Date"));
         end;
 
-        DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INSLSPRTHeader_PT."Sales Period Beginning");
-        if StrLen(INSLSPRTHeader_PT."Sales Period Beginning") = 8 then
-            INSLSPRTHeader_PT."Sales Period Beginning (int.)" := DateBuffer_L
+        DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INSLSRPTHeader_PT."Sales Period Beginning");
+        if StrLen(INSLSRPTHeader_PT."Sales Period Beginning") = 8 then
+            INSLSRPTHeader_PT."Sales Period Beginning (int.)" := DateBuffer_L
         else begin
-            INSLSPRTHeader_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(IsNotValidErr, INSLSPRTHeader_PT."Sales Period Beginning", INSLSPRTHeader_PT.FieldCaption("Sales Period Beginning"));
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSPRTHeader_PT."No.", 0,
-                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSPRTHeader_PT.FieldCaption("Sales Period Beginning"));
+            INSLSRPTHeader_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(IsNotValidErr, INSLSRPTHeader_PT."Sales Period Beginning", INSLSRPTHeader_PT.FieldCaption("Sales Period Beginning"));
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSRPTHeader_PT."No.", 0,
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSRPTHeader_PT.FieldCaption("Sales Period Beginning"));
         end;
 
-        DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INSLSPRTHeader_PT."Sales Period End");
-        if StrLen(INSLSPRTHeader_PT."Sales Period End") = 8 then
-            INSLSPRTHeader_PT."Sales Period End (internal)" := DateBuffer_L
+        DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INSLSRPTHeader_PT."Sales Period End");
+        if StrLen(INSLSRPTHeader_PT."Sales Period End") = 8 then
+            INSLSRPTHeader_PT."Sales Period End (internal)" := DateBuffer_L
         else begin
-            INSLSPRTHeader_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(IsNotValidErr, INSLSPRTHeader_PT."Sales Period End", INSLSPRTHeader_PT.FieldCaption("Sales Period End"));
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSPRTHeader_PT."No.", 0,
-                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSPRTHeader_PT.FieldCaption("Sales Period End"));
+            INSLSRPTHeader_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(IsNotValidErr, INSLSRPTHeader_PT."Sales Period End", INSLSRPTHeader_PT.FieldCaption("Sales Period End"));
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSRPTHeader_PT."No.", 0,
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSRPTHeader_PT.FieldCaption("Sales Period End"));
         end;
 
         GLSetup_LT.Get();
-        CodeBuffer_L := EDIMgt_LC.GetCurrency(INSLSPRTHeader_PT."Currency Code");
+        CodeBuffer_L := EDIMgt_LC.GetCurrency(INSLSRPTHeader_PT."Currency Code");
         if CodeBuffer_L <> '' then begin
             if CodeBuffer_L <> GLSetup_LT."LCY Code" then
-                INSLSPRTHeader_PT."Currency Code (internal)" := CodeBuffer_L
+                INSLSRPTHeader_PT."Currency Code (internal)" := CodeBuffer_L
             else
-                INSLSPRTHeader_PT."Currency Code (internal)" := '';
+                INSLSRPTHeader_PT."Currency Code (internal)" := '';
         end else begin
-            INSLSPRTHeader_PT."Has Error" := true;
-            ErrorText_L := StrSubstNo(IsNotValidErr, INSLSPRTHeader_PT."Currency Code", INSLSPRTHeader_PT.FieldCaption("Currency Code"));
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSPRTHeader_PT."No.", 0,
-                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSPRTHeader_PT.FieldCaption("Currency Code"));
+            INSLSRPTHeader_PT."Has Error" := true;
+            ErrorText_L := StrSubstNo(IsNotValidErr, INSLSRPTHeader_PT."Currency Code", INSLSRPTHeader_PT.FieldCaption("Currency Code"));
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSRPTHeader_PT."No.", 0,
+                                              EDIErrorCodesSetup_LT."Default Error Code", ErrorText_L, INSLSRPTHeader_PT.FieldCaption("Currency Code"));
         end;
 
         //Prüfen, ob Nummer des Verkaufberichts bereits existiert...
         INSLSRPTHeader_LT.Reset();
         INSLSRPTHeader_LT.SetCurrentKey("Salesreport No.");
-        INSLSRPTHeader_LT.SetFilter("No.", '<>%1', INSLSPRTHeader_PT."No.");
-        INSLSRPTHeader_LT.SetFilter("Event No.", '<>%1', INSLSPRTHeader_PT."Event No.");
-        INSLSRPTHeader_LT.SetRange("ID Sender", INSLSPRTHeader_PT."ID Sender");
-        INSLSRPTHeader_LT.SetRange("Salesreport No.", INSLSPRTHeader_PT."Salesreport No.");
+        INSLSRPTHeader_LT.SetFilter("No.", '<>%1', INSLSRPTHeader_PT."No.");
+        INSLSRPTHeader_LT.SetFilter("Event No.", '<>%1', INSLSRPTHeader_PT."Event No.");
+        INSLSRPTHeader_LT.SetRange("ID Sender", INSLSRPTHeader_PT."ID Sender");
+        INSLSRPTHeader_LT.SetRange("Salesreport No.", INSLSRPTHeader_PT."Salesreport No.");
         if not INSLSRPTHeader_LT.IsEmpty() then begin
-            INSLSPRTHeader_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSPRTHeader_PT."No.", 0,
-                                              EDIErrorCodesSetup_LT."Document Copy", '', INSLSPRTHeader_PT.FieldCaption("Salesreport No."));
+            INSLSRPTHeader_PT."Has Error" := true;
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSRPTHeader_PT."No.", 0,
+                                              EDIErrorCodesSetup_LT."Document Copy", '', INSLSRPTHeader_PT.FieldCaption("Salesreport No."));
         end;
 
         INSLSRPTHeaderArchive_LT.Reset();
         INSLSRPTHeaderArchive_LT.SetCurrentKey("Salesreport No.");
-        INSLSRPTHeaderArchive_LT.SetFilter("No.", '<>%1', INSLSPRTHeader_PT."No.");
-        INSLSRPTHeaderArchive_LT.SetRange("ID Sender", INSLSPRTHeader_PT."ID Sender");
-        INSLSRPTHeaderArchive_LT.SetRange("Salesreport No.", INSLSPRTHeader_PT."Salesreport No.");
-        INSLSRPTHeaderArchive_LT.SetFilter("Event No.", '<>%1', INSLSPRTHeader_PT."Event No.");
+        INSLSRPTHeaderArchive_LT.SetFilter("No.", '<>%1', INSLSRPTHeader_PT."No.");
+        INSLSRPTHeaderArchive_LT.SetRange("ID Sender", INSLSRPTHeader_PT."ID Sender");
+        INSLSRPTHeaderArchive_LT.SetRange("Salesreport No.", INSLSRPTHeader_PT."Salesreport No.");
+        INSLSRPTHeaderArchive_LT.SetFilter("Event No.", '<>%1', INSLSRPTHeader_PT."Event No.");
         if not INSLSRPTHeaderArchive_LT.IsEmpty() then begin
-            INSLSPRTHeader_PT."Has Error" := true;
-            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSPRTHeader_PT."No.", 0,
-                                              EDIErrorCodesSetup_LT."Document Copy", '', INSLSPRTHeader_PT.FieldCaption("Salesreport No."));
+            INSLSRPTHeader_PT."Has Error" := true;
+            EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Header", INSLSRPTHeader_PT."No.", 0,
+                                              EDIErrorCodesSetup_LT."Document Copy", '', INSLSRPTHeader_PT.FieldCaption("Salesreport No."));
         end;
 
-        INSLSPRTHeader_PT.Modify();
-        exit(not INSLSPRTHeader_PT."Has Error");
+        INSLSRPTHeader_PT.Modify();
+        exit(not INSLSRPTHeader_PT."Has Error");
     end;
 
-    procedure CheckINSLSRPTLine(var INSLSPRTHeader_PT: Record "BET FN IN SLSRPT Header"; var INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; var CheckedCustomer_PTT: Record Customer temporary): Boolean
+    procedure CheckINSLSRPTLine(var INSLSRPTHeader_PT: Record "BET FN IN SLSRPT Header"; var INSLSRPTLine_PT: Record "BET FN IN SLSRPT Line"; var CheckedCustomer_PTT: Record Customer temporary): Boolean
     var
         EAN_LT: Record "BET FN EAN";
         EDIErrorCodesSetup_LT: Record "BET FN EDI Error Codes Setup";
@@ -420,11 +420,11 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
 
         INSLSRPTLine_PT."Has Error" := false;
 
-        if not CheckINSLSRPTGLN(INSLSPRTHeader_PT, INSLSRPTLine_PT) then begin
+        if not CheckINSLSRPTGLN(INSLSRPTHeader_PT, INSLSRPTLine_PT) then begin
             INSLSRPTLine_PT.Modify();
             exit(false);
         end;
-        if not CheckInternalCustomerCodes(INSLSPRTHeader_PT, INSLSRPTLine_PT, CheckedCustomer_PTT) then begin
+        if not CheckInternalCustomerCodes(INSLSRPTHeader_PT, INSLSRPTLine_PT, CheckedCustomer_PTT) then begin
             INSLSRPTLine_PT.Modify();
             exit(false);
         end;
@@ -450,9 +450,9 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         end;
 
 
-        if INSLSPRTHeader_PT."SLSRPT Proccesing Type" <> INSLSPRTHeader_PT."SLSRPT Proccesing Type"::"Statistic only" then //HB AxS 18.03.15
-            if INSLSPRTHeader_PT."New Posting Date" <> 0D then begin
-                if GenJnlCheckLine_LC.DateNotAllowed(INSLSPRTHeader_PT."New Posting Date") then begin
+        if INSLSRPTHeader_PT."SLSRPT Proccesing Type" <> INSLSRPTHeader_PT."SLSRPT Proccesing Type"::"Statistic only" then //HB AxS 18.03.15
+            if INSLSRPTHeader_PT."New Posting Date" <> 0D then begin
+                if GenJnlCheckLine_LC.DateNotAllowed(INSLSRPTHeader_PT."New Posting Date") then begin
                     INSLSRPTLine_PT."Has Error" := true;
                     ErrorText_L := PostingDateNotAllowedErr;
                     EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN SLSRPT Line", INSLSRPTLine_PT."Document No.", INSLSRPTLine_PT."Line No.",
@@ -504,21 +504,21 @@ codeunit 5079462 "BET FN IN SLSRPT Mgt"
         end;
 
 
-        if INSLSPRTHeader_PT."EDI Partner Code" <> '' then begin
-            EDIPartner_LT.Get(INSLSPRTHeader_PT."EDI Partner Code");
+        if INSLSRPTHeader_PT."EDI Partner Code" <> '' then begin
+            EDIPartner_LT.Get(INSLSRPTHeader_PT."EDI Partner Code");
             INSLSRPTLine_PT."Realized Sales Price incl. VAT" := EDIPartner_LT."Realized Sales Price incl. VAT";
             INSLSRPTLine_PT."Real. Gross Sales Price VAT %" := EDIPartner_LT."Realized Sales Price VAT %";
-            if not GetINSLSRPTCalculation(INSLSPRTHeader_PT, INSLSRPTLine_PT, EDIPartner_LT) then begin
+            if not GetINSLSRPTCalculation(INSLSRPTHeader_PT, INSLSRPTLine_PT, EDIPartner_LT) then begin
                 INSLSRPTLine_PT.Modify();
                 exit(false);
             end;
         end;
 
         Customer_LT.Get(INSLSRPTLine_PT."Bill-to Customer No."); //BEDAV BL 23.12.2016
-        if not CalculateUnitPrice(INSLSPRTHeader_PT, INSLSRPTLine_PT, Customer_LT) then
-            INSLSPRTHeader_PT."Has Error" := true;
+        if not CalculateUnitPrice(INSLSRPTHeader_PT, INSLSRPTLine_PT, Customer_LT) then
+            INSLSRPTHeader_PT."Has Error" := true;
 
-        OnCheckINSLSRPTLineBeforeSLSRPTLnModify(INSLSPRTHeader_PT, INSLSRPTLine_PT);
+        OnCheckINSLSRPTLineBeforeSLSRPTLnModify(INSLSRPTHeader_PT, INSLSRPTLine_PT);
         INSLSRPTLine_PT.Modify();
         exit(not INSLSRPTLine_PT."Has Error");
     end;

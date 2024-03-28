@@ -1024,9 +1024,9 @@ codeunit 5407705 "BET FN Consignment Mgt"
         // Temp. OUT SLSRPT Posten abarbeiten um EK-Rechnungszeilen zu erzeugen
 
         if EDIExportEntry_PT.Quantity > 0 then
-            QuantityBuffer_L := -Abs(EDIExportEntry_PT.Quantity)         // Bei OUT SLSPRT . Quantity > 0 handelt es sich um Kundenrückgaben
+            QuantityBuffer_L := -Abs(EDIExportEntry_PT.Quantity)         // Bei OUT SLSRPT . Quantity > 0 handelt es sich um Kundenrückgaben
         else
-            QuantityBuffer_L := Abs(EDIExportEntry_PT.Quantity);         // Bei OUT SLSPRT . Quantity < 0 handelt es sich um Abverkäufe
+            QuantityBuffer_L := Abs(EDIExportEntry_PT.Quantity);         // Bei OUT SLSRPT . Quantity < 0 handelt es sich um Abverkäufe
 
         Clear(GetPurRcptOUTSLSRPTEntry_LQ);
 
@@ -1045,9 +1045,9 @@ codeunit 5407705 "BET FN Consignment Mgt"
         GetPurRcptOUTSLSRPTEntry_LQ.SetRange(CompleteinInvoice_Filter, false);
 
         if EDIExportEntry_PT.Quantity > 0 then
-            GetPurRcptOUTSLSRPTEntry_LQ.SetFilter(QtyRcdNotInvoiced_Filter, '<%1', 0)         // Bei OUT SLSPRT . Quantity > 0 handelt es sich um Kundenrückgaben
+            GetPurRcptOUTSLSRPTEntry_LQ.SetFilter(QtyRcdNotInvoiced_Filter, '<%1', 0)         // Bei OUT SLSRPT . Quantity > 0 handelt es sich um Kundenrückgaben
         else
-            GetPurRcptOUTSLSRPTEntry_LQ.SetFilter(QtyRcdNotInvoiced_Filter, '>%1', 0);        // Bei OUT SLSPRT . Quantity < 0 handelt es sich um Abverkäufe
+            GetPurRcptOUTSLSRPTEntry_LQ.SetFilter(QtyRcdNotInvoiced_Filter, '>%1', 0);        // Bei OUT SLSRPT . Quantity < 0 handelt es sich um Abverkäufe
 
         GetPurRcptOUTSLSRPTEntry_LQ.SetRange(CurrencyCode_Filter, PurchaseHeader_PT."Currency Code");
         GetPurRcptOUTSLSRPTEntry_LQ.Open();
@@ -1191,7 +1191,7 @@ codeunit 5407705 "BET FN Consignment Mgt"
         // Temp. OUT SLSRPT Posten abarbeiten um EK-Rechnungszeilen zu erzeugen
 
         if EDIExportEntry_PT.Quantity > 0 then
-            QuantityBuffer_L := Abs(EDIExportEntry_PT.Quantity);         // Bei OUT SLSPRT . Quantity > 0 handelt es sich um Kundenrückgaben
+            QuantityBuffer_L := Abs(EDIExportEntry_PT.Quantity);         // Bei OUT SLSRPT . Quantity > 0 handelt es sich um Kundenrückgaben
 
         Clear(GetRetShptOUTSLSRPTEntry_LQ);
 
