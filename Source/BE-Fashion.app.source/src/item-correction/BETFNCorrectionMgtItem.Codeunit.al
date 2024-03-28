@@ -190,6 +190,7 @@ codeunit 5079311 "BET FN Correction Mgt Item"
         WhsRecLine_LT: Record "Warehouse Receipt Line";
         WhsShipmLine_LT: Record "Warehouse Shipment Line";
         PriceListLine: Record "Price List Line";
+        BETFNPostedPriceMgtLn: Record "BET FN Posted Price Mgt Ln";
         IsHandled: Boolean;
     begin
         // FN FL 18.04.16...
@@ -1189,6 +1190,17 @@ codeunit 5079311 "BET FN Correction Mgt Item"
             OnAfterCorrectPriceListLine(CorrectionEntry_PT, PriceListLine, Item_LT, ItemVariant);
         end;
 
+        IsHandled := false;
+        OnBeforeCorrectPostedPriceMgtLine(CorrectionEntry_PT, BETFNPostedPriceMgtLn, Item_LT, ItemVariant, IsHandled);
+        if not IsHandled then begin
+            BETFNPostedPriceMgtLn.Reset();
+            BETFNPostedPriceMgtLn.SetCurrentKey("Item No.");
+            BETFNPostedPriceMgtLn.SetRange("Item No.", Item_LT."No.");
+            if CorrectionEntry_PT."Change Field" = Item_LT.FieldNo(Description) then
+                BETFNPostedPriceMgtLn.ModifyAll(Description, Item_LT.Description);
+            OnAfterCorrectPostedPriceMgtLine(CorrectionEntry_PT, BETFNPostedPriceMgtLn, Item_LT, ItemVariant);
+        end;
+
         // FN FL 18.04.16...
         exit(true);
         // ... FN FL 18.04.16
@@ -1626,6 +1638,16 @@ codeunit 5079311 "BET FN Correction Mgt Item"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCorrectPriceListLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var PriceListLine: Record "Price List Line"; Item: Record Item; ItemVariant: Record "Item Variant");
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCorrectPostedPriceMgtLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; BETFNPostedPriceMgtLn: Record "BET FN Posted Price Mgt Ln"; Item: Record Item; ItemVariant: Record "Item Variant"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCorrectPostedPriceMgtLine(BETFNCorrectionEntryItem: Record "BET FN Correction Entry Item"; var BETFNPostedPriceMgtLn: Record "BET FN Posted Price Mgt Ln"; Item: Record Item; ItemVariant: Record "Item Variant");
     begin
     end;
 }
