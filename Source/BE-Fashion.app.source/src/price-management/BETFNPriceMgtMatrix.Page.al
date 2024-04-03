@@ -816,7 +816,7 @@ page 5232625 "BET FN Price Mgt Matrix"
             repeat
                 SizeCaption_G[Counter_L] := '11,' + '' + ',' + '1' + ',' + SizesAssigned_LT.Size;
                 if Rec."Source Subtype" = 1 then   // neue Preiszeile
-                    SetEditable(Counter_L, PriceManagementMgt_GC.CheckIfOldPriceExist(Rec, FieldNo_L));
+                    SetEditable(Counter_L, true);
                 Counter_L := Counter_L + 1;
                 FieldNo_L := FieldNo_L + 1;
             until SizesAssigned_LT.Next() = 0;
