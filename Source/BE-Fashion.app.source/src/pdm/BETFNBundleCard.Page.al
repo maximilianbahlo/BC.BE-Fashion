@@ -935,22 +935,6 @@ page 5079217 "BET FN Bundle Card"
                             ItemAvailabilityFormsMgt_GC.ShowItemAvailFromItem(Rec, ItemAvailabilityFormsMgt_GC.ByBOM());
                         end;
                     }
-                    action(Timeline)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Timeline';
-                        ToolTip = 'Timeline';
-                        Image = Timeline;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#28322 - Pending removal - action will be removed in the future';
-                        ObsoleteTag = '23.0';
-                        Visible = false;
-
-                        trigger OnAction()
-                        begin
-                            Rec.ShowTimelineFromItem(Rec);
-                        end;
-                    }
                     action(Calculated)
                     {
                         ApplicationArea = All;

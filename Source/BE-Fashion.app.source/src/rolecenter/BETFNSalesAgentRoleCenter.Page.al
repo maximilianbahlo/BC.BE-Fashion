@@ -45,15 +45,6 @@ page 5232601 "BET FN Sales Agent Role Center"
                 Visible = false;
                 ObsoleteTag = '21.0';
             }
-            part(Control5079241; "Generic Chart")
-            {
-                ApplicationArea = All;
-                AccessByPermission = tabledata "Acc. Schedule Name" = R;
-                ObsoleteState = Pending;
-                ObsoleteReason = 'Replaced by BusinessPerformance';
-                Visible = false;
-                ObsoleteTag = '22.5';
-            }
             part(BusinessPerformance; "Help And Chart Wrapper")
             {
                 ApplicationArea = All;

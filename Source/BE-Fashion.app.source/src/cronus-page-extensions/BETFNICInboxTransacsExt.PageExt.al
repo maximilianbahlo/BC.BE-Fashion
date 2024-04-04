@@ -64,11 +64,6 @@ pageextension 5407705 "BET FN IC Inbox Transacs Ext" extends "IC Inbox Transacti
             Visible = false;
         }
 
-        modify("Set Line Action")
-        {
-            Visible = false;
-        }
-
         modify("No Action")
         {
             Visible = false;

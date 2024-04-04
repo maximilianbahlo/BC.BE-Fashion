@@ -61,15 +61,6 @@ page 5232620 "BET FN Fashion Role Center"
                 Visible = false;
 
             }
-            part(Control5079241; "Generic Chart")
-            {
-                ApplicationArea = All;
-                AccessByPermission = tabledata "Acc. Schedule Name" = R;
-                ObsoleteState = Pending;
-                ObsoleteReason = 'Replaced by BusinessPerformance';
-                Visible = false;
-                ObsoleteTag = '22.5';
-            }
             part(BusinessPerformance; "Help And Chart Wrapper")
             {
                 ApplicationArea = All;

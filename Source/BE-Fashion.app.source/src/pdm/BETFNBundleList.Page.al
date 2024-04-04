@@ -516,21 +516,6 @@ page 5079318 "BET FN Bundle List"
                             ItemAvailabilityFormsMgt_GC.ShowItemAvailFromItem(Rec, ItemAvailabilityFormsMgt_GC.ByBOM());
                         end;
                     }
-                    action(Timeline)
-                    {
-                        Caption = 'Timeline';
-                        ToolTip = 'Timeline';
-                        Image = Timeline;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#28322 - Pending removal - action will be removed in the future';
-                        ObsoleteTag = '23.0';
-                        Visible = false;
-
-                        trigger OnAction()
-                        begin
-                            Rec.ShowTimelineFromItem(Rec);
-                        end;
-                    }
                     separator(Action1117300062)
                     {
                     }

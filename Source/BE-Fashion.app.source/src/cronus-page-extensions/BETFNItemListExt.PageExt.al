@@ -339,22 +339,6 @@ pageextension 5407713 "BET FN Item List Ext" extends "Item List"
 
         addlast("&Item Availability by")
         {
-            action("BET FN Timeline")
-            {
-                ApplicationArea = Advanced;
-                Caption = 'Timeline';
-                Image = Timeline;
-                ToolTip = 'Get a graphical view of an item''s projected inventory based on future supply and demand events, with or without planning suggestions. The result is a graphical representation of the inventory profile.';
-                ObsoleteState = Pending;
-                ObsoleteReason = '#28322 - Pending removal - action will be removed in the future';
-                ObsoleteTag = '23.0';
-                Visible = false;
-
-                trigger OnAction()
-                begin
-                    Rec.ShowTimelineFromItem(Rec);
-                end;
-            }
             action("BET FN Calculated")
             {
                 ApplicationArea = All;

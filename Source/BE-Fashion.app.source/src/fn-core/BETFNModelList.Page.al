@@ -753,21 +753,6 @@ page 5138689 "BET FN Model List"
                             ItemAvailFormsMgt_GC.ShowItemAvailFromItem(Rec, ItemAvailFormsMgt_GC.ByBOM());
                         end;
                     }
-                    action(Timeline)
-                    {
-                        Caption = 'Timeline';
-                        ToolTip = 'Timeline';
-                        Image = Timeline;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#28322 - Pending removal - action will be removed in the future';
-                        ObsoleteTag = '23.0';
-                        Visible = false;
-
-                        trigger OnAction()
-                        begin
-                            Rec.ShowTimelineFromItem(Rec);
-                        end;
-                    }
                     separator(Action1117300029)
                     {
                     }
