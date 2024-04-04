@@ -367,6 +367,26 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
         WhseReceiptQualityMgt.CreateQualityCheckDocumentFromPostedWhseReceipt(PostedWhseReceiptHeader);
     end;
 
+    var
+        TempWhseItemEntryRelation: Record "Whse. Item Entry Relation" temporary;
+        ItemEntryRelationCreated: Boolean;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"TransferOrder-Post Receipt", OnBeforeCreatePostedRcptLineFromWhseRcptLine, '', false, false)]
+    local procedure CreatePostedRcptLineFromWhseRcptLine(var TransRcptLine: Record "Transfer Receipt Line"; var WhseRcptLine: Record "Warehouse Receipt Line"; var PostedWhseRcptHeader: Record "Posted Whse. Receipt Header"; var PostedWhseRcptLine: Record "Posted Whse. Receipt Line"; var TempWhseSplitSpecification: Record "Tracking Specification" temporary; var IsHandled: Boolean; var WhsePostReceipt: Codeunit "Whse.-Post Receipt"; var TempItemEntryRelation2: Record "Item Entry Relation" temporary)
+    begin
+        if TempItemEntryRelation2.Find('-') then begin
+            TempWhseItemEntryRelation.DeleteAll();
+            repeat
+                TempWhseItemEntryRelation.Init();
+                TempWhseItemEntryRelation.TransferFields(TempItemEntryRelation2);
+                TempWhseItemEntryRelation.SetSource(
+                  Database::"Posted Whse. Receipt Line", 0, PostedWhseRcptHeader."No.", PostedWhseRcptLine."Line No.");
+                TempWhseItemEntryRelation.Insert();
+            until TempItemEntryRelation2.Next() = 0;
+            ItemEntryRelationCreated := true;
+        end;
+    end;
+
     procedure FashionWhsePostingForWhseReceive(var PostedWhseReceiptHeader: Record "Posted Whse. Receipt Header"; var PostedWhseReceiptLine: Record "Posted Whse. Receipt Line"; var WhseReceiptLine: Record "Warehouse Receipt Line"; var TempTrackingSpecification: Record "Tracking Specification" temporary; var IsHandled: Boolean)
     var
         BETFNBEWarehouseSetup: Record "BET FN BE Warehouse Setup";
@@ -435,17 +455,44 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
     local procedure InsertWhseItemEntryRelation(var PostedWhseRcptHeader: Record "Posted Whse. Receipt Header"; var PostedWhseRcptLine: Record "Posted Whse. Receipt Line"; var TempWhseSplitSpecification: Record "Tracking Specification" temporary)
     var
         WhseItemEntryRelation: Record "Whse. Item Entry Relation";
+        IsHandled: Boolean;
     begin
-        // beterna SKe 14.06.2019
-        // Analog "Whse.-Post Receipt" InsertWhseItemEntryRelation()
+        if ItemEntryRelationCreated then begin
+            if TempWhseItemEntryRelation.Find('-') then begin
+                repeat
+                    WhseItemEntryRelation := TempWhseItemEntryRelation;
+                    WhseItemEntryRelation.SetSource(
+                      Database::"Posted Whse. Receipt Line", 0, PostedWhseRcptHeader."No.", PostedWhseRcptLine."Line No.");
+                    IsHandled := false;
+                    OnInsertWhseItemEntryRelationOnBeforeInsertFromTempWhseItemEntryRelation(WhseItemEntryRelation, IsHandled);
+                    if not IsHandled then
+                        WhseItemEntryRelation.Insert();
+                until TempWhseItemEntryRelation.Next() = 0;
+                ItemEntryRelationCreated := false;
+            end;
+            exit;
+        end;
         TempWhseSplitSpecification.Reset();
-
         if TempWhseSplitSpecification.Find('-') then
             repeat
                 WhseItemEntryRelation.InitFromTrackingSpec(TempWhseSplitSpecification);
-                WhseItemEntryRelation.SetSource(Database::"Posted Whse. Receipt Line", 0, PostedWhseRcptHeader."No.", PostedWhseRcptLine."Line No.");
-                WhseItemEntryRelation.Insert();
+                WhseItemEntryRelation.SetSource(
+                  Database::"Posted Whse. Receipt Line", 0, PostedWhseRcptHeader."No.", PostedWhseRcptLine."Line No.");
+                IsHandled := false;
+                OnInsertWhseItemEntryRelationOnBeforeInsertFromTempWhseSplitSpecification(WhseItemEntryRelation, TempWhseSplitSpecification, IsHandled);
+                if not IsHandled then
+                    WhseItemEntryRelation.Insert();
             until TempWhseSplitSpecification.Next() = 0;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInsertWhseItemEntryRelationOnBeforeInsertFromTempWhseItemEntryRelation(var WhseItemEntryRelation: Record "Whse. Item Entry Relation"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnInsertWhseItemEntryRelationOnBeforeInsertFromTempWhseSplitSpecification(var WhseItemEntryRelation: Record "Whse. Item Entry Relation"; var TempWhseSplitSpecification: Record "Tracking Specification" temporary; var IsHandled: Boolean)
+    begin
     end;
 
     local procedure InsertTempWhseJnlLine(PostedWhseRcptLine: Record "Posted Whse. Receipt Line"; var WarehouseJournalLine: Record "Warehouse Journal Line" temporary)
