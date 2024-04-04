@@ -16,7 +16,13 @@ codeunit 5079236 "BET FN Posting Whse Rcpt Qlty"
         Total_L: Integer;
         NothingToPostErr: Label 'Nothing to post.';
         PostNegativeAdjustmentsLbl: Label 'Post negative adjustments.';
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforePostNegAdjustments(QualityCheckHeader_PT, IsHandled);
+        if IsHandled then
+            exit;
+
         QualityCheckHeader_PT.TestField(Finished, false);
 
         QualityCheckLine_LT.Reset();
@@ -31,6 +37,9 @@ codeunit 5079236 "BET FN Posting Whse Rcpt Qlty"
             repeat
                 QualityCheckLine_LT.TestField("Neg. Adj. Reason Code");
                 CreateItemJnlLineNegAdj(ItemJnlLine_LT, QualityCheckLine_LT);
+
+                OnBeforePostNegAdjustmentsLine(ItemJnlLine_LT, QualityCheckLine_LT, QualityCheckHeader_PT);
+
                 ItemJnlPostLine_LC.Run(ItemJnlLine_LT);
 
                 //Zeile aktualisieren
@@ -40,6 +49,9 @@ codeunit 5079236 "BET FN Posting Whse Rcpt Qlty"
                 QualityCheckLine2_LT."Post Neg. Adjustment" := false;
                 QualityCheckLine2_LT."Neg. Adjustment Posted" := true;
                 QualityCheckLine2_LT."Neg. Adjmt. Posting Date" := WorkDate();
+
+                OnAfterPostNegAdjustmentsLine(QualityCheckHeader_PT, QualityCheckLine2_LT);
+
                 QualityCheckLine2_LT.Modify();
 
                 DialogMgt_LC.UpdateDialog(0);
@@ -92,6 +104,21 @@ codeunit 5079236 "BET FN Posting Whse Rcpt Qlty"
             Clear(BETFNTransOrdPostShptFct);
             BETFNTransOrdPostShptFct.CallTransOrdPostShipmentWithSupressedCommit(TransferHeader_PT);  // beterna CLI 02.07.2019
         end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostNegAdjustments(var BETFNQualityCheckHeader: Record "BET FN Quality Check Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterPostNegAdjustmentsLine(var BETFNQualityCheckHeader: Record "BET FN Quality Check Header"; var BETFNQualityCheckLine: Record "BET FN Quality Check Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforePostNegAdjustmentsLine(var ItemJournalLine: Record "Item Journal Line"; BETFNQualityCheckLine: Record "BET FN Quality Check Line"; BETFNQualityCheckHeader: Record "BET FN Quality Check Header")
+    begin
     end;
 }
 
