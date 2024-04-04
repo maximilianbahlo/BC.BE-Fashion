@@ -238,7 +238,8 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         SalesHeaderFunctions_LC.SetSupplierConditionFromCustomer(SalesHeader, Customer);
 
         // [cronus-object-functions] Set "Def. Ship-To-Address".
-        SalesHeaderFunctions_LC.SetDefShipToAddrFromCustomer(SalesHeader, Customer);
+        //obsolet 23.5 replaced by standard 
+        //SalesHeaderFunctions_LC.SetDefShipToAddrFromCustomer(SalesHeader, Customer); 
 
         // Set "Ship-to Country/Region Code"
         // SalesHeaderFunctions_LC.SetShipToCountryRegionCodeFromCustomer(SalesHeader,Customer);

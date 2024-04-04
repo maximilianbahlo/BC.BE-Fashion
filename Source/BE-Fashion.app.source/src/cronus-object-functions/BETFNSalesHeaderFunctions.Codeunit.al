@@ -645,6 +645,7 @@ codeunit 5079400 "BET FN Sales Header Functions"
             SalesHeader_PT.Validate(SalesHeader_PT."BET FN Supplier Condition", Customer_PT."BET FN Def Condition");
     end;
 
+    [Obsolete('replaced by Standard', '23.5')]
     procedure SetDefShipToAddrFromCustomer(var SalesHeader_PT: Record "Sales Header"; Customer_PT: Record Customer)
     begin
         // beterna SKe 02.09.2019
