@@ -218,6 +218,10 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
 
             // [cronus-object-functions] Calc Gross Sales Price.
             PurchaseLineFunctions_LC.CalcGrossSalesPriceForDirectUnitCost(Rec, CurrFieldNo);
+
+            // Calc Gross Sales Proce for Def. Calculation
+            PurchaseLineFunctions_LC.CalcSalesPriceForDefCalculation(rec);
+
         end;
     end;
 
