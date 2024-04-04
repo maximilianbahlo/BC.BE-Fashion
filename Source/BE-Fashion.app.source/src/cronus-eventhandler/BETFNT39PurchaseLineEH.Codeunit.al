@@ -480,5 +480,14 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
         // [ic-drop-shipping]
         BETFNICDSPurchaseMgt.CheckPurchaseLineForICDropShippingException(PurchaseLine, xPurchaseLine, IsHandled);
     end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateLocationCode, '', false, false)]
+    local procedure OnAfterValidateLocationCode(var PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line")
+    var
+        PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
+    begin
+        // Use Inbound Whse. Handling Time from Target Location
+        PurchaseLineFunctions_LC.ChangeInboundWhseHandlingTime(PurchaseLine, xPurchaseLine);
+    end;
 }
 

@@ -289,6 +289,10 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
 
     procedure OnAfterUpdateInboundWhseHandlingTime_FN(var PurchaseHeader_PT: Record "Purchase Header"; CurrFieldNo_P: Integer)
     begin
+        //beterna TK 28.03.24
+        //Ändern der InboundWhseHandlingTime wegen schwimmenden Lager
+        ChangeInboundWhseHandlingTime(PurchaseHeader_PT);
+
         // beterna KWE 23.08.2019
         // Übernommen aus TAB38 "Purchase Header" UpdateInboundWhseTime().
         PurchaseHeader_PT.UpdatePurchLines(PurchaseHeader_PT.FieldCaption(PurchaseHeader_PT."Location Code"), CurrFieldNo_P <> 0);
@@ -396,6 +400,18 @@ codeunit 5079402 "BET FN Purchase Header Funcs"
         // amounts will be updated while purchase order gets released anyway
         if (PurchaseHeader_PT."VAT Base Discount %" = xPurchaseHeader_PT."VAT Base Discount %") then
             IsHandled_P := true;
+    end;
+
+    procedure ChangeInboundWhseHandlingTime(var PurchaseHeader: Record "Purchase header")
+    var
+        Location: Record Location;
+        TargetLocation: Record Location;
+    begin
+        if (PurchaseHeader."Location Code" <> '') and
+            Location.Get(PurchaseHeader."Location Code") and
+            Location."BET FN Advice Location" and
+            TargetLocation.Get(Location."BET FN Advice Def Target Loc") then
+            PurchaseHeader."Inbound Whse. Handling Time" := TargetLocation."Inbound Whse. Handling Time";
     end;
 
     [IntegrationEvent(false, false)]

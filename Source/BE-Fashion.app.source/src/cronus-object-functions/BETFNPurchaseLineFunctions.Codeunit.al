@@ -1298,6 +1298,18 @@ codeunit 5079403 "BET FN Purchase Line Functions"
 
     end;
 
+    procedure ChangeInboundWhseHandlingTime(var PurchaseLine: Record "Purchase Line"; var xPurchaseLine: Record "Purchase Line")
+    var
+        Location: Record Location;
+        TargetLocation: Record Location;
+    begin
+        if (PurchaseLine."Location Code" <> '') and
+            Location.Get(PurchaseLine."Location Code") and
+            Location."BET FN Advice Location" and
+            TargetLocation.Get(Location."BET FN Advice Def Target Loc") then
+            PurchaseLine."Inbound Whse. Handling Time" := TargetLocation."Inbound Whse. Handling Time";
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnAfterInitRecord_FN(var PurchaseLine_PT: Record "Purchase Line"; PurchHeader_PT: Record "Purchase Header")
     begin
