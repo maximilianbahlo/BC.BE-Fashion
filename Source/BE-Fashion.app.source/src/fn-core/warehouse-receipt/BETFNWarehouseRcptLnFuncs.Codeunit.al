@@ -77,7 +77,7 @@ codeunit 5138702 "BET FN Warehouse Rcpt Ln Funcs"
         if Item_LT.Get(WarehouseReceiptLine_PT."Item No.") then begin
             WarehouseReceiptLine_PT."BET FN Vendor No" := Item_LT."Vendor No.";
 #pragma warning disable AL0432
-            WarehouseReceiptLine_PT."BET FN Vendor Item No" := Item_LT."Vendor Item No.";
+            WarehouseReceiptLine_PT."BET FN Vendor Item No" := CopyStr(Item_LT."Vendor Item No.", 1, 35);
 #pragma warning restore AL0432
             WarehouseReceiptLine_PT."BET FN Vendor Item No 50" := Item_LT."Vendor Item No.";
             WarehouseReceiptLine_PT.Description := Item_LT.Description;
