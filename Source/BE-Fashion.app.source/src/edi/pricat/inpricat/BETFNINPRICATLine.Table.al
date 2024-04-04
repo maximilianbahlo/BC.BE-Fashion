@@ -183,7 +183,7 @@ table 5079451 "BET FN IN PRICAT Line"
         }
         field(1021; "Form-/Model Code"; Text[35])
         {
-            Caption = 'Page-/Model Code';
+            Caption = 'Form-/Model Code';
         }
         field(1022; "Tariff No."; Text[12])
         {
@@ -263,7 +263,7 @@ table 5079451 "BET FN IN PRICAT Line"
         }
         field(1041; "Form-/Model Description"; Text[35])
         {
-            Caption = 'Page-/Model Description';
+            Caption = 'Form-/Model Description';
         }
         field(1042; "Product Group Code Vendor"; Text[35])
         {

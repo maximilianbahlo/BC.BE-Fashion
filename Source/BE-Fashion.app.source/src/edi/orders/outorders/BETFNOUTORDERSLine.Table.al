@@ -98,11 +98,11 @@ table 5079459 "BET FN OUT ORDERS Line"
         }
         field(1015; "Form-/Model Code"; Text[35])
         {
-            Caption = 'Page-/Model Code';
+            Caption = 'Form-/Model Code';
         }
         field(1016; "Form-/Model Description"; Text[35])
         {
-            Caption = 'Page-/Model Description';
+            Caption = 'Form-/Model Description';
         }
         field(1017; "Number of Packages"; Text[8])
         {

@@ -73,7 +73,7 @@ table 5079385 "BET FN IN ORDERS Line Archive2"
         }
         field(106; "Delivery Date (internal)"; Date)
         {
-            Caption = 'elivery Date (internal)';
+            Caption = 'Delivery Date (internal)';
             Description = 'BEDAV BL 18.04.2016 (aus Huber)';
         }
         field(107; "Not Available Quantity"; Decimal)
@@ -152,11 +152,11 @@ table 5079385 "BET FN IN ORDERS Line Archive2"
         }
         field(1015; "Form-/Model Code"; Text[35])
         {
-            Caption = 'Page-/Model Code';
+            Caption = 'Form-/Model Code';
         }
         field(1016; "Form-/Model Description"; Text[35])
         {
-            Caption = 'Page-/Model Description';
+            Caption = 'Form-/Model Description';
         }
         field(1017; "Number of Packages"; Text[8])
         {

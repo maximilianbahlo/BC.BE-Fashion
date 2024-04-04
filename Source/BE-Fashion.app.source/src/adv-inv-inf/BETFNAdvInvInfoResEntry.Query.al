@@ -1,6 +1,6 @@
 query 5079208 "BET FN AdvInvInfo Res Entry"
 {
-    Caption = 'Advanced Invtory Information Reservation Entry';
+    Caption = 'Advanced Inventory Information Reservation Entry';
     elements
     {
         dataitem(Reservation_Entry; "Reservation Entry")
