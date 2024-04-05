@@ -1647,6 +1647,7 @@ codeunit 5079252 "BET FN Price Mgt"
             PriceManagement_LT."Source No." := SourceNo_P;
 
             OnBeforePriceManagementInsert(PriceManagement_LT);
+            OnBeforeInsertPriceManagementHeader(PriceManagement_LT);
             PriceManagement_LT.Insert(true);
 
             if (SourceParameter_G = Database::"BET FN IN PRICAT Header") and
@@ -1680,6 +1681,7 @@ codeunit 5079252 "BET FN Price Mgt"
             PriceManagementLine_LT."Customer Price Group" := PriceManagement_LT."Customer Price Group";
 
             OnBeforePriceManagementLine(PriceManagementLine_LT, PriceManagement_LT);
+            OnBeforeInsertPriceManagementLine(PriceManagementLine_LT, PriceManagement_LT);
             PriceManagementLine_LT.Insert(true);
         end;
 
@@ -2071,13 +2073,25 @@ codeunit 5079252 "BET FN Price Mgt"
     begin
     end;
 
+    [Obsolete('#31213 replaced by OnBeforeInsertPriceManagementLine', '23.5')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforePriceManagementInsert(PriceManagement: Record "BET FN Price Mgt Header")
     begin
     end;
 
     [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertPriceManagementHeader(var BETFNPriceMgtHeader: Record "BET FN Price Mgt Header")
+    begin
+    end;
+
+    [Obsolete('#31213 replaced by OnBeforeInsertPriceManagementLine', '23.5')]
+    [IntegrationEvent(false, false)]
     local procedure OnBeforePriceManagementLine(PriceManagementLine: Record "BET FN Price Mgt Line"; PriceManagement: Record "BET FN Price Mgt Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertPriceManagementLine(var BETFNPriceManagementLine: Record "BET FN Price Mgt Line"; BETFNPriceMgtHeader: Record "BET FN Price Mgt Header");
     begin
     end;
 
