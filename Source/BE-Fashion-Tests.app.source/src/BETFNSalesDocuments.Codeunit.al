@@ -3357,6 +3357,174 @@ codeunit 92003 "BET FN Sales Documents"
         until SalesLine.Next() = 0;
     end;
 
+    [Test]
+    procedure CheckNotCompleteInInvoiceFlagIsTrueForRessourceInSalesShipment()
+    var
+        Location: Record Location;
+        BETFNOrderType: Record "BET FN Order Type";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesShipmentHeader: Record "Sales Shipment Header";
+        LibraryResource: Codeunit "Library - Resource";
+        PostedSalesShipmentNo: Code[20];
+    begin
+        // [FEATURE] [Sales]
+        // [SCENARIO] Create sales order with resource lines, ship it and check not complete in invoice flag is true
+
+        // [GIVEN] Setup FN demonstration data
+        Initialize();
+
+        // [GIVEN] Location
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
+
+        // [GIVEN] Order Type
+        BETFNLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, LibraryUtility.GenerateRandomCode(BETFNOrderType.FieldNo("Code"), Database::"BET FN Order Type"), '', false, false);
+
+        // [GIVEN] Create Sales Order Header
+        SalesHeader.SetHideValidationDialog(true);
+        LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::Order, '');
+        SalesHeader.Validate("BET FN Order Type Variable", BETFNOrderType.Code);
+        SalesHeader.Validate("Location Code", Location.Code);
+        SalesHeader.Modify();
+
+        // [GIVEN] Create Sales Line for Resource
+        LibrarySales.CreateSalesLine(SalesLine, SalesHeader, SalesLine.Type::Resource, LibraryResource.CreateResourceNo(), 1);
+
+        // [WHEN] Post Sales Order (just ship)
+        PostedSalesShipmentNo := LibrarySales.PostSalesDocument(SalesHeader, true, false);
+
+        // [THEN] Check Not Complete in Invoice flag is true
+        SalesShipmentHeader.Get(PostedSalesShipmentNo);
+        SalesShipmentHeader.CalcFields("BET FN Not Complete In Invoice");
+
+        SalesShipmentHeader.TestField("BET FN Not Complete In Invoice", true);
+    end;
+
+    [Test]
+    procedure CheckNotCompleteInInvoiceFlagIsFalseForRessourceInSalesShipment()
+    var
+        Location: Record Location;
+        BETFNOrderType: Record "BET FN Order Type";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        SalesShipmentHeader: Record "Sales Shipment Header";
+        LibraryResource: Codeunit "Library - Resource";
+    begin
+        // [FEATURE] [Sales]
+        // [SCENARIO] Create sales order with resource lines, post (ship and invocie) it and check not complete in invoice flag is false
+
+        // [GIVEN] Setup FN demonstration data
+        Initialize();
+
+        // [GIVEN] Location
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
+
+        // [GIVEN] Order Type
+        BETFNLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, LibraryUtility.GenerateRandomCode(BETFNOrderType.FieldNo("Code"), Database::"BET FN Order Type"), '', false, false);
+
+        // [GIVEN] Create Sales Order Header
+        SalesHeader.SetHideValidationDialog(true);
+        LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::Order, '');
+        SalesHeader.Validate("BET FN Order Type Variable", BETFNOrderType.Code);
+        SalesHeader.Validate("Location Code", Location.Code);
+        SalesHeader.Modify();
+
+        // [GIVEN] Create Sales Line for Resource
+        LibrarySales.CreateSalesLine(SalesLine, SalesHeader, SalesLine.Type::Resource, LibraryResource.CreateResourceNo(), 1);
+
+        // [WHEN] Post Sales Order (ship and invoice)
+        LibrarySales.PostSalesDocument(SalesHeader, true, true);
+
+        // [THEN] Check Not Complete in Invoice flag is false
+        SalesShipmentHeader.SetRange("Order No.", SalesHeader."No.");
+        SalesShipmentHeader.FindFirst();
+        SalesShipmentHeader.CalcFields("BET FN Not Complete In Invoice");
+
+        SalesShipmentHeader.TestField("BET FN Not Complete In Invoice", false);
+    end;
+
+    [Test]
+    procedure CheckReturnedNotCreditedFlagIsTrueForRessourceInReturnReceipt()
+    var
+        Location: Record Location;
+        BETFNOrderType: Record "BET FN Order Type";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        ReturnReceiptHeader: Record "Return Receipt Header";
+        LibraryResource: Codeunit "Library - Resource";
+    begin
+        // [FEATURE] [Sales]
+        // [SCENARIO] Create Return Order with resource lines, receive it and check returned not credited flag is true
+
+        // [GIVEN] Setup FN demonstration data
+        Initialize();
+
+        // [GIVEN] Location
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
+
+        // [GIVEN] Order Type
+        BETFNLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, LibraryUtility.GenerateRandomCode(BETFNOrderType.FieldNo("Code"), Database::"BET FN Order Type"), '', false, false);
+
+        // [GIVEN] Create Return Order Header
+        SalesHeader.SetHideValidationDialog(true);
+        LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::"Return Order", '');
+        SalesHeader.Validate("BET FN Order Type Variable", BETFNOrderType.Code);
+        SalesHeader.Validate("Location Code", Location.Code);
+        SalesHeader.Modify();
+
+        // [GIVEN] Create Return Order Line for Resource
+        LibrarySales.CreateSalesLine(SalesLine, SalesHeader, SalesLine.Type::Resource, LibraryResource.CreateResourceNo(), 1);
+
+        // [WHEN] Post Return Order (just receive)
+        LibrarySales.PostSalesDocument(SalesHeader, true, false);
+
+        // [THEN] Check Not Complete in Invoice flag is true
+        ReturnReceiptHeader.SetRange("Return Order No.", SalesHeader."No.");
+        ReturnReceiptHeader.FindFirst();
+        ReturnReceiptHeader.TestField("BET FN Returned Not Credited", true);
+    end;
+
+    [Test]
+    procedure CheckReturnedNotCreditedFlagIsFalseForRessourceInReturnReceipt()
+    var
+        Location: Record Location;
+        BETFNOrderType: Record "BET FN Order Type";
+        SalesHeader: Record "Sales Header";
+        SalesLine: Record "Sales Line";
+        ReturnReceiptHeader: Record "Return Receipt Header";
+        LibraryResource: Codeunit "Library - Resource";
+    begin
+        // [FEATURE] [Sales]
+        // [SCENARIO] Create Return Order with resource lines, post (receive and invoice) it and check returned not credited flag is false
+
+        // [GIVEN] Setup FN demonstration data
+        Initialize();
+
+        // [GIVEN] Location
+        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
+
+        // [GIVEN] Order Type
+        BETFNLibraryInventory.CreateOrderType(BETFNOrderType, BETFNOrderType.Type::Sale, LibraryUtility.GenerateRandomCode(BETFNOrderType.FieldNo("Code"), Database::"BET FN Order Type"), '', false, false);
+
+        // [GIVEN] Create Return Order Header
+        SalesHeader.SetHideValidationDialog(true);
+        LibrarySales.CreateSalesHeader(SalesHeader, SalesHeader."Document Type"::"Return Order", '');
+        SalesHeader.Validate("BET FN Order Type Variable", BETFNOrderType.Code);
+        SalesHeader.Validate("Location Code", Location.Code);
+        SalesHeader.Modify();
+
+        // [GIVEN] Create Return Order Line for Resource
+        LibrarySales.CreateSalesLine(SalesLine, SalesHeader, SalesLine.Type::Resource, LibraryResource.CreateResourceNo(), 1);
+
+        // [WHEN] Post Return Order (receive and invoice)
+        LibrarySales.PostSalesDocument(SalesHeader, true, true);
+
+        // [THEN] Check Returned Not Credited flag is false
+        ReturnReceiptHeader.SetRange("Return Order No.", SalesHeader."No.");
+        ReturnReceiptHeader.FindFirst();
+        ReturnReceiptHeader.TestField("BET FN Returned Not Credited", false);
+    end;
+
     #region helpers
 
     local procedure ReleaseWarehouseDocument(DocumentNo: Code[20]): Code[20]

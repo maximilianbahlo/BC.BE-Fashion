@@ -33,6 +33,9 @@ tableextension 5232697 "BET FN Return Receipt Hdr Ext" extends "Return Receipt H
             Caption = 'Not Complete in Invoice';
             Enabled = false;
             FieldClass = FlowField;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#31014 Pending removal - field will be replaced with Returned not Credited field';
+            ObsoleteTag = '23.5';
         }
         #region [distribution]
         field(5079241; "BET FN Block Order"; Boolean)

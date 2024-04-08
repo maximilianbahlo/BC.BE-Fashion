@@ -37,7 +37,6 @@ tableextension 5232702 "BET FN Sales Shipment Hdr Ext" extends "Sales Shipment H
         {
 
             CalcFormula = exist("Sales Shipment Line" where("Document No." = field("No."),
-                                                             Type = filter(Item),
                                                              "BET FN Complete In Invoice" = const(false),
                                                              "Qty. Shipped Not Invoiced" = filter(<> 0)));
             Caption = 'Not Complete in Invoice';
