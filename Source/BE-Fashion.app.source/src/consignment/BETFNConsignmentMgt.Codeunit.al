@@ -1629,6 +1629,9 @@ codeunit 5407705 "BET FN Consignment Mgt"
         Vendor: Record Vendor;
         NoCorresOUTSLSRPTErr: Label 'For line no. %1 no corresponding OUT SLSRPT entry could be found. Posting is therefore not possible.', Comment = '%1 Line No.';
     begin
+        if PurchaseLine.Type <> PurchaseLine.Type::Item then
+            exit;
+
         Vendor.Get(PurchaseHeader."Buy-from Vendor No.");
         if (Vendor."BET FN Retail Consignment Type" = Vendor."BET FN Retail Consignment Type"::" ") then
             exit;
