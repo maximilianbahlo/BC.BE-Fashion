@@ -108,6 +108,7 @@ codeunit 5079337 "BET FN Consgt. Invoicing Mgt" implements "BET FN Consignment I
                 if (OutboundItemLedgerEntry."Entry Type" = OutboundItemLedgerEntry."Entry Type"::Purchase) and (OutboundItemLedgerEntry."Document Type" = ItemLedgerDocumentTypeReturn) then begin
                     BETFNItemLedgerEntryTemp.Init();
                     if not BETFNItemLedgerEntryTemp.Get(ItemApplicationEntry."Outbound Item Entry No.") then begin
+                        BETFNItemLedgerEntryTemp."Item Ledger Entry No." := ItemApplicationEntry."Outbound Item Entry No.";
                         BETFNItemLedgerEntryTemp."Applied Quantity" := -ItemApplicationEntry.Quantity;
                         BETFNItemLedgerEntryTemp.Insert()
                     end;
@@ -120,6 +121,7 @@ codeunit 5079337 "BET FN Consgt. Invoicing Mgt" implements "BET FN Consignment I
                     BETFNItemLedgerEntryTemp.Init();
 
                     if not BETFNItemLedgerEntryTemp.Get(BETFNEDIExportEntry."Purch. Diff. Ord neg. Entry No") then begin
+                        BETFNItemLedgerEntryTemp."Item Ledger Entry No." := BETFNEDIExportEntry."Purch. Diff. Ord neg. Entry No";
                         BETFNItemLedgerEntryTemp."Applied Quantity" := BETFNEDIExportEntry.Quantity;
                         BETFNItemLedgerEntryTemp.Insert();
                     end;
