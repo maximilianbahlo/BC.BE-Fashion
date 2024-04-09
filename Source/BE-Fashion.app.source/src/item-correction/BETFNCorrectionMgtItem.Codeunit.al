@@ -216,7 +216,10 @@ codeunit 5079311 "BET FN Correction Mgt Item"
             BrandsAssigned_LT.Insert();
         end;
 
-        if not ItemCatVendor_LT.Get(Item_LT."Item Category Code", Item_LT."Vendor No.") then begin
+        if (Item_LT."Item Category Code" <> '') and
+           (Item_LT."Vendor No." <> '') and
+           not ItemCatVendor_LT.Get(Item_LT."Item Category Code", Item_LT."Vendor No.")
+        then begin
             ItemCatVendor_LT.Init();
             ItemCatVendor_LT.Validate("Item Category Code", Item_LT."Item Category Code");
             ItemCatVendor_LT.Validate("Vendor No.", Item_LT."Vendor No.");
