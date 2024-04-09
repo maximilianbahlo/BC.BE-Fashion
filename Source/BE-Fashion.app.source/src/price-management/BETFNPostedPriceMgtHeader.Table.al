@@ -115,6 +115,31 @@ table 5079256 "BET FN Posted Price Mgt Header"
             DataClassification = CustomerContent;
             Caption = 'Price Correction';
         }
+        field(5407700; "Source Type"; Integer)
+        {
+            Caption = 'Source Type';
+        }
+        field(5407701; "Source Subtype"; Integer)
+        {
+            Caption = 'Source Subtype';
+        }
+        field(5407702; "Source No."; Code[20])
+        {
+            Caption = 'Source No.';
+        }
+        field(5407703; "Source Line No."; Integer)
+        {
+            Caption = 'Source Line No.';
+        }
+        field(5407704; "Source Entry No."; Integer)
+        {
+            Caption = 'Source Entry No.';
+        }
+        field(5407705; "Rounded Price Code"; Code[10])
+        {
+            Caption = 'Rounded Price Code';
+            TableRelation = "BET FN Rounded Prices Header".Code;
+        }
     }
 
     keys

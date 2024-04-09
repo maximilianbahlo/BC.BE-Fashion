@@ -64,6 +64,14 @@ page 5232622 "BET FN Posted Price Mgt"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the price correction.';
                 }
+                field("Use Rounded Prices"; Rec."Use Rounded Prices")
+                {
+                    ToolTip = 'Specifies the value of the Use Rounded Prices field.';
+                }
+                field("Rounded Price Code"; Rec."Rounded Price Code")
+                {
+                    ToolTip = 'Specifies the value of the Rounded Price Code field.';
+                }
             }
             part(Subf; "BET FN Posted Price Mgt Subp")
             {
