@@ -645,7 +645,7 @@ codeunit 5079437 "BET FN Sales Posting Functions"
                     else
                         ReturnReceiptHeader.SetRange("Return Order No.", SalesCrMemoLine."Order No.");
                     if ReturnReceiptHeader.FindFirst() then
-                        if not TempReturnReceiptHeader.Get(SalesCrMemoLine."Return Receipt No.") then begin
+                        if not TempReturnReceiptHeader.Get(ReturnReceiptHeader."No.") then begin
                             TempReturnReceiptHeader.Init();
                             ;
                             TempReturnReceiptHeader."No." := ReturnReceiptHeader."No.";
