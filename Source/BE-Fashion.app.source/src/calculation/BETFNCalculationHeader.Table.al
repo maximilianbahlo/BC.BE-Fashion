@@ -71,6 +71,7 @@ table 5138666 "BET FN Calculation Header"
             Caption = 'Status';
             OptionCaption = 'Preparation,Active,Finished';
             OptionMembers = Preparation,Active,Finished;
+            Editable = false;
 
             trigger OnValidate()
             var

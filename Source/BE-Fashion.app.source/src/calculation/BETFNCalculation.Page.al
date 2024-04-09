@@ -491,6 +491,54 @@ page 5138673 "BET FN Calculation"
                         CurrPage.Update(true);
                     end;
                 }
+                group("Release Group")
+                {
+                    Caption = 'Status';
+                    Image = ReleaseDoc;
+
+                    action(Activate)
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Activate';
+                        ToolTip = 'Activate.';
+                        Image = Start;
+
+                        trigger OnAction()
+                        var
+                            BETFNCalculationMgt: Codeunit "BET FN Calculation Mgt";
+                        begin
+                            BETFNCalculationMgt.Activate(Rec);
+                        end;
+                    }
+                    action("Finish")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Finish';
+                        ToolTip = 'Finish.';
+                        Image = ReleaseDoc;
+
+                        trigger OnAction()
+                        var
+                            BETFNCalculationMgt: Codeunit "BET FN Calculation Mgt";
+                        begin
+                            BETFNCalculationMgt.Finish(Rec);
+                        end;
+                    }
+                    action("Reset to Preparation")
+                    {
+                        ApplicationArea = All;
+                        Caption = 'Reset';
+                        ToolTip = 'Reset status to preparation.';
+                        Image = ResetStatus;
+
+                        trigger OnAction()
+                        var
+                            BETFNCalculationMgt: Codeunit "BET FN Calculation Mgt";
+                        begin
+                            BETFNCalculationMgt.ResetToPreparation(Rec);
+                        end;
+                    }
+                }
                 separator(Action1140003)
                 {
                 }
@@ -548,6 +596,20 @@ page 5138673 "BET FN Calculation"
                 {
                 }
                 actionref("Create Sales Prices_Promoted"; "Create Sales Prices")
+                {
+                }
+            }
+            group(Category_Status)
+            {
+                Caption = 'Status';
+
+                actionref("Activate_Promoted"; Activate)
+                {
+                }
+                actionref("Finish_Promoted"; Finish)
+                {
+                }
+                actionref("Reset to Preparation_Promoted"; "Reset to Preparation")
                 {
                 }
             }

@@ -917,6 +917,24 @@ codeunit 5138651 "BET FN Calculation Mgt"
         MyNotification.Send();
     end;
 
+    procedure Activate(var CalculationHeader: Record "BET FN Calculation Header")
+    begin
+        CalculationHeader.Validate(Status, CalculationHeader.Status::Active);
+        CalculationHeader.Modify();
+    end;
+
+    procedure Finish(var CalculationHeader: Record "BET FN Calculation Header")
+    begin
+        CalculationHeader.Validate(Status, CalculationHeader.Status::Finished);
+        CalculationHeader.Modify();
+    end;
+
+    procedure ResetToPreparation(var CalculationHeader: Record "BET FN Calculation Header")
+    begin
+        CalculationHeader.Validate(Status, CalculationHeader.Status::Preparation);
+        CalculationHeader.Modify();
+    end;
+
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateSalesPriceListLine(PriceListHeader: Record "Price List Header"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
                                                                                                                                                                                                            StartingDate: Date;
