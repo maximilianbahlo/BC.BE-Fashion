@@ -396,14 +396,15 @@ codeunit 5407830 "BET FN T39PurchaseLineEH"
             BETFNPurchPriceCalcFuncs.SkipPurchPriceCalculation(PurchaseHeader, PurchaseLine, CalledByFieldNo, CallingFieldNo, IsHandled);
     end;
 
+    [Obsolete('#30848 Pending removal - field will be replaced wih field Over-Receipt Quantity.')]
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnValidateQtyToReceiveOnAfterCheck, '', false, false)]
     local procedure OnValidateQtyToReceiveOnAfterCheck_FN(var PurchaseLine: Record "Purchase Line"; CallingFieldNo: Integer)
     var
         PurchaseLineFunctions_LC: Codeunit "BET FN Purchase Line Functions";
     begin
-        if not PurchaseLine.IsTemporary() then
-            // [cronus-object-functions] Calc "Qty. To Overship".
-            PurchaseLineFunctions_LC.CalcQtyToOvership(PurchaseLine, CallingFieldNo);
+        // if not PurchaseLine.IsTemporary() then
+        // [cronus-object-functions] Calc "Qty. To Overship".
+        //     PurchaseLineFunctions_LC.CalcQtyToOvership(PurchaseLine, CallingFieldNo);
     end;
 
     [Obsolete('#29862 Pending removal - procedure will be removed in future updates.')]

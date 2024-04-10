@@ -647,7 +647,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
         QtyChange := PurchaseLine.Quantity <> xPurchaseLine.Quantity;
         CancelQtyChange := PurchaseLine."BET FN Canceled Quantity" <> xPurchaseLine."BET FN Canceled Quantity";
-        OverShipQtyChange := PurchaseLine."BET FN Quantity To Overship" <> xPurchaseLine."BET FN Quantity To Overship";
+        OverShipQtyChange := PurchaseLine."Over-Receipt Quantity" <> xPurchaseLine."Over-Receipt Quantity";
 
         if QtyChange or CancelQtyChange or OverShipQtyChange then begin
             if not (CancelQtyChange or OverShipQtyChange) then begin

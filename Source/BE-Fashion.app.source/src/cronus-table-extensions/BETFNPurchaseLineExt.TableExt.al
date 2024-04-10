@@ -419,6 +419,9 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
             Caption = 'Qty. to overship';
             DecimalPlaces = 0 : 3;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#30848 Pending removal - field will be replaced wih field Over-Receipt Quantity.';
+            ObsoleteTag = '23.5';
 
             trigger OnValidate()
             var
@@ -441,6 +444,9 @@ tableextension 5232571 "BET FN Purchase Line Ext" extends "Purchase Line"
             Caption = 'Qty. overshipped';
             DecimalPlaces = 0 : 3;
             Editable = false;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#30848 Pending removal - field will be replaced wih field Over-Receipt Quantity.';
+            ObsoleteTag = '23.5';
         }
         field(5079230; "BET FN Season"; Code[10])
         {

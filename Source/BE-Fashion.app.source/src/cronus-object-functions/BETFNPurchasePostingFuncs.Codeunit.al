@@ -386,8 +386,6 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         // FN Felder füllen in Purchase Receipt Line (InsertReceiptLine)
         PurchRcptLine_PT."BET FN Warehouse Receipt No" := PostedWhseRcptLine."Whse. Receipt No.";
         PurchRcptLine_PT."BET FN Currency Code Normal" := PurchRcptHeader."Currency Code";
-        PurchRcptLine_PT."BET FN Quantity Overshipped" := PurchLine_PT."BET FN Quantity To Overship";
-        PurchRcptLine_PT."BET FN Quantity To Overship" := 0;
         PurchRcptLine_PT."BET FN Vendor Shipment No" := PurchRcptHeader."Vendor Shipment No.";
         PurchRcptLine_PT."BET FN Posted Whse Rcpt No" := PostedWhseRcptLine."No.";
         PurchRcptLine_PT."BET FN Posted Whse Rcpt Ln No" := PostedWhseRcptLine."Line No.";
@@ -453,6 +451,7 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
 
     end;
 
+    [Obsolete('#30848 Pending removal - field will be replaced with field Over-Receipt Quantity.')]
     procedure FillFNFieldsInPostUpdateOrderLine(var TempPurchaseLine_PTT: Record "Purchase Line" temporary; WhseShip_P: Boolean; WhseReceive_P: Boolean; PurchHeader_PT: Record "Purchase Header")
     begin
         // betera SKe 09.05.2019
@@ -463,6 +462,7 @@ codeunit 5079444 "BET FN Purchase Posting Funcs"
         end;
     end;
 
+    [Obsolete('#30848 Pending removal - field will be replaced with field Over-Receipt Quantity.')]
     procedure OvershipQtyCorrection_FN(var PurchaseHeader_PT: Record "Purchase Header")
     var
         PurchaseLine_LT: Record "Purchase Line";

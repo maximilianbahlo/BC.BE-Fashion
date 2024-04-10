@@ -160,8 +160,6 @@ codeunit 5138687 "BET FN Copy Document Mgt Funcs"
     procedure ClearPurchLineFashionFields_FN(var PurchLine_PT: Record "Purchase Line")
     begin
         // beterna CLI 18.07.19 aus COD6620
-        PurchLine_PT."BET FN Quantity To Overship" := 0;
-        PurchLine_PT."BET FN Quantity Overshipped" := 0;
         PurchLine_PT."BET FN Attached To Order No" := '';
         PurchLine_PT."BET FN Cancel Posting" := false;
         PurchLine_PT."BET FN Canceled" := false;

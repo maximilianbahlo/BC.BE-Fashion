@@ -1158,6 +1158,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
         end;
     end;
 
+    [Obsolete('#30848 Pending removal - field will be replaced wih field Over-Receipt Quantity.')]
     procedure CalcQtyToOvership(var PurchaseLine: Record "Purchase Line"; CallingFieldNo: Integer)
     var
         PurchaseLineFlags_LC: Codeunit "BET FN Purchase Line Flags";

@@ -1864,14 +1864,6 @@ codeunit 5407673 "BET FN Scan Check Mgt"
                         end else begin
                             PurchaseLine.Validate("Return Qty. to Ship", Assignable);
                             QtyToAssign := QtyToAssign - Assignable;
-
-                            // if Overshippment is allowed, modify total quantity and add remaining QtyToAssign to Qty. To Ship
-                            BETFNScanCheckSourceTable.Get(Database::"Purchase Header");
-                            if BETFNScanCheckSourceTable."Allow Overship" then begin
-                                PurchaseLine.Validate("BET FN Quantity To Overship", PurchaseLine."BET FN Quantity To Overship" + QtyToAssign);
-                                PurchaseLine.Validate(Quantity, PurchaseLine.Quantity + QtyToAssign);
-                                QtyToAssign := 0;
-                            end;
                         end;
                         PurchaseLine.Modify();
                     end;

@@ -234,11 +234,21 @@ pageextension 5079402 "BET FN Purchase Order Subp Ext" extends "Purchase Order S
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the Qty. to overship.';
+                Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#30848 Pending removal - field will be replaced with field Over-Receipt Quantity.';
+                ObsoleteTag = '23.5';
             }
             field("BET FN Quantity Overshipped"; Rec."BET FN Quantity Overshipped")
             {
                 ApplicationArea = All;
                 ToolTip = 'Specifies the overshipped quantity.';
+                Visible = false;
+                Enabled = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#30848 Pending removal - field will be replaced with field Over-Receipt Quantity.';
+                ObsoleteTag = '23.5';
             }
         }
 

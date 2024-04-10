@@ -302,10 +302,6 @@ tableextension 5079437 "BET FN Warehouse Rcpt Ln Ext" extends "Warehouse Receipt
                         PurchaseLine_LT.SuspendStatusCheck(true); // replaces SetCallFromWhsReceipt_FN
                         PurchaseLineFlags_LC.SetFashionWHAllowChangeQty(true);
                         // ...beterna CLI 09.08.19
-                        if Abs(Quantity) < Abs(PurchaseLine_LT.Quantity) then
-                            PurchaseLine_LT."BET FN Quantity To Overship" := PurchaseLine_LT."BET FN Quantity To Overship" + (Abs(Quantity) - Abs(PurchaseLine_LT.Quantity))
-                        else
-                            PurchaseLine_LT."BET FN Quantity To Overship" := PurchaseLine_LT."BET FN Quantity To Overship" - (Abs(Quantity) - Abs(PurchaseLine_LT.Quantity));
 
                         PurchaseLineBuffer_LT := PurchaseLine_LT;
                         PurchaseLine_LT.Validate(Quantity, Quantity);
