@@ -153,12 +153,13 @@ page 5079211 "BET FN Lot Card"
                     Caption = 'Create Target Quantity';
                     ToolTip = 'Create Target Quantity';
                     Image = CreateDocument;
+                    Visible = false;
 
                     trigger OnAction()
                     begin
+                        // TODO - Implement action "Create Target Quantity"
                         LotHead_GT.SetRange("Item No.", Rec."Item No.");
                         LotHead_GT.SetRange("Lot Code", Rec."Lot Code");
-                        Report.RunModal(Report::"BET FN Transfer Receipt FN", true, false, LotHead_GT);
                     end;
                 }
                 action("Add New Colours")
@@ -189,6 +190,7 @@ page 5079211 "BET FN Lot Card"
                 }
                 actionref("Create &Target Quantity_Promoted"; "Create &Target Quantity")
                 {
+                    Visible = false;
                 }
             }
         }
