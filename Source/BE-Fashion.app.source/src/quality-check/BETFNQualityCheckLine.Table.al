@@ -116,7 +116,7 @@ table 5407591 "BET FN Quality Check Line"
 
                 TestField("Neg. Adjustment Posted", false);
 
-                if "Qty. Neg. Adjustment" > Quantity then
+                if "Qty. Neg. Adjustment" > Quantity + xRec."Qty. Neg. Adjustment" then
                     Error(NegativeQuantityErr);
 
                 //BEDAV SF 26.07.16...
