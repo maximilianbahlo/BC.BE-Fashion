@@ -226,6 +226,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                             INPRICATLine_LT."BTE Season Code" := CopyStr(EDIMgt_LC.GetNextToken(Line_L, ConstSeparator_L), 1, MaxStrLen(INPRICATLine_LT."BTE Season Code"));
 
                             INPRICATLine_LT."Event No." := INPRICATHeader_LT."Event No.";
+                            OnImportFromFileOnBeforeINPRICATLineInsert(INPRICATLine_LT, Line_L, ConstSeparator_L);
                             INPRICATLine_LT.Insert();
                         end;
                     else begin
@@ -2092,6 +2093,11 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateDirectUnitCostForNewVariantV16(BETFNEDISetup: Record "BET FN EDI Setup"; ItemNo: Code[20]; VariantCode: Code[10]; UOM: Code[10]; CurrencyCode: Code[10]; VendorNo: Code[10]; StartingDate: Date; PurchPrice: Decimal; BETFNSourceType: Enum "BET FN Price List Source Type"; BETFNSourceNo: Code[20]; BETFNSourceLineNo: Integer; BETFNSourceId: Guid; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnImportFromFileOnBeforeINPRICATLineInsert(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; Line: Text[1024]; ConstSeparator: Text[1])
     begin
     end;
 }
