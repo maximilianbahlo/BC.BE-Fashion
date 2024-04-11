@@ -93,6 +93,7 @@ codeunit 5079236 "BET FN Posting Whse Rcpt Qlty"
         ItemJnlLine_PT.TestField("Location Code");
     end;
 
+    [Obsolete('#14899 Pending removal - procedure will be removed.')]
     procedure PostTransferOrder(TransferHeader_PT: Record "Transfer Header")
     var
         TransferOrderWithoutTransfer_LC: Codeunit "BET FN TransfOrd Without Trans";

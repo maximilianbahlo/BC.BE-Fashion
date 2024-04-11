@@ -309,9 +309,9 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
         TransferHeader_LT: Record "Transfer Header";
         PostWhseReceiptQuality_LC: Codeunit "BET FN Posting Whse Rcpt Qlty";
         ConfirmManagement: Codeunit "Confirm Management";
-        PostTransfer_L: Boolean;
+        OpenTransfer_L: Boolean;
         CreateTransferOrderQst: Label 'Do you really want to transfer the remaining quantities from document %1?', Comment = '%1';
-        PostTransferOrderQst: Label 'Post created transfer order immediately?';
+        OpenTransferOrderQst: Label 'Do you want to open created transfer order?';
     begin
         QualityCheckHeader_PT.TestField("Transfer Order QM Qty. Created", false);
         QualityCheckHeader_PT.TestField("QM Released (Yes/No)", true);
@@ -326,8 +326,6 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
         if Page.RunModal(0, Location_LT) <> Action::LookupOK then
             exit;
 
-        PostTransfer_L := ConfirmManagement.GetResponse(PostTransferOrderQst, true);
-
         //Buchen Abgang
         QualityCheckLine_LT.Reset();
         QualityCheckLine_LT.SetRange("Document No.", QualityCheckHeader_PT."No.");
@@ -339,9 +337,10 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
 
         //Erstellen UA
         CreateTransferOrderFromQC(QualityCheckHeader_PT, Location_LT.Code, TransferHeader_LT);
-        //Buchen UA
-        if PostTransfer_L then
-            PostWhseReceiptQuality_LC.PostTransferOrder(TransferHeader_LT);
+
+        OpenTransfer_L := ConfirmManagement.GetResponse(OpenTransferOrderQst, true);
+        if OpenTransfer_L then
+            Page.Run(Page::"Transfer Order", TransferHeader_LT);
     end;
 
     local procedure CreateTransferOrderFromQC(QualityCheckHeader_PT: Record "BET FN Quality Check Header"; ToLocation_P: Code[10]; var TransferHeader_PT: Record "Transfer Header")
@@ -350,11 +349,16 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
         QualityCheckLine_LT: Record "BET FN Quality Check Line";
         QualityCheckSetup_LT: Record "BET FN Quality Check Setup";
         TransferLine_LT: Record "Transfer Line";
+        ToLocation: Record Location;
+        TransferRoute: Record "Transfer Route";
         BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        ErrorInfo: ErrorInfo;
         QtyToTransfer_L: Decimal;
         NextLineNo_L: Integer;
         NoDestinationLocationChosenErr: Label 'No destination location selected.';
         NothingToTransferErr: Label 'There is nothing to transfer.';
+        NoTransferRouteErr: Label 'There is no Transfer Route from Location %1 to Location %2', Comment = '%1; %2';
+        NoTransferRouteTitleErr: Label 'Transfer Route is missing.';
     begin
         if ToLocation_P = '' then
             Error(NoDestinationLocationChosenErr);
@@ -383,6 +387,18 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
                 TransferHeader_PT.Validate("Transfer-from Code", QualityCheckLine_LT."QM Location Code");
                 TransferHeader_PT.Validate("Transfer-to Code", ToLocation_P);
                 TransferHeader_PT.Validate("BET FN General Bus Post Gr", QualityCheckSetup_LT."Quality Check Doc.PostingGroup");
+
+                ToLocation.Get(ToLocation_P);
+                if ToLocation."Require Receive" then
+                    if TransferHeader_PT."In-Transit Code" = '' then begin
+                        ErrorInfo.DataClassification := ErrorInfo.DataClassification::CustomerContent;
+                        ErrorInfo.ErrorType := ErrorInfo.ErrorType::Client;
+                        ErrorInfo.Title := NoTransferRouteTitleErr;
+                        ErrorInfo.Message := StrSubstNo(NoTransferRouteErr, QualityCheckLine_LT."QM Location Code", ToLocation_P);
+                        ErrorInfo.AddAction(TransferRoute.TableCaption(), Codeunit::"BET FN Transfer Header Funcs", 'OpenTransferRoutes');
+                        Error(ErrorInfo);
+                    end;
+
                 TransferHeader_PT.Modify();
             end;
 
@@ -404,6 +420,7 @@ codeunit 5079235 "BET FN Warehouse Rcpt Qlty Mgt"
                     TransferLine_LT.Validate("Item No.", QualityCheckLine_LT."Item No.");
                     TransferLine_LT.Validate("Variant Code", QualityCheckLine_LT."Variant Code");
                     TransferLine_LT.Validate(Quantity, QtyToTransfer_L);
+                    TransferLine_LT.Validate("Qty. to Ship", QtyToTransfer_L);
                     TransferLine_LT."BET FN Source Type" := Database::"BET FN Quality Check Line";
                     TransferLine_LT."BET FN Source No" := QualityCheckLine_LT."Document No.";
                     TransferLine_LT."BET FN Source Line No" := QualityCheckLine_LT."Line No.";
