@@ -39,5 +39,14 @@ codeunit 5407841 "BET FN C442SalesPostPrepmtsEH"
         // [fn-core] Show error if cronus posting codeunit is used without commit.
         SalesPostPrepaymentFunctions_LC.ShowNoSuppressCommitError(CommitIsSuppressed);
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post Prepayments", OnBeforeInvoice, '', false, false)]
+    local procedure OnBeforeInvoice(var Sender: Codeunit "Sales-Post Prepayments"; var SalesHeader: Record "Sales Header"; var Handled: Boolean);
+    var
+        BETFWPrepaymentMgt: Codeunit "BET FN Prepayment Fashion Mgt";
+    begin
+        BETFWPrepaymentMgt.OnBeforeInvoice(SalesHeader, Handled);
+    end;
+
 }
 
