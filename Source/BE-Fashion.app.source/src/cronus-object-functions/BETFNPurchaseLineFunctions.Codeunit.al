@@ -1191,8 +1191,8 @@ codeunit 5079403 "BET FN Purchase Line Functions"
     [Obsolete('#25694 Pending removal - procedure will be removed in future updates.')]
     procedure FillBETFNVendorItemNo(var PurchaseLine: Record "Purchase Line")
     begin
-        if not PurchaseLine.IsTemporary() then
-            PurchaseLine.Validate("BET FN Vendor Item No.", PurchaseLine."Vendor Item No.");
+        // if not PurchaseLine.IsTemporary() then
+        //     PurchaseLine.Validate("BET FN Vendor Item No.", PurchaseLine."Vendor Item No.");
     end;
 
     local procedure GetPurchHeader(var PurchaseLine_PT: Record "Purchase Line"; var PurchHeader_PT: Record "Purchase Header")

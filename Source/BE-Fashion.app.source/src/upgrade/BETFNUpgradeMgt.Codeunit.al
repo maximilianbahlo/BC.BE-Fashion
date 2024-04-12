@@ -141,73 +141,73 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             UpgradeTagMgt.SetUpgradeTag(GetRemoveRestackingCreatedFieldsTag());
         end;
 
-        //Remove Creation fields from Advice
+        // Remove Creation fields from Advice
         if not UpgradeTagMgt.HasUpgradeTag(GetRemoveCreationFieldsFromAdviceTag()) then begin
             RemoveCreationFieldsFromAdvice();
             UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationFieldsFromAdviceTag());
         end;
 
-        //Remove Creation fields from Commission
+        // Remove Creation fields from Commission
         if not UpgradeTagMgt.HasUpgradeTag(GetRemoveCreationFieldsFromCommissionTag()) then begin
             RemoveCreationFieldsFromCommission();
             UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationFieldsFromCommissionTag());
         end;
 
-        //Remove Creation fields from Freight document
+        // Remove Creation fields from Freight document
         if not UpgradeTagMgt.HasUpgradeTag(GetRemoveCreationFieldsFromFreightTag()) then begin
             RemoveCreationFieldsFromFreight();
             UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationFieldsFromFreightTag());
         end;
 
-        //Remove Creation fields from Logistic Correction
+        // Remove Creation fields from Logistic Correction
         if not UpgradeTagMgt.HasUpgradeTag(GetRemoveCreationFieldsFromLogisticCorrectionTag()) then begin
             RemoveCreationFieldsFromLogisticCorrection();
             UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationFieldsFromLogisticCorrectionTag());
         end;
 
-        //Remove Creation fields from Process Chain
+        // Remove Creation fields from Process Chain
         if not UpgradeTagMgt.HasUpgradeTag(GetRemoveCreationFieldsFromProcessChainTag()) then begin
             RemoveCreationFieldsFromProcessChain();
             UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationFieldsFromProcessChainTag());
         end;
 
-        //Remove Creation fields from Package
+        // Remove Creation fields from Package
         if not UpgradeTagMgt.HasUpgradeTag(GetRemoveCreationFieldsFromPackageTag()) then begin
             RemoveCreationFieldsFromPackage();
             UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationFieldsFromPackageTag());
         end;
 
-        //Remove Creation fields from Package Scan
+        // Remove Creation fields from Package Scan
         if not UpgradeTagMgt.HasUpgradeTag(GetRemoveCreationFieldsFromPackageScanTag()) then begin
             RemoveCreationFieldsFromPackageScan();
             UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationFieldsFromPackageScanTag());
         end;
 
-        //Remove Creation fields from Picking Proposal
+        // Remove Creation fields from Picking Proposal
         if not UpgradeTagMgt.HasUpgradeTag(GetRemoveCreationFieldsFromPickingProposalTag()) then begin
             RemoveCreationFieldsFromPickingProposal();
             UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationFieldsFromPickingProposalTag());
         end;
 
-        //Remove Creation fields from Price Management
+        // Remove Creation fields from Price Management
         if not UpgradeTagMgt.HasUpgradeTag(GetRemoveCreationFieldsFromPriceManagementTag()) then begin
             RemoveCreationFieldsFromPriceManagement();
             UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationFieldsFromPriceManagementTag());
         end;
 
-        //Remove Creation fields from Pullback
+        // Remove Creation fields from Pullback
         if not UpgradeTagMgt.HasUpgradeTag(GetRemoveCreationFieldsFromPullbackTag()) then begin
             RemoveCreationFieldsFromPullback();
             UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationFieldsFromPullbackTag());
         end;
 
-        //Remove Creation fields from Quality Check
+        // Remove Creation fields from Quality Check
         if not UpgradeTagMgt.HasUpgradeTag(GetRemoveCreationFieldsFromQualityCheckTag()) then begin
             RemoveCreationFieldsFromQualityCheck();
             UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationFieldsFromQualityCheckTag());
         end;
 
-        //Remove Creation fields from Restacking
+        // Remove Creation fields from Restacking
         if not UpgradeTagMgt.HasUpgradeTag(GetRemoveCreationFieldsFromRestackingTag()) then begin
             RemoveCreationFieldsFromRestacking();
             UpgradeTagMgt.SetUpgradeTag(GetRemoveCreationFieldsFromRestackingTag());
@@ -219,7 +219,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             UpgradeTagMgt.SetUpgradeTag(GetUpdateUseFNProductionHandlingTag());
         end;
 
-        //Update field Vendor Item No
+        // Update field Vendor Item No
         if not UpgradeTagMgt.HasUpgradeTag(GetUpdateFieldVendorItemNoTag()) then begin
             UpdateFieldVendorItemNo();
             UpgradeTagMgt.SetUpgradeTag(GetUpdateFieldVendorItemNoTag());
@@ -241,6 +241,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         if not UpgradeTagMgt.HasUpgradeTag(GetTransferINORDERSLineArchiveTag()) then begin
             TransferINORDERSLineArchive();
             UpgradeTagMgt.SetUpgradeTag(GetTransferINORDERSLineArchiveTag());
+        end;
+
+        // Remove BET FN Vendor Item No. field from Purchase Line
+        if not UpgradeTagMgt.HasUpgradeTag(GetRemoveBETFNVendorItemNoFromPurchLineTag()) then begin
+            RemoveBETFNVendorItemNoFromPurchLine();
+            UpgradeTagMgt.SetUpgradeTag(GetRemoveBETFNVendorItemNoFromPurchLineTag());
         end;
     end;
 
@@ -876,6 +882,22 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         // #29271
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
         exit('Be-Fashion-29271-UpdateFieldVendorItemNo-20240109');
+    end;
+
+    local procedure RemoveBETFNVendorItemNoFromPurchLine()
+    var
+        PurchaseLine: Record "Purchase Line";
+    begin
+        PurchaseLine.LockTable();
+        if not PurchaseLine.IsEmpty() then
+            PurchaseLine.ModifyAll("BET FN Vendor Item No.", '');
+    end;
+
+    local procedure GetRemoveBETFNVendorItemNoFromPurchLineTag(): Code[250]
+    begin
+        // #31309
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-31309-RemoveBETFNVendorItemNoFromPurchLine-20240412');
     end;
     #endregion VendorItemNo50
 
@@ -1568,6 +1590,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetUpdateColourAndItemDescriptionTag());
         PerCompanyUpgradeTags.Add(GetUpdateFieldVendorItemNoTag());
         PerCompanyUpgradeTags.Add(GetTransferINORDERSLineArchiveTag());
+        PerCompanyUpgradeTags.Add(GetRemoveBETFNVendorItemNoFromPurchLineTag());
     end;
 
 }
