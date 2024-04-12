@@ -37,7 +37,8 @@ codeunit 5407812 "BET FN T27ItemEH"
         BETFNItemDescSyncMgt: Codeunit "BET FN Item Desc Sync Mgt";
     begin
         // [item-desc-sync]
-        BETFNItemDescSyncMgt.CopyDescriptionToItemVariant(Rec, xRec, CurrFieldNo);
+        if not Rec.IsTemporary() then
+            BETFNItemDescSyncMgt.CopyDescriptionToItemVariant(Rec, xRec, CurrFieldNo);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Item, OnAfterValidateEvent, 'Description 2', false, false)]
@@ -46,7 +47,8 @@ codeunit 5407812 "BET FN T27ItemEH"
         BETFNItemDescSyncMgt: Codeunit "BET FN Item Desc Sync Mgt";
     begin
         // [item-desc-sync]
-        BETFNItemDescSyncMgt.CopyDescription2ToItemVariant(Rec, xRec, CurrFieldNo);
+        if not Rec.IsTemporary() then
+            BETFNItemDescSyncMgt.CopyDescription2ToItemVariant(Rec, xRec, CurrFieldNo);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::Item, OnAfterValidateEvent, 'Vendor Item No.', false, false)]

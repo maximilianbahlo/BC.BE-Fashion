@@ -14,7 +14,7 @@ codeunit 5079270 "BET FN Item Desc Sync Mgt"
     var
         ItemVariant: Record "Item Variant";
     begin
-        if (Item.Description <> xItem.Description) then begin
+        if (Item.Description <> xItem.Description) and (not IsNullGuid(Item.SystemId)) then begin
             ItemVariant.SetCurrentKey("Item Id", "Code");
             ItemVariant.SetRange("Item Id", Item.SystemId);
             ItemVariant.SetRange("BET FN Manual Description", false);
@@ -30,7 +30,7 @@ codeunit 5079270 "BET FN Item Desc Sync Mgt"
     var
         ItemVariant: Record "Item Variant";
     begin
-        if (Item."Description 2" <> xItem."Description 2") then begin
+        if (Item."Description 2" <> xItem."Description 2") and (not IsNullGuid(Item.SystemId)) then begin
             ItemVariant.SetCurrentKey("Item Id", "Code");
             ItemVariant.SetRange("Item Id", Item.SystemId);
             ItemVariant.SetRange("BET FN Manual Description 2", false);
