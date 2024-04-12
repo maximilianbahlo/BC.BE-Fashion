@@ -403,7 +403,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             INPRICATLine_PT."Has Error" := true;
             EDIMgt_LC.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", INPRICATLine_PT."Document No.", INPRICATLine_PT."Line No.",
                                                 EDIErrorCodesSetup_LT."No Internal Participant", ErrorText_L, INPRICATLine_PT.FieldCaption("GLN Vendor"));
-
+            
             INPRICATLine_PT.Modify();
             exit(not INPRICATLine_PT."Has Error");
         end;
@@ -564,6 +564,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         if DateBuffer_L <> 0D then
             INPRICATLine_PT."Latest Delivery Date (int.)" := DateBuffer_L;
 
+        OnCheckINPRICATLineBeforePRICATLineModify(INPRICATHeader_PT, INPRICATLine_PT);
         INPRICATLine_PT.Modify();
         exit(not INPRICATLine_PT."Has Error");
 
@@ -2098,6 +2099,11 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnImportFromFileOnBeforeINPRICATLineInsert(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; Line: Text[1024]; ConstSeparator: Text[1])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnCheckINPRICATLineBeforePRICATLineModify(var BETFNINPRICATHeader: Record "BET FN IN PRICAT Header"; var BETFNINPRICATLine: Record "BET FN IN PRICAT Line")
     begin
     end;
 }
