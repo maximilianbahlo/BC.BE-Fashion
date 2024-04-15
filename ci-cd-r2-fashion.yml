@@ -9,7 +9,7 @@ resources:
     ref: master
 
 pool:
-  name: DEV.MMI.SC
+  name: DEV.SC.PS7
   timeoutInMinutes: 180
   cancelTimeoutInMinutes: 30
 
