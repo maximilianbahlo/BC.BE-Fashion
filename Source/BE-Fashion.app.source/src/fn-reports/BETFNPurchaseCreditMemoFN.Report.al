@@ -244,6 +244,12 @@ report 5079406 "BET FN Purchase Credit Memo FN"
                     column(UseEpostLayout; UseEpostLayout_G)
                     {
                     }
+                    column(FooterPicture; TempTenantMediaFooter_GTT.Content)
+                    {
+                    }
+                    column(UseFooterPicture; UseFooterPicture)
+                    {
+                    }
                 }
                 dataitem(DimensionLoop1; "Integer")
                 {
@@ -1807,11 +1813,14 @@ report 5079406 "BET FN Purchase Credit Memo FN"
         if PrintLogo_G then
             CompanyInfo.CalcFields(Picture);
         // ... FN TB 11.07.14
+
+        CurrReportNo := Report::"BET FN Purchase Credit Memo FN";
     end;
 
     var
         TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
         TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
+        TempTenantMediaFooter_GTT: Record "Tenant Media" temporary;
         CompanyInfo: Record "Company Information";
         CurrExchRate: Record "Currency Exchange Rate";
         DimSetEntry1: Record "Dimension Set Entry";
@@ -1850,6 +1859,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
         PrintThirdMatrixLine_G: Boolean;
         ShowInternalInfo: Boolean;
         UseEpostLayout_G: Boolean;
+        UseFooterPicture: Boolean;
         CurrencyCode_G: Code[10];
         SizeFromComment_G: Code[10];
         ReportItemNo_G: Code[20];
@@ -1862,6 +1872,7 @@ report 5079406 "BET FN Purchase Credit Memo FN"
         TotalSubTotal: Decimal;
         VALVATAmountLCY: Decimal;
         VALVATBaseLCY: Decimal;
+        CurrReportNo: Integer;
         NoOfCopies: Integer;
         NoOfLoops: Integer;
         AmountCaptionLbl: Label 'Amount';
@@ -1901,6 +1912,8 @@ report 5079406 "BET FN Purchase Credit Memo FN"
         VATCaptionLbl: Label 'VAT %';
         VATIdentifierCaptionLbl: Label 'VAT Identifier';
         VATRegNoCaptionLbl: Label 'VAT Registration No.';
+        RegNoCaptionLbl: Label 'Registration No.';
+        ReturnOrderNoLbl: Label 'Return Order No.';
         YourRefLbl: Label 'Your Reference';
         RegNoText: Text[20];
         AllowInvDiscount: Text[30];
@@ -2005,19 +2018,27 @@ report 5079406 "BET FN Purchase Credit Memo FN"
     end;
 
     local procedure FormatDocumentFields(PurchCrMemoHdr_PT: Record "Purch. Cr. Memo Hdr.")
+    var
+        BETFNDocumentFooterSetup: Record "BET FN Document Footer Setup";
+        CurrPurchPersText: Text[50];
+        CurrCaption: Text[80];
     begin
         FashionLayoutMgt_GC.SetTotalLabels(PurchCrMemoHdr_PT."Currency Code", TotalText, TotalInclVATText, TotalExclVATText, CurrencyCode_G);
-        FashionLayoutMgt_GC.SetPurchaser(SalesPurchPerson, PurchCrMemoHdr_PT."Purchaser Code", PurchaserText);
-        FashionLayoutMgt_GC.GetFooterFromPurchCrMemo(Report::"BET FN Purchase Credit Memo FN", PurchCrMemoHdr_PT, FooterArray_G);
+        FashionLayoutMgt_GC.SetPurchaser(SalesPurchPerson, PurchCrMemoHdr_PT."Purchaser Code", CurrPurchPersText);
+        PurchaserText := CopyStr(CurrPurchPersText, 1, maxstrlen(PurchaserText));
+        
+        FashionLayoutMgt_GC.GetDocumentFooterAsArrayOrPicture(CurrReportNo, PurchCrMemoHdr_PT."Language Code", PurchCrMemoHdr_PT."Buy-from Country/Region Code", FooterArray_G, TempTenantMediaFooter_GTT);
 
-        AppliedToText := FormatDocument.SetText(PurchCrMemoHdr_PT."Applies-to Doc. No." <> '',
-                                                Format(StrSubstNo(AppliesToLbl, Format(PurchCrMemoHdr_PT."Applies-to Doc. Type"), PurchCrMemoHdr_PT."Applies-to Doc. No.")));
+        CurrCaption := Format(StrSubstNo(AppliesToLbl, Format(PurchCrMemoHdr_PT."Applies-to Doc. Type"), PurchCrMemoHdr_PT."Applies-to Doc. No."));
+        AppliedToText := CopyStr(FormatDocument.SetText(PurchCrMemoHdr_PT."Applies-to Doc. No." <> '', CurrCaption), 1, MaxStrLen(AppliedToText));
         ReferenceText := FormatDocument.SetText(PurchCrMemoHdr_PT."Your Reference" <> '', YourRefLbl);
-        VATNoText := FormatDocument.SetText(PurchCrMemoHdr_PT."VAT Registration No." <> '', PurchCrMemoHdr_PT.FieldCaption(PurchCrMemoHdr_PT."VAT Registration No."));
-        RegNoText := FormatDocument.SetText(PurchCrMemoHdr_PT."Registration No." <> '', PurchCrMemoHdr_PT.FieldCaption(PurchCrMemoHdr_PT."Registration No."));
-        ReturnOrderNoText := FormatDocument.SetText(PurchCrMemoHdr_PT."Return Order No." <> '', PurchCrMemoHdr_PT.FieldCaption(PurchCrMemoHdr_PT."Return Order No."));
-        CopyText := FormatDocument.SetText(PurchCrMemoHdr_PT."No. Printed" > 0, CopyLbl);
+        VATNoText := FormatDocument.SetText(PurchCrMemoHdr_PT."VAT Registration No." <> '', VATRegNoCaptionLbl);
+        RegNoText := CopyStr(FormatDocument.SetText(PurchCrMemoHdr_PT."Registration No." <> '', RegNoCaptionLbl), 1, MaxStrLen(RegNoText));
+        ReturnOrderNoText := CopyStr(FormatDocument.SetText(PurchCrMemoHdr_PT."Return Order No." <> '', ReturnOrderNoLbl), 1, MaxStrLen(ReturnOrderNoText));
+        CopyText := CopyStr(FormatDocument.SetText(PurchCrMemoHdr_PT."No. Printed" > 0, CopyLbl), 1, MaxStrLen(CopyText));
 
+        if FashionLayoutMgt_GC.GetDocumentFooterSetup(CurrReportNo, PurchCrMemoHdr_PT."Language Code", PurchCrMemoHdr_PT."Buy-from Country/Region Code", BETFNDocumentFooterSetup) then
+            UseFooterPicture := BETFNDocumentFooterSetup.Type = BETFNDocumentFooterSetup.Type::Picture;
     end;
 }
 

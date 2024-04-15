@@ -273,6 +273,12 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
                     column(UseEpostLayout; UseEpostLayout_G)
                     {
                     }
+                    column(FooterPicture; TempTenantMediaFooter_GTT.Content)
+                    {
+                    }
+                    column(UseFooterPicture; UseFooterPicture)
+                    {
+                    }
                 }
                 dataitem(DimensionLoop1; "Integer")
                 {
@@ -2529,6 +2535,8 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
         //      end;
         //  end;
         // ... FN TB 20.05.14
+
+        CurrReportNo := Report::"BET FN Sales Order Cnfrmn FN";
     end;
 
     var
@@ -2537,6 +2545,7 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
         FashionSetup_GT: Record "BET FN Fashion Setup";
         TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
         TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
+        TempTenantMediaFooter_GTT: Record "Tenant Media" temporary;
         CompanyInfo: Record "Company Information";
         CompanyInfo1: Record "Company Information";
         CompanyInfo2: Record "Company Information";
@@ -2597,6 +2606,7 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
         ShowShipmentDate: Boolean;
         ShowShippingAddr: Boolean;
         UseEpostLayout_G: Boolean;
+        UseFooterPicture: Boolean;
         CurrencyCode_G: Code[10];
         ReportNo_G: Code[20];
         NNC_PmtDiscOnVAT: Decimal;
@@ -2621,6 +2631,7 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
         VATBaseAmount: Decimal;
         VATDiscountAmount: Decimal;
         CancelledPosNo_G: Integer;
+        CurrReportNo: Integer;
         NoOfCopies: Integer;
         NoOfLoops: Integer;
         AmountCaptionLbl: Label 'Amount';
@@ -2749,21 +2760,28 @@ report 5079400 "BET FN Sales Order Cnfrmn FN"
     end;
 
     local procedure FormatDocumentFields(SalesHeader: Record "Sales Header")
+    var
+        BETFNDocumentFooterSetup: Record "BET FN Document Footer Setup";
+        CurrSalesPersText: Text[50];
     begin
         FashionLayoutMgt_GC.SetTotalLabels(SalesHeader."Currency Code", TotalText, TotalInclVATText, TotalExclVATText, CurrencyCode_G);
-        FashionLayoutMgt_GC.SetSalesPerson(SalesPurchPerson, SalesHeader."Salesperson Code", SalesPersonText);
+        FashionLayoutMgt_GC.SetSalesPerson(SalesPurchPerson, SalesHeader."Salesperson Code", CurrSalesPersText);
+        SalesPersonText := CopyStr(CurrSalesPersText, 1, maxstrlen(SalesPersonText));
+
         GetSalesPersonData(SalesPurchPerson);
         FormatDocument.SetPaymentTerms(PaymentTerms, SalesHeader."Payment Terms Code", SalesHeader."Language Code");
         FormatDocument.SetPaymentTerms(PrepmtPaymentTerms, SalesHeader."Prepmt. Payment Terms Code", SalesHeader."Language Code");
         FormatDocument.SetShipmentMethod(ShipmentMethod, SalesHeader."Shipment Method Code", SalesHeader."Language Code");
-        //beterna LS 05.06.2018
-        FashionLayoutMgt_GC.GetFooterFromSalesHeader(Report::"BET FN Sales Order Cnfrmn FN", "Sales Header", FooterArray_G);
+        
+        FashionLayoutMgt_GC.GetDocumentFooterAsArrayOrPicture(CurrReportNo, SalesHeader."Language Code", SalesHeader."Sell-to Country/Region Code", FooterArray_G, TempTenantMediaFooter_GTT);
 
         VATNoText := FormatDocument.SetText(SalesHeader."VAT Registration No." <> '', VatRegistrationNoLbl);
         ReferenceText := FormatDocument.SetText(SalesHeader."Your Reference" <> '', YourReferenceLbl);
-        ExternalDocumentNoCaption_G := FormatDocument.SetText(SalesHeader."External Document No." <> '', ExtDocNoLbl);
-        CopyText := FormatDocument.SetText(SalesHeader."No. Printed" <> 0, CopyLbl);
+        ExternalDocumentNoCaption_G := CopyStr(FormatDocument.SetText(SalesHeader."External Document No." <> '', ExtDocNoLbl), 1, MaxStrLen(ExternalDocumentNoCaption_G));
+        CopyText := CopyStr(FormatDocument.SetText(SalesHeader."No. Printed" <> 0, CopyLbl), 1, MaxStrLen(CopyText));
 
+        if FashionLayoutMgt_GC.GetDocumentFooterSetup(CurrReportNo, SalesHeader."Language Code", SalesHeader."Sell-to Country/Region Code", BETFNDocumentFooterSetup) then
+            UseFooterPicture := BETFNDocumentFooterSetup.Type = BETFNDocumentFooterSetup.Type::Picture;
     end;
 
     local procedure GetSalesPersonData(Salesperson: Record "Salesperson/Purchaser")

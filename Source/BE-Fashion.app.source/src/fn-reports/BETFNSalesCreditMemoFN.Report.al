@@ -442,6 +442,12 @@ report 5079403 "BET FN Sales Credit Memo FN"
                     column(UseEpostLayout; UseEpostLayout_G)
                     {
                     }
+                    column(FooterPicture; TempTenantMediaFooter_GTT.Content)
+                    {
+                    }
+                    column(UseFooterPicture; UseFooterPicture)
+                    {
+                    }
                 }
                 dataitem(DimensionLoop1; "Integer")
                 {
@@ -1981,10 +1987,12 @@ report 5079403 "BET FN Sales Credit Memo FN"
         //      end;
         //  end;
         // // ... FN TB 01.07.14
+
+        CurrReportNo := Report::"BET FN Sales Credit Memo FN";
     end;
 
     var
-
+        TempTenantMediaFooter_GTT: Record "Tenant Media" temporary;
         TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
         TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
         TempTariffNoContainer_GTT: Record "BET FN Print Matrix Container" temporary;
@@ -2035,6 +2043,7 @@ report 5079403 "BET FN Sales Credit Memo FN"
         ShowInternalInfo: Boolean;
         ShowShippingAddr: Boolean;
         UseEpostLayout_G: Boolean;
+        UseFooterPicture: Boolean;
         CurrencyCode_G: Code[10];
         ReportNo_G: Code[20];
         PostedReceiptDate: Date;
@@ -2046,6 +2055,7 @@ report 5079403 "BET FN Sales Credit Memo FN"
         TotalQty_G: Decimal;
         VALVATAmountLCY: Decimal;
         VALVATBaseLCY: Decimal;
+        CurrReportNo: Integer;
         FirstValueEntryNo: Integer;
         NextEntryNo: Integer;
         NoOfCopies: Integer;
@@ -2342,19 +2352,27 @@ report 5079403 "BET FN Sales Credit Memo FN"
     end;
 
     local procedure FormatDocumentFields(SalesCrMemoHeader: Record "Sales Cr.Memo Header")
+    var
+        BETFNDocumentFooterSetup: Record "BET FN Document Footer Setup";
+        CurrSalesPersText: Text[50];
+        CurrCaption: Text[80];
     begin
         FashionLayoutMgt_GC.SetTotalLabels(SalesCrMemoHeader."Currency Code", TotalText, TotalInclVATText, TotalExclVATText, CurrencyCode_G);
-        FashionLayoutMgt_GC.SetSalesPerson(SalesPurchPerson, SalesCrMemoHeader."Salesperson Code", SalesPersonText);
-        FashionLayoutMgt_GC.GetFooterFromSalesCrMemo(Report::"BET FN Sales Credit Memo FN", SalesCrMemoHeader, FooterArray_G);
+        FashionLayoutMgt_GC.SetSalesPerson(SalesPurchPerson, SalesCrMemoHeader."Salesperson Code", CurrSalesPersText);
+        SalesPersonText := CopyStr(CurrSalesPersText, 1, maxstrlen(SalesPersonText));
+        
+        FashionLayoutMgt_GC.GetDocumentFooterAsArrayOrPicture(CurrReportNo, SalesCrMemoHeader."Language Code", SalesCrMemoHeader."Sell-to Country/Region Code", FooterArray_G, TempTenantMediaFooter_GTT);
+
         GetSalesPersonData(SalesPurchPerson);
         ReturnOrderNoText := FormatDocument.SetText(SalesCrMemoHeader."Return Order No." <> '', ReturnOrderNoLbl);
         ReferenceText := FormatDocument.SetText(SalesCrMemoHeader."Your Reference" <> '', YourRefLbl);
         VATNoText := FormatDocument.SetText(SalesCrMemoHeader."VAT Registration No." <> '', VatRegNoLbl);
-        AppliedToText := FormatDocument.SetText(SalesCrMemoHeader."Applies-to Doc. No." <> '',
-                                                Format(StrSubstNo(AppliesToLbl, Format(SalesCrMemoHeader."Applies-to Doc. Type"),
-                                                SalesCrMemoHeader."Applies-to Doc. No.")));
-        CopyText := FormatDocument.SetText(SalesCrMemoHeader."No. Printed" <> 0, CopyLbl);
+        CurrCaption := Format(StrSubstNo(AppliesToLbl, Format(SalesCrMemoHeader."Applies-to Doc. Type"), SalesCrMemoHeader."Applies-to Doc. No."));
+        AppliedToText := CopyStr(FormatDocument.SetText(SalesCrMemoHeader."Applies-to Doc. No." <> '', CurrCaption), 1, MaxStrLen(AppliedToText));
+        CopyText := CopyStr(FormatDocument.SetText(SalesCrMemoHeader."No. Printed" <> 0, CopyLbl), 1, MaxStrLen(CopyText));
 
+        if FashionLayoutMgt_GC.GetDocumentFooterSetup(CurrReportNo, SalesCrMemoHeader."Language Code", SalesCrMemoHeader."Sell-to Country/Region Code", BETFNDocumentFooterSetup) then
+            UseFooterPicture := BETFNDocumentFooterSetup.Type = BETFNDocumentFooterSetup.Type::Picture;
     end;
 
     local procedure GetSalesPersonData(Salesperson: Record "Salesperson/Purchaser")

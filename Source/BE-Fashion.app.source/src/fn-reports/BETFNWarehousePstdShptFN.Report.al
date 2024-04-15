@@ -204,6 +204,12 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
                 column(UseEpostLayout; UseEpostLayout_G)
                 {
                 }
+                column(FooterPicture; TempTenantMediaFooter_GTT.Content)
+                {
+                }
+                column(UseFooterPicture; UseFooterPicture)
+                {
+                }
             }
             dataitem("Posted Whse. Shipment Line"; "Posted Whse. Shipment Line")
             {
@@ -1035,11 +1041,14 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
 
         //beterna LS 21.06.2018 verschoben nach FormatAddressFields
         //FormatAddress_GC.Company(CompAddr_G,CompanyInformation_GT);
+        
+        CurrReportNo := Report::"BET FN Warehouse Pstd Shpt FN";
     end;
 
     var
         TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
         TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
+        TempTenantMediaFooter_GTT: Record "Tenant Media" temporary;
         CompanyInformation_GT: Record "Company Information";
         Customer_GT: Record Customer;
         Item_GT: Record Item;
@@ -1066,12 +1075,14 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
         PrintThirdMatrixLine_G: Boolean;
         ShowPrintLogo_G: Boolean;
         UseEpostLayout_G: Boolean;
+        UseFooterPicture: Boolean;
         CountryCode_G: Code[10];
         LanguageCode_G: Code[10];
         DestinationNo: Code[20];
         ReportNo_G: Code[20];
         TotalAmount_G: Decimal;
         TotalQty_G: Decimal;
+        CurrReportNo: Integer;
         ColourLbl: Label 'Colour';
         CurrReportPAGENOCaptionLbl: Label 'Page';
         CustomerNoLbl: Label 'Customer No.';
@@ -1132,16 +1143,33 @@ report 5079413 "BET FN Warehouse Pstd Shpt FN"
     end;
 
     local procedure FormatDocumentFields(PostedWhseShipmentHeader_PT: Record "Posted Whse. Shipment Header")
+    var
+        BETFNDocumentFooterSetup: Record "BET FN Document Footer Setup";
+        Customer_LT: Record Customer;
+        Vendor_LT: Record Vendor;
+        LanguageCode_L: Code[10];
     begin
-        FashionLayoutMgt_GC.GetFooterFromPostedWhseShipment(Report::"BET FN Warehouse Pstd Shpt FN",
-                                                    PostedWhseShipmentHeader_PT, FooterArray_G);
-        ShipmentMethodCaption_G := FormatDocument_GC.SetText(ShipmentMethod_GT.Get(PostedWhseShipmentHeader_PT."Shipment Method Code"), ShipmentMethodLbl);
+        Clear(LanguageCode_L);
+        case PostedWhseShipmentHeader_PT."BET FN Destination Type" of
+            PostedWhseShipmentHeader_PT."BET FN Destination Type"::Customer:
+                if Customer_LT.Get(PostedWhseShipmentHeader_PT."BET FN Destination No") then
+                    LanguageCode_L := Customer_LT."Language Code";
+            PostedWhseShipmentHeader_PT."BET FN Destination Type"::Vendor:
+                if Vendor_LT.Get(PostedWhseShipmentHeader_PT."BET FN Destination No") then
+                    LanguageCode_L := Vendor_LT."Language Code";
+        end;
+        
+        FashionLayoutMgt_GC.GetDocumentFooterAsArrayOrPicture(CurrReportNo, LanguageCode_L, PostedWhseShipmentHeader_PT."BET FN Ship To Cntry Rgn Code", FooterArray_G, TempTenantMediaFooter_GTT);
+
+        ShipmentMethodCaption_G := CopyStr(FormatDocument_GC.SetText(ShipmentMethod_GT.Get(PostedWhseShipmentHeader_PT."Shipment Method Code"), ShipmentMethodLbl), 1, MaxStrLen(ShipmentMethodCaption_G));
         FormatDocument_GC.SetShipmentMethod(ShipmentMethod_GT, PostedWhseShipmentHeader_PT."Shipment Method Code", LanguageCode_G);
 
-        UnitPriceCaption_G := FormatDocument_GC.SetText(PrintPrices_G, PriceLbl);
-        SuggestedUnitPriceCaption_G := FormatDocument_GC.SetText(PrintPrices_G, SuggRetPriceLbl);
-        TotalAmountCaption_G := FormatDocument_GC.SetText(PrintPrices_G, TotalValueLbl);
+        UnitPriceCaption_G := CopyStr(FormatDocument_GC.SetText(PrintPrices_G, PriceLbl), 1, MaxStrLen(UnitPriceCaption_G));
+        SuggestedUnitPriceCaption_G := CopyStr(FormatDocument_GC.SetText(PrintPrices_G, SuggRetPriceLbl), 1, MaxStrLen(SuggestedUnitPriceCaption_G));
+        TotalAmountCaption_G := CopyStr(FormatDocument_GC.SetText(PrintPrices_G, TotalValueLbl), 1, MaxStrLen(TotalAmountCaption_G));
 
+        if FashionLayoutMgt_GC.GetDocumentFooterSetup(CurrReportNo, LanguageCode_L, PostedWhseShipmentHeader_PT."BET FN Ship To Cntry Rgn Code", BETFNDocumentFooterSetup) then
+            UseFooterPicture := BETFNDocumentFooterSetup.Type = BETFNDocumentFooterSetup.Type::Picture;
     end;
 }
 

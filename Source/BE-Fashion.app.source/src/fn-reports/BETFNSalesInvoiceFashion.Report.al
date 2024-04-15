@@ -499,6 +499,12 @@ report 5079401 "BET FN Sales Invoice Fashion"
                     column(UseEpostLayout; UseEpostLayout_G)
                     {
                     }
+                    column(FooterPicture; TempTenantMediaFooter_GTT.Content)
+                    {
+                    }
+                    column(UseFooterPicture; UseFooterPicture)
+                    {
+                    }
                     column(AmountCaption; AmountCaptionLbl)
                     {
                     }
@@ -2551,6 +2557,8 @@ report 5079401 "BET FN Sales Invoice Fashion"
 
         if not CurrReport.UseRequestPage() then
             InitLogInteraction();
+
+        CurrReportNo := Report::"BET FN Sales Invoice Fashion";
     end;
 
     var
@@ -2558,6 +2566,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
         TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
         TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
         TempTariffNoBuffer_GTT: Record "BET FN Print Matrix Container" temporary;
+        TempTenantMediaFooter_GTT: Record "Tenant Media" temporary;
         CompanyInfo: Record "Company Information";
         CompanyInfo1: Record "Company Information";
         CompanyInfo2: Record "Company Information";
@@ -2612,6 +2621,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
         ShowPrintCompanyLogo_G: Boolean;
         ShowShippingAddr: Boolean;
         UseEpostLayout_G: Boolean;
+        UseFooterPicture: Boolean;
         CurrencyCode_G: Code[10];
         ReportNo_G: Code[20];
         DueDate_G: Date;
@@ -2637,6 +2647,7 @@ report 5079401 "BET FN Sales Invoice Fashion"
         TotalSubTotal: Decimal;
         VALVATAmountLCY: Decimal;
         VALVATBaseLCY: Decimal;
+        CurrReportNo: Integer;
         FirstValueEntryNo: Integer;
         LastLine_PaymentTerms_G: Integer;
         NextEntryNo: Integer;
@@ -2930,19 +2941,28 @@ report 5079401 "BET FN Sales Invoice Fashion"
     end;
 
     local procedure FormatDocumentFields(SalesInvoiceHeader: Record "Sales Invoice Header")
+    var
+        BETFNDocumentFooterSetup: Record "BET FN Document Footer Setup";
+        CurrSalesPersText: Text[50];
+        CurrCaption: Text[80];
     begin
         FashionLayoutMgt_GC.SetTotalLabels(SalesInvoiceHeader."Currency Code", TotalText, TotalInclVATText, TotalExclVATText, CurrencyCode_G);
-        FashionLayoutMgt_GC.SetSalesPerson(SalesPurchPerson, SalesInvoiceHeader."Salesperson Code", SalesPersonText);
+        FashionLayoutMgt_GC.SetSalesPerson(SalesPurchPerson, SalesInvoiceHeader."Salesperson Code", CurrSalesPersText);
+        SalesPersonText := CopyStr(CurrSalesPersText, 1, maxstrlen(SalesPersonText));
+                
         FormatDocument.SetPaymentTerms(PaymentTerms, SalesInvoiceHeader."Payment Terms Code", SalesInvoiceHeader."Language Code");
         FormatDocument.SetShipmentMethod(ShipmentMethod, SalesInvoiceHeader."Shipment Method Code", SalesInvoiceHeader."Language Code");
-        FashionLayoutMgt_GC.GetFooterFromSalesInvoice(Report::"BET FN Sales Invoice Fashion", SalesInvoiceHeader, FooterArray_G);
+        
+        FashionLayoutMgt_GC.GetDocumentFooterAsArrayOrPicture(CurrReportNo, SalesInvoiceHeader."Language Code", SalesInvoiceHeader."Sell-to Country/Region Code", FooterArray_G, TempTenantMediaFooter_GTT);
 
         OrderNoText := FormatDocument.SetText(SalesInvoiceHeader."Order No." <> '', OrderNoLbl);
         ReferenceText := FormatDocument.SetText(SalesInvoiceHeader."Your Reference" <> '', YourRefLbl);
         VATNoText := FormatDocument.SetText(SalesInvoiceHeader."VAT Registration No." <> '', VatRegNoLbl);
-        ExternalDocumentNoCaption_G := FormatDocument.SetText(SalesInvoiceHeader."External Document No." <> '', ExtDocNoLbl);
-        CopyText := FormatDocument.SetText(SalesInvoiceHeader."No. Printed" <> 0, CopyLbl);
+        ExternalDocumentNoCaption_G := CopyStr(FormatDocument.SetText(SalesInvoiceHeader."External Document No." <> '', ExtDocNoLbl), 1, MaxStrLen(ExternalDocumentNoCaption_G));
+        CopyText := CopyStr(FormatDocument.SetText(SalesInvoiceHeader."No. Printed" <> 0, CopyLbl), 1, MaxStrLen(CopyText));
 
+        if FashionLayoutMgt_GC.GetDocumentFooterSetup(CurrReportNo, SalesInvoiceHeader."Language Code", SalesInvoiceHeader."Sell-to Country/Region Code", BETFNDocumentFooterSetup) then
+            UseFooterPicture := BETFNDocumentFooterSetup.Type = BETFNDocumentFooterSetup.Type::Picture;
     end;
 
     local procedure FormatAddressFields(SalesInvoiceHeader: Record "Sales Invoice Header")

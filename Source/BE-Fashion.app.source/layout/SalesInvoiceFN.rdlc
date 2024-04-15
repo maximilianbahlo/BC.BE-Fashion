@@ -7,6 +7,7 @@
         <DataProvider>SQL</DataProvider>
         <ConnectString />
       </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
       <rd:DataSourceID>12d81108-9a70-43c5-b4f9-3ae744c8faa7</rd:DataSourceID>
     </DataSource>
   </DataSources>
@@ -34133,6 +34134,22 @@ Fields!Footer_4_4.Value &amp; Chr(177),1)</Hidden>
                 <VerticalAlign>Middle</VerticalAlign>
               </Style>
             </Textbox>
+            <Image Name="Footer_Img">
+              <Source>Database</Source>
+              <Value>=First(Fields!FooterPicture.Value, "DataSet_Result")</Value>
+              <MIMEType>image/png</MIMEType>
+              <Sizing>Fit</Sizing>
+              <Top>0.01246cm</Top>
+              <Left>0.17133cm</Left>
+              <Height>1.68826cm</Height>
+              <Width>17.64734cm</Width>
+              <ZIndex>16</ZIndex>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+              </Style>
+            </Image>
           </ReportItems>
           <Style>
             <Border>
@@ -34655,6 +34672,12 @@ End Function</Code>
         </Field>
         <Field Name="UseEpostLayout">
           <DataField>UseEpostLayout</DataField>
+        </Field>
+        <Field Name="FooterPicture">
+          <DataField>FooterPicture</DataField>
+        </Field>
+        <Field Name="UseFooterPicture">
+          <DataField>UseFooterPicture</DataField>
         </Field>
         <Field Name="AmountCaption">
           <DataField>AmountCaption</DataField>

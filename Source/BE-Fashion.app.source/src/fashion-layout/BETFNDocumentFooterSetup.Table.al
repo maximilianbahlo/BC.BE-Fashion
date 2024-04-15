@@ -33,6 +33,21 @@ table 5407827 "BET FN Document Footer Setup"
             OptionMembers = Matrix,Picture;
             OptionCaption = 'Matrix,Picture';
         }
+        field(5; "Picture MS"; Media)
+        {
+            Caption = 'Picture';
+            DataClassification = CustomerContent;
+        }
+        field(6; "Picture Updated"; DateTime)
+        {
+            Caption = 'Picture Updated';
+            DataClassification = CustomerContent;
+        }
+        field(7; "Picture Exists"; Boolean)
+        {
+            Caption = 'Picture Exists';
+            DataClassification = CustomerContent;
+        }
         field(10; "Footer Column 1 Row 1"; Text[50])
         {
             Caption = 'Footer Column 1 Row 1';

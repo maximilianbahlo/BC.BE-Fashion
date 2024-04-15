@@ -133,6 +133,44 @@ page 5407827 "BET FN Document Foo Setup Crd"
                     }
                 }
             }
+            group("Picture")
+            {
+                Caption = 'Picture';
+
+                field("Picture MS"; Rec."Picture MS")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Picture field.';
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.SaveRecord();
+                    end;
+                }
+                field("Picture Updated"; Rec."Picture Updated")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Picture Updated field.';
+                    Editable = false;
+                }
+                field("Picture Exists"; Rec."Picture Exists")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the value of the Picture Exists field.';
+                    Editable = false;
+                }
+            }
+            group("PictureResult")
+            {
+                Caption = 'Picture Preview';
+                Visible = (Rec.type = Rec.type::Picture);
+                part("Preview"; "BET FN Document Foo Set Prev")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                    SubPageLink = "Report ID" = field("Report ID"), "Language Code" = field("Language Code"), "Country/Region Code" = field("Country/Region Code");
+                }
+            }
         }
         area(FactBoxes)
         {
@@ -147,6 +185,50 @@ page 5407827 "BET FN Document Foo Setup Crd"
 
     actions
     {
+        area(Processing)
+        {
+            action("Upload Footer Picture")
+            {
+                ApplicationArea = All;
+                Caption = 'Upload Footer Picture';
+                Ellipsis = true;
+                Image = Import;
+                ToolTip = 'Upload Footer Picture.';
+
+                trigger OnAction()
+                var
+                    BETFNFashionLayoutMgt: Codeunit "BET FN Fashion Layout Mgt";
+                begin
+                    BETFNFashionLayoutMgt.UploadFileEx(Rec);
+                    CurrPage.Update();
+                end;
+            }
+            action("Delete Footer Picture")
+            {
+                ApplicationArea = All;
+                Caption = 'Delete Footer Picture';
+                Ellipsis = true;
+                Image = Delete;
+                ToolTip = 'Delete Footer Picture.';
+
+                trigger OnAction()
+                var
+                    BETFNFashionLayoutMgt: Codeunit "BET FN Fashion Layout Mgt";
+                begin
+                    BETFNFashionLayoutMgt.DeleteMedia(Rec);
+                    CurrPage.Update();
+                end;
+            }
+        }
+        area(Promoted)
+        {
+            actionref("Upload Footer Picture_Promoted"; "Upload Footer Picture")
+            {
+            }
+            actionref("Delete Footer Picture_Promoted"; "Delete Footer Picture")
+            {
+            }
+        }
     }
 }
 

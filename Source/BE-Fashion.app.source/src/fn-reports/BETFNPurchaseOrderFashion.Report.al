@@ -225,6 +225,12 @@ report 5079320 "BET FN Purchase Order Fashion"
                     column(UseEpostLayout; UseEpostLayout_G)
                     {
                     }
+                    column(FooterPicture; TempTenantMediaFooter_GTT.Content)
+                    {
+                    }
+                    column(UseFooterPicture; UseFooterPicture)
+                    {
+                    }
                 }
                 dataitem(DimensionLoop1; "Integer")
                 {
@@ -2224,11 +2230,14 @@ report 5079320 "BET FN Purchase Order Fashion"
         if PrintCompanyLogo_G then
             CompanyInfo.CalcFields(CompanyInfo.Picture);
         // ... FN TB 27.05.14
+
+        CurrReportNo := Report::"BET FN Purchase Order Fashion";
     end;
 
     var
         TempPrintMatrixContainerEntry_GTT: Record "BET FN Print Matrix Cntr Ent" temporary;
         TempPrintMatrixContainer_GTT: Record "BET FN Print Matrix Container" temporary;
+        TempTenantMediaFooter_GTT: Record "Tenant Media" temporary;
         CompanyInfo: Record "Company Information";
         CurrExchRate: Record "Currency Exchange Rate";
         DimSetEntry1: Record "Dimension Set Entry";
@@ -2279,6 +2288,7 @@ report 5079320 "BET FN Purchase Order Fashion"
         PrintThirdMatrixLine_G: Boolean;
         ShowInternalInfo: Boolean;
         UseEpostLayout_G: Boolean;
+        UseFooterPicture: Boolean;
         CurrencyCode_G: Code[10];
         ReportItemNo_G: Code[20];
         PrepmtLineAmount: Decimal;
@@ -2294,6 +2304,7 @@ report 5079320 "BET FN Purchase Order Fashion"
         VATAmount: Decimal;
         VATBaseAmount: Decimal;
         VATDiscountAmount: Decimal;
+        CurrReportNo: Integer;
         NoOfCopies: Integer;
         NoOfLoops: Integer;
         AmountCaptionLbl: Label 'Amount';
@@ -2402,19 +2413,26 @@ report 5079320 "BET FN Purchase Order Fashion"
     end;
 
     local procedure FormatDocumentFields(PurchaseHeader: Record "Purchase Header")
+    var
+        BETFNDocumentFooterSetup: Record "BET FN Document Footer Setup";
+        CurrPurchPersText: Text[50];
     begin
         FashionLayoutMgt_GC.SetTotalLabels(PurchaseHeader."Currency Code", TotalText, TotalInclVATText, TotalExclVATText, CurrencyCode_G);
-        FashionLayoutMgt_GC.SetPurchaser(SalesPurchPerson, PurchaseHeader."Purchaser Code", PurchaserText);
-        FashionLayoutMgt_GC.GetFooterFromPurchHeader(Report::"BET FN Purchase Order Fashion", PurchaseHeader, FooterArray_G);
+        FashionLayoutMgt_GC.SetPurchaser(SalesPurchPerson, PurchaseHeader."Purchaser Code", CurrPurchPersText);
+        PurchaserText := CopyStr(CurrPurchPersText, 1, maxstrlen(PurchaserText));
+        
+        FashionLayoutMgt_GC.GetDocumentFooterAsArrayOrPicture(CurrReportNo, PurchaseHeader."Language Code", PurchaseHeader."Buy-from Country/Region Code", FooterArray_G, TempTenantMediaFooter_GTT);
 
         FormatDocument.SetPaymentTerms(PaymentTerms, PurchaseHeader."Payment Terms Code", PurchaseHeader."Language Code");
         FormatDocument.SetPaymentTerms(PrepmtPaymentTerms, PurchaseHeader."Prepmt. Payment Terms Code", PurchaseHeader."Language Code");
         FormatDocument.SetShipmentMethod(ShipmentMethod, PurchaseHeader."Shipment Method Code", PurchaseHeader."Language Code");
 
         ReferenceText := FormatDocument.SetText(PurchaseHeader."Your Reference" <> '', YourReferenceLbl);
-        VATNoText := FormatDocument.SetText(PurchaseHeader."VAT Registration No." <> '', PurchaseHeader.FieldCaption(PurchaseHeader."VAT Registration No."));
-        CopyText := FormatDocument.SetText(PurchaseHeader."No. Printed" > 0, CopyLbl);
+        VATNoText := FormatDocument.SetText(PurchaseHeader."VAT Registration No." <> '', CompanyInfo__VAT_Registration_No__CaptionLbl);
+        CopyText := CopyStr(FormatDocument.SetText(PurchaseHeader."No. Printed" > 0, CopyLbl), 1, MaxStrLen(CopyText));
 
+        if FashionLayoutMgt_GC.GetDocumentFooterSetup(CurrReportNo, PurchaseHeader."Language Code", PurchaseHeader."Buy-from Country/Region Code", BETFNDocumentFooterSetup) then
+            UseFooterPicture := BETFNDocumentFooterSetup.Type = BETFNDocumentFooterSetup.Type::Picture;
     end;
 }
 
