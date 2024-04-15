@@ -159,9 +159,9 @@ page 5079424 "BET FN OUT SLSRPT"
                     var
                         OUTSLSRPTMgt_LC: Codeunit "BET FN OUT SLSRPT Mgt";
                         ConfirmManagement: Codeunit "Confirm Management";
-                        ExportOutInvoicToFileQst: Label 'Should OUT INVOIC %1 be exported to file?', Comment = '%1';
+                        ExportOutSlsrptToFileQst: Label 'Should OUT SLSRPT %1 be exported to file?', Comment = '%1';
                     begin
-                        if ConfirmManagement.GetResponse(StrSubstNo(ExportOutInvoicToFileQst, Rec."No."), false) then begin
+                        if ConfirmManagement.GetResponse(StrSubstNo(ExportOutSlsrptToFileQst, Rec."No."), false) then begin
                             OUTSLSRPTMgt_LC.AddSLSRPTToGlobalTempRec(Rec);
                             OUTSLSRPTMgt_LC.ExportGlobalTempRecToFile(true);
                         end;

@@ -212729,19 +212729,19 @@
         </trans-unit>
         <trans-unit id="Page 2753687664 - Action 842855802 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>This action will reset the File Created flag re-enabling export to file.</source>
-          <target state="translated">Durch diese Aktion wird das Flag „Datei erstellt“ zurückgesetzt, wodurch der Export in eine Datei wieder aktiviert wird.</target>
+          <target state="translated">Diese Aktion setzt das Flag "Datei erstellt" sowie Erstell-Datum/Uhrzeit zurück und ermöglicht den erneuten Datei-Export.</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN OUT DESADV - Action Reexport to file - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 2753687664 - Action 842855802 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Re-export to file</source>
-          <target state="translated">Erneut in Datei exportieren</target>
+          <target state="translated">Export-Info zurücksetzen</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN OUT DESADV - Action Reexport to file - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 2753687664 - Action 842855802 - Method 1377591017 - NamedType 651400916" size-unit="char" translate="yes" xml:space="preserve">
           <source>This action will reset the File Created flag.\Re-exporting might cause problems.\Do you want to re-enable export to file?</source>
-          <target state="translated">Durch diese Aktion wird das Flag „Datei erstellt“ zurückgesetzt.\Ein erneuter Export kann zu Problemen führen.\Möchten Sie den Export in eine Datei wieder aktivieren?</target>
+          <target state="translated">Diese Aktion setzt das Flag "Datei erstellt" sowie Erstell-Datum/Uhrzeit zurück und ermöglicht den erneuten Datei-Export. ACHTUNG: Der erneute Datei-Export kann zu Abrechnungsproblemen führen. Wir empfehlen dringend die Rücksprache mit dem EDI-Partner. Möchten Sie den Vorgang fortsetzen?</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN OUT DESADV - Action Reexport to file - Method OnAction - NamedType ReExportToFileQst</note>
         </trans-unit>
@@ -218776,8 +218776,8 @@
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN OUT SLSRPT - Action &amp;Export to file - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1245449961 - Action 2646074473 - Method 1377591017 - NamedType 907128423" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Should OUT INVOIC %1 be exported to file?</source>
-          <target state="translated">Soll OUT INVOIC %1 als Datei exportiert werden?</target>
+          <source>Should OUT SLSRPT %1 be exported to file?</source>
+          <target state="translated">Soll OUT SLSRPT %1 als Datei exportiert werden?</target>
           <note from="Developer" annotates="general" priority="2">%1</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN OUT SLSRPT - Action &amp;Export to file - Method OnAction - NamedType ExportOutInvoicToFileQst</note>
         </trans-unit>

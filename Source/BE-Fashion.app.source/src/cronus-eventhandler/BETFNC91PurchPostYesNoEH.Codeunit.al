@@ -13,7 +13,7 @@ codeunit 5407794 "BET FN C91PurchPostYesNoEH"
         PurchPostYesNoFunctions_LC.PurchPostYesNo_FN(PurchaseHeader, HideDialog, IsHandled);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post (Yes/No)", 'OnBeforeRunPreview', '', false, false)]
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post (Yes/No)", OnBeforeRunPreview, '', false, false)]
     local procedure OnBeforeRunPreview_FN(RecVar: Variant; var Result: Boolean; var IsHandled: Boolean)
     var
         PurchPostYesNoFunctions_LC: Codeunit "BET FN Purch Post Yes No Funcs";
