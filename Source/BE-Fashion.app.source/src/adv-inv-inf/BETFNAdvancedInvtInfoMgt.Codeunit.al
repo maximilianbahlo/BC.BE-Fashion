@@ -562,6 +562,9 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
 
         //### 2. Durchlauf: Umsortieren und Einfügen von Leerzeilen, Summenzeilen, theoret. Beständen, etc.
         ResortTempTable(tempBETFNAdvancedInventoryInfo, GroupLocations);
+
+        // e.g. remember used filters:
+        OnAfterCreateAdvancedInventoryMatrix(TempBETFNAdvancedInventoryInfoGlobal2, tempBETFNAdvancedInventoryInfo);
     end;
 
     /// <summary>
@@ -2737,6 +2740,11 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterItemFilter(var BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info"; var Item: Record Item)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateAdvancedInventoryMatrix(var TempBETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info" temporary; var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary)
     begin
     end;
 }
