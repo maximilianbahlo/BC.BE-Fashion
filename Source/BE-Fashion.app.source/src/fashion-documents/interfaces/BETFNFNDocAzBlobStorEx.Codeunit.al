@@ -25,6 +25,7 @@ codeunit 5079312 "BET FN FN Doc Az Blob Stor. Ex" implements "BET FN Fashion Doc
 
         ABSOperationResponse := ABSBlobClient.GetBlobAsStream(BETFNFashionDocument."File Name", FileInStream);
         if (ABSOperationResponse.IsSuccessful()) then begin
+            FileName := BETFNFashionDocument."File Name";
             DownloadFromStream(FileInStream, DialogTitleTxt, '', '', FileName);
             BETFNFashionDocument."File Name" := CopyStr(FileName, 1, MaxStrLen(BETFNFashionDocument."File Name"));
         end else
