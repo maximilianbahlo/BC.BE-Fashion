@@ -613,7 +613,7 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                 GetInSeasonPerItemCategory_LQ.SetFilter(Item_No_Filter, ItemFilter_L);
                 GetInSeasonPerItemCategory_LQ.SetFilter(Colour_Code_Filter, ColourFilter_L);
                 GetInSeasonPerItemCategory_LQ.SetFilter(From_Date_Filter, DateFilter_L);
-
+                GetInSeasonPerItemCategory_LQ.SetFilter(Location_Code_Filter, LocationFilter_L);
                 if not Summarized_P then begin
                     if (StartSeason_L <> 0D) and (EndSeason_L <> 0D) then
                         GetInSeasonPerItemCategory_LQ.SetFilter(To_Date_Filter, '>=%1&<=%2', StartSeason_L, EndSeason_L);
