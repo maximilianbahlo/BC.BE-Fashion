@@ -26,6 +26,7 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
     end;
 
     var
+        TextInFieldIsNotValidErr: Label 'Text in Field %1 is not valid', Comment = '%1';
         HideDialog_G: Boolean;
 
     [Obsolete('#27999 Pending removal - Replaced by procedure ImportFromFile2', '23.0')]
@@ -546,7 +547,9 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
             CalcGrossWeightInternal(INPRICATLine_PT);
 
         // Ursprungsland befüllen ... (wird eins zu eins aus der PRICAT übernommen)
-        INPRICATLine_PT."Country of Origin Code (int.)" := INPRICATLine_PT."Origin Country Code";
+        INPRICATLine_PT."Country of Origin Code (int.)" := GetOrginCountryCode(INPRICATLine_PT, EDIErrorCodesSetup_LT);
+
+        CheckTarrifNo(INPRICATLine_PT, EDIErrorCodesSetup_LT);
 
         DateBuffer_L := EDIMgt_LC.ConvertEDIDate(INPRICATLine_PT."First Possible Order Date");
         if DateBuffer_L <> 0D then
@@ -712,6 +715,44 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
         end;
 
         exit(HasAtLeastOneError_L);
+    end;
+
+    local procedure GetOrginCountryCode(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; BETFNEDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup"): Code[10]
+    var
+        CountryRegion: Record "Country/Region";
+    begin
+        if BETFNINPRICATLine."Origin Country Code" = '' then
+            exit('');
+
+        if not Evaluate(BETFNINPRICATLine."Country of Origin Code (int.)", BETFNINPRICATLine."Origin Country Code") then begin
+            SetCountryError2Pricat(BETFNINPRICATLine, BETFNEDIErrorCodesSetup);
+            exit('');
+        end;
+
+
+        CountryRegion.Reset();
+        CountryRegion.SetRange("ISO Code", BETFNINPRICATLine."Origin Country Code");
+        if CountryRegion.Count <> 1 then begin
+            SetCountryError2Pricat(BETFNINPRICATLine, BETFNEDIErrorCodesSetup);
+            exit('');
+        end;
+
+        CountryRegion.FindFirst();
+        exit(CountryRegion.Code);
+    end;
+
+    local procedure CheckTarrifNo(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; BETFNEDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup")
+    var
+        TariffNumber: Record "Tariff Number";
+        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+    begin
+        if BETFNINPRICATLine."Tariff No." = '' then
+            exit;
+        if not Tariffnumber.Get(BETFNINPRICATLine."Tariff No.") then begin
+            BETFNINPRICATLine."Has Error" := true;
+            BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPRICATLine."Document No.", BETFNINPRICATLine."Line No.", BETFNEDIErrorCodesSetup."Default Error Code", StrSubstNo(TextInFieldIsNotValidErr, BETFNINPRICATLine.FieldCaption("Tariff No.")), BETFNINPRICATLine.FieldCaption("Tariff No."));
+        end;
+
     end;
 
     procedure GetVendorFromGlnVendor(var INPRICATLine_PT: Record "BET FN IN PRICAT Line"): Text
@@ -1352,6 +1393,10 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                 Item_LT."Gross Weight" := INPRICATLine_PT."Gross Weight (int.)";
                 Item_LT."Net Weight" := INPRICATLine_PT."Gross Weight (int.)";
 
+                Item_LT."Country/Region of Origin Code" := INPRICATLine_PT."Country of Origin Code (int.)";
+                Item_LT."Tariff No." := INPRICATLine_PT."Tariff No.";
+
+
                 Item_LT.Modify();
             end;
 
@@ -1922,6 +1967,14 @@ codeunit 5079464 "BET FN IN PRICAT Mgt"
                                     BETFNSourceLineNo, // BET FN Source Line No
                                     BETFNSourceId // BET FN Source ID
                                     ); // Suggested Retail Price
+    end;
+
+    local procedure SetCountryError2Pricat(var BETFNINPRICATLine: Record "BET FN IN PRICAT Line"; BETFNEDIErrorCodesSetup: Record "BET FN EDI Error Codes Setup")
+    var
+        BETFNEDIMgt: Codeunit "BET FN EDI Mgt";
+    begin
+        BETFNINPRICATLine."Has Error" := true;
+        BETFNEDIMgt.CreateAssignedErrorCode(Database::"BET FN IN PRICAT Line", BETFNINPricatLine."Document No.", BETFNINPRICATLine."Line No.", BETFNEDIErrorCodesSetup."Default Error Code", StrSubstNo(TextInFieldIsNotValidErr, BETFNINPRICATLine.FieldCaption("Origin Country Code")), BETFNINPRICATLine.FieldCaption("Origin Country Code"));
     end;
 
     procedure UpdateItemInformation(var INPRICATLine_PT: Record "BET FN IN PRICAT Line")
