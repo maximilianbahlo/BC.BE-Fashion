@@ -176,5 +176,18 @@ codeunit 5407887 "BET FN C6620CopyDocumentMgtEH"
         // [commission] Copy commission.
         CopyDocumentMgtFunctions_LC.CopyPurchPstdDocCommToDocCommFromReturnShptLineBuffer(ToPurchaseLine, FromReturnShipmentLine, RecalculateLines, CopyItemTrkg);
     end;
+
+    //OnAfterInsertToSalesLine
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Copy Document Mgt.", OnAfterInsertToSalesLine, '', false, false)]
+
+    local procedure OnAfterInsertToSalesLine(var ToSalesLine: Record "Sales Line"; FromSalesLine: Record "Sales Line"; RecalculateLines: Boolean; DocLineNo: Integer; FromSalesDocType: Enum "Sales Document Type From"; FromSalesHeader: Record "Sales Header"; var NextLineNo: Integer; var ToSalesHeader: Record "Sales Header")
+    var
+        BETFNCommissionMgt_LC: Codeunit "BET FN Commission Mgt";
+    begin
+        // Create Sales Commission Lines after Copy Doc with recalculate Lines.
+        if RecalculateLines then
+            BETFNCommissionMgt_LC.CreateSalesCommissionLines(ToSalesLine);
+    end;
+
 }
 
