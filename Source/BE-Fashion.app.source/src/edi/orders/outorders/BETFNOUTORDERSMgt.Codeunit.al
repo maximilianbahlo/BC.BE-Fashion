@@ -357,6 +357,7 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
         OUTORDERSHeader_PT."Source No." := PurchaseHeader_PT."No.";
         OUTORDERSHeader_PT."Export Entry No." := EDIExportHandler_PT."Entry No.";
 
+        OnBeforeModifyOUTORDERSHeaderOnCreateORDERSHeader(OUTORDERSHeader_PT, PurchaseHeader_PT);
         OUTORDERSHeader_PT.Modify();
         OnAfterCreateOUTORDERSHeader(OUTORDERSHeader_PT, PurchaseHeader_PT);
     end;
@@ -531,6 +532,11 @@ codeunit 5079465 "BET FN OUT ORDERS Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeExportGlobalTempRecToFile(SummarizedExport: Boolean; var TempOUTORDERSHeader: Record "BET FN OUT ORDERS Header" temporary; HideDialog: Boolean; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeModifyOUTORDERSHeaderOnCreateORDERSHeader(var OUTORDERSHeader: Record "BET FN OUT ORDERS Header"; var PurchaseHeader: Record "Purchase Header");
     begin
     end;
 }
