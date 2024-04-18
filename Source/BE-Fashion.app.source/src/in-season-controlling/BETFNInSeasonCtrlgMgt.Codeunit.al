@@ -1014,6 +1014,9 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
 
     procedure CalcTotalCalendarWeeks(Date_P: Date): Integer
     begin
+        if Date_P = 0D then
+            exit;
+
         //Bestimmung der Anzahl KW für LUG-Berechnung
         if Date2DWY(CalcDate('<CY>', Date_P), 2) <= Date2DWY(Date_P, 2) then begin
             if Date2DWY(CalcDate('<CY-1W>', Date_P), 2) < Date2DWY(Date_P, 2) then
@@ -1100,8 +1103,8 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
                     if PurchRcptLine_LT.FindFirst() then begin
                         if (PurchRcptLine_LT."Buy-from Vendor No." <> '') and (PurchRcptLine_LT."Buy-from Vendor No." <> InSeasonControllingMatrix_PT."Vendor No.") then
                             InSeasonControllingMatrix_PT.Validate("Vendor No.", PurchRcptLine_LT."Buy-from Vendor No.");
-                        if (PurchRcptLine_LT."Vendor Item No." <> '') and (PurchRcptLine_LT."Vendor Item No." <> InSeasonControllingMatrix_PT."Vendor Item No.") then begin
-                            InSeasonControllingMatrix_PT."Vendor Item No." := PurchRcptLine_LT."Vendor Item No.";
+                        if (PurchRcptLine_LT."Vendor Item No." <> '') and (PurchRcptLine_LT."Vendor Item No." <> InSeasonControllingMatrix_PT."Vendor Item No. 50") then begin
+                            InSeasonControllingMatrix_PT."Vendor Item No. 50" := PurchRcptLine_LT."Vendor Item No.";
                             InSeasonControllingMatrix_PT."Vendor Item Description" := '';
                         end;
                     end;
@@ -1425,13 +1428,13 @@ codeunit 5079237 "BET FN In Season Ctrlg Mgt"
         ControllingMatrix_PT."Cumulated Starting Inventory" := StartingInventorySum_L;
         ControllingMatrix_PT."Cumulated Ending Inventory" := EndingInventorySum_L;
         ControllingMatrix_PT."No. of Calendar Weeks" := TotalNoOfWeeks_L;
-        if (ControllingMatrix_PT."Total Starting Inventory" + ControllingMatrix_PT."Total Ending Inventory") <> 0 then
+        if ((ControllingMatrix_PT."Total Starting Inventory" + ControllingMatrix_PT."Total Ending Inventory") <> 0) and (TotalNoOfWeeks_L <> 0) then
             ControllingMatrix_PT."Weekly Stock Turnover" := (ControllingMatrix_PT."Total Sales Quantity" /
                                                             ((ControllingMatrix_PT."Total Starting Inventory" + ControllingMatrix_PT."Total Ending Inventory") / 2)) * TotalNoOfWeeks_L;
 
         if (ControllingMatrix_PT."Cumulated Sales Qty." <> ControllingMatrix_PT."Total Ending Inventory") and
            ((ControllingMatrix_PT."Total Ending Inventory" + ControllingMatrix_PT."Cumulated Sales Qty." + ControllingMatrix_PT."Total Ending Inventory") <> 0) and
-            (ControllingMatrix_PT."Week No." <> 0)
+            (ControllingMatrix_PT."Week No." <> 0) and (TotalNoOfWeeks_L <> 0)
         then
             ControllingMatrix_PT."Total Stock Turnover" := (ControllingMatrix_PT."Cumulated Sales Qty." / ControllingMatrix_PT."Week No." * TotalNoOfWeeks_L) /
                                                            ((ControllingMatrix_PT."Total Ending Inventory" + ControllingMatrix_PT."Cumulated Sales Qty." +

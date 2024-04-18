@@ -49,7 +49,7 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
             trigger OnValidate()
             begin
                 Item_GT.Get("Item No.");
-                "Vendor Item No." := Item_GT."Vendor Item No.";
+                "Vendor Item No. 50" := Item_GT."Vendor Item No.";
                 "Vendor Item Description" := Item_GT."BET FN Vendor Item Description";
                 "No. 2" := Item_GT."No. 2";
                 Description := Item_GT.Description;
@@ -350,6 +350,9 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
         field(55; "Vendor Item No."; Text[35])
         {
             Caption = 'Vendor Item No.';
+            ObsoleteState = Pending;
+            ObsoleteReason = '#31313 Pending removal - field will be replaced with field Vendor Item No. 50';
+            ObsoleteTag = '23.5';
         }
         field(56; "Vendor Item Description"; Text[70])
         {
@@ -383,6 +386,10 @@ table 5407606 "BET FN In Season Ctrlg Mtx"
             BlankZero = true;
             Caption = 'Transfer Receipt Qty. Whse.';
             DecimalPlaces = 0 : 5;
+        }
+        field(62; "Vendor Item No. 50"; Text[50])
+        {
+            Caption = 'Vendor Item No.';
         }
         field(100; "In Gross Sales Price Reduction"; Boolean)
         {

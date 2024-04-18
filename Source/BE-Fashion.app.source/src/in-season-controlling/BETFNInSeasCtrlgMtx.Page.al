@@ -624,6 +624,8 @@ page 5407582 "BET FN In Seas Ctrlg Mtx"
             SaveRecords();
         // ...beterna FD 04.09.18
 
+        CurrPage.Subpage.Page.DeleteAll();
+
         Clear(ControllingMatrixMgt_GC);
         CopyFiltersFromPage();
         CopyValuesToRec();

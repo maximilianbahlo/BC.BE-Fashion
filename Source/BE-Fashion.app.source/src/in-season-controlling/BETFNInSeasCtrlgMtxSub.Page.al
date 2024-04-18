@@ -112,6 +112,16 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
                         ToolTip = 'Specifies the Vendor Item No.';
                         Editable = false;
                         Visible = false;
+                        Enabled = false;
+                        ObsoleteState = Pending;
+                        ObsoleteReason = '#31313 Pending removal - field will be replaced with field Vendor Item No. 50';
+                        ObsoleteTag = '23.5';
+                    }
+                    field("Vendor Item No. 50"; Rec."Vendor Item No. 50")
+                    {
+                        ToolTip = 'Specifies the Vendor Item No.';
+                        Editable = false;
+                        Visible = false;
                     }
                     field("Vendor Item Description"; Rec."Vendor Item Description")
                     {
@@ -578,6 +588,11 @@ page 5407583 "BET FN In Seas Ctrlg Mtx Sub"
     begin
         if Rec.FindFirst() then
             CurrPage.Activate();
+    end;
+
+    procedure DeleteAll()
+    begin
+        Rec.DeleteAll();
     end;
 
     procedure UpdateColumnsVisible()

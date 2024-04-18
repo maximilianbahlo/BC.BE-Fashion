@@ -36,6 +36,15 @@ page 5232688 "BET FN In Season Subpage"
                 field("Vendor Item No."; Rec."Vendor Item No.")
                 {
                     ToolTip = 'Specifies the Vendor Item No.';
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#31313 Pending removal - field will be replaced with field Vendor Item No. 50';
+                    ObsoleteTag = '23.5';
+                }
+                field("Vendor Item No. 50"; Rec."Vendor Item No. 50")
+                {
+                    ToolTip = 'Specifies the Vendor Item No.';
                 }
                 field("Vendor Name"; Rec."Vendor Name")
                 {

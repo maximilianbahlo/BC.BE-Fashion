@@ -248,6 +248,12 @@ codeunit 5079240 "BET FN Upgrade Mgt"
             RemoveBETFNVendorItemNoFromPurchLine();
             UpgradeTagMgt.SetUpgradeTag(GetRemoveBETFNVendorItemNoFromPurchLineTag());
         end;
+
+        // Replace field Vendor Item No. (length 35) to Vendor Item No. 50 (length 50) on In Seas Controlling Matrix
+        if not UpgradeTagMgt.HasUpgradeTag(GetReplaceVendorItemNoOnInSeasControllingMtxTag()) then begin
+            ReplaceVendorItemNoOnInSeasControllingMtx();
+            UpgradeTagMgt.SetUpgradeTag(GetReplaceVendorItemNoOnInSeasControllingMtxTag());
+        end;
     end;
 
     #region MoveBrandPictures
@@ -898,6 +904,27 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         // #31309
         // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
         exit('Be-Fashion-31309-RemoveBETFNVendorItemNoFromPurchLine-20240412');
+    end;
+
+    local procedure ReplaceVendorItemNoOnInSeasControllingMtx()
+    var
+        BETFNInSeasonCtrlgMtx: Record "BET FN In Season Ctrlg Mtx";
+    begin
+        BETFNInSeasonCtrlgMtx.Reset();
+        BETFNInSeasonCtrlgMtx.SetFilter("Vendor Item No.", '<>%1', '');
+        if BETFNInSeasonCtrlgMtx.FindSet(true) then
+            repeat
+                BETFNInSeasonCtrlgMtx."Vendor Item No. 50" := BETFNInSeasonCtrlgMtx."Vendor Item No.";
+                BETFNInSeasonCtrlgMtx."Vendor Item No." := '';
+                BETFNInSeasonCtrlgMtx.Modify();
+            until BETFNInSeasonCtrlgMtx.Next() = 0;
+    end;
+
+    local procedure GetReplaceVendorItemNoOnInSeasControllingMtxTag(): Code[250]
+    begin
+        // #31360
+        // [CompanyPrefix]-[ID]-[Description]-[YYYYMMDD]
+        exit('Be-Fashion-31360-ReplaceVendorItemNoOnInSeasControllingMtx-20240417');
     end;
     #endregion VendorItemNo50
 
@@ -1591,6 +1618,7 @@ codeunit 5079240 "BET FN Upgrade Mgt"
         PerCompanyUpgradeTags.Add(GetUpdateFieldVendorItemNoTag());
         PerCompanyUpgradeTags.Add(GetTransferINORDERSLineArchiveTag());
         PerCompanyUpgradeTags.Add(GetRemoveBETFNVendorItemNoFromPurchLineTag());
+        PerCompanyUpgradeTags.Add(GetReplaceVendorItemNoOnInSeasControllingMtxTag());
     end;
 
 }
