@@ -488,14 +488,16 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         Bin_LT: Record Bin;
         Item_LT: Record Item;
         ItemUnitofMeasure_LT: Record "Item Unit of Measure";
+        ItemVariant: Record "Item Variant";
         Location_LT: Record Location;
         SourceCodeSetup_LT: Record "Source Code Setup";
         WarehouseEntry_LT: Record "Warehouse Entry";
         WarehouseJournalBatch_LT: Record "Warehouse Journal Batch";
         WarehouseJournalLine_LT: Record "Warehouse Journal Line";
+        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
+        BETFNWarehouseJnlLnFuncs: Codeunit "BET FN Warehouse Jnl Ln Funcs";
         NoSeriesManagement_LC: Codeunit NoSeriesManagement;
         WhseJnlRegisterBatch_LC: Codeunit "Whse. Jnl.-Register Batch";
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
         DocumentNo_L: Code[20];
     begin
         // beterna WO THK 17.05.19 - Verarbeitung aus Report 7390 kopiert
@@ -550,6 +552,8 @@ codeunit 5407676 "BET FN MDE Phys Inventory Mgt"
         WarehouseJournalLine_LT.Validate("Whse. Document No.", DocumentNo_L);
         WarehouseJournalLine_LT.Validate("Item No.", InventoryBuffer_PT."Item No.");
         WarehouseJournalLine_LT.Validate("Variant Code", InventoryBuffer_PT."Variant Code");
+        if ItemVariant.Get(WarehouseJournalLine_LT."Item No.", WarehouseJournalLine_LT."Variant Code") then
+            BETFNWarehouseJnlLnFuncs.FillVariantFieldsOnWhseJnlLine(WarehouseJournalLine_LT, ItemVariant);
         if InventoryBuffer_PT."Serial No." <> '' then
             WarehouseJournalLine_LT.Validate("Serial No.", InventoryBuffer_PT."Serial No.");
         if InventoryBuffer_PT."Lot No." <> '' then
