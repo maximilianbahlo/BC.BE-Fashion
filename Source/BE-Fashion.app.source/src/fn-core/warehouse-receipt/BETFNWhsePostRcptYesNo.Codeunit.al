@@ -52,7 +52,7 @@ codeunit 5138664 "BET FN Whse Post Rcpt Yes No"
                 if Selection_L = 0 then
                     exit;
                 if Selection_L = 1 then
-                    if not HideDialog_P then
+                    if not HideDialog_P and (WarehouseReceiptHeader_LT."BET FN Vendor Invoice No" <> '') then
                         if not ConfirmManagement.GetResponse(LostVendorInvNoQst, false) then
                             exit;
                 Receive_L := Selection_L in [1, 2];
