@@ -138623,19 +138623,19 @@
         </trans-unit>
         <trans-unit id="Page 164279275 - Action 1843228278 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order Types (out)</source>
-          <target state="translated">Auftragsarten (out)</target>
+          <target state="translated">Auftragsarten (ausgehend)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Action Order Types (out) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 164279275 - Action 2960572246 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order Types (out)</source>
-          <target state="translated">Auftragsarten (out)</target>
+          <target state="translated">Auftragsarten (ausgehend)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Action Order Types(out) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 164279275 - Action 2960572246 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order Types (out)</source>
-          <target state="translated">Auftragsarten (out)</target>
+          <target state="translated">Auftragsarten (ausgehend)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Action Order Types(out) - Property Caption</note>
         </trans-unit>
@@ -138659,13 +138659,13 @@
         </trans-unit>
         <trans-unit id="Page 164279275 - Action 3996144447 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document Types (IN INVRPT).</source>
-          <target state="translated">Belegarten (in INVRPT)</target>
+          <target state="translated">Belegarten (IN INVRPT)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Action Document Types (IN INVRPT) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 164279275 - Action 3996144447 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document Types (IN INVRPT)</source>
-          <target state="translated">Belegarten (in INVRPT)</target>
+          <target state="translated">Belegarten (IN INVRPT)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner Card - Action Document Types (IN INVRPT) - Property Caption</note>
         </trans-unit>
@@ -138923,19 +138923,19 @@
         </trans-unit>
         <trans-unit id="Page 3188606361 - Action 1843228278 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order Types (out)</source>
-          <target state="translated">Auftragsarten (out)</target>
+          <target state="translated">Auftragsarten (ausgehend)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner List - Action Order Types (out) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3188606361 - Action 2960572246 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order Types (out)</source>
-          <target state="translated">Auftragsarten (out)</target>
+          <target state="translated">Auftragsarten (ausgehend)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner List - Action Order Types(out) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3188606361 - Action 2960572246 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Order Types (out)</source>
-          <target state="translated">Auftragsarten (out)</target>
+          <target state="translated">Auftragsarten (ausgehend)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner List - Action Order Types(out) - Property Caption</note>
         </trans-unit>
@@ -138947,7 +138947,7 @@
         </trans-unit>
         <trans-unit id="Page 3188606361 - Action 1826642594 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process Types (IN ORDERS)</source>
-          <target state="translated">Prozesstypen (in Auftrag)</target>
+          <target state="translated">Auftragsarten (IN ORDERS)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner List - Action Auftragsarten (IN ORDERS) - Property ToolTip</note>
         </trans-unit>
@@ -138959,19 +138959,19 @@
         </trans-unit>
         <trans-unit id="Page 3188606361 - Action 3996144447 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document Types (IN INVRPT)</source>
-          <target state="translated">Belegsorten (in INVRPT)</target>
+          <target state="translated">Belegarten (IN INVRPT)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner List - Action Document Types (IN INVRPT) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3188606361 - Action 3996144447 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document Types (IN INVRPT)</source>
-          <target state="translated">Belegsorten (in INVRPT)</target>
+          <target state="translated">Belegarten (IN INVRPT)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner List - Action Document Types (IN INVRPT) - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3188606361 - Action 3275855515 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Document Types (IN INVRPT)</source>
-          <target state="translated">Belegsorten (in INVRPT)</target>
+          <target state="translated">Belegarten (IN INVRPT)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner List - Action Dokumentenarten (IN INVRPT) - Property ToolTip</note>
         </trans-unit>
@@ -138983,13 +138983,13 @@
         </trans-unit>
         <trans-unit id="Page 3188606361 - Action 2770207429 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process Types (IN ORDERS)</source>
-          <target state="translated">Prozesstypen (in Auftrag)</target>
+          <target state="translated">Auftragsarten (IN ORDERS)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner List - Action Process Types (IN ORDERS) - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 3188606361 - Action 2770207429 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Process Types (IN ORDERS)</source>
-          <target state="translated">Prozesstypen (in Auftrag)</target>
+          <target state="translated">Auftragsarten (IN ORDERS)</target>
           <note from="Developer" annotates="general" priority="2"/>
           <note from="Xliff Generator" annotates="general" priority="3">Page BET FN EDI Partner List - Action Process Types (IN ORDERS) - Property Caption</note>
         </trans-unit>
