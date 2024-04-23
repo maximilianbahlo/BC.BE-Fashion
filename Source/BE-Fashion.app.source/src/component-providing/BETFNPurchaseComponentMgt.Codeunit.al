@@ -678,7 +678,13 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         BomListWasUpdatedMsg: Label 'Purchase Components was updated';
         CanceledbyUserErr: Label 'Canceled by User.';
         ConfirmUpdatePurchCompQst: Label 'Do you want to update the purchase components?';
+        IsHandled: Boolean;
     begin
+        IsHandled := false;
+        OnBeforeUpdatePurchaseComponentFromT38(PurchaseHeader, IsHandled);
+        if IsHandled then
+            exit;
+
         //Called from Purchase Header
 
         PurchaseHeader.TestField("Document Type", PurchaseHeader."Document Type"::Order);
@@ -1014,6 +1020,11 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeModifyPurchaseComponentLineWithBomComponent2(var PurchaseComponentLine: Record "BET FN Purchase Component Line"; BomComponent: Record "BOM Component"; PurchaseLine: Record "Purchase Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdatePurchaseComponentFromT38(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
     begin
     end;
 
