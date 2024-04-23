@@ -110,29 +110,6 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
                         ProdBOMMatrixSize_LP.RunModal();
                     end;
                 }
-                action("&Größenverbrauch")
-                {
-                    Caption = 'Sizes Consumption';
-                    ToolTip = 'Sizes Consumption';
-                    Image = ConsumptionJournal;
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22621 Pending removal - action will be replaced by new action Sizes Consumption';
-                    ObsoleteTag = '21.3';
-
-                    trigger OnAction()
-                    var
-                        BETFNColoursAssigned: Record "BET FN Colours Assigned";
-                        ProdBOMMatrixConsumption_LP: Page "BET FN Prod BOM Consump Mtx";
-                    begin
-                        if Rec."No." = '' then
-                            exit;
-                        CurrPage.SubPage.Page.GetRecord(BETFNColoursAssigned);
-                        ProdBOMMatrixConsumption_LP.SetHeaderInfos(Rec."No.", BETFNColoursAssigned."Item No.", BETFNColoursAssigned."Colour Code");
-                        ProdBOMMatrixConsumption_LP.RunModal();
-                    end;
-                }
                 action("Sizes Consumption")
                 {
                     Caption = 'Sizes Consumption';
@@ -196,14 +173,6 @@ page 5079284 "BET FN Prod BOM Colour Vrnts"
                 actionref("Size &matrix_Promoted"; "Size &matrix")
                 {
                 }
-#pragma warning disable AL0432
-                actionref("&Größenverbrauch_Promoted"; "&Größenverbrauch")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22621 Pending removal - action will be replaced by new action Sizes Consumption';
-                    ObsoleteTag = '21.3';
-                }
-#pragma warning restore AL0432
                 actionref("Sizes Consumption_Promoted"; "Sizes Consumption")
                 {
                 }

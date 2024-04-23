@@ -46,16 +46,6 @@ pageextension 5079221 "BET FN User Setup Ext" extends "User Setup"
                 ApplicationArea = All;
                 ToolTip = 'Specifies if starting an Item Correction is allowed.';
             }
-            field("BET FN Whse. Pos. & Neg. Adj. allowed"; Rec."BET FN Whse Pos Neg Adj all")
-            {
-                ApplicationArea = All;
-                ToolTip = 'Specifies if warehouse posting and negative adjustjments are allowed.';
-                Visible = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-                ObsoleteTag = '21.1';
-            }
             field("BET FN Allowance Post Log Cor"; Rec."BET FN Allowance Post Log Cor")
             {
                 ApplicationArea = All;

@@ -36,7 +36,7 @@ table 5079245 "BET FN Label Type"
         field(4; "Weighting Base"; Decimal)
         {
             Caption = 'Weighting Base';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#23920 field will be replaced in the future';
             ObsoleteTag = '21.5';
         }

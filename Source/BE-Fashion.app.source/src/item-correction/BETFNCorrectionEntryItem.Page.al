@@ -57,18 +57,27 @@ page 5232556 "BET FN Correction Entry Item"
                     ToolTip = 'Specifies the changing user.';
                     Enabled = false;
                     Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '24.0';
+                    ObsoleteReason = '#31289 - Will be removed in the future';
                 }
                 field("Change Date"; Rec."Change Date")
                 {
                     ToolTip = 'Specifies the Change Date.';
                     Enabled = false;
                     Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '24.0';
+                    ObsoleteReason = '#31289 - Will be removed in the future';
                 }
                 field("Change Time"; Rec."Change Time")
                 {
                     ToolTip = 'Specifies the Change Time.';
                     Enabled = false;
                     Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '24.0';
+                    ObsoleteReason = '#31289 - Will be removed in the future';
                 }
 #pragma warning restore AL0432
                 field("System Created At"; Rec.SystemCreatedAt)

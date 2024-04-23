@@ -116,16 +116,6 @@ page 5407509 "BET FN Scanpage Control Scng"
                         Caption = 'Shipping Agent Service Code';
                         Editable = false;
                     }
-                    field("Shipping Method"; WarehouseShipmentHeader_GT."Shipment Method Code" + '  ' + WarehouseShipmentHeader_GT."BET FN Shipment Method Desc")
-                    {
-                        ToolTip = 'Specifies the Shipping Method.';
-                        Caption = 'Shipping Method';
-                        Editable = false;
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-                        ObsoleteTag = '21.1';
-                    }
                     field("Customer No."; Customer_GT."No.")
                     {
                         ToolTip = 'Specifies the Customer No.';

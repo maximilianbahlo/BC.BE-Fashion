@@ -282,9 +282,15 @@ page 5079252 "BET FN Price Mgt"
                     Caption = 'Location Messages';
                     ToolTip = 'Location Messages';
                     Image = ExportMessage;
-                    Visible = not UsePriceNotifEntry;
-                    RunObject = page "BET FN Price Mgt Locs";
-                    RunPageLink = "Document No." = field("No.");
+                    Visible = false;
+                    Enabled = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Page BET FN Price Mgt Locs has been removed.';
+                    ObsoleteTag = '24.0';
+                    trigger OnAction()
+                    begin
+                        ;
+                    end;
                 }
 #pragma warning restore AL0432
             }

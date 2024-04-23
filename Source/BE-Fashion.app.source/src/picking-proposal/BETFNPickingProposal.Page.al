@@ -160,19 +160,7 @@ page 5232717 "BET FN Picking Proposal"
             group("F&unctions")
             {
                 Caption = 'Functions';
-                action("Kom. Vorschl. Input")
-                {
-                    Caption = 'Picking Proposal Preselection';
-                    ToolTip = 'Picking Proposal Preselection';
-                    Image = PostedInventoryPick;
-                    Visible = false;
-                    Enabled = false;
-                    RunObject = page "BET FN Pickg Prpsl Item Presel";
-                    RunPageLink = "Picking Proposal No." = field("No.");
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22616 Pending removal - action will be replaced by new action Pick. Prop. Preselection';
-                    ObsoleteTag = '21.3';
-                }
+
                 action("Pick. Prop. Preselection")
                 {
                     Caption = 'Picking Proposal Preselection';
@@ -247,14 +235,6 @@ page 5232717 "BET FN Picking Proposal"
             {
                 Caption = 'Process';
 
-#pragma warning disable AL0432
-                actionref("Kom. Vorschl. Input_Promoted"; "Kom. Vorschl. Input")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22616 Pending removal - action will be replaced by new action Pick. Prop. Preselection';
-                    ObsoleteTag = '21.3';
-                }
-#pragma warning restore AL0432
                 actionref("Pick. Prop. Preselection_Promoted"; "Pick. Prop. Preselection")
                 {
                 }

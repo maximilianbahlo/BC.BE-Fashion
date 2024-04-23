@@ -377,34 +377,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
 
     end;
 
-    [Obsolete('#22038', '21.1')]
-    procedure CheckProcessPOSReturnSale(VendorNo_P: Code[20]; ThrowError_P: Boolean): Integer
-    var
-        Vendor_LT: Record Vendor;
-        ValueForXShouldBeYErr: Label 'Value for %1 should be %2 or %3. Current Value is %4.', Comment = '%1 %2 %3 %4';
-        ErrorText_L: Text;
-    begin
-        // BEDAV CZ 08.02.16
-        // Exit Parameter:
-        // 0 - Keine Verarbeitung
-        // 1 - Erstellung einer EK-Bestellung mit einer pos. sowie einer neg. Zeile
-        // 2 - Erstellung einer EK-Reklamation und einer EK-Bestellung
-
-        if not Vendor_LT.Get(VendorNo_P) then
-            exit;
-
-        if not (Vendor_LT."BET FN Procs POS Ret Sale Per" in [Vendor_LT."BET FN Procs POS Ret Sale Per"::"Purchase Order", Vendor_LT."BET FN Procs POS Ret Sale Per"::"Purchase Ret. Order"]) then begin
-            ErrorText_L := StrSubstNo(ValueForXShouldBeYErr, Vendor_LT.FieldCaption("BET FN Procs POS Ret Sale Per"),
-                                                Vendor_LT."BET FN Procs POS Ret Sale Per"::"Purchase Order",
-                                                Vendor_LT."BET FN Procs POS Ret Sale Per"::"Purchase Ret. Order",
-                                                Vendor_LT."BET FN Procs POS Ret Sale Per"::" ");
-            if ThrowError_P then
-                Error(ErrorText_L);
-        end;
-
-        exit(Vendor_LT."BET FN Procs POS Ret Sale Per");
-    end;
-
     procedure ResetConsignmentInvoice_FN(var PurchaseHeader_PT: Record "Purchase Header")
     var
         ConsiInvEntries_LT: Record "BET FN Consignment Invoice Ent";
@@ -572,25 +544,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         UpdateCostAmountExpected(EDIExportEntry_PT);
 
         SetCreatePurchDiffOrder(EDIExportEntry_PT);
-    end;
-
-    [Obsolete('#22038', '21.1')]
-    procedure SetExpDirectUnitCostFormula(VendorNo_P: Code[20]; VatBusPostingGrPrice_P: Code[10]; VatProdPostingGr_P: Code[10]; RealGrSalesPrice_P: Decimal; var ExpDirectUnitCost_P: Decimal)
-    var
-        VATPostingSetup_LT: Record "VAT Posting Setup";
-        Vendor_LT: Record Vendor;
-        VatFactor_L: Decimal;
-    begin
-        // Berechnet den EK-Preis für den OUT SLSRPT Posten in Abhängigkeit vom Real. VK-Preis
-        if Vendor_LT.Get(VendorNo_P) and
-           (Vendor_LT."BET FN Retail Consgt Net Marg" > 0) and
-           VATPostingSetup_LT.Get(VatBusPostingGrPrice_P, VatProdPostingGr_P)
-        then begin
-            VatFactor_L := (1 + (VATPostingSetup_LT."VAT %" / 100));
-
-            ExpDirectUnitCost_P := (RealGrSalesPrice_P / VatFactor_L) / 100 * (100 - Vendor_LT."BET FN Retail Consgt Net Marg");
-
-        end;
     end;
 
     procedure SetCreatePurchDiffOrder(var EDIExportEntry_PT: Record "BET FN EDI Export Entry")
@@ -945,31 +898,16 @@ codeunit 5407705 "BET FN Consignment Mgt"
                     // Bestandsgeführter Konsignationswarelieferant
                     case PurchaseHeader_PT."Document Type" of
                         PurchaseHeader_PT."Document Type"::Invoice:
-                            if BETFNFashionSetup."Advanced Consignment Handling" then
-                                CreateInvoiceLinesFromSLSRPTEntryEx(PurchaseHeader_PT, TempEDIExportEntry_LTT)
-                            else
 #pragma warning disable AL0432
-                                CreateInvoiceLinesFromSLSRPTEntry(PurchaseHeader_PT,                         // zugeh. EK-Rechnung
-                                                                 TempEDIExportEntry_LTT,                     // zugeh. OUT SLSRPT Nr.
-                                                                 '',                                         // zugeh. Buchungszeitraum
-                                                                 '',                                         // Filter, ob nur VK/bzw. Kundenrückgaben angezeigt werden sollen
-                                                                 TempPurchRcptLine_LTT,
-                                                                 ShowRequest_P,
-                                                                 CreateRcptReturnShptLines_P);               // zugeh. OUT SLSRPT Nr.);
+                            if BETFNFashionSetup."Advanced Consignment Handling" then
 #pragma warning restore AL0432
+                                CreateInvoiceLinesFromSLSRPTEntryEx(PurchaseHeader_PT, TempEDIExportEntry_LTT);
+
                         PurchaseHeader_PT."Document Type"::"Credit Memo":
-                            if BETFNFashionSetup."Advanced Consignment Handling" then
-                                CreateCrMemoLinesFromSLSRPTEntryEx(PurchaseHeader_PT, TempEDIExportEntry_LTT)
-                            else
 #pragma warning disable AL0432
-                                CreateCrMemoLinesFromSLSRPTEntry(PurchaseHeader_PT,                          // zugeh. EK-Rechnung
-                                                                 TempEDIExportEntry_LTT,                     // zugeh. OUT SLSRPT Nr.
-                                                                 '',                                         // zugeh. Buchungszeitraum
-                                                                 '',                                         // Filter, ob nur VK/bzw. Kundenrückgaben angezeigt werden sollen
-                                                                 TempReturnShipmentLine_LTT,
-                                                                 ShowRequest_P,
-                                                                 CreateRcptReturnShptLines_P);               // zugeh. OUT SLSRPT Nr.
+                            if BETFNFashionSetup."Advanced Consignment Handling" then
 #pragma warning restore AL0432
+                                CreateCrMemoLinesFromSLSRPTEntryEx(PurchaseHeader_PT, TempEDIExportEntry_LTT);
                     end
                 else
                     // Nicht Bestandsgeführter Konsignationswarelieferant
@@ -1008,97 +946,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
                 end;
 
             until EDIExportEntry_PT.Next() = 0;
-    end;
-
-    [Obsolete('Pending removal - replaced by procedure CreateInvoiceLinesFromSLSRPTEntryEx', '21.4')]
-    procedure CreateInvoiceLinesFromSLSRPTEntry(PurchaseHeader_PT: Record "Purchase Header"; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; PostingDateFilter_P: Text; QuantityFilter_P: Text; var PurchRcptLine_PT: Record "Purch. Rcpt. Line"; ShowRequest_P: Boolean; CreateRcptReturnShptLines_P: Boolean)
-    var
-        PurchRcptLine_LT: Record "Purch. Rcpt. Line";
-        ConfirmManagement: Codeunit "Confirm Management";
-        GetPurRcptOUTSLSRPTEntry_LQ: Query "BET FN Purch Rcpt OUT SLSRPT";
-        NextLineNo_L: Integer;
-        QuantityBuffer_L: Integer;
-        CreatePurchaseLinesQst: Label 'There are not enough posted purchase receipt lines for item %1, colour %2, size %3. Perhaps not all return orders have been processed. Create purchase receipt lines anyway?', Comment = '%1 %2 %3';
-        NotEnoughPostedPurchaseLinesErr: Label 'There are not enough posted purchase receipt lines for item %1, colour %2, size %3. Please check whether all return orders have been processed and all warehouse receipts for vendor no. %4 are posted.', Comment = '%1 %2 %3 %4';
-    begin
-        // Temp. OUT SLSRPT Posten abarbeiten um EK-Rechnungszeilen zu erzeugen
-
-        if EDIExportEntry_PT.Quantity > 0 then
-            QuantityBuffer_L := -Abs(EDIExportEntry_PT.Quantity)         // Bei OUT SLSRPT . Quantity > 0 handelt es sich um Kundenrückgaben
-        else
-            QuantityBuffer_L := Abs(EDIExportEntry_PT.Quantity);         // Bei OUT SLSRPT . Quantity < 0 handelt es sich um Abverkäufe
-
-        Clear(GetPurRcptOUTSLSRPTEntry_LQ);
-
-        GetPurRcptOUTSLSRPTEntry_LQ.SetFilter(OUTSLSRPTNo_Filter, EDIExportEntry_PT."OUT Document No.");
-        GetPurRcptOUTSLSRPTEntry_LQ.SetFilter(PostingDate_Filter, PostingDateFilter_P);
-
-        GetPurRcptOUTSLSRPTEntry_LQ.SetFilter(ItemNo_Filter, EDIExportEntry_PT."Item No.");
-        GetPurRcptOUTSLSRPTEntry_LQ.SetFilter(VariantCode_Filter, EDIExportEntry_PT."Variant Code");
-
-        GetPurRcptOUTSLSRPTEntry_LQ.SetFilter(LocationCode_Filter, EDIExportEntry_PT."Location Code");
-        GetPurRcptOUTSLSRPTEntry_LQ.SetFilter(Quantity_Filter, QuantityFilter_P);
-
-        GetPurRcptOUTSLSRPTEntry_LQ.SetRange(OUTSLSRPTExported_Filter, true);
-        GetPurRcptOUTSLSRPTEntry_LQ.SetRange(OUTSLSRPTCreated_Filter, true);
-        GetPurRcptOUTSLSRPTEntry_LQ.SetRange(Type_Filter, 2);
-        GetPurRcptOUTSLSRPTEntry_LQ.SetRange(CompleteinInvoice_Filter, false);
-
-        if EDIExportEntry_PT.Quantity > 0 then
-            GetPurRcptOUTSLSRPTEntry_LQ.SetFilter(QtyRcdNotInvoiced_Filter, '<%1', 0)         // Bei OUT SLSRPT . Quantity > 0 handelt es sich um Kundenrückgaben
-        else
-            GetPurRcptOUTSLSRPTEntry_LQ.SetFilter(QtyRcdNotInvoiced_Filter, '>%1', 0);        // Bei OUT SLSRPT . Quantity < 0 handelt es sich um Abverkäufe
-
-        GetPurRcptOUTSLSRPTEntry_LQ.SetRange(CurrencyCode_Filter, PurchaseHeader_PT."Currency Code");
-        GetPurRcptOUTSLSRPTEntry_LQ.Open();
-
-        while (GetPurRcptOUTSLSRPTEntry_LQ.Read()) do
-            if QuantityBuffer_L <> 0 then begin
-                if not PurchRcptLine_PT.Get(GetPurRcptOUTSLSRPTEntry_LQ.DocumentNo, GetPurRcptOUTSLSRPTEntry_LQ.LineNo) then begin
-                    PurchRcptLine_LT.Get(GetPurRcptOUTSLSRPTEntry_LQ.DocumentNo, GetPurRcptOUTSLSRPTEntry_LQ.LineNo);
-                    PurchRcptLine_PT.Init();
-                    PurchRcptLine_PT.TransferFields(PurchRcptLine_LT);
-                    PurchRcptLine_PT.Insert();
-                end;
-
-                if PurchRcptLine_PT."Qty. Rcd. Not Invoiced" - QuantityBuffer_L <= 0 then begin
-
-                    if PurchRcptLine_PT."Qty. Rcd. Not Invoiced" <> 0 then begin
-                        // Erstelle EK-Rechnungszeile:
-                        PurchRcptLine_LT.Get(GetPurRcptOUTSLSRPTEntry_LQ.DocumentNo, GetPurRcptOUTSLSRPTEntry_LQ.LineNo);
-                        CreatePurchInvLine(PurchaseHeader_PT, PurchRcptLine_LT, PurchRcptLine_PT."Qty. Rcd. Not Invoiced",
-                                           EDIExportEntry_PT."Exp. Direct Unit Cost", NextLineNo_L, EDIExportEntry_PT, true, false);
-                        QuantityBuffer_L := QuantityBuffer_L - PurchRcptLine_PT."Qty. Rcd. Not Invoiced";
-                        PurchRcptLine_PT."Qty. Rcd. Not Invoiced" := 0;
-                        PurchRcptLine_PT.Modify();
-                    end;
-
-                end else begin
-                    // Erstelle EK-Rechnungszeile:
-                    PurchRcptLine_LT.Get(GetPurRcptOUTSLSRPTEntry_LQ.DocumentNo, GetPurRcptOUTSLSRPTEntry_LQ.LineNo);
-                    CreatePurchInvLine(PurchaseHeader_PT, PurchRcptLine_LT, QuantityBuffer_L,
-                                       EDIExportEntry_PT."Exp. Direct Unit Cost", NextLineNo_L, EDIExportEntry_PT, true, false);
-                    PurchRcptLine_PT."Qty. Rcd. Not Invoiced" := PurchRcptLine_PT."Qty. Rcd. Not Invoiced" - QuantityBuffer_L;
-                    PurchRcptLine_PT.Modify();
-                    QuantityBuffer_L := 0;
-                end;
-            end;
-
-        if QuantityBuffer_L > 0 then begin
-
-            // Sachkontozeile erstellen für die Restmenge
-            //
-
-            if ShowRequest_P and
-               not CreateRcptReturnShptLines_P
-            then
-                if ConfirmManagement.GetResponse(StrSubstNo(CreatePurchaseLinesQst, EDIExportEntry_PT."Item No.", EDIExportEntry_PT.Colour, EDIExportEntry_PT.Size), false) then
-                    CreateRcptReturnShptLines_P := true;
-
-            if not CreateRcptReturnShptLines_P then
-                Error(NotEnoughPostedPurchaseLinesErr, EDIExportEntry_PT."Item No.", EDIExportEntry_PT.Colour, EDIExportEntry_PT.Size, EDIExportEntry_PT."Vendor No.");
-
-        end;
     end;
 
     local procedure CreateInvoiceLinesFromSLSRPTEntryEx(PurchaseHeader: Record "Purchase Header"; EDIExportEntry: Record "BET FN EDI Export Entry")
@@ -1175,82 +1022,6 @@ codeunit 5407705 "BET FN Consignment Mgt"
         PurchaseLine_LT."BET FN Source Entry No" := EDIExportEntry_PT."Entry No.";
 
         PurchaseLine_LT.Modify();
-    end;
-
-    [Obsolete('Pending removal - replaced by procedure CreateCrMemoLinesFromSLSRPTEntryEx', '21.4')]
-    procedure CreateCrMemoLinesFromSLSRPTEntry(PurchaseHeader_PT: Record "Purchase Header"; var EDIExportEntry_PT: Record "BET FN EDI Export Entry"; PostingDateFilter_P: Text; QuantityFilter_P: Text; var ReturnShipmentLine_PT: Record "Return Shipment Line"; ShowRequest_P: Boolean; CreateRcptReturnShptLines_P: Boolean)
-    var
-        ReturnShipmentLine_LT: Record "Return Shipment Line";
-        ConfirmManagement: Codeunit "Confirm Management";
-        GetRetShptOUTSLSRPTEntry_LQ: Query "BET FN Return Rcpt OUT SLSRPT";
-        NextLineNo_L: Integer;
-        QuantityBuffer_L: Integer;
-        CreatePurchaseLinesQst: Label 'There are not enough posted purchase receipt lines for item %1, colour %2, size %3. Perhaps not all return orders have been processed. Create purchase receipt lines anyway?', Comment = '%1 %2 %3';
-        NotEnoughPostedPurchaseLinesErr: Label 'There are not enough posted purchase receipt lines for item %1, colour %2, size %3. Please check whether all return orders have been processed and all warehouse receipts for vendor no. %4 are posted.', Comment = '%1 %2 %3 %4';
-    begin
-        // Temp. OUT SLSRPT Posten abarbeiten um EK-Rechnungszeilen zu erzeugen
-
-        if EDIExportEntry_PT.Quantity > 0 then
-            QuantityBuffer_L := Abs(EDIExportEntry_PT.Quantity);         // Bei OUT SLSRPT . Quantity > 0 handelt es sich um Kundenrückgaben
-
-        Clear(GetRetShptOUTSLSRPTEntry_LQ);
-
-        GetRetShptOUTSLSRPTEntry_LQ.SetFilter(OUTSLSRPTNo_Filter, EDIExportEntry_PT."OUT Document No.");
-        GetRetShptOUTSLSRPTEntry_LQ.SetFilter(PostingDate_Filter, PostingDateFilter_P);
-
-        GetRetShptOUTSLSRPTEntry_LQ.SetFilter(ItemNo_Filter, EDIExportEntry_PT."Item No.");
-        GetRetShptOUTSLSRPTEntry_LQ.SetFilter(VariantCode_Filter, EDIExportEntry_PT."Variant Code");
-
-        GetRetShptOUTSLSRPTEntry_LQ.SetFilter(LocationCode_Filter, EDIExportEntry_PT."Location Code");
-        GetRetShptOUTSLSRPTEntry_LQ.SetFilter(Quantity_Filter, QuantityFilter_P);
-
-        GetRetShptOUTSLSRPTEntry_LQ.SetRange(OUTSLSRPTExported_Filter, true);
-        GetRetShptOUTSLSRPTEntry_LQ.SetRange(OUTSLSRPTCreated_Filter, true);
-        GetRetShptOUTSLSRPTEntry_LQ.SetRange(Type_Filter, 2);
-        GetRetShptOUTSLSRPTEntry_LQ.SetRange(CompleteinCrMemo_Filter, false);
-
-        GetRetShptOUTSLSRPTEntry_LQ.SetRange(CurrencyCode_Filter, PurchaseHeader_PT."Currency Code");
-        GetRetShptOUTSLSRPTEntry_LQ.Open();
-
-        while (GetRetShptOUTSLSRPTEntry_LQ.Read()) do
-            if QuantityBuffer_L <> 0 then begin
-
-                if not ReturnShipmentLine_PT.Get(GetRetShptOUTSLSRPTEntry_LQ.DocumentNo, GetRetShptOUTSLSRPTEntry_LQ.LineNo) then begin
-                    ReturnShipmentLine_LT.Get(GetRetShptOUTSLSRPTEntry_LQ.DocumentNo, GetRetShptOUTSLSRPTEntry_LQ.LineNo);
-                    ReturnShipmentLine_PT.Init();
-                    ReturnShipmentLine_PT.TransferFields(ReturnShipmentLine_LT);
-                    ReturnShipmentLine_PT.Insert();
-                end;
-
-                if ReturnShipmentLine_PT.Quantity >= ReturnShipmentLine_PT."BET FN Quantity In Cr Memo" + QuantityBuffer_L then begin
-                    // Erstelle EK-Gutschriftszeile:
-                    ReturnShipmentLine_LT.Get(GetRetShptOUTSLSRPTEntry_LQ.DocumentNo, GetRetShptOUTSLSRPTEntry_LQ.LineNo);
-                    CreatePurchCrMemoLine(PurchaseHeader_PT, ReturnShipmentLine_LT, QuantityBuffer_L,
-                                          EDIExportEntry_PT."Exp. Direct Unit Cost", NextLineNo_L, EDIExportEntry_PT, true, false);
-
-                    ReturnShipmentLine_PT."BET FN Quantity In Cr Memo" := ReturnShipmentLine_PT."BET FN Quantity In Cr Memo" + QuantityBuffer_L;
-                    QuantityBuffer_L := 0;
-                    ReturnShipmentLine_PT.Modify();
-
-                end;
-            end;
-
-
-        if QuantityBuffer_L > 0 then begin
-
-            // Sachkontozeile erstellen für die Restmenge
-            //
-
-            if ShowRequest_P and
-               not CreateRcptReturnShptLines_P
-            then
-                if ConfirmManagement.GetResponse(StrSubstNo(CreatePurchaseLinesQst, EDIExportEntry_PT."Item No.", EDIExportEntry_PT.Colour, EDIExportEntry_PT.Size), false) then
-                    CreateRcptReturnShptLines_P := true;
-
-            if not CreateRcptReturnShptLines_P then
-                Error(NotEnoughPostedPurchaseLinesErr, EDIExportEntry_PT."Item No.", EDIExportEntry_PT.Colour, EDIExportEntry_PT.Size, EDIExportEntry_PT."Vendor No.");
-
-        end;
     end;
 
     local procedure CreateCrMemoLinesFromSLSRPTEntryEx(PurchaseHeader: Record "Purchase Header"; EDIExportEntry: Record "BET FN EDI Export Entry")

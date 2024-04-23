@@ -53,23 +53,6 @@ page 5232599 "BET FN Colour Entry Buffer Lt"
     {
         area(Processing)
         {
-            action("Neue Farbe")
-            {
-                Caption = 'Create New Colour';
-                ToolTip = 'Create New Colour';
-                Image = New;
-                ShortcutKey = 'Ctrl+F3';
-                ObsoleteState = Pending;
-                ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Create New Colour';
-                ObsoleteTag = '21.4';
-                Visible = false;
-                Enabled = false;
-
-                trigger OnAction()
-                begin
-                    CreateNewColour();
-                end;
-            }
             action("Create New Colour")
             {
                 Caption = 'Create New Colour';

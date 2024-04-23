@@ -37,14 +37,6 @@ page 5232601 "BET FN Sales Agent Role Center"
             {
                 ApplicationArea = Basic, Suite;
             }
-            part("Power BI Report Spinner Part"; "Power BI Report Spinner Part")
-            {
-                ApplicationArea = All;
-                ObsoleteState = Pending;
-                ObsoleteReason = 'Replaced by PowerBIEmbeddedReportPart';
-                Visible = false;
-                ObsoleteTag = '21.0';
-            }
             part(BusinessPerformance; "Help And Chart Wrapper")
             {
                 ApplicationArea = All;
@@ -241,18 +233,6 @@ page 5232601 "BET FN Sales Agent Role Center"
                 Caption = 'Control Lines WWS';
                 RunObject = page "BET FN Control Lines WWS";
                 ToolTip = 'Control Lines WWS';
-            }
-            action(Action1119402003)
-            {
-                ApplicationArea = All;
-                Caption = 'Customer';
-                RunObject = page "Customer List";
-                ToolTip = 'Customer';
-                ObsoleteState = Pending;
-                ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Customer2';
-                ObsoleteTag = '21.4';
-                Visible = false;
-                Enabled = false;
             }
             action(Customer2)
             {
@@ -558,18 +538,7 @@ page 5232601 "BET FN Sales Agent Role Center"
             group("Control Lines")
             {
                 Caption = 'Control Lines';
-                action(Action5079219)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Control Lines WWS';
-                    RunObject = page "BET FN Control Lines WWS";
-                    ToolTip = 'Control Lines WWS';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Control Lines WWS2';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                }
+
                 action("Control Lines WWS2")
                 {
                     ApplicationArea = All;
@@ -604,19 +573,6 @@ page 5232601 "BET FN Sales Agent Role Center"
                     Caption = 'Control Lines FICO';
                     RunObject = page "BET FN Control Lines Fico";
                     ToolTip = 'Control Lines FICO';
-                }
-                action("<Page Control Line Company Setup>")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Controll Line Company Setup';
-                    Image = SetupList;
-                    RunObject = page "BET FN Control Line Co Setup";
-                    ToolTip = 'Controll Line Company Setup';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Controll Line Company Setup';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
                 }
                 action("Controll Line Company Setup")
                 {

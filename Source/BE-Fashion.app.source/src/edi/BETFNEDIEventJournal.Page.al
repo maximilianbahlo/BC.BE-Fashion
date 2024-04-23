@@ -89,23 +89,6 @@ page 5079499 "BET FN EDI Event Journal"
     {
         area(Processing)
         {
-            action("Öffne zugeh. Belege")
-            {
-                Caption = 'Open assigned Documents';
-                ToolTip = 'Open assigned Documents';
-                Image = OpenJournal;
-                Visible = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#22604 Pending removal - action will be replaced by new action Open Assigned Documents';
-                ObsoleteTag = '21.3';
-
-                trigger OnAction()
-                begin
-                    // BEDAV OL CZ 21.01.15
-                    OpenDocuments();
-                end;
-            }
             action("Open Assigned Documents")
             {
                 Caption = 'Open assigned Documents';
@@ -116,23 +99,6 @@ page 5079499 "BET FN EDI Event Journal"
                 begin
                     // BEDAV OL CZ 21.01.15
                     OpenDocuments();
-                end;
-            }
-            action("Öffne archivierte Belege")
-            {
-                Caption = 'Open archived Documents';
-                ToolTip = 'Open archived Documents';
-                Image = OpenWorksheet;
-                Visible = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#22604 Pending removal - action will be replaced by new action Open Archived Documents';
-                ObsoleteTag = '21.3';
-
-                trigger OnAction()
-                begin
-                    // BEDAV OL CZ 21.01.15
-                    OpenArchivedDocuments();
                 end;
             }
             action("Open Archived Documents")
@@ -172,25 +138,9 @@ page 5079499 "BET FN EDI Event Journal"
             group(Category_Process)
             {
                 Caption = 'Process';
-#pragma warning disable AL0432
-                actionref("Öffne zugeh. Belege_Promoted"; "Öffne zugeh. Belege")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22604 Pending removal - action will be replaced by new action Open Assigned Documents';
-                    ObsoleteTag = '21.3';
-                }
-#pragma warning restore AL0432
                 actionref("Open Assigned Documents_Promoted"; "Open Assigned Documents")
                 {
                 }
-#pragma warning disable AL0432
-                actionref("Öffne archivierte Belege_Promoted"; "Öffne archivierte Belege")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22604 Pending removal - action will be replaced by new action Open Archived Documents';
-                    ObsoleteTag = '21.3';
-                }
-#pragma warning restore AL0432
                 actionref("Open Archived Documents_Promoted"; "Open Archived Documents")
                 {
                 }

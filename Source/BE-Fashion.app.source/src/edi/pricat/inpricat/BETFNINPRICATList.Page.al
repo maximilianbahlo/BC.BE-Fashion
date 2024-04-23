@@ -156,28 +156,6 @@ page 5079452 "BET FN IN PRICAT List"
                     end;
                 end;
             }
-            action("&Belege manuell archivieren")
-            {
-                Caption = 'Belege manuell archivieren';
-                ToolTip = 'Belege manuell archivieren';
-                Image = DeleteAllBreakpoints;
-                Visible = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#22599 Pending removal - action will be replaced by new action Archive Documents Manually';
-                ObsoleteTag = '21.3';
-
-                trigger OnAction()
-                var
-                    INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
-                    EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-                    RecRef_LTR: RecordRef;
-                begin
-                    CurrPage.SetSelectionFilter(INPRICATHeader_LT);
-                    RecRef_LTR.GetTable(INPRICATHeader_LT);
-                    EDIMgt_LC.MoveEDIRecordManualToArchive(RecRef_LTR);
-                end;
-            }
             action("Archive Documents Manually")
             {
                 Caption = 'Archive Documents Manually';

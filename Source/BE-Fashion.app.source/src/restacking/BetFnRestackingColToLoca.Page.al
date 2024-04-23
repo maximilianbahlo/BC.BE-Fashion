@@ -153,7 +153,9 @@ page 5594120 "BET FN Restacking Col. To-Loca"
                 ObsoleteState = Pending;
                 ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Functions Group';
                 ObsoleteTag = '21.4';
+#pragma warning disable AW0014
                 Visible = false;
+#pragma warning restore AW0014
                 Enabled = false;
                 action(UpdateSalesRateSequence)
                 {
@@ -207,6 +209,10 @@ page 5594120 "BET FN Restacking Col. To-Loca"
 #pragma warning disable AL0432
                 actionref(UpdateSalesRateSequence_Promoted; UpdateSalesRateSequence)
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#31289 - Will be removed in the future';
+                    ObsoleteTag = '24.0';
                 }
 #pragma warning restore AL0432
             }

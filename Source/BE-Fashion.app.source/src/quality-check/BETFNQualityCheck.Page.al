@@ -358,34 +358,6 @@ page 5232671 "BET FN Quality Check"
                     CurrPage.Update(false);
                 end;
             }
-            group(Umlagerung)
-            {
-                ObsoleteState = Pending;
-                ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Transfer Group';
-                ObsoleteTag = '21.4';
-                Visible = false;
-                Enabled = false;
-                action("Transfer Outstanding Qty (QM)")
-                {
-                    Caption = 'Transfer Outstanding Qty (QM)';
-                    ToolTip = 'Transfer Outstanding Qty (QM)';
-                    Ellipsis = true;
-                    Image = TransferOrder;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Transfer Outstanding Qty (QM)2';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-
-                    trigger OnAction()
-                    var
-                        WhseReceiptQualityMgt_LC: Codeunit "BET FN Warehouse Rcpt Qlty Mgt";
-                    begin
-                        Clear(WhseReceiptQualityMgt_LC);
-                        WhseReceiptQualityMgt_LC.CallCreateTransferOrderFromQC(Rec);
-                    end;
-                }
-            }
             group("Transfer Group")
             {
                 action("Transfer Outstanding Qty (QM)2")

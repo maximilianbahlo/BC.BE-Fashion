@@ -326,7 +326,7 @@ table 5079423 "BET FN Package Header Archive"
             Caption = '1 Step Multip. Colour assigned';
             Description = 'FN MDE Multipicking 1 Stufig';
             TableRelation = "BET FN Multipicking Colour".Code;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
         }
@@ -335,7 +335,7 @@ table 5079423 "BET FN Package Header Archive"
             Caption = '1 Step Multip. Colour Picture';
             Description = 'FN MDE Multipicking 1 Stufig';
             Subtype = Bitmap;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
         }

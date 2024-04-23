@@ -38,14 +38,6 @@ page 5232618 "BET FN PDM Role Center"
             {
                 ApplicationArea = Basic, Suite;
             }
-            part("Power BI Report Spinner Part"; "Power BI Report Spinner Part")
-            {
-                ApplicationArea = All;
-                ObsoleteState = Pending;
-                ObsoleteReason = 'Replaced by PowerBIEmbeddedReportPart';
-                Visible = false;
-                ObsoleteTag = '21.0';
-            }
             part(BusinessPerformance; "Help And Chart Wrapper")
             {
                 ApplicationArea = All;
@@ -683,19 +675,6 @@ page 5232618 "BET FN PDM Role Center"
                     Caption = 'Control Lines FICO';
                     RunObject = page "BET FN Control Lines Fico";
                     ToolTip = 'Control Lines FICO';
-                }
-                action("<Page Control Line Company Setup>")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Controll Line Company Setup';
-                    Image = SetupList;
-                    RunObject = page "BET FN Control Line Co Setup";
-                    ToolTip = 'Controll Line Company Setup';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Controll Line Company Setup';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
                 }
                 action("Controll Line Company Setup")
                 {

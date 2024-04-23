@@ -14,7 +14,7 @@ pool:
   cancelTimeoutInMinutes: 30
 
 extends:
-  template: "Pipeline/templates/CI-CD-R2.yml@BC-DevToolkit"
+  template: "Pipeline/templates/CI-CD-R3.yml@BC-DevToolkit"
   parameters:
     AdditionalFastBuildParams: "-EnableAppSourceCop"
     AppSourceCountries: "de"
@@ -86,6 +86,7 @@ extends:
       displayName: 'zip source code'
       condition: and(ne(variables['Build.Reason'], 'PullRequest'), eq(variables.isRelease, 'true'), eq(variables['IsInsider'], ''))
       inputs:
+        pwsh: true
         filePath: '$(Agent.BuildDirectory)\BC.DevToolkit\Pipeline\Create-SourceCodeZipFile.ps1'
         arguments: '-SourceFolder "$(Build.Repository.LocalPath)" -DestinationFolder "$(Agent.BuildDirectory)\work\publish-src" -ZipFileFolder "$(Build.SourcesDirectory)\zipped\" -RepoName "$(Build.Repository.Name)" -Version "$(SetPackageVersion.PackageVersion)"'
     - task: UniversalPackages@0
@@ -132,5 +133,6 @@ extends:
                 displayName: 'Deploy-Apps.ps1'
                 enabled: true
                 inputs:
+                  pwsh: true
                   filePath: 'D:\Apps\main-cloud\links\Deploy-Apps.ps1'
                   arguments: '-SyncMode "Add" -SkipTestApps'

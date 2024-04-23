@@ -43,7 +43,7 @@ tableextension 5232685 "BET FN User Setup Ext" extends "User Setup"
             DataClassification = CustomerContent;
             Caption = 'Whse. Pos.  Neg. Adj. allowed';
             Description = 'FN MDE';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
         }

@@ -196,55 +196,6 @@ codeunit 5079410 "BET FN Item Functions"
             end;
     end;
 
-    [Obsolete('Function is obsolete', '21.5')]
-    procedure CheckValidateFDim_FN(ItemNo_P: Code[20])
-    var
-        ItemJnlLine_LT: Record "Item Journal Line";
-        PurchLine_LT: Record "Purchase Line";
-        SalesLine_LT: Record "Sales Line";
-        TransferLine_LT: Record "Transfer Line";
-        ValueEntry_LT: Record "Value Entry";
-        IsHandled: Boolean;
-        EntriesExistErr: Label 'Modify not allowed, entries exists in table %1.', Comment = '%1';
-    begin
-        OnBeforeCheckValidateFDim_FN(ItemNo_P, IsHandled);
-        if IsHandled then
-            exit;
-
-        // beterna KWE 26.07.2019
-        // Übernommen aus TAB27
-
-        SalesLine_LT.Reset();
-        SalesLine_LT.SetCurrentKey("No.");
-        SalesLine_LT.SetRange("No.", ItemNo_P);
-        if not SalesLine_LT.IsEmpty() then
-            Error(EntriesExistErr, SalesLine_LT.TableCaption());
-
-        PurchLine_LT.Reset();
-        PurchLine_LT.SetCurrentKey("No.");
-        PurchLine_LT.SetRange("No.", ItemNo_P);
-        if not PurchLine_LT.IsEmpty() then
-            Error(EntriesExistErr, PurchLine_LT.TableCaption());
-
-        ValueEntry_LT.Reset();
-        ValueEntry_LT.SetCurrentKey("Item No.");
-        ValueEntry_LT.SetRange("Item No.", ItemNo_P);
-        if not ValueEntry_LT.IsEmpty() then
-            Error(EntriesExistErr, ValueEntry_LT.TableCaption());
-
-        ItemJnlLine_LT.Reset();
-        ItemJnlLine_LT.SetCurrentKey("Item No.");
-        ItemJnlLine_LT.SetRange("Item No.", ItemNo_P);
-        if not ItemJnlLine_LT.IsEmpty() then
-            Error(EntriesExistErr, ItemJnlLine_LT.TableCaption());
-
-        TransferLine_LT.Reset();
-        TransferLine_LT.SetCurrentKey("Item No.");
-        TransferLine_LT.SetRange("Item No.", ItemNo_P);
-        if not TransferLine_LT.IsEmpty() then
-            Error(EntriesExistErr, TransferLine_LT.TableCaption());
-    end;
-
     procedure ItemSizesInText_FN(ItemNo: Code[20]): Text[1024]
     var
         SizesAssi_LT: Record "BET FN Sizes Assigned";

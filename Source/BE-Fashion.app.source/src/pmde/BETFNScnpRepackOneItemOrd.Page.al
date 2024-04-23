@@ -105,27 +105,6 @@ page 5407714 "BET FN Scnp Repack One ItemOrd"
                         Editable = false;
                         ToolTip = 'Specifies the number of the involved entry or record, according to the specified number series.';
                     }
-                    field(ShipmentAgent; WarehouseShipmentHeader_GT."Shipping Agent Code" + '  ' + WarehouseShipmentHeader_GT."BET FN Shipping Agent Name")
-                    {
-                        Caption = 'Shipment Agent';
-                        Editable = false;
-                        ToolTip = 'Specifies the code for the shipping agent who is transporting the items.';
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-                        ObsoleteTag = '21.1';
-
-                    }
-                    field("Shipping Method"; WarehouseShipmentHeader_GT."Shipment Method Code" + '  ' + WarehouseShipmentHeader_GT."BET FN Shipment Method Desc")
-                    {
-                        Caption = 'Shipping Method';
-                        Editable = false;
-                        ToolTip = 'Specifies the delivery conditions of the related shipment, such as free on board (FOB).';
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-                        ObsoleteTag = '21.1';
-                    }
                     field(CustomerNo; Customer_GT."No.")
                     {
                         Caption = 'Customer No.';

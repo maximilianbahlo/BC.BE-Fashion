@@ -141,9 +141,6 @@ codeunit 5079252 "BET FN Price Mgt"
         PriceMgtDetailLine_LT."Customer Price Group" := PriceManagementLine_PT."Customer Price Group";
         RecalcDetailLine(PriceMgtDetailLine_LT, PriceManagementLine_PT);
 
-#pragma warning disable AL0432
-        OnBeforeInsertItemVariant(PriceManagementLine_PT, PriceMgtDetailLine_LT);
-#pragma warning restore AL0432
         OnBeforeInsertItemVariantVar(PriceManagementLine_PT, PriceMgtDetailLine_LT);
         PriceMgtDetailLine_LT.Insert();
     end;
@@ -403,12 +400,11 @@ codeunit 5079252 "BET FN Price Mgt"
                         repeat
                             CheckStockValueEntryPriceMgtDetailLine(PriceManagement_PT, PriceMgtDetailLine_LT);
                             // Create location notifications
-                            if BETFNFashionSetup."Use Price Notif. Entry" then
-                                CreatePriceNotificationForDetailLine(PriceMgtDetailLine_LT, NextEntryNo)
-                            else
 #pragma warning disable AL0432
-                                CreatePriceMgtLocationForDetailLine(PriceMgtDetailLine_LT);
+                            if BETFNFashionSetup."Use Price Notif. Entry" then
 #pragma warning restore AL0432
+                                CreatePriceNotificationForDetailLine(PriceMgtDetailLine_LT, NextEntryNo);
+
                             // Create sales prices
                             UpdatePriceTable(PriceMgtDetailLine_LT, Item, VATPostingSetup, BETFNPriceMgtLine, BETFNFashionSetup."Price Mgt Sales Price List", CustomerPriceGroup);
                             DialogMgt_LC.UpdateDialog(10);
@@ -551,92 +547,6 @@ codeunit 5079252 "BET FN Price Mgt"
         BETFNStockValueEntry.CalcSums(BETFNStockValueEntry."Reduction (Expected)");
         if BETFNStockValueEntry."Reduction (Expected)" <> 0 then
             Error(ReductionErr, ItemNo, VariantCode);
-    end;
-
-    [Obsolete('Use CreatePriceMgtLocationForDetailLine(PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line"; var NextEntryNo: Integer) instead. This method will be removed.', '21.4')]
-    procedure CreatePriceMgtLocationForDetailLine(PriceMgtDetailLine_PT: Record "BET FN Price Mgt Detail Line")
-    var
-        FashionSetup_LT: Record "BET FN Fashion Setup";
-        Location_LT: Record Location;
-        ValueEntry_LT: Record "Value Entry";
-        TransferRoute_LT: Record "Transfer Route";
-#pragma warning disable AL0432
-        PriceMgtLocation_LT: Record "BET FN Price Mgt Location";
-#pragma warning restore AL0432
-        BETFNHelpersSetup: Codeunit "BET FN Helpers - Setup";
-        Inventory_L: Decimal;
-        TransferInventory_L: Decimal;
-        IsHandled: Boolean;
-    begin
-        // Fill location notifications (shop notifications). Creates a notifications for each location that is a shop
-        // Each notification contains information about current inventory, old price, new price etc. for a single item
-        IsHandled := false;
-        OnBeforeFillLocationsPerPriceMgtDetailLine(PriceMgtDetailLine_PT, IsHandled);
-        if IsHandled then
-            exit;
-
-        FashionSetup_LT.Get();
-        if FashionSetup_LT."Central Warehouse Retail" = '' then
-            BETFNHelpersSetup.TestSetupFields(Database::"BET FN Fashion Setup", FashionSetup_LT.FieldNo("Central Warehouse Retail"));
-
-        Location_LT.Reset();
-        Location_LT.SetRange("Use As In-Transit", false);
-        Location_LT.SetRange("BET FN Advice Location", false);
-        Location_LT.SetRange("BET FN Main Warehouse", false);
-        Location_LT.SetRange("BET FN Shop", true);
-        if Location_LT.FindSet() then begin
-            ValueEntry_LT.Reset();
-            ValueEntry_LT.SetCurrentKey("Item No.", "Location Code", "Item Ledger Entry Type", "BET FN Colour", "BET FN Season", "Posting Date");
-            ValueEntry_LT.SetRange("Item No.", PriceMgtDetailLine_PT."Item No.");
-            ValueEntry_LT.SetRange("BET FN Colour", PriceMgtDetailLine_PT."Colour Code");
-
-            repeat
-                if not PriceMgtLocation_LT.Get(PriceMgtDetailLine_PT."Document No.",
-                                               Location_LT.Code,
-                                               PriceMgtDetailLine_PT."Item No.",
-                                               PriceMgtDetailLine_PT."Colour Code")
-                then begin
-                    // Calculate inventory for location
-                    Clear(Inventory_L);
-                    ValueEntry_LT.SetRange("Location Code", Location_LT.Code);
-                    if not ValueEntry_LT.IsEmpty() then begin
-                        ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
-                        Inventory_L := ValueEntry_LT."Item Ledger Entry Quantity";
-                    end;
-
-                    // Check if transfer inventory exists
-                    Clear(TransferInventory_L);
-                    if TransferRoute_LT.Get(FashionSetup_LT."Central Warehouse Retail", Location_LT.Code) and
-                       (TransferRoute_LT."In-Transit Code" <> '')
-                    then begin
-                        ValueEntry_LT.SetRange("Location Code");
-                        ValueEntry_LT.SetRange("Location Code", TransferRoute_LT."In-Transit Code");
-                        if not ValueEntry_LT.IsEmpty() then begin
-                            ValueEntry_LT.CalcSums("Item Ledger Entry Quantity");
-                            TransferInventory_L := ValueEntry_LT."Item Ledger Entry Quantity";
-                        end;
-                    end;
-
-                    // Create notification row if (transfer-) inventory exists
-                    if (Inventory_L > 0) or (TransferInventory_L > 0) then begin
-                        PriceMgtLocation_LT.Init();
-                        PriceMgtLocation_LT."Document No." := PriceMgtDetailLine_PT."Document No.";
-                        PriceMgtLocation_LT."Location Code" := Location_LT.Code;
-                        PriceMgtLocation_LT."Item No." := PriceMgtDetailLine_PT."Item No.";
-                        PriceMgtLocation_LT."Colour Code" := PriceMgtDetailLine_PT."Colour Code";
-                        PriceMgtLocation_LT.Inventory := Inventory_L;
-                        PriceMgtLocation_LT."Transfer Inventory" := TransferInventory_L;
-                        PriceMgtLocation_LT."Current Gross Sales Price" := PriceMgtDetailLine_PT."Curr. Gross Sales Price (LCY)";
-                        PriceMgtLocation_LT."New Gross Sales Price" := PriceMgtDetailLine_PT."New Gross Sales Price (LCY)";
-
-#pragma warning disable AL0432
-                        OnBeforePriceMgtLocationInsert(PriceMgtLocation_LT, PriceMgtDetailLine_PT);
-#pragma warning restore AL0432
-                        PriceMgtLocation_LT.Insert();
-                    end;
-                end;
-            until Location_LT.Next() = 0;
-        end;
     end;
 
     /// <summary>
@@ -1953,39 +1863,31 @@ codeunit 5079252 "BET FN Price Mgt"
     /// <summary>
     /// delete existing entries - hotfix #22630
     /// </summary>
+    [Obsolete('#31289 - No longer needed. Will be removed in the future', '24.0')]
     procedure UpdatePriceMgtLocation()
     var
-#pragma warning disable AL0432
-        BETFNPriceMgtLocation: Record "BET FN Price Mgt Location";
-#pragma warning restore AL0432
         BETFNPriceNotifEntry: Record "BET FN Price Notif. Entry";
         EntryNo: Integer;
     begin
-        BETFNPriceNotifEntry.DeleteAll();
+        // BETFNPriceNotifEntry.DeleteAll();
 
-        EntryNo := 1;
-        BETFNPriceMgtLocation.Reset();
-        if BETFNPriceMgtLocation.FindSet(true) then
-            repeat
-                BETFNPriceNotifEntry.Init();
-                BETFNPriceNotifEntry."Entry No." := EntryNo;
-                EntryNo += 1;
-                BETFNPriceNotifEntry."Document No." := BETFNPriceMgtLocation."Document No.";
-                BETFNPriceNotifEntry."Location Code" := BETFNPriceMgtLocation."Location Code";
-                BETFNPriceNotifEntry."Item No." := BETFNPriceMgtLocation."Item No.";
-                BETFNPriceNotifEntry."Colour Code" := BETFNPriceMgtLocation."Colour Code";
-                BETFNPriceNotifEntry.Inventory := BETFNPriceMgtLocation.Inventory;
-                BETFNPriceNotifEntry."Transfer Inventory" := BETFNPriceMgtLocation."Transfer Inventory";
-                BETFNPriceNotifEntry."Current Gross Sales Price" := BETFNPriceMgtLocation."Current Gross Sales Price";
-                BETFNPriceNotifEntry."New Gross Sales Price" := BETFNPriceMgtLocation."New Gross Sales Price";
-                BETFNPriceNotifEntry.Insert();
-            until BETFNPriceMgtLocation.Next() = 0;
-    end;
-
-    [Obsolete('replaced by event OnBeforeInsertItemVariantVar', '21.4')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeInsertItemVariant(PriceManagementLine: Record "BET FN Price Mgt Line"; PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line")
-    begin
+        // EntryNo := 1;
+        // BETFNPriceMgtLocation.Reset();
+        // if BETFNPriceMgtLocation.FindSet(true) then
+        //     repeat
+        //         BETFNPriceNotifEntry.Init();
+        //         BETFNPriceNotifEntry."Entry No." := EntryNo;
+        //         EntryNo += 1;
+        //         BETFNPriceNotifEntry."Document No." := BETFNPriceMgtLocation."Document No.";
+        //         BETFNPriceNotifEntry."Location Code" := BETFNPriceMgtLocation."Location Code";
+        //         BETFNPriceNotifEntry."Item No." := BETFNPriceMgtLocation."Item No.";
+        //         BETFNPriceNotifEntry."Colour Code" := BETFNPriceMgtLocation."Colour Code";
+        //         BETFNPriceNotifEntry.Inventory := BETFNPriceMgtLocation.Inventory;
+        //         BETFNPriceNotifEntry."Transfer Inventory" := BETFNPriceMgtLocation."Transfer Inventory";
+        //         BETFNPriceNotifEntry."Current Gross Sales Price" := BETFNPriceMgtLocation."Current Gross Sales Price";
+        //         BETFNPriceNotifEntry."New Gross Sales Price" := BETFNPriceMgtLocation."New Gross Sales Price";
+        //         BETFNPriceNotifEntry.Insert();
+        //     until BETFNPriceMgtLocation.Next() = 0;
     end;
 
     [IntegrationEvent(false, false)]
@@ -2032,14 +1934,6 @@ codeunit 5079252 "BET FN Price Mgt"
     local procedure OnBeforeFillPriceNotificationLocationsPerPriceMgtDetailLine(PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line"; var NextEntryNo: Integer; var IsHandled: Boolean)
     begin
     end;
-
-#pragma warning disable AL0432
-    [Obsolete('Table BET FN Price Mgt Location will be replaced with table BET FN Price Notif. Entry', '21.4')]
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforePriceMgtLocationInsert(PriceMgtLocation: Record "BET FN Price Mgt Location"; PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line")
-    begin
-    end;
-#pragma warning restore AL0432
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforePriceNotifEntryInsert(var PriceNotifEntry: Record "BET FN Price Notif. Entry"; PriceMgtDetailLine: Record "BET FN Price Mgt Detail Line")
@@ -2095,7 +1989,7 @@ codeunit 5079252 "BET FN Price Mgt"
     begin
     end;
 
-    [Obsolete('OnBeforeCreateSalesPriceListHeader will be replaced with OnBeforeCreateSalesPriceListHeaderExy', '23.4')]
+    [Obsolete('OnBeforeCreateSalesPriceListHeader will be replaced with OnBeforeCreateSalesPriceListHeaderEx', '23.4')]
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateSalesPriceListLine(PriceListHeader: Record "Price List Header"; ItemNo: Code[20]; VariantCode: Code[10]; UOMCode: Code[10]; CurrencyCode: Code[10]; PriceSourceType: Enum "Price Source Type"; SourceNo: Code[20];
                                                                                                                                                                                                            StartingDate: Date;

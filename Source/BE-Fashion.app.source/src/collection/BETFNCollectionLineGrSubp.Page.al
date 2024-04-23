@@ -156,27 +156,6 @@ page 5138728 "BET FN Collection Line Gr Subp"
     {
         area(Processing)
         {
-            action("<Action1140003>")
-            {
-                Caption = 'Create Item Options';
-                ToolTip = 'Create Item Options';
-                Image = NewItem;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Create Item Options';
-                ObsoleteTag = '21.4';
-                Visible = false;
-                Enabled = false;
-
-                trigger OnAction()
-                var
-                    ConfirmManagement: Codeunit "Confirm Management";
-                    CreateItemOptionsQst: Label 'Create Item Options?';
-                begin
-                    if not ConfirmManagement.GetResponse(CreateItemOptionsQst, false) then
-                        exit;
-                    FormCreateItems();
-                end;
-            }
             action("Create Item Options")
             {
                 Caption = 'Create Item Options';

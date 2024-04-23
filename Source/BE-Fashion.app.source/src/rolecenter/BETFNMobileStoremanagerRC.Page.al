@@ -33,14 +33,6 @@ page 5232590 "BET FN Mobile Storemanager RC"
             {
                 ApplicationArea = Basic, Suite;
             }
-            part("Power BI Report Spinner Part"; "Power BI Report Spinner Part")
-            {
-                ApplicationArea = All;
-                ObsoleteState = Pending;
-                ObsoleteReason = 'Replaced by PowerBIEmbeddedReportPart';
-                Visible = false;
-                ObsoleteTag = '21.0';
-            }
         }
     }
 
@@ -105,18 +97,6 @@ page 5232590 "BET FN Mobile Storemanager RC"
                               "BET FN Active" = const(true);
                 Visible = false;
             }
-            action("Price Management Locations")
-            {
-                ApplicationArea = All;
-                Caption = 'Price Management Locations';
-                ToolTip = 'Price Management Locations';
-                RunObject = page "BET FN Price Mgt Locs";
-                Visible = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#26677 Pending -  action field will be removed in future updates';
-                ObsoleteTag = '22.2';
-            }
             action("Price Notification Worksheet")
             {
                 ApplicationArea = All;
@@ -153,18 +133,6 @@ page 5232590 "BET FN Mobile Storemanager RC"
                 ObsoleteReason = '#26677 Pending -  action will be replaced by cue "Label Print Jobs"';
                 ObsoleteTag = '22.2';
 
-            }
-            action(PriceManagement)
-            {
-                ApplicationArea = All;
-                Caption = 'Price Managements';
-                ToolTip = 'Price Managements';
-                RunObject = page "BET FN Price Mgt List";
-                ObsoleteState = Pending;
-                ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Price Management2';
-                ObsoleteTag = '21.4';
-                Visible = false;
-                Enabled = false;
             }
             action("Price Management2")
             {

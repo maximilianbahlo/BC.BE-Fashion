@@ -195,19 +195,6 @@ page 5079363 "BET FN Replenishment"
                     RunPageLink = "No." = field("No.");
                     ShortcutKey = 'F7';
                 }
-                action("Purchase Orders")
-                {
-                    Caption = 'Purchase Orders';
-                    ToolTip = 'Purchase Orders';
-                    Image = Document;
-                    RunObject = page "Purchase List";
-                    RunPageLink = "Document Type" = const(Order),
-                                  "BET FN Replenishment No" = field("No.");
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22079 Pending removal - action will be removed in future.';
-                    ObsoleteTag = '21.1';
-                }
                 action("Purchase Orders - new")
                 {
                     Caption = 'Purchase Orders';

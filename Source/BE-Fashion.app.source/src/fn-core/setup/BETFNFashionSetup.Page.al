@@ -446,15 +446,6 @@ page 5079200 "BET FN Fashion Setup"
                 {
                     ToolTip = 'Specifies the Source for the Colour Description.';
                 }
-                field("Item Numbering"; Rec."Item Numbering")
-                {
-                    ToolTip = 'Specifies the Item Numbering.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#18466 Pending removal - field is no longer used.';
-                    ObsoleteTag = '21.1';
-                    Visible = false;
-                    Enabled = false;
-                }
                 field("Save Serial-No.-Info-Record"; Rec."Save Serial-No.-Info-Record")
                 {
                     ToolTip = 'Specifies "Save Serial-No.-Info-Record".';

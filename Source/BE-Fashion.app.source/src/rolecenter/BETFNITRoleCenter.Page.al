@@ -165,18 +165,6 @@ page 5407550 "BET FN IT Role Center"
                     ToolTip = 'Job Queue Entries';
                     RunObject = page "Job Queue Entries";
                 }
-                action(Action5079245)
-                {
-                    Caption = 'Job Queue Statistic';
-                    ToolTip = 'Job Queue Statistic';
-                    Image = Statistics;
-                    RunObject = page "BET FN Job Queue Statistic";
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Job Queue Statistic2';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                }
                 action("Job Queue Statistic2")
                 {
                     Caption = 'Job Queue Statistic';
@@ -193,17 +181,7 @@ page 5407550 "BET FN IT Role Center"
             group(User)
             {
                 Caption = 'User';
-                action(Action5079243)
-                {
-                    Caption = 'User';
-                    ToolTip = 'User';
-                    RunObject = page Users;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action User2';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                }
+
                 action(User2)
                 {
                     Caption = 'User';
@@ -246,17 +224,6 @@ page 5407550 "BET FN IT Role Center"
                     ToolTip = 'Profiles';
                     RunObject = page "Profile List";
                 }
-                action("ermission Sets")
-                {
-                    Caption = 'Permission Sets';
-                    ToolTip = 'Permission Sets';
-                    RunObject = page "Permission Sets";
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Permission Sets';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                }
                 action("Permission Sets")
                 {
                     Caption = 'Permission Sets';
@@ -273,17 +240,7 @@ page 5407550 "BET FN IT Role Center"
             group("Printer Selection")
             {
                 Caption = 'Printer Selection';
-                action(Action5079234)
-                {
-                    Caption = 'Printer Selection';
-                    ToolTip = 'Printer Selection';
-                    RunObject = page "Printer Selections";
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Printer Selection2';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                }
+
                 action("Printer Selection2")
                 {
                     Caption = 'Printer Selection';
@@ -386,33 +343,12 @@ page 5407550 "BET FN IT Role Center"
             {
                 Caption = 'User Management';
                 Image = Setup;
-                action(Action5079277)
-                {
-                    Caption = 'User Setup';
-                    ToolTip = 'User Setup';
-                    RunObject = page "User Setup";
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action User Setup2';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                }
+
                 action("User Setup2")
                 {
                     Caption = 'User Setup';
                     ToolTip = 'User Setup.';
                     RunObject = page "User Setup";
-                }
-                action(Action5079276)
-                {
-                    Caption = 'User Settings';
-                    ToolTip = 'User Settings';
-                    RunObject = page "User Settings List";
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action User Settings List';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
                 }
                 action("User Settings List")
                 {
@@ -420,17 +356,7 @@ page 5407550 "BET FN IT Role Center"
                     ToolTip = 'User Settings.';
                     RunObject = page "User Settings List";
                 }
-                action(Action5079275)
-                {
-                    Caption = 'Profiles';
-                    ToolTip = 'Profiles';
-                    RunObject = page "Profile List";
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Profile List';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                }
+
                 action("Profile List")
                 {
                     Caption = 'Profiles';
@@ -453,33 +379,11 @@ page 5407550 "BET FN IT Role Center"
                     ToolTip = 'Control Lines EDI';
                     RunObject = page "BET FN Control Lines EDI";
                 }
-                action(Action5079212)
-                {
-                    Caption = 'Control Lines IC';
-                    ToolTip = 'Control Lines IC';
-                    RunObject = page "BET FN Control Lines IC";
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Control Lines IC2';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                }
                 action("Control Lines IC2")
                 {
                     Caption = 'Control Lines IC';
                     ToolTip = 'Control Lines IC.';
                     RunObject = page "BET FN Control Lines IC";
-                }
-                action(Action5079213)
-                {
-                    Caption = 'Control Lines NAS';
-                    ToolTip = 'Control Lines NAS';
-                    RunObject = page "BET FN Control Lines Job Queue";
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Control Lines NAS2';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
                 }
                 action("Control Lines NAS2")
                 {
@@ -492,18 +396,6 @@ page 5407550 "BET FN IT Role Center"
                     Caption = 'Control Lines FICO';
                     ToolTip = 'Control Lines FICO';
                     RunObject = page "BET FN Control Lines Fico";
-                }
-                action("<Page Control Line Company Setup>")
-                {
-                    Caption = 'Control Line Company Setup';
-                    ToolTip = 'Control Line Company Setup';
-                    Image = SetupList;
-                    RunObject = page "BET FN Control Line Co Setup";
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Control Line Company Setup';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
                 }
                 action("Control Line Company Setup")
                 {

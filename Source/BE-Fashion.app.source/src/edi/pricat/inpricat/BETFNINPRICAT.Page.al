@@ -182,25 +182,6 @@ page 5079450 "BET FN IN PRICAT"
                         end;
                     end;
                 }
-                action("&Verarbeite IN PRICAT")
-                {
-                    Caption = 'Verarbeite IN PRICAT';
-                    ToolTip = 'Verarbeite IN PRICAT';
-                    Image = New;
-                    ShortcutKey = 'Ctrl+2';
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22598 Pending removal - action will be replaced by new action Process IN PRICAT';
-                    ObsoleteTag = '21.3';
-
-                    trigger OnAction()
-                    var
-                        INPRICATMgt_LC: Codeunit "BET FN IN PRICAT Mgt";
-                    begin
-                        INPRICATMgt_LC.ProcessInPricat(Rec, false, false);
-                    end;
-                }
                 action("&Process IN PRICAT")
                 {
                     Caption = 'Process IN PRICAT';
@@ -228,28 +209,6 @@ page 5079450 "BET FN IN PRICAT"
                     begin
                         //INPRICATMgt_LC.ProcessInPricat(Rec, true, false);
                         ProcessINPRICAT(Rec, true);
-                    end;
-                }
-                action("&Beleg manuell archivieren")
-                {
-                    Caption = 'Beleg manuell archivieren';
-                    ToolTip = 'Beleg manuell archivieren';
-                    Image = DeleteAllBreakpoints;
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22598 Pending removal - action will be replaced by new action Archive Document Manually';
-                    ObsoleteTag = '21.3';
-
-                    trigger OnAction()
-                    var
-                        INPRICATHeader_LT: Record "BET FN IN PRICAT Header";
-                        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-                        RecRef_LTR: RecordRef;
-                    begin
-                        CurrPage.SetSelectionFilter(INPRICATHeader_LT);
-                        RecRef_LTR.GetTable(INPRICATHeader_LT);
-                        EDIMgt_LC.MoveEDIRecordManualToArchive(RecRef_LTR);
                     end;
                 }
                 action("Archive Document Manually")
@@ -346,14 +305,6 @@ page 5079450 "BET FN IN PRICAT"
                 actionref("Check &PRICAT_Promoted"; "Check &PRICAT")
                 {
                 }
-#pragma warning disable AL0432
-                actionref("&Verarbeite IN PRICAT_Promoted"; "&Verarbeite IN PRICAT")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22598 Pending removal - action will be replaced by new action Process IN PRICAT';
-                    ObsoleteTag = '21.3';
-                }
-#pragma warning restore AL0432
                 actionref("&Process IN PRICAT_Promoted"; "&Process IN PRICAT")
                 {
                 }

@@ -40,14 +40,6 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
             {
                 ApplicationArea = Basic, Suite;
             }
-            part("Power BI Report Spinner Part"; "Power BI Report Spinner Part")
-            {
-                ApplicationArea = All;
-                ObsoleteState = Pending;
-                ObsoleteReason = 'Replaced by PowerBIEmbeddedReportPart';
-                Visible = false;
-                ObsoleteTag = '21.0';
-            }
             part(BusinessPerformance; "Help And Chart Wrapper")
             {
                 ApplicationArea = All;
@@ -171,102 +163,6 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     ToolTip = 'Sales per Location and Period.';
                 }
             }
-            group(Action5079249)
-            {
-                Caption = 'Administration';
-                ObsoleteState = Pending;
-                ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Administration Group';
-                ObsoleteTag = '21.4';
-                Visible = false;
-                Enabled = false;
-                action("Item Tracking")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Item Tracking';
-                    Image = Certificate;
-                    RunObject = page "BET FN In Season Ctrlg Mtx";
-                    ToolTip = 'Item Tracking';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Item Tracking2';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                }
-                action("Item Monitoring")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Item Monitoring';
-                    Image = AnalysisView;
-                    RunObject = page "BET FN Item View Matrix";
-                    ToolTip = 'Item Monitoring';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Item Monitoring2';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                }
-                action("Sales per Loc and Prd")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Sales per Location and Period';
-                    Image = Aging;
-                    RunObject = page "BET FN Sales Per Loc And Prd";
-                    ToolTip = 'Sales per Location and Period';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Sales per Loc and Prd2';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                }
-            }
-            group("Administration Group")
-            {
-                ObsoleteState = Pending;
-                ObsoleteReason = '#23240 - Pending removal - group will be replaced by new group Administration Group';
-                ObsoleteTag = '21.5';
-                Visible = false;
-                Enabled = false;
-                Caption = 'Administration';
-                action("Item Tracking2")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Item Tracking';
-                    Image = Certificate;
-                    RunObject = page "BET FN In Season Ctrlg Mtx";
-                    ToolTip = 'Item Tracking.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23240 - Pending removal - action will be replaced by new group Administration Group';
-                    ObsoleteTag = '21.5';
-                    Visible = false;
-                    Enabled = false;
-                }
-                action("Item Monitoring2")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Item Monitoring';
-                    Image = AnalysisView;
-                    RunObject = page "BET FN Item View Matrix";
-                    ToolTip = 'Item Monitoring.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23240 - Pending removal - action will be replaced by new group Administration Group';
-                    ObsoleteTag = '21.5';
-                    Visible = false;
-                    Enabled = false;
-                }
-                action("Sales per Loc and Prd2")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Sales per Location and Period';
-                    Image = Aging;
-                    RunObject = page "BET FN Sales Per Loc And Prd";
-                    ToolTip = 'Sales per Location and Period.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23240 - Pending removal - action will be replaced by new group Administration Group';
-                    ObsoleteTag = '21.5';
-                    Visible = false;
-                    Enabled = false;
-                }
-            }
             group(History)
             {
                 Caption = 'History';
@@ -336,13 +232,17 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                 ToolTip = 'Transfers';
             }
 #pragma warning disable AL0432
+#pragma warning disable AA0194
             action("Price Management Locations")
             {
                 ApplicationArea = All;
                 Caption = 'Price Management Locations';
-                RunObject = page "BET FN Price Mgt Locs";
                 ToolTip = 'Price Management Locations';
+                ObsoleteState = Pending;
+                ObsoleteTag = '24.0';
+                ObsoleteReason = '#31289 - Will be removed in the future';
             }
+#pragma warning restore AA0194
 #pragma warning restore AL0432
             action("Price Notification Worksheet")
             {
@@ -523,18 +423,7 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
             group("Control Lines")
             {
                 Caption = 'Control Lines';
-                action(Action5079267)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Control Lines WWS';
-                    RunObject = page "BET FN Control Lines WWS";
-                    ToolTip = 'Control Lines WWS';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Control Lines WWS2';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                }
+
                 action("Control Lines WWS2")
                 {
                     ApplicationArea = All;
@@ -569,19 +458,6 @@ page 5232728 "BET FN Sales Area Mgt Role Ctr"
                     Caption = 'Control Lines FICO';
                     RunObject = page "BET FN Control Lines Fico";
                     ToolTip = 'Control Lines FICO';
-                }
-                action("<Page Control Line Company Setup>")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Controll Line Company Setup';
-                    Image = SetupList;
-                    RunObject = page "BET FN Control Line Co Setup";
-                    ToolTip = 'Controll Line Company Setup';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Controll Line Company Setup';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
                 }
                 action("Controll Line Company Setup")
                 {

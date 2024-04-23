@@ -2,7 +2,7 @@
     "id": "9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a",
     "name": "BE-terna Fashion",
     "publisher": "BE-terna",
-    "version": "23.5.0.0",
+    "version": "24.0.0.0",
     "brief": "BE-terna Fashion",
     "applicationInsightsConnectionString": "InstrumentationKey=90db2c02-dcd5-4871-a99c-dbef52f73777;IngestionEndpoint=https://westeurope-5.in.applicationinsights.azure.com/;LiveEndpoint=https://westeurope.livediagnostics.monitor.azure.com/",
     "description": "BE-terna Fashion verbindet umfassendes Branchen-Know-how mit modernsten Microsoft-Technologien zu einer Business-Lösung, die bis ins Detail überzeugt: voll integriert in Microsoft Dynamics 365 BC steuern Sie Ihr Unternehmen damit sicher durch jede Saison.",
@@ -34,12 +34,12 @@
             "id":"8b77d0e0-3090-4f5b-82e6-38f958f9074e",
             "name": "BE-terna Shipping Labels",
             "publisher": "BE-terna",
-            "version": "23.0.0.0"
+            "version": "24.0.0.0"
         }
     ],
     "screenshots": [],
-    "platform": "23.0.0.0",
-    "application": "23.5.0.0",
+    "platform": "24.0.0.0",
+    "application": "24.0.0.0",
     "idRanges": [
         {
             "from": 5079200,
@@ -79,7 +79,7 @@
         "allowDownloadingSource": false,
         "includeSourceInSymbolFile": false
     },
-    "runtime": "12.0",
+    "runtime": "13.0",
     "features": [
         "TranslationFile",
         "NoImplicitWith"

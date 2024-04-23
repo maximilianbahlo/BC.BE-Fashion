@@ -21,14 +21,12 @@ table 5407672 "BET FN Transport Medium"
         }
         field(10; "In Use in Whse. Act. Header"; Boolean)
         {
-#pragma warning disable AL0432
             CalcFormula = exist("Warehouse Activity Header" where("BET FN Transport Medium" = field(Code)));
-#pragma warning restore AL0432
             Caption = 'In Use in Whse. Act. Header';
             Description = 'Flowfield';
             Editable = false;
             FieldClass = FlowField;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'field BET FN Transport Medium removed';
             ObsoleteTag = '23.0';
         }

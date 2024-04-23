@@ -43,23 +43,6 @@ page 5407707 "BET FN MDE Phys Invt Activ"
 
     actions
     {
-        area(Processing)
-        {
-            action(Picking)
-            {
-                Caption = 'Picking';
-                ToolTip = 'Specifies the Picking.';
-                Image = FaultDefault;
-                RunObject = page "BET FN MDE Pick Whse Activity";
-                Visible = false;
-                Enabled = false;
-                Promoted = true;
-                PromotedCategory = Process;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#21336 Pending removal - field will be removed in future updates';
-                ObsoleteTag = '21.3';
-            }
-        }
     }
 
 

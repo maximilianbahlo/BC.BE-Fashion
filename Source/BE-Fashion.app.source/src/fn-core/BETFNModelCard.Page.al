@@ -790,13 +790,16 @@ page 5138671 "BET FN Model Card"
                     Caption = 'Show Picture';
                     ToolTip = 'Show Picture';
                     Image = Picture;
-                    RunObject = page "BET FN Model Picture";
-                    RunPageLink = "No." = field("No.");
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#15365 Pending removal - action will be removed in future.';
                     ObsoleteTag = '21.1';
+
+                    trigger OnAction()
+                    begin
+                        ;
+                    end;
                 }
                 group("E&ntries")
                 {
@@ -921,27 +924,6 @@ page 5138671 "BET FN Model Card"
                 {
                     Caption = 'Statistics';
                     Image = Statistics;
-                    action(Action1117300147)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Statistics';
-                        ToolTip = 'View statistical information, such as the value of posted entries, for the record.';
-                        Image = Statistics;
-                        ShortcutKey = 'F7';
-                        Visible = false;
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#22612 Pending removal - action will be replaced by new action Item Statistics';
-                        ObsoleteTag = '21.3';
-
-                        trigger OnAction()
-                        var
-                            ItemStatistics: Page "Item Statistics";
-                        begin
-                            ItemStatistics.SetItem(Rec);
-                            ItemStatistics.RunModal();
-                        end;
-                    }
                     action("Item Statistics")
                     {
                         ApplicationArea = All;
@@ -1665,20 +1647,6 @@ page 5138671 "BET FN Model Card"
                         UpdateSpecialPriceListsTxt(Enum::"Price Type"::Purchase);
                     end;
                 }
-                action(Action1117300089)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Prepayment Percentages';
-                    ToolTip = 'Prepayment Percentages';
-                    Image = PrepaymentPercentages;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Prepayment Percentages';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                    RunObject = page "Purchase Prepmt. Percentages";
-                    RunPageLink = "Item No." = field("No.");
-                }
                 action("Prepayment Percentages")
                 {
                     ApplicationArea = All;
@@ -1708,48 +1676,6 @@ page 5138671 "BET FN Model Card"
                         else
                             Page.RunModal(0, BETFNProductPlanning);
                     end;
-                }
-                group(Action1117300083)
-                {
-                    Caption = 'Documents';
-                    Image = Documents;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Documents Group';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                    action(Action1117300082)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Purchase Orders';
-                        ToolTip = 'Purchase Orders';
-                        Image = Document;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Purchase Orders';
-                        ObsoleteTag = '21.4';
-                        Visible = false;
-                        Enabled = false;
-                        RunObject = page "Purchase Orders";
-                        RunPageLink = Type = const(Item),
-                                      "No." = field("No.");
-                        RunPageView = sorting("Document Type", Type, "No.");
-                    }
-                    action(Action1117300081)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Return Orders';
-                        ToolTip = 'Open the list of ongoing return orders.';
-                        Image = ReturnOrder;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Return Orders2';
-                        ObsoleteTag = '21.4';
-                        Visible = false;
-                        Enabled = false;
-                        RunObject = page "Purchase Return Orders";
-                        RunPageLink = Type = const(Item),
-                                      "No." = field("No.");
-                        RunPageView = sorting("Document Type", Type, "No.");
-                    }
                 }
                 group("Documents Group")
                 {
@@ -1795,45 +1721,6 @@ page 5138671 "BET FN Model Card"
                         Image = Documents;
                         RunObject = page "BET FN Quality Checksum";
                         RunPageLink = "Item No." = field("No.");
-                    }
-                }
-                group(Action1117300073)
-                {
-                    Caption = 'Posted Documents';
-                    Image = PostBatch;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Posted Documents Group';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                    action(Action1117300071)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Posted Invoices';
-                        ToolTip = 'Posted Invoices';
-                        Image = PostedVendorBill;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Posted Invoices2';
-                        ObsoleteTag = '21.4';
-                        Visible = false;
-                        Enabled = false;
-                        RunObject = page "Posted Purchase Invoice Lines";
-                        RunPageLink = "No." = field("No.");
-                        RunPageView = sorting(Type, "No.", "Variant Code");
-                    }
-                    action(Action1117300070)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Posted Credit Memos';
-                        ToolTip = 'Posted Credit Memos';
-                        Image = PostedCreditMemo;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Posted Credit Memos2';
-                        ObsoleteTag = '21.4';
-                        Visible = false;
-                        Enabled = false;
-                        RunObject = page "Posted Purchase Cr. Memo Lines";
-                        RunPageLink = "No." = field("No.");
                     }
                 }
                 group("Posted Documents Group")
@@ -2068,12 +1955,9 @@ page 5138671 "BET FN Model Card"
 #pragma warning disable AL0432
                 actionref("Show Picture_Promoted"; "Show Picture")
                 {
-                }
-                actionref(Action1117300147_Promoted; Action1117300147)
-                {
                     ObsoleteState = Pending;
-                    ObsoleteReason = '#22612 Pending removal - action will be replaced by new action Item Statistics';
-                    ObsoleteTag = '21.3';
+                    ObsoleteTag = '24.0';
+                    ObsoleteReason = 'Action has been obsoleted.';
                 }
 #pragma warning restore AL0432
                 actionref("Item Statistics_Promoted"; "Item Statistics")

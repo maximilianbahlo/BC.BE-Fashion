@@ -83,16 +83,6 @@ page 5407723 "BET FN MDE Package Information"
                 Caption = 'Package Count';
                 Editable = false;
             }
-            field(ShipmentAgent; WarehouseShipmentHeader_GT."Shipping Agent Code" + '  ' + WarehouseShipmentHeader_GT."BET FN Shipping Agent Name")
-            {
-                ToolTip = 'Specifies the value of the Shipping Agent field.';
-                Caption = 'Shipment Agent';
-                Editable = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-                ObsoleteTag = '21.1';
-            }
             field(GetTextQtyRemOfTotal2; GetTextQtyRemOfTotal())
             {
                 ToolTip = 'Specifies the value of the Qty. packed / Total Qty field.';

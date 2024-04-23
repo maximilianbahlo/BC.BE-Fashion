@@ -35,36 +35,6 @@ pageextension 5079230 "BET FN Warehouse Movement Ext" extends "Warehouse Movemen
                 ToolTip = 'Specifies the Whse. Replenishment No.';
                 Editable = false;
             }
-            field("BET FN Transport Medium"; Rec."BET FN Transport Medium")
-            {
-                ApplicationArea = All;
-                ToolTip = 'Specifies the Transport Medium.';
-                Visible = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-                ObsoleteTag = '21.1';
-            }
-            field("BET FN Transport Medium Desc"; Rec."BET FN Transport Medium Desc")
-            {
-                ApplicationArea = All;
-                ToolTip = 'Specifies the Transport Medium Description.';
-                Visible = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-                ObsoleteTag = '21.1';
-            }
-            field("BET FN Warehouse Status"; Rec."BET FN Warehouse Status")
-            {
-                ApplicationArea = All;
-                ToolTip = 'Specifies the Whse. Status.';
-                Visible = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-                ObsoleteTag = '21.1';
-            }
             group("BET FN User")
             {
                 Caption = 'User';

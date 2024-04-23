@@ -725,24 +725,6 @@ page 5079440 "BET FN EDI Setup"
         }
         area(Processing)
         {
-            action("EDI Fehlercodes initialisieren")
-            {
-                Caption = 'Define EDI Error Codes';
-                ToolTip = 'Define EDI Error Codes';
-                Image = Default;
-                Visible = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#22609 Pending removal - action will be replaced by new action Define EDI Error Codes';
-                ObsoleteTag = '21.3';
-
-                trigger OnAction()
-                var
-                    TempEDIErrorCodes_LTT: Record "BET FN EDI Error Codes" temporary;
-                begin
-                    TempEDIErrorCodes_LTT.CreateEdiErrorCodes();
-                end;
-            }
             action("Define EDI Error Codes")
             {
                 Caption = 'Define EDI Error Codes';
@@ -797,14 +779,6 @@ page 5079440 "BET FN EDI Setup"
             group(Category_Process)
             {
                 Caption = 'Process';
-#pragma warning disable AL0432
-                actionref("EDI Fehlercodes initialisieren_Promoted"; "EDI Fehlercodes initialisieren")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22609 Pending removal - action will be replaced by new action Define EDI Error Codes';
-                    ObsoleteTag = '21.3';
-                }
-#pragma warning disable AL0432
                 actionref("Define EDI Error Codes_Promoted"; "Define EDI Error Codes")
                 {
                 }

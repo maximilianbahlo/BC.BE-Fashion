@@ -325,39 +325,6 @@ page 5079467 "BET FN IN SLSRPT"
                         end;
                     end;
                 }
-                action("&Verarbeite IN SLSRPT")
-                {
-                    Caption = 'Verarbeite IN SLSRPT';
-                    ToolTip = 'Verarbeite IN SLSRPT';
-                    Image = New;
-                    ShortcutKey = 'Ctrl+2';
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22600 Pending removal - action will be replaced by new action Process IN SLSRPT';
-                    ObsoleteTag = '21.3';
-
-                    trigger OnAction()
-                    var
-                        BETFNEDISetup: Record "BET FN EDI Setup";
-                        BETFNINSLSRPTHeader: Record "BET FN IN SLSRPT Header";
-                        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                        INSLSRPTMgt_LC: Codeunit "BET FN IN SLSRPT Mgt";
-                        RecordVariant: Variant;
-                    begin
-                        //INSLSRPTMgt_LC.StartProcessInSLSRPT(Rec, false);
-                        BETFNEDISetup.Get();
-                        BETFNEDISetup.TestField("SLSRPT Message name");
-
-                        BETFNINSLSRPTHeader := Rec;
-                        BETFNINSLSRPTHeader.SetRecFilter();
-
-                        RecordVariant := BETFNINSLSRPTHeader;
-                        BETFNINEDIMessageMgt.Process(BETFNEDISetup."SLSRPT Message name", RecordVariant, true, false, false);
-
-                        if Rec.Find('=') then;
-                    end;
-                }
                 action("&Process IN SLSRPT")
                 {
                     Caption = 'Process IN SLSRPT';
@@ -384,28 +351,6 @@ page 5079467 "BET FN IN SLSRPT"
                         BETFNINEDIMessageMgt.Process(BETFNEDISetup."SLSRPT Message name", RecordVariant, true, false, false);
 
                         if Rec.Find('=') then;
-                    end;
-                }
-                action("Archie Document manually")
-                {
-                    Caption = 'Archie Document manually';
-                    ToolTip = 'Archie Document manually';
-                    Image = DeleteAllBreakpoints;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Archive Document manually';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-
-                    trigger OnAction()
-                    var
-                        INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
-                        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-                        RecRef_LTR: RecordRef;
-                    begin
-                        CurrPage.SetSelectionFilter(INSLSRPTHeader_LT);
-                        RecRef_LTR.GetTable(INSLSRPTHeader_LT);
-                        EDIMgt_LC.MoveEDIRecordManualToArchive(RecRef_LTR);
                     end;
                 }
                 action("Archive Document manually")
@@ -449,14 +394,6 @@ page 5079467 "BET FN IN SLSRPT"
                 actionref("Check &IN SLSRPT_Promoted"; "Check &IN SLSRPT")
                 {
                 }
-#pragma warning disable AL0432
-                actionref("&Verarbeite IN SLSRPT_Promoted"; "&Verarbeite IN SLSRPT")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22600 Pending removal - action will be replaced by new action Process IN SLSRPT';
-                    ObsoleteTag = '21.3';
-                }
-#pragma warning restore AL0432
                 actionref("&Process IN SLSRPT_Promoted"; "&Process IN SLSRPT")
                 {
                 }

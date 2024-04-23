@@ -235,42 +235,6 @@ page 5079474 "BET FN IN INVRPT List"
                     end;
                 end;
             }
-            action("2 - &Verarbeite IN INVRPT (Selection)")
-            {
-                Caption = '2 - Verarbeite IN INVRPT (Selection)';
-                ToolTip = '2 - Verarbeite IN INVRPT (Selection)';
-                Image = New;
-                ShortcutKey = 'Ctrl+2';
-                Visible = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#22593 Pending removal - action will be replaced by new action 2 - &Process IN INVRPT (Selection)';
-                ObsoleteTag = '21.3';
-
-                trigger OnAction()
-                var
-                    BETFNEDISetup: Record "BET FN EDI Setup";
-                    ININVRPTHeader_LT: Record "BET FN IN INVRPT Header";
-                    BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                    ININVRPTMgt_LC: Codeunit "BET FN IN INVRPT Mgt";
-                    ConfirmManagement: Codeunit "Confirm Management";
-                    ProcessInInvrptDocQst: Label 'Do you want to process %1 IN INVRPT Documents?', Comment = '%1';
-                    RecordVariant: Variant;
-                begin
-                    ININVRPTHeader_LT.Reset();
-                    CurrPage.SetSelectionFilter(ININVRPTHeader_LT);
-
-                    if ConfirmManagement.GetResponse(StrSubstNo(ProcessInInvrptDocQst, ININVRPTHeader_LT.Count(), Rec."No."), false) then begin
-                        //ININVRPTMgt_LC.BatchProcessInInvrpt(ININVRPTHeader_LT, false);
-                        BETFNEDISetup.Get();
-                        BETFNEDISetup.TestField("INVRPT Message name");
-                        RecordVariant := ININVRPTHeader_LT;
-                        BETFNINEDIMessageMgt.Process(BETFNEDISetup."INVRPT Message name", RecordVariant, true, false, false);
-
-                        if Rec.Find('=') then;
-                    end;
-                end;
-            }
             action("2 - &Process IN INVRPT (Selection)")
             {
                 Caption = '2 - Process IN INVRPT (Selection)';
@@ -329,14 +293,6 @@ page 5079474 "BET FN IN INVRPT List"
                 actionref("2 - Check &IN INVRPT (Selection)_Promoted"; "2 - Check &IN INVRPT (Selection)")
                 {
                 }
-#pragma warning disable AL0432
-                actionref("2 - &Verarbeite IN INVRPT (Selection)_Promoted"; "2 - &Verarbeite IN INVRPT (Selection)")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22593 Pending removal - action will be replaced by new action 2 - &Process IN INVRPT (Selection)';
-                    ObsoleteTag = '21.3';
-                }
-#pragma warning restore AL0432
                 actionref("2 - &Process IN INVRPT (Selection)_Promoted"; "2 - &Process IN INVRPT (Selection)")
                 {
                 }

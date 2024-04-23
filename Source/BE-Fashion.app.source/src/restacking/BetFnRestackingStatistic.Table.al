@@ -5,7 +5,7 @@ table 5594116 "BET FN Restacking Statistic"
 {
     Caption = 'Restacking Quantity Statistic';
     DataClassification = CustomerContent;
-    ObsoleteState = Pending;
+    ObsoleteState = Removed;
     ObsoleteReason = 'replace by "BET FN Restacking Stat. Temp"';
     ObsoleteTag = '21.4';
 

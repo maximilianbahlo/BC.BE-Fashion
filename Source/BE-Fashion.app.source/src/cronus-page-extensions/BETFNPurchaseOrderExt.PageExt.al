@@ -420,6 +420,32 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     ExtendedDocumentStatistic_LP.Run();
                 end;
             }
+            action("BET FN Create &Whse. Receipt")
+            {
+                AccessByPermission = tabledata "Warehouse Receipt Header" = R;
+                ApplicationArea = All;
+                Caption = 'Create Whse. Receipt';
+                Image = NewReceipt;
+                ToolTip = 'Create a warehouse receipt to start a receive and put-away process according to an advanced warehouse configuration.';
+                ObsoleteState = Pending;
+                ObsoleteReason = '#24274 - Pending removal - action will be replaced in the future';
+                ObsoleteTag = '21.5';
+                Visible = false;
+                Enabled = false;
+
+                trigger OnAction()
+                var
+                    GetSourceDocInbound: Codeunit "Get Source Doc. Inbound";
+                begin
+                    // [licensing]
+                    CheckLicence();
+
+                    GetSourceDocInbound.CreateFromPurchOrder(Rec);
+
+                    if not Rec.Find('=><') then
+                        Rec.Init();
+                end;
+            }
         }
 
         addlast("O&rder")
@@ -861,32 +887,6 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
                     Page.RunModal(Page::"BET FN Item Distribution List", DistributionHeader_LT)
                 end;
             }
-            action("BET FN Create &Whse. Receipt")
-            {
-                AccessByPermission = tabledata "Warehouse Receipt Header" = R;
-                ApplicationArea = All;
-                Caption = 'Create Whse. Receipt';
-                Image = NewReceipt;
-                ToolTip = 'Create a warehouse receipt to start a receive and put-away process according to an advanced warehouse configuration.';
-                ObsoleteState = Pending;
-                ObsoleteReason = '#24274 - Pending removal - action will be replaced in the future';
-                ObsoleteTag = '21.5';
-                Visible = false;
-                Enabled = false;
-
-                trigger OnAction()
-                var
-                    GetSourceDocInbound: Codeunit "Get Source Doc. Inbound";
-                begin
-                    // [licensing]
-                    CheckLicence();
-
-                    GetSourceDocInbound.CreateFromPurchOrder(Rec);
-
-                    if not Rec.Find('=><') then
-                        Rec.Init();
-                end;
-            }
         }
         addlast("O&rder")
         {
@@ -926,6 +926,10 @@ pageextension 5079403 "BET FN Purchase Order Ext" extends "Purchase Order"
 #pragma warning disable AL0432
             actionref("BET FN Create &Whse. Receipt_Promoted"; "BET FN Create &Whse. Receipt")
             {
+                Visible = false;
+                ObsoleteState = Pending;
+                ObsoleteReason = '#31289 - Will be removed in the future';
+                ObsoleteTag = '24.0';
             }
 #pragma warning restore AL0432
         }

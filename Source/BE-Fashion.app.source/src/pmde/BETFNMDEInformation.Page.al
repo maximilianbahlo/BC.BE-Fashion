@@ -47,42 +47,12 @@ page 5407680 "BET FN MDE Information"
                         RunObject = page "BET FN MDE Picking Stats Info";
                         Image = TileOrange;
                     }
-                    action("Paket Info")
-                    {
-                        Caption = 'Paket Info';
-                        ToolTip = 'Paket Info';
-                        RunObject = page "BET FN MDE Package Information";
-                        Image = TileGreen;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Package Information';
-                        ObsoleteTag = '21.4';
-                        Visible = false;
-                        Enabled = false;
-                    }
                     action("Package Information")
                     {
                         Caption = 'Package Information';
                         ToolTip = 'Package Information.';
                         RunObject = page "BET FN MDE Package Information";
                         Image = TileGreen;
-                    }
-                    action(Anmeldung)
-                    {
-                        Caption = 'Anmeldung';
-                        ToolTip = 'Anmeldung';
-                        Image = TileLemon;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Session Information';
-                        ObsoleteTag = '21.4';
-                        Visible = false;
-                        Enabled = false;
-
-                        trigger OnAction()
-                        var
-                            MDEGeneralMgt_LC: Codeunit "BET FN MDE General Mgt";
-                        begin
-                            MDEGeneralMgt_LC.ShowSessionInformation();
-                        end;
                     }
                     action("Session Information")
                     {

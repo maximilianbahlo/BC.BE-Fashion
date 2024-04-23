@@ -181,10 +181,7 @@ codeunit 92033 "BET FN Library - Item Request"
         BETFNLocationAssigned: Record "BET FN Location Assigned";
         WarehouseEmployee: Record "Warehouse Employee";
     begin
-        LibraryWarehouse.CreateLocationWMS(Location, false, false, false, false, false);
-        Location.Validate("Use As In-Transit", true);
-        Location.Modify();
-
+        LibraryWarehouse.CreateInTransitLocation(Location);
         CreateWarehouseEmployee(WarehouseEmployee);
 
         BETFNLocationAssigned.SetRange("Location Group Code", LocationGroupCodeGlobal);

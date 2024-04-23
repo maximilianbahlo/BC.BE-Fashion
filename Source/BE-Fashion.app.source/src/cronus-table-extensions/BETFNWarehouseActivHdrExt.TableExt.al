@@ -81,7 +81,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             Caption = 'Transport Medium';
             Description = 'FN MDE';
             TableRelation = "BET FN Transport Medium".Code;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
         }
@@ -93,7 +93,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             Description = 'FN MDE';
             Editable = false;
             FieldClass = FlowField;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
         }
@@ -104,19 +104,9 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             Description = 'FN MDE';
             OptionCaption = 'Open,Released for Stacking,Released for Destacking';
             OptionMembers = Open,"Released for Stacking","Released for Destacking";
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
-
-            trigger OnValidate()
-            var
-                WarehouseActivityRequest_LT: Record "BET FN Warehouse Activity Rqst";
-            begin
-                // Fashion BEDAV FL 30.03.16...
-                if (xRec."BET FN Warehouse Status" = xRec."BET FN Warehouse Status"::"Released for Stacking") and ("BET FN Warehouse Status" = "BET FN Warehouse Status"::"Released for Destacking") then
-                    WarehouseActivityRequest_LT.CancelQuantities(Rec, '', '', '', '', CurrFieldNo = FieldNo("BET FN Warehouse Status"));
-                // ...Fashion BEDAV FL 30.03.16
-            end;
         }
         field(5232657; "BET FN No Of Whse Activ Rqsts"; Integer)
         {
@@ -128,7 +118,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             Description = 'FN MDE';
             Editable = false;
             FieldClass = FlowField;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
         }
@@ -163,7 +153,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             Description = 'FN MDE';
             Editable = false;
             FieldClass = FlowField;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
         }
@@ -287,7 +277,7 @@ tableextension 5232575 "BET FN Warehouse Activ Hdr Ext" extends "Warehouse Activ
             Caption = 'No. of 2. Step Whse. Shpt. Doc';
             Editable = false;
             FieldClass = FlowField;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
         }

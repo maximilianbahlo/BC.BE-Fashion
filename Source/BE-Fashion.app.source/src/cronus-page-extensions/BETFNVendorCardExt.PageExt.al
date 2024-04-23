@@ -85,24 +85,6 @@ pageextension 5079222 "BET FN Vendor Card Ext" extends "Vendor Card"
                     ApplicationArea = All;
                     ToolTip = 'Specifies the Retail Consignment Type.';
                 }
-                field("BET FN Retail Consgt Net Marg"; Rec."BET FN Retail Consgt Net Marg")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the Retail Consignment Net Margin.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22038 Pending removal - field will be replaced with table "BET FN Vendor Consgt Condition"';
-                    ObsoleteTag = '21.1';
-                    Visible = false;
-                }
-                field("BET FN Procs POS Ret Sale Per"; Rec."BET FN Procs POS Ret Sale Per")
-                {
-                    ApplicationArea = All;
-                    ToolTip = 'Specifies the processing type of returned sales at the POS.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22038 Pending removal - field will be replaced with table "BET FN Vendor Consgt Condition"';
-                    ObsoleteTag = '21.1';
-                    Visible = false;
-                }
                 field("BET FN EDI Partner Code"; Rec."BET FN EDI Partner Code")
                 {
                     ApplicationArea = All;

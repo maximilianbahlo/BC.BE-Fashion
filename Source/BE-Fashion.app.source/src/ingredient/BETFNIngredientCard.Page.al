@@ -659,27 +659,7 @@ page 5138672 "BET FN Ingredient Card"
                 {
                     Caption = 'Statistics';
                     Image = Statistics;
-                    action(Action5079245)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Statistics';
-                        ToolTip = 'Statistics';
-                        Image = Statistics;
-                        ShortcutKey = 'F7';
-                        Visible = false;
-                        Enabled = false;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#22610 Pending removal - action will be replaced by new action Item Statistics';
-                        ObsoleteTag = '21.3';
 
-                        trigger OnAction()
-                        var
-                            ItemStatistics: Page "Item Statistics";
-                        begin
-                            ItemStatistics.SetItem(Rec);
-                            ItemStatistics.RunModal();
-                        end;
-                    }
                     action("Item Statistics")
                     {
                         ApplicationArea = All;
@@ -1255,14 +1235,6 @@ page 5138672 "BET FN Ingredient Card"
                 actionref("Create &Variants_Promoted"; "Create &Variants")
                 {
                 }
-#pragma warning disable AL0432
-                actionref(Action5079245_Promoted; Action5079245)
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22610 Pending removal - action will be replaced by new action Item Statistics';
-                    ObsoleteTag = '21.3';
-                }
-#pragma warning restore AL0432
                 actionref("Item Statistics_Promoted"; "Item Statistics")
                 {
                 }

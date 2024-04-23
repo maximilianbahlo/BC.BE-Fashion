@@ -78,17 +78,15 @@ tableextension 5407844 "BET FN Bin Ext" extends Bin
         }
         field(5232674; "BET FN No Of Whse Shpt Doc"; Integer)
         {
-#pragma warning disable AL0432
             BlankZero = true;
             CalcFormula = count("Warehouse Shipment Header" where("Location Code" = field("Location Code"),
                                                                    "BET FN 2MP Pick From Bin" = field(Code)));
             Caption = 'No. of Whse. Shpt. Doc. ass.';
             Editable = false;
             FieldClass = FlowField;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'field BET FN 2MP Pick From Bin removed';
             ObsoleteTag = '23.0';
-#pragma warning restore AL0432
         }
     }
 }

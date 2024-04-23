@@ -492,24 +492,6 @@ page 5407751 "BET FN EDI Partner Card"
     {
         area(Processing)
         {
-            action("Kopiere von EDI Partner")
-            {
-                Caption = 'Kopiere von EDI Partner';
-                ToolTip = 'Kopiere von EDI Partner';
-                Image = Copy;
-                Visible = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#22607 Pending removal - action will be replaced by new action Copy EDI Partner';
-                ObsoleteTag = '21.3';
-
-                trigger OnAction()
-                var
-                    EDIPartnerMgt_LC: Codeunit "BET FN EDI Partner Mgt";
-                begin
-                    EDIPartnerMgt_LC.CopyEDIPartner(Rec);
-                end;
-            }
             action("Copy EDI Partner")
             {
                 Caption = 'Copy EDI Partner';
@@ -526,26 +508,6 @@ page 5407751 "BET FN EDI Partner Card"
         }
         area(Navigation)
         {
-            group("Verarbeitungsarten (ausgehend)")
-            {
-                Caption = 'Verarbeitungsarten (ausgehend)';
-                ObsoleteState = Pending;
-                ObsoleteReason = '#22607 Pending removal - group will be replaced by new group Order Types (out)';
-                ObsoleteTag = '21.3';
-                action("Order Types")
-                {
-                    Caption = 'Order Types';
-                    ToolTip = 'Order Types';
-                    Image = Category;
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22607 Pending removal - action will be replaced by new action Order Types (out)';
-                    ObsoleteTag = '21.3';
-                    RunObject = page "BET FN EDI Partner Order Type";
-                    RunPageLink = "EDI Partner Code" = field(Code);
-                }
-            }
             group("Order Types (out)")
             {
                 Caption = 'Order Types (out)';
@@ -589,38 +551,12 @@ page 5407751 "BET FN EDI Partner Card"
             group("Process Types (in)")
             {
                 Caption = 'Process Types (in)';
-                action("Auftragsarten (IN ORDERS)")
-                {
-                    Caption = 'Auftragsarten (IN ORDERS)';
-                    ToolTip = 'Auftragsarten (IN ORDERS)';
-                    Image = Category;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Order Types (IN ORDERS)';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                    RunObject = page "BET FN EDI Partner IN Ords Typ";
-                    RunPageLink = "EDI Partner Code" = field(Code);
-                }
                 action("Order Types (IN ORDERS)")
                 {
                     Caption = 'Order Types (IN ORDERS)';
                     ToolTip = 'Order Types (IN ORDERS).';
                     Image = Category;
                     RunObject = page "BET FN EDI Partner IN Ords Typ";
-                    RunPageLink = "EDI Partner Code" = field(Code);
-                }
-                action("Dokumentenarten (IN INVRPT)")
-                {
-                    Caption = 'Dokumentenarten (IN INVRPT)';
-                    ToolTip = 'Dokumentenarten (IN INVRPT)';
-                    Image = Category;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Document Types (IN INVRPT)';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                    RunObject = page "BET FN EDI Ptnr INVRPT Doc Typ";
                     RunPageLink = "EDI Partner Code" = field(Code);
                 }
                 action("Document Types (IN INVRPT)")
@@ -638,14 +574,6 @@ page 5407751 "BET FN EDI Partner Card"
             group(Category_Process)
             {
                 Caption = 'Process', Comment = 'Generated from the PromotedActionCategories property index 1.';
-#pragma warning disable AL0432
-                actionref("Kopiere von EDI Partner_Promoted"; "Kopiere von EDI Partner")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22607 Pending removal - action will be replaced by new action Copy EDI Partner';
-                    ObsoleteTag = '21.3';
-                }
-#pragma warning restore AL0432
                 actionref("Copy EDI Partner_Promoted"; "Copy EDI Partner")
                 {
                 }
@@ -657,14 +585,6 @@ page 5407751 "BET FN EDI Partner Card"
             group(Category_Category4)
             {
                 Caption = 'Process Types (Export)', Comment = 'Generated from the PromotedActionCategories property index 3.';
-#pragma warning disable AL0432
-                actionref("Order Types_Promoted"; "Order Types")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22607 Pending removal - action will be replaced by new action Order Types (out)';
-                    ObsoleteTag = '21.3';
-                }
-#pragma warning disable AL0432
                 actionref("Order Types(out)_Promoted"; "Order Types(out)")
                 {
                 }
@@ -673,20 +593,8 @@ page 5407751 "BET FN EDI Partner Card"
             {
                 Caption = 'Process Types (Import)', Comment = 'Generated from the PromotedActionCategories property index 4.';
 
-                actionref("Auftragsarten (IN ORDERS)_Promoted"; "Auftragsarten (IN ORDERS)")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Order Types (IN ORDERS)';
-                    ObsoleteTag = '21.4';
-                }
                 actionref("Order Types (IN ORDERS)_Promoted"; "Order Types (IN ORDERS)")
                 {
-                }
-                actionref("Dokumentenarten (IN INVRPT)_Promoted"; "Dokumentenarten (IN INVRPT)")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Document Types (IN INVRPT)';
-                    ObsoleteTag = '21.4';
                 }
                 actionref("Document Types (IN INVRPT)_Promoted"; "Document Types (IN INVRPT)")
                 {

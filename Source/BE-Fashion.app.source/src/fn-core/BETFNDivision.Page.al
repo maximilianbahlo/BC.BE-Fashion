@@ -59,7 +59,9 @@ page 5079243 "BET FN Division"
                 ObsoleteState = Pending;
                 ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Hierarchy Group';
                 ObsoleteTag = '21.4';
+#pragma warning disable AW0014
                 Visible = false;
+#pragma warning restore AW0014
                 Enabled = false;
                 action("&Hierarchy")
                 {
@@ -138,9 +140,17 @@ page 5079243 "BET FN Division"
 #pragma warning disable AL0432
                 actionref("&Hierarchy_Promoted"; "&Hierarchy")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#31289 - Will be removed in the future';
+                    ObsoleteTag = '24.0';
                 }
                 actionref(InventoryValuation_Promoted; InventoryValuation)
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteReason = '#31289 - Will be removed in the future';
+                    ObsoleteTag = '24.0';
                 }
 #pragma warning restore AL0432
             }

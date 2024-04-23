@@ -142,6 +142,9 @@ page 5407726 "BET FN MDE Picking Stats Info"
 #pragma warning disable AL0432
                 actionref(Positionen_Promoted; Positionen)
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteReason = 'Actions has been obsoleted';
+                    ObsoleteTag = '24.0';
                 }
 #pragma warning restore AL0432
             }

@@ -164,26 +164,9 @@ page 5232567 "BET FN Package Archive"
             group("1 Step Multipicking")
             {
                 Caption = '1 Step Multipicking';
-                field("1 Step Multip. Colour assigned"; Rec."1 Step Multip. Colour assigned")
-                {
-                    ToolTip = 'Specifies "1 Step Multip. Colour assigned".';
-                    Editable = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-                    ObsoleteTag = '21.1';
-                }
-                field("1 Step Multip. Colour Picture"; Rec."1 Step Multip. Colour Picture")
-                {
-                    ToolTip = 'Specifies "1 Step Multip. Colour Picture".';
-                    ColumnSpan = 1;
-                    Editable = false;
-                    RowSpan = 1;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-                    ObsoleteTag = '21.1';
-                }
+                ObsoleteState = Pending;
+                ObsoleteReason = 'Actions have been obsoleted';
+                ObsoleteTag = '24.0';
             }
             part(Control5079213; "BET FN Package Lines Arch Subp")
             {

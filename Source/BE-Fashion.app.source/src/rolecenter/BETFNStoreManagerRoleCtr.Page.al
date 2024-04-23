@@ -48,14 +48,6 @@ page 5232600 "BET FN Store Manager Role Ctr"
             {
                 ApplicationArea = Basic, Suite;
             }
-            part("Power BI Report Spinner Part"; "Power BI Report Spinner Part")
-            {
-                ApplicationArea = All;
-                ObsoleteState = Pending;
-                ObsoleteReason = 'Replaced by PowerBIEmbeddedReportPart';
-                Visible = false;
-                ObsoleteTag = '21.0';
-            }
             part(BusinessPerformance; "Help And Chart Wrapper")
             {
                 ApplicationArea = All;
@@ -199,13 +191,17 @@ page 5232600 "BET FN Store Manager Role Ctr"
                 ToolTip = 'Transfers';
             }
 #pragma warning disable AL0432
+#pragma warning disable AA0194
             action("Price Management Locations")
             {
                 ApplicationArea = All;
                 Caption = 'Price Management Locations';
-                RunObject = page "BET FN Price Mgt Locs";
                 ToolTip = 'Price Management Locations';
+                ObsoleteState = Pending;
+                ObsoleteReason = '#31289 - Will be removed in the future';
+                ObsoleteTag = '24.0';
             }
+#pragma warning restore AA0194
 #pragma warning restore AL0432
             action("Price Notification Worksheet")
             {
@@ -234,18 +230,6 @@ page 5232600 "BET FN Store Manager Role Ctr"
                 Caption = 'Label Print Jobs';
                 RunObject = page "BET FN Label Print Jobs";
                 ToolTip = 'Label Print Jobs';
-            }
-            action(Action1119402010)
-            {
-                ApplicationArea = All;
-                Caption = 'Price Management';
-                RunObject = page "BET FN Price Mgt List";
-                ToolTip = 'Price Management';
-                ObsoleteState = Pending;
-                ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Price Management2';
-                ObsoleteTag = '21.4';
-                Visible = false;
-                Enabled = false;
             }
             action("Price Management2")
             {
@@ -357,18 +341,7 @@ page 5232600 "BET FN Store Manager Role Ctr"
             group("Control Lines")
             {
                 Caption = 'Control Lines';
-                action(Action5079208)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Control Lines WWS';
-                    RunObject = page "BET FN Control Lines WWS";
-                    ToolTip = 'Control Lines WWS';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Control Lines WWS2';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                }
+
                 action("Control Lines WWS2")
                 {
                     ApplicationArea = All;
@@ -403,19 +376,6 @@ page 5232600 "BET FN Store Manager Role Ctr"
                     Caption = 'Control Lines FICO';
                     RunObject = page "BET FN Control Lines Fico";
                     ToolTip = 'Control Lines FICO';
-                }
-                action("<Page Control Line Company Setup>")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Controll Line Company Setup';
-                    Image = SetupList;
-                    RunObject = page "BET FN Control Line Co Setup";
-                    ToolTip = 'Controll Line Company Setup';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Controll Line Company Setup';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
                 }
                 action("Controll Line Company Setup")
                 {

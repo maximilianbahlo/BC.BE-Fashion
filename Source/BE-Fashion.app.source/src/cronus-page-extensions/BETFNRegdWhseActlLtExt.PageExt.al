@@ -31,26 +31,6 @@ pageextension 5407888 "BET FN Regd Whse Actl Lt Ext" extends "Registered Whse. A
                 ToolTip = 'Specifies the user that has registered the document.';
                 Visible = false;
             }
-            field("BET FN Transport Medium"; Rec."BET FN Transport Medium")
-            {
-                ApplicationArea = All;
-                ToolTip = 'Specifies the Transport Medium.';
-                Visible = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-                ObsoleteTag = '21.1';
-            }
-            field("BET FN Transport Medium Desc"; Rec."BET FN Transport Medium Desc")
-            {
-                ApplicationArea = All;
-                ToolTip = 'Specifies the Transport Medium Description.';
-                Visible = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-                ObsoleteTag = '21.1';
-            }
         }
     }
 }

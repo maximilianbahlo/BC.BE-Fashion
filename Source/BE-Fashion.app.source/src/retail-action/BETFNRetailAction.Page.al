@@ -321,24 +321,6 @@ page 5079257 "BET FN Retail Action"
                         RetailAction_LT.FashionCreateSalesPriceLines(Rec);
                     end;
                 }
-                action("&Freigeben")
-                {
-                    Caption = 'Release';
-                    ToolTip = 'Release';
-                    Image = ReleaseDoc;
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22624 Pending removal - action will be replaced by new action Release';
-                    ObsoleteTag = '21.3';
-
-                    trigger OnAction()
-                    begin
-                        // beterna FD 05.09.18
-                        Clear(RetailActionMgt_GC);
-                        RetailActionMgt_GC.SetCampaignStatus(Rec, Rec."BET FN Status", 0);
-                    end;
-                }
                 action("%Release")
                 {
                     Caption = 'Release';
@@ -400,20 +382,16 @@ page 5079257 "BET FN Retail Action"
                 actionref("&Activate Sales Prices_Promoted"; "&Activate Sales Prices")
                 {
                 }
-#pragma warning disable AL0432
-                actionref("&Freigeben_Promoted"; "&Freigeben")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22624 Pending removal - action will be replaced by new action Release';
-                    ObsoleteTag = '21.3';
-                }
-#pragma warning restore AL0432
                 actionref("%Release_Promoted"; "%Release")
                 {
                 }
 #pragma warning disable AL0432
                 actionref("Status &zurücksetzen_Promoted"; "Status &zurücksetzen")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '24.0';
+                    ObsoleteReason = '#31289 - Will be removed in the future';
                 }
 #pragma warning restore AL0432
                 actionref(Card_Promoted; Card)

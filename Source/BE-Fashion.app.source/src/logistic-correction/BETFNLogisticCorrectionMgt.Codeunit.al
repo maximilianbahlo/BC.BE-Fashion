@@ -71,33 +71,6 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
         Barcode_P := '';
     end;
 
-    [Obsolete('Pending removal - replaced by procedure GetLastScanInfo with ColourCode Code[35]', '21.5')]
-    procedure GetLastScanInformation(LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr"; EAN_P: Code[20]; var LastScanItemNo_P: Code[20]; var LastScanItemDescription_P: Text[50]; var LastScanSize_P: Code[10]; var LastScanColour_P: Code[10]; var LastScanColourText_P: Text[50]; var LastEAN_P: Code[20]; var QtyScannedLastSKU_P: Decimal; var QtyTotalScanned_P: Decimal)
-    var
-        ColoursAssigned_LT: Record "BET FN Colours Assigned";
-        EAN_LT: Record "BET FN EAN";
-        LogisticCorrectionLine_LT: Record "BET FN Logistic Correction Ln";
-    begin
-        EAN_LT.Get(EAN_P);
-        LastScanItemNo_P := EAN_LT."Item No.";
-        LastScanItemDescription_P := EAN_LT.Description;
-        LastScanSize_P := EAN_LT.Size;
-        LastScanColour_P := EAN_LT."Vendor Colour";
-        LastEAN_P := EAN_LT.Code;
-        ColoursAssigned_LT.Get(EAN_LT."Item No.", EAN_LT."Vendor Colour");
-        LastScanColourText_P := ColoursAssigned_LT."Colour Description";
-
-        LogisticCorrectionLine_LT.Reset();
-        LogisticCorrectionLine_LT.SetRange("Document No.", LogisticCorrectionHeader_PT."No.");
-        LogisticCorrectionLine_LT.SetRange("EAN-Code", EAN_LT.Code);
-        LogisticCorrectionLine_LT.CalcSums(Quantity);
-        QtyScannedLastSKU_P := LogisticCorrectionLine_LT.Quantity;
-
-        LogisticCorrectionLine_LT.SetRange("EAN-Code");
-        LogisticCorrectionLine_LT.CalcSums(Quantity);
-        QtyTotalScanned_P := LogisticCorrectionLine_LT.Quantity;
-    end;
-
     procedure GetLastScanInfo(LogisticCorrectionHeader_PT: Record "BET FN Logistic Correction Hdr"; EAN_P: Code[20]; var LastScanItemNo_P: Code[20]; var LastScanItemDescription_P: Text[50]; var LastScanSize_P: Code[10]; var LastScanColour_P: Code[35]; var LastScanColourText_P: Text[50]; var LastEAN_P: Code[20]; var QtyScannedLastSKU_P: Decimal; var QtyTotalScanned_P: Decimal)
     var
         ColoursAssigned_LT: Record "BET FN Colours Assigned";

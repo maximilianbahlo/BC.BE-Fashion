@@ -26,15 +26,6 @@ page 5079245 "BET FN Label Type"
                 {
                     ToolTip = 'Specifies the Description.';
                 }
-                field("Weighting Base"; Rec."Weighting Base")
-                {
-                    ToolTip = 'Specifies the Weighting Base.';
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23920 field wil be replaced in the future';
-                    ObsoleteTag = '21.5';
-                }
                 field("Label Type Process"; Rec."Label Type Process")
                 {
                     ToolTip = 'Specifies the Process.';

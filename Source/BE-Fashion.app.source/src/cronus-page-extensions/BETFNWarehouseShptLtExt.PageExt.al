@@ -120,32 +120,8 @@ pageextension 5079236 "BET FN Warehouse Shpt Lt Ext" extends "Warehouse Shipment
             }
         }
 
-        addafter("Shipping Agent Code")
-        {
-            field("BET FN Shipping Agent Name"; Rec."BET FN Shipping Agent Name")
-            {
-                ApplicationArea = All;
-                ToolTip = 'Specifies the Shipping Agent Name.';
-                Editable = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-                ObsoleteTag = '21.1';
-            }
-        }
-
         addafter("Shipment Method Code")
         {
-            field("BET FN Shipment Method Desc"; Rec."BET FN Shipment Method Desc")
-            {
-                ApplicationArea = All;
-                ToolTip = 'Specifies the Shipment Method Description.';
-                Editable = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-                ObsoleteTag = '21.1';
-            }
             field("BET FN Payment Terms Code"; Rec."BET FN Payment Terms Code")
             {
                 ApplicationArea = All;

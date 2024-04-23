@@ -169,41 +169,6 @@ page 5079495 "BET FN IN DESADV List"
                     end;
                 end;
             }
-            action("2 - &Verarbeite IN DESADV (Selection)")
-            {
-                Caption = '2 - Verarbeite IN DESADV (Selection)';
-                ToolTip = '2 - Verarbeite IN DESADV (Selection)';
-                Image = New;
-                ShortcutKey = 'Ctrl+2';
-                ObsoleteState = Pending;
-                ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action 2 - Process IN DESADV (Selection)';
-                ObsoleteTag = '21.4';
-                Visible = false;
-                Enabled = false;
-
-                trigger OnAction()
-                var
-                    BETFNEDISetup: Record "BET FN EDI Setup";
-                    INDESADVHeader_LT: Record "BET FN IN DESADV Header";
-                    BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                    ConfirmManagement: Codeunit "Confirm Management";
-                    ProcessInDesadvDocQst: Label 'Do you want to process %1 IN DESADV Documents?', Comment = '%1';
-                    RecordVariant: Variant;
-                begin
-                    INDESADVHeader_LT.Reset();
-                    CurrPage.SetSelectionFilter(INDESADVHeader_LT);
-
-                    if ConfirmManagement.GetResponse(StrSubstNo(ProcessInDesadvDocQst, INDESADVHeader_LT.Count()), false) then begin
-                        //INDESADVMgt_LC.BatchProcessInDESADV(INDESADVHeader_LT, false);
-                        BETFNEDISetup.Get();
-                        BETFNEDISetup.TestField("DESADV Message name");
-                        RecordVariant := INDESADVHeader_LT;
-                        BETFNINEDIMessageMgt.Process(BETFNEDISetup."DESADV Message name", RecordVariant, true, false, false);
-
-                        if Rec.Find('=') then;
-                    end;
-                end;
-            }
             action("2 - Process IN DESADV (Selection)")
             {
                 Caption = '2 - Process IN DESADV (Selection)';
@@ -272,14 +237,6 @@ page 5079495 "BET FN IN DESADV List"
                 actionref("1 - Check &IN DESADV (Selection)_Promoted"; "1 - Check &IN DESADV (Selection)")
                 {
                 }
-#pragma warning disable AL0432
-                actionref("2 - &Verarbeite IN DESADV (Selection)_Promoted"; "2 - &Verarbeite IN DESADV (Selection)")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action 2 - Process IN DESADV (Selection)';
-                    ObsoleteTag = '21.4';
-                }
-#pragma warning restore AL0432
                 actionref("2 - Process IN DESADV (Selection)_Promoted"; "2 - Process IN DESADV (Selection)")
                 {
                 }

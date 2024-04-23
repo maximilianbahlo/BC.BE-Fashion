@@ -318,29 +318,6 @@ page 5407531 "BET FN Physical Inventory Mgt"
                         PhysInventoryMgt_GC.PostItemJnlByBatch(Rec, false);
                     end;
                 }
-                action(Action5079223)
-                {
-                    Caption = 'Archive';
-                    ToolTip = 'Archive';
-                    Image = Archive;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Archive';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-
-                    trigger OnAction()
-                    var
-                        ConfirmManagement: Codeunit "Confirm Management";
-                        ArchiveInvtDateforBranchQst: Label 'Do you really want to archive the inventory date for branch %1 on %2?', Comment = '%1 %2';
-                    begin
-                        if not ConfirmManagement.GetResponse(StrSubstNo(ArchiveInvtDateforBranchQst, Rec."Location Code", Rec."Phys. Inventory Date"), false) then
-                            exit;
-
-                        Clear(PhysInventoryMgt_GC);
-                        PhysInventoryMgt_GC.ArchivePhysInventoryDate(Rec);
-                    end;
-                }
                 action(Archive2)
                 {
                     Caption = 'Archive';

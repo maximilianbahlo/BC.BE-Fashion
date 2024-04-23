@@ -383,7 +383,6 @@ page 5079332 "BET FN Freight Document"
                     ObsoleteTag = '21.4';
                     Visible = false;
                     Enabled = false;
-
                     trigger OnAction()
                     var
                         FreightDocumentMgt_LC: Codeunit "BET FN Freight Document Mgt";
@@ -402,7 +401,6 @@ page 5079332 "BET FN Freight Document"
                     ObsoleteTag = '21.4';
                     Visible = false;
                     Enabled = false;
-
                     trigger OnAction()
                     var
                         FreightDocumentMgt_LC: Codeunit "BET FN Freight Document Mgt";
@@ -493,9 +491,15 @@ page 5079332 "BET FN Freight Document"
 #pragma warning disable AL0432
                 actionref(Release_Promoted; Release)
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '24.0';
+                    ObsoleteReason = 'Action has been obsoleted.';
                 }
                 actionref("Re&open_Promoted"; "Re&open")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '24.0';
+                    ObsoleteReason = 'Action has been obsoleted.';
                 }
 #pragma warning restore AL0432
                 actionref("&Register_Promoted"; "&Register")

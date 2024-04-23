@@ -709,6 +709,7 @@ page 5079217 "BET FN Bundle Card"
                         RunPageView = sorting("Item No.", "Correction Done");
                     }
                 }
+
                 group(Action1117300016)
                 {
                     Caption = 'Statistics';
@@ -1158,26 +1159,6 @@ page 5079217 "BET FN Bundle Card"
                         RunObject = page "Production BOM";
                         RunPageLink = "No." = field("No.");
                     }
-                    action(Action1117300078)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Where-Used';
-                        ToolTip = 'Where-Used';
-                        Image = "Where-Used";
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Where Used';
-                        ObsoleteTag = '21.4';
-                        Visible = false;
-                        Enabled = false;
-
-                        trigger OnAction()
-                        var
-                            ProdBOMWhereUsed: Page "Prod. BOM Where-Used";
-                        begin
-                            ProdBOMWhereUsed.SetItem(Rec, WorkDate());
-                            ProdBOMWhereUsed.RunModal();
-                        end;
-                    }
                     action("Where Used 2")
                     {
                         ApplicationArea = All;
@@ -1191,24 +1172,6 @@ page 5079217 "BET FN Bundle Card"
                         begin
                             ProdBOMWhereUsed.SetItem(Rec, WorkDate());
                             ProdBOMWhereUsed.RunModal();
-                        end;
-                    }
-                    action(Action1117300077)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Calc. Standard Cost';
-                        ToolTip = 'Calc. Standard Cost';
-                        Image = CalculateCost;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Calc. Stan&dard Cost 2';
-                        ObsoleteTag = '21.4';
-                        Visible = false;
-                        Enabled = false;
-
-                        trigger OnAction()
-                        begin
-                            Clear(CalculateStandardCost_GC);
-                            CalculateStandardCost_GC.CalcItem(Rec."No.", false);
                         end;
                     }
                     action("Calc. Stan&dard Cost 2")
@@ -1434,48 +1397,6 @@ page 5079217 "BET FN Bundle Card"
                             Page.RunModal(0, ProdPlan_LT);
                     end;
                 }
-                group(Action1117300112)
-                {
-                    Caption = 'Documents';
-                    Image = Documents;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Documents Group';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                    action(Action1117300111)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Purchase Orders';
-                        ToolTip = 'Purchase Orders';
-                        Image = Document;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Purchase Orders';
-                        ObsoleteTag = '21.4';
-                        Visible = false;
-                        Enabled = false;
-                        RunObject = page "Purchase Orders";
-                        RunPageLink = Type = const(Item),
-                                      "No." = field("No.");
-                        RunPageView = sorting("Document Type", Type, "No.");
-                    }
-                    action(Action1117300110)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Return Orders';
-                        ToolTip = 'Open the list of ongoing return orders.';
-                        Image = ReturnOrder;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Return Orders2';
-                        ObsoleteTag = '21.4';
-                        Visible = false;
-                        Enabled = false;
-                        RunObject = page "Purchase Return Orders";
-                        RunPageLink = Type = const(Item),
-                                      "No." = field("No.");
-                        RunPageView = sorting("Document Type", Type, "No.");
-                    }
-                }
                 group("Documents Group")
                 {
                     Caption = 'Documents';
@@ -1502,47 +1423,6 @@ page 5079217 "BET FN Bundle Card"
                                       "No." = field("No.");
                         RunPageView = sorting("Document Type", Type, "No.");
                         Visible = false;
-                    }
-                }
-                group(Action1117300108)
-                {
-                    Caption = 'Posted Documents';
-                    Image = PostBatch;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Posted Documents Group';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                    action(Action1117300103)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Posted Invoices';
-                        ToolTip = 'Posted Invoices';
-                        Image = Invoice;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Posted Invoices2';
-                        ObsoleteTag = '21.4';
-                        Visible = false;
-                        Enabled = false;
-                        RunObject = page "Posted Purchase Invoice Lines";
-                        RunPageLink = Type = const(Item),
-                                      "No." = field("No.");
-                        RunPageView = sorting(Type, "No.", "Variant Code");
-                    }
-                    action(Action1117300006)
-                    {
-                        ApplicationArea = All;
-                        Caption = 'Posted Credit Memos';
-                        ToolTip = 'Posted Credit Memos';
-                        Image = CreditMemo;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Posted Credit Memos2';
-                        ObsoleteTag = '21.4';
-                        Visible = false;
-                        Enabled = false;
-                        RunObject = page "Posted Purchase Cr. Memo Lines";
-                        RunPageLink = Type = const(Item),
-                                      "No." = field("No.");
                     }
                 }
                 group("Posted Documents Group")
@@ -1612,6 +1492,9 @@ page 5079217 "BET FN Bundle Card"
 #pragma warning disable AL0432
                 actionref(Statistics_Promoted; Statistics)
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '24.0';
+                    ObsoleteReason = 'Action has been obsoleted.';
                 }
 #pragma warning restore AL0432
                 actionref("Items b&y colours and sizes_Promoted"; "Items b&y colours and sizes")

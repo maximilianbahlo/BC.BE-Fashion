@@ -673,19 +673,6 @@ page 5079318 "BET FN Bundle List"
                 {
                     Caption = 'Assembly';
                     Image = AssemblyBOM;
-                    action("<Action121>")
-                    {
-                        Caption = 'Assembly BOM';
-                        ToolTip = 'Assembly BOM';
-                        Image = BOM;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Assembly BOM';
-                        ObsoleteTag = '21.4';
-                        Visible = false;
-                        Enabled = false;
-                        RunObject = page "Assembly BOM";
-                        RunPageLink = "Parent Item No." = field("No.");
-                    }
                     action("Assembly BOM")
                     {
                         Caption = 'Assembly BOM';
@@ -741,25 +728,6 @@ page 5079318 "BET FN Bundle List"
                         RunObject = page "Production BOM";
                         RunPageLink = "No." = field("No.");
                     }
-                    action(Action1117300036)
-                    {
-                        Caption = 'Where-Used';
-                        ToolTip = 'Where-Used';
-                        Image = "Where-Used";
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Where Used 2';
-                        ObsoleteTag = '21.4';
-                        Visible = false;
-                        Enabled = false;
-
-                        trigger OnAction()
-                        var
-                            ProdBOMWhereUsed: Page "Prod. BOM Where-Used";
-                        begin
-                            ProdBOMWhereUsed.SetItem(Rec, WorkDate());
-                            ProdBOMWhereUsed.RunModal();
-                        end;
-                    }
                     action("Where Used 2")
                     {
                         Caption = 'Where Used';
@@ -772,23 +740,6 @@ page 5079318 "BET FN Bundle List"
                         begin
                             ProdBOMWhereUsed.SetItem(Rec, WorkDate());
                             ProdBOMWhereUsed.RunModal();
-                        end;
-                    }
-                    action(Action1117300035)
-                    {
-                        Caption = 'Calc. Standard Cost';
-                        ToolTip = 'Calc. Standard Cost';
-                        Image = CalculateCost;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Calc. Stan&dard Cost2';
-                        ObsoleteTag = '21.4';
-                        Visible = false;
-                        Enabled = false;
-
-                        trigger OnAction()
-                        begin
-                            Clear(CalculateStandardCost_GC);
-                            CalculateStandardCost_GC.CalcItem(Rec."No.", false);
                         end;
                     }
                     action("Calc. Stan&dard Cost2")
@@ -1002,46 +953,6 @@ page 5079318 "BET FN Bundle List"
                             Page.RunModal(0, ProdPlan_LT);
                     end;
                 }
-                group(Action1117300015)
-                {
-                    Caption = 'Documents';
-                    Image = Documents;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Documents Group';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                    action(Action1117300014)
-                    {
-                        Caption = 'Purchase Orders';
-                        ToolTip = 'Purchase Orders';
-                        Image = Document;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Purchase Orders';
-                        ObsoleteTag = '21.4';
-                        Visible = false;
-                        Enabled = false;
-                        RunObject = page "Purchase Orders";
-                        RunPageLink = Type = const(Item),
-                                      "No." = field("No.");
-                        RunPageView = sorting("Document Type", Type, "No.");
-                    }
-                    action(Action1117300013)
-                    {
-                        Caption = 'Return Orders';
-                        ToolTip = 'Open the list of ongoing return orders.';
-                        Image = ReturnOrder;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Return Orders2';
-                        ObsoleteTag = '21.4';
-                        Visible = false;
-                        Enabled = false;
-                        RunObject = page "Purchase Return Orders";
-                        RunPageLink = Type = const(Item),
-                                      "No." = field("No.");
-                        RunPageView = sorting("Document Type", Type, "No.");
-                    }
-                }
                 group("Documents Group")
                 {
                     Caption = 'Documents';
@@ -1066,45 +977,6 @@ page 5079318 "BET FN Bundle List"
                                       "No." = field("No.");
                         RunPageView = sorting("Document Type", Type, "No.");
                         Visible = false;
-                    }
-                }
-                group(Action1117300012)
-                {
-                    Caption = 'Posted Documents';
-                    Image = PostBatch;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Posted Documents Group';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                    action(Action1117300009)
-                    {
-                        Caption = 'Posted Invoices';
-                        ToolTip = 'Posted Invoices';
-                        Image = Invoice;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Posted Invoices2';
-                        ObsoleteTag = '21.4';
-                        Visible = false;
-                        Enabled = false;
-                        RunObject = page "Posted Purchase Invoice Lines";
-                        RunPageLink = Type = const(Item),
-                                      "No." = field("No.");
-                        RunPageView = sorting(Type, "No.", "Variant Code");
-                    }
-                    action(Action1117300007)
-                    {
-                        Caption = 'Posted Credit Memos';
-                        ToolTip = 'Posted Credit Memos';
-                        Image = CreditMemo;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Posted Credit Memos2';
-                        ObsoleteTag = '21.4';
-                        Visible = false;
-                        Enabled = false;
-                        RunObject = page "Posted Purchase Cr. Memo Lines";
-                        RunPageLink = Type = const(Item),
-                                      "No." = field("No.");
                     }
                 }
                 group("Posted Documents Group")
@@ -1170,6 +1042,9 @@ page 5079318 "BET FN Bundle List"
 #pragma warning disable AL0432
                 actionref(Statistics_Promoted; Statistics)
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '24.0';
+                    ObsoleteReason = 'Group is obsolete.';
                 }
 #pragma warning restore AL0432
                 actionref("Items b&y colours and sizes_Promoted"; "Items b&y colours and sizes")

@@ -230,64 +230,6 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                     RunPageLink = "Document No." = field("Document No.");
                 }
             }
-            group("<Action1906587504>")
-            {
-                Caption = 'Functions';
-                Image = "Action";
-                ObsoleteState = Pending;
-                ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Functions Group';
-                ObsoleteTag = '21.4';
-                Visible = false;
-                Enabled = false;
-                action("<Action1906493804>")
-                {
-                    Caption = 'Allocation Proposal';
-                    ToolTip = 'Allocation Proposal';
-                    Image = AutofillQtyToHandle;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Allocation Proposal';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-
-                    trigger OnAction()
-                    begin
-                        CallAllocationProposal();
-                    end;
-                }
-                action("<Action1905476504>")
-                {
-                    Caption = 'Reset Allocation Proposal';
-                    ToolTip = 'Reset Allocation Proposal';
-                    Image = DeleteQtyToHandle;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Reset Allocation Proposal';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-
-                    trigger OnAction()
-                    begin
-                        CallResetAllocationProposal();
-                    end;
-                }
-                action("<Action1903441304>")
-                {
-                    Caption = 'Create Warehouse Shipments';
-                    ToolTip = 'Create Warehouse Shipments';
-                    Image = NewWarehouseShipment;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Create Warehouse Shipments';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-
-                    trigger OnAction()
-                    begin
-                        CallCreateWhseShipment();
-                    end;
-                }
-            }
             group("Functions Group")
             {
                 Caption = 'Functions';
@@ -323,48 +265,6 @@ page 5232720 "BET FN Pickg Prpsl Order Subp"
                     trigger OnAction()
                     begin
                         CallCreateWhseShipment();
-                    end;
-                }
-            }
-            group("<Action1907935204>")
-            {
-                Caption = 'Line';
-                Image = Line;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Line Functions Group';
-                ObsoleteTag = '21.4';
-                Visible = false;
-                Enabled = false;
-                action("<Action1903701704>")
-                {
-                    Caption = 'Sales Order Lines';
-                    ToolTip = 'Sales Order Lines';
-                    Image = SourceDocLine;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Sales Order Lines';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-
-                    trigger OnAction()
-                    begin
-                        CallSalesOrderLines();
-                    end;
-                }
-                action("<Action1905137104>")
-                {
-                    Caption = 'Allocable Detail';
-                    ToolTip = 'Allocable Detail';
-                    Image = View;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Allocable Detail';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-
-                    trigger OnAction()
-                    begin
-                        CallAllocableDetail();
                     end;
                 }
             }

@@ -195,9 +195,15 @@ page 5079202 "BET FN Identification Nos Lt"
 #pragma warning disable AL0432
                 actionref("&Remaining Quantity_Promoted"; "&Remaining Quantity")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '24.0';
+                    ObsoleteReason = 'Actions has been obsoleted';
                 }
                 actionref("&All Entries_Promoted"; "&All Entries")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '24.0';
+                    ObsoleteReason = 'Actions has been obsoleted';
                 }
 #pragma warning restore AL0432
             }

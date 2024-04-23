@@ -203,41 +203,6 @@ page 5079480 "BET FN IN ORDRSP List"
                     end;
                 end;
             }
-            action("2 - &Verarbeite IN ORDRSP (Selection)")
-            {
-                Caption = '2 - Verarbeite IN ORDRSP (Selection)';
-                ToolTip = '2 - Verarbeite IN ORDRSP (Selection)';
-                Image = New;
-                ShortcutKey = 'Ctrl+2';
-                Visible = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#22597 Pending removal - action will be replaced by new action Process IN ORDRSP (Selection)';
-                ObsoleteTag = '21.3';
-
-                trigger OnAction()
-                var
-                    BETFNEDISetup: Record "BET FN EDI Setup";
-                    INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
-                    BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                    ConfirmManagement: Codeunit "Confirm Management";
-                    ProcessInOrdrspDocQst: Label 'Do you want to process %1 IN ORDRSP Documents?', Comment = '%1';
-                    RecordVariant: Variant;
-                begin
-                    INORDRSPHeader_LT.Reset();
-                    CurrPage.SetSelectionFilter(INORDRSPHeader_LT);
-
-                    if ConfirmManagement.GetResponse(StrSubstNo(ProcessInOrdrspDocQst, INORDRSPHeader_LT.Count(), Rec."No."), false) then begin
-                        //INORDRSPMgt_LC.BatchProcessInORDRSP(INORDRSPHeader_LT, false);
-                        BETFNEDISetup.Get();
-                        BETFNEDISetup.TestField("ORDRSP Message name");
-                        RecordVariant := INORDRSPHeader_LT;
-                        BETFNINEDIMessageMgt.Process(BETFNEDISetup."ORDRSP Message name", RecordVariant, true, false, false);
-
-                        if Rec.Find('=') then;
-                    end;
-                end;
-            }
             action("2 - &Process IN ORDRSP (Selection)")
             {
                 Caption = '2 - Process IN ORDRSP (Selection)';
@@ -295,14 +260,6 @@ page 5079480 "BET FN IN ORDRSP List"
                 actionref("2 - Check &IN ORDRSP (Selection)_Promoted"; "2 - Check &IN ORDRSP (Selection)")
                 {
                 }
-#pragma warning disable AL0432
-                actionref("2 - &Verarbeite IN ORDRSP (Selection)_Promoted"; "2 - &Verarbeite IN ORDRSP (Selection)")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22597 Pending removal - action will be replaced by new action Process IN ORDRSP (Selection)';
-                    ObsoleteTag = '21.3';
-                }
-#pragma warning restore AL0432
                 actionref("2 - &Process IN ORDRSP (Selection)_Promoted"; "2 - &Process IN ORDRSP (Selection)")
                 {
                 }

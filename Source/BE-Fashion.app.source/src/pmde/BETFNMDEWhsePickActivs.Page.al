@@ -96,19 +96,6 @@ page 5407689 "BET FN MDE Whse Pick Activs"
 
                     actions
                     {
-                        action(Action5079210)
-                        {
-                            Caption = 'Picking';
-                            RunObject = page "BET FN MDE Pick Whse Activity";
-                            RunPageMode = View;
-                            ToolTip = 'Start the Picking Process for Single Orders.';
-                            Image = TileBlue;
-                            ObsoleteState = Pending;
-                            ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Picking Single Orders';
-                            ObsoleteTag = '21.4';
-                            Visible = false;
-                            Enabled = false;
-                        }
                         action("Picking Single Orders")
                         {
                             Caption = 'Picking';
@@ -116,19 +103,6 @@ page 5407689 "BET FN MDE Whse Pick Activs"
                             RunObject = page "BET FN MDE Pick Whse Activity";
                             RunPageMode = View;
                             Image = TileBlue;
-                        }
-                        action(Action5079212)
-                        {
-                            Caption = 'Multi';
-                            RunObject = page "BET FN MDE Multi Ord WhseActiv";
-                            RunPageMode = View;
-                            ToolTip = 'Start the Picking Process for Multi Orders.';
-                            Image = TileGreen;
-                            ObsoleteState = Pending;
-                            ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Picking Multi Orders';
-                            ObsoleteTag = '21.4';
-                            Visible = false;
-                            Enabled = false;
                         }
                         action("Picking Multi Orders")
                         {

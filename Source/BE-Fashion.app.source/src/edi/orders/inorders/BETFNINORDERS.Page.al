@@ -395,30 +395,6 @@ page 5079458 "BET FN IN ORDERS"
                         CurrPage.Update(false);
                     end;
                 }
-                action("&Verarbeite IN ORDERS")
-                {
-                    Caption = 'Verarbeite IN ORDERS';
-                    ToolTip = 'Verarbeite IN ORDERS';
-                    Image = NewDocument;
-                    ShortcutKey = 'Ctrl+2';
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22594 Pending removal - action will be replaced by new action Process IN ORDERS';
-                    ObsoleteTag = '21.3';
-
-                    trigger OnAction()
-                    var
-                        INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
-                        INORDERSMgt_LC: Codeunit "BET FN IN ORDERS Mgt";
-                        ConfirmManagement: Codeunit "Confirm Management";
-                        CreateSalesOrderQst: Label 'Create a Sales Order from %1 %2?', Comment = '%1 %2';
-                    begin
-                        CurrPage.SetSelectionFilter(INORDERSHeader_LT);
-                        if ConfirmManagement.GetResponse(StrSubstNo(CreateSalesOrderQst, Rec.TableCaption(), Rec."No."), false) then
-                            INORDERSMgt_LC.BatchProcessInORDERS(INORDERSHeader_LT, false);
-                    end;
-                }
                 action("&Process IN ORDERS")
                 {
                     Caption = 'Process IN ORDERS';
@@ -479,14 +455,6 @@ page 5079458 "BET FN IN ORDERS"
                 actionref("Check &IN ORDERS_Promoted"; "Check &IN ORDERS")
                 {
                 }
-#pragma warning disable AL0432
-                actionref("&Verarbeite IN ORDERS_Promoted"; "&Verarbeite IN ORDERS")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22594 Pending removal - action will be replaced by new action Process IN ORDERS';
-                    ObsoleteTag = '21.3';
-                }
-#pragma warning restore AL0432
                 actionref("&Process IN ORDERS_Promoted"; "&Process IN ORDERS")
                 {
                 }

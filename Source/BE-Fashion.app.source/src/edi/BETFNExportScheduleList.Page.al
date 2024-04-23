@@ -99,22 +99,6 @@ page 5407764 "BET FN Export Schedule List"
     {
         area(Processing)
         {
-            action("Berechne nächstes Export Datum")
-            {
-                Caption = 'Calculate next export date';
-                ToolTip = 'Calculate next export date';
-                Image = CalculateHierarchy;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Calculate next export date';
-                ObsoleteTag = '21.4';
-                Visible = false;
-                Enabled = false;
-
-                trigger OnAction()
-                begin
-                    Rec.CalculateNextExport(Rec);
-                end;
-            }
             action("Calculate next export date")
             {
                 Caption = 'Calculate next export date';
@@ -125,27 +109,6 @@ page 5407764 "BET FN Export Schedule List"
                 trigger OnAction()
                 begin
                     Rec.CalculateNextExport(Rec);
-                end;
-            }
-            action("Verarbeite Zeile")
-            {
-                ToolTip = 'Process Line';
-                Image = CalculateLines;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Process Line';
-                ObsoleteTag = '21.4';
-                Visible = false;
-                Enabled = false;
-
-                trigger OnAction()
-                var
-                    ExportSchedule_LT: Record "BET FN Export Schedule";
-                begin
-
-                    Clear(ExportScheduleMgt_GC);
-                    ExportSchedule_LT.Reset();
-                    CurrPage.SetSelectionFilter(ExportSchedule_LT);
-                    ExportScheduleMgt_GC.ProcessExportSchedule(ExportSchedule_LT);
                 end;
             }
             action("Process Line")

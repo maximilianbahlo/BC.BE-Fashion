@@ -815,7 +815,7 @@ tableextension 5407857 "BET FN Item Ext" extends Item
             DataClassification = CustomerContent;
             Caption = 'Picture';
             Subtype = Bitmap;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#15365 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
 

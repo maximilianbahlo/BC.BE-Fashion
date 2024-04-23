@@ -653,7 +653,7 @@ table 5079200 "BET FN Fashion Setup"
             Caption = 'Item Numbering';
             OptionCaption = 'Item,Item Category';
             OptionMembers = Item,"Item Category";
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#18466 Pending removal - field is no longer used.';
             ObsoleteTag = '21.1';
         }
@@ -992,7 +992,10 @@ table 5079200 "BET FN Fashion Setup"
         field(5407865; "Use Price Notif. Entry"; Boolean)
         {
             Caption = 'Use Price Notifications';
-
+            InitValue = true;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#31289 - Will be removed in the future';
+            ObsoleteTag = '24.0';
             trigger OnValidate()
             var
                 BETFNPriceMgt: Codeunit "BET FN Price Mgt";
@@ -1132,6 +1135,10 @@ table 5079200 "BET FN Fashion Setup"
         field(5594111; "Advanced Consignment Handling"; Boolean)
         {
             Caption = 'Advanced Consignment Handling';
+            InitValue = true;
+            ObsoleteState = Pending;
+            ObsoleteReason = '#31289 - Will be removed in the future.';
+            ObsoleteTag = '24.0';
         }
         field(5594112; "Consignment Invoicing"; Enum "BET FN Consignment Invoicing")
         {

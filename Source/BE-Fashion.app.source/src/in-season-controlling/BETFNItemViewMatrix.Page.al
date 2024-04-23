@@ -831,40 +831,6 @@ page 5232687 "BET FN Item View Matrix"
         }
         area(Navigation)
         {
-            group(Action1117300084)
-            {
-                Visible = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#23033 Pending removal - group will be removed in future.';
-                ObsoleteTag = '21.1';
-                action("&Open Gr. Sales Price Reduction List")
-                {
-                    Caption = 'Gr. Sales Price Reduction List';
-                    ToolTip = 'Gr. Sales Price Reduction List';
-                    Image = SalesPrices;
-                    RunObject = page "BET FN Price Mgt List";
-                    RunPageLink = "From In-Season Controlling" = const(true);
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23033 Pending removal - action will be removed in future.';
-                    ObsoleteTag = '21.1';
-                }
-                action("&Open Item Restack List")
-                {
-                    Caption = 'Open Item Restack List';
-                    ToolTip = 'Open Item Restack List';
-                    Image = Shipment;
-                    RunObject = page "BET FN Inventory Rstkg Lns";
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23033 Pending removal - action will be removed in future.';
-                    ObsoleteTag = '21.1';
-
-                }
-            }
             action("Gr. Sales Price Reduction List")
             {
                 Caption = 'Price Managements';

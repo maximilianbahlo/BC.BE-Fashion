@@ -867,38 +867,6 @@ page 5232689 "BET FN In Season Ctrlg Mtx"
                 // }
             }
         }
-        area(Navigation)
-        {
-            group(Action1117300084)
-            {
-                ObsoleteState = Pending;
-                ObsoleteReason = '#22922 Pending removal - action will be removed in future.';
-                ObsoleteTag = '21.4';
-
-                action("&Open Price Management List")
-                {
-                    Caption = 'Price Managements';
-                    ToolTip = 'Price Managements';
-                    Image = SalesPrices;
-                    RunObject = page "BET FN Price Mgt List";
-                    RunPageLink = "From In-Season Controlling" = const(true);
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22922 Pending removal - action will be removed in future.';
-                    ObsoleteTag = '21.1';
-                }
-
-                // action("&Open Restack List")
-                // {
-                //    ApplicationArea = All;
-                //     Caption = 'Open Restack List';
-                // ToolTip = 'Open Restack List';
-                //     Image = Shipment;
-                //     Visible = false;
-                // }
-            }
-        }
         area(Promoted)
         {
             group(Category_Process)

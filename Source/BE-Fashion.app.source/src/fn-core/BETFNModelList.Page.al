@@ -466,13 +466,16 @@ page 5138689 "BET FN Model List"
                     Caption = 'Show Picture';
                     ToolTip = 'Show Picture';
                     Image = Picture;
-                    RunObject = page "BET FN Model Picture";
-                    RunPageLink = "No." = field("No.");
                     Visible = false;
                     Enabled = false;
                     ObsoleteState = Pending;
                     ObsoleteReason = '#15365 Pending removal - action will be removed in future.';
                     ObsoleteTag = '21.1';
+
+                    trigger OnAction()
+                    begin
+                        ;
+                    end;
                 }
                 action(AdvancedTexts)
                 {
@@ -597,26 +600,7 @@ page 5138689 "BET FN Model List"
                 {
                     Caption = 'Statistics';
                     Image = Statistics;
-                    action(Action1117300024)
-                    {
-                        Caption = 'Statistics';
-                        ToolTip = 'Statistics';
-                        Image = Statistics;
-                        ShortcutKey = 'F7';
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Item Statistics';
-                        ObsoleteTag = '21.4';
-                        Visible = false;
-                        Enabled = false;
 
-                        trigger OnAction()
-                        var
-                            ItemStatistics: Page "Item Statistics";
-                        begin
-                            ItemStatistics.SetItem(Rec);
-                            ItemStatistics.RunModal();
-                        end;
-                    }
                     action("Item Statistics")
                     {
                         Caption = 'Statistics';
@@ -943,19 +927,6 @@ page 5138689 "BET FN Model List"
                         Image = NonStockItem;
                         RunObject = page "Catalog Item List";
                     }
-                    action(Action5079203)
-                    {
-                        Caption = 'Bin Contents';
-                        ToolTip = 'Bin Contents';
-                        Image = BinContent;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Bin Contents';
-                        ObsoleteTag = '21.4';
-                        Visible = false;
-                        Enabled = false;
-                        RunObject = page "Bin Content";
-                        RunPageLink = "Item No." = field("No.");
-                    }
                     action("Bin Contents")
                     {
                         Caption = 'Bin Contents';
@@ -1147,46 +1118,6 @@ page 5138689 "BET FN Model List"
                         else
                             Page.RunModal(0, ProdPlan_GT);
                     end;
-                }
-                group(Action1117300091)
-                {
-                    Caption = 'Documents';
-                    Image = Documents;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Documents Group';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                    action(Action1117300092)
-                    {
-                        Caption = 'Purchase Orders';
-                        ToolTip = 'Purchase Orders';
-                        Image = Document;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Purchase Orders';
-                        ObsoleteTag = '21.4';
-                        Visible = false;
-                        Enabled = false;
-                        RunObject = page "Purchase Orders";
-                        RunPageLink = Type = const(Item),
-                                      "No." = field("No.");
-                        RunPageView = sorting("Document Type", Type, "No.");
-                    }
-                    action(Action1117300093)
-                    {
-                        Caption = 'Return Orders';
-                        ToolTip = 'Open the list of ongoing return orders.';
-                        Image = ReturnOrder;
-                        ObsoleteState = Pending;
-                        ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Return Orders2';
-                        ObsoleteTag = '21.4';
-                        Visible = false;
-                        Enabled = false;
-                        RunObject = page "Purchase Return Orders";
-                        RunPageLink = Type = const(Item),
-                                      "No." = field("No.");
-                        RunPageView = sorting("Document Type", Type, "No.");
-                    }
                 }
                 group("Documents Group")
                 {
@@ -1406,14 +1337,17 @@ page 5138689 "BET FN Model List"
                 actionref(CalcNew_Promoted; CalcNew)
                 {
                 }
-                actionref(Calc_Promoted; Calc)
-                {
-                }
 #pragma warning disable AL0432
                 actionref("Show Picture_Promoted"; "Show Picture")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '24.0';
+                    ObsoleteReason = 'Action has been obsoleted.';
                 }
 #pragma warning restore AL0432
+                actionref(Calc_Promoted; Calc)
+                {
+                }
                 actionref(AdvancedTexts_Promoted; AdvancedTexts)
                 {
                 }

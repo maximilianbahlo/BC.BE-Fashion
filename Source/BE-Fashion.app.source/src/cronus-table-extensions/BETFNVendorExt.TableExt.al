@@ -146,20 +146,9 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             DecimalPlaces = 0 : 5;
             MaxValue = 100;
             MinValue = 0;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#22038 Pending removal - field will be replaced with table "BET FN Vendor Consgt Condition"';
             ObsoleteTag = '21.1';
-
-            trigger OnValidate()
-            var
-                ConsignmentMgt_LC: Codeunit "BET FN Consignment Mgt";
-            begin
-                // Fashion [edi]...
-                // BEDAV CZ 12.02.16
-                if "BET FN Retail Consgt Net Marg" > 0 then
-                    ConsignmentMgt_LC.CheckVendorConsignmentVendor("No.", true);
-                // ...Fashion [edi]
-            end;
         }
         field(5407703; "BET FN Procs POS Ret Sale Per"; Option)
         {
@@ -167,7 +156,7 @@ tableextension 5232704 "BET FN Vendor Ext" extends Vendor
             Caption = 'Process POS Return Sale per';
             OptionCaption = ' ,Purchase Order,Purchase Ret. Order';
             OptionMembers = " ","Purchase Order","Purchase Ret. Order";
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#22038 Pending removal - field will be replaced with table "BET FN Vendor Consgt Condition"';
             ObsoleteTag = '21.1';
 

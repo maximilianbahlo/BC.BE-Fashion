@@ -496,27 +496,6 @@ page 5407520 "BET FN Item Search"
                     RelatedSalesOrders_LP.RunModal();
                 end;
             }
-            #region [item-request]
-            action(CreateItemRequestSelection)
-            {
-                Caption = 'Create Item Request (Selection)';
-                ToolTip = 'Create an Item Request based on the found items.';
-                Image = CreateDocument;
-                Enabled = false;
-                Visible = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#22977 Pending removal - action will be removed in future updates';
-                ObsoleteTag = '21.1';
-
-                trigger OnAction()
-                var
-                    BETFNItemRequestMgt: Codeunit "BET FN Item Request Mgt";
-                begin
-                    CurrPage.SetSelectionFilter(Rec);
-                    BETFNItemRequestMgt.CreateItemRequestFromItemSearchSelection(Rec, '');
-                end;
-            }
-            #endregion [item-request]
         }
         area(Processing)
         {

@@ -386,38 +386,6 @@ page 5079491 "BET FN IN INVOIC List"
                     end;
                 end;
             }
-            action("2 - &Verarbeite IN INVOIC (Selection)")
-            {
-                Caption = '2 - Verarbeite IN INVOIC (Selection)';
-                ToolTip = 'Verarbeite IN INVOIC (Selection)';
-                Image = New;
-                ShortcutKey = 'Ctrl+2';
-                Visible = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#22592 Pending removal - action will be replaced by new action 2 - &Process IN INVOIC (Selection)';
-                ObsoleteTag = '21.3';
-
-                trigger OnAction()
-                var
-                    BETFNEDISetup: Record "BET FN EDI Setup";
-                    ININVOICHeader_LT: Record "BET FN IN INVOIC Header";
-                    BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                    ConfirmManagement: Codeunit "Confirm Management";
-                    ProcesInInvoicDocQst: Label 'Do you want to process %1 IN INVOIC Documents?', Comment = '%1';
-                    RecordVariant: Variant;
-                begin
-                    ININVOICHeader_LT.Reset();
-                    CurrPage.SetSelectionFilter(ININVOICHeader_LT);
-                    if ConfirmManagement.GetResponse(StrSubstNo(ProcesInInvoicDocQst, ININVOICHeader_LT.Count()), false) then begin
-                        //ININVOICMgt_GC.BatchProcessInINVOIC(ININVOICHeader_LT, false);
-                        BETFNEDISetup.Get();
-                        BETFNEDISetup.TestField("INVOIC Message name");
-                        RecordVariant := ININVOICHeader_LT;
-                        BETFNINEDIMessageMgt.Process(BETFNEDISetup."INVOIC Message name", RecordVariant, true, false, false);
-                    end;
-                end;
-            }
             action("2 - &Process IN INVOIC (Selection)")
             {
                 Caption = '2 - Process IN INVOIC (Selection)';
@@ -462,28 +430,6 @@ page 5079491 "BET FN IN INVOIC List"
                     EDIMgt_LC.MoveEDIRecordManualToArchive(RecRef_LTR);
                 end;
             }
-            action("Öffne EK-Rechnungen")
-            {
-                Caption = 'Open Document';
-                ToolTip = 'Open Document';
-                Image = OpenJournal;
-                Visible = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#22592 Pending removal - action will be replaced by new actionOpen Document';
-                ObsoleteTag = '21.3';
-
-                trigger OnAction()
-                var
-                    PurchaseHeader_LT: Record "Purchase Header";
-                begin
-                    Clear(ININVOICMgt_GC);
-                    if Rec."Create Purchase Invoice" then
-                        ININVOICMgt_GC.OpenDocuments(Rec, PurchaseHeader_LT."Document Type"::Invoice)
-                    else
-                        ININVOICMgt_GC.OpenDocuments(Rec, PurchaseHeader_LT."Document Type"::"Credit Memo");
-                end;
-            }
             action("Open Document")
             {
                 Caption = 'Open Document';
@@ -511,26 +457,9 @@ page 5079491 "BET FN IN INVOIC List"
                 actionref("1 - Check &IN INVOIC (Selection)_Promoted"; "1 - Check &IN INVOIC (Selection)")
                 {
                 }
-#pragma warning disable AL0432
-                actionref("2 - &Verarbeite IN INVOIC (Selection)_Promoted"; "2 - &Verarbeite IN INVOIC (Selection)")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22592 Pending removal - action will be replaced by new action 2 - &Process IN INVOIC (Selection)';
-                    ObsoleteTag = '21.3';
-                }
-#pragma warning disable AL0432
                 actionref("2 - &Process IN INVOIC (Selection)_Promoted"; "2 - &Process IN INVOIC (Selection)")
                 {
                 }
-#pragma warning restore AL0432
-#pragma warning disable AL0432
-                actionref("Öffne EK-Rechnungen_Promoted"; "Öffne EK-Rechnungen")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22592 Pending removal - action will be replaced by new actionOpen Document';
-                    ObsoleteTag = '21.3';
-                }
-#pragma warning restore AL0432
                 actionref("Open Document_Promoted"; "Open Document")
                 {
                 }

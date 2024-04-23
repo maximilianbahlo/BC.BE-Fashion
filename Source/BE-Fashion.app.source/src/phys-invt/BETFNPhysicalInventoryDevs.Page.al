@@ -426,6 +426,9 @@ page 5407534 "BET FN Physical Inventory Devs"
 #pragma warning disable AL0432
                 actionref("Item Card_Promoted"; "Item Card")
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '24.0';
+                    ObsoleteReason = 'Actions has been obsoleted';
                 }
 #pragma warning restore AL0432
             }

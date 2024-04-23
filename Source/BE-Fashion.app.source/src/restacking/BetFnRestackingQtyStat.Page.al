@@ -78,26 +78,7 @@ page 5594121 "BET FN Restacking Qty. Stat."
                         EditQty();
                     end;
                 }
-                action("Calculate Values")
-                {
-                    Caption = 'Calculate Values';
-                    ToolTip = 'Calculate Values.';
-                    Image = Calculate;
 
-                    trigger OnAction()
-                    begin
-                        Calculate(DocumentNo_G, FromLocation_G);
-                    end;
-                }
-            }
-            group("<Action1117300008>")
-            {
-                Caption = 'Functions';
-                ObsoleteState = Pending;
-                ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Functions Group';
-                ObsoleteTag = '21.4';
-                Visible = false;
-                Enabled = false;
                 action(EditQuantities2)
                 {
                     Caption = 'Edit Quantities';
@@ -109,16 +90,11 @@ page 5594121 "BET FN Restacking Qty. Stat."
                         EditQty();
                     end;
                 }
-                action(Action71512)
+                action("Calculate Values")
                 {
                     Caption = 'Calculate Values';
-                    Image = Calculate;
                     ToolTip = 'Calculate Values.';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Calculate Values';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
+                    Image = Calculate;
 
                     trigger OnAction()
                     begin
@@ -136,8 +112,15 @@ page 5594121 "BET FN Restacking Qty. Stat."
 #pragma warning disable AL0432
                 actionref(EditQuantities_Promoted; EditQuantities)
                 {
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '24.0';
+                    ObsoleteReason = '#31289 - Will be removed in the future';
+                    Visible = false;
                 }
 #pragma warning restore AL0432
+                actionref(EditQuantities2_Promoted; EditQuantities2)
+                {
+                }
             }
         }
     }
@@ -370,41 +353,6 @@ page 5594121 "BET FN Restacking Qty. Stat."
         InsEntryEx(Rec.Grouping::"Item Colour", InQty_PT, Cod_L[3], Des_L[3], Loc1_L, Loc2_L, Col_L, Inv_L[3], TransQty_L, FromLoc_P, '', '');
         InsEntryEx(Rec.Grouping::"Location 2", InQty_PT, Cod_L[2], Des_L[2], Loc1_L, Loc2_L, '', Inv_L[2], TransQty_L, FromLoc_P, '', '');
         InsEntryEx(Rec.Grouping::"Location 1", InQty_PT, Cod_L[1], Des_L[1], Loc1_L, '', '', Inv_L[1], TransQty_L, FromLoc_P, '', '');
-    end;
-
-    [Obsolete('Replaced by InsEntryEx', '21.4')]
-    procedure InsEntry(Grouping_P: Enum "BET FN Rest. Stat. Grouping"; InQty_PT: Record "BET FN Restacking Inbound"; Code_P: Code[50]; Description_P: Text; Loc1_P: Code[10]; Loc2_P: Code[10]; Col_P: Code[21]; Inv_P: Decimal; TransQty_P: Decimal; FromLoc_P: Boolean)
-    var
-        LocCount_L: Integer;
-    begin
-        if not Rec.Get(InQty_PT."Document No.", Loc1_P, Loc2_P, Col_P) then begin
-            Rec.Init();
-            Rec.Validate(Grouping, Grouping_P);
-            Rec."Document No." := InQty_PT."Document No.";
-            Rec."Location Code 1" := Loc1_P;
-            Rec."Location Code 2" := Loc2_P;
-            Rec."Item Colour" := Col_P;
-            Rec.Code := Code_P;
-            Rec.Description := Description_P;
-            Rec."From-Location Code" := InQty_PT."From-Location Code";
-            Rec."To-Location Code" := InQty_PT."To-Location Code";
-            Rec."Item No." := InQty_PT."Item No.";
-            Rec.Colour := InQty_PT.Colour;
-            Rec."Inventory old" := Inv_P;
-
-            if FromLoc_P and (Grouping_P = Grouping_P::"Location 1") then
-                LocCount_L := CalcToLocationCount(InQty_PT."Document No.", Loc1_P);
-            if (FromLoc_P = false) and (Grouping_P = Grouping_P::"Location 2") then
-                LocCount_L := CalcToLocationCount(InQty_PT."Document No.", Loc2_P);
-
-            Rec."No. of To-Locations" := LocCount_L;
-
-            Rec.Validate(Quantity, TransQty_P);
-            Rec.Insert();
-        end else begin
-            Rec.Validate(Quantity, Rec.Quantity + TransQty_P);
-            Rec.Modify();
-        end;
     end;
 
     local procedure InsEntryEx(Grouping_P: Enum "BET FN Rest. Stat. Grouping"; InQty_PT: Record "BET FN Restacking Inbound";

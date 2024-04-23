@@ -461,7 +461,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
             BlankZero = true;
             Caption = 'MDE Sorting Sequence';
             Description = 'FN MDE BEDAV FL 09.03.16 --> nur in Temp. Fkt. verwenden!!.';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
         }
@@ -473,7 +473,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
             Description = 'FN MDE BEDAV FL 10.03.16';
             Editable = false;
             FieldClass = FlowField;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
         }
@@ -485,7 +485,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
             Description = 'FN MDE BEDAV FL 10.03.16';
             Editable = false;
             FieldClass = FlowField;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
         }
@@ -494,30 +494,9 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
             DataClassification = CustomerContent;
             Caption = 'Scan Complete';
             Description = 'FN MDE BEDAV FL 11.03.16';
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
-
-            trigger OnValidate()
-            var
-                PackageHeader_LT: Record "BET FN Package Header";
-                PackageLine_LT: Record "BET FN Package Line";
-            begin
-                // Fashion MDE BEDAV FL 11.03.16...
-                if "BET FN Scan Complete" then begin
-                    PackageHeader_LT.Reset();
-                    PackageHeader_LT.SetCurrentKey("Shipment No.");
-                    PackageHeader_LT.SetRange("Shipment No.", "No.");
-                    if PackageHeader_LT.Find('-') then
-                        repeat
-                            PackageLine_LT.Reset();
-                            PackageLine_LT.SetRange("Document No.", PackageHeader_LT."No.");
-                            if PackageLine_LT.IsEmpty() then
-                                PackageHeader_LT.Delete(true);
-                        until PackageHeader_LT.Next() = 0;
-                end;
-                // ...Fashion MDE BEDAV FL 11.03.16
-            end;
         }
         field(5407522; "BET FN Scan Started"; Boolean)
         {
@@ -526,7 +505,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
             Description = 'FN MDE BEDAV FL 11.03.16';
             Editable = false;
             FieldClass = FlowField;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
 
@@ -563,7 +542,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
             Description = 'FN MDE Multipicking 2 Stufig';
             Editable = false;
             FieldClass = FlowField;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
         }
@@ -670,7 +649,7 @@ tableextension 5232682 "BET FN Warehouse Shpt Hdr Ext" extends "Warehouse Shipme
         }
         key("BET FN Key4"; "BET FN MDE Sorting Sequence")
         {
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
         }

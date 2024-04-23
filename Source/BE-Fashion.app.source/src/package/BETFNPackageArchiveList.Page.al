@@ -96,26 +96,6 @@ page 5232569 "BET FN Package Archive List"
                 {
                     ToolTip = 'Specifies the Shipping Agent Service Description';
                 }
-                field("1 Step Multip. Colour assigned"; Rec."1 Step Multip. Colour assigned")
-                {
-                    ToolTip = 'Specifies "1 Step Multip. Colour assigned".';
-                    Editable = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-                    ObsoleteTag = '21.1';
-                }
-                field("1 Step Multip. Colour Picture"; Rec."1 Step Multip. Colour Picture")
-                {
-                    ToolTip = 'Specifies "1 Step Multip. Colour Picture".';
-                    ColumnSpan = 1;
-                    RowSpan = 1;
-                    Editable = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-                    ObsoleteTag = '21.1';
-                }
                 field("Package Received Date"; Rec."Package Received Date")
                 {
                     ToolTip = 'Specifies the date the package was received.';

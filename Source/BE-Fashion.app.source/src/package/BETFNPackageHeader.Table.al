@@ -397,38 +397,16 @@ table 5079415 "BET FN Package Header"
             Caption = '1 Step Multip. Colour assigned';
             Description = 'FN MDE Multipicking 1 Stufig';
             TableRelation = "BET FN Multipicking Colour".Code;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
-
-            trigger OnValidate()
-            var
-                MultipickingColour_LT: Record "BET FN Multipicking Colour";
-                Height_L: Integer;
-                Width_L: Integer;
-                OutStream_L: OutStream;
-            begin
-                // Fashion FL 21.04.16...
-                Clear("1 Step Multip. Colour Picture");
-                if "1 Step Multip. Colour assigned" <> '' then
-                    if MultipickingColour_LT.Get("1 Step Multip. Colour assigned") then begin
-                        "1 Step Multip. Colour Picture".CreateOutStream(OutStream_L);
-
-                        Width_L := 40;
-                        Height_L := 25;
-                        // beterna KWE 12.10.21 disabled ...
-                        // ColorFunctions_LC.CreateImageFromColor(MultipickingColour_LT."RGB Value", Width_L, Height_L, OutStream_L);
-                        // ... beterna KWE 12.10.21 disabled
-                    end;
-                // ...Fashion FL 21.04.16
-            end;
         }
         field(5407567; "1 Step Multip. Colour Picture"; Blob)
         {
             Caption = '1 Step Multip. Colour Picture';
             Description = 'FN MDE Multipicking 1 Stufig';
             Subtype = Bitmap;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
             ObsoleteTag = '21.1';
         }

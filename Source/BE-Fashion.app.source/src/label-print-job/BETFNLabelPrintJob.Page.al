@@ -166,22 +166,6 @@ page 5079321 "BET FN Label Print Job"
                     CreatePrintJobLinesFromInventory(Rec);
                 end;
             }
-            action(Freigeben)
-            {
-                Caption = 'Freigeben';
-                Image = ReleaseDoc;
-                ToolTip = 'Release the document to the next stage of processing. The recorded data will be checked. You must reopen the document before you can make changes to it.';
-                Visible = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#22614 Pending removal - action will be replaced by new action Release';
-                ObsoleteTag = '21.3';
-
-                trigger OnAction()
-                begin
-                    ReleaseDoc(Rec);
-                end;
-            }
             action(Release)
             {
                 Caption = 'Release';
@@ -233,14 +217,6 @@ page 5079321 "BET FN Label Print Job"
             {
                 Caption = 'Process';
 
-#pragma warning disable AL0432
-                actionref(Freigeben_Promoted; Freigeben)
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22614 Pending removal - action will be replaced by new action Release';
-                    ObsoleteTag = '21.3';
-                }
-#pragma warning restore AL0432
                 actionref(Release_Promoted; Release)
                 {
                 }

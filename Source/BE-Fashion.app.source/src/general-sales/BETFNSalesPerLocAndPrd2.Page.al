@@ -457,27 +457,6 @@ page 5232730 "BET FN Sales Per Loc And Prd2"
                     SetColumns(SetWanted_G::Next);
                 end;
             }
-            action("Berechne Werte")
-            {
-                Caption = 'Calculate Values';
-                ToolTip = 'Calculate Values';
-                Image = CalculateCost;
-                ShortcutKey = 'F7';
-                ObsoleteState = Pending;
-                ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Calculate Values';
-                ObsoleteTag = '21.4';
-                Visible = false;
-                Enabled = false;
-
-                trigger OnAction()
-                begin
-                    StartCalculation_G := true;
-                    CurrPage.Update(true);
-                    StartCalculation_G := false;
-
-                    //StartCalculation;
-                end;
-            }
             action("Calculate Values")
             {
                 Caption = 'Calculate Values';

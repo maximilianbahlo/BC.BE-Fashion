@@ -671,23 +671,8 @@ page 5079316 "BET FN Inventory Matrix"
                 ObsoleteTag = '21.5';
 
                 trigger OnAction()
-                var
-                    TempInventoryMatrix_LTT: Record "BET FN Inventory Matrix" temporary;
-                    TempInventoryMatrixRec_LTT: Record "BET FN Inventory Matrix" temporary;
-                    CopyKeepInStockQty_LR: Report "BET FN Copy Keep In Stock Qty";
-                    CreateInventoryMatrix_LC: Codeunit "BET FN Create Inventory Matrix";
                 begin
-                    Clear(CreateInventoryMatrix_LC);
-                    CurrPage.SubForm.Page.GetTmpRec(TempInventoryMatrix_LTT);
-                    CreateInventoryMatrix_LC.WriteKeepInStockQty(TempInventoryMatrix_LTT, false);
-                    Commit();
-
-                    Clear(CreateInventoryMatrix_LC);
-                    CurrPage.SubForm.Page.GetTmpRec(TempInventoryMatrix_LTT);
-                    CurrPage.SubForm.Page.GetTmpRecSingle(TempInventoryMatrixRec_LTT);
-
-                    CopyKeepInStockQty_LR.SetMatrix(TempInventoryMatrixRec_LTT, TempInventoryMatrix_LTT);
-                    CopyKeepInStockQty_LR.RunModal();
+                    ;
                 end;
             }
 #pragma warning restore AL0432
@@ -765,6 +750,9 @@ page 5079316 "BET FN Inventory Matrix"
                 actionref("Copy &Keep in Stock Qties._Promoted"; "Copy &Keep in Stock Qties.")
                 {
                     Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '24.0';
+                    ObsoleteReason = '#31289 - Will be removed in the future';
                 }
 #pragma warning restore AL0432
                 actionref("Copy Keep in Stock Qties._Promoted"; "Copy Keep in Stock Qties.")

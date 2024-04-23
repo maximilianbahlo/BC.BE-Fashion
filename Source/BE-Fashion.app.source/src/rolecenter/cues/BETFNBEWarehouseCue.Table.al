@@ -119,7 +119,7 @@ table 5232651 "BET FN BE Warehouse Cue"
             Caption = 'No. of Open Stacking Whs. Movements';
             Editable = false;
             FieldClass = FlowField;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'field BET FN Warehouse Status removed.';
             ObsoleteTag = '23.0';
         }
@@ -133,7 +133,7 @@ table 5232651 "BET FN BE Warehouse Cue"
             Caption = 'No. of Released Stacking Whs. Movements';
             Editable = false;
             FieldClass = FlowField;
-            ObsoleteState = Pending;
+            ObsoleteState = Removed;
             ObsoleteReason = 'field BET FN Warehouse Status removed.';
             ObsoleteTag = '23.0';
         }

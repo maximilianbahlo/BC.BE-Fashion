@@ -127,6 +127,10 @@ page 5232722 "BET FN Fashion Doc Src Tabs"
 #pragma warning disable AL0432
                 actionref("All Tables2_Promoted"; "All Tables2")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '24.0';
+                    ObsoleteReason = '#31289 - Will be removed in the future';
                 }
 #pragma warning restore AL0432
             }

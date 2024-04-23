@@ -674,16 +674,6 @@ page 5407574 "BET FN Mobile Transfer Order"
             group(Category_Report)
             {
                 Caption = 'Report', Comment = 'Generated from the PromotedActionCategories property index 2.';
-
-#if not CLEAN21
-                actionref("Inventory - Inbound Transfer_Promoted"; "Inventory - Inbound Transfer")
-                {
-                    Visible = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = 'Action is being demoted based on overall low usage.';
-                    ObsoleteTag = '21.0';
-                }
-#endif
             }
             group("BET FN Scanning_Promoted")
             {

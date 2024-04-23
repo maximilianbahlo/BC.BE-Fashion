@@ -166,71 +166,6 @@ page 5232615 "BET FN EDI Role Center"
                     RunObject = page "Warehouse Receipts";
                 }
             }
-            group(Einkauf)
-            {
-                Caption = 'Einkauf';
-                Image = Purchasing;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Purchase';
-                ObsoleteTag = '21.4';
-                Visible = false;
-                Enabled = false;
-                action("Purchase Orders")
-                {
-                    Caption = 'Purchase Orders';
-                    ToolTip = 'Purchase Orders';
-                    RunObject = page "Purchase Order List";
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Purchase Orders2';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                }
-                action("Purchase Return Orders")
-                {
-                    Caption = 'Purchase Return Orders';
-                    ToolTip = 'Purchase Return Orders';
-                    RunObject = page "Purchase Return Order List";
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Purchase Return Orders2';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                }
-                action("Purchase Invoice")
-                {
-                    Caption = 'Purchase Invoice';
-                    ToolTip = 'Purchase Invoice';
-                    RunObject = page "Purchase Invoices";
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Purchase Invoice2';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                }
-                action("Purchase Credit Memos")
-                {
-                    Caption = 'Purchase Credit Memos';
-                    ToolTip = 'Purchase Credit Memos';
-                    RunObject = page "Purchase Credit Memos";
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Purchase Credit Memos2';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                }
-                action("Warehouse Receipts")
-                {
-                    Caption = 'Warehouse Receipts';
-                    ToolTip = 'Warehouse Receipts';
-                    RunObject = page "Warehouse Receipts";
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Warehouse Receipts2';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                }
-            }
             group(Sales)
             {
                 Caption = 'Sales';
@@ -272,82 +207,6 @@ page 5232615 "BET FN EDI Role Center"
                     RunObject = page "Warehouse Shipment List";
                 }
             }
-            group(Stammdaten)
-            {
-                Caption = 'Master Datas Items';
-                Image = SNInfo;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Master Data Item';
-                ObsoleteTag = '21.4';
-                Visible = false;
-                Enabled = false;
-                action("Sales Quotes")
-                {
-                    Caption = 'Sales Quotes';
-                    ToolTip = 'Sales Quotes';
-                    RunObject = page "Sales Quotes";
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Sales Quotes2';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                }
-                action("Sales Orders")
-                {
-                    Caption = 'Sales Orders';
-                    ToolTip = 'Sales Orders';
-                    RunObject = page "Sales Order List";
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Sales Orders2';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                }
-                action("Sales Return Orders")
-                {
-                    Caption = 'Sales Return Orders';
-                    ToolTip = 'Sales Return Orders';
-                    RunObject = page "Sales Return Order List";
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Sales Return Orders2';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                }
-                action("Sales Credit Memos")
-                {
-                    Caption = 'Sales Credit Memos';
-                    ToolTip = 'Sales Credit Memos';
-                    RunObject = page "Sales Credit Memos";
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Sales Credit Memos';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                }
-                action("Sales Invoices")
-                {
-                    Caption = 'Sales Invoices';
-                    ToolTip = 'Sales Invoices';
-                    RunObject = page "Sales Invoice List";
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Sales Invoices2';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                }
-                action("Warehouse Shipment List")
-                {
-                    Caption = 'Warehouse Shipments';
-                    ToolTip = 'View the list of ongoing warehouse shipments.';
-                    RunObject = page "Warehouse Shipment List";
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Warehouse Shipment List2';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                }
-            }
             group("Master Data Item")
             {
                 Caption = 'Master Data Item';
@@ -381,126 +240,6 @@ page 5232615 "BET FN EDI Role Center"
                     Caption = 'EAN Codes';
                     ToolTip = 'Open the list of EAN Codes.';
                     RunObject = page "BET FN EAN List";
-                }
-            }
-            group(Einrichtung)
-            {
-                Caption = 'Setup';
-                Image = Setup;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Setup';
-                ObsoleteTag = '21.4';
-                Visible = false;
-                Enabled = false;
-                action("EDI Partner")
-                {
-                    Caption = 'EDI Partner';
-                    ToolTip = 'EDI Partner';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action EDI Partner2';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                    RunObject = page "BET FN EDI Partner List";
-                }
-                action(GLNs)
-                {
-                    Caption = 'GLNs';
-                    ToolTip = 'GLNs';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action GLNs2';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                    RunObject = page "BET FN GLN List";
-                }
-                action("GLN Participants")
-                {
-                    Caption = 'GLN Participants';
-                    ToolTip = 'GLN Participants';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action GLN Participants2';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                    RunObject = page "BET FN GLN Participants";
-                }
-                action("EDI Größenkonvertierung")
-                {
-                    Caption = 'EDI Size Conversion';
-                    ToolTip = 'EDI Size Conversion';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action EDI Size Conversion';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                    RunObject = page "BET FN EDI Size Conversion";
-                }
-                action("EDI Warengruppenkonvertierung")
-                {
-                    Caption = 'EDI Item Category Conversion';
-                    ToolTip = 'EDI Item Category Conversion';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action EDI Item Category Conversion';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                    RunObject = page "BET FN EDI Item Category Conv";
-                }
-                action("EDI Farbkonvertierung")
-                {
-                    Caption = 'EDI Colour Conversion';
-                    ToolTip = 'EDI Colour Conversion';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action EDI Colour Conversion';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                    RunObject = page "BET FN EDI Colour Conversion";
-                }
-                action("EDI Saisonkonvertierung")
-                {
-                    Caption = 'EDI Season Conversion';
-                    ToolTip = 'EDI Season Conversion';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action EDI Season Conversion';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                    RunObject = page "BET FN EDI Season Conversion";
-                }
-                action("EDI Markenkonvertierung")
-                {
-                    Caption = 'EDI Brand Conversion';
-                    ToolTip = 'EDI Brand Conversion';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action EDI Brand Conversion';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                    RunObject = page "BET FN EDI Brand Conversion";
-                }
-                action("EDI Zu-/Abschlagskennzeichen")
-                {
-                    Caption = 'EDI Charge Signs';
-                    ToolTip = 'EDI Charge Signs';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action EDI Charge Signs';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                    RunObject = page "BET FN EDI Charge Signs";
-                }
-                action(Exportplanung)
-                {
-                    Caption = 'Export Schedule';
-                    ToolTip = 'Export Schedule';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Export Schedule';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                    RunObject = page "BET FN Export Schedule List";
                 }
             }
             group(Setup)
@@ -687,71 +426,6 @@ page 5232615 "BET FN EDI Role Center"
                     RunObject = page "BET FN EDI Export List";
                 }
             }
-            group(Historie)
-            {
-                Caption = 'History';
-                Image = History;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group History Group';
-                ObsoleteTag = '21.4';
-                Visible = false;
-                Enabled = false;
-                action("EDI Vorgangsjournal")
-                {
-                    Caption = 'EDI Event Journal';
-                    ToolTip = 'EDI Event Journal';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action EDI Event Journal';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                    RunObject = page "BET FN EDI Event Journal";
-                }
-                action("IN PRICAT Archiv Zeilen")
-                {
-                    Caption = 'IN PRICAT Archive Lines';
-                    ToolTip = 'IN PRICAT Archive Lines';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action IN PRICAT Archive Lines';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                    RunObject = page "BET FN IN PRICAT Line Archive";
-                }
-                action("IN ORDRSP Archive ")
-                {
-                    Caption = 'IN ORDRSP Archive ';
-                    ToolTip = 'IN ORDRSP Archive ';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action IN ORDRSP Archive';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                    RunObject = page "BET FN IN ORDRSP Archive List";
-                }
-                action("IN INVOIC Archive ")
-                {
-                    Caption = 'IN INVOIC Archive ';
-                    ToolTip = 'IN INVOIC Archive ';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action IN INVOIC Archive';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                    RunObject = page "BET FN IN INVOIC Archive List";
-                }
-                action("OUT ORDERS ")
-                {
-                    Caption = 'OUT ORDERS ';
-                    ToolTip = 'OUT ORDERS ';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action OUT ORDERS';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                    RunObject = page "BET FN OUT ORDERS List";
-                }
-            }
             group("Posted Documents")
             {
                 Caption = 'Posted Documents';
@@ -831,17 +505,6 @@ page 5232615 "BET FN EDI Role Center"
                     ToolTip = 'Control Lines WWS';
                     RunObject = page "BET FN Control Lines WWS";
                 }
-                action(Action5079284)
-                {
-                    Caption = 'Control Lines EDI';
-                    ToolTip = 'Control Lines EDI';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Control Lines EDI2';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                    RunObject = page "BET FN Control Lines EDI";
-                }
                 action("Control Lines EDI2")
                 {
                     Caption = 'Control Lines EDI';
@@ -865,18 +528,6 @@ page 5232615 "BET FN EDI Role Center"
                     Caption = 'Control Lines FICO';
                     ToolTip = 'Control Lines FICO';
                     RunObject = page "BET FN Control Lines Fico";
-                }
-                action("<Page Control Line Company Setup>")
-                {
-                    Caption = 'Controll Line Company Setup';
-                    ToolTip = 'Controll Line Company Setup';
-                    Image = SetupList;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Controll Line Company Setup';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-                    RunObject = page "BET FN Control Line Co Setup";
                 }
                 action("Controll Line Company Setup")
                 {

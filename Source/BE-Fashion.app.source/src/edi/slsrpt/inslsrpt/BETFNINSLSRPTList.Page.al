@@ -208,42 +208,6 @@ page 5079469 "BET FN IN SLSRPT List"
                     end;
                 end;
             }
-            action("2 - &Verarbeite IN SLSRPT (Selection)")
-            {
-                Caption = '2 - Verarbeite IN SLSRPT (Selection)';
-                ToolTip = '2 - Verarbeite IN SLSRPT (Selection)';
-                Image = New;
-                ShortcutKey = 'Ctrl+2';
-                Visible = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#22601 Pending removal - action will be replaced by new action Process IN SLSRPT (Selection)';
-                ObsoleteTag = '21.3';
-
-                trigger OnAction()
-                var
-                    BETFNEDISetup: Record "BET FN EDI Setup";
-                    INSLSRPTHeader_LT: Record "BET FN IN SLSRPT Header";
-                    BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                    INSLSRPTMgt_LC: Codeunit "BET FN IN SLSRPT Mgt";
-                    ConfirmManagement: Codeunit "Confirm Management";
-                    ProcessInSlsrptDocQst: Label 'Do you want to process %1 IN SLSRPT Documents?', Comment = '%1';
-                    RecordVariant: Variant;
-                begin
-                    INSLSRPTHeader_LT.Reset();
-                    CurrPage.SetSelectionFilter(INSLSRPTHeader_LT);
-
-                    if ConfirmManagement.GetResponse(StrSubstNo(ProcessInSlsrptDocQst, INSLSRPTHeader_LT.Count(), Rec."No."), false) then begin
-                        //INSLSRPTMgt_LC.BatchProcessInSLSRPT(INSLSRPTHeader_LT, false);
-                        BETFNEDISetup.Get();
-                        BETFNEDISetup.TestField("SLSRPT Message name");
-                        RecordVariant := INSLSRPTHeader_LT;
-                        BETFNINEDIMessageMgt.Process(BETFNEDISetup."SLSRPT Message name", RecordVariant, true, false, false);
-
-                        if Rec.Find('=') then;
-                    end;
-                end;
-            }
             action("2 - &Process IN SLSRPT (Selection)")
             {
                 Caption = '2 - Process IN SLSRPT (Selection)';
@@ -302,14 +266,6 @@ page 5079469 "BET FN IN SLSRPT List"
                 actionref("2 - Check &IN SLSRPT (Selection)_Promoted"; "2 - Check &IN SLSRPT (Selection)")
                 {
                 }
-#pragma warning disable AL0432
-                actionref("2 - &Verarbeite IN SLSRPT (Selection)_Promoted"; "2 - &Verarbeite IN SLSRPT (Selection)")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22601 Pending removal - action will be replaced by new action Process IN SLSRPT (Selection)';
-                    ObsoleteTag = '21.3';
-                }
-#pragma warning restore AL0432
                 actionref("2 - &Process IN SLSRPT (Selection)_Promoted"; "2 - &Process IN SLSRPT (Selection)")
                 {
                 }

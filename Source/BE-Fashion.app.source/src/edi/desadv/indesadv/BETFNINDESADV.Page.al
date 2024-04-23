@@ -248,42 +248,6 @@ page 5079493 "BET FN IN DESADV"
                         end;
                     end;
                 }
-                action("&Verarbeite IN DESADV")
-                {
-                    Caption = 'Verarbeite IN DESADV';
-                    ToolTip = 'Verarbeite IN DESADV';
-                    Image = New;
-                    ShortcutKey = 'Ctrl+2';
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Process IN DESADV';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-
-                    trigger OnAction()
-                    var
-                        BETFNEDISetup: Record "BET FN EDI Setup";
-                        BETFNINDESADVHeader: Record "BET FN IN DESADV Header";
-                        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                        ConfirmManagement: Codeunit "Confirm Management";
-                        ProcesQst: Label 'Process %1 %2?', Comment = '%1 %2';
-                        RecordVariant: Variant;
-                    begin
-                        if ConfirmManagement.GetResponse(StrSubstNo(ProcesQst, Rec.TableCaption(), Rec."No."), false) then begin
-                            // INDESADVMgt_LC.StartProcessInDESADV(Rec, false);
-                            BETFNEDISetup.Get();
-                            BETFNEDISetup.TestField("DESADV Message name");
-
-                            BETFNINDESADVHeader := Rec;
-                            BETFNINDESADVHeader.SetRecFilter();
-
-                            RecordVariant := BETFNINDESADVHeader;
-                            BETFNINEDIMessageMgt.Process(BETFNEDISetup."DESADV Message name", RecordVariant, true, false, false);
-
-                            if Rec.Find('=') then;
-                        end;
-                    end;
-                }
                 action("Process IN DESADV")
                 {
                     Caption = 'Process IN DESADV';
@@ -353,28 +317,6 @@ page 5079493 "BET FN IN DESADV"
                         WarehouseReceipts_LP.Run();
                     end;
                 }
-                action("&Beleg manuell archivieren")
-                {
-                    Caption = 'Beleg manuell archivieren';
-                    ToolTip = 'Beleg manuell archivieren';
-                    Image = DeleteAllBreakpoints;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Archive Document manually';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-
-                    trigger OnAction()
-                    var
-                        INDESADVHeader_LT: Record "BET FN IN DESADV Header";
-                        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-                        RecRef_LTR: RecordRef;
-                    begin
-                        CurrPage.SetSelectionFilter(INDESADVHeader_LT);
-                        RecRef_LTR.GetTable(INDESADVHeader_LT);
-                        EDIMgt_LC.MoveEDIRecordManualToArchive(RecRef_LTR);
-                    end;
-                }
                 action("Archive Document manually")
                 {
                     Caption = 'Archive Document manually';
@@ -427,14 +369,6 @@ page 5079493 "BET FN IN DESADV"
                 actionref("Check &IN DESADV_Promoted"; "Check &IN DESADV")
                 {
                 }
-#pragma warning disable AL0432
-                actionref("&Verarbeite IN DESADV_Promoted"; "&Verarbeite IN DESADV")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Process IN DESADV';
-                    ObsoleteTag = '21.4';
-                }
-#pragma warning disable AL0432
                 actionref("Process IN DESADV_Promoted"; "Process IN DESADV")
                 {
                 }

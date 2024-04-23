@@ -265,37 +265,6 @@ page 5079478 "BET FN IN ORDRSP"
                         end;
                     end;
                 }
-                action("&Verarbeite IN ORDRSP")
-                {
-                    Caption = 'Verarbeite IN ORDRSP';
-                    ToolTip = 'Verarbeite IN ORDRSP';
-                    Image = New;
-                    ShortcutKey = 'Ctrl+2';
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22596 Pending removal - action will be replaced by new action Process IN ORDRSP';
-                    ObsoleteTag = '21.3';
-
-                    trigger OnAction()
-                    var
-                        BETFNEDISetup: Record "BET FN EDI Setup";
-                        BETFNINORDRSPHeader: Record "BET FN IN ORDRSP Header";
-                        BETFNINEDIMessageMgt: Codeunit "BET FN IN EDI Message Mgt.";
-                        RecordVariant: Variant;
-                    begin
-                        //INORDRSPMgt_LC.StartProcessInORDRSP(Rec, false);
-                        BETFNEDISetup.Get();
-                        BETFNEDISetup.TestField("ORDRSP Message name");
-
-                        BETFNINORDRSPHeader := Rec;
-                        BETFNINORDRSPHeader.SetRecFilter();
-                        RecordVariant := BETFNINORDRSPHeader;
-                        BETFNINEDIMessageMgt.Process(BETFNEDISetup."ORDRSP Message name", RecordVariant, false, false, false);
-
-                        if Rec.Find('=') then;
-                    end;
-                }
                 action("&Process IN ORDRSP")
                 {
                     Caption = 'Process IN ORDRSP';
@@ -320,28 +289,6 @@ page 5079478 "BET FN IN ORDRSP"
                         BETFNINEDIMessageMgt.Process(BETFNEDISetup."ORDRSP Message name", RecordVariant, false, false, false);
 
                         if Rec.Find('=') then;
-                    end;
-                }
-                action("&Beleg manuell archivieren")
-                {
-                    Caption = 'Beleg manuell archivieren';
-                    ToolTip = 'Beleg manuell archivieren';
-                    Image = DeleteAllBreakpoints;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Archive Document manually';
-                    ObsoleteTag = '21.4';
-                    Visible = false;
-                    Enabled = false;
-
-                    trigger OnAction()
-                    var
-                        INORDRSPHeader_LT: Record "BET FN IN ORDRSP Header";
-                        EDIMgt_LC: Codeunit "BET FN EDI Mgt";
-                        RecRef_LTR: RecordRef;
-                    begin
-                        CurrPage.SetSelectionFilter(INORDRSPHeader_LT);
-                        RecRef_LTR.GetTable(INORDRSPHeader_LT);
-                        EDIMgt_LC.MoveEDIRecordManualToArchive(RecRef_LTR);
                     end;
                 }
                 action("Archive Document manually")
@@ -385,14 +332,6 @@ page 5079478 "BET FN IN ORDRSP"
                 actionref("Check &IN ORDRSP_Promoted"; "Check &IN ORDRSP")
                 {
                 }
-#pragma warning disable AL0432
-                actionref("&Verarbeite IN ORDRSP_Promoted"; "&Verarbeite IN ORDRSP")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22596 Pending removal - action will be replaced by new action Process IN ORDRSP';
-                    ObsoleteTag = '21.3';
-                }
-#pragma warning restore AL0432
                 actionref("&Process IN ORDRSP_Promoted"; "&Process IN ORDRSP")
                 {
                 }

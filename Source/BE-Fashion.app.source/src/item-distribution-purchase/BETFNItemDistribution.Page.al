@@ -353,21 +353,6 @@ page 5079310 "BET FN Item Distribution"
         }
         area(Navigation)
         {
-            action(Verteilerposten)
-            {
-                Caption = 'Verteilerposten';
-                ToolTip = 'Verteilerposten';
-                Image = Entries;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#23233 - Pending removal - action will be replaced by new action Distribution Entries';
-                ObsoleteTag = '21.4';
-                Visible = false;
-                Enabled = false;
-                RunObject = page "BET FN Distribution Entry List";
-                RunPageLink = "Distribution No." = field("No."),
-                              "Allocation Type" = field("Allocation Type");
-                RunPageView = sorting("Distribution No.", "Item No.", "Variant Code", "Allocation Type");
-            }
             action("Distribution Entries")
             {
                 Caption = 'Distribution Entries';

@@ -73,16 +73,6 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
                     StyleExpr = LineStyle_G;
                     Visible = false;
                 }
-                field(ShippingAgentName; Rec."BET FN Shipping Agent Name")
-                {
-                    ToolTip = 'Specifies the Shipping Agent Name.';
-                    StyleExpr = LineStyle_G;
-                    Editable = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-                    ObsoleteTag = '21.1';
-                }
                 field(ShippingAgentServiceCode; Rec."Shipping Agent Service Code")
                 {
                     ToolTip = 'Specifies the Shipping Agent Service Code.';
@@ -123,16 +113,6 @@ page 5594065 "BET FN Whse. Cockpit Shpts."
                 {
                     ToolTip = 'Specifies the Ship-to Country/Region Code.';
                     StyleExpr = LineStyle_G;
-                }
-                field(NoOfLines; Rec."BET FN No Of Lines")
-                {
-                    ToolTip = 'Specifies the No. of Lines.';
-                    StyleExpr = LineStyle_G;
-                    Editable = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#1144 Pending removal - field will be removed in future.';
-                    ObsoleteTag = '21.1';
                 }
                 field(TotalQuantityOutstanding; Rec."BET FN Total Quantity Outstd")
                 {

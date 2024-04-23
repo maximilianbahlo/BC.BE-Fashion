@@ -160,7 +160,9 @@ page 5079410 "BET FN Item Category Card FN"
                 ObsoleteState = Pending;
                 ObsoleteReason = '#23233 - Pending removal - group will be replaced by new group Hierarchy Group';
                 ObsoleteTag = '21.4';
+#pragma warning disable AW0014
                 Visible = false;
+#pragma warning restore AW0014
                 Enabled = false;
                 action("&Hierarchy")
                 {
@@ -282,6 +284,10 @@ page 5079410 "BET FN Item Category Card FN"
 #pragma warning disable AL0432
                 actionref("&Hierarchy_Promoted"; "&Hierarchy")
                 {
+                    Visible = false;
+                    ObsoleteState = Pending;
+                    ObsoleteTag = '24.0';
+                    ObsoleteReason = '#31289 - Will be removed in the future';
                 }
 #pragma warning restore AL0432
                 actionref(InventoryValuation_Promoted; InventoryValuation)

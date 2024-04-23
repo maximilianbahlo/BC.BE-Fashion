@@ -187,32 +187,6 @@ page 5407708 "BET FN MDE One Item WhseActivs"
                     NextSKU();
                 end;
             }
-            action(Fehlmenge)
-            {
-                Caption = 'Fehlmenge';
-                ToolTip = 'Current Item  Bin ist empty and confirm. Inventory would be set to zero. ';
-                Image = UntrackedQuantity;
-                Visible = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#22619 Pending removal - action will be replaced by new action Missing Quantity';
-                ObsoleteTag = '21.3';
-
-                trigger OnAction()
-                var
-                    MDEPostDocuments_LC: Codeunit "BET FN MDE Post Documents";
-                begin
-                    DeactivateScan_G := true;
-                    TempMDEProcess_GTT."Is Stock Out" := true;
-                    if not MDEPostDocuments_LC.Run(TempMDEProcess_GTT) then begin
-
-                        ClearPutBox();
-                        PlaySound(Enum::"BET ADD AudioType"::ErrorScan, GetLastErrorText());
-                        TempMDEProcess_GTT."Is Stock Out" := false;
-                    end;
-                    DeactivateScan_G := false;
-                end;
-            }
             action("Missing Quantity")
             {
                 Caption = 'Missing Quantity';
@@ -244,14 +218,6 @@ page 5407708 "BET FN MDE One Item WhseActivs"
                 actionref("Next SKU_Promoted"; "Next SKU")
                 {
                 }
-#pragma warning disable AL0432
-                actionref(Fehlmenge_Promoted; Fehlmenge)
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22619 Pending removal - action will be replaced by new action Missing Quantity';
-                    ObsoleteTag = '21.3';
-                }
-#pragma warning restore AL0432
                 actionref("Missing Quantity_Promoted"; "Missing Quantity")
                 {
                 }

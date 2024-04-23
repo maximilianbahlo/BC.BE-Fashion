@@ -356,20 +356,6 @@ page 5594100 "BET FN Pull Back"
                     PullBackHeaderMgt_LC.ResetStatus(Rec);
                 end;
             }
-            action(Action71536)
-            {
-                Caption = 'Statistic';
-                Image = Statistics;
-                RunObject = page "BET FN Pull Back Statistic";
-                RunPageLink = "No." = field("No.");
-                RunPageView = sorting("No.");
-                ToolTip = 'Statistic.';
-                Visible = false;
-                Enabled = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = '#22622 Pending removal - action will be replaced by new action Statistics';
-                ObsoleteTag = '21.3';
-            }
             action(Statistics)
             {
                 Caption = 'Statistic';
@@ -412,14 +398,6 @@ page 5594100 "BET FN Pull Back"
             {
                 Caption = 'Reports';
 
-#pragma warning disable AL0432
-                actionref(Action71536_Promoted; Action71536)
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22622 Pending removal - action will be replaced by new action Statistics';
-                    ObsoleteTag = '21.3';
-                }
-#pragma warning restore AL0432
                 actionref(Statistics_Promoted; Statistics)
                 {
                 }

@@ -11,13 +11,6 @@ page 5079304 "BET FN BE-Fashion Contact"
     {
         area(Content)
         {
-            group(Control11)
-            {
-                Visible = false;
-                ObsoleteState = Pending;
-                ObsoleteReason = 'group will be removed in future updates';
-                ObsoleteTag = '21.3';
-            }
             group(StandardBanner)
             {
                 Caption = 'Standard Banner';

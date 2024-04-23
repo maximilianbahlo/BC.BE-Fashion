@@ -324,46 +324,6 @@ page 5079460 "BET FN IN ORDERS List"
 
                     end;
                 }
-                action("&Verarbeite IN ORDERS (Selection)")
-                {
-                    Caption = 'Verarbeite IN ORDERS (Selection)';
-                    ToolTip = 'Verarbeite IN ORDERS (Selection)';
-                    Image = NewDocument;
-                    ShortcutKey = 'Ctrl+2';
-                    Visible = false;
-                    Enabled = false;
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22595 Pending removal - action will be replaced by new action Process IN ORDERS (Selection)';
-                    ObsoleteTag = '21.3';
-
-                    trigger OnAction()
-                    var
-                        INORDERSHeader_LT: Record "BET FN IN ORDERS Header";
-                        INORDERSMgt_LC: Codeunit "BET FN IN ORDERS Mgt";
-                        ConfirmManagement: Codeunit "Confirm Management";
-                        CreateSalesOrderQst: Label 'Create %1 Sales Orders?', Comment = '%1';
-                    begin
-                        //BEDAV BL 07.04.2016
-                        CurrPage.SetSelectionFilter(INORDERSHeader_LT);
-                        if INORDERSHeader_LT.FindSet(true) then
-                            if ConfirmManagement.GetResponse(StrSubstNo(CreateSalesOrderQst, INORDERSHeader_LT.Count()), false) then
-                                INORDERSMgt_LC.BatchProcessInORDERS(INORDERSHeader_LT, false);
-                        CurrPage.Update(false);
-
-                        /*statt:
-                        if Confirm(Text001_L,false,TABLECAPTION) then begin
-                          CurrPage.SetSelectionFilter(INORDERSHeader_LT);
-                          if INORDERSHeader_LT.FindSet(true) then begin
-                            repeat
-                              INORDERSMgt_LC.CreateSalesOrderFromINORDERS(INORDERSHeader_LT);
-                            until INORDERSHeader_LT.Next() = 0;
-                          end;
-                        end;
-                        CurrPage.Update(false);
-                        */
-
-                    end;
-                }
                 action("&Process IN ORDERS (Selection)")
                 {
                     Caption = 'Process IN ORDERS (Selection)';
@@ -427,14 +387,6 @@ page 5079460 "BET FN IN ORDERS List"
                 actionref("Check &IN ORDERS (Selection)_Promoted"; "Check &IN ORDERS (Selection)")
                 {
                 }
-#pragma warning disable AL0432
-                actionref("&Verarbeite IN ORDERS (Selection)_Promoted"; "&Verarbeite IN ORDERS (Selection)")
-                {
-                    ObsoleteState = Pending;
-                    ObsoleteReason = '#22595 Pending removal - action will be replaced by new action Process IN ORDERS (Selection)';
-                    ObsoleteTag = '21.3';
-                }
-#pragma warning restore AL0432
                 actionref("&Process IN ORDERS (Selection)_Promoted"; "&Process IN ORDERS (Selection)")
                 {
                 }
