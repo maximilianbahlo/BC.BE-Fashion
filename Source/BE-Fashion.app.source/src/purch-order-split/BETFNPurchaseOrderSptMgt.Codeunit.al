@@ -10,6 +10,7 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
         FashionSetup_GT: Record "BET FN Fashion Setup";
         DialogMgt_GC: Codeunit "BET FN Dialog Mgt";
 
+
     procedure CalculateMatrixValues(PurchaseOrderSplitLine_PT: Record "BET FN Purchase Order Split Ln"; var ValueSet_P: array[40] of Decimal)
     var
         PurchaseOrderSplitHeader_LT: Record "BET FN Purchase Order Spt Hdr";
@@ -210,6 +211,9 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
                             DstPurchaseHeader_LT."Vendor Shipment No." := '';
                             DstPurchaseHeader_LT."Vendor Invoice No." := '';
                             DstPurchaseHeader_LT."BET FN Shipping Date ETD" := 0D;
+
+                            UpdateShippingAndPayToOptions(DstPurchaseHeader_LT, SrcPurchaseHeader_LT);
+
                             DstPurchaseHeader_LT.Modify();
 
                             if BETFNFashionSetup."Split Order Nos." = '' then
@@ -314,6 +318,73 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
         end;
 
         exit(OrderCreated_L);
+    end;
+
+    local procedure UpdateShippingAndPayToOptions(var DstPurchaseHeader: Record "Purchase Header"; var SrcPurchaseHeader: Record "Purchase Header")
+    var
+        IsHandled: Boolean;
+    begin
+        IsHandled := false;
+        OnBeforeUpdateShippingAndPayToOptions(DstPurchaseHeader, SrcPurchaseHeader, IsHandled);
+        if not IsHandled then begin
+            if SrcPurchaseHeader."Sell-to Customer No." <> DstPurchaseHeader."Sell-to Customer No." then
+                DstPurchaseHeader.Validate("Sell-to Customer No.", SrcPurchaseHeader."Sell-to Customer No.");
+            if SrcPurchaseHeader."Location Code" <> DstPurchaseHeader."Location Code" then
+                DstPurchaseHeader.Validate("Location Code", SrcPurchaseHeader."Location Code");
+            if SrcPurchaseHeader."Pay-to Vendor No." <> DstPurchaseHeader."Pay-to Vendor No." then
+                DstPurchaseHeader.Validate("Pay-to Vendor No.", SrcPurchaseHeader."Pay-to Vendor No.");
+            if SrcPurchaseHeader."Remit-to Code" <> DstPurchaseHeader."Remit-to Code" then
+                DstPurchaseHeader.Validate("Remit-to Code", SrcPurchaseHeader."Remit-to Code");
+
+            OnBeforeUpdateShipToAddress(DstPurchaseHeader, SrcPurchaseHeader, IsHandled);
+            if not IsHandled then begin
+                DstPurchaseHeader."Ship-to Code" := SrcPurchaseHeader."Ship-to Code";
+                DstPurchaseHeader."Ship-to Name" := SrcPurchaseHeader."Ship-to Name";
+                DstPurchaseHeader."Ship-to Name 2" := SrcPurchaseHeader."Ship-to Name 2";
+                DstPurchaseHeader."Ship-to Address" := SrcPurchaseHeader."Ship-to Address";
+                DstPurchaseHeader."Ship-to Address 2" := SrcPurchaseHeader."Ship-to Address 2";
+                DstPurchaseHeader."Ship-to City" := SrcPurchaseHeader."Ship-to City";
+                DstPurchaseHeader."Ship-to Contact" := SrcPurchaseHeader."Ship-to Contact";
+                DstPurchaseHeader."Ship-to Post Code" := SrcPurchaseHeader."Ship-to Post Code";
+                DstPurchaseHeader."Ship-to County" := SrcPurchaseHeader."Ship-to County";
+                DstPurchaseHeader."Ship-to Country/Region Code" := SrcPurchaseHeader."Ship-to Country/Region Code";
+            end;
+
+            OnBeforeUpdatePayToAddress(DstPurchaseHeader, SrcPurchaseHeader, IsHandled);
+            if not IsHandled then begin
+                DstPurchaseHeader."Pay-to Name" := SrcPurchaseHeader."Pay-to Name";
+                DstPurchaseHeader."Pay-to Name 2" := SrcPurchaseHeader."Pay-to Name 2";
+                DstPurchaseHeader."Pay-to Address" := SrcPurchaseHeader."Pay-to Address";
+                DstPurchaseHeader."Pay-to Address 2" := SrcPurchaseHeader."Pay-to Address 2";
+                DstPurchaseHeader."Pay-to City" := SrcPurchaseHeader."Pay-to City";
+                DstPurchaseHeader."Pay-to Contact" := SrcPurchaseHeader."Pay-to Contact";
+                DstPurchaseHeader."Pay-to Post Code" := SrcPurchaseHeader."Pay-to Post Code";
+                DstPurchaseHeader."Pay-to County" := SrcPurchaseHeader."Pay-to County";
+                DstPurchaseHeader."Pay-to Country/Region Code" := SrcPurchaseHeader."Pay-to Country/Region Code";
+            end;
+        end;
+
+        OnAfterUpdateShippingAndPayToOptions(DstPurchaseHeader, SrcPurchaseHeader);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdatePayToAddress(var DstPurchaseHeader: Record "Purchase Header"; var SrcPurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateShipToAddress(var DstPurchaseHeader: Record "Purchase Header"; var SrcPurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdateShippingAndPayToOptions(var DstPurchaseHeader: Record "Purchase Header"; var SrcPurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterUpdateShippingAndPayToOptions(var DstPurchaseHeader: Record "Purchase Header"; var SrcPurchaseHeader: Record "Purchase Header")
+    begin
     end;
 
     /// <summary>
