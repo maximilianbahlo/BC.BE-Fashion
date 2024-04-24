@@ -10,8 +10,11 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
         LogisticCorrectionLine_LT: Record "BET FN Logistic Correction Ln";
         NextLineNo_L: Integer;
         CancellationNotPossibleErr: Label 'Cancellation not possible.';
+        IsHandled: boolean;
     begin
-        EAN_LT.Get(Barcode_P);
+        OnBeforeInsertEANFromBarcodeToLogisticCorrDocumentline(Barcode_P, IsCancel_P, LogisticCorrectionHeader_PT, EAN_LT, isHandled);
+        if not isHandled then
+            EAN_LT.Get(Barcode_P);
 
         LogisticCorrectionHeader_PT.TestField("Location Code");
         LogisticCorrectionHeader_PT.TestField("Posting Date");
@@ -76,8 +79,12 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
         ColoursAssigned_LT: Record "BET FN Colours Assigned";
         EAN_LT: Record "BET FN EAN";
         LogisticCorrectionLine_LT: Record "BET FN Logistic Correction Ln";
+        IsHandled: boolean;
     begin
-        EAN_LT.Get(EAN_P);
+        OnGetLastScanInfo(LogisticCorrectionHeader_PT, EAN_P, LastScanItemNo_P, LastScanItemDescription_P, LastScanSize_P, LastScanColour_P, LastScanColourText_P, LastEAN_P, QtyScannedLastSKU_P, QtyTotalScanned_P, EAN_LT, IsHandled);
+        if not isHandled then
+            EAN_LT.Get(EAN_P);
+
         LastScanItemNo_P := EAN_LT."Item No.";
         LastScanItemDescription_P := EAN_LT.Description;
         LastScanSize_P := EAN_LT.Size;
@@ -309,5 +316,17 @@ codeunit 5407653 "BET FN Logistic Correction Mgt"
         exit('');
     end;
     #endregion [shadow-stock]
+
+    #region Events
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertEANFromBarcodeToLogisticCorrDocumentline(var Barcode: Code[20]; IsCancel: Boolean; LogisticCorrectionHeader: Record "BET FN Logistic Correction Hdr"; var EAN: Record "BET FN EAN"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnGetLastScanInfo(LogisticCorrectionHeader: Record "BET FN Logistic Correction Hdr"; EAN: Code[20]; var LastScanItemNo_P: Code[20]; var LastScanItemDescription_P: Text[50]; var LastScanSize_P: Code[10]; var LastScanColour: Code[35]; var LastScanColourText: Text[50]; var LastEAN: Code[20]; var QtyScannedLastSKU: Decimal; var QtyTotalScanned: Decimal; var BETFNEAN: Record "BET FN EAN"; var IsHandled: Boolean)
+    begin
+    end;
+    #endregion
 }
 
