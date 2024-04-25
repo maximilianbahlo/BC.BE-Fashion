@@ -474,20 +474,15 @@ codeunit 5138651 "BET FN Calculation Mgt"
 
                     case i of
                         1:
-                            if CalculationLine_LT."Calculation 1" = 0 then
-                                CalculationLine_LT."Calculation 1" := Price_L;
+                            CalculationLine_LT."Calculation 1" := Price_L;
                         2:
-                            if CalculationLine_LT."Calculation 2" = 0 then
-                                CalculationLine_LT."Calculation 2" := Price_L;
+                            CalculationLine_LT."Calculation 2" := Price_L;
                         3:
-                            if CalculationLine_LT."Calculation 3" = 0 then
-                                CalculationLine_LT."Calculation 3" := Price_L;
+                            CalculationLine_LT."Calculation 3" := Price_L;
                         4:
-                            if CalculationLine_LT."Calculation 4" = 0 then
-                                CalculationLine_LT."Calculation 4" := Price_L;
+                            CalculationLine_LT."Calculation 4" := Price_L;
                         5:
-                            if CalculationLine_LT."Calculation 5" = 0 then
-                                CalculationLine_LT."Calculation 5" := Price_L;
+                            CalculationLine_LT."Calculation 5" := Price_L;
                     end;
                 end;
                 CalculationLine_LT.Modify();
@@ -497,16 +492,11 @@ codeunit 5138651 "BET FN Calculation Mgt"
             if CalculationLine_LT.Find('-') then begin
                 CalculationHeader_PT.CalcFields("Total BOM Amount (LCY) 1", "Total BOM Amount (LCY) 2", "Total BOM Amount (LCY) 3",
                                                 "Total BOM Amount (LCY) 4", "Total BOM Amount (LCY) 5");
-                if CalculationLine_LT."Calculation 1" = 0 then // nur, wenn nicht manuell geändert
-                    CalculationLine_LT."Calculation 1" := CalculationHeader_PT."Total BOM Amount (LCY) 1";
-                if CalculationLine_LT."Calculation 2" = 0 then
-                    CalculationLine_LT."Calculation 2" := CalculationHeader_PT."Total BOM Amount (LCY) 2";
-                if CalculationLine_LT."Calculation 3" = 0 then
-                    CalculationLine_LT."Calculation 3" := CalculationHeader_PT."Total BOM Amount (LCY) 3";
-                if CalculationLine_LT."Calculation 4" = 0 then
-                    CalculationLine_LT."Calculation 4" := CalculationHeader_PT."Total BOM Amount (LCY) 4";
-                if CalculationLine_LT."Calculation 5" = 0 then
-                    CalculationLine_LT."Calculation 5" := CalculationHeader_PT."Total BOM Amount (LCY) 5";
+                CalculationLine_LT."Calculation 1" := CalculationHeader_PT."Total BOM Amount (LCY) 1";
+                CalculationLine_LT."Calculation 2" := CalculationHeader_PT."Total BOM Amount (LCY) 2";
+                CalculationLine_LT."Calculation 3" := CalculationHeader_PT."Total BOM Amount (LCY) 3";
+                CalculationLine_LT."Calculation 4" := CalculationHeader_PT."Total BOM Amount (LCY) 4";
+                CalculationLine_LT."Calculation 5" := CalculationHeader_PT."Total BOM Amount (LCY) 5";
                 CalculationLine_LT.Modify();
             end;
     end;
