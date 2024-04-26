@@ -279,10 +279,13 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
             end;
         end;
 
+        OnPostItemJnlLineForTransferBeforeRunWithCheck(ItemJnlLine_LT, TransLine3, QtyToBeShipped, QtyToBeShippedBase, QtyToBeInvoiced, QtyToBeInvoicedBase, ItemLedgShptEntryNo, ItemChargeNo, TrackingSpecification, SalesHeader, IsATO);
+
         if PostTransfer_L then
             ItemJnlPostLine_LC.RunWithCheck(ItemJnlLine_LT);
 
-        if DecimalBuffer_L > 0 then begin
+        if DecimalBuffer_L > 0 then
+        begin
             //BEDAV HW nur im Falle einer Return Order kann der DecimalBuffer_L > 0 sein
             PostNegPosAdjustment_FN(TransLine3, DecimalBuffer_L, DecimalBuffer_L, DecimalBuffer_L, DecimalBuffer_L, TrackingSpecification, 1, SalesHeader);
             // Abgang
@@ -629,6 +632,7 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
         ItemJnlLine_LT."BET FN Valuation Price" := ItemJnlLine_LT."BET FN Gross Sales Price LCY";
         ItemJnlLine_LT."Salespers./Purch. Code" := SalesHeader."Salesperson Code";
 
+        OnPostNegPosAdjustmentBeforeRunWithCheck(ItemJnlLine_LT, TransLine3, QtyToBeShipped, QtyToBeShippedBase, QtyToBeInvoiced, QtyToBeInvoicedBase, TrackingSpecification, EntryType_P, SalesHeader);
 
         ItemJnlPostLine_LC.RunWithCheck(ItemJnlLine_LT);
     end;
@@ -713,6 +717,16 @@ codeunit 5232621 "BET FN Transfer Customer Mgt"
         SalesHeader.TestField("BET FN Transfer Cust Loc Code");
         Location.Get(SalesHeader."BET FN Transfer Cust Loc Code");
         exit(not Location."BET FN Trans With Inv Cr Memo");
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostNegPosAdjustmentBeforeRunWithCheck(var ItemJnlLine: Record "Item Journal Line"; var TransLine3: Record "Sales Line"; QtyToBeShipped: Decimal; QtyToBeShippedBase: Decimal; QtyToBeInvoiced: Decimal; QtyToBeInvoicedBase: Decimal; TrackingSpecification: Record "Tracking Specification"; EntryType: Option; SalesHeader: Record "Sales Header")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnPostItemJnlLineForTransferBeforeRunWithCheck(var ItemJnlLine: Record "Item Journal Line"; var TransLine3: Record "Sales Line"; QtyToBeShipped: Decimal; QtyToBeShippedBase: Decimal; QtyToBeInvoiced: Decimal; QtyToBeInvoicedBase: Decimal; ItemLedgShptEntryNo: Integer; ItemChargeNo: Code[20]; TrackingSpecification: Record "Tracking Specification"; var SalesHeader: Record "Sales Header"; var IsATO: Boolean)
+    begin
     end;
 }
 
