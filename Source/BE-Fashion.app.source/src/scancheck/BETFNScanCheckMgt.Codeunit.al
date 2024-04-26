@@ -2287,8 +2287,8 @@ codeunit 5407673 "BET FN Scan Check Mgt"
             ErrorInfo.Message := StrSubstNo(ReasonForErrLbl, DocumentNo);
             BETFNScanCheckHeader.FindFirst();
             ErrorInfo.SystemId := BETFNScanCheckHeader.SystemId;
-            ErrorInfo.AddAction('Open Scan', Codeunit::"BET FN Scan Check Mgt", 'OpenScanCheckErr');
-            ErrorInfo.AddAction('Delete Scan', Codeunit::"BET FN Scan Check Mgt", 'DeleteScanCheckErr');
+            ErrorInfo.AddAction('Open Scan', Codeunit::"BET FN Scan Check Mgt", 'OpenScanCheckByError');
+            ErrorInfo.AddAction('Delete Scan', Codeunit::"BET FN Scan Check Mgt", 'DeleteScanCheckByError');
             Error(ErrorInfo)
         end
         else
