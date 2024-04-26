@@ -18,7 +18,7 @@ page 5594130 "BET FN Daily Picking Chart"
                 StyleExpr = true;
                 ToolTip = 'Specifies the status of the chart.';
             }
-            usercontrol(BusinessChart; "Microsoft.Dynamics.Nav.Client.BusinessChart")
+            usercontrol(BusinessChart; BusinessChart)
             {
 
                 trigger DataPointClicked(point: JsonObject)
@@ -91,7 +91,7 @@ page 5594130 "BET FN Daily Picking Chart"
     begin
         if not IsChartAddInReady_G then
             exit;
-        Rec.Update(CurrPage.BusinessChart);
+        Rec.UpdateChart(CurrPage.BusinessChart);
     end;
 
     procedure SetChartID(CodeunitID_P: Integer)

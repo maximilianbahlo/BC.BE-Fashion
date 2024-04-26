@@ -15,9 +15,8 @@ page 5407565 "BET FN Loc. Sale Qty. per Mth."
     {
         area(Content)
         {
-            usercontrol(Chart; "Microsoft.Dynamics.Nav.Client.BusinessChart")
+            usercontrol(Chart; BusinessChart)
             {
-
                 trigger DataPointClicked(point: JsonObject)
                 var
                     Measure, Measures, XValueString, YValue, YValues : JsonToken;
@@ -28,7 +27,7 @@ page 5407565 "BET FN Loc. Sale Qty. per Mth."
                     Measures.AsArray().Get(0, Measure);
                     YValues.AsArray().Get(0, YValue);
 
-                    BusinessChartBufferGlobal.SetDrillDownIndexesByCoordinate(Measure.AsValue().AsText(), XValueString.AsValue().AsText(), YValue.AsValue().AsDecimal());
+                    BusinessChartBufferGlobal.SetDrillDownIndexesByCoordinate(CopyStr(Measure.AsValue().AsText(), 1, 249), CopyStr(XValueString.AsValue().AsText(), 1, 249), YValue.AsValue().AsDecimal());
                     DrillDown(BusinessChartBufferGlobal);
                 end;
 
@@ -50,7 +49,7 @@ page 5407565 "BET FN Loc. Sale Qty. per Mth."
     var
         WarehouseEmployee: Record "Warehouse Employee";
         MyNotification: Notification;
-        NoDefaultLocationLbl: Label 'No default location defined for employee "%1". Please define one in "Warehouse Employee".';
+        NoDefaultLocationLbl: Label 'No default location defined for employee "%1". Please define one in "Warehouse Employee".', Comment = '%1: user id';
     begin
         WarehouseEmployee.Reset();
         WarehouseEmployee.SetRange("User ID", UserId());
@@ -80,7 +79,7 @@ page 5407565 "BET FN Loc. Sale Qty. per Mth."
         if not IsChartAddInReady then
             exit;
         UpdateData(BusinessChartBufferGlobal);
-        BusinessChartBufferGlobal.Update(CurrPage.Chart);
+        BusinessChartBufferGlobal.UpdateChart(CurrPage.Chart);
     end;
 
     procedure UpdateData(var BusinessChartBuffer: Record "Business Chart Buffer")
