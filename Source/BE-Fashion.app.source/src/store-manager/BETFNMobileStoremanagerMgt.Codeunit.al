@@ -81,6 +81,7 @@ codeunit 5594150 "BET FN Mobile Storemanager Mgt"
                 if CheckStoreStatisticEntry(BETFNContactStatisticView, Database::"BET FN Sizes Assigned", ValueEntry."BET FN Size Run", ValueEntry."BET FN Size", Qty, Amount, LastEntry) then begin
                     if (SizesAssigned."Size Run" <> ValueEntry."BET FN Size Run") and (SizesAssigned.Size <> ValueEntry."BET FN Size") then
                         SizesAssigned.Get(ValueEntry."BET FN Size Run", ValueEntry."BET FN Size");
+                    BETFNContactStatisticView."Item No." := ValueEntry."Item No.";
                     BETFNContactStatisticView.Description := SizesAssigned."Size Run" + ' ' + SizesAssigned.Size;
                     BETFNContactStatisticView."Brick View 1" := SizesAssigned."Size Run";
                     BETFNContactStatisticView."Brick View 2" := SizesAssigned.Size;
