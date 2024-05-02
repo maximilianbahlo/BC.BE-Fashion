@@ -1,0 +1,69 @@
+<#
+.SYNOPSIS
+    Create a fashion development container using bccontainerhelper.
+.LINK
+    https://dev.azure.com/BE-terna-Development/BC.BE-Fashion/_wiki/wikis/BC.BE-Fashion.wiki/7264/Container
+.PARAMETER LicenseFile
+    Full path to the license file.
+.PARAMETER ContainerName
+    Name of the container, e.g. FN-24-0. Should not exceed 15 characters.
+.PARAMETER CronusDB
+    Use a cronus database instead of a fashion database. This is needed for unit test development.
+.EXAMPLE
+    .\New-Container.ps1 -LicenseFile "D:\licences\Developer LPZ_4803568_BC24 20240405.bclicense"
+    .\New-Container.ps1 -LicenseFile "C:\Users\keck\Downloads\Developer LPZ_4803568_BC24 20240405.bclicense" -CronusDB
+    .\New-Container.ps1 -ContainerName "FN-24-0" -LicenseFile "D:\licences\Developer LPZ_4803568_BC24 20240405.bclicense"
+.AUTHOR
+    Fashion Product Development Team
+#>
+
+param (
+    [Parameter(Mandatory = $true)]
+    [string]$LicenseFile,
+    [string]$ContainerName = "FN-$(Get-Date -Format 'yy-MM-dd-HH-mm')",
+    [switch]$CronusDB
+)
+
+$ErrorActionPreference = 'Stop'
+
+if (-not (Test-Path -Path $LicenseFile)) {
+    throw "License file '$LicenseFile' does not exist."
+}
+
+# Check requirements
+. (Join-Path -Path "$PSScriptRoot" -ChildPath "Scripts\Check-Requirements.ps1")
+
+# Modify BcContainerHelper directories to D:\ drive
+. (Join-Path -Path "$PSScriptRoot" -ChildPath "Scripts\Modify-BcContainerHelperPath.ps1")
+
+Write-Host "Create container $($ProjectName)" -ForegroundColor Magenta
+$credential = New-Object System.Management.Automation.PSCredential ("admin", $(ConvertTo-SecureString "Nlsystem!1" -AsPlainText -Force))
+$newBcContainerParams = @{
+    containerName            = $ContainerName
+    artifactUrl              = (Get-BcArtifactUrl -type "sandbox" -country "de" -version "24.0")
+    licenseFile              = $LicenseFile
+    auth                     = "UserPassword"
+    credential               = $credential
+    accept_eula              = $true
+    accept_insiderEula       = $true
+    accept_outdated          = $true
+    shortcuts                = "Desktop"
+    updateHosts              = $true
+    useBestContainerOS       = $true
+    useSSL                   = $false
+    installCertificateOnHost = $false
+    multitenant              = $false
+    isolation                = if ($useSsl) { "hyperv" } else { "process" }
+    myscripts                = @()
+}
+if ($CronusDB -eq $true) {
+    $newBcContainerParams["includeTestToolkit"] = $true
+    $newBcContainerParams["includeTestLibrariesOnly"] = $true
+} else {
+    $additionalParameters = "--env bakfile=`"https://bepowershellfilestorage0.blob.core.windows.net/devtoolkit-data-customer-be-terna/befashion/bc24-0-de-20240415_1612.bak?sp=r&st=2024-04-29T10:30:30Z&se=2025-04-29T18:30:30Z&spr=https&sv=2022-11-02&sr=b&sig=pArz6s9WyCddL4pxSZegA7u1bbUbq6WMZ4ue%2B4hrA7E%3D`""
+    $newBcContainerParams["additionalParameters"] = $additionalParameters
+}
+New-BcContainer @newBcContainerParams
+
+# Clone repos and deploy apps
+. (Join-Path -Path "$PSScriptRoot" -ChildPath "AdditionalSetup.ps1") -ContainerName $ContainerName

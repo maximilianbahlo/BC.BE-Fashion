@@ -1,96 +1,105 @@
 <#
-    .SYNOPSIS
-        This script performs additionel steps that are required to build the BE-Fashion app. Please install the azure devops extension first: "az extension add --name azure-devops".
-    .EXAMPLE
-        .\AdditionalSetup.ps1
+.SYNOPSIS
+    Deploy fashion app stack to a bccontainerhelper container.
+.PARAMETER ContainerName
+    Name of the existing container, e.g. FN-24-0.
+.LINK
+    https://dev.azure.com/BE-terna-Development/BC.BE-Fashion/_wiki/wikis/BC.BE-Fashion.wiki/7264/Container
+.AUTHOR
+    Fashion Product Development Team
 #>
 
-param (
-    [string] $DependencyJSON = "BC.BE-Fashion\Source\dependency.json"
+param(
+    [Parameter(Mandatory = $true)]    
+    [string]$ContainerName
 )
 
-#Requires -RunAsAdministrator
+Import-Module BcContainerHelper -DisableNameChecking
 
-Write-Host "# ===================================================================================== #"
-Write-Host "# AdditionalSetup.ps1"
-Write-Host "# ===================================================================================== #"
-Write-Host ""
+# Authenticate with BE-terna GitHub and Azure DevOps
+. (Join-Path -Path "$PSScriptRoot" -ChildPath "Scripts\Authenticate-AzureAndGitHub.ps1") -CheckRequirements
 
-# modify pathing to data/dynamics/Source/ if necessary
-$sourcePath = Join-Path -Path "$PSScriptRoot" -ChildPath "..\"
+# Create a new directory called "deployment" inside your project directory
+$deploymentPath = Join-Path -Path "$($bcContainerHelperConfig.hostHelperFolder)" -ChildPath "Extensions\$ContainerName\my\deployment"
+if (Test-Path -Path $deploymentPath) {
+    Remove-Item -Path $deploymentPath -Recurse -Force
+}
+$null = New-Item -Path "$deploymentPath" -ItemType Directory
 
-$containerConfig = (Get-Content -Path (Join-Path -Path "$sourcePath" -ChildPath "..\PSScript\config.json") -Encoding UTF8) | ConvertFrom-Json
+$reposDirectory = Join-Path -Path "$($bcContainerHelperConfig.hostHelperFolder)" -ChildPath "Extensions\$ContainerName\my\Source"
+if (Test-Path -Path $reposDirectory) {
+    Remove-Item -Path $reposDirectory -Recurse -Force
+}
+$null = New-Item -Path "$reposDirectory" -ItemType Directory
 
-$projectPath = Join-Path -Path "$($containerConfig.project.baseFolder)" -ChildPath "$($containerConfig.project.name)"
+# can be removed after move to GitHub
+Write-Host "Clone repos from Azure DevOps" -ForegroundColor Magenta
+Push-Location -Path $reposDirectory
+git clone "https://BE-terna-Development@dev.azure.com/BE-terna-Development/BC.BE-Fashion/_git/BC.BE-Fashion"
+git clone "https://BE-terna-Development@dev.azure.com/BE-terna-Development/BC.BE-Fashion-Migration/_git/BC.BE-Fashion-Migration"
 
-Write-Host "Checking running docker container..." -ForegroundColor Magenta
-$container = $false
-docker ps --format '{{.Names}}' --filter 'name=dynamics_' | ForEach-Object {
-    if ($_ -eq $($containerConfig.docker.dynamicsContainerName)) {
-        [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSUserDeclaredVarsMoreThanAssignments', '', Scope = 'Function')]
-        $container = $true
+Write-Host "Clone repos from GitHub" -ForegroundColor Magenta
+gh repo clone "BE-terna-OneBC/BC.MDM-Cloud"
+gh repo clone "BE-terna-OneBC/BC.BE-AppSource-Licensing"
+gh repo clone "BE-terna-OneBC/BC.Controladdins"
+gh repo clone "BE-terna-OneBC/BC.BE-PrintConnect"
+gh repo clone "BE-terna-OneBC/BC.Shipping-Labels"
+gh repo clone "BE-terna-OneBC/BC.BE-Code"
+Pop-Location
+
+# can be removed after move to GitHub
+Write-Host "Download the BE-terna Fashion app and dependencies from Azure DevOps" -ForegroundColor Magenta
+az artifacts universal download --organization "https://dev.azure.com/BE-terna-Development/" --project="BC.BE-Fashion" --scope project --feed "BC.BE-Fashion" --name "bc.be-fashion-main" --version "24.0.*" --path "$deploymentPath"
+
+# Download the BE-terna Fashion app (if it is not already compiled locally on your system)
+# gh run download --dir "$deploymentPath" --pattern "BC.BE-Fashion-Test-main-Apps-24.0.*.*"
+
+# Download all dependencies
+# gh run download --dir "$deploymentPath" --pattern "BC.BE-Fashion-Test-main-Dependencies-24.0.*.*"
+
+# Sort apps by dependency
+Write-Host "Sorting app dependencies" -ForegroundColor Magenta
+$sortedApps = Sort-AppFilesByDependencies -appFiles @((Get-ChildItem -Path "$deploymentPath" -Filter "*.app").FullName)
+
+$invertedApps = $sortedApps.Clone()
+[array]::Reverse($invertedApps)
+
+Write-Host "Unpublishing apps" -ForegroundColor Magenta
+$allInstalledApps = Get-BcContainerAppInfo -containerName "$ContainerName"
+$installedAppNames = $allInstalledApps | ForEach-Object { $_.Name }
+foreach ($app in $invertedApps) {
+    $appInfo = Get-BcContainerAppInfo -containerName "$ContainerName" -appFilePath $app
+    if ($installedAppNames -contains $($appInfo.Name)) {
+        # Unpublish, and uninstall app file
+        Write-Host "Unpublish and uninstall '$app'"
+        UnPublish-BcContainerApp -containerName "$ContainerName" -appName "$($appInfo.Name)" -uninstall -force
     }
 }
 
-if (-not($container)) {
-    throw "Dynamics container '$($containerConfig.docker.dynamicsContainerName)' not running."
-}
-
-Write-Host "Removing old files..." -ForegroundColor Magenta
-
-# remove old .app files
-Get-ChildItem -Path (Join-Path -Path "$sourcePath" -ChildPath "\*.app") | ForEach-Object {
-    Remove-Item -Path "$($_.FullName)"
-}
-
-# remove old .json files
-Get-ChildItem -Path (Join-Path -Path "$sourcePath" -ChildPath "\*.json") | ForEach-Object {
-    Remove-Item -Path "$($_.FullName)"
-}
-
-Write-Host "Checking Azure login..." -ForegroundColor Magenta
-az login --allow-no-subscriptions
-
-Write-Host "Checking Azure CLI installation..." -ForegroundColor Magenta
-# Install azure extension. This is only needed if az version is < 2.12.0, otherwise "dynamic install" will be used.
-# https://docs.microsoft.com/de-de/cli/azure/azure-cli-extensions-overview#install-extensions-automatically
-az extension add --name azure-devops
-
-# Check for azure cli upgrade
-az upgrade
-
-Write-Host "Get latest BE-Fashion apps..." -ForegroundColor Magenta
-az artifacts universal download --organization "https://dev.azure.com/BE-terna-Development/" --project="BC.BE-Fashion" --scope project --feed "BC.BE-Fashion" --name "bc.be-fashion-main" --version "23.5.*" --path "$sourcePath"
-
-# modify array with additional apps if necessary 
-$apps = @(
-    "BE-terna_BE-terna Fashion Tests_*.app",
-    "BE-terna_BE-terna Fashion_*.app",
-    "BE-terna_BE-License-Management_*.app",
-    "BE-terna_BE-terna Controladdins_*.app",
-    "BE-terna_BE-terna Shipping Labels Tests_*.app",
-    "BE-terna_BE-terna Shipping Labels_*.app",
-    "BE-terna_BE-terna Barcode Service Tests_*.app",
-    "BE-terna_BE-terna Barcode Service_*.app"
-)
-          
-# Keep only latest app versions
-$source = Join-Path -Path "$sourcePath" -ChildPath "*"
-foreach ($app in $apps) {
-    $parts = Get-ChildItem -Path "$source" -Include "$app" | Select-Object -First 1 | ForEach-Object { $_.BaseName -Split "_" }
-    if ($parts) {
-        $latestVersion = Get-ChildItem -Path "$source" -Include "$app" | ForEach-Object { new-object System.Version (($_).BaseName -Split "_")[2] } | Sort-Object -Descending | Select-Object -First 1
-        $filename = $parts[0] + "_" + $parts[1] + "_" + $latestVersion + ".app"
-        $appsToDelete = Get-ChildItem -Path $source -File | Where-Object { $_.Name -like "$($app)" -and $_.Name -ne $filename }
-        foreach ($appToDelete in $appsToDelete) {
-            Remove-Item $appToDelete.FullName -Force
-        }
+Write-Host "Publishing apps" -ForegroundColor Magenta
+foreach ($app in $sortedApps) {
+    # Publish, sync, and install app file
+    $appInfo = Get-BcContainerAppInfo -containerName "$ContainerName" -appFilePath $app
+    if ($($appInfo.Name) -notmatch "Tests") {
+        Write-Host "Publish and install '$app'"
+        Publish-BcContainerApp -containerName "$ContainerName" -appFile "$($app)" -skipVerification -sync -scope Tenant -upgrade -install
     }
 }
 
-# Publish the current stack
-Write-Host "Publish and install current BE-Fashion apps on the database? (y/n):" -ForegroundColor Magenta
-$confirmation = Read-Host
-if ($confirmation -eq 'y') {
-    . (Join-Path -Path "$projectPath" -ChildPath "\links\Publish-AllApps.ps1") -DependencyJSON $DependencyJSON
+Write-Host "Do you want to open the sources directory in Windows Explorer? (y/n)" -ForegroundColor Magenta
+$response = Read-Host
+
+if ($response -eq "y") {
+    explorer.exe $reposDirectory
 }
+
+Write-Host "Do you want to open the Visual Studio Code workspace files in the directory? (y/n)" -ForegroundColor Magenta
+$response = Read-Host
+
+if ($response -eq "y") {
+    Get-ChildItem -Path $reposDirectory -Recurse -Filter "*.code-workspace" | ForEach-Object {
+        code $_.FullName
+    }
+}
+
+Write-Host "Happy Coding :)" -ForegroundColor Green
