@@ -369,7 +369,7 @@ codeunit 5079459 "BET FN EDI Mgt"
             StrLen(EDIWeightString_P) = 3:
                 exit('0' + ',' + EDIWeightString_P);
             StrLen(EDIWeightString_P) > 3:
-                exit(CopyStr(EDIWeightString_P, 1, StrLen(EDIWeightString_P) - 3) + ',' + CopyStr(EDIWeightString_P, StrLen(EDIWeightString_P) - 3, 3));
+                exit(CopyStr(EDIWeightString_P, 1, StrLen(EDIWeightString_P) - 3) + ',' + CopyStr(EDIWeightString_P, StrLen(EDIWeightString_P) - 2, 3));
         end;
     end;
 
