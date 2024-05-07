@@ -2,22 +2,23 @@
   "type": "AppSource App",
   "templateUrl": "https://github.com/microsoft/AL-Go-AppSource@main",
   "DeliverToAzureSourceCode": {
-     "Branches": [
-        "release/*"
-     ]
+    "Branches": [
+      "release/*"
+    ]
   },
   "DeliverToNugetSourceCode": {
-     "Branches": [
-        "release/*"
-     ]
+    "Branches": [
+      "release/*"
+    ]
   },
   "DeliverToTriggerPipelines": {
-     "Branches": [
-        "release/*"
-     ]
+    "Branches": [
+      "release/*"
+    ]
   },
   "runNumberOffset": 200000,
   "runs-on": "ubuntu-latest",
   "githubRunner": "BC-1",
-  "memoryLimit": "20G"
+  "memoryLimit": "20G",
+  "templateSha": "bf05ca89f5e08889a1d14f9a150356f141b5a632"
 }
