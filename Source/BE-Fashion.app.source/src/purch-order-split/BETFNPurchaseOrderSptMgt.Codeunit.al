@@ -276,6 +276,9 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
                                 DstPurchaseLine_LT."Shortcut Dimension 2 Code" := SrcPurchaseLine_LT."Shortcut Dimension 2 Code";
                                 DstPurchaseLine_LT."Dimension Set ID" := SrcPurchaseLine_LT."Dimension Set ID";
 
+                                DstPurchaseLine_LT."BET FN Attached To Order No" := SrcPurchaseLine_LT."Document No.";
+                                DstPurchaseLine_LT."BET FN Assigned Order Line No" := SrcPurchaseLine_LT."Line No.";
+
                                 // DstPurchaseLine_LT.UpdateDirectOrdersNot_FN(true);
 
                                 DirectUnitCost_L := SrcPurchaseLine_LT."Direct Unit Cost";
@@ -294,8 +297,6 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
                                     QtyToSplit_L := QtyToSplit_L - DstPurchaseLine_LT.Quantity;
                                 end;
 
-                                DstPurchaseLine_LT."BET FN Attached To Order No" := SrcPurchaseLine_LT."Document No.";
-                                DstPurchaseLine_LT."BET FN Assigned Order Line No" := SrcPurchaseLine_LT."Line No.";
                                 DstPurchaseLine_LT.Validate("Direct Unit Cost", DirectUnitCost_L);
                                 DstPurchaseLine_LT.Validate("BET FN Gross Sales Price LCY", GrossSalesPrice_L);
 
@@ -335,7 +336,6 @@ codeunit 5079253 "BET FN Purchase Order Spt Mgt"
     local procedure OnAfterInsertDestinationPurchaseLine(var DstPurchaseLine: Record "Purchase Line"; var SrcPurchaseLine: Record "Purchase Line"; var DstPurchaseHeader: Record "Purchase Header")
     begin
     end;
-
 
     local procedure UpdateShippingAndPayToOptions(var DstPurchaseHeader: Record "Purchase Header"; var SrcPurchaseHeader: Record "Purchase Header")
     var

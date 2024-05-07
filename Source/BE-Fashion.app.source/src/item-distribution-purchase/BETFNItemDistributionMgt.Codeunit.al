@@ -2081,6 +2081,7 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
         DistributedQty_L: Decimal;
         QtyToDistribute_L: Decimal;
         LineNo_L: Integer;
+        IsHandled: Boolean;
     begin
         SourcePurchHead_PT.TestField(Status, SourcePurchHead_PT.Status::Released); //BEDAV TK 24.08.2015
 
@@ -2157,8 +2158,8 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                         NewOrderLine_LT."Location Code" := DistribLinePurch_PT."Location Code";
                         NewOrderLine_LT."Line No." := LineNo_L;
                         if SourceOrderLine_LT.Quantity >= QtyToDistribute_L then begin
-                            NewOrderLine_LT.Validate(Quantity, QtyToDistribute_L);
                             NewOrderLine_LT."BET FN Attached To Order No" := SourcePurchHead_PT."No.";
+                            NewOrderLine_LT.Validate(Quantity, QtyToDistribute_L);
 
                             SourceOrderLine_LT.Validate(Quantity, SourceOrderLine_LT.Quantity - QtyToDistribute_L);
                             SourceOrderLine_LT.Modify();
@@ -2166,8 +2167,8 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                             DistributedQty_L := QtyToDistribute_L;
                             QtyToDistribute_L := 0;
                         end else begin
-                            NewOrderLine_LT.Validate(Quantity, SourceOrderLine_LT.Quantity);
                             NewOrderLine_LT."BET FN Attached To Order No" := SourcePurchHead_PT."No.";
+                            NewOrderLine_LT.Validate(Quantity, SourceOrderLine_LT.Quantity);
 
                             SourceOrderLine_LT.Validate(Quantity, 0);
                             SourceOrderLine_LT.Modify();
@@ -2175,17 +2176,45 @@ codeunit 5079320 "BET FN Item Distribution Mgt"
                             QtyToDistribute_L := QtyToDistribute_L - NewOrderLine_LT.Quantity;
                             DistributedQty_L := DistributedQty_L + NewOrderLine_LT.Quantity;
                         end;
-                        NewOrderLine_LT.Insert();
+                        IsHandled := false;
+                        OnBeforeInsertDestinationPurchaseLine(NewOrderLine_LT, SourceOrderLine_LT, NEWPurchaseHeader_LT, IsHandled);
+                        if not IsHandled then begin
+                            NewOrderLine_LT.Insert();
+                            OnAfterInsertDestinationPurchaseLine(NewOrderLine_LT, SourceOrderLine_LT, NEWPurchaseHeader_LT);
+                        end;
                     end;
                 until SourceOrderLine_LT.Next() = 0;
 
                 ReleasePurchaseDocument_LC.Run(NEWPurchaseHeader_LT);
             end;
 
-            ReleasePurchaseDocument_LC.Run(SourcePurchHead_PT);
+            if LinesWithQuantitiesExist(SourcePurchHead_PT) then
+                ReleasePurchaseDocument_LC.Run(SourcePurchHead_PT);
         end;
 
         exit(NEWPurchaseHeader_LT."No.");    // BEDAV MTH 01.07.15
+    end;
+
+    local procedure LinesWithQuantitiesExist(var PurchaseHeader: record "Purchase Header"): Boolean
+    var
+        PurchaseLine: Record "Purchase Line";
+    begin
+        PurchaseLine.Reset();
+        PurchaseLine.SetRange("Document Type", PurchaseHeader."Document Type");
+        PurchaseLine.SetRange("Document No.", PurchaseHeader."No.");
+        PurchaseLine.SetFilter(Type, '>0');
+        PurchaseLine.SetFilter(Quantity, '<>0');
+        exit(not PurchaseLine.IsEmpty());
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertDestinationPurchaseLine(var DstPurchaseLine: Record "Purchase Line"; var SrcPurchaseLine: Record "Purchase Line"; var DstPurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertDestinationPurchaseLine(var DstPurchaseLine: Record "Purchase Line"; var SrcPurchaseLine: Record "Purchase Line"; var DstPurchaseHeader: Record "Purchase Header")
+    begin
     end;
 
     local procedure CreateTransferOrder(DistributionLine_PT: Record "BET FN Distribution Line Purch"; SizeCode_P: Code[10]; Qty_P: Decimal): Code[20]
