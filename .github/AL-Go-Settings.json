@@ -1,0 +1,23 @@
+{
+  "type": "AppSource App",
+  "templateUrl": "https://github.com/microsoft/AL-Go-AppSource@main",
+  "DeliverToAzureSourceCode": {
+     "Branches": [
+        "release/*"
+     ]
+  },
+  "DeliverToNugetSourceCode": {
+     "Branches": [
+        "release/*"
+     ]
+  },
+  "DeliverToTriggerPipelines": {
+     "Branches": [
+        "release/*"
+     ]
+  },
+  "runNumberOffset": 200000,
+  "runs-on": "ubuntu-latest",
+  "githubRunner": "BC-1",
+  "memoryLimit": "20G"
+}

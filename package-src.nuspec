@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package >
+  <metadata>
+    <id>AL-Go-9ca43dd6-c7c1-4045-b85f-a09da1c2ca4a-src</id>
+    <version>24.0.0</version>
+    <authors>BE-terna</authors>
+    <title>BC.BE-Fashion-src</title>
+    <description>BC.BE-Fashion-src</description>
+    <projectUrl>https://github.com/BE-terna-OneBC/BC.BE-Fashion</projectUrl>
+    <repository type="git" url="https://github.com/BE-terna-OneBC/BC.BE-Fashion" />
+  </metadata>
+  <files>
+    	<file src="**" target="" />
+  </files>
+</package>
