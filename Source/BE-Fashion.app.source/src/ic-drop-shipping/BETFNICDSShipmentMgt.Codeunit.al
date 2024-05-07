@@ -16,6 +16,7 @@ codeunit 5079374 "BET FN ICDS Shipment Mgt."
         BETFNIntercompanySetup: Record "BET FN Intercompany Setup";
         SalesHeader: Record "Sales Header";
         SalesLine2: Record "Sales Line";
+        Customer: Record Customer;
     begin
         if BETFNIntercompanySetup.Get() and BETFNIntercompanySetup."IC Drop Shipping" then
             if SalesHeader.Get(SalesLine."Document Type", SalesLine."Document No.") and SalesHeader."BET FN IC Drop Shipping" and (SalesHeader."BET FN Final Customer No." <> '') then begin
@@ -23,7 +24,12 @@ codeunit 5079374 "BET FN ICDS Shipment Mgt."
                 SalesLine2.ChangeCompany(SalesLine."BET FN ICDS Company Name");
                 SalesLine2.Get(SalesLine2."Document Type"::Order, SalesLine."BET FN ICDS Sales Doc. No.", SalesLine."BET FN ICDS Sales Doc. L. No.");
                 BETFNPickgPrpslPreselDtl."Sell-to Customer No." := SalesHeader."BET FN Final Customer No.";
+                Customer.Reset();
+                Customer.ChangeCompany(SalesLine."BET FN ICDS Company Name");
+                Customer.get(SalesHeader."BET FN Final Customer No.");
+                BETFNPickgPrpslPreselDtl."Sell-to Name" := CopyStr(Customer.Name, 1, MaxStrLen(BETFNPickgPrpslPreselDtl."Sell-to Name"));
                 DecBuffer := Round(SalesLine2."BET FN Amount LCY" / SalesLine.Quantity);
+                OnAfterSetFinalCustomerForICDSSalesOrder(SalesHeader, SalesLine2, SalesLine, DecBuffer, BETFNPickgPrpslPreselDtl);
             end;
     end;
 
@@ -59,5 +65,10 @@ codeunit 5079374 "BET FN ICDS Shipment Mgt."
                     CustomerNo := Customer."No.";
                     CustomerName := CopyStr(Customer.Name, 1, 50);
                 end;
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterSetFinalCustomerForICDSSalesOrder(SalesHeader: Record "Sales Header"; SalesLine2: Record "Sales Line"; SalesLine: Record "Sales Line"; var DecBuffer: Decimal; var BETFNPickgPrpslPreselDtl: Record "BET FN Pickg Prpsl Presel Dtl")
+    begin
     end;
 }

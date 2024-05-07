@@ -1111,6 +1111,12 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             end else
                 PrepaymentAmountLCY_L := SalesLine_PT."Prepmt. Line Amount";
 
+        // beterna MTH 26.09.18...
+        Customer_LT.Get(SalesLine_PT."Sell-to Customer No.");
+        PickingProposalPreselDet_LT."Customer Group" := Customer_LT."BET FN Customer Group";
+        PickingProposalPreselDet_LT."Sell-to Name" := CopyStr(Customer_LT.Name, 1, MaxStrLen(PickingProposalPreselDet_LT."Sell-to Name"));
+        // ...beterna MTH 26.09.18
+
         //BEDAV LT 17.03.16 bei Vorauszahlung ist der Betrag bereits gefüllt...
         //DecimalBuffer_L := Round((SalesLine_PT."Amount (LCY)" + PrepaymentAmountLCY_L) / SalesLine_PT.Quantity);
         DecimalBuffer_L := Round(SalesLine_PT."BET FN Amount LCY" / SalesLine_PT.Quantity);
@@ -1145,10 +1151,6 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
 
         PickingProposalPreselDet_LT."Shipment Amount (LCY)" := PickingProposalPreselDet_LT."Shipment Quantity" * DecimalBuffer_L;
 
-        // beterna MTH 26.09.18...
-        Customer_LT.Get(SalesLine_PT."Sell-to Customer No.");
-        PickingProposalPreselDet_LT."Customer Group" := Customer_LT."BET FN Customer Group";
-        // ...beterna MTH 26.09.18
         OnBeforeModifyPickingProposalPreselDet(PickingProposalPreselDet_LT, SalesLine_PT);
         PickingProposalPreselDet_LT.Modify();
     end;
@@ -1378,7 +1380,7 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
         PickingProposalPreselDet_LT: Record "BET FN Pickg Prpsl Presel Dtl";
         PickingProposalPreselection_LT: Record "BET FN Picking Proposal Presel";
         TempPickingProposalPres_LTT: Record "BET FN Picking Proposal Presel" temporary;
-        Customer_LT: Record Customer;
+        //Customer_LT: Record Customer;
         SalesHeader_LT: Record "Sales Header";
         ShippingAgent_LT: Record "Shipping Agent";
         PickingProposalOrderAggr_LQ: Query "BET FN Picking Prpsl Ord Agg";
@@ -1417,9 +1419,8 @@ codeunit 5232714 "BET FN Picking Proposal Mgt"
             PickingProposalPreselection_LT."Order Date" := SalesHeader_LT."Order Date";
             PickingProposalPreselection_LT."Shipment Date" := SalesHeader_LT."Shipment Date";
             PickingProposalPreselection_LT."Sell-to Customer No." := PickingProposalPreselDet_LT."Sell-to Customer No.";
-            Customer_LT.Get(PickingProposalPreselection_LT."Sell-to Customer No.");
-            PickingProposalPreselection_LT."Sell-to Name" := CopyStr(Customer_LT.Name, 1, MaxStrLen(PickingProposalPreselection_LT."Sell-to Name"));
-            PickingProposalPreselection_LT."Customer Group" := Customer_LT."BET FN Customer Group";    // beterna MTH 26.09.18
+            PickingProposalPreselection_LT."Customer Group" := PickingProposalPreselDet_LT."Customer Group";
+            PickingProposalPreselection_LT."Sell-to Name" := PickingProposalPreselDet_LT."Sell-to Name";
 
             PickingProposalPreselection_LT."Shipping Agent" := SalesHeader_LT."Shipping Agent Code";
             if ShippingAgent_LT.Get(PickingProposalPreselection_LT."Shipping Agent") then

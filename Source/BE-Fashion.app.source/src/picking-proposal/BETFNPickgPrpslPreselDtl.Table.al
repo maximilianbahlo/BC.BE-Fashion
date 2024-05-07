@@ -124,6 +124,11 @@ table 5232719 "BET FN Pickg Prpsl Presel Dtl"
             Description = 'beterna MTH 26.09.18';
             TableRelation = "BET FN Customer Group";
         }
+        field(31; "Sell-to Name"; Text[50])
+        {
+            Caption = 'Sell-to Name';
+            Editable = false;
+        }
     }
 
     keys
