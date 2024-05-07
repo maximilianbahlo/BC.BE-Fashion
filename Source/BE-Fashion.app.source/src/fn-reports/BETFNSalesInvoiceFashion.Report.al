@@ -1098,11 +1098,14 @@ report 5079401 "BET FN Sales Invoice Fashion"
                     begin
                         //beterna LS 07.06.2018...
                         LastLine_PaymentTerms_G := 1;
-                        DueDate_G := CalcDate("Due Date Calculation", "Sales Invoice Header"."Document Date");
+                        //DueDate_G := CalcDate("Due Date Calculation", "Sales Invoice Header"."Document Date");
+                        DueDate_G := "Sales Invoice Header"."Due Date";
+
 
                         if (TotalAmountInclVAT <> 0) then begin
                             if ("Payment Terms"."Discount %" > 0) then begin
-                                PayDate1_G := CalcDate("Discount Date Calculation", "Sales Invoice Header"."Document Date");
+                                //PayDate1_G := CalcDate("Discount Date Calculation", "Sales Invoice Header"."Document Date");
+                                PayDate1_G := "Sales Invoice Header"."Pmt. Discount Date";
                                 LastLine_PaymentTerms_G += 1;
                                 // beterna CLI 02.10.19...
                                 //    if ("Payment Terms"."OPP Discount % 2" > 0) then begin
@@ -2949,10 +2952,10 @@ report 5079401 "BET FN Sales Invoice Fashion"
         FashionLayoutMgt_GC.SetTotalLabels(SalesInvoiceHeader."Currency Code", TotalText, TotalInclVATText, TotalExclVATText, CurrencyCode_G);
         FashionLayoutMgt_GC.SetSalesPerson(SalesPurchPerson, SalesInvoiceHeader."Salesperson Code", CurrSalesPersText);
         SalesPersonText := CopyStr(CurrSalesPersText, 1, maxstrlen(SalesPersonText));
-                
+
         FormatDocument.SetPaymentTerms(PaymentTerms, SalesInvoiceHeader."Payment Terms Code", SalesInvoiceHeader."Language Code");
         FormatDocument.SetShipmentMethod(ShipmentMethod, SalesInvoiceHeader."Shipment Method Code", SalesInvoiceHeader."Language Code");
-        
+
         FashionLayoutMgt_GC.GetDocumentFooterAsArrayOrPicture(CurrReportNo, SalesInvoiceHeader."Language Code", SalesInvoiceHeader."Sell-to Country/Region Code", FooterArray_G, TempTenantMediaFooter_GTT);
 
         OrderNoText := FormatDocument.SetText(SalesInvoiceHeader."Order No." <> '', OrderNoLbl);
