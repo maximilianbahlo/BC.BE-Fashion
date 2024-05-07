@@ -640,6 +640,7 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         CancelQtyChange: Boolean;
         OverShipQtyChange: Boolean;
         QtyChange: Boolean;
+        IsHandled: Boolean;
     begin
         Clear(QtyChange);
         Clear(CancelQtyChange);
@@ -648,6 +649,11 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
         QtyChange := PurchaseLine.Quantity <> xPurchaseLine.Quantity;
         CancelQtyChange := PurchaseLine."BET FN Canceled Quantity" <> xPurchaseLine."BET FN Canceled Quantity";
         OverShipQtyChange := PurchaseLine."Over-Receipt Quantity" <> xPurchaseLine."Over-Receipt Quantity";
+
+        IsHandled := false;
+        OnBeforeUpdatePurchaseComponentValue(BETFNPurchaseComponentLine, PurchaseLine, xPurchaseLine, IsHandled);
+        if IsHandled then
+            exit;
 
         if QtyChange or CancelQtyChange or OverShipQtyChange then begin
             if not (CancelQtyChange or OverShipQtyChange) then begin
@@ -1025,6 +1031,11 @@ codeunit 5407730 "BET FN Purchase Component Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeUpdatePurchaseComponentFromT38(var PurchaseHeader: Record "Purchase Header"; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeUpdatePurchaseComponentValue(var BETFNPurchaseComponentLine: Record "BET FN Purchase Component Line"; PurchaseLine: Record "Purchase Line"; xPurchaseLine: Record "Purchase Line"; var IsHandled: Boolean)
     begin
     end;
 

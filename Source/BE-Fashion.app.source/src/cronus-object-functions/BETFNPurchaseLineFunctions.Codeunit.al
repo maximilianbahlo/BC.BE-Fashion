@@ -1171,6 +1171,7 @@ codeunit 5079403 "BET FN Purchase Line Functions"
                 if PurchaseLine."Qty. to Receive" < 0 then
                     OverShipQty_L := -OverShipQty_L;
                 NowToShip_L := PurchaseLine."Qty. to Receive";
+                PurchaseLine."BET FN Quantity To Overship" := PurchaseLine."BET FN Quantity To Overship" + OverShipQty_L;
                 PurchaseLine.Validate(PurchaseLine.Quantity, PurchaseLine.Quantity + OverShipQty_L);
                 PurchaseLine."Qty. to Receive" := NowToShip_L;
                 PurchaseLine."BET FN Quantity To Overship" := PurchaseLine."BET FN Quantity To Overship" + OverShipQty_L;
