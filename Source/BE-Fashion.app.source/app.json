@@ -16,19 +16,19 @@
             "id": "46a88887-fa1f-45fc-9593-fc4effc00002",
             "name": "BE-License-Management",
             "publisher": "BE-terna",
-            "version": "23.0.0.0"
+            "version": "24.0.0.0"
         },
         {
             "id": "ad3767a6-5022-4d44-86a1-31fde3ad90d1",
             "name": "BE-terna Barcode Service",
             "publisher": "BE-terna",
-            "version": "23.0.0.0"
+            "version": "24.0.0.0"
         },
         {
             "id": "b7410277-5d42-4ef0-84a6-d7094455e1aa",
             "name": "BE-terna Controladdins",
             "publisher": "BE-terna",
-            "version": "23.0.0.0"
+            "version": "24.0.0.0"
         },
         {
             "id":"8b77d0e0-3090-4f5b-82e6-38f958f9074e",
