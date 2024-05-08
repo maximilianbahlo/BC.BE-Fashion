@@ -47,6 +47,7 @@ codeunit 5079415 "BET FN Adv Inv Info Lot Nos"
             BETFNAdvancedInventoryInfo."Line Type"::"Transfer Receipt Detail":
                 CreateLotInformation(BETFNAdvancedInventoryInfo, BETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal, 1, Database::"Transfer Line");
         end;
+        OnAfterShowLotNos(BETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal, Item);
     end;
 
     local procedure CreateLotInformationLocation(var BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info"; BETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info"; var NextEntryNo: Integer; SizeFilterGlobal: Text[100])
@@ -75,6 +76,8 @@ codeunit 5079415 "BET FN Adv Inv Info Lot Nos"
             CreateNewLine(BETFNAdvancedInventoryInfo, BETFNAdvancedInventoryInfo2, NextEntryNo, BETFNAdvancedInventoryInfo2.Indentation + 2, BETFNAdvancedInvInfoLotNo.Lot_No_,
                         Format(BETFNAdvancedInvInfoLotNo.Sum_Quantity), BETFNAdvancedInvInfoLotNo.Variant_Code);
         BETFNAdvancedInvInfoLotNo.Close();
+
+        OnAfterCreateLotInformationLocation(BETFNAdvancedInventoryInfo, BETFNAdvancedInventoryInfo2, NextEntryNo, SizeFilterGlobal);
     end;
 
     procedure CreateNewLine(var BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info"; BETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info"; var NextEntryNo: Integer; Indentation: Integer; LotNo: Code[50]; Quantity: Code[20]; VariantCode: Code[10])
@@ -109,6 +112,7 @@ codeunit 5079415 "BET FN Adv Inv Info Lot Nos"
         end;
         RecordRef.SetTable(BETFNAdvancedInventoryInfo);
         BETFNAdvancedInventoryInfo.Modify();
+        OnAfterCreateNewLine(BETFNAdvancedInventoryInfo, BETFNAdvancedInventoryInfo2, NextEntryNo, Indentation, LotNo, Quantity, VariantCode)
     end;
 
     local procedure CreateLotInformation(var BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info"; BETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info"; var NextEntryNo: Integer; SizeFilterGlobal: Text[100]; SourceSubtype: Integer; SourceType: Integer)
@@ -129,5 +133,26 @@ codeunit 5079415 "BET FN Adv Inv Info Lot Nos"
             CreateNewLine(BETFNAdvancedInventoryInfo, BETFNAdvancedInventoryInfo2, NextEntryNo, BETFNAdvancedInventoryInfo2.Indentation + 2, BETFNAdvInvInfoResEntry.Lot_No_,
                         Format(BETFNAdvInvInfoResEntry.Sum_Quantity), BETFNAdvInvInfoResEntry.Variant_Code);
         BETFNAdvInvInfoResEntry.Close();
+        OnAfterCreateLotInformation(BETFNAdvancedInventoryInfo, BETFNAdvancedInventoryInfo2, NextEntryNo, SizeFilterGlobal, SourceSubtype, SourceType);
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateLotInformation(var BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info"; var BETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info"; var NextEntryNo: Integer; SizeFilterGlobal: Text[100]; SourceSubtype: Integer; SourceType: Integer)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateNewLine(var BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info"; var BETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info"; var NextEntryNo: Integer; Indentation: Integer; LotNo: Code[50]; Quantity: Code[20]; VariantCode: Code[10])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateLotInformationLocation(var BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info"; var BETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info"; var NextEntryNo: Integer; SizeFilterGlobal: Text[100])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterShowLotNos(var BETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info"; var NextEntryNo: Integer; var SizeFilterGlobal: Text[100]; Item: Record Item)
+    begin
     end;
 }
