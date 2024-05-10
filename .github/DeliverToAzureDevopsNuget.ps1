@@ -20,7 +20,7 @@ $secrets = $env:Secrets | ConvertFrom-Json
 $azureDevopsArtifactsCredential = [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String($secrets.AzureDevopsNugetContext )) | ConvertFrom-Json
 
 # define archive directory path
-$archiveDir = "~\archive"
+$archiveDir = "D:\archive"
 if (Test-Path -Path $archiveDir -PathType Container) {
     Remove-Item -Path $archiveDir -Recurse -Force
 }

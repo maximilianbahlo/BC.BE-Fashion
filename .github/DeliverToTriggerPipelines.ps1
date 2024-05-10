@@ -35,7 +35,6 @@ $headers = @{
     'Content-Type' = 'application/json'
 }
 
-Start-AzureDevOpsBuild -projectName "BC.BE-Fashion-Migration" -pipelineId "431"
 Start-AzureDevOpsBuild -projectName "BC.BE-Fashion Demo Dataset" -pipelineId "745"
 Start-AzureDevOpsBuild -projectName "BC.BE-POS" -pipelineId "751"
 Start-AzureDevOpsBuild -projectName "BC.BE-Commerce" -pipelineId "775"
