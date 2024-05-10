@@ -21,7 +21,10 @@ param (
     [Parameter(Mandatory = $true)]
     [string]$LicenseFile,
     [string]$ContainerName = "FN-$(Get-Date -Format 'yy-MM-dd-HH-mm')",
-    [switch]$CronusDB
+    [switch]$CronusDB,
+    [string]$HostHelperFolder = "D:\Docker\bcartifacts.cache\",
+    [string]$ContainerHelperFolder = "C:\ProgramData\BcContainerHelper",
+    [string]$BcartifactsCacheFolder = "D:\Docker\bcartifacts.cache\"
 )
 
 $ErrorActionPreference = 'Stop'
@@ -34,7 +37,9 @@ if (-not (Test-Path -Path $LicenseFile)) {
 . (Join-Path -Path "$PSScriptRoot" -ChildPath "Scripts\Check-Requirements.ps1")
 
 # Modify BcContainerHelper directories to D:\ drive
-. (Join-Path -Path "$PSScriptRoot" -ChildPath "Scripts\Modify-BcContainerHelperPath.ps1")
+. (Join-Path -Path "$PSScriptRoot" -ChildPath "Scripts\Modify-BcContainerHelperPath.ps1") -HostHelperFolder $HostHelperFolder -ContainerHelperFolder $ContainerHelperFolder -BcartifactsCacheFolder $BcartifactsCacheFolder
+
+Import-Module BcContainerHelper -DisableNameChecking -Force
 
 Write-Host "Create container $($ProjectName)" -ForegroundColor Magenta
 $credential = New-Object System.Management.Automation.PSCredential ("admin", $(ConvertTo-SecureString "Nlsystem!1" -AsPlainText -Force))
