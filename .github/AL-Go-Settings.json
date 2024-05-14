@@ -17,6 +17,18 @@
       "release/*"
     ]
   },
+  "DeliverToGithubPackages":{
+    "Branches":[
+      "main",
+      "release/*"
+    ]
+  },
+  "DeliverToAzureDevopsNuget":{
+    "Branches":[
+      "main",
+      "release/*"
+    ]
+  },
   "runNumberOffset": 200000,
   "githubRunner": "BC-1",
   "memoryLimit": "20G",
