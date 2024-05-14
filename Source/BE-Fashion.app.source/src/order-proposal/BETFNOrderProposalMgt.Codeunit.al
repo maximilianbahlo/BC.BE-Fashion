@@ -278,11 +278,16 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
                         if OrderProposalLine_LT."Vendor No." <> '' then
                             OrderProposalLine_LT."Create Replenishment" := true;
                     end;
+
+                    OnBeforeInsertOrderProposalLine(OrderProposalHeader_PT, OrderProposalLine_LT, TempOrderProposalLine_LTT);
+
                     OrderProposalLine_LT.Insert();
 
                     OnAfterInsertOrderProposalLine(OrderProposalHeader_PT, OrderProposalLine_LT);
                 end;
             until TempOrderProposalLine_LTT.Next() = 0;
+
+        OnAfterCreateOrderProposal(OrderProposalHeader_PT);
 
         OrderProposalHeader_PT.Status := OrderProposalHeader_PT.Status::Open;
         OrderProposalHeader_PT.Modify(true);
@@ -750,6 +755,16 @@ codeunit 5232710 "BET FN Order Proposal Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterInsertOrderProposalLine(var BETFNOrderProposalHeader: Record "BET FN Order Proposal Header"; BETFNOrderProposalLine: Record "BET FN Order Proposal Line")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeInsertOrderProposalLine(var BETFNOrderProposalHeader: Record "BET FN Order Proposal Header"; BETFNOrderProposalLine: Record "BET FN Order Proposal Line"; var TempBETFNOrderProposalLine: Record "BET FN Order Proposal Line" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterCreateOrderProposal(var BETFNOrderProposalHeader: Record "BET FN Order Proposal Header")
     begin
     end;
 }
