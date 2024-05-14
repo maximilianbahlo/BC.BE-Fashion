@@ -17,14 +17,14 @@
       "release/*"
     ]
   },
-  "DeliverToGithubPackages":{
-    "Branches":[
+  "DeliverToGithubPackages": {
+    "Branches": [
       "main",
       "release/*"
     ]
   },
-  "DeliverToAzureDevopsNuget":{
-    "Branches":[
+  "DeliverToAzureDevopsNuget": {
+    "Branches": [
       "main",
       "release/*"
     ]
