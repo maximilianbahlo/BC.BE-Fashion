@@ -17,7 +17,7 @@ param(
 Import-Module BcContainerHelper -DisableNameChecking
 
 # Authenticate with BE-terna GitHub and Azure DevOps
-. (Join-Path -Path "$PSScriptRoot" -ChildPath "Scripts\Authenticate-AzureAndGitHub.ps1") -CheckRequirements
+. (Join-Path -Path "$PSScriptRoot" -ChildPath "Scripts\Authenticate-GitHub.ps1") -CheckRequirements
 
 # Create a new directory called "deployment" inside your project directory
 $deploymentPath = Join-Path -Path "$($bcContainerHelperConfig.hostHelperFolder)" -ChildPath "Extensions\$ContainerName\my\deployment"
@@ -31,14 +31,11 @@ if ($false -eq (Test-Path -Path $reposDirectory)) {
     $null = New-Item -Path "$reposDirectory" -ItemType Directory
 }
 
-# can be removed after move to GitHub
-Write-Host "Clone repos from Azure DevOps..." -ForegroundColor Magenta
-Push-Location -Path $reposDirectory
-git clone "https://BE-terna-Development@dev.azure.com/BE-terna-Development/BC.BE-Fashion-Migration/_git/BC.BE-Fashion-Migration"
-
 Write-Host "Clone repos from GitHub" -ForegroundColor Magenta
+Push-Location -Path $reposDirectory
 $repositories = @(
     "BE-terna-OneBC/BC.BE-Fashion",
+    "BE-terna-OneBC/BC.BE-Fashion-Migration",
     "BE-terna-OneBC/BC.MDM-Cloud",
     "BE-terna-OneBC/BC.BE-AppSource-Licensing",
     "BE-terna-OneBC/BC.Controladdins",

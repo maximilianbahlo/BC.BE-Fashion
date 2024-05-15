@@ -2,16 +2,7 @@ param(
     [switch]$CheckRequirements = $false
 )
 
-Write-Host "Login to Azure and GitHub" -ForegroundColor Magenta
-
-# Login to Azure PowerShell
-#$context = Get-AzContext  
-#if (!$context) {  
-#    Connect-AzAccount
-#}
-
-# Login to Azure CLI can be removed after switch to github
-az login --allow-no-subscriptions
+Write-Host "Login to GitHub" -ForegroundColor Magenta
 
 # Login to GitHub
 if (-not (gh auth status 2> $null)) {
