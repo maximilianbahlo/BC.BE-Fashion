@@ -1,6 +1,14 @@
 {
   "type": "AppSource App",
   "templateUrl": "https://github.com/microsoft/AL-Go-AppSource@main",
+  "CICDPushBranches": [
+    "main",
+    "release/*"
+  ],
+  "CICDPullRequestBranches": [
+    "main",
+    "release/*"
+  ],
   "DeliverToAzureSourceCode": {
     "Branches": [
       "release/*"
