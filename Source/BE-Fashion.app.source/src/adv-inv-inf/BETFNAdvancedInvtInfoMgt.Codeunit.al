@@ -904,6 +904,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     BETFNAdvInvInfoLotNos.ShowLotNos(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
                     if not LineCreated_L then
                         LineCreated_L := true;
+                    OnAfterInsertLocationInventoryLinesPerLocation(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, tempItemVariant, Item, SizeFilterGlobal);
                 end;
             until Location.Next() = 0;
 
@@ -987,6 +988,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
                     tempBETFNAdvancedInventoryInfo.Insert();
                     BETFNAdvInvInfoLotNos.ShowLotNos(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
+                    OnAfterInsertSalesOrderLinesDetail(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, Item, LocationFilter, SizeFilterGlobal, BETFNAdvancedInvtInfoSO);
                 end;
         end;
     end;
@@ -1069,6 +1071,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
                     tempBETFNAdvancedInventoryInfo.Insert();
                     BETFNAdvInvInfoLotNos.ShowLotNos(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
+                    OnAfterInsertPurchaseOrderLinesDetail(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, Item, LocationFilter, SizeFilterGlobal, BETFNAdvancedInvtInfoPO);
                 end;
         end;
     end;
@@ -1149,6 +1152,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
                     tempBETFNAdvancedInventoryInfo.Insert();
                     BETFNAdvInvInfoLotNos.ShowLotNos(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
+                    OnAfterInsertInsertAdviceLinesDetail(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, Item, LocationFilter, SizeFilterGlobal, BETFNAdvancedInvtInfoAD);
                 end;
         end;
     end;
@@ -1229,6 +1233,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
                     tempBETFNAdvancedInventoryInfo.Insert();
                     BETFNAdvInvInfoLotNos.ShowLotNos(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
+                    OnAfterInsertProductionOutputDetail(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, Item, LocationFilter, SizeFilterGlobal, BETFNAdvancedInvtInfoPRO);
                 end;
         end;
     end;
@@ -1309,6 +1314,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
                     tempBETFNAdvancedInventoryInfo.Insert();
                     BETFNAdvInvInfoLotNos.ShowLotNos(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
+                    OnAfterInsertProductionConsumptionDetail(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, Item, LocationFilter, SizeFilterGlobal, BETFNAdvancedInvtInfoPRL);
                 end;
         end;
     end;
@@ -1378,6 +1384,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
                     tempBETFNAdvancedInventoryInfo.Insert();
                     BETFNAdvInvInfoLotNos.ShowLotNos(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
+                    OnAfterInsertAssemblyConsumptionLinesDetail(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, Item, LocationFilter, SizeFilterGlobal, BETFNAdvancedInvtInfoAC);
                 end;
         end;
     end;
@@ -1459,6 +1466,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
                     tempBETFNAdvancedInventoryInfo.Insert();
                     BETFNAdvInvInfoLotNos.ShowLotNos(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
+                    OnAfterInsertAssemblyOutputLinesDetail(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, Item, LocationFilter, SizeFilterGlobal, BETFNAdvancedInvtInfoAO);
                 end;
         end;
     end;
@@ -1531,6 +1539,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
                     tempBETFNAdvancedInventoryInfo.Insert();
                     BETFNAdvInvInfoLotNos.ShowLotNos(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
+                    OnAfterInsertTransferShipmentLinesDetail(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, Item, LocationFilter, SizeFilterGlobal, BETFNAdvancedInvtInfoTR);
                 end;
         end;
     end;
@@ -1604,6 +1613,7 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
                     InsertQuantityInformation(tempBETFNAdvancedInventoryInfo);
                     tempBETFNAdvancedInventoryInfo.Insert();
                     BETFNAdvInvInfoLotNos.ShowLotNos(tempBETFNAdvancedInventoryInfo, NextEntryNo, SizeFilterGlobal);
+                    OnAfterInsertTransferReceiptLinesDetail(tempBETFNAdvancedInventoryInfo, TempBETFNAdvancedInventoryInfoGlobal, NextEntryNo, Item, LocationFilter, SizeFilterGlobal, BETFNAdvancedInvtInfoTR);
                 end;
         end;
     end;
@@ -2745,6 +2755,56 @@ codeunit 5079208 "BET FN Advanced Invt Info Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnAfterCreateAdvancedInventoryMatrix(var TempBETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info" temporary; var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertLocationInventoryLinesPerLocation(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; TempBETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; var tempItemVariant: Record "Item Variant" temporary; Item: Record Item; SizeFilter: Text[1024])
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertSalesOrderLinesDetail(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; TempBETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; LocationFilter: Text[100]; SizeFilter: Text[1024]; BETFNAdvancedInvtInfoSO: Query "BET FN Advanced Invt Info SO")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertPurchaseOrderLinesDetail(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; TempBETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; LocationFilter: Text[100]; SizeFilter: Text[1024]; BETFNAdvancedInvtInfoPO: Query "BET FN Advanced Invt Info PO")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertInsertAdviceLinesDetail(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; TempBETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; LocationFilter: Text[100]; SizeFilter: Text[1024]; BETFNAdvancedInvtInfoAD: Query "BET FN Advanced Invt Info AD")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertProductionOutputDetail(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; TempBETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; LocationFilter: Text[100]; SizeFilter: Text[1024]; BETFNAdvancedInvtInfoPRO: Query "BET FN Advanced Invt Info PRO")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertProductionConsumptionDetail(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; TempBETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; LocationFilter: Text[100]; SizeFilter: Text[1024]; BETFNAdvancedInvtInfoPRL: Query "BET FN Advanced Invt Info PRL")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertAssemblyConsumptionLinesDetail(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; TempBETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; LocationFilter: Text[100]; SizeFilter: Text[1024]; BETFNAdvancedInvtInfoAC: Query "BET FN Advanced Invt Info AC")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertAssemblyOutputLinesDetail(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; TempBETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; LocationFilter: Text[100]; SizeFilter: Text[1024]; BETFNAdvancedInvtInfoAO: Query "BET FN Advanced Invt Info AO")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertTransferReceiptLinesDetail(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; TempBETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; LocationFilter: Text[100]; SizeFilter: Text[1024]; BETFNAdvancedInvtInfoTR: Query "BET FN Advanced Invt Info TR")
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnAfterInsertTransferShipmentLinesDetail(var tempBETFNAdvancedInventoryInfo: Record "BET FN Advanced Inventory Info" temporary; TempBETFNAdvancedInventoryInfo2: Record "BET FN Advanced Inventory Info" temporary; var NextEntryNo: Integer; Item: Record Item; LocationFilter: Text[100]; SizeFilter: Text[1024]; BETFNAdvancedInvtInfoTR: Query "BET FN Advanced Invt Info TR")
     begin
     end;
 }
