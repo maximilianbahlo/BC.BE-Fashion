@@ -5,10 +5,6 @@
     "main",
     "release/*"
   ],
-  "CICDPullRequestBranches": [
-    "main",
-    "release/*"
-  ],
   "DeliverToAzureSourceCode": {
     "Branches": [
       "release/*"
