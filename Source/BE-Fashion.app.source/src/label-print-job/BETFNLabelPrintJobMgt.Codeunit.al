@@ -1218,6 +1218,8 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
         if not Location_LT."BET FN Chk PJ Exist Whse Rcpt" then
             exit;
 
+        OnBeforeCheckIfPrintJobExists(WarehouseReceiptHeader_PT, Location_LT);
+
         if not LabelPrintJobMgt_LC.CheckIfPrintJobExists(Database::"Warehouse Receipt Header", 0, WarehouseReceiptHeader_PT."No.") then
             if not ConfirmManagement.GetResponse(StrSubstNo(PostWhseReceiptQst, WarehouseReceiptHeader_PT."No."), false) then
                 Error(NoPrintJobFoundErr, WarehouseReceiptHeader_PT."No.");
@@ -1966,6 +1968,11 @@ codeunit 5079245 "BET FN Label Print Job Mgt"
 
     [IntegrationEvent(false, false)]
     local procedure OnBeforeCreateLabelPrintJobHeader(var LabelPrintJobHeader_PT: Record "BET FN Label Print Job Header"; SourceType_P: Integer; SourceSubtype_P: Integer; SourceNo_P: Code[20]; LabelTypeCode_P: Code[10]; PrinterName_P: Text; LocationCode_P: Code[10]; CurrencyCode_P: Code[10]; SalesType_P: Option Customer,"Customer Price Group","All Customers",Campaign; SalesCode_P: Code[20]; SalesPriceDate_P: Date; var IsHandled: Boolean)
+    begin
+    end;
+
+    [IntegrationEvent(false, false)]
+    local procedure OnBeforeCheckIfPrintJobExists(WarehouseReceiptHeader_PT: Record "Warehouse Receipt Header"; Location_PT: Record Location)
     begin
     end;
 }
