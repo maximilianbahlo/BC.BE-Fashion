@@ -748,6 +748,49 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
                                   "EDI Document Type" = const("OUT ORDRSP");
                 }
             }
+            action("BET FN InsertAdvancedTexts")
+            {
+                ApplicationArea = All;
+                Caption = 'Insert Advanced Texts (Fashion)';
+                ToolTip = 'Insert Advanced Texts';
+                Image = Text;
+
+                trigger OnAction()
+                var
+                    AdvancedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
+                    RecRef_LRR: RecordRef;
+                begin
+                    // [licensing]
+                    CheckLicence();
+
+                    CurrPage.SaveRecord();
+                    RecRef_LRR.GetTable(Rec);
+                    AdvancedTextMgt_LC.InsertAdvancedTexts(RecRef_LRR, false, Rec.FieldNo("Sell-to Customer No."), true);
+                end;
+            }
+            group("BET FN Advanced Texts")
+            {
+                Caption = 'Advanced Texts';
+                action("BET FN EditAdvancedTexts")
+                {
+                    ApplicationArea = All;
+                    Caption = 'Edit Advanced Texts';
+                    ToolTip = 'Edit Advanced Texts';
+                    Image = LotInfo;
+
+                    trigger OnAction()
+                    var
+                        AdvancedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
+                        RecRef_LRR: RecordRef;
+                    begin
+                        // [licensing]
+                        CheckLicence();
+
+                        RecRef_LRR.GetTable(Rec);
+                        AdvancedTextMgt_LC.EditAdvancedText(RecRef_LRR, false);
+                    end;
+                }
+            }
         }
         addlast(Approval)
         {
@@ -1100,6 +1143,12 @@ pageextension 5079400 "BET FN Sales Order Ext" extends "Sales Order"
             {
             }
             actionref("BET FN Extended Statistics_Promoted"; "BET FN Extended Statistics")
+            {
+            }
+            actionref("BET FN InsertAdvancedTexts_Promoted"; "BET FN InsertAdvancedTexts")
+            {
+            }
+            actionref("BET FN EditAdvancedTexts_Promoted"; "BET FN EditAdvancedTexts")
             {
             }
         }

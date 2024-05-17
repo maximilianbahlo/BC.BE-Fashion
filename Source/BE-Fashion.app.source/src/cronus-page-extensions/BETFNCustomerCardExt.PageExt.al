@@ -257,10 +257,38 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
                 }
             }
         }
+        addafter("Disable Search by Name")
+        {
+            field("BET FN Automatic Ext Texts";Rec."BET FN Automatic Ext Texts")
+            {
+                ApplicationArea = All;
+                Importance = Additional;
+                Tooltip = 'Specifies whether extended texts should be added automatically.';
+            }
+        }
     }
 
     actions
     {
+        addafter("Item References")
+        {
+            action("BET FN AdvancedTexts")
+            {
+                ApplicationArea = All;
+                Caption = 'Advanced Texts';
+                ToolTip = 'Advanced Texts';
+                Image = Text;
+
+                trigger OnAction()
+                var
+                    AdvancedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
+                    RecordRef_LRR: RecordRef;
+                begin
+                    RecordRef_LRR.GetTable(Rec);
+                    AdvancedTextMgt_LC.EditAdvancedText(RecordRef_LRR, true);
+                end;
+            }
+        }
         addafter(Contact)
         {
             action("BET FN Condition")
@@ -426,6 +454,9 @@ pageextension 5407696 "BET FN Customer Card Ext" extends "Customer Card"
         addlast(Category_Process)
         {
             actionref("BET FN &External Documents_Promoted"; "BET FN &External Documents")
+            {
+            }
+            actionref("BET FN AdvancedTexts_Promoted"; "BET FN AdvancedTexts")
             {
             }
         }

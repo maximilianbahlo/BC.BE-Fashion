@@ -11,10 +11,15 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
     local procedure OnAfterInsertEvent_FN(var Rec: Record "Sales Header"; RunTrigger: Boolean)
     var
         BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
+        FashionExtendedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
     begin
-        if not Rec.IsTemporary then
+        if not Rec.IsTemporary then begin
             // [value-added-services]
             BETFNValueAddedServMgt_LC.TraceSalesHeaderOnInsert(Rec);
+
+            // [adv-text] Adv Text Mgt insert.
+            FashionExtendedTextMgt_LC.TraceSalesHeaderOnInsert(Rec);
+        end;
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnBeforeDeleteEvent, '', false, false)]
@@ -40,6 +45,7 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
         BETFNICDSDeletePurchase: Codeunit "BET FN ICDS Delete Purchase";
         ICPostingMgt_LC: Codeunit "BET FN Intercompany Post Mgt";
         BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
+        FashionExtendedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
     begin
         if RunTrigger and not Rec.IsTemporary() then begin
             // [commission] Set "commission calculation header" status to closed.
@@ -51,6 +57,9 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
 
             // [value-added-services]
             BETFNValueAddedServMgt_LC.TraceSalesHeaderOnDelete(Rec);
+
+            // [adv-text] Adv Text Mgt delete.
+            FashionExtendedTextMgt_LC.TraceSalesHeaderOnDelete(Rec);
 
             // [ic-drop-shipping]
             BETFNICDSDeletePurchase.DeletePurchaseDocuments(Rec);
@@ -314,9 +323,13 @@ codeunit 5407803 "BET FN T36SalesHeaderEH"
     local procedure OnAfterValidateSellToCustomerNo_FN(var Rec: Record "Sales Header"; var xRec: Record "Sales Header"; CurrFieldNo: Integer)
     var
         BETFNValueAddedServMgt_LC: Codeunit "BET FN Value Added Serv. Mgt.";
+        FashionExtendedTextMgt_LC: Codeunit "BET FN Advanced Text Mgt";
     begin
         // [value-added-services]
         BETFNValueAddedServMgt_LC.TraceSalesHeaderValidates(Rec, xRec, CurrFieldNo);
+        
+        // [adv-text] Adv Text Mgt.
+        FashionExtendedTextMgt_LC.TraceSalesHeaderValidates(Rec, xRec, Rec.FieldNo("Sell-to Customer No."));
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterValidateEvent, 'BET FN Shadow Loc Customer', false, false)]

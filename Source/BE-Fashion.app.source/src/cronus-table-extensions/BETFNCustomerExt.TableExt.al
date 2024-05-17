@@ -466,6 +466,13 @@ tableextension 5407851 "BET FN Customer Ext" extends Customer
             Editable = false;
         }
         #endregion [shadow-stock]
+        #region [adv-text]
+        field(5594093; "BET FN Automatic Ext Texts"; Boolean)
+        {
+            Caption = 'Automatic Ext. Texts';
+            DataClassification = CustomerContent;
+        }
+        #endregion [adv-text]
     }
 
     keys

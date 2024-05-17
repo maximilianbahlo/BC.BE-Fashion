@@ -36,10 +36,12 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
     var
         GLAccount: Record "G/L Account";
         Item: Record Item;
+        Customer: Record Customer;
         PurchaseHeader: Record "Purchase Header";
         PurchaseLine: Record "Purchase Line";
         Resource: Record Resource;
         SalesHeader: Record "Sales Header";
+        SalesHeader2: Record "Sales Header";
         SalesLine: Record "Sales Line";
         SrcRecordRef: RecordRef;
         AutoText_L: Boolean;
@@ -52,6 +54,22 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
             AutoText_L := true;
 
         case DstRecordRefParam.Number() of
+            36:
+                begin
+                    DstRecordRefParam.SetTable(SalesHeader2);
+                    case FieldNoParam of
+                        SalesHeader2.FieldNo("Sell-to Customer No."):
+                            if SalesHeader2."Sell-to Customer No." <> '' then begin
+                                Customer.Get(SalesHeader2."Sell-to Customer No.");
+                                SrcRecordRef.GetTable(Customer);
+                                if UnconditionallyParam then
+                                    AutoText_L := Customer."BET FN Automatic Ext Texts";
+                            end;
+                    end;
+                    SalesHeader.Get(SalesHeader2."Document Type", SalesHeader2."No.");
+                    Date_L := SalesHeader."Document Date";
+                    LanguageCode_L := SalesHeader."Language Code";
+                end;
             37:
                 begin
                     DstRecordRefParam.SetTable(SalesLine);
@@ -246,6 +264,7 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
     procedure IsAdvancedTextInFilter(var BETFNAdvancedTextMgtHdrParamT: Record "BET FN Advanced Text Mgt Hdr"; SrcRecordRefParam: RecordRef; DstRecordRefParam: RecordRef; ArrayParam: array[4, 3] of Text; DateParam: Date; LanguageCodeParam: Code[10]): Boolean
     var
         PurchaseLine: Record "Purchase Line";
+        SalesHeader: Record "Sales Header";
         SalesLine: Record "Sales Line";
         i: Integer;
     begin
@@ -274,6 +293,26 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
             end;
 
         case DstRecordRefParam.Number() of
+            36:
+                begin
+                    DstRecordRefParam.SetTable(SalesHeader);
+                    case SalesHeader."Document Type" of
+                        SalesHeader."Document Type"::Quote:
+                            BETFNAdvancedTextMgtHdrParamT.SetRange("Sales Quote", true);
+                        SalesHeader."Document Type"::Order:
+                            BETFNAdvancedTextMgtHdrParamT.SetRange("Sales Order", true);
+                        SalesHeader."Document Type"::Invoice:
+                            BETFNAdvancedTextMgtHdrParamT.SetRange("Sales Invoice", true);
+                        SalesHeader."Document Type"::"Credit Memo":
+                            BETFNAdvancedTextMgtHdrParamT.SetRange("Sales Credit Memo", true);
+                        SalesHeader."Document Type"::"Blanket Order":
+                            BETFNAdvancedTextMgtHdrParamT.SetRange("Sales Blanket Order", true);
+                        SalesHeader."Document Type"::"Return Order":
+                            BETFNAdvancedTextMgtHdrParamT.SetRange("Sales Return Order", true);
+                        else
+                            exit(false);
+                    end
+                end;
             37:
                 begin
                     DstRecordRefParam.SetTable(SalesLine);
@@ -569,6 +608,52 @@ codeunit 5232600 "BET FN Advanced Text Mgt"
                 end;
             until BETFNAdvTxtMgtTabCat.Next() = 0;
         end;
+    end;
+
+    /// <summary>
+    /// Trace Sales Header On Insert.
+    /// </summary>
+    /// <param name="SalesHeaderParam">Record "Sales Header".</param>
+    procedure TraceSalesHeaderOnInsert(SalesHeaderParam: Record "Sales Header")
+    var
+        BETFNAdvancedTextMgt: Codeunit "BET FN Advanced Text Mgt";
+        RecordRef: RecordRef;
+    begin
+        // Sales Header Adv Text Mgt insert
+        RecordRef.GetTable(SalesHeaderParam);
+        BETFNAdvancedTextMgt.TraceRecordInsert(RecordRef, true, SalesHeaderParam.FieldNo("Sell-to Customer No."));
+    end;
+
+    /// <summary>
+    /// Trace Sales Header On Delete.
+    /// </summary>
+    /// <param name="SalesHeaderParam">Record "Sales Header".</param>
+    procedure TraceSalesHeaderOnDelete(SalesHeaderParam: Record "Sales Header")
+    var
+        BETFNAdvancedTextMgt: Codeunit "BET FN Advanced Text Mgt";
+        RecordRef: RecordRef;
+    begin
+        // Sales Header Adv Text Mgt delete
+        RecordRef.GetTable(SalesHeaderParam);
+        BETFNAdvancedTextMgt.TraceRecordDelete(RecordRef);
+    end;
+
+    /// <summary>
+    /// Trace Sales Header Validates.
+    /// </summary>
+    /// <param name="SalesHeaderParam">Record "Sales Header".</param>
+    /// <param name="xSalesHeaderParam">Record "Sales Header".</param>
+    /// <param name="FieldNoParam">Integer.</param>
+    procedure TraceSalesHeaderValidates(SalesHeaderParam: Record "Sales Header"; xSalesHeaderParam: Record "Sales Header"; FieldNoParam: Integer)
+    var
+        BETFNAdvancedTextMgt: Codeunit "BET FN Advanced Text Mgt";
+        RecordRef: RecordRef;
+        xRecordRef: RecordRef;
+    begin
+        // Sales Header Adv Text Mgt "Sell-to Customer No." OnValidate()
+        RecordRef.GetTable(SalesHeaderParam);
+        xRecordRef.GetTable(xSalesHeaderParam);
+        BETFNAdvancedTextMgt.TraceRecordChange(xRecordRef, RecordRef, FieldNoParam, true, Database::"Customer");
     end;
 
     /// <summary>
