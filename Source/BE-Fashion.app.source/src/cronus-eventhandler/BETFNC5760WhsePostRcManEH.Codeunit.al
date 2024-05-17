@@ -120,8 +120,10 @@ codeunit 5079319 "BET FN C5760WhsePostRc Man EH"
         CreateQSDocument(PostedWhseRcptHeader."No.");//BEDAV SF 27.05.16
 
         // [intercompany]
-        if WarehouseReceiptHeader."BET FN Crtd Frm ICInbx Transac" then
+        if WarehouseReceiptHeader."BET FN Crtd Frm ICInbx Transac" then begin
             ICPostingMgt.CheckIfInvoicesToUnpark(PostedWhseRcptHeader);
+            ICPostingMgt.RescheduleInboxTransactionJobQueues(PostedWhseRcptHeader);
+        end;
 
         // [advice] Avis automatisch abschließen
         AdviceMgt.FinishAdviceAfterPostingWhsReceipt(PostedWhseRcptHeader);

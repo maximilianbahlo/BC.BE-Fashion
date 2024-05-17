@@ -10,8 +10,7 @@ codeunit 5407879 "BET FN R511CompleteICInbxActEH"
         CompleteICInboxAFunctions_LC: Codeunit "BET FN Complete IC Inbx Funcs";
     begin
         // [intercompany] Process IC inbox transaction (replaces cronus IC).
-        CompleteICInboxAFunctions_LC.ProcessICInboxTransaction(InboxTransaction);
+        CompleteICInboxAFunctions_LC.ProcessICInboxTransaction(HandledICInboxTrans, InboxTransaction);
         CompleteICInboxAFunctions_LC.CopyFieldsInBox2HandledInbox(HandledICInboxTrans, InboxTransaction);
     end;
 }
-

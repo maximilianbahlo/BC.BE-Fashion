@@ -579,6 +579,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         ICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);  // beterna CLI 13.05.19
     end;
 
+    [Obsolete('#31773 Pending removal - Replaced by CreateWhseRcptFromInboxTrans(var HandledICInboxTrans, ICInboxTransaction)', '24.0')]
     procedure CreateWhseRcptFromInboxTrans(var ICInboxTransaction_PT: Record "IC Inbox Transaction")
     var
         SalesShipmentHeader: Record "Sales Shipment Header";
@@ -619,6 +620,57 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
               ICInboxTransaction_PT."Transaction Source", ICInboxTransaction_PT."Document Type");
             ICInboxTransaction."BET FN Warehouse Receipt No" := WarehouseReceiptHeader."No.";
             ICInboxTransaction.Modify();
+            repeat
+                CreateWhseRcptLine(SalesShipmentLine, WarehouseReceiptHeader);
+            until SalesShipmentLine.Next() = 0;
+        end;
+        GetFashionICSetup();
+        if BETFNIntercompanySetup."Post Whse. Receipts" then begin
+            WarehouseReceiptLine.Reset();
+            WarehouseReceiptLine.SetRange("No.", WarehouseReceiptHeader."No.");
+            if WarehouseReceiptLine.FindFirst() then begin
+                Clear(BETFNWarehousePostRcptEx);
+                BETFNWarehousePostRcptEx.Run(WarehouseReceiptLine);
+            end;
+        end;
+    end;
+
+    procedure CreateWhseRcptFromInboxTrans(var HandledICInboxTrans: Record "Handled IC Inbox Trans."; ICInboxTransaction_PT: Record "IC Inbox Transaction")
+    var
+        SalesShipmentHeader: Record "Sales Shipment Header";
+        SalesShipmentLine: Record "Sales Shipment Line";
+        ICPartner: Record "IC Partner";
+        WarehouseReceiptHeader: Record "Warehouse Receipt Header";
+        WarehouseReceiptLine: Record "Warehouse Receipt Line";
+        BETFNWarehousePostRcptEx: Codeunit "BET FN Warehouse Post Rcpt Ex";
+        BETFNICDSFNICMgt: Codeunit "BET FN ICDS FN IC Mgt.";
+    begin
+        if BETFNICDSFNICMgt.IsICDropShippingPurchaseReceipt(ICInboxTransaction_PT) then
+            exit;
+
+        if (ICInboxTransaction_PT."BET FN Warehouse Receipt No" <> '') and WarehouseReceiptHeader.Get(ICInboxTransaction_PT."BET FN Warehouse Receipt No") then
+            WarehouseReceiptHeader.Delete(true);
+
+        GetICPartner(ICInboxTransaction_PT."IC Partner Code", ICPartner);
+
+        SalesShipmentHeader.ChangeCompany(ICPartner."Inbox Details");
+        SalesShipmentHeader.Get(ICInboxTransaction_PT."Document No.");
+
+        if SalesShipmentHeader."Order No." = '' then
+            exit;
+
+        SalesShipmentLine.Reset();
+        SalesShipmentLine.ChangeCompany(ICPartner."Inbox Details");
+        SalesShipmentLine.SetRange("Document No.", ICInboxTransaction_PT."Document No.");
+        SalesShipmentLine.SetRange(Type, SalesShipmentLine.Type::Item);
+        SalesShipmentLine.SetFilter(Quantity, '<>%1', 0);
+        if SalesShipmentLine.Find('-') then begin
+            UpdateICDocsFromDestinationDoc(ICInboxTransaction_PT, SalesShipmentHeader);
+            OnBeforeCreateWarehouseReceipt(ICInboxTransaction_PT, SalesShipmentHeader);
+
+            //CreateWhseRcptHeader(SalesShipmentHeader, WarehouseReceiptHeader);
+            CreateWhseRcptHeaderEx(ICInboxTransaction_PT, SalesShipmentHeader, WarehouseReceiptHeader);
+            HandledICInboxTrans."BET FN Warehouse Receipt No" := WarehouseReceiptHeader."No.";
             repeat
                 CreateWhseRcptLine(SalesShipmentLine, WarehouseReceiptHeader);
             until SalesShipmentLine.Next() = 0;
@@ -671,6 +723,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         WarehouseReceiptHeader.Validate("Location Code", PurchaseHeader."Location Code");
         WarehouseReceiptHeader."BET FN Currency Code" := PurchaseHeader."Currency Code";
         WarehouseReceiptHeader."BET FN Crtd Frm ICInbx Transac" := true;
+        WarehouseReceiptHeader."BET FN Source IC Partner" := ICInboxTransaction."IC Partner Code";
         WarehouseReceiptHeader."Vendor Shipment No." := SalesShipmentHeader."No.";
         WarehouseReceiptHeader."BET FN Shipment No" := SalesShipmentHeader."No.";
         WarehouseReceiptHeader."Posting Date" := SalesShipmentHeader."Posting Date";
@@ -835,6 +888,38 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
         BETFNICOutboxExportFunctions.CallSendToInternalPartner_FN(ICOutboxTransaction);  // beterna CLI 13.05.19
     end;
 
+    /// <summary>
+    /// Reschedule all Job Queues for Inbox Outbox IC Transaction for everyexisting Inbox Transaction in the current company.
+    /// </summary>
+    /// <param name="PostedWarehouseReceiptHeader"></param>
+    procedure RescheduleInboxTransactionJobQueues(PostedWarehouseReceiptHeader: Record "Posted Whse. Receipt Header")
+    var
+        ICInboxTransaction: Record "IC Inbox Transaction";
+        JobQueueEntry: Record "Job Queue Entry";
+    begin
+        if not PostedWarehouseReceiptHeader."BET FN Crtd Frm ICInbx Transac" then
+            exit;
+
+        GetFashionICSetup();
+        if (not BETFNIntercompanySetup."Post Purchase Invoice") or (not BETFNIntercompanySetup."Use IC Transfer Order") or (not BETFNIntercompanySetup."Use Fashion IC") then
+            exit;
+
+        JobQueueEntry.Reset();
+        JobQueueEntry.SetRange("Object Type to Run", JobQueueEntry."Object Type to Run"::Codeunit);
+        JobQueueEntry.SetRange("Object ID to Run", Codeunit::"IC Inbox Outbox Subs. Runner");
+        JobQueueEntry.SetRange(Status, JobQueueEntry.Status::Error);
+
+        if JobQueueEntry.FindSet() then
+            repeat
+                ICInboxTransaction.Reset();
+                if ICInboxTransaction.Get(JobQueueEntry."Record ID to Process") then begin
+                    JobQueueEntry.Validate(Status, JobQueueEntry.Status::Ready);
+                    JobQueueEntry.Modify(true);
+                    JobQueueEntry.Restart();
+                end;
+            until JobQueueEntry.Next() = 0;
+    end;
+
     procedure CreatePurchInvFromInboxTrans(ICInboxTransaction: Record "IC Inbox Transaction")
     var
         SalesInvoiceHeader: Record "Sales Invoice Header";
@@ -916,7 +1001,7 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
             repeat
                 SalesShipmentLine.ChangeCompany(ICPartner."Inbox Details");
-                ;
+
                 SalesShipmentLine.Get(SalesInvoiceLine."Shipment No.", SalesInvoiceLine."Shipment Line No.");
 
                 PurchRcptLine.Reset();
@@ -1740,31 +1825,20 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     procedure CheckIfInvoicesToUnpark(PostedWarehouseReceiptHeader: Record "Posted Whse. Receipt Header")
     var
-        HandledICInboxTrans: Record "Handled IC Inbox Trans.";
         SalesInvoiceLine: Record "Sales Invoice Line";
         ICPartner: Record "IC Partner";
         TempSalesInvoiceHeaderT: Record "Sales Invoice Header" temporary;
         SalesInvoiceHeader: Record "Sales Invoice Header";
         ICInboxTransaction: Record "IC Inbox Transaction";
         ICInboxTransaction2: Record "IC Inbox Transaction";
-        ICPartnerCode: Code[20];
     begin
+        GetFashionICSetup();
+
+
         if not PostedWarehouseReceiptHeader."BET FN Crtd Frm ICInbx Transac" then
             exit;
 
-        HandledICInboxTrans.Reset();
-        HandledICInboxTrans.SetCurrentKey("BET FN Warehouse Receipt No");
-        HandledICInboxTrans.SetRange("BET FN Warehouse Receipt No", PostedWarehouseReceiptHeader."Whse. Receipt No.");
-        if not HandledICInboxTrans.FindFirst() then begin
-            ICInboxTransaction.Reset();
-            ICInboxTransaction.SetCurrentKey("BET FN Warehouse Receipt No");
-            ICInboxTransaction.SetRange("BET FN Warehouse Receipt No", PostedWarehouseReceiptHeader."Whse. Receipt No.");
-            ICInboxTransaction.FindFirst();
-            ICPartnerCode := ICInboxTransaction."IC Partner Code";
-        end else
-            ICPartnerCode := HandledICInboxTrans."IC Partner Code";
-
-        GetICPartner(ICPartnerCode, ICPartner);
+        GetICPartner(PostedWarehouseReceiptHeader."BET FN Source IC Partner", ICPartner);
 
         SalesInvoiceLine.Reset();
         SalesInvoiceLine.ChangeCompany(ICPartner."Inbox Details");
@@ -2570,6 +2644,8 @@ codeunit 5232605 "BET FN Intercompany Post Mgt"
 
     procedure CreateAssignmentPurch(PurchaseLine_PT: Record "Purchase Line"; AppliesToDocType_P: Enum "Purchase Applies-to Document Type"; AppliesToDocNo_P: Code[20]; AppliesToDocLineNo_P: Integer; QtyToAssign_P: Decimal)
     var
+
+
         ItemChargeAssignmentPurch: Record "Item Charge Assignment (Purch)";
     begin
         // BEDAV THK 28.02.17

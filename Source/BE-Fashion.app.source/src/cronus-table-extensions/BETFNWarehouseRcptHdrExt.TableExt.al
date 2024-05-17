@@ -347,6 +347,13 @@ tableextension 5232574 "BET FN Warehouse Rcpt Hdr Ext" extends "Warehouse Receip
             Caption = 'Allow Overshipping';
             DataClassification = CustomerContent;
         }
+        field(5079200; "BET FN Source IC Partner"; Code[20])
+        {
+            Caption = 'BET FN Source IC Partner';
+            DataClassification = CustomerContent;
+            TableRelation = "IC Partner";
+        }
+
         #region [package-preacquisition]
         field(5407751; "BET FN Whse. Rcpt. Freight No."; Code[20])
         {

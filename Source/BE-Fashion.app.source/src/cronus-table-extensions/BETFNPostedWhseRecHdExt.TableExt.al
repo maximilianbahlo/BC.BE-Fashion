@@ -263,6 +263,12 @@ tableextension 5407875 "BET FN Posted Whse Rec Hd Ext" extends "Posted Whse. Rec
             Caption = 'Shipment No.';
             Editable = false;
         }
+        field(5079200; "BET FN Source IC Partner"; Code[20])
+        {
+            Caption = 'BET FN Source IC Partner';
+            DataClassification = CustomerContent;
+            TableRelation = "IC Partner";
+        }
         #endregion [intercompany]
         field(5407700; "BET FN Source Subtype"; Integer)
         {
