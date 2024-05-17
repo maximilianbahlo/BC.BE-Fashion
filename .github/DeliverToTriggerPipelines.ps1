@@ -36,4 +36,3 @@ $headers = @{
 }
 
 Start-AzureDevOpsBuild -projectName "BC.BE-POS" -pipelineId "751"
-Start-AzureDevOpsBuild -projectName "BC.BE-Commerce" -pipelineId "775"
